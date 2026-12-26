@@ -1,0 +1,24 @@
+--- qualified_event_outer
++++ radius_frontier_outer
+@@ -11,9 +11,9 @@
+ import traceback
+ import types
+ 
+-ROOT = Path('<WORKSPACE_ROOT>/hepta-private-ci/research/wsp_continuation_20261225_3b67/e6_event_sweep_adapter_v1')
+-REQUEST_SHA = '4f676d3d39b570169b52ccd7076dbd563b10025a7e1c2a5fc2e7c7f455aed636'
+-ENTRY_PIN = {'bytes':7758,'sha256':'40d7ae2f5ea23ef91b82aff5ff5b55c735d393104dccd21d790efd0947aec586'}
++ROOT = Path('<WORKSPACE_ROOT>/hepta-private-ci/research/wsp_continuation_20261225_3b67/e6_bias_radius_frontier_qualification_v1')
++REQUEST_SHA = '63f0441e632f791b8f551e5955afb4545a1fa71096eac843e0d1339993c2c3f2'
++ENTRY_PIN = {'bytes': 7891, 'sha256': '29deb18695cecf363825ec6b3420465c9944418a1e00d61fb9d9a4f9edb93f42'}
+ PYTHON_PIN = {'bytes':13363368,'sha256':'ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796'}
+ 
+ 
+@@ -96,7 +96,7 @@
+         'mapped_files':maps_before,'scope':'Complete installed stdlib excluding site-packages, plus current mapped files.'})
+     code=1;error=None
+     try:
+-        entry=types.ModuleType('root_approved_event_tiny_entry')
++        entry=types.ModuleType('root_approved_radius_tiny_entry')
+         entry.__file__=str(ROOT/'QUALIFY_TINY.py')
+         exec(compile(source,entry.__file__,'exec'),entry.__dict__)
+         sys.argv=[entry.__file__,REQUEST_SHA,pin(approval)['sha256']]

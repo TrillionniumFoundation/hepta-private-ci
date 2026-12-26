@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.lsq159.numeric-receipt-contract-design.v1",
+  "state": "prepared_only_no_numeric_execution",
+  "result_authority": {
+    "decision": null,
+    "quality_evaluated": false,
+    "adoption_authority": null,
+    "production_eligible": false,
+    "epsilon_gap_gate": null
+  },
+  "provenance_boundary": {
+    "checks": "content relations among administrator-pinned immutable records",
+    "authenticates_service": false,
+    "proves_source_to_image": false,
+    "proves_buffer_aliasing": false,
+    "requires_trusted_loader": true,
+    "actual_kernel_run_provided": false
+  },
+  "entry": {
+    "module": "numeric_receipt.py",
+    "function": "review_numeric_receipt",
+    "parameters": [
+      "contract",
+      "gram_raw",
+      "c_raw",
+      "intent_raw",
+      "done_raw",
+      "reader"
+    ],
+    "reader_method": "get(reference, *, kind) -> (immutable_bytes, metadata)",
+    "provider_registered": false,
+    "paths_or_payloads_from_untrusted_caller": false
+  },
+  "original_objective": {
+    "G_shape": [
+      3,
+      53,
+      53
+    ],
+    "b_shape": [
+      3,
+      53
+    ],
+    "delta_shape": [
+      3,
+      53
+    ],
+    "dtype": "finite little-endian IEEE754 binary64",
+    "objective": "c + sum(delta.T G delta - 2 b.T delta)",
+    "matrix_definition": "already symmetrized and ridge-shifted saved F64 Gram",
+    "m": "1/131072",
+    "R": "708199901541993/1125899906842624",
+    "reservation": "1099511627775/1099511627776",
+    "ridge_metadata": "1/65536",
+    "reservation_scope": "original optimizer search only; certificate uses R",
+    "constraints": "complete canonical equality with GRAM.binding.fit_constraints"
+  },
+  "native_wire": {
+    "function": "ldl159_rne",
+    "input_bytes": 68696,
+    "input_order": [
+      "G[3,53,53]:67416B",
+      "b[3,53]:1272B",
+      "lambda:8B"
+    ],
+    "workspace_bytes": 13144,
+    "output_bytes": 1272,
+    "output_meaning": "stored residual delta, not an increment to a separate theta",
+    "mutbuf_aliasing": "external native contract; not proved by saved byte snapshots"
+  },
+  "contract_fields": [
+    "schema",
+    "origin",
+    "fit_constraints",
+    "gram_manifest",
+    "c",
+    "packet",
+    "lambda_hex",
+    "intent",
+    "done",
+    "lease",
+    "kernel",
+    "role"
+  ],
+  "kernel_fields": [
+    "function",
+    "source_sha256",
+    "image",
+    "metadata_sha256"
+  ],
+  "canonical_codec": {
+    "algorithm": "json.dumps(sort_keys=True,separators=(',',':'),allow_nan=False), default ensure_ascii=True, UTF-8",
+    "reason": "matches saved Runtime request digest",
+    "metadata_identity": "complete canonical bytes, preserving JSON type"
+  },
+  "exact_checks": [
+    "finite raw F64 words",
+    "lambda >= 0 and exact input word binding",
+    "numerical symmetry (signed-zero equality permitted)",
+    "strict Fraction LDL of each G-mI",
+    "S=sum(delta^2) <= R^2",
+    "r=(G+lambda I)delta-b",
+    "gap=lambda(R^2-S)+sum(r^2)/(m+lambda)",
+    "exact objective on saved F64 Gram",
+    "full artifact bytes and canonical metadata before/after"
+  ],
+  "refusal_semantics": {
+    "nonzero_completed_kernel": "NUMERIC_REFUSED only if actual output equals original sentinel",
+    "unconfirmed_execution": "UNKNOWN",
+    "content_missing_or_invalid": "NOT_EVALUATED",
+    "after_changed": "UNKNOWN, retaining prior status",
+    "outside_ball": "NUMERICAL_INADMISSIBLE; no quality decision"
+  },
+  "new_scientific_calls": {
+    "model": 0,
+    "Core": 0,
+    "native": 0,
+    "owned": 0,
+    "BP": 0,
+    "teacher": 0,
+    "TEST": 0
+  },
+  "not_implemented": [
+    "lambda search",
+    "LDL kernel",
+    "Core step budget extension",
+    "native provider route",
+    "source/compiler authentication",
+    "new task quality evaluation",
+    "candidate writing",
+    "rollback authorization"
+  ]
+}

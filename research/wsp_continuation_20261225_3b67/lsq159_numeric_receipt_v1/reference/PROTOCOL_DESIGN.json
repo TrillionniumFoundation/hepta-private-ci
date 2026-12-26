@@ -1,0 +1,180 @@
+{
+  "certificate": {
+    "SPD": "G-mI exact positive LDL",
+    "adoption_authorized": false,
+    "ball": "actual exact S<=R^2",
+    "epsilon_gap": null,
+    "gap": "lambda*(R^2-S)+Q/(m+lambda)",
+    "model_quality_decision": null,
+    "residual": "original (G+lambda I)*actual_delta-b",
+    "scope": "original compiled G/b/c only"
+  },
+  "execution_authorized": false,
+  "input_sources": [
+    {
+      "bytes": 6529,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/solve.py",
+      "role": "solve",
+      "sha256": "4d1d0fa997eefb35dc4969331c16dd85a145dfae79913c060f872ba64dccaddd"
+    },
+    {
+      "bytes": 12187,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/exact.py",
+      "role": "teacher_and_decoder",
+      "sha256": "7cdad79bab7313a0e67743dab3778999d8358587d8a1827896d84f2c534e1707"
+    },
+    {
+      "bytes": 4182,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/gram.py",
+      "role": "gram",
+      "sha256": "7b6ac6658e250fc6dd429dfcecddf1e8b9b606413a3b60c2b2ba6ee4861e81a2"
+    },
+    {
+      "bytes": 3809,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/candidate/fit_worker.py",
+      "role": "fit_worker",
+      "sha256": "38adb47b180801bc84a56e97869a67217d36ce1bf2355588c1715d4e02185941"
+    },
+    {
+      "bytes": 15355,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/PROTOCOL.json",
+      "role": "study_protocol",
+      "sha256": "a8eaa4b843834bffba62fcb8f339848be4e74a060cbc7483acc39d8b36f6b9bd"
+    },
+    {
+      "bytes": 11486,
+      "path": "/home/qian-qi/hepta-wsp-3b67/fresh_iid_prepare_v1/new_lsq159_package_v2/FREEZE.json",
+      "role": "study_freeze",
+      "sha256": "3835b1e7a6db5f5bef7f60de10248e7ccf1b699a22922791cdda547fa6bb3b50"
+    },
+    {
+      "bytes": 16108,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_primitives_v1/BUILD_HIA.py",
+      "role": "rn64_generator",
+      "sha256": "5cc8fa85cc17da8da8d2fc459f600e6376d1df13b970bf063c6d4c8165e251b5"
+    },
+    {
+      "bytes": 25241,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_primitives_v1/PRIMITIVES.hia",
+      "role": "rn64_hia",
+      "sha256": "1f860d095d12e050df001ce578345fd3e7c092b59a58dde47a283c4f559831b2"
+    },
+    {
+      "bytes": 6523,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/BUILD_DIVISION.py",
+      "role": "division_generator",
+      "sha256": "30ac98a8556e854afba928ddc29a1aa057a548a5ee9f3e924c001546779557ba"
+    },
+    {
+      "bytes": 15719,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/PRIMITIVES_DIVISION.hia",
+      "role": "division_hia",
+      "sha256": "81e610a175d8bd9fbeecc363c460929bd0437c2b45d391a7b9508cb97dac67db"
+    },
+    {
+      "bytes": 5217,
+      "path": "/home/qian-qi/hepta-wsp-3b67/rn_f64_division_v1/reference_prepare_v1/FREEZE.json",
+      "role": "division_reference_freeze",
+      "sha256": "d3b069d4d149f632b5f6562d17c0220fa26898ba17153b15057125627d9b5e13"
+    }
+  ],
+  "kernel": {
+    "disjoint_buffers_required": true,
+    "eigh": 0,
+    "gradients": 0,
+    "input_bytes": 68696,
+    "input_layout": "G[3,53,53] C-order F64LE; b[3,53] F64LE; one lambda F64LE",
+    "modified_ridge": false,
+    "operation_order": "exactly NATIVE_KERNEL_CONTRACT section5",
+    "output_bytes": 1272,
+    "output_semantics": "residual delta[3,53]",
+    "positive_pivots": true,
+    "proposed_name": "ldl159_rne",
+    "shape": [
+      3,
+      53
+    ],
+    "workspace_bytes": 13144,
+    "zero_signs_preserved": true
+  },
+  "lambda_search": {
+    "T": "Q/(m+lambda)^2",
+    "fail_closed": true,
+    "inside": "D=r_work^2-S-T>=0 and D^2>=4ST",
+    "max_bisections": 96,
+    "max_doublings": 64,
+    "max_points": 162,
+    "only_design": true,
+    "outside": "E=S-r_work^2-T>0 and E^2>4*r_work^2*T",
+    "straddle": "no direction update from rounded norm"
+  },
+  "menu_suggestion": {
+    "RN_calls_per_complete_backend_menu": 895491,
+    "backend_and_resource_approval_pending": true,
+    "early_refusal": 8,
+    "full_success": 3,
+    "generated": false,
+    "late_refusal": 1,
+    "packets": 12
+  },
+  "not_authorized": [
+    "solver source or execution",
+    "RN oracle/Core/native",
+    "TRAIN/world/model/PMF generation",
+    "fit/gradient",
+    "candidate substitution",
+    "TEST/independent truth read",
+    "quality/patch/adopt/rollback"
+  ],
+  "original_constraints": {
+    "matrix_lower_bound": "1/131072",
+    "radius": "708199901541993/1125899906842624",
+    "reservation": "1099511627775/1099511627776",
+    "ridge_already_compiled": "1/65536",
+    "teacher_eta": "1"
+  },
+  "per_successful_point_RN": {
+    "add_sub": 82839,
+    "div": 4293,
+    "mul": 157092,
+    "total": 244224
+  },
+  "preparation": {
+    "cpu_quota_percent": 100,
+    "create_only": true,
+    "memory_max_bytes": 134217728,
+    "nice": 19,
+    "scientific_calls": 0,
+    "source_before_after": true,
+    "timeout_seconds": 20
+  },
+  "prepared_document_pins": [
+    {
+      "bytes": 10128,
+      "name": "NATIVE_KERNEL_CONTRACT.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/NATIVE_KERNEL_CONTRACT.zh.md",
+      "sha256": "eb0df9b2b46e900f814cae1acfe3485ac3c5d7e3ab4c62ae318429bb2b5e4242"
+    },
+    {
+      "bytes": 9272,
+      "name": "LAMBDA_AND_CERTIFICATE.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/LAMBDA_AND_CERTIFICATE.zh.md",
+      "sha256": "a5ba9fda1f567aadeac04318494acae04b61de2020ece167ea24163ad79a483a"
+    },
+    {
+      "bytes": 8132,
+      "name": "QUALIFICATION_DESIGN.zh.md",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/QUALIFICATION_DESIGN.zh.md",
+      "sha256": "11fbceee15ae16cd388600498cb139b064314c1a7c6bcc1d0d33b834ed54d5b3"
+    },
+    {
+      "bytes": 4687,
+      "name": "SOURCE_REVIEW.json",
+      "path": "/home/qian-qi/hepta-wsp-3b67/native_lsq159_design_v1/SOURCE_REVIEW.json",
+      "sha256": "86f2fdadb9b9f0b7624f370fca5f5641f0192df951c5f0328c973a9d02578592"
+    }
+  ],
+  "schema": "hepta.native-lsq159.design.v1",
+  "solver_implemented": false,
+  "status": "frozen_mathematical_design_only"
+}

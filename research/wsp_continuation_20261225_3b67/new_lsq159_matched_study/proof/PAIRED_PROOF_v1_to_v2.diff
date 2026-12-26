@@ -1,0 +1,13 @@
+--- PROOF.zh.md
++++ PROOF.v2.zh.md
+@@ -88,7 +88,9 @@
+ M=10[(480+2)+(300+2)+(729+2)]=15,150。
+ 原 8 组/12,120 族不能直接套用。不同组、law、cohort 之间共享世界而相关，不影响 union bound；独立性要求是在各坐标跨 pair 的观测序列之间。
+ 
+-置信失败概率 α=1/20，与 CVaR tail mass β=1/20 分别列出；两者数值偶合不表示同一参数。每坐标双侧 EB 的分配 δ=α/M=1/303000，所需 log(2/δ)=log606000<14。代码用 exp(14) 的前 25 项正 Taylor 有理部分和大于 606000 作确定性证明，无浮点 log 近似。
++置信失败概率 α=1/20，与 CVaR tail mass β=1/20 分别列出；两者数值偶合不表示同一参数。每坐标只要求一个单侧 LCB，分配 δ=α/M=1/303000；所需 log(2/δ)=log606000<14。这里的 2 来自单侧定理本身，不表示同时双侧覆盖；如另要双侧事件，必须重新分配失败概率。代码用 exp(14) 的前 25 项正 Taylor 有理部分和大于 606000 作确定性证明，无浮点 log 近似。
++
++依据 Maurer–Pontil (COLT 2009), [Empirical Bernstein Bounds and Sample Variance Penalization, Theorem 4 及 §1.2 的方差定义](https://www.learningtheory.org/colt2009/papers/012.pdf)，对有界观察 X∈[a,b] 作反射归一化 Z=(b-X)/(b-a)，将原定理的 E[Z]−mean(Z) 单侧上界转为 E[X] 的单侧下界。宽度为零时观察为常量，公式直接退化为常量下界。其样本方差 V_n=Σ_(i<j)(X_i−X_j)^2/[n(n−1)]，由恒等式 Σ_(i<j)(X_i−X_j)^2=nΣ_i X_i²−(Σ_i X_i)²，正是第 6 节采用的无偏样本方差；故区间均值和方差替入方向一致。
+ 
+ 对宽度 B、n≥2，原经验 Bernstein 下界为
+ LCB=mean_lower-sqrt_upper(2 variance_upper·14/n)-7 B·14/[3(n-1)]。

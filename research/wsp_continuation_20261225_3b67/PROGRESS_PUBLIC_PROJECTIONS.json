@@ -51,7 +51,16 @@
       },
       "path": "lsq159_regret/SOURCE_REVIEW.public.json",
       "rule": "Replace the private absolute research root only; not an executed protocol."
+    },
+    {
+      "original": {
+        "bytes": 1344,
+        "sha256": "6daeb2a953a01f40b09f84dbfa2dc66a16758c6d51fa3004dd6a69dcbf3bdd9e"
+      },
+      "path": "native_lsq159_compile_v1/PUBLIC_RESULT.json",
+      "rule": "Remove ephemeral native artifact id/URI; retain result values and add source/image/terminal identities and explicit compile-only scope; no scientific execution."
     }
   ],
-  "schema": "hepta.path-only-public-projections.v1"
+  "schema": "hepta.path-only-public-projections.v1",
+  "scope": "Byte-exact research sources and original result records are retained. Only explicitly named metadata projections are transformed. Absolute source paths in frozen originals are provenance, not executable relocation instructions."
 }

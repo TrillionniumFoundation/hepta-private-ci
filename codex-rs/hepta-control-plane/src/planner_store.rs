@@ -2,7 +2,6 @@
 //! durability and a pinned, external signed checkpoint. This store owns planner
 //! decisions and observed receipt projections, never another owner's effects.
 
-use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::error::Error;
 use std::fmt;

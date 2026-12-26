@@ -84,7 +84,7 @@ async fn owner_health_reads_preserve_trusted_time_and_refresh_durable_issuer_sta
     };
     let signature = clock_key.sign(&claims.signing_bytes()).to_bytes().into();
     let time = owner
-        .admin()
+        .effects()
         .observe_trusted_time_attestation(&SignedTrustedTimeAttestation { claims, signature })
         .await
         .unwrap();
