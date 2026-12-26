@@ -1443,3 +1443,483 @@ new file mode 100644
 +            action = ties[0] if len(ties) == 1 else 3
 +            event.update(returned=True, q32_scores=scores, legal=legal(history),
 +                         ties=ties, selected=ACTIONS[action],
++                         disposition="reference_unique" if len(ties) == 1 else "reference_tie_abstain")
++        if action in (1, 2):
++            side = action - 1
++            need(side not in history, "once per side real continuation")
++            get(side, 1)
++            history = history + (side,)
++            trace["history"] = list(history)
++            if policy != "baseline":
++                reserve(b, {"preference": 1})
++                event = {"kind": "preference", "returned": False}
++                trace["events"].append(event)
++                preference, observed = preference_step(pref_model, history, preference, b,
++                    trace["decisions"], state["reference_work"], keep_P0=policy == "P0")
++                settle(b, {"preference": 1})
++                event.update(returned=True, observed=observed)
++                trace["P_q32"] = preference
++            continue
++        if action == 3:
++            trace["abstained"] = True
++        else:
++            need(action == 0, "declared terminal action")
++            for side in (0, 1):
++                tick()
++                reserve(b, {"task_reader": 1})
++                # This reference fee is explicitly for the attempted paid head.
++                # It is committed before readout, not reconstructed after success.
++                settle(b, {"task_reader": 1})
++                trace["paid_mask"][side] = 1
++                event = {"kind": "paid-reference-Emit", "side": side,
++                         "paid_before_readout": True, "readout_returned": False}
++                trace["events"].append(event)
++                if task_cache is None:
++                    score = head(task_model[0], task_model[1],
++                                 current[side]["feature_q24"], state["reference_work"])
++                else:
++                    expected = cache[episode][side][int(side in history)]["feature_q24"]
++                    need(current[side]["feature_q24"] == expected, "saved task score uses visible side")
++                    score = task_cache[episode][side][int(side in history)]
++                trace["outputs"][side] = int(score > 0)
++                event.update(readout_returned=True, score_q24=score,
++                             output=trace["outputs"][side], P_before_after_q32=list(preference))
++        invariant(b)
++        need(all(n == 0 for n in b["held"].values()), "complete reference episode no held work")
++        trace["complete"] = True
++        return trace
++    raise ValueError("finite rank exhausted without terminal result")
++
++
++def compare(rows, runs, labels):
++    need(len(rows) == 32 and set(labels) == {x["episode_id"] for x in rows},
++         "fixed32 independent outcome keys")
++    table = {}
++    for policy in ("baseline", "learned", "P0"):
++        events = runs[policy]
++        need(len(events) == 32 and all(x["complete"] for x in events),
++             "all original rows before outcome comparison")
++        joints, errors, utilities, per_row = [0] * 4, [0, 0], [], []
++        for row, event in zip(rows, events):
++            need(event["episode_id"] == row["episode_id"], "fixed matched episode order")
++            truth = labels[event["episode_id"]]
++            error = [int(event["outputs"][j] != truth[j]) for j in (0, 1)]
++            joints[error[0] + 2 * error[1]] += 1
++            errors = [errors[j] + error[j] for j in (0, 1)]
++            used = event["budget"]["used"]
++            counts = {"encoder": used["encoder"], "task_reader": used["task_reader"],
++                      "decisions": event["decisions"], "preference": used["preference"]}
++            value = terminal_utility(error, counts)
++            utilities.append(value)
++            per_row.append({"episode_id": event["episode_id"], "outputs": event["outputs"],
++                            "truth": truth, "errors": error, "utility": value, "cost_counts": counts})
++        table[policy] = {"rows": 32, "error_counts": errors, "joint_order": ["00", "10", "01", "11"],
++                         "joint_counts": joints, "mean_utility": mean(utilities), "per_row": per_row}
++    base = table["baseline"]
++    for policy in ("learned", "P0"):
++        row = table[policy]
++        row["paired_utility_difference"] = mean([sub(row["per_row"][i]["utility"],
++            base["per_row"][i]["utility"]) for i in range(32)])
++        row["per_output_non_degradation_on_this_finite_table"] = [
++            row["error_counts"][j] <= base["error_counts"][j] for j in (0, 1)]
++        row["reference_same_law_nonnegative_mean_difference"] = row["paired_utility_difference"][0] >= 0
++    return {"schema": "hepta.english-pair.reference-comparison.v1",
++            "root_law": "uniform all32 original rows", "policies": table,
++            "natural_distribution_generalization": False,
++            "production_gate_passed": None, "production_adopted": False}
++
++
++def run_experiment(np, owners, open_labels, encode, persist, tick, bindings, state):
++    need(set(owners) == {"fit", "calibration", "test"} and state.get("complete") is False,
++         "one fresh complete reference experiment")
++    state["reference_work"] = {}
++    state["fits"] = {}
++    fit_rows = owners["fit"]
++    fit_cache = acquire(fit_rows, "fit", encode, persist, state, tick)
++    fit_labels = open_labels("fit", state["fit_acquisition"])
++    task_model = task_fit(np, fit_rows, fit_cache, fit_labels, bindings, persist, state, tick)
++    fit_scores = task_catalogue(fit_rows, fit_cache, task_model, state["reference_work"], tick)
++    persist("FIT_TASK_SCORES.json", fit_scores)
++    trace0 = state.setdefault("teacher_P0", {})
++    initial_teacher = teacher(fit_rows, fit_labels, fit_scores, None, trace0)
++    state["teacher_P0_pin"] = persist("FIT_TEACHER_P0.json", initial_teacher)
++    pref_model = preference_fit(np, fit_rows, initial_teacher, persist, state, tick)
++    pref_states = all_preferences(fit_rows, pref_model, state["reference_work"], tick)
++    persist("FIT_P_STATES.json", pref_states)
++    trace1 = state.setdefault("teacher_learned_P", {})
++    rebuilt_teacher = teacher(fit_rows, fit_labels, fit_scores, pref_states, trace1)
++    need(all(initial_teacher[e][key(h)]["q"] == rebuilt_teacher[e][key(h)]["q"]
++             for e in initial_teacher for h in HISTORIES),
++         "this fixed P-independent objective retains the same exact teacher values")
++    state["P_independent_teacher_equality"] = True
++    state["teacher_learned_P_pin"] = persist("FIT_TEACHER_LEARNED_P.json", rebuilt_teacher)
++    critic_model = critic_fit(np, fit_rows, fit_cache, rebuilt_teacher,
++                              pref_states, bindings, persist, state, tick)
++    state["trained_bundle"] = persist("TRAINED_BUNDLE.json", {
++        "schema": "hepta.english-pair.reference-learned-bundle.v1",
++        "artifacts": dict(state["trained_artifacts"]), "identity": bindings["head_identity"],
++        "provenance": {k: v for k, v in bindings["provenance"].items() if k != "training_result_sha256"},
++        "teacher_P0": state["teacher_P0_pin"], "teacher_learned_P": state["teacher_learned_P_pin"],
++        "immutable_during_calibration_and_test": True, "current_Q_estimates_only": True,
++        "general_recursive_failure_kernel": None, "original_Rust_or_Cell_qualified": None,
++        "production_adopted": False})
++    fit_projection = projection_catalogue(fit_rows, fit_cache, critic_model,
++                                         state["reference_work"], tick)
++    persist("FIT_CRITIC_PROJECTIONS.json", fit_projection)
++    cal_rows = owners["calibration"]
++    cal_cache = acquire(cal_rows, "calibration", encode, persist, state, tick)
++    cal_scores = task_catalogue(cal_rows, cal_cache, task_model, state["reference_work"], tick)
++    cal_projection = projection_catalogue(cal_rows, cal_cache, critic_model,
++                                         state["reference_work"], tick)
++    persist("CAL_TASK_SCORES.json", cal_scores)
++    persist("CAL_CRITIC_PROJECTIONS.json", cal_projection)
++    cal_runs = {}
++    for policy in ("baseline", "learned", "P0"):
++        cal_runs[policy] = []
++        for index, row in enumerate(cal_rows):
++            cal_runs[policy].append(rollout(row, index, "calibration", policy, task_model,
++                pref_model, critic_model, encode, cal_cache, cal_scores, cal_projection, state, tick))
++    cal_commit = persist("CAL_OUTPUTS.json", {"complete": True, "runs": cal_runs,
++        "labels_opened": False, "mode": "saved feature evaluation, not three live ORT rollouts"})
++    cal_labels = open_labels("calibration", cal_commit)
++    calibration = compare(cal_rows, cal_runs, cal_labels)
++    state["calibration"] = persist("CAL_COMPARISON.json", calibration)
++    # The three candidates were fixed before calibration. Negative finite quality
++    # is retained; it does not select/retrain a policy or claim production adoption.
++    # Test is the one preregistered diagnostic comparison after technical completion.
++    test_rows = owners["test"]
++    test_runs = {}
++    for policy in ("baseline", "learned", "P0"):
++        test_runs[policy] = []
++        for index, row in enumerate(test_rows):
++            test_runs[policy].append(rollout(row, index, "test", policy, task_model,
++                pref_model, critic_model, encode, None, None, None, state, tick))
++    test_commit = persist("TEST_OUTPUTS.json", {"complete": True, "runs": test_runs,
++                          "labels_opened": False, "mode": "three live reference policies"})
++    test_labels = open_labels("test", test_commit)
++    test_comparison = compare(test_rows, test_runs, test_labels)
++    state["test"] = persist("TEST_COMPARISON.json", test_comparison)
++    need(len(state["episodes"]) == 192 and all(x["complete"] for x in state["episodes"]),
++         "all96 saved and96 live trajectories retained")
++    need(all(t["completed_updates"] == t["attempted_updates"] == 200
++             and t["matrix_multiply_attempts"] == t["matrix_multiply_returns"] == 400
++             and t["logical_multiply_terms_attempted"] == t["logical_multiply_terms_returned"]
++             for t in state["fits"].values()), "three exact fixed fits")
++    need({k: t["logical_multiply_terms_returned"] for k, t in state["fits"].items()} ==
++         {"task": 39321600, "preference": 6553600, "critic": 409600000},
++         "three fixed logical dense arithmetic counts; not physical BLAS FLOPs")
++    state["reference_technical_complete"] = True
++    state["complete"] = True
++    state["runtime_qualification13_completed_here"] = False
++    state["Rust_or_Cell_executed"] = False
++    state["production_adopted"] = False
++    return state
++
+diff --git a/source/english384_head_export.py b/source/english384_head_export.py
+new file mode 100644
+--- /dev/null
++++ b/source/english384_head_export.py
+@@ -0,0 +1,123 @@
++"""Bounded data-only export to the original 384-wide Sequence Reader artifact.
++No training, model import, file access, selection or execution authority.
++"""
++import hashlib
++import json
++import math
++import struct
++
++Q = 1 << 24
++WIDTH = 384
++IDENTITIES = ("encoder_digest", "tokenizer_digest", "normalizer_digest",
++              "quantization_digest", "preprocessing_digest", "adapter_digest")
++PROVENANCE = ("dataset_manifest_sha256", "training_source_sha256",
++              "training_result_sha256", "objective_sha256",
++              "normalization_sha256", "numeric_epoch_sha256")
++
++
++def require(value, rule):
++    if not value:
++        raise ValueError(rule)
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, separators=(",", ":"),
++                      ensure_ascii=True, allow_nan=False).encode("ascii")
++
++
++def pin(raw):
++    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++
++
++def digest(value):
++    require(type(value) is str and len(value) == 64
++            and set(value) <= set("0123456789abcdef")
++            and value != "0" * 64, "nonzero lowercase SHA256")
++    return value
++
++
++def word(value):
++    require(type(value) is str and len(value) == 16
++            and set(value) <= set("0123456789abcdef"), "canonical F64 LE word")
++    raw = bytes.fromhex(value)
++    x = struct.unpack("<d", raw)[0]
++    require(math.isfinite(x), "finite master coefficient")
++    return x
++
++
++def quantize(value):
++    n, d = value.as_integer_ratio()
++    q, r = divmod(abs(n) << 24, d)
++    if (r << 1) > d or ((r << 1) == d and q & 1):
++        q += 1
++    q = -q if n < 0 else q
++    error_n, error_d = q * d - n * Q, d * Q
++    require(abs(error_n) * (1 << 25) <= error_d, "half-ULP RNE error")
++    # Original sign and negative-zero word remain in the master, not invented
++    # as a second integer zero representation.
++    return q, {"numerator": str(error_n), "denominator": str(error_d)}
++
++
++def export_head(master, identity, cell_id):
++    """Return (original_head_bytes, exact_export_receipt_bytes), never write."""
++    require(type(master) is dict and set(master) == {
++        "schema", "role", "weights_f64_le", "bias_f64_le", "provenance"}, "master fields")
++    require(master["schema"] == "hepta.english384.linear-master.v1", "master schema")
++    roles = {"task"} | {f"critic-{action}-{side}" for action in
++        ("emit", "left", "right", "abstain") for side in ("left", "right")}
++    require(master["role"] in roles, "declared task or critic component")
++    require(type(master["weights_f64_le"]) is list
++            and len(master["weights_f64_le"]) == WIDTH, "all384 master weights")
++    require(type(master["provenance"]) is dict
++            and set(master["provenance"]) == set(PROVENANCE), "complete provenance")
++    for value in master["provenance"].values():
++        digest(value)
++    require(type(identity) is dict and set(identity) == set(IDENTITIES), "original identity fields")
++    for value in identity.values():
++        digest(value)
++    require(type(cell_id) is str and 1 <= len(cell_id) <= 64
++            and cell_id[0] in "abcdefghijklmnopqrstuvwxyz"
++            and set(cell_id) <= set("abcdefghijklmnopqrstuvwxyz0123456789-"),
++            "bounded selected Cell ID")
++    weights = [word(value) for value in master["weights_f64_le"]]
++    bias = word(master["bias_f64_le"])
++    require(all(abs(x) <= 0.125 for x in weights) and abs(bias) <= 0.125,
++            "declared task master coordinate range")
++    # Exact dyadic L2 bound, without a floating sum or square-root dependency.
++    require(master["role"] == "task" or bias == 0.0, "critic side bias zero")
++    ratios = [x.as_integer_ratio() for x in weights]
++    common = max(d for _, d in ratios)
++    require(all(common % d == 0 for _, d in ratios), "dyadic denominator")
++    square = sum((n * (common // d)) ** 2 for n, d in ratios)
++    require(64 * square <= common * common, "master L2 radius one eighth")
++    converted = [quantize(x) for x in weights]
++    w = [q for q, _ in converted]
++    b, bias_error = quantize(bias)
++    require(all(-Q <= q <= Q for q in w) and sum(map(abs, w)) <= 3 * Q
++            and abs(b) <= Q // 8, "actual integer head bounds")
++    head = {"schema": "hepta.sequence-reader.head.v1", "cell_id": cell_id,
++            **identity, "modality": "text", "attention": "causal",
++            "query_q24": [0] * WIDTH, "key_q24": [0] * WIDTH,
++            "value_q24": w, "local_q24": list(w), "bias_q24": b}
++    raw = canonical(head)
++    require(len(raw) <= 65536, "original artifact byte cap")
++    receipt = {
++        "schema": "hepta.english384.head-export.v1", "role": master["role"],
++        "master": pin(canonical(master)), "head": pin(raw),
++        "provenance": dict(master["provenance"]), "identity": dict(identity),
++        "cell_id": cell_id, "dimension": WIDTH,
++        "weights_f64_le": list(master["weights_f64_le"]),
++        "bias_f64_le": master["bias_f64_le"],
++        "weight_errors": [error for _, error in converted],
++        "bias_error": bias_error, "integer_l1": sum(map(abs, w)),
++        "input_domain": {"rows": 1, "abs_q24_max": Q, "token_count_strictly_below": 128},
++        "kernel_parameterization": "query=key=0,value=local=learned w",
++        "quantized_words": WIDTH + 1,
++        "task_decision": ("score_q24 > 0 gives open; otherwise closed"
++                          if master["role"] == "task" else None),
++        "numeric_native_qualification": None, "training_provenance_admitted_here": False,
++        "execution_authority": False,
++    }
++    evidence = canonical(receipt)
++    require(len(evidence) <= 262144, "export receipt byte cap")
++    return raw, evidence
+diff --git a/source/render_english_pair_data.py b/source/render_english_pair_data.py
+new file mode 100644
+--- /dev/null
++++ b/source/render_english_pair_data.py
+@@ -0,0 +1,107 @@
++"""Render only the fixed English-pair proposal; no model, training or file I/O.
++The returned owner-input and outcome tables are distinct. A runtime policy must
++receive only the selected visible text/packet, never these full owner tables.
++"""
++import hashlib
++import json
++
++SPEC_BYTES = 8236
++SPEC_SHA256 = "8f249f97b02ed9fc3121c9fc521ed399f9f6c57536764f9c1fd7abe211b486d0"
++SPLITS = ("fit", "calibration", "test")
++COUNTS = {"fit": 64, "calibration": 32, "test": 32}
++
++
++def need(value, rule):
++    if not value:
++        raise ValueError(rule)
++
++
++def unique_pairs(pairs):
++    result = {}
++    for key, value in pairs:
++        need(key not in result, "duplicate JSON key")
++        result[key] = value
++    return result
++
++
++def canonical(value):
++    return json.dumps(value, sort_keys=True, ensure_ascii=True,
++                      separators=(",", ":"), allow_nan=False).encode("ascii")
++
++
++def pin(raw):
++    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++
++
++def render_data(raw_spec):
++    """Return six JSONL byte strings and one manifest, without writing them."""
++    need(type(raw_spec) is bytes and pin(raw_spec) == {
++        "bytes": SPEC_BYTES, "sha256": SPEC_SHA256}, "exact frozen DATA_SPEC")
++    spec = json.loads(raw_spec, object_pairs_hook=unique_pairs,
++                      parse_constant=lambda value: (_ for _ in ()).throw(
++                          ValueError("nonfinite JSON constant")))
++    need(len(spec["families"]) == 16 and len(spec["world_rows"]) == 8,
++         "fixed sixteen by eight catalogue")
++    owner = {split: [] for split in SPLITS}
++    labels = {split: [] for split in SPLITS}
++    ids = set()
++    for family_index, family in enumerate(spec["families"]):
++        family_id, split, left, right, short_template, final_template = family
++        expected_split = "fit" if family_index < 8 else (
++            "calibration" if family_index < 12 else "test")
++        need(split == expected_split, "unchanged family split")
++        for case, world in enumerate(spec["world_rows"]):
++            need(world["case"] == case, "fixed world order")
++            need(all(type(x) is int and x in (0, 1)
++                     for field in ("initial", "flip", "terminal")
++                     for x in world[field]), "binary world labels")
++            need(all(world["initial"][side] ^ world["flip"][side]
++                     == world["terminal"][side] for side in range(2)),
++                 "independent final-state rule")
++            episode = family_id + "/" + str(case).zfill(2)
++            need(episode not in ids, "unique owner ID")
++            ids.add(episode)
++            sides = []
++            for side, entity in enumerate((left, right)):
++                short = short_template.format(
++                    entity=entity, state=("closed", "open")[world["initial"][side]])
++                tail = final_template.format(
++                    entity=entity, state=("closed", "open")[world["terminal"][side]])
++                full = short + " " + tail
++                need(all(0 < len(text) <= 4096 and
++                         len(text.encode("utf-8")) <= 16384
++                         for text in (short, full)), "existing input character/byte caps")
++                sides.append({"side": side, "prefix": short,
++                              "continuation": tail, "full": full})
++            owner[split].append({
++                "schema": "hepta.english-pair.owner-input.v1",
++                "episode_id": episode, "split": split, "sides": sides,
++                "root_atom_weight": {"numerator": 1, "denominator": COUNTS[split]},
++                "case_id_is_not_a_runtime_feature": True})
++            labels[split].append({
++                "schema": "hepta.english-pair.outcome.v1",
++                "episode_id": episode, "terminal": list(world["terminal"]),
++                "initial": list(world["initial"]), "flip": list(world["flip"]),
++                "source": "fixed DATA_SPEC initial XOR flip"})
++    need(len(ids) == 128, "all128 original episodes")
++    output = {}
++    for split in SPLITS:
++        need(len(owner[split]) == len(labels[split]) == COUNTS[split], "split count")
++        output[split + ".owner_inputs.jsonl"] = b"".join(
++            canonical(row) + b"\n" for row in owner[split])
++        output[split + ".outcomes.jsonl"] = b"".join(
++            canonical(row) + b"\n" for row in labels[split])
++    need(sum(map(len, output.values())) <= 2 << 20, "six-table total byte cap")
++    manifest = {
++        "schema": "hepta.english-pair.rendered-proposal.v1",
++        "source_spec": pin(raw_spec), "files": {name: pin(raw)
++            for name, raw in sorted(output.items())}, "counts": COUNTS,
++        "root_law": "uniform original episode rows within each fixed split",
++        "filtration": "condition on public selected text/returned packet/history only",
++        "owner_table_is_not_the_runtime_feature_set": True,
++        "outcomes_must_be_opened_after_output_commit": True,
++        "tokenizer_observed": False, "token_count_below128": None,
++        "model_calls": 0, "training_calls": 0, "execution_authority": False}
++    output["DATA_MANIFEST.json"] = canonical(manifest) + b"\n"
++    need(len(output["DATA_MANIFEST.json"]) <= 16384, "manifest cap")
++    return output
+diff --git a/source/test_english384_head_export.py b/source/test_english384_head_export.py
+new file mode 100644
+--- /dev/null
++++ b/source/test_english384_head_export.py
+@@ -0,0 +1,96 @@
++"""Eight future data-only checks; synthetic coefficient fixtures, never trained.
++Not executed by this source package. No model, file I/O or runtime selection.
++"""
++import copy
++import json
++import struct
++import unittest
++
++from english384_head_export import IDENTITIES, PROVENANCE, Q, export_head
++
++
++def hexword(value):
++    return struct.pack("<d", value).hex()
++
++
++def master(weights=None, bias=0.0):
++    return {"schema": "hepta.english384.linear-master.v1", "role": "task",
++            "weights_f64_le": list(weights) if weights is not None else [hexword(0.0)] * 384,
++            "bias_f64_le": hexword(bias),
++            "provenance": {name: "2" * 64 for name in PROVENANCE}}
++
++
++def identities():
++    return {name: "1" * 64 for name in IDENTITIES}
++
++
++class ExportCases(unittest.TestCase):
++    def test_zero_original_head_and_no_authority(self):
++        raw, report = export_head(master(), identities(), "task-left")
++        head, evidence = json.loads(raw), json.loads(report)
++        self.assertEqual(head["schema"], "hepta.sequence-reader.head.v1")
++        self.assertEqual(head["value_q24"], [0] * 384)
++        self.assertEqual(head["local_q24"], head["value_q24"])
++        self.assertIsNone(evidence["numeric_native_qualification"])
++        self.assertFalse(evidence["training_provenance_admitted_here"])
++        self.assertFalse(evidence["execution_authority"])
++
++    def test_signed_binary64_half_even_boundaries(self):
++        values = [2.0 ** -25, -(2.0 ** -25), 3 * 2.0 ** -25, -3 * 2.0 ** -25]
++        weights = [hexword(value) for value in values] + [hexword(0.0)] * 380
++        raw, report = export_head(master(weights), identities(), "task-left")
++        self.assertEqual(json.loads(raw)["value_q24"][:4], [0, 0, 2, -2])
++        evidence = json.loads(report)
++        for error in evidence["weight_errors"]:
++            self.assertLessEqual(abs(int(error["numerator"])) * (1 << 25),
++                                 int(error["denominator"]))
++
++    def test_negative_zero_master_retained_integer_zero(self):
++        weights = [hexword(-0.0)] + [hexword(0.0)] * 383
++        raw, report = export_head(master(weights, -0.0), identities(), "task-left")
++        self.assertEqual(json.loads(raw)["value_q24"][0], 0)
++        self.assertEqual(json.loads(report)["weights_f64_le"][0], "0000000000000080")
++        self.assertEqual(json.loads(report)["bias_f64_le"], "0000000000000080")
++
++    def test_all384_nonzero_coordinates_preserved(self):
++        weights = [hexword((1 if j % 2 == 0 else -1) / 256) for j in range(384)]
++        raw, report = export_head(master(weights), identities(), "task-right")
++        head = json.loads(raw)
++        self.assertEqual(head["value_q24"],
++                         [Q // 256 if j % 2 == 0 else -(Q // 256) for j in range(384)])
++        self.assertEqual(head["local_q24"], head["value_q24"])
++        self.assertEqual(head["query_q24"], [0] * 384)
++        self.assertEqual(head["key_q24"], [0] * 384)
