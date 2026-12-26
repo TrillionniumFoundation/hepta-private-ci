@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.fixed-critic-actor.dependencies.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "runtime": "Root session JavaScript; BigInt; no Node or host libraries",
+  "dependencies": [
+    {
+      "name": "ndu_rational.js",
+      "factory": "makeNduRationalV1",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102
+    },
+    {
+      "name": "finite_ndu_control.js",
+      "factory": "makeFiniteNduControlV1",
+      "blob": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa",
+      "lines": 201
+    },
+    {
+      "name": "approx_ndu_bounds.js",
+      "factory": "makeApproxNduBoundsV1",
+      "blob": "e63c073c5dc941475501e6c9ea6d2492564b92f5",
+      "bytes": 3870,
+      "sha256": "763a22e4a8f81c2e6dddc195cd4f9917557368dd54cc27a30280493cdd2f196f",
+      "lines": 70
+    }
+  ],
+  "unchanged": true,
+  "prior_fixed_control_source_commit": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+  "prior_fixed_control_actual_commit": "ec987174a994c78df958d3e2163c0bbc848cfcda",
+  "conditional_budget_proof_index": "75e5a6617b6c932efc24c1409ba915fa339cbd56",
+  "approximate_improvement_source_index": "6339efb9395b5a7f2e16c829129783490d8f3e00",
+  "approximate_improvement_actual_commit_reported_by_root": "bb6ea34d1aff127720a86c8f6873e426cf628905",
+  "read_scope": "All three dependency source texts fully read in this authoring session. Prior actual commits are lineage pointers, not rerun here.",
+  "reuse_boundary": "Only finite step and numeric bound reductions are called. Old 20/42/74 checks, solve, policy enumeration and q32_path_arithmetic are not called."
+}

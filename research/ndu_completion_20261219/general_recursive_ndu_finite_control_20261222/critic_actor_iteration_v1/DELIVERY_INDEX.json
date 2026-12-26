@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.fixed-critic-actor.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_path": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/critic_actor_iteration_v1",
+  "status": "source_only_not_executed",
+  "manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "blob": "5832dca3ce9bb1321bab8677f295ac01449801bb",
+    "bytes": 2255,
+    "sha256": "dd70d5d6ef04b8ba20b49a95a951f557dff710a0c4e7370ae63b057b46517f6a",
+    "lines": 66
+  },
+  "files": [
+    {
+      "name": "finite_critic_update.js",
+      "blob": "51c7d06d8650a44d9b2a97f7333ab78cc91322a2",
+      "bytes": 1613,
+      "sha256": "d9b05ca7f6bf14b7fcd41d0665c2465a656df9d0c2799d4ed1c45f7dd15f5740",
+      "lines": 29,
+      "full_readback_equal": true
+    },
+    {
+      "name": "fixed_critic_actor.js",
+      "blob": "4b2845d2c930ac294c42ebf9496006ff10e51869",
+      "bytes": 13298,
+      "sha256": "6a8563b8c5fdec5642b2522476e0f404a8b20883285df988d687deb197ec1158",
+      "lines": 220,
+      "full_readback_equal": true
+    },
+    {
+      "name": "fixed_critic_actor_checks.js",
+      "blob": "b2b384f3006887019674588c522a09a0917e863e",
+      "bytes": 7380,
+      "sha256": "0869852422a4fae7f00e623cf55a9a4f559fb52560aced6c9fe3a85922b12baa",
+      "lines": 106,
+      "full_readback_equal": true
+    },
+    {
+      "name": "CRITIC_ACTOR_UPDATE_ZH.md",
+      "blob": "0c6321b205b8dbdeac33e0eb53df7c816823a29f",
+      "bytes": 9979,
+      "sha256": "2968c98cec614d984acb1fed6af2eeab379b1229fb6f85d005545b0a76af7587",
+      "lines": 137,
+      "full_readback_equal": true
+    },
+    {
+      "name": "DEPENDENCIES.json",
+      "blob": "7d7833990e454ca90b04e868dc6a650761b4d412",
+      "bytes": 1810,
+      "sha256": "b4e550963cbf0d1ecc7c2768d92a39f226fcc4d063587a76ae547ce021dc62c1",
+      "lines": 39,
+      "full_readback_equal": true
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "0e614a1862e1b3b60cd4f0b65f84e2425a3fe95f",
+      "bytes": 5818,
+      "sha256": "38239d55678c30b3e4edc6e0b5ed0d553ed3ca4de8339eb3264a911320170b99",
+      "lines": 202,
+      "full_readback_equal": true
+    }
+  ],
+  "entry": "checkFixedCriticActorV1(makeNduRationalV1,makeFiniteNduControlV1,makeApproxNduBoundsV1,makeFiniteCriticUpdateV1,runFixedCriticActorV1)",
+  "source_load_order": [
+    "ndu_rational.js",
+    "finite_ndu_control.js",
+    "approx_ndu_bounds.js",
+    "finite_critic_update.js",
+    "fixed_critic_actor.js",
+    "fixed_critic_actor_checks.js"
+  ],
+  "unchanged_dependency_pins": "DEPENDENCIES.json",
+  "expected": {
+    "checks": 98,
+    "attempts": 4,
+    "critic_updates": 1,
+    "actor_commits": 1,
+    "certificate_rejections": 3,
+    "actions": 50,
+    "atoms": 56,
+    "relu_scalar_evaluations": 12,
+    "trained_critic": [
+      "1/2",
+      "3/4",
+      "1/4"
+    ],
+    "loss_before": "13/32",
+    "loss_after": "0",
+    "gain_lower": "27/64",
+    "true_gain_oracle": "45/64"
+  },
+  "scope": "Exact synthetic finite model, one-hot critic weights, complete actor menu and conditional resource budgets. No generator/encoder weight update, host/model call, previous-check replay or production claim.",
+  "partial_rule": "A row accepted=true is provisional before its exact oracle. Only global complete plus all98 assertions and one actor commit is an accepted iteration.",
+  "publication_groups": [
+    {
+      "name": "fixed_source_and_proof",
+      "files": [
+        "finite_critic_update.js",
+        "fixed_critic_actor.js",
+        "fixed_critic_actor_checks.js",
+        "CRITIC_ACTOR_UPDATE_ZH.md"
+      ],
+      "actual_lines": 492
+    },
+    {
+      "name": "fixed_metadata",
+      "files": [
+        "DEPENDENCIES.json",
+        "PLAN.json",
+        "SOURCE_MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "expected_under_499_lines": true
+    }
+  ],
+  "review": {
+    "author_full_dependency_read": true,
+    "all_new_payload_full_readback": true,
+    "independent_symbolic_reply": "repository_audit_v3 hand-checked the fixed tuple order, loss, root values, brackets and L. It did not execute the candidate.",
+    "independent_source_audit_complete": false
+  },
+  "execution": {
+    "candidate_calls": 0,
+    "H_calls": 0,
+    "host_writes": 0,
+    "HIA_calls": 0,
+    "ref_writes": 0,
+    "actual_result": null,
+    "actual_work": null,
+    "root_execution_pending": true
+  }
+}

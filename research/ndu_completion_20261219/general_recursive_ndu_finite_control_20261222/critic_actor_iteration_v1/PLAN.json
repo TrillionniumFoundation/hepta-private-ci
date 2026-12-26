@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.fixed-critic-actor.plan.v1",
+  "status": "source_only_not_executed",
+  "input_contract": "No external data/model input. Three exact dependency factories and three new source functions must match the immutable manifest.",
+  "entry": "checkFixedCriticActorV1(makeNduRationalV1,makeFiniteNduControlV1,makeApproxNduBoundsV1,makeFiniteCriticUpdateV1,runFixedCriticActorV1)",
+  "expected_result_schema": "hepta.fixed-critic-actor.checks.v1",
+  "epoch": "synthetic-critic-actor-epoch-1",
+  "state_order": [
+    "L",
+    "R",
+    "root"
+  ],
+  "critic": {
+    "encoder": "fixed one-hot 3-state table",
+    "initial": [
+      "0",
+      "0",
+      "1/4"
+    ],
+    "incumbent": [
+      0,
+      0,
+      0
+    ],
+    "targets": [
+      "1/2",
+      "3/4",
+      "1/4"
+    ],
+    "rate": "1",
+    "loss": "one_half_sum_squared_fixed_target_errors",
+    "updates": 1
+  },
+  "actor": {
+    "complete_menu_sizes": [
+      3,
+      3,
+      2
+    ],
+    "full_menu_passes": 4,
+    "exact_argmax_gap_cap": "0",
+    "strict_root_gain_threshold": "0",
+    "single_commit": true,
+    "controls_do_not_change_incumbent": true
+  },
+  "attempts": [
+    {
+      "name": "no_update",
+      "selected": [
+        1,
+        1,
+        0
+      ],
+      "expected_accept": false,
+      "expected_rejection": "no_strict_gain",
+      "gain_lower": "0",
+      "actual_gain_oracle": "0"
+    },
+    {
+      "name": "trained_greedy",
+      "selected": [
+        1,
+        1,
+        1
+      ],
+      "expected_accept": true,
+      "expected_rejection": null,
+      "gain_lower": "27/64",
+      "actual_gain_oracle": "45/64"
+    },
+    {
+      "name": "bad_resource",
+      "selected": [
+        2,
+        1,
+        1
+      ],
+      "expected_accept": false,
+      "expected_rejection": "conditional_resource_violation",
+      "gain_lower": "27/64",
+      "actual_gain_oracle": "13/16"
+    },
+    {
+      "name": "wrong_actor",
+      "selected": [
+        1,
+        1,
+        0
+      ],
+      "expected_accept": false,
+      "expected_rejection": "argmax_gap",
+      "gain_lower": "0",
+      "actual_gain_oracle": "0"
+    }
+  ],
+  "expected_coarse_work": {
+    "assertions": 98,
+    "attempts": 4,
+    "accepted_actor_updates": 1,
+    "certificate_rejections": 3,
+    "finite_step_calls": 50,
+    "actions": 50,
+    "atoms": 56,
+    "relu_scalar_evaluations": 12,
+    "resource_rows": 47,
+    "resource_atoms": 53,
+    "positive_branch_path_checks": 53,
+    "policy_truth_passes": 5,
+    "menu_passes": 4,
+    "actor_state_choices": 12,
+    "critic_td_targets": 3,
+    "critic_updates": 1,
+    "identity_checks": 52
+  },
+  "per_step_caps": {
+    "integer_ops": 40000,
+    "gcd_steps": 20000,
+    "rational_ops": 5000,
+    "comparisons": 5000,
+    "input_rationals": 64,
+    "states": 0,
+    "actions": 1,
+    "atoms": 2,
+    "neural_units": 2,
+    "q32_products": 0,
+    "policies": 0
+  },
+  "reduction_caps": {
+    "integer_ops": 1000000,
+    "gcd_steps": 500000,
+    "rational_ops": 100000,
+    "comparisons": 50000,
+    "input_rationals": 4096,
+    "states": 0,
+    "actions": 0,
+    "atoms": 0,
+    "neural_units": 0,
+    "q32_products": 0,
+    "policies": 0
+  },
+  "aggregate_arithmetic_reservation": {
+    "integer_ops": 3000000,
+    "gcd_steps": 1500000,
+    "rational_ops": 350000,
+    "comparisons": 300000,
+    "input_rationals": 7296,
+    "max_integer_bits": 4096,
+    "input_component_max_bits": 256
+  },
+  "execution_contract": {
+    "executor": "Root only, one session-JavaScript invocation after exact source readback; no H needed",
+    "invocation_count": 1,
+    "old_qualifications_replayed": 0,
+    "candidate_retry_count": 0,
+    "wall_time_note": "Finite explicit operation caps are enforced in source. A 10-second review target is not represented as a hard host timer.",
+    "output_serialization_review_cap_bytes": 3145728,
+    "output_names": [
+      "RESULT.json"
+    ],
+    "failure": "Preserve the returned rejected object, exception/phase, all call records, partial attempts, work and caps. No retry or hidden acceptance.",
+    "acceptance": "Global checks status complete, 98 passed records, core complete, exact expected work, one actor commit and identical model JSON.",
+    "partial_scope": "An attempt accepted flag alone is provisional before its paid exact oracle; a global failure is not an accepted iteration."
+  },
+  "scope": {
+    "model": "fixed complete synthetic finite law",
+    "resource_channels": [
+      "declared risk observable (constant 1)",
+      "negative quality",
+      "pixel",
+      "modeled physical cost units"
+    ],
+    "risk_objective_binding": "Risk channel is not claimed to be the eta5 moment of the recursive objective.",
+    "model_backup_defect": "exactly zero only because the same frozen rational operator and complete synthetic table define the reference",
+    "physical_resource_error": "exactly zero only for the declared synthetic resource table; external machine/scorer/fees remain unestablished",
+    "success_root_resource_margins": [
+      "0",
+      "3/8",
+      "1/8",
+      "0"
+    ],
+    "positive_external_error_boundary": "Zero risk and cost margins cannot absorb unknown or positive unallocated upper defects.",
+    "fixed_generator_control_only": true,
+    "generator_weight_training": false,
+    "encoder_weight_training": false,
+    "model_evaluations": 0,
+    "reverse_ad_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "global_neural_optimum": false,
+    "production_hard_gate_pass": null,
+    "production_physical_cost_pass": null,
+    "nonrectangular_root_uncertainty": "No independent per-state infimum over a root-fixed mu set is introduced."
+  },
+  "actual": {
+    "execution_identity": null,
+    "result_blob": null,
+    "result_sha256": null,
+    "elapsed_ms": null,
+    "exact_scalar_work": null,
+    "passed": null
+  }
+}
