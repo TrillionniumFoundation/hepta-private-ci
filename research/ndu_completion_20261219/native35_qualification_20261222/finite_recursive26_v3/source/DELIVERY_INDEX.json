@@ -251,3 +251,78 @@
       "bootstrap_reads": 32,
       "disk_free_reserve_bytes": 2147483648,
       "disk_free_interval_ns": 1000000000,
+      "disk_free_sample_cap": 4096
+    },
+    "bootstrap_bytes_without_authority": 378480,
+    "bootstrap_reads_with_authority": 18,
+    "added_static_bytes_per_pass": 181062,
+    "added_dynamic_read_upper_two_passes": 33554432,
+    "disk_partition": {
+      "assets": 1,
+      "retained": 19,
+      "active": 3,
+      "total": 23
+    },
+    "known_unit_checks": 27,
+    "cwd_diagnostic_roots": 26,
+    "MemoryMax_not_observed_RSS": true
+  },
+  "evidence": {
+    "parent_and_CLI7_and_failure_files": 25,
+    "bytes": 543486,
+    "first_last_full_equal": true,
+    "failed_CLI6_v6_ref": "9b5004288985f81155f23b6a9c472babdf3a42fc",
+    "inventory_ref": "d9d3a5d2916af97e8dfa84b175738b2fb8b5dde2",
+    "future_success_not_inferred": true
+  },
+  "publication_groups": [
+    {
+      "group": "runtime-adaptation",
+      "files": [
+        "run_native26.py",
+        "EXECUTION_PLAN.json",
+        "SOURCE_FREEZE.json",
+        "AUTH.template.json",
+        "REQUESTS.json"
+      ],
+      "parent_diff_changed_lines": 332
+    },
+    {
+      "group": "support-contract",
+      "files": [
+        "MATERIALIZATION_MAP.json",
+        "BUDGET.json",
+        "PROTOCOL_ZH.md",
+        "SOURCE_BINDINGS.json"
+      ],
+      "parent_diff_changed_lines": 334
+    },
+    {
+      "group": "audit-artifacts",
+      "files": [
+        "CLI7_PARENT_DELTA.patch",
+        "METADATA_DELTA.patch",
+        "STATIC_CLOSURE.json",
+        "READ_IDENTITIES.json",
+        "SOURCE_MANIFEST.json"
+      ],
+      "note": "Preserve full blobs; split normal Git publication into consecutive partial-line checkpoints if the 499-line change limit applies. Never materialize partial runtime files."
+    }
+  ],
+  "actual": {
+    "compiled": false,
+    "tests_executed": false,
+    "H": null,
+    "result": null,
+    "feature_artifact": null,
+    "CLI7_success": null,
+    "repair_success": null
+  },
+  "approved": false,
+  "automatic_dispatch": false,
+  "candidate_execution": 0,
+  "H_calls": 0,
+  "host_writes": 0,
+  "ref_writes": 0,
+  "peer_review_current_revision": null
+}

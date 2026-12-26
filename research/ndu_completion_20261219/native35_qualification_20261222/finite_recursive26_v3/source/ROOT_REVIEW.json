@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.root.native26-v3.source-review.v1",
+  "index": "26a3df04bf91d16bf074bd8fc685a6623c119a7c",
+  "full_source_payload_pins": true,
+  "delta": [
+    {
+      "file": "CLI7_PARENT_DELTA.patch",
+      "files": 1,
+      "hunks": 11,
+      "added": 159,
+      "removed": 24,
+      "full_forward_reverse_equal": true
+    },
+    {
+      "file": "METADATA_DELTA.patch",
+      "files": 8,
+      "hunks": 23,
+      "added": 330,
+      "removed": 153,
+      "full_forward_reverse_equal": true
+    }
+  ],
+  "new_evidence_helpers_literal_from_reviewed_CLI7": true,
+  "five_native_payloads_unchanged": [
+    "native26_install.py",
+    "native26_tests.py",
+    "SOURCE_TARGET_MAP.json",
+    "SOURCE_CANDIDATES.json",
+    "TEST_PLAN.json"
+  ],
+  "Rust_modules": 8,
+  "original_hook_hunks": 3,
+  "original_test_names": 26,
+  "original_Owner_commands": 3,
+  "numeric_caps_unchanged": true,
+  "independent_manifest": "d2be996316fcd6b48543563ae8481e5f0c413985",
+  "independent_report_full_read": true,
+  "actual_CLI7_failure": "f5b7bce96078d1ddae9cdd45e965758aeb03cd6b",
+  "dispatchable": false,
+  "approved": false,
+  "actual_Native26": null,
+  "required_successor": "The fixed CLI7 result is closed failed. Restore the three original artifacts, run a separately reviewed CLI successor, then revise Native26's exact prerequisite binding. Do not fill this frozen v3 with the failed CLI7 or relabel historical evidence.",
+  "scope": "Source-only preservation for explicit parent comparison. No native compile or 26-case execution is claimed."
+}
