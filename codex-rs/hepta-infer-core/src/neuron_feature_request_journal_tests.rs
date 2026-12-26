@@ -340,3 +340,22 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
         None
     );
 }
+
+#[test]
+fn journal_snapshot_preserves_bytes_cursor_and_writer_exclusion() {
+    use std::io::Seek;
+
+    let fixture = Fixture::new();
+    let mut control = fixture.open();
+    checked(assign(&mut control, &request("snapshot")));
+    let position = checked(control.file.stream_position());
+    let bytes = checked(journal_bytes(&control.file));
+    assert!(!bytes.is_empty());
+    assert_eq!(checked(control.file.stream_position()), position);
+    assert!(matches!(
+        DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048),
+        Err(Error::WriterUnavailable)
+    ));
+    drop(control);
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
+}

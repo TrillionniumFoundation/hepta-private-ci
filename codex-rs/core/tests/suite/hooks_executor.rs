@@ -297,6 +297,21 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
         let listener = StdTcpListener::bind((gateway, 0))
             .context("bind executor hook fixture to the Docker bridge gateway")?;
         MockServer::builder().listener(listener).start().await
+    } else if let Ok(executor_url) = std::env::var("CODEX_TEST_REMOTE_EXEC_SERVER_URL") {
+        let executor_url = url::Url::parse(&executor_url)?;
+        let remote_addr = executor_url
+            .socket_addrs(|| None)?
+            .into_iter()
+            .next()
+            .context("remote executor URL must resolve to an address")?;
+        let route = std::net::UdpSocket::bind(if remote_addr.is_ipv4() {
+            "0.0.0.0:0"
+        } else {
+            "[::]:0"
+        })?;
+        route.connect(remote_addr)?;
+        let listener = std::net::TcpListener::bind((route.local_addr()?.ip(), 0))?;
+        MockServer::builder().listener(listener).start().await
     } else {
         MockServer::start().await
     };

@@ -2667,10 +2667,14 @@ async fn submit_managed_network_turn(
         /*exclude_tmpdir_env_var*/ false,
         /*exclude_slash_tmp*/ false,
     );
+    let cwd = environments
+        .first()
+        .context("network test must select a primary environment")?
+        .cwd
+        .to_abs_path()?;
     let (sandbox_policy, permission_profile) =
-        turn_permission_fields(permission_profile, test.config.cwd.as_path());
-    let turn_environment_selections =
-        TurnEnvironmentSelections::new(test.config.cwd.clone(), environments);
+        turn_permission_fields(permission_profile, cwd.as_path());
+    let turn_environment_selections = TurnEnvironmentSelections::new(cwd, environments);
 
     test.codex
         .start_or_steer_turn(
