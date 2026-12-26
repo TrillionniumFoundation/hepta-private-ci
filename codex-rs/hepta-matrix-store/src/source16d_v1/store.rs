@@ -1587,12 +1587,12 @@ impl MatrixDurableStore {
                     outbox_messages.created_at_ms, outbox_messages.updated_at_ms,
                     outbox_messages.sent_event_id
              FROM matrix_sendable_outbox_v2 AS outbox_messages
-             WHERE outbox_messages.logical_outbox_id = ?
-               AND outbox_messages.room_id = ?
+             WHERE outbox_messages.logical_outbox_id = CAST(? AS TEXT)
+               AND outbox_messages.room_id = CAST(? AS TEXT)
                AND outbox_messages.kind = 'text_delta'
                AND outbox_messages.state = 'pending'
-               AND outbox_messages.binding_revision = ?
-               AND outbox_messages.generation = ?
+               AND outbox_messages.binding_revision = CAST(? AS INTEGER)
+               AND outbox_messages.generation = CAST(? AS INTEGER)
                AND outbox_messages.created_at_ms BETWEEN ? AND ?
                AND (
                    SELECT COALESCE(SUM(length(fragment)), 0)
