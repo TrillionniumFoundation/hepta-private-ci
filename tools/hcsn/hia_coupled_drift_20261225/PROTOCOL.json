@@ -1,0 +1,62 @@
+{
+  "schema": "hcsn.hia_coupled_drift.protocol.v2",
+  "status": "frozen_before_native_execution",
+  "source_main_commit": "583079ad13a8a8359771a5115ea927cf1f196b48",
+  "compiler_commit": "4c1b7b8775acbbf4d68b36a42a313bb3a362e7a3",
+  "compiler_package_sha256": "b704385a7c3808646848a6006db5e82633e319ff12dba7618204a0e1eb236d54",
+  "numeric_contract": "existing finite binary64 RN-even dot53; five drift coordinates plus 48 exact zeros; separate product/add rounding; independent byte buffers; no FMA or BLAS-order equivalence claim",
+  "valid_fitted_drift_cases": 64,
+  "refusal_cases": 6,
+  "total_cases": 70,
+  "planned_Core_observations": 140,
+  "planned_native_observations": 140,
+  "warmups": 0,
+  "repetitions": 1,
+  "numeric_frameworks_in_qualification": false,
+  "cpu_affinity": [
+    5
+  ],
+  "main_alarm_seconds": 180,
+  "context_budget": {
+    "max_candidates": 1,
+    "max_model_tokens": 0,
+    "max_total_wall_ms": 120000,
+    "max_native_wall_ms": 30000,
+    "max_memory_bytes": "1073741824"
+  },
+  "linker": {
+    "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+    "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+    "version": "GNU ld (GNU Binutils for Debian) 2.44"
+  },
+  "source_sha256": {
+    "codec.py": "d724a0e930a171869b6cf9022e822c674734f2224a775e3c7100bbcd86538aaa",
+    "export_vectors.py": "558b3a208dfbeb0eaf1051b70abd907b7abaf97bbbfd15fe5b9a26264c7baf8e",
+    "qualify.py": "f4da2a43950c95d01b48071463b17f42557fbd25aa7fcf064c7588f6813a4791",
+    "COMPILER_SOURCE_PINS.json": "8ce848c4eb88741b3465f44cf196ee73adc18b57e7d0d0ca4cb06dfa57315115",
+    "UPSTREAM.json": "c73e082f68d3e2366bc47fe6032b5c53e244e5c4dbcc4dcc6bdf04b28bd87248",
+    "EXPORTED_VECTORS.json": "da15a96aa765c6b415e1121661b153bfd62e417e02a20f88674074423332e5a7",
+    "upstream/PRIMITIVES.hia": "1f860d095d12e050df001ce578345fd3e7c092b59a58dde47a283c4f559831b2",
+    "upstream/reference.py": "8c8da0c1fac31c952adc2b2b52902e55dfbc2a728a15f1103826db5485ed890a",
+    "restore_compiler.py": "6b21a0218cb3b55f4b81f3c45ccbf1331a03df777fcb817b9b0a318d5b916a9f"
+  },
+  "scope": "functional native drift application using actual coefficients from a synthetic fitted panel; no training, no full filter, no solver, no deployment or model-quality claim",
+  "host_preparation_counts": {
+    "completed_prior_fits_consumed": 32,
+    "new_fits": 0,
+    "training_dataset_reconstructions": 8,
+    "teacher_state_calls_for_reconstruction": 8,
+    "vectorized_drift_field_calls": 32,
+    "selected_drift_vectors": 64,
+    "independent_reference_cases": 70
+  },
+  "revision": 2,
+  "prior_attempt": {
+    "archive": "FAILED_PREFLIGHT_V1.tar.gz",
+    "sha256": "5241ea56852ef3d46e7fa6ad9621231cc14308c73988caf888b922e4af12aa7e",
+    "outcome": "missing packaged resource layout before candidate or execution",
+    "Core_calls": 0,
+    "native_calls": 0
+  },
+  "runtime_layout": "official package-owned _data resources copied byte-for-byte; source loader unchanged; no fabricated pyproject marker"
+}
