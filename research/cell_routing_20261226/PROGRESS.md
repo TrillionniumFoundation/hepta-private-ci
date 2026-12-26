@@ -245,3 +245,7 @@ python3 -B main20.py "$HEPTA_26eb2d63" | cmp - main20_results.json
 两条主线仍为 Hepta 26eb2d63 与 Chain 660e56dd。[检查快照](checks24.json)分别记录检查项与工作流状态。六条仍开放，均未合并。Hepta #8811、#8795 分别有 5 和 4 项失败，两者的基线均非 main。#8806 和 #8809 分别有 11、87 项检查排队。Chain #1107 有 33 项失败，#1118 有 7 项失败、102 项排队和 26 项执行中。工作流尚未结束时已有子检查失败，不能仅凭工作流状态判断。
 
 [相邻 Chain 的 2,401 张图](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/e8cb6b5c8bbf857a66ae4a62854c2afe8c9021d2/qualification/trajectory-useful-learning/circuit_failover.md)考虑一个提供者无法对外服务而仍能本地推理的情况。随机选边的保证要求故障先于抽签固定，并且旧的备选头可合法继续使用。这不覆盖训练许可撤回或整机下线。[另一组公开轨迹复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bb65f749593bf68a920cacefb374c98d14d05865/qualification/trajectory-useful-learning/circuit_transfer/README.md)中，40 组等权相对 BP 的平均差为 −81/800，相对单头为 −1/480，而按 142 个位置合计比单头多对 1 个。两项均为邻近工作，不能视为本研究的独立用户增益。
+
+## 17:46 UTC 两条主线未变
+
+Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Shapley 合并](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9f585551bfe8600cda22ee124e0919d1cbc2ee4b)报告 272 张效用表的四个实现一致，HIA 仍慢于 C，计算出边际并未省去产生 256 个子集得分的成本。[另一项](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/98c18877093299bf624371e20e10c94f18c4485d)预先规定标识符交换、全词表和旧文保护的测试。尚未作为增益证据。Chain [17:39 UTC 复查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/141864f6b7589f831065eae0c15e0eab00c7edd6)对 434 个头增加 206 对路径与对象，按去重规则仍只能提供 31/60，新增信用为零。这些均为其他分支报告。
