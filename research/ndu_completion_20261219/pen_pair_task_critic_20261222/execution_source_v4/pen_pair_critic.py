@@ -113,3 +113,81 @@ def predict_words(raw, words):
 
 def select_fixed_baseline(classes, labels, target_words):
     """One calibration choice, before any test forward. No critic refit or menu expansion."""
+    correct = labels_and_classes(classes, labels, 128)
+    need(type(target_words) is list and len(target_words) == 3
+         and all(type(s) is str and len(s) == 16
+                 and all(c in "0123456789abcdef" for c in s) for s in target_words),
+         "frozen_training_target_words")
+    q = [Fraction.from_float(struct.unpack("<d", bytes.fromhex(s))[0])
+         for s in target_words]
+    need(q[0] == 1 and 0 < q[2] < q[1] < 1, "ordered_frozen_targets")
+    values = [sum((q[int(k)] for k in correct[:, a]), Fraction(0)) for a in range(3)]
+    selected = min(range(3), key=lambda a: (values[a], a))
+    return selected, [[v.numerator, v.denominator] for v in values]
+
+
+def exact_counts(test_classes, labels):
+    """Only terminal predictions after paid emits; polynomial coefficients, no new exp."""
+    array(test_classes, (256, 4, 2), "u1")
+    array(labels, (256, 2), "u1")
+    need(bool((test_classes <= 9).all()) and bool((labels <= 9).all()), "test_class_range")
+    right = test_classes == labels[:, None, :]
+    counts = right.sum(axis=2, dtype=np.uint8)
+    return dict(per_pair_correct=counts.tolist(), per_output_error=(1-right.astype("u1")).tolist(),
+                total_histograms=[[int((counts[:, a] == k).sum()) for k in range(3)]
+                                  for a in range(4)])
+
+
+def same_mu_intervals(lower, upper, baseline, candidate):
+    """Certified exponent bounds enter externally; shared identical arguments merge first."""
+    need(type(lower) is list and type(upper) is list and len(lower) == len(upper) == 3
+         and all(type(v) is Fraction for v in lower+upper), "three_exact_interval_atoms")
+    need(lower[0] == upper[0] == 1
+         and all(0 < lower[k] <= upper[k] <= 1 for k in range(3)), "positive_moment_bounds")
+    need(type(baseline) is list and type(candidate) is list
+         and len(baseline) == len(candidate) == 256, "fixed_test_pairs")
+    need(all(type(k) is int and 0 <= k <= 2 for k in baseline+candidate), "correct_count_atoms")
+    total = [sum(int(c == k)-int(b == k) for b, c in zip(baseline, candidate))
+             for k in range(3)]
+    rows = []
+    for j in range(256):
+        coefficients = [(1-EPS)*Fraction(total[k], 256)
+                        + EPS*(int(candidate[j] == k)-int(baseline[j] == k))
+                        for k in range(3)]
+        lo = sum((c*(lower[k] if c >= 0 else upper[k])
+                  for k, c in enumerate(coefficients)), Fraction(0))
+        hi = sum((c*(upper[k] if c >= 0 else lower[k])
+                  for k, c in enumerate(coefficients)), Fraction(0))
+        rows.append((lo, hi))
+    return rows
+
+
+def evaluate_test(test_classes, labels, fixed_baseline, lower, upper):
+    """Quality gate only. Physical prices and operation receipts remain separate mandatory fields."""
+    need(type(fixed_baseline) is int and 0 <= fixed_baseline < 3, "calibration_frozen_baseline")
+    counts = exact_counts(test_classes, labels)
+    b = [row[fixed_baseline] for row in counts["per_pair_correct"]]
+    c = [row[3] for row in counts["per_pair_correct"]]
+    vertices = same_mu_intervals(lower, upper, b, c)
+    errors = []
+    for output in range(2):
+        d = [Fraction(row[3][output] - row[fixed_baseline][output])
+             for row in counts["per_output_error"]]
+        average = sum(d, Fraction(0)) / 256
+        errors.append(average + EPS * (max(d) - average))
+    def moment_bounds(a):
+        histogram = counts["total_histograms"][a]
+        return [sum((Fraction(histogram[k], 256) * side[k] for k in range(3)), Fraction(0))
+                for side in (lower, upper)]
+    base_m, new_m = moment_bounds(fixed_baseline), moment_bounds(3)
+    ratio = (new_m[0] / base_m[1], new_m[1] / base_m[0])
+    # -ln(rho) lies between 1-rho and 1/rho-1. No new log or exp.
+    ce_gain = ((1-ratio[1])/5, (1/ratio[0]-1)/5)
+    return dict(schema="hepta.pen-pair.saved-quality-gate.v1", fixed_baseline=fixed_baseline,
+        learned_policy=3, contexts=256, epsilon=EPS, moment_vertices=vertices,
+        worst_moment_delta_upper=max(hi for _, hi in vertices),
+        per_output_error_support=errors, baseline_root_moment=base_m, learned_root_moment=new_m,
+        root_ratio=ratio, root_CE_gain_zero_log_bounds=ce_gain,
+        quality_passed=all(hi < 0 for _, hi in vertices) and all(v <= 0 for v in errors),
+        operation_receipt_passed=None, complete_physical_cost_passed=None,
+        independent_generalization_passed=None)
