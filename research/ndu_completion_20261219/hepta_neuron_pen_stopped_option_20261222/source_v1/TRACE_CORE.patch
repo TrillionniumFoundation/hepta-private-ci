@@ -1,0 +1,30 @@
+--- a/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs
++++ b/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs
+@@ -217,3 +217,253 @@
+         })
+     }
+ }
++
++/// Optional observations of the existing scalar path; these are not a price or authority.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum HcsnPenTraceStageV1 {
++    Input,
++    Projection,
++    Signal,
++    Readout,
++    Complete,
++}
++
++/// Selected operator counts only. Scalar, memory, I/O and physical prices are not zero.
++#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
++pub struct HcsnPenTraceWorkV1 {
++    pub normalized_coordinates: u16,
++    pub cells_started: u16,
++    pub cells_completed: u16,
++    pub decay_f64_exp: u16,
++    pub projection_fma: u16,
++    pub table_fma: u16,
++    pub readout_fma: u16,
++    pub sigmoid_exp: u16,
++    pub shape_exp: u16,
++    pub hit_ln: u16,
