@@ -1,0 +1,258 @@
+--- a/cloud_packet.py
++++ b/cloud_packet.py
+@@ -1,4 +1,5 @@
+ """Lossless fixed private-input envelopes. No provider call, model or filesystem write."""
++import hashlib
+ import io
+ import json
+ from pathlib import Path
+@@ -167,38 +168,90 @@
+         is_private=True, license_name=license_name, total_bytes=total, files=rows), 128 << 10)
+ 
+ 
++def provider_key(task):
++    need(type(task) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", task),
++         "fixed_original_router_task_id")
++    return "hc-" + hashlib.sha256(task.encode("utf-8")).hexdigest()[:40]
++
++
++def _approved_route(auth_raw, source_freeze_raw):
++    from cloud_admission import routing_identity, valid_pin
++    auth, freeze = unique(auth_raw), unique(source_freeze_raw)
++    identity = routing_identity(auth)
++    need(pin(source_freeze_raw)["sha256"] == auth["source_freeze_sha256"]
++         and freeze["schema"] == "hepta.usps-cloud.complete-source-freeze.v1",
++         "approved_complete_source_freeze")
++    entry = valid_pin(freeze["entry"])
++    wanted = dict(auth["input_pins"], **{"CLOUD_AUTH.json": pin(auth_raw)})
++    need(0 < entry["bytes"] <= 262144 and 1 <= len(wanted) <= 16
++         and all(0 < valid_pin(value)["bytes"] < FILE_CAP for value in wanted.values())
++         and sum(value["bytes"] for value in wanted.values()) <= PRIVATE_CAP,
++         "actual_source_and_whole_private_capacity")
++    return auth, identity, entry, wanted
++
++
++def original_plan_command(auth_raw, account, paths, source_freeze_raw):
++    """Build argv only; the original installed router owns planning and every effect."""
++    auth, identity, _entry, _wanted = _approved_route(auth_raw, source_freeze_raw)
++    need(type(account) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", account)
++         and set(paths) == {"code", "manifest"}
++         and all(Path(v).is_absolute() and ".." not in Path(v).parts for v in paths.values()),
++         "fixed_original_plan_arguments")
++    args = ["plan", "--request-id", identity["owning_task"], "--provider", "colab",
++            "--account", account, "--accelerator", "cpu", "--timeout", "600",
++            "--source", paths["code"], "--private-input-manifest", paths["manifest"],
++            "--colab-resource-profile", "private-ml-cpu600-as16g-art96m-v1",
++            "--colab-private-inputs-cpu600-v1"]
++    for name in ARTIFACTS[:-2]:
++        args += ["--artifact", name]
++    return dict(executable="/home/qian-qi/.local/bin/hepta-compute", args=args,
++                expected_identity=identity, expected_account_identity=auth["account_identity_sha256"],
++                performs_cloud_allocation=False, automatic_retry=False)
++
++
++def original_commands(record, auth_raw, account, source_freeze_raw, manifest_raw, job_id=None):
++    """Validate an actual original plan. No direct allocate/submit/run alternative."""
++    auth, identity, entry, wanted = _approved_route(auth_raw, source_freeze_raw)
++    task, key = identity["owning_task"], identity["provider_request_id"]
+-def original_commands(record, account, paths, submit_key, artifacts, job_id=None):
+-    """Exact argv only. Does not allocate, submit, run, fetch or read credentials."""
+-    import hashlib
+     need(type(record) is dict and record.get("provider") == "colab"
++         and record.get("account") == account and record.get("request_id") == task
++         and record.get("provider_request_id") == record.get("provision_key") == key
++         and record.get("account_identity_sha256") == auth["account_identity_sha256"]
++         and type(record.get("intent")) is dict, "actual_original_router_identity")
++    intent = record["intent"]
++    raw_intent = json.dumps(intent, ensure_ascii=False, sort_keys=True,
++                            separators=(",", ":"), allow_nan=False).encode("utf-8")
++    need(pin(raw_intent)["sha256"] == record["digest"]
++         and intent["source_sha256"] == entry["sha256"]
++         and intent["requested_provider"] == "colab" and intent["requested_account"] == account
++         and intent["accelerator"] == "cpu" and intent["timeout"] == 600
++         and intent["artifacts"] == sorted(ARTIFACTS)
++         and intent["private_input_manifest_sha256"] == pin(manifest_raw)["sha256"]
++         and intent["private_input_files"] ==
++             [dict(name=name, **wanted[name]) for name in sorted(wanted)]
++         and intent["private_input_total_bytes"] == sum(v["bytes"] for v in wanted.values()),
++         "original_router_full_intent_and_private_input_binding")
++    original_root = Path("/home/qian-qi/.local/state/hepta-compute/jobs") / hashlib.sha256(task.encode()).hexdigest()
++    need(record["source"] == str(original_root/"source.py")
++         and record["private_input_manifest"] == str(original_root/"private-input-manifest.json"),
++         "original_router_frozen_paths")
++    context_from_router(record)
++    prefix = [account, "--provision-key", key, "run"]
++    result = dict(executable="/home/qian-qi/.local/bin/hepta-compute",
++        execute=["execute", "--request-id", task], inspect=["inspect", "--request-id", task],
++        collect=["collect", "--request-id", task, "--max-bytes", "100663296"],
++        provider_executable="/home/qian-qi/.local/bin/hepta-colab-account",
++        inspect_key=prefix+["inspect-key", "--key", key],
++        original_context_path=str(original_root/"colab-private-context.json"),
++        identity=identity, automatic_retry=False, direct_submit=None, direct_run=None,
++        status=None, fetch=None, effect_owner="original hepta-compute Router.execute")
+-         and record.get("account") == account and type(record.get("intent")) is dict,
+-         "original_router_record_required")
+-    task, intent = record["request_id"], record["intent"]
+-    need(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", task)
+-         and re.fullmatch(r"[a-f0-9]{64}", record["digest"])
+-         and re.fullmatch(r"[a-f0-9]{64}", record["account_identity_sha256"])
+-         and intent["colab_resource_profile"] == "private-ml-cpu600-as16g-art96m-v1"
+-         and intent["colab_private_input_protocol"]["schema"] == "hepta-colab-private-inputs-cpu600-v1",
+-         "original_private600_router_identity")
+-    need(set(paths) == {"code", "manifest", "context"} and all(Path(v).is_absolute() for v in paths.values())
+-         and 0 < len(submit_key.encode()) <= 128 and len(artifacts) <= 32
+-         and tuple(artifacts) == ARTIFACTS, "exact_cli_fields")
+-    prefix = [account, "--provision-key", "hc-" + hashlib.sha256(task.encode()).hexdigest()[:40], "run"]
+-    submit = prefix + ["submit", "--key", submit_key, "--code-file", paths["code"],
+-        "--wall-seconds", "600", "--private-input-manifest", paths["manifest"],
+-        "--private-input-context", paths["context"]]
+-    for name in artifacts:
+-        need(Path(name).name == name, "flat_owned_artifact")
+-        submit += ["--artifact", name]
+-    result = dict(executable="/home/qian-qi/.local/bin/hepta-colab-account", submit=submit,
+-        inspect_key=prefix+["inspect-key", "--key", submit_key],
+-        automatic_retry=False, run=None, status=None, fetch=None)
+     if job_id is not None:
++        need(type(job_id) is str and re.fullmatch(r"[A-Za-z0-9-]{1,128}", job_id)
++             and record.get("adapter_job_id") == job_id, "actual_original_job_id")
++        result.update(status=prefix+["status", "--job-id", job_id],
++            fetch=[prefix+["fetch", "--job-id", job_id, "--artifact", name,
++                           "--destination", "<Root-create-only-path>"]
++                   for name in ("stdout", "stderr", *ARTIFACTS)])
+-        need(type(job_id) is str and re.fullmatch(r"[A-Za-z0-9-]{1,128}", job_id), "actual_original_job_id")
+-        result.update(run=prefix+["run", "--job-id", job_id],
+-                      status=prefix+["status", "--job-id", job_id],
+-                      fetch=[prefix+["fetch", "--job-id", job_id, "--artifact", name,
+-                                     "--destination", "<Root-create-only-path>"] for name in ("stdout", "stderr", *artifacts)])
+     return result
+ 
+ 
+@@ -227,7 +280,7 @@
+ 
+ 
+ def context_from_router(record):
++    """Validation projection only; Router.execute alone writes the original context."""
+-    """Exact installed router_contract projection; no account lookup or intent invention."""
+     intent = record["intent"]
+     value = dict(intent["colab_private_input_protocol"])
+     value.update(router_binding={"task_id":record["request_id"], "intent_sha256":record["digest"],
+@@ -240,4 +293,4 @@
+          and value["protocol_sha256"] == "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+          and intent["colab_resource_profile"] == "private-ml-cpu600-as16g-art96m-v1",
+          "exact_existing_private600_context")
++    return canonical(value, 32768)[:-1]  # Original protocol canonical JSON has no terminal LF.
+-    return canonical(value, 32768)
+--- a/cloud_admission.py
++++ b/cloud_admission.py
+@@ -4,7 +4,7 @@
+ import re
+ import resource
+ from cloud_bytes import need, pin, canonical, unique, ARTIFACTS, OUTPUT_NAMESPACE
++from cloud_packet import INPUT_NAMES, PREFIX_NAMES, FILE_CAP, PRIVATE_CAP, provider_key
+-from cloud_packet import INPUT_NAMES, PREFIX_NAMES, FILE_CAP, PRIVATE_CAP
+ 
+ SERIES = "ndu-usps-next512-at-cloud-282018167c22-v1"
+ SCIENCE_BUNDLE = dict(bytes=316832, sha256="f2ae560b2600dce08ab074010699667d58ac2f45850ff7488b0bde5cdbb4ef81")
+@@ -103,21 +103,32 @@
+     return result
+ 
+ 
++def routing_identity(auth):
++    """Expected original-router identity; an AUTH is not an observed router record."""
++    need(type(auth) is dict and auth.get("schema") == "hepta.usps-cloud.authorization.v2"
++         and auth.get("approved") is True and auth.get("series") == SERIES,
++         "explicit_Root_cloud_authorization")
++    expected_stage = stage_key(auth["stage"], auth["group"])
++    need(auth["stage_key"] == auth["owning_task"] == expected_stage
++         and auth["provider_request_id"] == provider_key(expected_stage)
++         and auth["submit_key"] == auth["provider_request_id"]
++         and re.fullmatch("[a-f0-9]{64}", auth["account_identity_sha256"])
++         and auth["fresh_stage_claim_verified"] is True
++         and auth["no_unresolved_prior_attempts"] is True,
++         "Root_stage_and_original_provider_key_binding")
++    return {key: auth[key] for key in
++            ("stage_key", "owning_task", "provider_request_id", "submit_key")}
++
++
+ def authorization(raw, bodies, owner, source_freeze):
+     auth = unique(raw)
+     fields = {"schema", "approved", "series", "stage", "group", "owning_task",
++              "account_identity_sha256", "stage_key", "provider_request_id", "submit_key", "input_pins", "data_members",
+-              "account_identity_sha256", "submit_key", "input_pins", "data_members",
+               "source_freeze_sha256", "numeric_acceptance_pin", "prefix",
+               "prior_groups", "fresh_stage_claim_verified", "no_unresolved_prior_attempts"}
++    need(type(auth) is dict and set(auth) == fields, "exact_Root_authorization_fields")
++    routing_identity(auth)
+-    need(type(auth) is dict and set(auth) == fields
+-         and auth["schema"] == "hepta.usps-cloud.authorization.v1"
+-         and auth["approved"] is True and auth["series"] == SERIES,
+-         "explicit_Root_cloud_authorization")
+     stage, group = auth["stage"], auth["group"]
+-    need(auth["submit_key"] == stage_key(stage, group)
+-         and auth["fresh_stage_claim_verified"] is True
+-         and auth["no_unresolved_prior_attempts"] is True,
+-         "Root_original_key_claim_and_no_unknown_attempt")
+     binding = owner["attestation"]["router_binding"]
+     need(auth["owning_task"] == binding["task_id"]
+          and auth["account_identity_sha256"] == binding["account_identity_sha256"]
+--- a/cloud_work.py
++++ b/cloud_work.py
+@@ -97,10 +97,14 @@
+         auth = authorization(bodies["CLOUD_AUTH.json"], bodies, owner, record["source_freeze_sha256"])
+         stage, group = auth["stage"], auth["group"]
+         record.update(stage=stage, group=group, authorization_pin=pin(bodies["CLOUD_AUTH.json"]),
++                      stage_key=auth["stage_key"], owning_task=auth["owning_task"],
++                      provider_request_id=auth["provider_request_id"],
+                       expected_submit_key=auth["submit_key"], source_freeze=freeze)
+         writer = SegmentedOutput(io, work, allowed_outputs(stage, group), stage=stage, group=group)
+         put("RUN_START.json", dict(schema="hepta.usps-cloud.stage-intent.v1",
+             series=SERIES, stage=stage, group=group, source_freeze=pin(freeze_raw),
++            stage_key=auth["stage_key"], owning_task=auth["owning_task"],
++            provider_request_id=auth["provider_request_id"], submit_key=auth["submit_key"],
+             authorization=pin(bodies["CLOUD_AUTH.json"]), inputs={k: pin(v) for k,v in bodies.items()},
+             identity={k: owner["attestation"][k] for k in
+                       ("job_id", "payload_sha256", "endpoint", "kernel_id", "session_id")},
+--- a/cloud_receive.py
++++ b/cloud_receive.py
+@@ -2,7 +2,7 @@
+ import json
+ from pathlib import PurePosixPath
+ from cloud_bytes import need, pin, unique, canonical, ARTIFACTS, PART_BYTES, PARTS, LOGICAL_BYTES
++from cloud_admission import SERIES, IDENTITY, PROCESS_PROFILE, valid_pin, routing_identity
+-from cloud_admission import SERIES, IDENTITY, PROCESS_PROFILE, valid_pin
+ from cloud_work import allowed_outputs
+ 
+ RESOURCE_CONTRACT = {
+@@ -35,6 +35,7 @@
+     need(type(inspect_raw) is bytes and 0 < len(inspect_raw) <= 262144,
+          "bounded_original_submission_key_observation")
+     inspected, auth = unique(inspect_raw), unique(auth_raw)
++    routing = routing_identity(auth)
+     need(inspected["found"] is True and inspected["ledger_present"] is True
+          and inspected["absence_verified"] is False
+          and inspected["idempotency_key"] == auth["submit_key"]
+@@ -79,6 +80,8 @@
+          and att["all_file_bytes_unchanged_after_child"] is True
+          and att["input_root"] == str(work.parent/"inputs")
+          and request["private_inputs"]["router_binding"] == att["router_binding"]
++         and att["router_binding"]["task_id"] == routing["owning_task"]
++         and att["router_binding"]["account_identity_sha256"] == auth["account_identity_sha256"]
+          and request["private_inputs"]["manifest_sha256"] == att["manifest_sha256"]
+          and request["private_inputs"]["files"] == att["files"]
+          and resources["schema"] == "hepta-colab-private-process-resource-cpu600-v1"
+@@ -152,11 +155,14 @@
+          and summary["first_error"] is None and summary["final_errors"] == [],
+          "all_source_input_numeric_and_child_success_gates")
+     need(result["authorization_pin"] == pin(auth_raw)
++         and result["stage_key"] == routing["stage_key"] and result["owning_task"] == routing["owning_task"]
++         and result["provider_request_id"] == routing["provider_request_id"]
++         and result["expected_submit_key"] == routing["submit_key"]
+          and {r["name"]:{"bytes":r["bytes"],"sha256":r["sha256"]} for r in att["files"]} ==
+              {name: row["pin"] for name,row in result["input_before"].items()},
+          "final_private_attestation_matches_actual_child_inputs")
+     receipt = dict(series=SERIES, accepted=True, source_freeze_sha256=expected_source_freeze,
++        entry=expected_entry, stage=stage, group=group, identity=identity, routing_identity=routing,
+-        entry=expected_entry, stage=stage, group=group, identity=identity,
+         owner_state=status["state"], exit_code=status["exit_code"],
+         cloud_execution_stopped=True, cloud_process_group_alive=False,
+         owner_status=pin(status_raw), owner_manifest=pin(manifest_raw), key_observation=pin(inspect_raw),
