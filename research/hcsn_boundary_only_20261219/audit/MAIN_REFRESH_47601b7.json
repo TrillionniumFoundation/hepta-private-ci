@@ -1,0 +1,45 @@
+{
+  "schema": "hcsn.full-inventory.git-identity-refresh.v1",
+  "baseline_commit": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+  "current_observed_commit": "47601b765ac1f6831bb0403a64cb42200729850b",
+  "baseline_inventory_sha256": "2ae0776e6c36e3748d1462465b9c0b1d2e735e7e772ca03cf34b0ed55b7ead6c",
+  "baseline_inventory_file": "main_source_inventory.json.gz",
+  "current_git_tree": "4d4c799fb12d1ed770c1e9350a3a4fa1f5304101",
+  "baseline_tree_completely_matched_to_saved_entries": true,
+  "tracked_blobs": 12595,
+  "bytes": 176184126,
+  "text_files": 12349,
+  "text_lines": 3480326,
+  "previously_read_blobs_reused_by_exact_path_mode_and_git_identity": 12594,
+  "new_or_changed_blobs_read_and_rehashed": 1,
+  "deleted_paths": [],
+  "read_or_object_errors": [],
+  "changes": [
+    {
+      "old": {
+        "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+        "git_sha1": "a27100074e9155972ed9b0b931a1426cf92f9ca6",
+        "sha256": "b5f08827cd5039711ccf2e9bcbd14c45f0a48c5921be0c8b86358900c5d58905",
+        "bytes": 9141,
+        "mode": "100644",
+        "text": true,
+        "lines": 288
+      },
+      "new": {
+        "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+        "git_sha1": "996494d07e9dc44dcc5a862336278eb1f8964cf6",
+        "sha256": "536888072d992dcce9f4845155a3cfaea7d3f726dd0131b141073bd2fc0ab792",
+        "bytes": 9424,
+        "mode": "100644",
+        "text": true,
+        "lines": 297
+      }
+    }
+  ],
+  "duplicate_content_groups": 141,
+  "duplicate_extra_paths": 220,
+  "reconstruction": "Reuse baseline entries except deletions and replace/add every changes.new entry; every current tracked path and Git identity was checked.",
+  "semantic_delta": "Only Supervisor restart-budget test assertions changed: assert one AutomaticRestartQueued event for each attempt and the cumulative RestartQueued event count. HCSN and production sources are unchanged between these two commits.",
+  "execution_scope": "Read-only Git/text review; no Rust tests or product CI executed by this refresh.",
+  "wall_seconds": 0.8325681000005716
+}

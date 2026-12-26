@@ -1,0 +1,35 @@
+[
+  {
+    "query": [
+      "cat-file",
+      "-t",
+      "daf660223a83882c55fc9c446ba1fda895b869e1"
+    ],
+    "returncode": 0,
+    "stdout": "commit\n",
+    "stderr": ""
+  },
+  {
+    "query": [
+      "ls-tree",
+      "daf660223a83882c55fc9c446ba1fda895b869e1",
+      "codex-rs/hepta-neuron/examples/native_dual_head.rs"
+    ],
+    "returncode": 0,
+    "stdout": "100644 blob 61c937efb9e8bdc79587a1943a7bb0631d1a419c\tcodex-rs/hepta-neuron/examples/native_dual_head.rs\n",
+    "stderr": ""
+  },
+  {
+    "query": [
+      "replace",
+      "-l"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "raw_blob_sha256": "fc327d0b1628d5a2e7df1dc64f77ad550bc46255a5eae6b089bfcccde2fbb2e8",
+    "equals_build_source": true
+  }
+]
