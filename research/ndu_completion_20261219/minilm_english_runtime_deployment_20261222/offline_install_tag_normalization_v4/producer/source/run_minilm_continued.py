@@ -892,3 +892,316 @@ def consume_acquired(resolved, expected):
          and result["resolve_inputs_before"] == result["resolve_inputs_after"] ==
              STATE["resolve_inputs_before"]
          and result["prior_inputs_before"] == result["prior_inputs_after"]
+         and result["owner_runtime_before"] == result["owner_runtime_after"] ==
+             STATE["owner_runtime_before"]
+         and result["ort_binding"] == STATE["ort_binding"]
+         and result["previous_acquisition_failure"] == STATE["previous_acquisition_failure"]
+         and result["redirect_observation_binding"] == STATE["redirect_observation_binding"]
+         and all(result["phases"].get(k) == "complete" for k in ("admission", "acquisition", "after"))
+         and result["numeric_forward_calls"] == result["inference_library_imports"] ==
+             result["training_calls"] == result["retries"] == 0
+         and result["new_numeric_epoch_admitted"] is False, "closed_four_fetch_continuation")
+    need([x["name"] for x in result["commands"]] == ["fetch_%02d" % i for i in range(22, 26)]
+         and all(owner_closed(x["receipt"]) for x in result["commands"])
+         and [x["index"] for x in result["acquisitions"]] == list(range(22, 26))
+         and all(x["complete"] is True for x in result["acquisitions"]),
+         "only_four_current_closed_acquisition_Owners")
+    for index, command in zip(range(22, 26), result["commands"]):
+        name = "commands/fetch_%02d.receipt.json" % index
+        receipt = json.loads(prior_file(root / name, manifest["files"][name],
+                                       DEADLINE, 2 << 20, True))
+        need(command["receipt"] == receipt and command["receipt_pin"] == manifest["files"][name]
+             and owner_closed(receipt), "actual_continuation_receipt_join")
+    totals = result["network_request_totals"]
+    need(totals["primary_requests"] == 47 and totals["body_bytes"] == 23513498
+         and totals["http_open_attempts"] == 47 + totals["redirect_followups"] <= 235
+         and 0 < totals["read_calls"] <= 2048, "finite_four_completed_acquisition_requests")
+    reuse = STATE["previous_acquisition_failure"]["reusable_objects"]
+    copied = result["copied_objects"]
+    need(len(copied) == 22 and {row["relative"] for row in copied} == set(reuse),
+         "twenty_two_current_copies_are_separate_from_new_Owners")
+    for row in copied:
+        saved = reuse[row["relative"]]
+        need(row["complete"] is True and row["source"] == saved
+             and row["path"] == str(ROOT / row["relative"])
+             and row["actual"]["pin"] == saved["pin"]
+             and row["actual"] == result["artifacts_after"][row["relative"]],
+             "copied_object_original_and_current_identity")
+    need(inputs["schema"] == "hepta.minilm.continued-acquired-inputs.v1"
+         and inputs["root"] == str(ROOT) and inputs["complete"] is True
+         and inputs["files"] == result["artifacts_after"]
+         and set(inputs["files"]) == set(expected)
+         and {k: v["pin"] for k, v in inputs["files"].items()} == expected
+         and inputs["resolved_inputs_pin"] == STATE["resolved_inputs_pin"]
+         and inputs["ort_binding"] == STATE["ort_binding"]
+         and inputs["previous_acquisition_failure"] == STATE["previous_acquisition_failure"]
+         and inputs["redirect_observation_binding"] == STATE["redirect_observation_binding"]
+         and inputs["reused_objects"] == copied
+         and inputs["network_indices"] == list(range(22, 26)),
+         "all_twenty_seven_original_artifact_pins_and_history")
+    current = artifact_snapshot(expected, DEADLINE, inputs["files"])
+    STATE["artifacts_before"] = current
+    STATE["acquisition_binding"] = {
+        "H": binding["H"], "publication": binding["publication"],
+        "result_pin": result_pin, "manifest_pin": binding["manifest_pin"],
+        "acquired_inputs_pin": inputs_pin, "closed_Owners": 4,
+        "network_indices": list(range(22, 26)), "reused_objects": 22,
+        "previous_failed_H": STATE["previous_acquisition_failure"]["H"], "complete": True}
+    STATE["phases"]["acquisition_inputs"] = "complete"
+
+
+def after_prior_inputs():
+    observed = {}
+    for path, before in sorted(PRIOR_INPUTS.items()):
+        pin, _, metadata = io.read_file(Path(path), FINAL_DEADLINE, 32 << 20)
+        observed[path] = {"pin": pin, "metadata": metadata}
+        need(observed[path] == before, "prior_after_identity:" + path)
+    need(observed == STATE["prior_inputs_before"], "complete_prior_set_unchanged")
+    return observed
+
+
+def owner_runtime(deadline):
+    spec, _, _ = support.read_json(SOURCE / "OWNER_RUNTIME.json", deadline, 65536)
+    need(spec["schema"] == "hepta.minilm.original-owner7-runtime.v1" and len(spec["files"]) == 15,
+         "original_fifteen_Owner_runtime")
+    result = {}
+    for path, expected in sorted(spec["files"].items()):
+        pin, _, metadata = io.read_file(Path(path), deadline, 32 << 20, single=False)
+        need(pin == expected, "original_Owner_runtime_pin:" + path)
+        result[path] = {"pin": pin, "metadata": metadata}
+    return result
+
+
+def transfer_seconds(size):
+    need(type(size) is int and 0 < size <= 32 << 20, "exact_transfer_size")
+    return (size + 20479) // 20480 + 60
+
+
+def copy_reused_objects(chosen):
+    # Every selected old object has already passed full set/hash/metadata admission.
+    for relative, before in sorted(chosen.items()):
+        destination = ROOT / io.safe_relative(relative)
+        row = {"relative": relative, "path": str(destination), "source": before,
+               "attempted": True, "complete": False, "actual": None, "prefix": None}
+        STATE["copied_objects"].append(row)
+        primary = None
+        try:
+            raw = prior_file(Path(before["old_path"]), before["pin"], DEADLINE, 32 << 20, True)
+            need(PRIOR_INPUTS[before["old_path"]] ==
+                 {key: before[key] for key in ("pin", "metadata")}, "reused_input_before_copy")
+            io.write_new(destination, raw)
+            pin, _, metadata = io.read_file(destination, DEADLINE, 32 << 20)
+            need(pin == before["pin"], "create_only_reused_object_full_readback")
+            row["actual"] = {"pin": pin, "metadata": metadata}
+            row["complete"] = True
+            if before["origin"] == "copied_ORT":
+                STATE["copied_ORT"] = {"path": str(destination), **row["actual"]}
+        except BaseException as error:
+            primary = error
+            raise
+        finally:
+            if not row["complete"] and destination.exists():
+                if io.CLEANUP:
+                    row["prefix"] = {"not_accepted": True, "not_hashed_close_error": True}
+                else:
+                    try:
+                        pin, _, metadata = io.read_file(destination, FINAL_DEADLINE, 32 << 20)
+                        row["prefix"] = {"pin": pin, "metadata": metadata, "not_accepted": True}
+                    except BaseException as error:
+                        STATE["cleanup_errors"].append({"role": "reused_copy_prefix",
+                            "path": str(destination), "type": type(error).__name__, "message": str(error)})
+                        if primary is None:
+                            raise
+
+
+def acquire_only(resolved, model, model_pin, chosen):
+    for directory in ("wheelhouse_v2", "model_v2", "model_v2/1_Pooling", "model_v2/onnx"):
+        support.fresh(ROOT / directory)
+    copy_reused_objects(chosen)
+    for index, (name, row) in enumerate(sorted(model["files"].items()), 20):
+        if index >= 22:
+            fetch("model", index, row["url"], ROOT / "model_v2" / name,
+                  {"bytes": row["bytes"], "sha256": row["sha256"]}, transfer_seconds(row["bytes"]))
+    io.write_new(ROOT / "model_v2/source.json", io.raw_file(SOURCE / "MODEL_SOURCE.json", DEADLINE))
+    expected = expected_artifacts(resolved, model, model_pin)
+    observed = artifact_snapshot(expected, DEADLINE)
+    need(len(STATE["copied_objects"]) == 22, "twenty_two_preserved_object_copies")
+    for row in STATE["copied_objects"]:
+        need(row["complete"] is True and observed[row["relative"]] == row["actual"],
+             "all_copied_artifacts_after_exact")
+    for row in STATE["acquisitions"]:
+        relative = Path(row["path"]).relative_to(ROOT).as_posix()
+        need(observed[relative] == {"pin": row["actual"], "metadata": row["metadata"]},
+             "all_four_new_downloads_after_exact")
+    STATE["artifacts_after"] = observed
+    network = [row["network"] for row in STATE["acquisitions"]]
+    totals = {"primary_requests": sum(row["request_attempts"] for row in network),
+              "http_open_attempts": sum(row["http_open_attempts"] for row in network),
+              "redirect_followups": sum(row["redirects_followed"] for row in network),
+              "body_bytes": sum(row["received_bytes"] for row in network),
+              "read_calls": sum(row["network_read_calls"] for row in network)}
+    STATE["network_request_totals"] = totals
+    need(totals["primary_requests"] == 47 and totals["body_bytes"] == 23513498
+         and totals["http_open_attempts"] == 47 + totals["redirect_followups"] <= 235
+         and 0 < totals["read_calls"] <= 2048, "fixed_four_completed_acquisition_totals")
+    io.write_json(OUTPUT / "ACQUIRED_INPUTS.json", {
+        "schema": "hepta.minilm.continued-acquired-inputs.v1", "root": str(ROOT),
+        "complete": True, "files": observed, "network_indices": list(range(22, 26)),
+        "resolved_inputs_pin": STATE["resolved_inputs_pin"], "ort_binding": STATE["ort_binding"],
+        "previous_acquisition_failure": STATE["previous_acquisition_failure"],
+        "redirect_observation_binding": STATE["redirect_observation_binding"],
+        "reused_objects": STATE["copied_objects"]})
+    STATE["phases"]["acquisition"] = "complete"
+
+def phases():
+    global SELECTIONS
+    STATE["owner_runtime_before"] = owner_runtime(DEADLINE)
+    ABI = support.bound_abi(AUTH, DEADLINE)
+    STATE["ABI_before"] = ABI
+    STATE["bootstrap_before"] = support.bootstrap_inventory(ABI, AUTH["bootstrap_roots"], DEADLINE)
+    selection_doc, _, _ = support.read_json(SOURCE / "WHEEL_INPUTS.json", DEADLINE)
+    SELECTIONS = selection_doc["files"]
+    need(len(SELECTIONS) == 20, "fixed_twenty_selection")
+    graph, _, _ = support.read_json(SOURCE / "DEPENDENCY_GRAPH.json", DEADLINE)
+    model, model_pin, _ = support.read_json(SOURCE / "MODEL_SOURCE.json", DEADLINE)
+    need(model["repo"] == "sentence-transformers/all-MiniLM-L6-v2"
+         and model["revision"] == "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+         and len(model["files"]) == 6 and sum(x["bytes"] for x in model["files"].values())
+         == 23514300, "original_english_model_inputs")
+    resolved, resolution_manifest = consume_resolution()
+    need(STATE["bootstrap_before"] == STATE["bootstrap_resolution"],
+         "same_actual_bootstrap_selection")
+    consume_ort(resolved)
+    chosen = consume_failed_acquisition(resolved, model)
+    consume_redirect_observation(model)
+    disk.admit(DEADLINE)
+    STATE["phases"]["admission"] = "complete"
+    if STAGE == "acquire":
+        acquire_only(resolved, model, model_pin, chosen)
+    else:
+        expected = expected_artifacts(resolved, model, model_pin)
+        consume_acquired(resolved, expected)
+        consume_failed_install(expected)
+        wheels.verify_all(resolved, ROOT / "wheelhouse_v2", graph, DEADLINE, STATE["wheel_checks"])
+        pip = STATE["bootstrap_before"]["selected_pip"]
+        pip_record = wheels.inspect_archive(Path(pip["path"]), pip["pin"], DEADLINE,
+                                           STATE["wheel_checks"], bootstrap=True)
+        wheels.verify_bootstrap(pip_record, pip["version"], STATE["wheel_checks"])
+        io.write_json(OUTPUT / "WHEEL_CHECKS.json", STATE["wheel_checks"])
+        STATE["phases"]["wheel_metadata"] = "complete"
+        need(support.bootstrap_inventory(ABI, AUTH["bootstrap_roots"], DEADLINE)
+             == STATE["bootstrap_before"], "bootstrap_immediately_before_use")
+        venv = ROOT / "venv_v1"
+        need(not os.path.lexists(venv), "new_private_venv_only")
+        invoke("bootstrap_private_venv", [sys.executable, "-I", "-S", "-B", "-m", "venv",
+               "--copies", "--without-scm-ignore-files", str(venv)],
+               120, stdout_cap=1 << 20, stderr_cap=4 << 20)
+        python = venv / "bin" / "python"
+        need(io.file_identity(python, DEADLINE, 32 << 20) == AUTH["python_pin"],
+             "exact_private_interpreter_copy")
+        invoke("offline_install_fixed_wheels", [str(python), "-I", "-B", "-m", "pip",
+               "--isolated", "--disable-pip-version-check", "install", "--no-index",
+               "--no-cache-dir", "--find-links", str(ROOT / "wheelhouse_v2"), "--no-deps",
+               "--only-binary=:all:", "--require-hashes", "--no-compile", "-r",
+               str(SOURCE / "requirements-cp314.lock")],
+               120, stdout_cap=4 << 20, stderr_cap=4 << 20)
+        invoke("offline_pip_check", [str(python), "-I", "-B", "-m", "pip", "--isolated",
+               "--disable-pip-version-check", "check"], 20)
+        versions = {x["name"]: x["version"] for x in resolved}
+        versions["pip"] = pip["version"]
+        inspected = invoke("installed_distribution_inventory", [str(python), "-I", "-B",
+                           str(SOURCE / "inspect_minilm_install.py")], 30,
+                           stdin=(json.dumps({"versions": versions}, sort_keys=True) + "\n").encode())
+        STATE["installed"] = json.loads(inspected["stdout"])
+        need(STATE["installed"]["complete"] is True
+             and STATE["installed"]["numeric_forward_calls"] == 0, "complete_no_forward_install")
+        STATE["phases"]["offline_install"] = "complete"
+        installed_tree = support.inventory(venv, DEADLINE)
+        io.write_json(OUTPUT / "INSTALLED_TREE.json", installed_tree)
+        STATE["artifacts_after"] = artifact_snapshot(expected, DEADLINE, STATE["artifacts_before"])
+    STATE["resolve_inputs_after"] = inspect_resolution_after(resolution_manifest)
+    STATE["prior_inputs_after"] = after_prior_inputs()
+    STATE["owner_runtime_after"] = owner_runtime(FINAL_DEADLINE)
+    need(STATE["owner_runtime_after"] == STATE["owner_runtime_before"], "same_Owner_runtime_after")
+    STATE["bootstrap_after"] = support.bootstrap_inventory(ABI, AUTH["bootstrap_roots"], FINAL_DEADLINE)
+    need(STATE["bootstrap_after"] == STATE["bootstrap_before"], "stable_bootstrap_after")
+    STATE["ABI_after"] = support.bound_abi(AUTH, FINAL_DEADLINE)
+    need(STATE["ABI_after"] == STATE["ABI_before"], "stable_interpreter_and_ABI_after")
+    STATE["source_after"] = source_after()
+    disk.sample(ROOT, FINAL_DEADLINE, strict=True)
+    need(not io.CLEANUP, "all_python_handles_closed")
+    need([x["name"] for x in STATE["commands"]] == EXPECTED_NAMES
+         and all(owner_closed(x["receipt"]) for x in STATE["commands"]),
+         "all_expected_original_owners_closed")
+    STATE["phases"]["after"] = "complete"
+    STATE["passed"] = True
+
+support.fresh(OUTPUT)
+for name in ("commands", "jobs", "home", "tmp"):
+    support.fresh(OUTPUT / name)
+try:
+    phases()
+except BaseException as exc:
+    STATE["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+    STATE["passed"] = False
+finally:
+    for field, function, before in (
+            ("ABI_after", lambda: support.bound_abi(AUTH, FINAL_DEADLINE), "ABI_before"),
+            ("bootstrap_after", lambda: support.bootstrap_inventory(
+                STATE["ABI_before"], AUTH["bootstrap_roots"], FINAL_DEADLINE), "bootstrap_before")):
+        if STATE[before] is not None and STATE[field] is None:
+            try:
+                STATE[field] = function()
+                need(STATE[field] == STATE[before], "failure_after_identity:" + field)
+            except BaseException as exc:
+                STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    if RESOLUTION_MANIFEST is not None and STATE["resolve_inputs_after"] is None:
+        try:
+            STATE["resolve_inputs_after"] = inspect_resolution_after(RESOLUTION_MANIFEST)
+        except BaseException as exc:
+            STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    for field, action, before in (
+            ("prior_inputs_after", after_prior_inputs, "prior_inputs_before"),
+            ("owner_runtime_after", lambda: owner_runtime(FINAL_DEADLINE), "owner_runtime_before")):
+        if STATE[before] is not None and STATE[field] is None:
+            try:
+                STATE[field] = action()
+                need(STATE[field] == STATE[before], "failure_after_identity:" + field)
+            except BaseException as exc:
+                STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    if STATE["artifacts_before"] is not None and STATE["artifacts_after"] is None:
+        try:
+            fixed = {name: item["pin"] for name, item in STATE["artifacts_before"].items()}
+            STATE["artifacts_after"] = artifact_snapshot(fixed, FINAL_DEADLINE,
+                                                        STATE["artifacts_before"])
+        except BaseException as exc:
+            STATE["cleanup_errors"].append({"role": "artifact_failure_after",
+                "type": type(exc).__name__, "message": str(exc)})
+    if STATE["source_after"] is None:
+        try:
+            STATE["source_after"] = source_after()
+        except BaseException as exc:
+            STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    STATE["python_cleanup"] = list(io.CLEANUP)
+    STATE["IO"] = dict(io.IO)
+    STATE["disk"] = disk.report()
+    STATE["elapsed_ns_before_result"] = int((time.monotonic() - STARTED) * 1e9)
+    STATE["passed"] = STATE["passed"] and not STATE["cleanup_errors"] and not io.CLEANUP
+    late = None
+    try:
+        io.write_json(OUTPUT / "RESULT.json", STATE)
+        outputs = support.inventory(OUTPUT, FINAL_DEADLINE, 128 << 20, 256)
+        manifest = {"schema": "hepta.minilm.continued-output-manifest.v1",
+                    "stage": STAGE, "files": {
+                        k: v["pin"] for k, v in outputs["files"].items() if v["kind"] == "file"}}
+        io.write_json(OUTPUT / "OUTPUT_MANIFEST.json", manifest)
+        need(not io.CLEANUP, "late_output_close_error")
+    except BaseException as exc:
+        late = {"type": type(exc).__name__, "message": str(exc)}
+    summary = {"stage": STAGE, "passed": bool(STATE["passed"] and late is None and not io.CLEANUP),
+               "first_error": STATE["first_error"], "late_output_error": late,
+               "python_cleanup": list(io.CLEANUP), "commands": len(STATE["commands"]),
+               "numeric_forward_calls": 0}
+    sys.stdout.write(json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n")
+    sys.stdout.flush()
+raise SystemExit(0 if summary["passed"] else 1)
