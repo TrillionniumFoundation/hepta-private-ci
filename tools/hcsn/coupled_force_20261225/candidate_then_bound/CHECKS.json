@@ -1,0 +1,599 @@
+{
+  "call_cap": {
+    "best_completed_feasible": {
+      "constraint": -1.151641351794177,
+      "parameters": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "quadratic": 0.655
+    },
+    "cpu_seconds": 0.0002684979999999504,
+    "evaluation_attempts": 1,
+    "evaluation_completed": 1,
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.00024975999999998777,
+        "call_seconds": 0.00024865600062184967,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "status": "completed"
+      }
+    ],
+    "interval_attempts": 0,
+    "interval_completed": 0,
+    "parameters": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "quadratic": 0.655,
+    "qualified": false,
+    "seconds": 0.0002684949995455099,
+    "status": "full_evaluation_cap"
+  },
+  "inaccessible": {
+    "best_completed_feasible": null,
+    "cpu_seconds": 0.014051833999999985,
+    "evaluation_attempts": 1,
+    "evaluation_completed": 1,
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.0002473159999999419,
+        "call_seconds": 0.00024687299992365297,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "status": "completed"
+      },
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.013784417999999965,
+        "call_seconds": 0.01378088499950536,
+        "kind": "interval",
+        "status": "completed"
+      }
+    ],
+    "interval_attempts": 1,
+    "interval_completed": 1,
+    "maximum_corner_interval": {
+      "constraint": [
+        1.0000140238332874e-11,
+        1.0000140238332877e-11
+      ],
+      "feasible": false,
+      "gradient": [
+        [
+          1.1337496385726418,
+          1.1337496385726422
+        ],
+        [
+          -0.28863461231055243,
+          -0.2886346123105523
+        ],
+        [
+          -0.6636569649840706,
+          -0.6636569649840703
+        ]
+      ],
+      "interval_decimal_precision": 60,
+      "psi": [
+        -1.0351468943916462,
+        -1.0351468943916458
+      ],
+      "quadratic": [
+        0.6549999999999999,
+        0.6550000000000001
+      ],
+      "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+      "strictly_infeasible": true
+    },
+    "parameters": null,
+    "qualified": true,
+    "seconds": 0.014051893000214477,
+    "status": "infeasible"
+  },
+  "near_corner": {
+    "best_completed_feasible": null,
+    "cpu_seconds": 0.01430878499999999,
+    "evaluation_attempts": 2,
+    "evaluation_completed": 2,
+    "gap": 1.0700718089395879e-10,
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.00021112300000003525,
+        "call_seconds": 0.0002104499999404652,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "status": "completed"
+      },
+      {
+        "attempt": 2,
+        "call_cpu_seconds": 0.00011429899999992887,
+        "call_seconds": 0.00011404799988667946,
+        "constraint": 2.303282703578354,
+        "kind": "quadrature",
+        "log_rate": -1.2681358091967079,
+        "purpose": "initial_state",
+        "quadratic": 0.0,
+        "status": "completed"
+      },
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.013898426999999991,
+        "call_seconds": 0.013893339999413001,
+        "kind": "interval",
+        "status": "completed"
+      }
+    ],
+    "interval": {
+      "constraint": [
+        -9.999861416474546e-12,
+        -9.999861416474543e-12
+      ],
+      "feasible": true,
+      "gradient": [
+        [
+          1.1337496385726418,
+          1.1337496385726422
+        ],
+        [
+          -0.28863461231055243,
+          -0.2886346123105523
+        ],
+        [
+          -0.6636569649840706,
+          -0.6636569649840703
+        ]
+      ],
+      "interval_decimal_precision": 60,
+      "lagrangian": [
+        0.654999999892993,
+        0.6549999998929932
+      ],
+      "multiplier": 10.700846262288803,
+      "normal_cone_residual": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "psi": [
+        -1.0351468943916462,
+        -1.0351468943916458
+      ],
+      "quadratic": [
+        0.6549999999999999,
+        0.6550000000000001
+      ],
+      "residual_adjusted_lower": 0.654999999892993,
+      "residual_squared_upper": 0.0,
+      "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+      "strictly_infeasible": false,
+      "strong_convexity": 0.5
+    },
+    "interval_attempts": 1,
+    "interval_completed": 1,
+    "lower_bound": 0.654999999892993,
+    "multiplier": 10.700846262288803,
+    "parameters": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "quadratic": 0.655,
+    "qualified": true,
+    "seconds": 0.014308471000731515,
+    "status": "qualified_near_corner",
+    "upper_bound": 0.6550000000000001
+  },
+  "ordinary": {
+    "best_completed_feasible": {
+      "constraint": -1.0000045236324695e-10,
+      "parameters": [
+        0.3011285706328182,
+        0.3431605199813593,
+        0.7878282584310257
+      ],
+      "quadratic": 0.030457616860642345
+    },
+    "cpu_seconds": 0.017615945999999938,
+    "evaluation_attempts": 16,
+    "evaluation_completed": 16,
+    "free_coordinates": [
+      0,
+      1,
+      2
+    ],
+    "gap": 6.69143906950609e-12,
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.00013172500000002696,
+        "call_seconds": 0.000131433000206016,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "status": "completed"
+      },
+      {
+        "attempt": 2,
+        "call_cpu_seconds": 0.00023516800000000782,
+        "call_seconds": 0.0002341839999644435,
+        "constraint": 1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": -1.2681358091967079,
+        "purpose": "initial_state",
+        "quadratic": 0.0,
+        "status": "completed"
+      },
+      {
+        "attempt": 3,
+        "call_cpu_seconds": 0.00014970100000000208,
+        "call_seconds": 0.00015024100048321998,
+        "constraint": -1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.655,
+        "status": "completed"
+      },
+      {
+        "attempt": 4,
+        "call_cpu_seconds": 0.0002023500000000178,
+        "call_seconds": 0.00020227699951647082,
+        "constraint": 1.5203736521908238,
+        "kind": "quadrature",
+        "log_rate": -1.6368681095933546,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.1,
+        "status": "completed"
+      },
+      {
+        "attempt": 5,
+        "call_cpu_seconds": 0.00011338800000004756,
+        "call_seconds": 0.00011334600003465312,
+        "constraint": 0.3323573810169038,
+        "kind": "quadrature",
+        "log_rate": -0.44885183841943466,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.014431924803568417,
+        "status": "completed"
+      },
+      {
+        "attempt": 6,
+        "call_cpu_seconds": 0.00010301300000004066,
+        "call_seconds": 0.00010285100051987683,
+        "constraint": 0.02444853978869288,
+        "kind": "quadrature",
+        "log_rate": -0.14094299719122372,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.02888183390610191,
+        "status": "completed"
+      },
+      {
+        "attempt": 7,
+        "call_cpu_seconds": 0.00013944700000001475,
+        "call_seconds": 0.00013885399948776467,
+        "constraint": 0.00017988726570150604,
+        "kind": "quadrature",
+        "log_rate": -0.11667434466823234,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030450617971395557,
+        "status": "completed"
+      },
+      {
+        "attempt": 8,
+        "call_cpu_seconds": 9.690299999998153e-05,
+        "call_seconds": 9.683299958851421e-05,
+        "constraint": 4.798269572781066e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649493722948812,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030458171486615476,
+        "status": "completed"
+      },
+      {
+        "attempt": 9,
+        "call_cpu_seconds": 0.00014274100000000178,
+        "call_seconds": 0.00014235899925552076,
+        "constraint": 2.1787111004201165e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649467527364088,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.03045760228958033,
+        "status": "completed"
+      },
+      {
+        "attempt": 10,
+        "call_cpu_seconds": 0.00011052400000000073,
+        "call_seconds": 0.00011040200024581281,
+        "constraint": 3.2298608232395054e-12,
+        "kind": "quadrature",
+        "log_rate": -0.1164944574057607,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030457616853737202,
+        "status": "completed"
+      },
+      {
+        "attempt": 11,
+        "call_cpu_seconds": 9.588199999999159e-05,
+        "call_seconds": 9.57709999056533e-05,
+        "constraint": 4.440892098500626e-16,
+        "kind": "quadrature",
+        "log_rate": -0.11649445740253128,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.03045761685395091,
+        "status": "completed"
+      },
+      {
+        "attempt": 12,
+        "call_cpu_seconds": 0.00010778900000008029,
+        "call_seconds": 0.00010779900003399234,
+        "constraint": -1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.655,
+        "status": "completed"
+      },
+      {
+        "attempt": 13,
+        "call_cpu_seconds": 0.00012364399999997833,
+        "call_seconds": 0.00012304099982429761,
+        "constraint": -1.7714674171998013e-10,
+        "kind": "quadrature",
+        "log_rate": -0.1164944572253841,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030457616865804553,
+        "status": "completed"
+      },
+      {
+        "attempt": 14,
+        "call_cpu_seconds": 9.553099999992654e-05,
+        "call_seconds": 9.540999963064678e-05,
+        "constraint": -1.0000045236324695e-10,
+        "kind": "quadrature",
+        "log_rate": -0.11649445730253039,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030457616860642345,
+        "status": "completed"
+      },
+      {
+        "attempt": 15,
+        "call_cpu_seconds": 0.0001269779999999443,
+        "call_seconds": 0.00012644600064959377,
+        "constraint": -9.999068240063025e-11,
+        "kind": "quadrature",
+        "log_rate": -0.11649445730254016,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030457616860641672,
+        "status": "completed"
+      },
+      {
+        "attempt": 16,
+        "call_cpu_seconds": 0.00011526100000003314,
+        "call_seconds": 0.00011469899982330389,
+        "constraint": -1.0000045236324695e-10,
+        "kind": "quadrature",
+        "log_rate": -0.11649445730253039,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.030457616860642345,
+        "status": "completed"
+      },
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.014032364999999936,
+        "call_seconds": 0.014029760999619612,
+        "kind": "interval",
+        "status": "completed"
+      }
+    ],
+    "interval": {
+      "constraint": [
+        -1.000002489706472e-10,
+        -1.0000024897064717e-10
+      ],
+      "feasible": true,
+      "gradient": [
+        [
+          2.9720374994415493,
+          2.97203749944155
+        ],
+        [
+          -1.2900262666250666,
+          -1.2900262666250661
+        ],
+        [
+          -1.403501320277133,
+          -1.4035013202771325
+        ]
+      ],
+      "interval_decimal_precision": 60,
+      "lagrangian": [
+        0.03045761685395091,
+        0.030457616853950917
+      ],
+      "multiplier": 0.0669141723255599,
+      "normal_cone_residual": [
+        [
+          2.8476248117352107e-11,
+          2.8476248117352114e-11
+        ],
+        [
+          5.3270290674832924e-11,
+          5.3270290674832937e-11
+        ],
+        [
+          1.1337942790007319e-11,
+          1.1337942790007322e-11
+        ]
+      ],
+      "psi": [
+        0.11649445730253058,
+        0.11649445730253061
+      ],
+      "quadratic": [
+        0.030457616860642342,
+        0.03045761686064235
+      ],
+      "residual_adjusted_lower": 0.03045761685395091,
+      "residual_squared_upper": 3.7771695221316714e-21,
+      "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+      "strictly_infeasible": false,
+      "strong_convexity": 0.5
+    },
+    "interval_attempts": 1,
+    "interval_completed": 1,
+    "lower_bound": 0.03045761685395091,
+    "multiplier": 0.0669141723255599,
+    "parameters": [
+      0.3011285706328182,
+      0.3431605199813593,
+      0.7878282584310257
+    ],
+    "quadratic": 0.030457616860642345,
+    "qualified": true,
+    "raw_parameters": [
+      0.30112857064757886,
+      0.34316051994916263,
+      0.7878282584206255
+    ],
+    "repair_amount": 4.901763450589145e-11,
+    "seconds": 0.017619389000174124,
+    "snapped_coordinates": 0,
+    "solver_iterations": 8,
+    "solver_message": "Optimization terminated successfully",
+    "solver_success": true,
+    "status": "qualified",
+    "upper_bound": 0.03045761686064235
+  },
+  "real_work_failure": {
+    "best_completed_feasible": {
+      "constraint": -1.151641351794177,
+      "parameters": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "quadratic": 0.655
+    },
+    "cpu_seconds": 0.0006272190000000677,
+    "evaluation_attempts": 2,
+    "evaluation_completed": 1,
+    "failure": {
+      "message": "declared failure after real fast-path rate calculation",
+      "type": "ArithmeticError"
+    },
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.00042924599999993873,
+        "call_seconds": 0.0004282200006855419,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "status": "completed"
+      },
+      {
+        "attempt": 2,
+        "call_cpu_seconds": 0.00016645699999995323,
+        "call_seconds": 0.0001653930003158166,
+        "error": "declared failure after real fast-path rate calculation",
+        "error_type": "ArithmeticError",
+        "kind": "quadrature",
+        "purpose": "initial_state",
+        "status": "failed"
+      }
+    ],
+    "interval_attempts": 0,
+    "interval_completed": 0,
+    "parameters": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "quadratic": 0.655,
+    "qualified": false,
+    "seconds": 0.0006322190001810668,
+    "status": "failed"
+  },
+  "source_sha256": {
+    "PROTOCOL.json": "27f17ef947a03e6812fb7e0210f5b4e647e312f6a057a4211a3571d045e44530",
+    "check_fast.py": "14eae4352e65169f8f80e63d9ee9abba7121e01bfd22f7e8862d2fbb6a5d3afa",
+    "fast.py": "44a7bca584419a7753cd0d1a478978c59b9f001cd61dbc73994594796b9cc87d"
+  },
+  "status": "passed",
+  "wall_cap": {
+    "best_completed_feasible": {
+      "constraint": -1.151641351794177,
+      "parameters": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "quadratic": 0.655
+    },
+    "cpu_seconds": 0.0012621199999999222,
+    "evaluation_attempts": 3,
+    "evaluation_completed": 3,
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.00019505899999994192,
+        "call_seconds": 0.0001941049995366484,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "status": "completed"
+      },
+      {
+        "attempt": 2,
+        "call_cpu_seconds": 0.0002472860000000132,
+        "call_seconds": 0.00024622199998702854,
+        "constraint": 1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": -1.2681358091967079,
+        "purpose": "initial_state",
+        "quadratic": 0.0,
+        "status": "completed"
+      },
+      {
+        "attempt": 3,
+        "call_cpu_seconds": 0.00014107900000004392,
+        "call_seconds": 0.00014102800014370587,
+        "constraint": -1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "slsqp_constraint",
+        "quadratic": 0.655,
+        "status": "completed"
+      }
+    ],
+    "interval_attempts": 0,
+    "interval_completed": 0,
+    "parameters": [
+      0.0,
+      1.0,
+      1.0
+    ],
+    "quadratic": 0.655,
+    "qualified": false,
+    "seconds": 0.0012613250000867993,
+    "status": "wall_cap"
+  }
+}

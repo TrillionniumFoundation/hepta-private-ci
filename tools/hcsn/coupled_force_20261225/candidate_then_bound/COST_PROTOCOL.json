@@ -1,0 +1,10 @@
+{
+  "schema": "hepta.hcsn.rate-floor.interval-cost-ablation.v1",
+  "frozen_before_cost_ablation": true,
+  "selection": "All four starts, first and last ordinary target fractions(.1,.95), at their frozen fast_kkt candidate points: eight points.",
+  "repeats": 3,
+  "order_seed": 2026122622,
+  "methods": ["full_primal_dual_interval", "minimal_primal_only_interval"],
+  "purpose": "The formal SLSQP baseline reused an interval evaluator that computes gradients even when only primal feasibility is needed. Measure the genuine incremental qualification work rather than imply global bounds are computationally free.",
+  "rules": "Same immutable2304-term surrogate and exact candidate for each pair; CPU3 one thread; retain wall/process times and equality of primal interval ranges. No candidate or target changes, no new optimization-quality claim."
+}

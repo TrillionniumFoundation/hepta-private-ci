@@ -1,0 +1,204 @@
+{
+  "cases": 20,
+  "common_operator_setup_seconds": 0.20467240499965556,
+  "fresh_executions": 60,
+  "interval_cost_ablation": {
+    "distinct_points": 8,
+    "median_full_seconds": 0.18489287700049317,
+    "median_full_to_primal_cpu_ratio": 1.3186546191305955,
+    "median_full_to_primal_wall_ratio": 1.3348596348367208,
+    "median_primal_only_seconds": 0.13630910649953876,
+    "pairs": 24,
+    "scope": "Interval kernels only; setup excluded here. Formal paired panel separately includes common setup, per-problem preparation, search, interval work, and independent validation."
+  },
+  "limitations": [
+    "The candidate uses the same established SLSQP algorithm as the independent reference.",
+    "The reference primal interval evaluator also computes gradients. The separate minimal-primal ablation exposes nonzero global-bound overhead.",
+    "Fresh ordinary-case timings are single paired runs, not repeated performance distributions; edge cases can be slower.",
+    "Global bounds apply to the stored positive-quadrature surrogate; continuum checks are numerical qualifications, not interval integration proofs.",
+    "This edits three local neuron parameters to a supplied stationary rate floor; it does not solve network task credit assignment or replace BP training."
+  ],
+  "methods": {
+    "fast_kkt": {
+      "all_end_to_end_seconds": 4.928738623000754,
+      "all_preparation_seconds": 0.006029387001035502,
+      "all_solver_seconds": 3.425286944999243,
+      "all_validation_seconds": 1.4974222910004755,
+      "ordinary_medians": {
+        "cpu_seconds": 0.1654323480000004,
+        "end_to_end_seconds": 0.22421733349938222,
+        "evaluation_attempts": 15.5,
+        "interval_attempts": 1.0,
+        "interval_seconds": 0.16004415599991262,
+        "problem_setup_seconds": 0.00015428699998665252,
+        "search_seconds": 0.005077846999938629,
+        "seconds": 0.16553582200003802
+      },
+      "ordinary_validation_median": 0.056113982499937265,
+      "statuses": {
+        "already_feasible": 1,
+        "infeasible": 1,
+        "maximum_corner": 2,
+        "qualified": 16
+      }
+    },
+    "scalar_dual": {
+      "all_end_to_end_seconds": 9.356801737998467,
+      "all_preparation_seconds": 0.004107735998331918,
+      "all_solver_seconds": 7.7934828220013515,
+      "all_validation_seconds": 1.5592111799987833,
+      "ordinary_medians": {
+        "cpu_seconds": 0.3911848509999998,
+        "end_to_end_seconds": 0.46465997299992523,
+        "evaluation_attempts": 229.0,
+        "interval_attempts": 2.0,
+        "interval_seconds": 0.3299607809999543,
+        "problem_setup_seconds": 0.0001648520001253928,
+        "search_seconds": 0.07242511750064295,
+        "seconds": 0.39848979450016486
+      },
+      "ordinary_validation_median": 0.06460746550010299,
+      "statuses": {
+        "already_feasible": 1,
+        "infeasible": 1,
+        "maximum_corner": 2,
+        "qualified": 16
+      }
+    },
+    "slsqp": {
+      "all_end_to_end_seconds": 5.342640207997647,
+      "all_preparation_seconds": 0.0033313689991700812,
+      "all_solver_seconds": 3.3617664579996926,
+      "all_validation_seconds": 1.9775423809987842,
+      "ordinary_medians": {
+        "cpu_seconds": 0.16323454049999997,
+        "end_to_end_seconds": 0.2327472664992456,
+        "evaluation_attempts": 14.5,
+        "interval_attempts": 1.0,
+        "interval_seconds": 0.15731186800030628,
+        "problem_setup_seconds": 0.00012516400011008955,
+        "search_seconds": 0.005237982500148064,
+        "seconds": 0.16353362200015908
+      },
+      "ordinary_validation_median": 0.06256800600021961,
+      "statuses": {
+        "already_feasible": 1,
+        "infeasible": 1,
+        "maximum_corner": 2,
+        "qualified": 16
+      }
+    }
+  },
+  "ordinary_cases": 16,
+  "outer_harness_remainder_seconds": 1.0971055310028532,
+  "paired_ordinary": {
+    "scalar_dual": {
+      "all20_solver_faster_count": 18,
+      "cpu_seconds": {
+        "count": 16,
+        "faster_count": 16,
+        "median_ratio": 0.40402891955267173
+      },
+      "end_to_end_seconds": {
+        "count": 16,
+        "faster_count": 16,
+        "median_ratio": 0.4894643543574335
+      },
+      "interval_seconds": {
+        "count": 16,
+        "faster_count": 16,
+        "median_ratio": 0.48539780002973254
+      },
+      "search_seconds": {
+        "count": 16,
+        "faster_count": 16,
+        "median_ratio": 0.06606378553070977
+      },
+      "seconds": {
+        "count": 16,
+        "faster_count": 16,
+        "median_ratio": 0.40078152453414617
+      }
+    },
+    "slsqp": {
+      "all20_solver_faster_count": 13,
+      "cpu_seconds": {
+        "count": 16,
+        "faster_count": 10,
+        "median_ratio": 0.9573927746444373
+      },
+      "end_to_end_seconds": {
+        "count": 16,
+        "faster_count": 11,
+        "median_ratio": 0.9490068591381694
+      },
+      "interval_seconds": {
+        "count": 16,
+        "faster_count": 9,
+        "median_ratio": 0.9547889019416982
+      },
+      "search_seconds": {
+        "count": 16,
+        "faster_count": 10,
+        "median_ratio": 0.9381026502063745
+      },
+      "seconds": {
+        "count": 16,
+        "faster_count": 10,
+        "median_ratio": 0.9563538930064854
+      }
+    }
+  },
+  "panel_seconds": 20.929958504999377,
+  "quality": {
+    "continuous_validation_count": 57,
+    "free_coordinate_counts": [
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      1
+    ],
+    "max_log_rate_bvp_difference": 8.926193117986259e-14,
+    "max_log_rate_refinement": 5.684341886080802e-14,
+    "max_quadratic_difference_to_scalar_dual": 4.102451142684593e-09,
+    "max_quadratic_difference_to_slsqp": 7.771561172376096e-16,
+    "maximum_fast_gap": 1.3365397677489457e-10,
+    "snapped_cases": [
+      {
+        "case": "weak_force_fraction_0.95",
+        "coordinates": 2
+      },
+      {
+        "case": "unequal_force_fraction_0.95",
+        "coordinates": 1
+      },
+      {
+        "case": "near_trigger_fraction_0.7",
+        "coordinates": 1
+      },
+      {
+        "case": "near_trigger_fraction_0.95",
+        "coordinates": 2
+      }
+    ]
+  },
+  "schema": "hepta.hcsn.candidate-then-bound.summary.v1",
+  "source_sha256": {
+    "COST_CHECKS.json": "7b9924c7451b66407968c4adba00557ff6c8688aa275ade8f93468734948d474",
+    "RESULTS_CPU3.json": "b58e7fc01665bf7bbe372bbde48e35e13334b62da9ba865cf211b0aff7afd7cd",
+    "summarize.py": "5c0987b9980a35b13d6c264f1fbe55044fc9c5adc02204876ae1abbb8e7e4985"
+  },
+  "status": "passed"
+}

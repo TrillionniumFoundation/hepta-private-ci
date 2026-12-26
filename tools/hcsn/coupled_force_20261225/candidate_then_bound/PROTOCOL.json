@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.hcsn.rate-floor-fast.frozen-protocol.v1",
+  "frozen_before_formal_replay": true,
+  "cases": "Exactly all20 designs from ../rate_floor_edit/RESULTS_CPU3.json; no new target selection or dropped cases.",
+  "operator": {"top": 0.8, "reset": 0.3, "sigma": 0.4, "order": 48},
+  "methods": ["scalar_dual", "fast_kkt", "slsqp"],
+  "method_order_seed": 2026122621,
+  "tolerance": 1e-8,
+  "max_calls": 1000,
+  "max_seconds": 30,
+  "candidate": "Same SLSQP settings as independent oracle; explicit proposal snapping at1e-12 with fresh feasibility evaluation; repair to a1e-10 log-rate margin or one quarter of remaining corner slack.",
+  "multiplier": "Nonnegative least-squares stationary multiplier on strictly free coordinates; corner fallback. Accuracy affects tightness only; the residual-corrected interval bound remains the acceptance criterion.",
+  "qualification": "A single60-digit interval evaluation supplies both primal feasibility/upper cost and residual-adjusted dual lower bound. No raw SLSQP success or multiplier estimate alone establishes correctness.",
+  "timing": "CPU3, one BLAS thread, seeded method-order permutation per case. Rerun all three methods in this panel; report search and interval times separately, retain every cost and failure.",
+  "validation": "Same192-order and independent BVP floor checks as original panel.",
+  "scope": "Engineering improvement of a local convex weight-edit solver using established SLSQP; not a new task-training algorithm or a foundation-model BP replacement."
+}

@@ -1,0 +1,507 @@
+{
+  "median_full_seconds": 0.18489287700049317,
+  "median_full_to_primal_wall_ratio": 1.3348596348367208,
+  "median_primal_only_seconds": 0.13630910649953876,
+  "protocol": {
+    "frozen_before_cost_ablation": true,
+    "methods": [
+      "full_primal_dual_interval",
+      "minimal_primal_only_interval"
+    ],
+    "order_seed": 2026122622,
+    "purpose": "The formal SLSQP baseline reused an interval evaluator that computes gradients even when only primal feasibility is needed. Measure the genuine incremental qualification work rather than imply global bounds are computationally free.",
+    "repeats": 3,
+    "rules": "Same immutable2304-term surrogate and exact candidate for each pair; CPU3 one thread; retain wall/process times and equality of primal interval ranges. No candidate or target changes, no new optimization-quality claim.",
+    "schema": "hepta.hcsn.rate-floor.interval-cost-ablation.v1",
+    "selection": "All four starts, first and last ordinary target fractions(.1,.95), at their frozen fast_kkt candidate points: eight points."
+  },
+  "rows": [
+    {
+      "case": "nominal_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.22765658899999985,
+          "seconds": 0.22766040900023654
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.14341120500000004,
+          "seconds": 0.14373976800015953
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.583837320510938,
+      "repeat": 0
+    },
+    {
+      "case": "nominal_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.15569060199999996,
+          "seconds": 0.1556935179996799
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.15403663,
+          "seconds": 0.1540310820000741
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.0107928606227996,
+      "repeat": 1
+    },
+    {
+      "case": "nominal_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.15946637799999985,
+          "seconds": 0.15946982099922025
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.12635436299999991,
+          "seconds": 0.12638815799982694
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.26174653957247,
+      "repeat": 2
+    },
+    {
+      "case": "nominal_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.15971374299999996,
+          "seconds": 0.15981633999945188
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.13950765500000006,
+          "seconds": 0.14000139599920658
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.1415339029930645,
+      "repeat": 0
+    },
+    {
+      "case": "nominal_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.15862881099999981,
+          "seconds": 0.15874260700002196
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.13881925800000028,
+          "seconds": 0.1388196230000176
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.1435170588238943,
+      "repeat": 1
+    },
+    {
+      "case": "nominal_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.1621231879999998,
+          "seconds": 0.16216027299924463
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.12086194299999997,
+          "seconds": 0.12088724699970044
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.3414175359593263,
+      "repeat": 2
+    },
+    {
+      "case": "weak_force_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.20146985399999995,
+          "seconds": 0.23487019700041856
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.11611686600000004,
+          "seconds": 0.1161246689989639
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 2.022569356064336,
+      "repeat": 0
+    },
+    {
+      "case": "weak_force_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.183060561,
+          "seconds": 0.183183471999655
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.12836031599999975,
+          "seconds": 0.12850766900010058
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.425467238064303,
+      "repeat": 1
+    },
+    {
+      "case": "weak_force_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.15630664900000024,
+          "seconds": 0.15690092899967567
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.119896051,
+          "seconds": 0.11990521299958345
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.308541347574444,
+      "repeat": 2
+    },
+    {
+      "case": "weak_force_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.1895799199999999,
+          "seconds": 0.18969321099939407
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.18712329200000033,
+          "seconds": 0.18726590699952794
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.0129618040932151,
+      "repeat": 0
+    },
+    {
+      "case": "weak_force_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.2133941840000002,
+          "seconds": 0.21414684699993813
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.13347462000000032,
+          "seconds": 0.1337985899990599
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.6005164703263521,
+      "repeat": 1
+    },
+    {
+      "case": "weak_force_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.2549179739999996,
+          "seconds": 0.25497099600033835
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.23232297499999977,
+          "seconds": 0.23242598799879488
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.0969986540474999,
+      "repeat": 2
+    },
+    {
+      "case": "unequal_force_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.18938101699999965,
+          "seconds": 0.2228592290011875
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.15135427000000057,
+          "seconds": 0.15214861899949028
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.4647469721820747,
+      "repeat": 0
+    },
+    {
+      "case": "unequal_force_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.25146838700000007,
+          "seconds": 0.25155956399976276
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.1290755249999993,
+          "seconds": 0.12906859900067502
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.9490376896277235,
+      "repeat": 1
+    },
+    {
+      "case": "unequal_force_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.22364886599999956,
+          "seconds": 0.22368151299997407
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.16770002500000025,
+          "seconds": 0.16839661300036823
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.3283017337141154,
+      "repeat": 2
+    },
+    {
+      "case": "unequal_force_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.22968408299999954,
+          "seconds": 0.22979207600110385
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.14339917700000004,
+          "seconds": 0.14369435200023872
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.5991726383283464,
+      "repeat": 0
+    },
+    {
+      "case": "unequal_force_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.18658291199999955,
+          "seconds": 0.18660228200133133
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.13299078800000075,
+          "seconds": 0.13368779200027348
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.395806447315321,
+      "repeat": 1
+    },
+    {
+      "case": "unequal_force_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.25190717700000054,
+          "seconds": 0.2787056010001834
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.13987464800000016,
+          "seconds": 0.1398921350009914
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.9922892805818442,
+      "repeat": 2
+    },
+    {
+      "case": "near_trigger_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.17468129500000007,
+          "seconds": 0.17556908699953055
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.1531354149999995,
+          "seconds": 0.15341524700124864
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.1444044215377212,
+      "repeat": 0
+    },
+    {
+      "case": "near_trigger_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.1531634610000001,
+          "seconds": 0.15316942099889275
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.14157090299999986,
+          "seconds": 0.14157779600100184
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.0818745970435144,
+      "repeat": 1
+    },
+    {
+      "case": "near_trigger_fraction_0.1",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.13395537099999988,
+          "seconds": 0.13402368099923478
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.1210248389999995,
+          "seconds": 0.12104769899997336
+        }
+      },
+      "order": [
+        "full_primal_dual_interval",
+        "minimal_primal_only_interval"
+      ],
+      "ratio": 1.1071972627853444,
+      "repeat": 2
+    },
+    {
+      "case": "near_trigger_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.14616416399999999,
+          "seconds": 0.14617518199884216
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.13259259099999987,
+          "seconds": 0.13306020500021987
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.098564232623876,
+      "repeat": 0
+    },
+    {
+      "case": "near_trigger_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.19627259100000138,
+          "seconds": 0.19940950599993812
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.10871867300000027,
+          "seconds": 0.10875731499982066
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.8335272988328826,
+      "repeat": 1
+    },
+    {
+      "case": "near_trigger_fraction_0.95",
+      "identical_primal_ranges": true,
+      "measurements": {
+        "full_primal_dual_interval": {
+          "cpu_seconds": 0.1552418270000011,
+          "seconds": 0.15524728200034588
+        },
+        "minimal_primal_only_interval": {
+          "cpu_seconds": 0.10555928099999967,
+          "seconds": 0.10562330699940503
+        }
+      },
+      "order": [
+        "minimal_primal_only_interval",
+        "full_primal_dual_interval"
+      ],
+      "ratio": 1.469820311545636,
+      "repeat": 2
+    }
+  ],
+  "source_sha256": {
+    "COST_PROTOCOL.json": "1e406e37d5a303c28b3ddc950c1fa19b1f4d0159de290fecdcb6b2bc2f742d84",
+    "RESULTS_CPU3.json": "b58e7fc01665bf7bbe372bbde48e35e13334b62da9ba865cf211b0aff7afd7cd",
+    "cost_check.py": "df3a1d58cefe91c5513914dda91054f98acb583cb0feb813b2b87c24591076cf",
+    "primal_interval.py": "b7c04980e3bfa7beffcbda315215651b5456e6e94ba1181b8c90b17cd068018c"
+  },
+  "status": "passed"
+}
