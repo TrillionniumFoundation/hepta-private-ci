@@ -93,3 +93,483 @@
 +    prefix, meta = remember(OLD_PREFIX, FIRST_PREFIX, DEADLINE, FIRST_PREFIX["bytes"], True)
 +    need(row["pin"] == FIRST_PREFIX and row["metadata"] == meta and row["not_accepted"] is True,
           "same_original_unaccepted_prefix")
+     STATE["original_before"] = dict(OLD_INPUTS)
+     STATE["original_H"] = H
+     return prefix, job["url"]
+ 
+ 
++def resume_evidence(url):
++    binding = AUTH["resume_failure"]
++    H = binding["H"]
++    need(binding["accepted_by_Root"] is True
++         and binding["publication"] == "571968ddaee8d1c770d7763d241e10a7e7ed0ab0"
++         and H["job_id"] == "1a2b2848821-d253-2fa6f"
++         and H["request_digest"] == "e63cad40b9ae7ec9dd2818b040cd91c1dac12c2fb26681d3d677c2eba8a01d41"
++         and H["exit_code"] == 1 and all(H[k] is True for k in ("complete", "durable", "terminal")),
++         "closed_connection_reset_H")
++    raw, _ = remember(RESUME / "run_v1/OUTPUT_MANIFEST.json", binding["manifest_pin"],
++                      DEADLINE, 65536, True)
++    mf = json.loads(raw)
++    names = {"run_v1/RESULT.json", "run_v1/JOB.json",
++             "wheelhouse_v1/" + FILENAME, "wheelhouse_v1/" + FILENAME + ".prefix"} | {
++        "run_v1/commands/acquire_ort_resume." + suffix for suffix in
++        ("argv.json", "stdin.bin", "stdout.bin", "stderr.bin", "receipt.json")}
++    need(mf["schema"] == "hepta.minilm.ort-acquisition-output-manifest.v1"
++         and mf["scope"] == str(RESUME) and set(mf["files"]) == names
++         and mf["complete_wheel_inventory"] is True
++         and mf["installations"] == mf["forwards"] == 0, "exact_failed_resume_inventory")
++    values = {}
++    for name in sorted(names):
++        kept = name.endswith(".json") or name.endswith(".stdout.bin") or name == "wheelhouse_v1/" + FILENAME
++        raw, _ = remember(RESUME / name, mf["files"][name], DEADLINE, FULL["bytes"], kept)
++        if name.endswith(".json") or name.endswith(".stdout.bin"):
++            values[name] = json.loads(raw)
++        elif name == "wheelhouse_v1/" + FILENAME:
++            prefix = raw
++    result = values["run_v1/RESULT.json"]
++    receipt = values["run_v1/commands/acquire_ort_resume.receipt.json"]
++    response = values["run_v1/commands/acquire_ort_resume.stdout.bin"]
++    job = values["run_v1/JOB.json"]
++    need(mf["files"]["run_v1/RESULT.json"] == binding["result_pin"]
++         and mf["files"]["run_v1/JOB.json"] == binding["job_pin"]
++         and mf["files"]["run_v1/commands/acquire_ort_resume.receipt.json"] == binding["receipt_pin"]
++         and mf["files"]["run_v1/commands/acquire_ort_resume.stdout.bin"] == binding["stdout_pin"],
++         "explicit_failed_resume_originals")
++    need(result["schema"] == "hepta.minilm.ort-prefix-acquisition-result.v1"
++         and result["passed"] is False and result["first_error"] is not None
++         and not result["cleanup_errors"] and not result["python_cleanup"]
++         and result["wheel_accepted_for_future_deployment"] is False
++         and result["installation_attempts"] == result["numeric_forward_calls"] == result["retries"] == 0
++         and result["numeric_epoch_admitted"] is False
++         and result["original_before"] == result["original_after"]
++         and result["source_before"] == result["source_after"]
++         and result["owner_runtime_before"] == result["owner_runtime_after"],
++         "failed_resume_identity_closure_not_success")
++    prior_freeze, prior_pin, _ = support.read_json(SOURCE / "PRIOR_SOURCE_FREEZE.json", DEADLINE, 65536)
++    need(result["source_freeze"] == prior_pin
++         and {name: row["pin"] for name, row in result["source_before"].items()} == prior_freeze["files"],
++         "same_failed_resume_source")
++    remember(RESUME / "source_v1/SOURCE_FREEZE.json", prior_pin, DEADLINE, 65536)
++    for name, expected in sorted(prior_freeze["files"].items()):
++        need(name and "/" not in name and "\\" not in name and name not in (".", ".."), "prior_source_name")
++        _, meta = remember(RESUME / "source_v1" / name, expected, DEADLINE, 1 << 20)
++        need(result["source_before"][name] == {"pin": expected, "metadata": meta}, "prior_source_current")
++    need(all(OLD_INPUTS.get(path) == row for path, row in result["original_before"].items()),
++         "first_failure_inputs_still_same")
++    need(len(result["commands"]) == 1 and result["commands"][0]["name"] == "acquire_ort_resume"
++         and result["commands"][0]["receipt"] == receipt
++         and result["commands"][0]["receipt_pin"] == binding["receipt_pin"]
++         and receipt["started"] is True and receipt["passed"] is False and receipt["returncode"] == 1
++         and receipt["first_error"]["message"] == "child_exit_nonzero"
++         and receipt["wait_returned"] is True and receipt["waitpid_ECHILD"] is True
++         and receipt["process_group_absent"] is True and receipt["cleanup_error"] is None
++         and receipt["eof"] == {"stdout": True, "stderr": True}
++         and receipt["linux_subreaper"]["restored"] is True, "fully_closed_failed_resume_owner")
++    need(job["schema"] == "hepta.minilm.ort-resume-job.v1" and job["url"] == url
++         and job["full"] == FULL and job["prefix"] == FIRST_PREFIX
++         and job["sources"] == prior_freeze["files"]
++         and job["output"] == str(RESUME / "wheelhouse_v1" / FILENAME)
++         and response["job_pin"] == binding["job_pin"], "same_original_job_and_URL")
++    need(response["schema"] == "hepta.minilm.ort-resume-response.v1" and response["complete"] is False
++         and response["error"]["type"] == "ConnectionResetError" and not response["cleanup_errors"]
++         and response["request_attempts"] == 1 and response["response_status"] == 206
++         and response["range"] == "bytes=1572864-"
++         and response["response_headers"]["Content-Range"] == ["bytes 1572864-17097530/17097531"]
++         and response["network_bytes"] == 3407872 and response["seed_bytes"] == FIRST_PREFIX["bytes"]
++         and response["written_bytes"] == PREFIX["bytes"] and response["written_sha256"] == PREFIX["sha256"]
++         and response["redirects_followed"] == response["retries"] == 0
++         and response["default_https_verified"] is True
++         and response["source_before"] == response["source_after"] == result["source_before"],
++         "actual_connection_reset_partial")
++    target = RESUME / "wheelhouse_v1" / FILENAME
++    need(mf["files"]["wheelhouse_v1/" + FILENAME] == PREFIX
++         and mf["files"]["wheelhouse_v1/" + FILENAME + ".prefix"] == FIRST_PREFIX
++         and result["wheel_observation"] == {"path": str(target), **OLD_INPUTS[str(target)]},
++         "same_complete_observed_partial_file")
++    STATE["resume_H"] = H
++    STATE["resume_failure"] = {"publication": binding["publication"], "result_pin": binding["result_pin"],
++        "manifest_pin": binding["manifest_pin"], "stdout_pin": binding["stdout_pin"],
++        "partial_path": str(target), "partial": OLD_INPUTS[str(target)],
++        "original_response_error": response["error"], "accepted_as_complete_wheel": False}
++    return prefix
++
++
+ def put(path, value):
+     before = len(io.CLEANUP)
+     io.write_json(path, value)
+@@ -209,7 +314,8 @@
+ 
+ def phases():
+     STATE["owner_runtime_before"] = current_owner(DEADLINE)
+-    prefix, url = original_evidence()
++    _, url = original_evidence()
++    prefix = resume_evidence(url)
+     import ort_response
+     ort_response.url_gate(url)
+     import owned_command as owner
+@@ -220,10 +326,11 @@
+     pin, _, meta = io.read_file(COPIED, DEADLINE, PREFIX["bytes"])
+     need(pin == PREFIX, "new_copy_complete_prefix")
+     STATE["copied_prefix"] = {"path": str(COPIED), "pin": pin, "metadata": meta}
+-    job = {"schema": "hepta.minilm.ort-resume-job.v1", "url": url,
++    job = {"schema": "hepta.minilm.ort-segmented-job.v1", "url": url,
+         "full": FULL, "prefix": PREFIX, "copied_prefix": str(COPIED),
+         "copied_prefix_metadata": meta, "output": str(TARGET),
+-        "deadline": min(DEADLINE, time.monotonic() + 900), "sources": FREEZE["files"]}
++        "deadline": min(DEADLINE, time.monotonic() + 900), "sources": FREEZE["files"],
++        "segments": ort_response.fixed_segments(), "segment_seconds": 60}
+     put(OUTPUT / "JOB.json", job)
+     job_pin = io.file_identity(OUTPUT / "JOB.json", DEADLINE, 65536)
+     argv = [sys.executable, "-I", "-S", "-B", str(SOURCE / "ort_response.py"),
+@@ -231,7 +338,7 @@
+     env = {"PATH": "/usr/bin:/bin", "HOME": str(OUTPUT / "home"),
+         "TMPDIR": str(OUTPUT / "tmp"), "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8",
+         "TZ": "UTC", "PYTHONDONTWRITEBYTECODE": "1"}
+-    command = {"name": "acquire_ort_resume", "attempted": True, "receipt": None,
++    command = {"name": "acquire_ort_segments", "attempted": True, "receipt": None,
+                "receipt_pin": None, "job_pin": job_pin}
+     STATE["commands"].append(command)
+     primary = None
+@@ -241,24 +348,28 @@
+             disk_root=ROOT, disk_limit=64 << 20, disk_measure=disk)
+         response = json.loads(result["stdout"])
+         STATE["response"] = response
+-        need(response["schema"] == "hepta.minilm.ort-resume-response.v1"
++        need(response["schema"] == "hepta.minilm.ort-segmented-response.v1"
+              and response["job_pin"] == job_pin and response["complete"] is True
+-             and response["request_attempts"] == 1 and response["redirects_followed"] == 0
++             and response["request_attempts"] == response["completed_segments"] == 24
++             and response["redirects_followed"] == 0
+              and response["retries"] == response["numeric_forwards"] == response["installation_attempts"] == 0
+              and response["default_https_verified"] is True
+              and response["written_bytes"] == FULL["bytes"]
+              and response["written_sha256"] == FULL["sha256"], "one_complete_fixed_response")
+-        mode = response["response_status"]
+-        need(mode in (200, 206) and response["network_bytes"] == FULL["bytes"] - (PREFIX["bytes"] if mode == 206 else 0)
+-             and response["seed_bytes"] == (PREFIX["bytes"] if mode == 206 else 0),
+-             "correct_full_or_suffix_assembly")
++        need(response["segments_expected"] == job["segments"] and len(response["segments"]) == 24
++             and all({key: row[key] for key in ("index", "start", "end")} == expected
++                     and row["complete"] is True and row["response_status"] == 206
++                     and row["eof_observed"] is True and row["response_closed"] is True
++                     for row, expected in zip(response["segments"], job["segments"]))
++             and response["network_bytes"] == FULL["bytes"] - PREFIX["bytes"]
++             and response["seed_bytes"] == PREFIX["bytes"], "exact_twenty_four_segment_assembly")
+     except BaseException as exc:
+         primary = exc
+         raise
+     finally:
+         try:
+             receipt, pin, _ = support.read_json(
+-                OUTPUT / "commands" / "acquire_ort_resume.receipt.json", FINAL, 2 << 20)
++                OUTPUT / "commands" / "acquire_ort_segments.receipt.json", FINAL, 2 << 20)
+             command["receipt"], command["receipt_pin"] = receipt, pin
+         except BaseException as exc:
+             STATE["cleanup_errors"].append({"phase": "owner_receipt", "type": type(exc).__name__, "message": str(exc)})
+@@ -285,7 +396,7 @@
+     try:
+         observed = {}
+         for path, before in sorted(OLD_INPUTS.items()):
+-            pin, _, meta = io.read_file(Path(path), FINAL, 4 << 20)
++            pin, _, meta = io.read_file(Path(path), FINAL, FULL["bytes"])
+             observed[path] = {"pin": pin, "metadata": meta}
+             need(observed[path] == before, "original_after_unchanged:" + path)
+         STATE["original_after"] = observed
+@@ -345,7 +456,7 @@
+             need(entries.get("wheelhouse_v1/" + FILENAME) == FULL
+                  and entries.get("wheelhouse_v1/" + FILENAME + ".prefix") == PREFIX,
+                  "final_manifest_exact_wheel_and_prefix")
+-        put(OUTPUT / "OUTPUT_MANIFEST.json", {"schema": "hepta.minilm.ort-acquisition-output-manifest.v1",
++        put(OUTPUT / "OUTPUT_MANIFEST.json", {"schema": "hepta.minilm.ort-segmented-output-manifest.v1",
+             "scope": str(ROOT), "files": entries, "complete_wheel_inventory": no_possible_child_writer,
+             "installations": 0, "forwards": 0})
+         need(not io.CLEANUP, "late_output_cleanup")
+--- a/source/ort_response.py
++++ b/source/ort_response.py
+@@ -1,4 +1,4 @@
+-"""One fixed ORT wheel response: exact 206 suffix or explicit complete 200."""
++"""Twenty-four fixed, disjoint ORT ranges; one attempt each, no automatic replay."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -11,12 +11,12 @@
+ import urllib.parse
+ import urllib.request
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3")
+ SOURCE = ROOT / "source_v1"
+ OUTPUT = ROOT / "run_v1"
+ FILENAME = "onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+ FULL = {"bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
+-PREFIX = {"bytes": 1572864, "sha256": "af7b18139927f60e85df864632b27b73b5543438adf9d2ec4f8d671c93698805"}
++PREFIX = {"bytes": 4980736, "sha256": "d8a12c6efe22f07437964a2383e9f2ed9d3e548bed24b6ed105911c105824e3c"}
+ COPIED = ROOT / "wheelhouse_v1" / (FILENAME + ".prefix")
+ TARGET = ROOT / "wheelhouse_v1" / FILENAME
+ 
+@@ -53,21 +53,36 @@
+          and value.path.rsplit("/", 1)[-1] == FILENAME, "exact_original_public_file_url")
+ 
+ 
++SEGMENT_BYTES = 524288
++SEGMENT_COUNT = 24
++SEGMENT_SECONDS = 60
++
++
++def fixed_segments():
++    rows = [{"index": i, "start": start, "end": min(start + SEGMENT_BYTES, FULL["bytes"]) - 1}
++            for i, start in enumerate(range(PREFIX["bytes"], FULL["bytes"], SEGMENT_BYTES))]
++    need(len(rows) == SEGMENT_COUNT and rows[0]["start"] == PREFIX["bytes"]
++         and rows[-1]["end"] + 1 == FULL["bytes"], "fixed_disjoint_range_cover")
++    return rows
++
++
+ def main():
+     began = time.monotonic()
+     need(len(sys.argv) == 3 and sys.argv[1] == str(OUTPUT / "JOB.json"), "one_fixed_job")
+     raw, job_pin, _ = read_fixed(Path(sys.argv[1]), 65536, began + 15)
+     need(job_pin["sha256"] == sys.argv[2], "exact_job_hash")
+     job = json.loads(raw)
+-    need(job["schema"] == "hepta.minilm.ort-resume-job.v1"
++    segments = fixed_segments()
++    need(job["schema"] == "hepta.minilm.ort-segmented-job.v1"
+          and job["full"] == FULL and job["prefix"] == PREFIX
+          and job["copied_prefix"] == str(COPIED) and job["output"] == str(TARGET)
++         and job["segments"] == segments and job["segment_seconds"] == SEGMENT_SECONDS
+          and type(job["deadline"]) in (int, float)
+          and began < job["deadline"] <= began + 901, "fixed_job_contract")
+     deadline = job["deadline"]
+     sources = {}
+     total = 0
+-    need(type(job["sources"]) is dict and 1 <= len(job["sources"]) <= 8, "bounded_sources")
++    need(type(job["sources"]) is dict and len(job["sources"]) == 8, "exact_eight_sources")
+     for name, expected in sorted(job["sources"].items()):
+         need(name and "/" not in name and "\\" not in name and name not in (".", ".."), "source_name")
+         source_raw, actual, meta = read_fixed(SOURCE / name, 1 << 20, deadline)
+@@ -79,17 +94,17 @@
+     need(prefix_pin == PREFIX and prefix_meta == job["copied_prefix_metadata"], "copied_prefix_exact")
+     need(TARGET.parent.resolve(strict=True) == TARGET.parent
+          and not TARGET.exists() and not TARGET.is_symlink(), "create_only_new_wheel")
+-    record = {"schema": "hepta.minilm.ort-resume-response.v1", "complete": False,
+-        "job_pin": job_pin, "url": job["url"], "range": "bytes=1572864-",
++    record = {"schema": "hepta.minilm.ort-segmented-response.v1", "complete": False,
++        "job_pin": job_pin, "url": job["url"], "segments_expected": segments, "segments": [],
+         "started_ns": time.monotonic_ns(), "source_before": sources, "source_after": None,
+-        "request_attempts": 0, "response_status": None, "response_headers": None,
+-        "mode": None, "network_bytes": 0, "network_read_calls": 0,
++        "request_attempts": 0, "completed_segments": 0,
++        "network_bytes": 0, "network_read_calls": 0,
+         "copied_prefix": {"pin": prefix_pin, "metadata": prefix_meta},
+         "seed_bytes": 0, "written_bytes": 0, "written_sha256": None,
+         "output": str(TARGET), "error": None, "cleanup_errors": [],
+         "default_https_verified": False, "redirects_followed": 0, "retries": 0,
+         "numeric_forwards": 0, "installation_attempts": 0}
+-    response = stream = None
++    stream = None
+     output_hash = sha256()
+     first = None
+ 
+@@ -97,17 +112,22 @@
+         def redirect_request(self, request, fp, code, message, headers, newurl):
+             record["redirect_rejected"] = {"status": code,
+                 "location_sha256": sha256(newurl.encode()).hexdigest()}
+-            raise RuntimeError("single_request_redirect_rejected")
++            raise RuntimeError("single_segment_redirect_rejected")
+ 
+-    def check():
+-        need(time.monotonic() < deadline, "single_response_deadline")
++    def check(segment_deadline=None):
++        need(time.monotonic() < deadline, "segmented_total_deadline")
++        need(segment_deadline is None or time.monotonic() < segment_deadline,
++             "fixed_segment_deadline")
+ 
+-    def write(data):
++    def write(data, row=None, digest=None):
+         need(len(data) <= FULL["bytes"] - record["written_bytes"], "exact_output_byte_cap")
+         count = stream.write(data)
+         need(type(count) is int and 0 <= count <= len(data), "bounded_write_count")
+         output_hash.update(data[:count])
+         record["written_bytes"] += count
++        if row is not None:
++            row["written_bytes"] += count
++            digest.update(data[:count])
+         need(count == len(data), "complete_output_write")
+ 
+     try:
+@@ -118,52 +138,98 @@
+                          "trust_store_frozen": False}
+         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(),
+                                              urllib.request.HTTPSHandler(context=context))
+-        request = urllib.request.Request(job["url"], headers={
+-            "Range": record["range"], "Accept-Encoding": "identity",
+-            "User-Agent": "hepta-fixed-minilm-ort-resume/1"})
+-        record["request_attempts"] = 1
+-        response = opener.open(request, timeout=min(10, deadline - time.monotonic()))
+-        check()
+-        need(response.url == job["url"], "same_original_response_url")
+-        status = response.status
+-        record["response_status"] = status
+-        record["response_headers"] = {name: response.headers.get_all(name, [])
+-            for name in ("Content-Length", "Content-Range", "Content-Encoding", "ETag", "Last-Modified")}
+-        enc = response.headers.get_all("Content-Encoding", [])
+-        need(enc in ([], ["identity"]), "identity_response_encoding")
+-        ranges = response.headers.get_all("Content-Range", [])
+-        lengths = response.headers.get_all("Content-Length", [])
+-        if status == 206:
+-            need(ranges == ["bytes 1572864-17097530/17097531"], "exact_suffix_content_range")
+-            expected_network = FULL["bytes"] - PREFIX["bytes"]
+-            record["mode"] = "206_append_verified_prefix"
+-        elif status == 200:
+-            need(not ranges, "whole_response_has_no_content_range")
+-            expected_network = FULL["bytes"]
+-            record["mode"] = "200_fresh_full_response_prefix_copy_retained"
+-        else:
+-            raise RuntimeError("only_exact_206_or_complete_200")
+-        need(not lengths or (len(lengths) == 1 and lengths[0].isdecimal()
+-             and int(lengths[0]) == expected_network), "exact_response_length_if_declared")
+-        record["expected_network_bytes"] = expected_network
+-        record["default_https_verified"] = True
+         stream = os.fdopen(os.open(TARGET, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600),
+                            "wb", buffering=0)
+-        if status == 206:
+-            write(prefix)
+-            record["seed_bytes"] = PREFIX["bytes"]
+-        while True:
++        write(prefix)
++        record["seed_bytes"] = PREFIX["bytes"]
++        for segment in segments:
+             check()
+-            remaining = expected_network - record["network_bytes"]
+-            record["network_read_calls"] += 1
+-            need(record["network_read_calls"] <= 512, "network_read_call_cap")
+-            chunk = response.read(min(65536, remaining + 1))
+-            record["network_bytes"] += len(chunk)
+-            need(record["network_bytes"] <= expected_network, "exact_network_byte_cap")
+-            if not chunk:
+-                break
+-            write(chunk)
+-        need(record["network_bytes"] == expected_network
++            need(record["written_bytes"] == segment["start"], "sequential_exact_range_start")
++            expected_network = segment["end"] - segment["start"] + 1
++            segment_deadline = min(deadline, time.monotonic() + SEGMENT_SECONDS)
++            row = {**segment, "range": "bytes=%d-%d" % (segment["start"], segment["end"]),
++                "expected_network_bytes": expected_network, "deadline": segment_deadline,
++                "request_attempted": False, "response_status": None, "response_headers": None,
++                "network_bytes": 0, "network_read_calls": 0, "written_bytes": 0,
++                "written_sha256": None, "eof_observed": False, "response_closed": False,
++                "error": None, "complete": False, "started_ns": time.monotonic_ns()}
++            record["segments"].append(row)
++            response = None
++            segment_error = None
++            digest = sha256()
++            try:
++                request = urllib.request.Request(job["url"], headers={
++                    "Range": row["range"], "Accept-Encoding": "identity",
++                    "User-Agent": "hepta-fixed-minilm-ort-segments/1"})
++                check(segment_deadline)
++                record["request_attempts"] += 1
++                row["request_attempted"] = True
++                need(record["request_attempts"] <= SEGMENT_COUNT, "fixed_request_ceiling")
++                response = opener.open(request, timeout=min(10, segment_deadline - time.monotonic()))
++                check(segment_deadline)
++                need(response.url == job["url"], "same_original_response_url")
++                row["response_status"] = response.status
++                headers = {name: response.headers.get_all(name, [])
++                    for name in ("Content-Length", "Content-Range", "Content-Encoding", "ETag", "Last-Modified")}
++                need(len(json.dumps(headers, sort_keys=True, separators=(",", ":")).encode()) <= 512,
++                     "bounded_segment_header_record")
++                row["response_headers"] = headers
++                need(response.status == 206, "only_exact_partial_response")
++                enc = response.headers.get_all("Content-Encoding", [])
++                need(enc in ([], ["identity"]), "identity_response_encoding")
++                ranges = response.headers.get_all("Content-Range", [])
++                need(ranges == ["bytes %d-%d/%d" % (segment["start"], segment["end"], FULL["bytes"])],
++                     "exact_segment_content_range")
++                lengths = response.headers.get_all("Content-Length", [])
++                need(not lengths or (len(lengths) == 1 and lengths[0].isdecimal()
++                     and int(lengths[0]) == expected_network), "exact_segment_length_if_declared")
++                record["default_https_verified"] = True
++                while True:
++                    check(segment_deadline)
++                    remaining = expected_network - row["network_bytes"]
++                    record["network_read_calls"] += 1
++                    row["network_read_calls"] += 1
++                    need(record["network_read_calls"] <= 512, "network_read_call_cap")
++                    chunk = response.read(min(65536, remaining + 1))
++                    record["network_bytes"] += len(chunk)
++                    row["network_bytes"] += len(chunk)
++                    need(row["network_bytes"] <= expected_network, "exact_segment_body_cap")
++                    if not chunk:
++                        row["eof_observed"] = True
++                        break
++                    write(chunk, row, digest)
++                need(row["network_bytes"] == row["written_bytes"] == expected_network
++                     and record["written_bytes"] == segment["end"] + 1, "complete_segment_length")
++                check(segment_deadline)
++            except BaseException as exc:
++                segment_error = exc
++                if isinstance(exc, urllib.error.HTTPError):
++                    response = exc
++                row["error"] = {"type": type(exc).__name__,
++                    "rule": str(exc) if type(exc) is RuntimeError else None,
++                    "http_status": getattr(exc, "code", None)}
++                raise
++            finally:
++                if response is not None:
++                    try:
++                        response.close()
++                        row["response_closed"] = True
++                    except BaseException as exc:
++                        record["cleanup_errors"].append({"phase": "segment_response_close",
++                            "index": segment["index"], "type": type(exc).__name__})
++                        if segment_error is None:
++                            segment_error = exc
++                            row["error"] = {"type": type(exc).__name__, "rule": "response_close",
++                                            "http_status": None}
++                row["written_sha256"] = digest.hexdigest()
++                row["finished_ns"] = time.monotonic_ns()
++                row["complete"] = segment_error is None and row["eof_observed"] and row["response_closed"]
++            if segment_error is not None:
++                raise segment_error
++            need(row["complete"] and not record["cleanup_errors"], "closed_complete_segment")
++            record["completed_segments"] += 1
++        need(record["request_attempts"] == record["completed_segments"] == SEGMENT_COUNT
++             and record["network_bytes"] == FULL["bytes"] - PREFIX["bytes"]
+              and record["written_bytes"] == FULL["bytes"]
+              and output_hash.hexdigest() == FULL["sha256"], "complete_wheel_length_sha")
+         check()
+@@ -171,19 +237,15 @@
+         os.fsync(stream.fileno())
+     except BaseException as exc:
+         first = exc
+-        if isinstance(exc, urllib.error.HTTPError):
+-            response = exc
+         record["error"] = {"type": type(exc).__name__,
+             "rule": str(exc) if type(exc) is RuntimeError else None,
+             "http_status": getattr(exc, "code", None)}
+     finally:
+-        for value in (stream, response):
+-            if value is not None:
+-                try:
+-                    value.close()
+-                except BaseException as exc:
+-                    record["cleanup_errors"].append({"phase": "close", "type": type(exc).__name__})
+         if stream is not None:
++            try:
++                stream.close()
++            except BaseException as exc:
++                record["cleanup_errors"].append({"phase": "output_close", "type": type(exc).__name__})
+             descriptor = None
+             try:
+                 descriptor = os.open(TARGET.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+--- a/source/byte_inputs.py
++++ b/source/byte_inputs.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3")
+ SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
