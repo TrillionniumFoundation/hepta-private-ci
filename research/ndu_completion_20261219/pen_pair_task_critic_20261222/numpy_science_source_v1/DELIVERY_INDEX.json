@@ -309,3 +309,228 @@
     },
     {
       "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/numpy_science_source_v1/ARTIFACT_INTERFACE.json",
+      "blob_sha": "ef04871072a713542ee724a34581b8805f72712e",
+      "bytes": 12495,
+      "sha256": "8532239bb45b4a302f9b8dc3bb812ab3c33dcf3e2b1c370b9eb9ecaf008b8293",
+      "lines": 286,
+      "role": "review_support",
+      "whole_final_readback": true
+    },
+    {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/numpy_science_source_v1/BUDGET_DELTA.json",
+      "blob_sha": "bd39f60abf15a2800b191223d1e72eabd62d7bba",
+      "bytes": 4369,
+      "sha256": "722d02e3c88eb3ce00937c803e68f2209cdd897e8f26e1d851dc5c72c3920484",
+      "lines": 125,
+      "role": "review_support",
+      "whole_final_readback": true
+    },
+    {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/numpy_science_source_v1/IO_CONTRACT_ZH.md",
+      "blob_sha": "326a9a57ab37f4554befaa4cb571106fc2d8c64e",
+      "bytes": 4078,
+      "sha256": "64dded1bc00c2af3165210d84d708e9dd1bbbd35f355f9e883d6b8cfcc54b709",
+      "lines": 30,
+      "role": "review_support",
+      "whole_final_readback": true
+    },
+    {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/numpy_science_source_v1/STATIC_CHECKS.json",
+      "blob_sha": "3d8fdfacb927231a282f917afcdd99483075d61d",
+      "bytes": 11302,
+      "sha256": "82dd8f636d48a87e2dd495ed90848d97ae5509951f4a7a6a6f56723ef32e2d41",
+      "lines": 419,
+      "role": "review_support",
+      "whole_final_readback": true
+    }
+  ],
+  "read_order": [
+    "NUMPY_DEPENDENCY_CLOSURE_ZH.md",
+    "run_numpy_probe.py",
+    "pen_numpy_epoch.py",
+    "NUMPY_ONLY_SUCCESSOR.patch",
+    "run_pen_pair.py",
+    "EXECUTION_PLAN.json",
+    "NUMPY_RUNTIME_INPUT_CONTRACT.json",
+    "AUTH_numpy_probe.template.json",
+    "AUTH_science_numpy.template.json",
+    "REQUESTS.template.json",
+    "MATERIALIZATION_MAP.json",
+    "BUDGET_DELTA.json",
+    "ARTIFACT_INTERFACE.json",
+    "STATIC_CHECKS.json"
+  ],
+  "core_index": {
+    "blob_sha": "1e310b8f7697edc4dbadce5bf7adeddf03553dbb",
+    "bytes": 8132,
+    "sha256": "3f16324c0b12bcd47a51c90a969ea435aefd096e22a22c6d2a9d49719033be13",
+    "lines": 239
+  },
+  "native_source_freeze": {
+    "blob_sha": "384175a775647310bb6fe5a9538efa5dcdffdc4c",
+    "bytes": 3375,
+    "sha256": "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf",
+    "lines": 98
+  },
+  "native_files": 24,
+  "native_bytes": 251380,
+  "all_frozen_payloads": 37,
+  "all_payload_bytes": 369465,
+  "source_change": {
+    "parents": [
+      {
+        "old": "rescore_runtime.py",
+        "new": "pen_numpy_epoch.py",
+        "parent": {
+          "blob": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+          "bytes": 17066,
+          "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+          "lines": 320
+        },
+        "candidate": {
+          "bytes": 22698,
+          "sha256": "c250a2f6bba00796cd41cbd29c4e4a49df873f49d82c29f515d32a0ffb6926cd",
+          "lines": 419
+        },
+        "hunks": 7,
+        "adds": 162,
+        "dels": 63,
+        "forward_and_reverse_byte_exact": true
+      },
+      {
+        "old": "run_pen_pair.py",
+        "new": "run_pen_pair.py",
+        "parent": {
+          "name": "run_pen_pair.py",
+          "blob": "a50e989d38718078eeca5e66be202b8fa70ca97d",
+          "bytes": 20526,
+          "sha256": "bdbf1c2fc31de3a5456c242409c1bb4e5f35e812136c8bafa0b6b4c1f7ad559a",
+          "lines": 305
+        },
+        "candidate": {
+          "bytes": 15853,
+          "sha256": "68d62c20f92b3ebb4eec12629cea243a2a29afacddb507a5f30ce6a7a21c1510",
+          "lines": 241
+        },
+        "hunks": 7,
+        "adds": 89,
+        "dels": 153,
+        "forward_and_reverse_byte_exact": true
+      },
+      {
+        "old": "pen_pair_transport.py",
+        "new": "pen_pair_transport.py",
+        "parent": {
+          "blob": "bce28a77cd301fc09932a36dac785d7b547ee3bc",
+          "bytes": 10108,
+          "sha256": "919b45139cd90a6422c07986f164e7369dc92760cf4f5aa0fb63c3766ccf37b8",
+          "lines": 170
+        },
+        "candidate": {
+          "bytes": 10110,
+          "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588",
+          "lines": 170
+        },
+        "hunks": 1,
+        "adds": 1,
+        "dels": 1,
+        "forward_and_reverse_byte_exact": true
+      }
+    ],
+    "probe": "New source-only discovery function; no numerical/scientific functions executed.",
+    "scientific_16_modules": "byte-identical originals; source map lists exact blobs",
+    "Torch_dependency_removed_only_from_entry_epoch": true,
+    "Rust_build_data_replay": false
+  },
+  "exact_scientific_scope": {
+    "cases": 8,
+    "model_sessions": 5888,
+    "point_steps": 35328,
+    "paid_heads": 5888,
+    "Owner_calls": 2,
+    "ridge_attempts": 1,
+    "ordinary_fit_exp": 2,
+    "certified_exp": 2,
+    "lambda": 1,
+    "fit_pairs": 512,
+    "calibration_pairs": 128,
+    "exposed_test_pairs": 256,
+    "menu": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "actor_updates": 0,
+    "physical_price": null
+  },
+  "actual_prerequisites": {
+    "data_publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "build_publication": "16e8545ee1f0c6daf5579c4169d5e187571d1d94",
+    "failed_startup_publication": "06474b3c67729c8eb1edffc263c2944547e60ff4",
+    "Root_system_discovery_publication": "220ff8a65faca589fe43caea34f1e124fee76f52",
+    "Root_discovery_blob": "2897dc3a942e0458ff1285c4bb6300d84a5f8a19",
+    "data_replayed": false,
+    "build_replayed": false,
+    "probe_H": null,
+    "probe_profile": null,
+    "science_H": null,
+    "science_result": null,
+    "Root_new_approval": false
+  },
+  "dispatch": {
+    "only_Root": true,
+    "probe_ready_only_after_Root_review_and_AUTH": true,
+    "science_waits_complete_probe_acceptance": true,
+    "unsupported_thread_query_is_not_single_thread": true,
+    "ordinary_host_write_by_author": false,
+    "H_calls_by_author": 0,
+    "HIA_calls_by_author": 0,
+    "Git_ref_changes_by_author": 0,
+    "source_AST_or_import_or_execution": 0
+  },
+  "bounds": {
+    "probe": [
+      120,
+      90,
+      110
+    ],
+    "probe_memory_max": 536870912,
+    "probe_plain_read": 33554432,
+    "probe_plain_calls": 1024,
+    "probe_outputs": 16777216,
+    "probe_stdout": 131072,
+    "epoch": {
+      "bytes": 2147483648,
+      "calls": 16384,
+      "opens": 4100,
+      "files": 2048,
+      "modules": 4096
+    },
+    "science": [
+      600,
+      480,
+      540
+    ],
+    "science_memory_max": 2147483648,
+    "science_payload_write_cap": 50331648,
+    "science_directory_cap": 54525952
+  },
+  "publication_note": "The source-prefix paths are proposed publication destinations; author creates immutable blobs only. Normal refs and actual approval remain Root's work.",
+  "limitations": [
+    "The probe records a new binary/BLAS epoch, never asserts old venv equivalence.",
+    "No inference from missing old path to all possible runtimes; explicit current system site only.",
+    "Dynamically discovered libraries/code are fully hashed after import; only seven known critical files are preimport-pinned in probe.",
+    "Science requires every ordinary native map in accepted new critical profile and actual declared thread counts 1.",
+    "Original scientific quality failure and all old failures remain; no allclose/parameter adaptation.",
+    "MemoryMax/time/counters are requested caps/static bounds, not observed RSS or execution performance."
+  ]
+}
