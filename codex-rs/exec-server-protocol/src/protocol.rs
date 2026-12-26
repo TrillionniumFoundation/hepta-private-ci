@@ -55,6 +55,12 @@ pub const DISCOVERABLE_PLUGIN_MANIFEST_PATHS: &[&str] = &[
 ];
 /// JSON-RPC request method for executor-side HTTP requests.
 pub const HTTP_REQUEST_METHOD: &str = "http/request";
+/// Streaming HTTP with executor-owned, connection-scoped cancellation.
+pub const HTTP_REQUEST_CANCELLABLE_METHOD: &str = "http/requestCancellableV1";
+/// Streaming HTTP with mandatory original-resource address enforcement.
+pub const HTTP_REQUEST_RESTRICTED_METHOD: &str = "http/requestRestrictedV1";
+/// Cancels one original request and waits for its network owner to finish.
+pub const HTTP_REQUEST_CANCEL_METHOD: &str = "http/cancelRequestV1";
 /// JSON-RPC notification method for streamed executor HTTP response bodies.
 pub const HTTP_REQUEST_BODY_DELTA_METHOD: &str = "http/request/bodyDelta";
 /// Maximum decoded response-body bytes carried by one streamed HTTP notification.
@@ -771,6 +777,23 @@ pub struct HttpRequestParams {
     pub stream_response: bool,
 }
 
+/// A mandatory address capability on a separate method that older executors
+/// reject. The resource origin stays fixed. Additional OAuth origins must come
+/// from explicit owner configuration, never metadata or a request/redirect URL.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct HttpRequestRestrictedParams {
+    pub request: HttpRequestParams,
+    pub configured_resource_origin: String,
+    /// Additional immutable origins explicitly granted by the resource owner.
+    /// Omitted when empty; older executors reject non-empty grants as unknown fields.
+    #[serde(
+        default,
+        skip_serializing_if = "codex_protocol::OAuthAuthorizationOrigins::is_empty"
+    )]
+    pub authorization_origins: codex_protocol::OAuthAuthorizationOrigins,
+}
+
 /// HTTP response envelope returned from an executor `http/request` call.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -782,6 +805,23 @@ pub struct HttpRequestResponse {
     /// Buffered response body bytes. Empty when `streamResponse` is true.
     #[serde(rename = "bodyBase64")]
     pub body: ByteChunk,
+}
+
+/// Identifies a cancellable request on the same physical RPC connection.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct HttpRequestCancelParams {
+    pub request_id: String,
+}
+
+/// Cancellation acknowledgement, not an inference from an unknown stream id.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum HttpRequestCancelResponse {
+    /// The original request/response producer has been dropped.
+    Cancelled,
+    /// No active owner matched; this does not attest to a cancellation.
+    NotActive,
 }
 
 /// Ordered response-body frame for `streamResponse` HTTP requests.
@@ -1344,3 +1384,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "oauth_authorization_origins_tests.rs"]
+mod oauth_authorization_origins_tests;
