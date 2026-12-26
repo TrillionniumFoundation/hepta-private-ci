@@ -186,7 +186,7 @@ pub(super) fn resume(scenario: Scenario, control: &str) -> TestResult<()> {
     Ok(())
 }
 
-fn verify_files(
+pub(super) fn verify_files(
     dir: &Path,
     snapshot: &Snapshot,
     selected: &CellCompatibilityBundleV1,

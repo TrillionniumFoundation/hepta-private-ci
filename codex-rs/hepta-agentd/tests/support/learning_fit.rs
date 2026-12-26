@@ -786,3 +786,6 @@ mod setup;
 
 #[path = "learning_panel.rs"]
 mod panel;
+
+#[path = "learning_cache.rs"]
+mod cache;

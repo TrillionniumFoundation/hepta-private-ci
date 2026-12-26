@@ -11,8 +11,16 @@ pub(super) struct Trained {
 }
 
 pub(super) async fn through_training(
+    request: LearningIterationRequestV1,
+    expected_turns: u8,
+) -> TestResult<Trained> {
+    train_questions(request, expected_turns, &["read"]).await
+}
+
+pub(super) async fn train_questions(
     mut request: LearningIterationRequestV1,
     expected_turns: u8,
+    labels: &[&'static str],
 ) -> TestResult<Trained> {
     let server = responses::start_mock_server().await;
     let mut handle = None;
@@ -27,28 +35,28 @@ pub(super) async fn through_training(
         })
         .await?;
     let mut lane = handle.ok_or("host lane")?;
-    let mut control = DurableInferenceControl::open(host.root.path().join("driver"), 16)?;
-    let a1 = trial(
-        &mut host,
-        &mut control,
-        &server,
-        "capture-first",
-        "read",
-        "read",
-    )
-    .await?;
-    let a2 = trial(
-        &mut host,
-        &mut control,
-        &server,
-        "a-abstain",
-        "abstain",
-        "read",
-    )
-    .await?;
+    let capacity = if labels.len() > 1 { 32 } else { 16 };
+    let mut control = DurableInferenceControl::open(host.root.path().join("driver"), capacity)?;
+    let mut captures = Vec::new();
+    for (j, label) in labels.iter().enumerate() {
+        let left = if j == 0 {
+            "capture-first".to_owned()
+        } else {
+            format!("a-read-{j}")
+        };
+        let right = if j == 0 {
+            "a-abstain".to_owned()
+        } else {
+            format!("a-abstain-{j}")
+        };
+        for (name, action) in [(left, "read"), (right, "abstain")] {
+            captures.push(trial(&mut host, &mut control, &server, &name, action, label).await?);
+        }
+    }
+    let last = captures.last().ok_or("no training observations")?.clone();
     request.agent_id = fixture::id(host.identity.agent_id.as_str());
-    request.source_run_id = a2.binding.observation.run_id.clone();
-    request.completed_task_receipt = a2.append.event_digest;
+    request.source_run_id = last.binding.observation.run_id.clone();
+    request.completed_task_receipt = last.append.event_digest;
     request.envelope.objective_digest = host.signing.verifier.objective_digest();
     request.envelope.expiry_unix_seconds = owners::now_ms()? / 1000 + 120;
     let mut owners = fixture::owners();
@@ -60,7 +68,7 @@ pub(super) async fn through_training(
         sensor_id: fixture::id("terminal"),
         objective_digest: request.envelope.objective_digest,
         run_snapshot_digest: host.original.decision.run_snapshot_digest,
-        unit_profile_digest: a2.intent.outcome.unit_profile_digest,
+        unit_profile_digest: last.intent.outcome.unit_profile_digest,
         action_ids: host.original.decision.candidate_ids.clone(),
         minimum_samples_per_action: 1,
     };
@@ -80,7 +88,7 @@ pub(super) async fn through_training(
         keys: Arc::clone(&host.signing),
         policy: host.policy.clone(),
         profile,
-        captures: vec![a1, a2.clone()],
+        captures,
         frozen: None,
         fitted: None,
         pending: None,
@@ -96,7 +104,7 @@ pub(super) async fn through_training(
         binding.clone(),
     )
     .expect("initialize");
-    assert_eq!(lane.bind(owner, a2).await, Ok(()));
+    assert_eq!(lane.bind(owner, last).await, Ok(()));
     assert_eq!(
         lane.drive(&mut ports).await,
         Ok(Progress::Pending(Stage::Evaluation))

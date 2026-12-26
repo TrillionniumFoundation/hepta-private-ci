@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v8 robust_local_scale
+exports(scale_act)
+fn scale_act(x:u64,p:u64,d:u64,total:u64,peak:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,p:u64,d:u64,total:u64,peak:u64)
+  zero:u64 = const() {"value":0}
+  cap:u64 = const() {"value":1000000}
+  denom:u64 = const() {"value":128000000}
+  a:bool = compare.le(x,cap)
+  b:bool = compare.le(p,cap)
+  c:bool = compare.gt(p,zero)
+  e:bool = compare.le(peak,cap)
+  f:bool = compare.le(peak,d)
+  g:bool = compare.le(p,total)
+  h:bool = compare.le(total,denom)
+  ab:bool = bool.and(a,b)
+  ce:bool = bool.and(c,e)
+  fg:bool = bool.and(f,g)
+  abce:bool = bool.and(ab,ce)
+  fgh:bool = bool.and(fg,h)
+  bounds:bool = bool.and(abce,fgh)
+  branch bounds domain(x,p,d,total,peak) invalid()
+block domain(old:u64,price:u64,errors:u64,exposure:u64,top:u64)
+  n:u64 = const() {"value":64}
+  amount:u64 = int.mul.checked(n,top)
+  ok:bool = compare.le(errors,amount)
+  branch ok evaluate(old,price,errors,exposure,top) invalid()
+block evaluate(v:u64,cost:u64,s:u64,t:u64,m:u64)
+  shifted:u64 = int.add.checked(v,cost)
+  left:u64 = int.mul.checked(shifted,s)
+  charge:u64 = int.mul.checked(cost,t)
+  debit:u64 = int.mul.checked(shifted,m)
+  right:u64 = int.add.checked(charge,debit)
+  prefer:bool = compare.gt(left,right)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  result:u64 = select(prefer,yes,no)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
