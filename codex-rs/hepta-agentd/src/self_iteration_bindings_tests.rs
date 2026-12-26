@@ -676,3 +676,40 @@ fn parameter_finalizer_binds_the_complete_same_evaluator_attestation() {
         )),
     ));
 }
+
+#[test]
+fn envelope_and_proposal_identity_bind_every_frozen_context() {
+    let (parameter, _trust) =
+        parameter_submission(GeneratorCoverageTerminalV1::ZeroEligibleSignals);
+    let first = iteration_envelope_digest_v1(&parameter.envelope).expect("envelope");
+    let mut changed_envelope = parameter.envelope.clone();
+    changed_envelope.base_tree = digest(b"other-tree");
+    assert_ne!(
+        first,
+        iteration_envelope_digest_v1(&changed_envelope).expect("changed envelope")
+    );
+
+    let mut changed_request = parameter.request.clone();
+    changed_request.admission.candidate_generation = generation(/*value*/ 6);
+    assert_ne!(
+        parameter.request.proposal_id,
+        parameter_iteration_proposal_id_v1(
+            &parameter.envelope,
+            &parameter.coverage,
+            &changed_request,
+        )
+        .expect("changed generation")
+    );
+}
+
+#[test]
+fn topology_identity_binds_the_control_engineering_grammar() {
+    let (topology, _trust) = topology_submission();
+    let mut changed_envelope = topology.envelope.clone();
+    changed_envelope.grammar_digest = digest(b"other-grammar");
+    assert_ne!(
+        topology.request.proposal_id,
+        topology_iteration_proposal_id_v1(&changed_envelope, &topology.request)
+            .expect("changed grammar")
+    );
+}

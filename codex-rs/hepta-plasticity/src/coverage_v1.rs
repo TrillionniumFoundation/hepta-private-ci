@@ -535,4 +535,32 @@ mod tests {
         );
         Ok(())
     }
+
+    #[test]
+    fn noncanonical_mutation_policy_is_rejected_without_relabelling() -> Result<(), Box<dyn Error>>
+    {
+        let mut reordered = profile(/*with_signal*/ true, /*with_scale*/ true)?;
+        reordered.mutation_policy.rules.reverse();
+        assert!(
+            build_generator_coverage_receipt_v1(&reordered, request(/*exclude_a*/ false)?).is_err()
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn signal_evidence_changes_both_signal_and_coverage_identity() -> Result<(), Box<dyn Error>> {
+        let baseline_profile = profile(/*with_signal*/ true, /*with_scale*/ true)?;
+        let baseline =
+            build_generator_coverage_receipt_v1(&baseline_profile, request(/*exclude_a*/ false)?)?;
+        let mut changed_profile = baseline_profile;
+        changed_profile.signals[0].evidence_digest = digest(b"changed-evidence");
+        let changed =
+            build_generator_coverage_receipt_v1(&changed_profile, request(/*exclude_a*/ false)?)?;
+        assert_ne!(
+            baseline.signal_parameter_set_digest,
+            changed.signal_parameter_set_digest
+        );
+        assert_ne!(baseline.coverage_digest, changed.coverage_digest);
+        Ok(())
+    }
 }

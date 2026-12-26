@@ -171,14 +171,47 @@ all-feature/deep-qualification coverage. `CI required`, `Architecture required`,
 process qualification, Lane F and the live-runtime canary remain independent
 obligations.
 
+### Refresh mapped source identities through reviewed changes
+
+Use a complete, clean checkout of the source being observed. The existing
+migration command rejects hidden index entries and dirty tracked source; do not
+clear those protections or substitute an uncommitted staged tree. Record that
+checkout's actual commit and tree before running the original module-scoped
+commands:
+
+```bash
+python3 scripts/hepta-implementation-maps.py migrate \
+  --module learning.plasticity --module runtime.agentd
+python3 scripts/hepta-implementation-maps.py sync-plasticity-status
+git diff --binary --full-index -- \
+  docs/modules/learning.plasticity docs/modules/runtime.agentd
+```
+
+Retain the original command output and review the resulting map/status diff
+before committing it. In exact-blob mode, `sourceBase` remains integration
+provenance; `sourceBlob`, `sourceObjects` and `observedAtHead` describe a separate
+source observation. A historical observation is not renewed by a test edit or by
+copying one new hash into a map. Verify the reviewed result with the existing
+document checks and collect execution records only for their actual source.
+
+The historical branch-specific source-rebind workflow committed and pushed these
+changes with a bot credential. The current publication route uses reviewed
+commits and retains read-only CI credentials. It does not reproduce that
+automatic writer or the old convergence workflow's automatic patch/archive job.
+These are explicit workflow-policy differences, not evidence that either job
+executed or that migration succeeded. The module-scoped migration and review
+procedure above preserves the source-maintenance operation; package, Lane F and
+target-host qualification still require their own actual results.
+
 ## 5. Recover without manufacturing an acknowledgement
 
 The current process descriptor explicitly chooses `bootstrap_new` or `reopen`,
 an absolute private journal path, nonzero scope and writer fence, and a bounded
 record count. Bootstrap never overwrites an existing journal; reopen never
 creates a missing one. Scope, fence and capacity must match the stored header.
-The current HPTITE02 journal rejects an old HPTSIT01 file without conversion or
-truncation. A process-generation change does not authorize a new journal fence.
+The current HPTITE02 journal rejects old HPTSIT01 and HPTITR01 files without
+conversion or truncation; historical HPTITF01 frames are not a current replay
+format. A process-generation change does not authorize a new journal fence.
 
 The Unix opener uses mode 0600 for creation and checks the same opened regular
 file, single link, canonical parent and separation from other bootstrap inputs.
@@ -241,7 +274,7 @@ base/source parents; do not label a source checkout as that lane.
 PLASTICITY_EVIDENCE_DIR=$(mktemp -d)
 export PYTHONDONTWRITEBYTECODE=1
 python3 scripts/hepta_ci_exec.py \
-  --output "$PLASTICITY_EVIDENCE_DIR/contract.json" --minimum-tests 3 -- \
+  --output "$PLASTICITY_EVIDENCE_DIR/contract.json" --minimum-tests 6 -- \
   python3 -m unittest -v scripts.test_learning_plasticity_contract
 python3 scripts/hepta-learning-plasticity-status.py \
   --output "$PLASTICITY_EVIDENCE_DIR/status.json" \

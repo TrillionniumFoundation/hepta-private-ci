@@ -332,7 +332,7 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --timeout-seconds 120 \
             --output "$RUNNER_TEMP/hepta-command-records/learning-plasticity-contract.json" \
-            --minimum-tests 24 -- \
+            --minimum-tests 27 -- \
             python3 -m unittest -v scripts.test_learning_plasticity_contract \
               scripts.test_learning_plasticity_status
       - name: Check workspace structure before native setup

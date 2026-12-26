@@ -7,6 +7,7 @@ projection together. A prose mention alone cannot satisfy the contract.
 
 import json
 import pathlib
+import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -77,6 +78,58 @@ class MutationGrammarPlasticityContractTest(unittest.TestCase):
             source,
         )
         self.assertIn("frozen parameter iteration", source)
+
+    def test_grammar_schema_has_one_exact_semantic_digest(self) -> None:
+        protocol = self.protocol
+        semantic = [
+            field
+            for field in protocol["fields"]
+            if field.get("name") == "semanticDigest"
+        ]
+        self.assertEqual(len(semantic), 1)
+        self.assertEqual(
+            semantic[0],
+            {
+                "name": "semanticDigest",
+                "type": "sha256",
+                "required": True,
+                "maxBytes": 64,
+            },
+        )
+        self.assertIs(semantic[0]["required"], True)
+        self.assertIs(protocol["denyUnknownCriticalFields"], True)
+        self.assertIn("authority_delta_none", protocol["invariants"])
+
+    def test_native_projection_keeps_one_grammar_field_and_protected_surface(
+        self,
+    ) -> None:
+        source = self.policy_source
+        self.assertEqual(
+            len(re.findall(r"pub mutation_grammar_digest: Digest32", source)), 1
+        )
+        self.assertIn(
+            "rule.surface != ParameterMutationSurfaceV1::LearnableParameter",
+            source,
+        )
+
+    def test_frozen_parameter_grammar_mismatches_reach_binding_rejection(self) -> None:
+        function = re.search(
+            r"fn validate_parameter_source_bindings\b[\s\S]*?\n\}",
+            self.iteration_source,
+        )
+        self.assertIsNotNone(function)
+        binding = re.compile(
+            r"if\s+submission\.envelope\.objective_digest\s*"
+            r"!=\s*request\.admission\.objective_digest"
+            r"\s*\|\|\s*submission\.envelope\.grammar_digest\s*"
+            r"!=\s*coverage\.mutation_grammar_digest"
+            r"\s*\|\|\s*submission\.envelope\.grammar_digest\s*!=\s*request"
+            r"\s*\.\s*generator_profile\s*\.\s*mutation_policy"
+            r"\s*\.\s*mutation_grammar_digest"
+            r"[^{}]*\{\s*return\s+Err\(\s*SelfIterationPlasticityErrorV1::Binding\("
+            r'\s*"frozen parameter iteration"\s*,?\s*\)\s*\)\s*;\s*\}'
+        )
+        self.assertRegex(function.group(0), binding)
 
 
 if __name__ == "__main__":

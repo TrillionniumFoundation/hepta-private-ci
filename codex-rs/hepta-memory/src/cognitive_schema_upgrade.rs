@@ -85,7 +85,10 @@ impl CognitiveStore {
         let plan = profile::plan_digest(&source, &target)?;
         let (root, config, guard) = acquire(layout)?;
         let active = resolve_active_database_path(&root).map_err(indeterminate)?;
-        let image = image::copy_verified(&config, &root, &active, &old, &fence, &source).await?;
+        let image = image::copy_verified(
+            &config, &root, &active, &old, &fence, &source, /*prepared*/ true,
+        )
+        .await?;
         let migrated = async {
             require_old(host, &old)?;
             verify_authority(layout.agent_id(), authority, verifier)?;
@@ -215,9 +218,16 @@ impl PreparedCognitiveSchemaUpgradeV1 {
         };
         // Even after retention, the active source must be exactly old or new.
         // An unrelated/advanced active DB is never overwritten by an old receipt.
-        let active_image =
-            image::copy_verified(&self.config, &self.root, &active, expected, &fence, &schema)
-                .await?;
+        let active_image = image::copy_verified(
+            &self.config,
+            &self.root,
+            &active,
+            expected,
+            &fence,
+            &schema,
+            /*prepared*/ false,
+        )
+        .await?;
         let image = if predecessor {
             active_image.discard().await;
             image::copy_verified(
@@ -227,6 +237,7 @@ impl PreparedCognitiveSchemaUpgradeV1 {
                 &t.new_anchor,
                 &fence,
                 &profile::current()?,
+                /*prepared*/ false,
             )
             .await?
         } else {
@@ -349,7 +360,8 @@ fn validate_transition(
         || t.target_version != target.version
         || t.migration_plan_digest != profile::plan_digest(&source, &target)?
         || t.authority_fence_digest != *fence
-        || !valid_recovered_database_filename(&t.prepared_database_filename)
+        || !(image::valid_prepared_database_filename(&t.prepared_database_filename)
+            || valid_recovered_database_filename(&t.prepared_database_filename))
         || !(t.predecessor_database_filename == COGNITIVE_DB_FILENAME
             || valid_recovered_database_filename(&t.predecessor_database_filename))
         || t.prepared_database_filename == t.predecessor_database_filename

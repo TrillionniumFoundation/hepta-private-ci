@@ -419,3 +419,23 @@ fn append_file_capacity_rejection_keeps_later_write_failure_indeterminate() -> T
     assert_eq!(journal.test_bytes_preserving_cursor()?, bytes);
     Ok(())
 }
+
+#[test]
+fn semantic_drift_under_the_same_iteration_key_conflicts() -> TestResult {
+    let fixture = tempfile::NamedTempFile::new()?;
+    let mut journal = DurableIterationTerminalJournalV1::bootstrap_new(
+        open(fixture.path())?,
+        digest(b"scope"),
+        /*writer_fence*/ 7,
+        /*maximum_records*/ 8,
+    )?;
+    let receipt = terminal("proposal:semantic-drift", b"request")?;
+    journal.append(receipt.clone())?;
+    let mut drift = receipt;
+    drift.terminal_payload_digest = digest(b"other-composition");
+    assert!(matches!(
+        journal.append(drift),
+        Err(DurableIterationJournalErrorV1::Conflict)
+    ));
+    Ok(())
+}

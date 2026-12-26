@@ -16,7 +16,16 @@ use crate::cognitive_store::recovered_database_filename;
 use crate::cognitive_store::recovery::cleanup_candidate_sidecars;
 use crate::cognitive_store::recovery::cleanup_recovery_candidate;
 use crate::cognitive_store::recovery::recovery_error;
+use crate::cognitive_store::valid_recovered_database_filename;
 use crate::cognitive_store::verify_store;
+
+const PREPARED_DATABASE_PREFIX: &str = ".cognitive-upgrade-prepared-v1-";
+
+pub(super) fn valid_prepared_database_filename(value: &str) -> bool {
+    value
+        .strip_prefix(PREPARED_DATABASE_PREFIX)
+        .is_some_and(valid_recovered_database_filename)
+}
 
 pub(super) struct UpgradeImage {
     pub(super) path: PathBuf,
@@ -45,11 +54,22 @@ pub(super) async fn copy_verified(
     expected: &CognitiveRecoveryAnchor,
     fence: &Sha256Digest,
     schema: &SchemaProfile,
+    prepared: bool,
 ) -> Result<UpgradeImage, CognitiveRecoveryError> {
     let guard = config
         .bind_existing_recovery_database(source)
         .map_err(recovery_error)?;
-    let path = root.join(recovered_database_filename(expected, fence));
+    // An unactivated upgrade image is not an active generation. Keep
+    // its exact host-bound image out of the recovered-generation namespace so
+    // an absent first pointer still resolves the unchanged legacy source.
+    // Activation copies into the original namespace before pointer publication.
+    let filename = recovered_database_filename(expected, fence);
+    let filename = if prepared {
+        format!("{PREPARED_DATABASE_PREFIX}{filename}")
+    } else {
+        filename
+    };
+    let path = root.join(filename);
     config
         .materialize_identity_bound_recovery_copy(&guard, &path)
         .map_err(recovery_error)?;
