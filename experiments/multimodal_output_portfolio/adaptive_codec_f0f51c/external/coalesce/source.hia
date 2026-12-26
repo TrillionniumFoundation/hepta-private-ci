@@ -1,0 +1,26 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_canonical_source
+fn canonical(mask:u8,src:u8,same:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  zero:u8 = const 0
+  one:u8 = const 1
+  two:u8 = const 2
+  three:u8 = const 3
+  four:u8 = const 4
+  reject:u8 = const 255
+  base:bool = compare.eq(src,zero)
+  single:bool = compare.eq(mask,src)
+  both:bool = compare.eq(mask,three)
+  allow:u8 = select(both,src,reject)
+  single_ok:u8 = select(single,src,allow)
+  legal:bool = compare.lt(single_ok,three)
+  match:bool = compare.eq(same,one)
+  keep:u8 = select(match,zero,src)
+  granted:u8 = select(legal,keep,reject)
+  root:u8 = select(match,zero,reject)
+  offer:u8 = select(base,root,granted)
+  eq_ok:bool = compare.lt(same,two)
+  checked:u8 = select(eq_ok,offer,reject)
+  valid:bool = compare.lt(mask,four)
+  result:u8 = select(valid,checked,reject)
+  ret(result)
+end

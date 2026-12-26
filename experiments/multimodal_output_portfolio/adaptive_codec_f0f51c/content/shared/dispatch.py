@@ -95,7 +95,19 @@ def packet_digests(proc, payload):
     return version, left, used, digests
 
 
-def deliver(proc, gate, b, initial, letter, read, stats, policy, *, scripts=SCRIPTS):
+def deliver(
+    proc,
+    gate,
+    b,
+    initial,
+    letter,
+    read,
+    stats,
+    policy,
+    *,
+    scripts=SCRIPTS,
+    normalize=None,
+):
     if type(b) is not int or b not in BUDGETS:
         raise ValueError("budget")
     obs = {0: initial}
@@ -126,6 +138,33 @@ def deliver(proc, gate, b, initial, letter, read, stats, policy, *, scripts=SCRI
             raise ValueError("unauthorized continuation")
         if gate(sum(path), b, action.source) != action.cost:
             raise ValueError("HIA refused")
+        # A policy can discard an identical proposed revision before submission.
+        # This cannot affect a purchase or change the first decision to emit.
+        if normalize is not None and not (g and buy_value > send_value + ROUNDING):
+            proposed = j
+            j = normalize(proposed, obs, letter, heads)
+            if type(j) is not int or j not in range(len(MENU)):
+                raise ValueError("normalization outside menu")
+            new = MENU[j]
+            if (
+                new.mask != action.mask
+                or any(
+                    after not in (0, before)
+                    for before, after in zip(action.source, new.source, strict=True)
+                )
+                or new.cost > action.cost
+                or gate(sum(path), b, new.source) != new.cost
+            ):
+                raise ValueError("invalid source substitution")
+            for name, before, after in zip(
+                FIELDS, action.source, new.source, strict=True
+            ):
+                if before != after:
+                    a = getattr(from_words(obs[before], letter, heads[before]), name)
+                    c = getattr(from_words(obs[after], letter, heads[after]), name)
+                    if not np.array_equal(a, c):
+                        raise ValueError("content drift")
+            action = new
         # Both options are cost-inclusive. The ledger applies its own 1e-12
         # tolerance. Stop if the selected deployed policy would disagree.
         proc.stdin.write(
