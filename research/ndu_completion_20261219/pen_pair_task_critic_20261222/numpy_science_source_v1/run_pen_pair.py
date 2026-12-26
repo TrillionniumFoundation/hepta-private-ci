@@ -1,0 +1,157 @@
+"""Science-only PEN successor. Accepted v4 native build/data; explicit new NumPy-only epoch."""
+from pathlib import Path
+from hashlib import sha256
+import importlib
+import json
+import os
+import stat
+import sys
+import time
+
+ROOT=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+SOURCE=ROOT/"source_numpy_v1"
+START=time.monotonic()
+PROFILE={"science":dict(H_seconds=600,work_seconds=480,final_seconds=540,
+                        memory_bytes=2147483648,cpu_percent=100)}
+BUILD_FREEZE_PIN=dict(bytes=4511,sha256="31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c")
+BUILD_PUBLICATION="16e8545ee1f0c6daf5579c4169d5e187571d1d94"
+BOOT=dict(reads=0,returned_bytes=0)
+LAST_RESULT={}
+BYTE_PIN=dict(bytes=9535,sha256="f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757")
+OWNER_PIN=dict(bytes=10535,sha256="3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e")
+NATIVE_NAME="hepta-pen-pair-experiment"
+
+def need(ok,why):
+    if not ok: raise ValueError(why)
+def pin(raw): return dict(bytes=len(raw),sha256=sha256(raw).hexdigest())
+def stamp(s): return [s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
+def boot(path,cap):
+    need(time.monotonic()<START+30,"bootstrap_deadline")
+    st=path.lstat()
+    need(path.resolve(strict=True)==path and stat.S_ISREG(st.st_mode) and st.st_nlink==1 and
+         0<=st.st_size<=cap and BOOT["reads"]<4,"fixed_small_bootstrap")
+    BOOT["reads"]+=1
+    with os.fdopen(os.open(path,os.O_RDONLY|os.O_NOFOLLOW),"rb") as stream:
+        need(stamp(os.fstat(stream.fileno()))==stamp(st),"bootstrap_open")
+        raw=stream.read(st.st_size+1);BOOT["returned_bytes"]+=len(raw)
+        need(len(raw)==st.st_size and stamp(os.fstat(stream.fileno()))==stamp(st)==stamp(path.lstat()),
+             "whole_stable_bootstrap")
+    return raw
+def closed(h):
+    need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+        "terminal_confirmed","stdout_eof","stderr_eof","cancelled","timed_out"} and
+        type(h["job_id"]) is str and h["job_id"] and type(h["request_digest"]) is str and
+        len(h["request_digest"])==64 and set(h["request_digest"])<=set("0123456789abcdef") and
+        type(h["exit_code"]) is int and h["exit_code"]==0 and
+        all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")) and
+        h["cancelled"] is h["timed_out"] is False,"Root_accepted_closed_prerequisite")
+def main():
+    global LAST_RESULT
+    need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+         and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+    phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+    out=ROOT/"science_numpy_v1"
+    authority=ROOT/"AUTH_science_numpy_v1.json"
+    need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+         and Path(__file__).resolve()==SOURCE/"run_pen_pair.py" and ROOT.resolve(strict=True)==ROOT
+         and not os.path.lexists(out),"fixed_isolated_create_only_entry")
+    os.umask(0o077)
+    fr=boot(SOURCE/"SOURCE_FREEZE.json",65536);ar=boot(authority,262144)
+    need(pin(fr)["sha256"]==sys.argv[4] and pin(ar)["sha256"]==sys.argv[6],"Root_fixed_source_AUTH_bytes")
+    freeze,auth=json.loads(fr),json.loads(ar)
+    need(freeze["schema"]=="hepta.pen-pair.execution-freeze.v1" and
+         freeze["source_root"]==str(SOURCE) and 1<=len(freeze["files"])<=40 and
+         all(type(n) is str and "/" not in n and "\\" not in n and n not in (".","..","SOURCE_FREEZE.json")
+             for n in freeze["files"]) and
+         {p.name for p in SOURCE.iterdir()}==set(freeze["files"])|{"SOURCE_FREEZE.json"},
+         "whole_flat_frozen_source_inventory")
+    need(set(auth)=={"schema","approved","phase","source_freeze","source_root","output_root",
+                     "limits","source_publication","prerequisites","inputs","runtime_publication"} and
+         auth["schema"]=="hepta.pen-pair.numpy-science-authority.v1" and auth["approved"] is True and
+         auth["phase"]==phase and auth["source_freeze"]==pin(fr) and
+         auth["source_root"]==str(SOURCE) and auth["output_root"]==str(out) and auth["limits"]==limits and
+         type(auth["source_publication"]) is str and len(auth["source_publication"])==40 and
+         set(auth["source_publication"])<=set("0123456789abcdef") and
+         type(auth["runtime_publication"]) is str and len(auth["runtime_publication"])==40 and
+         set(auth["runtime_publication"])<=set("0123456789abcdef"),
+         "Root_only_current_stage_and_runtime_authority")
+    need(freeze["files"]["byte_inputs.py"]==BYTE_PIN and
+         freeze["files"]["owned_command.py"]==OWNER_PIN,"unchanged_original_IO_and_Owner")
+    need(pin(boot(SOURCE/"byte_inputs.py",65536))==BYTE_PIN,"bootstrap_original_reader")
+    sys.path.insert(0,str(SOURCE))
+    bio=importlib.import_module("byte_inputs")
+    before={};source_raw={}
+    for name,expected in freeze["files"].items():
+        p,raw,meta=bio.read_file(SOURCE/name,work,1048576,keep=True)
+        need(p==expected,"full_source_pin:"+name);source_raw[name]=raw
+        before[str(SOURCE/name)]=dict(pin=p,metadata=meta)
+    for path,raw in ((SOURCE/"SOURCE_FREEZE.json",fr),(authority,ar)):
+        p,again,meta=bio.read_file(path,work,len(raw),keep=True)
+        need(again==raw,"source_AUTH_full_join");before[str(path)]=dict(pin=p,metadata=meta)
+    plan=json.loads(source_raw["EXECUTION_PLAN.json"])
+    need(plan["source_root"]==str(SOURCE) and plan["profiles"]==PROFILE and
+         set(plan["source_names"])==set(freeze["files"]) and
+         plan["source_core"]=={n:freeze["files"][n] for n in plan["source_core"]},"fixed_entry_plan")
+    record=dict(entry_schema="hepta.pen-pair.numpy-entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
+        source_before=before,source_after={},entry_error=None,entry_cleanup=[],bootstrap_IO=BOOT,
+        source_publication=auth["source_publication"],actual_previous_portfolio=plan["portfolio_parent"],
+        build_source_freeze=BUILD_FREEZE_PIN,build_publication=BUILD_PUBLICATION,
+        runtime_publication=auth["runtime_publication"])
+    result={};LAST_RESULT=result;extra=[];runtime=None
+    try:
+        need(set(auth["prerequisites"])=={"data_H","compile_H","runtime_H"} and set(auth["inputs"])==
+             {"compile_result","compile_manifest","data_manifest","model","binary","runtime_profile"},
+             "fixed_science_actual_prerequisites")
+        closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
+        closed(auth["prerequisites"]["runtime_H"])
+        need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v3/RESULT.json") and
+             auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v3/MANIFEST.json") and
+             auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
+             auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v3/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin") and
+             auth["inputs"]["runtime_profile"]["path"]==str(ROOT/"numpy_epoch_v1/RUNTIME_PROFILE.json"),
+             "only_same_new_stage_outputs_and_original_model")
+        import pen_pair_transport as transport
+        profile_raw,profile_observation=transport.read(auth["inputs"]["runtime_profile"],work,262144)
+        extra.append(profile_observation)
+        profile=json.loads(profile_raw)
+        need(sys.pycache_prefix==str(out/"pycache") and not os.path.lexists(out/"pycache"),
+             "new_absent_science_bytecode_root")
+        from pen_numpy_epoch import NumpyEpoch, THREAD_ENV
+        need(all(os.environ.get(name)==value for name,value in THREAD_ENV.items()) and
+             not any(name=="numpy" or name.startswith("numpy.") or name=="torch" or name.startswith("torch.")
+                     for name in sys.modules),"thread_environment_before_numeric_import")
+        runtime=NumpyEpoch(SOURCE,out,profile,work,final)
+        result["numerical_epoch"]=runtime.obs
+        runtime.preflight()
+        sys.path[:]=[str(SOURCE),profile["site_packages"]]+profile["boot_paths"]
+        import numpy as np
+        import encodings.cp437
+        import pen_pair_build
+        import pen_pair_science as science
+        import pen_checks
+        runtime.settings("before",np)
+        for n in plan["loaded_science_modules"]:
+            need(Path(sys.modules[n].__file__).resolve()==SOURCE/(n+".py"),"actual_frozen_local_module:"+n)
+        compiled={}
+        for name in ("compile_result","compile_manifest"):
+            raw,obs=transport.read(auth["inputs"][name],work,6*1024**2)
+            extra.append(obs);compiled[name]=json.loads(raw)
+        c=compiled["compile_result"];m=compiled["compile_manifest"]
+        need(m["schema"]=="hepta.pen-pair.compile-manifest.v1" and
+             c["schema"]=="hepta.pen-pair.compile-result.v1" and c["passed"] is True
+             and c["first_error"] is None and not c["cleanup_errors"] and not c["python_cleanup"]
+             and c["entry"]["source_freeze"]==BUILD_FREEZE_PIN and
+             pin(source_raw["BUILD_SOURCE_FREEZE.json"])==BUILD_FREEZE_PIN and
+             json.loads(source_raw["BUILD_SOURCE_FREEZE.json"])["source_root"]==str(ROOT/"source_v3") and
+             c["entry"]["entry_error"] is None and not c["entry"]["entry_cleanup"]
+             and set(c["wire_cases"])==set(pen_pair_build.NAMES) and len(c["wire_cases"])==8
+             and m["files"]["RESULT.json"]==auth["inputs"]["compile_result"]["pin"]
+             and len(c["commands"])==4 and all(r["complete"] is True for r in c["commands"]),
+             "actual_independent_compile_and_all_wire_cases")
+        a=c["execution_artifacts_after"]["inference"]
+        original=c["artifacts"]["inference"];saved=original["execution_artifact"]
+        need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
+             a["path"]==str(ROOT/"compile_run_v3/execution_artifacts/inference") and
+             a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
+             a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
+             all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
