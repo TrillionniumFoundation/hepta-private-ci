@@ -1,0 +1,176 @@
+{
+  "schema": "hepta.native35.headroom-source-checks.v1",
+  "execution_performed": false,
+  "exact_literal_patches": [
+    {
+      "name": "owned_command.py",
+      "parent": {
+        "bytes": 10535,
+        "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"
+      },
+      "candidate": {
+        "blob_sha": "add9c9520cfbf54fa8cacab0e5a03dda94cb9120",
+        "bytes": 11465,
+        "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
+      },
+      "hunks": 7,
+      "added": 15,
+      "deleted": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "native35_disk.py",
+      "parent": {
+        "bytes": 14026,
+        "sha256": "3e283b03bd16622fe9d7440e23802c157baee309d3ba0c58ae82882bc41f11d1"
+      },
+      "candidate": {
+        "blob_sha": "a1e9df21baceca692096d749f16914d3c186a2d9",
+        "bytes": 20891,
+        "sha256": "b8f810d17ccfb992163f155819ec53774a3fddf8612a1c9159426ff5c601f2b0"
+      },
+      "hunks": 11,
+      "added": 120,
+      "deleted": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "run_native35.py",
+      "parent": {
+        "bytes": 40341,
+        "sha256": "2ce9017a7fb969751ace7b913275c78722f8e936564ed4f85661b9eba353ffcc"
+      },
+      "candidate": {
+        "blob_sha": "79020a025a497ab76dadcb2b3b6afbef03438b91",
+        "bytes": 40849,
+        "sha256": "388092f15c3759fbbf9ee79787a70466f29fffd60dfbfb27bf911a3237c9d411"
+      },
+      "hunks": 6,
+      "added": 19,
+      "deleted": 13,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "owner": {
+    "close_chain_unchanged": true,
+    "popen_count": 1,
+    "group_absent_helper_unchanged": true,
+    "owned_bytes_unchanged": true
+  },
+  "runner_preserved_blocks": [
+    {
+      "name": "compile",
+      "identical": true
+    },
+    {
+      "name": "tests",
+      "identical": true
+    },
+    {
+      "name": "finalization",
+      "identical": true
+    },
+    {
+      "name": "external",
+      "identical": true
+    }
+  ],
+  "runner_unchanged_helpers": [
+    {
+      "name": "need",
+      "identical": true,
+      "bytes": 70,
+      "sha256": "fa4e0207f6f4e6c19bbfd51975dd1f3fefa8c8ff0d53386dc6421f8dc826b03d"
+    },
+    {
+      "name": "digest",
+      "identical": true,
+      "bytes": 85,
+      "sha256": "701bf533203bcd52a8ddff1403611fee2f95832e2dea412317425b4d6376fadb"
+    },
+    {
+      "name": "boot_stamp",
+      "identical": true,
+      "bytes": 159,
+      "sha256": "0f54f2e5b4cad6ee03f6be451d9a4a72de4452dc05555098daf2b6416a620126"
+    },
+    {
+      "name": "boot_read",
+      "identical": true,
+      "bytes": 1255,
+      "sha256": "d2908a916a87173b6699f078fd688d889811f3d749f36e98bb31bfa6f0d2d5df"
+    },
+    {
+      "name": "put",
+      "identical": true,
+      "bytes": 863,
+      "sha256": "880073d6440e7d4bcf290a51bf97d0c5a3d710ca359ecd4e9357ec92ababace9"
+    },
+    {
+      "name": "pinned",
+      "identical": true,
+      "bytes": 211,
+      "sha256": "f92e08ee3873ebc62af569195d502fc0051f9e21ce8303a5ef211ec9a16bf3ac"
+    },
+    {
+      "name": "closed_command",
+      "identical": true,
+      "bytes": 665,
+      "sha256": "239ef445b605da7549c880ee2fbff14cf6eb84851f81f9a7849f2ac67a480548"
+    },
+    {
+      "name": "closed_h",
+      "identical": true,
+      "bytes": 695,
+      "sha256": "1bab1e67e69b0aba74351f6529fa0308da4164f5b573635b2f353585df99d62e"
+    },
+    {
+      "name": "saved_parents",
+      "identical": true,
+      "bytes": 4414,
+      "sha256": "7e609402ba9db58c8e8207c33579359358459d149d3db4030ba9022b7bf8300e"
+    },
+    {
+      "name": "retained_native29_failure",
+      "identical": true,
+      "bytes": 2889,
+      "sha256": "e427184cf3cf61fb7ec8bd85d971d571c6b88ed2cbb9d79e6d6f7e3a2df07c8f"
+    },
+    {
+      "name": "failed_summary",
+      "identical": true,
+      "bytes": 735,
+      "sha256": "0692c151c13fe1e1d6b8c25173d3f95b10fb12ed05cbea163a3bc2225e6bd03e"
+    },
+    {
+      "name": "environment",
+      "identical": true,
+      "bytes": 924,
+      "sha256": "f2eb27fa84cfa00c68cff8846eaea70879a78bb674d93cb17b153e8fb1c7f95c"
+    }
+  ],
+  "new_popen_calls": 0,
+  "new_commands": 0,
+  "old_v4_result_passed": false,
+  "current_tree_authority": "Only v3's complete tree is the runtime installation parent; +39 Rust bytes remain unapplied until a new unit29 stage succeeds.",
+  "raw_observation_example": {
+    "A": 8619037284,
+    "L": 12884901888,
+    "G": 4265864604,
+    "F": 11029475328,
+    "reserve": 2147483648,
+    "required_free": 6413348252,
+    "excess_at_reported_instant": 4616127076,
+    "not_runtime_authority": true
+  },
+  "admission_statement": "A is the latest complete strict scan from the fresh in-process meter. Fresh usable free F must satisfy F >= (L-A)+2GiB. No saved A/F authorizes execution.",
+  "caveats": [
+    "1 second is a scheduled observation cadence, not a hard response latency bound under blocked synchronous syscalls.",
+    "Same-filesystem checks and regular-size accounting do not bound filesystem metadata, allocation granularity or external writers.",
+    "The reserve is not exclusive capacity and is not a proved future compiler peak.",
+    "Original cleanup/eof/wait/group gates are byte-preserved; the Owner module itself has a new pin."
+  ]
+}
