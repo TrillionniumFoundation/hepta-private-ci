@@ -321,3 +321,146 @@
       "stats": {
         "hunks": 7,
         "added": 164,
+        "removed": 134
+      },
+      "zero_fuzz_forward": true,
+      "zero_fuzz_reverse": true
+    }
+  ],
+  "total_delta": {
+    "hunks": 15,
+    "added": 619,
+    "removed": 429
+  },
+  "tests": {
+    "package": "codex-hepta-agentd",
+    "target": "lib",
+    "features": [
+      "default",
+      "production-cognitive-write"
+    ],
+    "original_Owner_blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "Cargo": 1,
+    "full_list": 1,
+    "exact_runs": 8,
+    "Owner_commands": 10,
+    "names": [
+      "neuron_runtime::task::tests::neuron_owner_config_default_disabled_and_explicit_identity_is_exact",
+      "neuron_runtime::task::tests::neuron_owner_config_rejects_duplicate_and_out_of_range_queue",
+      "neuron_runtime::task::tests::neuron_owner_installed_tick_crosses_final_use_control_runtime_and_witness",
+      "neuron_runtime::task::tests::neuron_owner_readiness_shape_and_fleet_drain_reject_before_model",
+      "neuron_runtime::task::tests::neuron_owner_invalid_final_use_reaches_original_rejection_without_a_tick",
+      "neuron_runtime::task::tests::neuron_owner_pending_witness_reconciles_exact_input_without_second_dispatch",
+      "neuron_runtime::task::tests::neuron_owner_post_execution_drain_keeps_the_completed_fact_and_blocks_next",
+      "neuron_runtime::task::tests::neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins"
+    ],
+    "old_worker40_replayed": false,
+    "Native35_or_CLI9_replayed": false,
+    "CLI_required": false,
+    "actual_tests": null,
+    "actual_artifact": null
+  },
+  "limits": {
+    "H_seconds": 1800,
+    "work_seconds": 1680,
+    "final_seconds": 1760,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "compile_seconds": 1500,
+    "list_seconds": 10,
+    "test_seconds_each": 30,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "owner_commands": 10,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "python_write_bytes": 1073741824,
+    "controlled_metadata_bytes": 33554432,
+    "new_owned_disk_bytes": 12884901888,
+    "free_reserve_bytes": 2147483648,
+    "artifact_bytes": 536870912,
+    "evidence_files": 64,
+    "evidence_bytes": 100663296,
+    "source_copy_files": 10492,
+    "source_copy_bytes": 110705193,
+    "cache_copy_files": 2268,
+    "cache_copy_bytes": 343508292
+  },
+  "budget": {
+    "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/qualification_v1/BUDGET.json",
+    "blob_sha": "0284ca70a0f478c00ce7faa99ab117de436ff861",
+    "bytes": 5807,
+    "sha256": "133a2e53e4e7e3e07550515de363d9ebc00333159ccb5da494eb733d86af9a97",
+    "lines": 169,
+    "full_readback": "full_equal"
+  },
+  "static_checks": {
+    "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/qualification_v1/STATIC_CHECKS.json",
+    "blob_sha": "3745df7dc855e53b56a3bb1120b5e5940312133c",
+    "bytes": 15700,
+    "sha256": "b0594b43333df76b078de8380a5f39900d80e8308c3e51377a860275bf2ff053",
+    "lines": 574,
+    "full_readback": "full_equal"
+  },
+  "scope_and_Root_execution": {
+    "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/qualification_v1/SCOPE_AND_EXECUTION.md",
+    "blob_sha": "36d04943a71e134dad71328ce9de2ca0945965c8",
+    "bytes": 8814,
+    "sha256": "69fc8bf472e2ef39dc042c4809aa48ee5270556e72383d41af32bd0e06bfb075",
+    "lines": 82,
+    "full_readback": "full_equal"
+  },
+  "full_readback": {
+    "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/qualification_v1/FULL_READBACK.json",
+    "blob_sha": "b0f1ce2655816e1c646f93c830a6a914915308de",
+    "bytes": 10481,
+    "sha256": "c32d142c442b6adc3fd849fe66928945e0c1ca34285170029260781f786180aa",
+    "lines": 225,
+    "full_readback": "full_equal"
+  },
+  "static_status": {
+    "byte_checks": 76,
+    "passed": 76,
+    "first_payloads_full_fetched": 21,
+    "first_payload_bytes": 2851123,
+    "metadata_created_and_full_read_back": true,
+    "candidate_Python_executions": 0,
+    "Cargo": 0,
+    "H": 0,
+    "host_writes": 0,
+    "ref_mutations": 0
+  },
+  "observed_vs_proposed": {
+    "full_crate_compile_runtime": null,
+    "full_crate_compile_peak_memory": null,
+    "full_crate_compile_peak_disk": null,
+    "proposed_limits_are_not_observations": true,
+    "sampled_disk_gate_is_not_OS_hard_quota": true
+  },
+  "acceptance": {
+    "required": [
+      "H complete durable terminal-confirmed with full stdout/stderr EOF",
+      "Root-approved exact AUTH and unchanged source/input/compiler/cache/source-tree gates",
+      "One successful closed original Owner Cargo for the actual Agentd lib",
+      "Unique artifact identity and complete list with exactly the eight required module names",
+      "Eight completed exact cases, 1 passed each, with every original Owner lifecycle gate",
+      "RESULT passed=true, passed_cases=8, first_error=null and retained cleanup success",
+      "Whole serialized RESULT and OUTPUT_MANIFEST bytes, before/after executed artifact identity",
+      "No late FINALIZATION_FAILED receipt or hidden restart"
+    ],
+    "success_does_not_establish": [
+      "deployed pretrained encoder or media decoder",
+      "daemon CLI/AppServer startup qualification",
+      "complete production NDU control or multimodal training",
+      "any old case requalification"
+    ]
+  },
+  "Root_remaining": [
+    "Review final metadata and proposed limits without changing frozen core.",
+    "Publish the fixed package, create only ten source files and exact approved AUTH, and verify all pins.",
+    "Keep run_v1 absent, check the actual fixed old inputs and current disk headroom.",
+    "Fill only AUTH approved/source_publication and request AUTH SHA; record a single request under the fixed key.",
+    "Execute at most the one approved H, collect all original outputs and retain any failure; no automatic retry."
+  ],
+  "actual_acceptance": null
+}
