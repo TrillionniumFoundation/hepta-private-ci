@@ -51,6 +51,8 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_existing.rs"]
+mod existing;
 #[path = "cognitive_migration_lineage.rs"]
 mod migration_lineage;
 #[path = "cognitive_store_open.rs"]
@@ -1908,7 +1910,11 @@ pub(crate) fn publish_active_database(
         file.write_all(file_name.as_bytes()).map_err(unavailable)?;
         file.write_all(b"\n").map_err(unavailable)?;
         file.sync_all().map_err(unavailable)?;
+        #[cfg(all(test, unix))]
+        publication::tests::before_pointer_rename(root);
         fs::rename(&temporary, &pointer).map_err(unavailable)?;
+        #[cfg(all(test, unix))]
+        publication::tests::after_pointer_rename(root)?;
         File::open(root)
             .and_then(|directory| directory.sync_all())
             .map_err(unavailable)?;

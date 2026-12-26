@@ -72,6 +72,20 @@ mod production_typed_memory;
 pub use production_typed_memory::ProductionTypedMemoryCapabilityV1;
 pub use production_typed_memory::TypedMemoryAdmissionReceiptV1;
 
+#[path = "production_replay_grant.rs"]
+mod replay_grant;
+#[path = "production_replay_grant_effect.rs"]
+mod replay_grant_effect;
+#[path = "production_replay_grant_profile.rs"]
+mod replay_grant_profile;
+pub use replay_grant::PreparedReplayGrantV1;
+pub use replay_grant::ProductionReplayGrantCapability;
+pub use replay_grant::ProductionReplayGrantError;
+pub use replay_grant::ReplayGrantPreparationV1;
+pub use replay_grant::ReplayGrantReadbackV1;
+pub use replay_grant_effect::ReplayGrantEffectReceiptV1;
+pub use replay_grant_profile::ReplayGrantProposalV1;
+
 #[path = "production_retained_operation.rs"]
 mod retained_operation;
 pub use retained_operation::ProductionRetainedOperation;

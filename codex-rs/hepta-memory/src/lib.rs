@@ -163,8 +163,6 @@ pub use shared_experience::with_shared_replay_sources_v1;
 
 pub use shared_experience::CurrentSharedOriginMetadataV1;
 pub use shared_experience::SharedOriginMetadataOutcomeV1;
-pub use shared_experience::SharedReplayOriginV1;
-pub use shared_experience::with_current_shared_origin_metadata_v1;
 #[cfg(unix)]
 pub use shared_experience::SharedOriginOwnerV1;
 #[cfg(unix)]
@@ -173,6 +171,8 @@ pub use shared_experience::SharedOriginReplayOutcomeV1;
 pub use shared_experience::SharedOriginsMetadataOutcomeV1;
 #[cfg(unix)]
 pub use shared_experience::SharedOriginsReplayOutcomeV1;
+pub use shared_experience::SharedReplayOriginV1;
+pub use shared_experience::with_current_shared_origin_metadata_v1;
 #[cfg(unix)]
 pub use shared_experience::with_current_shared_origins_metadata_v1;
 #[cfg(unix)]
@@ -601,6 +601,7 @@ pub use production_writer::PRODUCTION_DURABLE_WRITER_JOURNAL_MODE;
 pub use production_writer::PRODUCTION_DURABLE_WRITER_NAMESPACE;
 pub use production_writer::PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION;
 pub use production_writer::PRODUCTION_DURABLE_WRITER_SYNCHRONOUS_FULL;
+pub use production_writer::PreparedReplayGrantV1;
 pub use production_writer::ProductionAuthorityLease;
 pub use production_writer::ProductionAuthorityToken;
 pub use production_writer::ProductionAuthorityVerifier;
@@ -626,6 +627,8 @@ pub use production_writer::ProductionOutboxTarget;
 pub use production_writer::ProductionOutcomeReceipt;
 pub use production_writer::ProductionQueuedReceipt;
 pub use production_writer::ProductionRecoveryReceipt;
+pub use production_writer::ProductionReplayGrantCapability;
+pub use production_writer::ProductionReplayGrantError;
 pub use production_writer::ProductionRetainedOperation;
 pub use production_writer::ProductionRetirementAck;
 pub use production_writer::ProductionTargetEntry;
@@ -636,6 +639,10 @@ pub use production_writer::ProductionTypedMemoryCapabilityV1;
 pub use production_writer::ProductionVerifiedDispatch;
 pub use production_writer::ProductionVerifiedDispatchFuture;
 pub use production_writer::ProductionWriterError;
+pub use production_writer::ReplayGrantEffectReceiptV1;
+pub use production_writer::ReplayGrantPreparationV1;
+pub use production_writer::ReplayGrantProposalV1;
+pub use production_writer::ReplayGrantReadbackV1;
 pub use production_writer::TypedMemoryAdmissionReceiptV1;
 pub use production_writer::decode_retained_memory_cell_source_claim_v1;
 pub use recall::RECALL_OBSERVATION_SCHEMA_VERSION;

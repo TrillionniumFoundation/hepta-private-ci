@@ -261,7 +261,10 @@ impl LockedFileProductEvidenceSinkV1 {
     }
 
     fn check_available(&mut self) -> Result<(), Error> {
-        self.file.check_process().map_err(|_| Error::Binding)?;
+        if self.file.check_process().is_err() {
+            self.poisoned = true;
+            return Err(Error::Indeterminate);
+        }
         if self.poisoned {
             return Err(Error::Indeterminate);
         }

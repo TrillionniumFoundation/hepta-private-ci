@@ -349,10 +349,14 @@ impl CognitiveStore {
                 return Err(error);
             }
 
-            publication_state = RecoveryCandidatePublication::Attempted;
-            if let Err(error) =
-                publication.publish(&canonical_root, &candidate, expected, authority, verifier)
-            {
+            if let Err(error) = publication.publish(
+                &canonical_root,
+                &candidate,
+                expected,
+                authority,
+                verifier,
+                || publication_state = RecoveryCandidatePublication::Attempted,
+            ) {
                 pool.close().await;
                 return Err(error);
             }
@@ -397,6 +401,8 @@ fn reconcile_failed_recovery_candidate(
     error: CognitiveRecoveryError,
     publication: RecoveryCandidatePublication<'_>,
 ) -> CognitiveRecoveryError {
+    #[cfg(all(test, unix))]
+    super::publication::tests::before_candidate_reconciliation(root);
     // A pointer rename can succeed while the following directory fsync reports
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active

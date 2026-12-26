@@ -68,8 +68,10 @@ impl RecoveryPublication<'_> {
         expected: &CognitiveRecoveryAnchor,
         lease: &ProductionAuthorityLease,
         verifier: &V,
+        on_publication_entry: impl FnOnce(),
     ) -> Result<(), CognitiveRecoveryError> {
         let Self::Guarded(publication) = self else {
+            on_publication_entry();
             return publish_active_database(root, candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()));
         };
@@ -128,6 +130,9 @@ impl RecoveryPublication<'_> {
                 lease
                     .validate_for_agent(&expected.owner_agent_id)
                     .map_err(|error| CognitiveRecoveryError::AccessDenied(error.to_string()))?;
+                // Only an admitted publication can make the active pointer
+                // ambiguous. Earlier denial retains the exact unpublished identity.
+                on_publication_entry();
                 // The effect fence is retained across both rename and directory
                 // fsync. A nonce is never refunded after uncertain publication.
                 #[cfg(not(windows))]
@@ -223,8 +228,12 @@ impl PreparedActiveDatabase {
     }
 
     pub(super) fn publish(self) -> Result<(), CognitiveStoreError> {
+        #[cfg(all(test, unix))]
+        tests::before_pointer_rename(&self.root);
         fs::rename(&self.temporary, &self.pointer)
             .map_err(|error| unavailable(format!("rename cognitive active pointer: {error}")))?;
+        #[cfg(all(test, unix))]
+        tests::after_pointer_rename(&self.root)?;
         fs::File::open(&self.root)
             .and_then(|directory| directory.sync_all())
             .map_err(unavailable)
@@ -241,3 +250,7 @@ impl Drop for PreparedActiveDatabase {
 #[cfg(all(test, not(windows)))]
 #[path = "cognitive_store_publication_functional_tests.rs"]
 mod functional_tests;
+
+#[cfg(all(test, unix))]
+#[path = "cognitive_store_publication_tests.rs"]
+pub(super) mod tests;
