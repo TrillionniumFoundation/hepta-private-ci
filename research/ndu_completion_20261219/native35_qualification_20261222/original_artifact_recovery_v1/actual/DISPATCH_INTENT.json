@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.root.original-artifact-recovery.run-intent.v1",
+  "source_normal_ref": "33feeafa018a5e01b53a88ecb0217918ab217687",
+  "approval_normal_ref": "ddb5321b411dd962ba3a646610ea189b35da7348",
+  "materialization_normal_ref": "4ab0eacfe570f5854c9950a3b863bb0001f1cdb5",
+  "source_freeze_sha256": "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189",
+  "authority": {
+    "bytes": 5368,
+    "sha256": "755b1e2ec9b56cd0be036a2f4bf0af6bef32093317dad685e8039b2896980f76"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_artifact_recovery_v1/run_native35.py",
+      "--stage",
+      "recover",
+      "--source-freeze-sha256",
+      "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189",
+      "--authority-sha256",
+      "755b1e2ec9b56cd0be036a2f4bf0af6bef32093317dad685e8039b2896980f76"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_artifact_recovery_v1",
+    "timeout_seconds": 1800,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-native35-original-artifact-recovery-282018167c22-v1"
+  },
+  "one_original_Cargo_command": true,
+  "new_test_cases": 0,
+  "source_overlay": 0,
+  "original_tmp_scope": {
+    "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/tmp",
+    "writer": "one_original_Cargo_command",
+    "existing_empty_before_after": true,
+    "mkdir_unlink_rmtree_by_runner": false,
+    "old_unit29_entire_root_readonly": false
+  },
+  "expected_three_artifacts": "Original complete bytes/SHA and Cargo rows except recorded fresh flag",
+  "actual": null
+}
