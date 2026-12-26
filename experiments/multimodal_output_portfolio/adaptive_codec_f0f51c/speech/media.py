@@ -4,6 +4,7 @@ All four terminal choices consume the same trained prediction library.
 A and V extend separate observations to slot 16. Neither sees targets.
 """
 
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,8 +18,55 @@ BANDS = np.repeat(np.arange(16), np.diff(FREQUENCIES))
 ACQUIRE = (0, 1, 2, 3)
 
 
+def roster(root, actors, partial=False):
+    """Bind rows to separate archive members and audit identical raw contents."""
+    seen = {}
+    count = 0
+    for actor in actors:
+        with zipfile.ZipFile(Path(root) / f"index{actor:02d}.bin") as archive:
+            members = [
+                m
+                for m in archive.infolist()
+                if m.filename.startswith(f"Actor_{actor:02d}/01-01-")
+                and m.filename.endswith(".mp4")
+            ]
+        if (
+            len(members) != 60
+            or len({m.filename for m in members}) != 60
+            or len({m.header_offset for m in members}) != 60
+        ):
+            raise ValueError("independent archive paths required")
+        for j in range(0, 60, 4):
+            path = Path(root) / f"actor{actor:02d}" / f"part{j:02d}.npz"
+            if partial and not path.exists():
+                continue
+            with np.load(path, allow_pickle=False) as z:
+                for m, crc, digest, script in zip(
+                    members[j : j + 4], z["crc"], z["sha"], z["script"], strict=True
+                ):
+                    if int(crc) != m.CRC or int(script) + 1 != int(
+                        Path(m.filename).name.split("-")[4]
+                    ):
+                        raise ValueError("archive mismatch")
+                    claim = (actor, int(script), int(crc), m.file_size)
+                    if seen.setdefault(str(digest), claim) != claim:
+                        raise ValueError(
+                            "identical media crossed speakers or changed label"
+                        )
+                    count += 1
+    return {
+        "entries": count,
+        "unique": len(seen),
+        "within_speaker_repeats": count - len(seen),
+    }
+
+
 def load(root, actors, partial=False):
     """Never use actor number or observation order as a feature."""
+    actors = tuple(actors)
+    if len(set(actors)) != len(actors):
+        raise ValueError("speaker repeated")
+    manifest = roster(root, actors, partial)
     fields = {k: [] for k in ("wav", "frames", "times", "script", "sha", "actor")}
     for person in actors:
         paths = sorted((Path(root) / f"actor{person:02d}").glob("part??.npz"))
@@ -34,7 +82,8 @@ def load(root, actors, partial=False):
     out = {k: np.concatenate(v) for k, v in fields.items()}
     n = len(out["actor"])
     if (
-        len(np.unique(out["sha"])) != n
+        manifest["entries"] != n
+        or len(np.unique(out["sha"])) != manifest["unique"]
         or out["wav"].shape != (n, 28, 800)
         or out["frames"].shape != (n, 28, 32, 32, 3)
         or out["times"].shape != (n, 28)
