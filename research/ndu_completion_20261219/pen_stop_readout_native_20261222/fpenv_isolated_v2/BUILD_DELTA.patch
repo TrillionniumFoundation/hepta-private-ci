@@ -1,0 +1,116 @@
+--- a/pen_readout_build.py
++++ b/pen_readout_build.py
+@@ -1,4 +1,4 @@
+-"""One retained live8 binary and one invocation, using the original PEN preparation/Owner."""
++"""One retained PNPS test binary, inventory and eight exact cases; original PEN Owner."""
+ from pathlib import Path
+ import json
+ import os
+@@ -9,11 +9,7 @@
+ import worker_checks as checks
+ 
+ BINARY="hepta-pen-pair-experiment"
+-OVERLAYS={"hepta-pen-pair-experiment.rs":"codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+-          "pen_pair_policy.rs":"codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs",
+-          "continuation.rs":"codex-rs/hepta-neuron/src/bin/pen_pair_support/continuation.rs"}
+-
+-ARTIFACT_NAMES=("inference",)
++ARTIFACT_NAMES=("wire_tests",)
+ ARTIFACT_COPY_CAP=16*1024**2
+ 
+ 
+@@ -174,15 +170,16 @@
+     return dict(path=str(path),pin=pin,metadata=metadata,compiler_artifact=chosen[0],
+                 build_finished=finished[0],execution_artifact=saved)
+ 
+-def compile_stage(source,output,base,source_raw,live_inputs,deadline,final_deadline,result):
++def compile_stage(source,output,base,source_raw,deadline,final_deadline,result):
+     bio.require(not output.exists() and output.resolve(strict=False)==output,
+                 "create_only_independent_compile_root")
+     output.mkdir(mode=0o700)
+-    result.update(schema="hepta.pen-continuation.execution-result.v1",passed=False,first_error=None,
++    result.update(schema="hepta.pnps-fpenv.execution-result.v2",passed=False,first_error=None,
+         cleanup_errors=[],inputs_before={},inputs_after={},compiler={},artifacts={},
+         wire_tests_replayed=False,teacher_test_replayed=False,critic_fit_calls=0,
+-        live={},execution_artifacts_after={},
+-        artifact_retention=dict(schema="hepta.pen-pair.retained-artifacts.v1",
++        qualification={},passed_cases=0,expected_cases=8,execution_artifacts_after={},
++        trained_weight_parity=None,calibration_authority=None,physical_price=None,
++        artifact_retention=dict(schema="hepta.pnps-fpenv.retained-test-artifact.v2",
+             root=str(output/"execution_artifacts"),aggregate_limit=ARTIFACT_COPY_CAP,
+             reserved_bytes=0,attempts=[],directory_before=None,directory_after=None,
+             Cargo_links=dict(schema="hepta.pen-pair.Cargo-link-observations.v1",
+@@ -206,19 +203,16 @@
+         bio.require(len(base["workspace_after"])==183 and
+             sum(r["bytes"] for r in base["workspace_after"].values())==1987197,
+             "accepted_parent_whole_183_source_tree")
++        overlay=json.loads(source_raw["WORKSPACE_OVERLAY.json"])
+         workspace,vendor_expected,config=pen_prepare.prepare(base,
+-            {n:source_raw[n] for n in base["source_bundles"]},raw_inputs,output,deadline,work)
++            {n:source_raw[n] for n in base["source_bundles"]},raw_inputs,output,deadline,work,overlay=overlay)
+         preserved=output/"execution_artifacts"
+         bio.require(not os.path.lexists(preserved),"create_only_retained_artifact_directory")
+         pen_prepare.directory(preserved,output,work)
+         result["artifact_retention"]["directory_before"]=list(bio.stamp(preserved.lstat()))
+-        expected=dict(base["workspace_after"])
+-        for local,relative in OVERLAYS.items():
+-            bio.require(relative not in expected,"three_new_paths_not_parent_overwrite")
+-            expected[relative]=pen_prepare.materialize(workspace/relative,source_raw[local],
+-                                                     "100644",output,work,deadline)
+-        bio.require(len(expected)==186 and sum(r["bytes"] for r in expected.values())==2036676,
+-                    "exact_joined_186_source_files_and_bytes")
++        expected=overlay["workspace_after"]
++        bio.require(len(expected)==192 and sum(r["bytes"] for r in expected.values())==2101739,
++                    "exact_joined_192_source_files_and_bytes")
+         result["workspace_before"]=bio.tree_identities(workspace,expected,deadline)
+         result["configs_before"]=no_configs(workspace/"codex-rs",deadline)
+         tool=Path(current["toolchain"])
+@@ -233,19 +227,21 @@
+             "GIT_TERMINAL_PROMPT":"0","GIT_NO_LAZY_FETCH":"1"}
+         result["environment"]=env
+         meter.sample(output,deadline,strict=True)
+-        argv=[str(tool/"bin/cargo"),"build","--offline","--locked",
++        argv=[str(tool/"bin/cargo"),"test","--offline","--locked",
+             "--manifest-path",str(workspace/"codex-rs/Cargo.toml"),"-p","codex-hepta-neuron",
+-            "--bin",BINARY,"--profile","ci-test","--target","x86_64-unknown-linux-gnu",
++            "--bin",BINARY,"--no-run","--profile","ci-test","--target","x86_64-unknown-linux-gnu",
+             "-j","1","--message-format=json"]
+-        streams,_=checks.command(argv,workspace/"codex-rs",env,output,"compile_continuation_binary",
++        bio.require(argv==json.loads(source_raw["EXECUTION_PLAN.json"])["compile_argv"],
++                    "exact_locked_default_feature_compile_argv")
++        streams,_=checks.command(argv,workspace/"codex-rs",env,output,"compile_pnps8_tests",
+             deadline,210,16*1024**2,meter)
+-        result["artifacts"]["inference"]=select(streams["stdout"],workspace,output/"target",
+-            False,deadline,output,work,result["artifact_retention"],meter)
+-        import pen_continuation_live as live
+-        live.run(live_inputs,result["artifacts"]["inference"]["execution_artifact"],
+-            workspace,env,output,deadline,meter,result["live"])
+-        bio.require(len(checks.OBSERVED)==2 and all(r["complete"] is True for r in checks.OBSERVED),
+-                    "one_compile_and_one_live8_closed_original_owner")
++        result["artifacts"]["wire_tests"]=select(streams["stdout"],workspace,output/"target",
++            True,deadline,output,work,result["artifact_retention"],meter)
++        import pen_readout_cases
++        pen_readout_cases.run(result["artifacts"]["wire_tests"]["execution_artifact"],
++            workspace,env,output,deadline,meter,result["qualification"])
++        bio.require(len(checks.OBSERVED)==10 and all(r["complete"] is True for r in checks.OBSERVED),
++                    "compile_inventory_and_eight_exact_closed_original_Owners")
+         result["passed"]=True
+     except BaseException as exc:
+         result["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+@@ -268,7 +264,7 @@
+     if expected is not None:
+         def tree_after():
+             result["workspace_after"]=bio.tree_identities(workspace,expected,final_deadline)
+-            bio.require(result["workspace_after"]==result["workspace_before"],"whole_186_join_unchanged")
++            bio.require(result["workspace_after"]==result["workspace_before"],"whole_192_join_unchanged")
+         close("workspace_after",tree_after)
+     if vendor_expected is not None:
+         close("vendor_after",lambda:bio.tree_identities(output/"vendor",vendor_expected,final_deadline))
+@@ -313,6 +309,7 @@
+                     "one_complete_retained_artifact")
+         close("retained_artifacts_after",retained_after)
+     close("disk_final",lambda:meter.sample(output,final_deadline,strict=True))
++    result["passed_cases"]=result["qualification"].get("passed_cases",0)
+     result.update(commands=checks.OBSERVED,stdout_reservations=checks.RESERVATIONS,
+         IO=dict(bio.IO),python_cleanup=list(bio.CLEANUP),disk=meter.report())
+     result["passed"]=result["passed"] and not bio.CLEANUP and not result["cleanup_errors"]

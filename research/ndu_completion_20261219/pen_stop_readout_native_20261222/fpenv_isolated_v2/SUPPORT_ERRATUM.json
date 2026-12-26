@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.pnps-fpenv.support-erratum.v2",
+  "frozen_v1_index": "a6764a82c7e746d6070a70a9e9d05963aaa30c0e",
+  "frozen_v1_modified": false,
+  "affected_fields": [
+    "BUDGET.json.original_pair.operations",
+    "BUDGET.json.eight_test_plan.model_operations"
+  ],
+  "correction": "These are reservation upper vectors from BEGIN/POINT/EMIT formulas. Three hit-dependent transcendental counters at zero-based indices 6,7,8 must use actual original view.used, not the point upper per call.",
+  "actual_parent": {
+    "publication": "c6011160c8454a64a9d65131624dc05f34cda8f5",
+    "used": [
+      192,
+      16,
+      2304,
+      4608,
+      4608,
+      2304,
+      342,
+      342,
+      342,
+      7680,
+      384,
+      2304,
+      2304,
+      96,
+      9216
+    ],
+    "hit_upper": [
+      2304,
+      2304,
+      2304
+    ],
+    "hit_actual": [
+      342,
+      342,
+      342
+    ]
+  },
+  "new_eight_actual": {
+    "used": null,
+    "explanation": "Eight new tests include expected late failures and synthetic branch data. Prior live8 actual is evidence for the distinction, not an inserted value for these tests."
+  },
+  "normal_stop_output": {
+    "v1_lines": 3,
+    "v2_lines": 5,
+    "each_cap": 16384,
+    "total_cap": 81920,
+    "after_and_Owner_success_required": true
+  },
+  "physical_cost": null
+}

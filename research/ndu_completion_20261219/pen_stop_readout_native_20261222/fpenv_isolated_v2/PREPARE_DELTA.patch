@@ -1,0 +1,68 @@
+--- a/pen_prepare.py
++++ b/pen_prepare.py
+@@ -1,4 +1,4 @@
+-"""Create-only fixed PEN three-crate workspace and original locked sources; no subprocess."""
++"""Create-only fixed PEN four-crate successor; original locked registry sources, no subprocess."""
+ from pathlib import Path, PurePosixPath
+ from hashlib import sha256
+ import base64
+@@ -121,7 +121,7 @@
+     return files
+ 
+ 
+-def prepare(plan, bundles, archive_inputs, output, deadline, work):
++def prepare(plan, bundles, archive_inputs, output, deadline, work, *, overlay):
+     """Full fixed bundle validation precedes create-only workspace and vendor writes."""
+     members = {}
+     bio.require(set(bundles) == set(plan["source_bundles"]) and len(bundles) == 4,
+@@ -167,6 +167,41 @@
+     bio.require(observed == plan["workspace_after"] and len(observed) == 183 and
+                 sum(p["bytes"] for p in observed.values()) == 1987197,
+                 "complete_fixed_183_file_tree_before_writes")
++    bio.require(type(overlay) is dict and overlay["schema"]=="hepta.pnps-fpenv.workspace-overlay.v2"
++        and overlay["base_source_count"]==183 and overlay["base_source_bytes"]==1987197
++        and overlay["live8_source_count"]==186 and overlay["live8_source_bytes"]==2036676
++        and len(overlay["files"])==12 and overlay["final_files"]==192
++        and overlay["final_bytes"]==2101739,"fixed_twelve_overlay_members")
++    overlay_rows=[];seen=set()
++    work["overlay"]=dict(rows=overlay_rows,complete=False)
++    for row in overlay["files"]:
++        bio.check_time(deadline)
++        bio.require(set(row)=={"path","source_name","base_parent","live8_parent",
++            "encoding","mode","pin","content"},"fixed_overlay_fields")
++        name=row["path"];path=PurePosixPath(name)
++        bio.require(type(name) is str and str(path)==name and not path.is_absolute()
++            and path.parts[0]=="codex-rs" and len(path.parts)>1 and name not in seen
++            and all(p not in ("",".","..",".git") for p in path.parts)
++            and "\0" not in name and "\\" not in name and len(name.encode())<=1024
++            and row["encoding"]=="utf-8" and row["mode"]=="100644"
++            and type(row["content"]) is str,"safe_fixed_overlay_source")
++        seen.add(name)
++        if row["base_parent"] is None:
++            bio.require(name not in members,"new_overlay_path_absent_in_fixed_base")
++        else:
++            bio.require(name in members and
++                {**pin(members[name][0]),"mode":members[name][1]}==row["base_parent"],
++                "full_original_overlay_parent")
++        payload=row["content"].encode("utf-8")
++        bio.require(len(payload)<=262144 and pin(payload)==row["pin"],"full_overlay_candidate_pin")
++        members[name]=(payload,"100644")
++        overlay_rows.append(dict(path=name,base_parent=row["base_parent"],
++            candidate=row["pin"],complete=True))
++    observed={name:{**pin(raw),"mode":mode} for name,(raw,mode) in members.items()}
++    bio.require(observed==overlay["workspace_after"] and len(observed)==192
++        and sum(r["bytes"] for r in observed.values())==2101739,
++        "complete_final_192_source_tree_before_writes")
++    work["overlay"]["complete"]=True
+     lock = tomllib.loads(members["codex-rs/Cargo.lock"][0].decode("utf-8"))
+     registry = sorted((p["name"], p["version"], p["source"], p["checksum"])
+                       for p in lock["package"] if "source" in p)
+@@ -183,7 +218,7 @@
+     for name in sorted(members):
+         raw, mode = members[name]
+         materialize(workspace / name, raw, mode, output, work, deadline)
+-    work["workspace_after"] = bio.tree_identities(workspace, plan["workspace_after"], deadline)
++    work["workspace_after"] = bio.tree_identities(workspace, observed, deadline)
+     bio.require(work["workspace_after"] == observed, "prepared_source_tree_complete")
+     vendor_expected = {}
+     for spec in plan["archives"]:

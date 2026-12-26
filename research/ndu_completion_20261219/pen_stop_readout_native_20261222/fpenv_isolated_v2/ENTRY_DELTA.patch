@@ -1,0 +1,36 @@
+--- a/run_pnps8.py
++++ b/run_pnps8.py
+@@ -1,4 +1,4 @@
+-"""One fixed live8 build/call. Original bounded IO, compiler profile, preparation and Owner."""
++"""One isolated PNPS/FENV compile, inventory and eight exact tests; original bounded Owner."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -8,10 +8,10 @@
+ import sys
+ import time
+ 
+-ROOT=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE=ROOT/"source_continuation8_v1"
++ROOT=Path("/home/qian-qi/.cache/ndu-pen-stop-readout-fpenv-282018167c22-v1")
++SOURCE=ROOT/"source_v1"
+ START=time.monotonic()
+-PROFILE={"continuation":dict(H_seconds=600,work_seconds=540,final_seconds=580,
++PROFILE={"qualification":dict(H_seconds=600,work_seconds=540,final_seconds=580,
+     memory_bytes=8589934592,cpu_percent=200)}
+ BOOT=dict(reads=0,returned_bytes=0)
+ LAST_RESULT={}
+@@ -43,29 +43,98 @@
+         type(h["exit_code"]) is int and h["exit_code"]==expected and
+         all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")) and
+         h["cancelled"] is h["timed_out"] is False,"Root_accepted_closed_prerequisite")
++
++def admit_live8(plan,source_raw,deadline,extra,state):
++    """Only consume fixed saved success; never read/re-execute a prior Cargo artifact."""
++    import byte_inputs as bio
++    spec=plan["actual_live8"];documents={}
++    need(set(spec["files"])=={"RESULT.json","MANIFEST.json",
++        "compile_continuation_binary.receipt.json","live_continuation8.receipt.json"},
++        "four_fixed_original_live8_members")
++    root=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/continuation8_run_v1")
++    for name,item in spec["files"].items():
