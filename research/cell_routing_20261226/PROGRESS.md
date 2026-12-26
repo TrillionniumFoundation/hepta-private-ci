@@ -263,3 +263,13 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 ## 18:45 UTC 六个候选仍未合并
 
 两条主线未变。[最新六个检查快照](checks29.json)中，Hepta #8811 与 #8795 仍有 5 与 4 项失败。#8806 和 #8809 有新头，分别有 9 和 87 项排队。Chain #1107 仍有 33 项失败，#1118 与上次同一提交，当前有 6 项失败、109 项排队、26 项执行中。相邻研究对[19 个策略的历史信号](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a0d93b3aa610567c255824cb89293afb5268b958/qualification/trajectory-useful-learning/history_signal.md)指出，若不知道批次评价使用哪种历史，随机选择可降低最坏期望损失。在单位误调、漏调、整段失败价格且错目标计两份时，两种历史下的机会损失为 352 与 360。该计算使用已有汇总，信号可靠度为假设，不能声称能在运行前识别未来评价方式。
+
+## 19:46 UTC 六项检查与学习证据的变化
+
+[检查结果](checks32.json)仍为六个待合并 PR。Hepta 主线 26eb2d63，#8811、#8795 仍有 5、4 项失败，#8806 与 #8809 当前分别有 9、88 项排队。Chain 主线 660e56dd，#1107 仍有 33 项失败，#1118 已有 9 项失败、106 项排队、45 项通过，其余为跳过或取消。检查按 head SHA 读取，各分支查询时间略有差异。
+
+以下为相邻分支自报的实验或方案，与本目录独立复算分列。
+
+- [Hepta 计数直方图](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/016a3c764684c7f1d5492c46503136f8c1f4f953/research/cell_utility/circuit_transfer/HISTOGRAM.md)用 246 字节工作区在 HIA 内求秩。两台机器各核对 12,491 帧，第一台的中位耗时领先两种 NumPy 实现，第二台落后。[后续撤回计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d4f93fcfd72d1655e60d4b91fe80c11a484ae784/research/cell_utility/circuit_transfer/CREDIT_PLAN.md)提出保留每回合的相对计数，尚需测量由此反推标签的风险。
+- [Hepta 配对判定](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/05ce0e58b374b3d0d07677ded96da8b52d30a478/research/cell_utility/budget159/service/collect/paired/README.md)的 144,576 次转移中 HIA、C 与 Python 一致，HIA 未胜过 C。[Chain 记录](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5b3541100e470c77201c4cfa8cb4db3eed30ebc8/qualification/trajectory-useful-learning/paired_replay.md)中，对照没有跟随任务共同变化时，1,024 次无效样本试验全部一致启用正向。实现一致无法代替对照适用性。
+- [Chain 434 个分支头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5cf3eeb8d6b7417e10165db93fe7f84b2a994a87/qualification/trajectory-useful-learning/public_fit_next.md)新增 158 对路径和对象，仍最多覆盖 31/60 个独立项，排除上一快照后新增零。[另一组账目复核](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/88e3af9c4ac2f2ecd80997c2304b5972e9a71735/qualification/trajectory-useful-learning/circuit_transfer/BAND_RECHECK.md)中，两个强信号组单任务平均分提升，三个环境总分下降，目标分母会改变参与判断。
