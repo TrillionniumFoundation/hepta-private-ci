@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.usps-next512.actual-static-verification.v1",
+  "full_original_file_bytes": 1217321,
+  "payload_sources_before_after": 15,
+  "frozen_auth_manifest_freeze_pins": true,
+  "input_files_before_after": 8,
+  "expected_case_names": [
+    "fixed_second_block",
+    "old_prefix_mismatch",
+    "raw_order_mismatch",
+    "public_duplicate_old_prefix",
+    "target_duplicate_inside_block",
+    "known_raw_duplicate",
+    "labels_do_not_select_rows",
+    "wrong_endianness"
+  ],
+  "normal_returns": 2,
+  "designated_rejections": 6,
+  "cohort": {
+    "rows": 512,
+    "raw_rows": [
+      512,
+      1024
+    ],
+    "ids": [
+      4000512,
+      4001023
+    ],
+    "known_exact_duplicates": 0,
+    "receipt_equal": true
+  },
+  "epoch": {
+    "preflight_files": 18,
+    "loaded_file_union": 205,
+    "modules": 230,
+    "selected_map_files": 26,
+    "file_objects_before_after_equal": true,
+    "module_objects_before_after_equal": true,
+    "selected_maps_before_after_equal": true,
+    "raw_maps_text_sha_equal": false,
+    "no_torch_modules": true,
+    "preflight_scope": "complete_in_this_H"
+  },
+  "source_and_input_IO": {
+    "read_calls": 52,
+    "returned_bytes": 18698764,
+    "reserved_bytes": 18698816
+  },
+  "epoch_IO": {
+    "maps_reads": 4,
+    "opens": 414,
+    "reader_cap": 8,
+    "reader_file_cap": 512,
+    "reserved_bytes": 1151182704,
+    "reserved_calls": 2258,
+    "returned_bytes": 1105609040,
+    "returned_calls": 1848,
+    "actual_IO_reservations": {
+      "bytes": 1109722928,
+      "calls": 1848,
+      "opens": 414
+    }
+  },
+  "source_scope": "Only 15 payload source objects have explicit paired source_before/source_after fields; 17 source files + AUTH were also fully verified by support installer; do not call all18 paired science fields.",
+  "wide_metadata": "Original bytes preserved; exact decimal integers compared without IEEE rounding",
+  "no_new_models_training_AD": true,
+  "accepted_scope": "data-only qualification and exact-known-dedup preparation; no holdout/model-performance claim"
+}
