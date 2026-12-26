@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.root.pen-dynamic-training-acceptance.v1",
+  "user_date": "2026-12-22",
+  "execution_accepted": true,
+  "quality_accepted": false,
+  "consumer_status": "cal_rejected_parked",
+  "H": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/dynamic_saved_source_v1/run_saved_dynamic.py",
+      "--source-freeze-sha256",
+      "f5587646342d80cc864987c1215b3c22d05041ba8b6e466ea37529964cac2d15",
+      "--authority-sha256",
+      "401db7f9dff76c5788213d2fa2662411a3799bb0485d3620f2e3fd5a1df29a15"
+    ],
+    "created_unix_ms": 1798307097575,
+    "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+    "env_keys": [
+      "LANG",
+      "LC_ALL",
+      "MKL_NUM_THREADS",
+      "NUMEXPR_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "VECLIB_MAXIMUM_THREADS"
+    ],
+    "executable": "/usr/bin/python3.14",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a2b374abe7-d253-321ff",
+    "idempotency_key": "ndu-pen-pair-dynamic-saved-282018167c22-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b374abe7-d253-321ff",
+    "request_digest": "80d94c62b42ee61692a36bd7f9031d0db0eae66d7171b18a5a106ce697686816",
+    "request_fingerprint": "9284536093614466582",
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2b374abe7-d253-321ff"
+  },
+  "status": {
+    "at_unix_ms": 1798307099344,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b374abe7-d253-321ff",
+    "launch_nonce": "c5b95c08b0ceb7402d937e29fe3a2e2b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3922,
+        "stored": 3922
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source": {
+    "commit": "a86cd1270670708f8e2bcec50a0f4518cccfa32d",
+    "files": 33,
+    "source_files": 22,
+    "source_bytes": 232409
+  },
+  "source_approval": {
+    "commit": "e831a47684876688d7758e595902b78f3a0ef390",
+    "tree": "cb5040708c25de63bbbdda7d6fdab6ba551f9fd5",
+    "parent": "cd5c5e81e1d10e8f9ac140250fe8a13281ada529",
+    "files": 2,
+    "actual_stats": {
+      "total": 2,
+      "additions": 2,
+      "deletions": 0
+    },
+    "normal_ref_full_content_and_blob_equal": true
+  },
+  "materialization": {
+    "commit": "52a800797a4aa2b873a21c43cdb6d176b02bd0c2",
+    "prefix": "research/ndu_completion_20261219/pen_dynamic_portfolio_20261222/saved_training_v1/materialization_v1/actual/",
+    "files": 5
+  },
+  "full_original_files": 13,
+  "full_original_bytes": 2289639,
+  "original_text_commit": "302516f78b3cc9cb4deabade12fa734b3e8a6047",
+  "original_binary_commit": "40b1236d11e0aef076b7430b86cebbb8894a18ff",
+  "before_after_source_and_inputs_equal": true,
+  "actual_fit_attempts": 3,
+  "actual_fit_returns": 3,
+  "qualification_checks": 8,
+  "original_H1_and_quality_false_retained": true,
+  "normal_equation_residual_is_not_prediction_error": true,
+  "independent_rescore": {
+    "vertices": 128,
+    "argmax": 512,
+    "baseline": [
+      2,
+      37,
+      89
+    ],
+    "candidate": [
+      3,
+      33,
+      92
+    ],
+    "per_output": [
+      {
+        "output": 0,
+        "baseline_errors": 27,
+        "candidate_errors": 25,
+        "fixed": 4,
+        "harmed": 2,
+        "net_error_change": -2,
+        "maximum_pointwise_error_change": 1,
+        "worst_same_root_support": {
+          "numerator": "-447",
+          "denominator": "32768"
+        }
+      },
+      {
+        "output": 1,
+        "baseline_errors": 14,
+        "candidate_errors": 14,
+        "fixed": 3,
+        "harmed": 3,
+        "net_error_change": 0,
+        "maximum_pointwise_error_change": 1,
+        "worst_same_root_support": {
+          "numerator": "1",
+          "denominator": "512"
+        }
+      }
+    ],
+    "all_same_root_vertex_lower_positive": true,
+    "projection": {
+      "commit": "bfff7990e6c80cda0201bea51be9b26f5feeb94b",
+      "path": "research/ndu_completion_20261219/pen_dynamic_portfolio_20261222/saved_training_v1/training_v1/actual/diagnostic_v1/ALLOWED_PROJECTION.json",
+      "blob": "dc00892aacba587c431e0b6f6a2be6f7b7b2bf53",
+      "bytes": 62100,
+      "sha256": "098562723c37a5dc0a139a274d9528a9670dd4a95d8604d098d2e42d52931375"
+    }
+  },
+  "Native14_execution_authorized": false,
+  "UJI_rerun_authorized": false,
+  "physical_net_benefit": null,
+  "independent_generalization": null
+}
