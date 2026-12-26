@@ -1,0 +1,25 @@
+hia-asm.v1 hepta.hia.program.v8 group_credit
+exports(group_cost)
+fn group_cost(local:u64,peers:u64,weight:u64) -> (u64) effects(trap) entry(entry)
+block entry(local:u64,peers:u64,weight:u64)
+  own_limit:u64 = const() {"value":111000000}
+  group_limit:u64 = const() {"value":666000000}
+  ten:u64 = const() {"value":10}
+  ok_a:bool = compare.le(local,own_limit)
+  ok_b:bool = compare.le(peers,group_limit)
+  ok_c:bool = compare.le(weight,ten)
+  observations:bool = bool.and(ok_a,ok_b)
+  valid:bool = bool.and(observations,ok_c)
+  branch valid mix(local,peers,weight,ten) invalid()
+block mix(own:u64,others:u64,k:u64,scale:u64)
+  six:u64 = const() {"value":6}
+  equal:u64 = int.mul.checked(own,six)
+  left:u64 = int.sub.checked(scale,k)
+  amount:u64 = int.mul.checked(left,equal)
+  pool:u64 = int.mul.checked(k,others)
+  value:u64 = int.add.checked(amount,pool)
+  ret(value)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
