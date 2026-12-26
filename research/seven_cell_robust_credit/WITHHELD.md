@@ -73,3 +73,31 @@ python3 -B -S withheld_bounds.py | cmp - withheld_bounds.json
 | 1 | 保留 1 | 保留 1 | 保留 1 | 采用 0 |
 
 8 次独立运行共完成 88 次取分与回执核对、16 次评估、8 次新进程重开。3 次连续采用均退回原动作。先用 39.926 秒执行边界组。扩大至全部标签组合时须把这些边界例计入对应组合，不能另加样本数。在新的隔离副本按上文命令将生成器改为 `withheld_more.py`，将 `grid` 改为 `limits`，与本节实测文件比对。运行 `python3 -B -S withheld_complete.py limits` 可复核计数。原无额外任务版本及其记录保留在[既有提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/875a5b9d86bdbb908e278cb1fdc041c57f438131/research/seven_cell_robust_credit)。
+
+## 扩展到全部 480 条路径
+
+[额外一对](withheld_grid1.json) · [两对](withheld_grid2.json) · [三对](withheld_grid3.json) · [四次核算](withheld_full.json) · [跨预算程序](withheld_joint.py) · [共同历史复核](withheld_joint.json)
+
+| 额外配对 | 标签组合数 | 两次保留 | 仅首次采用 | 仅第二次采用 | 连续采用 | 签收 | 第二次使用正确 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 32 | 22 | 8 | 2 | 0 | 256 | 16 |
+| 1 | 64 | 40 | 16 | 8 | 0 | 640 | 32 |
+| 2 | 128 | 82 | 30 | 14 | 2 | 1,536 | 64 |
+| 3 | 256 | 156 | 60 | 36 | 4 | 3,584 | 128 |
+| 合计 | 480 | 300 | 114 | 60 | 6 | 6,016 | 240 |
+
+实际观察到 960 次评价、1,266 次模型预测、186 次采用后恢复、480 次新进程重开。与上文八个边界例逐条相等，没有将它们重复计数。逐条对照闭式推导，3,012 次同预算的共同前缀比较一致。另对最长的 256 个标签串，删除中间不用的训练标签，核对 768 次跨预算的已执行动作、前缀评分和第一轮决定。固定训练标签发生前，没有观察到因未来标签而改变的历史。这些检查只约束测试协议与实测记录。
+
+按 256 条最长路径等权，改变预算后仍有 204 条最终动作完全不变，其中 140 条始终跳过，64 条始终购买。剩下 52 条中，首次改变动作需要 1、2、3 对的各有 32、8、12 条。出现 6 条连续采用时，第二次使用都回到动作 0。给定最终行动前的全部标签，末位仍恰好有两个等权可能，所以四个预算的使用正确率都为一半。真实来源的末位不一定等权，见[新文件的费用与可达到的上界](CAUSE.md)。
+
+在已运行 `withheld_more.py` 的隔离副本上执行以下命令。零对结果沿用最初实验，边界例沿用 `limits`，两者均须在本目录可用。
+
+```bash
+set -eu -o pipefail
+for k in 1 2 3; do
+    python3 -B -S withheld_supervise.py "$CRATE" "$HIA" "grid$k" "$WORK/grid$k.json"
+    cmp "$WORK/grid$k.json" "withheld_grid$k.json"
+done
+python3 -B -S withheld_complete.py 0 1 2 3 limits | cmp - withheld_full.json
+python3 -B -S withheld_joint.py | cmp - withheld_joint.json
+```
