@@ -184,6 +184,9 @@ impl CellSplitTargetHostEvidenceTrustPolicyV1 {
     /// base64 encoded Ed25519 public keys and is intentionally independent of
     /// the signed evidence envelope.
     pub fn from_json_bytes(bytes: &[u8]) -> Result<Self, CellSplitTargetHostEvidenceErrorV1> {
+        if bytes.len() > crate::durable::MAX_SMALL_FILE_BYTES {
+            return Err(invalid("target-host trust policy exceeds its read bound"));
+        }
         let file: CellSplitTargetHostEvidenceTrustPolicyFileV1 = serde_json::from_slice(bytes)?;
         if file.schema != CELL_SPLIT_TARGET_HOST_TRUST_POLICY_SCHEMA_V1
             || file.schema_version != 1

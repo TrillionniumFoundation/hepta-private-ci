@@ -2213,3 +2213,6 @@ fn signed_host_cannot_launder_extra_gpu_or_npu_sample_in_lifecycle_event() {
             .contains("resource sample is not a ResourceMeasurement event")
     );
 }
+
+#[path = "cell_split_target_host_evidence_input_bounds_tests.rs"]
+mod input_bounds;
