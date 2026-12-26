@@ -279,8 +279,11 @@ impl Store {
         // its newline delimiter is discarded; complete lost replies are retained.
         if complete != bytes.len() {
             file.set_len(complete as u64)?;
-            file.sync_all()?;
         }
+        // A previous failed synchronization can leave a complete frame or a new
+        // name visible. Re-establish both before returning any retained receipt.
+        file.sync_all()?;
+        sync_parent_directory(path)?;
         file.seek(SeekFrom::End(0))?;
         Ok(Self {
             file,
@@ -322,4 +325,40 @@ impl Store {
         }
         Ok(reply)
     }
+}
+
+// Resolve after opening/creating the journal: the existing file-symlink
+// behavior includes a dangling link whose target is created by OpenOptions.
+// A bare relative name resolves from '.', so its real parent is synchronized.
+// As with the journal's cooperating File-lock protocol, callers retain the
+// namespace while using it; this is not protection against external renames.
+#[cfg(any(unix, windows))]
+fn sync_parent_directory(path: &Path) -> Result<()> {
+    let resolved = path.canonicalize()?;
+    let parent = resolved.parent().ok_or("journal has no parent directory")?;
+    #[cfg(unix)]
+    let directory = File::open(parent)?;
+    #[cfg(windows)]
+    let directory = {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+        // This is the resolved ordinary directory, not a private-state owner.
+        // Do not add an ACL/NTFS policy or a success fallback on flush failure.
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
+            .open(parent)?
+    };
+    if !directory.metadata()?.is_dir() {
+        return Err("journal parent must be a directory".into());
+    }
+    directory.sync_all()?;
+    Ok(())
+}
+
+#[cfg(not(any(unix, windows)))]
+fn sync_parent_directory(_path: &Path) -> Result<()> {
+    Err("journal directory synchronization is unsupported on this platform".into())
 }

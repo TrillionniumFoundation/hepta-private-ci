@@ -1,0 +1,475 @@
+{
+  "schema": "hepta-cell-cloud-readonly-recovery-v1",
+  "observed_at_utc": "2026-12-15 05:12:18 UTC",
+  "client_timezone": "America/New_York",
+  "scope": "Existing configured operator hosts, original Kaggle observation jobs and exact pre-authorized compute shim; no task launch or provider submission",
+  "verdict": {
+    "cloud_entry_blocker_closed": false,
+    "original_cloud_execution_known": false,
+    "current_provider_permission_verified": false,
+    "current_provider_probe_performed": false,
+    "old_observation_log_recovered": true,
+    "complete_job_inventory_obtained": false,
+    "shim_content_obtained": false
+  },
+  "host_inventory": {
+    "native_result": {
+      "hosts": [
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "ai395",
+          "operator_tools": true,
+          "platform": "linux",
+          "privileged_actions": []
+        },
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "desktop",
+          "operator_tools": true,
+          "platform": "linux",
+          "privileged_actions": []
+        },
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "mac",
+          "operator_tools": true,
+          "platform": "macos",
+          "privileged_actions": []
+        },
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "main",
+          "operator_tools": true,
+          "platform": "macos",
+          "privileged_actions": []
+        },
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "pocket4",
+          "operator_tools": true,
+          "platform": "linux",
+          "privileged_actions": []
+        },
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "rog",
+          "operator_tools": true,
+          "platform": "linux",
+          "privileged_actions": []
+        },
+        {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "execution_mode": "operator",
+          "name": "x230",
+          "operator_tools": true,
+          "platform": "linux",
+          "privileged_actions": []
+        }
+      ]
+    },
+    "meaning": "Configured capability flags only; no provider grant or cloud availability claim"
+  },
+  "effective_config": {
+    "schema": "hepta-effective-config-v1",
+    "scope": "loaded_runtime_policy_capabilities",
+    "semantics": "Configured flags and counts only; target reachability, path availability, specific argument authorization and existing sudo authorization are not verified.",
+    "redaction": "capabilities_and_counts_only",
+    "policy_mutation_supported": false,
+    "target_probe_performed": false,
+    "controller": {
+      "workspace_root_count": 1,
+      "file_workspace_roots_configured": true
+    },
+    "hosts": [
+      {
+        "alias": "ai395",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "desktop",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "mac",
+        "platform": "macos",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "main",
+        "platform": "macos",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "pocket4",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "rog",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": false
+      },
+      {
+        "alias": "x230",
+        "platform": "linux",
+        "execution_mode": "operator",
+        "permissions": {
+          "allow_execute": true,
+          "allow_pty": true,
+          "allow_write": true,
+          "allow_job_network": true,
+          "allow_detached_fallback": true
+        },
+        "file_api": {
+          "read_root_count": 1,
+          "write_root_count": 1,
+          "read_paths_configured": true,
+          "write_paths_authorized_and_configured": true
+        },
+        "named_privileged_action_count": 0,
+        "checkpoint_pin_configured": true
+      }
+    ],
+    "limits": {
+      "concurrent_execution": "unbounded_by_runtime",
+      "maximum_summary_host_entries": 256,
+      "maximum_summary_response_bytes": 262144
+    }
+  },
+  "inventory_attempt": {
+    "host": "rog",
+    "limit": 128,
+    "pages": [
+      {
+        "has_more": true,
+        "inventory_complete": false,
+        "jobs": [],
+        "next_cursor": "pending:a996bf9312d97e2aa3c1cbbb96a70bf27ba9c443bbe06e7191e42fb9e5d1ead1:0",
+        "observation_atomic": false,
+        "observation_deadline_seconds": 30,
+        "observation_started_unix_ms": null,
+        "observer_mode": "continuous_background",
+        "snapshot_semantics": "registry_metadata_at_observation",
+        "snapshot_sha256": null,
+        "status_authoritative": false,
+        "total": null,
+        "validation_pending": true
+      }
+    ],
+    "continuation_error": {
+      "isError": true,
+      "error_code": "INVALID_ARGUMENT",
+      "diagnostic": "durable inventory source time budget exceeded; no partial inventory returned"
+    },
+    "meaning": "Continued the returned pending cursor. Continuous source validation refused on time budget; no partial inventory was returned. No assertion of absent jobs."
+  },
+  "compute_shim": {
+    "host": "rog",
+    "path": "/home/qian-qi/.local/bin/hepta-compute",
+    "size": 461,
+    "sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+    "version": "66306:27676718:461:1796640149794831468:1796640149794831468",
+    "metadata_only": true,
+    "text_read": {
+      "isError": true,
+      "error_code": "INVALID_ARGUMENT",
+      "diagnostic": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+    },
+    "pinned_binary_read": {
+      "limit": 1024,
+      "offset": 0,
+      "expected_version": "66306:27676718:461:1796640149794831468:1796640149794831468",
+      "result": {
+        "isError": true,
+        "error_code": "INVALID_ARGUMENT",
+        "diagnostic": "remote helper on [configured host transport] failed with 255\nstdout:\n\nstderr:\nConnection closed by [configured endpoint] port 22"
+      }
+    }
+  },
+  "original_provider_status_job": {
+    "host": "rog",
+    "job_id": "1a2734fd4da-10ced-16eef",
+    "current_runtime_status": {
+      "at_unix_ms": 1797230946584,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2734fd4da-10ced-16eef",
+      "launch_nonce": "4c9729fd1a6677c1e762ffdb957992eb",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 1485,
+          "stored": 1485
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "read": {
+      "stdout_offset": 0,
+      "stdout_next_offset": 1485,
+      "stdout_eof": true,
+      "stdout_size": 1485,
+      "stderr_eof": true,
+      "stderr_size": 0
+    },
+    "sanitized_original_stdout": {
+      "ok": true,
+      "result": {
+        "schema": "hepta-kaggle-job-v1",
+        "request_id": "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1",
+        "input_digest": "e011980a28e2ea8dbd2a8240c9a0f3f82fe6cdd2bacbb3a267ac2ecb4d88d636",
+        "intent": {
+          "accelerator": "cpu",
+          "competition_sources": [],
+          "dataset_sources": [],
+          "internet": false,
+          "is_private": true,
+          "kernel_sources": [],
+          "kernel_type": "script",
+          "language": "python",
+          "model_sources": [],
+          "source_sha256": "97e980ffb4dbf30c0c7e4208dced5d955e9fa7d256bf7d72498935964b924339",
+          "timeout_seconds": 120
+        },
+        "submission_state": "UNKNOWN",
+        "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+        "remote_effect_unknown": true,
+        "remote_state": "UNKNOWN",
+        "notebook_ref": "alexqipku/hepta-hc-1d60f0d10063a3c-cee59e64964904c99f9dca70",
+        "notebook_version": null,
+        "kernel_id": null,
+        "kernel_session_id": null,
+        "created_at": "2026-12-14T06:37:19.873176+00:00",
+        "updated_at": "2026-12-14T06:37:22.329542+00:00",
+        "event_count": 4,
+        "last_error": {
+          "code": "HTTP_ERROR",
+          "details": {
+            "api_error_code": 429,
+            "api_error_status": "RESOURCE_EXHAUSTED",
+            "http_status": 429,
+            "remote_effect_unknown": true,
+            "rpc_action": "submit"
+          },
+          "message": "Kaggle HTTP request failed."
+        },
+        "identity_verified": false,
+        "observed_remote": false,
+        "creation_protocol": "SaveKernel.targetless-new-title.v1"
+      }
+    },
+    "meaning": "Read back a previously completed local status command; not a fresh remote provider observation. Its prior authentication metadata would not establish current access."
+  },
+  "original_reconciliation_job": {
+    "host": "rog",
+    "job_id": "1a273500d08-10ced-16ef7",
+    "current_runtime_status": {
+      "at_unix_ms": 1797230960826,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a273500d08-10ced-16ef7",
+      "launch_nonce": "717bc762e712d8716849ef2794824f33",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 275,
+          "stored": 275
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "new_log_read": {
+      "isError": true,
+      "error_code": "INVALID_ARGUMENT",
+      "diagnostic": "remote helper on [configured host transport] failed with 255\nstdout:\n\nstderr:\nConnection closed by [configured endpoint] port 22"
+    },
+    "prior_committed_evidence": "qualification/cell-credit-assignment/cloud/RECONCILIATION.json",
+    "meaning": "Recovered durable status of the old failed command. The old committed receipt recorded kernels.get 403. The new log read failed at SSH; no fresh provider permission check was made."
+  },
+  "original_unreturned_read_operation": {
+    "idempotency_key": "hepta-cell-r2-compute-shim-inspection-20261214-dbbcea-01",
+    "operation_id_available": false,
+    "retried_by_this_review": false,
+    "recovery_status": "UNRESOLVED_IDENTITY",
+    "reason": "Root confirmed neither exact original typed arguments nor returned operation id is retained in current context. No guessed argument or replacement key was used."
+  },
+  "effects": {
+    "new_cloud_submissions": 0,
+    "process_starts": 0,
+    "shell_starts": 0,
+    "operation_starts": 0,
+    "unknown_submission_replays": 0,
+    "account_changes": 0,
+    "remote_file_writes": 0,
+    "runtime_policy_changes": 0
+  },
+  "redaction": {
+    "removed_fields": [
+      "original_provider_status_job.original_stdout.result.account",
+      "compute_shim file ownership/extended metadata"
+    ],
+    "transport_endpoint_redacted": true,
+    "serialized_tool_call_results_are_sanitized": true
+  },
+  "remaining_required_evidence": [
+    "Restore stable reads of the exact deployed compute contract; file existence and configured flags are insufficient.",
+    "Recover the original unknown Kaggle request's authoritative SaveKernel acknowledgement or read the exact original notebook under its original authorized account; bind source hash, kernel id, version and session.",
+    "For Colab obtain its actual current execution contract and original job metadata if any; this review makes no Colab success or unavailability claim."
+  ]
+}

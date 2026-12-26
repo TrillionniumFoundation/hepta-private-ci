@@ -3,6 +3,7 @@ use crate::session::session::Session;
 use crate::session::turn_context::TurnContext;
 use crate::tools::context::SharedTurnDiffTracker;
 use crate::tools::sandboxing::ToolError;
+use crate::unified_exec::ExecApprovalTerminal;
 use codex_analytics::ArtifactOperation;
 use codex_analytics::ArtifactOperationLifecycle;
 use codex_analytics::build_track_events_context;
@@ -14,6 +15,7 @@ use codex_otel::ARTIFACT_OPERATION_STARTED_METRIC;
 use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::error::SandboxErr;
 use codex_protocol::exec_output::ExecToolCallOutput;
+use codex_protocol::exec_output::StreamOutput;
 use codex_protocol::items::CommandExecutionItem;
 use codex_protocol::items::CommandExecutionStatus;
 use codex_protocol::items::FileChangeItem;
@@ -30,6 +32,7 @@ use codex_utils_path_uri::PathUri;
 use codex_utils_string::truncate_middle_with_token_budget;
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::Duration;
 
 use super::format_exec_output_str;
@@ -75,6 +78,8 @@ pub(crate) enum ToolEventStage<'a> {
 
 pub(crate) enum ToolEventFailure<'a> {
     Output(ExecToolCallOutput),
+    /// The operation failed without native exit evidence. Keep the item exit code absent.
+    UnconfirmedProcess(ExecToolCallOutput),
     Message(String),
     Rejected {
         message: String,
@@ -191,6 +196,7 @@ pub(crate) enum ToolEmitter {
         parsed_cmd: Vec<ParsedCommand>,
         process_id: Option<String>,
         plugin_attribution: Option<PluginCommandAttribution>,
+        approval_terminal: Option<Arc<ExecApprovalTerminal>>,
     },
 }
 
@@ -222,7 +228,21 @@ impl ToolEmitter {
             parsed_cmd,
             process_id,
             plugin_attribution,
+            approval_terminal: None,
         }
+    }
+
+    pub(crate) fn with_approval_terminal(
+        mut self,
+        terminal: Option<Arc<ExecApprovalTerminal>>,
+    ) -> Self {
+        if let Self::UnifiedExec {
+            approval_terminal, ..
+        } = &mut self
+        {
+            *approval_terminal = terminal;
+        }
+        self
     }
 
     pub async fn emit(&self, ctx: ToolEventCtx<'_>, stage: ToolEventStage<'_>) {
@@ -298,6 +318,20 @@ impl ToolEmitter {
             }
             (
                 Self::ApplyPatch { changes, .. },
+                ToolEventStage::Failure(ToolEventFailure::UnconfirmedProcess(output)),
+            ) => {
+                emit_patch_end(
+                    ctx,
+                    changes.clone(),
+                    output.stdout.text.clone(),
+                    output.stderr.text.clone(),
+                    PatchApplyStatus::Failed,
+                    TurnDiffTrackerUpdate::Invalidate,
+                )
+                .await;
+            }
+            (
+                Self::ApplyPatch { changes, .. },
                 ToolEventStage::Failure(ToolEventFailure::Message(message)),
             ) => {
                 emit_patch_end(
@@ -343,20 +377,24 @@ impl ToolEmitter {
                     parsed_cmd,
                     process_id,
                     plugin_attribution,
+                    approval_terminal,
                 },
                 stage,
             ) => {
                 emit_exec_stage(
                     ctx,
-                    ExecCommandInput::new(
-                        command,
-                        cwd,
-                        parsed_cmd,
-                        *source,
-                        /*interaction_input*/ None,
-                        process_id.as_deref(),
-                        plugin_attribution.as_ref(),
-                    ),
+                    ExecCommandInput {
+                        approval_terminal: approval_terminal.as_deref(),
+                        ..ExecCommandInput::new(
+                            command,
+                            cwd,
+                            parsed_cmd,
+                            *source,
+                            /*interaction_input*/ None,
+                            process_id.as_deref(),
+                            plugin_attribution.as_ref(),
+                        )
+                    },
                     stage,
                 )
                 .await;
@@ -421,6 +459,21 @@ impl ToolEmitter {
                     let result = Err(FunctionCallError::RespondToModel(response));
                     (event, result)
                 }
+                CodexErrorDetails::UnsupportedOperation(_)
+                    if matches!(self, Self::ApplyPatch { .. }) && applied_patch_delta.is_some() =>
+                {
+                    let message = format!("execution error: {err:?}");
+                    // Preserve any committed patch prefix while reporting a failed tool item.
+                    let event = ToolEventStage::Success {
+                        output: ExecToolCallOutput {
+                            exit_code: 1,
+                            stderr: StreamOutput::new(message.clone()),
+                            ..Default::default()
+                        },
+                        applied_patch_delta,
+                    };
+                    (event, Err(FunctionCallError::RespondToModel(message)))
+                }
                 _ => {
                     let message = format!("execution error: {err:?}");
                     let event = ToolEventStage::Failure(ToolEventFailure::Message(message.clone()));
@@ -468,6 +521,7 @@ struct ExecCommandInput<'a> {
     interaction_input: Option<&'a str>,
     process_id: Option<&'a str>,
     plugin_attribution: Option<&'a PluginCommandAttribution>,
+    approval_terminal: Option<&'a ExecApprovalTerminal>,
 }
 
 impl<'a> ExecCommandInput<'a> {
@@ -488,6 +542,7 @@ impl<'a> ExecCommandInput<'a> {
             interaction_input,
             process_id,
             plugin_attribution,
+            approval_terminal: None,
         }
     }
 }
@@ -496,7 +551,7 @@ struct ExecCommandResult {
     stdout: String,
     stderr: String,
     aggregated_output: String,
-    exit_code: i32,
+    exit_code: Option<i32>,
     duration: Duration,
     formatted_output: String,
     status: ExecCommandStatus,
@@ -507,6 +562,7 @@ async fn emit_exec_stage(
     exec_input: ExecCommandInput<'_>,
     stage: ToolEventStage<'_>,
 ) {
+    let operation_failed = matches!(&stage, ToolEventStage::Failure(_));
     match stage {
         ToolEventStage::Begin => {
             emit_exec_command_begin(ctx, &exec_input).await;
@@ -517,17 +573,32 @@ async fn emit_exec_stage(
                 stdout: output.stdout.text.clone(),
                 stderr: output.stderr.text.clone(),
                 aggregated_output: output.aggregated_output.text.clone(),
-                exit_code: output.exit_code,
+                exit_code: Some(output.exit_code),
                 duration: output.duration,
                 formatted_output: format_exec_output_str(
                     &output,
                     ctx.turn.model_info.truncation_policy.into(),
                 ),
-                status: if output.exit_code == 0 {
+                status: if !operation_failed && output.exit_code == 0 {
                     ExecCommandStatus::Completed
                 } else {
                     ExecCommandStatus::Failed
                 },
+            };
+            emit_exec_end(ctx, exec_input, exec_result).await;
+        }
+        ToolEventStage::Failure(ToolEventFailure::UnconfirmedProcess(output)) => {
+            let exec_result = ExecCommandResult {
+                stdout: output.stdout.text.clone(),
+                stderr: output.stderr.text.clone(),
+                aggregated_output: output.aggregated_output.text.clone(),
+                exit_code: None,
+                duration: output.duration,
+                formatted_output: codex_utils_output_truncation::formatted_truncate_text(
+                    &output.aggregated_output.text,
+                    ctx.turn.model_info.truncation_policy.into(),
+                ),
+                status: ExecCommandStatus::Failed,
             };
             emit_exec_end(ctx, exec_input, exec_result).await;
         }
@@ -537,7 +608,7 @@ async fn emit_exec_stage(
                 stdout: String::new(),
                 stderr: text.clone(),
                 aggregated_output: text.clone(),
-                exit_code: -1,
+                exit_code: Some(-1),
                 duration: Duration::ZERO,
                 formatted_output: text,
                 status: ExecCommandStatus::Failed,
@@ -550,7 +621,7 @@ async fn emit_exec_stage(
                 stdout: String::new(),
                 stderr: text.clone(),
                 aggregated_output: text.clone(),
-                exit_code: -1,
+                exit_code: Some(-1),
                 duration: Duration::ZERO,
                 formatted_output: text,
                 status: ExecCommandStatus::Declined,
@@ -566,6 +637,14 @@ async fn emit_exec_end(
     exec_result: ExecCommandResult,
 ) {
     let (plugin_id, script_path) = plugin_attribution_fields(exec_input.plugin_attribution);
+    let status = if exec_input
+        .approval_terminal
+        .is_some_and(|terminal| terminal.cancelled_at_completion(&ctx.turn.sub_id, ctx.call_id))
+    {
+        CommandExecutionStatus::Declined
+    } else {
+        exec_result.status.into()
+    };
     ctx.session
         .emit_turn_item_completed(
             ctx.turn,
@@ -579,11 +658,11 @@ async fn emit_exec_end(
                 parsed_cmd: exec_input.parsed_cmd.to_vec(),
                 source: exec_input.source,
                 interaction_input: exec_input.interaction_input.map(str::to_owned),
-                status: exec_result.status.into(),
+                status,
                 stdout: Some(exec_result.stdout),
                 stderr: Some(exec_result.stderr),
                 aggregated_output: Some(exec_result.aggregated_output),
-                exit_code: Some(exec_result.exit_code),
+                exit_code: exec_result.exit_code,
                 duration: Some(exec_result.duration),
                 formatted_output: Some(exec_result.formatted_output),
             }),
@@ -751,6 +830,17 @@ mod tests {
         assert_failed_apply_patch_tracks_committed_delta(
             Err(ToolError::Rejected("rejected by user".to_string())),
             PatchApplyStatus::Declined,
+        )
+        .await;
+    }
+
+    #[tokio::test]
+    async fn unavailable_apply_patch_preserves_a_committed_prefix() {
+        assert_failed_apply_patch_tracks_committed_delta(
+            Err(ToolError::Codex(CodexErr::UnsupportedOperation(
+                "filesystem execution is unavailable".to_string(),
+            ))),
+            PatchApplyStatus::Failed,
         )
         .await;
     }

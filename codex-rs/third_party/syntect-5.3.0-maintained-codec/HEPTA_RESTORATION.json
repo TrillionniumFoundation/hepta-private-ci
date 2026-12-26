@@ -1,0 +1,292 @@
+{
+  "schema": "hepta.syntect.restoration.v1",
+  "status": "source-reviewed; final formatter and native qualification pending",
+  "base": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "16d1daa65192b152b232d3536f0a87d1fea7b11f",
+    "path": "codex-rs/third_party/syntect-5.3.0-maintained-codec",
+    "files": 1823,
+    "fullRestoredSource": {
+      "indexGit": "4ecb591a3a5da79c2151d3e66df971335702f268",
+      "bytes": 12486177,
+      "sha256": "6b7f6021b668339785d20cf62f827e48eca48b576eeabf24393b72a1834d0c1c",
+      "gitBlob": "5a159ea498181d2de0e4ab029b563c107e286ae0"
+    },
+    "sourceOnlyAdmissionProofGit": "99088137e735aff07f833daf369cb9ecf50cefb6"
+  },
+  "historicalRecords": {
+    "sourceManifestBefore": {
+      "bytes": 21806,
+      "sha256": "01a22fe1e0c2f56eefecddb4c4b92ffc497653aea3574df8f3ccdbfd4dcb5ee2",
+      "gitBlob": "971708f6c50f658d4ff41cf6d9598dc46d84ac78"
+    },
+    "validation": {
+      "bytes": 4971,
+      "sha256": "48126c6ccde1d8182f8a9072134134c8b4082dda1c7f8636eea1d6a215fdcc31",
+      "gitBlob": "b320048547d5cbc9b1cf27d44a78cf4d3581206f"
+    },
+    "scope": "Existing HEPTA_SOURCE/HEPTA_VALIDATION fields describe recorded historical stages. They are preserved as evidence and do not qualify the restored tree or the new writer.",
+    "patches": [
+      {
+        "path": "HEPTA-maintenance.patch.evidence.gz",
+        "stored": {
+          "bytes": 20279,
+          "sha256": "84e29e98c5f2a211df0e4dab8c089cf77ca2f168e8ec7e8a5ffb5dd9181bcbf2",
+          "gitBlob": "7315a6a25175a7527f29f0ae468ec89155c6fd2c"
+        },
+        "decoded": {
+          "bytes": 106858,
+          "sha256": "62bd8d763b491ccd01584a709124354e3398fa39769ae16d8fecd98dfcbe35c9",
+          "gitBlob": "7c68fc98ebfbfc089e79fdc1b0eb83e40d06eb9a"
+        }
+      },
+      {
+        "path": "HEPTA-lint-fixes.patch.evidence.gz",
+        "stored": {
+          "bytes": 1842,
+          "sha256": "e3531a2fd0932360e33cbc80adc5dd328a611f290376b9cb22b580503e90fd89",
+          "gitBlob": "1d9db7b986f7d8625ba60ac106204a88d3b5d27d"
+        },
+        "decoded": {
+          "bytes": 8515,
+          "sha256": "b9e9649392b09d5635172c108ca7daa985aa8b075a706ac89f1bccad8d71c25d",
+          "gitBlob": "ea98fa3df6baac24efe3d80488b94b776ab64b73"
+        }
+      },
+      {
+        "path": "HEPTA-formatting.patch.evidence.gz",
+        "stored": {
+          "bytes": 5319,
+          "sha256": "cc69a707d4d6caf6231ae0bac6786c3ddcd417b33411c25d3cf73430f6a7ea5c",
+          "gitBlob": "f22fef10e9e942fcfecf955a8a063acaeb431336"
+        },
+        "decoded": {
+          "bytes": 25391,
+          "sha256": "460b59e9acf20afa1bc8c685460e27a6e803ba7dc93e4880ff5aa87d2d2206d3",
+          "gitBlob": "0c5051693acf912bf464e92732d9366c3465e87e"
+        }
+      }
+    ],
+    "exactPatchReplayProofGit": "a1a001bce449edb2e0f923c6dba48065af30a881",
+    "originalNormalizedCargo": {
+      "bytes": 4573,
+      "sha256": "5e684bef35f74140214f024f4d781bb9a6abd896f73b8525ff59cf0a74417d73",
+      "gitBlob": "6182a066ce17d360b0512d534319043cb6bac893"
+    },
+    "afterThreeHistoricalPatchesCargo": {
+      "bytes": 4679,
+      "sha256": "10dc917b3d3f8bf0cbb3d22b51d88aa518d169654954317fbd5ee8f5d80e6237",
+      "gitBlob": "b0ac807cf7643eeeb5037523cf54d986df0e4977"
+    },
+    "laterOriginal16Changes": [
+      {
+        "path": ".git-blame-ignore-revs",
+        "stage": {
+          "bytes": 62,
+          "sha256": "5e4bf8f23f4a16f84cfdc6b13de39e623928c44be8ee622109c66da7f5ef523c",
+          "gitBlob": "2bf706c3d8957eaac71f81714a992205c024cfe7"
+        },
+        "original16": {
+          "bytes": 61,
+          "sha256": "0905e568acc2e9fd70ef257fd23b2dd1ac4fecb2eaabbce44dc71416b787dfad",
+          "gitBlob": "bb997d19d0892d82d18c0beb3886a9775283c8bd"
+        },
+        "reason": "One trailing space removed from a historical ignored-revision comment."
+      },
+      {
+        "path": "Cargo.lock",
+        "stage": {
+          "bytes": 37486,
+          "sha256": "0a87d566925494ec5f5430680cbee71c3bd0b769483731a9d1417720cd37ceee",
+          "gitBlob": "12952ce87978db9bb8975a0320bc9b2356bb746c"
+        },
+        "original16": {
+          "bytes": 40977,
+          "sha256": "c9eedb0fc4c07929ab1b380daa93098b49a4fd7e21d44f28f2773534bc968c62",
+          "gitBlob": "1f2e400795acd77532492b927bd313daeac747e9"
+        },
+        "reason": "Standalone fixture support: 15 added packages; no old package removed, only the local Syntect dependency list adds sha2/tempfile. Preserved historical resolver output, not a fresh lock-generation result."
+      },
+      {
+        "path": "Cargo.toml",
+        "stage": {
+          "bytes": 4679,
+          "sha256": "10dc917b3d3f8bf0cbb3d22b51d88aa518d169654954317fbd5ee8f5d80e6237",
+          "gitBlob": "b0ac807cf7643eeeb5037523cf54d986df0e4977"
+        },
+        "original16": {
+          "bytes": 4810,
+          "sha256": "27c8546fa30567370cc5eafa1579d28e49b84a3e560ecb6479fc81cb3c065a60",
+          "gitBlob": "5cf235c269e06e87f6f448950bcccf669334e0c8"
+        },
+        "reason": "Three fixture dev dependencies (flate2, sha2, tempfile) added. All four original regex dependency optimization sections remain unchanged."
+      },
+      {
+        "path": "Readme.md",
+        "stage": {
+          "bytes": 19355,
+          "sha256": "90997933ab5e3d20998472943c1c2fda6e2398a182985da83e392d702e7d88ae",
+          "gitBlob": "93179eaf84407f5aa8ba39c45f089d3565c1a13b"
+        },
+        "original16": {
+          "bytes": 19354,
+          "sha256": "4d3049a34eb0ec6677c57af4518fc7198742a5a1bbb75d9f75b9beed4ca287da",
+          "gitBlob": "f0adf394ba7517883dac98e1af041e0cd2eef17b"
+        },
+        "reason": "One trailing space removed."
+      },
+      {
+        "path": "examples/syntest.rs",
+        "stage": {
+          "bytes": 16229,
+          "sha256": "1a06eda7bf78b0e002bf653f5db491f3cfbba8b7d8852006f9074ec2014f0af2",
+          "gitBlob": "ba1f38cb2c6063b1c6e5761143f769ef2fc1c5bf"
+        },
+        "original16": {
+          "bytes": 16599,
+          "sha256": "837753958d12f5bbeeb30447f0205957b7fdd753aec03e7ff0de66f57861a098",
+          "gitBlob": "fde3f38617abd4b761862967ca533d08a09593ef"
+        },
+        "reason": "Logical source paths remain the oracle; compressed ordinary language fixtures are restored into a held private TempDir. ExitCode return permits that owner to drop. No expected syntax assertion is removed."
+      },
+      {
+        "path": "src/parsing/parser.rs",
+        "stage": {
+          "bytes": 69203,
+          "sha256": "5407469c70458ee96c4c01e4e0308239768c4e69d063c2f2ead7d45017713f54",
+          "gitBlob": "31f132c1d43030748fc3d6dc41943cbddc9a5d0a"
+        },
+        "original16": {
+          "bytes": 69183,
+          "sha256": "b7a4875b1e2d11a11edb8faa78d6d25766aad0b9bebefa6c3b01ee2e1e8f169c",
+          "gitBlob": "b445da247c8bcc1bc9130c093a0af06a90cd25dd"
+        },
+        "reason": "Twenty spaces removed from one otherwise blank line inside a YAML test input. The historical source record documents parsed-value equivalence; this restoration has not rerun that test."
+      },
+      {
+        "path": ".config/nextest.toml",
+        "stage": {
+          "bytes": 1223,
+          "sha256": "5c2d557e075cc5a648227a71f2038d09a13494ec5c4cd06548cebe4b51625aae",
+          "gitBlob": "a261be545f5a68334b60ced10f7c8c5323dfd9f3"
+        },
+        "original16": {
+          "bytes": 1222,
+          "sha256": "11df322fc66810c8272fa33cea970961049afd99dc8b3dcd536b75d4374afab1",
+          "gitBlob": "055a24838d90715fa772002ce44666365a7bf2cb"
+        },
+        "reason": "One final blank line removed; all timeout/retry settings remain unchanged."
+      }
+    ],
+    "supplementalFixtureSupport": [
+      {
+        "path": "examples/fixture_inputs.rs",
+        "pin": {
+          "bytes": 3225,
+          "sha256": "e38099a69c678582d8428511067cefa7f4320ab38b9b1fe770cd9391403b07a9",
+          "gitBlob": "af585c33c19faf94a93bd6c6dead95f33615a551"
+        }
+      },
+      {
+        "path": "tests/support/fixture_projection.rs",
+        "pin": {
+          "bytes": 3648,
+          "sha256": "88555f9b4d3fbc513b731638b2ef1291e244743ef1d50a2dd641dcfe6be2f82b",
+          "gitBlob": "14e20602f3bb825a71a584d76143f85cf8bd2158"
+        }
+      },
+      {
+        "path": "fixture-custody/raw-evidence-storage.json",
+        "pin": {
+          "bytes": 17870,
+          "sha256": "9eb3bbf2be6f8f76490906c7e98aae0334d4e7aa7eac13ec216c5f9a0936cbdc",
+          "gitBlob": "4d90b8dde3f7703e85b58741e5ee316c8893cc44"
+        }
+      },
+      {
+        "path": "fixture-custody/upstream/raw-evidence-storage.json",
+        "pin": {
+          "bytes": 6535,
+          "sha256": "0473102fb0d2e6143441b74e6d1fd71051dcb5e0399a0f57bd29b03ac05f364b",
+          "gitBlob": "46c7e7a4bb25ae4770d6a6b6218d1088fd0e2e0a"
+        }
+      }
+    ]
+  },
+  "writerRepair": {
+    "patch": {
+      "path": "HEPTA-restoration-writer.patch",
+      "bytes": 6611,
+      "sha256": "6dacda5974ef32108e3ceb0c1c33dd5ed031f1b6a66f1ff4854377528e02d313",
+      "gitBlob": "d4aabedc29bbe14be58d466951065df5355c6b79",
+      "applyFrom": "repository root"
+    },
+    "files": [
+      {
+        "path": "src/dumps/maintained_codec.rs",
+        "before": {
+          "bytes": 1360,
+          "sha256": "0b44765bcb947236961c642958fc7b6207cfbdd1efb071a33782e0cc60ffac18",
+          "gitBlob": "56abc6e1beac1a611aeeca4fb71588323e7697cf"
+        },
+        "after": {
+          "bytes": 2686,
+          "sha256": "fe6977245157898c61ceca31dcaed6398853060b6a3ee5c688889187312595a9",
+          "gitBlob": "bebd8655999b6189fa5461f6057f7037a6145992"
+        }
+      },
+      {
+        "path": "src/dumps/maintained_codec_tests.rs",
+        "before": {
+          "bytes": 2500,
+          "sha256": "9c1c0d9948877686e09dd26af6f519e58dc492e1c57a21251d71b5294e02db20",
+          "gitBlob": "643dec456131dd88d208416af9f0e886f9786442"
+        },
+        "after": {
+          "bytes": 5535,
+          "sha256": "abce626e34091deabc509d7600a82a3680bd6558380f829e26234dd47ac2f8b0",
+          "gitBlob": "63df540185373d9b681e8a81f7e86bd128dd6fa0"
+        }
+      }
+    ],
+    "sourcePacketGit": "128e6e64e95f523d8af8f53aaf6fc13ce5b3de7c",
+    "rootSourcePeerGit": "659d9c698568cdc4add5ffbbfb93a600232a4681",
+    "contract": "The private adapter writes directly. Partial writes advance the same slice; Interrupted follows Write::write_all retry behavior; zero progress and other errors return immediately. The adapter has no pending buffer or Drop write.",
+    "unchanged": "Explicit legacy bincode configuration, decoder bytes, all five original regression bodies, outer Syntect compression and caller-owned writer finalization.",
+    "addedTests": [
+      "transient_write_error_stops_without_drop_replay",
+      "zero_progress_stops_without_drop_retry",
+      "interrupted_write_preserves_standard_retry_behavior"
+    ],
+    "limit": "No claim is made about errors suppressed by a caller-owned writer's Drop or by an outer compression finalizer."
+  },
+  "reconstruction": [
+    "Restore this entire subtree from the fixed original16 Git commit or the fully pinned source index, verifying path, mode and every body.",
+    "Keep all three historical .patch.evidence.gz carriers unchanged. Their decoded patch digests describe the earlier maintained snapshot; the seven later changes and fixture files listed here are already part of original16.",
+    "From the repository root, apply HEPTA-restoration-writer.patch to its two exact before-images. Verify both after-image Git blob IDs, SHA-256 hashes and lengths recorded here.",
+    "Apply the separately reviewed README/source-record changes. They preserve the old historical fields and add this explicit restoration layer.",
+    "Any later formatter change to either writer file must produce a replacement exact patch and update the two after-image pins before integration. Keep the historical carriers unchanged."
+  ],
+  "qualification": {
+    "sourceChecks": "Original16 full-source materialization and exact Git/SHA/mode checks passed; exact-line historical and writer patch replay passed. These are source checks only.",
+    "notRun": [
+      "fresh original standalone onig suite",
+      "fresh original standalone fancy-regex suite",
+      "original public API equality test with snapshot updates disabled",
+      "new writer regression execution",
+      "current TUI/two-face runtime qualification",
+      "official workspace Cargo/Bazel lock regeneration and checks"
+    ],
+    "oldReceiptsNotTransferred": true,
+    "verbatimFixtures": {
+      "bytes": 6176,
+      "sha256": "9a83d77fcf16c6f1c0cefeb04f518bbb215c09f55d57d57e9c764d0f7e909c70",
+      "gitBlob": "5160ccb49850c37e8adbc88ca82bf7333fe513cf"
+    },
+    "originalBudgets": {
+      "bytes": 1222,
+      "sha256": "11df322fc66810c8272fa33cea970961049afd99dc8b3dcd536b75d4374afab1",
+      "gitBlob": "055a24838d90715fa772002ce44666365a7bf2cb"
+    }
+  }
+}

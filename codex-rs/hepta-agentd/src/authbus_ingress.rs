@@ -14,7 +14,9 @@ use codex_hepta_evidence::HeptaEvidenceStore;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+#[cfg(test)]
 use codex_state::SqliteConfig;
+#[cfg(test)]
 use codex_utils_absolute_path::AbsolutePathBuf;
 
 use crate::AgentdError;
@@ -38,6 +40,7 @@ pub(crate) struct TextIngress {
 }
 
 impl TextIngress {
+    #[cfg(test)]
     pub async fn open(
         identity: &AgentdIdentity,
         trust_file: PathBuf,
@@ -48,6 +51,33 @@ impl TextIngress {
         let evidence = HeptaEvidenceStore::open(&SqliteConfig::from_sqlite_home(home))
             .await
             .map_err(|error| invalid(&error.to_string()))?;
+        let result =
+            Self::open_with_admitted_store(identity, trust_file, checkpoint_file, evidence.clone())
+                .await;
+        if result.is_err() {
+            evidence.close().await;
+        }
+        result
+    }
+
+    /// Runtime callers retain the same already admitted evidence pool through
+    /// their final task-join and explicit close barrier.
+    pub(crate) async fn open_with_admitted_store(
+        identity: &AgentdIdentity,
+        trust_file: PathBuf,
+        checkpoint_file: PathBuf,
+        evidence: HeptaEvidenceStore,
+    ) -> Result<Self, AgentdError> {
+        TextTrust::load(&trust_file, identity)?;
+        if evidence.path()
+            != identity
+                .home_root
+                .join(codex_hepta_evidence::EVIDENCE_DATABASE_LINEAGE)
+        {
+            return Err(invalid(
+                "admitted evidence store belongs to another Agent home",
+            ));
+        }
         let (checkpoint, external) = ReplayCheckpointFile::open(checkpoint_file, identity)?;
         match evidence
             .authbus_restore_checkpoint()
@@ -145,7 +175,7 @@ pub(crate) async fn submit(
     }
     let message = SignedMessage {
         claims: authbus_text_claims(&state.identity().agent_id, &request)?,
-        signature: hex_bytes(&request.signature_hex)?,
+        signature: hex_bytes::<64>(&request.signature_hex)?.into(),
     };
     let body = payload(&request.body)?;
     let result = host
@@ -191,6 +221,26 @@ pub(crate) async fn status(
     status_response(status, &host)
 }
 
+pub(crate) async fn lookup(
+    state: &AgentdState,
+    delivery_id: &str,
+) -> Result<Option<AuthBusTextStatus>, AgentdError> {
+    require_ready(state)?;
+    let host = attached(state)?;
+    host.sync_replay_checkpoint().await?;
+    let id = delivery_id
+        .parse()
+        .map_err(|_| invalid("invalid delivery ID"))?;
+    let observed = match host.evidence.authbus_delivery_status(id).await {
+        Ok(status) => Some(status_response(status, &host)?),
+        Err(codex_hepta_evidence::AuthBusOutboxError::NotFound) => None,
+        Err(error) => return Err(invalid(&error.to_string())),
+    };
+    host.sync_replay_checkpoint().await?;
+    require_ready(state)?;
+    Ok(observed)
+}
+
 fn status_response(
     status: AuthBusDeliveryStatus,
     host: &TextIngress,
@@ -227,6 +277,17 @@ pub(crate) fn require_ready(state: &AgentdState) -> Result<(), AgentdError> {
     Ok(())
 }
 
+/// Only the explicitly composed finite Objective owner may be ready without
+/// App Server. Text ingress and ordinary automation readiness remain separate.
+pub(crate) fn require_objective_ready(state: &AgentdState) -> Result<(), AgentdError> {
+    if !state.objective_admission_ready()? {
+        return Err(invalid(
+            "objective admission is unavailable for this Agent generation",
+        ));
+    }
+    Ok(())
+}
+
 pub(crate) fn payload(body: &AuthBusTextBody) -> Result<Vec<u8>, AgentdError> {
     if body.spawn_generation == 0
         || body.thread_id.is_empty()
@@ -247,7 +308,7 @@ fn subject(owner: &AgentId) -> Result<StableId, AgentdError> {
     StableId::new(owner.as_str()).map_err(|error| invalid(&error.to_string()))
 }
 
-fn scope(owner: &AgentId) -> Digest32 {
+pub(crate) fn scope(owner: &AgentId) -> Digest32 {
     let mut bytes = b"hepta:agentd:signed-text:v1\0".to_vec();
     bytes.extend_from_slice(owner.as_str().as_bytes());
     Digest32::of_bytes(&bytes)

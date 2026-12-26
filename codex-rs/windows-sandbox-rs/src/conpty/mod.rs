@@ -8,6 +8,10 @@
 
 use crate::desktop::LaunchDesktop;
 use crate::proc_thread_attr::ProcThreadAttributeList;
+#[cfg(test)]
+use crate::process::PreparedFilesystemOwners;
+#[cfg(test)]
+use crate::process::PreparedProcessContext;
 use crate::winutil::format_last_error;
 use crate::winutil::quote_windows_arg;
 use crate::winutil::to_wide;
@@ -18,6 +22,8 @@ use codex_utils_pty::PsuedoCon;
 use codex_utils_pty::RawConPty;
 use std::collections::HashMap;
 use std::ffi::c_void;
+#[cfg(test)]
+use std::os::windows::io::AsHandle;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::IntoRawHandle;
 use std::path::Path;
@@ -42,6 +48,33 @@ pub struct ConptyInstance {
     output_read: HANDLE,
     job: Option<Arc<JobObject>>,
     _desktop: Option<LaunchDesktop>,
+}
+
+/// Local prepared ownership; the legacy ConPTY transport stays independently Send.
+/// Pipe extraction never extracts this transport or its original proof owners.
+#[cfg(test)]
+pub(crate) struct PreparedConptyInstance {
+    transport: ConptyInstance,
+    _owners: Box<PreparedFilesystemOwners>,
+}
+
+#[cfg(test)]
+impl PreparedConptyInstance {
+    pub(crate) fn raw_handle(&self) -> Option<HANDLE> {
+        self.transport.raw_handle()
+    }
+
+    pub(crate) fn take_input_write(&mut self) -> HANDLE {
+        self.transport.take_input_write()
+    }
+
+    pub(crate) fn take_output_read(&mut self) -> HANDLE {
+        self.transport.take_output_read()
+    }
+
+    pub(crate) fn job(&self) -> Option<Arc<JobObject>> {
+        self.transport.job()
+    }
 }
 
 impl Drop for ConptyInstance {
@@ -109,6 +142,51 @@ pub fn spawn_conpty_process_as_user(
     use_private_desktop: bool,
     logs_base_dir: Option<&Path>,
 ) -> Result<(PROCESS_INFORMATION, ConptyInstance)> {
+    let desktop = LaunchDesktop::prepare(h_token, use_private_desktop, logs_base_dir)?;
+    let job = Arc::new(JobObject::create().context("create process job")?);
+    let (pi, transport, ()) = spawn_on_desktop(
+        h_token,
+        argv,
+        cwd,
+        env_map,
+        desktop,
+        job,
+        /*owners*/ (),
+    )?;
+    Ok((pi, transport))
+}
+
+/// ConPTY launch retaining prepared owners with atomic non-breakaway containment.
+/// This mechanism does not provide production admission or terminal proof.
+#[cfg(test)]
+pub(crate) fn spawn_conpty_process_prepared(
+    context: PreparedProcessContext,
+    argv: &[String],
+    cwd: &Path,
+    env_map: &HashMap<String, String>,
+) -> Result<(PROCESS_INFORMATION, PreparedConptyInstance)> {
+    let (owners, desktop, job) = context.into_parts()?;
+    let h_token = owners.as_handle().as_raw_handle() as HANDLE;
+    let (pi, transport, owners) =
+        spawn_on_desktop(h_token, argv, cwd, env_map, desktop, job, owners)?;
+    Ok((
+        pi,
+        PreparedConptyInstance {
+            transport,
+            _owners: owners,
+        },
+    ))
+}
+
+fn spawn_on_desktop<Owners>(
+    h_token: HANDLE,
+    argv: &[String],
+    cwd: &Path,
+    env_map: &HashMap<String, String>,
+    desktop: LaunchDesktop,
+    job: Arc<JobObject>,
+    owners: Owners,
+) -> Result<(PROCESS_INFORMATION, ConptyInstance, Owners)> {
     let cmdline_str = argv
         .iter()
         .map(|arg| quote_windows_arg(arg))
@@ -122,9 +200,7 @@ pub fn spawn_conpty_process_as_user(
     si.StartupInfo.hStdInput = INVALID_HANDLE_VALUE;
     si.StartupInfo.hStdOutput = INVALID_HANDLE_VALUE;
     si.StartupInfo.hStdError = INVALID_HANDLE_VALUE;
-    let desktop = LaunchDesktop::prepare(h_token, use_private_desktop, logs_base_dir)?;
     si.StartupInfo.lpDesktop = desktop.startup_info_desktop();
-    let job = Arc::new(JobObject::create().context("create process job")?);
 
     let raw = RawConPty::new(/*cols*/ 80, /*rows*/ 24)?;
     let (pseudoconsole, input_write, output_read) = raw.into_handles();
@@ -149,7 +225,7 @@ pub fn spawn_conpty_process_as_user(
             cmdline.as_mut_ptr(),
             std::ptr::null_mut(),
             std::ptr::null_mut(),
-            0,
+            /*binherithandles*/ 0,
             EXTENDED_STARTUPINFO_PRESENT | CREATE_UNICODE_ENVIRONMENT,
             env_block.as_ptr() as *mut c_void,
             to_wide(cwd).as_ptr(),
@@ -169,5 +245,9 @@ pub fn spawn_conpty_process_as_user(
         );
         return Err(std::io::Error::from_raw_os_error(err)).context(message);
     }
-    Ok((pi, conpty))
+    Ok((pi, conpty, owners))
 }
+
+#[cfg(test)]
+#[path = "prepared_conpty_tests.rs"]
+mod prepared_tests;

@@ -691,8 +691,31 @@ impl App {
                                 .send(AppEvent::Exit(ExitMode::ShutdownFirst));
                         }
                         Err(error) => {
-                            self.chat_widget
-                                .add_error_message(format!("Failed to interrupt task: {error}"));
+                            // The turn can finish after the exit menu was opened. Confirm
+                            // the same thread is idle before treating that race as stopped.
+                            let already_stopped = matches!(
+                                &error,
+                                TypedRequestError::Server { method, source }
+                                    if method == "turn/interrupt"
+                                        && source.code == -32600
+                                        && source.message == "no active turn to interrupt"
+                            ) && app_server
+                                .thread_read(thread_id, /*include_turns*/ false)
+                                .await
+                                .is_ok_and(|thread| {
+                                    thread.id == thread_id.to_string()
+                                        && matches!(
+                                            thread.status,
+                                            codex_app_server_protocol::ThreadStatus::Idle
+                                        )
+                                });
+                            if already_stopped {
+                                self.app_event_tx
+                                    .send(AppEvent::Exit(ExitMode::ShutdownFirst));
+                            } else {
+                                self.chat_widget
+                                    .add_error_message(format!("Failed to interrupt task: {error}"));
+                            }
                         }
                     }
                 }
@@ -1851,6 +1874,11 @@ impl App {
                                 error = %err,
                                 "failed to preflight non-admin Windows sandbox setup"
                             );
+                            tx.send(AppEvent::OpenWindowsSandboxFallbackPrompt {
+                                preset,
+                                profile_selection,
+                            });
+                            return;
                         }
                         tx.send(AppEvent::EnableWindowsSandboxForAgentMode {
                             preset,
@@ -1926,6 +1954,15 @@ impl App {
                 mode,
                 profile_selection,
             } => {
+                #[cfg(any(target_os = "windows", test))]
+                if matches!(mode, crate::app_event::WindowsSandboxEnableMode::Legacy) {
+                    self.chat_widget.clear_windows_sandbox_setup_status();
+                    self.chat_widget.add_error_message(
+                        "The non-admin Windows sandbox is unavailable. Choose admin setup explicitly to request a different backend."
+                            .to_string(),
+                    );
+                    return Ok(AppRunControl::Continue);
+                }
                 #[cfg(target_os = "windows")]
                 {
                     self.chat_widget.clear_windows_sandbox_setup_status();

@@ -1,0 +1,182 @@
+{
+  "schema": "hcsn-smooth-learning-setup-checks-v1",
+  "syntax_checked_sha256": {
+    "smooth_learning_core.py": "847703b20318b9e2f44a4e61b19468fe2c09a899332a0db17fdec594ea9295f7",
+    "box_qp4.py": "b32fbe3168478006273b89853657be2674d0bd0ec6b9eaa4e04657b3c1d9aa2f",
+    "independent_box_qp4_bounds.py": "4b0dea89b977ac2674fba7d80e2ae09717240456bf53c2a953e1c0b21b51b977",
+    "smooth_learning_optimizers.py": "2c902ef34b23738ca6e3ae918c2807b6ae30ef14673737b3eb20322394aef6db",
+    "smooth_learning_preflight.py": "4a108382f26cd5b4c9276ca4476bf062b1cdad1bdca81dbf84b341b55af43b3f",
+    "run_smooth_identification.py": "685dadb4fe09a02201880372ff4b8a309f1da988628d9b75076dee66f5bfbdec",
+    "freeze_smooth_identification.py": "4dfa56df2e193f269ed69a79edd352c2846bbb72658160c2237cc5c936f1c234"
+  },
+  "known_qp_cases": {
+    "known_diagonal_case": {
+      "objective": -4.15625,
+      "selected_face": [
+        1,
+        0,
+        -1,
+        0
+      ],
+      "faces_enumerated": 81,
+      "feasible_face_candidates": 36,
+      "projected_kkt_max_abs": 0.0,
+      "step_lower": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "step_upper": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "positive_definite_cholesky_passed": true
+    },
+    "fixed_coordinate_case": {
+      "objective": -0.63625,
+      "selected_face": [
+        -1,
+        0,
+        -1,
+        0
+      ],
+      "faces_enumerated": 81,
+      "feasible_face_candidates": 36,
+      "projected_kkt_max_abs": 0.0,
+      "step_lower": [
+        0.2,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "step_upper": [
+        0.2,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "positive_definite_cholesky_passed": true
+    },
+    "pass": true
+  },
+  "independent_qp_bounds": {
+    "cases": [
+      {
+        "case": 0,
+        "gap_upper": {
+          "numerator": "614520462692557415280057367088607",
+          "denominator": "46768052394588893382517914646921056628989841375232",
+          "display_only": 1.3139748850513561e-17
+        },
+        "projected_kkt_max_abs": 0.0
+      },
+      {
+        "case": 1,
+        "gap_upper": {
+          "numerator": "141218689174497575573140872705673",
+          "denominator": "1461501637330902918203684832716283019655932542976",
+          "display_only": 9.662574818075542e-17
+        },
+        "projected_kkt_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "case": 2,
+        "gap_upper": {
+          "numerator": "0",
+          "denominator": "1",
+          "display_only": 0.0
+        },
+        "projected_kkt_max_abs": 0.0
+      },
+      {
+        "case": 3,
+        "gap_upper": {
+          "numerator": "2461053345835953162525500529121155",
+          "denominator": "93536104789177786765035829293842113257979682750464",
+          "display_only": 2.631126612961864e-17
+        },
+        "projected_kkt_max_abs": 1.3877787807814457e-17
+      },
+      {
+        "case": 4,
+        "gap_upper": {
+          "numerator": "29285204005142729512168611625371",
+          "denominator": "1461501637330902918203684832716283019655932542976",
+          "display_only": 2.0037749706955806e-17
+        },
+        "projected_kkt_max_abs": 2.220446049250313e-16
+      },
+      {
+        "case": 5,
+        "gap_upper": {
+          "numerator": "48811411413884227277711523293937",
+          "denominator": "365375409332725729550921208179070754913983135744",
+          "display_only": 1.3359249190586489e-16
+        },
+        "projected_kkt_max_abs": 2.7755575615628914e-17
+      },
+      {
+        "case": 6,
+        "gap_upper": {
+          "numerator": "2786352134857962172482581044639",
+          "denominator": "730750818665451459101842416358141509827966271488",
+          "display_only": 3.812998991840467e-18
+        },
+        "projected_kkt_max_abs": 0.0
+      },
+      {
+        "case": 7,
+        "gap_upper": {
+          "numerator": "891330370935943788300934472885745",
+          "denominator": "2923003274661805836407369665432566039311865085952",
+          "display_only": 3.0493649414028506e-16
+        },
+        "projected_kkt_max_abs": 2.220446049250313e-16
+      },
+      {
+        "case": 8,
+        "gap_upper": {
+          "numerator": "107514063893352320887840529669809",
+          "denominator": "2923003274661805836407369665432566039311865085952",
+          "display_only": 3.678205386403195e-17
+        },
+        "projected_kkt_max_abs": 5.551115123125783e-17
+      },
+      {
+        "case": 9,
+        "gap_upper": {
+          "numerator": "13612348669357349390647746928891",
+          "denominator": "5846006549323611672814739330865132078623730171904",
+          "display_only": 2.328486729275442e-18
+        },
+        "projected_kkt_max_abs": 1.1102230246251565e-16
+      },
+      {
+        "case": 10,
+        "gap_upper": {
+          "numerator": "2956233046769230733087114806241125",
+          "denominator": "23384026197294446691258957323460528314494920687616",
+          "display_only": 1.264210457954101e-16
+        },
+        "projected_kkt_max_abs": 2.220446049250313e-16
+      },
+      {
+        "case": 11,
+        "gap_upper": {
+          "numerator": "628202241352838381009703929060371",
+          "denominator": "23384026197294446691258957323460528314494920687616",
+          "display_only": 2.6864588503818985e-17
+        },
+        "projected_kkt_max_abs": 2.7755575615628914e-17
+      }
+    ],
+    "all_exact_objective_gap_upper_below_1e12_inverse": true,
+    "pass": true
+  },
+  "teacher_or_student_integrated": false,
+  "learning_updates_executed": false,
+  "pass": true
+}

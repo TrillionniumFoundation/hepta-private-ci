@@ -2,6 +2,7 @@ use super::IntelligenceCliOptions;
 use super::Invocation;
 use super::NativeCliOptions;
 use super::parse;
+use pretty_assertions::assert_eq;
 use std::path::PathBuf;
 
 // A rooted drive-less path is not absolute on Windows.
@@ -67,7 +68,9 @@ fn complete_invocation_is_parsed_before_external_io() {
             request_id: "request-1".into(),
             maximum_in_flight: 2,
             context_query: None,
+            context_delivery: super::NativeContextDelivery::Attach,
             final_use_authority_config: PathBuf::from("/authority.json"),
+            observed_turn_output: None,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,
@@ -166,4 +169,94 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
     assert!(parse(arguments).is_err());
     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+}
+
+#[test]
+fn signed_execution_and_writer_flags_are_rejected_before_external_io() {
+    assert!(matches!(
+        parse(required_arguments()).unwrap(),
+        Invocation::Run(_)
+    ));
+    for (flag, value) in [
+        ("--execution-trust-store", "/execution-trust.json"),
+        ("--execution-authority-bundle", "/execution-bundle.json"),
+        ("--output-protector-config", "/output-protector.json"),
+        ("--writer-ordinary-capacity", "256"),
+        ("--writer-terminal-capacity", "64"),
+        ("--writer-record-observation-capacity", "1024"),
+        ("--writer-reply-timeout-ms", "30000"),
+        ("--writer-shutdown-timeout-ms", "30000"),
+    ] {
+        let mut arguments = required_arguments();
+        arguments.extend([flag.to_string(), value.to_string()]);
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            format!("unknown argument: {flag}")
+        );
+    }
+}
+
+#[test]
+fn delivery_mode_is_checked_by_the_complete_parser_before_external_io() {
+    let Invocation::Run(default) = parse(required_arguments()).unwrap() else {
+        panic!("default invocation should run");
+    };
+    assert_eq!(
+        default.context_delivery,
+        super::NativeContextDelivery::Attach
+    );
+    let mut arguments = required_arguments();
+    arguments.extend(["--context-delivery", "withhold"].map(str::to_string));
+    assert_eq!(
+        parse(arguments.clone()).unwrap_err().to_string(),
+        "withhold requires a nonempty --context-query"
+    );
+    arguments.extend(["--context-query", "fixture nonce"].map(str::to_string));
+    let Invocation::Run(withheld) = parse(arguments).unwrap() else {
+        panic!("validated context intervention should run");
+    };
+    assert_eq!(withheld.context_query.as_deref(), Some("fixture nonce"));
+    assert_eq!(
+        withheld.context_delivery,
+        super::NativeContextDelivery::Withhold
+    );
+    for (mode, query) in [("reader-off", "fixture nonce"), ("withhold", "")] {
+        let mut arguments = required_arguments();
+        arguments
+            .extend(["--context-delivery", mode, "--context-query", query].map(str::to_string));
+        assert!(parse(arguments).is_err());
+    }
+}
+
+#[test]
+fn observed_turn_export_requires_one_explicit_absolute_path() {
+    let mut arguments = required_arguments();
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    let Invocation::Run(options) = parse(arguments.clone()).unwrap() else {
+        panic!("explicit observation export should run");
+    };
+    assert_eq!(
+        options.observed_turn_output,
+        Some(PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+    );
+    arguments.extend([
+        "--observed-turn-output".to_string(),
+        ABSOLUTE_JOURNAL_PATH.to_string(),
+    ]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "--observed-turn-output must be supplied at most once"
+    );
+    let mut relative = required_arguments();
+    relative.extend([
+        "--observed-turn-output".to_string(),
+        "relative.json".to_string(),
+    ]);
+    assert_eq!(
+        parse(relative).unwrap_err().to_string(),
+        "--observed-turn-output must be absolute"
+    );
 }

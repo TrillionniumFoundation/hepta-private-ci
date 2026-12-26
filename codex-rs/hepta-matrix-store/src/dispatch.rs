@@ -205,7 +205,7 @@ impl MatrixDurableStore {
         record: &OutboxRecord,
         now_ms: u64,
     ) -> Result<MatrixDispatchRecord, MatrixDurableError> {
-        self.prepare_outbox_dispatch_with_authority(record, None, now_ms)
+        self.prepare_outbox_dispatch_with_authority(record, /*authority*/ None, now_ms)
             .await
     }
 
@@ -237,7 +237,11 @@ impl MatrixDurableStore {
             "SELECT logical_outbox_id, payload_sha256
              FROM outbox_messages
              WHERE outbox_id = ? AND stable_txn_id = ? AND room_id = ?
-               AND binding_revision = ? AND generation = ? AND attempts = ?",
+               AND binding_revision = ? AND generation = ? AND attempts = ?
+               AND NOT EXISTS (
+                   SELECT 1 FROM outbox_unresolved AS unresolved
+                   WHERE unresolved.stable_txn_id = outbox_messages.stable_txn_id
+               )",
         )
         .bind(to_i64(record.outbox_id)?)
         .bind(record.stable_txn_id.as_str())
@@ -378,7 +382,7 @@ impl MatrixDurableStore {
             "dispatch_started",
             &record.stable_txn_id,
             record.attempts,
-            None,
+            /*event_id*/ None,
             now_ms,
         )?;
         insert_observation_tx(
@@ -386,7 +390,7 @@ impl MatrixDurableStore {
             &record.stable_txn_id,
             "dispatch_started",
             record.attempts,
-            None,
+            /*event_id*/ None,
             &digest,
             now_ms,
         )
@@ -485,7 +489,7 @@ impl MatrixDurableStore {
             "transport_indeterminate",
             txn_id,
             expected_attempt,
-            None,
+            /*event_id*/ None,
             now_ms,
         )?;
         let mut transaction = self
@@ -504,7 +508,7 @@ impl MatrixDurableStore {
             txn_id,
             "transport_indeterminate",
             expected_attempt,
-            None,
+            /*event_id*/ None,
             &digest,
             now_ms,
         )
@@ -553,7 +557,7 @@ impl MatrixDurableStore {
             "transport_rejected",
             txn_id,
             expected_attempt,
-            None,
+            /*event_id*/ None,
             now_ms,
         )?;
         let mut transaction = self
@@ -580,7 +584,7 @@ impl MatrixDurableStore {
             txn_id,
             "transport_rejected",
             expected_attempt,
-            None,
+            /*event_id*/ None,
             &digest,
             now_ms,
         )

@@ -4,6 +4,8 @@
 use std::error::Error as StdError;
 use std::path::PathBuf;
 
+use codex_hepta_infer_worker_host::native_app_server::NativeContextDelivery;
+
 type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 
 #[derive(Debug, Eq, PartialEq)]
@@ -22,7 +24,9 @@ pub(super) struct NativeCliOptions {
     pub request_id: String,
     pub maximum_in_flight: usize,
     pub context_query: Option<String>,
+    pub context_delivery: NativeContextDelivery,
     pub final_use_authority_config: PathBuf,
+    pub observed_turn_output: Option<PathBuf>,
     pub intelligence: Option<IntelligenceCliOptions>,
     pub timeout_ms: u64,
 }
@@ -44,7 +48,9 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
     let mut request_id = None;
     let mut maximum_in_flight = None;
     let mut context_query = None;
+    let mut context_delivery = "attach".to_string();
     let mut final_use_authority_config = None;
+    let mut observed_turn_output = None;
     let mut intelligence_run_id = None;
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
@@ -68,8 +74,19 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
             "--request-id" => request_id = Some(value),
             "--maximum-in-flight" => maximum_in_flight = Some(value.parse()?),
             "--context-query" => context_query = Some(value),
+            "--context-delivery" => context_delivery = value,
             "--final-use-authority-config" => {
                 final_use_authority_config = Some(PathBuf::from(value));
+            }
+            "--observed-turn-output" => {
+                if observed_turn_output.is_some() {
+                    return Err("--observed-turn-output must be supplied at most once".into());
+                }
+                let path = PathBuf::from(value);
+                if !path.is_absolute() {
+                    return Err("--observed-turn-output must be absolute".into());
+                }
+                observed_turn_output = Some(path);
             }
             "--intelligence-run-id" => intelligence_run_id = Some(value),
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
@@ -105,6 +122,11 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
                 .into(),
         );
     }
+    let context_delivery = validate_context_delivery(
+        &context_delivery,
+        context_query.as_deref(),
+        intelligence.is_some(),
+    )?;
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
@@ -118,9 +140,11 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
         request_id: request_id.ok_or("--request-id is required")?,
         maximum_in_flight: maximum_in_flight.ok_or("--maximum-in-flight is required")?,
         context_query,
+        context_delivery,
         final_use_authority_config: final_use_authority_config
             .ok_or("--final-use-authority-config is required")?,
         intelligence,
+        observed_turn_output,
         timeout_ms,
     })))
 }
@@ -128,3 +152,23 @@ pub(super) fn parse(arguments: impl IntoIterator<Item = String>) -> Result<Invoc
 #[cfg(test)]
 #[path = "native_cli_tests.rs"]
 mod tests;
+
+fn validate_context_delivery(
+    value: &str,
+    query: Option<&str>,
+    intelligence: bool,
+) -> std::result::Result<NativeContextDelivery, &'static str> {
+    match value {
+        "attach" => Ok(NativeContextDelivery::Attach),
+        "withhold" if query.is_none_or(str::is_empty) => {
+            Err("withhold requires a nonempty --context-query")
+        }
+        "withhold" if intelligence => Err("withhold cannot be combined with --intelligence-*"),
+        "withhold" => Ok(NativeContextDelivery::Withhold),
+        _ => Err("--context-delivery must be attach or withhold"),
+    }
+}
+
+#[cfg(test)]
+#[path = "bin/hepta-infer-worker/context_delivery_tests.rs"]
+mod context_delivery_tests;

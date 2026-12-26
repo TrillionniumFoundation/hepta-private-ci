@@ -113,6 +113,7 @@ fn server_notification_requires_delivery(notification: &ServerNotification) -> b
         notification,
         ServerNotification::TurnCompleted(_)
             | ServerNotification::ProcessExited(_)
+            | ServerNotification::ProcessIndeterminate(_)
             | ServerNotification::ThreadQueueChanged(_)
             | ServerNotification::ThreadSettingsUpdated(_)
             | ServerNotification::ExternalAgentConfigImportCompleted(_)
@@ -491,6 +492,7 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
                 plugin_startup_tasks: crate::PluginStartupTasks::Start,
                 turn_queue_capacity: None,
                 external_session_observation: None,
+                borrowed_provider_auth_store: None,
                 hepta: HeptaExtensionBindings::absent(),
             }));
             let mut thread_created_rx = processor.thread_created_receiver();
@@ -831,8 +833,8 @@ mod tests {
         channel_capacity: usize,
     ) -> InProcessClientHandle {
         let codex_home = TempDir::new().expect("temp dir");
-        let config = Arc::new(build_test_config(codex_home.path()).await);
-        let state_db = codex_rollout::state_db::try_init(config.as_ref())
+        let mut config = Arc::new(build_test_config(codex_home.path()).await);
+        let state_db = codex_rollout::state_db::try_init_bound(Arc::make_mut(&mut config))
             .await
             .expect("state db should initialize for in-process test");
         #[cfg(target_os = "linux")]

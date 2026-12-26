@@ -344,7 +344,7 @@ impl FleetRegistry {
             manifest_sha256: sha256_file(&manifest)?,
         };
         let path = allowance_path(record.layout.releases_root(), release_id);
-        if path.exists() {
+        if release_entry_exists(&path)? {
             let actual: ReleaseAllowance = read_bounded_json(&path, MAX_RELEASE_MANIFEST_BYTES)?;
             if matches!(actual.schema_version, 1 | RELEASE_METADATA_SCHEMA_VERSION)
                 && actual.agent_id == allowance.agent_id
@@ -371,7 +371,7 @@ impl FleetRegistry {
             FleetRegistryError::Invalid(format!("unknown fleet agent {agent_id}"))
         })?;
         let path = revocation_path(record.layout.releases_root(), release_id);
-        if path.exists() {
+        if release_entry_exists(&path)? {
             let actual: ReleaseRevocation = read_bounded_json(&path, MAX_RELEASE_MANIFEST_BYTES)?;
             let manifest = release_manifest_path(self.layout().releases_root(), release_id);
             let manifest_sha256 = sha256_file(&manifest)?;
@@ -444,7 +444,7 @@ impl FleetRegistry {
         let record = self.load()?.agent(agent_id).cloned().ok_or_else(|| {
             FleetRegistryError::Invalid(format!("unknown fleet agent {agent_id}"))
         })?;
-        if revocation_path(record.layout.releases_root(), release_id).exists() {
+        if release_entry_exists(&revocation_path(record.layout.releases_root(), release_id))? {
             return Err(FleetRegistryError::ReleaseRevoked {
                 agent_id: agent_id.clone(),
                 release_id: release_id.to_string(),
@@ -840,6 +840,18 @@ fn release_admission_frontier_sha256(root: &Path) -> Result<String, FleetRegistr
         .collect())
 }
 
+// Absence alone permits continuing admission. A retained directory entry,
+// including a dangling or looping symlink, must not be mistaken for absence;
+// unknown metadata failures must not be suppressed. This does not make later
+// owner operations atomic with concurrent policy writes.
+fn release_entry_exists(path: &Path) -> Result<bool, FleetRegistryError> {
+    match std::fs::symlink_metadata(path) {
+        Ok(_) => Ok(true),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(false),
+        Err(error) => Err(error.into()),
+    }
+}
+
 fn allowance_path(root: &Path, release_id: &ReleaseId) -> PathBuf {
     root.join(format!(
         "{RELEASE_ALLOW_PREFIX}{release_id}{RELEASE_ALLOW_SUFFIX}"
@@ -1106,17 +1118,17 @@ mod tests {
     const FIRST_AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
     const SECOND_AGENT_ID: &str = "019153a4-3088-7e03-a56a-9b1964f75dd3";
 
-    struct Fixture {
+    pub(super) struct Fixture {
         _temp: TempDir,
-        root: HeptaFleetRoot,
-        registry: FleetRegistry,
-        first: AgentId,
+        pub(super) root: HeptaFleetRoot,
+        pub(super) registry: FleetRegistry,
+        pub(super) first: AgentId,
         second: AgentId,
-        source: PathBuf,
+        pub(super) source: PathBuf,
     }
 
     impl Fixture {
-        fn new() -> Result<Self, FleetRegistryError> {
+        pub(super) fn new() -> Result<Self, FleetRegistryError> {
             let temp = tempfile::tempdir()?;
             let root = HeptaFleetRoot::parse(temp.path().join("fleet"))
                 .map_err(|error| FleetRegistryError::Invalid(error.to_string()))?;
@@ -1218,9 +1230,9 @@ mod tests {
             .layout()
             .releases_root()
             .join(release_id.as_str());
-        set_mode(&release_root, 0o755)?;
+        set_mode(&release_root, /*mode*/ 0o755)?;
         std::fs::write(release_root.join("unexpected"), b"not allowed")?;
-        set_mode(&release_root, 0o555)?;
+        set_mode(&release_root, /*mode*/ 0o555)?;
         assert!(matches!(
             fixture
                 .registry
@@ -1245,7 +1257,7 @@ mod tests {
         std::fs::create_dir(&bin_root)?;
         let program = release_root.join(AGENTD_RELEASE_PROGRAM);
         std::fs::copy(&fixture.source, &program)?;
-        set_mode(&program, 0o555)?;
+        set_mode(&program, /*mode*/ 0o555)?;
         let metadata = LegacyReleaseMetadataV1 {
             schema_version: 1,
             release_id: release_id.clone(),
@@ -1258,7 +1270,7 @@ mod tests {
         write_new_json(&manifest, &metadata)?;
         set_mode(&manifest, /*mode*/ 0o444)?;
         set_mode(&bin_root, /*mode*/ 0o555)?;
-        set_mode(&release_root, 0o555)?;
+        set_mode(&release_root, /*mode*/ 0o555)?;
 
         let manifest_sha256 = sha256_file(&manifest)?;
         let allowance = ReleaseAllowance {
@@ -1275,7 +1287,7 @@ mod tests {
             .clone();
         let allowance_path = allowance_path(agent.layout.releases_root(), &release_id);
         write_new_json(&allowance_path, &allowance)?;
-        set_mode(&allowance_path, 0o444)?;
+        set_mode(&allowance_path, /*mode*/ 0o444)?;
 
         let resolved = fixture
             .registry
@@ -1304,9 +1316,9 @@ mod tests {
         fixture.registry.allow_release(&fixture.first, &v2)?;
         let first = fixture.registry.compare_and_set_release_state(
             &fixture.first,
-            0,
+            /*expected_generation*/ 0,
             Some(v1.clone()),
-            None,
+            /*previous*/ None,
         )?;
         let second = fixture.registry.compare_and_set_release_state(
             &fixture.first,
@@ -1330,13 +1342,252 @@ mod tests {
             .releases_root()
             .join(v2.as_str())
             .join(AGENTD_RELEASE_PROGRAM);
-        set_mode(&program, 0o755)?;
+        set_mode(&program, /*mode*/ 0o755)?;
         std::fs::write(&program, b"changed")?;
-        set_mode(&program, 0o555)?;
+        set_mode(&program, /*mode*/ 0o555)?;
         assert!(matches!(
             fixture.registry.resolve_release(&fixture.first, &v2),
             Err(FleetRegistryError::Corrupt(_))
         ));
+        Ok(())
+    }
+
+    #[test]
+    fn release_entry_presence_distinguishes_absence_and_retained_objects()
+    -> Result<(), FleetRegistryError> {
+        let temp = tempfile::tempdir()?;
+        let path = temp.path().join("entry");
+        assert!(!release_entry_exists(&path)?);
+        std::fs::write(&path, b"retained")?;
+        assert!(release_entry_exists(&path)?);
+        std::fs::remove_file(&path)?;
+        std::fs::create_dir(&path)?;
+        assert!(release_entry_exists(&path)?);
+        assert!(path.is_dir());
+        Ok(())
+    }
+
+    #[test]
+    fn release_entry_presence_preserves_metadata_errors() {
+        let path = Path::new("invalid\0release-entry");
+        let expected = match std::fs::symlink_metadata(path) {
+            Ok(_) => panic!("a NUL path must fail"),
+            Err(error) => error.kind(),
+        };
+        assert_ne!(expected, ErrorKind::NotFound);
+        assert!(matches!(
+            release_entry_exists(path),
+            Err(FleetRegistryError::Io(error)) if error.kind() == expected
+        ));
+    }
+
+    #[test]
+    fn real_revocation_is_idempotent_and_remains_denied_after_reopen()
+    -> Result<(), FleetRegistryError> {
+        let fixture = Fixture::new()?;
+        let release_id = ReleaseId::parse("revoked-v1")?;
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+        fixture
+            .registry
+            .allow_release(&fixture.first, &release_id)?;
+        fixture
+            .registry
+            .allow_release(&fixture.second, &release_id)?;
+        fixture
+            .registry
+            .resolve_release_binding(&fixture.first, &release_id)?;
+        fixture
+            .registry
+            .revoke_release(&fixture.first, &release_id)?;
+        let record = fixture
+            .registry
+            .load()?
+            .agent(&fixture.first)
+            .unwrap_or_else(|| panic!("registered fixture agent must exist"))
+            .clone();
+        let marker = revocation_path(record.layout.releases_root(), &release_id);
+        let original = std::fs::read(&marker)?;
+        fixture
+            .registry
+            .revoke_release(&fixture.first, &release_id)?;
+        assert_eq!(std::fs::read(&marker)?, original);
+        let reopened = FleetRegistry::open_existing(fixture.root.clone())?;
+        for registry in [&fixture.registry, &reopened] {
+            assert!(matches!(
+                registry.resolve_release(&fixture.first, &release_id),
+                Err(FleetRegistryError::ReleaseRevoked { .. })
+            ));
+            assert!(matches!(
+                registry.resolve_release_binding(&fixture.first, &release_id),
+                Err(FleetRegistryError::ReleaseRevoked { .. })
+            ));
+            assert!(registry.allowed_releases(&fixture.first)?.is_empty());
+            registry.resolve_release_binding(&fixture.second, &release_id)?;
+        }
+        assert_eq!(std::fs::read(marker)?, original);
+        Ok(())
+    }
+
+    #[test]
+    fn revocation_directory_denies_without_repair_or_deletion() -> Result<(), FleetRegistryError> {
+        let fixture = Fixture::new()?;
+        let release_id = ReleaseId::parse("directory-marker")?;
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+        fixture
+            .registry
+            .allow_release(&fixture.first, &release_id)?;
+        let record = fixture
+            .registry
+            .load()?
+            .agent(&fixture.first)
+            .unwrap_or_else(|| panic!("registered fixture agent must exist"))
+            .clone();
+        let marker = revocation_path(record.layout.releases_root(), &release_id);
+        std::fs::create_dir(&marker)?;
+        let reopened = FleetRegistry::open_existing(fixture.root.clone())?;
+        for registry in [&fixture.registry, &reopened] {
+            assert!(matches!(
+                registry.resolve_release(&fixture.first, &release_id),
+                Err(FleetRegistryError::ReleaseRevoked { .. })
+            ));
+            assert!(matches!(
+                registry.revoke_release(&fixture.first, &release_id),
+                Err(FleetRegistryError::Corrupt(_))
+            ));
+            assert!(registry.allowed_releases(&fixture.first)?.is_empty());
+        }
+        assert!(std::fs::symlink_metadata(marker)?.is_dir());
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn dangling_revocation_entry_cannot_restore_a_previous_allowance()
+    -> Result<(), FleetRegistryError> {
+        use std::os::unix::fs::symlink;
+
+        let fixture = Fixture::new()?;
+        let release_id = ReleaseId::parse("dangling-revocation")?;
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+        fixture
+            .registry
+            .allow_release(&fixture.first, &release_id)?;
+        fixture
+            .registry
+            .allow_release(&fixture.second, &release_id)?;
+        let record = fixture
+            .registry
+            .load()?
+            .agent(&fixture.first)
+            .unwrap_or_else(|| panic!("registered fixture agent must exist"))
+            .clone();
+        let marker = revocation_path(record.layout.releases_root(), &release_id);
+        let missing = fixture._temp.path().join("missing-revocation-target");
+        symlink(&missing, &marker)?;
+        // The original following lookup incorrectly interprets this retained
+        // revocation name as absence. It must not restore the existing grant.
+        assert!(!marker.exists());
+        assert!(release_entry_exists(&marker)?);
+        let reopened = FleetRegistry::open_existing(fixture.root.clone())?;
+        for registry in [&fixture.registry, &reopened] {
+            assert!(matches!(
+                registry.resolve_release(&fixture.first, &release_id),
+                Err(FleetRegistryError::ReleaseRevoked { .. })
+            ));
+            assert!(matches!(
+                registry.resolve_release_binding(&fixture.first, &release_id),
+                Err(FleetRegistryError::ReleaseRevoked { .. })
+            ));
+            assert!(registry.allowed_releases(&fixture.first)?.is_empty());
+            assert!(matches!(
+                registry.revoke_release(&fixture.first, &release_id),
+                Err(FleetRegistryError::Corrupt(_))
+            ));
+            registry.resolve_release_binding(&fixture.second, &release_id)?;
+        }
+        assert_eq!(std::fs::read_link(marker)?, missing);
+        assert!(!missing.exists());
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn looping_revocation_entry_is_denied_without_following_the_target()
+    -> Result<(), FleetRegistryError> {
+        use std::os::unix::fs::symlink;
+
+        let fixture = Fixture::new()?;
+        let release_id = ReleaseId::parse("looping-revocation")?;
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+        fixture
+            .registry
+            .allow_release(&fixture.first, &release_id)?;
+        let record = fixture
+            .registry
+            .load()?
+            .agent(&fixture.first)
+            .unwrap_or_else(|| panic!("registered fixture agent must exist"))
+            .clone();
+        let marker = revocation_path(record.layout.releases_root(), &release_id);
+        symlink(&marker, &marker)?;
+        assert!(!marker.exists());
+        assert!(release_entry_exists(&marker)?);
+        assert!(matches!(
+            fixture
+                .registry
+                .resolve_release(&fixture.first, &release_id),
+            Err(FleetRegistryError::ReleaseRevoked { .. })
+        ));
+        assert!(
+            fixture
+                .registry
+                .allowed_releases(&fixture.first)?
+                .is_empty()
+        );
+        assert_eq!(std::fs::read_link(&marker)?, marker);
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn dangling_allowance_entry_is_rejected_without_replacing_it() -> Result<(), FleetRegistryError>
+    {
+        use std::os::unix::fs::symlink;
+
+        let fixture = Fixture::new()?;
+        let release_id = ReleaseId::parse("dangling-allowance")?;
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+        let record = fixture
+            .registry
+            .load()?
+            .agent(&fixture.first)
+            .unwrap_or_else(|| panic!("registered fixture agent must exist"))
+            .clone();
+        let marker = allowance_path(record.layout.releases_root(), &release_id);
+        let missing = fixture._temp.path().join("missing-allowance-target");
+        symlink(&missing, &marker)?;
+        assert!(matches!(
+            fixture.registry.allow_release(&fixture.first, &release_id),
+            Err(FleetRegistryError::Corrupt(_))
+        ));
+        assert!(matches!(
+            fixture
+                .registry
+                .resolve_release(&fixture.first, &release_id),
+            Err(FleetRegistryError::Corrupt(_))
+        ));
+        assert_eq!(std::fs::read_link(marker)?, missing);
+        assert!(!missing.exists());
         Ok(())
     }
 

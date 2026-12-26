@@ -12,9 +12,11 @@ import {
   SubprocessBrowserDriver,
 } from "../src/worker-driver.js";
 import {
+  BROWSER_OPERATION_RECEIPT_SCHEMA,
   WorkerFrameDecoder,
   buildWorkerFrame,
   encodeWorkerFrame,
+  workerPayloadDigest,
 } from "../src/worker-protocol.js";
 
 const D1 = "1".repeat(64);
@@ -23,7 +25,10 @@ function digest(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
-function fakeLauncher({ holdDispatchResponse = null } = {}) {
+function fakeLauncher({
+  holdDispatchResponse = null,
+  corruptReconcileIdentity = false,
+} = {}) {
   return {
     posture: {
       inheritedPrivateChannel: true,
@@ -47,7 +52,10 @@ function fakeLauncher({ holdDispatchResponse = null } = {}) {
           let observation;
           switch (request.kind) {
             case "start":
-              observation = { started: true };
+              observation = {
+                started: true,
+                operationReceiptSchema: BROWSER_OPERATION_RECEIPT_SCHEMA,
+              };
               break;
             case "observe":
               observation = {
@@ -57,13 +65,25 @@ function fakeLauncher({ holdDispatchResponse = null } = {}) {
               };
               break;
             case "dispatch":
-              observation = { terminalObserved: false };
+              observation = {
+                terminalObserved: false,
+                operationId: request.payload.operationId,
+                operationPayloadDigest: workerPayloadDigest(request.payload),
+                observedPageGeneration: 1,
+                observedDocumentDigest: D1,
+              };
               break;
             case "reconcile":
               observation = {
                 terminalObserved: true,
                 status: "succeeded",
                 outcomeDigest: D1,
+                operationId: corruptReconcileIdentity
+                  ? "operation.corrupt"
+                  : request.payload.operationId,
+                operationPayloadDigest: workerPayloadDigest(request.payload),
+                observedPageGeneration: 1,
+                observedDocumentDigest: D1,
               };
               break;
             case "stop":
@@ -88,6 +108,13 @@ function fakeLauncher({ holdDispatchResponse = null } = {}) {
           } else {
             child.stdout.write(encoded);
           }
+          if (request.kind === "stop")
+            queueMicrotask(() => {
+              child.emit("exit", 0, null);
+              child.stdout.end();
+              child.stderr.end();
+              child.emit("close", 0, null);
+            });
         }
       });
       return child;
@@ -301,5 +328,32 @@ test("subprocess driver rejects launchers that do not enforce the isolation post
         },
       }),
     /hostFilesystemRestricted/,
+  );
+});
+
+function operationPayload(operationId = "operation.1") {
+  return {
+    profileId: "profile.1",
+    processId: "servo.pid.4242",
+    profileGeneration: 1,
+    operationId,
+    pageGeneration: 1,
+    documentDigest: D1,
+    destinationOrigin: "https://example.com",
+  };
+}
+
+test("subprocess driver rejects a terminal receipt for another operation", async () => {
+  const { driver, started } = await preparedDriver({
+    launcher: fakeLauncher({ corruptReconcileIdentity: true }),
+  });
+  const operation = {
+    ...operationPayload("operation.bound"),
+    processId: started.processId,
+  };
+  await driver.dispatch(operation);
+  await assert.rejects(
+    driver.reconcile(operation),
+    /crossed operation identity/,
   );
 });

@@ -1,0 +1,709 @@
+name: Matrix live-target merge regression
+on:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-matrix*/**"
+      - "codex-rs/third_party/**"
+      - "codex-rs/hepta-fleet/src/**"
+      # These components participate in the joined Neuron/Matrix/YAML security
+      # build. Revalidate advisories and the live-target merge for the exact
+      # source instead of reusing predecessor receipts.
+      - "codex-rs/hepta-agentd/**"
+      # Shared Windows ACL/path-utils security feeds both the Matrix and
+      # Neuron owners; require Matrix/cargo-deny on the exact patched tree.
+      - "codex-rs/utils/path-utils/**"
+      - "codex-rs/core-plugins/**"
+      - "codex-rs/external-agent-migration/**"
+      - ".github/workflows/hepta-yaml-security-parser-qualification.yml"
+      - "codex-rs/skills/**"
+      - "defs.bzl"
+      - "MODULE.bazel.lock"
+      - "codex-rs/Cargo.*"
+      - "codex-rs/network-proxy/Cargo.toml"
+      - "codex-rs/cli/Cargo.toml"
+      - "codex-rs/cli/tests/windows_stable_ingress.rs"
+      - "scripts/test_windows_proxy_bazel_leaf.py"
+      - "codex-rs/rust-toolchain.toml"
+      - "qualification/matrix-sdk-019/**"
+      - ".github/workflows/matrix-sdk-upgrade.yml"
+      - ".github/actions/hepta-synthetic-merge/**"
+      - "scripts/run-nextest.py"
+      - "justfile"
+      - "codex-rs/.config/nextest.toml"
+      - "codex-rs/.cargo/config.toml"
+  workflow_dispatch:
+concurrency:
+  group: matrix-live-target-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+jobs:
+  bazel-source-format:
+    name: Matrix exact-head Bazel/Starlark format (read-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact security migration SHA
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install pinned DotSlash launcher
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - name: Require canonical Matrix CLI/Bazel source formatting
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          # Print the exact buildifier diff on failure, without ever mutating
+          # tracked files or relaxing global CI's canonical formatting gate.
+          if ! dotslash ./tools/buildifier -mode=check -lint=off codex-rs/cli/BUILD.bazel defs.bzl; then
+            dotslash ./tools/buildifier -mode=diff -lint=off codex-rs/cli/BUILD.bazel defs.bzl || true
+            exit 1
+          fi
+          git diff --check
+          git diff --exit-code
+
+  safe-yaml-compatibility:
+    name: Locked YAML all-targets and migration regressions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - name: Checkout exact security candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+      - name: Install pinned official test runners
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Compile the original four migrated YAML owners
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          cargo check --locked -p codex-core-plugins -p codex-external-agent-migration -p codex-skills -p codex-skills-extension --all-targets
+      - name: Run the original filtered migration tests without retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          just test --locked -p codex-core-plugins --lib -E 'test(command_migration)' --retries 0 --test-threads 2
+          just test --locked -p codex-external-agent-migration --lib -E 'test(subagents)' --retries 0 --test-threads 2
+      - name: Require the original source and locks after compatibility checks
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          git diff --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+
+  sdk-protocol:
+    name: Matrix SDK (${{ matrix.qualification }})
+    strategy:
+      fail-fast: false
+      matrix:
+        qualification: [crypto-migration, synapse-protocol]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      SDK_QUALIFICATION: ${{ matrix.qualification }}
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - name: Checkout exact SDK candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: clippy
+      - name: Install pinned official test runners
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Run the real isolated SDK compatibility fixture
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-target-${{ matrix.qualification }}
+          HEPTA_SDK_ARTIFACTS: ${{ runner.temp }}/sdk-qualification-${{ matrix.qualification }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import platform
+          import re
+          import shutil
+          import signal
+          import stat
+          import subprocess
+          import tempfile
+          import time
+          import urllib.error
+          import urllib.request
+          import uuid
+
+          os.umask(0o077)
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+          artifacts = pathlib.Path(os.environ["HEPTA_SDK_ARTIFACTS"])
+          artifacts.mkdir(mode=0o700)
+          state = pathlib.Path(tempfile.mkdtemp(prefix="matrix-sdk-", dir=os.environ["RUNNER_TEMP"]))
+          deadline = time.monotonic() + 40 * 60
+          owner = uuid.uuid4().hex
+          label_key = "org.hepta.sdk-fixture-owner"
+          prefix = "hepta-sdk-" + owner
+          containers = [prefix + "-generate", prefix + "-configure", prefix + "-server"]
+          volume = prefix + "-data"
+          network = prefix + "-network"
+          proxy = None
+          proxy_output = None
+          command_number = 0
+          commands = []
+          image = "matrixdotorg/synapse@sha256:b1a1e1ab727ed567ceb7660b52149cbeb973348edf696e263454f0261d8153bb"
+          image_version = "1.159.0"
+          image_revision = "7b10e6b9bc2dacc33f0974c999f640b55ef831bc"
+          docker = shutil.which("docker")
+          qualification = os.environ["SDK_QUALIFICATION"]
+
+          def remaining(limit):
+              value = min(limit, deadline - time.monotonic())
+              if value <= 0:
+                  raise TimeoutError("fixture deadline exhausted")
+              return value
+
+          def stop_owned(process):
+              if process.poll() is not None:
+                  return
+              # Each process owns the fresh session created by this runner.
+              try:
+                  os.killpg(process.pid, signal.SIGTERM)
+              except ProcessLookupError:
+                  process.wait(timeout=5)
+                  return
+              try:
+                  process.wait(timeout=10)
+              except subprocess.TimeoutExpired:
+                  try:
+                      os.killpg(process.pid, signal.SIGKILL)
+                  except ProcessLookupError:
+                      pass
+                  process.wait(timeout=5)
+
+          def run(args, *, timeout=60, capture=False, check=True, env=None):
+              global command_number
+              command_number += 1
+              stem = f"command-{command_number:02d}"
+              stdout_path = artifacts / (stem + ".stdout")
+              stderr_path = artifacts / (stem + ".stderr")
+              started = time.monotonic()
+              record = {"argv": list(args), "stdout": stdout_path.name, "stderr": stderr_path.name}
+              commands.append(record)
+              print("SDK_FIXTURE", stem, args[0], flush=True)
+              budget = remaining(timeout)
+              with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:
+                  process = subprocess.Popen(
+                      args, cwd=root, env=env, stdout=stdout, stderr=stderr,
+                      stdin=subprocess.DEVNULL, start_new_session=True,
+                  )
+                  try:
+                      code = process.wait(timeout=budget)
+                  except BaseException:
+                      try:
+                          stop_owned(process)
+                      finally:
+                          record["exit_code"] = process.poll()
+                          record["duration_seconds"] = time.monotonic() - started
+                      raise
+              record["exit_code"] = code
+              record["duration_seconds"] = time.monotonic() - started
+              if check and code != 0:
+                  with stderr_path.open("rb") as stderr:
+                      stderr.seek(max(0, stderr_path.stat().st_size - 8192))
+                      detail = stderr.read(8192).decode("utf-8", errors="replace")
+                  raise RuntimeError(f"{stem} exited {code}: {detail}")
+              if capture:
+                  if stdout_path.stat().st_size > 1024 * 1024:
+                      raise RuntimeError("command metadata exceeds 1 MiB")
+                  return code, stdout_path.read_text(encoding="utf-8")
+              return code, ""
+
+          def inspect(kind, name):
+              _, raw = run([docker, kind, "inspect", name], capture=True)
+              rows = json.loads(raw)
+              if len(rows) != 1:
+                  raise RuntimeError("ambiguous owned Docker object")
+              return rows[0]
+
+          def require_owner(kind, value, name):
+              labels = (value.get("Config", {}).get("Labels", {}) if kind == "container"
+                        else value.get("Labels", {}))
+              if (labels or {}).get(label_key) != owner or value.get("Name", "").lstrip("/") != name:
+                  raise RuntimeError("Docker object ownership mismatch")
+
+          def create_container(name, args):
+              run([docker, "create", "--pull=never", "--platform", "linux/amd64",
+                   "--name", name, "--label", f"{label_key}={owner}", *args])
+              value = inspect("container", name)
+              require_owner("container", value, name)
+              return value["Id"]
+
+          def finish_short_container(name):
+              run([docker, "start", name])
+              _, output = run([docker, "wait", name], timeout=60, capture=True)
+              if output.strip() != "0":
+                  run([docker, "logs", "--tail", "200", name], check=False)
+                  raise RuntimeError("Synapse fixture setup container failed")
+              run([docker, "rm", name])
+
+          def list_owned(kind):
+              template = "{{.Names}}" if kind == "container" else "{{.Name}}"
+              _, listed = run([docker, kind, "ls", *(["-a"] if kind == "container" else []),
+                               "--filter", f"label={label_key}={owner}", "--format", template],
+                              capture=True, timeout=5)
+              return listed.splitlines()
+
+          def remove_owned(kind, name):
+              # Covers create completion in Docker followed by an interrupted CLI.
+              code, raw = run([docker, kind, "inspect", name], capture=True, check=False, timeout=5)
+              if code != 0:
+                  # An inspect transport error alone is not proof of absence.
+                  if name in list_owned(kind):
+                      raise RuntimeError("owned Docker object could not be inspected")
+                  return
+              values = json.loads(raw)
+              if len(values) != 1:
+                  raise RuntimeError("ambiguous cleanup object")
+              require_owner(kind, values[0], name)
+              args = [docker, kind, "rm"]
+              if kind == "container":
+                  args.append("--force")
+              run([*args, name], timeout=10)
+              if name in list_owned(kind):
+                  raise RuntimeError("owned Docker object survived removal")
+
+          def interrupted(signum, _frame):
+              raise InterruptedError(f"fixture interrupted by signal {signum}")
+
+          signal.signal(signal.SIGTERM, interrupted)
+          signal.signal(signal.SIGINT, interrupted)
+          failure = None
+          cleanup_errors = []
+          receipt = {"qualification": qualification, "owner": owner, "source": os.environ["SOURCE_SHA"]}
+          try:
+              _, head = run(["git", "rev-parse", "HEAD"], capture=True)
+              if head.strip() != os.environ["SOURCE_SHA"]:
+                  raise RuntimeError("checkout differs from exact source")
+              run(["git", "diff", "--check"])
+              run(["rustc", "--version", "--verbose"])
+              run(["cargo", "--version"])
+              run(["just", "--version"])
+              if qualification == "crypto-migration":
+                  fixture = state / "legacy"
+                  if fixture.exists() or fixture.is_symlink():
+                      raise RuntimeError("legacy fixture child must not already exist")
+                  run(["cargo", "run", "--locked", "--manifest-path",
+                       str(root / "qualification/matrix-sdk-019/legacy-generator/Cargo.toml"),
+                       "--", str(fixture)], timeout=40 * 60)
+                  manifest = fixture / "manifest.json"
+                  value = json.loads(manifest.read_text(encoding="utf-8"))
+                  if value["sdk_version"] != "0.18.0" or value["schema"] != [17]:
+                      raise RuntimeError("historical generator identity differs")
+                  receipt["legacy_manifest_sha256"] = hashlib.sha256(manifest.read_bytes()).hexdigest()
+                  env = dict(os.environ, HEPTA_LEGACY_CRYPTO_FIXTURE=str(fixture))
+                  run(["just", "test", "--locked", "-p", "codex-hepta-matrix-sdk",
+                       "--features", "crypto-migration-qualification", "--test", "crypto_store_upgrade",
+                       "--retries", "0", "--test-threads", "2"], timeout=40 * 60, env=env)
+              elif qualification == "synapse-protocol":
+                  if not docker or platform.system() != "Linux" or platform.machine() != "x86_64":
+                      raise RuntimeError("this fixture requires the Ubuntu amd64 Docker runner")
+                  docker = str(pathlib.Path(docker).resolve(strict=True))
+                  run([docker, "version"])
+                  run([docker, "pull", "--platform", "linux/amd64", image], timeout=300)
+                  _, raw = run([docker, "image", "inspect", image], capture=True)
+                  images = json.loads(raw)
+                  if len(images) != 1:
+                      raise RuntimeError("ambiguous image identity")
+                  selected = images[0]
+                  labels = selected.get("Config", {}).get("Labels", {})
+                  if (selected.get("Os") != "linux" or selected.get("Architecture") != "amd64"
+                          or image not in selected.get("RepoDigests", [])
+                          or not re.fullmatch(r"sha256:[0-9a-f]{64}", selected.get("Id", ""))
+                          or labels.get("org.opencontainers.image.version") != image_version
+                          or labels.get("gitsha1") != image_revision):
+                      raise RuntimeError("actual pulled Synapse platform/version/revision differs")
+                  receipt["image"] = {"reference": image, "id": selected["Id"], "os": selected["Os"],
+                                      "architecture": selected["Architecture"],
+                                      "version": image_version, "revision": image_revision}
+                  # New private fixture volume: no host data or workspace is mounted.
+                  _, created = run([docker, "volume", "create", "--label", f"{label_key}={owner}", volume], capture=True)
+                  if created.strip() != volume:
+                      raise RuntimeError("unexpected fixture volume")
+                  require_owner("volume", inspect("volume", volume), volume)
+                  create_container(containers[0], [
+                      "--network", "none", "-e", "SYNAPSE_SERVER_NAME=localhost",
+                      "-e", "SYNAPSE_REPORT_STATS=no", "-v", volume + ":/data", image, "generate",
+                  ])
+                  finish_short_container(containers[0])
+                  config_code = """
+          import hashlib, pathlib, yaml
+          path = pathlib.Path("/data/homeserver.yaml")
+          config = yaml.safe_load(path.read_text(encoding="utf-8"))
+          assert config.get("server_name") == "localhost"
+          config.update({
+              "allow_public_rooms_over_federation": False,
+              "allow_public_rooms_without_auth": False,
+              "enable_metrics": False,
+              "enable_registration": True,
+              "enable_registration_without_verification": True,
+              "federation_domain_whitelist": [],
+              "report_stats": False,
+              "suppress_key_server_warning": True,
+              "trusted_key_servers": [],
+              "listeners": [{
+                  "port": 8008, "tls": False, "type": "http",
+                  "bind_addresses": ["127.0.0.1"], "x_forwarded": False,
+                  "resources": [{"names": ["client"], "compress": False}],
+              }],
+          })
+          path.write_text(yaml.safe_dump(config, sort_keys=True), encoding="utf-8")
+          print(hashlib.sha256(path.read_bytes()).hexdigest())
+          """
+                  create_container(containers[1], [
+                      "--network", "none", "--entrypoint", "python3", "-v", volume + ":/data",
+                      image, "-c", config_code,
+                  ])
+                  run([docker, "start", containers[1]])
+                  _, config_exit = run([docker, "wait", containers[1]], capture=True)
+                  if config_exit.strip() != "0":
+                      raise RuntimeError("private SDK-only registration configuration failed")
+                  _, config_hash = run([docker, "logs", containers[1]], capture=True)
+                  if not re.fullmatch(r"[0-9a-f]{64}", config_hash.strip()):
+                      raise RuntimeError("invalid generated configuration digest")
+                  receipt["config_sha256"] = config_hash.strip()
+                  run([docker, "rm", containers[1]])
+                  run([docker, "network", "create", "--internal", "--label", f"{label_key}={owner}", network])
+                  server_id = create_container(containers[2], [
+                      "--network", network, "--security-opt", "no-new-privileges",
+                      "--log-driver", "local", "--log-opt", "max-size=2m", "--log-opt", "max-file=1",
+                      "-v", volume + ":/data", image,
+                  ])
+                  run([docker, "start", server_id])
+                  service = inspect("container", containers[2])
+                  bridge = inspect("network", network)
+                  require_owner("container", service, containers[2])
+                  require_owner("network", bridge, network)
+                  if (service["Image"] != selected["Id"] or not service["State"]["Running"]
+                          or service["HostConfig"]["NetworkMode"] != network
+                          or service["HostConfig"].get("PortBindings") not in ({}, None)
+                          or any(value not in (None, []) for value in service["NetworkSettings"].get("Ports", {}).values())
+                          or sorted(service["NetworkSettings"]["Networks"]) != [network]
+                          or bridge["Driver"] != "bridge" or bridge["Internal"] is not True
+                          or sorted(value["Name"] for value in bridge.get("Containers", {}).values()) != [containers[2]]):
+                      raise RuntimeError("Synapse transport is not the owned internal loopback fixture")
+                  proxy_source = root / "codex-rs/hepta-matrixd/tests/fixtures/synapse-loopback-proxy.py"
+                  receipt["proxy_source_sha256"] = hashlib.sha256(proxy_source.read_bytes()).hexdigest()
+                  ready = state / "proxy-ready.json"
+                  proxy_output = (artifacts / "loopback-proxy.log").open("xb")
+                  proxy = subprocess.Popen(
+                      ["python3", str(proxy_source), "--docker", docker, "--container", containers[2], "--ready", str(ready)],
+                      cwd=root, stdin=subprocess.DEVNULL, stdout=proxy_output, stderr=subprocess.STDOUT,
+                      start_new_session=True,
+                  )
+                  ready_deadline = min(deadline, time.monotonic() + 30)
+                  while not ready.exists():
+                      if proxy.poll() is not None or time.monotonic() >= ready_deadline:
+                          raise RuntimeError("owned loopback proxy did not become ready")
+                      time.sleep(0.1)
+                  if ready.is_symlink() or stat.S_IMODE(ready.stat().st_mode) != 0o600:
+                      raise RuntimeError("invalid proxy readiness file")
+                  transport = json.loads(ready.read_text(encoding="utf-8"))
+                  if (transport.get("schema_version") != 1 or transport.get("transport") != "docker-exec-loopback-proxy-v1"
+                          or transport.get("pid") != proxy.pid or transport.get("container") != containers[2]
+                          or transport.get("host") != "127.0.0.1" or transport.get("target") != "127.0.0.1:8008"
+                          or type(transport.get("port")) is not int or not 1024 <= transport["port"] <= 65535):
+                      raise RuntimeError("proxy readiness does not bind this owned child")
+                  url = "http://127.0.0.1:" + str(transport["port"])
+                  opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+                  ready_deadline = min(deadline, time.monotonic() + 60)
+                  while True:
+                      if proxy.poll() is not None or time.monotonic() >= ready_deadline:
+                          raise RuntimeError("Synapse readiness deadline expired")
+                      try:
+                          with opener.open(url + "/_matrix/client/versions", timeout=2) as response:
+                              payload = json.loads(response.read(65536))
+                          if isinstance(payload.get("versions"), list) and payload["versions"]:
+                              break
+                      except (OSError, ValueError, urllib.error.URLError):
+                          pass
+                      time.sleep(0.25)
+                  _, runtime_version = run([docker, "exec", containers[2], "python3", "-c",
+                                            'import importlib.metadata; print(importlib.metadata.version("matrix-synapse"))'],
+                                           capture=True)
+                  if runtime_version.strip() != image_version:
+                      raise RuntimeError("running Synapse package version differs")
+                  receipt["transport"] = transport
+                  env = dict(os.environ, HEPTA_SDK_SYNAPSE_URL=url)
+                  run(["just", "test", "--locked", "-p", "codex-hepta-matrix-sdk",
+                       "--features", "synapse-sdk-qualification", "--test", "synapse_sdk_upgrade",
+                       "--retries", "0", "--test-threads", "2"], timeout=40 * 60, env=env)
+              else:
+                  raise RuntimeError("unknown SDK qualification scope")
+          except BaseException as error:
+              failure = error
+          finally:
+              # Teardown has a finite allowance independent of the test deadline.
+              deadline = time.monotonic() + 90
+              signal.signal(signal.SIGTERM, signal.SIG_IGN)
+              signal.signal(signal.SIGINT, signal.SIG_IGN)
+              if proxy is not None:
+                  try:
+                      stop_owned(proxy)
+                  except BaseException as error:
+                      cleanup_errors.append("proxy: " + str(error))
+              if docker and qualification == "synapse-protocol":
+                  try:
+                      run([docker, "logs", "--tail", "500", containers[2]], timeout=5, check=False)
+                  except BaseException as error:
+                      cleanup_errors.append("container logs: " + str(error))
+                  for kind, name in [*(("container", name) for name in reversed(containers)),
+                                     ("network", network), ("volume", volume)]:
+                      try:
+                          remove_owned(kind, name)
+                      except BaseException as error:
+                          cleanup_errors.append(kind + ": " + str(error))
+              if proxy_output is not None:
+                  proxy_output.close()
+              try:
+                  shutil.rmtree(state)
+              except BaseException as error:
+                  cleanup_errors.append("private temporary state: " + str(error))
+              receipt.update({"commands": commands, "failure": None if failure is None else repr(failure),
+                              "cleanup_errors": cleanup_errors, "temporary_state_removed": not state.exists()})
+              (artifacts / "fixture-result.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+          if failure is not None:
+              raise failure
+          if cleanup_errors:
+              raise RuntimeError("owned fixture cleanup failed: " + "; ".join(cleanup_errors))
+          PY
+      - name: Strict final-source Matrix lint with both qualification features
+        if: matrix.qualification == 'synapse-protocol'
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-target-${{ matrix.qualification }}
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          just clippy --locked -p codex-hepta-matrix-sdk -p codex-hepta-matrix-store -p codex-hepta-matrix-protocol --features crypto-migration-qualification,synapse-sdk-qualification --no-deps -- -D warnings
+      - name: Verify SDK source and both lockfiles remain unchanged
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          git diff --check
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Preserve SDK protocol evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matrix-sdk-${{ matrix.qualification }}-evidence
+          path: ${{ runner.temp }}/sdk-qualification-${{ matrix.qualification }}
+          if-no-files-found: error
+          retention-days: 7
+
+  fleet-test-portability:
+    name: Fleet strict no-panic-helper qualification (Matrix SDK migration)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - name: Checkout exact security migration head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: clippy,rustfmt
+      - name: Install pinned official test runners
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Format, compile and exercise Fleet strict regression
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          cargo fmt --package codex-hepta-fleet -- --check
+          cargo check --locked -p codex-hepta-fleet --all-targets
+          just test --locked -p codex-hepta-fleet --lib --retries 0 --test-threads 2
+          cargo clippy --locked -p codex-hepta-fleet --all-targets -- -D clippy::unwrap_used -D clippy::expect_used -D clippy::correctness
+          git diff --check
+          git diff --exit-code
+
+  dependency-advisory-audit:
+    name: Matrix exact-head cargo-deny (no advisory waivers)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact Matrix source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify locked source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          test -s codex-rs/Cargo.lock
+          git diff --check
+      - uses: ./.github/actions/setup-ci-build
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+      - name: Check live advisories and exact locked dependency graph
+        uses: EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246
+        with:
+          rust-version: 1.96.0
+          manifest-path: ./codex-rs/Cargo.toml
+      - name: Verify cargo-deny did not alter tracked sources
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          git diff --exit-code
+
+  current-main:
+    name: Matrix exact live-target merge regression
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+      GIT_NO_REPLACE_OBJECTS: "1"
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+    steps:
+      - name: Checkout exact source with complete history
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate GitHub prospective merge tree against live PR target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SOURCE_SHA" && test -n "$PR_NUMBER" && test -n "$BASE_REF"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          # Reconfirm the LIVE PR target and source. Main-targeted PRs MUST
+          # validate live main; stacked Draft PRs must validate their actual
+          # named parent branch instead of treating main as the merge parent.
+          pr_json="$(gh api "repos/$REPO/pulls/$PR_NUMBER")"
+          test "$(jq -er '.head.sha' <<<"$pr_json")" = "$SOURCE_SHA"
+          test "$(jq -er '.base.ref' <<<"$pr_json")" = "$BASE_REF"
+          encoded_base_ref="$(jq -rn --arg ref "$BASE_REF" '$ref | @uri')"
+          current_base="$(gh api "repos/$REPO/branches/$encoded_base_ref" --jq '.commit.sha')"
+          [[ "$current_base" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$BASE_SHA" != "$current_base" ]]; then
+            echo "::notice::PR event base SHA is stale; require newly verified live target $BASE_REF"
+          fi
+          BASE_SHA="$current_base"
+          # The webhook checkout can predate the independently verified live
+          # PR target; obtain that exact Git object before strict merge tests.
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "::notice::Verified live target SHA absent; fetching its exact commit"
+            origin_url="$(git remote get-url origin)"
+            case "$origin_url" in
+              "https://github.com/$REPO"|"https://github.com/$REPO.git") ;;
+              *) echo "::error::Unexpected repository origin"; exit 1 ;;
+            esac
+            git -c credential.helper= \
+              -c 'credential.helper=!gh auth git-credential' \
+              fetch --no-tags origin "$BASE_SHA"
+          fi
+          git cat-file -e "$BASE_SHA^{commit}"
+          gh_ref="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
+          merge_sha="$(jq -er '.object.sha' <<<"$gh_ref")"
+          merge_commit="$(gh api "repos/$REPO/git/commits/$merge_sha")"
+          mapfile -t parents < <(jq -r '.parents[].sha' <<<"$merge_commit")
+          test "${#parents[@]}" -eq 2
+          test "${parents[0]}" = "$BASE_SHA"
+          test "${parents[1]}" = "$SOURCE_SHA"
+          expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"
+          test "$expected_tree" = "$(jq -er '.tree.sha' <<<"$merge_commit")"
+          # Carry forward the verified LIVE PR target, never a historical
+          # webhook base or arbitrary main SHA for a stacked candidate.
+          printf 'BASE_SHA=%s\n' "$BASE_SHA" >> "$GITHUB_ENV"
+          printf 'EXPECTED_MERGE_TREE=%s\n' "$expected_tree" >> "$GITHUB_ENV"
+      - name: Construct locally verified exact prospective merge
+        id: candidate
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ env.BASE_SHA }}
+          source-sha: ${{ env.SOURCE_SHA }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta Matrix CI
+          author-email: hepta-matrix-ci@users.noreply.github.com
+          message: Matrix prospective merge
+      - name: Bind regression test to exact two-parent merge
+        env:
+          TESTED_SHA: ${{ steps.candidate.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_MERGE_TREE"
+          test "$(git rev-list --parents -n 1 HEAD)" = "$TESTED_SHA $BASE_SHA $SOURCE_SHA"
+          git diff --check
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Run real locked Matrix regressions on exact target merge
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          just test --locked -p codex-hepta-matrix-protocol -p codex-hepta-matrix-sdk -p codex-hepta-matrix-store -p codex-hepta-matrixd
+      - name: Verify tested source tree remains unchanged
+        env:
+          TESTED_SHA: ${{ steps.candidate.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_MERGE_TREE"
+          git diff --check
+          test -z "$(git status --porcelain --untracked-files=no)"

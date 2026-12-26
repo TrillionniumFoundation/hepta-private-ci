@@ -16,8 +16,13 @@ doctest = false
 # not enable HeptaCognitiveWrite by default.
 default = ["production-cognitive-write"]
 production-cognitive-write = []
+# Explicit Unix bridge to separately pinned operator effect owners. No default
+# startup composition or production authority is installed by this feature.
+cell-split-operator-bridge = ["dep:codex-hepta-operator-acceptance"]
 # Adds an opt-in read-only response to the existing signed ObjectiveStart route.
 frozen-credit-preview = []
+# Explicit Linux desktop binding to an independently supplied original owner.
+desktop-objective-ui = ["dep:hepta-control-core"]
 # Adds the qualification-only turn-lifecycle witness seam on top of the real
 # product mutation profile. It never substitutes for production authority.
 qualification-cognitive-write = ["production-cognitive-write"]
@@ -32,6 +37,21 @@ test = false
 name = "hepta-agentd-browser"
 path = "src/bin/hepta-agentd-browser.rs"
 test = false
+
+[[bin]]
+name = "hepta-authority-host"
+path = "src/bin/hepta-authority-host.rs"
+test = false
+[[bin]]
+name = "hepta-notes-thread-seed"
+path = "src/bin/hepta-notes-thread-seed.rs"
+test = false
+
+[[bin]]
+name = "hepta-g2-native-owner"
+path = "src/bin/hepta-g2-native-owner.rs"
+test = false
+
 [[example]]
 name = "h4_persistent_writer"
 path = "examples/h4_persistent_writer.rs"
@@ -41,13 +61,16 @@ required-features = ["qualification-cognitive-write"]
 workspace = true
 
 [dependencies]
+codex-execution-core = { workspace = true }
 anyhow = { workspace = true }
+base64 = { workspace = true }
 codex-app-server = { workspace = true }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
 codex-arg0 = { workspace = true }
 codex-config = { workspace = true }
 codex-features = { workspace = true }
+codex-history = { workspace = true }
 codex-hepta-agent-protocol = { workspace = true }
 codex-hepta-automation = { workspace = true }
 codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
@@ -55,6 +78,7 @@ codex-hepta-compact-engine = { path = "../hepta-compact-engine" }
 codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-intelligence = { path = "../hepta-intelligence" }
 codex-hepta-intuition = { path = "../hepta-intuition" }
+codex-hepta-kg = { path = "../hepta-kg" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-authbus = { path = "../hepta-authbus" }
 codex-hepta-evidence = { workspace = true }
@@ -64,6 +88,7 @@ codex-hepta-prompt-registry = { path = "../hepta-prompt-registry" }
 codex-hepta-prompt-optimizer = { path = "../hepta-prompt-optimizer" }
 codex-hepta-cognitive-read = { path = "../hepta-cognitive-read" }
 codex-hepta-cognitive-store = { path = "../hepta-cognitive-store" }
+codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 codex-hepta-control-plane = { path = "../hepta-control-plane" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-fleet = { workspace = true }
@@ -75,8 +100,11 @@ codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-memory = { workspace = true }
 codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-hepta-memory-extension = { workspace = true }
+codex-hepta-operations = { workspace = true }
 codex-hepta-paths = { workspace = true }
+codex-mcp = { workspace = true }
 codex-model-provider = { workspace = true }
+codex-rmcp-client = { workspace = true }
 codex-otel = { workspace = true }
 codex-hepta-plasticity = { path = "../hepta-plasticity" }
 codex-protocol = { workspace = true }
@@ -90,6 +118,7 @@ http = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
+sqlx = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = [
     "fs",
@@ -104,16 +133,32 @@ tokio-util = { workspace = true }
 tracing = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
-rustix = { workspace = true, features = ["fs"] }
+codex-hepta-operator-acceptance = { path = "../hepta-operator-acceptance", optional = true }
+libc = { workspace = true }
+rustix = { workspace = true, features = ["event", "fs"] }
 
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+codex-hepta-hos2-io = { path = "../hepta-hos2-io" }
+codex-hepta-supervisor = { workspace = true }
+hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]
-codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
-codex-hepta-operations = { workspace = true }
-codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+codex-hepta-memory = { workspace = true, features = ["qualification-lease-clock"] }
+codex-hepta-neuron = { path = "../hepta-neuron", features = ["qualification-owned-file-read"] }
+codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval", features = ["qualification-owned-file-read", "qualification-file-observation"] }
+insta = { workspace = true }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write", "qualification-state-observation"] }
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 app_test_support = { workspace = true }
 codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host", default-features = false }
@@ -121,6 +166,6 @@ codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-supervisor = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
-sqlx = { workspace = true }
+pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
 wiremock = { workspace = true }

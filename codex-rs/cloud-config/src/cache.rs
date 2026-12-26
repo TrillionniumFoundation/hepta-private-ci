@@ -244,5 +244,9 @@ fn verify_cache_signature_with_key(
 }
 
 #[cfg(test)]
+#[path = "cache_time_tests.rs"]
+mod time_tests;
+
+#[cfg(test)]
 #[path = "cache_tests.rs"]
 mod tests;

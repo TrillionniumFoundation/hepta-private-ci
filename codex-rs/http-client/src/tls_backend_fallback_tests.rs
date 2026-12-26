@@ -7,6 +7,7 @@ use super::RustlsClientCache;
 use super::SCHANNEL_HANDSHAKE_MESSAGE_ERROR;
 use super::SCHANNEL_PROTOCOL_VERSION_ERROR;
 use super::has_retryable_tls_error;
+use super::has_windows_status;
 use crate::HttpClientBuilder;
 use crate::OutboundProxyRoute;
 
@@ -93,6 +94,7 @@ fn schannel_handshake_text_and_certificate_statuses_do_not_enable_fallback() {
     for message in [
         "The message received was unexpected or badly formatted.",
         "The message received was unexpected or badly formatted. (os error -2146893018)",
+        "Schannel status 0x80090326",
         "Schannel handshake error 0x80090326",
         "SCHANNEL HANDSHAKE ERROR 0X80090326",
     ] {
@@ -268,5 +270,143 @@ fn evicting_a_destination_removes_its_unshared_route_client() {
             MAX_CACHED_RUSTLS_DESTINATIONS,
             true,
         )
+    );
+}
+
+const PROTOCOL_VERSION_TLS_ALERT: &[u8] = &[21, 3, 3, 0, 2, 2, 70];
+
+#[path = "route_aware_tls_alert_fixture.rs"]
+mod alert_fixture;
+
+#[derive(Debug)]
+struct NegotiationWithSource(io::Error);
+
+impl std::fmt::Display for NegotiationWithSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("native protocol error 0x80090302")
+    }
+}
+
+impl std::error::Error for NegotiationWithSource {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        Some(&self.0)
+    }
+}
+
+#[test]
+fn localized_certificate_status_in_source_dominates_negotiation_text() {
+    for code in [
+        0x8009_0322_u32,
+        0x8009_0325,
+        0x8009_0327,
+        0x8009_0328,
+        0x8009_2010,
+        0x8009_2012,
+        0x8009_2013,
+        0x800B_0101,
+        0x800B_0109,
+        0x800B_010A,
+        0x800B_010C,
+        0x800B_010E,
+        0x800B_010F,
+        0x800B_0110,
+    ] {
+        let error = NegotiationWithSource(io::Error::from_raw_os_error(/*code*/ code as i32));
+        assert!(
+            !has_retryable_tls_error(&error),
+            "certificate status {code:#010x}"
+        );
+    }
+}
+
+#[test]
+fn native_status_text_matches_exact_observed_code_only() {
+    for (text, expected) in [
+        (
+            "The message received was unexpected or badly formatted. (os error -2146893018)",
+            true,
+        ),
+        ("Schannel status 0x80090326", true),
+        ("Schannel status 0x800903260", false),
+        ("Schannel status 0x80090327", false),
+        (
+            "The message received was unexpected or badly formatted.",
+            false,
+        ),
+    ] {
+        let error = io::Error::other(text);
+        assert_eq!(
+            has_windows_status(&error, text, /*code*/ 0x8009_0326_u32 as i32),
+            expected
+        );
+    }
+}
+
+#[test]
+fn actual_native_tls_certificate_rejection_retains_its_denial() {
+    let (url, attempts, stop) =
+        crate::route_aware_tls_fixture::spawn_certificate_rejection_server().unwrap();
+    let url = reqwest::Url::parse(&url).unwrap();
+    let stream = std::net::TcpStream::connect(("127.0.0.1", url.port().unwrap())).unwrap();
+    stream
+        .set_read_timeout(Some(std::time::Duration::from_secs(/*secs*/ 2)))
+        .unwrap();
+    stream
+        .set_write_timeout(Some(std::time::Duration::from_secs(/*secs*/ 2)))
+        .unwrap();
+    let error = native_tls::TlsConnector::new()
+        .unwrap()
+        .connect("127.0.0.1", stream)
+        .expect_err("native certificate verification must fail");
+    let native_tls::HandshakeError::Failure(error) = error else {
+        panic!("blocking native handshake must complete");
+    };
+    eprintln!("TLS_FIXTURE_NATIVE_CERTIFICATE {error:?}");
+    let _ = stop.send(());
+    let message = error.to_string().to_ascii_lowercase();
+    assert!(
+        message.contains("certificate")
+            || message.contains("untrusted")
+            || message.contains("-2146893019")
+            || message.contains("-2146762487"),
+        "real native certificate rejection: {error:?}"
+    );
+    assert!(
+        !has_retryable_tls_error(&error),
+        "native certificate failure must not fall back: {error:?}"
+    );
+    assert_eq!(attempts.recv().unwrap().unwrap(), 1);
+}
+
+#[test]
+fn actual_native_tls_protocol_failure_retains_backend_provenance() {
+    let listener = std::net::TcpListener::bind(("127.0.0.1", 0)).unwrap();
+    let address = listener.local_addr().unwrap();
+    let server = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        stream
+            .set_read_timeout(Some(std::time::Duration::from_secs(/*secs*/ 2)))
+            .unwrap();
+        alert_fixture::send_protocol_version_alert(&mut stream).unwrap();
+    });
+    let stream = std::net::TcpStream::connect(address).unwrap();
+    stream
+        .set_read_timeout(Some(std::time::Duration::from_secs(/*secs*/ 2)))
+        .unwrap();
+    stream
+        .set_write_timeout(Some(std::time::Duration::from_secs(/*secs*/ 2)))
+        .unwrap();
+    let error = native_tls::TlsConnector::new()
+        .unwrap()
+        .connect("127.0.0.1", stream)
+        .expect_err("native protocol alert must fail");
+    let native_tls::HandshakeError::Failure(error) = error else {
+        panic!("blocking native handshake must complete");
+    };
+    server.join().unwrap();
+    eprintln!("TLS_FIXTURE_NATIVE_PROTOCOL {error:?}");
+    assert!(
+        has_retryable_tls_error(&error),
+        "real native backend error must retain its negotiation classification: {error:?}"
     );
 }

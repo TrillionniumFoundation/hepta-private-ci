@@ -1,6 +1,7 @@
 use super::*;
 use pretty_assertions::assert_eq;
 use std::io::Cursor;
+use std::os::unix::fs::PermissionsExt;
 
 fn shards() -> Vec<PftParameterShardV1> {
     (0..2)
@@ -379,6 +380,8 @@ fn historical_sharded_ack_requires_stored_manifest_and_never_repairs_it() {
     assert!(!path.exists());
     // This explicit fixture restoration is not an owner repair path.
     std::fs::write(&path, &fixture.request.payload).fixture("restore fixture manifest");
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(/*mode*/ 0o600))
+        .fixture("private restored fixture manifest");
     assert_eq!(
         owner
             .acknowledged_pft_publication_receipt(&expired, &proof)

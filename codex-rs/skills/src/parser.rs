@@ -47,14 +47,14 @@ pub fn parse_skill_frontmatter_metadata(
 ) -> Result<ParsedSkillFrontmatter, SkillParseError> {
     let frontmatter = extract_frontmatter(contents).ok_or(SkillParseError::MissingFrontmatter)?;
 
-    let parsed: SkillFrontmatter = match codex_utils_yaml::from_str(&frontmatter) {
+    let parsed: SkillFrontmatter = match codex_utils_yaml::from_str_strict(&frontmatter) {
         Ok(parsed) => Ok(parsed),
         Err(original_error) => match repair_frontmatter_scalar_fields(&frontmatter) {
             // Some third-party skills use prose like `description: Build for AWS: ECS`
             // or `argument-hint: <duration: e.g. 7d>`. Keep the repair line-oriented
             // so unrelated invalid YAML still surfaces.
             Some(repaired_frontmatter) => {
-                codex_utils_yaml::from_str(&repaired_frontmatter).map_err(|_| original_error)
+                codex_utils_yaml::from_str_strict(&repaired_frontmatter).map_err(|_| original_error)
             }
             None => Err(original_error),
         },
@@ -150,7 +150,9 @@ fn repair_frontmatter_scalar_fields(frontmatter: &str) -> Option<String> {
             repaired_lines.push(line.to_string());
             continue;
         }
-        if matches!(first_char, '\'' | '"') {
+        if matches!(first_char, '\'' | '"' | '!' | '&' | '*') {
+            // Keep tagged and anchored syntax intact when scalar repair is
+            // considered, preserving the strict parser's original result.
             repaired_lines.push(line.to_string());
             continue;
         }
@@ -165,7 +167,7 @@ fn repair_frontmatter_scalar_fields(frontmatter: &str) -> Option<String> {
             }
         }
         let invalid_flow_like_scalar = matches!(first_char, '[' | '{' | '@' | '`')
-            && codex_utils_yaml::validate(scalar).is_err();
+            && codex_utils_yaml::validate_strict(scalar).is_err();
         if !has_colon_separator && !invalid_flow_like_scalar {
             repaired_lines.push(line.to_string());
             continue;

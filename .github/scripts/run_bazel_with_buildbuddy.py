@@ -25,6 +25,7 @@ NATIVE_CI_CONFIGS = {
     "ci-bazel",
     "ci-linux-native",
     "ci-macos-native",
+    "ci-v8-native",
     "ci-windows",
     "clippy",
     "argument-comment-lint",
@@ -150,9 +151,19 @@ def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) ->
                 value = prefix[idx + 1]
             if value not in NATIVE_CI_CONFIGS:
                 return False
+        if option == "--strategy":
+            if not separator:
+                if idx + 1 == len(prefix):
+                    return False
+                value = prefix[idx + 1]
+            # The checked-in Linux acceptance jobs only override TestRunner
+            # with these native strategies. Keep every other caller strategy
+            # under its original strict remote policy.
+            if value not in {"TestRunner=local", "TestRunner=sandboxed"}:
+                return False
+            continue
         if option in {
             "--bazelrc",
-            "--strategy",
             "--strategy_regexp",
             "--spawn_strategy",
             "--genrule_strategy",
@@ -209,7 +220,7 @@ def option_contains_value(args: Sequence[str], option: str, value: str) -> bool:
 def bazel_args_without_remote_execution(
     args: Sequence[str], env: Mapping[str, str]
 ) -> list[str]:
-    """Remove credentialed RBE configs and select a coherent local Windows ABI.
+    """Keep local CI policy and select a coherent credential-free platform.
 
     The pinned hermetic LLVM toolchain builds GNU Windows target C/C++ inputs,
     while native MSVC Rust targets and host-loaded proc macros must consume
@@ -225,14 +236,34 @@ def bazel_args_without_remote_execution(
         separator_idx = len(args)
 
     prefix = list(args[:separator_idx])
+    suffix = list(args[separator_idx:])
+    if env.get("RUNNER_OS") != "Windows":
+        command = next((arg for arg in prefix if not arg.startswith("-")), None)
+        local_ci_configs = {}
+        if command in {"build", "test", "run", "coverage", "info"}:
+            # Keep CI's cache, diagnostics and Rust compilation settings at
+            # their original position so later caller options still win.
+            # Only ci-linux itself selects an RBE target platform; the macOS
+            # and V8 configs contain local policy without remote endpoints.
+            local_ci_configs = {
+                "--config=ci-linux": "--config=ci-bazel",
+                "--config=ci-macos": "--config=ci-macos",
+                "--config=ci-v8": "--config=ci-v8",
+            }
+        return [
+            *(
+                local_ci_configs.get(arg, arg)
+                for arg in prefix
+                if arg not in REMOTE_EXECUTION_CONFIGS or arg in local_ci_configs
+            ),
+            *suffix,
+        ]
+
     requested_windows_cross = "--config=ci-windows-cross" in prefix
     requested_native_windows_msvc = option_contains_value(
         prefix, "--platforms", "//:windows_x86_64_msvc"
     )
     prefix = [arg for arg in prefix if arg not in REMOTE_EXECUTION_CONFIGS]
-    suffix = list(args[separator_idx:])
-    if env.get("RUNNER_OS") != "Windows":
-        return [*prefix, *suffix]
 
     command_idx = next(
         (idx for idx, arg in enumerate(prefix) if not arg.startswith("-")),
@@ -270,6 +301,22 @@ def bazel_args_without_remote_execution(
         ):
             if not option_contains_value(prefix, option, value):
                 injected_args.append(f"{option}={value}")
+
+    if requested_native_windows_msvc and not requested_windows_cross:
+        # The rules_rs target_triple select needs the fully constrained x86_64/MSVC
+        # host platform. The ci-windows config otherwise supplies the gnullvm
+        # host platform by default.
+        if not any(
+            arg == "--host_platform" or arg.startswith("--host_platform=")
+            for arg in prefix
+        ):
+            injected_args.append("--host_platform=//:windows_x86_64_msvc")
+        if not option_contains_value(
+            prefix, "--extra_execution_platforms", LOCAL_WINDOWS_MSVC_EXEC_PLATFORM
+        ):
+            injected_args.append(
+                f"--extra_execution_platforms={LOCAL_WINDOWS_MSVC_EXEC_PLATFORM}"
+            )
 
     if requested_windows_cross or requested_native_windows_msvc:
         # Keep native archives on the same ABI as the Rust action that links
@@ -361,10 +408,12 @@ def bazel_args_with_remote_config(
         for env_name, option_prefix in (
             ("BAZEL_REPO_CONTENTS_CACHE", "--repo_contents_cache="),
             ("BAZEL_REPOSITORY_CACHE", "--repository_cache="),
+            ("BAZEL_DISK_CACHE", "--disk_cache="),
         )
         if env.get(env_name)
         and not any(
-            arg.startswith(option_prefix) for arg in configured_args[:separator_idx]
+            arg == option_prefix.removesuffix("=") or arg.startswith(option_prefix)
+            for arg in configured_args[:separator_idx]
         )
     ]
     return [

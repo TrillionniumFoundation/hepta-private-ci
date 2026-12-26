@@ -66,7 +66,7 @@ fn rejects_out_of_order_or_incomplete_runs_without_minting_tokens() -> Result<()
     let mut observer = DurablePreSendObserver::create(&root, &cwd)?;
     assert!(
         observer
-            .record_mcp(&mcp_request(1, &cwd.to_string_lossy())?)
+            .record_mcp(&mcp_request(/*ordinal*/ 1, &cwd.to_string_lossy())?)
             .is_err()
     );
     assert!(observer.finish().is_err());
@@ -82,7 +82,7 @@ fn rejects_noncanonical_input_before_writing_an_artifact() -> Result<(), Qualifi
     let cwd = temp.path().join("work");
     fs::create_dir(&cwd)?;
     let mut observer = DurablePreSendObserver::create(&root, &cwd)?;
-    let mut request = app_request(1)?;
+    let mut request = app_request(/*ordinal*/ 1)?;
     request.insert(0, b' ');
     assert!(observer.record_app_server(&request).is_err());
     let run_root = only_run_root(&root)?;

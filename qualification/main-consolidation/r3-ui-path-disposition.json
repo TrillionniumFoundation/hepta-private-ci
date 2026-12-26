@@ -1,0 +1,3757 @@
+{
+  "schema": "hepta.r3-ui-path-disposition.v1",
+  "sourceTip": "17c6b903a5d5d470b72035f95bb6e087291d7e04",
+  "integrationBase": "585d9d04aaf5b4a7aad92af0269df3a0c4704a83",
+  "ancestryStatus": "pending_original_tip_merge",
+  "qualification": "source-reviewed; exact-current execution pending",
+  "paths": [
+    {
+      "number": 0,
+      "path": "apps/hepta-browser/src/journal.js",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "374ff4ff9c53d34788efa0dcae7ca245e32c643f"
+      },
+      "incomingSha256": "cd6e116f7658a5cc650bab6157043eacc4cd7b1ca53e40c63ff9c5c23a7c76ea",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f31e9ae5ab65e9b2da1837b92b0b7da012561588"
+      },
+      "integrationBaseSha256": "4c553881a7ccf61d7700eda71c1cdc0bd0ea35497764a6016070d066e712e450",
+      "decision": "retain_current",
+      "reason": "Preserve immutable snapshot/terminal fencing, directory sync and uncertain-mutation recovery.",
+      "composedSha256": "4c553881a7ccf61d7700eda71c1cdc0bd0ea35497764a6016070d066e712e450"
+    },
+    {
+      "number": 1,
+      "path": "apps/hepta-browser/src/worker-driver.js",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cfae6dd0f77933c828aea719b9d78cf4fcf8ca04"
+      },
+      "incomingSha256": "7e2c9bf66b0c11897bb010bfb2ba947fde67aad8f771f774f20320877b7d472b",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b2b6a7e8dcfe635232a35b3b1e56009fbeeb8689"
+      },
+      "integrationBaseSha256": "5539346c00a95c89331cf5923cfd6c3ca2dbe47d69273887123afdf7714b413a",
+      "decision": "retain_current",
+      "reason": "Preserve current headless GLVND EGL vendor descriptors.",
+      "composedSha256": "5539346c00a95c89331cf5923cfd6c3ca2dbe47d69273887123afdf7714b413a"
+    },
+    {
+      "number": 2,
+      "path": "apps/hepta-control-ui/.gitignore",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bff959246a1bbb6e3d7a0823a8189107222cd286"
+      },
+      "incomingSha256": "87ea919cc9d29ce02dbe64087a836c4f9aa56d9e28e8e3f0bcfe4ea5155c6854",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6dc8f6676b6e1fe15d6e4fbdada06f71e91e4820"
+      },
+      "integrationBaseSha256": "52636a235027dec5527b4587e1c70d472c74d435641cb87f3fa69b107c8f8724",
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "d66d85e09f59a505219dcb950bb6afbc008e09c8c608b251d7d94a4a601eef1d"
+    },
+    {
+      "number": 3,
+      "path": "apps/hepta-control-ui/BROWSER_COMPATIBILITY.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2ba32fe42e01d0ab0c14ec60fded6067bb5ea4dd"
+      },
+      "incomingSha256": "d7e68779b2b83a1744ce60ea179655b61a2b2c1bf2514ddcb5b0fd8d582fa52a",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "d7e68779b2b83a1744ce60ea179655b61a2b2c1bf2514ddcb5b0fd8d582fa52a"
+    },
+    {
+      "number": 4,
+      "path": "apps/hepta-control-ui/CHAT_DESIGN.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "51e034cd5e13cf9fefa20bbfc7d5740090a219fa"
+      },
+      "incomingSha256": "4aed086fd87cfcc42318f65ecc9d54e34b7c8717ab5a5df314a3f727a68361a5",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "00589dd9d4ee16d5b5ae111a3f98ccbc9591b7ff1afbaf13367bb9935fe11d63"
+    },
+    {
+      "number": 5,
+      "path": "apps/hepta-control-ui/MAIN_INTEGRATION.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c19704c2f71e77b0d091d7696a8ca14640ce5db1"
+      },
+      "incomingSha256": "4fb19322a17e413fbdad34ec84d56da99d1511cdd65f9db825a999ab0ae5a591",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "c18b842e6403755084d88a157bd211be8d36343bf399cad53ff3c1c45f891abd"
+    },
+    {
+      "number": 6,
+      "path": "apps/hepta-control-ui/PORT_SOURCE.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "234c68215ad653067754df4298e4bd380d68f768"
+      },
+      "incomingSha256": "01639782c519c407b9171a7f903e47c8087b79203e3ade70c69755a82338469c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "01639782c519c407b9171a7f903e47c8087b79203e3ade70c69755a82338469c"
+    },
+    {
+      "number": 7,
+      "path": "apps/hepta-control-ui/README.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "df734dd58eda519ddb72e1bd58913bf260134809"
+      },
+      "incomingSha256": "c9d27a246d8252af7893aed6c29b0f416085bb139c2cd8f0977100736b947817",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7feb071bc2da40603304507207bec18d1afc5f9f"
+      },
+      "integrationBaseSha256": "84e6d7bbdfe7a25d334699300c6a56613cd601ff39289aa54995865b4c89621e",
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "bdc8d7cd58693a2d16eb607013467cac4746ab3194dda313431857325da5a4c8"
+    },
+    {
+      "number": 8,
+      "path": "apps/hepta-control-ui/e2e/robrix-buffer-diagnostic.spec.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "44d0d9179317c8b342f682a873d6274c1af08854"
+      },
+      "incomingSha256": "a208676d7341188792faa0024e57747c9356a58b545a37f9b3a52ba3ac50bede",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a208676d7341188792faa0024e57747c9356a58b545a37f9b3a52ba3ac50bede"
+    },
+    {
+      "number": 9,
+      "path": "apps/hepta-control-ui/e2e/robrix-font-transport.spec.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "10edf1f46123599f7ff54762f5e7d59cfd2bb688"
+      },
+      "incomingSha256": "ba43bf0c74fa691826a1c9d19e42ae1e383b56165bc6aa3e71a6186c4649b101",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "ba43bf0c74fa691826a1c9d19e42ae1e383b56165bc6aa3e71a6186c4649b101"
+    },
+    {
+      "number": 10,
+      "path": "apps/hepta-control-ui/e2e/robrix-host.spec.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "65ee38990ea8649e3c5d872c53dd5f40885c6c8d"
+      },
+      "incomingSha256": "f6c45f582b5bf62f34bf5251a17af79c8fdcadee0f35b26c05fd07dbed395d92",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "f6c45f582b5bf62f34bf5251a17af79c8fdcadee0f35b26c05fd07dbed395d92"
+    },
+    {
+      "number": 11,
+      "path": "apps/hepta-control-ui/e2e/robrix-product-status.spec.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4e97c9b76f0ecc6f6352ecf82be250b36d0c42ed"
+      },
+      "incomingSha256": "a3217983fc51959767eddf9d43ad5ec9aab72e765b385decba234b8f7d9ec2aa",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a3217983fc51959767eddf9d43ad5ec9aab72e765b385decba234b8f7d9ec2aa"
+    },
+    {
+      "number": 12,
+      "path": "apps/hepta-control-ui/e2e/robrix-sidebar.spec.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "51509bc1cba05d809200081bcaa1b6452f21a1ce"
+      },
+      "incomingSha256": "1e2d2035fe003af48509f782e4aa45e51b5d54d6438f56dc1f247dea82976cf5",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "1e2d2035fe003af48509f782e4aa45e51b5d54d6438f56dc1f247dea82976cf5"
+    },
+    {
+      "number": 13,
+      "path": "apps/hepta-control-ui/package-lock.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bc8194a514042e5d9965ab85c925d5e774ae4e2c"
+      },
+      "incomingSha256": "716a8be89200c7f916a1db41fdc5a4c8e1badc5a72c230a6aabee2215baa2d19",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "716a8be89200c7f916a1db41fdc5a4c8e1badc5a72c230a6aabee2215baa2d19"
+    },
+    {
+      "number": 14,
+      "path": "apps/hepta-control-ui/package.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a8f70c84a8e50e6a8e868848f2a0d780ad0fa167"
+      },
+      "incomingSha256": "484662b6805d9331f1b949eb552ab80a7e5f29210cbdafb825505f0b77b60163",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e807d970e7500bb90068264afa6e60d95711542a"
+      },
+      "integrationBaseSha256": "a49eda235ac04ce26dcf35f714cd074e7fba2114dcf6c8a161d0094d29e0aef5",
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets. Existing three JavaScript contract files are named explicitly for cross-platform command resolution.",
+      "composedSha256": "4f13afd41b9e8bb3313aebd71d2a6f235c01d0a34cc5e2748e2191842760ffb0"
+    },
+    {
+      "number": 15,
+      "path": "apps/hepta-control-ui/playwright.font-diagnostic.config.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a7eeb4cf44b0372f2c89804500369e00349d8b70"
+      },
+      "incomingSha256": "51bdd2843c3ab0c96af969ecb121d87c61a4a03f4b5c1683e6eaa7ba9733a8f3",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "51bdd2843c3ab0c96af969ecb121d87c61a4a03f4b5c1683e6eaa7ba9733a8f3"
+    },
+    {
+      "number": 16,
+      "path": "apps/hepta-control-ui/playwright.product.config.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b48cfd189093c284a3d0c644d7b4b4595d2b3ec3"
+      },
+      "incomingSha256": "56bfa0cc47e3160545412505a5c9781d7b0a6ad7cbde2f526ceeee54507ea4a1",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "56bfa0cc47e3160545412505a5c9781d7b0a6ad7cbde2f526ceeee54507ea4a1"
+    },
+    {
+      "number": 17,
+      "path": "apps/hepta-control-ui/playwright.robrix.config.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d35da6e4f4f33db6ed0ce6c3f20730f461cef41b"
+      },
+      "incomingSha256": "a03ef1840053b21ed99706bd8958baddc06f1d5f7abf3390f05a940f030a17e5",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a03ef1840053b21ed99706bd8958baddc06f1d5f7abf3390f05a940f030a17e5"
+    },
+    {
+      "number": 18,
+      "path": "apps/hepta-control-ui/rust/.config/nextest.toml",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d0d0041d10323d6dba917d3acdc7bddf585c7d36"
+      },
+      "incomingSha256": "4a479affb48b1d3eadb431d8bdbaf249c5514754a8652db4693798b41dd7f25f",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "f7146532169c6740b12d7127b238748dbb3c0d573861f9e8703f56c202db8b7e"
+    },
+    {
+      "number": 19,
+      "path": "apps/hepta-control-ui/rust/Cargo.lock",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a81705d67053d743fc899ab201b34f8c0997ff2f"
+      },
+      "incomingSha256": "b5a3c3171ef22059762882f240394ba9b10dfc546cb735c589e00a23e9c9a71e",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e94cf7c79bb50ec806719b35e48e1f567cd44ee3"
+      },
+      "integrationBaseSha256": "386d028f999affb0914e50f5e6a862142c3cb3c9394bd5323e7e24183ae56471",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "386d028f999affb0914e50f5e6a862142c3cb3c9394bd5323e7e24183ae56471"
+    },
+    {
+      "number": 20,
+      "path": "apps/hepta-control-ui/rust/Cargo.toml",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b0158ee32edeb1036380c1c4f5bb7d4fdc8331d6"
+      },
+      "incomingSha256": "1238bfeab10b2bcaf99593d5066a89a6b27e884aea40b389f472f7043c31616b",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2aa0f3fc6fef58ca854d905edd81af606950e1c4"
+      },
+      "integrationBaseSha256": "33090e3f4da8552c9e2fd52ed9b6abebe8cb53f1e289cd89a56c372f6275d6c9",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "33090e3f4da8552c9e2fd52ed9b6abebe8cb53f1e289cd89a56c372f6275d6c9"
+    },
+    {
+      "number": 21,
+      "path": "apps/hepta-control-ui/rust/README.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "696ade1eec9c0f93e108f9188de882a19f131042"
+      },
+      "incomingSha256": "cbf1a4af4b446a6140f2f647a4f9e8873abf85febc3d6aeed6ae7389e13fbef5",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "65c9f6cdc56e51882fbb3e559e99e56e1a6625a78cc9e21399773e84118b8644"
+    },
+    {
+      "number": 22,
+      "path": "apps/hepta-control-ui/rust/core/Cargo.toml",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1ecb853d7b238c19529bc5be4cb2b691d6e1a53d"
+      },
+      "incomingSha256": "747da4813bcf721c348415aed334f07e8a2153d9e31c081ed850b7e4f4564ad6",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b30353e03368d98559c8bab50b6d4a3e77dcf5a9"
+      },
+      "integrationBaseSha256": "e0755fd9ec22133e6031f5b0e4f514a23a5181321dbc195caa63084cd269ccf0",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "e0755fd9ec22133e6031f5b0e4f514a23a5181321dbc195caa63084cd269ccf0"
+    },
+    {
+      "number": 23,
+      "path": "apps/hepta-control-ui/rust/core/src/chat.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3b637dd30f1a83d3274b71b9931ff0e267e67849"
+      },
+      "incomingSha256": "6b0e170c7026b83c2391df1e38e74c4fbc06079501ed91e1aa4fdf581a8c6ce9",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2be35f62aaf24f9146a45d82b2978745ce2480ef"
+      },
+      "integrationBaseSha256": "e4b4c303e94cf3edc67b7c2a2ba4c409a77b227d873e37bd8807e59671a77653",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "e4b4c303e94cf3edc67b7c2a2ba4c409a77b227d873e37bd8807e59671a77653"
+    },
+    {
+      "number": 24,
+      "path": "apps/hepta-control-ui/rust/core/src/chat/basic_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d535e51221065cd82ba219278dc49d2c817a0357"
+      },
+      "incomingSha256": "157ad9b1bc8fc4cce81bab5ff5ee50b2d6e79ac8a8d5201f6c924a06814eedf4",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d535e51221065cd82ba219278dc49d2c817a0357"
+      },
+      "integrationBaseSha256": "157ad9b1bc8fc4cce81bab5ff5ee50b2d6e79ac8a8d5201f6c924a06814eedf4",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "157ad9b1bc8fc4cce81bab5ff5ee50b2d6e79ac8a8d5201f6c924a06814eedf4"
+    },
+    {
+      "number": 25,
+      "path": "apps/hepta-control-ui/rust/core/src/chat/fixtures.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d37695f8c2229919468701f81f8e6181553adbfb"
+      },
+      "incomingSha256": "0e0c45f133053eb7dcdecc56091473a515b490d63aee0ced632bf21eb7e2f0af",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d37695f8c2229919468701f81f8e6181553adbfb"
+      },
+      "integrationBaseSha256": "0e0c45f133053eb7dcdecc56091473a515b490d63aee0ced632bf21eb7e2f0af",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "0e0c45f133053eb7dcdecc56091473a515b490d63aee0ced632bf21eb7e2f0af"
+    },
+    {
+      "number": 26,
+      "path": "apps/hepta-control-ui/rust/core/src/chat/integration_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c66c62304e08c52e266416800132f646880d904e"
+      },
+      "incomingSha256": "7d39d8152abf6c732ddad36c6fd91370dccb8ac34b99fe8a2c12b1872bbac768",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c66c62304e08c52e266416800132f646880d904e"
+      },
+      "integrationBaseSha256": "7d39d8152abf6c732ddad36c6fd91370dccb8ac34b99fe8a2c12b1872bbac768",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "7d39d8152abf6c732ddad36c6fd91370dccb8ac34b99fe8a2c12b1872bbac768"
+    },
+    {
+      "number": 27,
+      "path": "apps/hepta-control-ui/rust/core/src/chat/partition_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "be33a7fdb8babfe08fdd558ffe34e6fc69ce6476"
+      },
+      "incomingSha256": "f743b8671422575449d84fcd303af3788cd87cb38b809f0a71371cd67c08a03e",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "be33a7fdb8babfe08fdd558ffe34e6fc69ce6476"
+      },
+      "integrationBaseSha256": "f743b8671422575449d84fcd303af3788cd87cb38b809f0a71371cd67c08a03e",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "f743b8671422575449d84fcd303af3788cd87cb38b809f0a71371cd67c08a03e"
+    },
+    {
+      "number": 28,
+      "path": "apps/hepta-control-ui/rust/core/src/chat_owner.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "df7b0e42734ce9e0efab7ad195448b9c415ec50d"
+      },
+      "incomingSha256": "02811f093aacb74f01690c79a3d26543b7e1afda6da7f95839c068a336c661b0",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "df7b0e42734ce9e0efab7ad195448b9c415ec50d"
+      },
+      "integrationBaseSha256": "02811f093aacb74f01690c79a3d26543b7e1afda6da7f95839c068a336c661b0",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "02811f093aacb74f01690c79a3d26543b7e1afda6da7f95839c068a336c661b0"
+    },
+    {
+      "number": 29,
+      "path": "apps/hepta-control-ui/rust/core/src/chat_owner_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9823ed3ae2aa97d95535f2238333e0423c7f6456"
+      },
+      "incomingSha256": "bf6059e8cd775f23fb63fffcc8a9515663e889c5632ab76e17872d1c6985110f",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9823ed3ae2aa97d95535f2238333e0423c7f6456"
+      },
+      "integrationBaseSha256": "bf6059e8cd775f23fb63fffcc8a9515663e889c5632ab76e17872d1c6985110f",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "bf6059e8cd775f23fb63fffcc8a9515663e889c5632ab76e17872d1c6985110f"
+    },
+    {
+      "number": 30,
+      "path": "apps/hepta-control-ui/rust/core/src/chat_timeline.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "191990a9458b20fcb70b69a21afcc2271091b7aa"
+      },
+      "incomingSha256": "8833777a27a7c1d7abf0b8f90c53954a91e1f9983239dbb560a6b4b5737369a6",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "191990a9458b20fcb70b69a21afcc2271091b7aa"
+      },
+      "integrationBaseSha256": "8833777a27a7c1d7abf0b8f90c53954a91e1f9983239dbb560a6b4b5737369a6",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "8833777a27a7c1d7abf0b8f90c53954a91e1f9983239dbb560a6b4b5737369a6"
+    },
+    {
+      "number": 31,
+      "path": "apps/hepta-control-ui/rust/core/src/controller.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e9a7175dc58ed9051488baa468b31f3e255f107e"
+      },
+      "incomingSha256": "502aadcaa273f0e0707804054e84390cb5824d69ff9da58b718a16460d906fa1",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "972917c5069f2f25f8c327dd0d71195536b9ee8b"
+      },
+      "integrationBaseSha256": "6d4670cdbf139c04ca292e15f81574489914043688e26a7dcd98de9a82eedeb4",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "6d4670cdbf139c04ca292e15f81574489914043688e26a7dcd98de9a82eedeb4"
+    },
+    {
+      "number": 32,
+      "path": "apps/hepta-control-ui/rust/core/src/lib.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8c5cb5d95f9184e5a703c40b76b5145b7b5c42ff"
+      },
+      "incomingSha256": "da089cd931692567d5a0a7067db0c3439f0b44650a1c8a90c908ca2a4f6b6621",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8912ea9085734e4e72d84e9d77403d1c370e65cf"
+      },
+      "integrationBaseSha256": "f40402c3d7d857b9a2758803de6186080e9de21c8d61063e76030828e7b98948",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "f40402c3d7d857b9a2758803de6186080e9de21c8d61063e76030828e7b98948"
+    },
+    {
+      "number": 33,
+      "path": "apps/hepta-control-ui/rust/core/src/objective_ui.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a6e65a96638dbef3eb0d8ef5ed7b0458cebdc3a0"
+      },
+      "incomingSha256": "ea89b8dd313c8bd5a88950d420e37fe860e21939deb204ec7af7abf26bd9202f",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a6e65a96638dbef3eb0d8ef5ed7b0458cebdc3a0"
+      },
+      "integrationBaseSha256": "ea89b8dd313c8bd5a88950d420e37fe860e21939deb204ec7af7abf26bd9202f",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "ea89b8dd313c8bd5a88950d420e37fe860e21939deb204ec7af7abf26bd9202f"
+    },
+    {
+      "number": 34,
+      "path": "apps/hepta-control-ui/rust/core/src/owner_view.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e9532863c105609a8ca88f1297132f0afea45699"
+      },
+      "incomingSha256": "51baba679272803d868fcb5de408b4ac243595cafa304dffd2a3b74000dd13fb",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e9532863c105609a8ca88f1297132f0afea45699"
+      },
+      "integrationBaseSha256": "51baba679272803d868fcb5de408b4ac243595cafa304dffd2a3b74000dd13fb",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "51baba679272803d868fcb5de408b4ac243595cafa304dffd2a3b74000dd13fb"
+    },
+    {
+      "number": 35,
+      "path": "apps/hepta-control-ui/rust/core/src/owner_view_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "754f1f1e0e5f19ff19d5577ff338475020e37327"
+      },
+      "incomingSha256": "ed42d3b8a0b1694ebbe31029389cd81ec83f51a88e03ca3000f72de47b352d35",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "754f1f1e0e5f19ff19d5577ff338475020e37327"
+      },
+      "integrationBaseSha256": "ed42d3b8a0b1694ebbe31029389cd81ec83f51a88e03ca3000f72de47b352d35",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "ed42d3b8a0b1694ebbe31029389cd81ec83f51a88e03ca3000f72de47b352d35"
+    },
+    {
+      "number": 36,
+      "path": "apps/hepta-control-ui/rust/core/src/runtime_view.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "55d713dd8e4632faf0fb35199b42c720387dadeb"
+      },
+      "incomingSha256": "6cf3ea02c398a56e4fe40bac2e9806aa3681cb96286abf7c32ae35314b02a538",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "55d713dd8e4632faf0fb35199b42c720387dadeb"
+      },
+      "integrationBaseSha256": "6cf3ea02c398a56e4fe40bac2e9806aa3681cb96286abf7c32ae35314b02a538",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "6cf3ea02c398a56e4fe40bac2e9806aa3681cb96286abf7c32ae35314b02a538"
+    },
+    {
+      "number": 37,
+      "path": "apps/hepta-control-ui/rust/core/src/runtime_view_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "67087a126ac7bd78c23362e849661a1c41875734"
+      },
+      "incomingSha256": "217b921203f29a3a7a42356e27f57c8d6d47c1bf0d20e43a3a6849e4efcd9c35",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "67087a126ac7bd78c23362e849661a1c41875734"
+      },
+      "integrationBaseSha256": "217b921203f29a3a7a42356e27f57c8d6d47c1bf0d20e43a3a6849e4efcd9c35",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "217b921203f29a3a7a42356e27f57c8d6d47c1bf0d20e43a3a6849e4efcd9c35"
+    },
+    {
+      "number": 38,
+      "path": "apps/hepta-control-ui/rust/core/src/theme.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7dc40feed59d2e9fd76f23074718737dae749a9d"
+      },
+      "incomingSha256": "2c092b52dc376acf0062d8b338c01af126c7df8a61d51c39623b4169b26545b4",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5d74aadc2946caf47537f453d301e37c33f048a3"
+      },
+      "integrationBaseSha256": "14ebf054d6974fcc8a8148d0094cbb798a5b46deb7b262ffdb902a248151023b",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "14ebf054d6974fcc8a8148d0094cbb798a5b46deb7b262ffdb902a248151023b"
+    },
+    {
+      "number": 39,
+      "path": "apps/hepta-control-ui/rust/core/tests/controller.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "63e2244535811894a2d17b4cde521c2081ab0bb1"
+      },
+      "incomingSha256": "04b755a61f88621bdf1550f14c80647067661265bfb1823c0af0d30c02192e43",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "566bf79484a4975d42b1652cd759dc26812a2742"
+      },
+      "integrationBaseSha256": "6ccf856188d6de1fa95c627e174129dc2a799b4956a586b971b4d7d48f5eb418",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "6ccf856188d6de1fa95c627e174129dc2a799b4956a586b971b4d7d48f5eb418"
+    },
+    {
+      "number": 40,
+      "path": "apps/hepta-control-ui/rust/core/tests/generate-differential.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9d54802f8b4db382c04b27644213c3de83076c55"
+      },
+      "incomingSha256": "21106c0bb9420164354540d0be5c07d3ba9eb2f87583165e18f00730e89833b9",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "historical_generator",
+      "reason": "Original generator depends on four absent old JavaScript modules; preserve its original Git history, current checked fixture and current contracts. Original-tip ancestry remains pending.",
+      "composedSha256": null
+    },
+    {
+      "number": 41,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/Cargo.toml",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f909a64900b40af8cab70e4935718bd5efafcff5"
+      },
+      "incomingSha256": "2047e7c6d9866762a2546e8dfb284ba97460505c8ac853dc0019e6c72c2844fa",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f909a64900b40af8cab70e4935718bd5efafcff5"
+      },
+      "integrationBaseSha256": "2047e7c6d9866762a2546e8dfb284ba97460505c8ac853dc0019e6c72c2844fa",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "2047e7c6d9866762a2546e8dfb284ba97460505c8ac853dc0019e6c72c2844fa"
+    },
+    {
+      "number": 42,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/DESIGN_TOKENS.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c73b69b78f466f694d22d9bb20eb5f7de74fb506"
+      },
+      "incomingSha256": "4cf8ec21c4cb7846f71c94ca5caaf947fad90a6d7445749fef881f85fbc1132c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "4cf8ec21c4cb7846f71c94ca5caaf947fad90a6d7445749fef881f85fbc1132c"
+    },
+    {
+      "number": 43,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/DISPOSITION.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ecfb52facbece9d780426593cbbd820f4dfc9759"
+      },
+      "incomingSha256": "a72916ed911faf19d72005feece7604875a3f8089bcae0083b2ab2933dd41608",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5ac80a15abb7eb9d2fe5e0f85e975e398b37835d"
+      },
+      "integrationBaseSha256": "0e9be10b749868a62198b519a2aa96a161753b83d15034885be04d86cf60dcba",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "0e9be10b749868a62198b519a2aa96a161753b83d15034885be04d86cf60dcba"
+    },
+    {
+      "number": 44,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/NATIVE_COMPOSITION.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4d04f951661759aec9e33102b3caf627401df649"
+      },
+      "incomingSha256": "441e6e184dc461d18476f043b14919e64c6f6e4153707f0fd955bd9d15c0f308",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4d04f951661759aec9e33102b3caf627401df649"
+      },
+      "integrationBaseSha256": "441e6e184dc461d18476f043b14919e64c6f6e4153707f0fd955bd9d15c0f308",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "441e6e184dc461d18476f043b14919e64c6f6e4153707f0fd955bd9d15c0f308"
+    },
+    {
+      "number": 45,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/README.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "0b6018c6a205c119208d234c293a87c13c30199a"
+      },
+      "incomingSha256": "11c4daf241561e06d32de7d2da0c3330c4b1e32b87d70806092113b8317f7856",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "79b3b8d4a36aeb498b4a669506eefbc12df6917a"
+      },
+      "integrationBaseSha256": "47b9c4f1d5eccfd3aae89ef004b79aa11c2cb294f9627ee5424d75c7513a6ffe",
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Compose retained current interfaces and the reviewed build/verification source; host Rust 1.96.0, original WASM pins and case budgets.",
+      "composedSha256": "5ffad50665bb4d5c63f0c56f6cf5defd73ba98d14f98955bd3b38fae39d2e40d"
+    },
+    {
+      "number": 46,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/UPSTREAM.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6db420622665fc9e480670636e6e8c65e55c5790"
+      },
+      "incomingSha256": "026c4b915afe2e0f2f89962d7ab745b2aabc6133143db5fe2b8e394581c4c3a6",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6db420622665fc9e480670636e6e8c65e55c5790"
+      },
+      "integrationBaseSha256": "026c4b915afe2e0f2f89962d7ab745b2aabc6133143db5fe2b8e394581c4c3a6",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "026c4b915afe2e0f2f89962d7ab745b2aabc6133143db5fe2b8e394581c4c3a6"
+    },
+    {
+      "number": 47,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/build.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "846c97953250109d99cfc17dfdf85ec552b051d2"
+      },
+      "incomingSha256": "cdc0bf6bdb2f3d3e3de7d42c0356d3a0c9bc9920f8bce34916366e943ff292f3",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "846c97953250109d99cfc17dfdf85ec552b051d2"
+      },
+      "integrationBaseSha256": "cdc0bf6bdb2f3d3e3de7d42c0356d3a0c9bc9920f8bce34916366e943ff292f3",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "cdc0bf6bdb2f3d3e3de7d42c0356d3a0c9bc9920f8bce34916366e943ff292f3"
+    },
+    {
+      "number": 48,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/licenses/ROBRIX-MIT.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7f77de13d6a3a5b2a7b35bfb249b7902317c2045"
+      },
+      "incomingSha256": "7c370204a7507a3c33398d6377aa69691991b0582a3d92ace8d27d8819b223f7",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7f77de13d6a3a5b2a7b35bfb249b7902317c2045"
+      },
+      "integrationBaseSha256": "7c370204a7507a3c33398d6377aa69691991b0582a3d92ace8d27d8819b223f7",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "7c370204a7507a3c33398d6377aa69691991b0582a3d92ace8d27d8819b223f7"
+    },
+    {
+      "number": 49,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/IME_BRIDGE_REVIEW.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "809cd8c52480f0d1bde741031847cd2171879646"
+      },
+      "incomingSha256": "8f44cc67c9e374decbdf7dc7f34cc7910b4c2740e81451056b3e1d5bafddd3f8",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "8f44cc67c9e374decbdf7dc7f34cc7910b4c2740e81451056b3e1d5bafddd3f8"
+    },
+    {
+      "number": 50,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/cargo-makepad-toolchain.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d2be0015337a460ea5af592e8e85993d3e2fb6fc"
+      },
+      "incomingSha256": "888113fdcdf158edcf8a9c0c310e854b37dc4bd40b34bf23e4402f1534a95daa",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "888113fdcdf158edcf8a9c0c310e854b37dc4bd40b34bf23e4402f1534a95daa"
+    },
+    {
+      "number": 51,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/cargo-makepad.Cargo.lock",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b8d9dfc7c8526dcbd89f077c68187258a38d116f"
+      },
+      "incomingSha256": "a7a430f48541ea113a6d8a85153ec3de5c9570953602a212e8a71597e4cca647",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a7a430f48541ea113a6d8a85153ec3de5c9570953602a212e8a71597e4cca647"
+    },
+    {
+      "number": 52,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-font-consumer.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "742ef534ca96767b31abf330f75355d122e6556a"
+      },
+      "incomingSha256": "dfd6a91df070e89835588ea39ee20a2220586e8e840864117e352b6586fcc9dc",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "dfd6a91df070e89835588ea39ee20a2220586e8e840864117e352b6586fcc9dc"
+    },
+    {
+      "number": 53,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-font-consumer.patch",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a4d0ddd3235216f36da3680d05663a45d37eaa98"
+      },
+      "incomingSha256": "07f195cbd22315f4ef692c3d1b055cd000932b39e7b32e8ef01437dedac03cc7",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "07f195cbd22315f4ef692c3d1b055cd000932b39e7b32e8ef01437dedac03cc7"
+    },
+    {
+      "number": 54,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-clock.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ea3fd115c457a6a8ec059b7f532f0b72718d2c39"
+      },
+      "incomingSha256": "a5ccbc518e6f992a39a617383117b8d369093c256aef0048617418b1c16b4537",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a5ccbc518e6f992a39a617383117b8d369093c256aef0048617418b1c16b4537"
+    },
+    {
+      "number": 55,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-clock.patch",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a653e554a245a2141f65c26b7e8fc7fceda396a8"
+      },
+      "incomingSha256": "6e73320fb1758e6f4881b23805565bba658041d15093b87f4e99efbcd8f04e81",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "6e73320fb1758e6f4881b23805565bba658041d15093b87f4e99efbcd8f04e81"
+    },
+    {
+      "number": 56,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-fonts.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ea34613928ff83d95788274d6a32d5a3c4246b87"
+      },
+      "incomingSha256": "f03c5742535898ebdbd943c08bdaa1082d2fb85dca3edf6bc022fc5d5a511fbe",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "f03c5742535898ebdbd943c08bdaa1082d2fb85dca3edf6bc022fc5d5a511fbe"
+    },
+    {
+      "number": 57,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-fonts.patch",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "01e551fce7a7fe0842eb89d142d15fb027917af4"
+      },
+      "incomingSha256": "feb3322cde462863097a695d7e72ea2115f7e8972bd581fd50fecda1eea61e03",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "feb3322cde462863097a695d7e72ea2115f7e8972bd581fd50fecda1eea61e03"
+    },
+    {
+      "number": 58,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-ime.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "09e98f24f8a03a628a97dc18646c61c5f7e0f79c"
+      },
+      "incomingSha256": "808fff17475401090dbc38eb881da00ffc08504f67972f59fd0d5bae231eb737",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "808fff17475401090dbc38eb881da00ffc08504f67972f59fd0d5bae231eb737"
+    },
+    {
+      "number": 59,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-ime.patch",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9d47503074adc44ce7dc5c943b6431f9e83faf58"
+      },
+      "incomingSha256": "694a54d1087bd004456a49ff742f7ff94d46df4803ab52c96bc6898f41bf89d4",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "694a54d1087bd004456a49ff742f7ff94d46df4803ab52c96bc6898f41bf89d4"
+    },
+    {
+      "number": 60,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-instance-layout.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "04a4043cf7137ddc9a9b24a27a4496ad0c5960e6"
+      },
+      "incomingSha256": "7d8952059a0ee5c8e1fc96cf9cb5700d22ccda8e061614446649123c75508124",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "7d8952059a0ee5c8e1fc96cf9cb5700d22ccda8e061614446649123c75508124"
+    },
+    {
+      "number": 61,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/makepad-wasm-instance-layout.patch",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5de2adbf540e61979dc9180b392bc4b458f53711"
+      },
+      "incomingSha256": "09357ab2aab1346352f608104f6b662559ab50ebde9ab8fe2a457070f6dfa600",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "09357ab2aab1346352f608104f6b662559ab50ebde9ab8fe2a457070f6dfa600"
+    },
+    {
+      "number": 62,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/patches/web-asset-paths.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "48b25fff449ed6e9b33858b6532a349afb276ba3"
+      },
+      "incomingSha256": "7b16163df6da8c2e100ca5d0118a6e1fe97178d05d7193754049cc21eb5ea915",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "7b16163df6da8c2e100ca5d0118a6e1fe97178d05d7193754049cc21eb5ea915"
+    },
+    {
+      "number": 63,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/resources/ASSETS.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "168dc71c2d8a1f0c74cede576c02674682d9cb12"
+      },
+      "incomingSha256": "606eb87d18afb9e85f21191fc0db7cc19fa1b6b06c62273f9f69f8bf3befdfe9",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "168dc71c2d8a1f0c74cede576c02674682d9cb12"
+      },
+      "integrationBaseSha256": "606eb87d18afb9e85f21191fc0db7cc19fa1b6b06c62273f9f69f8bf3befdfe9",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "606eb87d18afb9e85f21191fc0db7cc19fa1b6b06c62273f9f69f8bf3befdfe9"
+    },
+    {
+      "number": 64,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/resources/fonts/MANIFEST.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e94fdfb7a5b908d5a474f59a06a565cc8b6e5e85"
+      },
+      "incomingSha256": "fb9e49a7f14b742ac7e390ceee9be115ad6e04a5f852eec67fb0a126870070a3",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e94fdfb7a5b908d5a474f59a06a565cc8b6e5e85"
+      },
+      "integrationBaseSha256": "fb9e49a7f14b742ac7e390ceee9be115ad6e04a5f852eec67fb0a126870070a3",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "fb9e49a7f14b742ac7e390ceee9be115ad6e04a5f852eec67fb0a126870070a3"
+    },
+    {
+      "number": 65,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/resources/fonts/NOTICE.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f9afe0989588d7f672fa35a4ebec946189bf4eee"
+      },
+      "incomingSha256": "53eac13efa92294d76c9866527f46ceef1bb06804ea943ccbfe4963a4ff1111c",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f9afe0989588d7f672fa35a4ebec946189bf4eee"
+      },
+      "integrationBaseSha256": "53eac13efa92294d76c9866527f46ceef1bb06804ea943ccbfe4963a4ff1111c",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "53eac13efa92294d76c9866527f46ceef1bb06804ea943ccbfe4963a4ff1111c"
+    },
+    {
+      "number": 66,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/resources/fonts/OFL.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d952d62c065f3f35fb83a173496e90b21525aef3"
+      },
+      "incomingSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d952d62c065f3f35fb83a173496e90b21525aef3"
+      },
+      "integrationBaseSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "number": 67,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/app.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4a7131340d478b0d3068a2019ef44db2387cf83d"
+      },
+      "incomingSha256": "959d0d6b0a14ad45f6a0aac347646935e160769cbbddf5fd2c992f58326b8e46",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4a7131340d478b0d3068a2019ef44db2387cf83d"
+      },
+      "integrationBaseSha256": "959d0d6b0a14ad45f6a0aac347646935e160769cbbddf5fd2c992f58326b8e46",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "959d0d6b0a14ad45f6a0aac347646935e160769cbbddf5fd2c992f58326b8e46"
+    },
+    {
+      "number": 68,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/chat_source.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e7ae6351ae6273d116a392a64bbf6532b3d0eef6"
+      },
+      "incomingSha256": "ab6efb24aab57bbf2cf8cc88fe64f2f1e03c6f68c99309f6689328d0a93d0eb1",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e7ae6351ae6273d116a392a64bbf6532b3d0eef6"
+      },
+      "integrationBaseSha256": "ab6efb24aab57bbf2cf8cc88fe64f2f1e03c6f68c99309f6689328d0a93d0eb1",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "ab6efb24aab57bbf2cf8cc88fe64f2f1e03c6f68c99309f6689328d0a93d0eb1"
+    },
+    {
+      "number": 69,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/chat_source_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "31c34f706a38d8955d6b3c77f06246381cfdce76"
+      },
+      "incomingSha256": "decd72464a89642ef55a9cfce472ee5f17514b1f994a91a2b7b75654921ebc7f",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "31c34f706a38d8955d6b3c77f06246381cfdce76"
+      },
+      "integrationBaseSha256": "decd72464a89642ef55a9cfce472ee5f17514b1f994a91a2b7b75654921ebc7f",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "decd72464a89642ef55a9cfce472ee5f17514b1f994a91a2b7b75654921ebc7f"
+    },
+    {
+      "number": 70,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/ime_pointer_gate.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5bf8ac8fdcfa23fd2ec840a9ee6e457f5df33126"
+      },
+      "incomingSha256": "9de024d05200abd23bcca086d088dd1081f2482a25f1b0311aa89fc683cb4685",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5bf8ac8fdcfa23fd2ec840a9ee6e457f5df33126"
+      },
+      "integrationBaseSha256": "9de024d05200abd23bcca086d088dd1081f2482a25f1b0311aa89fc683cb4685",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "9de024d05200abd23bcca086d088dd1081f2482a25f1b0311aa89fc683cb4685"
+    },
+    {
+      "number": 71,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/ime_pointer_gate_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4ccf1af5980ce9783a865ae1c2853e4384b7b42b"
+      },
+      "incomingSha256": "0666e7f07edd709d081898c4dac1b7bd0b117b4217a2f77b7f3d557e865b5075",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4ccf1af5980ce9783a865ae1c2853e4384b7b42b"
+      },
+      "integrationBaseSha256": "0666e7f07edd709d081898c4dac1b7bd0b117b4217a2f77b7f3d557e865b5075",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "0666e7f07edd709d081898c4dac1b7bd0b117b4217a2f77b7f3d557e865b5075"
+    },
+    {
+      "number": 72,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/ime_router.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7b4e538faa9345aeb3648ae9a0c47079073418ec"
+      },
+      "incomingSha256": "533fb773d9a7d1fa947273de1ebcecc0bf1578ee0c534ef9fe89b213838e53d2",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7b4e538faa9345aeb3648ae9a0c47079073418ec"
+      },
+      "integrationBaseSha256": "533fb773d9a7d1fa947273de1ebcecc0bf1578ee0c534ef9fe89b213838e53d2",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "533fb773d9a7d1fa947273de1ebcecc0bf1578ee0c534ef9fe89b213838e53d2"
+    },
+    {
+      "number": 73,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/lib.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1e8c54c5ca0bb5dc93e1651b0211791aaa0a34c3"
+      },
+      "incomingSha256": "ed1be4e3da21d64e572489afcbc54dfeca99f30509350499ff2ecca87179040c",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1e8c54c5ca0bb5dc93e1651b0211791aaa0a34c3"
+      },
+      "integrationBaseSha256": "ed1be4e3da21d64e572489afcbc54dfeca99f30509350499ff2ecca87179040c",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "ed1be4e3da21d64e572489afcbc54dfeca99f30509350499ff2ecca87179040c"
+    },
+    {
+      "number": 74,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/main.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4529e71d29b3b7f3a723ab2e9912ebdadb661d8c"
+      },
+      "incomingSha256": "73711d7c5d87c359d08f4678da0952845a3d60c3734865de1192ae5164705243",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4529e71d29b3b7f3a723ab2e9912ebdadb661d8c"
+      },
+      "integrationBaseSha256": "73711d7c5d87c359d08f4678da0952845a3d60c3734865de1192ae5164705243",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "73711d7c5d87c359d08f4678da0952845a3d60c3734865de1192ae5164705243"
+    },
+    {
+      "number": 75,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_host/mod.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "64db09445a11ab693fa0f898b1222685268dc2c5"
+      },
+      "incomingSha256": "a3b132d5b1092632e07e3d6926359bacb8580cfac6649fc907c51631f75d7a19",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "64db09445a11ab693fa0f898b1222685268dc2c5"
+      },
+      "integrationBaseSha256": "a3b132d5b1092632e07e3d6926359bacb8580cfac6649fc907c51631f75d7a19",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "a3b132d5b1092632e07e3d6926359bacb8580cfac6649fc907c51631f75d7a19"
+    },
+    {
+      "number": 76,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_host/render.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5eb06ee982fae602c3832d7031ee496b79d15b26"
+      },
+      "incomingSha256": "f77e9ca0ea5abd1d9782fea0d9dc27f750ae85dd9bca96c3a66700ca83fc5e8e",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5eb06ee982fae602c3832d7031ee496b79d15b26"
+      },
+      "integrationBaseSha256": "f77e9ca0ea5abd1d9782fea0d9dc27f750ae85dd9bca96c3a66700ca83fc5e8e",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "f77e9ca0ea5abd1d9782fea0d9dc27f750ae85dd9bca96c3a66700ca83fc5e8e"
+    },
+    {
+      "number": 77,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_launch.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "995fc346ae6269fe0eb891a574bdd7c05ee42bf3"
+      },
+      "incomingSha256": "e1b9aa75a470146fa1b9b3da0cfe75ebb54d463653ffc089a4bd31f1ec8f99c6",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "995fc346ae6269fe0eb891a574bdd7c05ee42bf3"
+      },
+      "integrationBaseSha256": "e1b9aa75a470146fa1b9b3da0cfe75ebb54d463653ffc089a4bd31f1ec8f99c6",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "e1b9aa75a470146fa1b9b3da0cfe75ebb54d463653ffc089a4bd31f1ec8f99c6"
+    },
+    {
+      "number": 78,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_launch_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2cc67b8434b51312cc316c3d6d7e4100f56bbff8"
+      },
+      "incomingSha256": "01b68b4393b1e9478f434eb4202341e5e254834236aff7d2bb84b3e84c973058",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2cc67b8434b51312cc316c3d6d7e4100f56bbff8"
+      },
+      "integrationBaseSha256": "01b68b4393b1e9478f434eb4202341e5e254834236aff7d2bb84b3e84c973058",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "01b68b4393b1e9478f434eb4202341e5e254834236aff7d2bb84b3e84c973058"
+    },
+    {
+      "number": 79,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_presentation/mod.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a3bb0a3d43a5d271d2d89fdb24553eeaa1bf03a9"
+      },
+      "incomingSha256": "d716eeecf933ba27257a0dc178da59e136892129f2e7b8aa1362a688de4629f2",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a3bb0a3d43a5d271d2d89fdb24553eeaa1bf03a9"
+      },
+      "integrationBaseSha256": "d716eeecf933ba27257a0dc178da59e136892129f2e7b8aa1362a688de4629f2",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "d716eeecf933ba27257a0dc178da59e136892129f2e7b8aa1362a688de4629f2"
+    },
+    {
+      "number": 80,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_presentation/native_presentation_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "56edfbae96c3167c4d6bf989f89f6e6bf0ae4285"
+      },
+      "incomingSha256": "8e37072761a5e77150f95c8a8cedfb5935960ffd82d9a67eddc4f1e70221d0be",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "56edfbae96c3167c4d6bf989f89f6e6bf0ae4285"
+      },
+      "integrationBaseSha256": "8e37072761a5e77150f95c8a8cedfb5935960ffd82d9a67eddc4f1e70221d0be",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "8e37072761a5e77150f95c8a8cedfb5935960ffd82d9a67eddc4f1e70221d0be"
+    },
+    {
+      "number": 81,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_presentation/render.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cb639e84153a698d0f24fab1130924d694621dff"
+      },
+      "incomingSha256": "4cfb9e158d3a3f116cf2d73afb57b97b7d7f77df6d5b832015f6c7875c7d7586",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cb639e84153a698d0f24fab1130924d694621dff"
+      },
+      "integrationBaseSha256": "4cfb9e158d3a3f116cf2d73afb57b97b7d7f77df6d5b832015f6c7875c7d7586",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "4cfb9e158d3a3f116cf2d73afb57b97b7d7f77df6d5b832015f6c7875c7d7586"
+    },
+    {
+      "number": 82,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_status.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1d73af8db9a12cdb40b4b643096f3d348461f07a"
+      },
+      "incomingSha256": "993357512525aa3f491092f521d7a1df41d3ba9f39c9f0e00698efbdf26b7ad1",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1d73af8db9a12cdb40b4b643096f3d348461f07a"
+      },
+      "integrationBaseSha256": "993357512525aa3f491092f521d7a1df41d3ba9f39c9f0e00698efbdf26b7ad1",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "993357512525aa3f491092f521d7a1df41d3ba9f39c9f0e00698efbdf26b7ad1"
+    },
+    {
+      "number": 83,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/native_status_layout.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fdc09bc9148523d85265270941be1c9a06451c09"
+      },
+      "incomingSha256": "1b6c717b5bf19701cda03ec505feb4d7bc3dc476e3118caa4d2d9b231d8ef47e",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fdc09bc9148523d85265270941be1c9a06451c09"
+      },
+      "integrationBaseSha256": "1b6c717b5bf19701cda03ec505feb4d7bc3dc476e3118caa4d2d9b231d8ef47e",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "1b6c717b5bf19701cda03ec505feb4d7bc3dc476e3118caa4d2d9b231d8ef47e"
+    },
+    {
+      "number": 84,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/presentation.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3e77c7acaa64701033ee1cab5f156d0e2b1c4914"
+      },
+      "incomingSha256": "2d261313c7ab559148990c289c9141930e2cf09561031d9861d16ae071e40a7d",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3e77c7acaa64701033ee1cab5f156d0e2b1c4914"
+      },
+      "integrationBaseSha256": "2d261313c7ab559148990c289c9141930e2cf09561031d9861d16ae071e40a7d",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "2d261313c7ab559148990c289c9141930e2cf09561031d9861d16ae071e40a7d"
+    },
+    {
+      "number": 85,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/presentation_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e97b7f56059122aef731a6c056c1d144345ebe53"
+      },
+      "incomingSha256": "6f3ea57649bf67ac2312ea16994afded3dac934f0a5aeac4ac5bf0bdc2db499f",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e97b7f56059122aef731a6c056c1d144345ebe53"
+      },
+      "integrationBaseSha256": "6f3ea57649bf67ac2312ea16994afded3dac934f0a5aeac4ac5bf0bdc2db499f",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "6f3ea57649bf67ac2312ea16994afded3dac934f0a5aeac4ac5bf0bdc2db499f"
+    },
+    {
+      "number": 86,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/composer.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a0ea53b9b4c227b0d3e63fef7402922e8b9f0501"
+      },
+      "incomingSha256": "6b926da6d62cd36f786a86f0f6a9f98b8ec7b5c5b901564eb2612df94e5190c7",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a0ea53b9b4c227b0d3e63fef7402922e8b9f0501"
+      },
+      "integrationBaseSha256": "6b926da6d62cd36f786a86f0f6a9f98b8ec7b5c5b901564eb2612df94e5190c7",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "6b926da6d62cd36f786a86f0f6a9f98b8ec7b5c5b901564eb2612df94e5190c7"
+    },
+    {
+      "number": 87,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/dock.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f95e32df0692ed611b3e8c001c3270ab938d7763"
+      },
+      "incomingSha256": "7eb86f7b37ba3b21ae66becef2d5926f77022b91167aa55fd0b50f3be756f392",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f95e32df0692ed611b3e8c001c3270ab938d7763"
+      },
+      "integrationBaseSha256": "7eb86f7b37ba3b21ae66becef2d5926f77022b91167aa55fd0b50f3be756f392",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "7eb86f7b37ba3b21ae66becef2d5926f77022b91167aa55fd0b50f3be756f392"
+    },
+    {
+      "number": 88,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/home.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "741c870b3d8a2058223d5ee8f170cd85012f044f"
+      },
+      "incomingSha256": "74ca59abd0bbd7f0a16bc9a9d4255dd1c7ccec2f6bbd9c21c1630ea942f74f9b",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "741c870b3d8a2058223d5ee8f170cd85012f044f"
+      },
+      "integrationBaseSha256": "74ca59abd0bbd7f0a16bc9a9d4255dd1c7ccec2f6bbd9c21c1630ea942f74f9b",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "74ca59abd0bbd7f0a16bc9a9d4255dd1c7ccec2f6bbd9c21c1630ea942f74f9b"
+    },
+    {
+      "number": 89,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/hover_highlight.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8019caa2b94d25da39a700e68962694e5262bc25"
+      },
+      "incomingSha256": "13dfc9f78e8c32933ca0c5066fc4157344958924e0095d178ee7e0e9ab21acad",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8019caa2b94d25da39a700e68962694e5262bc25"
+      },
+      "integrationBaseSha256": "13dfc9f78e8c32933ca0c5066fc4157344958924e0095d178ee7e0e9ab21acad",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "13dfc9f78e8c32933ca0c5066fc4157344958924e0095d178ee7e0e9ab21acad"
+    },
+    {
+      "number": 90,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/mod.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7abac7821afdf1ea9f431d8589586e734f3043fc"
+      },
+      "incomingSha256": "9582784aba50fd7303b42f8ce3d57ab9e22d3e218eb45b09cd9b9282f9679715",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7abac7821afdf1ea9f431d8589586e734f3043fc"
+      },
+      "integrationBaseSha256": "9582784aba50fd7303b42f8ce3d57ab9e22d3e218eb45b09cd9b9282f9679715",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "9582784aba50fd7303b42f8ce3d57ab9e22d3e218eb45b09cd9b9282f9679715"
+    },
+    {
+      "number": 91,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/room.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f6274ddbf98ccb66d69b85433dbcecf978daae4b"
+      },
+      "incomingSha256": "76e9739b3342b70d69364e505a71278e671c08fe841cb54f33c246a726457a1b",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f6274ddbf98ccb66d69b85433dbcecf978daae4b"
+      },
+      "integrationBaseSha256": "76e9739b3342b70d69364e505a71278e671c08fe841cb54f33c246a726457a1b",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "76e9739b3342b70d69364e505a71278e671c08fe841cb54f33c246a726457a1b"
+    },
+    {
+      "number": 92,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/rooms.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "12b3dab40e4824a1acc8b3138c5b4b48a049b3f3"
+      },
+      "incomingSha256": "71b55d9eab582ed5cfccb00fda0556130630dc92ad9d696a4583fbe6412eb00e",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "12b3dab40e4824a1acc8b3138c5b4b48a049b3f3"
+      },
+      "integrationBaseSha256": "71b55d9eab582ed5cfccb00fda0556130630dc92ad9d696a4583fbe6412eb00e",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "71b55d9eab582ed5cfccb00fda0556130630dc92ad9d696a4583fbe6412eb00e"
+    },
+    {
+      "number": 93,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/sidebar_fixture.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "164c4b5ee4a52cccf2200d7ee4f52f5ca1d74413"
+      },
+      "incomingSha256": "40bfc6366013e6544f65822a208d0ac76530fe7e4d4ec41c0456db34bea61e5d",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "164c4b5ee4a52cccf2200d7ee4f52f5ca1d74413"
+      },
+      "integrationBaseSha256": "40bfc6366013e6544f65822a208d0ac76530fe7e4d4ec41c0456db34bea61e5d",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "40bfc6366013e6544f65822a208d0ac76530fe7e4d4ec41c0456db34bea61e5d"
+    },
+    {
+      "number": 94,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/robrix/styles.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6de4967a8c203df4d40017b00445293ebed22e37"
+      },
+      "incomingSha256": "1b9b2c80f238dd2b9117b511669c481d496809dfc3cac8fdb30141b7792d627a",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6de4967a8c203df4d40017b00445293ebed22e37"
+      },
+      "integrationBaseSha256": "1b9b2c80f238dd2b9117b511669c481d496809dfc3cac8fdb30141b7792d627a",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "1b9b2c80f238dd2b9117b511669c481d496809dfc3cac8fdb30141b7792d627a"
+    },
+    {
+      "number": 95,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/runtime_status.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "023224729b13adff6f3605a9f4fdb0095dbe0c42"
+      },
+      "incomingSha256": "627e348926e244185982e8aab3c9475cb6f1693d94387393a7a08b38bcfd7415",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "023224729b13adff6f3605a9f4fdb0095dbe0c42"
+      },
+      "integrationBaseSha256": "627e348926e244185982e8aab3c9475cb6f1693d94387393a7a08b38bcfd7415",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "627e348926e244185982e8aab3c9475cb6f1693d94387393a7a08b38bcfd7415"
+    },
+    {
+      "number": 96,
+      "path": "apps/hepta-control-ui/rust/robrix-ui/src/visual_theme.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "abb17e4b8bc80fc4a42008a190d2e61f4cbf4908"
+      },
+      "incomingSha256": "87ee89b0f10c3b021d0680e0f3f2538b06446336f62a17d70701525bff88380e",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "abb17e4b8bc80fc4a42008a190d2e61f4cbf4908"
+      },
+      "integrationBaseSha256": "87ee89b0f10c3b021d0680e0f3f2538b06446336f62a17d70701525bff88380e",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "87ee89b0f10c3b021d0680e0f3f2538b06446336f62a17d70701525bff88380e"
+    },
+    {
+      "number": 97,
+      "path": "apps/hepta-control-ui/rust/web/src/app.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ea9bc88cd433ffbd8097f2a3350fa06378c698a6"
+      },
+      "incomingSha256": "94fdb462be6b38f7ff7aeb849bca30f11821907641034e566919f1e65c9fb7dc",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8832db4a018217686e57f63de76d84934517c24d"
+      },
+      "integrationBaseSha256": "dea350f961d77758c67758130a188beb5929e7cba7c8247079765b4ab4477b55",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "dea350f961d77758c67758130a188beb5929e7cba7c8247079765b4ab4477b55"
+    },
+    {
+      "number": 98,
+      "path": "apps/hepta-control-ui/rust/web/src/app/effects.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "0b2fc69be29bc73eff361fa51872c4b9cbb6fde8"
+      },
+      "incomingSha256": "76081b107f51a8c1f7940a8dee4fbdf7e96b1384f5d2fb3524bf68b3b32cecce",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "252b038dd31d3d3dcddda0ba397791e6c3f83a10"
+      },
+      "integrationBaseSha256": "7913253df87c87df9ecb009357cf631573b4653a07601eb4d268bef929415418",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "7913253df87c87df9ecb009357cf631573b4653a07601eb4d268bef929415418"
+    },
+    {
+      "number": 99,
+      "path": "apps/hepta-control-ui/rust/web/src/app/lifecycle.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "76039d2648b5a7fc8ca8606d29fa7617b898eb9a"
+      },
+      "incomingSha256": "45143f0d7186887d3d1ae115bee00ed13fb37bd8341557635a1facb3b1856710",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "0fe495f44fb65585cf729d519f71504e35efbe23"
+      },
+      "integrationBaseSha256": "177b85d1856dafbbeff3416520792431981487e61e0c5c2350eb81e737dfeefe",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "177b85d1856dafbbeff3416520792431981487e61e0c5c2350eb81e737dfeefe"
+    },
+    {
+      "number": 100,
+      "path": "apps/hepta-control-ui/rust/web/src/dom.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d74151faccaa5a564ac652646d68e80393d3f934"
+      },
+      "incomingSha256": "7303b838d847ad4797f024d18dc1a04d0ce173f25786a1ec5a183e7066f2d9a0",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cf73f75a14272af82815f9baa76194b409843d95"
+      },
+      "integrationBaseSha256": "c1f486d8e65217acbe48d72ad37b2864f31bdf46bcf7fc911f7aa1a651ca1a31",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "c1f486d8e65217acbe48d72ad37b2864f31bdf46bcf7fc911f7aa1a651ca1a31"
+    },
+    {
+      "number": 101,
+      "path": "apps/hepta-control-ui/rust/web/src/lib.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "70b91fbbe6650a72cd6b89484d674adcfcbc3d9c"
+      },
+      "incomingSha256": "98dbd42fc7f15c705b02dc4081bf8402f3c072f6609cf681b422534f298361f9",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e5e7a9befc54f383145ffffd520629d638f43dcc"
+      },
+      "integrationBaseSha256": "0db7d50d108742782bb09b719c40a60eeec82e4134ddf07d0abfd111946cf370",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "0db7d50d108742782bb09b719c40a60eeec82e4134ddf07d0abfd111946cf370"
+    },
+    {
+      "number": 102,
+      "path": "apps/hepta-control-ui/rust/web/src/transport.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "14a90bfefd5d2c56f604c6a35e98c8318eee6ada"
+      },
+      "incomingSha256": "7c6ae9330aa322ca562b5909dd72adfff1e3f2bcb4042a35f6510aa06b768f2c",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b3adc29bb9ddd438d1c417b7197dac38ed2e7902"
+      },
+      "integrationBaseSha256": "b2ceb96f2c44b10b2bdf7b902ac409aeb6a8f994e7d5f7b546bc7a54f7277209",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "b2ceb96f2c44b10b2bdf7b902ac409aeb6a8f994e7d5f7b546bc7a54f7277209"
+    },
+    {
+      "number": 103,
+      "path": "apps/hepta-control-ui/rust/web/src/transport/browser.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d17352d4b93845fb741b15f57ea50c7ee5e1e909"
+      },
+      "incomingSha256": "764a0f6e7bb266136f63682741e27988155d0256b44e791e988a250c389a6eb4",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "01e5dbde99e3afa43df66a02153e819b0854c2a1"
+      },
+      "integrationBaseSha256": "ad62969b053b0a6142a7cdd31e0ebce5ee02f97d7e330fdbad105885047de2b3",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "ad62969b053b0a6142a7cdd31e0ebce5ee02f97d7e330fdbad105885047de2b3"
+    },
+    {
+      "number": 104,
+      "path": "apps/hepta-control-ui/rust/web/src/transport/contract_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "21882c6f81470279e0bba851c6ac6a031af3907d"
+      },
+      "incomingSha256": "fa7a7e66b2d51bd1bbbc1adbd161f6f8c801a92123f9b622449b36fe93140e26",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3d9bf7e953f474b737f30a89c2277453a0ec5008"
+      },
+      "integrationBaseSha256": "734cadb1ef1a55172727d2769e2592938b7c617ccbfa094887c6f42763c4aa7d",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "734cadb1ef1a55172727d2769e2592938b7c617ccbfa094887c6f42763c4aa7d"
+    },
+    {
+      "number": 105,
+      "path": "apps/hepta-control-ui/test/artifact-lifetime.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "72a2a0d293f2a78ef2d2cc3e2deef51c5442ff4a"
+      },
+      "incomingSha256": "8f609c465e021fc82283cf911a7f008b949feb37223001894dac3ebf1400203a",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "host_toolchain_adaptation",
+      "reason": "Change only the actual stable-host compiler invocation to 1.96.0; original assertions and deadlines unchanged.",
+      "composedSha256": "4ba8ec526201c54fc007edb0f7483771d1474d55bca8a53361281b126e4162d8"
+    },
+    {
+      "number": 106,
+      "path": "apps/hepta-control-ui/test/artifact-preview-child.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9e4f45cf04a6e32729c74280f290f1577a21dc03"
+      },
+      "incomingSha256": "af6d9813f5ea4f65bbc8151c99fae8ae9c1fc89d2cb2d0bc9a19bce456927e2d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "af6d9813f5ea4f65bbc8151c99fae8ae9c1fc89d2cb2d0bc9a19bce456927e2d"
+    },
+    {
+      "number": 107,
+      "path": "apps/hepta-control-ui/test/artifact-snapshot-child.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "238a26141a8ba6cea563e967b93d023dcae29ca8"
+      },
+      "incomingSha256": "872d310cdf4dc1d81d8e888903382a883e8c9322a7c09fe37bd723d0ca743d34",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "872d310cdf4dc1d81d8e888903382a883e8c9322a7c09fe37bd723d0ca743d34"
+    },
+    {
+      "number": 108,
+      "path": "apps/hepta-control-ui/test/check-makepad-ime-dto.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "65c5848901b2fb5276d56d97a14d3211943e34cc"
+      },
+      "incomingSha256": "dbfcda95d31357064d8f63c66b99ceeff9d48abcf73377aca90df84b0fc54c0a",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "dbfcda95d31357064d8f63c66b99ceeff9d48abcf73377aca90df84b0fc54c0a"
+    },
+    {
+      "number": 109,
+      "path": "apps/hepta-control-ui/test/fixtures/cjk-font-probe.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e146637ce75a493764353db036ba5b33bd7ae50e"
+      },
+      "incomingSha256": "731574f84ef4130b2eaf701006253e30b91550ef3422411111bb8b110492cf6e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "731574f84ef4130b2eaf701006253e30b91550ef3422411111bb8b110492cf6e"
+    },
+    {
+      "number": 110,
+      "path": "apps/hepta-control-ui/test/fixtures/ime-router-probe.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "61dee0191ac794f5449e54342177a29d0ddd91cb"
+      },
+      "incomingSha256": "a6feb0474b88bc2c6b6929c3a49b1de68a35fd15fafa8bbadeba88eae098c76e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a6feb0474b88bc2c6b6929c3a49b1de68a35fd15fafa8bbadeba88eae098c76e"
+    },
+    {
+      "number": 111,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/README.md",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2eb5a7311d51bfed6cb148f9197571e0de17d31a"
+      },
+      "incomingSha256": "ecda299022ddf747af099c171d454cd87b70f4da8ffbfd2033e328838ec5867b",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "ecda299022ddf747af099c171d454cd87b70f4da8ffbfd2033e328838ec5867b"
+    },
+    {
+      "number": 112,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/header-navigation-266-default-1280.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d8a8aeb4e02409c3f1450f5b550a79b0368312b6"
+      },
+      "incomingSha256": "7c316fe4d3f6ba81c4d5bc81e5445e84a431e2b1b750074a5994ee098d8edf42",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "7c316fe4d3f6ba81c4d5bc81e5445e84a431e2b1b750074a5994ee098d8edf42"
+    },
+    {
+      "number": 113,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/header-navigation-266-default-640.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c34950a38dca937fa5fc4e9e1c9bf28a0cea22e1"
+      },
+      "incomingSha256": "71046ef13bf5b56e77107632672066180d45f09e19f263855248f2499a88f07c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "71046ef13bf5b56e77107632672066180d45f09e19f263855248f2499a88f07c"
+    },
+    {
+      "number": 114,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/header-navigation-266-fixtures-1280.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "53f75f03ffdeb302e159cd8d93252baa7e146c3b"
+      },
+      "incomingSha256": "ad70d58ad3d5abece0ed300cd375efe81f0113fd04bda1b187a25bfdd84f325a",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "ad70d58ad3d5abece0ed300cd375efe81f0113fd04bda1b187a25bfdd84f325a"
+    },
+    {
+      "number": 115,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/header-navigation-266-fixtures-640.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "384c7e7f8c49b9ee22578fd4e589117aac443005"
+      },
+      "incomingSha256": "eb29a8d0ba12a6f81313c48031ed743abc568d49f75ba4096a9ee9816f3f99ea",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "eb29a8d0ba12a6f81313c48031ed743abc568d49f75ba4096a9ee9816f3f99ea"
+    },
+    {
+      "number": 116,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/header-navigation-266-source.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "892c41ed38a71498140ee825ba54d90bd96057e7"
+      },
+      "incomingSha256": "59fc952d0c9f8247628da57e0f50479e0d2b6d80e8b6cc6e316dd310e8bd0046",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "59fc952d0c9f8247628da57e0f50479e0d2b6d80e8b6cc6e316dd310e8bd0046"
+    },
+    {
+      "number": 117,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/navigation-neutral-06a-source.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "02123e3c872ae21a6c9c4f7b2cdb60d376fb8e8f"
+      },
+      "incomingSha256": "f9309e9ad1b2370180bb7f53cca83c1cc9a5d48b015aa0e46702b2d482ff250e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "f9309e9ad1b2370180bb7f53cca83c1cc9a5d48b015aa0e46702b2d482ff250e"
+    },
+    {
+      "number": 118,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/navigation-neutral-06a.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e028d0b5ed84a4df4dc3364b7b64693915445639"
+      },
+      "incomingSha256": "77299e650ec6360ff8cc890d16077bd5dff45a20ca8767c85089c22bff8a1612",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "77299e650ec6360ff8cc890d16077bd5dff45a20ca8767c85089c22bff8a1612"
+    },
+    {
+      "number": 119,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/region-d212-draft.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b6489ccf6813c541cdf55413d3c4250c6948df0d"
+      },
+      "incomingSha256": "096603e6e1d6b9827d4e7061244c84317222a6b636c05389130b6848d086f855",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "096603e6e1d6b9827d4e7061244c84317222a6b636c05389130b6848d086f855"
+    },
+    {
+      "number": 120,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/region-d212-messages-scroll.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a500e67a40d9b3cf829cc1b2459528a54cf00656"
+      },
+      "incomingSha256": "f50a54f7e42bd8ea41abd6bec0304bf4c2ee35bd0c662aac3588d46f9dbac252",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "f50a54f7e42bd8ea41abd6bec0304bf4c2ee35bd0c662aac3588d46f9dbac252"
+    },
+    {
+      "number": 121,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/region-d212-messages-tail.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "92fa4cf6f2e41c7fa18fdbc543c77bb91636bc8c"
+      },
+      "incomingSha256": "48cc5d6c6ec3685b5b885242515ee4fa3997ad2d770301f96435897c97c3947c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "48cc5d6c6ec3685b5b885242515ee4fa3997ad2d770301f96435897c97c3947c"
+    },
+    {
+      "number": 122,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/region-d212-navigation.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ea0a984213d81f2310bfa1cd937c19813b79a692"
+      },
+      "incomingSha256": "c0b06c9ab9701dba415d4033d0f10168be90ec14a3f828ef9ce7d94f43f3a412",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "c0b06c9ab9701dba415d4033d0f10168be90ec14a3f828ef9ce7d94f43f3a412"
+    },
+    {
+      "number": 123,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/region-d212-source.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f10886c116a0743e3d3c8296f522a93b71c25999"
+      },
+      "incomingSha256": "fd336f14d9b34c9122a8ccbc192fdf60310e7dbb016c2b19c0c301c0623c0d5a",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "fd336f14d9b34c9122a8ccbc192fdf60310e7dbb016c2b19c0c301c0623c0d5a"
+    },
+    {
+      "number": 124,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/unreadable-e51a1d0f.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6389a6e181f2435f2e14565f4eafa5448f64cdb1"
+      },
+      "incomingSha256": "eba74e39be5d925e851903f893150f10547b89bf253a2e2fd0cc78eeef21bd47",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "eba74e39be5d925e851903f893150f10547b89bf253a2e2fd0cc78eeef21bd47"
+    },
+    {
+      "number": 125,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/webkit-010-messages.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3033177dd2a2c59ac427f2ce60c9969c3fed39a3"
+      },
+      "incomingSha256": "42b170e85fc0ad0603b01dc1447aa1ec8ab6bc8f8ecadc4537506313c81af14d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "42b170e85fc0ad0603b01dc1447aa1ec8ab6bc8f8ecadc4537506313c81af14d"
+    },
+    {
+      "number": 126,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/webkit-010-navigation.png",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a213502513ccfba55e511c0e503a0842a65076ba"
+      },
+      "incomingSha256": "15a0b11ccbd5f479523791b7834cc899ecf3e4d864e62b45dda71ddaf00582bd",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "15a0b11ccbd5f479523791b7834cc899ecf3e4d864e62b45dda71ddaf00582bd"
+    },
+    {
+      "number": 127,
+      "path": "apps/hepta-control-ui/test/fixtures/robrix-render/webkit-010-source.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "55359a7ea64fa451ad01432a878e94642d728424"
+      },
+      "incomingSha256": "eefca5e2cf52a1b77ef0db06b228ccf46353e9ea57c81982333b6ef549cd25ea",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "eefca5e2cf52a1b77ef0db06b228ccf46353e9ea57c81982333b6ef549cd25ea"
+    },
+    {
+      "number": 128,
+      "path": "apps/hepta-control-ui/test/font-breakpoint-diagnostic.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1f5b18f1217b0dd8e69746ed21cc3a3885c2991a"
+      },
+      "incomingSha256": "91c79d60134e8c82b287afc273d8bc5434c9a10ee41f5639c73cd39d9146cc41",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "91c79d60134e8c82b287afc273d8bc5434c9a10ee41f5639c73cd39d9146cc41"
+    },
+    {
+      "number": 129,
+      "path": "apps/hepta-control-ui/test/font-consumer-diagnostic.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3025a9549c094896086a50ae3d2df562a589b137"
+      },
+      "incomingSha256": "5cba4dea84ff5e810ffa29fbde2fa453973da640de1fb2cd41a8aaf5267b7455",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "5cba4dea84ff5e810ffa29fbde2fa453973da640de1fb2cd41a8aaf5267b7455"
+    },
+    {
+      "number": 130,
+      "path": "apps/hepta-control-ui/test/font-delivery-diagnostic.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "0de52e5602bda91d9b1420aebb5aade41fb7fae0"
+      },
+      "incomingSha256": "4319d57676dab092d4e65c55c69d9bd6eaea90363febd0d5bd6bde6f06d8f2f4",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "4319d57676dab092d4e65c55c69d9bd6eaea90363febd0d5bd6bde6f06d8f2f4"
+    },
+    {
+      "number": 131,
+      "path": "apps/hepta-control-ui/test/font-diagnostic-browser-identity.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "004453053e674cde4b89aee4a23a0c24fdd57c3e"
+      },
+      "incomingSha256": "91b40518f1fb323d5d133aeefa988b704924fa83e388c16b2e6d4af986d58795",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "91b40518f1fb323d5d133aeefa988b704924fa83e388c16b2e6d4af986d58795"
+    },
+    {
+      "number": 132,
+      "path": "apps/hepta-control-ui/test/http-boundary-fixture.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "86c0136911731da6ecdd9395c42b2e08553e68cf"
+      },
+      "incomingSha256": "a4405a693db9dcf06ea5aba464b490917a06341b86216bdbdb8131c56c30cc95",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a4405a693db9dcf06ea5aba464b490917a06341b86216bdbdb8131c56c30cc95"
+    },
+    {
+      "number": 133,
+      "path": "apps/hepta-control-ui/test/http-boundary-sdk.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a6efd788114ed49ab799d600476d4ee7384f2e9f"
+      },
+      "incomingSha256": "5519c92f02fd7ba8abec685291c0ebdfb4d2597483b2fff9a54f712023f6fcf9",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "5519c92f02fd7ba8abec685291c0ebdfb4d2597483b2fff9a54f712023f6fcf9"
+    },
+    {
+      "number": 134,
+      "path": "apps/hepta-control-ui/test/makepad-cjk-font.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "895ea017b931d3a984fdbaf62076b014847bb87b"
+      },
+      "incomingSha256": "1d4d9dc6a944a8551901ced1f3ed7b70993f0c339cf93710a2230f4396fe67c7",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "1d4d9dc6a944a8551901ced1f3ed7b70993f0c339cf93710a2230f4396fe67c7"
+    },
+    {
+      "number": 135,
+      "path": "apps/hepta-control-ui/test/makepad-dsl.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "522d99e69fb55401d27cbad5b5b59797c4afe696"
+      },
+      "incomingSha256": "91d7e44c3f0350b65ed0faa4689d1976d30e3b7f81b9e8616d5e86c5099feb04",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "91d7e44c3f0350b65ed0faa4689d1976d30e3b7f81b9e8616d5e86c5099feb04"
+    },
+    {
+      "number": 136,
+      "path": "apps/hepta-control-ui/test/makepad-font-patch.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "773a4acd2a9965d5c1a709905593fabfb8be5e1b"
+      },
+      "incomingSha256": "6961d94ff8ad652285b3d5dd04f2c942f923660f2a90d2a081f50cfe9d85276f",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "6961d94ff8ad652285b3d5dd04f2c942f923660f2a90d2a081f50cfe9d85276f"
+    },
+    {
+      "number": 137,
+      "path": "apps/hepta-control-ui/test/makepad-ime-bridge.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3c365d785003487261f8f3ba2bfdfe77fc159d09"
+      },
+      "incomingSha256": "2610e9dee50e6a0fb269beecdfa68e2d86d5156fbf95f09dc3ca8a7db0d3ad1a",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "2610e9dee50e6a0fb269beecdfa68e2d86d5156fbf95f09dc3ca8a7db0d3ad1a"
+    },
+    {
+      "number": 138,
+      "path": "apps/hepta-control-ui/test/makepad-ime-router.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "89335203e5574b8ce962caf1853bf97668d399b2"
+      },
+      "incomingSha256": "8d2937f41248faa8f282a6f39c05449ab86e7aeb234859426b9a65079fb9173e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "8d2937f41248faa8f282a6f39c05449ab86e7aeb234859426b9a65079fb9173e"
+    },
+    {
+      "number": 139,
+      "path": "apps/hepta-control-ui/test/makepad-instance-layout.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1586fd5dcab3c42c1356706ad8000fda058f4843"
+      },
+      "incomingSha256": "abe69c5c405c6686b0f4e2378353607406e2ed116b6f3113f3f7b4c3cdd59b2c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "abe69c5c405c6686b0f4e2378353607406e2ed116b6f3113f3f7b4c3cdd59b2c"
+    },
+    {
+      "number": 140,
+      "path": "apps/hepta-control-ui/test/makepad-network-memory.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "00f69cdc63dac2808dca97541d43004f618721bf"
+      },
+      "incomingSha256": "31d6fb22e498bd33a633f893d7c2065aef3a09d0cef980f259263745fb58edb6",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "31d6fb22e498bd33a633f893d7c2065aef3a09d0cef980f259263745fb58edb6"
+    },
+    {
+      "number": 141,
+      "path": "apps/hepta-control-ui/test/makepad-widget-borrow.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "07522b1a2d11dee3360cc98eb3c4947a41ee23a0"
+      },
+      "incomingSha256": "3ff0238e1f96720207be87695745941587e67919b69e3bfd1aef231a6b50c712",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "3ff0238e1f96720207be87695745941587e67919b69e3bfd1aef231a6b50c712"
+    },
+    {
+      "number": 142,
+      "path": "apps/hepta-control-ui/test/packaged-resource-set.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d6074766970ddb161dc3cd001a276650984b43de"
+      },
+      "incomingSha256": "999a30c866291366cb25d524c7dacfcf415986f3c86b9e1d4278f291b7614c01",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "999a30c866291366cb25d524c7dacfcf415986f3c86b9e1d4278f291b7614c01"
+    },
+    {
+      "number": 143,
+      "path": "apps/hepta-control-ui/test/product-console-audit.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8fbf973637b65f8c65705fc947a50236b6524bbe"
+      },
+      "incomingSha256": "a5653e197fcf2fb57a806e43ff00f24e1a5a4b086de387158817c652b75c5b81",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "a5653e197fcf2fb57a806e43ff00f24e1a5a4b086de387158817c652b75c5b81"
+    },
+    {
+      "number": 144,
+      "path": "apps/hepta-control-ui/test/product-status-pixels.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "13b41be9eee5038f183be00a17d8d243c79a3dc1"
+      },
+      "incomingSha256": "2b969c97cdd2001d1fce5cf32d3d47dcb7a61c8bd4d136e3e1e6fa0dc181371c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "2b969c97cdd2001d1fce5cf32d3d47dcb7a61c8bd4d136e3e1e6fa0dc181371c"
+    },
+    {
+      "number": 145,
+      "path": "apps/hepta-control-ui/test/robrix-font-readiness.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b65ee5f4eaaca6245e8a9502bd7dc80eb0cdfb4e"
+      },
+      "incomingSha256": "e6b3f22cf08d4454f602e4dbeb1884e870e96a571a5e6103f60faca71edeffe0",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "e6b3f22cf08d4454f602e4dbeb1884e870e96a571a5e6103f60faca71edeffe0"
+    },
+    {
+      "number": 146,
+      "path": "apps/hepta-control-ui/test/robrix-pixel-plan.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3e9423d45c9c410a131c80649ca674877415d2f6"
+      },
+      "incomingSha256": "f7bf0fdb59208724e5db027a5ee5052b37160500a0616a7ad04f93ad8c92a368",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "f7bf0fdb59208724e5db027a5ee5052b37160500a0616a7ad04f93ad8c92a368"
+    },
+    {
+      "number": 147,
+      "path": "apps/hepta-control-ui/test/screenshot-readability.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "223f720b310c37e43a0f892c59d431ec3849b431"
+      },
+      "incomingSha256": "2e6facfef7f9baa7e0ce7ad244d0ba8bc79cefe0180fe6e53944645b28138685",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "2e6facfef7f9baa7e0ce7ad244d0ba8bc79cefe0180fe6e53944645b28138685"
+    },
+    {
+      "number": 148,
+      "path": "apps/hepta-control-ui/test/static-makepad-bridge.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e445e6bc54ed353adc4d215d1b282abbb889599a"
+      },
+      "incomingSha256": "95204d47f05c44efba57b2ad3ac7de32f205536fd49c569eb3888dcb71c9cbc1",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "95204d47f05c44efba57b2ad3ac7de32f205536fd49c569eb3888dcb71c9cbc1"
+    },
+    {
+      "number": 149,
+      "path": "apps/hepta-control-ui/test/support/makepad-font-composition.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cc9021fafd851db925542c3d1b9f1c11df9d9230"
+      },
+      "incomingSha256": "9c7ea9176fbfd3f2f465c5605db924dae5b9ad34a1bfe375e23f2d52691c8b3e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "9c7ea9176fbfd3f2f465c5605db924dae5b9ad34a1bfe375e23f2d52691c8b3e"
+    },
+    {
+      "number": 150,
+      "path": "apps/hepta-control-ui/test/test_build_product_preview.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e30ec195838b23eb137769527e126751992ae9af"
+      },
+      "incomingSha256": "62828d3c7299a9223856d1d411a82998d4f0654076becc5fc07f341aa391c49e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "62828d3c7299a9223856d1d411a82998d4f0654076becc5fc07f341aa391c49e"
+    },
+    {
+      "number": 151,
+      "path": "apps/hepta-control-ui/test/test_font_diagnostic_browser.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4a2b544ccf2b8012bc72cbec6b43d7600ada9186"
+      },
+      "incomingSha256": "2e05fb3f25671880762e3b0ad627dc5c113c54dfdf48d486764fe29cbd3d8adb",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "2e05fb3f25671880762e3b0ad627dc5c113c54dfdf48d486764fe29cbd3d8adb"
+    },
+    {
+      "number": 152,
+      "path": "apps/hepta-control-ui/test/test_group_robrix_evidence.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fdfa6fd2660e16f5b496d28960339810f3546f58"
+      },
+      "incomingSha256": "2c2505ee3ea66896dc7c682102ba2a980bb0cd50a7c91da995265b3716a5998f",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "2c2505ee3ea66896dc7c682102ba2a980bb0cd50a7c91da995265b3716a5998f"
+    },
+    {
+      "number": 153,
+      "path": "apps/hepta-control-ui/test/test_native_composition_junit.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "98658e001fc7905ebc868fc5a5dfb2c3c6a0619a"
+      },
+      "incomingSha256": "3fab91639d758889ef268a0795328dcee9afbbe5e5a3ba9f51c30fc79944100d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "3fab91639d758889ef268a0795328dcee9afbbe5e5a3ba9f51c30fc79944100d"
+    },
+    {
+      "number": 154,
+      "path": "apps/hepta-control-ui/test/test_prepare_fonts.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "67d992988ce98b2ad174f4f00351518b0db0395d"
+      },
+      "incomingSha256": "d6a80054360acb6950f363e59b3b52438a422d49c1dd8f6f1705d05f2eb30b73",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "67d992988ce98b2ad174f4f00351518b0db0395d"
+      },
+      "integrationBaseSha256": "d6a80054360acb6950f363e59b3b52438a422d49c1dd8f6f1705d05f2eb30b73",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "d6a80054360acb6950f363e59b3b52438a422d49c1dd8f6f1705d05f2eb30b73"
+    },
+    {
+      "number": 155,
+      "path": "apps/hepta-control-ui/test/test_run_product.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "91f4b5ec3c3c3569505b8bd1510c2799051f4cc5"
+      },
+      "incomingSha256": "0ca3e1549bfd076e9c3811107b152eab7b26e08a7e5db6ae774244458eac5b11",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "0ca3e1549bfd076e9c3811107b152eab7b26e08a7e5db6ae774244458eac5b11"
+    },
+    {
+      "number": 156,
+      "path": "apps/hepta-control-ui/test/visual-theme-contract.test.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4d19c32796d54f143dbe2a21a7e913abe70de1a7"
+      },
+      "incomingSha256": "9cda45942f335a83af12a3bb073481d5af4eac17691ec225677f6224aa299001",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "9cda45942f335a83af12a3bb073481d5af4eac17691ec225677f6224aa299001"
+    },
+    {
+      "number": 157,
+      "path": "apps/hepta-control-ui/tools/artifact-lock.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fe15a6c642512a6d2e3804bcac00e8dd4febddc8"
+      },
+      "incomingSha256": "26a797c67c2036995a864e9fdc472b02c700945dd4baa3e2c7aadbdc912aa126",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "26a797c67c2036995a864e9fdc472b02c700945dd4baa3e2c7aadbdc912aa126"
+    },
+    {
+      "number": 158,
+      "path": "apps/hepta-control-ui/tools/build-product-preview.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "86b0dc9f8ab01cd1b50a59bbee5ad4231ed7c984"
+      },
+      "incomingSha256": "2e9e39d0e46eae064abd974795040695589aef0ec6c86b302e5b4abf2c4f965e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "2e9e39d0e46eae064abd974795040695589aef0ec6c86b302e5b4abf2c4f965e"
+    },
+    {
+      "number": 159,
+      "path": "apps/hepta-control-ui/tools/build-robrix.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "759257ed4b9fc07f64f6c83350dc97dc433bacbe"
+      },
+      "incomingSha256": "7399d3649766f6a919703212cbbfd75467a365a8786fd249b04809725ea52d8d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "host_toolchain_adaptation",
+      "reason": "Change only the actual stable-host compiler invocation to 1.96.0; original assertions and deadlines unchanged.",
+      "composedSha256": "fbc13882bb8a98c96b4ebb191aa98e0b5e311e5579e2c41cb6599ba462fdc7aa"
+    },
+    {
+      "number": 160,
+      "path": "apps/hepta-control-ui/tools/build.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e54fb4652aea69a46de29bacbf39691c4ced8703"
+      },
+      "incomingSha256": "c0c6411fe0f1f021045df30ce2d257629bdecac056c00013f29d182b4c0b6196",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "c0c6411fe0f1f021045df30ce2d257629bdecac056c00013f29d182b4c0b6196"
+    },
+    {
+      "number": 161,
+      "path": "apps/hepta-control-ui/tools/capture-xvfb-display.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ed95da7828383a66d6778e737a3e302cfb1c66ab"
+      },
+      "incomingSha256": "aa46098f3026a550d1eed647274f38ff6a3bf8d8ed553ff4b1d9ce0d78fe090d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "aa46098f3026a550d1eed647274f38ff6a3bf8d8ed553ff4b1d9ce0d78fe090d"
+    },
+    {
+      "number": 162,
+      "path": "apps/hepta-control-ui/tools/check-makepad-dsl.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "64e7f51d30259e7d968b1ffcd5ae1148da141a8f"
+      },
+      "incomingSha256": "e56dc94166c14032a798e3c8414e87c9d4dd75fdbe0b2add0ad4b3c59fcbf63e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "e56dc94166c14032a798e3c8414e87c9d4dd75fdbe0b2add0ad4b3c59fcbf63e"
+    },
+    {
+      "number": 163,
+      "path": "apps/hepta-control-ui/tools/check-native-composition-junit.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "532bcd669a4bf8036af6e7d1320216180e0e291c"
+      },
+      "incomingSha256": "6ea087009417b0ebf9aba7ef98f4413ecca9e89cb9a2f92f00ed4ed9332e3c79",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "6ea087009417b0ebf9aba7ef98f4413ecca9e89cb9a2f92f00ed4ed9332e3c79"
+    },
+    {
+      "number": 164,
+      "path": "apps/hepta-control-ui/tools/emit-static-makepad-bridge.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "83e93d46c6d55370b25382fb8c4064d9e1976184"
+      },
+      "incomingSha256": "ec757c81d05d671af35cfb8e56a501ffd45c247dd9400f5336841ba79cf726df",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "ec757c81d05d671af35cfb8e56a501ffd45c247dd9400f5336841ba79cf726df"
+    },
+    {
+      "number": 165,
+      "path": "apps/hepta-control-ui/tools/font-consumer-diagnostic.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "0ff329f30106a2e6b088bc3b57d78ee729ac7b64"
+      },
+      "incomingSha256": "d07f68d512c9923f56db98d8f994ed109b0f312bada1896fc237c1c9607a4f75",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "d07f68d512c9923f56db98d8f994ed109b0f312bada1896fc237c1c9607a4f75"
+    },
+    {
+      "number": 166,
+      "path": "apps/hepta-control-ui/tools/font-delivery-diagnostic.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "eeee6355d5a796277ccab34c36d004ec1d324c9f"
+      },
+      "incomingSha256": "c77268699d21dc64f6e4df4bc723a0f4d2f0e56d1980ace69e11b5fec67f28fe",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "c77268699d21dc64f6e4df4bc723a0f4d2f0e56d1980ace69e11b5fec67f28fe"
+    },
+    {
+      "number": 167,
+      "path": "apps/hepta-control-ui/tools/font-diagnostic-browser-identity.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "0143c5a1a06032169566b64f0fba67540ebe20cd"
+      },
+      "incomingSha256": "f1e3e78535057b8d86434be54526dfe2a00d5b1e27d6455a540d7b30e9d24bb3",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "f1e3e78535057b8d86434be54526dfe2a00d5b1e27d6455a540d7b30e9d24bb3"
+    },
+    {
+      "number": 168,
+      "path": "apps/hepta-control-ui/tools/font-transport-fixture.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "72c7daa759e2451295ca72984e2ae38bef65ac6e"
+      },
+      "incomingSha256": "1afb0f961b3d62dea233c5f97726f068145437d8d43f70ef230a62c1a87d82e2",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "1afb0f961b3d62dea233c5f97726f068145437d8d43f70ef230a62c1a87d82e2"
+    },
+    {
+      "number": 169,
+      "path": "apps/hepta-control-ui/tools/group-robrix-evidence.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "209572aec3a57c428a89e12008c2c1ec1ea67b52"
+      },
+      "incomingSha256": "add1d4690375ce236bf7ad1095a1dd4dfaf133236ce4aa7824726b90093108d7",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "add1d4690375ce236bf7ad1095a1dd4dfaf133236ce4aa7824726b90093108d7"
+    },
+    {
+      "number": 170,
+      "path": "apps/hepta-control-ui/tools/hold-owner-response.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b7872ad3467e064267755f5137676b3b6a24f248"
+      },
+      "incomingSha256": "953c32a3a4628b1b5e7aaf5f85f49192a8fa9fff872aff2702a14f673e872c70",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "953c32a3a4628b1b5e7aaf5f85f49192a8fa9fff872aff2702a14f673e872c70"
+    },
+    {
+      "number": 171,
+      "path": "apps/hepta-control-ui/tools/http-boundary-fixture.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f6dddc0704f26623a72cfa12ce6d4d8c3872a97f"
+      },
+      "incomingSha256": "4b2edde4b8e588b5e58cb8a3ea9a0c6b85ffd740ea18b8a28f26608c40a68c3d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "4b2edde4b8e588b5e58cb8a3ea9a0c6b85ffd740ea18b8a28f26608c40a68c3d"
+    },
+    {
+      "number": 172,
+      "path": "apps/hepta-control-ui/tools/http-boundary-proxy.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "56b395624a6302c394920f4eb271e8be7ebeb340"
+      },
+      "incomingSha256": "0ba1b0364d92a6522917f797590ac0eaf2a26e20d69af3e26af6083d76e54958",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "0ba1b0364d92a6522917f797590ac0eaf2a26e20d69af3e26af6083d76e54958"
+    },
+    {
+      "number": 173,
+      "path": "apps/hepta-control-ui/tools/http-boundary-sdk.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "91112d8e2673a1d286cdf90f8ff932ec864d1854"
+      },
+      "incomingSha256": "00b6bcbe20ac8a5a63ea9eafb307f55a2c19432b16b77bddcc23fc1da2298647",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "00b6bcbe20ac8a5a63ea9eafb307f55a2c19432b16b77bddcc23fc1da2298647"
+    },
+    {
+      "number": 174,
+      "path": "apps/hepta-control-ui/tools/install-font-diagnostic-browser.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f0235b8d9029c6803693cc79e0cafd4aefb6b717"
+      },
+      "incomingSha256": "97417bed46b9e48dc61a23cb2f4b486c01212fb5b0bdc03fbe1b6c794129798b",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "97417bed46b9e48dc61a23cb2f4b486c01212fb5b0bdc03fbe1b6c794129798b"
+    },
+    {
+      "number": 175,
+      "path": "apps/hepta-control-ui/tools/install-official-nextest.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8431e517860b9a2349b444c1e328229c1b4a431a"
+      },
+      "incomingSha256": "1081a94b7c4b029029044cb93daa2a821d753fa59b1d773b7edb7ce3e3717de3",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "1081a94b7c4b029029044cb93daa2a821d753fa59b1d773b7edb7ce3e3717de3"
+    },
+    {
+      "number": 176,
+      "path": "apps/hepta-control-ui/tools/owned-artifact-lease.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1c2425d1ec4e182741e40727519c15b3192c18e0"
+      },
+      "incomingSha256": "8082b991059e3d0233e105cc9def6f607f2ac846ff7bed1c86c4194a3268c405",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "8082b991059e3d0233e105cc9def6f607f2ac846ff7bed1c86c4194a3268c405"
+    },
+    {
+      "number": 177,
+      "path": "apps/hepta-control-ui/tools/pinned-chromium.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fadb4a4562f3e6eebb7c380b9c9d271429b60cda"
+      },
+      "incomingSha256": "d42f95d5ac0f5f5a8a60913382f48d7641ab84f0252089309a3faec13596a68e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "d42f95d5ac0f5f5a8a60913382f48d7641ab84f0252089309a3faec13596a68e"
+    },
+    {
+      "number": 178,
+      "path": "apps/hepta-control-ui/tools/prepare-fonts.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2001636ffbfa5ec316c1664b5e14c5d7f65fc228"
+      },
+      "incomingSha256": "ae71842ad59684c7fbbb536bb029daaaba889f7cd50dc5927c2e9df23900789c",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2001636ffbfa5ec316c1664b5e14c5d7f65fc228"
+      },
+      "integrationBaseSha256": "ae71842ad59684c7fbbb536bb029daaaba889f7cd50dc5927c2e9df23900789c",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "ae71842ad59684c7fbbb536bb029daaaba889f7cd50dc5927c2e9df23900789c"
+    },
+    {
+      "number": 179,
+      "path": "apps/hepta-control-ui/tools/prepare-makepad-platform.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "67f2a58668388dae188a86b52afc7160fe3f35d4"
+      },
+      "incomingSha256": "3fabfc5a76f07ce78b904d2561b6efa6f61c3070da5da076e1d4c2d6e542e352",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Preserve current shared chat module path dependencies in the generated overlay and include both source modules in build identity; actual WASM qualification pending.",
+      "composedSha256": "df7a83fc5531b7d2257ce714f32e472c03f7cae17371be38978eb81bce48b4aa"
+    },
+    {
+      "number": 180,
+      "path": "apps/hepta-control-ui/tools/prepare-ocr-pixels.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "78ceea3d4ac1ea8e826e527e9596b57e49bea19c"
+      },
+      "incomingSha256": "9f3f9231d035412beb6ecd15468ff889a8c04351502929f46ac2a074fedd6c65",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "9f3f9231d035412beb6ecd15468ff889a8c04351502929f46ac2a074fedd6c65"
+    },
+    {
+      "number": 181,
+      "path": "apps/hepta-control-ui/tools/product-console-audit.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ffe572d5bbdf12a92800ad251e12a69dd3ba9029"
+      },
+      "incomingSha256": "471085356eea4e3424423ee3d9d6cb56502e74db1c76babc39b5e0bc487eac14",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "471085356eea4e3424423ee3d9d6cb56502e74db1c76babc39b5e0bc487eac14"
+    },
+    {
+      "number": 182,
+      "path": "apps/hepta-control-ui/tools/product-status-pixels.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "02d0b45c4f02dc9107d81cd374ff46dd45e50e40"
+      },
+      "incomingSha256": "93e45cbfb2f7d233ca4d22998c1cb4b1d0faac1284f6138a5933a294c65f613c",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "93e45cbfb2f7d233ca4d22998c1cb4b1d0faac1284f6138a5933a294c65f613c"
+    },
+    {
+      "number": 183,
+      "path": "apps/hepta-control-ui/tools/robrix-font-readiness.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ef10a0b964b56b282f840834367568a70ef85e6e"
+      },
+      "incomingSha256": "0cac379520a76455b6b2b29bf51bac2a2f6561121a2025845100a5296bb07b7e",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "0cac379520a76455b6b2b29bf51bac2a2f6561121a2025845100a5296bb07b7e"
+    },
+    {
+      "number": 184,
+      "path": "apps/hepta-control-ui/tools/robrix-pixel-plan.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ad889ca559b4b190269562489900f0d4adcbd702"
+      },
+      "incomingSha256": "9f1e5095c947ecd6611b10899b96e20b24cce8e680bf70facafe3f21ef39e2fc",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "9f1e5095c947ecd6611b10899b96e20b24cce8e680bf70facafe3f21ef39e2fc"
+    },
+    {
+      "number": 185,
+      "path": "apps/hepta-control-ui/tools/robrix-sidebar-evidence.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fd172b454f3fccf2b228b641417d8b826813bfb3"
+      },
+      "incomingSha256": "7ae19fc02015739a1cbf96ae5ca914a9916011f84573e0323fa11a55bf6cbba5",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "7ae19fc02015739a1cbf96ae5ca914a9916011f84573e0323fa11a55bf6cbba5"
+    },
+    {
+      "number": 186,
+      "path": "apps/hepta-control-ui/tools/robrix-source-identity.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e4eb310529781ce937f39c136683124b10be2293"
+      },
+      "incomingSha256": "7402f8a51f6882fca1ba64b591be42a1e6ab823fa01cf44aa21c12105aa09ae8",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "reviewed_compatibility_composition",
+      "reason": "Preserve current shared chat module path dependencies in the generated overlay and include both source modules in build identity; actual WASM qualification pending.",
+      "composedSha256": "4b77e27c930b0773cb89d82cb848b81d4c607e0a31139ee78c2e8a8ad232ecf7"
+    },
+    {
+      "number": 187,
+      "path": "apps/hepta-control-ui/tools/run-desktop.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "47e294a3140fd918f5b4f922cb839bb92cde75c4"
+      },
+      "incomingSha256": "28b18a118efb3a160d1d2f5a9e196c6fbecb399588427d947f378f0a9ae4792d",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1c2241def21d67a0efc1c0bf9556ee9164637b1a"
+      },
+      "integrationBaseSha256": "8d34307c8f220f5e5f8ae38c8bde07521112abd632e13901b2137777d130f6d3",
+      "decision": "retain_current",
+      "reason": "retain already-reviewed current composition",
+      "composedSha256": "8d34307c8f220f5e5f8ae38c8bde07521112abd632e13901b2137777d130f6d3"
+    },
+    {
+      "number": 188,
+      "path": "apps/hepta-control-ui/tools/run-product-preview.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "10c2efedf9e3496eee8e711f63001dc2ae8c838a"
+      },
+      "incomingSha256": "da168cd2f29d83855b8f760702a1898a4d18dfb8281e1d95f4a2acb3a50f4d67",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "da168cd2f29d83855b8f760702a1898a4d18dfb8281e1d95f4a2acb3a50f4d67"
+    },
+    {
+      "number": 189,
+      "path": "apps/hepta-control-ui/tools/run-product.py",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a89c14d721626e45fe4d9e426353eedff8e3c8b5"
+      },
+      "incomingSha256": "31a72a05b78525a9e03690bed4743bddad4d5d74e99197ea78b079d1cf31b6c4",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "31a72a05b78525a9e03690bed4743bddad4d5d74e99197ea78b079d1cf31b6c4"
+    },
+    {
+      "number": 190,
+      "path": "apps/hepta-control-ui/tools/serve-robrix.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e25424d2aa7e7f38c3566e44a87dd7414bc5e0fd"
+      },
+      "incomingSha256": "8802df91ba7970a40576da1ce40ec8c9f45e8233e4502fe25039b4e8fe211f14",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "8802df91ba7970a40576da1ce40ec8c9f45e8233e4502fe25039b4e8fe211f14"
+    },
+    {
+      "number": 191,
+      "path": "apps/hepta-control-ui/tools/verify-font-diagnostic-evidence.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3148dac1721ef17f0c0f5881f0de275f50d3f294"
+      },
+      "incomingSha256": "9356c9a0f083d5b15f35f6b87b14b4d66d3ca932c01a6b9ec845adf71eeed947",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "9356c9a0f083d5b15f35f6b87b14b4d66d3ca932c01a6b9ec845adf71eeed947"
+    },
+    {
+      "number": 192,
+      "path": "apps/hepta-control-ui/tools/verify-http-boundaries.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a111ac9d3c0f14b9682e32cdbdd38084335f44cc"
+      },
+      "incomingSha256": "17ea8e8cc91df122add9e592a26b1e28d97cc0a2db140751a154244f2396903d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "17ea8e8cc91df122add9e592a26b1e28d97cc0a2db140751a154244f2396903d"
+    },
+    {
+      "number": 193,
+      "path": "apps/hepta-control-ui/tools/verify-robrix-evidence.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6f45dd6967df8d0796a555af5c046ec427629931"
+      },
+      "incomingSha256": "14ced703a61880d26e15b1d57d617f5fdded78d056c8ad6d52c01e335e3ee96f",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "14ced703a61880d26e15b1d57d617f5fdded78d056c8ad6d52c01e335e3ee96f"
+    },
+    {
+      "number": 194,
+      "path": "apps/hepta-control-ui/tools/verify-robrix-pixels.mjs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "05f8ed8f309d268db3c0c30ec89a13dc4f8c5a58"
+      },
+      "incomingSha256": "689f5b36cd7c1722e5a19693f9d1db7c34d1a057499d2b8c491646c3c34312f6",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "exact_source_port",
+      "reason": "Full source review completed; current execution is pending.",
+      "composedSha256": "689f5b36cd7c1722e5a19693f9d1db7c34d1a057499d2b8c491646c3c34312f6"
+    },
+    {
+      "number": 195,
+      "path": "apps/hepta-native/resources/NATIVE-ASSETS.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f35b936d2dca0b17aea21b47a238ce577f692e7f"
+      },
+      "incomingSha256": "77242df60cef56281baf2d84efd1e0a08deae9d78ebc91bff91e4cb96b985065",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f35b936d2dca0b17aea21b47a238ce577f692e7f"
+      },
+      "integrationBaseSha256": "77242df60cef56281baf2d84efd1e0a08deae9d78ebc91bff91e4cb96b985065",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "77242df60cef56281baf2d84efd1e0a08deae9d78ebc91bff91e4cb96b985065"
+    },
+    {
+      "number": 196,
+      "path": "apps/hepta-native/resources/NOTICE_SOURCE.json",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bbba0f81f5a42ed4fa421549f4fb285c1d3f7fce"
+      },
+      "incomingSha256": "efe2f021d34a4bbfc56bf82d6da72ef2ccf6cd7815c148a6337aeed82e281cc3",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bbba0f81f5a42ed4fa421549f4fb285c1d3f7fce"
+      },
+      "integrationBaseSha256": "efe2f021d34a4bbfc56bf82d6da72ef2ccf6cd7815c148a6337aeed82e281cc3",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "efe2f021d34a4bbfc56bf82d6da72ef2ccf6cd7815c148a6337aeed82e281cc3"
+    },
+    {
+      "number": 197,
+      "path": "apps/hepta-native/resources/notices/FONT-METADATA-NOTICES.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bb51df0a8055f5a5cbb9252324fbecdc97143fc5"
+      },
+      "incomingSha256": "d09270ac14939f800f9b3a4da41ac66e7f0e61a11d81b3ca4ea9a884950eac62",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bb51df0a8055f5a5cbb9252324fbecdc97143fc5"
+      },
+      "integrationBaseSha256": "d09270ac14939f800f9b3a4da41ac66e7f0e61a11d81b3ca4ea9a884950eac62",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "d09270ac14939f800f9b3a4da41ac66e7f0e61a11d81b3ca4ea9a884950eac62"
+    },
+    {
+      "number": 198,
+      "path": "apps/hepta-native/resources/notices/Font-Awesome-6.7.2-LICENSE.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e69c5e39a30ce8d112e012cac36289e77691a9b7"
+      },
+      "incomingSha256": "9b914eae88817d63b576eab5aafde7068c7a1abae125d7cdfb034f1da43a9afc",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e69c5e39a30ce8d112e012cac36289e77691a9b7"
+      },
+      "integrationBaseSha256": "9b914eae88817d63b576eab5aafde7068c7a1abae125d7cdfb034f1da43a9afc",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "9b914eae88817d63b576eab5aafde7068c7a1abae125d7cdfb034f1da43a9afc"
+    },
+    {
+      "number": 199,
+      "path": "apps/hepta-native/resources/notices/GUST-1.0-CTAN-extracted.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c68863a7b02b9370ddcbb68b8c90fd72a3eb787b"
+      },
+      "incomingSha256": "6a54df2d333f1fc0ffdc62c37895d4a9c2dc0f85bad13c4f8a0bb4f42b8b90e6",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c68863a7b02b9370ddcbb68b8c90fd72a3eb787b"
+      },
+      "integrationBaseSha256": "6a54df2d333f1fc0ffdc62c37895d4a9c2dc0f85bad13c4f8a0bb4f42b8b90e6",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "6a54df2d333f1fc0ffdc62c37895d4a9c2dc0f85bad13c4f8a0bb4f42b8b90e6"
+    },
+    {
+      "number": 200,
+      "path": "apps/hepta-native/resources/notices/IBM-Plex-v6.4.2-LICENSE.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c35c4c618fab33da8695177b3a6cefe0810b7b28"
+      },
+      "incomingSha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c35c4c618fab33da8695177b3a6cefe0810b7b28"
+      },
+      "integrationBaseSha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "number": 201,
+      "path": "apps/hepta-native/resources/notices/LPPL-1.3c.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1b57559a8320cc9ff85481e2bc1a0eb5e9620377"
+      },
+      "incomingSha256": "3d262cdf34dafa6955f703c634a8c238ec44109bc8dd6ef34fb7aa54809f7e66",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1b57559a8320cc9ff85481e2bc1a0eb5e9620377"
+      },
+      "integrationBaseSha256": "3d262cdf34dafa6955f703c634a8c238ec44109bc8dd6ef34fb7aa54809f7e66",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "3d262cdf34dafa6955f703c634a8c238ec44109bc8dd6ef34fb7aa54809f7e66"
+    },
+    {
+      "number": 202,
+      "path": "apps/hepta-native/resources/notices/LXGW-WenKai-v1.330-OFL.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c17628f6baa2f45ba505193162ccfb814781320c"
+      },
+      "incomingSha256": "ef535bf1a3c546928f8e97570f2c72603185f88fa4d82a6df6708348ad4c7614",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c17628f6baa2f45ba505193162ccfb814781320c"
+      },
+      "integrationBaseSha256": "ef535bf1a3c546928f8e97570f2c72603185f88fa4d82a6df6708348ad4c7614",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "ef535bf1a3c546928f8e97570f2c72603185f88fa4d82a6df6708348ad4c7614"
+    },
+    {
+      "number": 203,
+      "path": "apps/hepta-native/resources/notices/Liberation-1.04.93.devel-AUTHORS",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e201c6e7c89cc6b710c46abbb4c32c8fd6b8dfc8"
+      },
+      "incomingSha256": "1983698d88ce9de3ba41c62d4d1b6d4d11b3162da5ab283c84d6ac11b65aa1b0",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e201c6e7c89cc6b710c46abbb4c32c8fd6b8dfc8"
+      },
+      "integrationBaseSha256": "1983698d88ce9de3ba41c62d4d1b6d4d11b3162da5ab283c84d6ac11b65aa1b0",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "1983698d88ce9de3ba41c62d4d1b6d4d11b3162da5ab283c84d6ac11b65aa1b0"
+    },
+    {
+      "number": 204,
+      "path": "apps/hepta-native/resources/notices/Liberation-1.04.93.devel-COPYING",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d60c31a97a544b53039088d14fe9114583c0efc3"
+      },
+      "incomingSha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d60c31a97a544b53039088d14fe9114583c0efc3"
+      },
+      "integrationBaseSha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670"
+    },
+    {
+      "number": 205,
+      "path": "apps/hepta-native/resources/notices/Liberation-1.04.93.devel-License.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f1787287c3e0c10689834032c07a1e5b719f5cc3"
+      },
+      "incomingSha256": "696c8257e24fbc158549191ab3e0ef2c5edc4582a3c3f0dd096e1efd281195bf",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f1787287c3e0c10689834032c07a1e5b719f5cc3"
+      },
+      "integrationBaseSha256": "696c8257e24fbc158549191ab3e0ef2c5edc4582a3c3f0dd096e1efd281195bf",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "696c8257e24fbc158549191ab3e0ef2c5edc4582a3c3f0dd096e1efd281195bf"
+    },
+    {
+      "number": 206,
+      "path": "apps/hepta-native/resources/notices/Liberation-1.04.93.devel-README",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "51a5329cd8293b76b0e0a28d5eabb84bd2dd97ec"
+      },
+      "incomingSha256": "1625b42cd6ed728f4156a5c1a9e863defbb659b148e8a7710e333fabd8966256",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "51a5329cd8293b76b0e0a28d5eabb84bd2dd97ec"
+      },
+      "integrationBaseSha256": "1625b42cd6ed728f4156a5c1a9e863defbb659b148e8a7710e333fabd8966256",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "1625b42cd6ed728f4156a5c1a9e863defbb659b148e8a7710e333fabd8966256"
+    },
+    {
+      "number": 207,
+      "path": "apps/hepta-native/resources/notices/Makepad-337566c-MIT.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "dd6ae93f5b90b582a85dabf52bfd2422667f98a0"
+      },
+      "incomingSha256": "3855d73a873244ec424ac5781d5d8fc8e2a789ff9d2f1cb804bec585a64ea88f",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "dd6ae93f5b90b582a85dabf52bfd2422667f98a0"
+      },
+      "integrationBaseSha256": "3855d73a873244ec424ac5781d5d8fc8e2a789ff9d2f1cb804bec585a64ea88f",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "3855d73a873244ec424ac5781d5d8fc8e2a789ff9d2f1cb804bec585a64ea88f"
+    },
+    {
+      "number": 208,
+      "path": "apps/hepta-native/resources/notices/Noto-Emoji-v2.047-LICENSE.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d09d3d0e09169f6747754e6b25faf5ba5ef6402d"
+      },
+      "incomingSha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d09d3d0e09169f6747754e6b25faf5ba5ef6402d"
+      },
+      "integrationBaseSha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b"
+    },
+    {
+      "number": 209,
+      "path": "apps/hepta-native/resources/notices/Noto-Sans-CJK-2.004-NOTICE.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f9afe0989588d7f672fa35a4ebec946189bf4eee"
+      },
+      "incomingSha256": "53eac13efa92294d76c9866527f46ceef1bb06804ea943ccbfe4963a4ff1111c",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "f9afe0989588d7f672fa35a4ebec946189bf4eee"
+      },
+      "integrationBaseSha256": "53eac13efa92294d76c9866527f46ceef1bb06804ea943ccbfe4963a4ff1111c",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "53eac13efa92294d76c9866527f46ceef1bb06804ea943ccbfe4963a4ff1111c"
+    },
+    {
+      "number": 210,
+      "path": "apps/hepta-native/resources/notices/Noto-Sans-CJK-2.004-OFL.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d952d62c065f3f35fb83a173496e90b21525aef3"
+      },
+      "incomingSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d952d62c065f3f35fb83a173496e90b21525aef3"
+      },
+      "integrationBaseSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "number": 211,
+      "path": "apps/hepta-native/resources/notices/ROBRIX-MIT.txt",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7f77de13d6a3a5b2a7b35bfb249b7902317c2045"
+      },
+      "incomingSha256": "7c370204a7507a3c33398d6377aa69691991b0582a3d92ace8d27d8819b223f7",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7f77de13d6a3a5b2a7b35bfb249b7902317c2045"
+      },
+      "integrationBaseSha256": "7c370204a7507a3c33398d6377aa69691991b0582a3d92ace8d27d8819b223f7",
+      "decision": "already_exact",
+      "reason": "Original incoming mode and Git blob already match the current integration.",
+      "composedSha256": "7c370204a7507a3c33398d6377aa69691991b0582a3d92ace8d27d8819b223f7"
+    },
+    {
+      "number": 212,
+      "path": "codex-rs/hepta-native-gateway/Cargo.toml",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "1902d731437c9338fdcd5c376749e42354bb6c70"
+      },
+      "incomingSha256": "a13e4ba58685be73b9612d6a7d1caece142541612aae7b03f436ceb0f575fe26",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ecad366f0c5bcedb8d37cb32250a0eb94b9ff4f0"
+      },
+      "integrationBaseSha256": "c4add56bc4e66fcd4cf70e1322a6dac9aa5c6dd8f1c3929c22f43d6b5791ee06",
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": "c4add56bc4e66fcd4cf70e1322a6dac9aa5c6dd8f1c3929c22f43d6b5791ee06"
+    },
+    {
+      "number": 213,
+      "path": "codex-rs/hepta-native-gateway/examples/ui_product_preview.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bead607ad26ec2b298305e258dce776bbee590e9"
+      },
+      "incomingSha256": "d97a5d3f7c82cbfc3bc7bbc926d1c75f95e7623b7cdf1f2eece6162d2a3c2050",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 214,
+      "path": "codex-rs/hepta-native-gateway/src/http_origin.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "193ff76854b643fb9c417ed968eadfc31ff1150e"
+      },
+      "incomingSha256": "315f943d1317c687ea6e488298e340263d1b0080658e3be4ef18fc4baa315dc6",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 215,
+      "path": "codex-rs/hepta-native-gateway/src/http_origin_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bf8db4f6593014e22cf392295d1a4759be03c7b3"
+      },
+      "incomingSha256": "e921fb5a9f9bb2056765871fb477d9a0a484ea572c2a64dd383b4d2a62560434",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 216,
+      "path": "codex-rs/hepta-native-gateway/src/http_transport.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6dd6388226a7600fade96fcc916a145fb06cc363"
+      },
+      "incomingSha256": "3d6a71772150589d1d844c9ab6c75b75efd1504bd0788ec925f51a43e12a9179",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 217,
+      "path": "codex-rs/hepta-native-gateway/src/lib.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4cddfeb48b340814631d7aa2422504ddea25537b"
+      },
+      "incomingSha256": "3abf841a48345f1ada9251a2bd1d6ac79fce52e7cd4e366920bddb53466944bc",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "990e07d87d1cd5c67ee18250bfcd58f2c0e6b040"
+      },
+      "integrationBaseSha256": "d948af7057e0b7706f79a842547298ec441e939866989b0addf29130e82557bb",
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": "d948af7057e0b7706f79a842547298ec441e939866989b0addf29130e82557bb"
+    },
+    {
+      "number": 218,
+      "path": "codex-rs/hepta-native-gateway/src/organ_request_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "3780fcd69b71e8545e32d3f63a5bb7bf7395f014"
+      },
+      "incomingSha256": "f9b7e0ff6358bc0167f8fc511d1c06e0ffbc6ab12a1a0a5aabc25f63d09b2da2",
+      "integrationBase": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "48740c3c5ffc613b886ac2222d52d4fcc9a89fdd"
+      },
+      "integrationBaseSha256": "f36f452ab1c29a86abf9c2754c34a4138e2aba4b978c180fb1ed3c0d78cb1b2b",
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": "f36f452ab1c29a86abf9c2754c34a4138e2aba4b978c180fb1ed3c0d78cb1b2b"
+    },
+    {
+      "number": 219,
+      "path": "codex-rs/hepta-native-gateway/src/owner_status.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ef03630214a90a68258ecac57698cac2fe14f503"
+      },
+      "incomingSha256": "29a8bb62da141f9896b8c9b75cbc450efdf80d43b6d176ea0ddb0373f98849e6",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 220,
+      "path": "codex-rs/hepta-native-gateway/src/owner_status_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5e711ee5e3646901269ccf01502aa0ae6cf1bd32"
+      },
+      "incomingSha256": "059b1673aebe1b043a0296508f65ecf222c04347965ada7f10994690f132b6c6",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 221,
+      "path": "codex-rs/hepta-native-gateway/src/ui_bundle.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "060be9096e461b00ecb1ae3c085df406d4f1b863"
+      },
+      "incomingSha256": "667085974b0d18a23ecac7cd90c56a9137d4c8345c5d53dc1c522e9bd06088f6",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 222,
+      "path": "codex-rs/hepta-native-gateway/src/ui_bundle_reader.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b6b5a31e8695999ba7af81b3a62020fd96cb8021"
+      },
+      "incomingSha256": "ae2e16199344e1aac40d106560da31fd20838eb3091f206c3268381045b62b6d",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    },
+    {
+      "number": 223,
+      "path": "codex-rs/hepta-native-gateway/src/ui_bundle_tests.rs",
+      "incoming": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2d2fb56efa822910aaedc8e3d5b078cb6709c414"
+      },
+      "incomingSha256": "61aed83668869c196519dce2e9c340b8ea782bbd2084f6897ad531bd692af3fb",
+      "integrationBase": null,
+      "integrationBaseSha256": null,
+      "decision": "separate_gateway_validation",
+      "reason": "Reviewed Gateway union is independently validated in W3; do not overwrite it with the old source.",
+      "composedSha256": null
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "planned": {
+    "ok": true,
+    "result": {
+      "account": "qiqian",
+      "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+      "created_at": "2026-12-14T06:35:07.580809+00:00",
+      "digest": "be612063fb63f010d335f944dad9bfd3e57053bc44839bec8fe6fab4bee73927",
+      "effects": {},
+      "evaluation": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "account": "qiqian",
+            "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T06:35:07.577449+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T06:34:59.995151+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 103795.57
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 7.583,
+        "observed_at": "2026-12-14T06:35:07.577622+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      },
+      "events": [
+        {
+          "at": "2026-12-14T06:35:07.580824+00:00",
+          "event": "planned"
+        }
+      ],
+      "execution_configuration": {
+        "network": "disabled",
+        "visibility": "private_notebook"
+      },
+      "execution_source": {
+        "manifest_name": "hepta-execution-manifest.json",
+        "original_sha256": "70d0b3a34ba3850bd12304922893662924d6f11d3b97f37c7a9c2734ae284ab9",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/1d60f0d10063a3c84f666e3cb9cf9cd04d9191f18d4db2fab97f75262047be1a/execution.py",
+        "protocol": "kaggle-execution-manifest-v1",
+        "sha256": "97e980ffb4dbf30c0c7e4208dced5d955e9fa7d256bf7d72498935964b924339"
+      },
+      "intent": {
+        "accelerator": "cpu",
+        "artifacts": [
+          "cloud_evidence.tar.gz",
+          "cloud_receipt.json",
+          "cloud_summary.json"
+        ],
+        "kaggle_internet": false,
+        "kaggle_private": true,
+        "requested_account": "qiqian",
+        "requested_provider": "kaggle",
+        "source_sha256": "70d0b3a34ba3850bd12304922893662924d6f11d3b97f37c7a9c2734ae284ab9",
+        "timeout": 120
+      },
+      "lease_until": 1797231007.580823,
+      "provider": "kaggle",
+      "provider_request_id": "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1",
+      "provision_key": "hc-1d60f0d10063a3c84f666e3cb9cf9cd04d9191f1",
+      "receipts": {},
+      "request_id": "hepta-cell-credit-dbbcea-20261214-r1",
+      "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+      "schema": "hepta-compute-job-v1",
+      "source": "/home/qian-qi/.local/state/hepta-compute/jobs/1d60f0d10063a3c84f666e3cb9cf9cd04d9191f18d4db2fab97f75262047be1a/source.py",
+      "state": "PLANNED",
+      "updated_at": "2026-12-14T06:35:07.580820+00:00"
+    }
+  },
+  "source_commit": "95e88e40dcbc375885025ee0b2d429dcc5e333ca",
+  "earlier_failures": [
+    {
+      "stage": "temporary_source_write",
+      "job_id": "1a27340901d-10ced-16dc5",
+      "error": "OSError Errno 122 Disk quota exceeded; failed before router plan invocation; no provider submission"
+    },
+    {
+      "stage": "read_only_help_and_status",
+      "job_id": "1a2733a71a6-10ced-16d80",
+      "error": "SSH original deadline expired; no workload"
+    }
+  ]
+}

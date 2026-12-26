@@ -1,0 +1,462 @@
+{
+  "cap_checks": {
+    "boundaries": [
+      {
+        "branch": "equal",
+        "cap": "1/2",
+        "k": "1/2",
+        "v": "0"
+      },
+      {
+        "branch": "equal",
+        "cap": "5/8",
+        "k": "3/8",
+        "v": "1/4"
+      },
+      {
+        "branch": "equal",
+        "cap": "3/4",
+        "k": "1/4",
+        "v": "1/2"
+      },
+      {
+        "branch": "equal",
+        "cap": "7/8",
+        "k": "1/8",
+        "v": "3/4"
+      },
+      {
+        "branch": "unit-cost",
+        "cap": "999/1000",
+        "k": "1/4",
+        "v": "749/1000"
+      },
+      {
+        "branch": "unit-cost",
+        "cap": "1",
+        "k": "1/4",
+        "v": "3/4"
+      },
+      {
+        "branch": "unit-cost",
+        "cap": "1",
+        "k": "1/4",
+        "v": "751/1000"
+      },
+      {
+        "branch": "unit-cost",
+        "cap": "1",
+        "k": "1",
+        "v": "0"
+      },
+      {
+        "branch": "unit-cost",
+        "cap": "1",
+        "k": "3/2",
+        "v": "0"
+      }
+    ],
+    "counts": {
+      "cost_pairs": 117,
+      "exact_extrema": 117,
+      "expected_factors": 1404,
+      "factors": 936,
+      "normalized_scores": 234,
+      "null_equivalence": 22500,
+      "null_event_bounds": 69631,
+      "sharp_witnesses": 117
+    }
+  },
+  "negative_controls": {
+    "average_null": {
+      "crossing_probability": "1",
+      "final_gain": "-1/4",
+      "first_crossing": 3,
+      "gains": [
+        "3/4",
+        "3/4",
+        "3/4",
+        "-1/4",
+        "-1/4",
+        "-1/4",
+        "-1/4",
+        "-1/4",
+        "-1/4",
+        "-1/4",
+        "-1/4",
+        "-1/4"
+      ],
+      "total": "0"
+    },
+    "free_restart": {
+      "alpha": "1/20",
+      "two_disjoint_three_step_blocks": "53/729",
+      "valid_no_restart_crossing": "1/27"
+    },
+    "outcome_selected_bet": {
+      "factor_expectation": "5/3"
+    },
+    "replay_old_pair": {
+      "alpha": "1/20",
+      "crossing_probability_at_3": "1/3"
+    },
+    "same_task_pairing": {
+      "actual_coupled_gain": "1/3",
+      "conservative_gain": "0",
+      "event_cap": "1/3",
+      "event_probability": "1/2",
+      "factor_expectation": "3/2",
+      "p": "1/2",
+      "q": "2/3"
+    },
+    "selected_maximum": {
+      "wealth_expectation": "5/3"
+    },
+    "z_only_nonidentifiability": {
+      "common_bernoulli_parameter": "3/10",
+      "exact_length_six_law_checks": 64,
+      "negative_coupling": [
+        "7/60",
+        "11/20",
+        "1/3",
+        "0"
+      ],
+      "negative_gain": "-1/20",
+      "negative_qp": [
+        "2/3",
+        "9/20"
+      ],
+      "positive_coupling": [
+        "3/10",
+        "7/10",
+        "0",
+        "0"
+      ],
+      "positive_gain": "1/20",
+      "positive_qp": [
+        "1",
+        "3/10"
+      ]
+    }
+  },
+  "new_user_or_model_samples": 0,
+  "passed": true,
+  "schema": "r17-conditional-retry-event-math-v1",
+  "scope": "finite exact corroboration; no production integration",
+  "sources": {
+    "PROTOCOL.md": {
+      "bytes": 4438,
+      "sha256": "1f2467a04d81be8bd61abb9673aa77ec33aa14fc495806ce5cbd0112a73ca344"
+    },
+    "PROTOCOL_ADDENDUM.md": {
+      "bytes": 1148,
+      "sha256": "858182a1d999b7147a4a267b9d03fdf2689665c9816d7a3ba1b464bb75095764"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 750,
+      "sha256": "61f5d3475d6d4f110256862a2e38d92e19d9ab20a64fe78ea0a37fa77fddf446"
+    },
+    "check.py": {
+      "bytes": 10373,
+      "sha256": "603e8f52dedb4922af4912028634eba5acfb0d2b964496630d5b41ee280a1689"
+    }
+  },
+  "trees": [
+    {
+      "alpha": [
+        "1/20",
+        "1/4"
+      ],
+      "depth": 12,
+      "expected_wealth_by_depth": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "first_crossing_probability_by_depth": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ],
+        [
+          "1/27",
+          "1/9"
+        ]
+      ],
+      "kind": "fixed_full",
+      "leaves": 4096,
+      "node_checks": 4095
+    },
+    {
+      "alpha": [
+        "1/20",
+        "1/4"
+      ],
+      "depth": 12,
+      "expected_wealth_by_depth": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "first_crossing_probability_by_depth": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          "1/9"
+        ],
+        [
+          0,
+          "1/9"
+        ],
+        [
+          0,
+          "13/81"
+        ],
+        [
+          "1/243",
+          "13/81"
+        ],
+        [
+          "1/243",
+          "137/729"
+        ],
+        [
+          "19/2187",
+          "137/729"
+        ],
+        [
+          "19/2187",
+          "1345/6561"
+        ],
+        [
+          "251/19683",
+          "1345/6561"
+        ],
+        [
+          "251/19683",
+          "4259/19683"
+        ],
+        [
+          "953/59049",
+          "4259/19683"
+        ],
+        [
+          "953/59049",
+          "39739/177147"
+        ]
+      ],
+      "kind": "fixed_half",
+      "leaves": 4096,
+      "node_checks": 4095
+    },
+    {
+      "alpha": [
+        "1/20",
+        "1/4"
+      ],
+      "depth": 12,
+      "expected_wealth_by_depth": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "first_crossing_probability_by_depth": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          "5/64"
+        ],
+        [
+          0,
+          "15/128"
+        ],
+        [
+          "5/768",
+          "15/128"
+        ],
+        [
+          "5/768",
+          "455/3072"
+        ],
+        [
+          "455/36864",
+          "467/3072"
+        ],
+        [
+          "455/36864",
+          "25367/147456"
+        ],
+        [
+          "7265/442368",
+          "2927/16384"
+        ],
+        [
+          "243865/14155776",
+          "84163/442368"
+        ],
+        [
+          "3440785/169869312",
+          "5465785/28311552"
+        ],
+        [
+          "3626365/169869312",
+          "17001835/84934656"
+        ]
+      ],
+      "kind": "adaptive_boundary",
+      "leaves": 4096,
+      "node_checks": 4095
+    },
+    {
+      "alpha": [
+        "1/20",
+        "1/4"
+      ],
+      "depth": 12,
+      "expected_wealth_by_depth": [
+        "1",
+        "25/32",
+        "47/64",
+        "155/256",
+        "1865/4096",
+        "6039/16384",
+        "15965/49152",
+        "54097/196608",
+        "32599865/150994944",
+        "23267561/134217728",
+        "8548083685/57982058496",
+        "57333297559/463856467968"
+      ],
+      "first_crossing_probability_by_depth": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          "5/128"
+        ],
+        [
+          0,
+          "15/256"
+        ],
+        [
+          "5/3072",
+          "15/256"
+        ],
+        [
+          "5/3072",
+          "205/3072"
+        ],
+        [
+          "715/294912",
+          "139/2048"
+        ],
+        [
+          "715/294912",
+          "57703/786432"
+        ],
+        [
+          "5435/1769472",
+          "531623/7077888"
+        ],
+        [
+          "1435115/452984832",
+          "2209421/28311552"
+        ],
+        [
+          "37649575/10871635968",
+          "213476257/2717908992"
+        ],
+        [
+          "12946225/3623878656",
+          "651308099/8153726976"
+        ]
+      ],
+      "kind": "adaptive_strict",
+      "leaves": 4096,
+      "node_checks": 4095
+    }
+  ]
+}

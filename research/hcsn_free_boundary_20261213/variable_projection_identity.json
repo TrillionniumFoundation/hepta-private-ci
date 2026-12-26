@@ -1,0 +1,29 @@
+{
+  "schema": "hcsn-variable-projection-identity-v1",
+  "final_receipt": "variable_projection_v2_receipt.json",
+  "final_status": "pass",
+  "final_receipt_sources_match": {
+    "research/hcsn_free_boundary_20261213/variable_projection_contact.py": true,
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": true
+  },
+  "prior_receipt": "variable_projection_receipt.json",
+  "prior_status": "fail",
+  "prior_reason": "additional probe minimum |x| below fixed 1e-4 smooth-interior guard; all derivative checks passed; v2 changes probe amplitude only",
+  "files": {
+    "research/hcsn_free_boundary_20261213/variable_projection_contact.py": "199b2112b8c6b7d2d904cce5fbff4914d8fc6f46ca13bb78cbd7edaacf9c7ee3",
+    "research/hcsn_free_boundary_20261213/DIRECT_SOLVE_AND_TRAINING_ZH.md": "0fec9d1f8e53d9814114decdcb9c07f0732456c07ce2275c4e0f76d63d0a5052",
+    "research/hcsn_free_boundary_20261213/variable_projection_v2_receipt.json": "1c70f89738f09820024877d6a2e026640caa8e78ef77a8c50d8546da7f9fbb4f",
+    "research/hcsn_free_boundary_20261213/variable_projection_receipt.json": "1cb6bffc2e0ccea59013420a3a17ab4c69d47c2bd89780f1d87b291637454f86",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+    "research/hcsn_free_boundary_20261213/contact_tensor_verification.json": "96ad2eba0f349c5ce68e021b23d5d5b4a58b6c70324946643ac5978ac06a87d6"
+  },
+  "prior_source_reconstruction": {
+    "source": "variable_projection_contact.py",
+    "replace_once": {
+      "from": "initial+.04*torch.cos",
+      "to": "initial+.08*torch.cos"
+    },
+    "sha256": "5d29ebf861ad52942dac894ad34684d1e6a905bbbcdcda786e7d7b0fc031019d",
+    "matches_prior_receipt": true
+  }
+}

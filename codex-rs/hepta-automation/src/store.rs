@@ -465,9 +465,14 @@ impl AutomationStore {
                             && value.generation.is_none()
                             && value.fencing_token.is_none()
                     }) {
-                        self.prepare_occurrence_taskflow(&occurrence, &lease, now_ms, 1)
-                            .await
-                            .map_err(map_taskflow_mutation_error)?;
+                        self.prepare_occurrence_taskflow(
+                            &occurrence,
+                            &lease,
+                            now_ms,
+                            /*lease_duration_ms*/ 1,
+                        )
+                        .await
+                        .map_err(map_taskflow_mutation_error)?;
                         run = self
                             .taskflow_run(&occurrence.taskflow_run_id)
                             .await
@@ -1364,8 +1369,9 @@ fn protect_database_file(_path: &Path) -> Result<(), AutomationError> {
     Ok(())
 }
 
-/// Preserve the two independently applied v4/v5 histories after their source
-/// imports collided. Only exact original checksums can move to versions 17/18.
+/// Preserve independently applied v4/v5 and v20 histories after their source
+/// imports collided. Only exact original checksums can move to versions 17/18,
+/// 21 or 27.
 /// This transaction changes migration identities, never their SQL, checksums,
 /// timestamps or product data. Unknown/dirty/duplicate histories fail closed.
 async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), AutomationError> {
@@ -1373,6 +1379,27 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(unavailable)?;
+    // Some preserved legacy SQL assigns its historical schema unconditionally.
+    // Reject unknown owner metadata before any history remap or migration can
+    // relabel it; the original migration SQL and checksums remain unchanged.
+    let has_metadata: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'automation_meta'",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    if has_metadata != 0 {
+        let schema: Option<i64> =
+            sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton = 1")
+                .fetch_optional(&mut *transaction)
+                .await
+                .map_err(unavailable)?;
+        if schema
+            .is_some_and(|version| version <= 0 || version > i64::from(AUTOMATION_SCHEMA_VERSION))
+        {
+            return Err(AutomationError::Corrupt);
+        }
+    }
     let exists: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = '_sqlx_migrations'",
     )
@@ -1410,8 +1437,14 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         let relocated = match version {
             4 => 17,
             5 => 18,
-            // Only the exact earlier Circuit V2 checksum can occupy this slot.
+            // Independent Circuit V2 and native cursor histories used v20.
             // The canonical provider identity migration still runs at version 20.
+            20 if MIGRATOR.iter().any(|migration| {
+                migration.version == 27 && migration.checksum.as_ref() == checksum.as_slice()
+            }) =>
+            {
+                27
+            }
             20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };

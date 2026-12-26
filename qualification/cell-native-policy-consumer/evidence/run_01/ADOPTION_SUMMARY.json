@@ -1,0 +1,31 @@
+{
+  "independent_evaluator_authority": false,
+  "refusals": [
+    {
+      "case": "native candidate before rule migration",
+      "reason": "candidate changed the frozen update or evaluation rule",
+      "unchanged_database": true
+    },
+    {
+      "case": "denied learning-rule decision",
+      "reason": "host evaluator did not qualify this exact policy migration",
+      "unchanged_database": true
+    },
+    {
+      "case": "old cohort after rule migration",
+      "reason": "consumer snapshot is no longer the accepted group",
+      "unchanged_database": true
+    },
+    {
+      "case": "policy decision without model decision",
+      "reason": "host did not qualify the complete joint candidate",
+      "unchanged_database": true
+    }
+  ],
+  "resets": [
+    "native-policy:rule",
+    "native-policy:models"
+  ],
+  "score_native_calls": 1,
+  "trace_native_calls": 1
+}

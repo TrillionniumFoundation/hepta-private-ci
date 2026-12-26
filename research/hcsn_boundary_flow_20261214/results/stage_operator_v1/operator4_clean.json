@@ -1,0 +1,121 @@
+{
+  "id": "operator4_clean",
+  "status": "pass",
+  "case": {
+    "id": "operator4_clean",
+    "cells": 4,
+    "seed": 93041,
+    "weight_row_norm": 0.3,
+    "eta": 0.83,
+    "ratio": 1.7,
+    "amplitude": 0.00041,
+    "noise_amplitude": 0.0
+  },
+  "fitted": {
+    "eta": 0.8299999999999998,
+    "alpha": 1.411,
+    "ratio": 1.7000000000000004,
+    "amplitude": 0.00041,
+    "physical_weights": [
+      [
+        0.05688840762146467,
+        -0.09697019888404108,
+        -0.0965789449338371,
+        -0.049562448560657106
+      ],
+      [
+        0.04129943887898522,
+        0.08752481791988115,
+        0.07996436966292327,
+        0.09121137353821086
+      ],
+      [
+        0.036535391468129785,
+        0.178575854102298,
+        -0.009927223727430379,
+        -0.07496153070214152
+      ],
+      [
+        -0.05942050993566324,
+        -0.11630249935519221,
+        0.012342489515674423,
+        0.11193450119347108
+      ]
+    ],
+    "diagnostics": {
+      "observations": 768,
+      "cells": 4,
+      "identified_parameters": 18,
+      "eta": {
+        "design_squared_norm": 0.00848729976086222,
+        "max_absolute_residual": 5.410168840702667e-17,
+        "residual_l2": 6.319713527303405e-16,
+        "target_l2": 0.07646502995002345
+      },
+      "alpha": {
+        "design_squared_norm": 0.007741261226047953,
+        "max_absolute_residual": 5.99563801384484e-17,
+        "residual_l2": 5.960278672982221e-16,
+        "target_l2": 0.12414604118305429
+      },
+      "design_rank": 4,
+      "design_condition_2": 1.7948462138614187,
+      "design_singular_values": [
+        0.04095928573470784,
+        0.035605270104628314,
+        0.023320869780090583,
+        0.022820498724839683
+      ],
+      "maximum_row_absolute_sum": 0.30000000000000093,
+      "maximum_coupling_residual": 2.710505431213761e-17,
+      "coupling_residual_frobenius": 3.179448699303445e-16,
+      "inverse_evaluations": 9216,
+      "maximum_inverse_residual": 3.3306690738754696e-16,
+      "observed_bytes": 417792,
+      "uses_parameter_jacobians": false,
+      "uses_reverse_bp": false,
+      "all_stage_replay_maximum_error": 5.551115123125783e-17,
+      "all_stage_replay_tolerance": 1e-08,
+      "validation_inverse_evaluations": 9216
+    }
+  },
+  "metrics": {
+    "maximum_weight_absolute_error": 6.661338147750939e-16,
+    "weight_relative_frobenius_error": 3.224621656382596e-15,
+    "eta_absolute_error": 1.1102230246251565e-16,
+    "ratio_absolute_error": 4.440892098500626e-16,
+    "heldout_checkpoint_maximum_error": 2.463307335887066e-16,
+    "heldout_checkpoint_rmse": 2.524350766887193e-17,
+    "baseline_heldout_checkpoint_rmse": 0.006704146298983335,
+    "heldout_maximum_projection_displacement": 0.0
+  },
+  "gates": {
+    "maximum_weight_absolute_error": true,
+    "weight_relative_frobenius_error": true,
+    "eta_absolute_error": true,
+    "ratio_absolute_error": true,
+    "heldout_checkpoint_maximum_error": true,
+    "heldout_checkpoint_rmse": true,
+    "full_rank": true,
+    "weight_budget": true,
+    "rank_deficiency_rejected": true
+  },
+  "rank_rejection": "coupling design is rank deficient or ill conditioned",
+  "cost": {
+    "teacher_observation_acquisition_seconds": 0.1018504579551518,
+    "conditional_fit_seconds": 0.01953623292502016,
+    "heldout_teacher_student_baseline_seconds": 0.9593193860491738,
+    "full_case_seconds_including_artifact_save": 1.0947082340717316,
+    "acquisition_state_checks": 4608,
+    "acquisition_inverse_evaluations": 9216,
+    "heldout_total_inverse_evaluations": 36864,
+    "training_transitions": 768,
+    "observed_stage_vectors": 2304,
+    "observed_binary64_bytes": 417792
+  },
+  "artifact": {
+    "path": "operator4_clean.npz",
+    "bytes": 444357,
+    "sha256": "7945549fab4d6b566efeeb41ab3ee67c6d7efb6a7a63a560b439362ed65752b6"
+  }
+}

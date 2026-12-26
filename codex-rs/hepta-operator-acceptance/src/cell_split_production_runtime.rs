@@ -346,7 +346,7 @@ fn operation_receipt(
         occurred_at_unix_nanos: receipt.occurred_at_unix_nanos,
         artifact_digest: receipt.artifact_digest,
         route_digest: receipt.route_digest,
-        predecessor_digest: receipt.predecessor_receipt_digest,
+        predecessor_digest: receipt.predecessor_route_digest,
         tombstone_digest: receipt.tombstone_digest,
         fault_injection_digest: receipt.witness_digest,
         receipt_digest: receipt.receipt_digest,

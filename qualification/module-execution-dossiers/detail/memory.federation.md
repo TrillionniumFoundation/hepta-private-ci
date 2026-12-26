@@ -1,7 +1,7 @@
 # memory.federation: implementation design
 
 Parent: `docs/modules/memory.federation/TECHNICAL.md`. Lane: `LANE-C-MEMORY`.
-Status: hardened single-attempt generation-bound federated read boundary and an Agentd in-process product composition are implemented as a candidate; current exact-candidate execution and independent acceptance remain separate gates. Common requirements: `../EXECUTION_SEMANTICS.md` and `../TECHNICAL.md`. Canonical ownership and package predecessors are unchanged.
+Status: hardened single-attempt generation-bound federated read boundary and an Agentd in-process product composition are implemented as a candidate; scoped frozen-source executions are recorded in section 9, while final-composition execution and independent acceptance remain separate gates. Common requirements: `../EXECUTION_SEMANTICS.md` and `../TECHNICAL.md`. Canonical ownership and package predecessors are unchanged.
 
 ## 1. Source and work envelope
 
@@ -92,8 +92,37 @@ Remote evidence retains provenance and cannot become trusted instructions. No-wr
 - **Canonical contract state:** `FederatedQueryV2`/`FederatedLeaseV2` bind peer, principal, scope, purpose, generation, epoch, nonce and deadline. `RemoteFederatedResponseV2` is query-bound and digest-verified. `FederationAuthorityV2` supplies both preflight and post-I/O live authority observations; only preflight `Current` may dispatch. `FederationAttemptControlV2` provides the interruptible cancellation and query/lease horizon boundary. Results distinguish valid, stale-generation, revoked and indeterminate outcomes while granting no authority.
 - **Product caller:** `CognitiveRuntime::AvailableFederatedV2` in `codex-rs/hepta-memory/src/cognitive_runtime.rs`, composed by `codex-rs/hepta-agentd/src/runtime.rs` and consumed by `codex-rs/ext/hepta-memory/src/cognitive/federation.rs`.
 - **Owner authority source:** existing `CognitiveStore` federation capability grant/revoke records and `FederatedMemoryReader` read-only owner access; the canonical module does not become a writer of those facts.
-- **Source tests:** [codex-rs/hepta-memory-federation/src/v2_tests.rs](../../../codex-rs/hepta-memory-federation/src/v2_tests.rs), plus product composition tests in `codex-rs/hepta-memory/src/cognitive_runtime_tests.rs`. These remain test identities until current candidate execution receipts pass.
+- **Source tests:** [codex-rs/hepta-memory-federation/src/v2_tests.rs](../../../codex-rs/hepta-memory-federation/src/v2_tests.rs), plus product composition tests in `codex-rs/hepta-memory/src/cognitive_runtime_tests.rs`. The frozen package executions in section 9 bind their selected test identities; a later combined candidate still requires its own qualification.
 - **Implementation and operating references:** [docs/modules/memory.federation/TECHNICAL.md](../../../docs/modules/memory.federation/TECHNICAL.md) and [docs/modules/memory.federation/V2_HARDENING.md](../../../docs/modules/memory.federation/V2_HARDENING.md).
-- **Remaining repository-controlled work:** obtain exact-candidate package/product execution receipts, update the implementation-map head attestation from those receipts, and close any compilation or integration defect they expose.
+- **Remaining repository-controlled work:** compose the reviewed source changes, qualify that exact final candidate and merge candidate, and close any compilation or integration defect they expose. Source navigation and frozen execution observations remain distinct in the implementation map.
 - **Current frontier semantics:** the in-process adapter reads the exact-scope memory frontier from the same owner SQLite snapshot used for candidate retrieval. A true empty scope may produce frontier `0`; non-empty evidence requires a non-zero frontier. Capability revision remains a separate authority identity and is never substituted for the data frontier.
 - **Remaining external gates:** independent semantic/security review, genuine multi-host authenticated transport plus coherent remote data-frontier qualification if federation crosses process/host boundaries, target-host/operator acceptance, canary, promotion and release.
+
+## 9. Recorded scoped execution
+
+| Frozen source | Executed scope | Result |
+| --- | --- | --- |
+| `78c7abc4debf870826a0dd74a92e2c469fe75079` | Five-package normal native cohort | 825 passed; 14 pre-existing ignored fixtures; zero active skips or retries |
+| Same `78c7abc4` source | Six packages, all targets, Clippy with `-D warnings` | Passed; Agentd/AppServer check also passed, without claiming a full AppServer test run |
+| `526e420820e41746a279c116a443fe9ebc8fd9b3` | Wire Bazel normal unit cohort and three argument-lint targets | 16 passed in one attempt; zero skips or retries |
+
+The native tree is `bc38eb6fab4e58d6dd99cc1716e8468fbb679c33`.
+Its execution receipt SHA-256 is
+`bfc22250527542346164829a5a101909089ef5f53da696032ae6facbdf3ebc09`;
+the complete handoff is
+`eacb514e33d3a2409ba6f5ffa0337ddc3ffdfe040ba16b83376687ed3f4ff5dc`.
+The separately selected legacy 35 and worker 149 cases overlap the normal
+cohort and are not added to 825.
+
+The wire tree is `cf0ca15d60787ed05638a6665d78ae22845382d5` and its
+receipt SHA-256 is
+`6365fe8e1e7f9dc08c933c60b33ab9e8bd7fd9bb033995c096df82b66c575b36`.
+Receipt locations are retained in the implementation map relative to the
+`ci-22661-20261210` audit directory. The earlier full 288-target Bazel timeout
+and earlier strict or timing failures remain failed observations. The 16 wire
+cases qualify in-process protocol fixtures, not an active two-host transport.
+
+The map's current source observation is a navigation binding; it does not
+transfer these receipts to a later tree. Final composition, explicit product
+cancellation attribution, real authenticated cross-host transport and independent
+target-host/operator acceptance remain open.

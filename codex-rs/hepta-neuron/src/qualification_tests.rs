@@ -103,7 +103,7 @@ fn resource_summary_is_invariant_under_permutations_of_tied_samples() {
 
 #[test]
 fn resource_summary_rejects_mixed_host_profiles() {
-    let mut samples = vec![sample(0), sample(1)];
+    let mut samples = vec![sample(/*index*/ 0), sample(/*index*/ 1)];
     samples[1].host_profile_digest = Digest32::of_bytes(b"other-host");
     assert_eq!(
         summarize_resource_samples(&samples, &envelope()),

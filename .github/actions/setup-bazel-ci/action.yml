@@ -5,6 +5,9 @@ inputs:
     description: Target triple used for cache namespacing.
     required: true
 outputs:
+  cache-hit:
+    description: Whether the existing repository-cache key was restored exactly.
+    value: ${{ steps.restore_bazel_repository_cache.outputs.cache-hit }}
   repository-cache-path:
     description: Filesystem path used for the Bazel repository cache.
     value: ${{ steps.configure_bazel_repository_cache.outputs.repository-cache-path }}
@@ -58,6 +61,15 @@ runs:
       shell: pwsh
       run: |
         "repository-cache-path=$env:BAZEL_REPOSITORY_CACHE" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+    # Restore the same path/key that callers save after the original build.
+    # setup-bazel leaves repository-cache disabled unless explicitly enabled.
+    - name: Restore Bazel repository cache
+      id: restore_bazel_repository_cache
+      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+      with:
+        path: ${{ steps.configure_bazel_repository_cache.outputs.repository-cache-path }}
+        key: bazel-cache-${{ inputs.target }}-${{ hashFiles('MODULE.bazel', 'codex-rs/Cargo.lock', 'codex-rs/Cargo.toml') }}
 
     - name: Expose MSVC SDK environment (Windows)
       if: runner.os == 'Windows'

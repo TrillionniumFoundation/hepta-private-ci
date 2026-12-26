@@ -1,0 +1,469 @@
+//! Authenticated bounded worker-side inference microbatch execution.
+//!
+//! The planner is not an effect owner. Each dequeued item is independently
+//! checked against the loaded model and a fresh kernel-authority signed,
+//! one-shot final-use grant. The existing real model driver runs each item.
+//! The default constructor retains single-request execution. An explicitly
+//! batched constructor requires a physical batch backend and uses the same
+//! signed group claim before the current managed worker's whole-batch checks.
+
+use std::collections::BTreeMap;
+use std::collections::BTreeSet;
+use std::str::FromStr;
+use std::sync::Arc;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+use std::time::Instant;
+
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_infer_core::SharedFeatureBufferV1;
+use codex_hepta_infer_core::microbatch::BoundedMicrobatchSchedulerV1;
+use codex_hepta_infer_core::microbatch::InferenceIntentV1;
+use codex_hepta_infer_core::microbatch::MicrobatchKeyV1;
+use codex_hepta_infer_core::microbatch::MicrobatchLimitsV1;
+use codex_hepta_infer_core::microbatch::SchedulerErrorV1;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::PhaseMetricEventV1;
+use codex_hepta_types::PhaseMetricKindV1;
+use codex_hepta_types::PhaseMetricSinkV1;
+use codex_hepta_types::StableId;
+
+use crate::model_worker::InferenceWorker;
+use crate::model_worker::ModelDriver;
+use crate::model_worker::NeuronFeatureBatchDriver;
+use crate::model_worker::NeuronFeatureDriver;
+use crate::model_worker::NeuronFeatureRequest;
+use crate::model_worker::canonical_neuron_feature_payload_digest_with_slice;
+use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
+
+// This is a generation-lifetime deduplication bound, not the concurrent
+// scheduler max_pending. Exhaustion requires an externally fenced rollover.
+const MAX_WORKER_RETIRED_IDS: usize = 1_048_576;
+
+fn retired_identity(id: &StableId) -> Digest32 {
+    Digest32::of_parts(&[b"hepta.worker.retired-request.v1", id.as_str().as_bytes()])
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum BatchWorkerErrorV1 {
+    InvalidRequest,
+    InvalidBinding,
+    Duplicate,
+    NoAdmission,
+    Scheduler(SchedulerErrorV1),
+    Authority,
+    Worker,
+    BatchUnsupported,
+    Capacity,
+}
+
+#[derive(Debug)]
+pub struct BatchWorkerItemOutcomeV1 {
+    pub request_id: StableId,
+    pub result: Result<NeuronFeatureReceiptV1, BatchWorkerErrorV1>,
+}
+
+#[derive(Debug)]
+pub struct BatchWorkerPollV1 {
+    pub expired: Vec<StableId>,
+    pub outcomes: Vec<BatchWorkerItemOutcomeV1>,
+    pub scanned_lanes: usize,
+    pub pending: usize,
+}
+
+type BatchExecutor<D> = fn(
+    &mut InferenceWorker<D>,
+    u64,
+    &str,
+    Vec<NeuronFeatureRequest>,
+) -> Result<Vec<NeuronFeatureReceiptV1>, crate::model_worker::Error>;
+
+struct PendingV1 {
+    model_id: String,
+    request: NeuronFeatureRequest,
+    feature: SharedFeatureBufferV1,
+    signed: SignedFinalUseGrant,
+    binding: FinalUseBinding,
+}
+
+/// One exclusive batch owner; no API exposes its underlying worker mutably.
+/// Recovered durable control state must independently resolve all orphaned
+/// requests before constructing this in-memory queue again.
+pub struct AuthenticatedNeuronMicrobatchWorkerV1<D: ModelDriver + NeuronFeatureDriver> {
+    scheduler: BoundedMicrobatchSchedulerV1,
+    worker: InferenceWorker<D>,
+    authority: FinalUseAuthority,
+    pending: BTreeMap<StableId, PendingV1>,
+    retired: BTreeSet<Digest32>,
+    metric_sink: Option<Arc<dyn PhaseMetricSinkV1>>,
+    failed_metrics: AtomicU64,
+    maximum_pending: usize,
+    batch_executor: Option<BatchExecutor<D>>,
+}
+
+pub fn neuron_batch_final_use_binding_v1(
+    worker_id: &str,
+    key: &MicrobatchKeyV1,
+    request: &NeuronFeatureRequest,
+) -> Result<FinalUseBinding, BatchWorkerErrorV1> {
+    neuron_batch_final_use_binding_with_slice_v1(
+        worker_id,
+        key,
+        request,
+        &request.feature_vector_q24,
+    )
+}
+
+/// Revalidate final-use using the identical, immutable Arc-backed Q24 slice
+/// that was sealed at admission. Never rematerialize an owned request to hash.
+fn neuron_batch_final_use_binding_with_slice_v1(
+    worker_id: &str,
+    key: &MicrobatchKeyV1,
+    request: &NeuronFeatureRequest,
+    features: &[i64],
+) -> Result<FinalUseBinding, BatchWorkerErrorV1> {
+    let payload_hex = canonical_neuron_feature_payload_digest_with_slice(request, features);
+    if request.authorization.payload_digest != payload_hex
+        || request.authorization.lease_payload_digest != payload_hex
+        || Digest32::from_str(&request.authorization.model_digest).ok() != Some(key.model_digest)
+    {
+        return Err(BatchWorkerErrorV1::InvalidBinding);
+    }
+    let payload_digest =
+        Digest32::from_str(&payload_hex).map_err(|_| BatchWorkerErrorV1::InvalidBinding)?;
+    // Exact-request final use must also cover quota, reservation model, and
+    // cancellation state. A signed feature payload alone does not authorize
+    // changes to the surrounding worker/reservation claims.
+    let authorization = &request.authorization;
+    let mut request_bytes = b"hepta.worker.batch-request.v1".to_vec();
+    for field in [
+        authorization.request_id.as_bytes(),
+        authorization.reservation_id.as_bytes(),
+        authorization.model_digest.as_bytes(),
+        authorization.reservation_model_digest.as_bytes(),
+    ] {
+        request_bytes.extend_from_slice(&(field.len() as u64).to_be_bytes());
+        request_bytes.extend_from_slice(field);
+    }
+    request_bytes.extend_from_slice(&authorization.deadline_ms.to_be_bytes());
+    request_bytes.extend_from_slice(&authorization.maximum_tokens.to_be_bytes());
+    request_bytes.extend_from_slice(&authorization.reservation_maximum_tokens.to_be_bytes());
+    request_bytes.push(u8::from(authorization.cancelled));
+    request_bytes.extend_from_slice(payload_digest.as_array());
+
+    let mut scope_bytes = b"hepta.worker.batch-scope.v1".to_vec();
+    for field in [key.scope_id.as_str().as_bytes(), worker_id.as_bytes()] {
+        scope_bytes.extend_from_slice(&(field.len() as u64).to_be_bytes());
+        scope_bytes.extend_from_slice(field);
+    }
+    scope_bytes.extend_from_slice(key.model_digest.as_array());
+    scope_bytes.extend_from_slice(&key.generation.get().to_be_bytes());
+    scope_bytes.extend_from_slice(&key.route_fence.to_be_bytes());
+    scope_bytes.extend_from_slice(&key.authority_epoch.to_be_bytes());
+    Ok(FinalUseBinding {
+        subject_id: key.scope_id.to_string(),
+        destination_id: worker_id.to_string(),
+        request_sha256: *Digest32::of_bytes(&request_bytes).as_array(),
+        scope_sha256: *Digest32::of_bytes(&scope_bytes).as_array(),
+        payload_sha256: *payload_digest.as_array(),
+    })
+}
+
+impl<D: ModelDriver + NeuronFeatureDriver> AuthenticatedNeuronMicrobatchWorkerV1<D> {
+    pub fn new(
+        worker: InferenceWorker<D>,
+        authority: FinalUseAuthority,
+        limits: MicrobatchLimitsV1,
+    ) -> Result<Self, BatchWorkerErrorV1> {
+        let scheduler =
+            BoundedMicrobatchSchedulerV1::new(limits).map_err(BatchWorkerErrorV1::Scheduler)?;
+        Ok(Self {
+            scheduler,
+            worker,
+            authority,
+            pending: BTreeMap::new(),
+            retired: BTreeSet::new(),
+            metric_sink: None,
+            failed_metrics: AtomicU64::new(/*v*/ 0),
+            maximum_pending: limits.max_pending,
+            batch_executor: None,
+        })
+    }
+
+    /// Opt in to one physical backend call for a fully authenticated cohort.
+    /// The underlying managed batch methods remain crate-private.
+    pub fn new_batched(
+        worker: InferenceWorker<D>,
+        authority: FinalUseAuthority,
+        limits: MicrobatchLimitsV1,
+    ) -> Result<Self, BatchWorkerErrorV1>
+    where
+        D: NeuronFeatureBatchDriver,
+    {
+        let mut owner = Self::new(worker, authority, limits)?;
+        owner.batch_executor = Some(InferenceWorker::<D>::run_neuron_features_batch_receipts);
+        Ok(owner)
+    }
+
+    pub fn with_metric_sink(mut self, sink: Arc<dyn PhaseMetricSinkV1>) -> Self {
+        self.metric_sink = Some(sink);
+        self
+    }
+
+    /// Production readiness is a separate Evidence barrier, never implicit
+    /// authorization from one successful model execution. A failed write
+    /// remains latched even if the current metric sink later reports healthy.
+    pub fn production_metrics_ready(&self) -> bool {
+        self.metric_sink.as_ref().is_some_and(|sink| sink.healthy())
+            && self.failed_metrics.load(Ordering::Acquire) == 0
+    }
+
+    /// Flush only after worker effects have settled; do not replay an effect
+    /// when telemetry is uncommitted or unavailable.
+    pub fn flush_production_metrics(&self) -> bool {
+        let Some(sink) = &self.metric_sink else {
+            return false;
+        };
+        if sink.flush().is_err() {
+            self.failed_metrics.fetch_add(/*val*/ 1, Ordering::Release);
+            return false;
+        }
+        self.production_metrics_ready()
+    }
+
+    pub fn pending(&self) -> usize {
+        self.pending.len()
+    }
+
+    /// Admission copies no feature vector; queued payloads share Arc<[i64]>.
+    /// Final-use signature verification and durable nonce claim occur only at
+    /// actual worker execution, immediately before the model driver is called.
+    pub fn enqueue(
+        &mut self,
+        now_ms: u64,
+        model_id: String,
+        request: NeuronFeatureRequest,
+        key: MicrobatchKeyV1,
+        signed: SignedFinalUseGrant,
+    ) -> Result<(), BatchWorkerErrorV1> {
+        let started = Instant::now();
+        let scope_digest = Digest32::of_bytes(key.scope_id.as_str().as_bytes());
+        let operation_digest = Digest32::of_bytes(request.authorization.request_id.as_bytes());
+        let result = self.enqueue_inner(now_ms, model_id, request, key, signed);
+        if let Some(sink) = &self.metric_sink {
+            let metric_result = sink.record(PhaseMetricEventV1 {
+                scope_digest,
+                operation_digest,
+                phase: PhaseMetricKindV1::Admission,
+                latency_micros: u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX),
+                succeeded: result.is_ok(),
+            });
+            if metric_result.is_err() {
+                self.failed_metrics.fetch_add(/*val*/ 1, Ordering::Release);
+            }
+        }
+        result
+    }
+
+    fn enqueue_inner(
+        &mut self,
+        now_ms: u64,
+        model_id: String,
+        mut request: NeuronFeatureRequest,
+        key: MicrobatchKeyV1,
+        signed: SignedFinalUseGrant,
+    ) -> Result<(), BatchWorkerErrorV1> {
+        let id = StableId::new(request.authorization.request_id.clone())
+            .map_err(|_| BatchWorkerErrorV1::InvalidRequest)?;
+        if self.retired.contains(&retired_identity(&id)) || self.pending.contains_key(&id) {
+            return Err(BatchWorkerErrorV1::Duplicate);
+        }
+        if self.pending.len() >= self.maximum_pending
+            || self.retired.len() + self.pending.len() >= MAX_WORKER_RETIRED_IDS
+        {
+            return Err(BatchWorkerErrorV1::Capacity);
+        }
+        if key.generation.get() != self.worker.worker_generation()
+            || key.authority_epoch != self.worker.authority_epoch()
+            || signed.grant.authority_epoch != key.authority_epoch
+            || !self
+                .worker
+                .model_matches_digest(&model_id, key.model_digest)
+            || request.authorization.cancelled
+        {
+            return Err(BatchWorkerErrorV1::InvalidBinding);
+        }
+        let binding = neuron_batch_final_use_binding_v1(self.worker.worker_id(), &key, &request)?;
+        if signed.grant.binding != binding {
+            return Err(BatchWorkerErrorV1::InvalidBinding);
+        }
+        let feature =
+            SharedFeatureBufferV1::from_vec(std::mem::take(&mut request.feature_vector_q24))
+                .map_err(|_| BatchWorkerErrorV1::InvalidRequest)?;
+        self.scheduler
+            .enqueue(
+                now_ms,
+                InferenceIntentV1 {
+                    request_id: id.clone(),
+                    key,
+                    feature_digest: feature.digest(),
+                    shared_features: Some(feature.clone()),
+                    deadline_ms: request.authorization.deadline_ms,
+                },
+            )
+            .map_err(BatchWorkerErrorV1::Scheduler)?;
+        self.pending.insert(
+            id,
+            PendingV1 {
+                model_id,
+                request,
+                feature,
+                signed,
+                binding,
+            },
+        );
+        Ok(())
+    }
+
+    /// Never replay an unknown or failed external effect. Every result,
+    /// including authority denial, is terminal within this local generation.
+    pub fn poll_and_execute(
+        &mut self,
+        now_ms: u64,
+    ) -> Result<BatchWorkerPollV1, BatchWorkerErrorV1> {
+        let started = Instant::now();
+        let poll = self
+            .scheduler
+            .poll_physically_compatible(now_ms)
+            .map_err(BatchWorkerErrorV1::Scheduler)?;
+        if let (Some(sink), Some(batch)) = (&self.metric_sink, &poll.batch) {
+            // One phase sample per admitted request, not just the first
+            // member of a batch (which would silently undercount throughput).
+            for intent in &batch.requests {
+                let metric_result = sink.record(PhaseMetricEventV1 {
+                    scope_digest: Digest32::of_bytes(intent.key.scope_id.as_str().as_bytes()),
+                    operation_digest: Digest32::of_bytes(intent.request_id.as_str().as_bytes()),
+                    phase: PhaseMetricKindV1::Microbatch,
+                    latency_micros: u64::try_from(started.elapsed().as_micros())
+                        .unwrap_or(u64::MAX),
+                    succeeded: true,
+                });
+                if metric_result.is_err() {
+                    self.failed_metrics.fetch_add(/*val*/ 1, Ordering::Release);
+                }
+            }
+        }
+        for id in &poll.expired_request_ids {
+            self.pending.remove(id);
+            self.retired.insert(retired_identity(&id));
+        }
+        let mut outcomes = Vec::new();
+        if let Some(batch) = poll.batch {
+            if batch.requests.len() > 1 {
+                outcomes.extend(self.execute_native_batch(now_ms, &batch.key, batch.requests));
+            } else {
+                for intent in batch.requests {
+                    let id = intent.request_id;
+                    self.retired.insert(retired_identity(&id));
+                    let outcome = match self.pending.remove(&id) {
+                        None => Err(BatchWorkerErrorV1::NoAdmission),
+                        Some(mut pending) => {
+                            if pending.feature.digest() != intent.feature_digest
+                                || pending.signed.grant.authority_epoch != batch.key.authority_epoch
+                            {
+                                Err(BatchWorkerErrorV1::InvalidBinding)
+                            } else {
+                                pending.request.feature_vector_q24 =
+                                    pending.feature.as_slice().to_vec();
+                                let start = Instant::now();
+                                let result = FinalUseAuthority::claim(
+                                    &self.authority,
+                                    &pending.signed,
+                                    &pending.binding,
+                                )
+                                .map_err(|_| BatchWorkerErrorV1::Authority)
+                                .and_then(|token| {
+                                    FinalUseAuthority::with_verified_effect(
+                                        &self.authority,
+                                        token,
+                                        &pending.binding,
+                                        || {
+                                            self.worker.run_neuron_features_receipt(
+                                                now_ms,
+                                                &pending.model_id,
+                                                pending.request,
+                                            )
+                                        },
+                                    )
+                                    .map_err(|_| BatchWorkerErrorV1::Authority)
+                                    .and_then(|inner| inner.map_err(|_| BatchWorkerErrorV1::Worker))
+                                });
+                                if let Some(sink) = &self.metric_sink {
+                                    let metric_result = sink.record(PhaseMetricEventV1 {
+                                        scope_digest: Digest32::of_bytes(
+                                            batch.key.scope_id.as_str().as_bytes(),
+                                        ),
+                                        operation_digest: Digest32::of_bytes(
+                                            id.as_str().as_bytes(),
+                                        ),
+                                        phase: PhaseMetricKindV1::NeuronFeature,
+                                        latency_micros: u64::try_from(start.elapsed().as_micros())
+                                            .unwrap_or(u64::MAX),
+                                        succeeded: matches!(
+                                            &result,
+                                            Ok(receipt) if receipt.status
+                                                == NeuronFeatureTerminalStatusV1::Succeeded
+                                        ),
+                                    });
+                                    if metric_result.is_err() {
+                                        self.failed_metrics
+                                            .fetch_add(/*val*/ 1, Ordering::Release);
+                                    }
+                                }
+                                result
+                            }
+                        }
+                    };
+                    outcomes.push(BatchWorkerItemOutcomeV1 {
+                        request_id: id,
+                        result: outcome,
+                    });
+                }
+            }
+        }
+        Ok(BatchWorkerPollV1 {
+            expired: poll.expired_request_ids,
+            outcomes,
+            scanned_lanes: poll.scanned_lanes,
+            pending: self.pending.len(),
+        })
+    }
+
+    /// Cutover drops all stale queued requests without ever invoking a driver.
+    pub fn fence_scope(
+        &mut self,
+        scope: &StableId,
+        generation: codex_hepta_types::Generation,
+        fence: u64,
+        authority_epoch: u64,
+    ) -> Vec<StableId> {
+        let removed =
+            self.scheduler
+                .retain_scope_binding(scope, generation, fence, authority_epoch);
+        for id in &removed {
+            self.pending.remove(id);
+            self.retired.insert(retired_identity(&id));
+        }
+        removed
+    }
+}
+
+#[path = "batched_neuron_execute.rs"]
+mod execute;
+
+#[cfg(test)]
+#[path = "batched_neuron_tests.rs"]
+mod tests;

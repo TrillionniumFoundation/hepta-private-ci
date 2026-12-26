@@ -17,4 +17,5 @@ pub use api::TaskText;
 pub use api::TurnAttempt;
 
 mod http;
+mod http_log;
 pub use http::HttpClient;

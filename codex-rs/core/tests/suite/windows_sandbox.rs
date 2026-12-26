@@ -105,7 +105,10 @@ pub(super) fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
     Ok(file)
 }
 
-fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
+#[path = "windows_sandbox_helpers.rs"]
+mod helper_staging;
+
+pub(super) fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
     let test_exe = std::env::current_exe().context("resolve current Windows test executable")?;
     let test_exe_dir = test_exe
         .parent()
@@ -124,21 +127,13 @@ fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
         let helper = codex_utils_cargo_bin::cargo_bin(helper_name)?;
         let file_name = Path::new(helper_name).with_extension("exe");
         let destination = resources_dir.join(file_name);
-        if let Err(err) = std::fs::copy(&helper, &destination) {
-            // A sandbox helper can briefly remain alive after the sandboxed
-            // command exits. Bazel may retry the test while that process still
-            // has the staged executable open, so keep the already-staged copy.
-            if err.kind() == std::io::ErrorKind::PermissionDenied && destination.exists() {
-                continue;
-            }
-            return Err(err).with_context(|| {
-                format!(
-                    "stage Windows sandbox helper {} at {}",
-                    helper.display(),
-                    destination.display()
-                )
-            });
-        }
+        helper_staging::stage_helper(&helper, &destination).with_context(|| {
+            format!(
+                "stage Windows sandbox helper {} at {}",
+                helper.display(),
+                destination.display()
+            )
+        })?;
     }
     Ok(())
 }
@@ -302,7 +297,7 @@ async fn windows_elevated_enforces_deny_read_and_protects_setup_marker() -> anyh
     let bundled_skill_dir = user_profile.path().join(".codex/plugins/cache");
     std::fs::create_dir_all(&bundled_skill_dir)?;
     let bundled_skill = bundled_skill_dir.join("SKILL.md");
-    let setup_marker = codex_home.path().join(".sandbox").join("setup_marker.json");
+    let setup_marker = codex_windows_sandbox::setup_marker_path(codex_home.path());
     std::fs::write(&glob_secret, "glob secret\n")?;
     std::fs::write(&public, "public ok\n")?;
     std::fs::write(&bundled_skill, "bundled skill ok\n")?;

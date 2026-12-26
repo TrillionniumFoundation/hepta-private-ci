@@ -8,6 +8,19 @@ use codex_hepta_types::StableId;
 
 use crate::SharedFeatureBatchV1;
 
+#[path = "cell_head_partition.rs"]
+mod partition;
+pub use partition::CellHeadPartitionErrorV1;
+
+#[path = "cell_head_shards.rs"]
+mod shards;
+pub use shards::CellHeadColumnShardV1;
+pub use shards::CellHeadFeatureSliceV1;
+pub use shards::CellHeadMergeContextV1;
+pub use shards::CellHeadMergePlanV1;
+pub use shards::CellHeadPartialErrorV1;
+pub use shards::CellHeadPartialV1;
+
 const CELL_HEAD_Q24_SCALE: i128 = 1_i128 << 24;
 
 /// Maximum magnitude accepted for Q24 inputs, parameters, and outputs.
@@ -37,6 +50,18 @@ pub struct CellHeadV1 {
     action_width: usize,
     weights_q24: Arc<[i64]>,
     bias_q24: Arc<[i64]>,
+    abstain_threshold_q24: i64,
+}
+
+/// Borrowed metadata shared by monolithic and owned-shard output construction.
+#[derive(Clone, Copy)]
+struct CellHeadHeaderV1<'a> {
+    cell_id: &'a StableId,
+    generation: Generation,
+    encoder_digest: Digest32,
+    head_digest: Digest32,
+    input_width: usize,
+    action_width: usize,
     abstain_threshold_q24: i64,
 }
 
@@ -144,18 +169,8 @@ impl CellHeadV1 {
         &self,
         batch: &SharedFeatureBatchV1,
     ) -> Result<CellHeadOutputV1, CellHeadError> {
-        if batch.encoder_digest() != self.encoder_digest {
-            return Err(CellHeadError::EncoderBindingMismatch);
-        }
-        if batch.generation() != self.generation {
-            return Err(CellHeadError::GenerationMismatch);
-        }
-        let features = batch
-            .features_for_cell(&self.cell_id)
-            .ok_or(CellHeadError::CellNotInBatch)?;
-        if features.len() != self.input_width {
-            return Err(CellHeadError::FeatureWidthMismatch);
-        }
+        let header = self.header();
+        let features = header.features_for_batch(batch)?;
 
         let row_count = self.action_width + 2;
         let mut scores = Vec::with_capacity(row_count);
@@ -183,7 +198,49 @@ impl CellHeadV1 {
             }
             scores.push(score);
         }
+        header.finish_output(batch.input_digest(), batch.feature_digest(), scores)
+    }
 
+    fn header(&self) -> CellHeadHeaderV1<'_> {
+        CellHeadHeaderV1 {
+            cell_id: &self.cell_id,
+            generation: self.generation,
+            encoder_digest: self.encoder_digest,
+            head_digest: self.head_digest,
+            input_width: self.input_width,
+            action_width: self.action_width,
+            abstain_threshold_q24: self.abstain_threshold_q24,
+        }
+    }
+}
+
+impl CellHeadHeaderV1<'_> {
+    fn features_for_batch<'a>(
+        &self,
+        batch: &'a SharedFeatureBatchV1,
+    ) -> Result<&'a [i64], CellHeadError> {
+        if batch.encoder_digest() != self.encoder_digest {
+            return Err(CellHeadError::EncoderBindingMismatch);
+        }
+        if batch.generation() != self.generation {
+            return Err(CellHeadError::GenerationMismatch);
+        }
+        let features = batch
+            .features_for_cell(self.cell_id)
+            .ok_or(CellHeadError::CellNotInBatch)?;
+        if features.len() != self.input_width {
+            return Err(CellHeadError::FeatureWidthMismatch);
+        }
+
+        Ok(features)
+    }
+
+    fn finish_output(
+        &self,
+        input_digest: Digest32,
+        feature_digest: Digest32,
+        scores: Vec<i64>,
+    ) -> Result<CellHeadOutputV1, CellHeadError> {
         let value_q24 = scores[self.action_width];
         let uncertainty_q24 = scores[self.action_width + 1];
         if uncertainty_q24 < 0 {
@@ -194,7 +251,8 @@ impl CellHeadV1 {
         let abstain = uncertainty_q24 > self.abstain_threshold_q24;
         let action_digest = canonical_cell_head_action_digest_v1(
             self,
-            batch,
+            input_digest,
+            feature_digest,
             action_logits_q24.as_ref(),
             value_q24,
             uncertainty_q24,
@@ -276,8 +334,9 @@ pub fn canonical_cell_head_digest_v1(
 }
 
 fn canonical_cell_head_action_digest_v1(
-    head: &CellHeadV1,
-    batch: &SharedFeatureBatchV1,
+    head: &CellHeadHeaderV1<'_>,
+    input_digest: Digest32,
+    feature_digest: Digest32,
     action_logits_q24: &[i64],
     value_q24: i64,
     uncertainty_q24: i64,
@@ -285,12 +344,12 @@ fn canonical_cell_head_action_digest_v1(
 ) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(b"hepta.neuron.cell-head.action.v1");
-    push_id(&mut bytes, &head.cell_id);
+    push_id(&mut bytes, head.cell_id);
     bytes.extend_from_slice(&head.generation.get().to_be_bytes());
     bytes.extend_from_slice(head.encoder_digest.as_array());
     bytes.extend_from_slice(head.head_digest.as_array());
-    bytes.extend_from_slice(batch.input_digest().as_array());
-    bytes.extend_from_slice(batch.feature_digest().as_array());
+    bytes.extend_from_slice(input_digest.as_array());
+    bytes.extend_from_slice(feature_digest.as_array());
     push_q24_vector(&mut bytes, action_logits_q24);
     bytes.extend_from_slice(&value_q24.to_be_bytes());
     bytes.extend_from_slice(&uncertainty_q24.to_be_bytes());

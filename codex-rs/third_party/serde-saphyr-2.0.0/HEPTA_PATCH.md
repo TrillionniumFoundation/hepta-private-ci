@@ -12,8 +12,9 @@ unchanged. Without the new feature, the published scalar behavior is preserved;
 a separate actual test verifies mixed-case boolean/null, uppercase radix,
 underscored integer and large-integer inference in that mode.
 
-The compatibility changes are confined to `src/parse_scalars.rs` and
-`src/de/deserializer.rs`:
+The scalar compatibility changes are in `src/parse_scalars.rs` and
+`src/de/deserializer.rs`. Typed manifest checks use the feature-gated
+`src/de/hepta_typed.rs` module registered by `src/de/mod.rs`:
 
 - Strict boolean and null inference uses the exact spellings accepted by the
   previous manifest parser. Arbitrary mixed case remains a string.
@@ -40,6 +41,52 @@ dependency was removed, and all nine utility tests passed with a locked graph
 containing neither `serde_yaml` nor `unsafe-libyaml`. One additional isolated
 no-feature test passed five upstream-default checks. Every invocation used the
 repository's `just test` entrypoint and the existing compatibility target cache.
+
+## Typed manifest follow-up
+
+The existing feature also enforces the typed contracts used by skill metadata.
+The metadata loader still calls `codex_utils_yaml::from_str_strict`; its
+`callback_port: Option<u16>` now rejects quoted numeric text, including quoted
+`!!int` values, instead of silently accepting a different scalar type. The same
+style rule applies to the public wrapper's `u32` path. Plain supported integer
+spellings, range checks, optional nulls and the historical explicitly tagged
+literal-block integer form remain supported.
+
+Typed unit enums accept a named scalar or a matching local variant tag with a
+plain null payload in the non-strict entrypoint. Non-null payloads, quoted null,
+collections, a non-specific `!` selector and the historical single-entry mapping
+form are rejected. The strict entrypoint continues to reject unsupported local
+tags before typed dispatch.
+
+For untyped values, a local application tag such as `!int` does not force a
+quoted value through YAML's resolved core integer type. The private `Tagged<Kind>`
+projection retains the original application tag and anchor events, including
+alias values. Resolved core tags such as `!!int` and `!!float` still require
+their declared type. No event stream is copied or replaced for these checks.
+
+Some historical typed outcomes deliberately remain different:
+
+- Current typed `String` rejects null and incompatible explicit core type tags.
+  Quoted null text, `!!str` empty text and `Option<String>` null remain distinct.
+  Empty sequences/maps and application-tagged empty values keep their current
+  behavior.
+- The current duplicate-key error policy remains in force for typed maps as well
+  as the private projection. Historical last-wins behavior is not restored.
+  Distinct resolved application tag URIs remain distinct key identities.
+- Current explicit boolean handling is preserved, including quoted `!!bool`
+  values. Unsupported-tag rejection is unchanged.
+
+The maximum depth remains 64. Existing event, scalar-byte and alias replay
+budgets, recursive-alias errors, UTF-8 checks and multi-document rejection are
+unchanged. With `hepta-legacy-scalars` disabled, the new typed checks are absent.
+
+The existing nine utility tests and all 37 frozen golden cases are unmodified.
+Eleven additional utility cases map the historical typed contracts and the
+retained stricter behavior; four metadata cases exercise the actual skill types,
+dependency resolution, product policy, field alias and callback-port validation.
+These new regressions and consumer builds still require the original native
+validation. The successful runs described above apply to the earlier scalar-only
+candidate and are not a result for this typed follow-up.
 
 This is bounded compatibility evidence. It does not claim equivalence for every
 YAML grammar or target type. Full consumer regressions, coherent Cargo/Bazel locks,

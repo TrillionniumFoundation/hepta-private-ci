@@ -26,7 +26,7 @@ jobs:
   qualification:
     name: Architecture convergence (${{ matrix.lane }})
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -38,6 +38,64 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 1
           persist-credentials: false
+      - name: Pin GitHub prospective merge qualification
+        if: matrix.lane == 'base-merge'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$PR_NUMBER"
+          selection="$RUNNER_TEMP/hepta-command-records/prospective-selection"
+          mkdir -p "$selection"
+          # The event base can be older than GitHub's current prospective merge.
+          # Preserve it as provenance, then freeze one new qualification tuple.
+          # This metadata selection is not a passing test or merge permission.
+          jq -n --arg source "$SOURCE_SHA" --arg base "$BASE_SHA" \
+            --arg pr "$PR_NUMBER" --arg repository "$REPO" \
+            '{schema:"hepta-prospective-selection-event-v1", event_source:$source,
+              event_base:$base, pull_request:$pr, repository:$repository,
+              execution_qualified:false}' > "$selection/event.json"
+          gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge" \
+            > "$selection/ref.json" 2> "$selection/ref.stderr"
+          actual_sha="$(jq -er '.object.sha' "$selection/ref.json")"
+          [[ "$actual_sha" =~ ^[0-9a-f]{40}$ ]]
+          jq -e '.object.type == "commit"' "$selection/ref.json" >/dev/null
+          gh api "repos/$REPO/git/commits/$actual_sha" \
+            > "$selection/commit.json" 2> "$selection/commit.stderr"
+          commit_json="$(cat "$selection/commit.json")"
+          response_sha="$(jq -er '.sha' <<<"$commit_json")"
+          actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
+          mapfile -t parents < <(jq -r '.parents[].sha' <<<"$commit_json")
+          jq -n --arg source "$SOURCE_SHA" --arg base "$BASE_SHA" \
+            --arg actual "$actual_sha" --arg response "$response_sha" \
+            --arg tree "$actual_tree" \
+            --argjson parents "$(jq '.parents | map(.sha)' <<<"$commit_json")" \
+            '{schema:"hepta-prospective-selection-v1", event_source:$source,
+              event_base:$base, github_merge_sha:$actual, response_sha:$response,
+              qualified_base:$parents[0], qualified_source:$parents[1],
+              github_merge_tree:$tree, actual_parents:$parents,
+              two_parents:($parents|length==2), source_matches_event:($parents[1]==$source),
+              execution_qualified:false, current_main_exemption:false}' > "$selection/selection.json"
+          cat "$selection/selection.json"
+          test "$response_sha" = "$actual_sha"
+          [[ "$actual_tree" =~ ^[0-9a-f]{40}$ ]]
+          if ! test "${#parents[@]}" -eq 2; then
+            echo "::error::Prospective qualification requires exactly two ordered parents"
+            exit 1
+          fi
+          [[ "${parents[0]}" =~ ^[0-9a-f]{40}$ ]]
+          if ! test "${parents[1]}" = "$SOURCE_SHA"; then
+            echo "::error::Prospective qualification source differs from the frozen event source"
+            exit 1
+          fi
+          # All following history, identity, tree and native checks use this
+          # fixed tuple. A later main change requires a new qualification before
+          # final integration; it never changes this lane's recorded identity.
+          printf 'BASE_SHA=%s\nHEPTA_PINNED_GITHUB_MERGE_SHA=%s\n' \
+            "${parents[0]}" "$actual_sha" >> "$GITHUB_ENV"
       - name: Fetch exact qualification history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,6 +105,9 @@ jobs:
           args=(--full-history --commit "$SOURCE_SHA")
           if [[ -n "$BASE_SHA" && ! "$BASE_SHA" =~ ^0+$ ]]; then
             args+=(--commit "$BASE_SHA")
+          fi
+          if [[ -n "${HEPTA_PINNED_GITHUB_MERGE_SHA:-}" ]]; then
+            args+=(--commit "$HEPTA_PINNED_GITHUB_MERGE_SHA")
           fi
           python3 scripts/hepta_ci_history.py "${args[@]}"
       - name: Verify GitHub prospective merge ref matches this exact candidate
@@ -59,17 +120,43 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$PR_NUMBER"
-          # Record the exact event identity before any network call: even
+          # Record the exact qualification identity before any network call: even
           # stale/missing GitHub merge refs must leave a non-authorizing
           # diagnostic artifact instead of an opaque exit 1 / empty upload.
-          mkdir -p "$RUNNER_TEMP/hepta-command-records"
+          identity="$RUNNER_TEMP/hepta-command-records/merge-identity"
+          mkdir -p "$identity"
           identity_log="$RUNNER_TEMP/hepta-command-records/prospective-merge-identity.txt"
           printf 'evidence_type=diagnostic_only\npr_number=%s\nsource_sha=%s\nbase_sha=%s\n' \
             "$PR_NUMBER" "$SOURCE_SHA" "$BASE_SHA" > "$identity_log"
-          ref_json="$(gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge")"
-          actual_sha="$(jq -er '.object.sha' <<<"$ref_json")"
-          commit_json="$(gh api "repos/$REPO/git/commits/$actual_sha")"
+          jq -n --arg source "$SOURCE_SHA" --arg base "$BASE_SHA" \
+            --arg pr "$PR_NUMBER" --arg repository "$REPO" \
+            '{schema:"hepta-prospective-merge-observation-v1", expected_source:$source,
+              expected_base:$base, pull_request:$pr, repository:$repository,
+              current_ref_is_not_historical_run_evidence:true}' > "$identity/expected.json"
+          if [[ -n "${HEPTA_PINNED_GITHUB_MERGE_SHA:-}" ]]; then
+            [[ "$HEPTA_PINNED_GITHUB_MERGE_SHA" =~ ^[0-9a-f]{40}$ ]]
+            selection="$RUNNER_TEMP/hepta-command-records/prospective-selection"
+            cp "$selection/ref.json" "$identity/ref.json"
+            cp "$selection/ref.stderr" "$identity/ref.stderr"
+          else
+            gh api "repos/$REPO/git/ref/pull/$PR_NUMBER/merge" \
+              > "$identity/ref.json" 2> "$identity/ref.stderr"
+          fi
+          actual_sha="$(jq -er '.object.sha' "$identity/ref.json")"
+          if [[ -n "${HEPTA_PINNED_GITHUB_MERGE_SHA:-}" ]]; then
+            test "$actual_sha" = "$HEPTA_PINNED_GITHUB_MERGE_SHA"
+          fi
+          gh api "repos/$REPO/git/commits/$actual_sha" \
+            > "$identity/commit.json" 2> "$identity/commit.stderr"
+          commit_json="$(cat "$identity/commit.json")"
           mapfile -t parents < <(jq -r '.parents[].sha' <<<"$commit_json")
+          jq -n --arg source "$SOURCE_SHA" --arg base "$BASE_SHA" \
+            --arg actual "$actual_sha" --argjson parents "$(jq '.parents | map(.sha)' <<<"$commit_json")" \
+            '{schema:"hepta-prospective-merge-parents-v1", expected_source:$source,
+              expected_base:$base, actual_commit:$actual, actual_parents:$parents,
+              two_parents:($parents|length==2), base_matches:($parents[0]==$base),
+              source_matches:($parents[1]==$source)}' > "$identity/parents.json"
+          cat "$identity/parents.json"
           printf 'actual_merge_sha=%s\nactual_parent_count=%s\n' \
             "$actual_sha" "${#parents[@]}" >> "$identity_log"
           if ! test "${#parents[@]}" -eq 2; then
@@ -79,7 +166,7 @@ jobs:
           printf 'actual_base_sha=%s\nactual_source_sha=%s\n' \
             "${parents[0]}" "${parents[1]}" >> "$identity_log"
           if ! test "${parents[0]}" = "$BASE_SHA"; then
-            echo "::error title=Architecture base SHA drift::Frozen event base $BASE_SHA differs from live GitHub merge base ${parents[0]}; reject this event and requalify the new exact base"
+            echo "::error title=Architecture base SHA drift::Frozen qualification base $BASE_SHA differs from the pinned GitHub merge base ${parents[0]}; reject this candidate and requalify the new exact base"
             exit 1
           fi
           if ! test "${parents[1]}" = "$SOURCE_SHA"; then
@@ -87,7 +174,17 @@ jobs:
             exit 1
           fi
           actual_tree="$(jq -er '.tree.sha' <<<"$commit_json")"
-          if ! expected_tree="$(git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA")"; then
+          merge_status=0
+          LC_ALL=C git merge-tree --write-tree "$BASE_SHA" "$SOURCE_SHA" \
+            > "$identity/merge-tree.stdout" 2> "$identity/merge-tree.stderr" || merge_status=$?
+          expected_tree="$(cat "$identity/merge-tree.stdout")"
+          jq -n --arg actual "$actual_tree" --arg expected "$expected_tree" \
+            --argjson command_exit "$merge_status" \
+            '{schema:"hepta-prospective-merge-tree-v1", actual_tree:$actual,
+              expected_tree:$expected, merge_tree_exit:$command_exit,
+              matches:($command_exit==0 and $actual==$expected)}' > "$identity/tree.json"
+          cat "$identity/tree.json"
+          if ! test "$merge_status" -eq 0; then
             echo "::error title=Architecture merge tree computation failed::Cannot construct the frozen source/base merge; keep this gate failed"
             exit 1
           fi
@@ -129,6 +226,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/hepta-command-records"
           python3 -m unittest -v scripts.tests.test_hepta_ci_candidate
+          python3 -m unittest -v scripts.test_hepta_exact_pr_ci
           python3 scripts/hepta_ci_candidate.py --source "$SOURCE_SHA" --tested "$TESTED_SHA" --base "$BASE_SHA" --lane "$LANE" --github-output "$GITHUB_OUTPUT" | tee "$RUNNER_TEMP/hepta-command-records/candidate-tree.json"
       - name: Select affected architecture boundaries
         id: scope
@@ -153,7 +251,7 @@ jobs:
       - name: Repository-control rejection regressions
         run: |
           set -euo pipefail
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/repository-controls.json" --minimum-tests 1 -- python3 -m unittest -v scripts.tests.test_hepta_repository_controls scripts.test_hepta_control_hardening scripts.test_hepta_candidate_transport_workflow scripts.test_hepta_merge_identity_records
       - name: Prepare native prerequisites
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         run: |
@@ -165,16 +263,21 @@ jobs:
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
       - name: Expose DotSlash for existing integration tests
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Install the locked Rust compiler and check components
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        with:
+          components: rustfmt,clippy
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         with:
           tool: just@1.51.0,nextest@0.9.103
       - name: Resolve verified V8 artifacts
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
@@ -209,6 +312,90 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-types
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-scale.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve -- --ignored --nocapture --test-threads=1
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-microbatch-4096.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core --lib --run-ignored only -E 'test(=scaling_tests::workload_64_256_1024_4096_scope_cells)' --test-threads 1 --retries 0
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-durable-4096.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core --lib --run-ignored only -E 'test(=durable_control::scaling_tests::durable_writer_reopen_64_256_1024_4096_scope_history)' --test-threads 1 --retries 0
+      - name: Four-mode CellSplit comparison regressions
+        run: python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-comparison-tests.json" --minimum-tests 1 -- python3 -m unittest discover -s .github/scripts -p 'test_hepta_cell_split_perf_gate.py' -v
+      - name: Frozen-source CellSplit measurement capture regressions
+        run: python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-capture-tests.json" --minimum-tests 1 -- python3 -m unittest discover -s .github/scripts -p 'test_hepta_cell_split_matrix_capture.py' -v
+      - name: Build verified runtime binaries for complete serving libraries
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        env:
+          PYTHONPATH: scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+
+          packages = ["codex-hepta-infer-worker-host", "codex-hepta-agentd", "codex-hepta-neuron"]
+          workspace = Path.cwd() / "codex-rs"
+          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-command-records" / "cell-split-runtime-binaries.json"
+          artifacts = build_binaries(workspace, binary_plan(packages), output)
+          environment = test_environment(artifacts, packages, {})
+          output.write_text(json.dumps(artifacts, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              for key, value in sorted(environment.items()):
+                  if any(char in key + value for char in "\r\n") or "=" in key:
+                      raise ValueError("runtime environment record is malformed")
+                  stream.write(f"{key}={value}\n")
+          PY
+      - name: Complete signed serving and CellSplit library regressions
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path codex-rs/Cargo.toml -p codex-hepta-contracts -p codex-hepta-neuron -p codex-hepta-agentd -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-cell-roles -p codex-hepta-evidence -p codex-hepta-operator-acceptance -p codex-hepta-supervisor -p codex-hepta-intelligence-eval -- --check
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-serving-libraries.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-neuron -p codex-hepta-cell-roles -p codex-hepta-contracts -p codex-hepta-infer-worker-host -p codex-hepta-agentd -p codex-hepta-evidence -p codex-hepta-operator-acceptance -p codex-hepta-intelligence-eval -p codex-hepta-supervisor --lib --retries 0
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-operator-binary.json" --minimum-tests 0 -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operator-acceptance --bin hepta-operator-acceptance
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/live-cns-split-kernel-full-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --lib --retries 0
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-real-journal-effect-port-full-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --features cell-split-supervisor-port --lib --retries 0
+      - name: Original serving and CellSplit scope minimums
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-neuron-mechanism.json" --minimum-tests 1 -- just test --locked -p codex-hepta-neuron --lib -E 'test(/runtime::tests/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/role-control-durable-cas.json" --minimum-tests 1 -- just test --locked -p codex-hepta-cell-roles --lib -E 'test(/control_owner/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-final-use-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-contracts --lib -E 'test(/final_use::tests/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-batch-worker.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib -E 'test(/batched_neuron/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/model-worker-index.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib -E 'test(/model_worker/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-ndu-reader.json" --minimum-tests 1 -- just test --locked -p codex-hepta-agentd --lib -E 'test(/neuron_ndu_read/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-agentd-neuron.json" --minimum-tests 1 -- just test --locked -p codex-hepta-agentd --lib -E 'test(/neuron_runtime/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/metrics-group-commit.json" --minimum-tests 1 -- just test --locked -p codex-hepta-evidence --lib -E 'test(/metrics_/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-durable-execution-owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_execution_owner/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-online-minimum-lock.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_observer_minimum/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-cli.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_execution_cli/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_execution_owner/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-signed-rpc-port.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_effect_rpc/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-effect-service.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_effect_service/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-artifact-cas.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_artifact_cas/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-child-state-cas.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_child_state_cas/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-cns-cutover.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_cns_cutover/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-supervisor-fence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_supervisor_fence/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-observer-join.json" --minimum-tests 2 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/observer_join/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-observer-deep.json" --minimum-tests 2 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/deep_observer/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-independent-minimum.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_observer_minimum/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-monotonic-frontier.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/monotonic_frontier/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-monotonic-rpc.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_monotonic_rpc/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-independent-high-water-join.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/production_deep_join_requires_fresh_independent_minimum_store/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-online-minimum-join.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/production_deep_join_requires_fresh_independent_minimum_store/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-target-host-evidence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_target_host_evidence/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-target-host-runtime.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_target_host_runtime/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/live-cns-split-kernel.json" --minimum-tests 1 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --lib -E 'test(/cell_split_cns_runtime_port/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-cell-split-journal-finalization.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --lib -E 'test(/cell_split_finalization/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-real-journal-effect-port.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --features cell-split-supervisor-port --lib -E 'test(/real_journal_port/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-automation.json" --minimum-tests 1 -- just test --locked -p codex-hepta-intelligence-eval --lib -E 'test(/cell_split_automation/)' --retries 0 --no-capture
+      - name: Original inference target compilation and safety lints
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-all-targets.json" --minimum-tests 0 -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-safety-clippy.json" --minimum-tests 0 -- cargo clippy --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
       - name: Durable operation and external-effect recovery
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
         run: |
@@ -311,9 +498,9 @@ jobs:
 
   required:
     name: Architecture required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: qualification
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Require both exact-candidate lanes

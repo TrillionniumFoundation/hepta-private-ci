@@ -28,6 +28,24 @@ use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
 
+fn observe_sqlite_startup_phase(phase: &'static str, elapsed: Duration) {
+    use std::io::Write as _;
+
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if !*ENABLED.get_or_init(|| {
+        std::env::var_os("HEPTA_SQLITE_STARTUP_PHASES").as_deref()
+            == Some(std::ffi::OsStr::new("1"))
+    }) {
+        return;
+    }
+    let process_id = std::process::id();
+    let elapsed_us = elapsed.as_micros();
+    let _ = writeln!(
+        std::io::stdout().lock(),
+        "SQLITE_STARTUP phase={phase} pid={process_id} elapsed_us={elapsed_us}"
+    );
+}
+
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
         .foreign_keys(true)
@@ -35,6 +53,27 @@ fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptio
         .synchronous(SqliteSynchronous::Full)
         .pragma("recursive_triggers", "ON"))
 }
+
+fn durable_evidence_path_options(path: &Path) -> SqliteConnectOptions {
+    SqliteConnectOptions::new()
+        .filename(path)
+        .create_if_missing(true)
+        .journal_mode(SqliteJournalMode::Wal)
+        .synchronous(SqliteSynchronous::Full)
+        .foreign_keys(true)
+        // REPLACE performs an implicit DELETE. Its delete triggers run only
+        // with recursive triggers enabled; do not depend on build defaults.
+        // Set this on connection creation so every pool reconnect is fenced.
+        .pragma("recursive_triggers", "ON")
+        .busy_timeout(Duration::from_secs(5))
+        .log_statements(LevelFilter::Off)
+}
+
+#[path = "sqlite_commit_guard.rs"]
+mod commit_guard;
+
+#[path = "sqlite_resource_custody.rs"]
+mod resource_custody;
 
 const LOGS_DB_FILENAME: &str = "logs_2.sqlite";
 const GOALS_DB_FILENAME: &str = "goals_1.sqlite";
@@ -134,6 +173,17 @@ impl SqliteConfig {
 
     pub fn new_for_testing(sqlite_home: AbsolutePathBuf) -> Self {
         Self::from_sqlite_home(sqlite_home)
+    }
+
+    /// Open a private in-memory SQLite pool for isolated schema test fixtures.
+    ///
+    /// The single connection preserves SQLite's per-connection in-memory state.
+    /// This never supplies durable storage or production authority.
+    pub async fn open_in_memory_pool_for_testing() -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(1)
+            .connect("sqlite::memory:")
+            .await
     }
 
     pub fn home(&self) -> &Path {
@@ -294,10 +344,14 @@ impl SqliteConfig {
             .auto_vacuum(SqliteAutoVacuum::Incremental)
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
-        SqlitePoolOptions::new()
+        observe_sqlite_startup_phase("runtime-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = SqlitePoolOptions::new()
             .max_connections(5)
             .connect_with(options)
-            .await
+            .await;
+        observe_sqlite_startup_phase("runtime-pool-return", startup_started.elapsed());
+        result
     }
 
     /// Open an append-only evidence database with full synchronous durability.
@@ -306,20 +360,80 @@ impl SqliteConfig {
     /// not route authoritative corruption through the rebuildable state-DB
     /// recovery path.
     pub async fn open_durable_evidence_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
+        let options = durable_evidence_path_options(path);
+        observe_sqlite_startup_phase("evidence-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = SqlitePoolOptions::new()
+            .max_connections(5)
+            .connect_with(options)
+            .await;
+        observe_sqlite_startup_phase("evidence-pool-return", startup_started.elapsed());
+        result
+    }
+
+    /// Open an evidence pool with a mandatory owner-provided commit predicate.
+    ///
+    /// The same callback is installed on every initial and replacement connection.
+    /// It must be bounded and nonblocking; returning false rejects both explicit
+    /// and implicit commits. This covers this pool, not independently opened pools.
+    pub async fn open_durable_evidence_pool_guarded<F>(
+        &self,
+        path: &Path,
+        commit_allowed: F,
+    ) -> Result<SqlitePool, Error>
+    where
+        F: Fn() -> bool + Send + Sync + 'static,
+    {
+        let options = durable_evidence_path_options(path);
+        observe_sqlite_startup_phase("evidence-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = commit_guard::pool_options(commit_allowed)
+            .connect_with(options)
+            .await;
+        observe_sqlite_startup_phase("evidence-pool-return", startup_started.elapsed());
+        result
+    }
+
+    /// Coordinate every new and reused connection before owner code receives
+    /// it. The synchronous commit predicate remains the final commit boundary.
+    /// Each poll must be bounded, nonblocking, and must not re-enter this pool.
+    /// A failed protected transition must permanently close the supplied gate.
+    pub async fn open_coordinated_durable_evidence_pool<F, C, Fut>(
+        &self,
+        path: &Path,
+        commit_allowed: F,
+        before_checkout: C,
+    ) -> Result<SqlitePool, Error>
+    where
+        F: Fn() -> bool + Send + Sync + 'static,
+        C: Fn() -> Fut + Send + Sync + 'static,
+        Fut: std::future::Future<Output = ()> + Send + 'static,
+    {
+        let options = durable_evidence_path_options(path);
+        observe_sqlite_startup_phase("evidence-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = commit_guard::coordinated_pool_options(commit_allowed, before_checkout)
+            .connect_with(options)
+            .await;
+        observe_sqlite_startup_phase("evidence-pool-return", startup_started.elapsed());
+        result
+    }
+
+    /// Open an existing owner for observation without checkout-driven Dirty.
+    /// Every connection is physically read-only and rejects all commits,
+    /// including replacement connections. Reads must roll back; publication
+    /// uses the separate lock-only barrier rather than READONLY BEGIN IMMEDIATE.
+    pub async fn open_durable_observation_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
         let options = SqliteConnectOptions::new()
             .filename(path)
-            .create_if_missing(true)
-            .journal_mode(SqliteJournalMode::Wal)
+            .create_if_missing(false)
+            .read_only(true)
             .synchronous(SqliteSynchronous::Full)
             .foreign_keys(true)
-            // REPLACE performs an implicit DELETE. Its delete triggers run only
-            // with recursive triggers enabled; do not depend on build defaults.
-            // Set this on connection creation so every pool reconnect is fenced.
             .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
-        SqlitePoolOptions::new()
-            .max_connections(5)
+        commit_guard::pool_options(|| false)
             .connect_with(options)
             .await
     }

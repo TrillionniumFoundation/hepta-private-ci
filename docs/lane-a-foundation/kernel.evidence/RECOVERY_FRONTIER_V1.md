@@ -35,8 +35,10 @@ accepts canonical JSON with:
   - `qualificationMaxSeq`: greatest `qualification_evidence.seq`;
   - `qualificationFrontierSha256`: rolling digest over ordered
     `(seq,evidence_id,envelope_sha256)`;
-  - `authbusReplayFrontierSha256`: rolling digest over the complete bounded
-    AuthBus replay high-water projection;
+  - `authbusReplayFrontierSha256`: rolling digest over the complete live
+    AuthBus replay high-water projection. A store bound to the PQ profile also
+    commits its current issuer floor, owner policy and every retained retirement
+    tombstone under the same database transaction;
 - `sourceCommit` and `sourceTree` for the source qualification object bound
   by the checkpoint publisher;
 - `createdAtUnixMs`;
@@ -146,3 +148,67 @@ Production qualification must inject at least:
 Every ambiguous post-CAS outcome ends in `recovery_required` until an
 authenticated frontier read resolves it. No fault path may manufacture a
 supported evidence disposition.
+
+## 8. Schema upgrades and replacement checkpoints
+
+A schema upgrade changes the signed migration-set commitment even when it
+preserves every existing evidence row. In particular, restoring migrations
+`0013` through `0016` into a database that already applied `0018` and `0019`
+adds entries to the ordered migration ledger. The final migration set is
+`0001` through `0016`, followed by `0018` and `0019`; there is no `0017`.
+The previous migration
+descriptions, checksums, time floor and V1 outbox data remain intact; the old
+signed snapshot still cannot authorize the upgraded image.
+
+The same replacement-checkpoint procedure is required when an intermediate
+release already applied `0013` through `0015` and then adds `0016`: the
+ordered migration ledger changes again.
+
+Use the existing backup publication and startup protocols for this transition:
+
+1. Fence product writes and authenticate the latest independent frontier
+   generation `N`. Validate the pre-upgrade image against that exact frontier
+   using its qualified prior reader. Keep the accepted predecessor image and
+   its independently retained frontier available through the transition.
+2. Upgrade a consistent candidate image with the exact selected release.
+   `HeptaEvidenceStore::open` applies the missing migrations; it does not
+   publish or sign an external checkpoint. Verify the old migration tuples,
+   existing store identity, qualification rows, replay history, V1 outbox
+   fields and monotonic time floor after upgrade.
+3. Obtain the upgraded image's complete `recovery_snapshot()`. Supply that
+   snapshot and the exact release commit/tree to the independent checkpoint
+   owner. A locally computed snapshot is a publication proposal and acquires
+   no signing authority by being read from the database.
+4. Publish generation `N+1` for the same `storeId` through the existing
+   authenticated compare-and-swap protocol. Require durable acknowledgement
+   before selecting the upgraded image and its replacement signed frontier
+   for product startup.
+5. Fetch the authenticated latest frontier and trust again, then start Agentd
+   with the upgraded image. The existing signature verifier and
+   `bind_recovery_store_id_at_snapshot` must accept the complete new snapshot
+   atomically. An existing store identity must remain unchanged.
+6. Unfence product writes only after that admission succeeds. A retained old
+   signature, an unchanged generation with a different snapshot, or an
+   uncertain publication outcome does not complete this procedure.
+
+Before the CAS, a failed upgrade remains an offline candidate. After any
+uncertain CAS or acknowledgement, re-read the independent frontier and select
+only the image it actually authorizes; do not infer the outcome from local
+process exit or replace the signed migration digest by hand. Once `N+1` is
+durably published, restoring the old image against that frontier must fail.
+A schema rollback follows the forward recovery rule in section 5.
+
+The local migration qualification uses the real prior migration ledger and
+the prior snapshot reader, rejects the old snapshot both immediately and
+after reopening, and exercises explicit binding to the newly observed snapshot.
+The Agentd product gate independently exercises strict signed-frontier
+admission and rejection of a valid older image. Both gates must execute on
+the final candidate. The independent service's latest-read, CAS and durable
+acknowledgement requirements in section 6 remain part of deployment
+qualification.
+
+Retirement tombstones remain permanent inputs to the AuthBus frontier.
+The implementation reads ordered history incrementally using the existing
+digest builder; the live issuer/replay capacities do not impose a retention
+limit on past epochs. This bounds application accumulation of that history,
+while the enumeration work still grows with the number of retained rows.

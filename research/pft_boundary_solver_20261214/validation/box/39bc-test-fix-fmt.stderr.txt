@@ -1,0 +1,52 @@
+From https://github.com/TrillionniumFoundation/hepta-private-ci
+ * branch              39bc0180232acf033cd6ea1ca5d2d5093509c187 -> FETCH_HEAD
+ * branch              c43def49cfc0cd4bc1a6e681094d55411c7a9865 -> FETCH_HEAD
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  e0ae2258 Document native moment solve and cover correlated features
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> e0ae2258
+
+HEAD is now at 39bc0180 Analyze CellHead output range over explicit encoder-owned feature boxes
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: in config file .config/nextest.toml, ignoring unknown configuration keys:  profile.local.inherits
+warning: patch `imbl v6.1.0 (/run/user/1000/pft-rust-staging-20261214-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling codex-hepta-neuron v0.0.0 (/run/user/1000/pft-rust-staging-20261214-v1/repo/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.79s
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+────────────
+ Nextest run ID f376e10e-f3b9-465c-a357-62f11da0082b with nextest profile: local
+    Starting 9 tests across 6 binaries (318 tests skipped)
+        PASS [   0.002s] (1/9) codex-hepta-neuron cell_head_box::tests::fractional_terms_are_accumulated_before_division
+        PASS [   0.002s] (2/9) codex-hepta-neuron cell_head_box::tests::constructor_rejects_invalid_declarations_and_digest_binds_the_claim
+        PASS [   0.003s] (3/9) codex-hepta-neuron cell_head_box::tests::explicit_domain_changes_whether_the_ridge_counterexample_fits
+        PASS [   0.003s] (4/9) codex-hepta-neuron cell_head_box::tests::exhaustive_integer_box_matches_the_real_native_consumer
+        PASS [   0.002s] (5/9) codex-hepta-neuron cell_head_box::tests::head_and_batch_bindings_are_checked_independently_of_box_membership
+        PASS [   0.002s] (6/9) codex-hepta-neuron cell_head_box::tests::negative_uncertainty_accumulator_can_truncate_to_zero
+        PASS [   0.002s] (7/9) codex-hepta-neuron cell_head_box::tests::signed_output_boundaries_use_one_truncation_toward_zero
+        PASS [   0.002s] (8/9) codex-hepta-neuron cell_head_box::tests::value_and_uncertainty_rows_are_checked_even_when_actions_fit
+        PASS [   0.006s] (9/9) codex-hepta-neuron cell_head_box::tests::maximum_native_width_is_evaluated_without_narrow_integer_overflow
+────────────
+     Summary [   0.010s] 9 tests run: 9 passed, 318 skipped
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/run/user/1000/pft-rust-staging-20261214-v1/repo/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking codex-hepta-neuron v0.0.0 (/run/user/1000/pft-rust-staging-20261214-v1/repo/codex-rs/hepta-neuron)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.25s

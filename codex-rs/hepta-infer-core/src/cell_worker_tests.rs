@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("valid id")
@@ -625,4 +626,25 @@ fn retired_model_and_cell_eviction_are_idempotent() {
         .expect("reuse freed slot");
     assert_eq!(index.invalidate_model(new_model), MAX_INDEX_ENTRIES - 1);
     assert_eq!(index.entry_count, 1);
+}
+
+#[test]
+fn compatible_model_index_counts_unique_cells_without_recounting() {
+    let key = CompatibleModelKeyV1 {
+        model_digest: Digest32::of_bytes(b"model"),
+        encoder_digest: Digest32::of_bytes(b"encoder"),
+        output_width: 8,
+    };
+    let mut index = CompatibleModelIndexV1::default();
+    for number in 0..4096 {
+        let cell_id = StableId::new(format!("cell:index:{number}")).expect("cell");
+        index
+            .register(key.clone(), cell_id.clone())
+            .expect("register");
+        index
+            .register(key.clone(), cell_id)
+            .expect("idempotent registration");
+    }
+    assert_eq!(index.entry_count, 4096);
+    assert_eq!(index.lookup(&key).len(), 4096);
 }

@@ -48,6 +48,8 @@ use tokio_util::sync::CancellationToken;
 
 use super::AgentdIdentity;
 use super::AgentdState;
+use pretty_assertions::assert_eq;
+
 use super::EVENT_CAPACITY;
 use super::drain_runtime;
 use super::monitor_runtime;
@@ -71,10 +73,11 @@ use codex_hepta_memory::LocalLeaseHeadDisposition;
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 struct RuntimeFixture {
-    _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
     registry: FleetRegistry,
     identity: AgentdIdentity,
+    // Close owned state before removing the temporary directory on Windows.
+    _temp: tempfile::TempDir,
 }
 
 fn runtime_fixture() -> RuntimeFixture {
@@ -83,6 +86,16 @@ fn runtime_fixture() -> RuntimeFixture {
         .path()
         .canonicalize()
         .expect("canonical temporary root");
+    #[cfg(windows)]
+    let root = {
+        // Keep this positive owner fixture independent of the runner's inherited ACL.
+        let private = root.join("private-fixture");
+        drop(
+            codex_utils_path::open_private_state_directory(&private)
+                .expect("new private fixture root"),
+        );
+        private
+    };
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).expect("valid fleet root");
     let registry = FleetRegistry::initialize(fleet_root.clone()).expect("initialize registry");
@@ -95,7 +108,11 @@ fn runtime_fixture() -> RuntimeFixture {
         .expect("agent manifest");
     let record = registry.register(manifest).expect("register agent");
     registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("start generation");
     let identity = AgentdIdentity {
         agent_id,
@@ -137,10 +154,21 @@ async fn attach_runtime_prerequisites(fixture: &RuntimeFixture) {
 #[tokio::test]
 async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observation() {
     let fixture = runtime_fixture();
+    let automation = AutomationStore::open(&fixture.identity.layout)
+        .await
+        .expect("real automation owner");
+    fixture
+        .state
+        .attach_automation_store(automation)
+        .expect("automation owner attachment");
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -171,8 +199,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     let started = fixture
         .state
         .response(
-            20,
-            1,
+            /*request_id*/ 20,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStart {
                 snapshot: snapshot.clone(),
             },
@@ -185,8 +213,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     let attached = fixture
         .state
         .response(
-            21,
-            1,
+            /*request_id*/ 21,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunAttachContext {
                 expected_revision: started.revision,
                 attachment: crate::AgentContextAttachment {
@@ -212,8 +240,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     let dispatched = fixture
         .state
         .response(
-            22,
-            1,
+            /*request_id*/ 22,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
@@ -231,8 +259,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
         tokio::time::sleep(Duration::from_millis(100)).await;
         let status = reconciliation_state
             .response(
-                23,
-                1,
+                /*request_id*/ 23,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStatus {
                     run_id: run_id.clone(),
                 },
@@ -245,8 +273,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
         assert_eq!(run.phase, crate::AgentRunPhase::Cancelling);
         reconciliation_state
             .response(
-                24,
-                1,
+                /*request_id*/ 24,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunObserveTerminal {
                     run_id,
                     expected_revision: run.revision,
@@ -272,7 +300,11 @@ async fn duplicate_automation_attachment_does_not_replace_the_live_store() {
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -298,7 +330,11 @@ async fn duplicate_automation_attachment_does_not_replace_the_live_store() {
     first.close().await;
     let response = fixture
         .state
-        .response(1, 1, AgentdMethod::AutomationList { limit: 1 })
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            AgentdMethod::AutomationList { limit: 1 },
+        )
         .await
         .expect("closed original store degrades to typed unavailable");
     assert!(matches!(
@@ -327,14 +363,19 @@ async fn unavailable_cognitive_store_degrades_without_leaking_open_error() {
 
 #[test]
 fn compatibility_retrieval_mode_does_not_require_hnmf_context() {
-    require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::Compatibility, false)
-        .expect("compatibility mode may run without an HNMF context");
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ false,
+    )
+    .expect("compatibility mode may run without an HNMF context");
 }
 
 #[test]
 fn compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile() {
-    let result =
-        require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::Compatibility, true);
+    let result = require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ true,
+    );
     assert!(matches!(
         result,
         Err(crate::AgentdError::Invalid(message))
@@ -344,15 +385,20 @@ fn compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile() 
 
 #[test]
 fn hnmf_required_retrieval_mode_fails_closed_without_current_context() {
-    let result =
-        require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::HnmfRequired, false);
+    let result = require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::HnmfRequired,
+        /*configured*/ false,
+    );
     assert!(matches!(
         result,
         Err(crate::AgentdError::Invalid(message))
             if message.contains("HNMF-required retrieval profile")
     ));
-    require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::HnmfRequired, true)
-        .expect("HNMF-required mode accepts an explicitly configured current context");
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::HnmfRequired,
+        /*configured*/ true,
+    )
+    .expect("HNMF-required mode accepts an explicitly configured current context");
 }
 
 #[cfg(feature = "production-cognitive-write")]
@@ -752,6 +798,15 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         .duration_since(SystemTime::now())
         .unwrap_or_default();
     tokio::time::sleep(remaining).await;
+    let expired = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect expired fixture head");
+    assert_eq!(
+        expired.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "qualification prepare must observe an already-expired active head"
+    );
 
     let result = prepare_qualification_turn_writer_input(
         Arc::clone(&fixture.state),
@@ -773,6 +828,10 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         inspected.disposition,
         LocalLeaseHeadDisposition::ExpiredActive,
         "registry-backed H7 quarantine must not mutate the active registry head"
+    );
+    assert_eq!(
+        inspected, expired,
+        "quarantine must preserve the exact head"
     );
 }
 
@@ -821,7 +880,11 @@ async fn automation_generation_change_during_open_remains_fail_closed() {
     let agent_id = fixture.identity.agent_id.clone();
     let result = open_automation_store_after_generation_fence(&fixture.state, move || async move {
         registry
-            .compare_and_transition(&agent_id, 1, AgentLifecycle::Failed)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Failed,
+            )
             .expect("concurrent generation change");
         Err(AutomationError::Unavailable)
     })
@@ -838,7 +901,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -891,7 +958,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     );
     let unavailable = fixture
         .state
-        .response(1, 1, AgentdMethod::AutomationList { limit: 1 })
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            AgentdMethod::AutomationList { limit: 1 },
+        )
         .await
         .expect("typed unavailable response");
     assert!(matches!(
@@ -900,7 +971,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     ));
     let health = fixture
         .state
-        .response(2, 1, AgentdMethod::Health)
+        .response(
+            /*request_id*/ 2,
+            /*spawn_generation*/ 1,
+            AgentdMethod::Health,
+        )
         .await
         .expect("health response");
     assert!(matches!(
@@ -921,7 +996,11 @@ async fn dispatch_uncertain_tick_stays_live_for_durable_reconciliation() {
     let fixture = runtime_fixture();
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -992,19 +1071,35 @@ async fn stale_generation_is_fenced_before_cognitive_store_open() {
     let agent_id = &fixture.identity.agent_id;
     fixture
         .registry
-        .compare_and_transition(agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     fixture
         .registry
-        .compare_and_transition(agent_id, 2, AgentLifecycle::Draining)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 2,
+            AgentLifecycle::Draining,
+        )
         .expect("draining");
     fixture
         .registry
-        .compare_and_transition(agent_id, 3, AgentLifecycle::Stopped)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 3,
+            AgentLifecycle::Stopped,
+        )
         .expect("stopped");
     fixture
         .registry
-        .compare_and_transition(agent_id, 4, AgentLifecycle::Starting)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 4,
+            AgentLifecycle::Starting,
+        )
         .expect("new starting generation");
     let opened = Arc::new(AtomicBool::new(false));
     let opened_by_call = Arc::clone(&opened);
@@ -1040,7 +1135,11 @@ async fn generation_change_during_open_is_fenced_before_serving() {
         open_cognitive_runtime_after_generation_fence(&fixture.state, move || async move {
             opened_by_call.store(true, Ordering::SeqCst);
             registry
-                .compare_and_transition(&agent_id, 1, AgentLifecycle::Failed)
+                .compare_and_transition(
+                    &agent_id,
+                    /*expected_generation*/ 1,
+                    AgentLifecycle::Failed,
+                )
                 .expect("concurrent generation change");
             Err(CognitiveStoreError::Unavailable(
                 "simulated outage".to_string(),
@@ -1068,4 +1167,233 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
     },);
     result?;
     Ok(())
+}
+
+#[path = "circuit_task_ingress_tests.rs"]
+mod circuit_task_ingress;
+
+#[path = "runtime_federation_profile_tests.rs"]
+mod federation_profile_tests;
+
+#[test]
+fn retrieval_modes_require_exact_context_composition() {
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ false,
+    )
+    .expect("compatibility mode may run without a context");
+    assert!(
+        require_cognitive_retrieval_context_for_mode(
+            CognitiveRetrievalMode::Compatibility,
+            /*configured*/ true,
+        )
+        .is_err()
+    );
+    for mode in [
+        CognitiveRetrievalMode::Shadow,
+        CognitiveRetrievalMode::Canary,
+        CognitiveRetrievalMode::HnmfRequired,
+    ] {
+        assert!(require_cognitive_retrieval_context_for_mode(mode, /*configured*/ false).is_err());
+        require_cognitive_retrieval_context_for_mode(mode, /*configured*/ true)
+            .expect("non-compatibility modes require and accept a context");
+    }
+}
+
+// Exercise the same H7 quarantine with the owner-bound qualification clock.
+#[cfg(feature = "qualification-cognitive-write")]
+#[tokio::test]
+async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evidence_with_owner_clock()
+ {
+    let fixture = runtime_fixture();
+    let (store, clock) =
+        CognitiveStore::open_new_with_qualification_lease_clock(&fixture.identity.layout)
+            .await
+            .expect("fresh qualification store");
+    let store = Arc::new(store);
+    fixture
+        .state
+        .attach_cognitive_store(Arc::clone(&store))
+        .expect("owner attachment");
+    fixture
+        .state
+        .mark_runtime_prerequisites_ready()
+        .expect("owner prerequisites");
+    fixture
+        .registry
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
+        .expect("running generation");
+    fixture.state.refresh_generation().expect("refresh running");
+    fixture
+        .state
+        .mark_app_server_ready()
+        .expect("mark App Server ready");
+
+    let fleet_generation = fixture
+        .state
+        .qualification_turn_authority()
+        .expect("qualification authority");
+    let turn_id = "turn:agentd-expired-terminal";
+    let spawn_generation = fixture.identity.spawn_generation;
+    let logical = LogicalTurnRequest::new(
+        format!("qualification:logical:{turn_id}"),
+        "qualification:local",
+        Sha256Digest::for_bytes(format!("qualification:logical-binding:v1:{turn_id}").as_bytes()),
+    )
+    .expect("logical request");
+    let expires_at = clock.now_unix_seconds().expect("clock") + 10;
+    let old = LogicalTurnAttemptRequest::new(
+        "seed-terminal-attempt",
+        "seed-terminal-lease",
+        "seed-terminal-journal",
+        "seed-terminal-trajectory",
+        "seed-terminal-occurrence",
+        /*authority_epoch*/ 1,
+        fleet_generation,
+        /*generation*/ 1,
+        "seed-terminal-fence",
+        expires_at,
+    )
+    .expect("terminal attempt request");
+    let reservation = store
+        .reserve_or_replay_logical_turn(logical, old)
+        .await
+        .expect("seed registry attempt");
+    let codex_hepta_memory::LogicalTurnReservation::Acquired { attempt } = reservation else {
+        panic!("seed must acquire registry attempt")
+    };
+    let head = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect seeded head")
+        .head
+        .expect("seeded head");
+    let lease = store
+        .reopen_host_bound_lease(
+            head,
+            attempt.authority_epoch,
+            attempt.owner_epoch,
+            attempt.lease_expires_at_unix_seconds,
+        )
+        .await
+        .expect("reopen seeded lease");
+    let fence = CompactFence::new(
+        attempt.authority_epoch,
+        attempt.owner_epoch,
+        attempt.generation,
+        attempt.fencing_token.clone(),
+    )
+    .expect("compact fence");
+    let executor = store
+        .open_local_compact_executor_bound(attempt.journal_id.clone(), fence, &lease)
+        .await
+        .expect("open compact executor");
+    let binding =
+        LocalTurnLifecycleBinding::from_handles(turn_id, &lease, &executor).expect("binding");
+    let payload = r#"{"schema_version":1,"external_effect":false,"kg_write_authority":false,"production_caller":false}"#;
+    let receipt = match lease
+        .admit(
+            attempt.occurrence_key.clone(),
+            "codex.turn.qualification.start.v1",
+            payload,
+        )
+        .await
+        .expect("admit local intent")
+    {
+        LocalAdmission::Queued(receipt) | LocalAdmission::Replay(receipt) => receipt,
+    };
+    let trajectory_id = attempt.trajectory_id.clone();
+    let start = H7TrajectoryRecord::new(
+        trajectory_id.clone(),
+        /*event_seq*/ 1,
+        format!("{trajectory_id}:event:turn-start"),
+        H7TrajectoryEventKind::TurnStart,
+        turn_id,
+        attempt.occurrence_key.clone(),
+        /*causal_parent_seq*/ None,
+        /*causal_parent_sha256*/ None,
+        Sha256Digest::for_bytes(payload.as_bytes()),
+        Sha256Digest::for_bytes(b"qualification:observation-only-policy:v1"),
+        Sha256Digest::for_bytes(b"qualification:model-receipt:not-applicable:v1"),
+        h7_trajectory_local_receipt_digest(&receipt),
+        "turn_started",
+        /*reward_bps*/ 0,
+        /*safety_ok*/ true,
+        r#"{"source":"qualification_turn_writer"}"#,
+        "not_applicable",
+    )
+    .expect("start trajectory");
+    let H7TrajectoryAppend::Inserted {
+        event_sha256: parent,
+        ..
+    } = append_h7_trajectory_event_bound(&lease, &executor, &binding, &start)
+        .await
+        .expect("append H7 start")
+    else {
+        panic!("start must be inserted")
+    };
+    let terminal = H7TrajectoryRecord::terminal(
+        trajectory_id.clone(),
+        /*event_seq*/ 2,
+        format!("{trajectory_id}:event:terminal:stop"),
+        turn_id,
+        format!("{}:terminal", attempt.occurrence_key),
+        /*causal_parent_seq*/ 1,
+        parent,
+        Sha256Digest::for_bytes(b"terminal-state"),
+        Sha256Digest::for_bytes(b"qualification:observation-only-policy:v1"),
+        Sha256Digest::for_bytes(b"qualification:model-receipt:not-applicable:v1"),
+        Sha256Digest::for_bytes(b"terminal-receipt"),
+        "turn_stopped",
+        "turn_stopped",
+        r#"{"source":"qualification_turn_writer","terminal_action":"stop"}"#,
+    )
+    .expect("terminal trajectory");
+    append_h7_trajectory_event_bound(&lease, &executor, &binding, &terminal)
+        .await
+        .expect("append H7 terminal");
+    drop(binding);
+    drop(executor);
+    drop(lease);
+    // Expire this owner's lease only after all its H7 records are written.
+    clock.advance_to(expires_at).expect("expire fixture lease");
+    let expired = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect expired fixture head");
+    assert_eq!(
+        expired.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "qualification prepare must observe an already-expired active head"
+    );
+
+    let result = prepare_qualification_turn_writer_input(
+        Arc::clone(&fixture.state),
+        Arc::clone(&store),
+        fixture.identity.agent_id.clone(),
+        spawn_generation,
+        turn_id.to_string(),
+    )
+    .await;
+    assert!(
+        result.is_err(),
+        "terminal recovery returns no writable input"
+    );
+    let inspected = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect recovered head");
+    assert_eq!(
+        inspected.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "registry-backed H7 quarantine must not mutate the active registry head"
+    );
+    assert_eq!(
+        inspected, expired,
+        "quarantine must preserve the exact head"
+    );
 }

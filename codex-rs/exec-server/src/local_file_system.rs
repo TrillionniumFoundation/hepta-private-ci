@@ -3,9 +3,9 @@ use codex_file_system::MAX_WALK_DIRECTORIES;
 use codex_file_system::MAX_WALK_ENTRIES;
 use codex_file_system::MAX_WALK_RESPONSE_BYTES;
 use codex_file_system::WALK_RESPONSE_ITEM_OVERHEAD_BYTES;
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 use codex_protocol::models::PermissionProfile;
-#[cfg(target_os = "macos")]
+#[cfg(target_os = "linux")]
 use codex_protocol::permissions::ReadDenyMatcher;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_utils_path_uri::PathUri;
@@ -47,6 +47,10 @@ use crate::WriteFileOptions;
 use crate::no_follow;
 use crate::regular_file;
 use crate::sandboxed_file_system::SandboxedFileSystem;
+
+#[cfg(target_os = "macos")]
+#[path = "local_file_system_authorized_policy.rs"]
+mod authorized_policy;
 
 const MAX_READ_FILE_BYTES: u64 = 512 * 1024 * 1024;
 
@@ -92,7 +96,7 @@ impl LocalFileSystem {
     pub(crate) fn sandboxed(&self) -> io::Result<&SandboxedFileSystem> {
         self.sandboxed.as_ref().ok_or_else(|| {
             io::Error::new(
-                io::ErrorKind::InvalidInput,
+                io::ErrorKind::Unsupported,
                 "sandboxed filesystem operations require configured runtime paths",
             )
         })
@@ -307,6 +311,18 @@ impl ExecutorFileSystem for LocalFileSystem {
     ) -> ExecutorFileSystemFuture<'a, Vec<u8>> {
         Box::pin(LocalFileSystem::read_file_bounded_authorized(
             self, path, sandbox, max_bytes,
+        ))
+    }
+
+    #[cfg(target_os = "linux")]
+    fn read_file_bounded_authorized<'a>(
+        &'a self,
+        path: &'a PathUri,
+        sandbox: &'a FileSystemSandboxContext,
+        max_bytes: usize,
+    ) -> ExecutorFileSystemFuture<'a, Vec<u8>> {
+        Box::pin(crate::linux_authorized_read::read_bounded_authorized(
+            path, sandbox, max_bytes,
         ))
     }
 
@@ -1235,8 +1251,8 @@ fn reject_platform_sandbox_context(sandbox: Option<&FileSystemSandboxContext>) -
     Ok(())
 }
 
-#[cfg(target_os = "macos")]
-fn authorized_read_limit(max_bytes: usize) -> io::Result<u64> {
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub(super) fn authorized_read_limit(max_bytes: usize) -> io::Result<u64> {
     max_bytes
         .checked_add(1)
         .and_then(|limit| u64::try_from(limit).ok())
@@ -1375,13 +1391,18 @@ pub(crate) fn stable_handle_authorized_read_available() -> bool {
     *STABLE_HANDLE_AUTHORIZED_READ_AVAILABLE
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "linux")]
+pub(crate) fn stable_handle_authorized_read_available() -> bool {
+    crate::linux_authorized_read::available()
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub(crate) fn stable_handle_authorized_read_available() -> bool {
     false
 }
 
-#[cfg(target_os = "macos")]
-fn authorize_stable_file_path(
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub(super) fn authorize_stable_file_path(
     final_path: &Path,
     sandbox: &FileSystemSandboxContext,
 ) -> io::Result<()> {
@@ -1414,12 +1435,19 @@ fn authorize_stable_file_path(
     let policy = permissions
         .materialize_project_roots_with_workspace_roots(&workspace_roots)
         .file_system_sandbox_policy();
-    let denied_by_pattern = ReadDenyMatcher::new(&policy, cwd.as_path())
-        .is_some_and(|matcher| matcher.is_read_denied(final_path));
-    if denied_by_pattern || !policy.can_read_path_with_cwd(final_path, cwd.as_path()) {
-        return Err(authorized_read_error(io::ErrorKind::PermissionDenied));
+    #[cfg(target_os = "macos")]
+    {
+        authorized_policy::authorize(final_path, &policy, cwd.as_path())
     }
-    Ok(())
+    #[cfg(target_os = "linux")]
+    {
+        let denied_by_pattern = ReadDenyMatcher::new(&policy, cwd.as_path())
+            .is_some_and(|matcher| matcher.is_read_denied(final_path));
+        if denied_by_pattern || !policy.can_read_path_with_cwd(final_path, cwd.as_path()) {
+            return Err(authorized_read_error(io::ErrorKind::PermissionDenied));
+        }
+        Ok(())
+    }
 }
 
 #[cfg(target_os = "macos")]
@@ -1455,8 +1483,8 @@ fn stable_file_path_from_raw_fd(fd: std::os::fd::RawFd) -> io::Result<AbsolutePa
         .map_err(|_| authorized_read_error(io::ErrorKind::PermissionDenied))
 }
 
-#[cfg(target_os = "macos")]
-fn redact_file_access_error(error: io::Error) -> io::Error {
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub(super) fn redact_file_access_error(error: io::Error) -> io::Error {
     if error.kind() == io::ErrorKind::NotFound {
         authorized_read_error(io::ErrorKind::NotFound)
     } else {
@@ -1464,8 +1492,8 @@ fn redact_file_access_error(error: io::Error) -> io::Error {
     }
 }
 
-#[cfg(target_os = "macos")]
-fn authorized_read_error(kind: io::ErrorKind) -> io::Error {
+#[cfg(any(target_os = "linux", target_os = "macos"))]
+pub(super) fn authorized_read_error(kind: io::ErrorKind) -> io::Error {
     let message = match kind {
         io::ErrorKind::NotFound => "No such file or directory",
         io::ErrorKind::PermissionDenied => "Permission denied",
@@ -1575,7 +1603,14 @@ fn system_time_to_unix_ms(time: SystemTime) -> i64 {
 #[path = "local_file_system_path_uri_tests.rs"]
 mod path_uri_tests;
 
-#[cfg(all(test, target_os = "macos"))]
+#[cfg(all(test, target_os = "linux"))]
+use crate::linux_authorized_read::secure_reopen_matching_identity;
+#[cfg(all(test, target_os = "linux"))]
+use crate::linux_authorized_read::stable_file_path;
+#[cfg(all(test, target_os = "linux"))]
+use crate::linux_authorized_read::unique_file_identity;
+
+#[cfg(all(test, any(target_os = "linux", target_os = "macos")))]
 #[path = "local_file_system_authorized_read_tests.rs"]
 mod authorized_read_tests;
 

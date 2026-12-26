@@ -20,12 +20,24 @@ pub fn exercise_audited(
     state: &PromptExerciseStateV1,
 ) -> Result<PromptExerciseDecisionBundleV1, PolicyError> {
     validate_nonzero_digest(registered_boundary.portfolio_digest, "registered portfolio")?;
-    validate_nonzero_digest(registered_boundary.candidate_set_digest, "registered candidate set")?;
+    validate_nonzero_digest(
+        registered_boundary.candidate_set_digest,
+        "registered candidate set",
+    )?;
     validate_nonzero_digest(registered_boundary.registry_digest, "registered registry")?;
-    validate_nonzero_digest(registered_boundary.model_profile_digest, "registered model profile")?;
-    validate_nonzero_digest(registered_boundary.registered_state_digest, "registered state")?;
+    validate_nonzero_digest(
+        registered_boundary.model_profile_digest,
+        "registered model profile",
+    )?;
+    validate_nonzero_digest(
+        registered_boundary.registered_state_digest,
+        "registered state",
+    )?;
     validate_nonzero_digest(registered_boundary.policy_digest, "exercise policy")?;
-    validate_nonzero_digest(registered_boundary.boundary_support_digest, "boundary support")?;
+    validate_nonzero_digest(
+        registered_boundary.boundary_support_digest,
+        "boundary support",
+    )?;
 
     let portfolio_digest = digest_portfolio_receipt(portfolio);
     if portfolio_digest != registered_boundary.portfolio_digest

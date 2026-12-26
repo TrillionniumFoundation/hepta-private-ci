@@ -1587,7 +1587,7 @@ fn stage1_output_from_row_and_thread(
 }
 
 fn datetime_from_epoch_seconds(secs: i64) -> anyhow::Result<codex_utils_time::Timestamp> {
-    codex_utils_time::Timestamp::from_timestamp(secs, 0)
+    codex_utils_time::Timestamp::from_timestamp(secs, /*nanoseconds*/ 0)
         .ok_or_else(|| anyhow::anyhow!("invalid unix timestamp: {secs}"))
 }
 

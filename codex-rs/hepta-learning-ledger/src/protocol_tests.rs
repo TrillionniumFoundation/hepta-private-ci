@@ -87,11 +87,11 @@ fn batch() -> CreditAllocationBatchRecordV2 {
         allocations: vec![
             CreditAllocationRecordV2 {
                 target_artifact_id: id("artifact-a"),
-                credit: FixedQ32::from_raw(60),
+                credit: FixedQ32::from_raw(/*raw*/ 60),
             },
             CreditAllocationRecordV2 {
                 target_artifact_id: id("artifact-b"),
-                credit: FixedQ32::from_raw(50),
+                credit: FixedQ32::from_raw(/*raw*/ 50),
             },
         ],
         conservation_residual: FixedQ32::from_raw(/*raw*/ 10),
@@ -193,7 +193,7 @@ fn dataset_v3_has_deterministic_registered_v1_compatibility_view() {
             pending_outcomes: 0,
             censored_outcomes: 0,
         },
-        50,
+        /*now*/ 50,
     ) {
         Ok(value) => value,
         Err(error) => panic!("unexpected error: {error:?}"),

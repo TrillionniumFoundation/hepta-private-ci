@@ -59,7 +59,7 @@ impl HeptaEvidenceStore {
         transaction.commit().await.map_err(classify_sqlx_error)
     }
 
-    async fn bind_store_id_in_transaction(
+    pub(super) async fn bind_store_id_in_transaction(
         transaction: &mut Transaction<'_, Sqlite>,
         store_id: &str,
     ) -> Result<(), EvidenceError> {
@@ -103,7 +103,7 @@ impl HeptaEvidenceStore {
         Ok(snapshot)
     }
 
-    async fn recovery_snapshot_in_transaction(
+    pub(super) async fn recovery_snapshot_in_transaction(
         transaction: &mut Transaction<'_, Sqlite>,
     ) -> Result<EvidenceRecoverySnapshotV1, EvidenceError> {
         let migration_rows = sqlx::query(
@@ -225,6 +225,26 @@ impl HeptaEvidenceStore {
             );
         }
 
+        // Classical AuthBus frontier serialization remains unchanged. The
+        // existing migration-set commitment still records schema upgrades.
+        // A PQ domain additionally binds its dedicated owner/retirement
+        // frontier under this same transaction.
+        match crate::authbus_crypto_profile::profile(transaction).await? {
+            None | Some(1) => {}
+            Some(2) => {
+                let owner_frontier =
+                    crate::authbus_recovery::replay_frontier_digest_tx(transaction).await?;
+                replay_frontier = extend_frontier(
+                    b"hepta.evidence.authbus-replay-frontier.pq.v2",
+                    &replay_frontier,
+                    &[owner_frontier.as_array().as_slice()],
+                );
+            }
+            Some(_) => {
+                return Err(EvidenceError::Corrupt("invalid AuthBus profile".into()));
+            }
+        }
+
         Ok(EvidenceRecoverySnapshotV1 {
             schema_version: 1,
             database_lineage: EVIDENCE_DATABASE_LINEAGE.to_string(),
@@ -236,21 +256,25 @@ impl HeptaEvidenceStore {
     }
 }
 
-fn validate_recovery_store_id(store_id: &str) -> Result<(), EvidenceError> {
+pub(super) fn validate_recovery_store_id(store_id: &str) -> Result<(), EvidenceError> {
     StableId::new(store_id.to_string()).map_err(|error| {
         EvidenceError::InvalidRecord(format!("invalid evidence recovery store id: {error}"))
     })?;
     Ok(())
 }
 
-fn empty_frontier(domain: &[u8]) -> Sha256Digest {
+pub(super) fn empty_frontier(domain: &[u8]) -> Sha256Digest {
     let mut bytes = Vec::with_capacity(domain.len() + 1);
     bytes.extend_from_slice(domain);
     bytes.push(0);
     Sha256Digest::for_bytes(&bytes)
 }
 
-fn extend_frontier(domain: &[u8], previous: &Sha256Digest, parts: &[&[u8]]) -> Sha256Digest {
+pub(super) fn extend_frontier(
+    domain: &[u8],
+    previous: &Sha256Digest,
+    parts: &[&[u8]],
+) -> Sha256Digest {
     let mut bytes = Vec::with_capacity(
         domain.len()
             + previous.as_str().len()
@@ -266,3 +290,7 @@ fn extend_frontier(domain: &[u8], previous: &Sha256Digest, parts: &[&[u8]]) -> S
     }
     Sha256Digest::for_bytes(&bytes)
 }
+
+#[cfg(test)]
+#[path = "authbus_snapshot_profile_tests.rs"]
+mod authbus_profile_tests;

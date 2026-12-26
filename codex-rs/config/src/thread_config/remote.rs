@@ -173,6 +173,7 @@ fn model_provider_from_proto(
     let info = ModelProviderInfo {
         name: provider.name,
         base_url: provider.base_url,
+        content_item_kinds_capability: None,
         env_key: provider.env_key,
         env_key_instructions: provider.env_key_instructions,
         experimental_bearer_token: provider.experimental_bearer_token.map(Into::into),
@@ -205,6 +206,7 @@ fn model_provider_to_proto(
     let ModelProviderInfo {
         name,
         base_url,
+        content_item_kinds_capability: _,
         env_key,
         env_key_instructions,
         experimental_bearer_token,
@@ -543,6 +545,7 @@ mod tests {
         ModelProviderInfo {
             name: "Local".to_string(),
             base_url: Some("http://127.0.0.1:8061/api/codex".to_string()),
+            content_item_kinds_capability: None,
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,

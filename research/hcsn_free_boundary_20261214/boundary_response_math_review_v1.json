@@ -1,0 +1,55 @@
+{
+  "schema": "hcsn-normalized-boundary-response-readonly-review-v1",
+  "reviewer": "free_boundary_math",
+  "status": "accepted_with_stated_scope",
+  "review_mode": "read_only_source_protocol_and_result_review; no qualification rerun",
+  "sources": {
+    "verify_boundary_response.py": "17707affd6f9e7a5a579b2dce29c9dc3dd44f9e59c12ca645faa5b7d41f398e7",
+    "boundary_response_protocol_v1.json": "ea11a42764b3a38be1b73e6a38964276d2601741497f763373c5c963dad54925",
+    "boundary_response.py": "214bf79fb517eaabf4c08b784299903a236c0c4aed5e95f94e673a663cb7e798",
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "boundary_observability_reference.py": "4722359500ecac9873038bcdc7c2a36433508f6ab16afd92b4436f15f26f43f6",
+    "numpy_contact_reference.py": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149",
+    "boundary_response_v1.json": "31c8df2594861f9cc8c819b4cb4e794f8035610624c5a4ff2c5ff342adf01879",
+    "NORMALIZED_BOUNDARY_RESPONSE_ZH.md": "ad26e8a98acf16936a7ea588ece4466f992c323fb96916415143223b8d9dd62a",
+    "normalized_boundary_bounds.py": "9854b9215207c9437878e5fc4c80cc6ca130fb10dd658362be553c8d6afe4eb1",
+    "normalized_boundary_bounds_v1.json": "4f0e26e0c00d50bfafd84106c7899cd695fff643ccd6ca66df8dba56ec73cd45"
+  },
+  "receipt_sources_match_current_files": true,
+  "exact_arithmetic_crosschecks": {
+    "explicit_T1_through_T6_conversion_matches_all_six_quotient_coefficients": true,
+    "center_first_and_second_derivatives_match_independent_coefficient_certificate": true,
+    "coefficient_conversion_bounds_match_exact_fraction_recomputation": true
+  },
+  "mathematical_findings": [
+    "The stable degree-five quotient has no division by amplitude and retains the removable zero-amplitude value and derivatives.",
+    "The amplitude and state Jacobians are the correct derivatives of the rounded quotient polynomial.",
+    "On the fixed real profile, abs(e*tanh(z)/half)<1 and abs(tanh(z))<=1 justify all three coefficient-conversion bounds.",
+    "The 80-digit table and financial values are separate finite references; the Jacobian gate compares the implementation to complex-step of the same runtime function.",
+    "Sending the normalized response at zero amplitude is internal-state encoding, not informative physical-boundary communication.",
+    "Physical-boundary reconstruction uses e*y_dot and physical couplings require the amplitude-dependent weight relation."
+  ],
+  "finite_result_summary": {
+    "status": "pass",
+    "rows": 75,
+    "checks": {
+      "all_75_conditions": true,
+      "fixed_table_value": true,
+      "financial_value_finite_grid": true,
+      "analytic_jacobian": true,
+      "zero_amplitude_slope": true,
+      "finite_at_zero_amplitude": true
+    },
+    "maximum_fixed_table_value_error": 1.6432287233317816e-15,
+    "maximum_financial_value_error": 1.3918793649740735e-12,
+    "maximum_internal_scaled_jacobian_error": 2.760045852196117e-16,
+    "positive_negative_and_zero_amplitudes_retained": true
+  },
+  "scope_limits": [
+    "Coefficient-conversion bounds omit every later floating operation and input error; they are not full runtime error bounds.",
+    "Finite financial value comparisons do not establish uniform finance approximation or a financial-gradient certificate.",
+    "Complex probes are local derivative checks, not an admitted complex physical domain.",
+    "No pre-encoding noise removal, observer robustness, Torch/GPU qualification, cycle proof or network advantage follows."
+  ]
+}

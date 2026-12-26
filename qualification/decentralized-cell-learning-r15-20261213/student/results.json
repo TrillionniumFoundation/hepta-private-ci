@@ -1,0 +1,1838 @@
+{
+  "actual_object_panel": {
+    "candidate": {
+      "calls": 3768,
+      "expanded": 100782,
+      "status": {
+        "success": 84,
+        "unsolved": 43
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "full": {
+      "calls": 3768,
+      "expanded": 100782,
+      "status": {
+        "success": 84,
+        "unsolved": 43
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "mix16": {
+      "calls": 3193,
+      "expanded": 99824,
+      "status": {
+        "success": 62,
+        "unsolved": 65
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 0,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "mix32": {
+      "calls": 3193,
+      "expanded": 99824,
+      "status": {
+        "success": 62,
+        "unsolved": 65
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 0,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "mix4": {
+      "calls": 0,
+      "expanded": 0,
+      "status": {
+        "unsolved": 127
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 127
+    },
+    "mix8": {
+      "calls": 1900,
+      "expanded": 98223,
+      "status": {
+        "success": 15,
+        "unsolved": 112
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 127
+    },
+    "parent": {
+      "calls": 3768,
+      "expanded": 100782,
+      "status": {
+        "success": 84,
+        "unsolved": 43
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "rewired": {
+      "calls": 0,
+      "expanded": 0,
+      "status": {
+        "unsolved": 127
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 127
+    },
+    "solo16": {
+      "calls": 1868,
+      "expanded": 2559,
+      "status": {
+        "success": 69,
+        "unsolved": 58
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "solo32": {
+      "calls": 3768,
+      "expanded": 100782,
+      "status": {
+        "success": 84,
+        "unsolved": 43
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    },
+    "solo4": {
+      "calls": 0,
+      "expanded": 0,
+      "status": {
+        "unsolved": 127
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 127
+    },
+    "solo8": {
+      "calls": 1293,
+      "expanded": 1601,
+      "status": {
+        "success": 47,
+        "unsolved": 80
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 127
+    }
+  },
+  "additional": [
+    "probBLOCKS-31-0.pddl",
+    "probBLOCKS-31-1.pddl",
+    "probBLOCKS-32-0.pddl",
+    "probBLOCKS-32-1.pddl"
+  ],
+  "fit": {
+    "blocks": {
+      "candidate": [
+        [
+          "pick-up",
+          1,
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "ontable",
+              0
+            ]
+          ],
+          [
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "ontable",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "put-down",
+          1,
+          [
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "ontable",
+              0
+            ]
+          ],
+          [
+            [
+              "holding",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "stack",
+          2,
+          [
+            [
+              "clear",
+              1
+            ],
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "on",
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              "clear",
+              1
+            ],
+            [
+              "holding",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "unstack",
+          2,
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "on",
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              "clear",
+              1
+            ],
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "on",
+              0,
+              1
+            ]
+          ],
+          []
+        ]
+      ],
+      "coverage": {
+        "candidate": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "full": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "mix16": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "mix32": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "mix4": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "put-down",
+            "stack"
+          ],
+          "operators": 2
+        },
+        "mix8": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "parent": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "solo16": {
+          "extra_pre": 2,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "solo32": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "solo4": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [
+            "unstack"
+          ],
+          "operators": 3
+        },
+        "solo8": {
+          "extra_pre": 2,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        }
+      },
+      "dev_loss_plus_cost": [
+        "1169/16384",
+        "1169/16384",
+        "1169/16384",
+        "1169/16384"
+      ],
+      "parent": [
+        [
+          "pick-up",
+          1,
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "ontable",
+              0
+            ]
+          ],
+          [
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "ontable",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "put-down",
+          1,
+          [
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "ontable",
+              0
+            ]
+          ],
+          [
+            [
+              "holding",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "stack",
+          2,
+          [
+            [
+              "clear",
+              1
+            ],
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "on",
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              "clear",
+              1
+            ],
+            [
+              "holding",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "unstack",
+          2,
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "on",
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              "clear",
+              1
+            ],
+            [
+              "holding",
+              0
+            ]
+          ],
+          [
+            [
+              "clear",
+              0
+            ],
+            [
+              "handempty"
+            ],
+            [
+              "on",
+              0,
+              1
+            ]
+          ],
+          []
+        ]
+      ],
+      "same_as_central": true,
+      "signatures": [
+        "a71bca57d73791e6238ef59f51daf81bd1417e5f116799d5790df8c9542af774",
+        "a71bca57d73791e6238ef59f51daf81bd1417e5f116799d5790df8c9542af774",
+        "a71bca57d73791e6238ef59f51daf81bd1417e5f116799d5790df8c9542af774",
+        "a71bca57d73791e6238ef59f51daf81bd1417e5f116799d5790df8c9542af774"
+      ],
+      "winner": 0
+    },
+    "ferry": {
+      "candidate": [
+        [
+          "board",
+          2,
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "at-ferry",
+              1
+            ],
+            [
+              "car",
+              0
+            ],
+            [
+              "empty-ferry"
+            ],
+            [
+              "location",
+              1
+            ]
+          ],
+          [
+            [
+              "on",
+              0
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "empty-ferry"
+            ]
+          ],
+          []
+        ],
+        [
+          "debark",
+          2,
+          [
+            [
+              "at-ferry",
+              1
+            ],
+            [
+              "car",
+              0
+            ],
+            [
+              "location",
+              1
+            ],
+            [
+              "on",
+              0
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "empty-ferry"
+            ]
+          ],
+          [
+            [
+              "on",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "sail",
+          2,
+          [
+            [
+              "at-ferry",
+              0
+            ],
+            [
+              "location",
+              0
+            ],
+            [
+              "location",
+              1
+            ],
+            [
+              "not-eq",
+              0,
+              1
+            ],
+            [
+              "not-eq",
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              "at-ferry",
+              1
+            ]
+          ],
+          [
+            [
+              "at-ferry",
+              0
+            ]
+          ],
+          []
+        ]
+      ],
+      "coverage": {
+        "candidate": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "full": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "mix16": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [
+            "debark"
+          ],
+          "operators": 2
+        },
+        "mix32": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [
+            "debark"
+          ],
+          "operators": 2
+        },
+        "mix4": {
+          "extra_pre": 2,
+          "missed_effects": 0,
+          "missing": [
+            "board",
+            "debark"
+          ],
+          "operators": 1
+        },
+        "mix8": {
+          "extra_pre": 2,
+          "missed_effects": 0,
+          "missing": [
+            "debark"
+          ],
+          "operators": 2
+        },
+        "parent": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "solo16": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "solo32": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "solo4": {
+          "extra_pre": 2,
+          "missed_effects": 0,
+          "missing": [
+            "board",
+            "debark"
+          ],
+          "operators": 1
+        },
+        "solo8": {
+          "extra_pre": 1,
+          "missed_effects": 0,
+          "missing": [
+            "debark"
+          ],
+          "operators": 2
+        }
+      },
+      "dev_loss_plus_cost": [
+        "747/16384",
+        "747/16384",
+        "747/16384",
+        "747/16384"
+      ],
+      "parent": [
+        [
+          "board",
+          2,
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "at-ferry",
+              1
+            ],
+            [
+              "car",
+              0
+            ],
+            [
+              "empty-ferry"
+            ],
+            [
+              "location",
+              1
+            ]
+          ],
+          [
+            [
+              "on",
+              0
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "empty-ferry"
+            ]
+          ],
+          []
+        ],
+        [
+          "debark",
+          2,
+          [
+            [
+              "at-ferry",
+              1
+            ],
+            [
+              "car",
+              0
+            ],
+            [
+              "location",
+              1
+            ],
+            [
+              "on",
+              0
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "empty-ferry"
+            ]
+          ],
+          [
+            [
+              "on",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "sail",
+          2,
+          [
+            [
+              "at-ferry",
+              0
+            ],
+            [
+              "location",
+              0
+            ],
+            [
+              "location",
+              1
+            ],
+            [
+              "not-eq",
+              0,
+              1
+            ],
+            [
+              "not-eq",
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              "at-ferry",
+              1
+            ]
+          ],
+          [
+            [
+              "at-ferry",
+              0
+            ]
+          ],
+          []
+        ]
+      ],
+      "same_as_central": true,
+      "signatures": [
+        "99f02d71a977e78e0df391d5ac6124247f5c90ae0e34522d7047f0ed4d24c07a",
+        "99f02d71a977e78e0df391d5ac6124247f5c90ae0e34522d7047f0ed4d24c07a",
+        "99f02d71a977e78e0df391d5ac6124247f5c90ae0e34522d7047f0ed4d24c07a",
+        "99f02d71a977e78e0df391d5ac6124247f5c90ae0e34522d7047f0ed4d24c07a"
+      ],
+      "winner": 0
+    },
+    "gripper": {
+      "candidate": [
+        [
+          "drop",
+          3,
+          [
+            [
+              "at-robby",
+              1
+            ],
+            [
+              "ball",
+              0
+            ],
+            [
+              "carry",
+              0,
+              2
+            ],
+            [
+              "gripper",
+              2
+            ],
+            [
+              "room",
+              1
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "free",
+              2
+            ]
+          ],
+          [
+            [
+              "carry",
+              0,
+              2
+            ]
+          ],
+          []
+        ],
+        [
+          "move",
+          2,
+          [
+            [
+              "at-robby",
+              0
+            ],
+            [
+              "room",
+              0
+            ],
+            [
+              "room",
+              1
+            ]
+          ],
+          [
+            [
+              "at-robby",
+              1
+            ]
+          ],
+          [
+            [
+              "at-robby",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "pick",
+          3,
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "at-robby",
+              1
+            ],
+            [
+              "ball",
+              0
+            ],
+            [
+              "free",
+              2
+            ],
+            [
+              "gripper",
+              2
+            ],
+            [
+              "room",
+              1
+            ]
+          ],
+          [
+            [
+              "carry",
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "free",
+              2
+            ]
+          ],
+          []
+        ]
+      ],
+      "coverage": {
+        "candidate": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "full": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "mix16": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "mix32": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "mix4": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "drop",
+            "move"
+          ],
+          "operators": 1
+        },
+        "mix8": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "drop"
+          ],
+          "operators": 2
+        },
+        "parent": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "solo16": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "solo32": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        },
+        "solo4": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "drop"
+          ],
+          "operators": 2
+        },
+        "solo8": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 3
+        }
+      },
+      "dev_loss_plus_cost": [
+        "99/1024",
+        "99/1024",
+        "99/1024",
+        "99/1024"
+      ],
+      "parent": [
+        [
+          "drop",
+          3,
+          [
+            [
+              "at-robby",
+              1
+            ],
+            [
+              "ball",
+              0
+            ],
+            [
+              "carry",
+              0,
+              2
+            ],
+            [
+              "gripper",
+              2
+            ],
+            [
+              "room",
+              1
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "free",
+              2
+            ]
+          ],
+          [
+            [
+              "carry",
+              0,
+              2
+            ]
+          ],
+          []
+        ],
+        [
+          "move",
+          2,
+          [
+            [
+              "at-robby",
+              0
+            ],
+            [
+              "room",
+              0
+            ],
+            [
+              "room",
+              1
+            ]
+          ],
+          [
+            [
+              "at-robby",
+              1
+            ]
+          ],
+          [
+            [
+              "at-robby",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "pick",
+          3,
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "at-robby",
+              1
+            ],
+            [
+              "ball",
+              0
+            ],
+            [
+              "free",
+              2
+            ],
+            [
+              "gripper",
+              2
+            ],
+            [
+              "room",
+              1
+            ]
+          ],
+          [
+            [
+              "carry",
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              "at",
+              0,
+              1
+            ],
+            [
+              "free",
+              2
+            ]
+          ],
+          []
+        ]
+      ],
+      "same_as_central": true,
+      "signatures": [
+        "499377c0f01648a8054e6c8a0461794ce8f4b6e8f7fff71d61113cb2e5d3ff0c",
+        "499377c0f01648a8054e6c8a0461794ce8f4b6e8f7fff71d61113cb2e5d3ff0c",
+        "499377c0f01648a8054e6c8a0461794ce8f4b6e8f7fff71d61113cb2e5d3ff0c",
+        "499377c0f01648a8054e6c8a0461794ce8f4b6e8f7fff71d61113cb2e5d3ff0c"
+      ],
+      "winner": 0
+    },
+    "miconic": {
+      "candidate": [
+        [
+          "board",
+          2,
+          [
+            [
+              "floor",
+              0
+            ],
+            [
+              "lift-at",
+              0
+            ],
+            [
+              "origin",
+              1,
+              0
+            ],
+            [
+              "passenger",
+              1
+            ]
+          ],
+          [
+            [
+              "boarded",
+              1
+            ]
+          ],
+          [],
+          []
+        ],
+        [
+          "depart",
+          2,
+          [
+            [
+              "boarded",
+              1
+            ],
+            [
+              "destin",
+              1,
+              0
+            ],
+            [
+              "floor",
+              0
+            ],
+            [
+              "lift-at",
+              0
+            ],
+            [
+              "passenger",
+              1
+            ]
+          ],
+          [
+            [
+              "served",
+              1
+            ]
+          ],
+          [
+            [
+              "boarded",
+              1
+            ]
+          ],
+          []
+        ],
+        [
+          "down",
+          2,
+          [
+            [
+              "above",
+              1,
+              0
+            ],
+            [
+              "floor",
+              0
+            ],
+            [
+              "floor",
+              1
+            ],
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              1
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "up",
+          2,
+          [
+            [
+              "above",
+              0,
+              1
+            ],
+            [
+              "floor",
+              0
+            ],
+            [
+              "floor",
+              1
+            ],
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              1
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          []
+        ]
+      ],
+      "coverage": {
+        "candidate": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "full": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "mix16": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "mix32": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "mix4": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "depart",
+            "down"
+          ],
+          "operators": 2
+        },
+        "mix8": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "depart"
+          ],
+          "operators": 3
+        },
+        "parent": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "solo16": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "solo32": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        },
+        "solo4": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [
+            "depart"
+          ],
+          "operators": 3
+        },
+        "solo8": {
+          "extra_pre": 0,
+          "missed_effects": 0,
+          "missing": [],
+          "operators": 4
+        }
+      },
+      "dev_loss_plus_cost": [
+        "235/16384",
+        "235/16384",
+        "235/16384",
+        "235/16384"
+      ],
+      "parent": [
+        [
+          "board",
+          2,
+          [
+            [
+              "floor",
+              0
+            ],
+            [
+              "lift-at",
+              0
+            ],
+            [
+              "origin",
+              1,
+              0
+            ],
+            [
+              "passenger",
+              1
+            ]
+          ],
+          [
+            [
+              "boarded",
+              1
+            ]
+          ],
+          [],
+          []
+        ],
+        [
+          "depart",
+          2,
+          [
+            [
+              "boarded",
+              1
+            ],
+            [
+              "destin",
+              1,
+              0
+            ],
+            [
+              "floor",
+              0
+            ],
+            [
+              "lift-at",
+              0
+            ],
+            [
+              "passenger",
+              1
+            ]
+          ],
+          [
+            [
+              "served",
+              1
+            ]
+          ],
+          [
+            [
+              "boarded",
+              1
+            ]
+          ],
+          []
+        ],
+        [
+          "down",
+          2,
+          [
+            [
+              "above",
+              1,
+              0
+            ],
+            [
+              "floor",
+              0
+            ],
+            [
+              "floor",
+              1
+            ],
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              1
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          []
+        ],
+        [
+          "up",
+          2,
+          [
+            [
+              "above",
+              0,
+              1
+            ],
+            [
+              "floor",
+              0
+            ],
+            [
+              "floor",
+              1
+            ],
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              1
+            ]
+          ],
+          [
+            [
+              "lift-at",
+              0
+            ]
+          ],
+          []
+        ]
+      ],
+      "same_as_central": true,
+      "signatures": [
+        "ef15ef8ef1efe8012beb0637377aeb8d8b6e4b6a8176375b5ae42404bf0819a2",
+        "ef15ef8ef1efe8012beb0637377aeb8d8b6e4b6a8176375b5ae42404bf0819a2",
+        "ef15ef8ef1efe8012beb0637377aeb8d8b6e4b6a8176375b5ae42404bf0819a2",
+        "ef15ef8ef1efe8012beb0637377aeb8d8b6e4b6a8176375b5ae42404bf0819a2"
+      ],
+      "winner": 0
+    }
+  },
+  "pin": "4bd0b42d89ea02bd38af6f93cf20a0ab0cbda9d9",
+  "registered": {
+    "candidate": {
+      "calls": 3768,
+      "expanded": 92590,
+      "status": {
+        "success": 84,
+        "unsolved": 39
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "full": {
+      "calls": 3768,
+      "expanded": 92590,
+      "status": {
+        "success": 84,
+        "unsolved": 39
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "mix16": {
+      "calls": 3193,
+      "expanded": 91632,
+      "status": {
+        "success": 62,
+        "unsolved": 61
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 0,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "mix32": {
+      "calls": 3193,
+      "expanded": 91632,
+      "status": {
+        "success": 62,
+        "unsolved": 61
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 0,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "mix4": {
+      "calls": 0,
+      "expanded": 0,
+      "status": {
+        "unsolved": 123
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 123
+    },
+    "mix8": {
+      "calls": 1900,
+      "expanded": 90031,
+      "status": {
+        "success": 15,
+        "unsolved": 108
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 123
+    },
+    "parent": {
+      "calls": 3768,
+      "expanded": 92590,
+      "status": {
+        "success": 84,
+        "unsolved": 39
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "rewired": {
+      "calls": 0,
+      "expanded": 0,
+      "status": {
+        "unsolved": 123
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 123
+    },
+    "solo16": {
+      "calls": 1868,
+      "expanded": 2559,
+      "status": {
+        "success": 69,
+        "unsolved": 54
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "solo32": {
+      "calls": 3768,
+      "expanded": 92590,
+      "status": {
+        "success": 84,
+        "unsolved": 39
+      },
+      "successes": {
+        "blocks": 15,
+        "ferry": 22,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    },
+    "solo4": {
+      "calls": 0,
+      "expanded": 0,
+      "status": {
+        "unsolved": 123
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 0,
+        "miconic": 0
+      },
+      "total": 123
+    },
+    "solo8": {
+      "calls": 1293,
+      "expanded": 1601,
+      "status": {
+        "success": 47,
+        "unsolved": 76
+      },
+      "successes": {
+        "blocks": 0,
+        "ferry": 0,
+        "gripper": 5,
+        "miconic": 42
+      },
+      "total": 123
+    }
+  }
+}

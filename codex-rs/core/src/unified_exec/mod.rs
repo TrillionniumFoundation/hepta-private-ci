@@ -46,11 +46,15 @@ use crate::shell::ShellType;
 use crate::tools::network_approval::DeferredNetworkApproval;
 use codex_core_plugins::PluginMetricsSidecar;
 
+mod approval_terminal;
 mod async_watcher;
 mod errors;
 mod head_tail_buffer;
 mod process;
 mod process_manager;
+#[cfg(test)]
+#[path = "process_retained_exit_tests.rs"]
+mod process_retained_exit_tests;
 mod process_state;
 mod shell_snapshot;
 
@@ -58,6 +62,8 @@ pub(crate) fn set_deterministic_process_ids_for_tests(enabled: bool) {
     process_manager::set_deterministic_process_ids_for_tests(enabled);
 }
 
+pub(crate) use approval_terminal::ExecApprovalTerminal;
+pub(crate) use approval_terminal::PendingExecApprovalCancellation;
 pub(crate) use errors::UnifiedExecError;
 pub(crate) use process::NoopSpawnLifecycle;
 #[cfg(unix)]
@@ -149,6 +155,15 @@ pub(crate) struct ProcessStore {
 
 impl ProcessStore {
     fn remove(&mut self, process_id: i32) -> Option<ProcessEntry> {
+        // Error handling, stdin closure and kill acknowledgements are not exit
+        // evidence. Keep the exact owner and its reserved ID until exit is known.
+        if self
+            .processes
+            .get(&process_id)
+            .is_some_and(|entry| !entry.process.has_exited())
+        {
+            return None;
+        }
         self.reserved_process_ids.remove(&process_id);
         self.processes.remove(&process_id)
     }

@@ -4,7 +4,7 @@ use std::io::Result as IoResult;
 use std::path::Path;
 
 use super::TransportEvent;
-use crate::transport::websocket::run_websocket_connection;
+use crate::transport::websocket::run_websocket_connection_with_disconnect;
 use codex_uds::UnixListener;
 use codex_uds::UnixStream;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -20,6 +20,49 @@ use tracing::warn;
 
 #[cfg(unix)]
 const CONTROL_SOCKET_MODE: u32 = 0o600;
+
+/// A private listener already opened by the embedding process. The original
+/// pathname owner, rather than App Server, remains responsible for cleanup.
+pub struct InheritedControlSocket {
+    listener: UnixListener,
+    socket_path: AbsolutePathBuf,
+}
+
+impl InheritedControlSocket {
+    /// The embedding must perform any credential transition and `listen`
+    /// before adoption. Linux checks the exact pathname, owner and socket type.
+    #[cfg(target_os = "linux")]
+    pub fn from_inherited(
+        fd: std::os::fd::OwnedFd,
+        socket_path: AbsolutePathBuf,
+    ) -> IoResult<Self> {
+        let listener = UnixListener::from_inherited(fd, socket_path.as_path())?;
+        Ok(Self {
+            listener,
+            socket_path,
+        })
+    }
+
+    pub fn socket_path(&self) -> &AbsolutePathBuf {
+        &self.socket_path
+    }
+}
+
+/// Run the original WebSocket/JSON-RPC acceptor on the retained listener.
+/// No path preparation, stale-path probe, bind, chmod or unlink occurs.
+pub fn start_inherited_control_socket_acceptor(
+    socket: InheritedControlSocket,
+    transport_event_tx: mpsc::Sender<TransportEvent>,
+    shutdown_token: CancellationToken,
+) -> JoinHandle<()> {
+    info!(socket_path = %socket.socket_path.display(), "app-server inherited control socket listening");
+    tokio::spawn(run_control_socket_acceptor(
+        socket.listener,
+        transport_event_tx,
+        shutdown_token,
+        /*socket_guard*/ None,
+    ))
+}
 
 pub async fn start_control_socket_acceptor(
     socket_path: AbsolutePathBuf,
@@ -39,7 +82,7 @@ pub async fn start_control_socket_acceptor(
         listener,
         transport_event_tx,
         shutdown_token,
-        socket_guard,
+        Some(socket_guard),
     )))
 }
 
@@ -47,8 +90,9 @@ async fn run_control_socket_acceptor(
     mut listener: UnixListener,
     transport_event_tx: mpsc::Sender<TransportEvent>,
     shutdown_token: CancellationToken,
-    socket_guard: ControlSocketFileGuard,
+    socket_guard: Option<ControlSocketFileGuard>,
 ) {
+    let inherited = socket_guard.is_none();
     let _socket_guard = socket_guard;
     loop {
         let stream = tokio::select! {
@@ -74,15 +118,35 @@ async fn run_control_socket_acceptor(
             }
         };
 
-        #[cfg(unix)]
-        if let Err(err) = stream.ensure_current_user_peer() {
+        // Authenticate before the WebSocket upgrade on every platform. Only
+        // an explicitly adopted Linux listener admits its actual Root supervisor.
+        // Ordinary listeners retain the current same-user / Windows refusal.
+        #[cfg(target_os = "linux")]
+        let peer = if inherited {
+            stream.ensure_current_user_or_root_peer()
+        } else {
+            stream.ensure_current_user_peer()
+        };
+        #[cfg(not(target_os = "linux"))]
+        let peer = stream.ensure_current_user_peer();
+        if let Err(err) = peer {
             warn!("rejecting unauthenticated control socket peer: {err}");
             continue;
         }
 
         let transport_event_tx = transport_event_tx.clone();
+        let disconnect_token = if inherited {
+            shutdown_token.child_token()
+        } else {
+            CancellationToken::new()
+        };
         tokio::spawn(async move {
-            let websocket_stream = match accept_async(stream).await {
+            let upgrade = tokio::select! {
+                biased;
+                _ = disconnect_token.cancelled() => return,
+                result = accept_async(stream) => result,
+            };
+            let websocket_stream = match upgrade {
                 Ok(websocket_stream) => websocket_stream,
                 Err(err) => {
                     warn!("failed to upgrade control socket websocket connection: {err}");
@@ -90,7 +154,13 @@ async fn run_control_socket_acceptor(
                 }
             };
             let (websocket_writer, websocket_reader) = websocket_stream.split();
-            run_websocket_connection(websocket_writer, websocket_reader, transport_event_tx).await;
+            run_websocket_connection_with_disconnect(
+                websocket_writer,
+                websocket_reader,
+                transport_event_tx,
+                disconnect_token,
+            )
+            .await;
         });
     }
     info!("control socket acceptor shutting down");

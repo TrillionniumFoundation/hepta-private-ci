@@ -15,7 +15,7 @@ use std::os::unix::fs::symlink;
 use super::*;
 use crate::CognitiveAccess;
 use crate::CognitiveScope;
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 use crate::ForgetMemoryDraft;
 use crate::KgFactSetDraft;
 use crate::MemoryDraft;
@@ -23,17 +23,27 @@ use crate::MemoryLifecycleState;
 use crate::MemoryRevisionDraft;
 use crate::MemoryRevisionRecord;
 use crate::MemoryVerification;
+#[cfg(any(unix, windows))]
+use crate::cognitive_store::publish_active_database;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[path = "cognitive_store_recovery_read_only_tests.rs"]
 mod cold_read_only;
+
+#[cfg(not(any(unix, windows)))]
+#[path = "cognitive_store_recovery_unsupported_platform_tests.rs"]
+mod unsupported_platform;
 
 #[cfg(unix)]
 #[path = "cognitive_store_bootstrap_crash_tests.rs"]
 mod bootstrap_crash;
+
+#[cfg(windows)]
+#[path = "cognitive_store_recovery_windows_fixture.rs"]
+mod windows_fixture;
 
 struct RecoveryVerifier;
 
@@ -68,9 +78,13 @@ async fn seeded(
     temp: &TempDir,
     owner: &AgentId,
 ) -> (CognitiveStore, CognitiveAccess, MemoryRevisionRecord) {
+    #[cfg(windows)]
+    windows_fixture::prepare_host_fleet(temp, owner).expect("private fixture fleet");
     let store = CognitiveStore::open(&layout(temp, owner))
         .await
         .expect("store");
+    #[cfg(windows)]
+    windows_fixture::verify_private_store(&store).expect("private root and main from fresh open");
     let access = CognitiveAccess::agent_private(owner.clone());
     let receipt = store
         .remember_with_kg(
@@ -140,7 +154,7 @@ enum EntryPayload {
     Symlink(PathBuf),
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn exact_current_cut_recovers_writable_generation_and_persists_activation() {
     let temp = TempDir::new().expect("temp dir");
@@ -203,7 +217,7 @@ async fn exact_current_cut_recovers_writable_generation_and_persists_activation(
     );
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate() {
     let temp = TempDir::new().expect("temp");
@@ -216,7 +230,10 @@ async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate(
         .expect("recovery fence digest");
     let root = store.path().parent().expect("cognitive root").to_path_buf();
     let candidate = root.join(recovered_database_filename(&anchor, &fence));
+    #[cfg(unix)]
     std::fs::copy(store.path(), &candidate).expect("candidate file");
+    #[cfg(windows)]
+    windows_fixture::copy_private_database(store.path(), &candidate).expect("candidate file");
     protect_database_file(&candidate).expect("private candidate");
     publish_active_database(&root, &candidate).expect("pointer rename");
 
@@ -265,7 +282,7 @@ async fn writable_recovery_requires_exclusive_store_fence() {
     ));
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn predecessor_witness_is_rejected_and_current_witness_recovers() {
     let temp = TempDir::new().expect("temp dir");
@@ -367,7 +384,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
         Err(CognitiveRecoveryError::Invalid(_))
     ));
 
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     {
         store.pool.close().await;
         drop(store);
@@ -386,7 +403,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
     }
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 #[tokio::test]
 async fn recovery_without_retained_descriptors_never_activates_a_writer() {
     let temp = TempDir::new().expect("temp dir");
@@ -457,7 +474,7 @@ async fn hostile_file_identities_fail_closed_without_additional_mutation() {
     }
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn byte_identical_rename_replacement_can_recover_only_with_current_witness() {
     let temp = TempDir::new().expect("temp dir");
@@ -470,7 +487,12 @@ async fn byte_identical_rename_replacement_can_recover_only_with_current_witness
 
     let retained = database.with_extension("retained");
     std::fs::rename(&database, &retained).expect("retain original database");
+    #[cfg(unix)]
     std::fs::copy(&retained, &database).expect("install byte-identical replacement");
+    #[cfg(windows)]
+    windows_fixture::copy_private_database(&retained, &database)
+        .expect("install byte-identical replacement");
+    #[cfg(unix)]
     std::fs::set_permissions(&database, std::fs::Permissions::from_mode(0o600))
         .expect("protect replacement");
 
@@ -637,4 +659,101 @@ impl MetadataImage {
             changed_nanoseconds: metadata.ctime_nsec(),
         }
     }
+}
+
+#[cfg(any(unix, windows))]
+#[tokio::test]
+async fn graceful_close_retains_store_fence_until_sqlite_connections_finish() {
+    let temp = TempDir::new().expect("temp dir");
+    let owner = agent_id(197);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let anchor = store.recovery_anchor().await.expect("current witness");
+    let authority = recovery_authority(&owner);
+    let pool = store.pool.clone();
+    let connection = pool.acquire().await.expect("retain original connection");
+    let closing = tokio::spawn(store.close());
+
+    tokio::time::timeout(std::time::Duration::from_secs(5), async {
+        while !pool.is_closed() {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .expect("graceful shutdown starts");
+    assert!(!closing.is_finished());
+    assert!(matches!(
+        CognitiveStore::open_with_recovery(
+            &layout(&temp, &owner),
+            CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
+            &authority,
+            &RecoveryVerifier,
+        )
+        .await,
+        Err(CognitiveRecoveryError::Unavailable(reason))
+            if reason.contains("cannot fence active store handles")
+    ));
+
+    drop(connection);
+    tokio::time::timeout(std::time::Duration::from_secs(5), closing)
+        .await
+        .expect("graceful shutdown finishes")
+        .expect("close task succeeds");
+    drop(pool);
+    let recovered = CognitiveStore::open_with_recovery(
+        &layout(&temp, &owner),
+        CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
+        &authority,
+        &RecoveryVerifier,
+    )
+    .await
+    .expect("recovery follows the completed close");
+    assert_eq!(
+        recovered.recovery_anchor().await.expect("recovered anchor"),
+        anchor
+    );
+    recovered.close().await;
+}
+
+#[tokio::test]
+async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
+    let temp = TempDir::new().expect("temp dir");
+    let owner = agent_id(235);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let current = store.recovery_anchor().await.expect("schema23 current cut");
+    assert_eq!(
+        current.schema_digest.as_str(),
+        "465eeb72ba75c01b76d811bc716ca52026fe0045c5f813f520d4be370f4bb37b"
+    );
+    // This is a negative lineage input, not an authenticated legacy witness.
+    // Only the schema digest is changed; current state/owner/profile stay exact.
+    let mut legacy_schema = current.clone();
+    legacy_schema.schema_digest =
+        Sha256Digest::parse("671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb")
+            .expect("the exact original19 schema digest");
+    store.close().await;
+
+    let owner_layout = layout(&temp, &owner);
+    let before = capture_recovery_tree(owner_layout.cognitive_root());
+    let rejected = CognitiveStore::open_with_recovery(
+        &owner_layout,
+        CognitiveRecoveryRequirement::ExactCurrentCut(&legacy_schema),
+        &recovery_authority(&owner),
+        &RecoveryVerifier,
+    )
+    .await;
+    assert!(matches!(
+        rejected,
+        Err(CognitiveRecoveryError::Invalid(reason))
+            if reason == "unsupported cognitive recovery profile or schema"
+    ));
+    assert_eq!(capture_recovery_tree(owner_layout.cognitive_root()), before);
+
+    let reopened = CognitiveStore::open(&owner_layout)
+        .await
+        .expect("unchanged schema23 store reopens");
+    assert_eq!(
+        reopened.recovery_anchor().await.expect("same current cut"),
+        current
+    );
+    reopened.close().await;
 }

@@ -147,6 +147,9 @@ use super::analytics::wait_for_analytics_payload;
 use super::analytics::wait_for_goal_event;
 use super::analytics::wait_for_matching_analytics_event;
 
+#[path = "thread_resume_permission_roots_tests.rs"]
+mod permission_roots;
+
 #[cfg(windows)]
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(25);
 #[cfg(not(windows))]
@@ -404,7 +407,7 @@ async fn wait_for_responses_request_count(
 }
 
 #[tokio::test]
-async fn thread_resume_rejects_unmaterialized_thread() -> Result<()> {
+async fn thread_resume_rejects_unmaterialized_thread_without_a_live_owner() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
     let codex_home = TempDir::new()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
@@ -414,7 +417,7 @@ async fn thread_resume_rejects_unmaterialized_thread() -> Result<()> {
         .build_initialized()
         .await?;
 
-    // Start a thread.
+    // Start a thread, retaining its original live owner in this server.
     let start_id = mcp
         .send_thread_start_request_with_auto_env(ThreadStartParams {
             model: Some("gpt-5.4".to_string()),
@@ -423,28 +426,160 @@ async fn thread_resume_rejects_unmaterialized_thread() -> Result<()> {
         .await?;
     let ThreadStartResponse { thread, .. } =
         timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(start_id)).await??;
+    // A different App Server has no live Core or writer for this id. A missing
+    // rollout cannot be materialized by cold resume or by an unknown id.
+    let mut cold = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build_initialized()
+        .await?;
+    for thread_id in [thread.id.clone(), Uuid::new_v4().to_string()] {
+        let resume_id = cold
+            .send_thread_resume_request(ThreadResumeParams {
+                thread_id,
+                ..Default::default()
+            })
+            .await?;
+        let resume_err: JSONRPCError = timeout(
+            DEFAULT_READ_TIMEOUT,
+            cold.read_stream_until_error_message(RequestId::Integer(resume_id)),
+        )
+        .await??;
+        assert!(
+            resume_err
+                .error
+                .message
+                .contains("no rollout found for thread id"),
+            "unexpected resume error: {}",
+            resume_err.error.message
+        );
+    }
+    let loaded: ThreadLoadedListResponse = timeout(
+        DEFAULT_READ_TIMEOUT,
+        cold.request(|request_id| ClientRequest::ThreadLoadedList {
+            request_id,
+            params: ThreadLoadedListParams::default(),
+        }),
+    )
+    .await??;
+    assert_eq!(loaded.data, Vec::<String>::new());
+    wait_for_responses_request_count(&server, /*expected_count*/ 0).await?;
+    Ok(())
+}
 
-    // Resume should fail before the first user message materializes rollout storage.
-    let resume_id = mcp
-        .send_thread_resume_request(ThreadResumeParams {
-            thread_id: thread.id.clone(),
+#[tokio::test]
+async fn thread_resume_materializes_live_thread_without_starting_a_turn() -> Result<()> {
+    let server = create_mock_responses_server_repeating_assistant("Done").await;
+    let codex_home = TempDir::new()?;
+    mock_responses_config(&server.uri()).write(codex_home.path())?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build_initialized()
+        .await?;
+    let start_id = mcp
+        .send_thread_start_request_with_auto_env(ThreadStartParams {
+            model: Some("gpt-5.4".to_string()),
             ..Default::default()
         })
         .await?;
-    let resume_err: JSONRPCError = timeout(
+    let started: ThreadStartResponse =
+        timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(start_id)).await??;
+    // Compare absolute path identities without reading a target-native path locally.
+    // Persisted Windows paths can gain a verbatim prefix while naming the same rollout.
+    let rollout_path = started
+        .thread
+        .path
+        .as_deref()
+        .and_then(|path| LegacyAppPathString::from_path(path).to_inferred_path_uri())
+        .ok_or_else(|| anyhow::anyhow!("started thread has no absolute deferred rollout path"))?;
+    let mut observer = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .build_initialized()
+        .await?;
+    let read_id = observer
+        .send_thread_read_request(ThreadReadParams {
+            thread_id: started.thread.id.clone(),
+            include_turns: true,
+        })
+        .await?;
+    let read_err: JSONRPCError = timeout(
         DEFAULT_READ_TIMEOUT,
-        mcp.read_stream_until_error_message(RequestId::Integer(resume_id)),
+        observer.read_stream_until_error_message(RequestId::Integer(read_id)),
     )
     .await??;
-    assert!(
-        resume_err
-            .error
-            .message
-            .contains("no rollout found for thread id"),
-        "unexpected resume error: {}",
-        resume_err.error.message
+    assert_eq!(
+        read_err.error.message,
+        format!("thread not loaded: {}", started.thread.id)
     );
-
+    // The native seed and authenticated text client first exclude turns; the
+    // ordinary resume shape must also work once that same writer is persisted.
+    for exclude_turns in [true, false] {
+        let resume_id = mcp
+            .send_thread_resume_request(ThreadResumeParams {
+                thread_id: started.thread.id.clone(),
+                exclude_turns,
+                ..Default::default()
+            })
+            .await?;
+        let resumed: ThreadResumeResponse =
+            timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(resume_id)).await??;
+        assert_eq!(resumed.thread.id, started.thread.id);
+        assert_eq!(resumed.thread.session_id, started.thread.session_id);
+        assert_eq!(
+            resumed
+                .thread
+                .path
+                .as_deref()
+                .and_then(|path| LegacyAppPathString::from_path(path).to_inferred_path_uri())
+                .as_ref(),
+            Some(&rollout_path)
+        );
+        assert_eq!(resumed.model, started.model);
+        assert_eq!(resumed.model_provider, started.model_provider);
+        assert_eq!(resumed.cwd, started.cwd);
+        assert!(!resumed.thread.ephemeral);
+        assert!(resumed.thread.turns.is_empty());
+    }
+    // This observer has no loaded thread or writer. Its read must obtain the
+    // persisted record, without relying on the first server's live summary or
+    // assuming that a target-native rollout path is local to this test runner.
+    let read_id = observer
+        .send_thread_read_request(ThreadReadParams {
+            thread_id: started.thread.id.clone(),
+            include_turns: true,
+        })
+        .await?;
+    let stored: ThreadReadResponse =
+        timeout(DEFAULT_READ_TIMEOUT, observer.read_response(read_id)).await??;
+    assert_eq!(stored.thread.id, started.thread.id);
+    assert_eq!(
+        stored
+            .thread
+            .path
+            .as_deref()
+            .and_then(|path| LegacyAppPathString::from_path(path).to_inferred_path_uri())
+            .as_ref(),
+        Some(&rollout_path)
+    );
+    assert!(stored.thread.turns.is_empty());
+    let observed_loaded: ThreadLoadedListResponse = timeout(
+        DEFAULT_READ_TIMEOUT,
+        observer.request(|request_id| ClientRequest::ThreadLoadedList {
+            request_id,
+            params: ThreadLoadedListParams::default(),
+        }),
+    )
+    .await??;
+    assert!(observed_loaded.data.is_empty());
+    let loaded: ThreadLoadedListResponse = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.request(|request_id| ClientRequest::ThreadLoadedList {
+            request_id,
+            params: ThreadLoadedListParams::default(),
+        }),
+    )
+    .await??;
+    assert_eq!(loaded.data, vec![started.thread.id]);
+    wait_for_responses_request_count(&server, /*expected_count*/ 0).await?;
     Ok(())
 }
 
@@ -1143,10 +1278,26 @@ async fn thread_resume_preserves_acknowledged_model_effort_and_approvals_reviewe
 #[tokio::test]
 async fn cold_resume_reresolves_persisted_active_permission_profile() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    for history_mode in [ThreadHistoryMode::Legacy, ThreadHistoryMode::Paginated] {
+    for (history_mode, recovery_enabled) in [
+        (ThreadHistoryMode::Legacy, false),
+        (ThreadHistoryMode::Paginated, false),
+        (ThreadHistoryMode::Legacy, true),
+        (ThreadHistoryMode::Paginated, true),
+    ] {
         let codex_home = TempDir::new()?;
         let previous_workspace_root = TempDir::new()?;
-        write_dev_permission_config(&server.uri(), codex_home.path(), ":workspace")?;
+        let write_config = |extends: &str| {
+            let config = MockResponsesConfig::new(&server.uri())
+                .with_root_config("default_permissions = \":danger-full-access\"")
+                .with_extra_config(&format!("[permissions.dev]\nextends = \"{extends}\""));
+            let config = if recovery_enabled {
+                config.enable_feature(Feature::HeptaTurnRecovery)
+            } else {
+                config.disable_feature(Feature::HeptaTurnRecovery)
+            };
+            config.write(codex_home.path())
+        };
+        write_config(":workspace")?;
         let thread_id = {
             let mut mcp = TestAppServer::builder()
                 .with_codex_home(codex_home.path())
@@ -1172,7 +1323,7 @@ async fn cold_resume_reresolves_persisted_active_permission_profile() -> Result<
             thread_id
         };
 
-        write_dev_permission_config(&server.uri(), codex_home.path(), ":read-only")?;
+        write_config(":read-only")?;
         let mut mcp = TestAppServer::builder()
             .with_codex_home(codex_home.path())
             .without_managed_config()
@@ -1204,6 +1355,83 @@ async fn cold_resume_reresolves_persisted_active_permission_profile() -> Result<
                 previous_workspace_root.path(),
             )?)
         );
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn cold_resume_keeps_roots_for_unchanged_profile_or_explicit_selection() -> Result<()> {
+    let server = create_mock_responses_server_repeating_assistant("Done").await;
+    for changed_profile_with_explicit_roots in [false, true] {
+        for history_mode in [ThreadHistoryMode::Legacy, ThreadHistoryMode::Paginated] {
+            let codex_home = TempDir::new()?;
+            let old_root_dir = TempDir::new()?;
+            let new_root_dir = TempDir::new()?;
+            let old_root = AbsolutePathBuf::from_absolute_path(old_root_dir.path())?;
+            let new_root = AbsolutePathBuf::from_absolute_path(new_root_dir.path())?;
+            write_dev_permission_config(&server.uri(), codex_home.path(), ":workspace")?;
+            let thread_id = {
+                let mut mcp = TestAppServer::builder()
+                    .with_codex_home(codex_home.path())
+                    .without_managed_config()
+                    .build_initialized()
+                    .await?;
+                let thread_id = materialize_dev_permission_thread(&mut mcp, history_mode).await?;
+                timeout(
+                    DEFAULT_READ_TIMEOUT,
+                    mcp.start_turn_and_wait_for_completion(TurnStartParams {
+                        thread_id: thread_id.clone(),
+                        runtime_workspace_roots: Some(vec![old_root.clone()]),
+                        input: vec![UserInput::Text {
+                            text: "retain selected runtime roots".to_string(),
+                            text_elements: Vec::new(),
+                        }],
+                        ..Default::default()
+                    }),
+                )
+                .await??;
+                thread_id
+            };
+            let extends = if changed_profile_with_explicit_roots {
+                ":read-only"
+            } else {
+                ":workspace"
+            };
+            write_dev_permission_config(&server.uri(), codex_home.path(), extends)?;
+            let mut mcp = TestAppServer::builder()
+                .with_codex_home(codex_home.path())
+                .without_managed_config()
+                .build_initialized()
+                .await?;
+            let resume_id = mcp
+                .send_thread_resume_request(ThreadResumeParams {
+                    thread_id,
+                    runtime_workspace_roots: changed_profile_with_explicit_roots
+                        .then(|| vec![new_root.clone()]),
+                    ..Default::default()
+                })
+                .await?;
+            let ThreadResumeResponse {
+                sandbox,
+                active_permission_profile,
+                runtime_workspace_roots,
+                ..
+            } = timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(resume_id)).await??;
+            assert_eq!(
+                active_permission_profile,
+                Some(ActivePermissionProfile {
+                    id: "dev".to_string(),
+                    extends: Some(extends.to_string()),
+                })
+            );
+            let expected_roots = if changed_profile_with_explicit_roots {
+                assert!(matches!(sandbox, AppSandboxPolicy::ReadOnly { .. }));
+                vec![new_root]
+            } else {
+                vec![old_root]
+            };
+            assert_eq!(runtime_workspace_roots, expected_roots);
+        }
     }
     Ok(())
 }
@@ -4057,7 +4285,8 @@ async fn thread_resume_keeps_in_flight_turn_streaming() -> Result<()> {
         DEFAULT_READ_TIMEOUT,
         primary.read_stream_until_notification_message("turn/started"),
     )
-    .await??;
+    .await
+    .inspect_err(|_| primary.report_timeout("second_turn_started"))??;
 
     let resume_id = primary
         .send_thread_resume_request(ThreadResumeParams {

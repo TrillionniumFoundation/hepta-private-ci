@@ -37,6 +37,7 @@ use std::sync::Arc;
 use tokio::net::TcpListener;
 use tokio::sync::mpsc;
 use tokio::task::JoinHandle;
+use tokio::task::JoinSet;
 use tokio_tungstenite::tungstenite::Message as TungsteniteWebSocketMessage;
 use tokio_util::sync::CancellationToken;
 use tracing::error;
@@ -178,32 +179,54 @@ pub(crate) async fn run_websocket_connection<M, SinkError, StreamError>(
     SinkError: Send + 'static,
     StreamError: std::fmt::Display + Send + 'static,
 {
+    run_websocket_connection_with_disconnect(
+        websocket_writer,
+        websocket_reader,
+        transport_event_tx,
+        CancellationToken::new(),
+    )
+    .await;
+}
+
+pub(crate) async fn run_websocket_connection_with_disconnect<M, SinkError, StreamError>(
+    websocket_writer: impl futures::sink::Sink<M, Error = SinkError> + Send + 'static,
+    websocket_reader: impl futures::stream::Stream<Item = Result<M, StreamError>> + Send + 'static,
+    transport_event_tx: mpsc::Sender<TransportEvent>,
+    disconnect_token: CancellationToken,
+) where
+    M: AppServerWebSocketMessage + Send + 'static,
+    SinkError: Send + 'static,
+    StreamError: std::fmt::Display + Send + 'static,
+{
     let connection_id = next_connection_id();
     let (writer_tx, writer_rx) =
         mpsc::channel::<QueuedOutgoingMessage>(WEBSOCKET_OUTBOUND_CHANNEL_CAPACITY);
     let writer_tx_for_reader = writer_tx.clone();
-    let disconnect_token = CancellationToken::new();
-    if transport_event_tx
-        .send(TransportEvent::ConnectionOpened {
-            connection_id,
-            origin: ConnectionOrigin::WebSocket,
-            writer: writer_tx,
-            disconnect_sender: Some(disconnect_token.clone()),
-        })
-        .await
-        .is_err()
-    {
-        return;
+    let opened = TransportEvent::ConnectionOpened {
+        connection_id,
+        origin: ConnectionOrigin::WebSocket,
+        writer: writer_tx,
+        disconnect_sender: Some(disconnect_token.clone()),
+    };
+    tokio::select! {
+        biased;
+        _ = disconnect_token.cancelled() => return,
+        result = transport_event_tx.send(opened) => {
+            if result.is_err() {
+                return;
+            }
+        }
     }
 
     let (writer_control_tx, writer_control_rx) = mpsc::channel::<M>(CHANNEL_CAPACITY);
-    let mut outbound_task = tokio::spawn(run_websocket_outbound_loop(
+    let mut connection_tasks = JoinSet::new();
+    connection_tasks.spawn(run_websocket_outbound_loop(
         websocket_writer,
         writer_rx,
         writer_control_rx,
         disconnect_token.clone(),
     ));
-    let mut inbound_task = tokio::spawn(run_websocket_inbound_loop(
+    connection_tasks.spawn(run_websocket_inbound_loop(
         websocket_reader,
         transport_event_tx.clone(),
         writer_tx_for_reader,
@@ -213,15 +236,12 @@ pub(crate) async fn run_websocket_connection<M, SinkError, StreamError>(
     ));
 
     tokio::select! {
-        _ = &mut outbound_task => {
-            disconnect_token.cancel();
-            inbound_task.abort();
-        }
-        _ = &mut inbound_task => {
-            disconnect_token.cancel();
-            outbound_task.abort();
-        }
+        biased;
+        _ = disconnect_token.cancelled() => {},
+        _ = connection_tasks.join_next() => {},
     }
+    disconnect_token.cancel();
+    connection_tasks.shutdown().await;
 
     let _ = transport_event_tx
         .send(TransportEvent::ConnectionClosed { connection_id })

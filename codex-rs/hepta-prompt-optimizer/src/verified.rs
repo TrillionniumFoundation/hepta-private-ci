@@ -53,3 +53,7 @@ include!("verified_types.rs");
 include!("verified_pipeline.rs");
 include!("verified_validation.rs");
 include!("verified_digest.rs");
+
+/// Context-bound evidence protocol and bounded portfolio product composition.
+#[path = "verified_product.rs"]
+pub mod product;

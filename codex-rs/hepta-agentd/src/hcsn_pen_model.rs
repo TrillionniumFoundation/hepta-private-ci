@@ -224,7 +224,7 @@ impl AgentdSharedReplayHostV1 {
         }
         let trust_digest = current.trust_digest();
         let mut cache = RevalidatingCandidate::new(candidate);
-        cache.with_current(current, |_| ())?;
+        cache.with_current(current, clock.now()?, |_| ())?;
         let mut state = PenPhaseState {
             source,
             manifest: validated,
@@ -234,7 +234,7 @@ impl AgentdSharedReplayHostV1 {
         };
         let source = self.read_source(policy_id).await?;
         let current = state.current(&source, owner, clock.now()?)?;
-        state.cache.with_current(current, |_| ())?;
+        state.cache.with_current(current, clock.now()?, |_| ())?;
         Ok(PublishedHcsnPenPhaseModelV1 { state: Some(state) })
     }
 
@@ -255,7 +255,7 @@ impl AgentdSharedReplayHostV1 {
         let current = state.current(&source, owner, now)?;
         let prediction = state
             .cache
-            .with_current(current, |_| state.model.predict(points))??;
+            .with_current(current, now, |_| state.model.predict(points))??;
         let output = HcsnPenModelPredictionV1 {
             artifact_id: state.manifest.manifest.artifact_id.clone(),
             manifest_digest: state.manifest.manifest_digest,

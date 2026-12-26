@@ -32,6 +32,9 @@ use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
 
+#[path = "owner_observed_reader.rs"]
+mod observed_reader;
+
 /// Read the existing owner's CURRENT store without acquiring its writer fence.
 ///
 /// This reader accepts no writer lease and exposes no publication operation.
@@ -42,6 +45,7 @@ pub struct ArtifactOwnerCurrentReaderV1 {
     root: PathBuf,
     verifier: ArtifactOwnerVerifierV1,
     required_current_head: SignedCurrentArtifactHeadV1,
+    observation_fence: Option<std::fs::File>,
 }
 
 impl ArtifactOwnerCurrentReaderV1 {
@@ -66,6 +70,7 @@ impl ArtifactOwnerCurrentReaderV1 {
             root,
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             required_current_head,
+            observation_fence: None,
         };
         reader.store_reader().discover_current_head(now)?;
         Ok(reader)
@@ -76,6 +81,7 @@ impl ArtifactOwnerCurrentReaderV1 {
             root: &self.root,
             verifier: &self.verifier,
             required_current_head: Some(&self.required_current_head),
+            maximum_directory_entries: usize::MAX,
         }
     }
 
@@ -89,6 +95,9 @@ impl ArtifactOwnerCurrentReaderV1 {
         &self,
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+        if self.observation_fence.is_some() {
+            return self.observed_current_registry_view(now);
+        }
         let store = self.store_reader();
         for _ in 0..2 {
             let (view, before) = store.current_registry_view(now)?;
@@ -105,6 +114,7 @@ pub(super) struct ArtifactOwnerStoreReader<'a> {
     pub(super) root: &'a Path,
     pub(super) verifier: &'a ArtifactOwnerVerifierV1,
     pub(super) required_current_head: Option<&'a SignedCurrentArtifactHeadV1>,
+    pub(super) maximum_directory_entries: usize,
 }
 
 impl ArtifactOwnerStoreReader<'_> {
@@ -113,7 +123,13 @@ impl ArtifactOwnerStoreReader<'_> {
         current: &VerifiedCurrentArtifactHeadV1,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         let mut matched: Option<RegistrySnapshotReceipt> = None;
-        for entry in fs::read_dir(self.root.join("transactions"))? {
+        for (index, entry) in fs::read_dir(self.root.join("transactions"))?
+            .take(self.maximum_directory_entries.saturating_add(/*rhs*/ 1))
+            .enumerate()
+        {
+            if index >= self.maximum_directory_entries {
+                return Err(ArtifactOwnerHostError::Capacity);
+            }
             let entry = entry?;
             let metadata = fs::symlink_metadata(entry.path())?;
             if metadata.file_type().is_symlink() || !metadata.is_file() {
@@ -154,7 +170,7 @@ impl ArtifactOwnerStoreReader<'_> {
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
-    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
+    pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
         self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -186,6 +202,7 @@ impl ArtifactOwnerStoreReader<'_> {
                 current.witness_digest,
                 current.trust_digest,
                 current.signed.clone(),
+                self.verifier.current_validity(&current.signed, now)?,
             ),
             current,
         ))
@@ -225,8 +242,11 @@ impl ArtifactOwnerStoreReader<'_> {
         now: u64,
     ) -> Result<Option<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
         let mut records = Vec::new();
-        for entry in fs::read_dir(self.root.join("heads"))? {
-            if records.len() >= MAX_HEAD_RECORDS {
+        for (index, entry) in fs::read_dir(self.root.join("heads"))?
+            .take(self.maximum_directory_entries.saturating_add(/*rhs*/ 1))
+            .enumerate()
+        {
+            if index >= self.maximum_directory_entries || records.len() >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
             let entry = entry?;

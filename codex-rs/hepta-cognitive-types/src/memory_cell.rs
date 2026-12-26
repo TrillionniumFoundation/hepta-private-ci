@@ -1,5 +1,23 @@
 //! Versioned cell requests and readouts. Predictions do not become source facts.
 
+// These are the original shadow contracts, distinct from request/readout values.
+pub use crate::memory_cell_shadow::MAX_MEMORY_CELL_ACTIVE_CELLS;
+pub use crate::memory_cell_shadow::MAX_MEMORY_CELL_MODALITIES;
+pub use crate::memory_cell_shadow::MAX_MEMORY_CELL_POPULATIONS;
+pub use crate::memory_cell_shadow::MAX_MEMORY_CELL_STATE_BYTES;
+pub use crate::memory_cell_shadow::MAX_MEMORY_CELL_TRANSIENT_BYTES;
+pub use crate::memory_cell_shadow::MEMORY_CELL_MANIFEST_SCHEMA_VERSION;
+pub use crate::memory_cell_shadow::MEMORY_CELL_RECEIPT_SCHEMA_VERSION;
+pub use crate::memory_cell_shadow::MEMORY_CELL_SPLIT_CHILDREN;
+pub use crate::memory_cell_shadow::MEMORY_CELL_SPLIT_SCHEMA_VERSION;
+pub use crate::memory_cell_shadow::MEMORY_CELL_TICK_SCHEMA_VERSION;
+pub use crate::memory_cell_shadow::MemoryCellManifestV1;
+pub use crate::memory_cell_shadow::MemoryCellRoleV1;
+pub use crate::memory_cell_shadow::MemoryCellSplitProposalV1;
+pub use crate::memory_cell_shadow::MemoryCellStatusV1;
+pub use crate::memory_cell_shadow::MemoryCellTickInputV1;
+pub use crate::memory_cell_shadow::MemoryCellTickReceiptV1;
+
 use std::collections::BTreeSet;
 
 use serde::Deserialize;

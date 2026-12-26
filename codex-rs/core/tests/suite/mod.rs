@@ -67,6 +67,9 @@ mod exec_policy;
 #[cfg(not(target_os = "windows"))]
 mod extension_sandbox;
 mod external_auth;
+#[path = "finite_application_tools_tests.rs"]
+mod finite_application_tools;
+mod first_party_transport;
 mod fork_thread;
 mod git_enrichment;
 mod guardian_mcp_elicitation;
@@ -99,6 +102,7 @@ mod memory_provider_policy;
 mod model_overrides;
 mod model_provider_policy;
 mod model_provider_policy_compaction;
+mod model_provider_policy_http_developer;
 mod model_provider_policy_http_ephemeral;
 mod model_provider_policy_http_ephemeral_retry;
 mod model_runtime_selectors;
@@ -106,6 +110,8 @@ mod model_switching;
 mod model_visible_layout;
 mod models_cache_ttl;
 mod models_etag_responses;
+#[path = "multi_agent_close_tests.rs"]
+mod multi_agent_close;
 mod multi_agent_mode;
 mod multi_agent_resume;
 #[cfg(unix)]
@@ -121,6 +127,7 @@ mod plugins;
 mod prompt_cache_key;
 mod prompt_caching;
 mod prompt_debug_tests;
+mod proxy_fixture;
 mod quota_exceeded;
 mod realtime_conversation;
 mod realtime_initial_items;
@@ -157,6 +164,7 @@ mod sqlite_state;
 mod stream_error_allows_next_turn;
 mod stream_no_completed;
 mod subagent_notifications;
+mod terminal_event_cleanup;
 mod token_budget;
 mod tool_harness;
 mod tool_lifecycle;

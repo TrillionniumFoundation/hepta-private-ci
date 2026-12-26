@@ -45,7 +45,10 @@ members = [
     "core-plugins",
     "diagnostics",
     "hooks",
+    "hepta-agent-components",
     "hepta-agent-protocol",
+    "hepta-agent-loop",
+    "hepta-agent-qualification",
     "hepta-agentd",
     "hepta-automation",
     "hepta-compiled-use",
@@ -61,13 +64,16 @@ members = [
     "hepta-compact-engine",
     "hepta-context-compiler",
     "hepta-control-plane",
+    "hepta-hos2-io",
     "hepta-infer-core",
     "hepta-inferd",
     "hepta-intelligence",
     "hepta-kg",
     "hepta-memory-federation",
+    "hepta-memory-federation-wire",
     "hepta-memory-retrieval",
     "hepta-bellman-operator",
+    "hepta-cell-roles",
     "hepta-infer-worker-host",
     "hepta-intelligence-eval",
     "hepta-intuition",
@@ -90,6 +96,7 @@ members = [
     "hepta-matrix-protocol",
     "hepta-matrixd",
     "hepta-native-gateway",
+    "hepta-native-journal",
     "hepta-operator-acceptance",
     "hepta-paths",
     "hepta-runtime",
@@ -102,6 +109,7 @@ members = [
     "exec-server-protocol",
     "exec-server",
     "exec-server/tests/support",
+    "execution-core",
     "execpolicy",
     "ext/agent",
     "ext/connectors",
@@ -174,6 +182,7 @@ members = [
     "utils/oss",
     "utils/output-truncation",
     "utils/path-utils",
+    "utils/windows-private-state",
     "utils/plugins",
     "utils/fuzzy-match",
     "utils/stream-parser",
@@ -190,6 +199,10 @@ members = [
     "codex-experimental-api-macros",
     "plugin",
     "model-provider",
+    "third_party/i18n-config-0.4.8",
+]
+exclude = [
+    "third_party/syntect-5.3.0-maintained-codec",
 ]
 resolver = "2"
 
@@ -237,7 +250,9 @@ codex-code-mode-protocol = { path = "code-mode-protocol" }
 codex-code-mode-runtime = { path = "code-mode-runtime" }
 codex-home = { path = "codex-home" }
 codex-http-client = { path = "http-client" }
+codex-hepta-agent-loop = { path = "hepta-agent-loop" }
 codex-hepta-agent-protocol = { path = "hepta-agent-protocol" }
+codex-hepta-agent-components = { path = "hepta-agent-components" }
 codex-hepta-agentd = { path = "hepta-agentd" }
 codex-hepta-automation = { path = "hepta-automation" }
 codex-hepta-operations = { path = "hepta-operations" }
@@ -252,6 +267,7 @@ codex-hepta-memory = { path = "hepta-memory" }
 codex-hepta-types = { path = "hepta-types" }
 codex-hepta-matrix-protocol = { path = "hepta-matrix-protocol" }
 codex-hepta-native-gateway = { path = "hepta-native-gateway" }
+codex-hepta-native-journal = { path = "hepta-native-journal" }
 codex-hepta-paths = { path = "hepta-paths" }
 codex-hepta-runtime = { path = "hepta-runtime" }
 codex-websocket-client = { path = "websocket-client" }
@@ -270,6 +286,7 @@ codex-exec-server-protocol = { path = "exec-server-protocol" }
 codex-exec-server = { path = "exec-server" }
 codex-exec-server-test-support = { path = "exec-server/tests/support" }
 codex-execpolicy = { path = "execpolicy" }
+codex-execution-core = { path = "execution-core" }
 codex-extension-api = { path = "ext/extension-api" }
 codex-extension-items = { path = "ext/items" }
 codex-goal-extension = { path = "ext/goal" }
@@ -347,6 +364,7 @@ codex-utils-json-to-toml = { path = "utils/json-to-toml" }
 codex-utils-oss = { path = "utils/oss" }
 codex-utils-output-truncation = { path = "utils/output-truncation" }
 codex-utils-path = { path = "utils/path-utils" }
+codex-utils-windows-private-state = { path = "utils/windows-private-state" }
 codex-utils-path-uri = { path = "utils/path-uri" }
 codex-utils-plugins = { path = "utils/plugins" }
 codex-utils-pty = { path = "utils/pty" }
@@ -367,6 +385,7 @@ mcp_test_support = { path = "mcp-server/tests/common" }
 age = "0.11.1"
 ansi-to-tui = "8.0.1"
 anyhow = "1"
+apple-native-keyring-store = { version = "1.0.2", features = ["keychain"] }
 arboard = { version = "3", features = ["wayland-data-control"] }
 arc-swap = "1.9.0"
 assert_cmd = "2"
@@ -414,7 +433,7 @@ eventsource-stream = "0.2.3"
 flate2 = "1.1.8"
 futures = { version = "0.3", default-features = false }
 gethostname = "1.1.0"
-gix = { version = "0.83.0", default-features = false, features = ["sha1"] }
+gix = { version = "0.91.0", default-features = false, features = ["sha1"] }
 glob = "0.3"
 globset = "0.4"
 hmac = "0.12.1"
@@ -433,7 +452,6 @@ inventory = "0.3.19"
 itertools = "0.14.0"
 jsonptr = { version = "0.7.1", default-features = false }
 jsonwebtoken = { version = "10.3.0", features = ["aws_lc_rs"] }
-keyring = { version = "4.2", default-features = false, features = ["v1"] }
 keyring-core = "1.0.0"
 landlock = "0.4.4"
 lazy_static = "1"
@@ -444,7 +462,7 @@ libsqlite3-sys = { version = "=0.39.1", default-features = false }
 log = "0.4"
 lru = "0.18.2"
 maplit = "1.0.2"
-matrix-sdk = { version = "=0.19.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
+matrix-sdk = { version = "=0.20.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
 memchr = "2.7.6"
 mime_guess = "2.0.5"
 multimap = "0.10.0"
@@ -499,7 +517,7 @@ serde_json = "1"
 serde_path_to_error = "0.1.20"
 serde_with = { version = "3.21", default-features = false, features = ["std", "macros"] }
 serde-saphyr = "2.0.0"
-serial_test = "3.2.0"
+serial_test = "3.5.0"
 sha1 = "0.10.6"
 scopeguard = "1.2.0"
 sha2 = "0.10"
@@ -576,8 +594,20 @@ which = "8"
 whoami = "1.6.1"
 wildmatch = "2.6.1"
 winapi-util = "0.1.11"
-# Curated GitHub and plugin export ZIP archives need Stored and Deflate only.
-zip = { version = "=9.1.3", default-features = false, features = ["deflate"] }
+windows-native-keyring-store = "1.1.0"
+zbus-secret-service-keyring-store = { version = "1.0.1", features = ["crypto-rust"] }
+# Keep historical ZIP compatibility and the Bazel production feature set aligned.
+zip = { version = "=9.1.3", default-features = false, features = [
+    "aes-crypto",
+    "bzip2-rs",
+    "deflate",
+    "deflate64",
+    "lzma",
+    "ppmd",
+    "time",
+    "xz",
+    "zstd",
+] }
 zstd = "0.14.3"
 
 wiremock = "0.6"
@@ -640,6 +670,25 @@ ignored = [
 # across local dev builds.
 debug = "limited"
 
+# Keep full signature verification practical in test fixtures without changing
+# test assertions, overflow checks, CPU features, or any production profile.
+[profile.test.package.curve25519-dalek]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+[profile.test.package.ed25519-dalek]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+# Keep full image decoding and resampling practical in tests while preserving
+# debug assertions, overflow checks, CPU features, and production profiles.
+[profile.test.package.image]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
 [profile.dev-small]
 inherits = "dev"
 opt-level = 0
@@ -671,6 +720,10 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Preserve existing syntax/theme dump bytes with maintained codec and YAML implementations.
+syntect = { path = "third_party/syntect-5.3.0-maintained-codec" }
+# Preserve typed Windows OS errors for strict TLS classification.
+native-tls = { path = "third_party/native-tls-0.2.14-source-chain" }
 # Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
 getrandom = { path = "third_party/getrandom-0.2.17" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }
@@ -695,11 +748,10 @@ imbl = { path = "third_party/imbl-6.1.0" }
 # Matrix SDK exposes anymap2 in its event handler API. Keep that
 # API stable while replacing the unmaintained implementation with anymap3.
 anymap2 = { path = "third_party/anymap2-compat" }
-# Align Matrix's rusqlite and SQLx on libsqlite3-sys 0.39.1 with manifest
-# compatibility patches. Matrix source bytes are unchanged. The SQLx vendor
-# also carries formatting and import-order changes; its Rust syntax and
-# comments were compared separately with the published 0.9.0 crate.
-matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.19.1" }
+# Align SQLx with upstream Matrix SQLite on libsqlite3-sys 0.39.1.
+# The SQLx compatibility vendor also carries formatting and import-order
+# changes; its Rust syntax and comments were compared separately with the
+# published 0.9.0 crate.
 sqlx-sqlite = { path = "third_party/sqlx-sqlite-0.9.0" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }

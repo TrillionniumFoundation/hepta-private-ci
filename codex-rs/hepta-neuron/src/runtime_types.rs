@@ -340,6 +340,16 @@ pub trait AnchorWitnessStore {
         expected: Option<JournalAnchor>,
         next: JournalAnchor,
     ) -> Result<(), WitnessStoreError>;
+
+    /// Qualification-only original-file observation. Backends without a file
+    /// must refuse; cached state is not a substitute for physical bytes.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    fn qualification_file_bytes(
+        &mut self,
+        _max_bytes: usize,
+    ) -> Result<Vec<u8>, WitnessStoreError> {
+        Err(WitnessStoreError::Unavailable)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -404,6 +414,7 @@ pub enum NeuronRuntimeError {
     BootstrapWitnessPresent,
     RecoveryWitnessMismatch,
     PendingReconciliation,
+    NduStaleAfterEffect,
     /// A caller-supplied model callback is not a product inference-control adapter.
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),
@@ -601,7 +612,7 @@ pub(crate) fn digest_q24_vector(domain: &[u8], values: &[i64]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
-fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
+pub(crate) fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
     let raw = value.as_str().as_bytes();
     let length = u32::try_from(raw.len()).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     bytes.extend_from_slice(&length.to_be_bytes());

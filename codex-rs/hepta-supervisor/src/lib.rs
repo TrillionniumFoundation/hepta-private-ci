@@ -2,27 +2,58 @@
 //!
 //! The supervisor does not execute turns or forward messages, models, or tokens.
 
+mod cell_split_finalization;
+#[cfg(all(unix, feature = "cell-split-supervisor-port"))]
+mod cell_split_supervisor_runtime_port;
+pub use cell_split_finalization::CellSplitFinalizationAuthorityV1;
+pub use cell_split_finalization::CellSplitFinalizationBindingV1;
+pub use cell_split_finalization::CellSplitFinalizationErrorV1;
+pub use cell_split_finalization::CellSplitSupervisorJournalFinalizerV1;
+#[cfg(all(unix, feature = "cell-split-supervisor-port"))]
+pub use cell_split_supervisor_runtime_port::CellSplitSupervisorJournalRuntimePortV1;
+
 mod authority_bundle;
 mod authority_signer;
 mod control;
 mod control_admission;
+mod control_intent;
 mod daemon;
 mod daemon_client;
 mod daemon_protocol;
+mod daemon_roster_codec;
 mod driver;
 mod durability;
 mod durable_publish;
 mod error;
 mod lease;
+#[cfg(unix)]
+mod lock_metrics;
 mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
+#[cfg(unix)]
+mod operator_launch;
+#[cfg(unix)]
+mod process_absence_settlement;
+#[cfg(unix)]
+mod process_absence_witness;
 mod process_deadline;
+#[cfg(unix)]
+mod process_exit_settlement;
+#[cfg(unix)]
+mod process_exit_witness;
+#[cfg(unix)]
+mod process_launch_settlement;
+#[cfg(unix)]
+mod process_launch_witness;
+#[cfg(feature = "production-authority")]
+mod production_caller;
 #[cfg(feature = "qualification")]
 mod qualification_faults;
 mod recovery;
 mod recovery_diagnostics;
+mod recovery_empty;
 mod release;
 mod release_transaction;
 mod restart_budget;
@@ -35,9 +66,11 @@ mod robrix_protocol;
 mod runtime;
 mod signed_authority;
 mod signed_intent;
+mod signed_intent_recovery;
 mod supervisor;
 mod supervisor_qualification;
 mod tick;
+mod unknown_recovery_owner;
 mod writer_handoff;
 
 #[cfg(all(test, feature = "qualification"))]
@@ -61,6 +94,8 @@ pub use authority_signer::read_request;
 pub use authority_signer::sign_request;
 pub use daemon::PRODUCTION_AUTHORITY_FEATURE_ENABLED;
 pub use daemon::run_supervisord;
+#[cfg(all(feature = "qualification", unix))]
+pub use daemon::run_supervisord_qualification;
 pub use daemon::run_supervisord_with_grant_verifier;
 pub use daemon_client::SupervisordClient;
 pub use daemon_protocol::ControlStateDigest;
@@ -78,6 +113,8 @@ pub use daemon_protocol::SupervisordPayload;
 pub use daemon_protocol::SupervisordRequest;
 pub use daemon_protocol::SupervisordRequestValidationError;
 pub use daemon_protocol::SupervisordResponse;
+pub use daemon_protocol::SupervisordRosterCursor;
+pub use daemon_protocol::SupervisordRosterSnapshot;
 pub use driver::AdoptSpec;
 pub use driver::Adoption;
 pub use driver::ManagedProcess;
@@ -90,6 +127,12 @@ pub use driver::SpawnSpec;
 pub use driver::SpawnedProcess;
 pub use error::ProcessDriverError;
 pub use error::SupervisorError;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockClassSnapshot;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockLatencySnapshot;
+#[cfg(unix)]
+pub use lock_metrics::SupervisorLockMetricsSnapshot;
 pub use lock_telemetry::LockTelemetrySnapshot;
 pub use lock_telemetry::MeasuredMutex;
 pub use model::AgentCommand;
@@ -112,12 +155,18 @@ pub use module_runtime::RuntimeModuleInitializationWitnessV1;
 pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSupervisorErrorV1;
 pub use module_runtime::RuntimeModuleSupervisorV1;
+#[cfg(unix)]
+pub use operator_launch::run_isolated_agent_launcher;
 pub use process_deadline::ProcessDeadlineOutcomeV1;
 pub use process_deadline::ProcessDeadlinePolicyErrorV1;
 pub use process_deadline::ProcessDeadlinePolicyV1;
 pub use process_deadline::ProcessTerminationOutcomeV1;
 pub use process_deadline::enforce_process_deadline_v1;
 pub use process_deadline::enforce_process_termination_deadline_v1;
+#[cfg(feature = "production-authority")]
+pub use production_caller::ProductionCallerRequest;
+#[cfg(feature = "production-authority")]
+pub use production_caller::execute_production_caller;
 #[cfg(feature = "qualification")]
 pub use qualification_faults::QualificationCrashProbeError;
 #[cfg(feature = "qualification")]
@@ -166,7 +215,10 @@ pub use signed_authority::ProductionRecoveryDecision;
 pub use signed_authority::ProductionRecoveryOutcome;
 pub use signed_authority::SIGNED_AUTHORITY_NAMESPACE;
 pub use signed_authority::SIGNED_AUTHORITY_SCHEMA_VERSION;
+pub use signed_authority::UnknownRecoveryObservation;
+pub use signed_authority::absent_release_transaction_digest;
 pub use signed_authority::authority_epoch_for_supervisor_epoch;
+pub use signed_intent::MAX_UNKNOWN_EFFECT_DISPOSITIONS;
 pub use signed_intent::SIGNED_INTENT_FILE;
 pub use signed_intent::SIGNED_INTENT_RECOVERY_FILE;
 pub use signed_intent::SignedIntentError;
@@ -174,6 +226,7 @@ pub use signed_intent::SignedIntentRecoveryAction;
 pub use signed_intent::SignedIntentRecoveryDirective;
 pub use signed_intent::SignedIntentStatus;
 pub use signed_intent::SignedSupervisorIntent;
+pub use signed_intent::UnknownEffectDisposition;
 pub use signed_intent::read_intent as read_signed_intent;
 pub use signed_intent::read_recovery_directive as read_signed_intent_recovery_directive;
 pub use signed_intent::write_recovery_directive as write_signed_intent_recovery_directive;
@@ -207,7 +260,15 @@ pub use writer_handoff::WriterHandoffErrorV1;
 pub use writer_handoff::WriterHandoffPhaseV1;
 pub use writer_handoff::WriterHandoffPlanV1;
 
+#[cfg(target_os = "linux")]
+pub use unix::PrecreatedChild;
+#[cfg(target_os = "linux")]
+pub use unix::PrecreatedProcessDriver;
 #[cfg(unix)]
 pub use unix::UnixManagedProcess;
 #[cfg(unix)]
 pub use unix::UnixProcessDriver;
+#[cfg(target_os = "linux")]
+pub use unix::receive_precreated_spawn;
+#[cfg(target_os = "linux")]
+pub use unix::receive_precreated_spawn_with_descriptor;

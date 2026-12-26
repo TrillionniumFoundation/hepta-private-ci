@@ -1,0 +1,316 @@
+{
+  "schema": "hcsn-adaptive-cycle-v4-readonly-review-v1",
+  "status": "accepted_as_finite_numerical_qualification",
+  "reviewed_at_utc": "2026-12-14T07:47:06.899990+00:00",
+  "checkout_commit": "f7629c16df01f82b593981ecb5a6a5807185170a",
+  "conclusion_zh": "v4实际两组及19/19通过；来源、研究域、负侧验收和相位/返回映射摘要一致。原三次失败及旧审查保持原字节。未发现阻断性公式或身份问题。结论限于给定初值/参数的有限数值诊断。",
+  "review_method": {
+    "scientific_programs_executed": false,
+    "cloud_jobs_created": 0,
+    "frozen_source_changes": 0,
+    "description": "Read source and complete JSON; hashes/protocol comparison and stdlib arithmetic on stored arrays only. No ODE, financial kernel or scientific verifier re-executed."
+  },
+  "integrity_checks": {
+    "cycle_source_bindings": true,
+    "cycle_protocol_binding": true,
+    "driver_binding": true,
+    "qualification_binding": true,
+    "qualification_sources": true,
+    "qualification_protocol": true,
+    "qualification_checks": true,
+    "four_exact_single_replacements": true,
+    "verifier_identities": true,
+    "v4_only_guard_and_amendment_changed": true,
+    "negative_budgets_unchanged": true,
+    "previous_review_preserved": true,
+    "previous_15_identities_preserved": true,
+    "production_tensor_unchanged": true,
+    "control_phase_and_summary": true,
+    "adaptive_phase_and_summary": true,
+    "all_19_predicates_consistent": true,
+    "old_proof_source_binding": true,
+    "old_proof_output_binding": true,
+    "old_section_interval_exact_conversion": true,
+    "old_section_period_inside_interval": true,
+    "control_period_inside_interval": true,
+    "v3_localization_binding": true
+  },
+  "acceptance_predicates_from_saved_data": {
+    "all_frozen_amplitudes_executed": true,
+    "control_enough_returns": true,
+    "control_period_recurrence": true,
+    "control_section_recurrence": true,
+    "control_variational_endpoint": true,
+    "control_event_jacobian": true,
+    "control_numerical_attraction": true,
+    "control_transverse_section": true,
+    "control_cross_zero_cycle": true,
+    "control_boundary_behavior": true,
+    "adaptive_enough_returns": true,
+    "adaptive_period_recurrence": true,
+    "adaptive_section_recurrence": true,
+    "adaptive_variational_endpoint": true,
+    "adaptive_event_jacobian": true,
+    "adaptive_numerical_attraction": true,
+    "adaptive_transverse_section": true,
+    "adaptive_cross_zero_cycle": true,
+    "adaptive_boundary_behavior": true
+  },
+  "identities": [
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_readonly_review_v1.json",
+      "bytes": 18633,
+      "sha256": "2bcabdd5af18703ee6696be33b6c09a742ad5954f02b0bfb80090e5e3d0689d5"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_reference.py",
+      "bytes": 10692,
+      "sha256": "08f1ca26e0bd3a3519e4d76a17d6727512fbce841246488ea2ff1a89f907e1d7"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/numpy_contact_reference.py",
+      "bytes": 5385,
+      "sha256": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_full_write.py",
+      "bytes": 1659,
+      "sha256": "4899da251c8d0db4d9f3cf1f9a566f2b2f7050e314e9cda20d69cd05f8396f67"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_protocol_v4.json",
+      "bytes": 3193,
+      "sha256": "5f11b287bbe3ca77ee49591470293f455af2329eb98d14129b1188aee026f18b"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_reference_v4.json",
+      "bytes": 801083,
+      "sha256": "37f1af75cf906dd130120109dc477b65951f898437ab801be56c4ed5f89c8f84"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/verify_negative_extension.py",
+      "bytes": 4690,
+      "sha256": "56e457bb7d538d74de85be462b120f9e58401a5dbe6928cb1c800470afaa22d6"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/verify_negative_extension_wide.py",
+      "bytes": 4687,
+      "sha256": "80977c6d9692a9898855d60f84711e9f8fa2a29a8bd6127780f073d240693ca0"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/negative_extension_protocol_v2.json",
+      "bytes": 1605,
+      "sha256": "48113d8fda44d2421c7a4477f3731fb0417a31bacb8c3af2d255b55a2ba026ed"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/negative_extension_v2.json",
+      "bytes": 5295,
+      "sha256": "86ecc60ae69fad25d773df6cf90d2c2c8750e4930f3aff7f8330d302d4fc46a9"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/negative_extension_version_identity.json",
+      "bytes": 640,
+      "sha256": "b03c8b3d732fc30863db48f121e717e0bd3d1a8cdac9f834c25f064589008747"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/certified_section_numeric_identity_diagnostic.json",
+      "bytes": 604,
+      "sha256": "088244259b0d82ff2a5b7b7b9af762428f43dfa7371535d86355f137c4d1b7ef"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261214/adaptive_cycle_domain_diagnostic_v3.json",
+      "bytes": 1053,
+      "sha256": "5ec0c881baf7388b587cd11f91c3a53f7e28441bfaa3c46f200f3dfb7a266c41"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261213/interval_proof_replay_receipt.json",
+      "bytes": 2707,
+      "sha256": "20f1850af6631b85e729b5ecd80a6300cc6d5cb650b72abe65ccb096d78a247a"
+    },
+    {
+      "path": "research/hcsn_free_boundary_20261213/interval_proof_replay_output.jsonl",
+      "bytes": 6446,
+      "sha256": "526e7bada7b17558f98d879003e390a3417e7aa3623970e24f888210db50d196"
+    },
+    {
+      "path": "tools/hcsn/native_contact_20261213/tensor_kernel.py",
+      "bytes": 6472,
+      "sha256": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+    }
+  ],
+  "recorded_runtime": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch_used": false
+  },
+  "recorded_elapsed_seconds": 30.010538612001255,
+  "cycle_summaries": [
+    {
+      "amplitude": 0.0,
+      "returns": 10,
+      "last_period": 61.98905611544933,
+      "period_spread": 3.112461399723543e-09,
+      "section_spread": 3.207085985668101e-11,
+      "phase_consistency_checks": {
+        "lengths": true,
+        "state_shape": true,
+        "finite": true,
+        "time_grid": true,
+        "endpoint_events": true,
+        "absolute_margin": true,
+        "margin_summary": true,
+        "boundary_summary": true,
+        "liquidity_summary": true,
+        "sample_domain": true,
+        "return_count_and_order": true,
+        "period_summary": true,
+        "section_summary": true,
+        "fd_from_saved_pairs": true,
+        "fd_time_window": true,
+        "jacobian_error": true
+      },
+      "phase_sign_changes": 2,
+      "phase_closure_maxabs": 1.285968206921062e-11,
+      "sample_margin_bounds": [
+        -0.09455187725020969,
+        0.1740214903718233
+      ],
+      "sample_log_boundary_range": 0.0,
+      "sample_liquidity_range": [
+        0.035,
+        0.035
+      ],
+      "event_jacobian_max_error": 1.669363593559403e-05,
+      "jacobian_budget_fraction": 0.8346817967797014,
+      "spectral_radius_from_recorded_J": 0.009894539579676342,
+      "positive_transversality_recorded": 0.060194374618764604,
+      "variational_endpoint_residual_recorded": 7.72518160552238e-12,
+      "small_J12_relative_difference": null,
+      "control_exp_negative_eta_T": 1.428717924844621e-19
+    },
+    {
+      "amplitude": 0.0004,
+      "returns": 10,
+      "last_period": 60.58854176154546,
+      "period_spread": 2.598369519546395e-09,
+      "section_spread": 2.3839345428267045e-11,
+      "phase_consistency_checks": {
+        "lengths": true,
+        "state_shape": true,
+        "finite": true,
+        "time_grid": true,
+        "endpoint_events": true,
+        "absolute_margin": true,
+        "margin_summary": true,
+        "boundary_summary": true,
+        "liquidity_summary": true,
+        "sample_domain": true,
+        "return_count_and_order": true,
+        "period_summary": true,
+        "section_summary": true,
+        "fd_from_saved_pairs": true,
+        "fd_time_window": true,
+        "jacobian_error": true
+      },
+      "phase_sign_changes": 2,
+      "phase_closure_maxabs": 1.9571282094954512e-11,
+      "sample_margin_bounds": [
+        -0.08312438166549369,
+        0.16725667333401434
+      ],
+      "sample_log_boundary_range": 0.0016239454433020295,
+      "sample_liquidity_range": [
+        0.034936494916823525,
+        0.03512512401104138
+      ],
+      "event_jacobian_max_error": 1.952674212452324e-06,
+      "jacobian_budget_fraction": 0.0976337106226162,
+      "spectral_radius_from_recorded_J": 0.024782637875647266,
+      "positive_transversality_recorded": 0.05506131038446084,
+      "variational_endpoint_residual_recorded": 1.1827906709616087e-11,
+      "small_J12_relative_difference": 0.07090405791547749,
+      "control_exp_negative_eta_T": null
+    }
+  ],
+  "negative_extension": {
+    "status": "pass",
+    "points": 2304,
+    "physical_points": 288,
+    "jacobian_entries": 82944,
+    "risk_value_error_display": 1.5438528264667993e-16,
+    "risk_state_derivative_error_display": 4.681010680130859e-16,
+    "semigroup_value_max_error": 2.220446049250313e-16,
+    "semigroup_jacobian_max_scaled_error": 1.3050475487692654e-16,
+    "old_public_api_modified": false,
+    "uniform_float_error_proved": false
+  },
+  "four_replacement_counts": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "old_exact_proof": {
+    "commit": "1936e7e39c4f7ad82e2cb064086b5a04b290747d",
+    "path": "experiments/hcsn_rollover_flow/theory/proof.cpp",
+    "sha256": "2a5f2935f387b19431f247185e5f19892ad1537271499d84b2973ee553f63ad6",
+    "lines": 423,
+    "row10_initialization": "id==10 sets x=b+dec(90), and chain[0]=0 implies h=h_eq: old exact j=.09, not current j=.07.",
+    "row10_lowest_x_box_integer": [
+      -307369179148015,
+      -307351697447358
+    ],
+    "decimal_scale": "1e-15",
+    "row6_return_interval": [
+      61.98828125,
+      61.98974609375
+    ]
+  },
+  "v3_localization_stages": [
+    {
+      "amplitude": 0.0,
+      "time_of_rejected_rhs_evaluation": 24.204660586213222,
+      "state": [
+        -0.20224792137213712,
+        0.16296959561948268,
+        -0.3118433246073562
+      ],
+      "margin": -0.20224792137213712,
+      "message": "quadrature margin profile",
+      "solver_stage_not_certified_true_trajectory": true
+    },
+    {
+      "amplitude": 0.0004,
+      "time_of_rejected_rhs_evaluation": 24.399951143623042,
+      "state": [
+        -0.2042445511352753,
+        0.16371141052372007,
+        -0.3151376155845752
+      ],
+      "margin": -0.20319294274104788,
+      "message": "quadrature margin profile",
+      "solver_stage_not_certified_true_trajectory": true
+    }
+  ],
+  "findings_zh": [
+    "基础cycle、NumPy参考、原tensor均未改；上一审查关于Green公式、absolute坐标、局部complex-step、n=(1,0,-b_z)、截面tangent与事件投影的结论延续。",
+    "v4相对v1仅改研究负域和amendment；原初值、solver、幅度、时间上限与全部周期/导数预算均保留，生产API未放宽。",
+    "宽verifier可以由4项各出现一次的替换精确重建，误差预算及物理盒不变。对-1<=x<=0，交错级数S32-|x|^33/33!<=exp(x)<=S32仍成立。",
+    "Fraction参考只包围冻结FP64 s/M_inf与binary64 x的指数/状态导数计算；不含金融中间量误差。物理参数导数是同实现负侧半群一致性。",
+    "保存的正负扰动返回值逐项重建FD矩阵，各自返回时刻有效。各2049相位点与10个返回事件、x=a-b、极值及周期摘要相容，末周期均有2次x符号改变。",
+    "旧proof源码明确row字段10对应j=.09；最低盒超出旧-.1/-.2域，但不是新binary64、自适应或j=.07全瞬态证明。",
+    "新的v3定位记录补充被拒绝RHS stage位于负侧域外；原失败与原审查未修改，不将stage当作已证真实轨迹。"
+  ],
+  "limits_zh": [
+    "19判据用保存数组或诊断标量核对；变分终点残差、横截速度未从新monodromy/velocity独立再生。",
+    "control的Jacobian差异占2e-5绝对预算83.47%；adaptive小J12相对FD差约7.09%。不得称所有分量高相对精度或近零特征值精确为零。",
+    "FD仅一个步长、同数值流后端；不是收敛研究或严格事件误差包围。",
+    "密集数据只覆盖末周期；v4未保存整个瞬态的区间/状态历史，RHS guard不是连续全轨迹域/误差证书。",
+    "辅助section identity JSON缺少独立source/solver/runtime元数据，只能支持补充数值相容性，不能作完整独立复演回执。",
+    "旧证明使用精确十进有理参数，当前CENTER为binary64且coupon=6.390000000000001；旧区间定理不自动转移。",
+    "返回Jacobian是截面h,z导数，不是振幅/全物理参数/网络权重训练梯度资格。",
+    "不覆盖所有写入/初值/适应幅度、噪声、FP32、HIA、全网络发放或训练速度/质量/能耗优势。"
+  ],
+  "review_arithmetic_note": "Integer proof endpoints are converted through exact Fraction(v,10**15); direct multiplication by binary64 1e-15 was rejected as an equality check because it introduces a rounding difference. No scientific source/result was changed.",
+  "blocking_findings": []
+}

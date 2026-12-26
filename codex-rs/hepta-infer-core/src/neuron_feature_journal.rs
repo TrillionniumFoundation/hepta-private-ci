@@ -145,12 +145,14 @@ impl DurableInferenceControl {
         }
         let mut next = self.neuron.clone();
         next.apply(event, &self.records)?;
-        let reserved = self
-            .capture
-            .pending_response_bytes()
-            .checked_add(next.pending_receipt_bytes())
-            .ok_or(Error::ArithmeticOverflow)?;
-        self.append_with_reserved_bytes(&encoded, reserved)?;
+        self.append_with_complete_liabilities(
+            &encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+            self.native.required_headroom_bytes()?,
+            next.pending_receipt_bytes(),
+        )?;
         self.neuron = next;
         Ok(())
     }

@@ -6,6 +6,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 use std::time::Duration;
 
 use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
@@ -41,11 +42,12 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first = response::mount_response(&server, "durable-first").await;
-    let mut host = host::DriverHost::start(&server.uri()).await?;
+    let (mut host, identity, registry) = host::DriverHost::start(&server.uri())
+        .await
+        .map_err(|error| format!("durable capture fixture startup: {error}"))?;
     let journal = host.root.path().join("durable-native.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let observer =
-        observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
+    let observer = observer::Observer::new(Arc::clone(&host.signing), Poll::Ready(()));
     let endpoint = endpoint::Endpoint::start(
         &host.root.path().join("observer"),
         Arc::clone(&observer),
@@ -69,7 +71,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("first durable physical capture: {error}"))?;
     assert!(result.output.succeeded());
     let NativeDurableCaptureV1::KnownCommit {
         attempt_id,
@@ -110,12 +113,12 @@ async fn run_fixture() -> TestResult<()> {
     endpoint.stop().await?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
-    let recovered = NativeDurableTerminalLearningV1::new(
+    // Cold recovery needs the original ports and journal, without rebuilding
+    // a live source policy or Decision for an already captured operation.
+    let recovered = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         client,
-        Duration::from_secs(5),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let status = recovered
         .reconcile_capture(&mut control, &first_id, &CancellationToken::new())
@@ -145,7 +148,16 @@ async fn run_fixture() -> TestResult<()> {
 
     // A second real physical task obtains a signed Observer response which is
     // persisted independently, but its reply is deliberately held past deadline.
-    host.admit_next().await?;
+    let (original, intelligence) = host::admit(
+        &host.handle,
+        &host.signing,
+        &identity,
+        &registry,
+        "capture-recovery",
+    )
+    .await?;
+    host.original = original;
+    host.intelligence = intelligence;
     let second = response::mount_response(&server, "durable-timeout").await;
     let endpoint_dir = host.root.path().join("observer-timeout");
     let endpoint = endpoint::Endpoint::start(
@@ -172,8 +184,8 @@ async fn run_fixture() -> TestResult<()> {
     );
     let persisted = tokio::time::timeout(Duration::from_secs(10), endpoint.saved.notified());
     let (result, persisted) = tokio::join!(call, persisted);
-    persisted?;
-    let result = result?;
+    persisted.map_err(|error| format!("second durable observer persistence wait: {error}"))?;
+    let result = result.map_err(|error| format!("second durable physical capture: {error}"))?;
     assert!(result.output.succeeded());
     assert!(matches!(
         result.capture,
@@ -205,15 +217,13 @@ async fn run_fixture() -> TestResult<()> {
         endpoint::ReplyMode::Immediate,
     )
     .await?;
-    let learning = NativeDurableTerminalLearningV1::new(
+    let recovery = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
-        client,
-        Duration::from_secs(5),
+        client.clone(),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let status = learning
+    let status = recovery
         .reconcile_capture(&mut control, &second_id, &CancellationToken::new())
         .await;
     assert!(matches!(
@@ -232,6 +242,13 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(host.records().await?, before);
     assert_eq!(control.native_record(&second_id), Some(&physical));
 
+    let learning = NativeDurableTerminalLearningV1::new(
+        host.handle.clone(),
+        host.policy.clone(),
+        host.original.clone(),
+        client,
+        Duration::from_secs(/*secs*/ 5),
+    )?;
     let repeated = host
         .driver
         .run_intelligence_with_durable_learning(
@@ -240,7 +257,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("durable capture exact replay: {error}"))?;
     assert_eq!(repeated.output, result.output);
     assert!(matches!(
         repeated.capture,
@@ -252,12 +270,10 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(host.records().await?, before);
 
     let wrong_client = endpoint.client(owners::id("another-observer")?)?;
-    let wrong = NativeDurableTerminalLearningV1::new(
+    let wrong = NativeDurableCaptureRecoveryV1::new(
         host.handle.clone(),
-        host.policy.clone(),
-        host.original.clone(),
         wrong_client,
-        Duration::from_secs(5),
+        Duration::from_secs(/*secs*/ 5),
     )?;
     let rejected = wrong
         .reconcile_capture(&mut control, &second_id, &CancellationToken::new())

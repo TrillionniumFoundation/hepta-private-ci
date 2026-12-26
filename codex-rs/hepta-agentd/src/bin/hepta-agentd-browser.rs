@@ -3,13 +3,18 @@
 //! This one-shot host deliberately has no Browser listener. It opens the real
 //! persistent final-use authority, verifies the selected Browser service and
 //! Servo worker artifacts, starts the private Browser child, performs one
-//! bounded module-port call, and exits. Production daemon activation can reuse
-//! the same port once a live revocation owner is composed; it must not invent a
+//! bounded module-port call, and reports its original result. Normal process
+//! exit then waits for the original service child and reader to settle. Unknown
+//! exit may retain this host indefinitely; that cleanup wait does not extend a
+//! business call's budget or establish success. Daemon activation can reuse the
+//! same port once a live revocation owner is composed; it must not invent a
 //! permissive default authority.
 
 use std::collections::BTreeSet;
 use std::io::Read;
+use std::io::Write;
 use std::path::PathBuf;
+use std::process::ExitCode;
 
 use codex_hepta_agentd::BrowserFinalUseInvocation;
 use codex_hepta_agentd::BrowserServoCall;
@@ -82,7 +87,24 @@ struct HostCall {
     binding: Option<FinalUseBinding>,
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> ExitCode {
+    // Preserve the original call and output before the independent exit wait.
+    // A non-panicking stderr write also keeps custody when diagnostics fail.
+    let outcome = std::panic::catch_unwind(run);
+    if let Ok(Err(error)) = &outcome {
+        let _ = writeln!(std::io::stderr().lock(), "Error: {error:?}");
+    }
+    // run has returned or unwound, so every successfully constructed port has
+    // dropped its input and receiver. Partial setup is retained by the registry.
+    ChildBrowserTransport::finish_process_shutdown();
+    match outcome {
+        Ok(Ok(())) => ExitCode::SUCCESS,
+        Ok(Err(_)) => ExitCode::FAILURE,
+        Err(panic) => std::panic::resume_unwind(panic),
+    }
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args_os().skip(1);
     let config_path = args
         .next()

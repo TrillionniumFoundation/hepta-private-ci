@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "state": "write_tool_error_original_target_not_yet_reconciled",
+  "target_host": "mac",
+  "target_path": "/private/tmp/hepta-distributed-ridge-20261214-r0-rho001-v1/qualified_core_transfer.json",
+  "expected": {
+    "bytes": 787897,
+    "sha256": "8d10d2091735dd6600cc7f1f3667356bbd96bb8ed6a039c29ed254035a856bff"
+  },
+  "replayed": false,
+  "core_artifacts_are_already_verified_locally": true,
+  "original_rog_core_archive": {
+    "archive": "/dev/shm/hepta-distributed-ridge-20261214-r0-rho001-v1/distributed_ridge_post_fence_core.tar.gz",
+    "bytes": 2512032,
+    "files": 30,
+    "followup_children_seconds": 0.22996165393851697,
+    "original_job_outcome": "unknown",
+    "qualification_passed": true,
+    "sha256": "b705bb813a6e6424b261566d2bf776df29c418e418b35ed9996e30cb764bc6d7",
+    "stage": "post_fence_core_archive"
+  },
+  "tool_error": [
+    "tool call error: tool call failed for `codex_apps/h.binary_write`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+  ]
+}
+

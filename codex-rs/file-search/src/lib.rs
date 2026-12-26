@@ -1,6 +1,7 @@
 use crossbeam_channel::Receiver;
 use crossbeam_channel::Sender;
 use crossbeam_channel::after;
+use crossbeam_channel::bounded;
 use crossbeam_channel::never;
 use crossbeam_channel::select;
 use crossbeam_channel::unbounded;
@@ -133,10 +134,14 @@ impl Default for FileSearchOptions {
 }
 
 pub trait SessionReporter: Send + Sync + 'static {
-    /// Called when the debounced top-N changes.
+    /// Called once with the initial state before walking starts, then when the debounced top-N changes.
+    ///
+    /// The initial snapshot has no query or indexed entries and is not a completion.
+    /// All callbacks run on the matcher thread, including the initial update.
     fn on_update(&self, snapshot: &FileSearchSnapshot);
 
-    /// Called when the session becomes idle or is cancelled. Guaranteed to be called at least once per update_query.
+    /// Called when the current query becomes idle or the session is cancelled.
+    /// Guaranteed to be called at least once per update_query.
     fn on_complete(&self);
 }
 
@@ -225,11 +230,16 @@ fn create_session_with_walker(
         work_tx,
     });
 
+    let (initial_snapshot_tx, initial_snapshot_rx) = bounded(/*cap*/ 1);
     let matcher_inner = inner.clone();
-    thread::spawn(move || matcher_worker(matcher_inner, work_rx, nucleo));
+    thread::spawn(move || matcher_worker(matcher_inner, work_rx, nucleo, initial_snapshot_tx));
 
     let walker_inner = inner.clone();
-    thread::spawn(move || walk(walker_inner, override_matcher, injector));
+    thread::spawn(move || {
+        if initial_snapshot_rx.recv().is_ok() {
+            walk(walker_inner, override_matcher, injector);
+        }
+    });
 
     Ok(FileSearchSession { inner })
 }
@@ -527,7 +537,39 @@ fn index_files(
 fn matcher_worker(
     inner: Arc<SessionInner>,
     work_rx: Receiver<WorkSignal>,
+    nucleo: Nucleo<IndexedEntry>,
+    initial_snapshot_delivered: Sender<()>,
+) -> anyhow::Result<()> {
+    let cancel_requested = || inner.cancelled.load(Ordering::Relaxed);
+    let shutdown_requested = || inner.shutdown.load(Ordering::Relaxed);
+
+    if cancel_requested() || shutdown_requested() {
+        inner.reporter.on_complete();
+        return Ok(());
+    }
+
+    // The walker cannot run until this callback returns, so this is the real
+    // initial state. Keep it on this thread: callers may hold their own locks
+    // while create_session returns.
+    inner.reporter.on_update(&FileSearchSnapshot::default());
+    if cancel_requested() || shutdown_requested() {
+        inner.reporter.on_complete();
+        return Ok(());
+    }
+    initial_snapshot_delivered
+        .send(())
+        .map_err(|_| anyhow::anyhow!("file search walker exited before initialization"))?;
+
+    matcher_loop(inner, work_rx, nucleo, /*query_started*/ false)
+}
+
+// A newly created session awaits its first explicit query. A resumed matcher
+// can enter with an already primed pattern, preserving its pending tick state.
+fn matcher_loop(
+    inner: Arc<SessionInner>,
+    work_rx: Receiver<WorkSignal>,
     mut nucleo: Nucleo<IndexedEntry>,
+    mut query_started: bool,
 ) -> anyhow::Result<()> {
     const TICK_TIMEOUT_MS: u64 = 10;
     let config = Config::DEFAULT.match_paths();
@@ -557,6 +599,7 @@ fn matcher_worker(
                             append,
                         );
                         last_query = query;
+                        query_started = true;
                         will_notify = true;
                         next_notify = after(Duration::from_millis(0));
                     }
@@ -622,8 +665,16 @@ fn matcher_worker(
                     };
                     inner.reporter.on_update(&snapshot);
                 }
-                if !status.running && walk_complete {
-                    inner.reporter.on_complete();
+                if status.running {
+                    // A worker completion can race nucleo's notification arm.
+                    // Keep driving active work even if that callback is lost.
+                    will_notify = true;
+                    next_notify = after(Duration::from_millis(TICK_TIMEOUT_MS));
+                } else {
+                    next_notify = never();
+                    if walk_complete && query_started {
+                        inner.reporter.on_complete();
+                    }
                 }
             }
             default(Duration::from_millis(100)) => {
@@ -679,6 +730,10 @@ impl RunReporter {
         self.snapshot.read().unwrap().clone()
     }
 }
+
+#[cfg(test)]
+#[path = "session_startup_tests.rs"]
+mod session_startup_tests;
 
 #[cfg(test)]
 mod tests {
@@ -908,6 +963,71 @@ mod tests {
             "a result must be published before walk completion"
         );
         assert!(reporter.wait_for_complete(Duration::from_secs(5)));
+    }
+
+    #[test]
+    fn matcher_completes_without_a_worker_notification() {
+        let dir = create_temp_tree(/*file_count*/ 1);
+        let reporter = Arc::new(RecordingReporter::default());
+        let (work_tx, work_rx) = unbounded();
+        let inner = Arc::new(SessionInner {
+            search_directories: vec![dir.path().to_path_buf()],
+            limit: 20,
+            threads: 1,
+            compute_indices: false,
+            respect_gitignore: true,
+            cancelled: Arc::new(AtomicBool::new(false)),
+            shutdown: Arc::new(AtomicBool::new(false)),
+            reporter: reporter.clone(),
+            work_tx: work_tx.clone(),
+        });
+        // Exercise the real matcher while intentionally losing its callback.
+        let mut nucleo = Nucleo::new(
+            Config::DEFAULT.match_paths(),
+            Arc::new(|| {}),
+            /*num_threads*/ Some(1),
+            /*columns*/ 1,
+        );
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while nucleo.tick(/*timeout*/ 10).running {
+            assert!(
+                Instant::now() < deadline,
+                "empty matcher should become idle"
+            );
+            thread::yield_now();
+        }
+        let file = dir.path().join("file-0000.txt");
+        nucleo.injector().push(
+            IndexedEntry {
+                full_path: Arc::from(file.to_str().expect("UTF-8 fixture path")),
+                match_type: MatchType::File,
+            },
+            |_, columns| columns[0] = Utf32String::from("file-0000.txt"),
+        );
+        // Do not change the primed pattern: its first tick must start the new
+        // item and return running=true, without an extra cancel/restart tick.
+        work_tx
+            .send(WorkSignal::WalkComplete)
+            .expect("walk complete");
+        let worker = thread::spawn(move || {
+            matcher_loop(inner, work_rx, nucleo, /*query_started*/ true)
+        });
+        let completed = reporter.wait_for_complete(Duration::from_secs(5));
+        work_tx.send(WorkSignal::Shutdown).expect("shutdown worker");
+        worker
+            .join()
+            .expect("matcher thread")
+            .expect("matcher worker");
+
+        assert!(
+            completed,
+            "active matching must not depend on another callback"
+        );
+        let snapshot = reporter.snapshot();
+        assert!(snapshot.walk_complete);
+        assert_eq!(snapshot.scanned_file_count, 1);
+        assert_eq!(snapshot.total_match_count, 1);
+        assert_eq!(snapshot.matches[0].path, PathBuf::from("file-0000.txt"));
     }
 
     #[test]

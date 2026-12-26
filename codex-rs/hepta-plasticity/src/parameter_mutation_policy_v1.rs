@@ -375,8 +375,8 @@ mod tests {
                 &window(),
                 &id("layer:1"),
                 &id("parameter:1"),
-                FixedQ32::from_raw(10),
-                FixedQ32::from_raw(-10),
+                FixedQ32::from_raw(/*raw*/ 10),
+                FixedQ32::from_raw(/*raw*/ -10),
             ),
             Err(ParameterMutationPolicyErrorV1::InvertedBounds(
                 "parameter:1".to_string()

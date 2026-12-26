@@ -1,5 +1,6 @@
 use crate::RolloutItem;
 use crate::config::RolloutConfig;
+use crate::config::RolloutConfigMut;
 use crate::config::RolloutConfigView;
 use crate::list::Cursor;
 use crate::list::SortDirection;
@@ -13,6 +14,7 @@ use codex_protocol::protocol::ThreadHistoryMode;
 pub use codex_state::LogEntry;
 use codex_state::SqliteConfig;
 use codex_state::ThreadMetadataBuilder;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_utils_path::normalize_for_path_comparison;
 use serde_json::Value;
 use std::path::Path;
@@ -58,6 +60,23 @@ pub async fn init(config: &impl RolloutConfigView) -> Option<StateDbHandle> {
 pub async fn try_init(config: &impl RolloutConfigView) -> anyhow::Result<StateDbHandle> {
     let config = RolloutConfig::from_view(config);
     try_init_with_roots(config.codex_home, config.sqlite, config.model_provider_id).await
+}
+
+/// Initialize local state and bind the caller's configuration to the opened runtime.
+///
+/// On success, only the SQLite configuration is replaced with the identity of
+/// that same runtime. On failure, the requested configuration is unchanged.
+pub async fn init_bound(config: &mut impl RolloutConfigMut) -> Option<StateDbHandle> {
+    let runtime = init(&*config).await?;
+    config.set_sqlite_config(runtime.sqlite().clone());
+    Some(runtime)
+}
+
+/// Fallible initialization that binds configuration only after all startup checks.
+pub async fn try_init_bound(config: &mut impl RolloutConfigMut) -> anyhow::Result<StateDbHandle> {
+    let runtime = try_init(&*config).await?;
+    config.set_sqlite_config(runtime.sqlite().clone());
+    Ok(runtime)
 }
 
 async fn try_init_with_roots(
@@ -232,6 +251,16 @@ pub async fn get_state_db(config: &impl RolloutConfigView) -> Option<StateDbHand
     require_backfill_complete(runtime, config.sqlite_config().home()).await
 }
 
+/// Open a ready database and bind configuration to its frozen runtime identity.
+///
+/// Missing databases, failed opens, and incomplete backfills leave the caller's
+/// requested configuration unchanged. This does not perform rollout backfill.
+pub async fn get_state_db_bound(config: &mut impl RolloutConfigMut) -> Option<StateDbHandle> {
+    let runtime = get_state_db(&*config).await?;
+    config.set_sqlite_config(runtime.sqlite().clone());
+    Some(runtime)
+}
+
 /// Build a SQLite telemetry recorder backed by an OTEL metrics client.
 pub fn sqlite_telemetry_recorder(
     metrics: codex_otel::MetricsClient,
@@ -289,6 +318,23 @@ pub fn normalize_cwd_for_state_db(cwd: &Path) -> PathBuf {
     normalize_for_path_comparison(cwd).unwrap_or_else(|_| cwd.to_path_buf())
 }
 
+async fn sqlite_config_matches_runtime(
+    context: &codex_state::StateRuntime,
+    requested: &SqliteConfig,
+) -> bool {
+    // StateRuntime pins a canonical home before opening its databases. Compare
+    // the requested home using that same representation, so native directory
+    // aliases do not turn an authoritative SQLite lookup into rollout repair.
+    // Missing or retargeted aliases must still fail closed.
+    let Ok(home) = tokio::fs::canonicalize(requested.home()).await else {
+        return false;
+    };
+    let Ok(home) = AbsolutePathBuf::try_from(home) else {
+        return false;
+    };
+    context.sqlite() == &SqliteConfig::from_sqlite_home(home)
+}
+
 /// List thread ids from SQLite for parity checks without rollout scanning.
 #[allow(clippy::too_many_arguments)]
 pub async fn list_thread_ids_db(
@@ -303,7 +349,7 @@ pub async fn list_thread_ids_db(
     stage: &str,
 ) -> Option<Vec<ThreadId>> {
     let ctx = context?;
-    if ctx.sqlite() != sqlite {
+    if !sqlite_config_matches_runtime(ctx, sqlite).await {
         warn!(
             "state db SQLite home mismatch: expected {}, got {}",
             sqlite.home().display(),
@@ -364,7 +410,7 @@ pub async fn list_threads_db(
     search_term: Option<&str>,
 ) -> Option<codex_state::ThreadsPage> {
     let ctx = context?;
-    if ctx.sqlite() != sqlite {
+    if !sqlite_config_matches_runtime(ctx, sqlite).await {
         warn!(
             "state db SQLite home mismatch: expected {}, got {}",
             sqlite.home().display(),
@@ -740,3 +786,7 @@ pub async fn touch_thread_updated_at(
 #[cfg(test)]
 #[path = "state_db_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "state_db_config_binding_tests.rs"]
+mod config_binding_tests;

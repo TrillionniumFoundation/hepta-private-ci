@@ -1,0 +1,181 @@
+use super::*;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
+use tokio::io::AsyncReadExt;
+
+#[tokio::test(start_paused = true)]
+async fn slow_reader_beyond_api_budget_receives_exact_asset() {
+    let (mut writer, mut reader) = tokio::io::duplex(16);
+    let task =
+        tokio::spawn(async move { write_ui_response(&mut writer, b"header", &[7; 128]).await });
+    tokio::time::sleep(Duration::from_secs(6)).await;
+    let mut bytes = Vec::new();
+    reader.read_to_end(&mut bytes).await.unwrap();
+    task.await.unwrap().unwrap();
+    assert_eq!(bytes, [b"header".as_slice(), &[7; 128]].concat());
+}
+
+#[tokio::test(start_paused = true)]
+async fn old_five_second_budget_expires_with_exact_partial_count() {
+    let (mut writer, _reader) = tokio::io::duplex(16);
+    let error = write_ui_with_budget(&mut writer, b"header", &[7; 128], Duration::from_secs(5))
+        .await
+        .unwrap_err();
+    assert!(error.to_string().contains("socket accepted 16/134 bytes"));
+    assert!(error.to_string().contains("timed out"));
+}
+
+#[tokio::test(start_paused = true)]
+async fn permanent_backpressure_still_expires_at_asset_budget() {
+    let (mut writer, _reader) = tokio::io::duplex(16);
+    let start = tokio::time::Instant::now();
+    let error = write_ui_response(&mut writer, b"header", &[7; 128])
+        .await
+        .unwrap_err();
+    assert_eq!(start.elapsed(), UI_TRANSFER_TIMEOUT);
+    assert!(error.to_string().contains("socket accepted 16/134 bytes"));
+}
+
+#[tokio::test]
+async fn disconnected_writer_reports_error_without_claiming_delivery() {
+    let (mut writer, reader) = tokio::io::duplex(16);
+    drop(reader);
+    let error = write_ui_response(&mut writer, b"header", &[7; 128])
+        .await
+        .unwrap_err();
+    assert!(error.to_string().contains("socket accepted 0/134 bytes"));
+    assert!(error.to_string().contains("failed"));
+}
+
+#[tokio::test]
+async fn connection_cap_drops_overload_without_polling_or_retaining_it() {
+    let mut tasks = ConnectionTasks::default();
+    for _ in 0..MAX_CONNECTION_TASKS {
+        assert!(tasks.try_spawn(std::future::pending()));
+    }
+    let observed = Arc::new(AtomicBool::new(false));
+    let polled = observed.clone();
+    let retained = Arc::new(());
+    let weak = Arc::downgrade(&retained);
+    assert!(!tasks.try_spawn(async move {
+        let _retained = retained;
+        polled.store(true, Ordering::SeqCst);
+        Ok(())
+    }));
+    assert!(!observed.load(Ordering::SeqCst));
+    assert!(weak.upgrade().is_none());
+    assert_eq!(tasks.tasks.len(), MAX_CONNECTION_TASKS);
+    tasks.shutdown().await;
+    assert!(tasks.tasks.is_empty());
+    assert!(tasks.try_spawn(async { Ok(()) }));
+    tasks.shutdown().await;
+}
+
+#[tokio::test]
+async fn shutdown_and_completed_connections_release_owned_resources() {
+    let retained = Arc::new(());
+    let weak = Arc::downgrade(&retained);
+    let mut tasks = ConnectionTasks::default();
+    assert!(tasks.try_spawn(async move {
+        let _retained = retained;
+        std::future::pending().await
+    }));
+    tokio::task::yield_now().await;
+    tasks.shutdown().await;
+    assert!(weak.upgrade().is_none());
+    let mut completed = Vec::new();
+    for _ in 0..MAX_CONNECTION_TASKS {
+        let (sender, receiver) = tokio::sync::oneshot::channel();
+        completed.push(receiver);
+        assert!(tasks.try_spawn(async move {
+            let _ = sender.send(());
+            Ok(())
+        }));
+    }
+    for receiver in completed {
+        receiver.await.unwrap();
+    }
+    assert!(tasks.try_spawn(async { Ok(()) }));
+    assert_eq!(tasks.tasks.len(), 1);
+    tasks.shutdown().await;
+}
+
+#[derive(Default)]
+struct RecordingWriter {
+    bytes: Vec<u8>,
+    largest_write: usize,
+    fail_after: Option<usize>,
+}
+
+impl AsyncWrite for RecordingWriter {
+    fn poll_write(
+        mut self: std::pin::Pin<&mut Self>,
+        _cx: &mut std::task::Context<'_>,
+        buffer: &[u8],
+    ) -> std::task::Poll<std::io::Result<usize>> {
+        self.largest_write = self.largest_write.max(buffer.len());
+        let remaining = self
+            .fail_after
+            .map_or(buffer.len(), |limit| limit.saturating_sub(self.bytes.len()));
+        if remaining == 0 {
+            return std::task::Poll::Ready(Err(std::io::ErrorKind::BrokenPipe.into()));
+        }
+        let written = buffer.len().min(remaining);
+        self.bytes.extend_from_slice(&buffer[..written]);
+        std::task::Poll::Ready(Ok(written))
+    }
+
+    fn poll_flush(
+        self: std::pin::Pin<&mut Self>,
+        _cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<std::io::Result<()>> {
+        std::task::Poll::Ready(Ok(()))
+    }
+
+    fn poll_shutdown(
+        self: std::pin::Pin<&mut Self>,
+        _cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<std::io::Result<()>> {
+        std::task::Poll::Ready(Ok(()))
+    }
+}
+
+#[tokio::test]
+async fn ready_writer_still_uses_bounded_chunks_and_exact_bytes() {
+    let mut writer = RecordingWriter::default();
+    let body = vec![7; UI_CHUNK_BYTES * 2 + 3];
+    write_ui_response(&mut writer, b"header", &body)
+        .await
+        .unwrap();
+    assert_eq!(writer.largest_write, UI_CHUNK_BYTES);
+    assert_eq!(
+        writer.bytes,
+        [b"header".as_slice(), body.as_slice()].concat()
+    );
+}
+
+#[tokio::test]
+async fn oversized_headers_fail_before_any_write() {
+    let mut writer = RecordingWriter::default();
+    assert!(
+        write_ui_response(&mut writer, &vec![0; MAX_UI_HEADER_BYTES + 1], b"body")
+            .await
+            .is_err()
+    );
+    assert!(writer.bytes.is_empty());
+}
+
+#[tokio::test]
+async fn mid_transfer_writer_error_reports_exact_accepted_bytes() {
+    let mut writer = RecordingWriter {
+        fail_after: Some(17),
+        ..Default::default()
+    };
+    let error = write_ui_response(&mut writer, b"header", &[7; 128])
+        .await
+        .unwrap_err();
+    assert_eq!(writer.bytes.len(), 17);
+    assert!(error.to_string().contains("socket accepted 17/134 bytes"));
+    assert!(error.to_string().contains("failed"));
+}

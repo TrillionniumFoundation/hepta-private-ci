@@ -82,6 +82,10 @@ pub struct ProductionOwnerOperationReceiptV1 {
     pub generation: u64,
     pub predecessor_receipt_digest: String,
     pub artifact_digest: String,
+    /// Previous CNS route observed by the owner, independent of receipt ordering.
+    /// Legacy receipts remain readable but cannot authorize a route transition.
+    #[serde(default)]
+    pub predecessor_route_digest: String,
     pub route_digest: String,
     pub tombstone_digest: String,
     pub witness_digest: String,

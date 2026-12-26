@@ -1,0 +1,116 @@
+{
+  "schema": "hepta-hcsn-causal-wire-domain-bounds-v1",
+  "status": "pass",
+  "sources": {
+    "this_proof_sha256": "4be64208d20e15676c94246f4241eb0a336cada77a00491dbcdec25e34e56ac2",
+    "inward_proof": {
+      "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+      "field": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "proof_script": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1"
+    },
+    "communication_proof": {
+      "inward_proof_sha256": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1",
+      "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+      "field_sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+      "this_proof_sha256": "64b0f635e24491a08bc66a67ad6a0b46420a9a5ebcedd85d8752129fb9fda7ba"
+    }
+  },
+  "contract": {
+    "positive_receiver_to_adaptation_rate_ratio_max": {
+      "numerator": "3",
+      "denominator": "1",
+      "display_only": 3.0
+    },
+    "receiver_state_interval": [
+      {
+        "numerator": "-2",
+        "denominator": "1",
+        "display_only": -2.0
+      },
+      {
+        "numerator": "5404319552844595",
+        "denominator": "9007199254740992",
+        "display_only": 0.6
+      }
+    ],
+    "received_inverse_state_interval": [
+      {
+        "numerator": "-2",
+        "denominator": "1",
+        "display_only": -2.0
+      },
+      {
+        "numerator": "5404319552844595",
+        "denominator": "9007199254740992",
+        "display_only": 0.6
+      }
+    ],
+    "initial_receiver_state_inside_interval": true,
+    "decoder": "xhat=(alpha/eta)*ztilde/2+(1-alpha/eta)*w/2; w_dot=alpha*(ztilde-w)",
+    "message": "ztilde=g_inverse(project(y_received, g(z_interval))) with each known g",
+    "coupling": "u_i=v_i+sum_j W_ij*xhat_j; original row-L1 and external input limits",
+    "time_signals": "fixed piecewise-continuous external messages and forcing; switching times held fixed"
+  },
+  "bounds": {
+    "decoded_output_lower": {
+      "numerator": "-32425917317067571",
+      "denominator": "9007199254740992",
+      "display_only": -3.6
+    },
+    "decoded_output_upper": {
+      "numerator": "52241755677497753",
+      "denominator": "18014398509481984",
+      "display_only": 2.9
+    },
+    "decoded_output_abs": {
+      "numerator": "32425917317067571",
+      "denominator": "9007199254740992",
+      "display_only": 3.6
+    },
+    "decoded_coupling_input_abs": {
+      "numerator": "133306548970166681",
+      "denominator": "72057594037927936",
+      "display_only": 1.85
+    },
+    "old_coupling_input_abs": {
+      "numerator": "183444491638034962116312470059187",
+      "denominator": "83076749736557243785870198177792",
+      "display_only": 2.2081327473661587
+    },
+    "receiver_rate_upper": {
+      "numerator": "16212958658533785",
+      "denominator": "4503599627370496",
+      "display_only": 3.5999999999999996
+    },
+    "augmented_forward_euler_step_max": {
+      "numerator": "1208578087193809944586941750644825095201784356689349544447642165741226195996537521704831844108711793676246553537063563822024994399773274747259579495612416",
+      "denominator": "73970229532794793472102316007646330677808141617397192373594017150360902091580674156968728771129151694472770508347674403291147296794542286901630762745250049",
+      "display_only": 0.016338709435232798
+    },
+    "selected_step": {
+      "numerator": "1",
+      "denominator": "128",
+      "display_only": 0.0078125
+    },
+    "full_domain_message_slope_lower": {
+      "numerator": "799100865158282182907744648402024973484026892249364183638422017660675896792455065535969381255399023860259662349413127747128672233316078197385182952880859375",
+      "denominator": "3299381422540485703505672705283142571615878042051783308967166658821163734687747742324279069592364332418169301096991405320517704619790683628751063106919071744",
+      "display_only": 0.242197176628031
+    }
+  },
+  "checks": {
+    "original_table_proof_recomputed": true,
+    "message_inverse_uniformly_monotone": true,
+    "receiver_rate_positive_by_contract": true,
+    "decoded_wire_budget_within_original_input_bound": true,
+    "selected_ssprk3_step_preserves_augmented_rectangle": true
+  },
+  "mathematical_conclusion": "The augmented neural-plus-receiver rectangular domain is forward invariant. For exact arithmetic forward Euler and SSPRK3, adding the receiver does not tighten the retained 1/128 step. The x-diagonal bound is unchanged because decoder outputs depend on z,w, not margin x held as a separate coordinate.",
+  "implementation_scope": "Connection theorem only; the root neural implementation has not been changed to use this decoded wire.",
+  "excluded_claims": [
+    "all connected networks sustain oscillations",
+    "unchanged task quality or cycle after changing a wire",
+    "global C1 gradients through active hard message saturation",
+    "uniform recovery for zero boundary amplitude"
+  ]
+}
