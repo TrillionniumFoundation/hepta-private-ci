@@ -350,3 +350,37 @@
 +}
 +ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_native35": RUN_ROOT}
 -ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_native35": RUN_ROOT, "cli_short_tmp": SHORT_TMP_ROOT}
+ SOCKET_RELATIVE = re.compile(
+     r"\.tmp[A-Za-z0-9]{6}/(?:agent/fleet/run/aaghu64s7r56mdd2v36p3hkrmcm\.(?:ctl|app)"
+     r"|cognitive-authority\.sock)\Z")
+@@ -192,12 +197,13 @@
+         digest = sha256()
+         root_before = root.lstat()
+         require(stat.S_ISDIR(root_before.st_mode), "ordinary_owned_root")
++        if label in RETAINED_SHORT_IDENTITIES:
++            fixed_root, fixed_identity = RETAINED_SHORT_IDENTITIES[label]
++            row["retained_original_identity"] = list(fixed_identity)
++            require(root == fixed_root and strict and
+-        if label == "retained_cli6_v6_short_tmp":
+-            row["retained_original_identity"] = list(RETAINED_CLI6_SHORT_IDENTITY)
+-            require(root == RETAINED_CLI6_SHORT_ROOT and strict and
+                     (root_before.st_dev, root_before.st_ino, root_before.st_mode,
++                     root_before.st_uid, root_before.st_gid) == fixed_identity,
++                    "same_original_CLI_short_root_identity")
+-                     root_before.st_uid, root_before.st_gid) == RETAINED_CLI6_SHORT_IDENTITY,
+-                    "same_original_cli6_v6_short_root_identity")
+ 
+         def add_identity(relative, st):
+             encoded = json.dumps([relative, list(stamp(st))],
+@@ -281,9 +287,9 @@
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+                 require(stamp(root_before) == stamp(root.lstat()), "closed_root_metadata")
++            if label in RETAINED_SHORT_IDENTITIES:
+-            if label == "retained_cli6_v6_short_tmp":
+                 require(row["entries"] == row["bytes"] == 0 and row["directories"] == 1,
++                        "retained_CLI_short_root_still_completely_empty")
+-                        "retained_cli6_v6_short_root_still_completely_empty")
+             row["metadata_sha256"] = digest.hexdigest()
+             if label in RETAINED_ROOTS:
+                 identity = {"bytes": row["bytes"], "entries": row["entries"],
