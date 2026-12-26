@@ -1,0 +1,311 @@
+--- v1/science/nmx_study.py
++++ v2/science/nmx_study.py
+@@ -22,7 +22,6 @@
+     callback_start=len(meter.c0_records);bank_start=len(meter.bank_events)
+     meter.phase=PHASE;meter.case="fixed_restored_owners_and_observations"
+     def retained_interval(value):
+-        meter.store.gate()
+         meter.snapshot("combined_interval_prefix",value)
+         prefixes.append(value)
+     with Patch(meter,adapter) as patch:
+--- v1/science/PROTOCOL.json
++++ v2/science/PROTOCOL.json
+@@ -268,5 +268,56 @@
+     "nmx_counts",
+     "nmx_study",
+     "nmx_result"
+-  ]
++  ],
++  "preexecution_revision": {
++    "schema": "hepta.natural400.accepted-head-combination.prefreeze-retention-revision.v2",
++    "status": "SOURCE_ONLY_NOT_EXECUTED",
++    "finding_origin": "Root independent pre-execution complete source review",
++    "prior": {
++      "packet": "4503bbb6be682ff1fa4cabdda3e62083eff990f3",
++      "science_manifest": "a567c1fe6eb2566b7451ffb27780774e9c129592d4e3e50d13682748ad322ef5",
++      "executor_manifest": "0b71de2cfdd73e4a50c67c3704427b1df81433342fdb502870c2b267d03390b9",
++      "static_handoff_blob": "79aae3ebd21c1c53351181a51525a0cf235ef53b",
++      "static_job": "1a2b207ecb4-d253-2ed7d",
++      "static_exit": 0,
++      "scientific_execution_count": 0,
++      "disposition": "HOLD preserved; v1 must not execute"
++    },
++    "finding": "nmx_study.retained_interval previously checked deadline after a complete exp prefix returned but before its capture; a boundary timeout could discard its full divisions/stages.",
++    "repair": "Only remove meter.store.gate() inside retained_interval. Keep certify_actual_net_rewards(check=meter.store.gate), all start admission and storage error gates. Snapshot/Store.capture already preserve the returned value before the next computation admission.",
++    "python_delta": {
++      "file": "nmx_study.py",
++      "before": {
++        "bytes": 8723,
++        "sha256": "27c8a70688f73e4c6d94c205c29a4b2dc55b20d1af76db2a22a4d88bff6c5307"
++      },
++      "after": {
++        "bytes": 8696,
++        "sha256": "128d5246bd17502afc7f709f3342dd3daac1a63857247b38fc0d875ce7c32379"
++      },
++      "removed_lines": 1,
++      "other_python_members_unchanged": true
++    },
++    "fixed_science": {
++      "wrapped_calls": 377,
++      "interval_enclosures": 26,
++      "series_steps": 832,
++      "divisions_min": 1768,
++      "divisions_max": 1818,
++      "interval_prefixes": 27,
++      "paid_static8_batches": 2,
++      "original_C_binding_unchanged": true,
++      "text_binding_unchanged": true,
++      "image_binding_unchanged": true,
++      "thresholds_unchanged": true,
++      "resource_budgets_unchanged": true,
++      "case_order_unchanged": true
++    },
++    "version_semantics": "Source/directory/key revision v2; existing v1 semantic/result/protocol/plan schemas deliberately unchanged and still match exact runner checks. No mathematical profile change.",
++    "new_work_root": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2",
++    "new_output": "first_pilot_v2",
++    "new_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v2",
++    "no_runtime_verification_claim": true,
++    "no_new_fault_or_scientific_qualification": true
++  }
+ }
+--- v1/science/STORAGE_AND_COST.md
++++ v2/science/STORAGE_AND_COST.md
+@@ -27,3 +27,7 @@
+ 完成但无改善可成功：全返回/全门/全费用保存，selected=text。执行或封存失败仍失败，即使RESULT先写过。准入必须同时核PROCESS、receipt、manifest、无FAILURE、真实exit0、完整archive。任何失败不得采用combined。
+ 
+ 本包不重跑旧pure7/pure18/47、text/image、paired或online资格。源码物化仅AST/compile，不导入科学模块。
++
++## v2 返回保全修订
++
++原 v1 在 interval callback 收到完整 prefix 后先检查 deadline，再 snapshot，存在已完成值丢失窗口。v2仅移除该 callback 内 gate；下一计算入场的 `check=meter.store.gate` 保留，Store.capture仍先完整持久化当前返回。若保存自身失败，则真实失败，不能以原计划数量补齐。26 exp /377包装调用、预算与门均不变；源身份、独立v2工作目录与key重新冻结，原v1静态记录不回写、不执行。
+--- v1/science/README.md
++++ v2/science/README.md
+@@ -8,10 +8,14 @@
+ 
+ The one-shot executor requires root's actual full-byte publication receipt and commit. Its request template intentionally contains no invented commit. RESULT alone is insufficient: child and outer finalization/archive plus normal operator terminal/logs must pass.
+ 
+-Science prefix: experiments/multimodal_output_portfolio/natural400_accepted_head_combination_20261226/source_v1
+-Fresh work: /home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v1
+-Unique output: first_pilot_v1
++Science prefix: experiments/multimodal_output_portfolio/natural400_accepted_head_combination_20261226/source_v2
++Fresh work: /home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2
++Unique output: first_pilot_v2
+ 
+ THEORY_ZH.md states the conditional combined≥image proof and why combined≥text still needs actual testing. STORAGE_AND_COST.md separates real work, tariff and finite engineering limits.
+ 
+ No qualification or model ran while preparing this source.
++
++## Prefreeze retention revision v2
++
++Root's pre-execution review identified a deadline check between a returned exp prefix and its capture. v2 removes only that check inside `retained_interval`; computation/start checks, 26 exp enclosures, 377 wrapped calls, thresholds, original inputs and resource budgets remain fixed. Existing semantic/result/protocol/plan schemas stay v1 deliberately; only the source identity, owned directory and one-shot key change. v1 packet 4503bbb6be682ff1fa4cabdda3e62083eff990f3 and its successful static-only preparation remain preserved as HOLD and must not execute. No model, bank, qualification or fault injection ran during this repair.
+--- v1/science/SOURCE_PROVENANCE.json
++++ v2/science/SOURCE_PROVENANCE.json
+@@ -311,5 +311,56 @@
+     "immutable Git backup after completion"
+   ],
+   "no_model_bank_or_candidate_import": true,
+-  "no_AST_claim_before_actual_static_receipt": true
++  "no_AST_claim_before_actual_static_receipt": true,
++  "preexecution_revision": {
++    "schema": "hepta.natural400.accepted-head-combination.prefreeze-retention-revision.v2",
++    "status": "SOURCE_ONLY_NOT_EXECUTED",
++    "finding_origin": "Root independent pre-execution complete source review",
++    "prior": {
++      "packet": "4503bbb6be682ff1fa4cabdda3e62083eff990f3",
++      "science_manifest": "a567c1fe6eb2566b7451ffb27780774e9c129592d4e3e50d13682748ad322ef5",
++      "executor_manifest": "0b71de2cfdd73e4a50c67c3704427b1df81433342fdb502870c2b267d03390b9",
++      "static_handoff_blob": "79aae3ebd21c1c53351181a51525a0cf235ef53b",
++      "static_job": "1a2b207ecb4-d253-2ed7d",
++      "static_exit": 0,
++      "scientific_execution_count": 0,
++      "disposition": "HOLD preserved; v1 must not execute"
++    },
++    "finding": "nmx_study.retained_interval previously checked deadline after a complete exp prefix returned but before its capture; a boundary timeout could discard its full divisions/stages.",
++    "repair": "Only remove meter.store.gate() inside retained_interval. Keep certify_actual_net_rewards(check=meter.store.gate), all start admission and storage error gates. Snapshot/Store.capture already preserve the returned value before the next computation admission.",
++    "python_delta": {
++      "file": "nmx_study.py",
++      "before": {
++        "bytes": 8723,
++        "sha256": "27c8a70688f73e4c6d94c205c29a4b2dc55b20d1af76db2a22a4d88bff6c5307"
++      },
++      "after": {
++        "bytes": 8696,
++        "sha256": "128d5246bd17502afc7f709f3342dd3daac1a63857247b38fc0d875ce7c32379"
++      },
++      "removed_lines": 1,
++      "other_python_members_unchanged": true
++    },
++    "fixed_science": {
++      "wrapped_calls": 377,
++      "interval_enclosures": 26,
++      "series_steps": 832,
++      "divisions_min": 1768,
++      "divisions_max": 1818,
++      "interval_prefixes": 27,
++      "paid_static8_batches": 2,
++      "original_C_binding_unchanged": true,
++      "text_binding_unchanged": true,
++      "image_binding_unchanged": true,
++      "thresholds_unchanged": true,
++      "resource_budgets_unchanged": true,
++      "case_order_unchanged": true
++    },
++    "version_semantics": "Source/directory/key revision v2; existing v1 semantic/result/protocol/plan schemas deliberately unchanged and still match exact runner checks. No mathematical profile change.",
++    "new_work_root": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2",
++    "new_output": "first_pilot_v2",
++    "new_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v2",
++    "no_runtime_verification_claim": true,
++    "no_new_fault_or_scientific_qualification": true
++  }
+ }
+--- v1/science/SOURCE_MANIFEST.json
++++ v2/science/SOURCE_MANIFEST.json
+@@ -18,20 +18,20 @@
+       "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 14000,
+-      "sha256": "064b91115dcfbe47b8fbf906a5285ab293913b816635eb31f246a41f3addcd62"
++      "bytes": 16628,
++      "sha256": "8c4a2152922f28c5a018a0ce9f06972a7e259eb1a4434ee692b44982ce78c6f7"
+     },
+     "README.md": {
+-      "bytes": 1498,
+-      "sha256": "77c7708b28d04ce0e6ff828be5df8ef18e5bfc7d8644b4efe992a16dcd812800"
++      "bytes": 2170,
++      "sha256": "5b0c6f9c701b3f4dba334d055563d7ce2644bc0f8c202a83a7793930ef560488"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 12974,
+-      "sha256": "2ddc2e906a083b3ad045927a237615cf59a90097412f9932fa7a90c1b9edcf9d"
++      "bytes": 15602,
++      "sha256": "7b1e1e54a7ea8e26ace0ae6e0a98e30434ab01b28ce3f9eea646ec7244e5f8c3"
+     },
+     "STORAGE_AND_COST.md": {
+-      "bytes": 2646,
+-      "sha256": "2ad0961eef0d7bd9f0e0b62d38708eb31263e2c99cecb5376bb4d468d3218437"
++      "bytes": 3154,
++      "sha256": "3e08ad4ed5c852350d1c0825439d45f561b182dc7929a163b6be3f2cf2f3c0e6"
+     },
+     "THEORY_ZH.md": {
+       "bytes": 5722,
+@@ -186,8 +186,8 @@
+       "sha256": "cfd8805b71641efbc2ae4bdb755d19a9b3cee85e5ac2f9e73c457c5616c32f8c"
+     },
+     "nmx_study.py": {
+-      "bytes": 8723,
+-      "sha256": "27c8a70688f73e4c6d94c205c29a4b2dc55b20d1af76db2a22a4d88bff6c5307"
++      "bytes": 8696,
++      "sha256": "128d5246bd17502afc7f709f3342dd3daac1a63857247b38fc0d875ce7c32379"
+     },
+     "nmx_success.py": {
+       "bytes": 18021,
+--- v1/execution/PLAN_FIXED.json
++++ v2/execution/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.natural400.accepted-head-combination-plan.v1",
+-  "source_manifest": "a567c1fe6eb2566b7451ffb27780774e9c129592d4e3e50d13682748ad322ef5",
++  "source_manifest": "61996e3b20b5fc66b3d1224e1f9ba63cacf11432b4c83b4c199246239411dc07",
+   "python": "/usr/bin/python3.14",
+   "result_schema": "natural400.accepted-text-plus-image.static8.strict-CE.v1.result",
+   "resources": {
+@@ -515,9 +515,9 @@
+     "new_qvi_ticks",
+     "new_C0_calls"
+   ],
+-  "owned_work_root": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v1",
+-  "output_name": "first_pilot_v1",
+-  "operator_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v1",
++  "owned_work_root": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2",
++  "output_name": "first_pilot_v2",
++  "operator_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v2",
+   "automatic_retry": false,
+   "source_preparation_only": true,
+   "acceptance_scope": "Complete fixed combination; accepted only after hard/F64/real gates and full finalization. Rejection keeps text; fatal failure never adopts.",
+@@ -529,5 +529,12 @@
+   "image_binding_canonical_sha256": "ba9d4d683c7b656f1eaf70c43a135cf4771c131cb9d56b33bcf801de6f85f2a0",
+   "image_source_commit": "0c7d20f437390851fc68753a66d24742e90fbb8b",
+   "image_source_manifest": "8d7a8caadecf1516c4ef4f95eaabbb484515f7c238061355d7625d832b28a498",
+-  "image_owner": "e0de44a72f7032e781ade21b159bf2dc4ae6d847f5f14af76e59e45b21351a4f"
++  "image_owner": "e0de44a72f7032e781ade21b159bf2dc4ae6d847f5f14af76e59e45b21351a4f",
++  "preexecution_revision": {
++    "prior_packet": "4503bbb6be682ff1fa4cabdda3e62083eff990f3",
++    "prior_source": "a567c1fe6eb2566b7451ffb27780774e9c129592d4e3e50d13682748ad322ef5",
++    "one_line_callback_repair": true,
++    "semantic_schema_unchanged": true,
++    "science_counts_and_resources_unchanged": true
++  }
+ }
+--- v1/execution/OPERATOR_REQUEST_TEMPLATE.json
++++ v2/execution/OPERATOR_REQUEST_TEMPLATE.json
+@@ -5,19 +5,19 @@
+     "-I",
+     "-S",
+     "-B",
+-    "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v1/frozen_source/execution/supervise.py",
++    "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/frozen_source/execution/supervise.py",
+     "--commit",
+     "ROOT_ACTUAL_COMMIT_REQUIRED",
+     "--executor-manifest",
+     "ROOT_ACTUAL_EXECUTOR_MANIFEST_REQUIRED",
+     "--publication",
+-    "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
++    "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/ROOT_ACTUAL_PUBLICATION.json",
+     "--output",
+-    "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v1/first_pilot_v1",
++    "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2/first_pilot_v2",
+     "--bank-root",
+     "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1"
+   ],
+-  "cwd": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v1",
++  "cwd": "/home/qian-qi/work/ndu-natural400-accepted-head-combination-29c21622-20261226-v2",
+   "env": {
+     "PYTHONDONTWRITEBYTECODE": "1",
+     "OMP_NUM_THREADS": "1",
+@@ -25,7 +25,7 @@
+     "MKL_NUM_THREADS": "1",
+     "NUMEXPR_NUM_THREADS": "1"
+   },
+-  "idempotency_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v1",
++  "idempotency_key": "ndu-natural400-accepted-head-combination-first-29c21622-20261226-v2",
+   "timeout_seconds": 510,
+   "cpu_quota_percent": 100,
+   "memory_max_bytes": 4294967296,
+--- v1/execution/README.md
++++ v2/execution/README.md
+@@ -4,6 +4,10 @@
+ 
+ Normal authorized ROG, /usr/bin/python3.14 -I -S -B, one CPU, nice15, memory4GiB, timeout510s. The frozen child uses -I -B and fixed limits. Source/old input gates, same-job environment continuity, complete raw-return readback, child archive CRC/SHA/manifest, PROCESS/ADMISSION/RESULT and decision consistency are required before outer success.
+ 
+-Output is fixed first_pilot_v1 in the new owned root. If it exists, do not rename and retry. Preserve failures, including archive/receipt/write failure. Root additionally checks the actual original normal exit0 and complete durable streams.
++Output is fixed first_pilot_v2 in the new owned root. If it exists, do not rename and retry. Preserve failures, including archive/receipt/write failure. Root additionally checks the actual original normal exit0 and complete durable streams.
+ 
+ One fixed composition. Ordinary rejection selects text and is completed evaluation. Fatal failure can never adopt candidate even if an earlier RESULT says accepted. No old qualification, eval, training, code search or new allocation.
++
++## Prefreeze retention revision v2
++
++Root's pre-execution review identified a deadline check between a returned exp prefix and its capture. v2 removes only that check inside `retained_interval`; computation/start checks, 26 exp enclosures, 377 wrapped calls, thresholds, original inputs and resource budgets remain fixed. Existing semantic/result/protocol/plan schemas stay v1 deliberately; only the source identity, owned directory and one-shot key change. v1 packet 4503bbb6be682ff1fa4cabdda3e62083eff990f3 and its successful static-only preparation remain preserved as HOLD and must not execute. No model, bank, qualification or fault injection ran during this repair.
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -3,15 +3,15 @@
+   "files": {
+     "OPERATOR_REQUEST_TEMPLATE.json": {
+       "bytes": 1181,
+-      "sha256": "6c98c1997fc442ce50ffc18a7a7a13fe29722a4ba6a231c495d415dc0a002bae"
++      "sha256": "e9ba89c5896e02f6f184f59fc480fb77552d4bd828e0a91c9f53cdd7db5fc9d3"
+     },
+     "PLAN_FIXED.json": {
+-      "bytes": 15433,
+-      "sha256": "db92e5eb579b23b99280e82e415b67abea520f0bea00b0f8bbe3178beb1c7807"
++      "bytes": 15747,
++      "sha256": "c6b93e5a22a3f25ca79e1136739027046b762dd313fad4dcfd084fc22e5afbd1"
+     },
+     "README.md": {
+-      "bytes": 1136,
+-      "sha256": "ac6ef82c8a2f4b0339b015b566babfe3e6870152bbf0e4cb41da502766235709"
++      "bytes": 1808,
++      "sha256": "9937544d4b28e23eea3e00cf88d970ca76097b18eaa1c9932b6ddb8045314cab"
+     },
+     "checked_io.py": {
+       "bytes": 1306,
