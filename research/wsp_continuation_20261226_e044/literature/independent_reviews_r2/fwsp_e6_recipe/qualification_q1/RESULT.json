@@ -1,0 +1,101 @@
+{
+  "completed": true,
+  "cases": [
+    {
+      "case": "unprotected_diagonal",
+      "exact_raw": [
+        "1/2",
+        "1/2"
+      ],
+      "maximum_absolute_error": 0.0
+    },
+    {
+      "case": "noncommuting_metric",
+      "exact_raw": [
+        "0",
+        "2/3",
+        "3/4"
+      ],
+      "maximum_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "two_protected_axes",
+      "exact_raw": [
+        "0",
+        "2/3",
+        "0",
+        "4/5"
+      ],
+      "maximum_absolute_error": 1.1102230246251565e-16
+    },
+    {
+      "case": "protected_signal",
+      "status": "abstain_numerically_zero_direction"
+    },
+    {
+      "case": "zero_signal",
+      "status": "abstain_numerically_zero_direction"
+    },
+    {
+      "case": "full_protected_span",
+      "status": "abstain_full_protected_span"
+    },
+    {
+      "case": "indefinite",
+      "rejected": true
+    },
+    {
+      "case": "nonsymmetric",
+      "rejected": true
+    },
+    {
+      "case": "nonorthonormal",
+      "rejected": true
+    },
+    {
+      "case": "nonfinite",
+      "rejected": true
+    },
+    {
+      "case": "finite_raw_norm_overflow",
+      "rejected": true
+    },
+    {
+      "case": "requested_radius_8",
+      "requested_norm_squared": "1504641301632265737537427236147/81129638414606681695789005144064",
+      "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+      "passed": true,
+      "certifies_effective_saved_delta": false
+    },
+    {
+      "case": "requested_radius_4",
+      "requested_norm_squared": "1504641301632265737537427236147/20282409603651670423947251286016",
+      "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+      "passed": true,
+      "certifies_effective_saved_delta": false
+    },
+    {
+      "case": "requested_radius_2",
+      "requested_norm_squared": "1504641301632265737537427236147/5070602400912917605986812821504",
+      "radius_squared": "501547100544088579179142412049/1267650600228229401496703205376",
+      "passed": true,
+      "certifies_effective_saved_delta": false
+    }
+  ],
+  "case_count": 14,
+  "numpy_version": "2.3.5",
+  "model_forward_calls": 0,
+  "world_generations": 0,
+  "training_fits": 0,
+  "native_calls": 0,
+  "valid_kernel_calls": 6,
+  "invalid_kernel_calls": 5,
+  "not_authors_benchmark_reproduction": true,
+  "cpu_seconds": 0.08573002100000002,
+  "wall_seconds": 0.09029443399776937,
+  "rss_kib": 24512,
+  "protocol": {
+    "bytes": 1126,
+    "sha256": "1853d1b0e7cb21549781e33f8085da72525fd0648db76cc9e812e1ad84ad58ac"
+  }
+}
