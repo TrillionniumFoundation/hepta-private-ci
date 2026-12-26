@@ -1,5 +1,7 @@
 //! Optional qualification with externally assigned cache questions. The local
-//! response server still echoes fixed actions. No answer is used to fit after A.
+//! endpoint predicts at request time on B/C. A uses controlled probes.
+#[path = "learning_inference.rs"]
+mod inference;
 use super::*;
 use codex_hepta_agentd::AgentdTerminalUseV1 as PendingUse;
 const HISTORY: &str = "HEPTA_TEST_CACHE_TERMINAL_HISTORY";
@@ -91,26 +93,30 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     let action = key(proposal.as_str())?;
     assert_eq!(action, ports.read_candidate()?);
     assert_eq!(parent.as_str(), "abstain");
+    let (challenger, incumbent) = inference::Head::pair(&ports, &binding)?;
+    challenger.negative_controls()?;
     let mut pairs = Vec::new();
     for i in 0..5 {
         let [target] = peer.ask(&format!("B {slot} {i} {action} abstain"))?;
         let correct = key(&target)?;
-        let left = trial(
+        let left = inference::invoke(
             &mut host,
             &mut control,
             &server,
             &format!("cache-left-{i}"),
             action,
             correct,
+            challenger.clone(),
         )
         .await?;
-        let right = trial(
+        let right = inference::invoke(
             &mut host,
             &mut control,
             &server,
             &format!("cache-right-{i}"),
             "abstain",
             correct,
+            incumbent.clone(),
         )
         .await?;
         pairs.push([left, right]);
@@ -157,13 +163,14 @@ async fn run_slot(peer: &mut Questions, slot: u8) -> TestResult<()> {
     drop(window);
     drop(pairs);
     let [next] = peer.ask(&format!("C {slot} {chosen}"))?;
-    let used = trial(
+    let used = inference::invoke(
         &mut host,
         &mut control,
         &server,
         "c-cache-use",
         chosen,
         key(&next)?,
+        (if update { challenger } else { incumbent }).selected(&dir),
     )
     .await?;
     let mut checkpoint = selected.clone();
