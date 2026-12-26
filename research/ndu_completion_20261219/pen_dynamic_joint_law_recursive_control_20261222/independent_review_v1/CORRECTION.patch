@@ -1,0 +1,98 @@
+--- a/JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md
++++ b/JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md
+@@ -1,5 +1,5 @@
+ # 联合轨迹与两步 PEN 递归 NDU 控制
+-版本1；数学与接口交付。没有执行候选、模型、训练、HIA、H、宿主命令或 ref 更新；没有读取 UJI 样本、标签、预测或质量。现有 HEADS、拆分、α、16条回退规则、fixed48与待执行UJI200均不改。并行作者已冻结的两步方案为[S1]；本稿给出其可证明范围及一般递归后继的必要条件。
++版本1.1；数学与接口交付。没有执行候选、模型、训练、HIA、H、宿主命令或 ref 更新；没有读取 UJI 样本、标签、预测或质量。现有 HEADS、拆分、α、16条回退规则、fixed48与待执行UJI200均不改。并行作者已冻结的两步方案为[S1]；本稿给出其可证明范围及一般递归后继的必要条件。
+ 
+ ## 1. 识别问题与现有 teacher 的准确边界
+ 
+@@ -21,7 +21,7 @@
+ | 44 | 64 | 46 | 不可免费预算未选支 |
+ | 64 | 84 | 66_LR | 48不可达 |
+ | 46 | 66_RL | 48 | 84不可达 |
+-| 84/66/48 | 固定Emit(0)后Emit(1) | 无第三次分配 | 已Emit的child不可重开 |
++| 84/66/48 | Emit(0)→若需head0→Emit(1)→若需head1 | 无第三次分配；每步首错停 | 已Emit的child不可重开 |
+ 
+ 成功路径均为2begin/12point/2原paidEmit。64与46是不同stage；66_LR/RL不能仅凭计数相等就合并完整state。学习提前Emit不在此目录。
+ 
+@@ -254,9 +254,9 @@
+ 
+ 已证导数界0≤m_i≤∂_iB^σ≤M_i时可用
+ \[
+- g_h=\ell_h+\sum_i\{m_i(g_i)_+ + M_i(g_i)_-\}.             \tag{J20}
++ g_h=\ell_h+\sum_i\{m_i\max(g_i,0) + M_i\min(g_i,0)\}.     \tag{J20}
+ \]
+-沿真实值线段积分；正差用m，负差用M。重复child的逐atom式为保守下界，不声称tight；要紧界应先汇总同child。端点和线段均须在导数盒内。
++沿真实值线段积分；正差用m，负差用M。负项明确是带符号的min(g_i,0)，不是非负的max(−g_i,0)。重复child的逐atom式为保守下界，不声称tight；要紧界应先汇总同child。端点和线段均须在导数盒内。
+ 
+ 另一个无需局部strict传播的接受法是分别评价两policy：
+ \[
+@@ -285,7 +285,9 @@
+ 3. 分别fit64的(84,66)与fit46的(66,48)，write/fsync/full-readback后冻结；offline为root targets算两个suffix，在线只算实际到达的一支，账分别记。
+ 4. 同row以冻结suffix选中终端三元目标拟合44，冻结bundle再cal-only选择comparator与同μgate。一般递归后继必须把这一terminal回填换成完整B backup。
+ 5. 只有ridge residual时报告empirical proposal。要给J17/J21则补全部比较状态/完整可行菜单/共同盒的d、ρ、α与独立风险ζ。现B表不能直接称固定独立条件采样。
+-6. 推理从真实view取得exact protected state与224feature，付费当前stage，核选中action/资本/preflight后执行原Refine两次，逐次保存失败prefix。最后两原paidEmit，再付所需新head；不得读未选支feature或未来logits。
++6. 推理从真实view取得exact protected state与224feature，付费当前stage，核选中action/资本/preflight后执行原Refine两次，逐次保存失败prefix。终端逐side执行Emit(0)→若stop4/6则head0→Emit(1)→若stop4/6则head1，stop8直接使用该side原paid F32结果；每步及其观察首错即停，不得读未选支feature或未来logits。
++实际native顺序依据dynamic_pair.rs（blob506f85469dd160bd9886aa96598d0aaf8106aec3）346–350行的逐side循环及260–282行的paid读出。若head0失败，Emit(1)尚未发生：成功的side0原paid状态和新增head失败前缀保留，不能补发Emit(1)或按两次Emit收费。以head0已进入而失败的路径为例，原paid_mask为1，原readout_fma/feature_divisions仅为480/24；先做两次Emit的另一程序可已为3及960/48。因此成功数值/成功总工作相同不证明两种调度的失败、时长和费用joint law相同。
++
+ 7. 候选输出和账先冻结再按原数据角色做label assessment。任一未完成/超时/late error不能删行、重试或补成fixed48成功。一般概率模型须预先有失败assessment；当前实际实验保持“未完成即不接受”的既有规则。
+ 
+ 同一B训练后评价有限empirical table可以是确定的离线算术，但不是总体保证。完整输入在初始已知也不允许label lookup；有限DP可达的任意history表不一定能在当前ridge类和执行预算中实现。因此保持“参考目录最优”与“具体冻结候选改善”两个结论。
+--- a/JOINT_CONTINUATION_INTERFACE.json
++++ b/JOINT_CONTINUATION_INTERFACE.json
+@@ -3,9 +3,9 @@
+   "status": "source_and_mathematics_only",
+   "theorem": {
+     "file": "JOINT_TRAJECTORY_RECURSIVE_CONTROL_ZH.md",
+-    "bytes": 25007,
+-    "sha256": "a18c147b085b2b94612cca767c99c5b65a38e74c7ae484c8f49c01e81127364f",
+-    "lines": 317
++    "bytes": 25796,
++    "sha256": "0a23c615e1327fe820454141d197d279d021ed28da4176e1e4ff0bafc2169dfc",
++    "lines": 319
+   },
+   "immutable_parent": {
+     "dynamic_index": "a66856cf89bf62abad44a0abd582b9ffa712b2be",
+@@ -130,9 +130,11 @@
+     ],
+     "macro_error": "Read real view after each call; stop at first error, keep spent and held prefix.",
+     "terminal_program": [
+-      "Emit(0)",
+-      "Emit(1)",
+-      "Only then required new stop4/6 heads under exact frozen decoder contract."
++      "Emit(0); stop on the original step or observation failure.",
++      "After side0 paid Emit succeeds: use its original stop8 result, or run its required stop4/6 head0; retain and stop on head/observation failure.",
++      "Only after the previous side0 work and observation succeed: Emit(1).",
++      "After side1 paid Emit succeeds: use its original stop8 result, or run its required stop4/6 head1; retain and stop on head/observation failure.",
++      "Accept only after both original paid outputs, required hybrid heads and the final native observation gate; durable delivery remains separate."
+     ],
+     "impossible_fallbacks": {
+       "46": "84",
+@@ -146,7 +148,16 @@
+       "points": 12,
+       "paid_emit": 2
+     },
+-    "underlying_point_atom_support": "Keep every real failure/error/deadline outcome; empirical zero frequency does not remove it."
++    "underlying_point_atom_support": "Keep every real failure/error/deadline outcome; empirical zero frequency does not remove it.",
++    "terminal_order_source": {
++      "blob": "506f85469dd160bd9886aa96598d0aaf8106aec3",
++      "bytes": 20359,
++      "sha256": "021b87829de6a5a17f7cec1e85c78de2942b4ffaa130408a7f330362178ca96f",
++      "file": "dynamic_pair.rs",
++      "logic": "run_pair lines346-350 invokes Emit(side), paid(side), then observation before advancing to the next side; paid lines260-282 invokes the required same-side hybrid head.",
++      "existing_Rust_changed": false
++    },
++    "failed_head0_prefix": "If side0's new head has begun and fails, side1 Emit has not run. Preserve original paid_mask=1, original readout_fma=480 and feature_divisions=24 plus all actual extra-head spent/reserved work. Do not replay, finish side1 or substitute the both-Emits-first failure law."
+   },
+   "state_contract": {
+     "exact": [
+@@ -366,7 +377,7 @@
+     "actor_gap_upper": "max_a upper_a - lower_selected",
+     "one_step_gain": "ell_h=lower_selected-u_h-d_selected-L_selected*max E_incumbent_child-E_incumbent_h",
+     "simultaneous_lower": "g_terminal=0; g_h=ell_h-L_selected*max_i max(0,-g_i)",
+-    "optional_derivative_lower": "g_h=ell_h+sum_i(m_i*positive(g_i)+M_i*negative(g_i)); negative lower bounds use M.",
++    "optional_derivative_lower": "g_h=ell_h+sum_i(m_i*max(g_i,0)+M_i*min(g_i,0)); the negative contribution is signed and nonpositive.",
+     "root_gain": "u_new_root-u_old_root-E_new_root-E_old_root>0, or a proved positive root g.",
+     "ancestor_strictness": "Local strict gain can vanish under constant ancestor operators or zero root mass; no unproved strict propagation.",
+     "required_separate_gates": [

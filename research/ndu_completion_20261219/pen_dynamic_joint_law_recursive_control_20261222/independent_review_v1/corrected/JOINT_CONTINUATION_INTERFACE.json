@@ -276,3 +276,201 @@
       "action",
       "same_trajectory_parent",
       "visible_observation",
+      "child_history",
+      "duration",
+      "delta_work",
+      "completion",
+      "paid_mask_before_after",
+      "output_identity",
+      "failure_prefix",
+      "conditional_probability_or_bound"
+    ],
+    "information": "Only visible observations may select child continuation/capital. Hidden atoms sharing one observation must share the continuation key.",
+    "assessment": [
+      "offline_label_binding",
+      "left_error",
+      "right_error",
+      "joint_moment_atom",
+      "baseline_assessment_identity"
+    ],
+    "word_encoding": "Raw F32/F64 bit strings; exact integer/rational fields as decimal strings when needed. Do not round long counters via JS Number.",
+    "record_of_absent_data": "Unknown stochastic law or physical prices are not inferred from successful traces."
+  },
+  "law_and_risk": {
+    "training_target": "Fixed declared law mu0; not each node's independently chosen worst law.",
+    "original_root_family": {
+      "formula": "U=conv{(1-epsilon)*Uniform_n+epsilon*delta_i}",
+      "epsilon": {
+        "numerator": "1",
+        "denominator": "512"
+      }
+    },
+    "same_policy_all_mu": true,
+    "reference": "rho(I)>0 over the declared root support with one unchanged conditional environment mechanism.",
+    "weighted_assessment": "Z[nu,j]=mu_nu(I)/rho(I)*(error_policy[j]-baseline_conditional_error[j](I))",
+    "terminal_promise": "C[nu,j]>=E_rho[Z[nu,j]|visible_terminal_history], or an explicit no-control assessment layer with C>=Z.",
+    "capital_gate": "sum_i p_rho_i*c_visible_child_i <= C",
+    "robust_gate": "sum_i q_i*c_i + span(c)*TV_bound <= C; c_i>=risk_estimate_i+zeta_i.",
+    "root_gate": "E_rho C0[nu,j] <=0; initial allocation may depend only on allowed observable information.",
+    "all_structural_atoms_including_zero_counts": true,
+    "independent_risk_columns": [
+      "left",
+      "right"
+    ],
+    "risk_prediction_is_upper_bound": false,
+    "generic_value_mu_scope": "Uniform bounds over complete U; finite vertex checking requires an additional property, unlike linear risk expectation.",
+    "correct_robust_control": "Shared-policy attainable value functions of mu, composed by the same action/child plan at every mu; inf applied only at root.",
+    "no_rectangularization": true
+  },
+  "bellman": {
+    "reference_class": "Finite executable action/capital catalogue closed under observable-history pasting; fixed ridge parameter family is not assumed closed.",
+    "value": "V_mu0(h,C)=max_(a,c) B_h,mu0^a(V_mu0(child,c_child))",
+    "empty_menu": "infeasible",
+    "proof_order": "Reverse topological DAG. A t+1 implementation must require adjacent ranks or preserve policy-consistent proof padding and recompute layer constants.",
+    "scopes": [
+      "Relative catalogue optimality only when complete same-menu lift/pasting holds.",
+      "A sound restricted candidate can be evaluated without a full-menu optimality claim."
+    ],
+    "resource_first": true
+  },
+  "train_algorithm": [
+    {
+      "stage": "terminal_table",
+      "operation": "Use permanently frozen hybrid decoder and exactly joined B rows; make per-action M,left-error,right-error on the same row.",
+      "extra_model_calls": 0
+    },
+    {
+      "stage": "64",
+      "operation": "Fit two action targets 84/66 with fixed lambda1; freeze bytes before use."
+    },
+    {
+      "stage": "46",
+      "operation": "Fit two action targets 66/48 with fixed lambda1; freeze bytes before use."
+    },
+    {
+      "stage": "44",
+      "operation": "Use each already frozen suffix's selected true B-row terminal target for its root branch; fit once; do not refit suffix."
+    },
+    {
+      "stage": "qualification",
+      "operation": "Validate actual reached live state, paid heads and trained word parity before any claim of deployed actor."
+    },
+    {
+      "stage": "evaluation",
+      "operation": "Preserve frozen cal rules and future outputs-before-labels comparison. No candidate/threshold choice based on UJI."
+    }
+  ],
+  "proposal_limits": {
+    "reuse_B_for_suffix_and_root": true,
+    "reuse_is_uniform_or_unbiased_certificate": false,
+    "old_PNPSR_weights_compatible": false,
+    "clipped_M_left_right_identifies_joint_transition": false,
+    "general_NDU_targets": "Replace terminal target reuse by full recursive B backup under the same joint law; does not change current source.",
+    "actor_gap": "Relative to same feasible action/capital menu only.",
+    "surrogate_descent_implies_external_gain": false
+  },
+  "error_and_acceptance": {
+    "common_invariant_box": true,
+    "uniform_defect": "|B(v)-Bhat(v)|<=d on every compared state/action/continuation, including representation and failed outcomes.",
+    "incumbent_error": "E_terminal=e; E_h=rho_policy_h+d_h+L_h*max_structural_child E_child",
+    "numeric": "Backup lower/upper enclose the mathematical Bhat; unknown library error is not zero.",
+    "actor_gap_upper": "max_a upper_a - lower_selected",
+    "one_step_gain": "ell_h=lower_selected-u_h-d_selected-L_selected*max E_incumbent_child-E_incumbent_h",
+    "simultaneous_lower": "g_terminal=0; g_h=ell_h-L_selected*max_i max(0,-g_i)",
+    "optional_derivative_lower": "g_h=ell_h+sum_i(m_i*max(g_i,0)+M_i*min(g_i,0)); the negative contribution is signed and nonpositive.",
+    "root_gain": "u_new_root-u_old_root-E_new_root-E_old_root>0, or a proved positive root g.",
+    "ancestor_strictness": "Local strict gain can vanish under constant ancestor operators or zero root mass; no unproved strict propagation.",
+    "required_separate_gates": [
+      "same fixed utility/law/numeric scope",
+      "legal lift",
+      "all pathwise resource promises",
+      "both output-risk capital/gates",
+      "strict root value lower gain"
+    ],
+    "terminal_eta5_same_mu": "If each vertex upper DeltaM<=U<0 with positive moments and R in[0,1], worst same-mu CE gain >= -U/5.",
+    "no_new_exp_log_required_for_last_bound": true,
+    "alignment": "With z=E(h), compare B_true_h(v composed with E) to Bhat_Eh(v); identical encoded children share a value and protected states cannot be aliased."
+  },
+  "work_contract": {
+    "original_per_portfolio_upper": [
+      "24",
+      "2",
+      "288",
+      "576",
+      "576",
+      "288",
+      "288",
+      "288",
+      "288",
+      "960",
+      "48",
+      "288",
+      "288",
+      "12",
+      "1152"
+    ],
+    "stage_predictions_per_dynamic_success": 2,
+    "new_head_by_route": {
+      "48": 1,
+      "66": 2,
+      "84": 1
+    },
+    "each_stage_additional": {
+      "raw_u8_to_F64": 32,
+      "state_F32_to_F64": 192,
+      "subtractions": 224,
+      "divisions": 224,
+      "multiplies": 1344,
+      "additions": 1344,
+      "clip_bound_slots": 12,
+      "risk_comparisons": 2,
+      "moment_comparisons": 1
+    },
+    "additionally_meter": [
+      "feature/view copies",
+      "HEADS/stage/model loading",
+      "identity checks",
+      "risk-capital/interval arithmetic",
+      "lookup/sampling if any",
+      "persistence/IO",
+      "wall/CPU/memory"
+    ],
+    "mode_B": "Compare under common predeclared full absolute envelopes; equal point count alone is insufficient.",
+    "mode_A": "No-more-than-baseline full cost is not established by Mode B or this theorem.",
+    "physical_prices": null,
+    "failure": "No rollback of spent work or unresolved held; reject incomplete comparison and retain prefix. Mathematical failure valuation must be fixed before use.",
+    "durable_delivery": "Separate from successfully produced outputs."
+  },
+  "acceptance_tiers": [
+    {
+      "tier": "finite_saved_arithmetic",
+      "conditions": "Exact row/profile binding and frozen policy; no live execution or population claim."
+    },
+    {
+      "tier": "live_mechanism",
+      "conditions": "Actual original session/fee/parity/receipt validation; does not alone establish quality."
+    },
+    {
+      "tier": "empirical_same_mu",
+      "conditions": "Frozen outputs and labels joined once, original interval moment and both risk gates; finite exposed empirical scope."
+    },
+    {
+      "tier": "proved_recursive_improvement",
+      "conditions": "All same-law/operator/box/coverage/capital/uniform-error conditions plus strict root lower bound."
+    }
+  ],
+  "actual": {
+    "new_fit": null,
+    "new_model_execution": null,
+    "new_native_integration": null,
+    "new_policy_gain": null,
+    "physical_cost_dominance": null
+  },
+  "exclusions": [
+    "No new simulator/Owner/scheduler.",
+    "No source or threshold edits in existing experiments.",
+    "No H/host/HIA/compiler/SMT/model/ref calls.",
+    "No observation of UJI labels or scores.",
+    "No NN global-optimality or multimodal claim."
+  ]
+}
