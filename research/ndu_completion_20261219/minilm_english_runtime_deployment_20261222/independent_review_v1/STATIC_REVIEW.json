@@ -1,0 +1,293 @@
+{
+  "schema": "hepta.minilm.deployment-independent-static.v1",
+  "target_index": "c1c042a89a0f6a547111470c5dad4439f38b115b",
+  "source_scope": "Five new Python sources and original Owner/IO, final metadata, actual ABI normal-ref",
+  "verdict": "No definite normal-path blocker found within read scope; source-only",
+  "inputs": [
+    {
+      "name": "20 lock rows",
+      "passed": true
+    },
+    {
+      "name": "lock onnxruntime",
+      "passed": true
+    },
+    {
+      "name": "lock numpy",
+      "passed": true
+    },
+    {
+      "name": "lock tokenizers",
+      "passed": true
+    },
+    {
+      "name": "lock flatbuffers",
+      "passed": true
+    },
+    {
+      "name": "lock packaging",
+      "passed": true
+    },
+    {
+      "name": "lock protobuf",
+      "passed": true
+    },
+    {
+      "name": "lock sympy",
+      "passed": true
+    },
+    {
+      "name": "lock mpmath",
+      "passed": true
+    },
+    {
+      "name": "lock huggingface-hub",
+      "passed": true
+    },
+    {
+      "name": "lock filelock",
+      "passed": true
+    },
+    {
+      "name": "lock fsspec",
+      "passed": true
+    },
+    {
+      "name": "lock pyyaml",
+      "passed": true
+    },
+    {
+      "name": "lock requests",
+      "passed": true
+    },
+    {
+      "name": "lock tqdm",
+      "passed": true
+    },
+    {
+      "name": "lock typing-extensions",
+      "passed": true
+    },
+    {
+      "name": "lock hf-xet",
+      "passed": true
+    },
+    {
+      "name": "lock charset-normalizer",
+      "passed": true
+    },
+    {
+      "name": "lock idna",
+      "passed": true
+    },
+    {
+      "name": "lock urllib3",
+      "passed": true
+    },
+    {
+      "name": "lock certifi",
+      "passed": true
+    },
+    {
+      "name": "fixed sourcegraph nodes",
+      "passed": true
+    },
+    {
+      "name": "19 edges target closure",
+      "passed": true
+    },
+    {
+      "name": "all20 reachable",
+      "passed": true
+    },
+    {
+      "name": "6 model 23514300",
+      "passed": true
+    }
+  ],
+  "final_metadata": [
+    {
+      "name": "final23manifest_rows",
+      "passed": true
+    },
+    {
+      "name": "final23payload_bytes",
+      "passed": true
+    },
+    {
+      "name": "23relative_unique",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:run_minilm_deploy.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:deploy_network.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:deploy_wheels.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:deploy_support.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:inspect_minilm_install.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:byte_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:owned_command.py",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:WHEEL_INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:DEPENDENCY_GRAPH.json",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:requirements-cp314.lock",
+      "passed": true
+    },
+    {
+      "name": "map_freeze_source:MODEL_SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "11source_107289",
+      "passed": true
+    },
+    {
+      "name": "freeze_all_metadata",
+      "passed": true
+    },
+    {
+      "name": "map13_110586",
+      "passed": true
+    },
+    {
+      "name": "ABInormalraw_same",
+      "passed": true
+    },
+    {
+      "name": "ABIpin_all",
+      "passed": true
+    },
+    {
+      "name": "ABI_H_scope",
+      "passed": true
+    },
+    {
+      "name": "2AUTHfalse",
+      "passed": true
+    },
+    {
+      "name": "noNumeric_admission",
+      "passed": true
+    },
+    {
+      "name": "2requests_nondispatchable",
+      "passed": true
+    },
+    {
+      "name": "request_contract:resolve",
+      "passed": true
+    },
+    {
+      "name": "request_contract:deploy",
+      "passed": true
+    },
+    {
+      "name": "Owner20_30",
+      "passed": true
+    },
+    {
+      "name": "network_body_sum",
+      "passed": true
+    },
+    {
+      "name": "boot_cap_projections",
+      "passed": true
+    },
+    {
+      "name": "expansion_calls_bound",
+      "passed": true
+    },
+    {
+      "name": "independent_counters_documented",
+      "passed": true
+    },
+    {
+      "name": "redirects_noRetries",
+      "passed": true
+    }
+  ],
+  "parent_patch": {
+    "hunks": 2,
+    "added": 2,
+    "removed": 2,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "actual_ABI": {
+    "original_1282_bytes": true,
+    "raw_hex_equal": true,
+    "dual_eof": true,
+    "H_exit0_terminal": true,
+    "python_before_after_identical": true,
+    "eligibility": true,
+    "numerical_epoch": false
+  },
+  "budget_projection": {
+    "retained_owner_log_bytes": {
+      "resolve": 22282240,
+      "deploy": 44826624
+    },
+    "unmetered_Owner_stdout_return_cap": {
+      "resolve": 1310720,
+      "deploy": 7077888
+    },
+    "preimport_payload_structural": 807403520,
+    "preimport_requested_structural": 807403546,
+    "parent_file_meter": "returned bytes via byte_inputs read_file/read_block; original Owner pipe/log/read_bytes and ZIP expansion separately bounded",
+    "note": "Bootstrap cap+1 request amounts are distinct from accepted payload-size maxima; no extra science or execution."
+  },
+  "source_first_last": {
+    "unique_objects": 31,
+    "total_bytes": 197859,
+    "full_content_equal": true
+  },
+  "pending_actuals": {
+    "resolve": null,
+    "deploy": null,
+    "numeric_epoch": null,
+    "scientific_qualification": null,
+    "bootstrap_source_acceptance_after_resolve": null
+  },
+  "operations": {
+    "candidate_execute": 0,
+    "Python_parse_import_compile": 0,
+    "download": 0,
+    "install": 0,
+    "H": 0,
+    "host": 0,
+    "HIA": 0,
+    "Git_ref": 0
+  },
+  "notes": [
+    "Root must inspect actual installed bootstrap source/pip after resolve, not infer selector from interface docs.",
+    "invoke.started is attempt; receipt.started alone records actual launch.",
+    "Only final H0 + complete MF/RESULT + no cleanup admits a stage; early/late failures keep original prefix.",
+    "Original Owner stream IO/ZIP/installer IO are not falsely included in byte_inputs counters.",
+    "ABI is a genuine prior observation; deployment and numerical epoch remain unexecuted."
+  ]
+}
