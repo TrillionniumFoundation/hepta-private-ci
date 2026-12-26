@@ -1,0 +1,47 @@
+--- a/run_pen_pair.py
++++ b/run_pen_pair.py
+@@ -16,6 +16,7 @@
+  "data":dict(H_seconds=120,work_seconds=90,final_seconds=110,memory_bytes=268435456,cpu_percent=100),
+  "science":dict(H_seconds=600,work_seconds=480,final_seconds=540,memory_bytes=2147483648,cpu_percent=100)}
+ BOOT=dict(reads=0,returned_bytes=0)
++LAST_RESULT={}
+ BYTE_PIN=dict(bytes=9535,sha256="f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757")
+ OWNER_PIN=dict(bytes=10535,sha256="3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e")
+ NATIVE_NAME="hepta-pen-pair-experiment"
+@@ -45,6 +46,7 @@
+         all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")) and
+         h["cancelled"] is h["timed_out"] is False,"Root_accepted_closed_prerequisite")
+ def main():
++    global LAST_RESULT
+     need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+          and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+     phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+@@ -90,7 +92,7 @@
+     record=dict(entry_schema="hepta.pen-pair.entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
+         source_before=before,source_after={},entry_error=None,entry_cleanup=[],bootstrap_IO=BOOT,
+         source_publication=auth["source_publication"],actual_previous_portfolio=plan["portfolio_parent"])
++    result={};LAST_RESULT=result;extra=[];runtime=None
+-    result={};extra=[];runtime=None
+     try:
+         if phase=="build":
+             need(sys.executable=="/usr/bin/python3.14","compile_bootstrap_interpreter")
+@@ -267,7 +269,8 @@
+         else: rp=None
+     summary=json.dumps(dict(passed=stage_pass,phase=phase,RESULT=rp,entry=record,
+         science_quality_passed=result.get("quality_passed"),automatic_replay_allowed=False,
++        elapsed_before_stdout_seconds=time.monotonic()-START,
++        partial_before_output=result if not out.exists() else None),sort_keys=True,allow_nan=False)
+-        elapsed_before_stdout_seconds=time.monotonic()-START),sort_keys=True,allow_nan=False)
+     need(len(summary.encode())<=1048576,"entry_stdout_one_MiB")
+     print(summary,flush=True)
+     return 0 if stage_pass else 1
+@@ -275,5 +278,8 @@
+     try: raise SystemExit(main())
+     except Exception as exc:
+         print(json.dumps(dict(passed=False,late_error=dict(type=type(exc).__name__,
++            message=str(exc)[:2000]),first_error=LAST_RESULT.get("first_error"),
++            entry_error=LAST_RESULT.get("entry",{}).get("entry_error"),
++            phase=LAST_RESULT.get("phase"),output_work=LAST_RESULT.get("output_work"),
++            automatic_replay_allowed=False),sort_keys=True),flush=True)
+-            message=str(exc)[:2000]),automatic_replay_allowed=False),sort_keys=True),flush=True)
+         raise SystemExit(1)
