@@ -672,7 +672,7 @@ pub(crate) fn epoch_millis_to_datetime(value: i64) -> Result<codex_utils_time::T
 }
 
 pub(crate) fn epoch_seconds_to_datetime(value: i64) -> Result<codex_utils_time::Timestamp> {
-    codex_utils_time::Timestamp::from_timestamp(value, 0)
+    codex_utils_time::Timestamp::from_timestamp(value, /*nanoseconds*/ 0)
         .ok_or_else(|| anyhow::anyhow!("invalid unix timestamp seconds: {value}"))
 }
 

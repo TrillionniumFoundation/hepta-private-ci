@@ -2,6 +2,19 @@
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
 skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
 check-hidden = true
+exclude-file = .codespell-excluded-lines
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)
+# Long serialized evidence needs token-level context rather than copied lines:
+# Coretab cloud_entry.py and the Kaggle original request contain compressed data;
+# the Theta source audit quotes a fetched page; the solver profile records SciPy
+# file names; the retained Python AST source records its original operator name.
+# Short source lines and their provenance are in .codespell-excluded-lines.
+ignore-regex = (?:^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$))|(?x:
+    ^PAYLOAD_BASE64[ ]=[ ]'[A-Za-z0-9+/=]{1000,}'$
+    | ^[ ]*"stdin":[ ]"eNr[A-Za-z0-9+/=]{1000,}",$
+    | (?<=bknyaz】[ ])commited(?=[ ]on[ ]2[ ]days[ ]ago)
+    | (?<=scipy/sparse/)coo(?=\.py")
+    | (?<=scipy/sparse/__pycache__/)coo(?=\.cpython-314\.pyc")
+    | (?<=")NotIn(?=[\x5c]*":[ ]*[\x5c]*"not[ ]in)
+    )
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness

@@ -215,6 +215,35 @@ renamed = { package = "leaf", path = "leaf" }
         self.assertTrue(ci.plan(self.root, "missing", head)["full_workspace"])
         self.assertTrue(ci.plan(self.root, "f" * 40, head)["full_workspace"])
 
+    def test_workflow_output_distinguishes_scoped_and_full_plans(self):
+        self.write("codex-rs/leaf/src/lib.rs", "// changed\n")
+        head = self.commit()
+        for full in (False, True):
+            with self.subTest(full=full), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "github-output"
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPT),
+                        "--root",
+                        str(self.root),
+                        "--base",
+                        self.base,
+                        "--tested",
+                        head,
+                        "--github-output",
+                        str(output),
+                        *(["--full"] if full else []),
+                    ],
+                    check=True,
+                    stdout=subprocess.PIPE,
+                    text=True,
+                )
+                self.assertEqual(
+                    output.read_text(),
+                    f"has_packages=true\nfull_workspace={str(full).lower()}\n",
+                )
+
     def test_glob_members_and_excludes(self):
         self.write(
             "codex-rs/Cargo.toml",

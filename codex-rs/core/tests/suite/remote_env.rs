@@ -2956,7 +2956,7 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
         NetworkSandboxPolicy::Restricted,
     );
     let (sandbox_policy, permission_profile) =
-        turn_permission_fields(permission_profile, test.config.cwd.as_path());
+        turn_permission_fields(permission_profile, local_cwd.path());
     test.codex
         .start_or_steer_turn(
             TurnInputRequest::user_input(vec![UserInput::Text {
@@ -2965,7 +2965,7 @@ async fn remote_exec_materializes_target_roots_before_sandbox_selection() -> Res
             }])
             .with_thread_settings(ThreadSettingsOverrides {
                 environments: Some(TurnEnvironmentSelections::new(
-                    test.config.cwd.clone(),
+                    local_cwd.path().abs(),
                     vec![
                         TurnEnvironmentSelection {
                             environment_id: LOCAL_ENVIRONMENT_ID.to_string(),
