@@ -489,3 +489,65 @@
       "passed": true,
       "detail": {
         "name": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+        "bytes": 25199,
+        "sha256": "700cee061e626aebc3c00622e3e74bc855ee23fe223c3c26c9bb1e5e10e72d42",
+        "retained_result": "unsat",
+        "solver_not_rerun": true
+      }
+    },
+    {
+      "id": "query_4",
+      "passed": true,
+      "detail": {
+        "name": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+        "bytes": 32117,
+        "sha256": "5faa68d0eacba8401c0fbb7ab17e16a0f2b112a31de09a607032ef2597a92f7d",
+        "retained_result": "unsat",
+        "solver_not_rerun": true
+      }
+    },
+    {
+      "id": "object_bindings",
+      "passed": true,
+      "detail": {
+        "object": "21383c23e36193a3a53138efc9a4e44392029927577c15a4f6a8ebe41045da46"
+      }
+    },
+    {
+      "id": "core_native_join",
+      "passed": true,
+      "detail": {
+        "core": "3492e651f95f6f6d16003ae617db24571aa342a45707026fefcaef0f9302ba8f",
+        "elf": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d"
+      }
+    },
+    {
+      "id": "source_core_structural_identity",
+      "passed": true,
+      "detail": {
+        "source_bytes": 2485,
+        "canonical_core_bytes": 2484,
+        "not_a_new_verification": true
+      }
+    },
+    {
+      "id": "no_independent_diagnostics_reference",
+      "passed": true,
+      "detail": {
+        "diagnostics_embedded_in_command_streams": true
+      }
+    },
+    {
+      "id": "claim_limits_preserved",
+      "passed": true,
+      "detail": {
+        "execution_authority_granted": false,
+        "global_safety_proved": false,
+        "assumptions_proved_here": false
+      }
+    }
+  ],
+  "checks_passed": 60,
+  "solver_replayed": false,
+  "semantics_reproved": false
+}
