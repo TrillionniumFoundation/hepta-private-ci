@@ -1,0 +1,324 @@
+{
+  "schema": "hepta.pen-anchor48.budget.v1",
+  "status": "source_only_static_caps_not_observed_sufficiency",
+  "profiles": {
+    "qualification": {
+      "H_seconds": 600,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200
+    }
+  },
+  "commands": {
+    "compile": 2,
+    "listing": 1,
+    "new_exact": 4,
+    "trained_fit0_parity": 1,
+    "Owner_total": 8,
+    "old_tests_executed": 0,
+    "individual_seconds_sum": 880,
+    "shared_work_seconds": 540,
+    "final_seconds": 580,
+    "H_seconds": 600,
+    "shared_deadline_has_priority": true
+  },
+  "workspace": {
+    "source_count": 196,
+    "source_bytes": 2136696,
+    "local_crates": 4,
+    "registry_archives": 24,
+    "registry_archive_bytes": 2210471,
+    "vendor_files": 1068,
+    "vendor_bytes": 13289458,
+    "archive_inflated_cap": 134217728,
+    "each_archive_inflated_cap": 16777216,
+    "tar_members_cap": 20000,
+    "regular_tar_members_cap": 10000,
+    "materialized_files_cap": 10032,
+    "directories_created_cap": 4096,
+    "source_files_are_whole_and_no_fake_dependency": true,
+    "qualified_parent_source_count": 192,
+    "qualified_parent_source_bytes": 2101739,
+    "source_byte_delta": 34957,
+    "old_source_target_cache_written": false
+  },
+  "IO": {
+    "inherited_read_cap": 8589934592,
+    "conservative_returned_bytes_plus_Owner_reservation": 1848638529,
+    "components": [
+      {
+        "name": "two_full_compiler_profiles",
+        "bytes": 1454081612,
+        "basis": "Unchanged qualified parent profile snapshot mechanism, full objects/manifest before and after."
+      },
+      {
+        "name": "new_source_AUTH_freeze_twice_plus_bootstrap",
+        "bytes": 6173723,
+        "basis": "19 fixed payloads; SOURCE_FREEZE<=64KiB, AUTH<=256KiB; original three bootstrap reads additionally reserved."
+      },
+      {
+        "name": "two_qualified_parent_actuals_twice",
+        "bytes": 1948896,
+        "basis": "Exact b6 RESULT/MANIFEST; no old tests or executable call."
+      },
+      {
+        "name": "31_original_external_inputs_twice",
+        "bytes": 4653380,
+        "basis": "Original 24 archives and 7 support/compiler inputs, unchanged."
+      },
+      {
+        "name": "196_workspace_materialize_and_three_full_reads",
+        "bytes": 8546784,
+        "basis": "Materialization readback, prepare tree, before build tree, final tree."
+      },
+      {
+        "name": "1068_vendor_materialize_and_two_full_trees",
+        "bytes": 39868374,
+        "basis": "Original exact 24 registry archives and generated checksums."
+      },
+      {
+        "name": "two_retained_ELFs_aggregate_five_passes",
+        "bytes": 83886080,
+        "basis": "Aggregate cap unchanged 16MiB: original read, copy readback, original after, retained after, manifest."
+      },
+      {
+        "name": "eight_streams_receipts_two_passes_plus_failure_partial",
+        "bytes": 177209344,
+        "basis": "2 compile stdout/stderr each16MiB; 6 command stdout/stderr each1MiB; 8 receipts each1MiB; one failed partial stdout."
+      },
+      {
+        "name": "Owner_stdout_reservations",
+        "bytes": 39845888,
+        "basis": "2x16MiB + 6x1MiB decremented from inherited read cap even on failure."
+      },
+      {
+        "name": "checkpoint_full_reads",
+        "bytes": 786432,
+        "basis": "At most8 fixed names, once parity acceptance, once finalization, once manifest; hardlink names charged separately."
+      },
+      {
+        "name": "fixed_model_and_HEADS_before_after",
+        "bytes": 49664,
+        "basis": "Actual immutable model in new workspace and original trained HEADS path."
+      },
+      {
+        "name": "command_inputs_argv_and_metadata_slack",
+        "bytes": 2097152,
+        "basis": "One <=256KiB packet and8 <=8192B argv records plus bounded enumeration/accounting slack."
+      },
+      {
+        "name": "RESULT_manifest_config_slack",
+        "bytes": 29491200,
+        "basis": "Original parent's fixed result/readback/manifest/config slack retained."
+      }
+    ],
+    "inherited_read_calls": 200000,
+    "normal_read_call_conservative_upper": 25000,
+    "call_basis": "Original parent bound 20000 retained with 5000 extra for second artifact, current parent evidence, explicit checkpoint rereads and bounded packet data. Four Cargo alias checks remain capped at16388 next/16432 explicit lstat/16 canonical calls. Actual inherited 200000 read-block gate remains authoritative.",
+    "inherited_write_cap": 1073741824,
+    "normal_parent_write_conservative_upper": 184549376,
+    "write_basis": "Fixed196 source files+1068 vendor files+config+aggregate16MiB executable copies+at most96MiB evidence; <=8 checkpoint names included. Cargo child target writes use the separate original sampled disk contract. No existing target/source mutations.",
+    "unmetered": "Loader, compiler, import/path/stat/kernel I/O and CPU are not certified by byte_inputs counters; physical price is null. The original finite H/cgroup/disk guards still apply."
+  },
+  "disk": {
+    "new_root": "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1",
+    "logical_path_cap": 2147483648,
+    "complete_samples_cap": 96,
+    "dirs_per_sample": 20000,
+    "files_per_sample": 60000,
+    "cadence_seconds": 10,
+    "cadence_semantics": "Original Owner completion-spaced check threshold; not a continuously sampled or guaranteed maximum gap. Final full strict scan required.",
+    "old_tree_target_cache_write_authorized": false,
+    "retained_executable_cap": 16777216,
+    "retained_executable_names": [
+      "inference",
+      "wire_tests"
+    ]
+  },
+  "output": {
+    "evidence_file_count_cap": 64,
+    "normal_files_excluding_manifest": 51,
+    "normal_files_including_manifest": 52,
+    "evidence_bytes_cap": 100663296,
+    "stream_file_caps_sum": 79691776,
+    "receipt_file_caps_sum": 8388608,
+    "argv_file_caps_sum": 65536,
+    "stdin_file_caps_sum": 262144,
+    "result_bytes_cap": 6291456,
+    "retained_ELFs_aggregate_cap": 16777216,
+    "checkpoint_logical_names": 8,
+    "checkpoint_file_cap": 32768,
+    "checkpoint_file_caps_sum": 262144,
+    "manifest_cap": 65536,
+    "entry_stdout_cap": 1048576,
+    "sum_individual_file_caps": 111738880,
+    "aggregate_gate_note": "The sum of independent per-file maxima exceeds96MiB; these maxima are not simultaneously admitted. The unchanged96MiB aggregate evidence gate may fail and preserves prefix. No future success or sufficiency is inferred.",
+    "native_records": {
+      "four_cases": 9,
+      "actual_parity": 3,
+      "total": 12,
+      "case_line_cap": 16384,
+      "parity_line_cap": 65536
+    }
+  },
+  "FENV": {
+    "same_actual_body_thread": true,
+    "required_FE_TONEAREST": 0,
+    "MXCSR": {
+      "control_mask": 65472,
+      "required_control": 8064,
+      "RC_mask": 24576,
+      "FTZ_mask": 32768,
+      "DAZ_mask": 64,
+      "exception_masks": 8064,
+      "sticky_mask": 63
+    },
+    "new_body_count": 5,
+    "total": {
+      "samples": 10,
+      "gettid": 10,
+      "fegetround": 10,
+      "stmxcsr": 10,
+      "case_word_rows": 1,
+      "case_word_pairs": 10,
+      "native_JSON_rows": 12
+    },
+    "parity": {
+      "F32_feature_words": 48,
+      "new_left_F64_words": 10,
+      "original_right_F32_words": 10,
+      "class_values": 2
+    },
+    "original_library_forbid_unsafe_unchanged": true,
+    "environment_setters": 0,
+    "process_abort_has_no_invented_after": true,
+    "interval_control_stability_not_proved_by_endpoints": true,
+    "physical_fee": null
+  },
+  "science": {
+    "expected_full_normal_sequence": {
+      "model_loads": 5,
+      "run_pair_attempts": 5,
+      "complete_baseline_pairs": 4,
+      "invalid_coordinate_start": 1,
+      "point_steps": 48,
+      "original_paid_heads": 8,
+      "original_argmax_comparisons": 72,
+      "HEADS_loads": 3,
+      "HEADS_bytes_hashed": 42504,
+      "decoded_F64": 5274,
+      "finite_checks": 5274,
+      "scale_checks": 432,
+      "optional_head_attempts": 3,
+      "optional_head_returns": 2,
+      "optional_partial_mul_add_each": 17,
+      "conservation_checked_adds": 120
+    },
+    "complete_pair_original_upper": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "five_attempt_reservation_upper": [
+      120,
+      10,
+      1440,
+      2880,
+      2880,
+      1440,
+      1440,
+      1440,
+      1440,
+      4800,
+      240,
+      1440,
+      1440,
+      60,
+      5760
+    ],
+    "extra21_labels": [
+      "feature_calls",
+      "feature_F32_divisions",
+      "feature_F32_to_F64",
+      "head_predictions",
+      "head_prediction_returns",
+      "head_standardization_subtractions",
+      "head_standardization_divisions",
+      "head_multiplies",
+      "head_additions",
+      "head_class_comparisons",
+      "risk_predictions",
+      "risk_prediction_returns",
+      "risk_F32_to_F64",
+      "risk_standardization_subtractions",
+      "risk_standardization_divisions",
+      "risk_multiplies",
+      "risk_additions",
+      "controller_calls",
+      "controller_clip_bound_checks",
+      "controller_risk_comparisons",
+      "controller_moment_comparisons"
+    ],
+    "extra21_expected": [
+      3,
+      72,
+      144,
+      3,
+      2,
+      144,
+      144,
+      977,
+      977,
+      18,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "model_loader_gain_predicate_upper": 240,
+    "model_loader_exp_ln1p_upper_each": 240,
+    "realized_hit_and_branch_counts": "Original paid view.used and explicit load branch receipt remain actual; reservation maxima are not measured transcendentals.",
+    "hash_and_fixture_work": "Four fixture HEADS constructions and their expected-digest checks, original model hashing, raw32 input hash, whole stdin hashes, output/reference serialization, baseline hashes/full readbacks, copies and validation are separately performed and retained; not free arithmetic or a physical cost model.",
+    "new_readout_exp_log": 0,
+    "risk_calls": 0,
+    "model_fits": 0,
+    "FIT_reads": 0,
+    "cal_test_reads": 0,
+    "session_restores": 0,
+    "partial_failure_counts_must_be_retained": true,
+    "whole_physical_optional_head_tail_admission": false
+  },
+  "runtime_scope": "Original qualified compiler/runtime source+external full-before/after checks and same-body-thread FENV retained; no new numerical environment inferred from saved results.",
+  "actual": {
+    "H": null,
+    "compiles": null,
+    "cases": null,
+    "trained_fit0_parity": null,
+    "wall": null,
+    "memory": null,
+    "disk": null,
+    "quality_gain": null,
+    "delivery_committed": null,
+    "physical_price": null
+  }
+}

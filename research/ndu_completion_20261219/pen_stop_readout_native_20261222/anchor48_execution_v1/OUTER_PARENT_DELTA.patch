@@ -1,0 +1,57 @@
+diff --git a/pen_prepare.py b/pen_prepare.py
+--- a/pen_prepare.py
++++ b/pen_prepare.py
+@@ -121,7 +121,7 @@
+     return files
+ 
+ 
++def prepare(plan, bundles, archive_inputs, output, deadline, work, *, overlay, anchor_overlay):
+-def prepare(plan, bundles, archive_inputs, output, deadline, work, *, overlay):
+     """Full fixed bundle validation precedes create-only workspace and vendor writes."""
+     members = {}
+     bio.require(set(bundles) == set(plan["source_bundles"]) and len(bundles) == 4,
+@@ -202,6 +202,39 @@
+         and sum(r["bytes"] for r in observed.values())==2101739,
+         "complete_final_192_source_tree_before_writes")
+     work["overlay"]["complete"]=True
++    bio.require(type(anchor_overlay) is dict
++        and set(anchor_overlay)=={"schema","parent_files","parent_bytes","files","final_files","final_bytes","workspace_after"}
++        and anchor_overlay["schema"]=="hepta.pen-anchor48.workspace-overlay.v1"
++        and anchor_overlay["parent_files"]==192 and anchor_overlay["parent_bytes"]==2101739
++        and len(anchor_overlay["files"])==6 and anchor_overlay["final_files"]==196
++        and anchor_overlay["final_bytes"]==2136696,"fixed_six_anchor_overlay_members")
++    anchor_rows=[];seen=set()
++    work["anchor_overlay"]=dict(rows=anchor_rows,complete=False)
++    for row in anchor_overlay["files"]:
++        bio.check_time(deadline)
++        bio.require(type(row) is dict and set(row)=={"path","parent","mode","pin","content"}
++            and row["mode"]=="100644" and type(row["content"]) is str,"fixed_anchor_overlay_fields")
++        name=row["path"];path=PurePosixPath(name)
++        bio.require(type(name) is str and str(path)==name and not path.is_absolute()
++            and path.parts[:4]==("codex-rs","hepta-neuron","src","bin")
++            and name not in seen and all(p not in ("",".","..",".git") for p in path.parts)
++            and "\0" not in name and "\\" not in name and len(name.encode())<=1024,
++            "safe_anchor_source_path")
++        seen.add(name)
++        if row["parent"] is None:
++            bio.require(name not in members,"new_anchor_file_absent")
++        else:
++            bio.require(name in members and
++                {**pin(members[name][0]),"mode":members[name][1]}==row["parent"],
++                "exact_qualified_FENV_source_parent")
++        raw=row["content"].encode("utf-8")
++        bio.require(len(raw)<=65536 and pin(raw)==row["pin"],"whole_fixed_anchor_source")
++        members[name]=(raw,"100644")
++        anchor_rows.append(dict(path=name,parent=row["parent"],candidate=row["pin"],complete=True))
++    observed={name:{**pin(raw),"mode":mode} for name,(raw,mode) in members.items()}
++    bio.require(observed==anchor_overlay["workspace_after"] and len(observed)==196
++        and sum(r["bytes"] for r in observed.values())==2136696,"complete_196_anchor_tree")
++    work["anchor_overlay"]["complete"]=True
+     lock = tomllib.loads(members["codex-rs/Cargo.lock"][0].decode("utf-8"))
+     registry = sorted((p["name"], p["version"], p["source"], p["checksum"])
+                       for p in lock["package"] if "source" in p)
+diff --git a/pen_readout_build.py b/pen_readout_build.py
+--- a/pen_readout_build.py
++++ b/pen_readout_build.py
+@@ -1,4 +1,4 @@
++"""Two retained original-bin artifacts, four new cases and one fixed fit0 parity; original PEN Owner."""
