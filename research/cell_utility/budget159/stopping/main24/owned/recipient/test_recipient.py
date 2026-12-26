@@ -48,3 +48,14 @@ class ReceiptTests(TestCase):
         self.assertEqual(sum(r["exhaustive"]["traces"].values()),6**4)
         self.assertEqual(sum(r["exhaustive"]["prefixes"].values()),4*6**4)
         self.assertEqual(r["live_models"]+r["settlements"]+r["publications"],0)
+
+    def test_native_prefix(self):
+        direct = read(HERE,"results.json")["cases"]
+        native = read(HERE,"chain.json")
+        self.assertEqual(set(direct),set(native["cases"]))
+        self.assertIs(native["authority"],False)
+        self.assertEqual(native["payments"],0)
+        for k,v in native["cases"].items():
+            n = direct[k]["version"]
+            self.assertEqual(v,dict(steps=n,duplicates=n,pending=direct[k]["waiting"],history_bytes=672*n))
+        self.assertEqual(sum(v["steps"] for v in native["cases"].values()),12)
