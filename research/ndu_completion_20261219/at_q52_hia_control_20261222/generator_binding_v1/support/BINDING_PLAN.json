@@ -1,0 +1,239 @@
+{
+  "schema": "hepta.ndu.at-hia-generator.binding-plan.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "source_only_plan_frozen_before_implementation",
+  "execution_authority": "Root only",
+  "actual": null,
+  "parent_python_index": "2277c63817d0cc3d64e3a2b17c28593ef1873d33",
+  "parent_hia_actual_index": "e45d7608e8a704033b86c338c0664d9d3d67312a",
+  "function": {
+    "export": "at_q52_control",
+    "arguments": [
+      "u64 refined_token",
+      "u64 existing_fourth_ticket"
+    ],
+    "returns": "u64 action",
+    "target": "Linux x86_64 LP64 SysV AMD64",
+    "valid_refined_token": [
+      0,
+      9
+    ],
+    "ticket_range": [
+      0,
+      "4503599627370495"
+    ],
+    "return_values": [
+      0,
+      2
+    ],
+    "emit_count": "4500126212962605",
+    "continue_I_count": "3473414407891"
+  },
+  "elf": {
+    "base64_blob": "e232c4c896231c5d1082bf02b36eaa6b0628c1b3",
+    "base64_pin": {
+      "bytes": 18296,
+      "sha256": "5a82a2a6fb36978f72a74105232e22c16da42d84e20c545e162f0d457a8ace88"
+    },
+    "decoded": {
+      "bytes": 13720,
+      "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5"
+    },
+    "symbol": "at_q52_control",
+    "imports": [
+      "abort"
+    ],
+    "recompile": false
+  },
+  "loader": {
+    "create_by": "Root create-only exact decoded ELF under the new source root before dispatch",
+    "fd": "one O_RDONLY|O_NOFOLLOW|O_CLOEXEC descriptor; complete hash+metadata before load, immediately after load and at close",
+    "cdll": "/proc/self/fd/<held fd>, RTLD_NOW|RTLD_LOCAL; explicit two ctypes.c_uint64 args and c_uint64 restype",
+    "lifetime": "retain CDLL/function references until process exit; close only the owned descriptor; no manual dlclose",
+    "epoch": "load before existing Epoch.before and retain mapping through Epoch.after; original Epoch allowed-root/content/mapping checks remain unchanged",
+    "assumptions": "Stable mapped source bytes, ordinary loader/libffi/CPython/SysV behavior and no hostile interposition retain the original machine-proof scope; pins do not prove a global no-writer condition."
+  },
+  "wiring": {
+    "new_module": "at_hia_native.py",
+    "new_opt_in": "at_native=None passed through existing study -> generate -> fixed_at.choose",
+    "none": "old default records/network/tickets remain unchanged",
+    "actual_j": "the actual pt node selected value, checked against work.nodes[2]; initial token and preceding T decision also joined",
+    "actual_ticket": "exact existing internal_tickets[3]; no new RNG/draw",
+    "decision": "native return drives original T/TI branch; pure Python select_existing_at_ticket is comparison only; mismatch raises without fallback",
+    "other_routes": "STOP/I/IT use unchanged original code; no HIA call",
+    "costs": "all original model ledger unchanged; separate attempted/returned/verified FFI and load/read/comparison timing records; physical cost and external ticket cost remain null"
+  },
+  "planned_scope": {
+    "pure_abi_argument_negative_cases": 8,
+    "new_native_warmups": 0,
+    "new_model_calls": 1107,
+    "new_model_returns": 1102,
+    "expected_model_rejections": 5,
+    "original_first_qualification": 27,
+    "original_positive_paths": 1080,
+    "native_calls": 618,
+    "native_qualification_subcalls": 18,
+    "native_positive_law_subcalls": 600,
+    "network_linear_MAC": 13392288,
+    "old_study_and_old_80_calls_replayed": false,
+    "note": "A new separately authorized integration run may execute the inherited 27+1080 sequence once with the native opt-in. It does not reclassify or replay the original H jobs."
+  },
+  "exact_comparisons": [
+    "each native return versus original integer rule",
+    "original 27-case order and exact partial failure ledgers",
+    "actual full path token/leaf/route/fourth ticket and count table",
+    "all original image F64 words, actor feature words, probability words and ctx_t words against accepted saved canonical leaves",
+    "paired keep/omit complete law masses and images",
+    "one-to-one 618 native log entries with actual at-control records including two later model-budget rejections"
+  ],
+  "planned_bounds": {
+    "H_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "native_call_cap": 618,
+    "cdll_load_cap": 1,
+    "elf_complete_reads": 3,
+    "elf_read_reserved_bytes": 41163,
+    "elf_returned_bytes": 41160,
+    "elf_open_cap": 1,
+    "extra_fixed_trace_rows": 618,
+    "extra_model_forward": 0,
+    "new_random_draws": 0,
+    "new_training_or_AD": 0,
+    "original_exp_count": 1,
+    "output_cap_bytes": 33554432,
+    "named_IO_cap_bytes": 33554432,
+    "epoch_IO_cap_bytes": 2147483648
+  },
+  "minimum_files": [
+    "new bounded adapter",
+    "optional fixed_at/generator/study hooks",
+    "minimal inherited outer call/load/close bindings",
+    "fixed ABI argument cases",
+    "exact parent patches",
+    "source identity/map/freeze and Root AUTH/request with actual null"
+  ],
+  "paths": {
+    "source": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v1",
+    "output": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v1",
+    "elf_name": "at_q52_control.so"
+  },
+  "not_claimed": [
+    "a fresh HIA emit or verify",
+    "whole language or whole generator HIA lowering",
+    "random ticket uniformity",
+    "global strategy optimality",
+    "net speedup or total physical cost zero",
+    "old Python study as native integration evidence",
+    "actual execution before Root dispatch"
+  ],
+  "sources": [
+    {
+      "name": "HIA_ACTUAL_DELIVERY_INDEX.json",
+      "blob_sha": "e45d7608e8a704033b86c338c0664d9d3d67312a",
+      "bytes": 12446,
+      "sha256": "17a3b709c129f5de3f230581cb5db82769a533294cb7a55835def6788f7424f2",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "HIA_BUILD_RECEIPT.json",
+      "blob_sha": "0ecb21993ae490479444a3570fab2d58febd8e0b",
+      "bytes": 8350,
+      "sha256": "02fa8b07d3abd581b7439325ae9f5ce40acf3a85f8a7d88345973e81b50cbb61",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "HIA_MACHINE_EVIDENCE.json",
+      "blob_sha": "090d7982ff8c4b87afa6c8741172fe5145891970",
+      "bytes": 18425,
+      "sha256": "91ecd7a35f379441b5c458b15f13d1fe82aadde1f1449e3128f052de4a7570b5",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "at_q52_control.hiaasm",
+      "blob_sha": "776ea22878f5ded95b0eb29486b644d4a3e1bc37",
+      "bytes": 938,
+      "sha256": "3e60fcd00b1393f998124f0eb90860d351e2163854b23e359ab905204e04f901",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "program.so.b64",
+      "blob_sha": "e232c4c896231c5d1082bf02b36eaa6b0628c1b3",
+      "bytes": 18296,
+      "sha256": "5a82a2a6fb36978f72a74105232e22c16da42d84e20c545e162f0d457a8ace88",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "PYTHON_OUTER_INDEX.json",
+      "blob_sha": "2277c63817d0cc3d64e3a2b17c28593ef1873d33",
+      "bytes": 18051,
+      "sha256": "f01855d4a85f16ff8c4addec7addb5cecdafca58736e657ed959837acfd30045",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "at_profile_control.py",
+      "blob_sha": "b0613c9f74397b1d6a78437a1352ba982e5c240b",
+      "bytes": 5027,
+      "sha256": "eae44bfe0555834b4ddf26d3ef7ee40b8f211071740e85147a011de8889e1403",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "single_path_generate.py",
+      "blob_sha": "02f28a6b70fc1592ab29cbd1d8d0f69ebfafa4f5",
+      "bytes": 10239,
+      "sha256": "1e5f1a7f780dcd199e8b181937c74e1579726814bc5d9290d003ba60e5750df5",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "at_profile_study.py",
+      "blob_sha": "06cac44901cf3fb36873d8c5f62ce2d8c3da7f39",
+      "bytes": 20972,
+      "sha256": "c8469b5adc719ec985c5edbc4ae06bcbfa042b4bc47d4e7b242de1916198b9a2",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "run_at_profile.py",
+      "blob_sha": "89867efd7cc573514e842bdb286004378fd5a4fb",
+      "bytes": 24113,
+      "sha256": "a0d6c18fbedc0aa85605d449f6fe0a0cc6c27d886ee9f64a311d625a8172728d",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "single_path_support.py",
+      "blob_sha": "0183c495b13dfe7f70befbcfb17aeb629ebb6c78",
+      "bytes": 6598,
+      "sha256": "7cf7d0e2fc58926c07ec75b8b5eb9bde4da7f5fba399e20950ede6dbbdad61aa",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "at_q52_control.py",
+      "blob_sha": "1f144e134fede3d1c3ab06954997fc20f105c7e9",
+      "bytes": 1501,
+      "sha256": "5894a85dc999ec83210cd32e7a07c94c70e629c5798aa9b07cdd6ffc408b77ad",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "rescore_runtime.py",
+      "blob_sha": "e1a2291e91fdf72bcba2909969265f0a93a711c6",
+      "bytes": 17066,
+      "sha256": "e93767e2bc6fcb14c643d76698f83561efe7fcdf04efae497fd61b1919e7baab",
+      "read_scope": "necessary loaded-file/ELF mapping consumer"
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "blob_sha": "a658850805f98278c1ff6907ba86b4c71310f618",
+      "bytes": 25483,
+      "sha256": "76d78e0cb6645067af81273da1f10aeff760f75347e4cafa4162ea67efe3715c",
+      "read_scope": "complete retained bytes"
+    },
+    {
+      "name": "REQUESTS.json",
+      "blob_sha": "7b77ae913462d33f661cd04c5c675134070bf7df",
+      "bytes": 2218,
+      "sha256": "cac1f709fcb584f0fa85913368bc852888e0235fe609462bfc993b06d40b1b99",
+      "read_scope": "complete retained bytes"
+    }
+  ]
+}

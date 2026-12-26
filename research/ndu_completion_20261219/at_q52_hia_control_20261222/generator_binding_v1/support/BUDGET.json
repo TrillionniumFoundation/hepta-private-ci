@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.at-hia-generator.budget.v1",
+  "parent_runner": {
+    "blob_sha": "89867efd7cc573514e842bdb286004378fd5a4fb",
+    "bytes": 24113,
+    "sha256": "a0d6c18fbedc0aa85605d449f6fe0a0cc6c27d886ee9f64a311d625a8172728d"
+  },
+  "new_runner": {
+    "blob_sha": "8b293e6f8d295e2d657fdf398569ed935aa2e9f4",
+    "bytes": 27328,
+    "sha256": "0e67627b194d4aa2071d4fc5f6cb81729fd14ec15641bd7fceef192c7e6e236a"
+  },
+  "H": {
+    "timeout_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100
+  },
+  "source": {
+    "payload_files": 42,
+    "payload_bytes": 531078,
+    "metadata_files": 2,
+    "metadata_bytes": 28029,
+    "native_files": 44,
+    "native_bytes": 559107,
+    "retained_ELF_binary_bytes": 13720,
+    "binary_materialization_not_executed": true
+  },
+  "input": {
+    "scientific_files": 11,
+    "scientific_bytes": 7384383,
+    "original_receipt_files": 4,
+    "original_receipt_bytes": 7433616,
+    "total_files": 15,
+    "total_bytes": 14817999
+  },
+  "named_read": {
+    "normal_open_and_high_level_read_calls": 120,
+    "formula": "2*42 payload +2*15 input +2*(AUTH,freeze,manifest)",
+    "bound_AUTH_at_65536": 30885404,
+    "limit_bytes": 33554432,
+    "limit_opens": 192,
+    "normal_with_current_template": 30793076,
+    "adapter_separate_read_calls": 3,
+    "adapter_separate_read_reserved_bytes": 41163,
+    "adapter_normal_returned_bytes": 41160,
+    "adapter_held_descriptor_opens": 1,
+    "combined_fixed_read_reservation_bound": 30926567,
+    "combined_headroom_below_32MiB": 2627865,
+    "aggregate_derivation": "All named filenames and their expected sizes are frozen. At most the two prescribed passes occur, including final checks after partial failure. Adapter separately permits at most3 preads of13721B. The sum of these two fixed-flow bounds is below32MiB; original checked cap and Epoch2GiB cap stay unchanged.",
+    "note": "Not a count of kernel short reads, dynamic-loader page faults or physical I/O cost."
+  },
+  "epoch": {
+    "old_critical_files": 14,
+    "current_system_files": 2,
+    "virtual_defining_sources": 2,
+    "global_bytes": 2147483648,
+    "global_calls": 16384,
+    "global_opens": 4100,
+    "file_union_cap": 2048,
+    "module_cap": 4096,
+    "readers": 8,
+    "files_per_reader": 512,
+    "old_local_opens": 1024,
+    "old_local_calls": 8192,
+    "old_local_bytes": 2147483648,
+    "before_after_complete_required": true,
+    "gate_unchanged": true,
+    "new_ELF_and_actual_ctypes_dependencies_in_full_loaded_set": true,
+    "new_allowed_roots": 0
+  },
+  "NPZ": {
+    "archives": 8,
+    "max_members_each": 32,
