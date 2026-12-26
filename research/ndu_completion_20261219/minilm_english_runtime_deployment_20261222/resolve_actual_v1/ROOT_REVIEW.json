@@ -1,0 +1,363 @@
+{
+  "schema": "hepta.root.minilm-fixed-resolve-acceptance.v1",
+  "accepted_for_fixed_deploy": true,
+  "source_publication": "2218bd102d40bf5449b18ec4f92a86df979f38b3",
+  "materialization_publication": "09c72cf66339c8a789dae814ce65e866839bacf6",
+  "dispatch_publication": "3db03eb4d52277fd4370f317a86950bc7ef71fe4",
+  "H": {
+    "job_id": "1a2b20f68f4-d253-2ee90",
+    "request_digest": "bcb842f1c28ef16f203b01d09a5f3e21a0a2240282124066199c4675c4850752",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 138,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "pins": {
+    "RESULT": {
+      "bytes": 139166,
+      "sha256": "6272f7f32fc28f52bcd355d20cd64d194aeb8b1980711f91fbdcb5bd5742eaaa"
+    },
+    "OUTPUT_MANIFEST": {
+      "bytes": 16663,
+      "sha256": "4f9a3b2de487de4c7670c299295354356a2360b1e82b34b8bdc78896f0dcf008"
+    },
+    "RESOLVED_INPUTS": {
+      "bytes": 7934,
+      "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
+    }
+  },
+  "retained_verification": {
+    "schema": "hepta.root.minilm-resolve-retained-verification.v1",
+    "passed": true,
+    "output_files": 142,
+    "manifest_files_included": 143,
+    "output_payload_bytes": 989367,
+    "complete_raw_metadata_files": 20,
+    "metadata_bytes": 723803,
+    "wheel_bytes": 49700200,
+    "Owner_closures": 20,
+    "source_files_unchanged": 11,
+    "ABI_before_after_equal": true,
+    "bootstrap_before_after_equal": true,
+    "actual_pip_full_collected": true,
+    "numeric_forward_calls": 0,
+    "training_calls": 0,
+    "inference_library_imports": 0,
+    "installation": null,
+    "new_numeric_epoch_admitted": false,
+    "joins": [
+      {
+        "index": 0,
+        "name": "onnxruntime",
+        "version": "1.24.1",
+        "filename": "onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 17097531,
+        "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 23175,
+          "sha256": "7454fc8a00cec169c338bac7fbe07ae0c2c6f879c674d08b071a59b9b6a9d3cc"
+        }
+      },
+      {
+        "index": 1,
+        "name": "numpy",
+        "version": "2.3.5",
+        "filename": "numpy-2.3.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 16597350,
+        "sha256": "fffe29a1ef00883599d1dc2c51aa2e5d80afe49523c261a74933df395c15c520",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 126948,
+          "sha256": "dc96580590c5f59a7c1486f46ec022d31340d8d6ae64870670d7e16d885f99fc"
+        }
+      },
+      {
+        "index": 2,
+        "name": "tokenizers",
+        "version": "0.22.1",
+        "filename": "tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 3250221,
+        "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 20400,
+          "sha256": "cf0ae252886885b2ef32d62b358b8919ec328df64afeed6ab045831766a50839"
+        }
+      },
+      {
+        "index": 3,
+        "name": "flatbuffers",
+        "version": "25.9.23",
+        "filename": "flatbuffers-25.9.23-py2.py3-none-any.whl",
+        "bytes": 30869,
+        "sha256": "255538574d6cb6d0a79a17ec8bc0d30985913b87513a01cce8bcdb6b4c44d0e2",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 3242,
+          "sha256": "71293ad05b3a1adcf05d69904e031775ae297cf18c7360be781103e33720beff"
+        }
+      },
+      {
+        "index": 4,
+        "name": "packaging",
+        "version": "25.0",
+        "filename": "packaging-25.0-py3-none-any.whl",
+        "bytes": 66469,
+        "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 5501,
+          "sha256": "3f37f70ae3aeccc27478101bb021e958d6450e3c9bf88762c2275f96152486d0"
+        }
+      },
+      {
+        "index": 5,
+        "name": "protobuf",
+        "version": "6.33.1",
+        "filename": "protobuf-6.33.1-cp39-abi3-manylinux2014_x86_64.whl",
+        "bytes": 323171,
+        "sha256": "8fd7d5e0eb08cd5b87fd3df49bc193f5cfd778701f47e11d127d0afc6c39f1d1",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 10935,
+          "sha256": "f1f4f001c83750d696329e6fbf185a6efb066bf3ba930094c49a7f471d4d2b53"
+        }
+      },
+      {
+        "index": 6,
+        "name": "sympy",
+        "version": "1.14.0",
+        "filename": "sympy-1.14.0-py3-none-any.whl",
+        "bytes": 6299353,
+        "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 15089,
+          "sha256": "be92fe0c65756a269abf1633405957d5339d2e7f1a397d6188354e363f65287d"
+        }
+      },
+      {
+        "index": 7,
+        "name": "mpmath",
+        "version": "1.3.0",
+        "filename": "mpmath-1.3.0-py3-none-any.whl",
+        "bytes": 536198,
+        "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 10700,
+          "sha256": "cc8d63714e311b9a2f9419d8dcb63d52190b5f69a63bc85e570987a434dc7a57"
+        }
+      },
+      {
+        "index": 8,
+        "name": "huggingface-hub",
+        "version": "0.36.0",
+        "filename": "huggingface_hub-0.36.0-py3-none-any.whl",
+        "bytes": 566094,
+        "sha256": "7bcc9ad17d5b3f07b57c78e79d527102d08313caa278a641993acddcb894548d",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 15735,
+          "sha256": "954c012b946f40fd88b989287c628e4255078ace8d1cd4a99bdaa21936e5baaf"
+        }
+      },
+      {
+        "index": 9,
+        "name": "filelock",
+        "version": "3.20.0",
+        "filename": "filelock-3.20.0-py3-none-any.whl",
+        "bytes": 16054,
+        "sha256": "339b4732ffda5cd79b13f4e2711a31b0365ce445d95d243bb996273d072546a2",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 104391,
+          "sha256": "46a938f09b7a83a1a2b602817a70f6a8cf94552f929b6073565baf79eff6189a"
+        }
+      },
+      {
+        "index": 10,
+        "name": "fsspec",
+        "version": "2025.10.0",
+        "filename": "fsspec-2025.10.0-py3-none-any.whl",
+        "bytes": 200966,
+        "sha256": "7c7712353ae7d875407f97715f0e1ffcc21e33d5b24556cb1e090ae9409ec61d",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 24472,
+          "sha256": "50fab3f63c2f33b83404781d464896edf5115c12c411b7fd7044e1b2324f899e"
+        }
+      },
+      {
+        "index": 11,
+        "name": "pyyaml",
+        "version": "6.0.3",
+        "filename": "pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "bytes": 794175,
+        "sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 66402,
+          "sha256": "b64458b2c33352f24741eb4a972c9d5578b199fd7d376ada2acf2638899cd33a"
+        }
+      },
+      {
+        "index": 12,
+        "name": "requests",
+        "version": "2.32.5",
+        "filename": "requests-2.32.5-py3-none-any.whl",
+        "bytes": 64738,
+        "sha256": "2462f94637a34fd532264295e186976db0f5d453d1cdd31473c85a6a161affb6",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 8981,
+          "sha256": "9d10d4c95b77114fff98d03808258e56753507b86328ad28759dda7df1a95775"
+        }
+      },
+      {
+        "index": 13,
+        "name": "tqdm",
+        "version": "4.67.1",
+        "filename": "tqdm-4.67.1-py3-none-any.whl",
+        "bytes": 78540,
+        "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 60951,
+          "sha256": "5a11575b5b1f8addea63a91467802eed7f5b7bf4ab827c74c2c013c74e7adbcf"
+        }
+      },
+      {
+        "index": 14,
+        "name": "typing-extensions",
+        "version": "4.15.0",
+        "filename": "typing_extensions-4.15.0-py3-none-any.whl",
+        "bytes": 44614,
+        "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 5590,
+          "sha256": "e97e0b1087254aa1c7e8b2074c3796124dfd7d26e0f54ffcdc3a975b53047938"
+        }
+      },
+      {
+        "index": 15,
+        "name": "hf-xet",
+        "version": "1.2.0",
+        "filename": "hf_xet-1.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "bytes": 3320214,
+        "sha256": "3651fd5bfe0281951b988c0facbe726aa5e347b103a675f49a3fa8144c7968fd",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 24203,
+          "sha256": "41c04402690fec791cb2d4a5a297b8baec87717a474f92842132098818cfd5aa"
+        }
+      },
+      {
+        "index": 16,
+        "name": "charset-normalizer",
+        "version": "3.4.4",
+        "filename": "charset_normalizer-3.4.4-py3-none-any.whl",
+        "bytes": 53402,
+        "sha256": "7a32c560861a02ff789ad905a2fe94e3f840803362c84fecf1851cb4cf3dc37f",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 140180,
+          "sha256": "eb7b113ed95c4027eb76b79797c4d1c79bc4d46ab8a8013e8a271b17703c5e0f"
+        }
+      },
+      {
+        "index": 17,
+        "name": "idna",
+        "version": "3.11",
+        "filename": "idna-3.11-py3-none-any.whl",
+        "bytes": 71008,
+        "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 13360,
+          "sha256": "09353bce3ef662b4b55ba165212c2a3a142b208fe46b3e513bf262c5560f01d8"
+        }
+      },
+      {
+        "index": 18,
+        "name": "urllib3",
+        "version": "2.5.0",
+        "filename": "urllib3-2.5.0-py3-none-any.whl",
+        "bytes": 129795,
+        "sha256": "e6b01673c0fa6a13e374b50871808eb3bf7046c4b125b216f6bf1cc604cff0dc",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 37027,
+          "sha256": "7df1c781169f0a383fbf5ae1debac85f497e09f04ed6ce571f24d0bbf67231c1"
+        }
+      },
+      {
+        "index": 19,
+        "name": "certifi",
+        "version": "2025.11.12",
+        "filename": "certifi-2025.11.12-py3-none-any.whl",
+        "bytes": 159438,
+        "sha256": "97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b",
+        "Owner_closed": true,
+        "raw_metadata_pin": {
+          "bytes": 6521,
+          "sha256": "61f9ddbf4f764666d3500c802393777fa156bca2e868ed84f7caa788771c0fec"
+        }
+      }
+    ]
+  },
+  "bootstrap_source_review": {
+    "actual_sources_full_collected_and_first_last_equal": true,
+    "ensurepip_pin": {
+      "bytes": 9469,
+      "sha256": "1df22700e5781003e5bdfc6871d7faf17688c053c94c04cbe6c5cd3b0a4ea26d"
+    },
+    "venv_pin": {
+      "bytes": 32089,
+      "sha256": "b8437b423d2393f81f3946ecaa6799d7808ab78bb4e766168707e137e74f6ac9"
+    },
+    "selected_pip": {
+      "metadata": [
+        66306,
+        17565086,
+        33188,
+        0,
+        0,
+        1,
+        1468224,
+        "1758572142000000000",
+        "1791091511108798246"
+      ],
+      "path": "/usr/share/python-wheels/pip-25.1.1-py3-none-any.whl",
+      "pin": {
+        "bytes": 1468224,
+        "sha256": "2b5bcfb34fdd1ec0c864cb9029e69831cf95a02570382ca56b62bef08c1cbf1d"
+      },
+      "version": "25.1.1"
+    },
+    "selector_matches_actual_source": true,
+    "selection_reason": "Actual configured /usr/share/python-wheels; sorted matching pip-*.whl last wins. Actual wheel is pip25.1.1; literal fallback26.0.1 is not selected.",
+    "venv_contract": "Actual stdlib Linux copies requested, system-site disabled by default, default ensurepip enabled, no upgrade-deps, no SCM ignore file; ensurepip bootstrap allowed only inside venv and uses local selected wheel with --no-index. No numeric library import.",
+    "whole_pip_collected_sha_verified": true,
+    "archive_CRC_RECORD_metadata_validation": "fixed deploy preflight, not claimed executed by resolve"
+  },
+  "actual_boundaries": {
+    "installed": false,
+    "models_downloaded": false,
+    "wheels_downloaded": false,
+    "training_calls": 0,
+    "numeric_forward_calls": 0,
+    "epoch_admitted": false,
+    "original13_qualification_passed": null
+  },
+  "clock_note": "Host raw timing retained verbatim; client date labels use 2026-12-22 America/New_York. No elapsed research duration claim.",
+  "remaining": "Execute the frozen deployment once; then separately bind and execute the original13 scientific qualification successor."
+}
