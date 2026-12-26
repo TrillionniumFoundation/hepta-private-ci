@@ -1,0 +1,213 @@
+--- a/pen_pair_build.py
++++ b/pen_pair_build.py
+@@ -21,11 +21,102 @@
+ ARTIFACT_NAMES=("inference","wire_tests")
+ ARTIFACT_COPY_CAP=16*1024**2
+ 
+-def retain_artifact(path,key,output,work,retention,deadline,meter):
++
++# Only the two Cargo-selected executables use this local link contract.
++CARGO_LINK_CHECK_CAP=4
++CARGO_DEPS_ENTRY_CAP=4096
++CARGO_LINK_STAT_CAP=CARGO_LINK_CHECK_CAP*(CARGO_DEPS_ENTRY_CAP+12)
++
++def read_cargo_artifact(path,target,key,phase,deadline,limit,book,*,keep=False,expected=None):
++    """Read one regular Cargo inode through one name or an observed exact same-target pair."""
++    bio.require(key in ARTIFACT_NAMES and phase in ("retain","after") and
++        len(book["checks"])<CARGO_LINK_CHECK_CAP and
++        not any(r["name"]==key and r["phase"]==phase for r in book["checks"]),
++        "four_unique_Cargo_link_checks")
++    row=dict(name=key,phase=phase,path=str(path),names=[str(path)],metadata=None,
++        directories_before={},directories_after={},fixed_main_probe=None,
++        scan_entries=0,scan_complete=False,pin=None,complete=False,first_error=None)
++    book["checks"].append(row)
++    def error(exc):
++        if row["first_error"] is None:
++            row["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
++    def stated(p):
++        bio.check_time(deadline)
++        bio.require(book["lstat_calls"]<CARGO_LINK_STAT_CAP,"bounded_Cargo_link_lstats")
++        book["lstat_calls"]+=1
++        return list(bio.stamp(p.lstat()))
++    def canonical(p):
++        bio.check_time(deadline)
++        bio.require(book["canonical_calls"]<4*CARGO_LINK_CHECK_CAP,"bounded_Cargo_link_canonical_checks")
++        book["canonical_calls"]+=1
++        bio.require(p.resolve(strict=True)==p,"canonical_Cargo_link_path")
++    try:
++        profile=target/"x86_64-unknown-linux-gnu/ci-test";deps=profile/"deps";main=profile/BINARY
++        bio.require(path==main or path.parent==deps,"only_selected_main_or_direct_deps_executable")
++        for directory in (profile,deps):
++            canonical(directory);metadata=stated(directory)
++            bio.require(bio.stat.S_ISDIR(metadata[2]),"ordinary_Cargo_profile_directory")
++            row["directories_before"][str(directory)]=metadata
++        source=stated(path);row["metadata"]=source
++        bio.require(bio.stat.S_ISREG(source[2]) and source[5] in (1,2) and
++            0<source[6]<=limit,"Cargo_regular_single_or_exact_two_links")
++        def consider(candidate,metadata):
++            if metadata[:2]!=source[:2]: return
++            bio.require(metadata==source and bio.stat.S_ISREG(metadata[2]),
++                        "same_complete_Cargo_alias_metadata")
++            if str(candidate) not in row["names"]:
++                bio.require(len(row["names"])<2,"no_third_Cargo_alias")
++                row["names"].append(str(candidate))
++        if source[5]==2:
++            if path!=main:
++                try:
++                    m=stated(main);row["fixed_main_probe"]=dict(path=str(main),metadata=m)
++                    consider(main,m)
++                except FileNotFoundError:
++                    row["fixed_main_probe"]=dict(path=str(main),absent=True)
++            bio.require(book["scandir_calls"]<CARGO_LINK_CHECK_CAP,"bounded_Cargo_deps_scans")
++            book["scandir_calls"]+=1
++            with os.scandir(deps) as entries:
++                try:
++                    while True:
++                        bio.check_time(deadline)
++                        bio.require(book["scandir_next_calls"]<CARGO_LINK_CHECK_CAP*(CARGO_DEPS_ENTRY_CAP+1),
++                                    "bounded_Cargo_deps_next_calls")
++                        book["scandir_next_calls"]+=1
++                        entry=next(entries,None)
++                        if entry is None: row["scan_complete"]=True;break
++                        row["scan_entries"]+=1;book["entries_returned"]+=1
++                        bio.require(row["scan_entries"]<=CARGO_DEPS_ENTRY_CAP,"bounded_Cargo_deps_entries")
++                        candidate=deps/entry.name
++                        consider(candidate,stated(candidate))
++                except BaseException as exc:
++                    error(exc);raise
++            bio.require(row["scan_complete"] and len(row["names"])==2,"two_observed_Cargo_names")
++        row["names"].sort()
++        for name in row["names"]: canonical(Path(name))
++        if expected is not None:
++            bio.require(expected["complete"] is True and row["names"]==expected["names"] and
++                source==expected["metadata"],"same_original_Cargo_pair_at_finalization")
++        book["full_read_attempts"]+=1
++        p,raw,metadata=bio.read_file(path,deadline,limit,keep=keep,single=source[5]==1)
++        row["pin"]=p;book["full_read_returns"]+=1
++        bio.require(metadata==source,"Cargo_opened_inode_matches_prechecked_names")
++        for name in row["names"]:
++            bio.require(stated(Path(name))==source,"Cargo_alias_full_metadata_after_read")
++        for directory in (profile,deps):
++            current=stated(directory);row["directories_after"][str(directory)]=current
++            bio.require(current==row["directories_before"][str(directory)],
++                        "Cargo_link_directories_stable_during_read")
++        row["complete"]=True
++        return p,raw,metadata,row
++    except BaseException as exc:
++        error(exc);raise
++
++def retain_artifact(path,target,key,output,work,retention,deadline,meter):
+     """Preserve the first complete Cargo bytes in two fixed, independent files."""
+     destination=output/"execution_artifacts"/key
+     row=dict(name=key,path=str(destination),source_path=str(path),reserved_bytes=0,
+-             source_pin=None,source_metadata=None,pin=None,metadata=None,complete=False,first_error=None)
++             source_pin=None,source_metadata=None,source_links=None,pin=None,metadata=None,complete=False,first_error=None)
+     bio.require(key in ARTIFACT_NAMES and len(retention["attempts"])<2 and
+         all(r["name"]!=key for r in retention["attempts"]),"two_unique_retained_artifacts")
+     retention["attempts"].append(row)
+@@ -37,9 +128,10 @@
+         bio.require(size<=meter.aggregate_limit-meter.sample(output,deadline,strict=True),
+                     "retained_artifact_disk_reservation")
+         retention["reserved_bytes"]+=size;row["reserved_bytes"]=size
+-        p,raw,metadata=bio.read_file(path,deadline,size,keep=True)
++        p,raw,metadata,links=read_cargo_artifact(path,target,key,"retain",deadline,size,
++            retention["Cargo_links"],keep=True)
+         bio.require(p["bytes"]==size,"retained_source_size")
+-        row.update(source_pin=p,source_metadata=metadata)
++        row.update(source_pin=p,source_metadata=metadata,source_links=links)
+         saved=pen_prepare.materialize(destination,raw,"100755",output,work,deadline)
+         written=work["writes"][-1]
+         bio.require(saved=={**p,"mode":"100755"} and written["path"]==str(destination)
+@@ -83,7 +175,7 @@
+     bio.require(path.resolve(strict=True)==path and path.is_relative_to(target) and
+         str(path) in chosen[0]["filenames"] and os.access(path,os.X_OK),"actual_independent_executable")
+     key="wire_tests" if test else "inference"
+-    pin,metadata,saved=retain_artifact(path,key,output,work,retention,deadline,meter)
++    pin,metadata,saved=retain_artifact(path,target,key,output,work,retention,deadline,meter)
+     return dict(path=str(path),pin=pin,metadata=metadata,compiler_artifact=chosen[0],
+                 build_finished=finished[0],execution_artifact=saved)
+ 
+@@ -96,7 +188,12 @@
+         expected_names=list(NAMES),models_executed=0,execution_artifacts_after={},
+         artifact_retention=dict(schema="hepta.pen-pair.retained-artifacts.v1",
+             root=str(output/"execution_artifacts"),aggregate_limit=ARTIFACT_COPY_CAP,
+-            reserved_bytes=0,attempts=[],directory_before=None,directory_after=None))
++            reserved_bytes=0,attempts=[],directory_before=None,directory_after=None,
++            Cargo_links=dict(schema="hepta.pen-pair.Cargo-link-observations.v1",
++                limits=dict(checks=4,scans=4,entries_per_scan=4096,next_calls=16388,
++                    explicit_lstats=CARGO_LINK_STAT_CAP,explicit_canonical_calls=16),checks=[],
++                lstat_calls=0,canonical_calls=0,scandir_calls=0,scandir_next_calls=0,
++                entries_returned=0,full_read_attempts=0,full_read_returns=0)))
+     work=pen_prepare.new_work();result["preparation"]=work
+     raw_inputs={};workspace=vendor_expected=config=None;expected=None
+     meter=pen_checks.Meter(output)
+@@ -201,8 +298,11 @@
+         close("configs_after",config_after)
+     for name,item in result["artifacts"].items():
+         def artifact_after(name=name,item=item):
+-            p,_,meta=bio.read_file(Path(item["path"]),final_deadline,512*1024**2)
+-            result.setdefault("artifacts_after",{})[name]=dict(path=item["path"],pin=p,metadata=meta)
++            p,_,meta,links=read_cargo_artifact(Path(item["path"]),output/"target",name,"after",
++                final_deadline,item["pin"]["bytes"],result["artifact_retention"]["Cargo_links"],
++                expected=item["execution_artifact"]["source_links"])
++            result.setdefault("artifacts_after",{})[name]=dict(path=item["path"],pin=p,metadata=meta,
++                source_links=links)
+             bio.require(p==item["pin"] and meta==item["metadata"],"full_artifact_first_last")
+         close("artifact_after",artifact_after)
+     if result["artifact_retention"]["directory_before"] is not None:
+--- a/run_pen_pair.py
++++ b/run_pen_pair.py
+@@ -9,7 +9,7 @@
+ import time
+ 
+ ROOT=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE=ROOT/"source_v2"
++SOURCE=ROOT/"source_v3"
+ START=time.monotonic()
+ PROFILE={
+  "build":dict(H_seconds=600,work_seconds=540,final_seconds=580,memory_bytes=8589934592,cpu_percent=200),
+@@ -50,8 +50,8 @@
+     need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+          and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+     phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+-    out=ROOT/({"build":"compile_run_v2","data":"data_run_v1","science":"science_run_v2"}[phase])
+-    authority=ROOT/({"build":"AUTH_build_v2.json","data":"AUTH_data_v1.json","science":"AUTH_science_v2.json"}[phase])
++    out=ROOT/({"build":"compile_run_v3","data":"data_run_v1","science":"science_run_v3"}[phase])
++    authority=ROOT/({"build":"AUTH_build_v3.json","data":"AUTH_data_v1.json","science":"AUTH_science_v3.json"}[phase])
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+          and Path(__file__).resolve()==SOURCE/"run_pen_pair.py" and ROOT.resolve(strict=True)==ROOT
+          and not os.path.lexists(out),"fixed_isolated_create_only_entry")
+@@ -116,10 +116,10 @@
+                  {"compile_result","compile_manifest","data_manifest","model","binary"},
+                  "fixed_science_actual_prerequisites")
+             closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
+-            need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v2/RESULT.json") and
+-                 auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v2/MANIFEST.json") and
++            need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v3/RESULT.json") and
++                 auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v3/MANIFEST.json") and
+                  auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
+-                 auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v2/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"),
++                 auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v3/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"),
+                  "only_same_new_stage_outputs_and_original_model")
+             historical=json.loads(source_raw["RUNTIME.json"]);venv=Path(historical["executable"]).parent.parent
+             need(sys.executable==historical["executable"] and
+@@ -161,7 +161,7 @@
+             a=c["execution_artifacts_after"]["inference"]
+             original=c["artifacts"]["inference"];saved=original["execution_artifact"]
+             need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
+-                 a["path"]==str(ROOT/"compile_run_v2/execution_artifacts/inference") and
++                 a["path"]==str(ROOT/"compile_run_v3/execution_artifacts/inference") and
+                  a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
+                  a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
+                  all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
+--- a/pen_pair_transport.py
++++ b/pen_pair_transport.py
+@@ -10,7 +10,7 @@
+ ARCHIVE_PIN = dict(bytes=1668118, sha256=ARCHIVE_SHA256)
+ ROW_CAP = 16384
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-DATA_ROOT, SCIENCE_ROOT = ROOT / "data_run_v1", ROOT / "science_run_v2"
++DATA_ROOT, SCIENCE_ROOT = ROOT / "data_run_v1", ROOT / "science_run_v3"
+ DATA_NAMES = {"INFERENCE.json", "LABELS.json", "DATA_RECEIPT.json", "DATA_RESULT.json", "DATA_MANIFEST.json"}
+ SCIENCE_NAMES = {"DATA_RECEIPT.json", "critic.bin", "FIT.json", "QUALITY.json",
+                  "RESULT.json", "MANIFEST.json", "FAILED.json", "FAILED_STREAM.bin"}

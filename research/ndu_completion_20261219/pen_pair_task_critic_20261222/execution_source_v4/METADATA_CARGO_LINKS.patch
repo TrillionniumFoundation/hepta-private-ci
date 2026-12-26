@@ -1,0 +1,239 @@
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.pen-pair.execution-plan.v1",
+-  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2",
++  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3",
+   "source_names": [
+     "BASE_PEN_PLAN.json",
+     "CURRENT_PROFILE_1.json",
+@@ -137,7 +137,7 @@
+     },
+     "pen_pair_transport.py": {
+       "bytes": 10108,
+-      "sha256": "a40eb4bd48bca0df70f4153b5703c519f89504593bd47b95d90660b9b6961cdf"
++      "sha256": "919b45139cd90a6422c07986f164e7369dc92760cf4f5aa0fb63c3766ccf37b8"
+     },
+     "pen_pair_verify.py": {
+       "bytes": 7123,
+@@ -148,12 +148,12 @@
+       "sha256": "d86175e781be896a91eba3fd48daf623ebee64470fc56b39da2ca86813f30953"
+     },
+     "pen_pair_build.py": {
+-      "bytes": 15040,
+-      "sha256": "1d67750a43b67979681f397d9960d8318342bba682196e045e76b266edf68349"
++      "bytes": 20905,
++      "sha256": "d08f7c5bf8c4c8907600c403af4d44b63e55aa42dfe8acd898fc3f553f7bc173"
+     },
+     "run_pen_pair.py": {
+       "bytes": 20526,
+-      "sha256": "7e909c1b90453fb9f704821653fbe0257a5e1fa286ce99218c16b22cff07849a"
++      "sha256": "bdbf1c2fc31de3a5456c242409c1bb4e5f35e812136c8bafa0b6b4c1f7ad559a"
+     }
+   },
+   "profiles": {
+@@ -267,15 +267,15 @@
+   },
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2",
++    "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3",
+     "archive": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/inputs/pendigits.zip",
+-    "compile": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2",
++    "compile": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3",
+     "data": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+-    "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2",
++    "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v3",
+     "authorities": {
+-      "build": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_build_v2.json",
++      "build": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_build_v3.json",
+       "data": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_data_v1.json",
+-      "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_science_v2.json"
++      "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_science_v3.json"
+     }
+   },
+   "portfolio_parent": {
+@@ -358,7 +358,7 @@
+     "old_source_target_cache_writes": false,
+     "artifact_retention": {
+       "schema": "hepta.pen-pair.retained-artifacts.v1",
+-      "directory": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts",
++      "directory": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/execution_artifacts",
+       "names": [
+         "inference",
+         "wire_tests"
+@@ -379,7 +379,21 @@
+         "execution_artifacts/wire_tests"
+       ],
+       "first_error_and_partial_copies_preserved": true,
+-      "automatic_copy_retry_or_rebuild": false
++      "automatic_copy_retry_or_rebuild": false,
++      "original_Cargo_link_admission": {
++        "schema": "hepta.pen-pair.Cargo-link-observations.v1",
++        "scope": "Only the two original Cargo-selected executable files in this new target.",
++        "accepted_nlink": [
++          1,
++          2
++        ],
++        "single": "Original bio.read_file single=True; no alias scan.",
++        "exact_two": "Observe both regular canonical names in the fixed main/direct deps set; full stamp equality with nlink2 before the full read, and both exact names and full stamps after. The second name is observed by the bounded new-target scan, not asserted by the previous Cargo JSON.",
++        "final": "The original artifact_after repeats this same admission and requires the exact first names and metadata before the full read; original SHA/bytes and metadata still match after.",
++        "no_general_reader_change": true,
++        "copy_contract_unchanged": true,
++        "no_global_exclusion_claim": true
++      }
+     }
+   },
+   "archive": {
+@@ -723,7 +737,16 @@
+     "build_python_write_conservative_upper_bytes": 261105068,
+     "build_copy_payload_transient_upper_bytes": 33554432,
+     "build_copy_memory_scope": "Only chunks plus joined retained binary payload; not Python allocator overhead or a process RSS measurement.",
+-    "build_artifact_budget_failure_scope": "The copy has its own 16 MiB aggregate reservation and existing per-write 1 GiB gate. Accepted command receipts are <=1 MiB; the 96 MiB manifest bound can reject later after a larger failed Owner receipt was already retained. Time/read-call/read-byte/full-walk limits remain authoritative; no retry or enlargement."
++    "build_artifact_budget_failure_scope": "The copy has its own 16 MiB aggregate reservation and existing per-write 1 GiB gate. Accepted command receipts are <=1 MiB; the 96 MiB manifest bound can reject later after a larger failed Owner receipt was already retained. Time/read-call/read-byte/full-walk limits remain authoritative; no retry or enlargement.",
++    "build_Cargo_link_checks_cap": 4,
++    "build_Cargo_deps_scans_cap": 4,
++    "build_Cargo_deps_entries_each_cap": 4096,
++    "build_Cargo_deps_next_calls_cap": 16388,
++    "build_Cargo_link_lstat_calls_cap": 16432,
++    "build_Cargo_link_canonical_calls_cap": 16,
++    "build_Cargo_alias_extra_content_read_passes": 0,
++    "build_Cargo_link_metadata_accounting": "Helper explicit lstat/resolve/scandir/next calls are reserved and recorded. Path.resolve internal syscalls, original Reader fstat/lstat/canonical checks and the existing retain size lstat remain inherited; no zero physical-cost claim.",
++    "build_Cargo_link_record_scope": "Only two alias names and bounded counters/stamps per check, never the whole deps inventory. All extra serialized records remain inside the unchanged 6 MiB RESULT and 96 MiB evidence caps."
+   },
+   "closure": {
+     "source_and_runtime_before_after": "Every phase checks all frozen bytes; science additionally uses the original full Epoch before/after.",
+@@ -741,7 +764,7 @@
+     ],
+     "failure_before_output": "If the stage has not created its output yet, the final stdout includes its retained partial record; if a later result write fails, stdout also retains the first error and output-write prefix without retry.",
+     "retained_native_artifacts": "Cargo records keep original target path/pin/metadata; the independently copied fixed binaries are read back, fsynced, rechecked and included in MANIFEST. Science requires the current inference copy to equal the original Cargo pin and the accepted complete build.",
+-    "retention_revision_native_paths": "Revision v3 uses create-only source_v2/compile_run_v2/science_run_v2 and AUTH_build_v2.json/AUTH_science_v2.json. The prior source_v1 and compile_run_v1 failed artifacts remain immutable. data_run_v1 and its original H/manifest are read-only prerequisites; there is no new data request or AUTH."
++    "retention_revision_native_paths": "Revision v4 uses create-only source_v3/compile_run_v3/science_run_v3 and AUTH_build_v3.json/AUTH_science_v3.json. All earlier source/run paths and failed H evidence remain untouched. The accepted data_run_v1/H/manifest is reused read-only."
+   },
+   "compile_successor": {
+     "parent_index": "cd87f3e368fb92c443aeaf2ee7159ffe3fbccc1c",
+@@ -867,5 +890,160 @@
+     "old_owner_and_caps_unchanged": true,
+     "actual_new_build": null,
+     "actual_new_science": null
++  },
++  "Cargo_link_successor_v4": {
++    "parent_index": {
++      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/DELIVERY_INDEX.json",
++      "blob_sha": "187d48dfdceb4cfbfddfef66f3b73b7dab4e2a29",
++      "bytes": 36670,
++      "sha256": "c065d7ee79e5b6c2635e2150486428ee7942473711e183cdff16bb4dd401003f",
++      "lines": 811,
++      "full_readback": true
++    },
++    "core_index": {
++      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/CORE_INDEX.json",
++      "blob_sha": "07eb3cb5631690297c76ea7cc930afd0078befb9",
++      "bytes": 8684,
++      "sha256": "fa7fd344c15013c9495e9e1a671e7dcb21e2cc5d348c7c34bb53e9fbf28c9376",
++      "lines": 197,
++      "full_readback": true
++    },
++    "source_revision": 4,
++    "native_directory_revision": 3,
++    "failed_actual_publication": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
++    "failed_evidence": [
++      {
++        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/ROOT_REVIEW.json",
++        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
++        "blob_sha": "6a9855de7019fa9a49ebe688128e136fffaf0bc0",
++        "bytes": 3634,
++        "sha256": "8d55a2a9d41d5e8315d2a5f6e00aaba001973d1052c1a07d3876b169c2feeb99",
++        "read_full": true
++      },
++      {
++        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/MANIFEST.json",
++        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
++        "blob_sha": "f4f9f00fe5a19ef7b395ef561dcda057c88def78",
++        "bytes": 782,
++        "sha256": "91409a4ad9e45cda8e055610215a7f278e7b251147cf0c4a3d93cb2a79bcf173",
++        "read_full": true
++      },
++      {
++        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/compile_pair_binary.stdout.bin",
++        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
++        "blob_sha": "c33ce42be40d574c2d9e93eae5384edba2798de8",
++        "bytes": 32012,
++        "sha256": "6c8a9486ac10def3958a89f18335257dc59904a8d6e034db593c6678f3eeebb2",
++        "read_full": true
++      }
++    ],
++    "failed_H": {
++      "job_id": "1a2b14d6f3c-d253-2d85f",
++      "request_digest": "49a36eb824d1c258c42fec1bfa1042941f66d8bab179b6baccfa9339563889de",
++      "status": {
++        "at_unix_ms": 1798270994759,
++        "audit_recorded": true,
++        "automatic_retry": false,
++        "cancelled": false,
++        "exit_code": 1,
++        "job_id": "1a2b14d6f3c-d253-2d85f",
++        "launch_nonce": "66ef7784ad4e0d014aa502fafe764471",
++        "log_bytes": {
++          "stderr": {
++            "seen": 0,
++            "stored": 0
++          },
++          "stdout": {
++            "seen": 21620,
++            "stored": 21620
++          }
++        },
++        "log_errors": {
++          "stderr": null,
++          "stdout": null
++        },
++        "log_synced": {
++          "stderr": true,
++          "stdout": true
++        },
++        "log_truncated": {
++          "stderr": false,
++          "stdout": false
++        },
++        "output_complete": true,
++        "output_durable": true,
++        "state": "failed",
++        "terminal_publication_confirmed": true,
++        "terminal_publication_protocol": 1,
++        "timed_out": false
++      },
++      "stdout_bytes": 21620,
++      "stderr_bytes": 0,
++      "double_EOF": true
++    },
++    "failed_RESULT": {
++      "bytes": 884270,
++      "sha256": "cfd514214fa3c34ac559b9369abeca74f52b181afe2872124c05a5de78493d77"
++    },
++    "original_retention_attempt": {
++      "complete": false,
++      "first_error": {
++        "message": "ordinary_file_link_contract",
++        "type": "RuntimeError"
++      },
++      "metadata": null,
++      "name": "inference",
++      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/inference",
++      "pin": null,
++      "reserved_bytes": 1620192,
++      "source_metadata": null,
++      "source_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/target/x86_64-unknown-linux-gnu/ci-test/hepta-pen-pair-experiment",
++      "source_pin": null
++    },
++    "distinct_post_run_observation": [
++      {
++        "metadata": {
++          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
++          "gid": 1000,
++          "link_count": 2,
++          "metadata_platform": "linux",
++          "mode": 448,
++          "uid": 1000,
++          "xattr_names": [],

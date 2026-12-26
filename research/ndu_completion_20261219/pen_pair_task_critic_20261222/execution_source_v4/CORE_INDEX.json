@@ -167,3 +167,31 @@
     "single_links": "Original bio.read_file single=True. No deps scan.",
     "copy": "Original create-only materialize; independent inode, nlink1, mode0755, complete pin/readback/fsync/end/manifest gates unchanged.",
     "race_scope": "The new target is owned by this isolated build and Cargo has closed. Stat/resolve/read/name checks are observations, not atomic rename/CAS or proof of exclusion of every outside writer."
+  },
+  "budget": {
+    "checks": 4,
+    "scandir_open_attempts": 4,
+    "scandir_next_attempts": 16388,
+    "entries_per_scan": 4096,
+    "returned_entries_with_failure_sentinel_upper": 16388,
+    "explicit_lstat_attempts": 16432,
+    "explicit_canonical_checks": 16,
+    "unchanged_original_full_artifact_reads": 4,
+    "extra_artifact_payload_read_passes": 0,
+    "extra_full_disk_walks": 0,
+    "extra_model_calls": 0,
+    "extra_wire_tests": 0,
+    "metadata_syscalls_scope": "Explicit helper calls only; original reader and Path.resolve internal filesystem operations remain separately inherited and are not claimed zero.",
+    "old_8_GiB_read_200000_calls_1_GiB_write_2_GiB_directory_caps": true
+  },
+  "paths": {
+    "source": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3",
+    "build": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3",
+    "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v3",
+    "data": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1"
+  },
+  "scientific_sources_changed": false,
+  "original_byte_inputs_changed": false,
+  "actual": null,
+  "execution_status": "SOURCE_ONLY; no Python import, Cargo, model or H execution; final metadata pending."
+}
