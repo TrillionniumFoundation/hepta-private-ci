@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.pen-pair.numpy-budget.v1",
+  "all_numbers": "Static caps or formulas, not observations; no candidate or NumPy execution.",
+  "materialization": {
+    "runtime_files": 24,
+    "payload_files": 23,
+    "payload_bytes": 248005,
+    "source_freeze_bytes": 3375,
+    "total_native_source_bytes": 251380,
+    "additional_AUTH_files_per_stage": 1
+  },
+  "probe": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_max_bytes": 536870912,
+    "cpu_percent": 100,
+    "measured_RSS": null,
+    "bootstrap": {
+      "files": 3,
+      "read_requests": 3,
+      "requested_bytes_cap": 393219,
+      "returned_bytes_cap": 393216
+    },
+    "ordinary_IO": {
+      "reader": "original byte_inputs functions, local caps reduced",
+      "read_bytes_cap": 33554432,
+      "read_calls_cap": 1024,
+      "write_bytes_cap": 16777216,
+      "normal_full_read_files": 53,
+      "normal_read_calls_upper": 113,
+      "normal_returned_bytes_upper": 9743336,
+      "normal_requested_bytes_upper": 9743389,
+      "formula": "2*(complete native source bytes + AUTH_cap) + profile_cap + result_cap + manifest_cap; each full read adds one EOF request; original byte_IO counts returned bytes and actual calls.",
+      "normal_creates": 3,
+      "write_calls_normal": 3,
+      "file_fsync_normal": 3,
+      "output_directory_fsync_normal": 3,
+      "parent_root_fsync_normal": 1,
+      "normal_explicit_directory_opens": 4,
+      "metadata_scope": "Original Reader and pathlib perform their own canonical/stat operations; no claim of a separately enforced per-stat quota or zero physical overhead."
+    },
+    "output": {
+      "profile_cap": 262144,
+      "result_cap": 8388608,
+      "manifest_cap": 65536,
+      "normal_sum_caps": 8716288,
+      "aggregate_cap": 16777216,
+      "stdout_summary_cap": 131072,
+      "first_error_no_replay": true,
+      "late_output_write_retry": false,
+      "recorded_prefix": "WRITES appended before original write_new; final_byte_IO only after last readback; complete=False identifies unfinished artifact."
+    },
+    "runtime_IO": {
+      "separate_reserved_bytes": 2147483648,
+      "separate_actual_requests_prechecked": true,
+      "read_calls": 16384,
+      "opens": 4100,
+      "per_file_bytes": 536870912,
+      "modules": 4096,
+      "file_union": 2048,
+      "readers": 8,
+      "opens_per_reader": 512,
+      "maps_reads_normal": 4,
+      "maps_bytes_each": 1048577,
+      "preimport_critical_files": 7,
+      "preimport_critical_returned_bytes": 17020948,
+      "after_admission": "Before snapshot computes the complete second-pass byte/call/open requirement from actually measured file sizes. Failure remains failure; never add caps."
+    },
+    "numeric_inspection": {
+      "mapped_OpenBLAS_candidates_max": 4,
+      "symbol_lookups_max": 4,
+      "CDLL_attempts_max": 9,
+      "thread_calls_max": 8,
+      "fegetround_calls": 2,
+      "explicit_model_API_calls": 0,
+      "fit": 0,
+      "qualification": 0,
+      "certified_exp": 0,
+      "automatic_replay": false,
+      "scope": "Import/native initialization is not represented by these explicit scientific call counters."
+    }
+  },
+  "science": {
+    "same_H_work_final_as_v4": [
+      600,
+      480,
+      540
+    ],
+    "same_memory_max": 2147483648,
+    "same_cpu_percent": 100,
+    "original_byte_IO": {
+      "read_bytes": 8589934592,
+      "read_calls": 200000,
+      "write_bytes": 1073741824
+    },
+    "numerical_epoch_separate": {
+      "read_bytes": 2147483648,
+      "calls": 16384,
+      "opens": 4100
+    },
+    "payload_write_cap": 50331648,
+    "scientific_directory_cap": 54525952,
+    "source_first_last_bytes": 502760,
+    "old_source_bytes": 2493967,
+    "source_change_bytes": -2242587,
+    "build_freeze_copy_included": true,
+    "additional_profile_read_cap": 262144,
+    "profile_full_reads": 2,
+    "native_Owner_calls": 2,
+    "native_sessions": 5888,
+    "point_steps": 35328,
+    "paid_heads": 5888,
+    "critic_fit_attempts": 1,
+    "ordinary_fit_exp": 2,
+    "certified_exp": 2,
+    "old_cases": 8,
+    "Rust_compile": 0,
+    "data_replay": 0,
+    "actor_updates": 0,
+    "physical_price": null
+  },
+  "separate_limits_not_summed_as_one": "Epoch, ordinary Reader, bootstrap, output and original Owner ledgers retain distinct scopes. H-level MemoryMax/time/CPU enclose all.",
+  "prospective_actual": null
+}
