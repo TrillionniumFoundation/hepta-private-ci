@@ -414,3 +414,189 @@
                  (not (= (bvnot a!43) #x0000000000000000))))
       (a!45 (and (or (not a!11) (= abi_word_0 #x0010000000000000))
                  (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (= (bvnot a!43) #x0000000000000000)))
+      (a!48 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (not (= (bvnot a!47) #x0000000000000000))))
+      (a!49 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (= (bvnot a!47) #x0000000000000000)))
+      (a!52 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (not (= (bvnot a!51) #x0000000000000000))))
+      (a!53 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (= (bvnot a!51) #x0000000000000000)))
+      (a!56 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (not (= (bvnot a!55) #x0000000000000000))))
+      (a!57 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (= (bvnot a!55) #x0000000000000000)))
+      (a!59 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (not (= (bvnot a!58) #x0000000000000000))))
+      (a!60 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (or (not a!12) (= abi_word_1 #x0010000000000000))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (= (bvnot a!58) #x0000000000000000)))
+      (a!63 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (not (= (bvnot a!62) #x0000000000000000))))
+      (a!64 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (= (bvnot a!62) #x0000000000000000)))
+      (a!66 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (not (= (bvnot a!65) #x0000000000000000))))
+      (a!67 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (or (not a!13) (= abi_word_2 #x0010000000000000))
+                 (not (or (not a!14) (= abi_word_3 #x0010000000000000)))
+                 (= (bvnot a!65) #x0000000000000000)))
+      (a!69 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (not (= (bvnot a!68) #x0000000000000000))))
+      (a!70 (and (not (or (not a!11) (= abi_word_0 #x0010000000000000)))
+                 (not (or (not a!12) (= abi_word_1 #x0010000000000000)))
+                 (not (or (not a!13) (= abi_word_2 #x0010000000000000)))
+                 (or (not a!14) (= abi_word_3 #x0010000000000000))
+                 (= (bvnot a!68) #x0000000000000000))))
+(let ((a!72 (ite a!67
+                 #x0000000000000000
+                 (ite a!69
+                      #x0000000000000001
+                      (ite a!70
+                           #x0000000000000000
+                           (ite a!71 #x0000000000000000 #x0000000000000000)))))
+      (a!80 (ite a!67
+                 initial_caller_bytes
+                 (ite a!69
+                      initial_caller_bytes
+                      (ite a!70
+                           initial_caller_bytes
+                           (ite a!71 initial_caller_bytes initial_caller_bytes))))))
+(let ((a!73 (ite a!60
+                 #x0000000000000000
+                 (ite a!63
+                      #x0000000000000001
+                      (ite a!64
+                           #x0000000000000000
+                           (ite a!66 #x0000000000000001 a!72)))))
+      (a!81 (ite a!60
+                 initial_caller_bytes
+                 (ite a!63
+                      initial_caller_bytes
+                      (ite a!64
+                           initial_caller_bytes
+                           (ite a!66 initial_caller_bytes a!80))))))
+(let ((a!74 (ite a!53
+                 #x0000000000000000
+                 (ite a!56
+                      #x0000000000000001
+                      (ite a!57
+                           #x0000000000000000
+                           (ite a!59 #x0000000000000001 a!73)))))
+      (a!82 (ite a!53
+                 initial_caller_bytes
+                 (ite a!56
+                      initial_caller_bytes
+                      (ite a!57
+                           initial_caller_bytes
+                           (ite a!59 initial_caller_bytes a!81))))))
+(let ((a!75 (ite a!45
+                 #x0000000000000000
+                 (ite a!48
+                      #x0000000000000001
+                      (ite a!49
+                           #x0000000000000000
+                           (ite a!52 #x0000000000000001 a!74)))))
+      (a!83 (ite a!45
+                 initial_caller_bytes
+                 (ite a!48
+                      initial_caller_bytes
+                      (ite a!49
+                           initial_caller_bytes
+                           (ite a!52 initial_caller_bytes a!82))))))
+(let ((a!76 (ite a!38
+                 #x0000000000000000
+                 (ite a!41
+                      #x0000000000000001
+                      (ite a!42
+                           #x0000000000000000
+                           (ite a!44 #x0000000000000001 a!75)))))
+      (a!84 (ite a!38
+                 initial_caller_bytes
+                 (ite a!41
+                      initial_caller_bytes
+                      (ite a!42
+                           initial_caller_bytes
+                           (ite a!44 initial_caller_bytes a!83))))))
+(let ((a!77 (ite a!30
+                 #x0000000000000000
+                 (ite a!33
+                      #x0000000000000001
+                      (ite a!34
+                           #x0000000000000000
+                           (ite a!37 #x0000000000000001 a!76)))))
+      (a!85 (ite a!30
+                 initial_caller_bytes
+                 (ite a!33
+                      initial_caller_bytes
+                      (ite a!34
+                           initial_caller_bytes
+                           (ite a!37 initial_caller_bytes a!84))))))
+(let ((a!78 (ite a!22
+                 #x0000000000000000
+                 (ite a!25
+                      #x0000000000000001
+                      (ite a!26
+                           #x0000000000000000
+                           (ite a!29 #x0000000000000001 a!77)))))
+      (a!86 (ite a!22
+                 initial_caller_bytes
+                 (ite a!25
+                      initial_caller_bytes
+                      (ite a!26
+                           initial_caller_bytes
+                           (ite a!29 initial_caller_bytes a!85))))))
+(let ((a!79 (distinct (ite true a!10 #x0000000000000000)
+                      (ite a!17
+                           #x0000000000000001
+                           (ite a!18
+                                #x0000000000000000
+                                (ite a!21 #x0000000000000001 a!78)))))
+      (a!87 (distinct (ite true initial_caller_bytes initial_caller_bytes)
+                      (ite a!17
+                           initial_caller_bytes
+                           (ite a!18
+                                initial_caller_bytes
+                                (ite a!21 initial_caller_bytes a!86))))))
+  (or (distinct (or false) (or false)) (and (not (or false)) a!79) a!87)))))))))))))
+
+(check-sat)
