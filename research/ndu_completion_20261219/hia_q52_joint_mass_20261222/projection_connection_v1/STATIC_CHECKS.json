@@ -48,3 +48,209 @@
       "name": "actual_ELF_whole_SHA",
       "passed": true
     },
+    {
+      "name": "three_actual_file_mapping_snapshots_declared",
+      "passed": true
+    },
+    {
+      "name": "current_template_actuals_null",
+      "passed": true
+    },
+    {
+      "name": "source_plus_AUTH_is_bounded_independently_of_bundle_transport",
+      "passed": true
+    }
+  ],
+  "code_syntax_compiler_execution_performed": false,
+  "manually_read_sources": [
+    "q52_native_ffi.rs",
+    "q52_connection_harness.rs",
+    "connection_checks.py",
+    "run_q52_connection.py",
+    "q52_start.py",
+    "byte_inputs.py",
+    "q52_joint_adapter.rs",
+    "exact_f64_q52_18limb.rs",
+    "worker_checks.py",
+    "q52_disk.py",
+    "build_profile.py"
+  ],
+  "actual_HIA_ELF_static_structure": {
+    "schema": "hepta.q52-connection.ELF-static.v1",
+    "bytes": 13728,
+    "sha256": "2da032e886cf3b5a34dc0629cfd7bcbc2805a4278084bddab633fae59e038c7d",
+    "little_endian": true,
+    "class64": true,
+    "type": 3,
+    "machine": 62,
+    "text": {
+      "bytes": 858,
+      "sha256": "98b2530791a6e7c5252da099496c291b8cc112d7b2d5fc45ffb1b16edd3836fd"
+    },
+    "needed": [
+      {
+        "tag": "DT_NEEDED",
+        "value": "libc.so.6"
+      }
+    ],
+    "sections": [
+      {
+        "name_offset": 0,
+        "type": 0,
+        "offset": 0,
+        "size": 0,
+        "link": 0,
+        "entry_size": 0,
+        "name": ""
+      },
+      {
+        "name_offset": 31,
+        "type": 5,
+        "offset": 456,
+        "size": 24,
+        "link": 3,
+        "entry_size": 4,
+        "name": ".hash"
+      },
+      {
+        "name_offset": 27,
+        "type": 1879048182,
+        "offset": 480,
+        "size": 36,
+        "link": 3,
+        "entry_size": 0,
+        "name": ".gnu.hash"
+      },
+      {
+        "name_offset": 37,
+        "type": 11,
+        "offset": 520,
+        "size": 72,
+        "link": 4,
+        "entry_size": 24,
+        "name": ".dynsym"
+      },
+      {
+        "name_offset": 45,
+        "type": 3,
+        "offset": 592,
+        "size": 52,
+        "link": 0,
+        "entry_size": 0,
+        "name": ".dynstr"
+      },
+      {
+        "name_offset": 53,
+        "type": 1879048191,
+        "offset": 644,
+        "size": 6,
+        "link": 3,
+        "entry_size": 2,
+        "name": ".gnu.version"
+      },
+      {
+        "name_offset": 66,
+        "type": 1879048190,
+        "offset": 656,
+        "size": 32,
+        "link": 4,
+        "entry_size": 0,
+        "name": ".gnu.version_r"
+      },
+      {
+        "name_offset": 81,
+        "type": 4,
+        "offset": 688,
+        "size": 24,
+        "link": 3,
+        "entry_size": 24,
+        "name": ".rela.plt"
+      },
+      {
+        "name_offset": 86,
+        "type": 1,
+        "offset": 4096,
+        "size": 32,
+        "link": 0,
+        "entry_size": 16,
+        "name": ".plt"
+      },
+      {
+        "name_offset": 91,
+        "type": 1,
+        "offset": 4128,
+        "size": 858,
+        "link": 0,
+        "entry_size": 0,
+        "name": ".text"
+      },
+      {
+        "name_offset": 97,
+        "type": 1,
+        "offset": 8192,
+        "size": 0,
+        "link": 0,
+        "entry_size": 0,
+        "name": ".eh_frame"
+      },
+      {
+        "name_offset": 107,
+        "type": 6,
+        "offset": 11904,
+        "size": 352,
+        "link": 4,
+        "entry_size": 16,
+        "name": ".dynamic"
+      },
+      {
+        "name_offset": 116,
+        "type": 1,
+        "offset": 12256,
+        "size": 32,
+        "link": 0,
+        "entry_size": 8,
+        "name": ".got"
+      },
+      {
+        "name_offset": 1,
+        "type": 2,
+        "offset": 12288,
+        "size": 192,
+        "link": 14,
+        "entry_size": 24,
+        "name": ".symtab"
+      },
+      {
+        "name_offset": 9,
+        "type": 3,
+        "offset": 12480,
+        "size": 101,
+        "link": 0,
+        "entry_size": 0,
+        "name": ".strtab"
+      },
+      {
+        "name_offset": 17,
+        "type": 3,
+        "offset": 12581,
+        "size": 121,
+        "link": 0,
+        "entry_size": 0,
+        "name": ".shstrtab"
+      }
+    ]
+  },
+  "live_loading_performed": false,
+  "original_work_preservation": "Original Receipt work/prefix fields remain input data. New adapter logical counters and loader work are separate.",
+  "new_execution_counts": {
+    "H": 0,
+    "host": 0,
+    "rustc": 0,
+    "Owner": 0,
+    "FFI": 0,
+    "projection": 0,
+    "model": 0,
+    "JS_candidate": 0
+  },
+  "ordinary_ref_writes": 0
+}
