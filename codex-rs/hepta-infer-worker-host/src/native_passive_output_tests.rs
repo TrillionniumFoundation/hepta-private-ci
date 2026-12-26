@@ -197,7 +197,10 @@ fn passive_capture_is_opt_in_schema_free_and_counts_encoded_projection_bytes() {
     pending.payload = serde_json::to_vec(&request).unwrap();
     pending.binding.intent.payload_digest = Digest32::of_bytes(&pending.payload);
     pending.binding.intent.lease_payload_digest = pending.binding.intent.payload_digest;
-    assert!(observe_event(&mut output, &pending.event, &pending.binding).unwrap());
+    let mut agent_output = agent_output::AgentOutput::default();
+    assert!(
+        observe_event(&mut output, &mut agent_output, &pending.event, &pending.binding).unwrap()
+    );
     assert!(
         passive_owner
             .publish(&config(), "message-a", pending, &output)

@@ -18,7 +18,10 @@ fn physical(profile: &NativeTeacherProfileV1) -> (PendingNativeTurn, NativeRunOu
     pending.payload = serde_json::to_vec(&params).unwrap();
     pending.binding.intent.payload_digest = Digest32::of_bytes(&pending.payload);
     pending.binding.intent.lease_payload_digest = pending.binding.intent.payload_digest;
-    assert!(observe_event(&mut output, &pending.event, &pending.binding).unwrap());
+    let mut agent_output = agent_output::AgentOutput::default();
+    assert!(
+        observe_event(&mut output, &mut agent_output, &pending.event, &pending.binding).unwrap()
+    );
     (pending, output)
 }
 
