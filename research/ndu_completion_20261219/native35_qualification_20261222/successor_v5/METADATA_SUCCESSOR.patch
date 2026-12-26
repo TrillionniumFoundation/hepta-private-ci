@@ -1,0 +1,209 @@
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -2,15 +2,15 @@
+   "schema": "hepta.native35.source-freeze.v1",
+   "roots": {
+     "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4",
++    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+     "tree": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home"
+   },
+   "files": {
+     "run_native35.py": {
+-      "bytes": 40341,
+-      "sha256": "2ce9017a7fb969751ace7b913275c78722f8e936564ed4f85661b9eba353ffcc"
++      "bytes": 40849,
++      "sha256": "388092f15c3759fbbf9ee79787a70466f29fffd60dfbfb27bf911a3237c9d411"
+     },
+     "native35_install.py": {
+       "bytes": 7647,
+@@ -21,8 +21,8 @@
+       "sha256": "ff6be5bb1d304f81621c6165d8c5bbc180f66722252964c81eb137a321d22803"
+     },
+     "native35_disk.py": {
+-      "bytes": 14026,
+-      "sha256": "3e283b03bd16622fe9d7440e23802c157baee309d3ba0c58ae82882bc41f11d1"
++      "bytes": 20891,
++      "sha256": "b8f810d17ccfb992163f155819ec53774a3fddf8612a1c9159426ff5c601f2b0"
+     },
+     "native35_proc.py": {
+       "bytes": 10139,
+@@ -39,6 +39,10 @@
+     "TEST_PLAN.json": {
+       "bytes": 22319,
+       "sha256": "56fad42ba0dcbce101d484402963094a3e54f9cb223273d284f0b6faa2413022"
++    },
++    "owned_command.py": {
++      "bytes": 11465,
++      "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
+     }
+   },
+   "external_files": {
+--- a/AUTH.unit29.template.json
++++ b/AUTH.unit29.template.json
+@@ -1,16 +1,16 @@
+ {
+   "schema": "hepta.native35.authority.v1",
+   "approved": false,
+-  "source_freeze_sha256": "b3416cfaf4071e357058e7b4998c0e92c2bf086feed7ea268374e41512c652c2",
++  "source_freeze_sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+   "stage": "unit29",
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4",
++    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+     "tree": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+-    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v4",
+-    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_v4/AUTH.unit29.json"
++    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5",
++    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_v5/AUTH.unit29.json"
+   },
+   "parents": {
+     "v16": {
+@@ -55,8 +55,10 @@
+     "output_files": 256,
+     "disk_total_bytes": 21474836480,
+     "disk_active_bytes": 12884901888,
+-    "disk_minimum_free_bytes": 12884901888,
+     "bootstrap_bytes": 2097152,
+-    "bootstrap_reads": 32
++    "bootstrap_reads": 32,
++    "disk_free_reserve_bytes": 2147483648,
++    "disk_free_interval_ns": 1000000000,
++    "disk_free_sample_cap": 4096
+   }
+ }
+--- a/AUTH.cli6.template.json
++++ b/AUTH.cli6.template.json
+@@ -1,16 +1,16 @@
+ {
+   "schema": "hepta.native35.authority.v1",
+   "approved": false,
+-  "source_freeze_sha256": "b3416cfaf4071e357058e7b4998c0e92c2bf086feed7ea268374e41512c652c2",
++  "source_freeze_sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+   "stage": "cli6",
+   "paths": {
+     "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4",
++    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+     "tree": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1",
+     "target": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1",
+     "cache": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home",
+-    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v4",
+-    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_v4/AUTH.cli6.json"
++    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5",
++    "authority": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_v5/AUTH.cli6.json"
+   },
+   "parents": {
+     "v16": {
+@@ -55,8 +55,10 @@
+     "output_files": 256,
+     "disk_total_bytes": 21474836480,
+     "disk_active_bytes": 12884901888,
+-    "disk_minimum_free_bytes": 12884901888,
+     "bootstrap_bytes": 2097152,
+-    "bootstrap_reads": 32
++    "bootstrap_reads": 32,
++    "disk_free_reserve_bytes": 2147483648,
++    "disk_free_interval_ns": 1000000000,
++    "disk_free_sample_cap": 4096
+   }
+ }
+--- a/REQUESTS.json
++++ b/REQUESTS.json
+@@ -1,13 +1,13 @@
+ {
+-  "schema": "hepta.native35.resume-requests.v1",
++  "schema": "hepta.native35.headroom-requests.v1",
+   "source_only": true,
+   "automatic_dispatch": false,
+   "actual_unit29": null,
+   "actual_cli6": null,
+   "order": [
+-    "Root reviews and publishes complete fixed sources, creates and reads back source_v4 and approved AUTH.unit29.json.",
+-    "One unit29_v4 request; preserve any failure. No restart under the same output path.",
+-    "Only after actual unit29 success with all 29 exact names, fill CLI authorization result/tree/H, then one cli6_v4 request."
++    "Root reviews the complete new Owner/meter/runner and publishes all fixed source_v5 files, then creates and fully reads back the approved unit29 authority.",
++    "One unit29_v5 request. Admission measures all 21 roots in this H before checking F >= (12GiB-A)+2GiB; preserve any failure without replay.",
++    "Only after this exact freeze succeeds with all 29 names and nine closed Owner commands, fill result/tree/H in the independent CLI6 authority and issue one cli6_v5 request."
+   ],
+   "requests": [
+     {
+@@ -21,19 +21,19 @@
+           "-I",
+           "-S",
+           "-B",
+-          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4/run_native35.py",
++          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/run_native35.py",
+           "--stage",
+           "unit29",
+           "--source-freeze-sha256",
+-          "b3416cfaf4071e357058e7b4998c0e92c2bf086feed7ea268374e41512c652c2",
++          "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+           "--authority-sha256",
+           "<ROOT_APPROVED_AUTH_SHA256>"
+         ],
+-        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4",
++        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+         "timeout_seconds": 1800,
+         "memory_max_bytes": 8589934592,
+         "cpu_quota_percent": 200,
+-        "idempotency_key": "ndu-native35-unit29-282018167c22-v4"
++        "idempotency_key": "ndu-native35-unit29-282018167c22-v5"
+       }
+     },
+     {
+@@ -47,19 +47,19 @@
+           "-I",
+           "-S",
+           "-B",
+-          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4/run_native35.py",
++          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/run_native35.py",
+           "--stage",
+           "cli6",
+           "--source-freeze-sha256",
+-          "b3416cfaf4071e357058e7b4998c0e92c2bf086feed7ea268374e41512c652c2",
++          "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+           "--authority-sha256",
+           "<ROOT_APPROVED_AUTH_SHA256>"
+         ],
+-        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4",
++        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+         "timeout_seconds": 600,
+         "memory_max_bytes": 8589934592,
+         "cpu_quota_percent": 200,
+-        "idempotency_key": "ndu-native35-cli6-282018167c22-v4"
++        "idempotency_key": "ndu-native35-cli6-282018167c22-v5"
+       }
+     }
+   ]
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -1,93 +1,132 @@
+ {
+-  "schema": "hepta.native35.resume-materialization-map.v1",
++  "schema": "hepta.native35.headroom-materialization-map.v1",
+   "status": "source_only_no_host_writes",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "destination_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4",
++  "destination_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+   "create_only": true,
+   "files": [
+     {
+       "relative": "run_native35.py",
+-      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v4/run_native35.py",
+-      "blob": "de86eb7975768623e2422eac457d98e7b13bef46",
+-      "bytes": 40341,
+-      "sha256": "2ce9017a7fb969751ace7b913275c78722f8e936564ed4f85661b9eba353ffcc",
+-      "origin": "new_immutable_blob"
++      "destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/run_native35.py",
++      "blob_sha": "79020a025a497ab76dadcb2b3b6afbef03438b91",
++      "bytes": 40849,
++      "sha256": "388092f15c3759fbbf9ee79787a70466f29fffd60dfbfb27bf911a3237c9d411",
++      "origin": "new_immutable_blob",
++      "reuse_only_after_full_raw_and_metadata_read": false
+     },

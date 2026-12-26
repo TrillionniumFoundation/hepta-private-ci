@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.native35.headroom-final-source-closure.v1",
+  "source_only": true,
+  "checks": [
+    {
+      "name": "nine_runtime_names_equal_freeze",
+      "passed": true
+    },
+    {
+      "name": "ten_materialization_members_equal_runtime_plus_freeze",
+      "passed": true
+    },
+    {
+      "name": "ten_unique_current_destinations",
+      "passed": true
+    },
+    {
+      "name": "new_runtime_paths_only",
+      "passed": true
+    },
+    {
+      "name": "all_static_external_pins_unchanged",
+      "passed": true
+    },
+    {
+      "name": "all_materialization_pins_equal_full_text",
+      "passed": true
+    },
+    {
+      "name": "freeze_files_equal_materialization",
+      "passed": true
+    },
+    {
+      "name": "unit29_all_root_and_authority_paths",
+      "passed": true
+    },
+    {
+      "name": "unit29_authority_still_unapproved",
+      "passed": true
+    },
+    {
+      "name": "unit29_same_parents",
+      "passed": true
+    },
+    {
+      "name": "unit29_same_all_other_numeric_caps",
+      "passed": true
+    },
+    {
+      "name": "unit29_new_explicit_policy",
+      "passed": true
+    },
+    {
+      "name": "unit29_request_runtime_limits",
+      "passed": true
+    },
+    {
+      "name": "cli6_all_root_and_authority_paths",
+      "passed": true
+    },
+    {
+      "name": "cli6_authority_still_unapproved",
+      "passed": true
+    },
+    {
+      "name": "cli6_same_parents",
+      "passed": true
+    },
+    {
+      "name": "cli6_same_all_other_numeric_caps",
+      "passed": true
+    },
+    {
+      "name": "cli6_new_explicit_policy",
+      "passed": true
+    },
+    {
+      "name": "cli6_request_runtime_limits",
+      "passed": true
+    }
+  ],
+  "runtime": {
+    "files": 9,
+    "bytes": 149574,
+    "with_freeze_files": 10,
+    "with_freeze_bytes": 155551,
+    "changed_or_new": 4,
+    "reused": 6,
+    "external_files": 18,
+    "bootstrap_reads": 16,
+    "bootstrap_cap_reads": 32,
+    "bootstrap_cap_bytes": 2097152
+  },
+  "metadata_patches": [
+    {
+      "name": "SOURCE_FREEZE.json",
+      "parent": {
+        "bytes": 5839,
+        "sha256": "b3416cfaf4071e357058e7b4998c0e92c2bf086feed7ea268374e41512c652c2"
+      },
+      "candidate": {
+        "bytes": 5977,
+        "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+      },
+      "hunks": 3,
+      "added": 9,
+      "deleted": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.unit29.template.json",
+      "parent": {
+        "bytes": 2327,
+        "sha256": "3c99c9d4346efeca88f20aee5d72cd3a9517ea10876c98adef8cb01ae11ff679"
+      },
+      "candidate": {
+        "bytes": 2401,
+        "sha256": "43c698cf8aedf8bf661053a262edeff9f92cb055617bdc07ccaaa938a0f6a8a7"
+      },
+      "hunks": 2,
+      "added": 8,
+      "deleted": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "AUTH.cli6.template.json",
+      "parent": {
+        "bytes": 2320,
+        "sha256": "65def9e1d94cfa2416505877aed3f717ccd98dd30a3da88fda956f104b5769fa"
+      },
+      "candidate": {
+        "bytes": 2394,
+        "sha256": "6155858d3d5965031e19ec2d3b4f70b1fe342ba7a080ca4d3a41f9c408a26300"
+      },
+      "hunks": 2,
+      "added": 8,
+      "deleted": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "REQUESTS.json",
+      "parent": {
+        "bytes": 2328,
+        "sha256": "4562e977e87c8a1e36d847b70e24b8fd2e1a511c35768246ba0611c1b919260c"
+      },
+      "candidate": {
+        "bytes": 2475,
+        "sha256": "af253fdec069fb7c72271dba4881d426335903cd8924851609e8c5bcdec87c30"
+      },
+      "hunks": 3,
+      "added": 12,
+      "deleted": 12,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "parent": {
+        "bytes": 8510,
+        "sha256": "670da87bef78b6c48ab6b881c93843775ac3221e53e479bee04838be682541a2"
+      },
+      "candidate": {
+        "bytes": 10772,
+        "sha256": "87874d5ffb886bb9f3cb5f07be599de05d66b9969dbe7d805893044e4cc2aae0"
+      },
+      "hunks": 2,
+      "added": 87,
+      "deleted": 46,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "BUDGET.json",
+      "parent": {
+        "bytes": 5384,
+        "sha256": "146cff65ff1cbc77e06e8fc2fc73707322f31e1e56130f58a656bac190cecf2b"
+      },
+      "candidate": {
+        "bytes": 7670,
+        "sha256": "5446a1c1ab070bfaf8bc080a5730a6e4493e95ed5cae12d1be8f2a57dcefbf82"
+      },
+      "hunks": 3,
+      "added": 117,
+      "deleted": 61,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "peer_review_completed": false,
+  "actual_unit29": null,
+  "actual_cli6": null
+}
