@@ -77,7 +77,8 @@ impl Drop for WitnessLockedFile {
 pub struct FileAnchorWitnessStore {
     file: Mutex<WitnessLockedFile>,
     header: [u8; HEADER],
-    history_digest: Digest32,
+    // Comparison targets only: current() still reads the complete held file.
+    validated_records: Vec<[u8; RECORD]>,
     max_records: usize,
     records: usize,
     current: Option<JournalAnchor>,
@@ -132,7 +133,7 @@ impl FileAnchorWitnessStore {
             records
         };
         let mut current = None;
-        let mut history_digest = Digest32::of_bytes(&header);
+        let mut validated_records = Vec::with_capacity(records);
         let mut buffer = [0_u8; RECORD];
         for _ in 0..records {
             file.read_exact(&mut buffer)?;
@@ -141,7 +142,7 @@ impl FileAnchorWitnessStore {
                 return Err(WitnessStoreError::Corrupt);
             }
             current = Some(next);
-            history_digest = Digest32::of_parts(&[history_digest.as_array(), &buffer]);
+            validated_records.push(buffer);
         }
         if file.metadata()?.len() != (HEADER + records * RECORD) as u64 {
             return Err(WitnessStoreError::Corrupt);
@@ -151,7 +152,7 @@ impl FileAnchorWitnessStore {
         Ok(Self {
             file: Mutex::new(file),
             header,
-            history_digest,
+            validated_records,
             max_records,
             records,
             current,
@@ -210,39 +211,34 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
                 let cursor = file.stream_position()?;
                 let actual = (|| {
                     let expected_length = (HEADER + self.records * RECORD) as u64;
-                    if self.records > self.max_records || file.metadata()?.len() != expected_length
+                    if self.records > self.max_records
+                        || self.validated_records.len() != self.records
+                        || file.metadata()?.len() != expected_length
                     {
                         return Err(WitnessStoreError::Corrupt);
                     }
                     file.seek(SeekFrom::Start(0))?;
-                    // Buffer only this complete physical read. No bytes survive
-                    // across current() calls or replace any record validation.
+                    // Read every physical byte on every call. These comparison
+                    // records passed the original cold decoder or the checked,
+                    // synced append below; matching them never replaces I/O.
                     let mut reader = std::io::BufReader::with_capacity(64 * 1024, &mut **file);
                     let mut header = [0_u8; HEADER];
                     reader.read_exact(&mut header)?;
                     if header != self.header {
                         return Err(WitnessStoreError::ContextMismatch);
                     }
-                    let mut current = None;
-                    let mut history_digest = Digest32::of_bytes(&header);
                     let mut buffer = [0_u8; RECORD];
-                    for _ in 0..self.records {
+                    for original in &self.validated_records {
                         reader.read_exact(&mut buffer)?;
-                        let (expected, next) = decode_record(&buffer)?;
-                        if expected != current || !is_successor(expected, next) {
+                        if buffer != *original {
                             return Err(WitnessStoreError::Corrupt);
                         }
-                        current = Some(next);
-                        history_digest = Digest32::of_parts(&[history_digest.as_array(), &buffer]);
                     }
                     drop(reader);
-                    if file.metadata()?.len() != expected_length
-                        || current != self.current
-                        || history_digest != self.history_digest
-                    {
+                    if file.metadata()?.len() != expected_length {
                         return Err(WitnessStoreError::Corrupt);
                     }
-                    Ok(current)
+                    Ok(self.current)
                 })();
                 let restored = file.seek(SeekFrom::Start(cursor));
                 match (actual, restored) {
@@ -295,7 +291,7 @@ impl AnchorWitnessStore for FileAnchorWitnessStore {
             .map_err(|_| WitnessStoreError::Indeterminate)?;
         self.records += 1;
         self.current = Some(next);
-        self.history_digest = Digest32::of_parts(&[self.history_digest.as_array(), &record]);
+        self.validated_records.push(record);
         self.poisoned.store(false, Ordering::Release);
         self.current().map(|_| ())
     }
