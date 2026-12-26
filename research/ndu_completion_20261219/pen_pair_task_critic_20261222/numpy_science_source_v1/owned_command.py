@@ -190,3 +190,33 @@ def run(command, cwd, env, logroot, name, deadline, stdout_limit,
             try:
                 stream.flush()
                 os.fsync(stream.fileno())
+                stream.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        report = {"schema": "ndu.owner.cargo-build-command.v3", "argv": command,
+            "returncode": None if child is None else child.returncode,
+            "started": child is not None, "wait_returned": waited, "waitpid_ECHILD": echild,
+            "process_group_absent": absent, "eof": eof, "observed_bytes": counts,
+            "observed_sha256": {k: v.hexdigest() for k, v in hashes.items()},
+            "retained_log_bytes": kept, "stdout_is_materialized_blob_stream": sink is not None,
+            "first_error": first, "cleanup_error": cleanup,
+            "elapsed_ns_before_receipt": time.monotonic_ns() - started,
+            "owned_disk_peak_sampled_bytes": disk_peak_sampled if disk_sampling["returned"] else None,
+            "disk_sampling": disk_sampling,
+            "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+            "disk_measurement": None if disk_measure is None else disk_measure.report(),
+            "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+            "passed": child is not None and child.returncode == 0 and all(eof.values())
+                      and waited and echild and absent and first is None and cleanup is None}
+        try:
+            write_json(logroot / (name + ".receipt.json"), report)
+        except BaseException as exc:
+            import json
+            raise RuntimeError(json.dumps({"first_error": first, "command_report": report,
+                "receipt_write_error": {"type": type(exc).__name__, "message": str(exc)}})) from exc
+    require(report["passed"], "owned_command_failed:" + name)
+    check_time(deadline)
+    if sink is None:
+        outputs["stdout"] = (logroot / (name + ".stdout.bin")).read_bytes()
+    outputs["receipt"] = report
+    return outputs
