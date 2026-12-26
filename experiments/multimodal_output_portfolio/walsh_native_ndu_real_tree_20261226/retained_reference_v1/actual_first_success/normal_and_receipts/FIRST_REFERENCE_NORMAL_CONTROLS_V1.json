@@ -1,0 +1,102 @@
+{
+  "automatic_retry": false,
+  "host": "rog",
+  "job_id": "1a2b4797fea-d253-355f9",
+  "logs_original": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b4797fea-d253-355f9\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b22616c6c5f6d656d6265725f7368615f616e645f4352435f726561646261636b223a20747275652c20226279746573223a2031363831323639382c2022636f6d7072657373696f6e223a20225a49505f53544f524544222c20226d656d62657273223a2039322c20227061727469616c5f70726566697865735f7072657365727665645f6f6e5f6661696c757265223a20747275652c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d72657461696e65642d7265666572656e63652d32396332313632322d32303236313232362d76312f66697273745f7265666572656e63655f71312e6f726967696e616c2e7a6970222c2022736861323536223a202266316666373635626535313739303635306439643639323663336339653138393863393130323463613733343838383030343638363832663462623735356164227d2c20226f7574707574223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d72657461696e65642d7265666572656e63652d32396332313632322d32303236313232362d76312f66697273745f7265666572656e63655f7131222c2022737461747573223a2022504153534544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 476,\n    \"offset\": 0,\n    \"size\": 476,\n    \"text\": \"{\\\"archive\\\": {\\\"all_member_sha_and_CRC_readback\\\": true, \\\"bytes\\\": 16812698, \\\"compression\\\": \\\"ZIP_STORED\\\", \\\"members\\\": 92, \\\"partial_prefixes_preserved_on_failure\\\": true, \\\"path\\\": \\\"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1.original.zip\\\", \\\"sha256\\\": \\\"f1ff765be51790650d9d6926c3c9e1898c91024ca73488800468682f4bb755ad\\\"}, \\\"output\\\": \\\"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1\\\", \\\"status\\\": \\\"PASSED\\\"}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "new_science_starts": 1,
+  "publication": {
+    "authorize_once": "first_reference_q1",
+    "commit": "997f6ea7807af65dbb3572b1c32f8de6ce533980",
+    "executor_manifest_sha256": "24eb65851bd89252be98381a31cb6033268f3b713c25e86018d4dc896523c48c",
+    "native_single_link_binary_verified": true,
+    "new_compile_runs": 0,
+    "no_generator_or_target_calls": true,
+    "original_Walsh_v2_full_archive_verified": true,
+    "original_endpoint_recovery_full_archive_verified": true,
+    "reference_coefficients_fixed_before_run": true,
+    "schema": "ndu.retained-reference.publication.v1",
+    "source_full_readback_passed": true,
+    "source_manifest_sha256": "2a4f9e5d0b61f186f8f19fa68db4c080377c2f24553d40c3d1c1c457f4a5b7b4",
+    "tree": "f421ff793379d30a2b57317118aac3026756aafb"
+  },
+  "publication_identity": {
+    "bytes": 714,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "sha256": "93137e3435145243766230cb258d684f02202ea57e7823500db4d716dfcf2eae"
+  },
+  "request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/execution/supervise.py",
+      "--source",
+      "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/source",
+      "--output",
+      "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1",
+      "--commit",
+      "997f6ea7807af65dbb3572b1c32f8de6ce533980",
+      "--source-manifest",
+      "2a4f9e5d0b61f186f8f19fa68db4c080377c2f24553d40c3d1c1c457f4a5b7b4",
+      "--executor-manifest",
+      "24eb65851bd89252be98381a31cb6033268f3b713c25e86018d4dc896523c48c",
+      "--publication",
+      "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/execution",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-walsh-retained-reference-first-q1-29c216-20261226",
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "request_identity": {
+    "bytes": 1243,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_REQUEST.original.json",
+    "sha256": "d54134bbd1366afd5bba8e0cd48313f0c86663c3ea439e7b78abb140162584f0"
+  },
+  "schema": "ndu.retained-reference.normal-controls.v1",
+  "start_identity": {
+    "bytes": 2230,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/FIRST_REFERENCE_START.original.json",
+    "sha256": "e24e67618bca26845371f7889ff19ff5b44fdbced8745642346bbf45adc02ef1"
+  },
+  "start_original": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/execution/supervise.py\",\n      \"--source\",\n      \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/source\",\n      \"--output\",\n      \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1\",\n      \"--commit\",\n      \"997f6ea7807af65dbb3572b1c32f8de6ce533980\",\n      \"--source-manifest\",\n      \"2a4f9e5d0b61f186f8f19fa68db4c080377c2f24553d40c3d1c1c457f4a5b7b4\",\n      \"--executor-manifest\",\n      \"24eb65851bd89252be98381a31cb6033268f3b713c25e86018d4dc896523c48c\",\n      \"--publication\",\n      \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json\"\n    ],\n    \"created_unix_ms\": 1798324191210,\n    \"cwd\": \"/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/execution\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b4797fea-d253-355f9\",\n    \"idempotency_key\": \"ndu-walsh-retained-reference-first-q1-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b4797fea-d253-355f9\",\n    \"request_digest\": \"b7a2b3bc354b104635179463d6719aa414269a8277e58040f8ecf6116a9b490c\",\n    \"request_fingerprint\": 13232336276097273926,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b4797fea-d253-355f9\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b4797fea-d253-355f9\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "terminal_original": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1798324200852,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b4797fea-d253-355f9\",\n  \"launch_nonce\": \"d62a3c0c53f49339acc3d60b2ff994da\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 476,\n      \"stored\": 476\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

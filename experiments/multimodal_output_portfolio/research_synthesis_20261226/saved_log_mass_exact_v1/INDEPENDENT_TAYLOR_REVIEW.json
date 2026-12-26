@@ -1,0 +1,32 @@
+{
+  "conclusion": "The proposed positive Taylor, geometric tail, inverse and dyadic-outward mass bounds are valid on the stated domain.",
+  "files_modified_in_frozen_profile": 0,
+  "new_scientific_calls": 0,
+  "proof": [
+    "Decode each finite saved binary64 log word ell as its exact real value; admit -3 <= ell <= 0 and put t=-ell.",
+    "S20=sum(k=0..20,t^k/k!), T21=t^21/21!. Every ratio after the degree-21 term is at most t/22 < 1. Thus S20 <= exp(t) <= S20+T21/(1-t/22).",
+    "S20 is positive, so reciprocation reverses the endpoints: L=1/(S20+tail) <= exp(ell) <= U=1/S20. For t=0, L=U=1.",
+    "At scale D=2^40 use floor(D*L)/D for the lower endpoint and ceil(D*U)/D for the upper endpoint. Summing these exact endpoints encloses each row's exact exponential mass.",
+    "A row is certified within [99/100,101/100] only if its entire lower/upper summed enclosure is inside that interval."
+  ],
+  "review_scope": "Independent exact mathematical proof review only; no new model/native/exp computation or qualification",
+  "reviewer": "/root/ndu_theory",
+  "schema": "ndu.saved-log-mass.interval-hand-review.v1",
+  "scope_limits": [
+    "This certifies exp of saved log-policy words interpreted as real numbers. It does not claim all NumPy exp/log operations or the original F64 policy normalization are exact.",
+    "For these rows CE_raw=CE_normalized-log(M)/eta holds exactly under the stated real-word semantics. The common-box proof can use its certified mass bound; fee-word rounding corrections remain separate.",
+    "The native C0 law is still the normalized saved raw event weights with actual saved increment difference. This log-policy certificate neither replaces that law nor sets its covariance to one.",
+    "The degree/domain contract is for the admitted individual log-policy rows. Accumulated path log masses need their own domain admission; they need not lie in [-3,0].",
+    "No actual per-row mass outcome is claimed in this mathematical review; root performs and preserves that exact evaluation separately."
+  ],
+  "source_result": {
+    "bytes": 1225529,
+    "path": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1/first_reference_q1/science/RESULT.json",
+    "sha256": "99b975018c6e8c9a97a3ff46ca6bebbfe4f0de24cb3ab5b4dc7fa562f44b11ef"
+  },
+  "special_words": [
+    "Negative infinity for an explicitly forced-zero action has exact exponential weight zero and must be handled separately, outside the finite t domain.",
+    "NaN, positive infinity and finite ell outside the declared interval must be rejected or handled under a separately proved bound.",
+    "Signed zero represents the same real zero; retain the original sign bit for provenance."
+  ]
+}
