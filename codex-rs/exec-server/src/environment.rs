@@ -1849,6 +1849,7 @@ mod tests {
             .await
             .expect_err("sandboxed read should require runtime paths");
 
+        assert_eq!(err.kind(), std::io::ErrorKind::Unsupported);
         assert_eq!(
             err.to_string(),
             "sandboxed filesystem operations require configured runtime paths"

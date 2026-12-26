@@ -1559,6 +1559,27 @@ fn websocket_close_error_is_already_closed(err: &TungsteniteError) -> bool {
 mod tests {
     use super::*;
 
+    #[test]
+    fn malformed_lifecycle_notification_reports_only_the_method() {
+        for method in [
+            "turn/started",
+            "item/started",
+            "item/completed",
+            "turn/completed",
+        ] {
+            let error = app_server_event_from_notification(JSONRPCNotification {
+                method: method.to_string(),
+                params: Some(serde_json::json!({"fixture": "not-an-event"})),
+            })
+            .expect_err("lifecycle notification must satisfy its protocol schema");
+            assert_eq!(error.kind(), ErrorKind::InvalidData);
+            assert_eq!(
+                error.to_string(),
+                format!("malformed critical App Server lifecycle notification: {method}")
+            );
+        }
+    }
+
     #[tokio::test]
     async fn shutdown_tolerates_worker_exit_after_command_is_queued() {
         let (command_tx, mut command_rx) = mpsc::channel(1);

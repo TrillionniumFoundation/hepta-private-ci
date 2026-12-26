@@ -424,6 +424,7 @@ The server returns JSON-RPC errors with these codes:
 - `-32600`: invalid request
 - `-32602`: invalid params
 - `-32603`: internal error
+- `-32005`: filesystem execution is unsupported; current helper and remote clients preserve the error kind without interpreting message text.
 - `-32012`: `fs/readFileAuthorized` exceeded its byte bound
 
 Authorized-read clients preserve the existing invalid-request code for
