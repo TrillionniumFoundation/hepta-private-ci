@@ -61,7 +61,6 @@ fn replacement(obligation: Obligation) -> RuntimeModuleSupervisorV1 {
     let mut candidate = old.clone();
     candidate.generation = generation(/*value*/ 2);
     candidate.implementation_digest = digest("new");
-    candidate.candidate_artifact_digest = digest("replacement");
     candidate.predecessor_generation = Some(old.generation);
     candidate.rollback_predecessor_digest = old.implementation_digest;
     candidate.state_class = RuntimeModuleStateClassV1::Stateless;
@@ -69,6 +68,7 @@ fn replacement(obligation: Obligation) -> RuntimeModuleSupervisorV1 {
     candidate.effect_scope.clear();
     let mut supervisor = RuntimeModuleSupervisorV1::new();
     supervisor.register_bootstrap(old).expect("old owner");
+    candidate.candidate_artifact_digest = topology_candidate(&supervisor).candidate_digest;
     supervisor
         .register_shadow_for_test(candidate, digest("selection"))
         .expect("selected shadow");
@@ -78,31 +78,38 @@ fn replacement(obligation: Obligation) -> RuntimeModuleSupervisorV1 {
     supervisor
 }
 
-fn stage_topology(supervisor: &mut RuntimeModuleSupervisorV1) -> Digest32 {
-    let candidate_digest = digest("replacement");
+fn topology_candidate(supervisor: &RuntimeModuleSupervisorV1) -> RuntimeTopologyCandidateV1 {
     let baseline = supervisor.topology();
-    supervisor.pending_topologies.insert(
-        candidate_digest,
-        RuntimeTopologyCandidateV1 {
-            proposal_digest: digest("proposal"),
-            candidate_id: id("candidate"),
-            candidate_digest,
-            baseline_generation: generation(/*value*/ 1),
-            candidate_generation: generation(/*value*/ 2),
-            selected_topology_digest: baseline.digest,
-            evaluation_digest: digest("evaluation"),
-            rollback_predecessor_digest: baseline.digest,
-            changed: true,
-            deltas: vec![RuntimeTopologyDeltaV1 {
-                module_id: id("owner"),
-                operation: RuntimeTopologyOperationV1::Replace,
-                related_module_ids: Vec::new(),
-                predecessor_digest: digest("old"),
-                candidate_digest: digest("new"),
-                evidence_digest: digest("evidence"),
-            }],
-        },
-    );
+    let mut candidate = RuntimeTopologyCandidateV1 {
+        proposal_digest: digest("proposal"),
+        candidate_id: id("candidate"),
+        candidate_digest: Digest32::ZERO,
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
+        selected_topology_digest: baseline.digest,
+        evaluation_digest: digest("evaluation"),
+        rollback_predecessor_digest: baseline.digest,
+        changed: true,
+        deltas: vec![RuntimeTopologyDeltaV1 {
+            module_id: id("owner"),
+            operation: RuntimeTopologyOperationV1::Replace,
+            related_module_ids: Vec::new(),
+            predecessor_digest: digest("old"),
+            candidate_digest: digest("new"),
+            evidence_digest: digest("evidence"),
+        }],
+    };
+    candidate.candidate_digest = candidate.content_digest().expect("bound topology content");
+    candidate.validate().expect("valid staged topology");
+    candidate
+}
+
+fn stage_topology(supervisor: &mut RuntimeModuleSupervisorV1) -> Digest32 {
+    let candidate = topology_candidate(supervisor);
+    let candidate_digest = candidate.candidate_digest;
+    supervisor
+        .pending_topologies
+        .insert(candidate_digest, candidate);
     candidate_digest
 }
 
@@ -260,7 +267,12 @@ fn checkpoint_restore_keeps_stateless_staged_fast_path() {
         serving,
     );
     let checkpoint = owner.checkpoint();
-    assert!(checkpoint.pending_promotions[0].witness.handoff_digest.is_zero());
+    assert!(
+        checkpoint.pending_promotions[0]
+            .witness
+            .handoff_digest
+            .is_zero()
+    );
     let mut restored = RuntimeModuleSupervisorV1::restore_checkpoint(checkpoint.clone())
         .expect("stateless readiness survives cold restore");
     assert_eq!(restored.checkpoint(), checkpoint);

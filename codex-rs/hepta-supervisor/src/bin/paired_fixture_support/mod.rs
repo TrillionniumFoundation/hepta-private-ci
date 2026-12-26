@@ -12,6 +12,7 @@ use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::path::PathBuf;
 use std::time::Duration;
+use std::time::Instant;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -169,15 +170,39 @@ fn run_matrix_child() -> Result<()> {
 pub(crate) fn read_fixture_request<T: serde::de::DeserializeOwned>(
     stream: UnixStream,
 ) -> Result<Option<(UnixStream, T)>> {
-    stream.set_read_timeout(Some(Duration::from_millis(/*millis*/ 200)))?;
-    stream.set_write_timeout(Some(Duration::from_millis(/*millis*/ 200)))?;
+    // Like the existing Unix socket fixtures, use FIONBIO rather than
+    // setsockopt: Darwin can reject socket options after the peer has closed.
+    stream.set_nonblocking(/*nonblocking*/ true)?;
+    let deadline = Instant::now() + Duration::from_millis(/*millis*/ 200);
     let mut reader = BufReader::new(stream);
     let mut frame = Vec::new();
-    match reader
-        .by_ref()
-        .take(MAX_CONTROL_FRAME_BYTES + 1)
-        .read_until(b'\n', &mut frame)
-    {
+    let read = loop {
+        if let Err(error) = remaining_fixture_budget(deadline) {
+            break Err(error);
+        }
+        // A nonblocking read can retain partial bytes before WouldBlock.
+        // The next attempt shares both the original bound and the deadline.
+        let remaining = MAX_CONTROL_FRAME_BYTES + 1 - frame.len() as u64;
+        match reader
+            .by_ref()
+            .take(remaining)
+            .read_until(b'\n', &mut frame)
+        {
+            Ok(count) => break remaining_fixture_budget(deadline).map(|_| count),
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                ) =>
+            {
+                if let Err(error) = wait_for_fixture_io(deadline) {
+                    break Err(error);
+                }
+            }
+            Err(error) => break Err(error),
+        }
+    };
+    match read {
         Ok(_) if frame.len() as u64 > MAX_CONTROL_FRAME_BYTES => {
             anyhow::bail!("fixture requires one bounded complete control frame")
         }
@@ -204,16 +229,55 @@ pub(crate) fn write_fixture_response(
 ) -> Result<()> {
     let mut payload = serde_json::to_vec(response)?;
     payload.push(b'\n');
-    // A probe may time out and close its stream while the fixture is
-    // replying. Only that connection is gone, not the listening child.
-    if let Err(error) = stream.write_all(&payload)
-        && !matches!(
-            error.kind(),
-            std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
-        )
-    {
-        return Err(error.into());
+    stream.set_nonblocking(/*nonblocking*/ true)?;
+    let deadline = Instant::now() + Duration::from_millis(/*millis*/ 200);
+    let mut written = 0;
+    while written < payload.len() {
+        remaining_fixture_budget(deadline)?;
+        match stream.write(&payload[written..]) {
+            Ok(0) => return Err(std::io::Error::from(std::io::ErrorKind::WriteZero).into()),
+            Ok(count) => written += count,
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                ) =>
+            {
+                wait_for_fixture_io(deadline)?;
+            }
+            // A probe may close while the fixture replies. Only that
+            // connection is gone, not the listening child.
+            Err(error)
+                if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
+                ) =>
+            {
+                return Ok(());
+            }
+            Err(error) => return Err(error.into()),
+        }
     }
+    remaining_fixture_budget(deadline)?;
+    Ok(())
+}
+
+fn remaining_fixture_budget(deadline: Instant) -> std::io::Result<Duration> {
+    deadline
+        .checked_duration_since(Instant::now())
+        .filter(|remaining| !remaining.is_zero())
+        .ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::TimedOut,
+                "paired fixture I/O deadline expired",
+            )
+        })
+}
+
+fn wait_for_fixture_io(deadline: Instant) -> std::io::Result<()> {
+    let remaining = remaining_fixture_budget(deadline)?;
+    std::thread::sleep(remaining.min(Duration::from_millis(/*millis*/ 1)));
+    remaining_fixture_budget(deadline)?;
     Ok(())
 }
 
@@ -228,3 +292,7 @@ fn prepare_fixture_socket(path: &Path) -> Result<()> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "io_tests.rs"]
+mod io_tests;
