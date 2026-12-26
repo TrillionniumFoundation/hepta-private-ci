@@ -52,7 +52,7 @@ class LaneAFoundationTruthTests(unittest.TestCase):
             entry["capabilityId"]: entry for entry in self.capability_map["entries"]
         }
         self.assertTrue(set(standalone).isdisjoint(flat_by_id))
-        self.assertEqual(len(mapped), 42)
+        self.assertEqual(len(mapped), 43)
         self.assertEqual(
             self.operations_capability_map["productCapabilityCoverageContribution"], 0
         )

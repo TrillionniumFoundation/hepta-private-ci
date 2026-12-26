@@ -274,7 +274,7 @@ def validate_capability_map(
         or value.get("closureScope") != "current executable capabilities only"
         or value.get("coverageScope") != "product_current_capabilities"
         or not isinstance(entries, list)
-        or value.get("entryCount") != 42
+        or value.get("entryCount") != 43
         or value.get("entryCount") != len(entries)
     ):
         raise VerificationError("capability evidence-map header mismatch")

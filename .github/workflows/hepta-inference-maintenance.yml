@@ -117,7 +117,7 @@ jobs:
         if: steps.execution.outputs.run_native == 'true'
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
-          tool: just@1.51.0,nextest@0.9.103
+          tool: just@1.51.0,nextest@0.9.146
       - name: Verify control and worker source bindings
         if: steps.execution.outputs.run_native == 'true'
         shell: bash
@@ -131,6 +131,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-types --test-threads 1
+      - name: Verify current journal bounds and recovery
+        if: steps.execution.outputs.run_native == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/journal-budget.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes -- --nocapture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-inference-records/reopen.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core reopens_exact_committed_state -- --nocapture --test-threads=1
       - name: Check control and worker strict lints
         if: steps.execution.outputs.run_native == 'true'
         shell: bash

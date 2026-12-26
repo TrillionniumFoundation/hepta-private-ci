@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lane": "LANE-A-FOUNDATION",
   "closureScope": "current executable capabilities only",
-  "entryCount": 42,
+  "entryCount": 43,
   "entries": [
     {
       "capabilityId": "platform.types.bounded-identity.v1",
@@ -398,7 +398,7 @@
         }
       ],
       "durability": "none",
-      "activation": "library_only",
+      "activation": "source_composed_product_callers",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
@@ -409,7 +409,9 @@
       "publicSymbols": [
         "NegotiationOffer",
         "WireCapabilities",
-        "negotiate"
+        "NegotiatedWire",
+        "negotiate",
+        "negotiate_strict"
       ],
       "sourceEvidence": [
         {
@@ -417,7 +419,8 @@
           "mustContain": [
             "const NEGOTIATION_MAGIC: [u8; 4] = *b\"HPTN\";",
             "pub fn negotiate(",
-            "METADATA_BOUND_DIGEST"
+            "effective_for",
+            "common_advertised_capabilities"
           ]
         }
       ],
@@ -426,6 +429,12 @@
           "path": "codex-rs/hepta-wire/src/version_tests.rs",
           "mustContain": [
             "negotiation_selects_highest_explicit_common_version"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/session_tests.rs",
+          "mustContain": [
+            "v1_session_does_not_report_v2_metadata_binding_as_effective"
           ]
         }
       ],
@@ -439,18 +448,21 @@
         }
       ],
       "durability": "none",
-      "activation": "library_only",
+      "activation": "source_composed_product_callers",
       "productionCaller": null,
       "receiptStatus": "native_workflow_required"
     },
     {
       "capabilityId": "platform.wire.schema-stream-boundary",
       "module": "platform.wire",
-      "summary": "schema admission, typed payload codec boundary and bounded streaming decode",
+      "summary": "schema admission, typed payload codec boundary, header-first streaming and negotiated-session decoding",
       "publicSymbols": [
         "SchemaRegistry",
         "PayloadCodec",
-        "StreamingDecoder"
+        "StreamingDecoder",
+        "StreamDecodeBatch",
+        "NegotiatedStreamingDecoder",
+        "LosslessStreamingDecoder"
       ],
       "sourceEvidence": [
         {
@@ -459,6 +471,21 @@
             "pub struct SchemaRegistry",
             "pub trait PayloadCodec",
             "pub fn decode_typed"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/managed_stream.rs",
+          "mustContain": [
+            "pub struct LosslessStreamingDecoder",
+            "pub struct StreamDecodeBatch",
+            "pub fn push_batch"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/session.rs",
+          "mustContain": [
+            "pub struct NegotiatedStreamingDecoder",
+            "VersionMismatch"
           ]
         },
         {
@@ -478,6 +505,13 @@
           ]
         },
         {
+          "path": "codex-rs/hepta-wire/src/managed_stream_tests.rs",
+          "mustContain": [
+            "every_chunk_boundary_preserves_the_same_valid_prefix_and_terminal_error",
+            "many_small_frames_stop_at_the_explicit_work_budget"
+          ]
+        },
+        {
           "path": "codex-rs/hepta-wire/src/stream_tests.rs",
           "mustContain": [
             "one_byte_chunks_do_not_dispatch_until_complete"
@@ -492,6 +526,19 @@
           ]
         },
         {
+          "path": "codex-rs/hepta-wire/src/managed_stream_tests.rs",
+          "mustContain": [
+            "invalid_header_never_copies_the_advertised_body",
+            "valid_prefix_and_terminal_error_are_reported_atomically"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/session_tests.rs",
+          "mustContain": [
+            "negotiated_v2_session_rejects_v1_frame_and_stays_poisoned"
+          ]
+        },
+        {
           "path": "codex-rs/hepta-wire/src/stream_tests.rs",
           "mustContain": [
             "oversized_advertised_payload_rejects_at_header_boundary"
@@ -499,8 +546,77 @@
         }
       ],
       "durability": "none",
-      "activation": "library_only",
+      "activation": "source_composed_product_callers",
       "productionCaller": null,
+      "receiptStatus": "native_workflow_required"
+    },
+    {
+      "capabilityId": "platform.wire.runtime-codex-v3-product-admission",
+      "module": "platform.wire",
+      "summary": "product-bound runtime.codex V3 admission through the normal inference-worker caller",
+      "publicSymbols": [
+        "CodexOperationIntentWireV3",
+        "encode_codex_operation_intent_wire_v3",
+        "decode_codex_operation_intent_wire_v3",
+        "adapt_product_wire_v3"
+      ],
+      "sourceEvidence": [
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire.rs",
+          "mustContain": [
+            "CODEX_OPERATION_INTENT_WIRE_SCHEMA_V3",
+            "pub fn adapt_product_wire_v3(",
+            "RequestBindingMismatch"
+          ]
+        }
+      ],
+      "positiveTests": [
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+          "mustContain": [
+            "wire_v3_round_trips_complete_product_binding_and_request_digest"
+          ]
+        }
+      ],
+      "negativeTests": [
+        {
+          "path": "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+          "mustContain": [
+            "wire_v3_rejects_missing_or_mutated_product_binding",
+            "ProductBindingUnsupported",
+            "wire_v3_rejects_frame_generation_different_from_product_binding",
+            "wire_v3_rejects_wrong_producer_duplicate_fields_and_expired_admission"
+          ]
+        }
+      ],
+      "durability": "none",
+      "activation": "source_composed_product_callers",
+      "productionCaller": "hepta-infer-worker-host.runtime-codex-v3",
+      "callerEvidence": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+          "mustContain": [
+            "let request_receipt = adapt_product_wire_v3(",
+            "Generation::new(self.config.generation)?"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+          "mustContain": [
+            "runtime_codex_product_caller_commits_one_authorized_terminal_turn"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "mustContain": [
+            "cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start",
+            "assert!(wire_admission < authority_claim);",
+            "assert!(revalidation < durable_stop);",
+            "assert!(durable_stop < final_use_entry);",
+            "assert!(final_use_entry < turn_start);"
+          ]
+        }
+      ],
       "receiptStatus": "native_workflow_required"
     },
     {

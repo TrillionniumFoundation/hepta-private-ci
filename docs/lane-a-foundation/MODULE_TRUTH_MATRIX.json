@@ -97,13 +97,14 @@
         "implementation": "versioned_v1_v2_codec",
         "durability": "none",
         "qualification": "boundary_property_cross_runtime_source_evidence",
-        "activation": "library_only",
+        "activation": "source_composed_product_callers",
         "acceptance": "not_granted"
       },
       "currentCapabilities": [
         "frozen HPTA V1 and metadata-bound HPTA V2 encode/decode",
         "explicit HPTN version and capability negotiation with fail-closed pinning",
-        "schema admission, typed payload codec boundary and bounded streaming decode"
+        "schema admission, typed payload codec boundary, header-first streaming and negotiated-session decoding",
+        "product-bound runtime.codex V3 admission through the normal inference-worker caller"
       ],
       "targetOnlyCapabilities": [
         "authenticated negotiation transcript and encoded-frame binding at the selected production transport",
@@ -117,8 +118,37 @@
             "pub use envelope::WireEnvelope;",
             "pub use envelope_v2::WireEnvelopeV2;",
             "pub use version::negotiate;",
+            "pub use session::NegotiatedStreamingDecoder;",
             "pub use schema::SchemaRegistry;",
-            "pub use stream::StreamingDecoder;"
+            "pub use stream::StreamingDecoder;",
+            "pub use managed_stream::StreamDecodeBatch;",
+            "pub use managed_stream::LosslessStreamingDecoder;"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-wire/src/managed_stream_tests.rs",
+          "mustContain": [
+            "valid_prefix_and_terminal_error_are_reported_atomically",
+            "invalid_header_never_copies_the_advertised_body"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-shadow-qualification/tests/support/cross_runtime_wire_bidirectional.rs",
+          "mustContain": [
+            "rust_python_bidirectional_session_negotiates_and_loads_typed_payload",
+            "duplicate critical field"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+          "mustContain": [
+            "adapt_product_wire_v3("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "mustContain": [
+            "cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start"
           ]
         },
         {
@@ -135,6 +165,10 @@
             "frame digest mismatch"
           ]
         }
+      ],
+      "namedProductCallers": [
+        "hepta-native-gateway.runtime-status",
+        "hepta-infer-worker-host.runtime-codex-v3"
       ]
     },
     {

@@ -38,18 +38,30 @@
       "kind": "transport_neutral_versioned_binary_frame",
       "source": [
         "codex-rs/hepta-wire/src/lib.rs",
+        "codex-rs/hepta-wire/src/session.rs",
+        "codex-rs/hepta-codex-adapter/src/wire.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
         "docs/lane-a-foundation/platform.wire/CURRENT_IMPLEMENTATION.md",
+        "docs/lane-a-foundation/platform.wire/WIRE_V1.md",
+        "docs/lane-a-foundation/platform.wire/WIRE_V2.md",
+        "docs/lane-a-foundation/platform.wire/NEGOTIATION_V1.md",
+        "docs/lane-a-foundation/platform.wire/RUNTIME_CODEX_V3.md",
         "docs/lane-a-foundation/platform.wire/HPTA_V1_CONFORMANCE.json",
         "docs/lane-a-foundation/platform.wire/HPTA_V2_CONFORMANCE.json",
-        "docs/lane-a-foundation/platform.wire/HPTN_V1_CONFORMANCE.json"
+        "docs/lane-a-foundation/platform.wire/HPTN_V1_CONFORMANCE.json",
+        "codex-rs/hepta-wire/src/managed_stream.rs",
+        "codex-rs/hepta-wire/src/stream.rs"
       ],
       "invariants": [
         "HPTA V1 bytes and payload-digest semantics remain frozen",
         "HPTA V2 binds schema producer generation lengths and payload in a domain-separated unkeyed frame digest",
-        "HPTN selects only an explicitly common locally implemented version and required capabilities fail closed",
-        "schema admission occurs before typed payload decode",
-        "stream decoder validates the fixed header before accepting advertised body size and buffers at most two maximum frames",
-        "successful negotiation or decode grants no transport acknowledgement authorization or external effect success"
+        "HPTN selects only an explicitly common locally implemented version and reports capabilities effective for that selection",
+        "live session decoding rejects a frame version different from the completed HPTN selection",
+        "schema admission and canonical producer checks occur before typed payload decode",
+        "explicit managed stream decoding admits the fixed header before body bytes preserves a valid prefix with a later terminal error and poisons after terminal failure",
+        "runtime.codex V2 remains product-unbound while V3 requires the complete App Server binding and preserves the domain request digest",
+        "successful negotiation decode or DTO admission grants no transport acknowledgement authorization or external effect success",
+        "legacy StreamingDecoder Result and read_frame remain compatibility APIs; managed prefix/error and strict-offer policy is selected explicitly"
       ]
     },
     {
