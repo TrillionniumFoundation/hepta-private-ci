@@ -510,3 +510,34 @@ fn selected_event_cancelled_usage_then_grace_terminal_keeps_original_stop() {
     assert!(value.terminal_observed);
     assert!(!value.succeeded());
 }
+
+#[test]
+fn distinct_item_ids_preserve_identical_message_text() {
+    let mut output = output();
+    let mut messages = NativeTurnObservation::new(binding());
+    observe_for_test(
+        &mut messages,
+        &mut output,
+        ServerNotification::ItemStarted(ItemStartedNotification {
+            item: message("first", ""),
+            thread_id: "thread-a".to_string(),
+            turn_id: "turn-a".to_string(),
+            started_at_ms: 0,
+        }),
+    )
+    .unwrap();
+    observe_for_test(&mut messages, &mut output, delta("second", "same")).unwrap();
+    observe_for_test(
+        &mut messages,
+        &mut output,
+        completed("first", "same"),
+    )
+    .unwrap();
+    observe_for_test(
+        &mut messages,
+        &mut output,
+        completed("second", "same"),
+    )
+    .unwrap();
+    assert_eq!(output.output, "samesame");
+}
