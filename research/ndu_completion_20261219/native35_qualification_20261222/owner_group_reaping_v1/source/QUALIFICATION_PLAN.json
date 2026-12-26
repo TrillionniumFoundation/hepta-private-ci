@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.native35.owner-group-qualification-plan.v1",
+  "status": "source_only_not_executed",
+  "approvals_and_dispatch": "Root only; this is not an approved H request",
+  "parent": {
+    "owner_blob": "add9c9520cfbf54fa8cacab0e5a03dda94cb9120",
+    "owner_sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d",
+    "negative_actual_commit": "df848197c557fc08e152f73c3f1cce202d92eaf5",
+    "negative_H": "1a2b0955cde-d253-2c1b8"
+  },
+  "roots": {
+    "source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/owner_group_source_v1",
+    "output": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/owner_group_qualification_v1",
+    "old_byte_inputs": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py"
+  },
+  "sources": [
+    {
+      "relative": "research/ndu_completion_20261219/native35_qualification_20261222/owner_group_reaping_v1/owned_command.py",
+      "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+      "lines": 377,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "research/ndu_completion_20261219/native35_qualification_20261222/owner_group_reaping_v1/owner_group_child.py",
+      "blob_sha": "6bd0aea8cab067b4f5aba3966391601c1eaa587d",
+      "bytes": 1832,
+      "sha256": "d29daaf7c73178c06ea5f556208f1b89af6923450734e163ac5484eaf258d344",
+      "lines": 55,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "research/ndu_completion_20261219/native35_qualification_20261222/owner_group_reaping_v1/owner_group_cases.py",
+      "blob_sha": "48dc05fe90a78ddfc8fcb59898c855d6a59744c5",
+      "bytes": 14701,
+      "sha256": "c979fae134b95c16aa1ee6fef422157ee8ea2e60f81a79c3e1cdd35f4a862598",
+      "lines": 259,
+      "full_readback": "full_equal"
+    }
+  ],
+  "unchanged_dependency": {
+    "blob_sha": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+    "bytes": 9535,
+    "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+  },
+  "proposed_request": {
+    "host": "rog",
+    "program": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/owner_group_source_v1/owner_group_cases.py"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/owner_group_source_v1",
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "idempotency_key": "ndu-native35-owner-group-cases-282018167c22-v1",
+    "actual_H": null,
+    "interpreter_actual_pin": null
+  },
+  "fixed_cases": [
+    {
+      "name": "direct_success",
+      "mode": "direct",
+      "owner_expected_pass": true,
+      "expected_first": null,
+      "descendants_reaped": 0,
+      "prior_flag": 0
+    },
+    {
+      "name": "adopt_waitable_zombie",
+      "mode": "zombie",
+      "owner_expected_pass": true,
+      "expected_first": null,
+      "descendants_reaped": 1,
+      "prior_flag": 0,
+      "setup": "real waitid(WEXITED|WNOWAIT) proves unreaped child before direct parent exits"
+    },
+    {
+      "name": "adopt_natural_later_exit",
+      "mode": "delayed",
+      "owner_expected_pass": true,
+      "expected_first": null,
+      "descendants_reaped": 1,
+      "prior_flag": 0
+    },
+    {
+      "name": "live_descendant_stays_failure",
+      "mode": "live",
+      "owner_expected_pass": false,
+      "expected_first": "child_group_not_empty",
+      "cleanup_descendant_expected_status": -9,
+      "prior_flag": 0
+    },
+    {
+      "name": "nonzero_stays_failure",
+      "mode": "nonzero",
+      "owner_expected_pass": false,
+      "expected_first": "child_exit_nonzero",
+      "direct_returncode": 7,
+      "cleanup_descendant_expected_status": -9,
+      "prior_flag": 0
+    },
+    {
+      "name": "pipe_timeout_stays_failure",
+      "mode": "pipe",
+      "owner_expected_pass": false,
+      "expected_first": "absolute_deadline",
+      "direct_returncode": 0,
+      "cleanup_descendant_expected_status": -9,
+      "prior_flag": 0,
+      "command_seconds": 2
+    },
+    {
+      "name": "unrelated_child_and_prior_one",
+      "mode": "zombie",
+      "owner_expected_pass": true,
+      "expected_first": null,
+      "descendants_reaped": 1,
+      "prior_flag": 1,
+      "extra_child": "different PGID, status17 held waitable; only qualifier exact-PID wait may reap"
+    }
+  ],
+  "finite_work": {
+    "owner_calls": 7,
+    "expected_returns": 4,
+    "expected_designated_failures": 3,
+    "Popen_leaders": 7,
+    "child_forks": 6,
+    "unrelated_forks": 1,
+    "total_process_creations": 14,
+    "max_child_alarm_seconds": 12,
+    "model_calls": 0,
+    "Cargo_calls": 0,
+    "original_Rust_tests": 0,
+    "original_CLI8_reruns": 0,
+    "owner_prctl_per_call_cap": 8,
+    "oracle_prctl_cap": 24,
+    "total_prctl_call_cap": 80,
+    "group_waitpid_per_call_cap": 2048,
+    "total_group_waitpid_cap": 14336,
+    "reaped_events_per_call_cap": 256,
+    "total_reaped_events_cap": 1792
+  },
+  "IO": {
+    "application_file_read_cap_bytes": 4194304,
+    "application_file_read_call_cap": 1024,
+    "pre_import_reserved_bytes": 29524,
+    "possible_returned_stdout_reserved_bytes": 3584,
+    "bio_read_cap": 4161196,
+    "bio_read_call_cap": 1014,
+    "application_file_write_cap_bytes": 2097152,
+    "pipe_logs_reserved_bytes": 7168,
+    "bio_write_cap": 2089984,
+    "each_stdout_or_stderr_cap": 512,
+    "each_receipt_read_cap": 131072,
+    "result_cap": 262144,
+    "source_file_cap": 65536,
+    "output_members_max": 36,
+    "normal_explicit_file_opens_static": 80,
+    "scope": "explicit application file reads/writes; process streams are separately retained under original Owner caps; Python loader/kernel work is not claimed to have these file-call counts"
+  },
+  "outputs": {
+    "per_case": [
+      ".argv.json",
+      ".stdin.bin",
+      ".stdout.bin",
+      ".stderr.bin",
+      ".receipt.json"
+    ],
+    "summary": "RESULT.json",
+    "all_create_only": true,
+    "no_delete_or_overwrite": true,
+    "source_before_after": 4,
+    "failed_cases_and_prefix": "retained; unexpected error stops later cases; no retry",
+    "entry_before_output_failure": "H failure/streams only; pre-existing output is never written",
+    "unknown_old_residual_type": "unchanged"
+  },
+  "limits_and_followup": [
+    "No current CLI8 source/RESULT/receipt is replaced. No existing test binary or source tree changes.",
+    "Natural reaping consumes min(original command deadline, now+5s). Cleanup uses original 5s window, including pipe drain/direct wait; one final nonblocking round is allowed after that window has been consumed.",
+    "No extra success is obtained by SIGKILL. Prior natural/nonzero/deadline first_error remains set even when cleanup reaps successfully.",
+    "The function API and original worker_checks validation remain compatible; a CLI9 source freeze must bind the new Owner hash and its new ctypes dependency.",
+    "Root must bind the actual Python/ctypes/libffi/libc environment and exact deployed files before H. Existing compiler/runtime evidence is not silently expanded to unobserved mappings.",
+    "A successful seven-case qualification does not prove future Rust/AppServer closure. CLI9 must use its original fixed actual artifacts and every old close gate.",
+    "No waitpid(-1), process-table scan, generic descendant killer, or handling of escaped process groups is added."
+  ]
+}
