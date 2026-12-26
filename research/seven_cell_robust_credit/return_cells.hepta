@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v8 realized_return
+exports(return_accumulate,return_choose)
+fn return_accumulate(before:u64,leaf:u64,index:u64) -> (u64) effects(trap) entry(entry)
+block entry(before:u64,leaf:u64,index:u64)
+  count:u64 = const() {"value":48}
+  ok:bool = compare.lt(index,count)
+  branch ok bounded(before,leaf,index) invalid()
+block bounded(sum:u64,item:u64,step:u64)
+  unit:u64 = const() {"value":20971520000}
+  cap:u64 = int.mul.checked(unit,step)
+  a:bool = compare.le(sum,cap)
+  b:bool = compare.le(item,unit)
+  valid:bool = bool.and(a,b)
+  branch valid add(sum,item) invalid()
+block add(previous:u64,value:u64)
+  total:u64 = int.add.checked(previous,value)
+  ret(total)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn return_choose(total:u64,count:u64,proposal:u64,limit:u64) -> (u64) effects(trap) entry(entry)
+block entry(total:u64,count:u64,proposal:u64,limit:u64)
+  forest:u64 = const() {"value":48}
+  threshold:u64 = const() {"value":503316480000}
+  maximum:u64 = const() {"value":1006632960000}
+  largest:u64 = const() {"value":4095}
+  a:bool = compare.eq(count,forest)
+  b:bool = compare.le(total,maximum)
+  c:bool = compare.le(proposal,limit)
+  d:bool = compare.le(limit,largest)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid choose(total,threshold,proposal) invalid()
+block choose(score:u64,cut:u64,mask:u64)
+  win:bool = compare.gt(score,cut)
+  zero:u64 = const() {"value":0}
+  out:u64 = select(win,mask,zero)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
