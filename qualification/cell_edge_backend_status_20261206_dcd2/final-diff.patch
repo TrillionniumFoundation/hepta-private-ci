@@ -1,0 +1,195 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_edge.rs b/codex-rs/hepta-neuron/src/cell_edge.rs
+index e8cc82a..6708fa4 100644
+--- a/codex-rs/hepta-neuron/src/cell_edge.rs
++++ b/codex-rs/hepta-neuron/src/cell_edge.rs
+@@ -204,7 +204,30 @@ impl<D: SharedEncoderDriver> SharedEncoderDriver for CellEdgeEncoderV1<D> {
+             let batch = self
+                 .base
+                 .encode_for_cells(&inner, std::slice::from_ref(&self.base_cell))
+-                .map_err(|_| SharedEncoderDriverError::Rejected)?;
++                .map_err(|error| match error {
++                    // Preserve backend uncertainty so the surrounding action
++                    // owner can retain its original attempt and fence reuse.
++                    SharedEncoderError::Driver(error) => error,
++                    SharedEncoderError::EmptyDigest(_)
++                    | SharedEncoderError::RequestBindingMismatch
++                    | SharedEncoderError::InputDigestMismatch
++                    | SharedEncoderError::EncoderBindingMismatch
++                    | SharedEncoderError::GenerationMismatch
++                    | SharedEncoderError::EmptyInput
++                    | SharedEncoderError::InputLimitExceeded(_)
++                    | SharedEncoderError::EmptyCells
++                    | SharedEncoderError::CellLimitExceeded(_)
++                    | SharedEncoderError::DuplicateCellId(_)
++                    | SharedEncoderError::OutputDigestMismatch
++                    | SharedEncoderError::EmptyOutput
++                    | SharedEncoderError::OutputLimitExceeded(_)
++                    | SharedEncoderError::InputRangeViolation
++                    | SharedEncoderError::OutputRangeViolation
++                    | SharedEncoderError::InvalidFeatureWidth(_)
++                    | SharedEncoderError::OutputWidthMismatch { .. } => {
++                        SharedEncoderDriverError::Rejected
++                    }
++                })?;
+             let mut values = batch.feature_vector_q24().to_vec();
+             if values.len() != self.binding.input_width {
+                 return Err(SharedEncoderDriverError::Rejected);
+diff --git a/codex-rs/hepta-neuron/src/cell_edge_tests.rs b/codex-rs/hepta-neuron/src/cell_edge_tests.rs
+index 0e951f6..4c99d7b 100644
+--- a/codex-rs/hepta-neuron/src/cell_edge_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_edge_tests.rs
+@@ -3,6 +3,7 @@ use std::sync::Arc;
+ use std::sync::atomic::AtomicUsize;
+ use std::sync::atomic::Ordering;
+ 
++use crate::CellEdgeTopologyV1;
+ use crate::SharedFeatureBatchV1;
+ use crate::canonical_cell_head_digest_v1;
+ use crate::canonical_shared_encoder_input_digest_v1;
+@@ -70,8 +71,8 @@ fn artifact_source(head: CellHeadV1) -> CellEdgeSourceV1 {
+     }
+ }
+ 
+-fn encode(
+-    owner: &mut SharedEncoderOwnerV1<CellEdgeEncoderV1<Identity>>,
++fn encode<D: SharedEncoderDriver>(
++    owner: &mut SharedEncoderOwnerV1<CellEdgeEncoderV1<D>>,
+     cell: &StableId,
+     values: Vec<i64>,
+ ) -> Result<SharedFeatureBatchV1, SharedEncoderError> {
+@@ -253,3 +254,135 @@ fn wrong_base_width_and_abstaining_upstream_retain_failed_call_costs() {
+ 
+ #[path = "cell_edge_selection_tests.rs"]
+ mod selection;
++
++struct FailedBackend {
++    calls: Arc<AtomicUsize>,
++    error: SharedEncoderDriverError,
++}
++
++impl SharedEncoderDriver for FailedBackend {
++    fn encode(
++        &mut self,
++        _: &SharedEncoderRequestV1,
++    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        self.calls.fetch_add(1, Ordering::SeqCst);
++        Err(self.error)
++    }
++}
++
++#[test]
++fn edge_preserves_backend_status_and_counts_failed_work_for_both_topologies() {
++    for error in [
++        SharedEncoderDriverError::Unavailable,
++        SharedEncoderDriverError::Rejected,
++        SharedEncoderDriverError::Indeterminate,
++    ] {
++        for topology in [CellEdgeTopologyV1::Direct, CellEdgeTopologyV1::Relu] {
++            let calls = Arc::new(AtomicUsize::new(0));
++            let original = base(&calls);
++            let source = match topology {
++                CellEdgeTopologyV1::Direct => CellEdgeSourceV1::Direct { input_width: 1 },
++                CellEdgeTopologyV1::Relu => artifact_source(head(
++                    "numeric-upstream",
++                    original.encoder_digest(),
++                    original.generation(),
++                    vec![vec![Q], vec![0], vec![0]],
++                )),
++            };
++            let backend = SharedEncoderOwnerV1::new(
++                original.encoder_digest(),
++                original.generation(),
++                FailedBackend {
++                    calls: Arc::clone(&calls),
++                    error,
++                },
++            )
++            .unwrap();
++            let driver = CellEdgeEncoderV1::new(backend, source).unwrap();
++            let mut owner = driver.into_owner(Generation::new(3).unwrap()).unwrap();
++            let cell = StableId::new("downstream").unwrap();
++            assert_eq!(
++                encode(&mut owner, &cell, vec![Q]),
++                Err(SharedEncoderError::Driver(error))
++            );
++            let mut cost = owner.into_driver().cost().clone();
++            cost.construction_nanos = 0;
++            cost.elapsed_nanos = 0;
++            assert_eq!(
++                cost,
++                CellEdgeCostV1 {
++                    calls: 1,
++                    base_owner_attempts: 1,
++                    failed_calls: 1,
++                    ..CellEdgeCostV1::default()
++                }
++            );
++            assert_eq!(calls.load(Ordering::SeqCst), 1);
++        }
++    }
++}
++
++#[test]
++fn edge_indeterminacy_keeps_outer_action_head_fenced_without_redispatch() {
++    use crate::CellActionHeadErrorV1;
++    use crate::CellActionHeadPortV1;
++    use crate::CellActionHeadRequestV1;
++    use crate::CellActionHeadSpecV1;
++    use crate::FrozenCellActionHeadV1;
++
++    let calls = Arc::new(AtomicUsize::new(0));
++    let original = base(&calls);
++    let backend = SharedEncoderOwnerV1::new(
++        original.encoder_digest(),
++        original.generation(),
++        FailedBackend {
++            calls: Arc::clone(&calls),
++            error: SharedEncoderDriverError::Indeterminate,
++        },
++    )
++    .unwrap();
++    let edge =
++        CellEdgeEncoderV1::new(backend, CellEdgeSourceV1::Direct { input_width: 1 }).unwrap();
++    let owner = edge.into_owner(Generation::new(3).unwrap()).unwrap();
++    let artifact = CellHeadArtifactV1::from_head(head(
++        "downstream",
++        owner.encoder_digest(),
++        owner.generation(),
++        vec![vec![Q], vec![0], vec![0]],
++    ))
++    .to_bytes()
++    .unwrap();
++    let profile = Digest32::of_bytes(b"edge-source-profile");
++    let spec = CellActionHeadSpecV1 {
++        artifact_digest: Digest32::of_bytes(&artifact),
++        source_profile_digest: profile,
++        source_input_width: 5,
++        candidate_ids: vec![StableId::new("action").unwrap()],
++    };
++    let mut port = FrozenCellActionHeadV1::from_bytes(&artifact, spec, owner).unwrap();
++    let request = CellActionHeadRequestV1 {
++        request_id: StableId::new("original-request").unwrap(),
++        binding_digest: port.binding().binding_digest,
++        source_cell_id: StableId::new("observe").unwrap(),
++        source_evidence_digest: Digest32::of_bytes(b"original-observation"),
++        source_profile_digest: profile,
++        input_digest: canonical_shared_encoder_input_digest_v1(&[Q, 0, 0, 0, 0]),
++        input_q24: vec![Q, 0, 0, 0, 0],
++    };
++    let attempt = port.execute(&request);
++    assert_eq!(
++        attempt.outcome,
++        Err(CellActionHeadErrorV1::Encoder(SharedEncoderError::Driver(
++            SharedEncoderDriverError::Indeterminate
++        )))
++    );
++    assert_eq!(port.execute(&request), attempt);
++    let mut next = request.clone();
++    next.request_id = StableId::new("another-request").unwrap();
++    assert_eq!(
++        port.execute(&next).outcome,
++        Err(CellActionHeadErrorV1::DispatchFenced)
++    );
++    assert_eq!(port.last_attempt(), Some(&attempt));
++    assert_eq!(calls.load(Ordering::SeqCst), 1);
++}

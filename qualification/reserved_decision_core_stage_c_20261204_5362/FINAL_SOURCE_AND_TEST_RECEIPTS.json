@@ -1,0 +1,303 @@
+{
+  "actual_runs": {
+    "ledger": {
+      "child_system_cpu_seconds": 3.173255,
+      "child_user_cpu_seconds": 22.430766000000002,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "command_wall_seconds": 50.83251151884906,
+      "exit_code": 0,
+      "nextest_selection_and_summary": [
+        "Starting 151 tests across 1 binary (1 test skipped)",
+        "Summary [  42.486s] 151 tests run: 151 passed (1 slow), 1 skipped"
+      ]
+    },
+    "old-ledger": {
+      "child_system_cpu_seconds": 6.204092,
+      "child_user_cpu_seconds": 52.832883,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "command_wall_seconds": 159.3656020888593,
+      "exit_code": 100,
+      "nextest_selection_and_summary": [
+        "Starting 151 tests across 1 binary (1 test skipped)",
+        "Summary [ 136.357s] 151 tests run: 150 passed (1 slow), 1 failed, 1 skipped"
+      ]
+    },
+    "relation": {
+      "child_system_cpu_seconds": 166.437898,
+      "child_user_cpu_seconds": 1424.3917139999999,
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "command_wall_seconds": 829.644759597024,
+      "exit_code": 0,
+      "nextest_selection_and_summary": [
+        "Starting 8 tests across 1 binary",
+        "Summary [   3.523s] 8 tests run: 8 passed, 0 skipped"
+      ]
+    }
+  },
+  "actual_tests": {
+    "ledger": {
+      "elapsed_test_seconds": "42.486",
+      "errors": 0,
+      "failed_names": [],
+      "failures": 0,
+      "path": "gate-evidence-v3/ledger.junit.xml",
+      "required_names": [
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_is_unique_original_history_and_survives_cold_replay",
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_requires_exact_ancestry_and_original_authenticated_identity",
+        "input_reservation_tests::reserved_decision_tests::legacy_consumers_cannot_drop_reserved_decision_ancestry",
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_codec_is_bounded_and_rejects_recursive_or_wrong_nested_tags",
+        "input_reservation_tests::reserved_decision_tests::durable_reserved_decision_recovers_exact_anchors_without_new_execution_authority"
+      ],
+      "sha256": "09afc7029cb48b44bac852132ea64470bc0fef41cc4fb1a2d76660a2f9a2cb09",
+      "skipped_nodes": 0,
+      "testcases": 151,
+      "timestamp": "2026-12-05T03:04:54.095-05:00",
+      "unique_testcases": 151
+    },
+    "original_failed_ledger": {
+      "elapsed_test_seconds": "136.357",
+      "errors": 0,
+      "failed_names": [
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_is_unique_original_history_and_survives_cold_replay"
+      ],
+      "failures": 1,
+      "path": "gate-evidence/ledger.junit.xml",
+      "required_names": [
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_is_unique_original_history_and_survives_cold_replay",
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_requires_exact_ancestry_and_original_authenticated_identity",
+        "input_reservation_tests::reserved_decision_tests::legacy_consumers_cannot_drop_reserved_decision_ancestry",
+        "input_reservation_tests::reserved_decision_tests::reserved_decision_codec_is_bounded_and_rejects_recursive_or_wrong_nested_tags",
+        "input_reservation_tests::reserved_decision_tests::durable_reserved_decision_recovers_exact_anchors_without_new_execution_authority"
+      ],
+      "sha256": "3292fe53e27f89416088155228e39a1bc7d1ed3ae3f70f0a9d63fce7e52c0797",
+      "skipped_nodes": 0,
+      "testcases": 151,
+      "timestamp": "2026-12-04T22:36:56.278-05:00",
+      "unique_testcases": 151
+    },
+    "relation": {
+      "elapsed_test_seconds": "3.523",
+      "errors": 0,
+      "failed_names": [],
+      "failures": 0,
+      "path": "gate-evidence-v3/relation.junit.xml",
+      "required_names": [
+        "real_owner_relation_preserves_distinct_commitments_and_canonical_order",
+        "incomplete_duplicate_extra_and_other_dataset_relations_are_rejected",
+        "dataset_records_and_original_decision_support_cannot_be_substituted",
+        "actual_replay_revision_scope_consumer_and_owner_are_exact",
+        "signatures_roles_and_validity_windows_are_checked_by_existing_verifier",
+        "valid_signatures_cannot_borrow_a_changed_generator_identity",
+        "current_memory_replay_does_not_turn_a_reservation_into_a_decision",
+        "training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry"
+      ],
+      "sha256": "7f7727d4d438893abc1a6cd78ad353f29e5aa7d2e1133185bdfb28c524377aaf",
+      "skipped_nodes": 0,
+      "testcases": 8,
+      "timestamp": "2026-12-05T03:21:15.749-05:00",
+      "unique_testcases": 8
+    }
+  },
+  "actual_worktree_matches_final_tree": true,
+  "boundary": "pure core V3 exact reservation ancestry, encoding/revocation and old consumer profile fencing; no production V3 signature, sealed worker completion or training/reward authority",
+  "existing_ignored_ledger_tests_not_executed": 1,
+  "final_fix": {
+    "exit_code": 0,
+    "frozen_fourteen_unchanged": true,
+    "original_source_unchanged_field": false,
+    "restored_before_final_format": true,
+    "temporary_unrelated_changes": {
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs": {
+        "final_matches_original": true,
+        "final_sha256": "8e6a4ce07ceb2d487b0376d2c6fba91d70dea14a63715d4f6ace4126f3f6cb4c",
+        "mechanical_sha256": "c04ad627bc6b1b6f2673a04ad6723433d4363b55ad1a1abbd8aca252e2e79451"
+      },
+      "codex-rs/hepta-agentd/src/cognitive_context.rs": {
+        "final_matches_original": true,
+        "final_sha256": "b558d5aca7fad33cd1b7adaa97df23fd4df90efcb8a2f0ecb797216a0a3730e3",
+        "mechanical_sha256": "a5ef3ac5d831945ac893dd10a40f8b1dfe3b4f1983ae1cd62c24f969fada7172"
+      }
+    }
+  },
+  "final_format": {
+    "exit_code": 0,
+    "source_unchanged": true
+  },
+  "fixture_repair": {
+    "after_sha256": "a83268c5a380384ea9a00a1909c3ecc65dc5c47e440a62070488c97961d0c0a8",
+    "before_sha256": "b75e29b72bebbc256606ed0cc2de76a7f3db961b395dc0efa80b8fd65c7cbc45",
+    "inserted_line": "    other.record_id = id(\"other-decision\");\n",
+    "original_failed_job": "1a244465c29-e37d-d308",
+    "path": "codex-rs/hepta-learning-ledger/src/reserved_decision_tests.rs",
+    "production_source_changed": false
+  },
+  "frozen_files": [
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "sha": "7f592b3aa6b9a64eebed4fdb827ee9aa42bfca63",
+      "sha256": "0be0da55f40ae87bfcb1785b174d70ed1b1fac084ce480ac328d1556935fef5d",
+      "size": 12115,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/checkpoint.rs",
+      "sha": "6bec7929a4ee4e2ec42fd17434e09c8c0969bb53",
+      "sha256": "b75a7b35fc169a1216ce728ac32fb6c12090c8d709abd36732e1c8a1dd7776b1",
+      "size": 8238,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/durable_codec.rs",
+      "sha": "a82d4d66f9d0cb63e0139510ba943757466653ce",
+      "sha256": "7fb5b4b03b721c2e3abd34e8feec4b22a8159f92ec637d05f6735061e448ef40",
+      "size": 16018,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/error.rs",
+      "sha": "1f548dfac8cbbcbc7c26195ad978031063bc1402",
+      "sha256": "95d60bdf01e2e1fea83f800a02df7655bc05ee3f8cfa6885d81847e0d7338538",
+      "size": 14408,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/input_reservation_tests.rs",
+      "sha": "ea20f25a20c1eb36fe26578345ddf657f944972e",
+      "sha256": "85298b6ce0944dedd576fe66a6251c3fe1e7d6580d6807be9c28be638a0a5b4d",
+      "size": 17585,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+      "sha": "37bd293c6f0f957f6ea0f9e8fef599d1e3fa171c",
+      "sha256": "aefa06dc6c4118bc7bad9459e43d9d7539db3ab90a8f230f0355f1ab65a8c7bb",
+      "size": 66794,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "sha": "094174f1cb1c65516fc177015dce93e5025c33ab",
+      "sha256": "4b45a7840ca597b2d974073c8052e3c8ace583cefdaed34373b83ca3881d7b83",
+      "size": 9010,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+      "sha": "ba5d02a2c8e0c4ffb8f079560a97726438ff5926",
+      "sha256": "106a53df75c89922e61c698f8725bc0eb5a4bbbf05e3e7f1e6db351f6c61ca05",
+      "size": 12902,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "sha": "d7fddd168d1cb5a8492666f18ceee55b19fde646",
+      "sha256": "19e956b98d39dde2214b1aaa256e6e5bbfc231cc8831b801dedd4c44c5481d9b",
+      "size": 49022,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/reserved_decision.rs",
+      "sha": "20a3d6f1cd62d0d0e934a045f5bb4f7e9cf72b60",
+      "sha256": "8a2199c043004b38f2c8f92678ac58e1539020a6a1f2919caadfa09cbd02fe9a",
+      "size": 4134,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/reserved_decision_codec.rs",
+      "sha": "14b77420d98cee9c6057b3dad936214ddf3c9442",
+      "sha256": "cf774b44159697eefe84192edffce3f8bc30541e26da7986e9ec44958c995184",
+      "size": 1706,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/reserved_decision_core.rs",
+      "sha": "857ea704f25918aca76964903d29a7d6ca3ee5d2",
+      "sha256": "b01c181eab45bef78a282ac41b104ac9a264621c51fa2efd806b09d8e1753961",
+      "size": 4371,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "codex-rs/hepta-learning-ledger/src/reserved_decision_tests.rs",
+      "sha": "57342135f9722443ff5b030c6dcde1e0caac58f5",
+      "sha256": "a83268c5a380384ea9a00a1909c3ecc65dc5c47e440a62070488c97961d0c0a8",
+      "size": 12941,
+      "type": "blob"
+    },
+    {
+      "mode": "100644",
+      "path": "qualification/reserved_decision_core_stage_c_20261204_5362/README.zh-CN.md",
+      "sha": "5f4d49a0178d142aee5eab641ec42a86fc9d4d48",
+      "sha256": "ddd15732659287d60f1fbd4fd414853c5728e6ff1c6cec5a021639ec374a2ba6",
+      "size": 3396,
+      "type": "blob"
+    }
+  ],
+  "frozen_native_tree": "65af794fa946ac569aba6afea3c052c12d2bb3a8",
+  "independent_verification_only": true,
+  "junit_skipped_nodes_in_actual_cases": 0,
+  "native_entries": 11798,
+  "no_new_tests_or_target_access": true,
+  "original_success_jobs": {
+    "finish": "1a2454c0e4f-e37d-e451",
+    "fixture_repair": "1a245317585-e37d-e0f9",
+    "ledger": "1a2453bd204-e37d-e215",
+    "relation": "1a2453e61e5-e37d-e290"
+  },
+  "schema": "hepta.reserved-decision-core.actual-native-evidence-summary.v1",
+  "tests_rerun_after_final_fix_fmt": false,
+  "unknown_launch": {
+    "diagnosis_job": "1a245353342-e37d-e14b",
+    "explicit_continuation_job": "1a24538a1da-e37d-e1a6",
+    "observation": "Original remote job directory/unit and output evidence absent; retained original reconciliation file",
+    "original_job": "1a245322697-e37d-e111",
+    "state": "launch_unknown; not reclassified"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.native-provider-failure-diagnostic-qualification.v1",
+  "base_head": "780177fcc42ea65f4410d14116d9c342ab3dc871",
+  "base_tree": "ddf853e51f8ec459b81dc8c7804b140f361fc3da",
+  "source": "/Users/qianqi/hepta-live-dcd208/provider-failure-780177fc-01/source",
+  "target": "/Users/qianqi/hepta-live-dcd208/provider-failure-780177fc-01/target",
+  "allowed_paths": [
+    "codex-rs/hepta-infer-worker-host/src/operator_action_sample.rs",
+    "codex-rs/hepta-infer-worker-host/src/operator_runtime.rs",
+    "codex-rs/hepta-infer-worker-host/tests/native_operator_binary.rs"
+  ],
+  "real_provider_calls": 0,
+  "synthetic_failure_expected": "one insufficient_quota SSE -> failed native terminal -> original output retained, zero pair/update and no replay",
+  "new_test_count": 1,
+  "stages": [
+    {
+      "name": "fmt-before",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.30105750006623566,
+      "child_user_seconds": 0.14437,
+      "child_system_seconds": 0.149988
+    },
+    {
+      "name": "failed-terminal-test",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--test",
+        "native_operator_binary",
+        "-E",
+        "test(native_operator_failed_terminal_preserves_original_output_without_capture_or_retry)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 159.6049115830101,
+      "child_user_seconds": 252.707118,
+      "child_system_seconds": 19.37613
+    },
+    {
+      "name": "scoped-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--locked",
+        "--offline",
+        "--bin",
+        "hepta-operator-self-imitation",
+        "--test",
+        "native_operator_binary"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 63.532597000012174,
+      "child_user_seconds": 99.616938,
+      "child_system_seconds": 10.845256
+    },
+    {
+      "name": "fmt-after",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.9663892078679055,
+      "child_user_seconds": 0.5181759999999827,
+      "child_system_seconds": 0.9841879999999996
+    }
+  ],
+  "verified_tracked": 12413,
+  "input_bytes_modes_preserved_and_mtime_refreshed": true,
+  "helper_codex_sha256": "fbf01c0720790d5f3a32adb6ec9fc19d2c11dc32edd187c2206e7862551f659c",
+  "test_passed": true,
+  "final_candidate_sources": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/operator_action_sample.rs",
+      "mode": "100644",
+      "git_blob_sha1": "d491972e852b0943eca1ab052c99f8d9db170375",
+      "sha256": "d0543bf52636493035625456070d8b91c739bb7ae7857d35f18d8330a8111d4e",
+      "bytes": 12103
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/operator_runtime.rs",
+      "mode": "100644",
+      "git_blob_sha1": "5ef3868f247e55d500fdc63ca68182b7007e8907",
+      "sha256": "cea1b9d55a80d812d30f5676567c033e6cb7c918b2d98bc6adb8d6e8103574a9",
+      "bytes": 17389
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/native_operator_binary.rs",
+      "mode": "100644",
+      "git_blob_sha1": "abc905fff49c5b3afc6e6288d24221bcc6655076",
+      "sha256": "a12d2457ef7f4385beee23d7ca2ca2a7e52c0813f5b3f77b458350292e7e551e",
+      "bytes": 18909
+    }
+  ],
+  "operator_binary": {
+    "path": "/Users/qianqi/hepta-live-dcd208/provider-failure-780177fc-01/target/debug/hepta-operator-self-imitation",
+    "sha256": "1ae1b78859e170eff787063ba4e206dcb90f1cf69934f40e907cd7e575c9fc52",
+    "observation": "post-run binary; helper and exact command/source recorded"
+  },
+  "tests_rerun_after_fix": false,
+  "status": "succeeded",
+  "exit_code": 0
+}

@@ -1,0 +1,39 @@
+144 |     pub(crate) async fn initialize(
+    |                         ^^^^^^^^^^
+...
+251 |     pub(crate) async fn close_and_verify_current(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-infer-worker-host` (test "native_operator_source_restore") generated 31 warnings
+    Finished `test` profile [unoptimized] target(s) in 29.58s
+────────────
+ Nextest run ID 644f40f8-d6e3-432b-8c62-acfcf50da649 with nextest profile: local
+    Starting 1 test across 1 binary
+        FAIL [  11.136s] (1/1) codex-hepta-infer-worker-host::native_operator_source_restore cold_operator_restores_original_policies_and_refuses_missing_or_revoked_owners
+  stdout ───
+
+    running 1 test
+    test cold_operator_restores_original_policies_and_refuses_missing_or_revoked_owners ... FAILED
+
+    failures:
+
+    failures:
+        cold_operator_restores_original_policies_and_refuses_missing_or_revoked_owners
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.12s
+
+  stderr ───
+    2026-12-07T02:37:40.184746Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.
+        1. /Users/qianqi/hepta-continuation-5ff3/source/.codex
+           To load project-local config, hooks, and exec policies, add /Users/qianqi/hepta-continuation-5ff3/source as a trusted project in /Users/qianqi/hepta-continuation-5ff3/test-tmp/.tmp2ZQ0Zg/h/fleet/agents/018f4f72-5f8f-7cc1-8f55-df9fb3aa2f45/home/config.toml.
+
+
+    thread 'cold_operator_restores_original_policies_and_refuses_missing_or_revoked_owners' (182439724) panicked at hepta-infer-worker-host/tests/native_operator_source_restore.rs:234:9:
+    actual policy revocation, observed: cognitive scope denied: shared use unavailable
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+────────────
+     Summary [  11.138s] 1 test run: 0 passed, 1 failed, 0 skipped
+        FAIL [  11.136s] (1/1) codex-hepta-infer-worker-host::native_operator_source_restore cold_operator_restores_original_policies_and_refuses_missing_or_revoked_owners
+error: test run failed
+error: recipe `test` failed on line 89 with exit code 100

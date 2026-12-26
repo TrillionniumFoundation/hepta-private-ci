@@ -1,0 +1,26 @@
+{
+  "all_archive_members_verified_after_compression": true,
+  "archive_bytes": 483212,
+  "archive_sha256": "d9105e61896d3d48c76f49e052c94a7b4a29b6044324cb0a032f971637f20520",
+  "members_count_including_manifest": 53,
+  "members_sha256": "b0cbc7325c9b15d1d4d06d2f6c246370a209299dd161ef78ca4a52c01b2e2cb9",
+  "not_a_native_test_run": true,
+  "parts": [
+    {
+      "bytes": 262144,
+      "name": "native-evidence.tar.xz.part000",
+      "sha256": "6be33d0d3ecf5819b0016ba357ae1df1041d2cc4f5b7bb0f91011ef0b55f94e1"
+    },
+    {
+      "bytes": 221068,
+      "name": "native-evidence.tar.xz.part001",
+      "sha256": "37d807306f91a94ff582bd3b1ad8cd77b69d1ee4cffcc0e4178da38a8522d39a"
+    }
+  ],
+  "reconstruction": "concatenate ordered part000, part001, ...; verify archive_sha256; xz-decompress; verify member SHA before use",
+  "schema": "hepta.input-reservation-stage-b.native-evidence-seal.v1",
+  "source_tree": "bb551b4f8de8564be7fbe8a465c59d816df00cce",
+  "tar_bytes": 1699840,
+  "tar_sha256": "af1fe59f3467b06c8994d07d91c5b25a7273bbf90bff9fbb31cebe273b91f966",
+  "target_accessed": false
+}

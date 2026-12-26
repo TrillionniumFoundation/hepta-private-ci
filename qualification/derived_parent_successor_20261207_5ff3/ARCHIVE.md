@@ -1,0 +1,3 @@
+# Complete actual-work qualification evidence
+
+The archive contains every original compile/runtime attempt, exact tested source, full logs/receipts, original public source-owner state, strict journals/witnesses, Artifact ACKs/payloads, final true work boundaries, Memory tests and style logs. It preserves 3 fits / 5 publications across all attempts. Source data are authored fixtures, not external agent captures. No issuer private key is included. The tested tree is distinct from the final helper-layout/formatted tree; no post-style rerun is claimed. This is a retained-parent successor proof, not full-process cold or aggregate descendant authority.

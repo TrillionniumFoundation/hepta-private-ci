@@ -1,0 +1,54 @@
+{
+  "source_probe_v1": {
+    "job": "1a24adf891a-e37d-139ef",
+    "identity_evidence": false,
+    "reason": "Preliminary helper had incorrectly escaped the Git blob NUL separator; discarded as identity evidence."
+  },
+  "source_probe_v2": {
+    "job": "1a24ae00274-e37d-139f4",
+    "matched": 108,
+    "replaced": 83,
+    "source": "read-only prior archive; every reused byte rechecked against exact Git blob"
+  },
+  "attempt_01_resource_error": {
+    "job": "1a24ae3638f-e37d-13a17",
+    "scope": "191 exact Git blobs; no source-layout pyproject marker",
+    "result": "one test, four resource errors; not a schema semantic failure"
+  },
+  "attempt_02_original": {
+    "job": "1a24ae4b212-e37d-13a24",
+    "scope": "194 exact Git blobs including original pyproject and four ABI resources",
+    "result": "one original test; one failure, zero errors, zero skips; schema=v9 subcase only"
+  },
+  "attempt_03_fixed": {
+    "job": "1a24ae7ac9f-e37d-13a48",
+    "scope": "194-file projection with one explicit review patch to the original test",
+    "result": "three original adjacent class tests passed, zero skips"
+  },
+  "main_original_launch_unknown": {
+    "job": "1a24aee5c6a-e37d-13a8e",
+    "request_digest": "6d759aae891f8b38d52f8733f08b875181d6a5aebdd19ce1924870f4b1be6fa7",
+    "observed_launch": "launch_unknown",
+    "later_observations": [
+      "remote job directory absent",
+      "system and user exact unit LoadState=not-found"
+    ],
+    "terminal_result": "unobserved; not inferred from cloud"
+  },
+  "main_guarded_launch": {
+    "job": "1a24af129b4-e37d-13aa0",
+    "request_digest": "da6d8c59fde1eb2f5139f08d526bce5502ab69f24faec9c06ebe5b443c03a769",
+    "observed_launch": "launched",
+    "runner_sha256": "6295d1878782bb20583c6a10472bca7f84890eaaba4589d27989f881fa16c06f",
+    "guard": "original remote job, system/user exact unit, and create-only phase must be absent before test admission",
+    "terminal_result": "unobserved after SSH read failed/stalled; no claim that the job stopped"
+  },
+  "independent_cloud_main": {
+    "host": "cloud workspace executor",
+    "source_commit": "8766ad36c5ef20ed292fa996316de0b7e9d995ca",
+    "directory": "cloud_main_fixed",
+    "result": "3 original class tests passed, zero skips",
+    "desktop_state_inferred": false,
+    "shared_native_source_modified": false
+  }
+}

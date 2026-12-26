@@ -1,0 +1,13 @@
+...
+234 |     pub fn shadow_input(
+    |            ^^^^^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "cell_head_publication_reopen") generated 3 warnings (run `cargo fix --test "cell_head_publication_reopen" -p codex-hepta-agentd` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 5.14s
+────────────
+ Nextest run ID ef3ac7e9-96a5-428b-9d3a-7e7d7fd1ea39 with nextest profile: local
+    Starting 2 tests across 1 binary
+        PASS [   9.509s] (1/2) codex-hepta-agentd::cell_head_publication_reopen expired_original_source_cannot_enter_publication_recovery
+        PASS [   3.445s] (2/2) codex-hepta-agentd::cell_head_publication_reopen original_ack_restores_without_published_handle_and_revalidates_current
+────────────
+     Summary [  12.955s] 2 tests run: 2 passed, 0 skipped

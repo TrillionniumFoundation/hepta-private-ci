@@ -1,0 +1,35 @@
+# Stage6 独立 ParentUse：根审阅记录
+
+审阅对象为不可变完整候选20d8df2ca41a93f393af9b0468fc0ed6f4e38f6d及其远端三层草稿8082、8083、8084；远端资格层d2e533911721428ff6ea361841da10ce13eabf38。受验codex-rs为2cb36171ec830eeee1598d80aec898a701227859，格式后8b7a0cfc5e12484a838203da768b245d418c8a3d。本记录不把随后Stage7的冷恢复结果追记为Stage6已测试行为。
+
+## 已独立读取的材料
+
+完整读取原受验三个生产模块：shared_experience_origin.rs（SHA256 a7269825922004dbbafe4fc52dc3cf8454106d4489bb122dc8842f9031bc3e61）、cognitive_current_cut_parent_use.rs（ea7561fe47ccf41aa641c27d0757cd3af158c46fb4537e5dbb3cdf18a07ead2a）、cell_head_artifact_parent_use.rs（933fcd3fd37f7946bb75d845ecf2130df3809ac8bbc6e2d64d98eba5078101ae）。并读固定20d8df2相对ec3f10d的全部8份既有文件diff、三份完整格式后新增测试/fixture，以及合同、README、verification、source identities。未使用正在开发的Stage7工作树作为Stage6源证据。
+
+读取两份完整原始stderr：integration 45139 B，SHA256 bbfeadd9c7bfd3e819e8cd2d43dcc16f7ae1868045a32686e7a8fc5a875b7bb9；metadata 23653 B，SHA256 150787896168e4bc73efef289baf3d7c9fb1cc11c083ed544d7600ec49a64f9d。日志真实记录2/2与3/3通过，后者308 skipped。这里没有重新运行已有测试，亦没有把格式后源码声称为原受验字节。
+
+## 授权链检查
+
+1. 历史origin的Memory部分只在原live Replay entry内形成，检查当前性且要求原Replay用途；Artifact部分要求原strict completion、真实ACK、当前payload及祖先。上层preview只接受两边相同source origin。可序列化描述符本身不是权限。
+
+2. 新ParentUse operation与ModelUpdate/Replay分离。binding同时覆盖原source owner、恢复绑定、consumer/workspace、明确successor work、指定CURRENT与完整origin。运行时verifier从原Host保留的实际registry句柄取得；调用者只能选lease ID/revision，不能替换签发者。另一真实registry即使名字相同仍拒绝，测试不是单纯篡改字符串。
+
+3. 新metadata读取持原Current mutex并在原数据库BEGIN IMMEDIATE内比对最新policy revision、未撤销状态、原purpose/consumer/expiry、Memory exact revision/whole-record摘要、Active/Verified/AgentPrivate、citation摘要及预算。旧时间字段在此作为历史身份核对；它没有恢复旧Replay，也没有修改旧API的expiry检查。可见性修改只给同crate相关模块构造借用所需的字段和原verifier，没有公开重建live entry的构造函数。
+
+4. Artifact借用仍走原require_current、payload/action binding、manifest有效期、全祖先撤回与显式CURRENT pin。admission先持久化，再重查源/Artifact，最后进入同步consumer。原scope并未靠“文件最新”重新选择。
+
+5. source入口和出口分别保留authority、Current、metadata结果；Artifact另保留source/artifact postcheck及已进入结果。测试在callback内真实撤销新lease，原结果与RevisionMismatch都保留。这符合“后置拒绝不证明从未执行、不能自动重试”的契约。保持Current mutex跨SQL acquisition/rollback是明示锁序，有对应Clippy警告，不是strict-Clippy零警告资格。
+
+在以上明确边界内，没有发现把历史训练事实直接转成当前用途、用同名foreign registry替换原issuer、或者因后置错误抹去已执行结果的实现路径。
+
+## 实际测试所支持的结论
+
+两个独立新谱系分别经历真实15秒原Replay与Memory窗口自然结束。过期普通Replay实际拒绝；原issuer另发的新ParentUse允许3次Artifact父本callback。源撤销与祖先撤回各在自己的干净谱系执行，祖先错误精确Manifest(WithdrawnDataset)。缺许可、错work/consumer/purpose、伪origin、foreign registry、新grant过期/撤销等均有拒绝路径。Metadata定向测试另外覆盖真实policy revision更新、Memory revision/墓碑、重复来源、预算及已进入结果的超时后置失败。
+
+总账为2次既有授权原生fit、4次publication、0 provider调用、0真实用户轨迹。包含被Artifact拒绝与后置故障探针的source callback共5次，不应全部计成训练。原journal/witness不变由fixture作完整字节比较。最初两个编译失败在资格记录中保留，未当作执行成功。
+
+## 保留限制
+
+Stage6仍保留进程内Published值；没有完成到期后全进程恢复，没有在新ParentUse内进行fresh ModelUpdate/fit，也没有续订Artifact writer/manifest或Memory recovery owner。新ParentUse并非全局单次工作凭证，不产生Evaluation、adoption或奖励。原issuer/宿主管理员与外部floor信任仍存在，整个宿主协同回滚、跨用户权限、任务效用及PoUW未由此解决。
+
+Stage4依赖变化对应的Bazel lock gate在Stage6冻结时仍pending。后续真实gate运行应另附独立证据，不改写本轮历史状态，也不扩大为Bazel全构建/全测试资格。Stage7及之后的冷恢复、fresh-work摘要顺序和新授权生命周期继续分别审阅。

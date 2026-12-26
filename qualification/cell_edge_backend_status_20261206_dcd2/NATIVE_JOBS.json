@@ -1,0 +1,28 @@
+{
+  "host": "desktop",
+  "root": "/home/qian-qi/hepta-edge-status-dcd208d0bfcd",
+  "source_install": "1a24abb2941-e37d-137ce",
+  "regression_before": "1a24abcc2f1-e37d-137f1",
+  "source_fix_install": "1a24ac02e6f-e37d-13836",
+  "test_after_initial_unknown": "1a24ac067df-e37d-1383a",
+  "unknown_reconciliation_probe": "1a24ac1038b-e37d-13843",
+  "unknown_reconciliation_result": {
+    "phase_exists": false,
+    "remote_job_exists": false,
+    "unit_query_exit": 0,
+    "unit_stdout": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "unit_stderr": ""
+  },
+  "test_after_actual": "1a24ac15c70-e37d-1384a",
+  "fix": "1a24ac35cc4-e37d-13870",
+  "fmt": "1a24ac4f85f-e37d-1387d",
+  "final_source_verification": "1a24ac6d0ae-e37d-13892",
+  "recovered_test_guard": "Original remote job directory and systemd unit must still be absent; test-after phase directory is create-only; original cache inode-checked lock must be acquired.",
+  "resource_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 17179869184,
+    "nice": 5,
+    "build_jobs": 2,
+    "test_threads": 2
+  }
+}

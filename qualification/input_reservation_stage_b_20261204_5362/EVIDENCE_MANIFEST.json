@@ -1,0 +1,88 @@
+{
+  "control_archive": {
+    "all_members_verified_after_compression": true,
+    "bytes": 199888,
+    "members_including_manifest": 73,
+    "members_manifest_sha256": "e1abfe01430037422bf819130aad72af954991a5ec96f4321cb580bb4256bc65",
+    "path": "control-evidence.tar.xz",
+    "sha256": "c543a5e80daea094e6e0700fe78fdef646a259bc26cf22851fae512c55fd945a",
+    "tar_sha256": "e41fab8fef748ea084c919186fcdffe775f7a64c686e552adcc9796444f3b771"
+  },
+  "gate_config_sha256": "4a60f0d46afd646c739af7cdf7761fd9148959bdb89fcbaf10875b6f1b9cb212",
+  "gate_runner_sha256": "68b9faa290afba2fab5fbffed2ed74d16efcf8373f0fa6dea942577ad4fbf25d",
+  "github_blob_size_limit_bytes_unchanged": 512000,
+  "native_archive": {
+    "all_archive_members_verified_after_compression": true,
+    "archive_bytes": 483212,
+    "archive_sha256": "d9105e61896d3d48c76f49e052c94a7b4a29b6044324cb0a032f971637f20520",
+    "members_count_including_manifest": 53,
+    "members_sha256": "b0cbc7325c9b15d1d4d06d2f6c246370a209299dd161ef78ca4a52c01b2e2cb9",
+    "not_a_native_test_run": true,
+    "parts": [
+      {
+        "bytes": 262144,
+        "name": "native-evidence.tar.xz.part000",
+        "sha256": "6be33d0d3ecf5819b0016ba357ae1df1041d2cc4f5b7bb0f91011ef0b55f94e1"
+      },
+      {
+        "bytes": 221068,
+        "name": "native-evidence.tar.xz.part001",
+        "sha256": "37d807306f91a94ff582bd3b1ad8cd77b69d1ee4cffcc0e4178da38a8522d39a"
+      }
+    ],
+    "reconstruction": "concatenate ordered part000, part001, ...; verify archive_sha256; xz-decompress; verify member SHA before use",
+    "schema": "hepta.input-reservation-stage-b.native-evidence-seal.v1",
+    "source_tree": "bb551b4f8de8564be7fbe8a465c59d816df00cce",
+    "tar_bytes": 1699840,
+    "tar_sha256": "af1fe59f3467b06c8994d07d91c5b25a7273bbf90bff9fbb31cebe273b91f966",
+    "target_accessed": false
+  },
+  "native_final_source_and_passing_test_source_identical": true,
+  "native_source_tree": "bb551b4f8de8564be7fbe8a465c59d816df00cce",
+  "no_github_ci_success_claim": true,
+  "original_native_jobs": {
+    "evidence_archive_only": "1a2441bd411-e37d-cf42",
+    "explicit_reviewed_prepare_recovery": "1a243efdff2-e37d-cc3b",
+    "final_fix_fmt": "1a244173705-e37d-cefa",
+    "initial_fix_fmt": "1a2440dafc3-e37d-ce1f",
+    "ledger_test_146": "1a2440fe7c0-e37d-ce50",
+    "prepare_failed_before_overlay_format_cargo": "1a243ed7f90-e37d-cc29"
+  },
+  "original_nextest_test_disposition": {
+    "executed_passed": 146,
+    "executed_testcases": 146,
+    "ignored_test": "signed_product_history_curve_append_lookup_reopen_and_exact_retry",
+    "junit_counter_scope": "executed records only; cannot establish absence of globally ignored tests",
+    "junit_elements": 146,
+    "junit_skip_elements": 0,
+    "native_source_file_is_unchanged_parent_file": true,
+    "native_tests_rerun": false,
+    "new_stage_b_behavior_tests_executed": 8,
+    "nextest_ignored_tests_not_executed": 1,
+    "nextest_stderr_sha256": "280536907423fed0c357a9bc937a5e5ed8b57cd82bbec0f7a110a2eb1d620d59",
+    "original_summary_lines": [
+      "    Starting 146 tests across 1 binary (1 test skipped)",
+      "     Summary [ 199.823s] 146 tests run: 146 passed (1 slow), 1 skipped"
+    ],
+    "schema": "hepta.stage-b.original-nextest-disposition.v1",
+    "source_attribute": "#[ignore = \"target-host signed writer growth curve; execute explicitly with --ignored\"]",
+    "source_git_blob": "c2389252d758ed80d3606dbc6ca92f17e266175e",
+    "source_path": "codex-rs/hepta-learning-ledger/src/production_growth_tests.rs",
+    "source_sha256": "87499f3ad6f7400d80be0bb198367bd39cc799b39ae723c025e4f3440447a38f"
+  },
+  "post_qualification_report_correction": {
+    "corrected_publication_parent": "ee439e57bb9aa376ad3e324e099953be1571c5a5",
+    "native_and_control_archives_changed": false,
+    "native_source_or_tests_changed": false,
+    "old_candidate_github_write_started": false,
+    "prior_gzip_payload_sha256": "267ff5a4595da95f132a11cc685466435892591e082827d02ade3daf993260fb",
+    "prior_raw_payload_sha256": "bdd2ce688bc4c4b0054ce5eb22c7e994e945c49e10c359e468881e44c09c7afb",
+    "reason": "Do not infer absence of globally ignored tests from JUnit records of executed cases. Preserve exact 146 executed passes and disclose the existing ignored growth curve.",
+    "superseded_unpublished_b_candidate": "c1954a15f3f7f43114e4c1d070de5df375fd6fe6",
+    "superseded_unpublished_parent": "348dd2f39677c4c363c186845fafe7bbe95fb4a0"
+  },
+  "runtime_observations_are_retained_tool_outputs_not_independent_signatures": true,
+  "schema": "hepta.input-reservation-stage-b.qualification-evidence.v1",
+  "target_handoff_to_c_sha256": "f0b3f93788c7f3a11a4ba8b9a9e48df293ead5d1b58bdc1805c9a78d9f92d08b",
+  "tests_rerun_after_final_fix_fmt": false
+}

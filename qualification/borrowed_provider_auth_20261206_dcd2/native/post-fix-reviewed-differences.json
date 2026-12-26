@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.borrowed-provider-auth.post-fix-review.v1",
+  "original_job": "1a24bb5837d-e37d-13ff3",
+  "old_file_diff": "diff --git a/codex-rs/app-server/src/request_processors/thread_processor_tests.rs b/codex-rs/app-server/src/request_processors/thread_processor_tests.rs\nindex 877fef4..5c06023 100644\n--- a/codex-rs/app-server/src/request_processors/thread_processor_tests.rs\n+++ b/codex-rs/app-server/src/request_processors/thread_processor_tests.rs\n@@ -609,8 +609,8 @@ mod thread_processor_behavior_tests {\n             model_provider: \"openai\".to_string(),\n             model: None,\n             reasoning_effort: None,\n-            created_at: created_at,\n-            updated_at: updated_at,\n+            created_at,\n+            updated_at,\n             recency_at: updated_at,\n             archived_at: None,\n             section: None,\n",
+  "product_diffs": [
+    {
+      "path": "codex-rs/app-server/src/lib.rs",
+      "before_sha256": "01d4509226ec2e7124ffa32725be7b1b7ee18c72b4caa8544877510eadc0d404",
+      "after_sha256": "2ac155d9919ceb06d99af78cb50f93ff4420c3f5214202f14bcf4f7e6dd56fc7",
+      "diff": "--- tested/codex-rs/app-server/src/lib.rs\n+++ post-fix/codex-rs/app-server/src/lib.rs\n@@ -1755,7 +1755,7 @@\n     use codex_utils_absolute_path::AbsolutePathBuf;\n     use pretty_assertions::assert_eq;\n     use std::io::ErrorKind;\n-    use std::path::Path;\n+    \n \n     #[test]\n     fn ordinary_codex_runtime_does_not_enable_a_database_wide_queue_capacity() {\n"
+    }
+  ]
+}

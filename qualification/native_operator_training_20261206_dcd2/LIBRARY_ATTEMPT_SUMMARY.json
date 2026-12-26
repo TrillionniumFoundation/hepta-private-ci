@@ -1,0 +1,52 @@
+{
+  "stages": [
+    {
+      "label": "library_tests",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "-E",
+        "test(action_choice_) | test(observer_server::tests::observer_)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "started_utc": "2026-12-06T13:10:14.638243+00:00",
+      "ended_utc": "2026-12-06T13:10:32.544992+00:00",
+      "elapsed_seconds": 17.906748070847243,
+      "returncode": 0
+    },
+    {
+      "label": "operator_integration",
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--test",
+        "native_operator_training",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0"
+      ],
+      "started_utc": "2026-12-06T13:10:32.551003+00:00",
+      "ended_utc": "2026-12-06T13:10:47.438776+00:00",
+      "elapsed_seconds": 14.887800778029487,
+      "returncode": 101
+    }
+  ],
+  "unexpected_changed_paths": [],
+  "test_and_fix_exit": 101,
+  "ended_utc": "2026-12-06T13:10:49.949114+00:00",
+  "combined_source_qualified": false,
+  "synthetic_only": true
+}

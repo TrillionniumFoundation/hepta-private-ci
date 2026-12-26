@@ -767,6 +767,8 @@ mod transport_probe_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[path = "remote_lifecycle_tests.rs"]
+    mod remote_lifecycle_tests;
     use codex_app_server_protocol::AccountUpdatedNotification;
     use codex_app_server_protocol::ConfigRequirementsReadResponse;
     use codex_app_server_protocol::GetAccountResponse;
