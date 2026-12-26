@@ -1,0 +1,33 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/execution_v1/execute_once.py",
+    "--commit",
+    "__ROOT_ACTUAL_EXECUTOR_PUBLICATION_COMMIT__",
+    "--executor-manifest",
+    "__EXECUTOR_MANIFEST_SHA256__",
+    "--publication-receipt",
+    "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "--output",
+    "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/first_qualification_v1"
+  ],
+  "cwd": "/home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1",
+  "env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "ndu-visible-f64-risk-endpoint-first-29c21622-20261226-v1",
+  "timeout_seconds": 60,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 15,
+  "source_only_template": true,
+  "do_not_launch_before_root_publication": true
+}

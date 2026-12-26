@@ -1,0 +1,7 @@
+# 概率32组：实际静态准备交接
+
+源码包 837de907a523130bb79b8d36ebee0cc8dbc2e186 全文保持不变；原科学11份及新执行器11份已正常create-only物化并逐字读回，10 Python仅AST/compile。作业 1a2b22b780c-d253-2f2a8 exit0、stdout1323B/stderr0、complete/durable、无截断/无超时。元数据作业 wall 0.1117610780056566 秒。没有导入候选、运行资格、模型、exp、SMT/native或银行。
+
+actual静态源archive为 91174 B，SHA a0ed169b38888ca2a0528762fbd1059dd97f99a3e6992b50fd1347d8e1115214，26成员；完整路径见原HANDOFF。正常源码目录 /home/qian-qi/work/ndu-visible-f64-risk-endpoint-29c21622-20261226-v1/source_v1 与 execution_v1，执行参数/根publication receipt模板已在冻结包。source manifest 5560aa6acc709481645ee7dd4ef59403336152104d723e8e7e6d384fd3cc50fd；executor e3ba0442282cfb28680fbe53cb1fccd0e5d6532875d34951ebff192db2ae3041。根还须全文审、实际发布/回读并签发唯一normal请求；本handoff不启动32组。
+
+保留原operator request投影、完整启动/状态/日志响应、builder和所有原静态清单。启动响应的job字段解析曾在本地orchestration存储undefined失败，远端作业没有重启；后续从已保存job.id读回同一实际作业。源zip由实际builder在终态前完整CRC/逐成员SHA验证，本次没有另下载ZIP复验。
