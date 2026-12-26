@@ -412,3 +412,60 @@
                  (or (not a!4) (= abi_word_3 #x0010000000000000))
                  (= (bvnot a!51) #x0000000000000000)))
       (a!53 (and (or (not a!1) (= abi_word_0 #x0010000000000000))
+                 (or (not a!2) (= abi_word_1 #x0010000000000000))
+                 (not (or (not a!3) (= abi_word_2 #x0010000000000000)))
+                 (or (not a!4) (= abi_word_3 #x0010000000000000))
+                 (not (= (bvnot a!51) #x0000000000000000))))
+      (a!56 (and (or (not a!1) (= abi_word_0 #x0010000000000000))
+                 (or (not a!2) (= abi_word_1 #x0010000000000000))
+                 (or (not a!3) (= abi_word_2 #x0010000000000000))
+                 (not (or (not a!4) (= abi_word_3 #x0010000000000000)))
+                 (= (bvnot a!55) #x0000000000000000)))
+      (a!57 (and (or (not a!1) (= abi_word_0 #x0010000000000000))
+                 (or (not a!2) (= abi_word_1 #x0010000000000000))
+                 (or (not a!3) (= abi_word_2 #x0010000000000000))
+                 (not (or (not a!4) (= abi_word_3 #x0010000000000000)))
+                 (not (= (bvnot a!55) #x0000000000000000))))
+      (a!60 (and (or (not a!1) (= abi_word_0 #x0010000000000000))
+                 (or (not a!2) (= abi_word_1 #x0010000000000000))
+                 (or (not a!3) (= abi_word_2 #x0010000000000000))
+                 (or (not a!4) (= abi_word_3 #x0010000000000000))
+                 (not (= (bvnot a!59) #x0000000000000000)))))
+(let ((a!61 (or a!5
+                a!7
+                a!8
+                a!10
+                a!11
+                a!14
+                a!15
+                a!17
+                a!18
+                a!21
+                a!22
+                a!25
+                a!26
+                a!29
+                a!30
+                a!32
+                a!33
+                a!36
+                a!37
+                a!40
+                a!41
+                a!44
+                a!45
+                a!48
+                a!49
+                a!52
+                a!53
+                a!56
+                a!57
+                (and (or (not a!1) (= abi_word_0 #x0010000000000000))
+                     (or (not a!2) (= abi_word_1 #x0010000000000000))
+                     (or (not a!3) (= abi_word_2 #x0010000000000000))
+                     (or (not a!4) (= abi_word_3 #x0010000000000000))
+                     (= (bvnot a!59) #x0000000000000000))
+                a!60)))
+  (or (not (or true)) (not a!61)))))))
+
+(check-sat)
