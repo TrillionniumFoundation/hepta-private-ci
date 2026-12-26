@@ -5,6 +5,7 @@ from ..direct_flight_half.test_half import EDGES
 from ..direct_flight_mesh.model import Work
 from .audit import oracle,RESERVE,MODES
 from .stream import Wire
+from .peer import barrier
 from .workers import launch
 
 
@@ -49,6 +50,20 @@ class Streams(TestCase):
             self.assertEqual(peer.status.terminal,1)
             self.assertEqual(root.acks,1)
             self.assertEqual(root.credit,24)
+
+    def test_priced_barrier(self):
+        for mode,saving in (("permit",30),("full",0)):
+            seen = []
+            tape = SimpleNamespace(retired={1:set()},next={1:set(range(32))})
+            local = SimpleNamespace(tape=tape, public={}, install=lambda *a:None)
+            root = SimpleNamespace(local=local,open=lambda t:None,owners={0:1,1:1},
+                merge=lambda t,bids:({0:0,1:0},{j:() for j in range(8)}))
+            lanes = {j:SimpleNamespace(get=lambda t:("data",(),{},{},0),
+                        data=lambda *a:None,resolve=lambda t,final:{0:2,1:2},
+                        publish_credit=lambda t,gross:seen.append(gross))
+                     for j in range(1,8)}
+            self.assertEqual(barrier(root,lanes,1,0,0,None,((),{},{}),mode),0)
+            self.assertEqual(seen,[saving])
 
     def test_budget(self):
         sample = [(1,6,2,24),(2,3,2,15)]

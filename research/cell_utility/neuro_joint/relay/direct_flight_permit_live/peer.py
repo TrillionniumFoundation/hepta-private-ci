@@ -2,6 +2,7 @@
 from ..direct_flight.simulator import check,digest
 from ..direct_flight.run import tick,elapsed
 from ..direct_flight_delta.codec import combine
+from ..direct_flight_witness.price import INF
 from ..direct_flight_ipc.workers import initialize
 from ..direct_flight_mesh.workers import settle,commands
 from ..direct_flight_deadline.retire import Broker
