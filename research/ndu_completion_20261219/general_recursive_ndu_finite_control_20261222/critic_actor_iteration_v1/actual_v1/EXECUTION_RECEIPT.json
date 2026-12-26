@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.fixed-critic-actor.root-execution.v1",
+  "execution_key": "CRITIC_ACTOR_FIXED133",
+  "source_index": "626447105c8480d7e8045d947a584c31b9006250",
+  "invocations": 1,
+  "candidate_retries": 0,
+  "prior_qualifications_replayed": 0,
+  "environment": "session V8 JavaScript, exact BigInt rational dependency factories",
+  "elapsed_ms": 42,
+  "hard_wall_timer_installed": false,
+  "explicit_operation_caps_enforced_by_source": true,
+  "output": {
+    "file": "RESULT.json",
+    "bytes": 106864,
+    "sha256": "3b0d4e88051cf11acd412718c8388396aeacf2b2cb80d7ea0bfe9c8287b83952"
+  },
+  "status": "complete",
+  "assertions": 98,
+  "all_assertions_passed": true,
+  "complete_core": "complete",
+  "work": {
+    "outer": {
+      "step_calls": 50,
+      "resource_rows": 47,
+      "resource_atoms": 53,
+      "path_checks": 53,
+      "policy_truth_passes": 5,
+      "menu_passes": 4,
+      "actor_state_choices": 12,
+      "critic_td_targets": 3,
+      "critic_updates": 1,
+      "actor_commits": 1,
+      "attempts": 4,
+      "identity_checks": 52
+    },
+    "steps": {
+      "integer_ops": 21890,
+      "gcd_steps": 4406,
+      "rational_ops": 2794,
+      "comparisons": 1128,
+      "input_rationals": 572,
+      "states": 0,
+      "actions": 50,
+      "atoms": 56,
+      "neural_units": 12,
+      "q32_products": 0,
+      "policies": 0,
+      "max_integer_bits": 13
+    },
+    "reductions": {
+      "integer_ops": 13168,
+      "gcd_steps": 3468,
+      "rational_ops": 1043,
+      "comparisons": 675,
+      "input_rationals": 1257,
+      "states": 0,
+      "actions": 0,
+      "atoms": 0,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0,
+      "max_integer_bits": 13
+    }
+  },
+  "actual_H": null,
+  "model_calls": 0,
+  "generator_updates": 0
+}
