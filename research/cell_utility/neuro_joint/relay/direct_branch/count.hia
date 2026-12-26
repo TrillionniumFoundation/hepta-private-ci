@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v9 branch_counts
+fn count_events(bits:readbuf,labels:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(bits:readbuf,labels:readbuf,out:mutbuf)
+  n:usize = buffer.len(bits)
+  m:usize = buffer.len(labels)
+  k:usize = buffer.len(out)
+  none:usize = const() {"value":0}
+  cap:usize = const() {"value":512}
+  bytes:usize = const() {"value":8}
+  init:u64 = const() {"value":0}
+  eq:bool = compare.eq(n,m)
+  empty:bool = compare.gt(n,none)
+  valid:bool = compare.le(n,cap)
+  dest:bool = compare.eq(k,bytes)
+  left:bool = bool.and(eq,empty)
+  right:bool = bool.and(valid,dest)
+  ok:bool = bool.and(left,right)
+  branch ok load(bits,labels,out,n,none,init) bad()
+block load(x:readbuf,y:readbuf,z:mutbuf,size:usize,i:usize,counts:u64)
+  b:u8 = buffer.load(x,i)
+  t:u8 = buffer.load(y,i)
+  top:u8 = const() {"value":1}
+  good1:bool = compare.le(b,top)
+  good2:bool = compare.le(t,top)
+  allowed:bool = bool.and(good1,good2)
+  branch allowed step(x,y,z,size,i,counts,b,t) bad()
+block step(xx:readbuf,yy:readbuf,zz:mutbuf,length:usize,index:usize,a:u64,bit:u8,target:u8)
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  inc:usize = const() {"value":1}
+  v:u64 = int.cast(bit) {"mode":"wrap"}
+  w:u64 = int.cast(target) {"mode":"wrap"}
+  v2:u64 = int.shl.checked(v,one)
+  digit:u64 = bit.or(v2,w)
+  shift:u64 = int.shl.checked(digit,four)
+  unit:u64 = int.shl.checked(one,shift)
+  total:u64 = int.add.wrap(a,unit)
+  next:usize = int.add.wrap(index,inc)
+  last:bool = compare.eq(next,length)
+  branch last done(zz,total) load(xx,yy,zz,length,next,total)
+block done(dst:mutbuf,word:u64)
+  zero:usize = const() {"value":0}
+  _ = buffer.store.u64.le(dst,zero,word)
+  width:u32 = const() {"value":8}
+  ret(width)
+block bad()
+  fail:u32 = const() {"value":0}
+  ret(fail)
+end
