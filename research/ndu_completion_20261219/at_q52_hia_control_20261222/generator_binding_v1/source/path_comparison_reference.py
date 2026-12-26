@@ -166,3 +166,30 @@ def one_reference(model, public, label, book, deadline):
             for name, selected in sequence:
                 words = export_words(node_from_full(name, tree, actions),
                                      label + "/" + route + "/" + name, book, deadline)
+                need(len(book["reference_nodes"]) < 102, "bounded_reference_node_calls")
+                tick(book, "reference_width_attempted", len(words), 642, deadline)
+                charge = dict(label=label, route=route, node=name, width=len(words), returned=False)
+                book["reference_nodes"].append(charge)
+                reference = reference_node(tuple(float.fromhex(v) for v in words))
+                charge["returned"] = True; book["reference_width_returned"] += len(words)
+                need(all(v.numerator.bit_length() <= 1079 and v.denominator.bit_length() <= 1079
+                         for v in reference.p), "reference_F64_ratio_bit_bound")
+                counts = reference.counts
+                start, count = sum(counts[:selected]), counts[selected]
+                ticket = None if count == 0 else start + (count - 1) // 2
+                if ticket is None:
+                    entry["unreachable"].append(name)
+                tape.append(ticket)
+                entry["nodes"].append(dict(name=name, probability_hex=words, counts=counts,
+                                           selected=selected, ticket=ticket))
+            entry["q52_probability"] = q52_product(entry["nodes"], book, deadline)
+            if not entry["unreachable"]:
+                entry["tickets"] = tuple(tape + [0] * (4 - len(tape)))
+            result.append(entry)
+        row["completed"] = True
+        need(time.monotonic() < deadline, "reference_complete_deadline")
+        return result
+    except BaseException as error:
+        row["error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        if book["first_error"] is None: book["first_error"] = row["error"]
+        raise
