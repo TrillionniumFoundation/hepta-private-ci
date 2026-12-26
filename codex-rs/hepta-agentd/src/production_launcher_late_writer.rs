@@ -25,6 +25,7 @@ impl AgentdProductionLaunch {
         let LaunchInputs {
             handoff,
             mut learning_handoff,
+            paired_training,
             mut q24_model_handoff,
             mut independent_b_handoff,
             mut publication_handoff,
@@ -44,6 +45,11 @@ impl AgentdProductionLaunch {
                 "original late writer requires a complete production launch".into(),
             )
         })?;
+        if paired_training.is_some() {
+            return Err(AgentdError::Invalid(
+                "original late writer does not accept paired training handoffs".into(),
+            ));
+        }
         let post_a_handoffs = post_a_q24::PendingHandoffs::defer_for_original_profile(
             &primary,
             &mut learning_handoff,
@@ -174,6 +180,8 @@ impl AgentdProductionLaunch {
                     notes,
                     notes_ui,
                 },
+                paired_training: None,
+                terminal_learning: None,
                 q24_model: model_factory,
                 publication,
                 initial_publication,

@@ -2193,6 +2193,8 @@ pub use plasticity_source16d_v1::host::AgentdPlasticityEvidenceSourcesV1;
 pub use production_launcher::AgentdProductionLaunch;
 #[cfg(target_os = "linux")]
 pub use production_launcher::AgentdProductionStartup;
+#[cfg(target_os = "linux")]
+pub use production_launcher::OriginalPairedEvaluatorInboxReceiverV1;
 mod terminal_learning;
 mod terminal_learning_runtime;
 mod terminal_learning_types;

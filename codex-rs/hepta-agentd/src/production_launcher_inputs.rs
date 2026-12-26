@@ -13,6 +13,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 use crate::AgentdError;
+use crate::PairedRecordPinsV1;
 use crate::calculator_deadline::Deadline;
 
 #[path = "production_initial_q24_cli.rs"]
@@ -20,12 +21,15 @@ mod initial_q24;
 #[path = "production_post_a_q24_cli.rs"]
 mod post_a_q24;
 
-const FLAGS: [&str; 26] = [
+const FLAGS: [&str; 29] = [
     "--root-production-profile",
     "--q24-initial-deployment-fd",
     "--q24-post-a-deployment-fd",
     "--root-production-handoff-fd",
     "--root-learning-handoff-fd",
+    "--root-paired-training-handoff-fd",
+    "--paired-failure-record-digest",
+    "--paired-correction-record-digest",
     "--root-q24-model-handoff-fd",
     "--root-independent-b-evaluation-handoff-fd",
     "--root-generation-publication-handoff-fd",
@@ -61,6 +65,7 @@ enum Profile {
 pub(super) struct LaunchInputs {
     pub(super) handoff: UnixDatagram,
     pub(super) learning_handoff: Option<UnixDatagram>,
+    pub(super) paired_training: Option<PairedInputs>,
     pub(super) q24_model_handoff: Option<UnixDatagram>,
     pub(super) independent_b_handoff: Option<UnixDatagram>,
     pub(super) publication_handoff: Option<UnixDatagram>,
@@ -75,6 +80,11 @@ pub(super) struct LaunchInputs {
     pub(super) notes: Option<UnixDatagram>,
     pub(super) notes_ui: Option<NotesUiInputs>,
     pub(super) lifetime: Duration,
+}
+
+pub(super) struct PairedInputs {
+    pub(super) handoff: UnixDatagram,
+    pub(super) records: PairedRecordPinsV1,
 }
 
 pub(super) enum PrimaryInputs {
@@ -175,6 +185,33 @@ pub(super) fn parse(
         .remove("--root-learning-handoff-fd")
         .map(descriptor_number)
         .transpose()?;
+    let paired_handoff = selected
+        .remove("--root-paired-training-handoff-fd")
+        .map(descriptor_number)
+        .transpose()?;
+    let failure_record = selected
+        .remove("--paired-failure-record-digest")
+        .map(record_digest)
+        .transpose()?;
+    let correction_record = selected
+        .remove("--paired-correction-record-digest")
+        .map(record_digest)
+        .transpose()?;
+    let paired_training = match (paired_handoff, failure_record, correction_record) {
+        (None, None, None) => None,
+        (Some(handoff), Some(failure_record_digest), Some(correction_record_digest)) => Some((
+            handoff,
+            PairedRecordPinsV1 {
+                failure_record_digest,
+                correction_record_digest,
+            },
+        )),
+        _ => {
+            return Err(invalid(
+                "paired training requires its distinct handoff and both canonical pins",
+            ));
+        }
+    };
     let q24_model_handoff = selected
         .remove("--root-q24-model-handoff-fd")
         .map(descriptor_number)
@@ -247,6 +284,11 @@ pub(super) fn parse(
             "original Notes profile requires its real application and UI capabilities",
         ));
     }
+    if paired_training.is_some() && (profile == Profile::Desktop || notes_ui.is_none()) {
+        return Err(invalid(
+            "paired training requires the original Notes thread deployment",
+        ));
+    }
     let desktop_handoff = selected
         .remove("--desktop-production-handoff-fd")
         .map(descriptor_number)
@@ -292,6 +334,7 @@ pub(super) fn parse(
             post_a_deployment,
             historical_handoff,
             learning_handoff,
+            paired_handoff,
             q24_model_handoff,
             publication_handoff,
             independent_b_handoff,
@@ -311,6 +354,7 @@ pub(super) fn parse(
         &[
             historical_handoff,
             learning_handoff,
+            paired_handoff,
             q24_model_handoff,
             publication_handoff,
             independent_b_handoff,
@@ -344,6 +388,7 @@ pub(super) fn parse(
     let numbers = [
         Some(handoff),
         learning_handoff,
+        paired_handoff,
         q24_model_handoff,
         publication_handoff,
         independent_b_handoff,
@@ -408,6 +453,14 @@ pub(super) fn parse(
         .map(take_descriptor)
         .transpose()?
         .map(UnixDatagram::from);
+    let paired_training = paired_training
+        .map(|(handoff, records)| {
+            Ok::<_, AgentdError>(PairedInputs {
+                handoff: UnixDatagram::from(take_descriptor(handoff)?),
+                records,
+            })
+        })
+        .transpose()?;
     let control = take_descriptor(control)?;
     let app_server = take_descriptor(app_server)?;
     let primary = match profile {
@@ -463,6 +516,7 @@ pub(super) fn parse(
         Some(LaunchInputs {
             handoff,
             learning_handoff,
+            paired_training,
             q24_model_handoff,
             publication_handoff,
             independent_b_handoff,
@@ -480,6 +534,28 @@ pub(super) fn parse(
         }),
         ordinary,
     ))
+}
+
+fn record_digest(value: OsString) -> Result<codex_hepta_types::Digest32, AgentdError> {
+    let value = value
+        .to_str()
+        .ok_or_else(|| invalid("paired record digest must be UTF-8"))?;
+    if value.len() != 64
+        || !value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    {
+        return Err(invalid(
+            "paired record digest must be canonical lowercase SHA256",
+        ));
+    }
+    let digest: codex_hepta_types::Digest32 = value
+        .parse()
+        .map_err(|_| invalid("paired record digest is invalid"))?;
+    if digest.is_zero() {
+        return Err(invalid("paired record digest must be nonzero"));
+    }
+    Ok(digest)
 }
 
 fn descriptor_number(value: OsString) -> Result<i32, AgentdError> {
