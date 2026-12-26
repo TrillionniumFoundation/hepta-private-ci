@@ -1,0 +1,146 @@
+{
+  "schema": "hcsn.persistent_passage.checks.v1",
+  "scope": "finite_grid_ctmc_with_poisson_truncation",
+  "rates": {
+    "mp_digits": 90,
+    "points": 13,
+    "scaled_value_error": 1.1102230246251565e-16,
+    "scaled_derivative_error": 5.551115123125783e-16,
+    "drift_identity_error": 3.3306690738754696e-16,
+    "derivative_identity_error": 1.1102230246251565e-15
+  },
+  "independent_dense_frechet": [
+    {
+      "memory": "persistent",
+      "probability_error": 3.1363800445660672e-15,
+      "frechet_gradient_error": 1.762479051592436e-15,
+      "five_point_objective_gradient_error": 1.078337419357922e-11,
+      "max_mass_error": 2.6201263381153694e-14,
+      "max_exact_arithmetic_poisson_bound": 2.604081953524867e-14
+    },
+    {
+      "memory": "restart",
+      "probability_error": 4.898859096158503e-15,
+      "frechet_gradient_error": 1.7069679003611782e-15,
+      "five_point_objective_gradient_error": 3.292727202008905e-12,
+      "max_mass_error": 2.6201263381153694e-14,
+      "max_exact_arithmetic_poisson_bound": 2.604081953524867e-14
+    }
+  ],
+  "window_partition": {
+    "one_window": 0.31731122019040403,
+    "four_persistent_windows": 0.31731122019039787,
+    "four_forced_restart_windows": 0.1736908938168323,
+    "gradient_difference": 1.3322676295501878e-15
+  },
+  "independent_jump_simulation": {
+    "paths": 20000,
+    "seed": 63451,
+    "predicted": 0.4339916675140671,
+    "empirical": 0.4376,
+    "hoeffding_failure_probability": 1e-06,
+    "absolute_error_bound": 0.019045116000253333,
+    "paths_with_multiple_resets_in_a_window": 6136,
+    "largest_reset_count_in_one_window": 6
+  },
+  "spatial_convergence_to_brownian_first_hit": [
+    {
+      "drift": -0.2,
+      "brownian_first_hit_probability": 0.4539803681231503,
+      "grids": [
+        {
+          "spacing": 0.1,
+          "probability": 0.45381978451001737,
+          "absolute_error": 0.00016058361313292524
+        },
+        {
+          "spacing": 0.05,
+          "probability": 0.4539369791815006,
+          "absolute_error": 4.338894164968021e-05
+        },
+        {
+          "spacing": 0.025,
+          "probability": 0.45396932524571837,
+          "absolute_error": 1.104287743192156e-05
+        }
+      ]
+    },
+    {
+      "drift": 0.0,
+      "brownian_first_hit_probability": 0.31731050786291415,
+      "grids": [
+        {
+          "spacing": 0.1,
+          "probability": 0.31732223232705836,
+          "absolute_error": 1.1724464144213798e-05
+        },
+        {
+          "spacing": 0.05,
+          "probability": 0.31731122019040403,
+          "absolute_error": 7.123274898823695e-07
+        },
+        {
+          "spacing": 0.025,
+          "probability": 0.3173105520742632,
+          "absolute_error": 4.421134902621304e-08
+        }
+      ]
+    },
+    {
+      "drift": 0.2,
+      "brownian_first_hit_probability": 0.20398652853833005,
+      "grids": [
+        {
+          "spacing": 0.1,
+          "probability": 0.20391437366978662,
+          "absolute_error": 7.215486854342257e-05
+        },
+        {
+          "spacing": 0.05,
+          "probability": 0.2039670326301259,
+          "absolute_error": 1.949590820415903e-05
+        },
+        {
+          "spacing": 0.025,
+          "probability": 0.20398156665364284,
+          "absolute_error": 4.96188468721015e-06
+        }
+      ]
+    }
+  ],
+  "selected_upper_boundary_sensitivity": [
+    {
+      "upper_node": 2.0,
+      "probability": 0.20396703263233107
+    },
+    {
+      "upper_node": 3.0,
+      "probability": 0.2039670326301259
+    },
+    {
+      "upper_node": 4.0,
+      "probability": 0.20396703263012594
+    }
+  ],
+  "domain_rejections": [
+    "underflow_diffusion",
+    "overflow_diffusion",
+    "non_grid_reset",
+    "outside_drift",
+    "huge_duration",
+    "nonfinite_weight",
+    "ridge_overflow"
+  ],
+  "runtime_seconds": 0.5167759940004544,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": "caller pins BLAS to one"
+  },
+  "source_sha256": {
+    "check.py": "e5644ecfa8a2f1b1cc43b80d639b140b56abdb148ed6d6212caa642f77fbb6b7",
+    "persistent.py": "d262fbf47e43eb05281f01448502bb7d2e25cbf032a2fca04ad088c411a275f9"
+  }
+}
