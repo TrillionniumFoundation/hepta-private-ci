@@ -131,6 +131,21 @@ async fn cold_reader_waits_for_both_terminal_files() -> TestResult<()> {
     Ok(())
 }
 
+// A fixed panel may be booked between terminal actions. Never hold an
+// observer callback or the runtime thread while waiting for the remote owner.
+async fn panel_exchange(peer: &Questions, question: String, expected: &str) -> TestResult<()> {
+    let peer = peer.clone();
+    let (question, [echo, status]) = tokio::task::spawn_blocking(move || -> TestResult<_> {
+        let reply = peer.ask::<2>(&question)?;
+        Ok((question, reply))
+    })
+    .await??;
+    if echo != question || status != expected {
+        return Err("wrong frozen panel acknowledgement".into());
+    }
+    Ok(())
+}
+
 async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     let (assignment, labels, tasks) = if std::env::var_os(deferred::DEFERRED).is_some() {
         let assignment = deferred::Assignment::open(peer, slot)?;
@@ -199,6 +214,14 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     assert_eq!(parent.as_str(), "abstain");
     let (challenger, incumbent) = inference::Head::pair(&ports, &binding)?;
     challenger.negative_controls()?;
+    let prepaid = std::env::var_os("HEPTA_TEST_CACHE_PREPAID").is_some();
+    if prepaid {
+        let a = assignment
+            .as_ref()
+            .ok_or("prepaid requires assigned tasks")?;
+        let question = format!("P {slot} {} {} {action} abstain", a.tasks[3], a.tasks[7]);
+        panel_exchange(peer, question, "booked").await?;
+    }
     let mut pairs = Vec::new();
     for (i, (left_name, right_name)) in names.iter().enumerate() {
         let (test, control_score) = if let Some(a) = &assignment {
@@ -235,6 +258,11 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
         )
         .await?;
         pairs.push([left, right]);
+    }
+    if prepaid {
+        let a = assignment.as_ref().ok_or("missing prepaid assignment")?;
+        let question = format!("V {slot} {} {} {action} abstain", a.tasks[3], a.tasks[7]);
+        panel_exchange(peer, question, "verified").await?;
     }
     let decision = window.read_back(&pairs).await?;
     let update = decision.0 == LearningEvaluationDispositionV1::Qualified;
