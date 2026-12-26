@@ -1,0 +1,259 @@
+{
+ "inventory": {
+  "airline": {
+   "audit": {
+    "claude": {
+     "assistant": 1982,
+     "eligible": 670,
+     "eligible_calls": 389,
+     "parallel": 0,
+     "skipped_assistant": 1312,
+     "tool": 1180,
+     "user": 802
+    },
+    "gpt": {
+     "assistant": 1489,
+     "eligible": 724,
+     "eligible_calls": 392,
+     "parallel": 138,
+     "skipped_assistant": 765,
+     "tool": 1071,
+     "user": 856
+    },
+    "o4": {
+     "assistant": 1470,
+     "eligible": 623,
+     "eligible_calls": 312,
+     "parallel": 0,
+     "skipped_assistant": 847,
+     "tool": 715,
+     "user": 755
+    }
+   },
+   "roster": {
+    "overlap": 0,
+    "test": 17,
+    "test_digest": "f18e3916662473d0dc29ac887243cc03320b21b41bc6191e71c76863830f3371",
+    "train": 33,
+    "train_digest": "107eac2d8c317eff58ebc65bb52acfd19b8840409fb02f9daf99f4f021b3dae0",
+    "trial_digest": "f1c20c259b162f5366cee5ffc8664cc0bed074e164047ea687edcdf35de00d29"
+   }
+  },
+  "retail": {
+   "audit": {
+    "claude": {
+     "assistant": 4559,
+     "eligible": 1821,
+     "eligible_calls": 967,
+     "parallel": 0,
+     "skipped_assistant": 2738,
+     "tool": 2434,
+     "user": 2125
+    },
+    "gpt": {
+     "assistant": 3713,
+     "eligible": 1742,
+     "eligible_calls": 969,
+     "parallel": 323,
+     "skipped_assistant": 1971,
+     "tool": 2380,
+     "user": 2046
+    },
+    "o4": {
+     "assistant": 4376,
+     "eligible": 1913,
+     "eligible_calls": 1153,
+     "parallel": 0,
+     "skipped_assistant": 2463,
+     "tool": 2159,
+     "user": 2217
+    }
+   },
+   "roster": {
+    "overlap": 0,
+    "test": 38,
+    "test_digest": "9f207d0b147cc25ce55842c288907501298b6df10c1894bebbf988f71fd458b9",
+    "train": 76,
+    "train_digest": "55bbbc926a6ab74df29e55a24f1c642491d7f0730f957cb12c8982dc7c1847f2",
+    "trial_digest": "3db348c6c78fcc950a9de39dfd7b5c31d2ba75892dbce719f0e8eead5d0b90af"
+   }
+  }
+ },
+ "panels": {
+  "airline_claude": {
+   "donors": [
+    "gpt",
+    "o4"
+   ],
+   "projection_bytes_per_seed_arm": 20370,
+   "training": {
+    "allocation_digest": "378979960fd411d89e578b0d4c357d3e3dd91233ec71561a44b47014dc4cc57f",
+    "calls": {
+     "complement": 299,
+     "first": 304,
+     "pair": 295,
+     "second": 290
+    },
+    "max_rows": 28,
+    "min_rows": 6,
+    "omitted": 0,
+    "rows": 582
+   }
+  },
+  "airline_gpt": {
+   "donors": [
+    "claude",
+    "o4"
+   ],
+   "projection_bytes_per_seed_arm": 19530,
+   "training": {
+    "allocation_digest": "47b5244329ea6f8c0067c8dc32d7730370e355c7420a2f4644d8e548b408b1ab",
+    "calls": {
+     "complement": 298,
+     "first": 320,
+     "pair": 298,
+     "second": 276
+    },
+    "max_rows": 28,
+    "min_rows": 6,
+    "omitted": 0,
+    "rows": 558
+   }
+  },
+  "airline_o4": {
+   "donors": [
+    "gpt",
+    "claude"
+   ],
+   "projection_bytes_per_seed_arm": 21700,
+   "training": {
+    "allocation_digest": "bc29aea2a24a7de2d67adfc1f1dc996631d146f6c92a347120c460901298dc60",
+    "calls": {
+     "complement": 347,
+     "first": 333,
+     "pair": 344,
+     "second": 358
+    },
+    "max_rows": 30,
+    "min_rows": 8,
+    "omitted": 0,
+    "rows": 620
+   }
+  },
+  "retail_claude": {
+   "donors": [
+    "gpt",
+    "o4"
+   ],
+   "projection_bytes_per_seed_arm": 56490,
+   "training": {
+    "allocation_digest": "261761de1a52e484ce922db18af3078f2b8aaf8c9618adedb5726a678616f11e",
+    "calls": {
+     "complement": 922,
+     "first": 896,
+     "pair": 940,
+     "second": 966
+    },
+    "max_rows": 40,
+    "min_rows": 8,
+    "omitted": 0,
+    "rows": 1614
+   }
+  },
+  "retail_gpt": {
+   "donors": [
+    "claude",
+    "o4"
+   ],
+   "projection_bytes_per_seed_arm": 58800,
+   "training": {
+    "allocation_digest": "5ff28bcaf01caf2273b7a51fa2a76bd9e4a3ea526768a092a43d9e8342dd9d87",
+    "calls": {
+     "complement": 941,
+     "first": 875,
+     "pair": 944,
+     "second": 1010
+    },
+    "max_rows": 40,
+    "min_rows": 8,
+    "omitted": 0,
+    "rows": 1680
+   }
+  },
+  "retail_o4": {
+   "donors": [
+    "gpt",
+    "claude"
+   ],
+   "projection_bytes_per_seed_arm": 56210,
+   "training": {
+    "allocation_digest": "95720859b057d1127ccb272b6db945901feec0329c8b468e6e58d3d19f20e2e8",
+    "calls": {
+     "complement": 863,
+     "first": 890,
+     "pair": 864,
+     "second": 837
+    },
+    "max_rows": 42,
+    "min_rows": 10,
+    "omitted": 0,
+    "rows": 1606
+   }
+  }
+ },
+ "source": {
+  "prior": {
+   "flags": [
+    "-std=c11",
+    "-O3",
+    "-fPIC",
+    "-shared",
+    "-march=x86-64-v3",
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+   ],
+   "gcc": "14.2.0",
+   "numpy": "2.3.5",
+   "original": "4747c546bbedd846e6a844857935d5b7d2bda3b52d2413e919b05384a643bdd6",
+   "previous": "2c6cb666c2a630cd769576d9b06525f45efab24b0a14b884323dfb3fefe6b4f9",
+   "program": {
+    "../fit.py": "8854c6f2dd4eec7773dbc88f504bac43a34ec6df78de8c7d7da89e8dbc0cbc05",
+    "../model.py": "6096ee4e0d7ea76b5a658f1ed0a9ecdae330b4c909f0ed070032d6827883bc20",
+    "../reduction/edit/adapt.py": "8c6c1819cfd4a981ff198b270f1957f5f80492c79d8009319e34254530de1454",
+    "../reduction/edit/compact/frozen.json": "d1d12b56c0621b38410fd95c7cd8eaab3e16beeb3f2fe6b34bb7ef59e5c61150",
+    "../reduction/edit/compact/results.json": "6a4c5ea364a5fed79d9d219af4af58864d554f31a057218a19da0c4e8a6e1fd9",
+    "../reduction/edit/compact/update.py": "2782d2b38f0f8fa00ce331485d160f1cb4de8adfdbf35803e8f12d4993800bc9",
+    "../reduction/tree.py": "846799a92afe798d9b3b41c2065eaad535611911d77e3a94706cc1247460a9a6",
+    "../scoring.py": "2db4ffde54568955639004899335c4312ace0ecfadbd15fc6190cfd28e750fef",
+    "PLAN.md": "8ca286f6e1d56666dc815f480a999d8896d1ed1237457b8c44d1dc401e3348b3",
+    "fit.py": "e4eb4bc61ebf23f27cbfb0927337442d6a77f7f4eb842338bdef3caa1a30265c",
+    "kernels.c": "2aedb4e0877247d86831f16866acbe908366b6b873962cc8de5781b93fe7e880",
+    "lock.py": "be420c85369aff6e430aad30809d680cdedf16bfb091a9f19ca106c1f870b2fc",
+    "native.py": "66fafa50346ecc49551e3d9d4a06e4aee7cf2967690715e5cae6c74d37e839d9",
+    "scoring.py": "3ca1433d0c12afadee8ebb1bd8a4ff46fdff6706cdf50277dabc29d0b103315f",
+    "update.py": "03b22489e80f8e5576f2bdba92481d13b3bd1458a5701f34ce59d4ead8f30df5"
+   },
+   "scipy": "1.17.0",
+   "target": "x86_64-linux-gnu"
+  },
+  "program": {
+   "../../../inputs.json": "5fd70c6ed3758e7d7cbb5a9f705aab9a25dff802ffe643cab8404cb795c323fd",
+   "../../../prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+   "../../../transfer_domain/dialogue/events.py": "384c5ed5c8d18fd69074272955e1966afed199a1c5e5a50433279591b0589d25",
+   "../../../transfer_domain/freeze.py": "9a9906fb410200d6b08976459f0a54b3aa9f495128a062ef263b7fa5b2d3b41d",
+   "../../../transfer_domain/visibility.py": "8b285a2ed9fc49c026c25939204c87eed6578ca6d3e19ac15b170101daf1d1b6",
+   "../reduction/fit.py": "6a99c3953974d0dac055910f1f1e2f1d8e61d0a376041f1d185c132467c2d745",
+   "../reduction/range/codecs.py": "1c88ed77dade565b74506231dc499a05121d4f5c49ddd65364873cc1b96133c5",
+   "PLAN.md": "aa3699cefa83e18d00cc2ec86ff27a2f3b0ec7374ceaa15e9ed6bc871b901f5a",
+   "fit.py": "7c3647851f2399f4529d4d8c202fdc4f1c3fff31f1d88f42f2f79bb55e894f28",
+   "lock.py": "c3d0a97fc69ddf493769b65ff47f3c1fce4e0217f19fa2549dd00e8797864b9b",
+   "scoring.py": "e43a925a200412821fbc43c42d40af9f055d4accd24078b4d97757dd0157ac70",
+   "streams.py": "c76fe3a54b074855bb2e4388f79e7d9989404964604374ebf15dc65bca69b3cc",
+   "test_streams.py": "2568bea4775fd7877dbcb83a36a384c13ea1d5b8c5b4c9334a896a5caa8c7e0c"
+  }
+ },
+ "stamp": "41033463d899d6abc464c8847b6bb8fc70bdcbd53fb2adb082a9c23ad38b23b3"
+}
