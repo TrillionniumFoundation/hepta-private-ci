@@ -1,0 +1,71 @@
+hia-asm.v1 hepta.hia.program.v8 context_branch
+exports(branch_fold,branch_pick)
+fn branch_fold(stop:u64,child:u64,siblings:u64,fee:u64) -> (u64) effects(trap) entry(entry)
+block entry(stop:u64,child:u64,siblings:u64,fee:u64)
+  cap:u64 = const() {"value":536870912}
+  limit:u64 = const() {"value":134217728}
+  budget:u64 = const() {"value":33554432}
+  a:bool = compare.le(stop,cap)
+  b:bool = compare.le(child,cap)
+  c:bool = compare.le(siblings,limit)
+  d:bool = compare.le(fee,budget)
+  e:bool = compare.ge(child,fee)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  both:bool = bool.and(ab,cd)
+  valid:bool = bool.and(both,e)
+  branch valid calc(stop,child,siblings,fee) invalid()
+block calc(fixed:u64,active:u64,other:u64,price:u64)
+  net:u64 = int.sub.checked(active,price)
+  split:u64 = int.add.checked(net,other)
+  bound:u64 = const() {"value":536870912}
+  ok:bool = compare.le(split,bound)
+  wins:bool = compare.gt(split,fixed)
+  best:u64 = select(wins,split,fixed)
+  branch ok done(best) invalid()
+block done(out:u64)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn branch_pick(first:u64,last:u64) -> (u64) effects(trap) entry(entry)
+block entry(first:u64,last:u64)
+  cap:u64 = const() {"value":536870912}
+  a:bool = compare.le(first,cap)
+  b:bool = compare.le(last,cap)
+  valid:bool = bool.and(a,b)
+  branch valid calc(first,last) invalid()
+block calc(x:u64,y:u64)
+  base:u64 = const() {"value":268435456}
+  plus:u64 = const() {"value":960}
+  minus:u64 = const() {"value":1088}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  width:u64 = const() {"value":4096}
+  more:bool = compare.gt(x,y)
+  lower:u64 = select(more,y,x)
+  upper:u64 = select(more,x,y)
+  pos:bool = compare.ge(upper,base)
+  active:u64 = select(pos,base,upper)
+  moved:u64 = int.add.checked(active,plus)
+  gt:bool = compare.gt(moved,base)
+  clipped:u64 = select(gt,moved,base)
+  left:u64 = int.sub.checked(clipped,base)
+  gain:bool = compare.gt(lower,base)
+  bottom:u64 = select(gain,lower,base)
+  depth:u64 = int.sub.checked(bottom,base)
+  full:bool = compare.ge(depth,minus)
+  saved:u64 = select(full,minus,depth)
+  right:u64 = int.sub.checked(minus,saved)
+  buy:bool = compare.lt(right,left)
+  action:u64 = select(buy,one,zero)
+  high:u64 = int.mul.checked(left,width)
+  low:u64 = int.add.checked(right,right)
+  total:u64 = int.add.checked(high,low)
+  out:u64 = int.add.checked(total,action)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
