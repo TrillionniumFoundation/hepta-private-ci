@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.minilm.observed-binding-projection.v1",
+  "dispatch_ready": false,
+  "source_candidate": {
+    "path": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/run_v1/numeric/NUMERIC_BINDING.candidate.json",
+    "pin": null
+  },
+  "output": {
+    "path": "/home/qian-qi/.cache/ndu-mm384-282018-v2/NUMERIC_BINDING.actual.json",
+    "pin": null,
+    "max_bytes": 4194304,
+    "create_only": true
+  },
+  "operation": "Decode exact Root-accepted candidate bytes using duplicate-key/nonfinite-rejecting JSON; preserve all keys and values except four substitutions below.",
+  "substitutions": {
+    "actual": true,
+    "runtime.actual": true,
+    "observation_H": null,
+    "observation_record_pin": null
+  },
+  "values_must_equal": {
+    "observation_H": "AUTH.accepted_observation.H",
+    "observation_record_pin": "AUTH.accepted_observation.result"
+  },
+  "H_projection": "Preserve original job_id/request_digest/exit_code/complete/durable/stdout_eof/stderr_eof. terminal_confirmed=true is permitted only after Root verifies the actual original H terminal state and all raw outputs. No prefilled H is present.",
+  "candidate_actual_remains_false": true,
+  "runtime_files_from_original_loaded_epoch": true,
+  "model_files_and_CPU_capabilities_and_python_and_allowed_roots_unchanged": true,
+  "expected_candidate_source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
+  "source_shape_and_version_constraints": "English frozen L6/384, batch1,max128; numpy2.3.5/onnxruntime1.24.1/tokenizers0.22.1; v4 installed venv/model paths; files+26 <=2048.",
+  "no_constructor_or_forward_in_this_projection": true,
+  "actual_observer_accepted": false
+}
