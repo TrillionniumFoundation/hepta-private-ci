@@ -1,0 +1,120 @@
+{
+  "arms": [
+    "calibrated",
+    "no_extra",
+    "reduced",
+    "after_only",
+    "in_sample"
+  ],
+  "authorized": 20,
+  "diagnostic": {
+    "after_only": {
+      "before_signal": 1495,
+      "fallback": 2225,
+      "short": 598,
+      "switch": 102,
+      "weighted_gain": "60764647709595281/125973477150296876100"
+    },
+    "calibrated": {
+      "fallback": 3720,
+      "short": 598,
+      "switch": 102,
+      "weighted_gain": "60764647709595281/125973477150296876100"
+    },
+    "in_sample": {
+      "fallback": 3730,
+      "short": 598,
+      "switch": 92,
+      "weighted_gain": "1700275018118035657/1007787817202375008800"
+    },
+    "no_extra": {
+      "fallback": 3720,
+      "short": 598,
+      "switch": 102,
+      "weighted_gain": "60764647709595281/125973477150296876100"
+    },
+    "reduced": {
+      "fallback": 3822,
+      "short": 598,
+      "weighted_gain": "0"
+    }
+  },
+  "fit": {
+    "calibrated": {
+      "accepted": {
+        "0,less,1,0,1": {
+          "extra": "-185061631896179/1290017942708040",
+          "hits": "-706363729014613/7095098684894220",
+          "mass": "229893693925813/946013157985896",
+          "net": "622950492828743/14190197369788440",
+          "strength": "260099369013563/3448405408887195",
+          "support": 9
+        },
+        "4,less,1,0,1": {
+          "extra": "-2663596844510365/17286240432287736",
+          "hits": "-1052431409862839/8745121634869620",
+          "mass": "190067410728492833/622091245186651240",
+          "net": "1700275018118035657/50389390860118750440",
+          "strength": "411790677450331477/15395460269007919473",
+          "support": 11
+        }
+      },
+      "groups": 20
+    },
+    "in_sample": {
+      "accepted": {
+        "4,less,1,0,1": {
+          "extra": "-2642944227506437/17286240432287736",
+          "hits": "-33612362447309/282100697899020",
+          "mass": "5091685170625006411/16796463620039583480",
+          "net": "1700275018118035657/50389390860118750440",
+          "strength": "411790677450331477/15275055511875019233",
+          "support": 11
+        }
+      },
+      "groups": 22
+    },
+    "no_extra": {
+      "accepted": {
+        "0,less,1,0,1": {
+          "extra": "-185061631896179/1290017942708040",
+          "hits": "-706363729014613/7095098684894220",
+          "mass": "229893693925813/946013157985896",
+          "net": "622950492828743/14190197369788440",
+          "strength": "260099369013563/3448405408887195",
+          "support": 9
+        },
+        "4,less,1,0,1": {
+          "extra": "-2663596844510365/17286240432287736",
+          "hits": "-1052431409862839/8745121634869620",
+          "mass": "190067410728492833/622091245186651240",
+          "net": "1700275018118035657/50389390860118750440",
+          "strength": "411790677450331477/15395460269007919473",
+          "support": 11
+        }
+      },
+      "groups": 20
+    },
+    "reduced": {
+      "accepted": {},
+      "groups": 10
+    }
+  },
+  "fold_digest": "bc4da3a77fc30ada70ca0b41a6a4b4e563b3bbd8e42b493f2d0d81285f7ecc70",
+  "folds": 20,
+  "policy": "9cf25cd2d9976484b66dae9e93cd65f025b6c4285f8076e5701c231ad4a73db8",
+  "source_packets": 59,
+  "sources": {
+    "../student_batches/selector.py": "c8281b0806fc0a00c7a726ad0f57da11344d8a36296fee4b3264098f02ecf419",
+    "../student_teacher_anonymous/engine.py": "3e69a7097c7fd231db8db3bc7fd999a640359c863c72dba287a2b9e296e67b3d",
+    "../student_teacher_anonymous/results.json": "f3a28a39cf9ec88476032c1446cfb18aa072ae201c879e9830e57e1359955e5b",
+    "../student_teacher_stream/ledger.py": "ed860c86604a806328ac400614de8c21caf72fcbaeb7da6b9250e95aaae46dd9",
+    "../student_teacher_stream/lock.json": "064eef6d709472c4170653e9a4f27e00db460b903d9142cc817c67496529cc80",
+    "../student_teacher_stream/train.py": "fbf159b9d26f9834b431caa86b5b6d77e5e26940f7388c42b2382c9347406752",
+    "../student_trigger/router.py": "2fde8d6578d4640dc827487ede2106e96e873d695f442fdd6ecd0d0f5d96eb2f",
+    "PLAN.md": "5faf05fc93a14039f3814393435888189e1442daca7e68e912124c11e22e90f8",
+    "router.py": "72739c98dbee72bb6fb6a0c7a9c549ae1a161a5106b356d9cada999b0fa4fb1f",
+    "train.py": "5a8931a55285c9fbc8416f314f002fc402d6d1475e3f252984429717ec3eb634"
+  },
+  "turns": 4420
+}
