@@ -1,0 +1,101 @@
+--- a/materialize_dynamic_saved.py
++++ b/materialize_joint_saved_v2.py
+@@ -1,16 +1,16 @@
++"""Create fixed joint-v2 PEN sources and approved AUTH after compile-only admission."""
+-"""Create fixed dynamic PEN sources and approved AUTH after compile-only admission."""
+ import sys, os, stat, time, json, hashlib
+ 
+ ROOT = "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1"
++SOURCE_INDEX = "e2744b2883e4e4108c0b66f74b96c2534c0edc9d"
++# Root binds real publication commits in the exact reviewed CONFIG; no Git calls here.
++SOURCE_NAME = "dynamic_joint_source_v2"
++AUTH_NAME = "AUTH_dynamic_joint_v2.json"
++FREEZE_PIN = {"bytes": 3450, "sha256": "9c1ef26b4c9290f9d11fad603d3289667fe2c9bbf6653fbc6b526400ee3d6c51"}
++TEMPLATE_PIN = {"bytes": 4545, "sha256": "7e889899fab71908bcfb1943274d8ca80fd58d8618cce56def07af2349a5524e"}
++RECEIPT = "MATERIALIZATION_DYNAMIC_JOINT_v2.json"
++OUTPUTS = {"dynamic_joint_run_v2"}
++PYTHON_NAMES = ["bootstrap.py","byte_inputs.py","pen_backoff_saved_inputs.py","pen_constrained_backoff.py","pen_dynamic_joint_checks_v2.py","pen_dynamic_joint_v2.py","pen_dynamic_two_stage.py","pen_joint_saved_v2.py","pen_numpy_epoch.py","pen_pair_critic.py","pen_pair_data.py","pen_pair_transport.py","pen_pair_verify.py","pen_stop_readout.py","recovered_runtime.py","run_saved_joint_v2.py"]
+-SOURCE_INDEX = "736be524ac0c51b17a0a9cb9b647625c0cffa861"
+-SOURCE_PUBLICATION = "a86cd1270670708f8e2bcec50a0f4518cccfa32d"
+-SOURCE_NAME = "dynamic_saved_source_v1"
+-AUTH_NAME = "AUTH_dynamic_saved_v1.json"
+-FREEZE_PIN = {"bytes": 3156, "sha256": "f5587646342d80cc864987c1215b3c22d05041ba8b6e466ea37529964cac2d15"}
+-TEMPLATE_PIN = {"bytes": 4539, "sha256": "ffda3ba229072d8d445aba04ba63ddda55778265c13dfac496b5d11cd8052c4c"}
+-RECEIPT = "MATERIALIZATION_DYNAMIC_SAVED_v1.json"
+-OUTPUTS = {"dynamic_saved_run_v1"}
+-PYTHON_NAMES = ["bootstrap.py","byte_inputs.py","pen_backoff_saved_inputs.py","pen_constrained_backoff.py","pen_dynamic_saved.py","pen_dynamic_two_stage.py","pen_dynamic_two_stage_checks.py","pen_numpy_epoch.py","pen_pair_critic.py","pen_pair_data.py","pen_pair_transport.py","pen_pair_verify.py","pen_stop_readout.py","recovered_runtime.py","run_saved_dynamic.py"]
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+@@ -206,13 +206,13 @@
+     need(set(CFG) == {"schema", "materialization_approved", "root", "source_index",
+                      "source_publication", "approval_publication", "rows",
+                      "authority_template", "authority"}, "fixed_configuration_keys")
++    need(CFG["schema"] == "hepta.pen-dynamic.joint-materialization-config.v2"
+-    need(CFG["schema"] == "hepta.pen-dynamic.saved-materialization-config.v1"
+          and CFG["materialization_approved"] is True and CFG["root"] == ROOT
+          and CFG["source_index"] == SOURCE_INDEX
++         and hexword(CFG["source_publication"], 40)
+-         and CFG["source_publication"] == SOURCE_PUBLICATION
+          and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
+     rows = CFG["rows"]
++    need(type(rows) is list and len(rows) == 24, "fixed_twenty_four_sources")
+-    need(type(rows) is list and len(rows) == 22, "fixed_twenty_two_sources")
+     values, expected = {}, set()
+     for row in rows:
+         need(type(row) is dict and set(row) == {"directory", "name", "content", "pin"},
+@@ -225,10 +225,10 @@
+         need(pin(raw) == row["pin"], "embedded_source_bytes:" + name)
+         values[SOURCE_NAME + "/" + name] = raw
+         expected.add(name)
++    need(sum(len(raw) for raw in values.values()) == 296144, "fixed_source_bytes")
+-    need(sum(len(raw) for raw in values.values()) == 232409, "fixed_source_bytes")
+     need(pin(values[SOURCE_NAME + "/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
+     freeze = parse(values[SOURCE_NAME + "/SOURCE_FREEZE.json"])
++    need(freeze["schema"] == "hepta.pen-dynamic.joint-saved-execution-freeze.v2"
+-    need(freeze["schema"] == "hepta.pen-dynamic.saved-execution-freeze.v1"
+          and freeze["source_root"] == ROOT + "/" + SOURCE_NAME
+          and set(freeze["files"]) == expected - {"SOURCE_FREEZE.json"}, "exact_freeze_inventory")
+     for name, expected_pin in freeze["files"].items():
+@@ -249,9 +249,11 @@
+          and json.dumps(auth, sort_keys=True, separators=(",", ":"), allow_nan=False)
+          == json.dumps(expected_auth, sort_keys=True, separators=(",", ":"), allow_nan=False),
+          "unchanged_stage_authority_contract")
++    need(size + 1 + 2 * (296144 + len(auth_raw)) + 50 + 65536 + 1 <= 1048576,
++         "full_payload_passes_and_max_receipt_within_read_cap")
+     values["root/" + AUTH_NAME] = auth_raw
+     need(sorted(name for name in expected if name.endswith(".py")) == PYTHON_NAMES,
++         "fixed_sixteen_Python_sources")
+-         "fixed_fifteen_Python_sources")
+     for name in PYTHON_NAMES:
+         tick()
+         raw = values[SOURCE_NAME + "/" + name]
+@@ -259,7 +261,7 @@
+         COMPILES.append(row)
+         COMPILE_WORK["started"] += 1
+         COMPILE_WORK["input_bytes"] += len(raw)
++        need(COMPILE_WORK["started"] <= 16, "compile_call_budget")
+-        need(COMPILE_WORK["started"] <= 15, "compile_call_budget")
+         code = None
+         try:
+             code = compile(raw, name, "exec", dont_inherit=True, optimize=0)
+@@ -268,8 +270,8 @@
+         finally:
+             del code
+         tick()
++    need(COMPILE_WORK["started"] == COMPILE_WORK["returned"] == 16,
++         "all_sixteen_compile_only_admissions")
+-    need(COMPILE_WORK["started"] == COMPILE_WORK["returned"] == 15,
+-         "all_fifteen_compile_only_admissions")
+     return values, expected, authority
+ 
+ def main():
+@@ -328,9 +330,9 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("materialization_cleanup_errors"))
+ 
++result = {"schema": "hepta.pen-dynamic.joint-source-materialization.v2",
++          "complete": FIRST is None and len(WRITES) == 25 and FINAL == WRITES and not CLEANUP
++          and COMPILE_WORK["started"] == COMPILE_WORK["returned"] == 16,
+-result = {"schema": "hepta.pen-dynamic.saved-source-materialization.v1",
+-          "complete": FIRST is None and len(WRITES) == 23 and FINAL == WRITES and not CLEANUP
