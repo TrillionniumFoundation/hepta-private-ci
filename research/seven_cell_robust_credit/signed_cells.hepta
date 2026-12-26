@@ -1,0 +1,95 @@
+hia-asm.v1 hepta.hia.program.v8 signed_cells
+exports(signed_next,signed_reply)
+fn signed_reply(raw:u64,route:u64) -> (u64) effects(trap) entry(entry)
+block entry(raw:u64,route:u64)
+  zero:u64 = const() {"value":0}
+  paid:u64 = const() {"value":3}
+  frac:u64 = const() {"value":2097151}
+  positive:u64 = const() {"value":2013265920}
+  negative:u64 = const() {"value":18446744071427850240}
+  skip:bool = compare.eq(route,zero)
+  order:bool = compare.eq(route,paid)
+  empty:bool = compare.eq(raw,zero)
+  free:bool = bool.and(skip,empty)
+  rem:u64 = bit.and(raw,frac)
+  aligned:bool = compare.eq(rem,zero)
+  plus:bool = compare.le(raw,positive)
+  minus:bool = compare.ge(raw,negative)
+  fits:bool = bool.or(plus,minus)
+  active:bool = bool.and(order,fits)
+  correct:bool = bool.or(active,free)
+  valid:bool = bool.and(correct,aligned)
+  branch valid convert(raw) reject()
+block convert(value:u64)
+  width:u64 = const() {"value":21}
+  bias:u64 = const() {"value":1088}
+  mask:u64 = const() {"value":8796093022207}
+  word:u64 = int.shr.checked(value,width)
+  shifted:u64 = int.add.checked(word,bias)
+  result:u64 = bit.and(shifted,mask)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
+fn signed_next(count:u64,mask:u64,score:u64) -> (u64) effects(trap) entry(entry)
+block entry(count:u64,mask:u64,score:u64)
+  bound:u64 = const() {"value":16}
+  zero:u64 = const() {"value":0}
+  limit:u64 = const() {"value":15}
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  a:bool = compare.le(count,bound)
+  trained:bool = compare.ge(count,four)
+  validated:bool = compare.ge(count,eight)
+  cutoff:u64 = select(trained,limit,zero)
+  b:bool = compare.le(mask,cutoff)
+  cap:u64 = select(validated,eight,count)
+  bottom:u64 = select(trained,cap,four)
+  steps:u64 = int.sub.checked(bottom,four)
+  cost:u64 = const() {"value":1088}
+  gain:u64 = const() {"value":960}
+  bias:u64 = const() {"value":4352}
+  min:u64 = int.mul.checked(steps,cost)
+  max:u64 = int.mul.checked(steps,gain)
+  low:u64 = int.sub.checked(bias,min)
+  high:u64 = int.add.checked(bias,max)
+  nonempty:bool = compare.gt(mask,zero)
+  small:u64 = select(nonempty,low,bias)
+  big:u64 = select(nonempty,high,bias)
+  c:bool = compare.ge(score,small)
+  d:bool = compare.le(score,big)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  valid:bool = bool.and(ab,cd)
+  branch valid apply(count,mask,score) reject()
+block apply(n:u64,proposal:u64,total:u64)
+  first:u64 = const() {"value":4}
+  second:u64 = const() {"value":8}
+  none:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  baseline:u64 = const() {"value":4352}
+  final:u64 = const() {"value":16}
+  fit:bool = compare.lt(n,first)
+  test:bool = compare.ge(n,second)
+  adopted:bool = compare.gt(total,baseline)
+  chosen:u64 = select(adopted,proposal,none)
+  policy:u64 = select(test,chosen,proposal)
+  skip:u64 = select(test,two,one)
+  offset:u64 = int.add.checked(n,skip)
+  phase:u64 = bit.and(offset,three)
+  raw:u64 = int.shr.checked(policy,phase)
+  use:u64 = bit.and(raw,one)
+  take:u64 = select(fit,one,use)
+  done:bool = compare.eq(n,final)
+  action:u64 = select(done,two,take)
+  live:u64 = select(test,chosen,none)
+  version:u64 = int.mul.checked(live,first)
+  result:u64 = int.add.checked(version,action)
+  ret(result)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
