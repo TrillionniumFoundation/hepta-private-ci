@@ -34,3 +34,457 @@
  need(io.ROOT == ROOT and io.SOURCE == SOURCE, "same_deployment_root")
  DEADLINE = STARTED + (5160 if STAGE == "acquire" else 780)
  FINAL_DEADLINE = STARTED + (5320 if STAGE == "acquire" else 860)
+-OUTPUT = ROOT / (STAGE + "_v1")
++OUTPUT = ROOT / (STAGE + "_v2")
+ EXPECTED_NAMES = (["fetch_%02d" % i for i in range(1, 26)] if STAGE == "acquire" else
+     ["bootstrap_private_venv", "offline_install_fixed_wheels",
+      "offline_pip_check", "installed_distribution_inventory"])
+@@ -80,10 +80,13 @@
+           "free_reserve_bytes": 2 << 30, "disk_sample_records": 640,
+           "owner_attempts": len(EXPECTED_NAMES), "network_files": 25 if STAGE == "acquire" else 0,
+           "network_payload_bytes": 56116969 if STAGE == "acquire" else 0,
+-          "network_sentinel_bytes": 25 if STAGE == "acquire" else 0,
++          "network_sentinel_bytes": 126 if STAGE == "acquire" else 0,
++           "network_primary_requests": 126 if STAGE == "acquire" else 0,
++           "network_http_attempts": 630 if STAGE == "acquire" else 0,
++           "network_read_calls": 12800 if STAGE == "acquire" else 0,
+           "network_retries": 0, "numeric_forwards": 0}
+ need(AUTH["output"] == str(OUTPUT) and AUTH["limits"] == LIMITS, "exact_stage_contract")
+-STATE = {"schema": "hepta.minilm.staged-deployment-result.v2", "stage": STAGE,
++STATE = {"schema": "hepta.minilm.staged-deployment-result.v3", "stage": STAGE,
+          "passed": False, "first_error": None, "cleanup_errors": [], "commands": [],
+          "source_before": boot_sources, "source_after": None, "auth_pin": auth_pin,
+          "source_freeze": freeze_pin, "ABI_before": None, "ABI_after": None,
+@@ -98,7 +101,8 @@
+          "limits": LIMITS, "prior_inputs_before": {}, "prior_inputs_after": None,
+          "ort_binding": None, "acquisition_binding": None, "copied_ORT": None,
+          "artifacts_before": None, "artifacts_after": None,
+-         "owner_runtime_before": None, "owner_runtime_after": None}
++         "owner_runtime_before": None, "owner_runtime_after": None,
++          "network_request_totals": None}
+ RESOLUTION_MANIFEST = None
+ PRIOR_INPUTS = {}
+ disk = support.Disk()
+@@ -160,9 +164,29 @@
+                         str(SOURCE / "deploy_network.py"), str(job_path), job_pin["sha256"]],
+                         seconds + 30)
+         value = json.loads(result["stdout"])
+-        need(value["complete"] is True and value["kind"] == kind and value["index"] == index
+-             and value["output"] == str(target) and value["https_chain_and_hostname_verified"] is True,
+-             "closed_fixed_acquisition")
++        ranged = cap > 524288
++        spans = [{"index": i, "start": start, "end": min(start + 524288, cap) - 1}
++                 for i, start in enumerate(range(0, cap, 524288))] if ranged else [
++                     {"index": 0, "start": 0, "end": cap - 1}]
++        need(value["schema"] == "hepta.minilm.remaining-acquisition-result.v2"
++             and value["complete"] is True and value["error"] is None and not value["cleanup_errors"]
++             and value["kind"] == kind and value["index"] == index
++             and value["output"] == str(target) and value["https_chain_and_hostname_verified"] is True
++             and value["range_mode"] is ranged and value["segment_bytes"] == 524288
++             and value["retries"] == 0 and value["bytes"] == value["received_bytes"] == cap
++             and value["request_attempts"] == value["completed_segments"] == len(spans)
++             and value["http_open_attempts"] == len(spans) + value["redirects_followed"]
++             and 0 <= value["redirects_followed"] <= 4 * len(spans)
++             and 0 < value["network_read_calls"] <= 512
++             and value["segments_expected"] == spans and len(value["segments"]) == len(spans)
++             and all({k: observed[k] for k in ("index", "start", "end")} == span
++                     and observed["complete"] is True and observed["eof_observed"] is True
++                     and observed["response_closed"] is True and observed["flushed_fsynced"] is True
++                     and observed["response_status"] == (206 if ranged else 200)
++                     and observed["bytes"] == observed["received_bytes"] == span["end"] - span["start"] + 1
++                     and len(observed["redirects"]) <= 4
++                     and all(len(item) == 5 and item[4] is True for item in observed["redirects"])
++                     for observed, span in zip(value["segments"], spans)), "closed_fixed_acquisition")
+         actual, _, stamp = io.read_file(target, DEADLINE, cap)
+         need(actual == {"bytes": value["bytes"], "sha256": value["sha256"]}
+              and (expected is None or actual == expected), "download_full_readback")
+@@ -438,9 +462,9 @@
+ 
+ def consume_acquired(resolved, expected):
+     binding = AUTH["remaining_acquisition"]
+-    root = ROOT / "acquire_v1"
++    root = ROOT / "acquire_v2"
+     manifest = complete_prior_outputs(binding, root, root / "OUTPUT_MANIFEST.json",
+-                                     "hepta.minilm.staged-output-manifest.v2", DEADLINE)
++                                     "hepta.minilm.staged-output-manifest.v3", DEADLINE)
+     need(manifest["stage"] == "acquire", "remaining_acquisition_stage")
+     result_pin, inputs_pin = manifest["files"]["RESULT.json"], manifest["files"]["ACQUIRED_INPUTS.json"]
+     need(result_pin == binding["result_pin"] and inputs_pin == binding["acquired_inputs_pin"],
+@@ -466,7 +490,11 @@
+          and all(owner_closed(x["receipt"]) for x in result["commands"])
+          and len(result["acquisitions"]) == 25 and all(x["complete"] is True for x in result["acquisitions"]),
+          "twenty_five_closed_new_acquisition_Owners")
+-    need(inputs["schema"] == "hepta.minilm.staged-acquired-inputs.v2"
++    totals = result["network_request_totals"]
++    need(totals["primary_requests"] == 126 and totals["body_bytes"] == 56116969
++         and totals["http_open_attempts"] == 126 + totals["redirect_followups"] <= 630
++         and 0 < totals["read_calls"] <= 12800, "finite_completed_acquisition_requests")
++    need(inputs["schema"] == "hepta.minilm.staged-acquired-inputs.v3"
+          and inputs["root"] == str(ROOT) and inputs["complete"] is True
+          and inputs["files"] == result["artifacts_after"]
+          and set(inputs["files"]) == set(expected)
+@@ -534,9 +562,19 @@
+              "all_new_downloads_after_exact")
+     STATE["artifacts_after"] = observed
+     io.write_json(OUTPUT / "ACQUIRED_INPUTS.json", {
+-        "schema": "hepta.minilm.staged-acquired-inputs.v2", "root": str(ROOT),
++        "schema": "hepta.minilm.staged-acquired-inputs.v3", "root": str(ROOT),
+         "complete": True, "files": observed, "network_indices": list(range(1, 26)),
+         "resolved_inputs_pin": STATE["resolved_inputs_pin"], "ort_binding": STATE["ort_binding"]})
++    network = [row["network"] for row in STATE["acquisitions"]]
++    totals = {"primary_requests": sum(row["request_attempts"] for row in network),
++              "http_open_attempts": sum(row["http_open_attempts"] for row in network),
++              "redirect_followups": sum(row["redirects_followed"] for row in network),
++              "body_bytes": sum(row["received_bytes"] for row in network),
++              "read_calls": sum(row["network_read_calls"] for row in network)}
++    STATE["network_request_totals"] = totals
++    need(totals["primary_requests"] == 126 and totals["body_bytes"] == 56116969
++         and totals["http_open_attempts"] == 126 + totals["redirect_followups"] <= 630
++         and 0 < totals["read_calls"] <= 12800, "fixed_completed_acquisition_totals")
+     STATE["phases"]["acquisition"] = "complete"
+ 
+ def phases():
+@@ -666,7 +704,7 @@
+     try:
+         io.write_json(OUTPUT / "RESULT.json", STATE)
+         outputs = support.inventory(OUTPUT, FINAL_DEADLINE, 128 << 20, 256)
+-        manifest = {"schema": "hepta.minilm.staged-output-manifest.v2",
++        manifest = {"schema": "hepta.minilm.staged-output-manifest.v3",
+                     "stage": STAGE, "files": {
+                         k: v["pin"] for k, v in outputs["files"].items() if v["kind"] == "file"}}
+         io.write_json(OUTPUT / "OUTPUT_MANIFEST.json", manifest)
+--- a/deploy_network.py
++++ b/deploy_network.py
+@@ -1,4 +1,4 @@
+-"""One fixed HTTPS acquisition, supervised by the unchanged command Owner."""
++"""Fixed remaining inputs; bounded 512KiB ranges for eight large frozen objects."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -6,12 +6,14 @@
+ import ssl
+ import sys
+ import time
++import urllib.error
+ import urllib.parse
+ import urllib.request
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
++SEGMENT_BYTES = 524288
++SEGMENT_SECONDS = 60
+ ALLOW = {
+-    "metadata": {"pypi.org"},
+     "wheel": {"files.pythonhosted.org"},
+     "model": {"huggingface.co", "cdn-lfs.huggingface.co", "cas-bridge.xethub.hf.co"},
+ }
+@@ -21,6 +23,7 @@
+         raise RuntimeError(rule)
+ 
+ def checked_url(url, kind):
++    need(type(url) is str and len(url.encode("utf-8")) <= 8192, "bounded_https_url")
+     p = urllib.parse.urlsplit(url)
+     need(p.scheme == "https" and p.hostname in ALLOW[kind] and p.port in (None, 443)
+          and p.username is None and p.password is None and not p.fragment,
+@@ -32,13 +35,16 @@
+     return {"scheme": p.scheme, "host": p.hostname, "path": p.path,
+             "query_sha256": sha256(p.query.encode()).hexdigest() if p.query else None}
+ 
++class NoImplicitRedirect(urllib.request.HTTPRedirectHandler):
++    def redirect_request(self, request, fp, code, message, headers, newurl):
++        return None
++
+ def main():
+     need(len(sys.argv) == 3, "one_job_and_exact_sha")
+     path = Path(sys.argv[1])
+     need(path.is_absolute() and path.resolve(strict=True) == path
+          and path.parent.name == "jobs" and path.parent.parent.parent == ROOT
+-         and path.parent.parent.name == "acquire_v1",
+-         "fixed_job_path")
++         and path.parent.parent.name == "acquire_v2", "fixed_job_path")
+     st = path.stat()
+     need(path.is_file() and st.st_nlink == 1 and st.st_size <= 65536, "job_regular_cap")
+     raw = path.read_bytes()
+@@ -49,113 +55,207 @@
+          job["schema"] == "hepta.minilm.single-acquisition.v1", "fixed_job_schema")
+     kind = job["kind"]
+     need(type(job["index"]) is int and (kind == "wheel" and 1 <= job["index"] < 20
+-         or kind == "model" and 20 <= job["index"] < 26),
+-         "fixed_acquisition_kind_index")
++         or kind == "model" and 20 <= job["index"] < 26), "fixed_acquisition_kind_index")
+     target = Path(job["output"])
+     relative = target.relative_to(ROOT)
+-    need(relative.parts[0] in ("wheelhouse_v1", "model_v1")
++    need(relative.parts[0] == ("wheelhouse_v1" if kind == "wheel" else "model_v1")
+          and all(p not in ("", ".", "..") for p in relative.parts)
+          and target.parent.resolve(strict=True) == target.parent
+          and not target.exists() and not target.is_symlink(), "create_only_download_target")
+     need(type(job["byte_cap"]) is int and 0 < job["byte_cap"] <= 32 << 20
+          and type(job["socket_timeout"]) is int and 0 < job["socket_timeout"] <= 10
+-         and type(job["deadline"]) in (int, float), "bounded_network_job")
+-    if kind == "metadata":
+-        need(relative.parts[:2] == ("resolve_v1", "metadata")
+-             and job["bytes"] is None and job["sha256"] is None
+-             and 0 < job["byte_cap"] <= 2 << 20, "metadata_only_target")
+-    else:
+-        need(relative.parts[0] == ("wheelhouse_v1" if kind == "wheel" else "model_v1")
+-             and type(job["bytes"]) is int and 0 < job["bytes"] <= job["byte_cap"]
+-             and type(job["sha256"]) is str and len(job["sha256"]) == 64,
+-             "fixed_payload_length_hash")
++         and type(job["deadline"]) in (int, float)
++         and type(job["bytes"]) is int and job["bytes"] == job["byte_cap"]
++         and type(job["sha256"]) is str and len(job["sha256"]) == 64,
++         "fixed_payload_length_hash_and_time")
+     checked_url(job["url"], kind)
+-    record = {"schema": "hepta.minilm.single-acquisition-result.v1",
++    large = job["bytes"] > SEGMENT_BYTES
++    spans = [(start, min(start + SEGMENT_BYTES, job["bytes"]) - 1)
++             for start in range(0, job["bytes"], SEGMENT_BYTES)] if large else [(0, job["bytes"] - 1)]
++    need(1 <= len(spans) <= 44, "fixed_maximum_range_count")
++    record = {"schema": "hepta.minilm.remaining-acquisition-result.v2",
+               "kind": kind, "index": job["index"], "url": public_url(job["url"]),
+               "output": str(target), "started_ns": time.monotonic_ns(),
+-              "redirects": [], "bytes": 0, "received_bytes": 0, "sha256": None, "complete": False,
+-              "error": None, "cleanup_errors": [], "https_chain_and_hostname_verified": False}
++              "range_mode": large, "segment_bytes": SEGMENT_BYTES,
++              "segments_expected": [{"index": i, "start": a, "end": b}
++                                    for i, (a, b) in enumerate(spans)],
++              "segments": [], "request_attempts": 0, "http_open_attempts": 0,
++              "redirects_followed": 0, "redirect_columns":
++                  ["status", "host", "path_sha256", "query_sha256", "closed"],
++              "network_read_calls": 0, "completed_segments": 0,
++              "bytes": 0, "received_bytes": 0, "sha256": None, "complete": False,
++              "error": None, "cleanup_errors": [], "retries": 0,
++              "https_chain_and_hostname_verified": False}
+     digest = sha256()
+     response = out = None
+     first = None
+ 
+-    class Redirect(urllib.request.HTTPRedirectHandler):
+-        def redirect_request(self, request, fp, code, message, headers, newurl):
+-            need(len(record["redirects"]) < 4, "redirect_cap")
+-            checked_url(newurl, kind)
+-            record["redirects"].append({"code": code, "target": public_url(newurl)})
+-            return super().redirect_request(request, fp, code, message, headers, newurl)
++    def open_response(row, deadline, range_header):
++        url = job["url"]
++        for hop in range(5):
++            need(time.monotonic() < deadline, "segment_or_file_deadline")
++            checked_url(url, kind)
++            headers = {"Accept-Encoding": "identity", "User-Agent": "hepta-fixed-minilm-inputs/2"}
++            if range_header is not None:
++                headers["Range"] = range_header
++            request = urllib.request.Request(url, headers=headers)
++            need(request.get_header("Range") == range_header, "Range_preserved_on_every_hop")
++            record["http_open_attempts"] += 1
++            need(record["http_open_attempts"] <= len(spans) * 5, "finite_http_open_ceiling")
++            try:
++                received = opener.open(request, timeout=min(job["socket_timeout"],
++                                                            deadline - time.monotonic()))
++            except urllib.error.HTTPError as error:
++                received = error
++            status = received.status
++            if status not in (301, 302, 303, 307, 308):
++                return received
++            redirect_error = None
++            item = [status, None, None, None, False]
++            row["redirects"].append(item)
++            try:
++                need(hop < 4, "four_redirect_followups_per_request")
++                locations = received.headers.get_all("Location", [])
++                need(len(locations) == 1, "one_redirect_location")
++                next_url = urllib.parse.urljoin(url, locations[0])
++                parsed = checked_url(next_url, kind)
++                item[1:4] = [parsed.hostname, sha256(parsed.path.encode()).hexdigest(),
++                             sha256(parsed.query.encode()).hexdigest() if parsed.query else None]
++                record["redirects_followed"] += 1
++            except BaseException as error:
++                redirect_error = error
++            finally:
++                try:
++                    received.close()
++                    item[4] = True
++                except BaseException as error:
++                    record["cleanup_errors"].append({"role": "redirect_close", "type": type(error).__name__[:128]})
++                    if redirect_error is None:
++                        redirect_error = error
++            if redirect_error is not None:
++                raise redirect_error
++            url = next_url
++        raise RuntimeError("finite_redirect_loop")
+ 
+     try:
+         need(time.monotonic() < job["deadline"], "single_acquisition_deadline")
+         context = ssl.create_default_context()
+         need(context.check_hostname and context.verify_mode == ssl.CERT_REQUIRED,
+              "verified_default_https_context")
+-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), Redirect(),
++        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoImplicitRedirect(),
+                                              urllib.request.HTTPSHandler(context=context))
+-        request = urllib.request.Request(job["url"], headers={
+-            "Accept-Encoding": "identity", "User-Agent": "hepta-fixed-minilm-inputs/1"})
+-        response = opener.open(request, timeout=min(job["socket_timeout"],
+-                                                   job["deadline"] - time.monotonic()))
+-        need(response.status == 200 and response.headers.get("Content-Encoding", "identity")
+-             == "identity", "complete_identity_http_response")
+-        checked_url(response.url, kind)
+-        declared = response.headers.get("Content-Length")
+-        if declared is not None:
+-            need(declared.isdecimal() and int(declared) <= job["byte_cap"],
+-                 "declared_content_length_cap")
+-            if job["bytes"] is not None:
+-                need(int(declared) == job["bytes"], "declared_exact_payload_length")
+         record["https_chain_and_hostname_verified"] = True
+         out = target.open("xb")
+-        while True:
+-            need(time.monotonic() < job["deadline"], "single_acquisition_deadline")
+-            chunk = response.read(min(65536, job["byte_cap"] - record["bytes"] + 1))
+-            if not chunk:
+-                break
+-            record["received_bytes"] += len(chunk)
+-            need(len(chunk) <= job["byte_cap"] - record["bytes"], "acquisition_byte_cap")
+-            written = out.write(chunk)
+-            need(type(written) is int and 0 <= written <= len(chunk), "write_count")
+-            digest.update(chunk[:written])
+-            record["bytes"] += written
+-            need(written == len(chunk), "complete_acquisition_write")
++        for index, (start, end) in enumerate(spans):
++            need(record["bytes"] == start and time.monotonic() < job["deadline"],
++                 "contiguous_prefix_before_request")
++            deadline = min(job["deadline"], time.monotonic() + SEGMENT_SECONDS) if large else job["deadline"]
++            range_header = "bytes=%d-%d" % (start, end) if large else None
++            row = {"index": index, "start": start, "end": end,
++                   "response_status": None, "declared_bytes": None, "content_range": None,
++                   "bytes": 0, "received_bytes": 0, "sha256": None, "redirects": [],
++                   "eof_observed": False, "response_closed": False,
++                   "flushed_fsynced": False, "complete": False}
++            record["segments"].append(row)
++            record["request_attempts"] += 1
++            segment_digest, response, segment_error = sha256(), None, None
++            try:
++                response = open_response(row, deadline, range_header)
++                row["response_status"] = response.status
++                need(response.status == (206 if large else 200), "exact_range_or_small_status")
++                checked_url(response.url, kind)
++                encodings = response.headers.get_all("Content-Encoding", [])
++                need(not encodings or encodings == ["identity"], "identity_encoding_only")
++                lengths = response.headers.get_all("Content-Length", [])
++                need(len(lengths) <= 1, "one_content_length")
++                if lengths:
++                    need(lengths[0].isdecimal() and int(lengths[0]) == end - start + 1,
++                         "exact_segment_content_length")
++                    row["declared_bytes"] = int(lengths[0])
++                ranges = response.headers.get_all("Content-Range", [])
++                if large:
++                    expected_range = "bytes %d-%d/%d" % (start, end, job["bytes"])
++                    need(ranges == [expected_range], "exact_frozen_total_content_range")
++                    row["content_range"] = ranges[0]
++                else:
++                    need(not ranges, "small_whole_response_has_no_content_range")
++                while True:
++                    need(time.monotonic() < deadline, "segment_or_file_deadline")
++                    need(record["network_read_calls"] < 512, "finite_network_read_calls_per_file")
++                    record["network_read_calls"] += 1
++                    chunk = response.read(min(65536, end - start + 1 - row["bytes"] + 1))
++                    if not chunk:
++                        row["eof_observed"] = True
++                        break
++                    record["received_bytes"] += len(chunk)
++                    row["received_bytes"] += len(chunk)
++                    need(len(chunk) <= end - start + 1 - row["bytes"], "segment_body_cap")
++                    written = out.write(chunk)
++                    need(type(written) is int and 0 <= written <= len(chunk), "write_count")
++                    digest.update(chunk[:written])
++                    segment_digest.update(chunk[:written])
++                    record["bytes"] += written
++                    row["bytes"] += written
++                    need(written == len(chunk), "complete_segment_write")
++                need(row["bytes"] == end - start + 1
++                     and time.monotonic() < deadline, "exact_closed_segment_bytes")
++                out.flush()
++                os.fsync(out.fileno())
++                row["flushed_fsynced"] = True
++            except BaseException as error:
++                segment_error = error
++            finally:
++                if response is not None:
++                    try:
++                        response.close()
++                        row["response_closed"] = True
++                    except BaseException as error:
++                        record["cleanup_errors"].append({"role": "response_close", "type": type(error).__name__[:128]})
++                        if segment_error is None:
++                            segment_error = error
++                    response = None
++                row["sha256"] = segment_digest.hexdigest()
++                row["complete"] = (segment_error is None and row["eof_observed"]
++                                   and row["response_closed"] and row["flushed_fsynced"])
++            if segment_error is not None:
++                raise segment_error
++            need(row["complete"], "complete_segment_before_next_request")
++            record["completed_segments"] += 1
+         record["sha256"] = digest.hexdigest()
+         need(time.monotonic() < job["deadline"], "single_acquisition_deadline")
+-        need(declared is None or record["bytes"] == int(declared), "http_length_complete")
+-        need(job["bytes"] is None or record["bytes"] == job["bytes"], "payload_exact_bytes")
+-        need(job["sha256"] is None or record["sha256"] == job["sha256"], "payload_exact_sha")
+-        out.flush()
+-        os.fsync(out.fileno())
+-    except BaseException as exc:
+-        first = exc
+-        record["error"] = {"type": type(exc).__name__,
+-                           "rule": str(exc) if type(exc) is RuntimeError else None,
+-                           "http_status": getattr(exc, "code", None)}
++        need(record["request_attempts"] == record["completed_segments"] == len(spans)
++             and record["bytes"] == record["received_bytes"] == job["bytes"]
++             and record["sha256"] == job["sha256"], "whole_payload_exact_hash")
++    except BaseException as error:
++        first = error
++        record["error"] = {"type": type(error).__name__[:128],
++                           "rule": str(error)[:256] if type(error) is RuntimeError else None}
+     finally:
+         for stream in (out, response):
+             if stream is not None:
+                 try:
+                     stream.close()
+-                except BaseException as exc:
+-                    record["cleanup_errors"].append({"type": type(exc).__name__})
++                except BaseException as error:
++                    record["cleanup_errors"].append({"role": "final_close", "type": type(error).__name__[:128]})
+         if out is not None:
+             descriptor = None
+             try:
+                 descriptor = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                 os.fsync(descriptor)
+-            except BaseException as exc:
+-                record["cleanup_errors"].append({"type": type(exc).__name__})
++            except BaseException as error:
++                record["cleanup_errors"].append({"role": "directory_fsync", "type": type(error).__name__[:128]})
+             finally:
+                 if descriptor is not None:
+                     try:
+                         os.close(descriptor)
+-                    except BaseException as exc:
+-                        record["cleanup_errors"].append({"type": type(exc).__name__})
++                    except BaseException as error:
++                        record["cleanup_errors"].append({"role": "directory_close", "type": type(error).__name__[:128]})
+         record["sha256"] = digest.hexdigest()
+         record["finished_ns"] = time.monotonic_ns()
+         record["complete"] = first is None and not record["cleanup_errors"]
+-        sys.stdout.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
++        encoded = json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n"
++        need(len(encoded.encode()) <= 65536, "bounded_complete_network_record")
++        sys.stdout.write(encoded)
+         sys.stdout.flush()
+     return 0 if record["complete"] else 1
+ 
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
+-SOURCE = ROOT / "source_v1"
++SOURCE = ROOT / "source_v2"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
