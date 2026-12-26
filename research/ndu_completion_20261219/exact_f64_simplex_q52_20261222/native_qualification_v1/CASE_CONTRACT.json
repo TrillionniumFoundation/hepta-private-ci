@@ -219,3 +219,396 @@
       "expected_complete": true,
       "expected_rejection": null,
       "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_rho": 1,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C09_last_cell_vertex",
+      "input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "3ff0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "0",
+        "0",
+        "0",
+        "4503599627370496"
+      ],
+      "expected_rho": 1,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C10_two_equal_active",
+      "input_words": [
+        "3fe0000000000000",
+        "3fe0000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "2251799813685248",
+        "2251799813685248",
+        "0",
+        "0"
+      ],
+      "expected_rho": 2,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C11_below_one_active_change",
+      "input_words": [
+        "3fefffffffffffff",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C12_above_one",
+      "input_words": [
+        "3ff0000000000001",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_rho": 1,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C13_known_two_cell",
+      "input_words": [
+        "3fe8000000000000",
+        "3fe0000000000000",
+        "bfd0000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "2814749767106560",
+        "1688849860263936",
+        "0",
+        "0"
+      ],
+      "expected_rho": 2,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C14_thirds_tie",
+      "input_words": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1501199875790166",
+        "1501199875790165",
+        "1501199875790165",
+        "0"
+      ],
+      "expected_rho": 3,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C15_positive_subnormal_breaks_tie",
+      "input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000001",
+        "bff0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1501199875790165",
+        "1501199875790165",
+        "1501199875790166",
+        "0"
+      ],
+      "expected_rho": 3,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C16_negative_subnormal_breaks_tie",
+      "input_words": [
+        "8000000000000001",
+        "0000000000000000",
+        "0000000000000000",
+        "bff0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1501199875790165",
+        "1501199875790166",
+        "1501199875790165",
+        "0"
+      ],
+      "expected_rho": 3,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C17_subnormal_normal_boundary",
+      "input_words": [
+        "0000000000000001",
+        "8000000000000001",
+        "000fffffffffffff",
+        "0010000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "expected_rho": 4,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C18_unequal_coordinate_equal_remainders",
+      "input_words": [
+        "3fe0000000000000",
+        "3fd0000000000000",
+        "0000000000000000",
+        "bff0000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "2627099782632790",
+        "1501199875790165",
+        "375299968947541",
+        "0"
+      ],
+      "expected_rho": 3,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C19_exact_common_translation",
+      "input_words": [
+        "4059400000000000",
+        "4059400000000000",
+        "4059400000000000",
+        "4059000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": true,
+      "expected_rejection": null,
+      "expected_counts": [
+        "1501199875790166",
+        "1501199875790165",
+        "1501199875790165",
+        "0"
+      ],
+      "expected_rho": 3,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C20_positive_over_bound",
+      "input_words": [
+        "43f0000000000001",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": false,
+      "expected_rejection": "score_bound",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C21_negative_over_bound",
+      "input_words": [
+        "c3f0000000000001",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": false,
+      "expected_rejection": "score_bound",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C22_infinity",
+      "input_words": [
+        "7ff0000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": false,
+      "expected_rejection": "nonfinite_score",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C23_nan",
+      "input_words": [
+        "7ff8000000000001",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": false,
+      "expected_rejection": "nonfinite_score",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": 8192
+    },
+    {
+      "id": "C24_shape",
+      "input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "outer_wire_rejection_without_native",
+      "expected_complete": false,
+      "expected_rejection": "four_canonical_u64_words",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": null
+    },
+    {
+      "id": "C25_word_format",
+      "input_words": [
+        "0",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "outer_wire_rejection_without_native",
+      "expected_complete": false,
+      "expected_rejection": "four_canonical_u64_words",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 4096,
+      "Rust_limb_limit": null
+    },
+    {
+      "id": "C26_budget_prefix",
+      "input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "route": "one_typed_native_call",
+      "expected_complete": false,
+      "expected_rejection": "work_budget",
+      "expected_counts": null,
+      "expected_rho": null,
+      "JS_step_limit_reference": 0,
+      "Rust_limb_limit": 0
+    }
+  ],
+  "low_budget_mapping": {
+    "id": "C26_budget_prefix",
+    "Rust_limb_limit": 0,
+    "expected_phase": "Decode",
+    "expected_error": "WorkBudget",
+    "limb_visits": 0,
+    "decode_returns": 0,
+    "shifts": 1,
+    "all_other_native_counters": 0,
+    "decoded": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "note": "No decode_attempts field exists in Rust. JS logical steps are not Rust limb visits."
+  },
+  "edge_case_note": "C11 retains rho=4 and active_mask=15 even when Hamilton counts equal a vertex. Zero signs and subnormal raw words remain distinct input identities.",
+  "wire_endianness": "Every original numeric u64 hex word is serialized as 8 little-endian bytes and loaded by u64::from_le_bytes; no float or JS Number conversion of those words.",
+  "outputs": {
+    "native_stdout_lines": 50,
+    "native_complete": 19,
+    "native_expected_rejects": 5,
+    "outer_wire_rejects": 2,
+    "complete_prefix_arrays": "all original decoded/numerators/remainders compared as exact signed 18-limb integers; active/Hamilton prefix and output counts compared to saved results",
+    "new_named_gate_counts_expected": {
+      "adapter": 105,
+      "comparison": 292
+    },
+    "original_saved_JS_checks": 275
+  },
+  "prohibited_new_runs": {
+    "JS_candidate": 0,
+    "reference_oracle": 0,
+    "old_finite_NDU": 0,
+    "models": 0,
+    "training": 0
+  },
+  "scope": "Qualification covers the 24 representable original fixtures and two original wire errors, not exhaustive binary64 verification or an HIA ABI qualification.",
+  "actual": null
+}

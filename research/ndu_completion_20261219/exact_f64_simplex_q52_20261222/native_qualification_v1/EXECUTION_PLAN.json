@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.q52-native.execution-plan.v1",
+  "status": "frozen source proposal, not executed",
+  "roots": {
+    "root": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1",
+    "source": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/source_v1",
+    "output": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/run_v1",
+    "AUTH": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/AUTH_v1.json"
+  },
+  "source_read_order": [
+    "CASE_CONTRACT.json",
+    "q52_harness.rs",
+    "native_cases.rs",
+    "q52_checks.py",
+    "run_q52_native.py",
+    "FINALIZATION_DELTA.patch",
+    "q52_start.py",
+    "PARENT_AND_NEW_FILES.patch",
+    "RESOURCE_BUDGET.json",
+    "NATIVE_SOURCE_MAP.json",
+    "AUTH.template.json",
+    "REQUEST.template.json"
+  ],
+  "prerequisites": {
+    "source_publication": null,
+    "Root_source_review": null,
+    "create_only_materialization": null,
+    "approved_AUTH": null,
+    "current_compiler_profile": null,
+    "current_Owner_runtime": null,
+    "Root_only": true,
+    "old_source_required_unchanged": {
+      "name": "exact_f64_q52_18limb.rs",
+      "blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+      "bytes": 12147,
+      "sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38"
+    },
+    "raw_compiler_profile": {
+      "name": "COMPILER_PROFILE.original.json",
+      "blob": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+    },
+    "qualified_Owner": {
+      "source": {
+        "name": "owned_command.py",
+        "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+        "bytes": 18154,
+        "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+      },
+      "actual_commit": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
+      "runtime_catalog": {
+        "name": "OWNER_RUNTIME.json",
+        "blob": "f8b9642239552eb2be883e36588da5d741766a27",
+        "bytes": 2872,
+        "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
+      }
+    }
+  },
+  "sequence": [
+    {
+      "id": 1,
+      "operation": "Root reviews exact sources, parent diff, original fixture/result pins and this finite contract; no execution is asserted here."
+    },
+    {
+      "id": 2,
+      "operation": "Original create-only materialization places 18 fixed files and the final Root AUTH. Before first write compile eight Python source texts without exec. Original compiler/profile/cache files are only read. Preserve all prior experiments."
+    },
+    {
+      "id": 3,
+      "operation": "q52_start accepts fixed freeze/Auth SHA arguments and isolated flags; checks whole flat inventory and full source pins; compile-only the eight Python modules; only then imports entry."
+    },
+    {
+      "id": 4,
+      "operation": "Entry validates approved AUTH, source publication and exact limits; rejects existing run_v1. Creates output/log/tmp/artifact directories, fsyncs parent, then whole-hashes original fifteen Owner7 objects and original 97-path compiler profile. Any mismatch fails before rustc."
+    },
+    {
+      "id": 5,
+      "operation": "Read only original fixtures/ACTUAL_INPUT/ACTUAL_RESULT and exact native_cases source. Check C24_shape/C25_word_format are wire-only errors. Admit exactly original C01..C23,C26; no candidate or oracle JS is evaluated."
+    },
+    {
+      "id": 6,
+      "operation": "One original Owner7 command invokes rustc with explicit argv below. Original stdout/stderr/argv/empty stdin/receipt are retained. Require closed rc0, group absent, ECHILD, both EOF, restored subreaper and original receipt byte join."
+    },
+    {
+      "id": 7,
+      "operation": "Whole-read the compiler executable, copy once to independent O_EXCL nlink1 mode0755 retention, fsync file/directory, full readback. Keep original produced path and metadata; no hard-link alias, rename or Cargo target is assumed."
