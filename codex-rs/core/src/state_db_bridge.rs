@@ -14,3 +14,7 @@ pub async fn init_state_db(config: &Config) -> Option<StateDbHandle> {
 pub async fn init_state_db_bound(config: &mut Config) -> Option<StateDbHandle> {
     rollout_state_db::init_bound(config).await
 }
+
+#[cfg(all(test, unix))]
+#[path = "state_db_bridge_tests.rs"]
+mod tests;
