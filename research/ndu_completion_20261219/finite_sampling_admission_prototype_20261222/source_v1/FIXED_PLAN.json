@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.finite-sampling.admission.execution-plan.v1",
+  "status": "frozen_source_only_unexecuted",
+  "purpose": "One Root V8 invocation of 11 predeclared exact arithmetic cases. No generated or empirical samples.",
+  "source_pins": [
+    {
+      "name": "finite_sampling_admission.js",
+      "blob": "8e45796ac2b1b72c66b1aa58a8b5675bbacf4bd4",
+      "bytes": 15016,
+      "sha256": "1fc13659cc849fc2aeec320e40c7969b373b85fee9bfc1c28813f3a313ba0d74",
+      "lines": 292,
+      "readback_equal": true
+    },
+    {
+      "name": "finite_sampling_fixed_cases.js",
+      "blob": "ee0204b9b967d48a50dfc38026b2657e464c43c0",
+      "bytes": 5466,
+      "sha256": "fd7e957c032213a32fbf8eb32314dd10a37328f1a23200bfd86e67e8eebcba63",
+      "lines": 101,
+      "readback_equal": true
+    },
+    {
+      "name": "FIXED_INPUTS.json",
+      "blob": "44a9223ded0715309c430503bf30b682a5ba4fcc",
+      "bytes": 101445,
+      "sha256": "9043572a289b016e13aece383347a4c23666cb4b21c235c70351c4279e9ec594",
+      "lines": 2794,
+      "readback_equal": true
+    }
+  ],
+  "theory_profile": {
+    "revised_sampling_proof": {
+      "name": "FINITE_CONDITIONAL_SAMPLING_NDU_ZH_r2.md",
+      "blob": "a5db59e9e6c5473387866edb8d9cbf1176449d37",
+      "bytes": 36080,
+      "sha256": "f963df044140f0dd98de1c511dc69522d23c3185618af8502e751f3d3b8e7e57",
+      "lines": 452,
+      "readback_equal": true
+    },
+    "revised_sampling_contract": {
+      "name": "FINITE_SAMPLING_ADMISSION_CONTRACT_r2.json",
+      "blob": "67ac2612599a7c0d5ca09e2fcea1f806bf3475e8",
+      "bytes": 18899,
+      "sha256": "c9c80bdf3866a4eb30c7d03666d2ef60d46c22878b212d3cedc96131d7121602",
+      "lines": 410,
+      "readback_equal": true
+    },
+    "parent_encoder_amendment": {
+      "name": "ENCODER_ADJACENT_V5.patch",
+      "blob": "8f86cc76ab7ec9b283056cd2d6d0846ce3a37c47",
+      "bytes": 7320,
+      "sha256": "f64eb3a52edeecd4ab5465bd7f649b148b6b8ca4633c2103456c86afe1aadd1e",
+      "lines": 80,
+      "readback_equal": true
+    },
+    "profile": "layered only; every atom child_rank equals row.rank+1, including zero-frequency atoms",
+    "general_DAG_corollary": "proof in PROTOTYPE_ZH.md only; not executed or implemented by this kernel"
+  },
+  "pre_invocation": [
+    "Read full immutable source/input bytes and verify each listed size and SHA256 before Function construction.",
+    "Do not replace the predefined input rows or expected oracle using any observed result.",
+    "Use the exact finiteSamplingAdmissionV1 function and exact fixed entry.",
+    "Retain the previous sampling v1 and encoder v4 originals; the small old fixed example is not replayed."
+  ],
+  "invocation": {
+    "environment": "functions V8 pure JavaScript, Root only after source review",
+    "root_invocations": 1,
+    "source_loading": "Function(kernelSource+'\\nreturn finiteSamplingAdmissionV1;')(); Function(caseSource+'\\nreturn runFiniteSamplingAdmissionFixedV1;')()",
