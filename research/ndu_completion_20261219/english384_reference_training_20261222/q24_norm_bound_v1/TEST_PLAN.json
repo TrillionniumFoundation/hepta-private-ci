@@ -1,0 +1,270 @@
+{
+  "schema": "hepta.english384.q24-norm-export-plan.v1",
+  "authority": "Root review and a later explicit invocation only. This package does not execute.",
+  "execution": "Load frozen function declarations, then invoke runQ24NormQualification(q24NormExportBound, frozen FIXTURES.json text) exactly once. No imports, tools, I/O, clock, model, host or old qualifier calls.",
+  "source_loading": "new Function(module_text+';return q24NormExportBound;')() and equivalent driver declaration are a possible pure V8 loading mechanism; function identities must come from SOURCE_FREEZE.",
+  "fixed_inputs": {
+    "count": 16,
+    "bytes": 383011,
+    "max_bytes": 31713
+  },
+  "fixture_bytes": 479991,
+  "expected": {
+    "calls": 16,
+    "complete": 8,
+    "rejected": 8,
+    "checks": 104,
+    "prior_qualification_replays": 0,
+    "new_model_or_data": false
+  },
+  "case_order": [
+    {
+      "id": "A01_zero",
+      "input_pin": {
+        "bytes": 22862,
+        "sha256": "38878f9847b98cadbd8ffe3fe23b359eed998c3414cdf3717f50ae47cb35e511",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "All coefficient errors vanish. Only the retained three RNE allowances remain: 64*3/(2Q)=3/524288."
+    },
+    {
+      "id": "A02_two_unit_control",
+      "input_pin": {
+        "bytes": 23100,
+        "sha256": "9a72e77a2d7a3658f352072488562b89e9a9e71d39c389b695fff3b18c840837",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "Two active head half-ULPs, 32 control half-ULPs, one bias half-ULP and three rounding half-ULPs give 64*38/(2Q)=19/262144."
+    },
+    {
+      "id": "A03_full_extreme_universal",
+      "input_pin": {
+        "bytes": 28462,
+        "sha256": "5e803450c83766a26af9782c2b2e8eb5fc44e45ee206e2deecf2643135488864",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "Every coefficient is a positive half-ULP exported to even zero. Each head Cauchy term is 192/Q exactly. All 801 coefficient half-ULPs plus three rounding half-ULPs attain the universal bound 25728/Q=201/131072; the fixed 98/5 geometry bound is larger."
+    },
+    {
+      "id": "A04_representable_boundary",
+      "input_pin": {
+        "bytes": 31713,
+        "sha256": "e7b4e86d185c91e0ba375151c95b327467d7e0ff507f093fc5b46b6def8286f4",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "Each head uses exact 2^-9 coefficients: squared norm 384/2^18<1/64. Control L1 is exactly 1/2 and bias exactly 1/8. Every RNE error is zero."
+    },
+    {
+      "id": "A05_signed_RNE_ties",
+      "input_pin": {
+        "bytes": 22877,
+        "sha256": "ef2fb7be93c187e4133fa9f130ea989fb897eb732debaba51cfeb85060284bf3",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "+1/2 and -1/2 Q24 units round to even zero; +3/2 units rounds to even two. Three coefficient half-ULPs plus three rounding half-ULPs give 192/Q."
+    },
+    {
+      "id": "A06_subnormal_negative_zero",
+      "input_pin": {
+        "bytes": 22876,
+        "sha256": "e0f9f32e99375e0fab5b2d7cb76f94d94963b63b33bea698ef19cd6d29ceec00",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "Master errors are two exact minimum subnormals 2^-1074. Bound=96/Q+128/2^1074=(3*2^1048+1)/2^1067. Negative-zero bias is preserved as a word but has zero rational error."
+    },
+    {
+      "id": "A07_zero_geometry",
+      "input_pin": {
+        "bytes": 22862,
+        "sha256": "d8a1a98e81d3d64d335349e94be6c6331e5d0899ed4e9f10a2f6059218b3dadf",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "The head and control products vanish at zero input. Geometry and coefficient-L2 both leave bias half-ULP plus three rounding half-ULPs: 128/Q=1/131072."
+    },
+    {
+      "id": "A08_coefficient_L2_strict",
+      "input_pin": {
+        "bytes": 22869,
+        "sha256": "b0e5b5363a16a9aa66df49b55dd0dd39f81c229ccc8eff3e5c0ea421f7309bf3",
+        "lines": 1
+      },
+      "expected_complete": true,
+      "error": null,
+      "hand_derivation": "The 256 half-ULP errors have L2 norm 8/Q and the input has norm one. Bound=64*(8/Q+3/(2Q))=608/Q=19/524288, smaller than the L1 and fixed-geometry bounds."
+    },
+    {
+      "id": "R09_feature_outside",
+      "input_pin": {
+        "bytes": 22869,
+        "sha256": "cf69e791973d816af595a1ec50e63553b93e870655732d1d0eb635db10f0cb87",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "feature_domain",
+        "stage": "feature.left[0]"
+      },
+      "hand_derivation": "A coordinate Q+1 violates the original function domain; no universal fallback is allowed."
+    },
+    {
+      "id": "R10_nonfinite_master",
+      "input_pin": {
+        "bytes": 22862,
+        "sha256": "40437549f550046c3a7b6d5a2c627c34388c8d645eb24799f4826d47e28aaeca",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "finite_master",
+        "stage": "coefficient.left[0]"
+      },
+      "hand_derivation": "A quiet NaN word must reject before it becomes an exact master coefficient."
+    },
+    {
+      "id": "R11_wrong_RNE_export",
+      "input_pin": {
+        "bytes": 22862,
+        "sha256": "962ba3c19aba6e39bb821f8b54caabf1d046d9535a7514ba030e9ad2f5364f64",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "export_rne_mismatch",
+        "stage": "coefficient.left[0]"
+      },
+      "hand_derivation": "Positive half-ULP exports to even zero, not one. Previously computed geometry is not an admissible bound for the altered export."
+    },
+    {
+      "id": "R12_master_L2_outside",
+      "input_pin": {
+        "bytes": 25166,
+        "sha256": "e70957fe0e15bdd6810698cf85211e9790c5b3dd912305cef3c06e3c633d5d3b",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "master_head_l2",
+        "stage": "coefficient.left.bounds"
+      },
+      "hand_derivation": "Each coordinate is individually 1/8 and RNE-correct, but squared L2 norm is 384/64>1/64."
+    },
+    {
+      "id": "R13_control_L1_outside",
+      "input_pin": {
+        "bytes": 23054,
+        "sha256": "b96856255956785ae8dfeb088c0145ea58c2f85a4a0141d6a0bcc4aa63e15a92",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "master_control_l1",
+        "stage": "coefficient.control.bounds"
+      },
+      "hand_derivation": "All 32 coordinates are individually 1/2 and RNE-correct, but total control L1 is 16, not <=1/2."
+    },
+    {
+      "id": "R14_integer_budget",
+      "input_pin": {
+        "bytes": 22857,
+        "sha256": "2e76ba442802e0ae5594f06678ee7767a26abdca7a25647d6f1ca6fa47f10d72",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "integer_work_limit",
+        "stage": "feature.left[0]"
+      },
+      "hand_derivation": "First coordinate conversion completes; the next instrumented comparison is rejected before execution. Preserve the attempted/completed distinction."
+    },
+    {
+      "id": "R15_incomplete_vector",
+      "input_pin": {
+        "bytes": 22858,
+        "sha256": "aa2a01ccff908805637550b64a167126afbe0bea8397eaf183268dcfc13cffee",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "left_feature_shape",
+        "stage": "shapes"
+      },
+      "hand_derivation": "A 383-word vector is not an admitted complete 384-word visible state."
+    },
+    {
+      "id": "R16_invalid_pin_form",
+      "input_pin": {
+        "bytes": 22862,
+        "sha256": "8a15add48abddfe7b2d2da9df8a6340456136e77ebc64a78147f48709bafbf42",
+        "lines": 1
+      },
+      "expected_complete": false,
+      "error": {
+        "code": "pin_shape",
+        "stage": "pins"
+      },
+      "hand_derivation": "All-zero identity is rejected. Synthetic valid pin forms in other fixtures still do not authenticate any real file."
+    }
+  ],
+  "checks": {
+    "accept_per_case": 8,
+    "reject_per_case": 5,
+    "total": 104,
+    "accept": [
+      "status",
+      "exact_prefix",
+      "hand_bound",
+      "exact_geometry",
+      "integer_root_minimality",
+      "min_and_fallback",
+      "scope_and_pins",
+      "accounting"
+    ],
+    "reject": [
+      "status",
+      "exact_prefix",
+      "no_fallback_result",
+      "scope_and_pins",
+      "accounting"
+    ]
+  },
+  "budgets": {
+    "module_per_call_integer_attempt_limit": 250000,
+    "module_bit_limit": 4096,
+    "module_aggregate_attempts_including_rejected_attempts_max": 4000016,
+    "driver_integer_operations_max": 20000,
+    "driver_fixture_text_chars_max": 1048576,
+    "full_return_serialization_chars_max": 2097152,
+    "calls_started_max": 16
+  },
+  "measurement_scope": "Logical instrumented operations, structural visits and exact integer bit lengths. No wall/RSS/native-performance measurement or hard timing guarantee.",
+  "failure": "First unexpected status/value/count/check stops all later cases. Keep each exact input string, frozen hand expectation, original return, attempted/completed counts and first error. Expected reject cases are never retried.",
+  "output": "One full returned JSON-safe object including all invoked fixed input_text/input_pin/expected/result records, 104 checks on success, work counters and actual complete/passed flags.",
+  "actual": {
+    "invocations": 0,
+    "passed": null,
+    "result_pin": null,
+    "new_H": null
+  },
+  "exclusions": [
+    "No actual saved FIT packets or labels read.",
+    "No CAL/TEST/PEN/UJI/model/fit.",
+    "No current stable source change.",
+    "No empirical or generalization claim from synthetic count identity.",
+    "No critic epsilon/selector alpha default zero.",
+    "No new actor/risk/NDU acceptance."
+  ]
+}
