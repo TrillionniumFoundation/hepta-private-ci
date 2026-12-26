@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.english384.tmpfs-static-review.v2",
+  "candidate_executions": 0,
+  "Python_compile_or_import_by_author": 0,
+  "models": 0,
+  "host_calls": 0,
+  "normal_ref_writes": 0,
+  "checks": [
+    {
+      "name": "same22_member_names",
+      "ok": true
+    },
+    {
+      "name": "20_other_native_bodies_byte_identical",
+      "ok": true
+    },
+    {
+      "name": "only_ROOT_changed_in_entry",
+      "ok": true
+    },
+    {
+      "name": "all22_body_and_freeze_pins",
+      "ok": true
+    },
+    {
+      "name": "23_members_222732_bytes",
+      "ok": true
+    },
+    {
+      "name": "same14_compile_only_names",
+      "ok": true
+    },
+    {
+      "name": "all_other_AUTH_fields_same",
+      "ok": true
+    },
+    {
+      "name": "AUTH_actual_slots_null_false",
+      "ok": true
+    },
+    {
+      "name": "same_persistent_science_executable_env",
+      "ok": true
+    },
+    {
+      "name": "same_H600_memory3GiB_CPU200",
+      "ok": true
+    },
+    {
+      "name": "new_science_key",
+      "ok": true
+    },
+    {
+      "name": "materializer_inline_exact",
+      "ok": true
+    },
+    {
+      "name": "materializer_stdin_exact",
+      "ok": true
+    },
+    {
+      "name": "materializer_new_key",
+      "ok": true
+    },
+    {
+      "name": "config_stdin_below1MiB",
+      "ok": true
+    },
+    {
+      "name": "same_materializer_caps",
+      "ok": true
+    },
+    {
+      "name": "source_no_parent_sourcepaths",
+      "ok": true
+    }
+  ],
+  "source_delta": [
+    {
+      "name": "minilm_start.py",
+      "before": {
+        "bytes": 38464,
+        "sha256": "7ab50ae878ea934c07ee822a924a7bffaf8420e9a2ca73a6ee7fc8e7aed41454"
+      },
+      "after": {
+        "bytes": 38452,
+        "sha256": "87f95003a7e45205024a71e89d56b51389869b06e1c7e6bfb21c59271f62732e"
+      },
+      "hunks": 1,
+      "plus": 1,
+      "minus": 1
+    },
+    {
+      "name": "AUTH.template.json",
+      "before": {
+        "bytes": 2806,
+        "sha256": "5d23296641aadb3dea6952f182b941a585de26d49cb6aed6f2cf2c4d430b2b1e"
+      },
+      "after": {
+        "bytes": 2770,
+        "sha256": "2e87e24a79ddd360ba1d17154947980da1e7df4497cf3a94f2e3e50bccc5d1ca"
+      },
+      "hunks": 1,
+      "plus": 3,
+      "minus": 3
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "before": {
+        "bytes": 3382,
+        "sha256": "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1"
+      },
+      "after": {
+        "bytes": 3370,
+        "sha256": "2fa8aff95ae31fdca380084ecbc648f19eec02ff89dfc7a6ee60a6995432e021"
+      },
+      "hunks": 2,
+      "plus": 5,
+      "minus": 5
+    }
+  ],
+  "materializer_delta": {
+    "hunks": 2,
+    "plus": 8,
+    "minus": 8,
+    "exact_forward_reverse": true
+  },
+  "metadata_delta": [
+    {
+      "name": "SOURCE_TARGET_MAP.json",
+      "parent_store": "minilm_learn/SOURCE_TARGET_MAP.json",
+      "parent": {
+        "bytes": 10741,
+        "sha256": "c47973c53531f777e161a2e3dbee945715bce95b3f63551da190962ab0f65134"
+      },
+      "successor": {
+        "bytes": 10544,
+        "sha256": "15a1402e34775a75ddc60563de98d2494d4d1a8d9a0186e80b50852d413d7dd9"
+      },
+      "hunks": 22,
+      "plus": 41,
+      "minus": 39
+    },
+    {
+      "name": "REQUEST.template.json",
+      "parent_store": "minilm_learn/REQUEST.template.json",
+      "parent": {
+        "bytes": 1309,
+        "sha256": "72b14d679bf49b93a4cfe09c824baff20998c6d4c362a2eeb4b3c9b5d3b1afb9"
+      },
+      "successor": {
+        "bytes": 1823,
+        "sha256": "d3ae9135ea797c8899d50b421facd67273c5ab62ac37c90f77599aea113effb7"
+      },
+      "hunks": 3,
+      "plus": 20,
+      "minus": 8
+    },
+    {
+      "name": "WORK_ACCOUNTING.json",
+      "parent_store": "minilm_learn/WORK_ACCOUNTING.json",
+      "parent": {
+        "bytes": 6325,
+        "sha256": "11d77051c5f8058e7f02565cb9c91348ca73b71182e0b99885f658136dc825e5"
+      },
+      "successor": {
+        "bytes": 6313,
+        "sha256": "40d1d688c8f4aa20cebb6a9b14b13543b429929672382ce2eb3343c41b76b0ef"
+      },
+      "hunks": 1,
+      "plus": 1,
+      "minus": 1
+    },
+    {
+      "name": "INTERFACE_BINDINGS.json",
+      "parent_store": "minilm_learn/INTERFACE_BINDINGS.json",
+      "parent": {
+        "bytes": 5874,
+        "sha256": "6672c4421dd10e89431c2b1ada78b23f511f44cf8b58556f625f1406c18ccf16"
+      },
+      "successor": {
+        "bytes": 5862,
+        "sha256": "5114e698056d31fe7934c8e2d91ee7c58c2ef83fa351d690977c53f81691715f"
+      },
+      "hunks": 1,
+      "plus": 1,
+      "minus": 1
+    },
+    {
+      "name": "ACCEPTANCE_CONTRACT.json",
+      "parent_store": "minilm_learn/ACCEPTANCE_CONTRACT.json",
+      "parent": {
+        "bytes": 3334,
+        "sha256": "1c9939e482129b3b703b9ad6f7392e20301ee803e694e10cd9d28a007b6e08fd"
+      },
+      "successor": {
+        "bytes": 3694,
+        "sha256": "36b7e56cd404149c1bca7e7ed1d2c9251ae60c79d5e7f1dadd1e5f5cd83b4d62"
+      },
+      "hunks": 3,
+      "plus": 7,
+      "minus": 5
+    },
+    {
+      "name": "MATERIALIZER_BUDGET.json",
+      "parent_store": "minilm_learn_materialize/BUDGET.json",
+      "parent": {
+        "bytes": 1980,
+        "sha256": "9087c6350f76e4b9903c7c1bce20e7de9e3a917605e465c606cb9580c28d38b8"
+      },
+      "successor": {
+        "bytes": 1980,
+        "sha256": "1bfbb0832b34f788672477f167f6a56247d915a406d2438e8b309c6dca91ab6e"
+      },
+      "hunks": 1,
+      "plus": 7,
+      "minus": 7
+    },
+    {
+      "name": "MATERIALIZER_CONTRACT.json",
+      "parent_store": "minilm_learn_materialize/CONTRACT.json",
+      "parent": {
+        "bytes": 5676,
+        "sha256": "a99da3fd3032f12169a32f90ad391a966b90ada458f2947c57ebd141bdbc9a86"
+      },
+      "successor": {
+        "bytes": 6686,
+        "sha256": "4aff7261ebeec2f3e24bbba399c40b8fc9d382fbb7e1a2c7147f8466c9c19941"
+      },
+      "hunks": 6,
+      "plus": 40,
+      "minus": 20
+    }
+  ],
+  "same_retained_scope": "All previous numeric/BLAS/runtime limitations remain; no transferred constructor/forward/fit success.",
+  "independent_peer": null
+}

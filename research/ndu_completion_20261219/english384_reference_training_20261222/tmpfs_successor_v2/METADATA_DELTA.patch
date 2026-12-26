@@ -486,3 +486,32 @@
 +    "root": "/dev/shm/ndu-english384-reference-282018167c22-v2",
      "source": "source_v1",
      "transport": "transport_v1",
+     "authority": "transport_v1/AUTH.reference.json",
+@@ -94,12 +100,26 @@
+     "No hostile concurrent writer or global filesystem isolation proof; descriptors and exact observed identities bound these fixed paths.",
+     "No statement that syntax compilation runs semantic tests or instantiates a model.",
+     "os.listdir is capped after return and bounded by exact small target sets; interpreter/internal directory implementation IO is not a syscall-complete meter.",
+-    "Original scientific source stays frozen; this new materializer's120/90/110 budget supersedes only the earlier suggested60/30/50 materialization timing."
++    "Original scientific source stays frozen; this new materializer's120/90/110 budget supersedes only the earlier suggested60/30/50 materialization timing.",
++    "The source and result files are volatile tmpfs data; no filesystem cleanup is included, and complete saved-output transport is a separate Root-owned operation."
+   ],
+   "actual": {
+     "H": null,
+     "AUTH_pin": null,
+     "receipt": null,
+     "materialization_complete": null
++  },
++  "parent_materializer": {
++    "blob_sha": "a49453f785ca8738d37200779a500a957bbcbf29",
++    "bytes": 23454,
++    "sha256": "65972198979d7599bff7d1187d9577e1d1bd70371291126746b4bec9655e7d47",
++    "actual_status": "Root reports original materializer was accepted; no success is transferred to this new path."
++  },
++  "exact_delta": {
++    "hunks": 2,
++    "added": 8,
++    "removed": 8,
++    "code_ranges": "fixed ROOT/PARENT/LEAF, three exact pins, source byte total and descriptor-relative ancestry tuple only",
++    "all_original_FD_close_output_guards_preserved": true
+   }
+ }
