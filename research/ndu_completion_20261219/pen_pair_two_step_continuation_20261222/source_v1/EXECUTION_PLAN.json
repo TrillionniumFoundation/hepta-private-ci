@@ -138,3 +138,43 @@
     },
     "arrays": {
       "four_cell": 4,
+      "observations_per_fold": 4,
+      "choices_per_observation": 2,
+      "joint_atoms_per_call": 8,
+      "model_words": 15,
+      "control_words": 4,
+      "clock_fields": 3
+    },
+    "outputs": "Preserve complete returned JSON and all counters without truncating failed prefixes. Fixed source bounds data structures; no hard wall-clock or measured-memory guarantee is claimed.",
+    "no_wall_clock_hard_timer": true,
+    "source_bytes_total": 18113
+  },
+  "failure_contract": [
+    "The reference returns complete=false and first_error for a rejected API. Six named rejections are expected test outcomes, not actual successful production admission.",
+    "The diagnostic adds each case/API row before later assertions, leaves the complete/error prefix and arithmetic/reference counters, and sets final complete only after all expected fields/count gates.",
+    "Unexpected assertion, work cap or bit cap failure prevents qualification. Preserve the sole original output; do not alter inputs or retry to erase it.",
+    "Transport or serialization failure is not converted to a passed diagnostic; do not treat absence of a complete result as completion."
+  ],
+  "reported_scope": {
+    "model_calls": 0,
+    "forward_calls": 0,
+    "fit_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "host_calls": 0,
+    "H_calls": 0,
+    "actual_PEN": false,
+    "physical_price": null,
+    "guarantees": "Only exact rational identities and admission conditions of the fixed reference. No Ridge fit, actual state mutation, actual latency, quality/generalization or production utility guarantee.",
+    "old_qualifications_replayed": 0
+  },
+  "after_execution_record": {
+    "exact_source_pins_required": true,
+    "full_result_sha_required": true,
+    "observed_wall_time_optional_not_hard_bound": true,
+    "result": null,
+    "execution_identity": null,
+    "root_review": null,
+    "normal_publication": null
+  }
+}

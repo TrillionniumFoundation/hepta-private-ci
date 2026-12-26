@@ -1,0 +1,208 @@
+{
+  "schema": "hepta.pen-two-step-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "exact_fixed_sources": [
+    {
+      "name": "hcsn_pen_portfolio.rs",
+      "blob_sha": "ac26a4f90343f55a19e6464cd8050efc78c16121",
+      "bytes": 11860,
+      "sha256": "fa3a3f8c59795a2fff108af50872c39bccee7de77033a6208ed0d4f2497ac56b",
+      "lines": 254,
+      "ref": "8017ce6505a18eede6cd6fe98d5eb8057b5fbd27",
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio.rs"
+    },
+    {
+      "name": "hcsn_pen_portfolio_dp.rs",
+      "blob_sha": "f9c5671c6a705e5f71a3a83cbf9b8b78639523d2",
+      "bytes": 7698,
+      "sha256": "d534c3f3387bb42d212c558c364d7f251ee86c3d096e0b090a0ad9300a5e3edf",
+      "lines": 154,
+      "ref": "8017ce6505a18eede6cd6fe98d5eb8057b5fbd27",
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio_dp.rs"
+    },
+    {
+      "name": "hcsn_pen_point.rs",
+      "blob_sha": "b421c3b84f95dacabecfe573ca8bff83eb82b56d",
+      "bytes": 12984,
+      "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b",
+      "lines": 318
+    },
+    {
+      "name": "live8_contract.json",
+      "blob_sha": "c3186bb65f9ad310f695cf6656ea977ab97cb596",
+      "bytes": 6018,
+      "sha256": "e363bc6b44469081e3259cdf07f04d0460a2b40c78e4f1e2df073470a9f1f880",
+      "lines": 102
+    },
+    {
+      "name": "budget_proof.md",
+      "blob_sha": "1ae6f0c09df6af5d8196b511666b96aefee5d2fd",
+      "bytes": 15588,
+      "sha256": "30661a71dc30ad7eae5f585c7eaf7a9d7fd91330be890d3cb5e582b15fa32136",
+      "lines": 191
+    },
+    {
+      "name": "qvi_method_final.md",
+      "blob_sha": "1882887590b861696479db730d31b6d06d659adf",
+      "bytes": 34606,
+      "sha256": "140c5f12d084b7fd74a966b4044fb39163618fb1d362365bd959d393fb11c6f9",
+      "lines": 339
+    },
+    {
+      "name": "qvi_contract_final.json",
+      "blob_sha": "18c4972e2dfa8f724a73b081b69560d6e722ddd3",
+      "bytes": 12124,
+      "sha256": "6881acfbfff61bf1b2329d8732b44f3aa42da2fe2c86f92dcdb1420a283cf33f",
+      "lines": 214
+    },
+    {
+      "name": "stopped_operator_method_final.md",
+      "blob_sha": "cadfdbdbff148ae84c26b043cfb9eb3f1efcfb54",
+      "bytes": 24674,
+      "sha256": "e9ba1773aedb33acdd779e2cde96b96b42b3e797d0565d4902f4ae6592b2dfe5",
+      "lines": 218
+    },
+    {
+      "name": "pen_stop_readout.py",
+      "blob_sha": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+      "bytes": 15341,
+      "sha256": "4dd9cf9667c6950813cdf0d2b105cca1222dec04dbe626283ce4fde663fa41ea",
+      "lines": 303
+    },
+    {
+      "name": "pen_stop_readout_saved.py",
+      "blob_sha": "976f06e895f1c72ef0c393eba28d6e83ebea25ca",
+      "bytes": 17910,
+      "sha256": "e3975111be8bf9a2f03fe4a8ca3f2a36a29f3cc9611a78130c2e3b6a76294eff",
+      "lines": 299
+    },
+    {
+      "name": "pen_stop_readout_cases.py",
+      "blob_sha": "6b8795cfb5c50dc3880faf359777872e4e9b6129",
+      "bytes": 9919,
+      "sha256": "bc65d244f67c6195d0738c990323642866bc6ece01452890bb97ee7b6becb6cf",
+      "lines": 197
+    },
+    {
+      "name": "ndu_exact_arithmetic.js",
+      "blob_sha": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102
+    }
+  ],
+  "source_interfaces": [
+    {
+      "source": "hcsn_pen_portfolio.rs",
+      "interface": "start / step / position / view / events, original 15-dimensional held/reservation settlement; never substituted"
+    },
+    {
+      "source": "hcsn_pen_point.rs",
+      "interface": "refine Ready state and paid emit; sum/8 readout semantics; unchanged"
+    },
+    {
+      "source": "hcsn_pen_portfolio_dp.rs",
+      "interface": "Original count-affine synthetic DP only; not a trained task-value model"
+    },
+    {
+      "source": "live8_contract.json",
+      "interface": "Original fit pair0/1 four routes; source contract only here; future proposal uses different fixed B indices256/257 and requires its own actual acceptance"
+    },
+    {
+      "source": "pen_stop_readout.py",
+      "interface": "Three fixed stop heads and 9-score risk predictions; unchanged; separate scores not asserted coherent"
+    },
+    {
+      "source": "pen_stop_readout_saved.py",
+      "interface": "A256/B256 fit split and target binding, sole current candidate; no new dynamic execution claimed"
+    },
+    {
+      "source": "pen_stop_readout_cases.py",
+      "interface": "Original12 cases preserved; not replayed"
+    },
+    {
+      "source": "ndu_exact_arithmetic.js",
+      "interface": "Only executable dependency of the new two JS files, exact unmodified bytes with reduced limits"
+    },
+    {
+      "source": "budget_proof.md",
+      "interface": "Fixed-root conditional expectation budget augmentation, reused under explicit pasting hypothesis"
+    },
+    {
+      "source": "qvi_method_final.md",
+      "interface": "Same-Gamma transport and mutually exclusive terminal boundaries; not an implemented current PEN stochastic process"
+    }
+  ],
+  "normal_references_as_supplied_by_Root": [
+    {
+      "role": "point actual",
+      "commit": "018d7da4bdcc4b325e676ea1e879537b76c50a59",
+      "scope": "Original point mechanism, not this future training"
+    },
+    {
+      "role": "portfolio actual",
+      "commit": "b39bae672901ccbba7d6d90ac995ca77436e88e1",
+      "scope": "3 Rust tests, finite synthetic utility; not a task-risk proof"
+    },
+    {
+      "role": "independent portfolio oracle actual",
+      "commit": "afd15ec5ee5519ae1fc864301c030e931c9d7f42",
+      "scope": "Original finite40-state oracle"
+    },
+    {
+      "role": "PEN saved outputs reconciliation",
+      "commit": "09b8d148ba24ffdeb92530a4bbefe520a3a14cf7",
+      "scope": "Original H1 and QUALITY=false retained; no new training occurred"
+    },
+    {
+      "role": "general recursive finite reference source",
+      "commit": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+      "scope": "Fixed finite model and explicit monotonicity conditions"
+    },
+    {
+      "role": "general recursive finite actual",
+      "commit": "ec987174a994c78df958d3e2163c0bbc848cfcda",
+      "scope": "Original20 cases, not replayed"
+    }
+  ],
+  "additional_fixed_indexes": [
+    {
+      "role": "conditional budget proof",
+      "blob_sha": "75e5a6617b6c932efc24c1409ba915fa339cbd56"
+    },
+    {
+      "role": "stopped operator final",
+      "blob_sha": "735941bc623d41ca85d25ed200afb8ca951a6021"
+    },
+    {
+      "role": "QVI revision02 final",
+      "blob_sha": "9d1cb2723c3a5295d2d717b61029a061b4f11cb8"
+    },
+    {
+      "role": "stop-readout final outer",
+      "blob_sha": "255325137115c4abd823eaf1291d77872443e66b"
+    }
+  ],
+  "provenance_limits": [
+    "The fixed source bytes were read from immutable Git blobs. This package creates new immutable source only and does not update refs.",
+    "Normal actual references are historical scope pointers supplied by Root; they are not replaced by this proof or newly executed.",
+    "Current stop-readout actual HEADS/RISK and new two-step real program/model/runtime/quality results are not supplied; all future actual slots stay null.",
+    "This follow-up is designed after known earlier PEN failures; it is not evidence of an untouched test. The new graph, fixed B indices, split, regularization and sole proposer are frozen before their new evaluation. No unknown/new test output is consulted for candidate selection."
+  ],
+  "current_and_future_immutable_separation": {
+    "unchanged_current": [
+      "stop-readout original three cores",
+      "12 original cases",
+      "16 old fallback rules",
+      "alpha1/8 actor",
+      "lambda1 and original fixed data split"
+    ],
+    "new_source_only": [
+      "two-step joint/conditional budget proof",
+      "rational reference",
+      "5/25 diagnostic plan",
+      "future two-step training/paid mechanism interface"
+    ],
+    "source_current_expected_scope": "Finite PEN classification and computation allocation; no all-modality encoder or neural-global optimum"
+  }
+}
