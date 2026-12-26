@@ -1,12 +1,18 @@
+import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from scripts.hepta_ci_history import fetch_environment
+from scripts.hepta_ci_history import materialize_blobs
+from scripts.hepta_ci_history import merge_blob_inputs
+from scripts.hepta_ci_history import merge_input_commits
 from scripts.hepta_ci_history import prepare
+from scripts.hepta_ci_history import prepare_qualification
 
 
 class ExactHistoryTests(unittest.TestCase):
@@ -200,6 +206,161 @@ class ExactHistoryTests(unittest.TestCase):
             self.git(self.checkout, "show", f"{merge}:base"), "independent base change"
         )
         self.missing(self.unrelated)
+        self.archives_unselected()
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_selected_merge_blobs_leave_retired_history_unfetched(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        retired = self.git(self.source, "rev-parse", f"{self.head}~1:candidate")
+        prepare(self.checkout, [self.head, self.base], full_history=True)
+        materialize_blobs(
+            self.checkout, merge_blob_inputs(self.checkout, [self.head, self.base])
+        )
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), self.head)
+        self.assertEqual(
+            self.git(self.checkout, "rev-parse", "--is-shallow-repository"), "false"
+        )
+        self.assertEqual(
+            self.git(self.checkout, "merge-base", self.base, self.head), self.common
+        )
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(self.checkout, "cat-file", "-t", retired)
+        self.archives_unselected()
+        self.git(self.checkout, "remote", "remove", "origin")
+        self.assertEqual(
+            self.git(self.checkout, "merge-tree", "--write-tree", self.base, self.head),
+            self.git(self.source, "merge-tree", "--write-tree", self.base, self.head),
+        )
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_selected_blobs_preserve_real_rename_and_content_merge(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        self.git(self.source, "switch", "-q", "candidate")
+        self.git(self.source, "mv", "common", "renamed")
+        self.commit("rename common")
+        head = self.git(self.source, "rev-parse", "HEAD")
+        self.git(self.source, "switch", "-q", "main")
+        (self.source / "common").write_text("changed on base\n")
+        self.commit("edit renamed source")
+        base = self.git(self.source, "rev-parse", "HEAD")
+        self.git(self.checkout, "fetch", "--depth=1", "origin", head)
+        self.git(self.checkout, "checkout", "--detach", head)
+        prepare(self.checkout, [head, base], full_history=True)
+        materialize_blobs(self.checkout, merge_blob_inputs(self.checkout, [head, base]))
+        self.git(self.checkout, "remote", "remove", "origin")
+        tree = self.git(self.checkout, "merge-tree", "--write-tree", base, head)
+        self.assertEqual(
+            tree, self.git(self.source, "merge-tree", "--write-tree", base, head)
+        )
+        self.assertEqual(
+            self.git(self.checkout, "show", f"{tree}:renamed"), "changed on base"
+        )
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(self.checkout, "show", f"{tree}:common")
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_recursive_merge_bases_are_available_without_historical_blobs(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        tree = self.git(self.source, "merge-tree", "--write-tree", self.base, self.head)
+        left = self.git(
+            self.source,
+            "commit-tree",
+            tree,
+            "-p",
+            self.head,
+            "-p",
+            self.base,
+            "-m",
+            "left",
+        )
+        right = self.git(
+            self.source,
+            "commit-tree",
+            tree,
+            "-p",
+            self.base,
+            "-p",
+            self.head,
+            "-m",
+            "right",
+        )
+        self.git(self.source, "update-ref", "refs/heads/left", left)
+        self.git(self.source, "update-ref", "refs/heads/right", right)
+        self.git(self.checkout, "fetch", "--depth=1", "origin", left)
+        self.git(self.checkout, "checkout", "--detach", left)
+        prepare(self.checkout, [left, right], full_history=True)
+        self.assertEqual(
+            set(merge_input_commits(self.checkout, [left, right])),
+            {left, right, self.head, self.base, self.common},
+        )
+        materialize_blobs(
+            self.checkout, merge_blob_inputs(self.checkout, [left, right])
+        )
+        self.git(self.checkout, "remote", "remove", "origin")
+        self.assertEqual(
+            self.git(self.checkout, "merge-tree", "--write-tree", left, right), tree
+        )
+
+    @patch.dict(os.environ, {"GH_TOKEN": "", "GIT_NO_LAZY_FETCH": "1"})
+    def test_qualification_fetches_actual_map_observations_only(self):
+        self.git(self.source, "config", "uploadpack.allowFilter", "true")
+        self.git(self.source, "config", "uploadpack.allowReachableSHA1InWant", "true")
+        self.git(self.source, "switch", "-q", "candidate")
+        (self.source / "mapped").mkdir()
+        (self.source / "mapped/current.rs").write_text("historical mapped source\n")
+        self.commit("historical source anchor")
+        old = self.git(self.source, "rev-parse", "HEAD")
+        (self.source / "mapped/current.rs").write_text("current mapped source\n")
+        self.commit("current source observation")
+        observed = self.git(self.source, "rev-parse", "HEAD")
+        directory = self.source / "docs/modules/fixture"
+        directory.mkdir(parents=True)
+        (directory.parent / "MODULES.json").write_text(
+            json.dumps(
+                {"modules": [{"id": "fixture", "rootBindings": [{"path": "mapped"}]}]}
+            )
+        )
+        (directory / "IMPLEMENTATION_MAP.json").write_text(
+            json.dumps(
+                {
+                    "sourceBase": {
+                        "commit": old,
+                        "tree": self.git(self.source, "rev-parse", f"{old}^{{tree}}"),
+                    },
+                    "observedAtHead": {
+                        "commit": observed,
+                        "tree": self.git(
+                            self.source, "rev-parse", f"{observed}^{{tree}}"
+                        ),
+                    },
+                    "mappingSourceIdentityMode": "exact_blob",
+                    "observedSourcePaths": ["mapped", "mapped/current.rs"],
+                    "operations": [{"sourcePath": "mapped/current.rs"}],
+                }
+            )
+        )
+        (self.source / "scripts").mkdir()
+        for name in ("hepta-implementation-maps.py", "hepta_module_source_roots.py"):
+            shutil.copyfile(
+                Path(__file__).parent / name, self.source / "scripts" / name
+            )
+        self.commit("exact map fixtures and actual readers")
+        head = self.git(self.source, "rev-parse", "HEAD")
+        retired = self.git(self.source, "rev-parse", f"{self.head}~1:candidate")
+        self.git(self.checkout, "fetch", "--depth=1", "origin", head)
+        self.git(self.checkout, "checkout", "--detach", head)
+        prepare_qualification(self.checkout, [head])
+        self.assertEqual(self.git(self.checkout, "rev-parse", "HEAD"), head)
+        self.assertEqual(self.git(self.checkout, "status", "--porcelain=v1"), "")
+        self.assertEqual(
+            self.git(self.checkout, "show", f"{old}:mapped/current.rs"),
+            "historical mapped source",
+        )
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.git(self.checkout, "cat-file", "-t", retired)
         self.archives_unselected()
 
     @patch.dict(os.environ, {"GH_TOKEN": ""})

@@ -511,6 +511,13 @@ fn native_success_requires_zero_exit_and_no_retry_signal() {
         Err(ExecutionContractErrorV2::StatusOutcomeMismatch)
     );
 
+    // An observed nonzero exit is a valid terminal failure without a new retry.
+    let mut failed = receipt.clone();
+    failed.execution.status = ExecutionStatusV1::Failed;
+    failed.tool_outcome.exit_code = Some(42);
+    failed.execution.outcome_digest = Some(failed.tool_outcome.outcome_digest());
+    assert_eq!(failed.validate_against_v2(&value), Ok(()));
+
     receipt.tool_outcome.exit_code = Some(0);
     receipt.tool_outcome.retryable = true;
     receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());

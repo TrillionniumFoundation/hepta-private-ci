@@ -78,7 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          history_args=(--full-history --with-blobs --commit "$SOURCE_SHA")
+          history_args=(--full-history --qualification-inputs --commit "$SOURCE_SHA")
           if [ "${{ matrix.candidate }}" = "synthetic-merge" ]; then
             history_args+=(--commit "$BASE_SHA")
           fi
@@ -256,7 +256,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          history_args=(--full-history --with-blobs --commit "$SOURCE_SHA")
+          history_args=(--full-history --qualification-inputs --commit "$SOURCE_SHA")
           if [ "${{ matrix.candidate }}" = "synthetic-merge" ]; then
             history_args+=(--commit "$BASE_SHA")
           fi
