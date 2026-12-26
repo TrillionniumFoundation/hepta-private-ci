@@ -1,11 +1,12 @@
 name: Rust consolidation memory map artifact
 
 on:
-  push:
-    branches:
-      - integration/rust-reviewed102-full-ci-22661
-    paths:
-      - .github/workflows/rust-consolidation-memory-map.yml
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Exact historical commit with the pinned migration tool and input map
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -16,17 +17,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - name: Check out the published integration commit
+      - name: Check out the selected immutable source commit
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ inputs.source_commit }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Run the original selected migration once
         timeout-minutes: 25
         env:
-          EXPECTED_SHA: ${{ github.sha }}
+          EXPECTED_SHA: ${{ inputs.source_commit }}
           PYTHONDONTWRITEBYTECODE: "1"
         shell: bash
         run: |

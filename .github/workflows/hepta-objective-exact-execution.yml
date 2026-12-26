@@ -6,7 +6,7 @@ on:
   # these checks, so a partial path allowlist can leave this branch unqualified.
   push:
     branches:
-      - integration/rust-reviewed102-full-ci-22661
+      - main
   workflow_dispatch:
     inputs:
       source_commit:
@@ -29,9 +29,9 @@ env:
   # parent validation exercise the intended boundary rather than host aliases.
   TMPDIR: /private/tmp
 
-# Branch pushes are a moving development signal: only the newest branch head is
-# useful. Manual dispatches bind immutable source/base identities and are never
-# cancelled by a later development push or a different manual candidate.
+# Main pushes refresh qualification of the current main commit. A later push
+# may supersede an automatic run. Manual dispatches bind immutable source/base
+# identities and remain independent of automatic runs and other candidates.
 concurrency:
   group: ${{ github.event_name == 'workflow_dispatch' && format('objective-exact-manual-{0}-{1}', inputs.source_commit, inputs.merge_base) || format('objective-exact-push-{0}', github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
@@ -48,7 +48,7 @@ jobs:
           persist-credentials: false
       - name: Bind immutable source and merge base
         env:
-          REQUESTED_MERGE_BASE: ${{ inputs.merge_base }}
+          REQUESTED_MERGE_BASE: ${{ inputs.merge_base || github.event.before }}
         shell: bash
         run: |
           set -euo pipefail
