@@ -389,3 +389,70 @@
 +    r.latest = Some(s.view());
 +    result.map_err(|e| format!("{e}"))
 +}
++/// Inputs have no label or ID. One shared 12-point budget; two actual paid Emits.
++pub fn run_pair(model: &FixedPenV1, inputs: [[u8; 16]; 2], policy: PairPolicyV1<'_>,
++                r: &mut PairReceiptV1) -> Result<(), String>
++{
++    if r.started || r.first_error.is_some() || r.done || r.start_failure.is_some()
++        || r.start_used.is_some() || r.start_held.is_some() || r.common_words.is_some()
++        || r.selected.is_some() || r.estimated_moments.is_some() || r.critic_work != [0; 6]
++        || r.latest.is_some() || r.output_classes.is_some() || r.class_comparisons != 0 {
++        return Err("fresh_pair_receipt".into());
++    }
++    if matches!(policy, PairPolicyV1::Fixed(a) if a >= MENU.len()) {
++        return Err("fixed_three_actions_only".into());
++    }
++    r.started = true;
++    let limit = HcsnPenPortfolioV1::limit_for_points(12).expect("fixed twelve");
++    let mut s = match HcsnPenPortfolioV1::start([&model.model, &model.model], inputs, limit) {
++        Ok(s) => s,
++        Err(e) => {
++            r.start_used = Some(e.used.units); r.start_held = Some(e.held.units);
++            r.start_failure = Some(format!("{e}")); r.first_error = Some(format!("{e}"));
++            return Err(format!("{e}"));
++        }
++    };
++    r.latest = Some(s.view());
++    let answer: Result<(), String> = (|| {
++        for _ in 0..4 { step(&mut s, Action::Refine(0), r)?; step(&mut s, Action::Refine(1), r)?; }
++        let v = s.view();
++        let mut words = [0; 192];
++        words[..96].copy_from_slice(&state_words(&v.children[0]));
++        words[96..].copy_from_slice(&state_words(&v.children[1]));
++        if v.children.iter().any(|c| c.completed_points != 4 || c.attempted_logits.is_some())
++            || v.paid_mask != 0 { return Err("common_state_before_any_readout".into()); }
++        r.common_words = Some(words);
++        let choice = match policy {
++            PairPolicyV1::Fixed(a) => a,
++            PairPolicyV1::Learned(c) => {
++                let (a, values) = c.choose(words, &mut r.critic_work)?;
++                r.estimated_moments = Some(values); a
++            }
++        };
++        r.selected = Some(choice);
++        for output in 0..2 {
++            for _ in 4..MENU[choice][output] { step(&mut s, Action::Refine(output as u8), r)?; }
++        }
++        for output in 0..2 { step(&mut s, Action::Emit(output), r)?; }
++        let v = s.view();
++        if v.mode != HcsnPenPortfolioModeV1::Complete || v.paid_mask != 3
++            || v.used.units[13] != 12 || v.used.units[9] != 960
++            || v.used.units[10] != 48 || v.held.units != [0; 15] {
++            return Err("complete_actual_twelve_points_two_heads".into());
++        }
++        let mut classes = [0; 2];
++        for output in 0..2 {
++            let logits = v.output_words[output].ok_or("paid_output_words")?;
++            let mut best = 0;
++            for k in 1..10 {
++                r.class_comparisons += 1;
++                if f32::from_bits(logits[k]) > f32::from_bits(logits[best]) { best = k; }
++            }
++            classes[output] = best as u8;
++        }
++        r.latest = Some(v); r.output_classes = Some(classes); r.done = true;
++        Ok(())
++    })();
++    if let Err(ref e) = answer { r.first_error = Some(e.clone()); }
++    answer
++}
