@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.english384.AUTH-lifetime-documentation-erratum.v1",
+  "original_scientific_index": "e194198bdc2ee3eba4b5535ced7fff6d5288404f",
+  "issue": "Independent peer D1: earlier supporting prose incorrectly said each encode preserves600seconds authority margin.",
+  "primary_source": {
+    "blob_sha": "b114bb21642b96c603b0ae5a1ea349ea0c4d519a",
+    "bytes": 38464,
+    "sha256": "7ab50ae878ea934c07ee822a924a7bffaf8420e9a2ca73a6ee7fc8e7aed41454"
+  },
+  "exact_source_facts": {
+    "definition_lines": "353-364",
+    "startup_call_line": 539,
+    "startup": "now+600000 < expires_at_ms <= now+86400000",
+    "each_encode_line": 430,
+    "each_encode": "expires_at_ms > now only",
+    "final_lines": "668-669",
+    "final": "Original AUTH full pin and metadata unchanged; no extra600second lifetime check at finalization."
+  },
+  "affected_old_metadata": [
+    {
+      "name": "EXPERIMENT_PROTOCOL_ZH.md",
+      "blob_sha": "878d41faa984995c49fbf460d5a72fb9f9463fb8",
+      "correction": "Replace the every-encode600-second wording by startup600-second admission; each encode checks merely unexpired. A generous Root-selected window remains recommended."
+    },
+    {
+      "name": "MATERIALIZATION_CONTRACT.json",
+      "blob_sha": "5c7041a5e49244712ac4f87223a8b51305014994",
+      "field": "authority.expires_at_ms",
+      "correction": "The600second rule is scientific startup admission, not repeated at each encode."
+    },
+    {
+      "name": "DELIVERY_INDEX.json",
+      "blob_sha": "e194198bdc2ee3eba4b5535ced7fff6d5288404f",
+      "field": "entry.expires_rule",
+      "correction": "Scientific startup enforces >600seconds and <=1day; each encode checks unexpired; final checks full AUTH bytes/metadata."
+    }
+  ],
+  "resolution": "Append-only documentary clarification accompanying this materializer. It does not replace or mutate the original science/source/freeze/AUTH template/bundle. Native source membership and pins are unchanged.",
+  "new_materializer": "Its own preflight also requires >600seconds and <=1day. Root must leave a window sufficient for materialization then scientific startup; no actual expiry is prefilled.",
+  "peer": {
+    "index": "6d13f4e35d8a423c0008f52b33ed7070304ddd06",
+    "report": "dcf6fb49ea4d156364e480cd44f5195367fdbe61",
+    "candidate_execution": false
+  },
+  "time_budget_clarification": "Root explicitly authorized this materializer H120/work90/final110. That supersedes only the older optional suggested60/30/50 materialization budget; scientific H600/work540/final580 is unchanged."
+}

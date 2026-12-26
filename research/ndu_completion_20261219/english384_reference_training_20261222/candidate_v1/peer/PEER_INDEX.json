@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.english384.independent-peer-index.v1",
+  "reviewer": "repository_audit_v3",
+  "date": "2026-12-22",
+  "subject": {
+    "core_index": {
+      "blob_sha": "5ee437e8294a95509ce62a5b2cb0add24f0513a7",
+      "bytes": 5237,
+      "sha256": "f40c451a1cb792f57c70540cb2cc70e178b5de9c64ce5c337e77b673a7ab0669"
+    },
+    "delivery_index": {
+      "blob_sha": "e194198bdc2ee3eba4b5535ced7fff6d5288404f",
+      "bytes": 25925,
+      "sha256": "a0dac76e82aebf2494be04c3eafdd540e01b27647f07215790fa63ef48914009"
+    }
+  },
+  "conclusion": "No definite normal-path blocker in the explicitly reviewed source scope. Static review only; actual runtime, training, quality, original13 and Rust/Cell remain unqualified by this report.",
+  "files": [
+    {
+      "name": "PY384_REFERENCE_PEER_REVIEW_ZH.md",
+      "blob_sha": "dcf6fb49ea4d156364e480cd44f5195367fdbe61",
+      "bytes": 11225,
+      "sha256": "5d1515ccb2a0c92d3071dc92776123021a2447a46bdfdb345bb5225daa68ba82"
+    },
+    {
+      "name": "READS.json",
+      "blob_sha": "3b8ef4bdc35ca3262f3f9f8dc276621b95629722",
+      "bytes": 13950,
+      "sha256": "295bc8d7a8ac23ab3686d64b4196e9c1f3e682888f27589a048a0b426574bab2"
+    },
+    {
+      "name": "SOURCE_CHECKS.json",
+      "blob_sha": "937a33b987df26616365cb4d5ba5a338078a0cf7",
+      "bytes": 15750,
+      "sha256": "6a7784862c35621f2d67946e08397ac0554107a2cae257a5e9f6c81ee05c9fc4"
+    }
+  ],
+  "manifest": {
+    "name": "MANIFEST.peer.json",
+    "blob_sha": "0b7cd2d48398f727bb1853ba7e61f1dafdbf06d9",
+    "bytes": 874,
+    "sha256": "f91999e7cf292206f5eff5a98c4983c79f968ab738bcfb459f1fb44bde3c5755"
+  },
+  "coverage": {
+    "unique_input_blobs": 43,
+    "input_bytes": 735035,
+    "delivered_payloads": 39,
+    "payload_bytes": 677540,
+    "native_files_including_freeze": 23,
+    "native_bytes": 222792,
+    "new_core_files": 11,
+    "new_core_unchanged": true,
+    "additive_hunks": 11,
+    "additions": 2368,
+    "deletions": 0,
+    "static_bookkeeping_checks": 88
+  },
+  "finding": {
+    "id": "D1",
+    "severity": "documentation-only, nonblocking",
+    "where": [
+      "EXPERIMENT_PROTOCOL_ZH.md AUTH paragraph",
+      "MATERIALIZATION_CONTRACT.json authority.expires_at_ms"
+    ],
+    "fact": "check_authority requires a 600000ms margin at entry/final authority checks; each encode only requires expiry > now.",
+    "minimal_change": "Clarify the documents; no scientific source change is required for this discrepancy."
+  },
+  "limits": [
+    "All models/fits/qualification outcomes unknown; no Python parser or candidate API executed.",
+    "Reference paid-Emit is not original NativeGenerationWorker paid completion.",
+    "Fixed synthetic family split is not natural IID generalization.",
+    "f=0 expectation and P-independent external J; no general nonlinear NDU or preference-information claim.",
+    "L1 radial scaling is not a classic Euclidean L1 PGD proof.",
+    "Prior observer full actual was not independently repeated; its immutable input/catalog association was checked.",
+    "H600/work540/final580 and memory/IO are caps, not guaranteed sufficient runtime resources."
+  ],
+  "scheduling_note": "For the independent Q52 chain, freeze/review/publish all source and request inputs before creating its 300s HIA context.",
+  "actions": {
+    "Git_read": true,
+    "immutable_review_create_readback": true,
+    "source_text_and_pin_bookkeeping": true,
+    "Python_import_or_compile": false,
+    "candidate_execution": false,
+    "fit": false,
+    "model": false,
+    "H": false,
+    "host_query": false,
+    "PEN_UJI_or_experiment_CAL_read": false,
+    "normal_ref_write": false
+  }
+}
