@@ -1,0 +1,465 @@
+{
+  "status": "passed",
+  "scope": "Small analytic and independent primal-oracle checks, not SHD",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "seconds": 0.3618211540001539,
+  "analytic_and_feasibility": [
+    {
+      "case": "analytic_negative_output",
+      "ridge": 0.25,
+      "expected": 1.2536796564403576,
+      "lower": 1.2536796564403576,
+      "gap": -4.440892098500626e-16,
+      "output": {
+        "minimum": 1.1102230246251565e-16,
+        "mass_error": 0.0,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "case": "analytic_negative_output",
+      "ridge": 2.0,
+      "expected": -1.6715728752538102,
+      "lower": -1.6715728752538102,
+      "gap": 4.440892098500626e-16,
+      "output": {
+        "minimum": 1.1102230246251565e-16,
+        "mass_error": 0.0,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "case": "infeasible",
+      "status": "infeasible_frozen_output",
+      "report": {
+        "rank_profile": {
+          "rank": 0,
+          "rows": 1,
+          "cutoff": 0.0,
+          "rank_rtol": 2.220446049250313e-16,
+          "largest_discarded": 0.0,
+          "smallest_retained": null,
+          "scope": "Declared retained singular subspace; discarded nonzero directions are excluded"
+        },
+        "mass_range_error": 0.0,
+        "feasibility_tolerance": 1e-09,
+        "zero_is_feasible": false,
+        "zero_stats": {
+          "minimum": -1.0,
+          "mass_error": 0.0,
+          "nonnegative_error": 1.0,
+          "protected_basis_drift": 0.0
+        },
+        "method": "zero_reachable_subspace",
+        "output_stats": {
+          "minimum": -1.0,
+          "mass_error": 0.0,
+          "nonnegative_error": 1.0,
+          "protected_basis_drift": 0.0
+        },
+        "status": "infeasible_frozen_output"
+      }
+    },
+    {
+      "case": "infeasible",
+      "status": "infeasible_mass_in_declared_subspace",
+      "report": {
+        "rank_profile": {
+          "rank": 0,
+          "rows": 1,
+          "cutoff": 0.0,
+          "rank_rtol": 2.220446049250313e-16,
+          "largest_discarded": 0.0,
+          "smallest_retained": null,
+          "scope": "Declared retained singular subspace; discarded nonzero directions are excluded"
+        },
+        "mass_range_error": 0.10000000000000009,
+        "feasibility_tolerance": 1e-09,
+        "zero_is_feasible": false,
+        "zero_stats": {
+          "minimum": 0.3,
+          "mass_error": 0.10000000000000009,
+          "nonnegative_error": 0.0,
+          "protected_basis_drift": 0.0
+        },
+        "status": "infeasible_mass_in_declared_subspace"
+      }
+    },
+    {
+      "case": "infeasible",
+      "status": "infeasible_nonnegative_output_in_declared_subspace",
+      "report": {
+        "rank_profile": {
+          "rank": 1,
+          "rows": 2,
+          "cutoff": 6.280369834735101e-16,
+          "rank_rtol": 4.440892098500626e-16,
+          "largest_discarded": 0.0,
+          "smallest_retained": 1.4142135623730951,
+          "scope": "Declared retained singular subspace; discarded nonzero directions are excluded"
+        },
+        "mass_range_error": 0.0,
+        "feasibility_tolerance": 1e-09,
+        "zero_is_feasible": false,
+        "zero_stats": {
+          "minimum": -1.0,
+          "mass_error": 0.0,
+          "nonnegative_error": 1.0,
+          "protected_basis_drift": 0.0
+        },
+        "method": "phase_one_linear_program",
+        "lp_status": 0,
+        "lp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "phase_one_slack": 1.0,
+        "dual_objective": 1.0,
+        "dual_stationarity_error": 5.551115123125783e-17,
+        "status": "infeasible_nonnegative_output_in_declared_subspace"
+      }
+    },
+    {
+      "case": "infeasible",
+      "status": "infeasible_mass_in_declared_subspace",
+      "report": {
+        "rank_profile": {
+          "rank": 1,
+          "rows": 2,
+          "cutoff": 6.280369834735101e-16,
+          "rank_rtol": 4.440892098500626e-16,
+          "largest_discarded": 0.0,
+          "smallest_retained": 1.4142135623730951,
+          "scope": "Declared retained singular subspace; discarded nonzero directions are excluded"
+        },
+        "mass_range_error": 0.1000000000000001,
+        "feasibility_tolerance": 1e-09,
+        "zero_is_feasible": false,
+        "zero_stats": {
+          "minimum": 0.3,
+          "mass_error": 0.10000000000000009,
+          "nonnegative_error": 0.0,
+          "protected_basis_drift": 0.0
+        },
+        "status": "infeasible_mass_in_declared_subspace"
+      }
+    },
+    {
+      "case": "feasible_rank_deficient",
+      "feasibility": {
+        "rank_profile": {
+          "rank": 1,
+          "rows": 3,
+          "cutoff": 9.420554752102651e-16,
+          "rank_rtol": 6.661338147750939e-16,
+          "largest_discarded": 0.0,
+          "smallest_retained": 1.4142135623730951,
+          "scope": "Declared retained singular subspace; discarded nonzero directions are excluded"
+        },
+        "mass_range_error": 0.0,
+        "feasibility_tolerance": 1e-09,
+        "zero_is_feasible": false,
+        "zero_stats": {
+          "minimum": -0.30000000000000004,
+          "mass_error": 0.0,
+          "nonnegative_error": 0.30000000000000004,
+          "protected_basis_drift": 0.0
+        },
+        "method": "phase_one_linear_program",
+        "lp_status": 0,
+        "lp_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "phase_one_slack": 0.0,
+        "dual_objective": 0.0,
+        "dual_stationarity_error": 0.0,
+        "output_stats": {
+          "minimum": -5.551115123125783e-17,
+          "mass_error": 0.0,
+          "nonnegative_error": 5.551115123125783e-17,
+          "protected_basis_drift": 0.0
+        },
+        "status": "feasible",
+        "seconds": 0.004015034000076412
+      }
+    }
+  ],
+  "fixed_target_oracle": [
+    {
+      "index": 0,
+      "value_error": 3.126388037344441e-13,
+      "delta_error": 7.666089985036706e-14,
+      "gap": -2.984279490192421e-13,
+      "dual_iterations": 42,
+      "primal_iterations": 14
+    },
+    {
+      "index": 1,
+      "value_error": 1.0373923942097463e-12,
+      "delta_error": 3.919548685615837e-08,
+      "gap": -3.694822225952521e-13,
+      "dual_iterations": 248,
+      "primal_iterations": 102
+    },
+    {
+      "index": 2,
+      "value_error": 1.8474111129762605e-13,
+      "delta_error": 2.5783708501592173e-10,
+      "gap": 1.5631940186722204e-13,
+      "dual_iterations": 46,
+      "primal_iterations": 12
+    },
+    {
+      "index": 3,
+      "value_error": 7.815970093361102e-14,
+      "delta_error": 9.937309086716084e-09,
+      "gap": 5.684341886080802e-14,
+      "dual_iterations": 43,
+      "primal_iterations": 12
+    },
+    {
+      "index": 4,
+      "value_error": 1.0835776720341528e-12,
+      "delta_error": 1.1905335606243739e-08,
+      "gap": -7.105427357601002e-15,
+      "dual_iterations": 73,
+      "primal_iterations": 19
+    },
+    {
+      "index": 5,
+      "value_error": 3.623767952376511e-13,
+      "delta_error": 4.198854597348145e-10,
+      "gap": -3.552713678800501e-13,
+      "dual_iterations": 82,
+      "primal_iterations": 12
+    },
+    {
+      "index": 6,
+      "value_error": 2.842170943040401e-14,
+      "delta_error": 1.107400504629652e-09,
+      "gap": 2.1316282072803006e-14,
+      "dual_iterations": 65,
+      "primal_iterations": 13
+    },
+    {
+      "index": 7,
+      "value_error": 5.684341886080802e-14,
+      "delta_error": 5.780526335374958e-10,
+      "gap": 1.4210854715202004e-14,
+      "dual_iterations": 2048,
+      "primal_iterations": 14
+    },
+    {
+      "index": 8,
+      "value_error": 1.4210854715202004e-14,
+      "delta_error": 3.5838372269836327e-09,
+      "gap": 7.105427357601002e-15,
+      "dual_iterations": 157,
+      "primal_iterations": 15
+    },
+    {
+      "index": 9,
+      "value_error": 7.105427357601002e-15,
+      "delta_error": 6.106226635438361e-15,
+      "gap": -1.4210854715202004e-14,
+      "dual_iterations": 48,
+      "primal_iterations": 7
+    },
+    {
+      "index": 10,
+      "value_error": 7.105427357601002e-14,
+      "delta_error": 1.9486989799588628e-10,
+      "gap": -1.4210854715202004e-14,
+      "dual_iterations": 63,
+      "primal_iterations": 14
+    },
+    {
+      "index": 11,
+      "value_error": 1.4210854715202004e-13,
+      "delta_error": 1.94450100465815e-09,
+      "gap": 7.105427357601002e-15,
+      "dual_iterations": 44,
+      "primal_iterations": 11
+    }
+  ],
+  "robust_oracle": [
+    {
+      "index": 0,
+      "value_error": 1.5309085332759764e-08,
+      "delta_error": 2.909636198644705e-08,
+      "gap": 1.5309059797630198e-08,
+      "outer_steps": 19,
+      "primal_iterations": 6,
+      "output": {
+        "minimum": 0.0,
+        "mass_error": 6.661338147750939e-16,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 1,
+      "value_error": 8.326672684688674e-16,
+      "delta_error": 1.876826472013704e-10,
+      "gap": -5.551115123125783e-17,
+      "outer_steps": 0,
+      "primal_iterations": 10,
+      "output": {
+        "minimum": 0.0,
+        "mass_error": 4.440892098500626e-16,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 2,
+      "value_error": 2.3092638912203256e-13,
+      "delta_error": 1.0935696792557792e-14,
+      "gap": 3.552713678800501e-15,
+      "outer_steps": 0,
+      "primal_iterations": 4,
+      "output": {
+        "minimum": 0.0,
+        "mass_error": 1.7763568394002505e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 3,
+      "value_error": 3.979039320256561e-13,
+      "delta_error": 1.1297984769953473e-08,
+      "gap": 0.0,
+      "outer_steps": 3,
+      "primal_iterations": 11,
+      "output": {
+        "minimum": 0.048080130167174495,
+        "mass_error": 8.881784197001252e-16,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 4,
+      "value_error": 9.85878045867139e-14,
+      "delta_error": 1.1390399734523271e-09,
+      "gap": 0.0,
+      "outer_steps": 0,
+      "primal_iterations": 9,
+      "output": {
+        "minimum": 0.052207056193681434,
+        "mass_error": 0.0,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 5,
+      "value_error": 4.618527782440651e-14,
+      "delta_error": 1.7763568394002505e-15,
+      "gap": -7.105427357601002e-15,
+      "outer_steps": 0,
+      "primal_iterations": 5,
+      "output": {
+        "minimum": 0.18482811756343787,
+        "mass_error": 3.1086244689504383e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 6,
+      "value_error": 6.821210263296962e-13,
+      "delta_error": 3.265013504005765e-08,
+      "gap": 0.0,
+      "outer_steps": 0,
+      "primal_iterations": 41,
+      "output": {
+        "minimum": 0.23869405779812558,
+        "mass_error": 4.884981308350689e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    },
+    {
+      "index": 7,
+      "value_error": 6.141055997055389e-10,
+      "delta_error": 9.155850078101935e-09,
+      "gap": 6.1392846362196e-10,
+      "outer_steps": 22,
+      "primal_iterations": 8,
+      "output": {
+        "minimum": 0.04597970530708778,
+        "mass_error": 1.3322676295501878e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      }
+    }
+  ],
+  "budget_failures": [
+    {
+      "index": 0,
+      "error": "strict-output minimax iteration budget exhausted",
+      "diagnostic_gap": 1.2918264898162364,
+      "output": {
+        "minimum": 0.49999999999999956,
+        "mass_error": 6.661338147750939e-16,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      },
+      "fallback": false
+    },
+    {
+      "index": 1,
+      "error": "strict-output minimax iteration budget exhausted",
+      "diagnostic_gap": 2.1450872998973334,
+      "output": {
+        "minimum": 0.49999999999999983,
+        "mass_error": 6.661338147750939e-16,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      },
+      "fallback": false
+    },
+    {
+      "index": 2,
+      "error": "strict-output minimax iteration budget exhausted",
+      "diagnostic_gap": 1.4931846438076875,
+      "output": {
+        "minimum": 0.4999999999999999,
+        "mass_error": 1.7763568394002505e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      },
+      "fallback": false
+    },
+    {
+      "index": 3,
+      "error": "strict-output minimax iteration budget exhausted",
+      "diagnostic_gap": 0.01790501995503746,
+      "output": {
+        "minimum": 0.07131858184971485,
+        "mass_error": 2.6645352591003757e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      },
+      "fallback": false
+    },
+    {
+      "index": 7,
+      "error": "strict-output minimax iteration budget exhausted",
+      "diagnostic_gap": 0.0031776903656952626,
+      "output": {
+        "minimum": 0.04601227175981937,
+        "mass_error": 1.7763568394002505e-15,
+        "nonnegative_error": 0.0,
+        "protected_basis_drift": 0.0
+      },
+      "fallback": false
+    }
+  ],
+  "sha256": {
+    "strict_output.py": "400208b5cd28c8bf60ba7768795abef5f5628e0f3ab3ada5ebf721bd2e341740",
+    "check.py": "34a081778fdfff3d4b1bacd84b750e6386143fe6cf4c9f1d2f839f69ed3ace9c",
+    "target_domain.py": "472c4cf3b788f643757d65952c45281d665dfa5fa589c7bf46661f63f239f9e0"
+  }
+}
