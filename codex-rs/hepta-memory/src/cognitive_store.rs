@@ -115,6 +115,9 @@ const COGNITIVE_RECOVERED_DB_PREFIX: &str = "cognitive_recovered_v1_";
 const MAX_COGNITIVE_ROOT_ENTRIES_FOR_ACTIVE_RESOLUTION: usize = 4_096;
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
+#[cfg(test)]
+pub(super) static MIGRATOR_FOR_TESTS: &sqlx::migrate::Migrator = &MIGRATOR;
+
 const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_objective_sender_requests", "table"),
     ("cognitive_objective_sender_requests_no_update", "trigger"),

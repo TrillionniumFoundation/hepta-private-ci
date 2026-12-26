@@ -25,6 +25,7 @@ use crate::MemoryLifecycleState;
 use crate::MemoryRevisionDraft;
 use crate::MemoryVerification;
 use crate::StableMemoryId;
+use crate::cognitive_store::MIGRATOR_FOR_TESTS as MIGRATOR;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;
