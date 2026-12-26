@@ -38,6 +38,9 @@ Whole-world conditional payoff distributions are mixed before computing CVaR. Av
 | `ls159/results/STATISTICS.json` | Prespecified paired comparisons and distribution-free mean/call bounds |
 | `bellman/` | Independent exact attribution, verification fixtures and 32-world diagnostics |
 | `literature/` | Primary-source survey and bounded official-code reproduction |
+| `LS159_V2_RESULTS.zh.md` | Full call-shadow-price follow-up, including failed independent quality gates |
+| `ls159_v2/` | Separately frozen 32/16/64-world follow-up, all arms and execution receipts |
+| `pocket4/` | Current controller observations and complete 2,379-parameter adapter identity |
 
 The private evidence bundle retains checkpoint-derived inputs, exact PMFs, actual parameter edits, complete fit details and execution logs. Those files are not required to read the findings, but they are required to independently replay the identical private checkpoint run. Their identities are retained in the protocol and evidence manifests.
 
@@ -57,8 +60,31 @@ python ls159/run.py evaluate --root new_run --seal-sha256 SHA256_PRINTED_ABOVE
 
 Use a new root for a new experiment. The implementation deliberately refuses to overwrite the frozen protocol or completed records. New seeds constitute a new experiment and must not be described as replaying the exact published sampled worlds. Preserve every arm and the original selection decisions.
 
-## Remaining work
+## Follow-up v2: call pricing and terminal-decoder failure
 
-The next investigation is to include a predeclared call shadow-price menu in the teacher's Bellman objective and compare the same direct and Adam readout methods on new train/select/test worlds. This does not presume that pricing alone removes representation and ranking errors. Any follow-up must keep the already exposed v1 test worlds out of tuning and must report its own cumulative cost.
+The predeclared call-price follow-up is complete on a new 32/16/64 split. It fixes the shadow-price menu to `{0, 1/64, 1/16, 1/4}`, keeps the shared 159-dimensional radius, and compares direct solution with 4,096 Adam steps on the same objective at each price. The teacher uses the price on every inclusive call; final policy metrics retain the original call charge of 0.01. All fourteen arms, including every failed raw arm, remain in the results.
+
+Both selected methods use price 1/4 and alpha 1. Their complete conditional payoff distributions coincide on all 64 test worlds, although their full state-action hashes match in only 48 worlds. Both immediately SUBMIT a prediction in all test worlds. They pass the finite selection-world mean/risk/call budgets but fail the mean budget in both new test laws.
+
+| Test law | Candidate | Mean | Pooled CVaR95 loss | Inclusive calls | J |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Learned | E6 / no-price selection | 0.1366097234 | 1.1483731995 | 2.8075897834 | -0.1785594743 |
+| Learned | Selected direct / Adam | 0.1363301500 | 1.0000000000 | 1.0000000000 | -0.1236698500 |
+| Independent | E6 / no-price selection | 0.0535164966 | 1.1504959352 | 2.8020897757 | -0.2621283849 |
+| Independent | Selected direct / Adam | -0.0326850652 | 1.0000000000 | 1.0000000000 | -0.2926850652 |
+
+The primary independent-law mean contrast is -0.0862015618, with a pointwise paired 95% interval [-0.1327307408, -0.0477825628]. The J contrast is -0.0305566802, with interval [-0.0759387313, 0.0048169214]. Reduced calls and tail loss do not establish improved quality when mean return deteriorates. No candidate was reselected using these test results.
+
+![Prespecified price follow-up comparison](figures/Hepta_WSP_LS159_V2_Price_Comparison_20261225.svg)
+
+The three bounded local phases used 46.476862137 total CPU seconds, including fit, test and statistics. Four direct solver calls used 0.007056648 CPU seconds, versus 0.378220362 for four Adam solves; these figures exclude the shared compilation and exact verification costs. The official Colab route was checked first, but its ROG upload transport failed before any scientific plan or execute call. The original staging identity remains unresolved. These results are explicitly local, with the frozen cloud-candidate science and resource limits retained.
+
+## Current Pocket4 observation and next unresolved work
+
+The observation at 2026-12-25 20:11:05 America/New_York found zero admitted or running training jobs, 114 completed and two failed jobs, zero active prediction workers, and 43 capture connection failures with no quotes in the current segment. The held controller reports memory PSI pressure and an incompatible train/forward window. Available memory was 12,645,232,640 bytes; historic below-8-GiB denials must not be reported as the current memory measurement. The 71 rejected evaluation plans include missing or censored observations and are not 71 established model-quality failures.
+
+The latest candidate `8fe51f35...` maps to job `c216bbf8...`; its 9,988-byte adapter has complete SHA-256 `94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0`. All 2,379 F32 parameters in six tensors are finite. Candidate registration is `NO_FORWARD_TRIAL` with zero future observations. It is a different model from the 4,324-parameter E6 checkpoint used in the controlled experiments.
+
+The next independently declared experiment will retain E6's original terminal decoder and edit only the existing 147 continuation-output parameters. Zero edit must preserve the original checkpoint bytes and Actor behavior. Actual saved F64 differences, protected parameter words, original Actor evaluation and byte restoration require separate verification; an added residual's zero point does not supply this contract. This experiment has not yet established a quality improvement.
 
 Live Pocket4 observations still show a held training controller, unavailable fresh capture, and no active training/prediction jobs in the observed snapshots. A scientific simulator result cannot close the missing live-data and execution-reconciliation requirements. No automatic trading was enabled and no production model was adopted in this continuation.
