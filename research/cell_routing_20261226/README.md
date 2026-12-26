@@ -79,3 +79,5 @@
 [接力中的收益归属](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/490806e47d22d4f0afb586943cbe6ab67600d2f2/qualification/cell-routing-20261226/PATH_VALUE.md)独立核对了 24 条有序路径。按平衡分计，到达贡献与撤回损失在 72 个位置里有 14 个严格异号。
 
 [按需历史边](EDGE.md)在 65,536 个掩码上精确枚举整段成败。主方案少完整答对 43 段，按开发集限制流量无法保证测试时仍合规。
+
+[端侧读取硬预算](EDGE_LIMIT.md)在每条流的任意前缀限制历史请求。重选后 BP 与牛顿法比全关多完整答对 51、50 段，成对直接解少 18 段。HIA 与 C++ 输出一致。
