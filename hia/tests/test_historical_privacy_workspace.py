@@ -340,6 +340,148 @@ class HistoricalPrivacyWorkspaceTests(unittest.TestCase):
         self.assertEqual({p.name for p in target.iterdir()}, {".git"})
 
 
+    def test_mixed_metadata_requeries_without_fetching_missing_objects(self):
+        clone = self.partial_clone()
+        projected = privacy.projection(clone, self.revision, self.tree, self.value)[2]
+        oids = sorted({row["git_blob"] for row in projected})
+        self.assertGreaterEqual(len(oids), 3)
+        kept, missing, later = oids[:3]
+        privacy.git(clone, "fetch", "--no-tags", "--no-write-fetch-head",
+                    "--recurse-submodules=no", "--filter=blob:none", "--stdin", "origin",
+                    env=self.environment, stdin=(kept + "\n" + later + "\n").encode(),
+                    materialize=True)
+        withdrawn = next(row for row in self.value["workspaces"][0]["protected"]
+                         if row["path"] == "research/removed.zip")["original_oid"]
+        objects = clone / ".git" / "objects"
+        def population():
+            return {p.relative_to(objects).as_posix():
+                    (p.lstat().st_mode, p.lstat().st_ino, p.lstat().st_size,
+                     p.lstat().st_mtime_ns, p.lstat().st_ctime_ns,
+                     privacy.sha(p.read_bytes()) if p.is_file() else None)
+                    for p in sorted(objects.rglob("*"))}
+        before = population()
+        requested = [kept, missing, later, withdrawn, kept]
+        raw = privacy.git(clone, "cat-file",
+                          "--batch-check=%(objectname) %(objecttype) %(objectsize)",
+                          env=self.environment, stdin=("\n".join(requested) + "\n").encode())
+        wanted = []
+        for oid in requested:
+            if oid in (missing, withdrawn):
+                wanted.append((oid + " missing").encode())
+            else:
+                size = self.command("cat-file", "-s", oid).strip()
+                wanted.append(oid.encode() + b" blob " + size)
+        self.assertEqual(raw, b"\n".join(wanted) + b"\n")
+        self.assertEqual(population(), before)
+        self.assertEqual(
+            privacy.git(clone, "cat-file", "--batch-check=%(objectname) %(objecttype)",
+                        stdin=(withdrawn + "\n").encode()),
+            (withdrawn + " missing\n").encode())
+
+
+
+class HistoricalObjectMetadataCompatibilityTests(unittest.TestCase):
+    A, B, C, D, E = (c.encode() * 40 for c in "abcde")
+    PLAIN = "--batch-check=%(objectname) %(objecttype)"
+    SIZED = PLAIN + " %(objectsize)"
+
+    @staticmethod
+    def missing(oid):
+        return (b"warning: lazy fetching disabled; some objects may not be available\n"
+                b"fatal: could not fetch " + oid + b" from promisor remote\n")
+
+    def test_complete_prefix_and_every_unresolved_suffix_are_actually_queried(self):
+        requested = b"\n".join((self.A, self.B, self.C, self.D, self.E)) + b"\n"
+        for format in (self.PLAIN, self.SIZED):
+            with self.subTest(format=format):
+                suffix = b" blob 7\n" if format == self.SIZED else b" blob\n"
+                answers = [
+                    subprocess.CompletedProcess([], 128, self.A + suffix, self.missing(self.B)),
+                    subprocess.CompletedProcess([], 128, self.C + suffix, self.missing(self.D)),
+                    subprocess.CompletedProcess([], 0, self.E + suffix, b""),
+                ]
+                with mock.patch.object(privacy.subprocess, "run", side_effect=answers) as run:
+                    actual = privacy.git("/fixture", "cat-file", format, stdin=requested)
+                self.assertEqual(actual, self.A + suffix + self.B + b" missing\n"
+                                 + self.C + suffix + self.D + b" missing\n" + self.E + suffix)
+                self.assertEqual([call.kwargs["input"] for call in run.call_args_list],
+                                 [requested, b"\n".join((self.C, self.D, self.E)) + b"\n",
+                                  self.E + b"\n"])
+                for call in run.call_args_list:
+                    self.assertEqual(call.args[0], run.call_args_list[0].args[0])
+                    self.assertEqual(call.kwargs["env"]["GIT_NO_LAZY_FETCH"], "1")
+                    self.assertEqual(call.kwargs["env"], run.call_args_list[0].kwargs["env"])
+                    self.assertLessEqual(call.kwargs["timeout"], 180)
+
+    def test_unrelated_failure_or_wrong_requested_oid_is_refused(self):
+        requested = self.A + b"\n" + self.B + b"\n"
+        cases = [
+            (1, self.missing(self.A)),
+            (128, b"fatal: not a git repository\n"),
+            (128, self.missing(self.B)),
+            (128, self.missing(self.C)),
+            (128, b"fatal: could not fetch " + self.A + b" from promisor remote\n"),
+            (128, self.missing(self.A) + b"fatal: another error\n"),
+        ]
+        for code, stderr in cases:
+            with self.subTest(code=code, stderr=stderr):
+                with mock.patch.object(privacy.subprocess, "run", return_value=
+                                       subprocess.CompletedProcess([], code, b"", stderr)) as run:
+                    with self.assertRaisesRegex(AssertionError, "metadata command failed"):
+                        privacy.git("/fixture", "cat-file", self.SIZED, stdin=requested)
+                self.assertEqual(run.call_count, 1)
+
+    def test_incomplete_out_of_order_or_invalid_prefix_is_refused(self):
+        requested = self.A + b"\n" + self.B + b"\n"
+        for prefix in (self.A + b" blob 7", self.C + b" blob 7\n",
+                       self.A + b" invalid 7\n", self.A + b" blob -1\n",
+                       self.A + b" blob 7\n" + self.B + b" blob 7\n",
+                       b"\n", self.A + b" blob 7\ntruncated"):
+            with self.subTest(prefix=prefix):
+                with mock.patch.object(privacy.subprocess, "run", return_value=
+                                       subprocess.CompletedProcess([], 128, prefix,
+                                                                   self.missing(self.B))) as run:
+                    with self.assertRaises(AssertionError):
+                        privacy.git("/fixture", "cat-file", self.SIZED, stdin=requested)
+                self.assertEqual(run.call_count, 1)
+
+    def test_success_requires_a_complete_ordered_response(self):
+        for stdout in (b"", self.A + b" blob 7\n", self.C + b" blob 7\n",
+                       self.A + b" blob 7\n" + self.C + b" blob 7\n"):
+            with self.subTest(stdout=stdout):
+                with mock.patch.object(privacy.subprocess, "run", return_value=
+                                       subprocess.CompletedProcess([], 0, stdout, b"")):
+                    with self.assertRaises(AssertionError):
+                        privacy.git("/fixture", "cat-file", self.SIZED,
+                                    stdin=self.A + b"\n" + self.B + b"\n")
+
+    def test_compatibility_is_limited_to_exact_readonly_metadata_requests(self):
+        for arguments, materialize, requested in (
+                (("cat-file", "--batch"), False, self.A + b"\n"),
+                (("cat-file", self.SIZED), True, self.A + b"\n"),
+                (("cat-file", "--batch-check"), False, self.A + b"\n"),
+                (("cat-file", self.SIZED), False, b"HEAD\n"),
+                (("cat-file", self.SIZED), False, self.A),
+                (("cat-file", self.SIZED), False, self.A + b"\n\n")):
+            with self.subTest(arguments=arguments, materialize=materialize, requested=requested):
+                with mock.patch.object(privacy.subprocess, "run", return_value=
+                                       subprocess.CompletedProcess([], 128, b"",
+                                                                   self.missing(self.A))) as run:
+                    with self.assertRaises(AssertionError):
+                        privacy.git("/fixture", *arguments, stdin=requested,
+                                    materialize=materialize)
+                self.assertEqual(run.call_count, 1)
+
+    def test_missing_object_retry_cannot_restart_the_original_deadline(self):
+        with mock.patch.object(privacy.time, "monotonic", side_effect=[10, 191]):
+            with mock.patch.object(privacy.subprocess, "run", return_value=
+                                   subprocess.CompletedProcess([], 128, b"",
+                                                               self.missing(self.A))) as run:
+                with self.assertRaisesRegex(AssertionError, "deadline exhausted"):
+                    privacy.git("/fixture", "cat-file", self.SIZED,
+                                stdin=self.A + b"\n" + self.B + b"\n")
+        self.assertEqual(run.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

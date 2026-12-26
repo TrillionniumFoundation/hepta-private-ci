@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import stat
 import subprocess
+import time
 
 PROFILE = "canonical-privacy-projection-v1"
 PROFILE_ENV = "HIA_HISTORICAL_WORKSPACE_PROFILE"
@@ -88,6 +89,56 @@ def selected():
     return value == PROFILE
 
 
+def complete_object_metadata(command, environment, requested, result, deadline, sized):
+    """Normalize only the exact no-lazy-fetch missing-object diagnostic."""
+    require(isinstance(requested, bytes) and requested.endswith(b"\n")
+            and len(requested) <= 4 * 1024**2, "bounded exact object metadata request")
+    pending = requested[:-1].split(b"\n")
+    require(0 < len(pending) <= 100000
+            and all(len(oid) == 40 and all(c in b"0123456789abcdef" for c in oid)
+                    for oid in pending), "exact hexadecimal object metadata request")
+    parts, total = [], 0
+    while True:
+        require(len(result.stdout) <= 4 * 1024**2 and len(result.stderr) <= 1024**2,
+                "bounded historical Git metadata")
+        require(not result.stdout or result.stdout.endswith(b"\n"),
+                "complete object metadata prefix")
+        lines = result.stdout[:-1].split(b"\n") if result.stdout else []
+        require(len(lines) <= len(pending), "ordered complete object metadata prefix")
+        for oid, line in zip(pending, lines):
+            fields = line.split(b" ")
+            require(fields == [oid, b"missing"]
+                    or (len(fields) == (3 if sized else 2) and fields[0] == oid
+                        and fields[1] in (b"blob", b"tree", b"commit", b"tag")
+                        and (not sized or fields[2].isdigit())),
+                    "ordered complete object metadata prefix")
+        if result.returncode == 0:
+            require(len(lines) == len(pending), "complete object metadata response")
+            parts.append(result.stdout)
+            total += len(result.stdout)
+            require(total <= 4 * 1024**2, "bounded historical Git metadata")
+            return b"".join(parts)
+        require(result.returncode == 128 and len(lines) < len(pending),
+                "historical Git metadata command failed")
+        oid = pending[len(lines)]
+        expected = (b"warning: lazy fetching disabled; some objects may not be available\n"
+                    b"fatal: could not fetch " + oid + b" from promisor remote\n")
+        require(result.stderr == expected, "historical Git metadata command failed")
+        # Only this next requested object is proven missing. Query the remaining
+        # original requests; never infer their presence from another object's error.
+        observed = result.stdout + oid + b" missing\n"
+        parts.append(observed)
+        total += len(observed)
+        require(total <= 4 * 1024**2, "bounded historical Git metadata")
+        pending = pending[len(lines) + 1:]
+        if not pending:
+            return b"".join(parts)
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, "historical Git metadata deadline exhausted")
+        result = subprocess.run(command, input=b"\n".join(pending) + b"\n",
+                                env=environment, capture_output=True, timeout=remaining)
+
+
 def git(root, *arguments, env=None, stdin=None, materialize=False):
     environment = dict(os.environ if env is None else env)
     for key in ("GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
@@ -103,8 +154,14 @@ def git(root, *arguments, env=None, stdin=None, materialize=False):
                "-c", "gc.auto=0", "-c", "maintenance.auto=false",
                "-c", "core.fsmonitor=false", "-c", "core.autocrlf=false",
                "-c", "core.eol=lf", "-C", str(root), *arguments]
+    deadline = time.monotonic() + 180
     result = subprocess.run(command, input=stdin, env=environment,
                             capture_output=True, timeout=180)
+    if not materialize and arguments in (
+            ("cat-file", "--batch-check=%(objectname) %(objecttype)"),
+            ("cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)")):
+        return complete_object_metadata(command, environment, stdin, result, deadline,
+                                        arguments[1].endswith("%(objectsize)"))
     require(result.returncode == 0, "historical Git command failed: " + " ".join(arguments[:2]))
     require(len(result.stdout) <= 4 * 1024**2 and len(result.stderr) <= 1024**2,
             "bounded historical Git metadata")
