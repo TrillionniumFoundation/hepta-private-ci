@@ -1,0 +1,855 @@
+{
+ "domains": {
+  "airline": {
+   "manifest": {
+    "full": 14,
+    "held": "f18e3916662473d0dc29ac887243cc03320b21b41bc6191e71c76863830f3371",
+    "held_tasks": 17,
+    "overlap": 0,
+    "registry": "aed2f41e6d01f2a9e5b97b818a97613fde39c0d5365ff3eebd8dd10de041da5c",
+    "subset": 9,
+    "support": "935059c648d006641e4b64c8791b86615d426384cedb07cf8997366689a098de"
+   },
+   "panels": {
+    "claude": {
+     "counts": {
+      "all_users": 420,
+      "complete_tasks": 11,
+      "episodes": 68,
+      "excluded_targets": 111,
+      "excluded_user_inputs": 127,
+      "first_after_tool": 2,
+      "first_after_user": 14,
+      "first_refusal_nonleading": 0,
+      "lost_all_trials": 3,
+      "prefix_differences": 0,
+      "prefix_users": 391,
+      "prior_at_refusal": 14,
+      "prior_earlier": 84,
+      "prior_hints": 98,
+      "rejected": 16,
+      "tasks": 17,
+      "unknown_calls": 22,
+      "unknown_nonleading": 0,
+      "unknown_types": 5
+     },
+     "equal": true,
+     "loss": {
+      "excluded_full": {
+       "always_reply": 0.6254193722943723,
+       "charged": 0.31093073593073595,
+       "conditional": 0.31093073593073595,
+       "control": 0.6254193722943723,
+       "counts": {
+        "abstain": 0,
+        "called": 51,
+        "calls": 67,
+        "charged": 40,
+        "false": 12,
+        "mismatch": 40,
+        "miss": 28,
+        "represented": 111,
+        "represented_calls": 67,
+        "targets": 111
+       },
+       "coverage": 1.0,
+       "represented_tasks": 6,
+       "tasks": 6
+      },
+      "full": {
+       "always_reply": 0.5584227804917491,
+       "charged": 0.29441234913232567,
+       "conditional": 0.29441234913232567,
+       "control": 0.5584227804917491,
+       "counts": {
+        "abstain": 0,
+        "called": 143,
+        "calls": 195,
+        "charged": 104,
+        "false": 26,
+        "mismatch": 104,
+        "miss": 78,
+        "represented": 352,
+        "represented_calls": 195,
+        "targets": 352
+       },
+       "coverage": 1.0,
+       "represented_tasks": 17,
+       "tasks": 17
+      },
+      "limited": {
+       "always_reply": 0.5584227804917491,
+       "charged": 0.4489914807192883,
+       "conditional": 0.27405000021483683,
+       "control": 0.548567400908612,
+       "counts": {
+        "abstain": 111,
+        "called": 92,
+        "calls": 195,
+        "charged": 175,
+        "false": 14,
+        "mismatch": 64,
+        "miss": 50,
+        "represented": 241,
+        "represented_calls": 128,
+        "targets": 352
+       },
+       "coverage": 0.7623889597118517,
+       "represented_tasks": 14,
+       "tasks": 17
+      },
+      "provisional": {
+       "always_reply": 0.5584227804917491,
+       "charged": 0.3091584389558149,
+       "conditional": 0.29170994552668456,
+       "control": 0.555306993829536,
+       "counts": {
+        "abstain": 13,
+        "called": 134,
+        "calls": 195,
+        "charged": 111,
+        "false": 23,
+        "mismatch": 98,
+        "miss": 75,
+        "represented": 339,
+        "represented_calls": 186,
+        "targets": 352
+       },
+       "coverage": 0.9740171786417916,
+       "represented_tasks": 17,
+       "tasks": 17
+      }
+     },
+     "pass_panel": false,
+     "profiles": {
+      "full": {
+       "bytes": 166934,
+       "episodes": 68,
+       "frames": 1836,
+       "max_bytes": 103,
+       "observed": 68,
+       "parallel": 0
+      },
+      "limited": {
+       "bytes": 151489,
+       "denied": 16,
+       "episodes": 68,
+       "frames": 1670,
+       "max_bytes": 103,
+       "observed": 52,
+       "parallel": 0
+      }
+     }
+    },
+    "gpt": {
+     "counts": {
+      "all_users": 412,
+      "complete_tasks": 12,
+      "episodes": 68,
+      "excluded_targets": 77,
+      "excluded_user_inputs": 92,
+      "first_after_tool": 4,
+      "first_after_user": 11,
+      "first_refusal_nonleading": 0,
+      "lost_all_trials": 3,
+      "prefix_differences": 0,
+      "prefix_users": 390,
+      "prior_at_refusal": 11,
+      "prior_earlier": 59,
+      "prior_hints": 70,
+      "rejected": 15,
+      "tasks": 17,
+      "unknown_calls": 17,
+      "unknown_nonleading": 0,
+      "unknown_types": 5
+     },
+     "equal": true,
+     "loss": {
+      "excluded_full": {
+       "always_reply": 0.5972631578947368,
+       "charged": 0.35668421052631577,
+       "conditional": 0.35668421052631577,
+       "control": 0.5972631578947368,
+       "counts": {
+        "abstain": 0,
+        "called": 40,
+        "calls": 44,
+        "charged": 30,
+        "false": 13,
+        "mismatch": 30,
+        "miss": 17,
+        "represented": 77,
+        "represented_calls": 44,
+        "targets": 77
+       },
+       "coverage": 1.0,
+       "represented_tasks": 5,
+       "tasks": 5
+      },
+      "full": {
+       "always_reply": 0.5187380695491102,
+       "charged": 0.2665472426941986,
+       "conditional": 0.2665472426941986,
+       "control": 0.5187380695491102,
+       "counts": {
+        "abstain": 0,
+        "called": 151,
+        "calls": 180,
+        "charged": 95,
+        "false": 33,
+        "mismatch": 95,
+        "miss": 62,
+        "represented": 344,
+        "represented_calls": 180,
+        "targets": 344
+       },
+       "coverage": 1.0,
+       "represented_tasks": 17,
+       "tasks": 17
+      },
+      "limited": {
+       "always_reply": 0.5187380695491102,
+       "charged": 0.4062479650884194,
+       "conditional": 0.24036742699512154,
+       "control": 0.5029670537263248,
+       "counts": {
+        "abstain": 77,
+        "called": 111,
+        "calls": 180,
+        "charged": 142,
+        "false": 20,
+        "mismatch": 65,
+        "miss": 45,
+        "represented": 267,
+        "represented_calls": 136,
+        "targets": 344
+       },
+       "coverage": 0.7737745098039216,
+       "represented_tasks": 14,
+       "tasks": 17
+      },
+      "provisional": {
+       "always_reply": 0.5187380695491102,
+       "charged": 0.2821922375342399,
+       "conditional": 0.2709724906488583,
+       "control": 0.5248931425462884,
+       "counts": {
+        "abstain": 7,
+        "called": 147,
+        "calls": 180,
+        "charged": 100,
+        "false": 31,
+        "mismatch": 93,
+        "miss": 62,
+        "represented": 337,
+        "represented_calls": 178,
+        "targets": 344
+       },
+       "coverage": 0.9790608875128999,
+       "represented_tasks": 17,
+       "tasks": 17
+      }
+     },
+     "pass_panel": false,
+     "profiles": {
+      "full": {
+       "bytes": 139962,
+       "episodes": 68,
+       "frames": 1566,
+       "max_bytes": 103,
+       "observed": 68,
+       "parallel": 59
+      },
+      "limited": {
+       "bytes": 130493,
+       "denied": 15,
+       "episodes": 68,
+       "frames": 1462,
+       "max_bytes": 103,
+       "observed": 53,
+       "parallel": 57
+      }
+     }
+    },
+    "o4": {
+     "counts": {
+      "all_users": 399,
+      "complete_tasks": 12,
+      "episodes": 68,
+      "excluded_targets": 90,
+      "excluded_user_inputs": 105,
+      "first_after_tool": 2,
+      "first_after_user": 13,
+      "first_refusal_nonleading": 0,
+      "lost_all_trials": 3,
+      "prefix_differences": 0,
+      "prefix_users": 374,
+      "prior_at_refusal": 13,
+      "prior_earlier": 67,
+      "prior_hints": 80,
+      "rejected": 15,
+      "tasks": 17,
+      "unknown_calls": 22,
+      "unknown_nonleading": 0,
+      "unknown_types": 4
+     },
+     "equal": true,
+     "loss": {
+      "excluded_full": {
+       "always_reply": 0.5879841897233201,
+       "charged": 0.3649451032059728,
+       "conditional": 0.3649451032059728,
+       "control": 0.5879841897233201,
+       "counts": {
+        "abstain": 0,
+        "called": 39,
+        "calls": 53,
+        "charged": 36,
+        "false": 11,
+        "mismatch": 36,
+        "miss": 25,
+        "represented": 90,
+        "represented_calls": 53,
+        "targets": 90
+       },
+       "coverage": 1.0,
+       "represented_tasks": 5,
+       "tasks": 5
+      },
+      "full": {
+       "always_reply": 0.4950459500959986,
+       "charged": 0.26685415303128507,
+       "conditional": 0.26685415303128507,
+       "control": 0.4950459500959986,
+       "counts": {
+        "abstain": 0,
+        "called": 141,
+        "calls": 160,
+        "charged": 97,
+        "false": 39,
+        "mismatch": 97,
+        "miss": 58,
+        "represented": 331,
+        "represented_calls": 160,
+        "targets": 331
+       },
+       "coverage": 1.0,
+       "represented_tasks": 17,
+       "tasks": 17
+      },
+      "limited": {
+       "always_reply": 0.4950459500959986,
+       "charged": 0.407289193977835,
+       "conditional": 0.2416752028223341,
+       "control": 0.46846926074505035,
+       "counts": {
+        "abstain": 90,
+        "called": 102,
+        "calls": 160,
+        "charged": 151,
+        "false": 28,
+        "mismatch": 61,
+        "miss": 33,
+        "represented": 241,
+        "represented_calls": 107,
+        "targets": 331
+       },
+       "coverage": 0.7670231729055258,
+       "represented_tasks": 14,
+       "tasks": 17
+      },
+      "provisional": {
+       "always_reply": 0.4950459500959986,
+       "charged": 0.27671749230638903,
+       "conditional": 0.25787940073502463,
+       "control": 0.4955069938785505,
+       "counts": {
+        "abstain": 10,
+        "called": 135,
+        "calls": 160,
+        "charged": 100,
+        "false": 35,
+        "mismatch": 90,
+        "miss": 55,
+        "represented": 321,
+        "represented_calls": 155,
+        "targets": 331
+       },
+       "coverage": 0.9716525872536103,
+       "represented_tasks": 17,
+       "tasks": 17
+      }
+     },
+     "pass_panel": false,
+     "profiles": {
+      "full": {
+       "bytes": 128539,
+       "episodes": 68,
+       "frames": 1434,
+       "max_bytes": 103,
+       "observed": 68,
+       "parallel": 0
+      },
+      "limited": {
+       "bytes": 119428,
+       "denied": 15,
+       "episodes": 68,
+       "frames": 1334,
+       "max_bytes": 103,
+       "observed": 53,
+       "parallel": 0
+      }
+     }
+    }
+   },
+   "training": {
+    "after_tool": 60,
+    "after_user": 84,
+    "bytes": 75541,
+    "episodes": 32,
+    "failed": 17,
+    "frames": 845,
+    "learned": 15,
+    "max_bytes": 103,
+    "parallel": 36,
+    "revision": 15
+   },
+   "withdrawn": true
+  },
+  "retail": {
+   "manifest": {
+    "full": 15,
+    "held": "9f207d0b147cc25ce55842c288907501298b6df10c1894bebbf988f71fd458b9",
+    "held_tasks": 38,
+    "overlap": 0,
+    "registry": "24bb3d1ff5b7e09090b5d04bab195554575b52f5e9c3f5e5b137d852037f2ed4",
+    "subset": 10,
+    "support": "1097966017dd61fcc718b591a78d3566f82a31b7743c46569c2db3d87132c989"
+   },
+   "panels": {
+    "claude": {
+     "counts": {
+      "all_users": 1027,
+      "complete_tasks": 25,
+      "episodes": 152,
+      "excluded_targets": 208,
+      "excluded_user_inputs": 244,
+      "first_after_tool": 11,
+      "first_after_user": 25,
+      "first_refusal_nonleading": 0,
+      "lost_all_trials": 6,
+      "prefix_differences": 0,
+      "prefix_users": 940,
+      "prior_at_refusal": 25,
+      "prior_earlier": 132,
+      "prior_hints": 157,
+      "rejected": 36,
+      "tasks": 38,
+      "unknown_calls": 59,
+      "unknown_nonleading": 0,
+      "unknown_types": 4
+     },
+     "equal": true,
+     "loss": {
+      "excluded_full": {
+       "always_reply": 0.5350130275130275,
+       "charged": 0.4158683433683434,
+       "conditional": 0.4158683433683434,
+       "control": 0.5350130275130275,
+       "counts": {
+        "abstain": 0,
+        "called": 94,
+        "calls": 113,
+        "charged": 93,
+        "false": 37,
+        "mismatch": 93,
+        "miss": 56,
+        "represented": 208,
+        "represented_calls": 113,
+        "targets": 208
+       },
+       "coverage": 1.0,
+       "represented_tasks": 13,
+       "tasks": 13
+      },
+      "full": {
+       "always_reply": 0.47575354965895594,
+       "charged": 0.3647668266082225,
+       "conditional": 0.3647668266082225,
+       "control": 0.47575354965895594,
+       "counts": {
+        "abstain": 0,
+        "called": 359,
+        "calls": 415,
+        "charged": 324,
+        "false": 134,
+        "mismatch": 324,
+        "miss": 190,
+        "represented": 875,
+        "represented_calls": 415,
+        "targets": 875
+       },
+       "coverage": 1.0,
+       "represented_tasks": 38,
+       "tasks": 38
+      },
+      "limited": {
+       "always_reply": 0.47575354965895594,
+       "charged": 0.4988084884904416,
+       "conditional": 0.33635225216862524,
+       "control": 0.45282125367265846,
+       "counts": {
+        "abstain": 208,
+        "called": 265,
+        "calls": 415,
+        "charged": 439,
+        "false": 97,
+        "mismatch": 231,
+        "miss": 134,
+        "represented": 667,
+        "represented_calls": 302,
+        "targets": 875
+       },
+       "coverage": 0.761812159074156,
+       "represented_tasks": 32,
+       "tasks": 38
+      },
+      "provisional": {
+       "always_reply": 0.47575354965895594,
+       "charged": 0.38126214968249295,
+       "conditional": 0.3513426023044968,
+       "control": 0.4640754395078541,
+       "counts": {
+        "abstain": 51,
+        "called": 344,
+        "calls": 415,
+        "charged": 342,
+        "false": 128,
+        "mismatch": 291,
+        "miss": 163,
+        "represented": 824,
+        "represented_calls": 379,
+        "targets": 875
+       },
+       "coverage": 0.950982154403207,
+       "represented_tasks": 38,
+       "tasks": 38
+      }
+     },
+     "pass_panel": false,
+     "profiles": {
+      "full": {
+       "bytes": 396783,
+       "episodes": 152,
+       "frames": 4368,
+       "max_bytes": 103,
+       "observed": 152,
+       "parallel": 0
+      },
+      "limited": {
+       "bytes": 354703,
+       "denied": 36,
+       "episodes": 152,
+       "frames": 3914,
+       "max_bytes": 103,
+       "observed": 116,
+       "parallel": 0
+      }
+     }
+    },
+    "gpt": {
+     "counts": {
+      "all_users": 1032,
+      "complete_tasks": 27,
+      "episodes": 152,
+      "excluded_targets": 177,
+      "excluded_user_inputs": 208,
+      "first_after_tool": 8,
+      "first_after_user": 23,
+      "first_refusal_nonleading": 4,
+      "lost_all_trials": 5,
+      "prefix_differences": 0,
+      "prefix_users": 953,
+      "prior_at_refusal": 23,
+      "prior_earlier": 106,
+      "prior_hints": 129,
+      "rejected": 31,
+      "tasks": 38,
+      "unknown_calls": 53,
+      "unknown_nonleading": 14,
+      "unknown_types": 4
+     },
+     "equal": true,
+     "loss": {
+      "excluded_full": {
+       "always_reply": 0.5061427653818958,
+       "charged": 0.2688791476834955,
+       "conditional": 0.2688791476834955,
+       "control": 0.5061427653818958,
+       "counts": {
+        "abstain": 0,
+        "called": 80,
+        "calls": 93,
+        "charged": 59,
+        "false": 23,
+        "mismatch": 59,
+        "miss": 36,
+        "represented": 177,
+        "represented_calls": 93,
+        "targets": 177
+       },
+       "coverage": 1.0,
+       "represented_tasks": 11,
+       "tasks": 11
+      },
+      "full": {
+       "always_reply": 0.5239568778875092,
+       "charged": 0.3480309770760652,
+       "conditional": 0.3480309770760652,
+       "control": 0.5239568778875092,
+       "counts": {
+        "abstain": 0,
+        "called": 362,
+        "calls": 465,
+        "charged": 313,
+        "false": 105,
+        "mismatch": 313,
+        "miss": 208,
+        "represented": 880,
+        "represented_calls": 465,
+        "targets": 880
+       },
+       "coverage": 1.0,
+       "represented_tasks": 38,
+       "tasks": 38
+      },
+      "limited": {
+       "always_reply": 0.5239568778875092,
+       "charged": 0.48313463748366614,
+       "conditional": 0.3514290989255196,
+       "control": 0.5171646985156695,
+       "counts": {
+        "abstain": 177,
+        "called": 282,
+        "calls": 465,
+        "charged": 431,
+        "false": 82,
+        "mismatch": 254,
+        "miss": 172,
+        "represented": 703,
+        "represented_calls": 372,
+        "targets": 880
+       },
+       "coverage": 0.8028784158441467,
+       "represented_tasks": 33,
+       "tasks": 38
+      },
+      "provisional": {
+       "always_reply": 0.5239568778875092,
+       "charged": 0.3747435480165222,
+       "conditional": 0.34261392224636816,
+       "control": 0.5167977960476021,
+       "counts": {
+        "abstain": 48,
+        "called": 351,
+        "calls": 465,
+        "charged": 340,
+        "false": 104,
+        "mismatch": 292,
+        "miss": 188,
+        "represented": 832,
+        "represented_calls": 435,
+        "targets": 880
+       },
+       "coverage": 0.954318885491457,
+       "represented_tasks": 38,
+       "tasks": 38
+      }
+     },
+     "pass_panel": false,
+     "profiles": {
+      "full": {
+       "bytes": 359501,
+       "episodes": 152,
+       "frames": 4003,
+       "max_bytes": 103,
+       "observed": 152,
+       "parallel": 165
+      },
+      "limited": {
+       "bytes": 327582,
+       "denied": 31,
+       "episodes": 152,
+       "frames": 3652,
+       "max_bytes": 103,
+       "observed": 121,
+       "parallel": 143
+      }
+     }
+    },
+    "o4": {
+     "counts": {
+      "all_users": 1060,
+      "complete_tasks": 24,
+      "episodes": 152,
+      "excluded_targets": 209,
+      "excluded_user_inputs": 246,
+      "first_after_tool": 11,
+      "first_after_user": 26,
+      "first_refusal_nonleading": 0,
+      "lost_all_trials": 6,
+      "prefix_differences": 0,
+      "prefix_users": 982,
+      "prior_at_refusal": 26,
+      "prior_earlier": 142,
+      "prior_hints": 168,
+      "rejected": 37,
+      "tasks": 38,
+      "unknown_calls": 57,
+      "unknown_nonleading": 0,
+      "unknown_types": 4
+     },
+     "equal": true,
+     "loss": {
+      "excluded_full": {
+       "always_reply": 0.560310126381555,
+       "charged": 0.4186753722468008,
+       "conditional": 0.4186753722468008,
+       "control": 0.560310126381555,
+       "counts": {
+        "abstain": 0,
+        "called": 89,
+        "calls": 120,
+        "charged": 91,
+        "false": 30,
+        "mismatch": 91,
+        "miss": 61,
+        "represented": 209,
+        "represented_calls": 120,
+        "targets": 209
+       },
+       "coverage": 1.0,
+       "represented_tasks": 14,
+       "tasks": 14
+      },
+      "full": {
+       "always_reply": 0.5543874288922374,
+       "charged": 0.4054853048642556,
+       "conditional": 0.4054853048642556,
+       "control": 0.5543874288922374,
+       "counts": {
+        "abstain": 0,
+        "called": 370,
+        "calls": 502,
+        "charged": 372,
+        "false": 120,
+        "mismatch": 372,
+        "miss": 252,
+        "represented": 908,
+        "represented_calls": 502,
+        "targets": 908
+       },
+       "coverage": 1.0,
+       "represented_tasks": 38,
+       "tasks": 38
+      },
+      "limited": {
+       "always_reply": 0.5543874288922374,
+       "charged": 0.5449254644800804,
+       "conditional": 0.38264529187108337,
+       "control": 0.540724690106835,
+       "counts": {
+        "abstain": 209,
+        "called": 281,
+        "calls": 502,
+        "charged": 490,
+        "false": 90,
+        "mismatch": 281,
+        "miss": 191,
+        "represented": 699,
+        "represented_calls": 382,
+        "targets": 908
+       },
+       "coverage": 0.7579974258093904,
+       "represented_tasks": 32,
+       "tasks": 38
+      },
+      "provisional": {
+       "always_reply": 0.5543874288922374,
+       "charged": 0.4135626830604793,
+       "conditional": 0.3896854616376758,
+       "control": 0.5440902296592959,
+       "counts": {
+        "abstain": 41,
+        "called": 361,
+        "calls": 502,
+        "charged": 382,
+        "false": 115,
+        "mismatch": 341,
+        "miss": 226,
+        "represented": 867,
+        "represented_calls": 472,
+        "targets": 908
+       },
+       "coverage": 0.9625868189535423,
+       "represented_tasks": 38,
+       "tasks": 38
+      }
+     },
+     "pass_panel": false,
+     "profiles": {
+      "full": {
+       "bytes": 366804,
+       "episodes": 152,
+       "frames": 4066,
+       "max_bytes": 103,
+       "observed": 152,
+       "parallel": 0
+      },
+      "limited": {
+       "bytes": 330588,
+       "denied": 37,
+       "episodes": 152,
+       "frames": 3674,
+       "max_bytes": 103,
+       "observed": 115,
+       "parallel": 0
+      }
+     }
+    }
+   },
+   "training": {
+    "after_tool": 90,
+    "after_user": 92,
+    "bytes": 70111,
+    "episodes": 32,
+    "failed": 14,
+    "frames": 782,
+    "learned": 18,
+    "max_bytes": 103,
+    "parallel": 27,
+    "revision": 18
+   },
+   "withdrawn": true
+  }
+ },
+ "source": {
+  "../../../host/adapter/demo.py": "f15ac3c9a192f721b5420d0206673cfd22978265c05002614642a84255277516",
+  "../../../host/adapter/projection.py": "7eab0dfdcc40248f8d2b36acc8bfc52dc3679176476a7b592d6a5890086a08ee",
+  "../../../host/adapter/receiver.py": "71876590307bbffab9dd7d7ed6af038243c5b8803dde285426fd1fbb7195a8cc",
+  "../../../host/controller.py": "71a18e25bb97ebda8bb4cf4977153262391d8a2bc10c62bea757ef95342dc030",
+  "../../../inputs.json": "5fd70c6ed3758e7d7cbb5a9f705aab9a25dff802ffe643cab8404cb795c323fd",
+  "../../../moments.py": "bf5ae826607a297241cf33152b600c72d86c93aa433cbe4e55cef225560f0500",
+  "../../../prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+  "../../../stream_owner.py": "39dd8e34ac147687e2e01a043a063658f618145cd206f0d6d7082943f8140785",
+  "../direct_moments/replay.py": "8740aa25ba240293cf489e7b1841a3dc2f94e325dc6d7a63c666db4397f55b13",
+  "PLAN.md": "f48558c6f1a44270508699db1044f19ba68f06ba67cdd0376f6bbba5d69c41b6",
+  "PROOF.md": "135ff69362e3f2bb64d0b7c2b489258385e672acafeec41b9a9b5052b97200af",
+  "measure.py": "fa168861e98175ceda5b7566cb8158919b0edc80f53649dca19b794dc1f04322",
+  "observer.py": "4da9ceb0fa8d229cbc5ad2b6f09a90092f9b8fa719172478976315d92cad041e",
+  "run.py": "30777c91d6035c9209b8d5dc69772d1a79efdc4fc05bc19d16c7a01587d07733",
+  "test_measures.py": "edf53d57ccc3784d292a5724ae2cd4af3c4e65de120f9577bddb93d9d7324713",
+  "test_observer.py": "8f4f2299fb391158e34c9d9ec7cacf9b724f84d413dcd0c57a5e44ae6a9333f4"
+ },
+ "success": false
+}
