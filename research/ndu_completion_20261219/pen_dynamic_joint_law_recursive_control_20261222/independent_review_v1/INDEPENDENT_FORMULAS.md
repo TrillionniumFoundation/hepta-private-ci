@@ -73,3 +73,29 @@ Bσ(Vπchild)−Vπh≥lσ−dσ−Lσ max Eπchild−(uh+Eπh)=ellh。
 π tail必须在σ选择的实际child资本/状态下合法，误差界也须涵盖该比较域。局部strict不自动给根strict：前级可能常值或该支质量为零。
 
 J19将差拆成局部advantage与Bσ(Vσchild)−Bσ(Vπchild)。取两向量逐坐标min，仍在共同盒内；比较性及Lip给后者≥−Lσ max(−gchild)_+，加ell后逆拓扑成立。
+
+J20无歧义形式为
+ell+Σ[m_i max(g_i,0)+M_i min(g_i,0)]。
+第二项有符号、非正。若使用非负negative-part=max(−g,0)定义，则其前必须是减号。反例B(y)=y、ell=0、gchild=−1：真差−1，错误“+M max(−g,0)”会报+1。修订只明确原正文“负差用M”的意图。
+
+两policy独立误差界给J21=u_new−u_old−E_new−E_old；根揭示算子也入账，不能平均conditional CE替代根非线性评价。
+
+η=5终端特例，若ΔM≤U<0、R∈[0,1]且moments>0，d=Mπ−Mσ≥−U，有
+CEσ−CEπ=−log(1−d/Mπ)/5≥d/(5Mπ)≥d/5≥−U/5。
+这是解析不等式，没有新exp/log调用；实际moments与原外包证据仍不可省。
+
+## 9. 原接口、费用与更正
+
+原15维上界为2BEGIN+12POINT+2EMIT：
+(24,2,288,576,576,288,288,288,288,960,48,288,288,12,1152)。
+hit三槽实际值随真实分支变化；新增两stage预测、1或2新F64 head、IO/控制另计。原feature224=32已知raw+两路各96当前神经词，不能读取未达分支。原paid feature仍F32(sum/8)+last。
+
+teacher的fresh4/6/8 session保存post-Emit状态。原Emit不推进point，但更改mode/paid/费用；神经投影离线可用不等于Ready恢复。S6a的states[512:1024]与common[256:512]确认B首对global512/513，即teacher_06零基32/33；局部digit0不等于global0。
+
+冻结dynamic_pair.rs 346–350逐side执行Emit→paid→观察，其中paid 260–282按需运行该side的新head。真实顺序是Emit0→若需head0→Emit1→若需head1。原理论v1的两次Emit完成后再head不相同：若head0已开始而失败，Emit1未执行，原paid_mask=1，原读出/除法仅480/24；另一调度可已为3与960/48。额外head的已消费/未决reserved前缀仍保留。成功输出/总工作相同不能证明失败/时长/费用joint kernel相同。
+
+## 10. 独立复算记录
+
+INDEPENDENT_RATIONAL_AUDIT.js及RATIONAL_AUDIT.json保存68项独立有理等式/不等式，涵盖四反例、TV资本紧例及15维工作。另逐字段比较COUNTEREXAMPLES的15个显式结果，全部相同。
+
+审阅辅助函数首次把Array.map的index误传为分母，零分母即停；修成显式一参callback后得到最终68项。该错误只属于独立审阅算术辅助，无候选或科学H执行。两项文档更正未改任何Rust、模型、训练策略、样本、阈值、四反例或数值资格。
