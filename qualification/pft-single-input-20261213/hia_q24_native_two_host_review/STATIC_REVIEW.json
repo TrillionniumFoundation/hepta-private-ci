@@ -1,0 +1,52 @@
+{
+  "schema": "hia-q24-two-host-independent-static-review-v1",
+  "reviewer": "runtime_hia_compute",
+  "decision": "No substantive blocker found for one frozen, bounded three-phase qualification after root publication. Actual two-host execution and transfer remain unobserved by this review.",
+  "scientific_freeze_sha256": "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+  "native_elf_sha256": "7757261f0ddaaf2b78c11ec26b3a44c9250436d8878c216e2bc9342f65ae9f2d",
+  "deployer_sha256": "352c3e96fbfbc05c103db0d3b7a606edde7dccc98305a2c7cda794de6cf07683",
+  "checked_files": [
+    "PROTOCOL.zh-CN.md",
+    "native_bridge.py",
+    "bindings.py",
+    "worker.py",
+    "aggregate.py",
+    "run_phase.py",
+    "prepare_inputs.py",
+    "freeze.json",
+    "plan.json",
+    "DEPLOYMENT_FREEZE.json",
+    "deploy_package.py"
+  ],
+  "independent_read_verification": {
+    "all_37_frozen_files_bytes_and_sha256_match": true,
+    "all_3_phase_packages_bytes_and_sha256_match": true,
+    "all_3_packages_have_exactly_9_unique_regular_members": true,
+    "each_member_identical_to_frozen_file": true,
+    "workers_have_no_coordinator_file": true,
+    "worker_input_schema_contains_no_expected_raw_scores_or_bias_values": true,
+    "collector_exact_published_sha256": "05da40e65cbf8d5652a6cad21ff56746d697181a4d59d7561c015cdfcee8a023"
+  },
+  "checks": [
+    "Each partial uses two owned live 2048-byte ctypes buffers plus one disjoint8-byte output with16-byte canaries. Seven SysV arguments and u64 high-ABI/low-Core status match the frozen ABI.",
+    "The frozen ELF performs all256 MACs. Python packs/owns/validates buffers and records results, with no dot-product recomputation. |x|,|w|<=2^27 implies every256-term prefix is within2^62.",
+    "The wide finalizer receives raw left/right and one bias; the bridge preserves integer arguments and invokes it once per row. No worker truncation or bias contribution occurs.",
+    "Worker envelopes bind source/request/freeze/native/host/input/slice/context identities. Coordinator validates the exact transferred file hashes, both distinct assigned hosts, complete disjoint column coverage and all600 observed raw values before loading finalizer.",
+    "The saved raw oracle is an explicit fixed-fixture qualification oracle. It is absent from worker packages; it is not a proof for unknown future outputs or Byzantine nodes.",
+    "Thirteen logical negative controls run without constructing Native. Their scope is mutated receipt replay, not adversarial remote execution.",
+    "Collector accepts a phase only with300 parsed native records, one summary, exit0, empty stderr, complete matching receipt and successful evidence writes. On failure the recorded-call count is a lower bound and total calls remain unknown.",
+    "Plan900 is separated from observed300-per-phase records. Old1039-case results are not counted again. Timing names correctly distinguish imports, CDLL, FFI and controller/transfer costs.",
+    "Deployment is create-only, bound to original phase/host/target/package hashes, and permits only9 frozen regular members under2MiB expansion. It does not load ELF.",
+    "The v1 native.py/native.so collision history is retained as an actual loader attempt. Renaming the Python bridge in v2 removes that collision without rewriting history or counting it as Q24 entry execution."
+  ],
+  "remaining_execution_gates": [
+    "Root publishes frozen source and deployment layer before launch.",
+    "Collect both original worker receipts by original job/version and transport exact right-receipt bytes to the coordinator. Do not substitute retained oracle data for an actual worker.",
+    "Require complete original collector/stream/receipt/transport evidence before claiming600 partial+300 finalizer calls.",
+    "Keep storage failures, timeouts and unlogged-call uncertainty; no new key or replay for unknown execution.",
+    "Success supports this fixed same-operator two-host native reduction only; no model-training, independent-operator, Byzantine or speedup claim."
+  ],
+  "new_native_or_elf_executions_by_reviewer": 0,
+  "new_model_calls": 0,
+  "files_modified_in_frozen_package": 0
+}

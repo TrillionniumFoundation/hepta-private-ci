@@ -6,6 +6,7 @@ import base64
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 
 
@@ -111,6 +112,167 @@ def prepare(repository, commits, *, full_history=False, with_blobs=False):
             raise ValueError("comparison input is not a commit object")
 
 
+def merge_input_commits(repository, commits):
+    """Include recursive merge bases without fetching unrelated branch tips."""
+    inputs = set(commits)
+    pending = [tuple(commits)]
+    examined = set()
+    while pending:
+        group = pending.pop()
+        for index, left in enumerate(group):
+            for right in group[index + 1 :]:
+                pair = tuple(sorted((left, right)))
+                if pair in examined:
+                    continue
+                examined.add(pair)
+                bases = git(repository, "merge-base", "--all", *pair).splitlines()
+                if not bases:
+                    raise ValueError("qualification inputs have no merge base")
+                inputs.update(bases)
+                if len(bases) > 1:
+                    pending.append(tuple(bases))
+    return sorted(inputs)
+
+
+def merge_blob_inputs(repository, commits):
+    """Select changed file objects needed by three-way and recursive merges.
+
+    Unchanged files are already in the exact source checkout. Raw, non-renaming
+    tree comparisons do not need old file contents to select the changed paths.
+    Added/deleted candidates are retained for the later real rename detection.
+    """
+    inputs = merge_input_commits(repository, commits)
+    objects = set()
+    for index, left in enumerate(inputs):
+        for right in inputs[index + 1 :]:
+            records = git(
+                repository,
+                "diff-tree",
+                "-r",
+                "--raw",
+                "--no-abbrev",
+                "--no-commit-id",
+                "--no-renames",
+                "--no-ext-diff",
+                "--no-textconv",
+                "-z",
+                left,
+                right,
+            ).split("\0")
+            if records[-1] == "":
+                records.pop()
+            if len(records) % 2:
+                raise ValueError("invalid raw merge input records")
+            for offset in range(0, len(records), 2):
+                fields = records[offset].split()
+                if len(fields) != 5 or not fields[0].startswith(":"):
+                    raise ValueError("invalid raw merge input header")
+                for mode, oid in (
+                    (fields[0][1:], fields[2]),
+                    (fields[1], fields[3]),
+                ):
+                    if mode in {"100644", "100755", "120000"}:
+                        objects.add(oid)
+                    elif mode not in {"000000", "160000"}:
+                        raise ValueError("unsupported merge input mode")
+    return objects
+
+
+def map_blob_inputs(repository, source):
+    """Use the unchanged verifier's reader and evidence-path interpretation."""
+    verifier = runpy.run_path(str(repository / "scripts/hepta-implementation-maps.py"))
+    candidate = {
+        "commit": source,
+        "tree": git(repository, "rev-parse", f"{source}^{{tree}}"),
+    }
+    objects = set()
+    modules = verifier["load"]("docs/modules/MODULES.json")["modules"]
+    for module in modules:
+        row = verifier["load"](f"docs/modules/{module['id']}/IMPLEMENTATION_MAP.json")
+        roots = verifier["resolve_source_roots"](repository, module)
+        paths = verifier["evidence_paths"](row, roots)
+        paths = sorted(set(paths + row.get("observedSourcePaths", [])))
+        for path in paths:
+            verifier["checked_source_path"](repository, path)
+        for name in ("sourceBase", "observedAtHead"):
+            if name not in row and name == "observedAtHead":
+                continue
+            identity = verifier["checked_identity"](row.get(name), candidate)
+            for start in range(0, len(paths), 128):
+                records = git(
+                    repository,
+                    "--literal-pathspecs",
+                    "ls-tree",
+                    "--full-tree",
+                    "-z",
+                    identity["commit"],
+                    "--",
+                    *paths[start : start + 128],
+                )
+                for record in records.split("\0"):
+                    if not record:
+                        continue
+                    header, _ = record.split("\t", 1)
+                    _, kind, oid = header.split()
+                    if kind == "blob":
+                        objects.add(oid)
+    return objects
+
+
+def materialize_blobs(repository, objects):
+    """Fetch only the selected missing blob OIDs; never unfilter all history."""
+    objects = sorted(set(objects))
+    if any(re.fullmatch(r"[0-9a-f]{40}", oid) is None for oid in objects):
+        raise ValueError("qualification blobs require exact object identities")
+    environment = os.environ.copy()
+    environment["GIT_NO_LAZY_FETCH"] = "1"
+    missing = []
+    for oid in objects:
+        try:
+            kind = git(repository, "cat-file", "-t", oid, environment=environment)
+        except subprocess.CalledProcessError:
+            missing.append(oid)
+            continue
+        if kind != "blob":
+            raise ValueError("qualification file object is not a blob")
+    print(f"qualification inputs: {len(missing)} missing selected blobs", flush=True)
+    for start in range(0, len(missing), 128):
+        batch = missing[start : start + 128]
+        git(
+            repository,
+            "fetch",
+            "--no-tags",
+            "--no-recurse-submodules",
+            "--no-filter",
+            "origin",
+            *batch,
+            environment=fetch_environment(repository),
+        )
+        print(
+            f"qualification inputs: fetched {start + len(batch)}/{len(missing)} blobs",
+            flush=True,
+        )
+    for oid in missing:
+        if git(repository, "cat-file", "-t", oid, environment=environment) != "blob":
+            raise ValueError("qualification blob fetch did not supply its object")
+
+
+def prepare_qualification(repository, commits):
+    commits = list(dict.fromkeys(commits))
+    if not commits or git(repository, "rev-parse", "HEAD") != commits[0]:
+        raise ValueError("qualification must start at its exact source checkout")
+    print("qualification inputs: fetching complete commit/tree ancestry", flush=True)
+    prepare(repository, commits, full_history=True)
+    objects = merge_blob_inputs(repository, commits)
+    objects.update(map_blob_inputs(repository, commits[0]))
+    materialize_blobs(repository, objects)
+    if git(repository, "rev-parse", "HEAD") != commits[0]:
+        raise ValueError("qualification preparation changed the source checkout")
+    if git(repository, "rev-parse", "--is-shallow-repository") != "false":
+        raise ValueError("qualification history remains shallow")
+    print("qualification inputs: exact merge and map objects are available", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", action="append", required=True)
@@ -120,7 +282,19 @@ def main():
         action="store_true",
         help="include file content in comparisons or local merges",
     )
+    parser.add_argument(
+        "--qualification-inputs",
+        action="store_true",
+        help="complete ancestry plus only exact merge and implementation-map file inputs",
+    )
     args = parser.parse_args()
+    if args.qualification_inputs:
+        if not args.full_history or args.with_blobs:
+            parser.error(
+                "--qualification-inputs requires --full-history without --with-blobs"
+            )
+        prepare_qualification(Path.cwd(), args.commit)
+        return
     prepare(
         Path.cwd(),
         args.commit,

@@ -38,8 +38,9 @@ impl RecoveredCognitiveReadOnly {
 }
 
 impl CognitiveStore {
-    /// Admit a Unix cold database as a read-only historical image, without
-    /// opening the source path in SQLite or modifying source files.
+    /// Admit a cold database on Unix or Windows local fixed NTFS as a read-only
+    /// historical image, without opening the source path in SQLite or modifying
+    /// source files.
     ///
     /// The host MUST supply its independently retained/authenticated CURRENT
     /// full-cut anchor. Deriving that anchor from the suspect image itself
@@ -57,8 +58,9 @@ impl CognitiveStore {
     /// an independently retained current-cut requirement, and externally verified
     /// production authority precede activation of a fresh private generation.
     /// The suspect source path is never opened as a writable SQLite database.
-    /// The retained-source identity and copy backend is currently Unix-only;
-    /// unsupported platforms fail closed before generation activation.
+    /// Retained-source identity and copying support Unix and Windows local fixed
+    /// NTFS volumes. Unsupported platforms and Windows volumes fail closed
+    /// before generation activation.
     pub async fn open_read_only_recovery(
         layout: &HeptaAgentLayout,
         requirement: CognitiveRecoveryRequirement<'_>,

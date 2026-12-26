@@ -3982,7 +3982,9 @@ mod tests {
             let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
             let mut head = BufReader::new(head_stream);
             let mut request = String::new();
-            head.read_line(&mut request).await.expect("read HEAD request");
+            head.read_line(&mut request)
+                .await
+                .expect("read HEAD request");
             assert!(request.starts_with("HEAD /mcp "), "{request:?}");
 
             // Keep HEAD unanswered until the fallback has actually reached the server.
@@ -4007,6 +4009,52 @@ mod tests {
         server_result.expect("both probe requests should reach the server");
 
         assert_eq!(status, Ok("HTTP 405".to_string()));
+    }
+
+    #[tokio::test]
+    async fn mcp_http_probe_reports_both_timeouts_when_get_is_also_held() {
+        use tokio::io::AsyncBufReadExt;
+        use tokio::io::BufReader;
+        use tokio::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("bind test listener");
+        let addr = listener.local_addr().expect("listener address");
+        let (release_tx, release_rx) = tokio::sync::oneshot::channel();
+        let server = async move {
+            let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
+            let mut head = BufReader::new(head_stream);
+            let mut request = String::new();
+            head.read_line(&mut request)
+                .await
+                .expect("read HEAD request");
+            assert!(request.starts_with("HEAD /mcp "), "{request:?}");
+
+            let (get_stream, _) = listener.accept().await.expect("accept GET probe request");
+            let mut get = BufReader::new(get_stream);
+            request.clear();
+            get.read_line(&mut request).await.expect("read GET request");
+            assert!(request.starts_with("GET /mcp "), "{request:?}");
+
+            // Hold both real connections until the two timed probes have returned.
+            release_rx.await.expect("client should finish both probes");
+            drop((head, get));
+        };
+        let url = format!("http://{addr}/mcp");
+        let client = async {
+            let status = mcp_http_probe_url_with_timeout(&url, Duration::from_secs(1)).await;
+            release_tx.send(()).expect("server should hold both probes");
+            status
+        };
+        let (server_result, status) =
+            tokio::join!(tokio::time::timeout(Duration::from_secs(8), server), client);
+        server_result.expect("both probe requests should reach the server");
+
+        assert_eq!(
+            status,
+            Err("HEAD request timed out; GET request timed out".to_string())
+        );
     }
 
     #[tokio::test]

@@ -13,6 +13,8 @@ use codex_hepta_learning_ledger::*;
 use codex_hepta_types::FixedQ32;
 use std::fs::File;
 
+#[path = "support/memory_training_cases.rs"]
+mod memory_training_cases;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication_support;
 #[path = "support/terminal_cell_owner.rs"]
@@ -23,6 +25,28 @@ use support::digest;
 use support::id;
 use support::outcome;
 use support::sign;
+
+impl Fixture {
+    fn recover_writer(&self, limit: usize, frontier: LedgerWitnessFrontier) -> LedgerWriter {
+        let ledger = DurableLedger::recover(
+            self.file("ledger"),
+            support::binding(),
+            limit,
+            LedgerRecovery::Acknowledged(frontier.anchor),
+        )
+        .unwrap();
+        let witness =
+            LedgerWitnessStore::recover(self.file("witness"), support::binding()).unwrap();
+        LedgerWriter::from_durable(
+            ledger,
+            witness,
+            support::activated_trust(),
+            &self.directory(),
+            &self.directory(),
+        )
+        .unwrap()
+    }
+}
 
 fn collect(owner: &mut LedgerWriter, prefix: &str, selected: &str, value: i64) {
     collect_with_support(owner, prefix, selected, value, decision().support_digest);
@@ -302,7 +326,9 @@ fn durable_owner_history_and_concurrent_training_profile() {
     for (agents, pairs) in [(1, 32), (1, 128), (1, 512), (4, 128)] {
         let started = Instant::now();
         let reports = std::thread::scope(|scope| {
-            let jobs=(0..agents).map(|agent| scope.spawn(move || {
+            let mut jobs = Vec::new();
+            for agent in 0..agents {
+                jobs.push(scope.spawn(move || {
                 let fixture=Fixture::new();let mut writer=fixture.writer_with_limit(4096);
                 let mut append_latencies=Vec::new();
                 for index in 0..pairs {
@@ -325,7 +351,8 @@ fn durable_owner_history_and_concurrent_training_profile() {
                 let t=Instant::now();assert_eq!(recovered.read_dataset_records(&data,50).unwrap().len(),pairs*2);let page_us=t.elapsed().as_micros();
                 append_latencies.sort_unstable();
                 format!("OWNER_HISTORY_PROFILE agents={agents} agent={agent} records={} ledger_bytes={bytes} decision_outcome_p50_us={} p95_us={} p99_us={} fit_registry_reload_us={fit_and_reload_us} full_recovery_us={recovery_us} indexed_dataset_read_us={page_us} recovery_profile=complete_authenticated_history not_cold_compaction=true",pairs*2,append_latencies[pairs/2],append_latencies[(pairs*95/100).min(pairs-1)],append_latencies[(pairs*99/100).min(pairs-1)])
-            })).collect::<Vec<_>>();
+                }));
+            }
             jobs.into_iter()
                 .map(|job| job.join().unwrap())
                 .collect::<Vec<_>>()
@@ -362,9 +389,11 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     use std::sync::Arc;
 
     let temp = tempfile::tempdir().unwrap();
-    let fleet = HeptaFleetRoot::parse(temp.path().to_path_buf())
+    let fleet = HeptaFleetRoot::parse(temp.path().canonicalize().unwrap())
         .unwrap()
         .layout();
+    #[cfg(windows)]
+    drop(codex_utils_path::create_private_state_directory(fleet.agents_root()).unwrap());
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000011").unwrap();
     let receiver_id = AgentId::parse("00000000-0000-4000-8000-000000000012").unwrap();
     let source = Arc::new(CognitiveStore::open(&fleet.agent(&owner_id)).await.unwrap());
@@ -560,6 +589,73 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         .train(replay.policy_id(), &ledger, &data, profile(1), 50)
         .await
         .unwrap();
+    let candidate_bytes = encode_tabular_payload_v1(candidate.artifact()).unwrap();
+    assert_eq!(candidate.dataset(), &data);
+    assert_eq!(candidate.training_samples(), 2);
+    assert_eq!(data.snapshot.source_record_digests.len(), 4);
+    assert_eq!(
+        (candidate.payload_digest(), candidate.payload_bytes()),
+        (
+            Digest32::of_bytes(&candidate_bytes),
+            candidate_bytes.len() as u64
+        )
+    );
+    assert_eq!(
+        host.train(
+            replay.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            /*now*/ 50
+        )
+        .await
+        .unwrap(),
+        candidate
+    );
+    let frontier = ledger.witness_frontier().unwrap();
+    let mut bindings = Vec::new();
+    for record in ledger.read_dataset_records(&data, /*now*/ 50).unwrap() {
+        if !matches!(&record.event, LedgerEvent::AuthenticatedDecisionV2(_)) {
+            continue;
+        }
+        let binding = codex_hepta_agentd::DecisionReplayBindingV1::for_decision(
+            &replay,
+            data.snapshot.dataset_digest,
+            record,
+        )
+        .unwrap();
+        let evidence = sign(
+            ledger.verifier(),
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            &codex_hepta_agentd::decision_replay_binding_payload_v1(&binding).unwrap(),
+        );
+        bindings.push(codex_hepta_agentd::SignedDecisionReplayBindingV1 { binding, evidence });
+    }
+    let bound = host
+        .train_bound(
+            replay.policy_id(),
+            &ledger,
+            &data,
+            profile(/*generation*/ 1),
+            bindings,
+            /*now*/ 50,
+        )
+        .await
+        .unwrap();
+    assert_eq!(bound.artifact(), candidate.artifact());
+    assert_eq!(bound.dataset(), candidate.dataset());
+    assert_eq!(bound.training_samples(), 2);
+    assert_eq!(
+        (bound.payload_digest(), bound.payload_bytes()),
+        (candidate.payload_digest(), candidate.payload_bytes())
+    );
+    assert_ne!(bound.source_use_digest(), candidate.source_use_digest());
+    assert_ne!(
+        bound, candidate,
+        "signed source relations are part of candidate identity"
+    );
+    assert_eq!(ledger.witness_frontier().unwrap(), frontier);
     let mut registry = artifacts::ArtifactRegistry::new();
     let _ = persist_reload(&fixture.root, &mut registry, candidate.artifact(), None);
     let payload = std::fs::read(fixture.root.join("payload-1")).unwrap();

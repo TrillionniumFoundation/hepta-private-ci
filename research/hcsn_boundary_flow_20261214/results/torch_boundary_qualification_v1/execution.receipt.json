@@ -1,0 +1,204 @@
+{
+  "schema": "hcsn.boundary-only-encoder.synthetic-qualification.cpu.v1",
+  "source_sha256": "71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59",
+  "source_bytes": 119055,
+  "protocol_sha256": "d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e",
+  "manifest_sha256": "e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4",
+  "request_id": "hcsn-torch-boundary-qualification-cpu-execute-20261214-v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport ast,base64,hashlib,json,os,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-torch-boundary-qualification-20261214-v1.py\"\nraw=source.read_bytes()\nif source.is_symlink() or len(raw)!=119055 or hashlib.sha256(raw).hexdigest()!=\"71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(raw.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"DATA\" for t in n.targets))\na=json.loads(zlib.decompress(base64.b64decode(packed)))\nif hashlib.sha256(base64.b64decode(a[\"files\"][\"learning/boundary_encoder_qualification_protocol_v1.json\"][\"base64\"])).hexdigest()!=\"d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e\":raise RuntimeError(\"PROTOCOL_CHANGED\")\nif hashlib.sha256((json.dumps(a[\"manifest\"],indent=2,sort_keys=True)+\"\\n\").encode()).hexdigest()!=\"e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4\":raise RuntimeError(\"MANIFEST_CHANGED\")\nfor name,item in a[\"files\"].items():\n if hashlib.sha256(base64.b64decode(item[\"base64\"])).hexdigest()!=item[\"sha256\"]:raise RuntimeError(\"EMBEDDED_SOURCE_CHANGED\")\noutput=root/\"hcsn_torch_boundary_qualification_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_QUALIFICATION_OUTPUT\")\nrows=Path(\"/proc/self/cgroup\").read_text().splitlines()\nunified=next(row.split(\":\",2)[2] for row in rows if row.startswith(\"0::\"))\ncg=Path(\"/sys/fs/cgroup\")/unified.lstrip(\"/\")\nlimits={name:(cg/name).read_text().strip() for name in (\"cpu.max\",\"memory.max\")}\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59\",\"source_bytes\":119055,\"protocol_sha256\":\"d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e\",\"runtime_manifest_sha256\":\"e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4\",\"embedded_files_verified\":len(a[\"files\"]),\"readback_verified_before_exec\":True,\"real_data_loaded\":False,\"optimizer_updates\":0,\"device\":\"cpu\",\"external_timeout_seconds\":900,\"cgroup_limits\":limits}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+    ],
+    "idempotency_key": "hcsn-torch-boundary-qualification-cpu-execute-20261214-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 900,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport ast,base64,hashlib,json,os,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-torch-boundary-qualification-20261214-v1.py\"\nraw=source.read_bytes()\nif source.is_symlink() or len(raw)!=119055 or hashlib.sha256(raw).hexdigest()!=\"71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(raw.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"DATA\" for t in n.targets))\na=json.loads(zlib.decompress(base64.b64decode(packed)))\nif hashlib.sha256(base64.b64decode(a[\"files\"][\"learning/boundary_encoder_qualification_protocol_v1.json\"][\"base64\"])).hexdigest()!=\"d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e\":raise RuntimeError(\"PROTOCOL_CHANGED\")\nif hashlib.sha256((json.dumps(a[\"manifest\"],indent=2,sort_keys=True)+\"\\n\").encode()).hexdigest()!=\"e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4\":raise RuntimeError(\"MANIFEST_CHANGED\")\nfor name,item in a[\"files\"].items():\n if hashlib.sha256(base64.b64decode(item[\"base64\"])).hexdigest()!=item[\"sha256\"]:raise RuntimeError(\"EMBEDDED_SOURCE_CHANGED\")\noutput=root/\"hcsn_torch_boundary_qualification_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_QUALIFICATION_OUTPUT\")\nrows=Path(\"/proc/self/cgroup\").read_text().splitlines()\nunified=next(row.split(\":\",2)[2] for row in rows if row.startswith(\"0::\"))\ncg=Path(\"/sys/fs/cgroup\")/unified.lstrip(\"/\")\nlimits={name:(cg/name).read_text().strip() for name in (\"cpu.max\",\"memory.max\")}\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59\",\"source_bytes\":119055,\"protocol_sha256\":\"d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e\",\"runtime_manifest_sha256\":\"e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4\",\"embedded_files_verified\":len(a[\"files\"]),\"readback_verified_before_exec\":True,\"real_data_loaded\":False,\"optimizer_updates\":0,\"device\":\"cpu\",\"external_timeout_seconds\":900,\"cgroup_limits\":limits}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797260357121,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a27510ae01-10ced-19ac0",
+      "idempotency_key": "hcsn-torch-boundary-qualification-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a27510ae01-10ced-19ac0",
+      "request_digest": "b0c80b4ffbbbc4859e359b175648f186a3e3d92769b57c5f7b3d01793d6c9f1c",
+      "request_fingerprint": 12738443984171156613,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a27510ae01-10ced-19ac0"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a27510ae01-10ced-19ac0"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797260374953,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a27510ae01-10ced-19ac0",
+    "launch_nonce": "0d2e6248bda88784f684012ede5b681c",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3003,
+        "stored": 3003
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "launcher_sha256": "5559bffd63707727bb17fb7eae13c26292ba34ff2da3e705493fc68e7ff98fe2",
+  "source_upload": {
+    "mode": 384,
+    "sha256": "71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59",
+    "size": 119055,
+    "version": "66306:45419216:119055:1797260303854518512:1797260303855339747",
+    "written": 119055
+  },
+  "source_readback_before_launch": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-torch-boundary-qualification-20261214-v1.py",
+    "sha256": "71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59",
+    "size": 119055,
+    "version": "66306:45419216:119055:1797260303854518512:1797260303855339747"
+  },
+  "execution_time_source_readback": {
+    "source_sha256": "71bc0edc1e615fc0f36992b9f3fdb7e54b1a5dd83ec068cface5ae16083f1a59",
+    "source_bytes": 119055,
+    "protocol_sha256": "d538047a665ec667e00539e54d194fdb81d43f06941a1cb37885483739bbea1e",
+    "runtime_manifest_sha256": "e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4",
+    "embedded_files_verified": 11,
+    "readback_verified_before_exec": true,
+    "real_data_loaded": false,
+    "optimizer_updates": 0,
+    "device": "cpu",
+    "external_timeout_seconds": 900,
+    "cgroup_limits": {
+      "cpu.max": "100000 100000",
+      "memory.max": "2147483648"
+    }
+  },
+  "science_execution_count": 1,
+  "source_upload_attempts": 1,
+  "real_dataset_opened": false,
+  "optimizer_updates": 0,
+  "other_own_scientific_jobs_in_parallel": false,
+  "archive_bytes": 70893,
+  "archive_sha256": "0d92ec43ffd8ebdd166effc796a0d76cb8fb790d7b446726369d85b9eb15869f",
+  "archive_retrieval_chunks": [
+    {
+      "chunk_sha256": "2cc57e4f398c436540f8c3776c913b09b6ddd2f0205ff45b797f6581606c5177",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_torch_boundary_qualification_v1/qualification_results_v1.zip",
+      "size": 70893,
+      "version": "66306:45941130:70893:1797260374089345476:1797260374089345476"
+    },
+    {
+      "chunk_sha256": "51ae33ad17cbd4f221793507a66d71d0bde6cb725f12adf7428dbb8ad46bc8e7",
+      "eof": true,
+      "next_offset": 70893,
+      "offset": 65536,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_torch_boundary_qualification_v1/qualification_results_v1.zip",
+      "size": 70893,
+      "version": "66306:45941130:70893:1797260374089345476:1797260374089345476"
+    }
+  ],
+  "completed_retrieval": {
+    "chunk_sha256": "ca8dcde36a41aaae3607be1f4bb0a8652c5c3f9ba8435c20aa72954ea6de94d5",
+    "eof": true,
+    "next_offset": 845,
+    "offset": 0,
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_torch_boundary_qualification_v1/payload_completed.json",
+    "size": 845,
+    "version": "66306:45941131:845:1797260374097668719:1797260374097668719"
+  },
+  "artifacts_verified_against_payload_completed": [
+    {
+      "path": "payload_manifest.json",
+      "bytes": 1363,
+      "sha256": "e80161b35e39ed3fe27d9a6a0c3937d7631f1c48f06a6dcf41b6200b73fceca4"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 176218,
+      "sha256": "c84f1463c6e27ebe0c801ef030af0cc5f901c8d921f2a52fbba5f8e4fe173dee"
+    },
+    {
+      "path": "results/progress.jsonl",
+      "bytes": 120828,
+      "sha256": "72759c400b71332da75191660161613658e9021e3ea58837fba9b2191c93ffdd"
+    }
+  ],
+  "archive_retained": "runtime_notes/boundary_qualification_results_v1.zip; original member bytes separately retained in this result directory.",
+  "scope": "Frozen N16 boundary-only encoder synthetic gradient/resource qualification. No real acoustic data or labels, no optimizer updates, no classification or training-speed result.",
+  "redaction": "Remote home is replaced with $REMOTE_HOME. Numerical files are unchanged; no credentials were accessed."
+}

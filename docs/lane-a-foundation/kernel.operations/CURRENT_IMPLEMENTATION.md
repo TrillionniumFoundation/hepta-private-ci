@@ -2,12 +2,13 @@
 
 ## Current executable contract
 
-The current candidate has two deliberately separate surfaces:
+The current candidate has three separate surfaces:
 
-1. `codex-rs/hepta-operations` is the deterministic bounded reference oracle.
-2. The production-shaped durable owner reuses the existing per-Agent CognitiveStore SQLite owner in `codex-rs/hepta-memory`; it does not create a second operation database or execution spine.
+1. `OperationLedger` and `Outbox` in `codex-rs/hepta-operations` are deterministic bounded reference oracles.
+2. `DurableOperationStore` in that crate is a standalone SQLite operation/outbox owner, with a separate destination transaction dedupe primitive. A product must explicitly compose this owner; it is not the Agentd default.
+3. The integrated durable owner reuses the existing per-Agent CognitiveStore SQLite owner in `codex-rs/hepta-memory`; it does not create a second operation database or execution spine.
 
-The canonical authority-free contract is `OperationIntentV1`. Its semantic digest binds operation id, subject id, destination id, exact payload digest, scope digest, policy generation and optional expected predecessor. Exact semantic replay is idempotent; reusing an operation id with changed semantics conflicts.
+The reference and integrated-owner authority-free contract is `OperationIntentV1`. Its semantic digest binds operation id, subject id, destination id, exact payload digest, scope digest, policy generation and optional expected predecessor. Exact semantic replay is idempotent; reusing an operation id with changed semantics conflicts.
 
 ## Public symbols and source bindings
 
@@ -16,6 +17,19 @@ The canonical authority-free contract is `OperationIntentV1`. Its semantic diges
 - `OperationIntentV1`, `OperationKey`, `OperationState`, `OperationRecord`, `ReconciliationOutcome` and `ReferenceAuthorityWitness`: `codex-rs/hepta-operations/src/model.rs`;
 - `OperationLedger`: `codex-rs/hepta-operations/src/ledger.rs`;
 - `Outbox`: `codex-rs/hepta-operations/src/outbox.rs`.
+
+### Standalone durable owner
+
+- `DurableOperationStore`, `AuthorizedDispatch`: `codex-rs/hepta-operations/src/durable_store.rs`;
+- `DurableOperationIntentV1`, `DispatchClaim`, `OperationBacklogMetrics`: `src/durable_model.rs`, with the public intent alias declared in `src/lib.rs`;
+- `DurableDispatcher`: `src/dispatcher.rs`;
+- `DestinationDedupeStore`, `DestinationApplyTransaction`: `src/destination_dedupe.rs`;
+- source owner and destination dedupe schemas: `migrations/0001_durable_operations.sql` and `destination_migrations/0001_operation_dedupe.sql`.
+
+`DurableOperationIntentV1` is a distinct type from the public reference
+`OperationIntentV1`. Its digest binds scope, operation, predecessor, destination
+and payload in its own domain; owner generation is a dispatch fence rather than
+a substitute for semantic identity. The two intent types are not interchangeable.
 
 ### Durable integrated owner
 
@@ -31,6 +45,30 @@ The canonical authority-free contract is `OperationIntentV1`. Its semantic diges
 
 ## Durability and activation
 
+### Standalone SQLite profile
+
+`DurableOperationStore::prepare_intent` co-commits intent and source outbox in
+one `BEGIN IMMEDIATE` transaction. Claims are leased and generation-fenced.
+`execute_authorized` uses `with_verified_effect` to retain an active effect
+fence across the bounded synchronous effect. An unknown outcome remains
+indeterminate; only proof of no dispatch permits requeue. Terminal reconciliation
+uses independent destination evidence. Pruning creates immutable tombstones so
+an operation identity cannot be resurrected.
+
+`DestinationDedupeStore::from_migrated_pool` accepts a destination-owned pool
+whose schema the caller has already migrated. `begin_apply` retains one
+transaction in which the destination writes its own domain mutation;
+`commit_applied` commits that mutation and the immutable dedupe receipt together.
+Missing terminal evidence is not evidence that no effect occurred.
+
+These five standalone capabilities retain `host_composition_required` and no
+named product caller in `CAPABILITY_EVIDENCE_V2.json`. The closed-world flat map
+includes the same five declarations exactly once, alongside the seven existing
+reference/integrated-owner capabilities. Both durable protocols remain in the
+protocol registry.
+
+### Integrated CognitiveStore profile
+
 `ProductionDurableWriter::prepare_operation` commits the durable operation identity together with its local event/outbox identity under the CognitiveStore owner transaction. Migration `0011_kernel_operations.sql` installs the immutable operation ledger and migration `0012_kernel_operation_dispatch_claims.sql` installs durable per-operation dispatch claims.
 
 The durable claim path has bounded attempts, lease expiry, renewal, retry eligibility/backoff and higher-generation takeover. A one-shot effect-entry transition is persisted before an external target is entered; once an effect may have crossed the boundary, restart/reopen uses reconciliation instead of blind redispatch.
@@ -43,7 +81,7 @@ SQLite is required to be WAL with `synchronous=FULL`. Source tests cover atomic 
 
 Current-main `automation.taskflow` is a second producer-owned `OperationIntentV1` / final-use consumer with its own durable effect-dispatch lineage. It is not folded into the CognitiveStore transaction and does not make `kernel.operations` the owner of Automation facts.
 
-`AgentdProductionWriterHost` is final-use-only. Targets are attached with a `FinalUseAuthority`, and product dispatch requires either an externally supplied signed grant or an `AgentdFinalUseGrantProvider` that receives the exact derived `FinalUseBinding`. The Agentd lifecycle accepts this host through `AgentdConfig::with_production_operations(...)`; when explicitly supplied, runtime construction requires an available CognitiveStore, retains the verified host in `AgentdState`, starts an immediate-then-periodic observer-only reconciler, and cancels that task with the daemon lifetime. Default process-environment startup supplies no production-operation configuration and never synthesizes authority, signing keys or a grant source.
+`AgentdProductionWriterHost` is final-use-only. Targets are attached with a `FinalUseAuthority`, and product dispatch requires either an externally supplied signed grant or an `AgentdFinalUseGrantProvider` that receives the exact derived `FinalUseBinding`. The Agentd lifecycle accepts `AgentdProductionOperationRuntimeConfig` through `AgentdConfig::with_production_operations(...)`. Runtime construction attaches that configuration to the already recovered writer owner and its live verifier, retaining the same store fence and writer generation. It retains the host in `AgentdState` and registers the observer-only reconciler as a required `RuntimeTasks` task. Daemon shutdown cancels and joins the task, and required-task failure remains visible. Default process-environment startup supplies no production-operation configuration and never synthesizes authority, signing keys or a grant source.
 
 Source composition is implemented; activation remains false until the separately governed authority, host and qualification gates are satisfied.
 
@@ -59,9 +97,11 @@ Target-host physical power-loss/storage qualification, independent acceptance, o
 
 The in-memory `OperationLedger` and `Outbox` remain deterministic reference oracles; they are not persistence or authority boundaries. Their 16,384-record ceilings are reference-model limits only.
 
-The durable profile is separately bounded at 100,000 operation/outbox identities per lease/shard and 400,000 event rows. Append paths reject exhaustion before visible mutation. These ceilings are engineering bounds, not proof that the target profile meets latency or storage objectives.
+The integrated CognitiveStore profile is separately bounded at 100,000 operation/outbox identities per lease/shard and 400,000 event rows. Append paths reject exhaustion before visible mutation. These ceilings are engineering bounds, not proof that the target profile meets latency or storage objectives.
 
-Ordinary admit/outcome mutation uses targeted row/current-state checks after CognitiveStore open has performed integrity verification. Full append-only chain verification remains on open/reopen/recovery/audit and terminal lifecycle boundaries rather than every ordinary mutation. Physical history compaction is not yet implemented; deleting hash-chain rows in place is forbidden because it would destroy reopen/audit lineage.
+The standalone profile has a 100,000 pending-identity bound, at most 16 dispatch attempts, a 256-claim batch limit and a 60,000 ms lease bound. Its host, destination pool, current authority and terminal observer remain explicit caller inputs; library tests do not establish product enrollment.
+
+Ordinary integrated-owner admit/outcome mutation uses targeted row/current-state checks after CognitiveStore open has performed integrity verification. Full append-only chain verification remains on open/reopen/recovery/audit and terminal lifecycle boundaries rather than every ordinary mutation. Physical history compaction is not yet implemented; deleting hash-chain rows in place is forbidden because it would destroy reopen/audit lineage.
 
 WAL + `synchronous=FULL`, process-kill/reopen, deterministic `SQLITE_FULL` and corruption tests are repository evidence only. They do not establish behavior for a selected filesystem, storage controller, power-failure domain or hardware host.
 
@@ -83,7 +123,10 @@ Current source test identities cover:
 - concurrent dispatch exclusion and owner-generation handoff;
 - tamper/corruption fail-closed reopening;
 - Automation final-use provider-at-most-once and durable recovery;
-- Agentd lifecycle composition and reconciler cancellation.
+- Agentd lifecycle composition and reconciler cancellation through `RuntimeTasks`;
+- standalone intent/outbox atomicity, safe lease takeover and indeterminate recovery;
+- destination-domain write and dedupe receipt commit/rollback together;
+- standalone migration checksum rejection, terminal tombstones and no resurrection.
 
 Exact-head and deterministic synthetic-merge execution receipts remain separate evidence and must be current for the final PR head.
 

@@ -35,7 +35,8 @@
       "sourcePathExists": true,
       "designOperation": "consume_kv_v2",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2ddfca190408289836cc62f20fd02cc8ccc3e310"
     },
     {
       "operation": "binding",
@@ -49,7 +50,8 @@
       "sourcePathExists": true,
       "designOperation": "binding",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "2ddfca190408289836cc62f20fd02cc8ccc3e310"
     },
     {
       "operation": "lease_lifecycle_prepare",
@@ -63,7 +65,8 @@
       "sourcePathExists": true,
       "designOperation": "request_secret_lease/renew/revoke local durable intent",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "33983705b9f4b44b01ba47ccad3801ed4d9c1a36"
     },
     {
       "operation": "lease_lifecycle_reconcile",
@@ -77,7 +80,8 @@
       "sourcePathExists": true,
       "designOperation": "ambiguous outcome reconciliation",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [],
+      "sourceBlob": "33983705b9f4b44b01ba47ccad3801ed4d9c1a36"
     }
   ],
   "repositoryControlledGaps": [
@@ -103,5 +107,22 @@
   "sourceRoot": [
     "external/HeptaBao",
     "codex-rs/hepta-bao-adapter"
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "7e6e7e4b0f04f3fcc755b0820edf043e6646256e",
+    "tree": "b97a1f3a7162a44b96219e2ed98f5ae1f4ee9fda"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-bao-adapter",
+    "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+    "codex-rs/hepta-bao-adapter/src/https_consumer_tests.rs",
+    "codex-rs/hepta-bao-adapter/src/lease_lifecycle.rs",
+    "codex-rs/hepta-bao-adapter/src/lease_lifecycle_tests.rs",
+    "docs/modules/secrets.heptabao/TECHNICAL.md",
+    "external/HeptaBao"
   ]
 }

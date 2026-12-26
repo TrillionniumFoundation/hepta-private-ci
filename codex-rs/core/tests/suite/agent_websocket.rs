@@ -201,6 +201,16 @@ async fn websocket_first_turn_uses_startup_prewarm_and_create() -> Result<()> {
             .expect("turn metadata"),
     )?;
     assert_eq!(turn_metadata["request_kind"].as_str(), Some("turn"));
+    assert!(
+        warmup_metadata["context_window_id"]
+            .as_str()
+            .is_some_and(|window_id| uuid::Uuid::parse_str(window_id).is_ok()),
+        "startup prewarm must carry the current context window identity"
+    );
+    assert_eq!(
+        warmup_metadata["context_window_id"],
+        turn_metadata["context_window_id"]
+    );
 
     server.shutdown().await;
     Ok(())

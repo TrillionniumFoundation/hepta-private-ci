@@ -1,0 +1,25 @@
+{
+  "status": "accepted_read_only_mathematical_review_toy_only",
+  "reviewer": "/root/repo_audit",
+  "recorded_utc": "2026-12-14T06:41:31.951441+00:00",
+  "review_mode": "Read-only mathematics, source and receipt identity review; no rerun.",
+  "files_sha256": {
+    "log_margin_transport.py": "cf1a2563d3ccfa6970cf3d3d3fbfe1d3ba3eec104fb40adba6a56e387b3516aa",
+    "verify_log_margin_transport.py": "6fd113dc6893ab8be13d79612b26b26cfe4647afeba96ee294817f514ab573a1",
+    "LOG_MARGIN_PROTOCOL_ZH.md": "b71545f1b616abfb093ea3a99c05273f9cfdaa6881b799bdfc0decda509b973a",
+    "log_margin_transport_toy_v1.json": "915a2dfc93dc9d00a4411684467a997e4ab12d4cf61027718ba7a596e7fb77a6"
+  },
+  "findings": [
+    "No blocking mathematical error found; toy receipt source and kernel identities match.",
+    "The exact quadratic curvature is M=2q; q*h^2/4 is the correct Mh^2/8 interpolation defect.",
+    "Endpoint radii plus the interpolation defect enclose the entire specified piecewise linear numerical path.",
+    "The event bound uses the radius of the cell containing the numerical root and the true derivative lower bound q/2 on [1/4,1/2].",
+    "Exact rational endpoint sign checks independently confirm the resulting toy event interval.",
+    "Old-boundary gradient cancellation is correctly restricted to static fixed V with the original encoding graph retained.",
+    "Relative-flow minus-boundary-velocity and both implicit-coordinate Jacobian signs are correct.",
+    "Actual contact-coordinate and gradient execution remains pending; toy-only labeling is accurate."
+  ],
+  "historical_import_failure_clarification": "The first failed full call used the earlier verifier with module-level import torch at line 12 and stopped before main. Imports were then made lazy and --toy-only added. That historical infrastructure failure is not a numerical run of the currently hashed frozen verifier.",
+  "scope": "Finite specified CPU binary32 quadratic-flow certificates and mathematical coordinate rules; no general HCSN trajectory or CUDA certificate.",
+  "source_edits_by_reviewer": false
+}

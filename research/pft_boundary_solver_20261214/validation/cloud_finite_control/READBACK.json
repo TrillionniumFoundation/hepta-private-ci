@@ -1,0 +1,107 @@
+{
+  "adapter_job_id": "295fdf3b-f11a-40a0-aa07-6afed645b505",
+  "case_count": 6,
+  "case_keys": [
+    "name",
+    "config",
+    "passed",
+    "checks",
+    "joint_states",
+    "time_snapshots",
+    "enumerated_paths",
+    "message_packets_checked",
+    "zero_factor_packets",
+    "instantaneous_edges_checked",
+    "normalizer",
+    "terminal_reference",
+    "terminal_controlled",
+    "h_initial_all_states",
+    "rate_min",
+    "rate_max",
+    "same_input_output_before",
+    "same_input_output_after",
+    "same_input_gain",
+    "variance",
+    "other_input_output_before",
+    "other_input_output_after",
+    "entropy",
+    "elapsed_seconds"
+  ],
+  "checks": {
+    "all_original_six_artifacts_present": true,
+    "inner_worker_exact": true,
+    "nested_archive_exact_members": true,
+    "official_collected": true,
+    "official_released": true,
+    "outer_worker_exact": true,
+    "scientific_fields_exactly_equal": true,
+    "source_exact_PROTOCOL.zh-CN.md": true,
+    "source_exact_SOURCE_MANIFEST.json": true,
+    "source_exact_THEORY.zh-CN.md": true,
+    "source_exact_finite_control.py": true,
+    "source_exact_fixed_inputs.json": true,
+    "source_exact_qualify_finite_control.py": true
+  },
+  "cloud_result_bytes": 31119,
+  "cloud_result_sha256": "36757f68b9d137430fada0d651a7d89c60bcab945727ded7f80557ea00c7ad86",
+  "comparison_excluded": [
+    "execution",
+    "cases[*].elapsed_seconds"
+  ],
+  "passed": true,
+  "provider": "Colab CPU",
+  "rejections": [
+    {
+      "name": "invalid_rate",
+      "reason": "rate",
+      "rejected": true
+    },
+    {
+      "name": "invalid_steps",
+      "reason": "steps",
+      "rejected": true
+    },
+    {
+      "name": "invalid_epsilon",
+      "reason": "epsilon",
+      "rejected": true
+    },
+    {
+      "name": "invalid_family",
+      "reason": "family",
+      "rejected": true
+    },
+    {
+      "name": "invalid_factor_shape",
+      "reason": "factor shape",
+      "rejected": true
+    },
+    {
+      "name": "nonstochastic_kernel",
+      "reason": "not stochastic",
+      "rejected": true
+    },
+    {
+      "name": "backward_inconsistency",
+      "reason": "backward inconsistency",
+      "rejected": true
+    },
+    {
+      "name": "duplicate_cell",
+      "reason": "message snapshot",
+      "rejected": true
+    },
+    {
+      "name": "missing_cell",
+      "reason": "message count",
+      "rejected": true
+    },
+    {
+      "name": "stale_epoch",
+      "reason": "message snapshot",
+      "rejected": true
+    }
+  ],
+  "schema": "hepta.finite-control.runtime-readback.v1",
+  "scientific_reexecution_in_readback": false
+}

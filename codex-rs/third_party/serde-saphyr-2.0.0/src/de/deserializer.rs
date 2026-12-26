@@ -833,6 +833,8 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
         }
 
         if let Some((value, tag, style, location)) = self.peek_effective_scalar()? {
+            #[cfg(feature = "hepta-legacy-scalars")]
+            let tag = super::hepta_typed::untyped_scalar_tag(self.ev, tag)?;
             // Explicit scalar types take precedence over implicit null and string inference,
             // including for quoted and block scalars buffered by Serde's flatten support.
             match tag {
@@ -958,12 +960,7 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
             {
                 None
             } else {
-                try_parse_float_incl_overflow(
-                    &effective,
-                    location,
-                    view.tag,
-                    self.cfg.angle_conversions,
-                )
+                try_parse_float_incl_overflow(&effective, location, tag, self.cfg.angle_conversions)
             };
             if let Some(v) = float {
                 return self.visit_typeless_float(v, view.raw.into_owned(), location, visitor);
@@ -1074,6 +1071,8 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     }
     /// Parse an unsigned 16-bit integer.
     fn deserialize_u16<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        #[cfg(feature = "hepta-legacy-scalars")]
+        super::hepta_typed::require_unsigned_style(self.ev, "u16")?;
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Int, "u16", location)?;
         let v: u16 =
@@ -1082,6 +1081,8 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
     }
     /// Parse an unsigned 32-bit integer.
     fn deserialize_u32<V: Visitor<'de>>(mut self, visitor: V) -> Result<V::Value, Self::Error> {
+        #[cfg(feature = "hepta-legacy-scalars")]
+        super::hepta_typed::require_unsigned_style(self.ev, "u32")?;
         let (s, tag, location) = self.take_scalar_cow_event()?;
         validate_core_scalar_tag(tag, SfTag::Int, "u32", location)?;
         let v: u32 =
@@ -2591,6 +2592,10 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                 location,
                 ..
             }) => {
+                #[cfg(feature = "hepta-legacy-scalars")]
+                if tag == SfTag::NonSpecific {
+                    return Err(Error::unexpected("a named enum scalar").with_location(location));
+                }
                 if let Some(tag_name) = simple_tagged_enum_name(&raw_tag, &tag) {
                     tagged_enum = Some((tag_name, location));
                 }
@@ -2841,6 +2846,12 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
 
             /// Handle unit variants: `Variant` or `{ Variant: null/~ }`.
             fn unit_variant(mut self) -> Result<(), Error> {
+                #[cfg(feature = "hepta-legacy-scalars")]
+                if self.map_mode {
+                    return Err(Error::UnexpectedValueForUnitEnumVariant {
+                        location: self.ev.last_location(),
+                    });
+                }
                 if self.map_mode {
                     match self.ev.peek()? {
                         Some(Ev::MapEnd { .. }) => {
@@ -2862,7 +2873,14 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
                         None => Err(eof_with_loc(self.ev)),
                     }
                 } else if self.tagged_payload {
-                    skip_one_node_from_events(self.ev)
+                    #[cfg(feature = "hepta-legacy-scalars")]
+                    {
+                        super::hepta_typed::consume_unit_payload(self.ev)
+                    }
+                    #[cfg(not(feature = "hepta-legacy-scalars"))]
+                    {
+                        skip_one_node_from_events(self.ev)
+                    }
                 } else {
                     Ok(())
                 }
@@ -2961,7 +2979,15 @@ impl<'de> de::Deserializer<'de> for YamlDeserializer<'de, '_> {
             type Error = Error;
 
             fn unit_variant(self) -> Result<(), Error> {
-                Ok(())
+                #[cfg(feature = "hepta-legacy-scalars")]
+                {
+                    let mut replay = self.replay;
+                    super::hepta_typed::consume_unit_payload(&mut *replay)
+                }
+                #[cfg(not(feature = "hepta-legacy-scalars"))]
+                {
+                    Ok(())
+                }
             }
 
             fn newtype_variant_seed<T>(mut self, seed: T) -> Result<T::Value, Error>

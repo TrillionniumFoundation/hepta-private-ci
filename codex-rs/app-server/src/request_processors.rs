@@ -547,6 +547,7 @@ mod feedback_processor;
 mod fs_processor;
 mod git_processor;
 mod initialize_processor;
+mod legacy_thread_items;
 mod marketplace_processor;
 mod mcp_event_stream;
 mod mcp_processor;

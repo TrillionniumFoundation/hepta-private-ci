@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.controller.recovery.v1",
+  "scientific_request_id": "pft-interval-oracle-cpu-20261214-27970-v1",
+  "scientific_source_sha256": "9486ad064b846558c7fa5a28675218697dd888de689ec2382d672a6f9d3e588b",
+  "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+  "original_controller_job_id": "1a274fcf5ff-10ced-199dc",
+  "original_controller_key": "pft-interval-execute-inspect-collect-20261214-v1",
+  "original_launch_state": "launch_unknown",
+  "exact_original_retry": {
+    "reused": true,
+    "retried_launch": false,
+    "status_authoritative": false
+  },
+  "negative_execution_evidence": {
+    "remote_job_directory": "FileNotFoundError",
+    "systemd_unit": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "MainPID": 0
+    },
+    "official_request": {
+      "state": "PLANNED",
+      "effects": {},
+      "adapter_job_id": null,
+      "stdout_sha256_matches_initial_plan": true
+    }
+  },
+  "recovery_controller_key": "pft-interval-first-execute-recovery-20261214-v1",
+  "recovery_guard": "official inspect must still be same PLANNED request/account with effects={} and no adapter job immediately before first execute; otherwise observe only",
+  "scientific_request_source_account_unchanged": true,
+  "dispatcher_and_lease_checks_unchanged": true,
+  "status": "evidence saved before recovery dispatch"
+}

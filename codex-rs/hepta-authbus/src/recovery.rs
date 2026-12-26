@@ -134,7 +134,7 @@ impl AuthBusAuthorityStore {
                 .map_err(storage)?;
             }
         }
-        set_dirty(&mut tx, false).await?;
+        set_dirty(&mut tx, /*dirty*/ false).await?;
         tx.commit().await.map_err(storage)
     }
 
@@ -154,6 +154,9 @@ impl AuthBusAuthorityStore {
         let dirty = is_dirty(&mut tx).await?;
         if external == current {
             if !dirty {
+                if authority_frontier_digest_tx(&mut tx).await? != current.digest {
+                    return Err(AuthBusAuthorityError::RollbackDetected);
+                }
                 tx.commit().await.map_err(storage)?;
                 return Ok(None);
             }
@@ -176,7 +179,7 @@ impl AuthBusAuthorityStore {
             && external.digest == authority_frontier_digest_tx(&mut tx).await?
         {
             persist_checkpoint(&mut tx, external).await?;
-            set_dirty(&mut tx, false).await?;
+            set_dirty(&mut tx, /*dirty*/ false).await?;
             tx.commit().await.map_err(storage)?;
             return Ok(None);
         }
@@ -203,10 +206,11 @@ impl AuthBusAuthorityStore {
             return Err(AuthBusAuthorityError::RollbackDetected);
         }
         persist_checkpoint(&mut tx, external).await?;
-        set_dirty(&mut tx, false).await?;
+        set_dirty(&mut tx, /*dirty*/ false).await?;
         tx.commit().await.map_err(storage)
     }
 
+    #[cfg(test)]
     pub async fn recovery_required(&self) -> Result<bool, AuthBusAuthorityError> {
         let value: i64 = sqlx::query_scalar(
             "SELECT recovery_required FROM authbus_recovery_state WHERE singleton = 1",
@@ -347,6 +351,26 @@ async fn authority_frontier_digest_tx(
     tx: &mut Transaction<'_, Sqlite>,
 ) -> Result<Digest32, AuthBusAuthorityError> {
     let mut bytes = b"hepta.authbus.authority-frontier.v1\0".to_vec();
+    let version: i64 =
+        sqlx::query_scalar("SELECT auth_version FROM authbus_crypto_profile WHERE singleton = 1")
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(storage)?;
+    match version {
+        1 => {}
+        2 => {
+            bytes = b"hepta.authbus.authority-frontier.pq.v2\0".to_vec();
+            append_rows(tx, &mut bytes, "time_freshness",
+                "SELECT COALESCE(hex(valid_until_ms),'-') FROM authbus_trusted_time ORDER BY singleton").await?;
+            append_rows(tx, &mut bytes, "time_challenge",
+                "SELECT hex(nonce)||'|'||hex(issued_at_ms)||'|'||hex(expires_at_ms) FROM authbus_time_challenge ORDER BY nonce").await?;
+        }
+        _ => {
+            return Err(AuthBusAuthorityError::CorruptState(
+                "invalid authority profile",
+            ));
+        }
+    }
     append_rows(
         tx,
         &mut bytes,
@@ -406,6 +430,22 @@ async fn authority_frontier_digest_tx(
          FROM authbus_issuer_registry ORDER BY issuer_id, purpose, key_epoch",
     )
     .await?;
+    // Preserve the pre-migration frontier for an empty extension. Once a
+    // closure exists, its immutable identity is part of every future cut.
+    let closures: i64 = sqlx::query_scalar("SELECT count(*) FROM authbus_operation_closure")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(storage)?;
+    if closures != 0 {
+        append_rows(
+            tx,
+            &mut bytes,
+            "operation_closure_v1",
+            "SELECT operation_id||'|'||hex(effect_digest)||'|'||hex(closed_at_ms)
+             FROM authbus_operation_closure ORDER BY operation_id",
+        )
+        .await?;
+    }
     Ok(Digest32::of_bytes(&bytes))
 }
 

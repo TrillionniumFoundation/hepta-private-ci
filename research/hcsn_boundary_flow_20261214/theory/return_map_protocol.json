@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-hcsn-same-table-return-map-protocol-v1",
+  "scope": "Nominal numerical diagnostics for the retained approximate field at nonzero boundary amplitude; no interval proof of a periodic orbit or robust tube is inferred from these samples.",
+  "theta": [0.0, 0.7, 0.0004],
+  "graph": [[0.0]],
+  "initial_margin_state": [0.05, 0.184208857954, -0.0220382278],
+  "section_x": 0.05,
+  "direction": 1,
+  "section_iterations": 4,
+  "skip_initial_time": 0.00001,
+  "maximum_return_time": 100.0,
+  "method": "DOP853",
+  "rtol": 2e-11,
+  "atol": 2e-13,
+  "max_step": 0.0625,
+  "sample_points": 2049,
+  "finite_difference_step": 0.000001,
+  "section_radius_probes": [0.00001, 0.0001],
+  "constant_input_probes": [-0.0005, 0.0005],
+  "parameter_sensitivities": ["eta", "amplitude", "constant_input"],
+  "interpretation": "The constrained map fixes x=.05 and returns the h,z coordinates. Event-time projection is included in return-map and parameter derivatives.",
+  "frozen_before_execution": true
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "observer": "weightcode_colab_cpu_readiness",
+    "started_at": "2026-12-14T07:33:02.434637+00:00",
+    "observed_at": "2026-12-14T07:33:05.662758+00:00",
+    "returncode": 0,
+    "body": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+            ],
+            "completed_at": "2026-12-14T07:33:05.630070+00:00",
+            "observed_at": "2026-12-14T07:33:02.543988+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+            ],
+            "completed_at": "2026-12-14T07:33:05.645120+00:00",
+            "observed_at": "2026-12-14T07:33:02.544324+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          },
+          {
+            "authenticated": false,
+            "blockers": [
+              "AUTH_KEYRING_PERSISTENCE_UNVERIFIED"
+            ],
+            "completed_at": "2026-12-14T07:33:05.648949+00:00",
+            "observed_at": "2026-12-14T07:33:02.547294+00:00",
+            "provider": "colab",
+            "ready": false,
+            "resource": {
+              "accelerator": "cpu"
+            }
+          }
+        ],
+        "elapsed_seconds": 3.106,
+        "observed_at": "2026-12-14T07:33:05.649131+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    }
+  },
+  {
+    "observer": "weightcode_kaggle_cpu_readiness",
+    "started_at": "2026-12-14T07:33:05.663124+00:00",
+    "observed_at": "2026-12-14T07:33:12.435257+00:00",
+    "returncode": 0,
+    "body": {
+      "ok": true,
+      "result": {
+        "automatic_account_rotation": false,
+        "candidates": [
+          {
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T07:33:11.884942+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T07:33:05.746059+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 103795.57
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          },
+          {
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T07:33:12.421866+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T07:33:05.746353+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          },
+          {
+            "authenticated": true,
+            "blockers": [],
+            "completed_at": "2026-12-14T07:33:11.801316+00:00",
+            "notebook_scope_ready": false,
+            "observed_at": "2026-12-14T07:33:05.746554+00:00",
+            "provider": "kaggle",
+            "ready": true,
+            "resource": {
+              "accelerator": "cpu",
+              "eligible": true,
+              "remaining_seconds": 108000
+            },
+            "submission_ready": true,
+            "submission_route": "SaveKernel.targetless-new-title.v1"
+          }
+        ],
+        "elapsed_seconds": 6.677,
+        "observed_at": "2026-12-14T07:33:12.422427+00:00",
+        "quota_is_allocation_guarantee": false,
+        "schema": "hepta-compute-evaluation-v1"
+      }
+    }
+  }
+]

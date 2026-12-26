@@ -1,0 +1,165 @@
+{
+  "final": {
+    "epoch": 0,
+    "family": "7b92822b5a692c91f57894aeed6a4a33662461e380ef780fb33c3d00a129a66d",
+    "physical_cost_verified": false,
+    "reserved_members": 44,
+    "risk_spent": "1/40",
+    "sampling_verified": false,
+    "settlement_authorized": false,
+    "trials": [
+      {
+        "alpha": "1/40",
+        "closed": 44,
+        "historical_match": false,
+        "observation_digest": "043a97e319e74e15785d89e187a6c1ce6ec0a871aeccd8d79ff3a6aa1ce7eb1a",
+        "observed": false,
+        "outstanding": 0,
+        "status": "exhausted",
+        "trial": "df9f49aff02b32258132fd0581680a1bc5abbbc4d4b68ca0a6f05838f0bf42ad",
+        "unresolved": null,
+        "wealth": 1.0,
+        "withdrawn": false
+      }
+    ],
+    "useful_work_authorized": false
+  },
+  "input_sha256": {
+    "episodes.csv": "3b5ee9d69f8f5a9022abb0a7f883c73ad10a27d3e5139167feb7ff51301078c7",
+    "paired.csv": "c6dd398263d9e0fae360eae855a7ccbd58b4fd640010f64d12d372e9e32ff629"
+  },
+  "posthoc_prefix_diagnostic": {
+    "4": {
+      "after": [
+        "-1/100",
+        "0"
+      ],
+      "before": [
+        "-4669/4400",
+        "185/176"
+      ],
+      "remaining": 101,
+      "skipped": 22
+    },
+    "8": {
+      "after": [
+        "-27090299/108134400",
+        "-5201791/21626880"
+      ],
+      "before": [
+        "-63/50",
+        "5/4"
+      ],
+      "remaining": 123,
+      "skipped": 0
+    },
+    "16": {
+      "after": [
+        "-20736583/216268800",
+        "-3714779/43253760"
+      ],
+      "before": [
+        "-1897/2200",
+        "75/88"
+      ],
+      "remaining": 76,
+      "skipped": 47
+    },
+    "32": {
+      "after": [
+        "-12011911/72089600",
+        "-2258203/14417920"
+      ],
+      "before": [
+        "-919/4400",
+        "35/176"
+      ],
+      "remaining": 22,
+      "skipped": 101
+    }
+  },
+  "prior": {
+    "epoch": 0,
+    "family": "7b92822b5a692c91f57894aeed6a4a33662461e380ef780fb33c3d00a129a66d",
+    "physical_cost_verified": false,
+    "reserved_members": 44,
+    "risk_spent": "1/40",
+    "sampling_verified": false,
+    "settlement_authorized": false,
+    "trials": [
+      {
+        "alpha": "1/40",
+        "closed": 0,
+        "historical_match": false,
+        "observation_digest": "f1531d680afaad224d8d9d5052e1c1a5a6036132611cfa6340aa0a8a2348a04e",
+        "observed": false,
+        "outstanding": 44,
+        "status": "open",
+        "trial": "df9f49aff02b32258132fd0581680a1bc5abbbc4d4b68ca0a6f05838f0bf42ad",
+        "unresolved": null,
+        "wealth": 1.0,
+        "withdrawn": false
+      }
+    ],
+    "useful_work_authorized": false
+  },
+  "sensitivity": {
+    "by_domain": {
+      "blocks": {
+        "mean": "0",
+        "n": 23,
+        "peak": "0"
+      },
+      "ferry": {
+        "mean": "0",
+        "n": 7,
+        "peak": "0"
+      },
+      "gripper": {
+        "mean": "0",
+        "n": 5,
+        "peak": "0"
+      },
+      "miconic": {
+        "mean": "0",
+        "n": 9,
+        "peak": "0"
+      }
+    },
+    "max_randomized_rejection_at_observation": 0.025,
+    "null_atom": "1",
+    "verification_margin": {
+      "0": {
+        "crossed": false,
+        "net_mean": 0.0,
+        "upper": 1.0,
+        "wealth": 1.0
+      },
+      "1/10": {
+        "crossed": false,
+        "net_mean": -0.1,
+        "upper": 1.0,
+        "wealth": 0.7421301025460076
+      },
+      "1/100": {
+        "crossed": false,
+        "net_mean": -0.01,
+        "upper": 1.0,
+        "wealth": 0.9590589859721016
+      },
+      "1/1000": {
+        "crossed": false,
+        "net_mean": -0.001,
+        "upper": 1.0,
+        "wealth": 0.9956629291860265
+      },
+      "1/20": {
+        "crossed": false,
+        "net_mean": -0.05,
+        "upper": 1.0,
+        "wealth": 0.837111455127123
+      }
+    }
+  },
+  "study_design": "predeclared 44 groups / 123 problems"
+}

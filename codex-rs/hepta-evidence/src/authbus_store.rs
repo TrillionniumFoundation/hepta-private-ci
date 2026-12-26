@@ -17,6 +17,16 @@ const MAX_AUTHBUS_REPLAY_KEYS: i64 = 16_384;
 
 #[derive(Debug, thiserror::Error)]
 pub enum AuthBusAdmissionError {
+    #[error("AuthBus issuer does not match the persisted owner cryptographic profile")]
+    CryptoProfileMismatch,
+    #[error("AuthBus issuer epoch, key, revocation or clock is behind the durable owner floor")]
+    IssuerFloorMismatch,
+    #[error("AuthBus owner policy revision or digest differs from the durable policy floor")]
+    OwnerPolicyMismatch,
+    #[error(
+        "AuthBus owner policy initialization requires an unused PQ domain; explicit migration is required"
+    )]
+    OwnerPolicyInitializationRequired,
     #[error("AuthBus message rejected: {0}")]
     Authentication(#[from] codex_hepta_authbus::Error),
     #[error(transparent)]
@@ -45,15 +55,28 @@ impl HeptaEvidenceStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(classify_sqlx_error)?;
+        crate::authbus_issuer_floor::require_current_issuer(&mut transaction, issuer).await?;
         // Advance the persistent floor after the SQLite wait. A queued message
         // cannot regain lifetime after a wall-clock rollback or process restart.
         let now = u64::try_from(authbus_now(&mut transaction).await?)
             .map_err(|_| EvidenceError::Unavailable("AuthBus time floor exceeds u64".into()))?;
+        crate::authbus_issuer_floor::require_bounded_deadline(
+            issuer,
+            message.claims.expires_at_ms,
+            now,
+        )?;
         if &message.claims.subject_id != expected_subject {
             return Err(codex_hepta_authbus::Error::SubjectMismatch.into());
         }
         let authenticated = message.authenticate(issuer, expected_scope, expected_payload, now)?;
         advance_replay(&mut transaction, &authenticated).await?;
+        let fresh_now = u64::try_from(authbus_now(&mut transaction).await?)
+            .map_err(|_| EvidenceError::Unavailable("AuthBus time floor exceeds u64".into()))?;
+        crate::authbus_issuer_floor::require_bounded_deadline(
+            issuer,
+            message.claims.expires_at_ms,
+            fresh_now,
+        )?;
         transaction.commit().await.map_err(classify_sqlx_error)?;
         Ok(authenticated.receipt().clone())
     }

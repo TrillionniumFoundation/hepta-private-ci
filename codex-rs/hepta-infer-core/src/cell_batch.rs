@@ -145,6 +145,13 @@ impl FeatureBatchV1 {
         {
             return Err(CellBatchError::GenerationMismatch);
         }
+        let encoder_digest = first.encoder_digest();
+        if snapshots
+            .iter()
+            .any(|snapshot| snapshot.encoder_digest() != encoder_digest)
+        {
+            return Err(CellBatchError::EncoderMismatch);
+        }
         Ok(Self {
             generation,
             snapshots: Arc::from(snapshots),
@@ -178,6 +185,7 @@ pub struct CellAdapterHeadV1 {
     pub cell_id: StableId,
     pub scope_id: StableId,
     pub generation: Generation,
+    encoder_digest: Digest32,
     weights: Arc<[i64]>,
     bias: i64,
 }
@@ -187,9 +195,13 @@ impl CellAdapterHeadV1 {
         cell_id: StableId,
         scope_id: StableId,
         generation: Generation,
+        encoder_digest: Digest32,
         weights: Vec<i64>,
         bias: i64,
     ) -> Result<Self, CellBatchError> {
+        if encoder_digest.is_zero() {
+            return Err(CellBatchError::ZeroDigest("encoder"));
+        }
         if weights.is_empty() || weights.len() > MAX_FEATURE_WIDTH {
             return Err(CellBatchError::FeatureWidth);
         }
@@ -197,13 +209,34 @@ impl CellAdapterHeadV1 {
             cell_id,
             scope_id,
             generation,
+            encoder_digest,
             weights: Arc::from(weights),
             bias,
         })
     }
 
-    /// Construct a successor head without mutating the active head.
+    /// Preserve the active head for a zero delta. Nonzero updates must use
+    /// `with_successor_delta` so changed weights carry the next generation.
     pub fn with_delta(&self, delta: &[i64]) -> Result<Self, CellBatchError> {
+        if delta.len() != self.weights.len() {
+            return Err(CellBatchError::DeltaWidth);
+        }
+        if delta.iter().any(|update| *update != 0) {
+            return Err(CellBatchError::ParameterUpdateRequiresSuccessor);
+        }
+        Ok(self.clone())
+    }
+
+    /// Stage an updated candidate in the exact next generation. Control still
+    /// owns signed artifact admission, selection and the route cutover.
+    pub fn with_successor_delta(
+        &self,
+        successor_generation: Generation,
+        delta: &[i64],
+    ) -> Result<Self, CellBatchError> {
+        if self.generation.next() != Ok(successor_generation) {
+            return Err(CellBatchError::GenerationNotSuccessor);
+        }
         if delta.len() != self.weights.len() {
             return Err(CellBatchError::DeltaWidth);
         }
@@ -220,7 +253,8 @@ impl CellAdapterHeadV1 {
         Self::new(
             self.cell_id.clone(),
             self.scope_id.clone(),
-            self.generation,
+            successor_generation,
+            self.encoder_digest,
             weights,
             self.bias,
         )
@@ -232,6 +266,9 @@ impl CellAdapterHeadV1 {
     ) -> Result<CellActivationV1, CellBatchError> {
         if self.generation != snapshot.generation() {
             return Err(CellBatchError::GenerationMismatch);
+        }
+        if self.encoder_digest != snapshot.encoder_digest() {
+            return Err(CellBatchError::EncoderMismatch);
         }
         if self.weights.len() != snapshot.features().len() {
             return Err(CellBatchError::FeatureWidth);
@@ -443,9 +480,11 @@ pub enum CellBatchError {
     EmptyInput,
     FeatureWidth,
     DeltaWidth,
+    ParameterUpdateRequiresSuccessor,
     ZeroDigest(&'static str),
     GenerationNotSuccessor,
     GenerationMismatch,
+    EncoderMismatch,
     ZeroCapacity,
     QueueFull,
     DuplicateRequest,

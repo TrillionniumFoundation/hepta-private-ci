@@ -1,0 +1,57 @@
+{
+  "base": "9f59e0e4c8f5c122941a1bfcbca45eb2bf713dca",
+  "final_head": "379d8cd3a9594110eb6aef4782ab37d17beed6c3",
+  "final_tree": "fe6d655728fc1bf79cac4a6805194f4e2d60dec8",
+  "parent": "46cee129dad3a693f8bb63b331ff8e0c507a6867",
+  "test_head": "bb79809b213b36991dfb3288675c3484296604e6",
+  "test_evidence_host": "desktop",
+  "test_evidence_path": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/planner-freshness-audited-receipt.json",
+  "post_test_scope": "lint-equivalent let chains and redundant test clone removal; argument comments and rustfmt only; no tests rerun",
+  "scoped_fix": {
+    "head": "46cee129dad3a693f8bb63b331ff8e0c507a6867",
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-control-plane"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 42.08,
+    "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/planner-freshness-scoped-fix.log",
+    "changed_files": [
+      "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+      "codex-rs/hepta-control-plane/src/planner_store_tests.rs"
+    ],
+    "patch": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/planner-freshness-scoped-fix.patch"
+  },
+  "fmt_command": [
+    "just",
+    "fmt",
+    "--base",
+    "9f59e0e4c8f5c122941a1bfcbca45eb2bf713dca"
+  ],
+  "changed_by_lint_and_format": [
+    "codex-rs/hepta-control-plane/src/control_runtime_owner.rs",
+    "codex-rs/hepta-control-plane/src/planner.rs",
+    "codex-rs/hepta-control-plane/src/planner_freshness_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_store_tests.rs"
+  ],
+  "patch": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/planner-freshness-final-lint-format.patch",
+  "pack": {
+    "path": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/planner-freshness-final-with-clippy-history.pack",
+    "size": 38824,
+    "sha256": "080e2cb652574c134dcdd1aa2bb27ca6fb136c58837cba9caa4d8769fb36d740"
+  },
+  "final_blobs": {
+    "codex-rs/hepta-control-plane/src/control_runtime_owner.rs": "802a710ead4c14a5188c5de32d83a4cb9e8e128a",
+    "codex-rs/hepta-control-plane/src/planner.rs": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8",
+    "codex-rs/hepta-control-plane/src/planner_freshness_tests.rs": "62665dfe57bbcd0af0b920c8b01252695a05993f",
+    "codex-rs/hepta-control-plane/src/planner_ingress.rs": "363741cdff68f712b67cd8b00405171d5cb3ddec",
+    "codex-rs/hepta-control-plane/src/planner_ingress_tests.rs": "1a226d520727902f0f196144ab90d61d3ef9453b",
+    "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs": "a5e36e0d974c77d63f99dbc35f6c3dcf7819bc4c",
+    "codex-rs/hepta-control-plane/src/planner_store_tests.rs": "637b4350a78e66b988262fb5e8c62e2717a12723",
+    "codex-rs/hepta-control-plane/src/planner_tests.rs": "52e0a04d43de43a788a3f38c94972a2f21204b7c"
+  },
+  "clean": true
+}

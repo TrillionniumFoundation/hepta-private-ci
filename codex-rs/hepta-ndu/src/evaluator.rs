@@ -87,6 +87,13 @@ pub fn evaluate_candidates_with_policy(
     mut policy: EvaluationPolicyV1,
 ) -> Result<NduEvaluationReceiptV2, NduError> {
     validate_profile(&mut profile)?;
+    let scalarization = match scalarization {
+        Some(scalarization) => Some(
+            crate::ValidatedScalarizationProfileV1::try_new(&profile, scalarization)?
+                .into_profile(),
+        ),
+        None => None,
+    };
     validate_contribution_envelope(&set)?;
     let validated_policy = validate_evaluation_policy(&profile, &mut policy)?;
     let evaluation_policy_digest = digest_evaluation_policy(&policy);
@@ -305,7 +312,8 @@ fn validate_contribution_envelope(set: &ContributionSet) -> Result<(), NduError>
     Ok(())
 }
 
-fn validate_profile(profile: &mut UtilityProfile) -> Result<(), NduError> {
+/// Checks the existing digest and collection bounds without cloning or sorting.
+pub(crate) fn validate_profile_bounds(profile: &UtilityProfile) -> Result<(), NduError> {
     if profile.axis_registry_digest.is_zero() {
         return Err(NduError::EmptyProfileDigest("axis_registry"));
     }
@@ -322,6 +330,11 @@ fn validate_profile(profile: &mut UtilityProfile) -> Result<(), NduError> {
     if profile.required_organs.organ_ids.len() > MAX_REQUIRED_ORGANS {
         return Err(NduError::RequiredOrganLimitExceeded);
     }
+    Ok(())
+}
+
+fn validate_profile(profile: &mut UtilityProfile) -> Result<(), NduError> {
+    validate_profile_bounds(profile)?;
     profile.dimensions.sort_by(dimension_order);
     profile.risk_ceilings.sort();
     profile.resource_ceilings.sort();

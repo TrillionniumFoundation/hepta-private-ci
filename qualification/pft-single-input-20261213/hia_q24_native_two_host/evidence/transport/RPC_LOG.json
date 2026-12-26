@@ -1,0 +1,1560 @@
+{
+  "original_trace_sha256": "53e5b53c7a9e1ed101dbb5e0d2ffb35253df9b227b6c45f0bc879a1d45fd12b7",
+  "projection_scope": "full per-call timing/arguments and relevant response fields; private SSH routing/owner metadata excluded; full scientific file and stdout/stderr bytes are separately retained",
+  "records": [
+    {
+      "elapsed_ms": 10189,
+      "ended_unix_ms": 1797243835560,
+      "expected_bytes": 5830,
+      "expected_sha256": "352c3e96fbfbc05c103db0d3b7a606edde7dccc98305a2c7cda794de6cf07683",
+      "expected_version": "absent",
+      "host": "rog",
+      "index": 0,
+      "operation": "binary_write",
+      "original_tool_response_canonical_sha256": "ef740f301e9764e9eb0f911b2e8f88051d1b420e9bfff65ba890e8c53ad71305",
+      "path": "/run/user/1000/pft-hia-native-twohost-deploy-352c3e96fbfb-91d79.py",
+      "phase": "left",
+      "response": {
+        "mode": 384,
+        "sha256": "352c3e96fbfbc05c103db0d3b7a606edde7dccc98305a2c7cda794de6cf07683",
+        "size": 5830,
+        "version": "68:477290:5830:1797243833988885410:1797243833988911539",
+        "written": 5830
+      },
+      "scope": "non-scientific create-only deployment upload",
+      "started_unix_ms": 1797243825371
+    },
+    {
+      "elapsed_ms": 6329,
+      "ended_unix_ms": 1797243841890,
+      "expected_bytes": 106855,
+      "expected_sha256": "a2e4a5aaf81d7d72b5c805be7dea02257bc768f520a5517241eaaa5d2c08c429",
+      "expected_version": "absent",
+      "host": "rog",
+      "index": 1,
+      "operation": "binary_write",
+      "original_tool_response_canonical_sha256": "86afc7cb88b36265ce0b7e37530dbc71a0588a33d04add72a28c1d4541553841",
+      "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left.tar.gz",
+      "phase": "left",
+      "response": {
+        "mode": 384,
+        "sha256": "a2e4a5aaf81d7d72b5c805be7dea02257bc768f520a5517241eaaa5d2c08c429",
+        "size": 106855,
+        "version": "68:477294:106855:1797243841461942488:1797243841461984026",
+        "written": 106855
+      },
+      "scope": "non-scientific create-only deployment upload",
+      "started_unix_ms": 1797243835561
+    },
+    {
+      "elapsed_ms": 2988,
+      "ended_unix_ms": 1797243844878,
+      "expected_bytes": 5830,
+      "expected_sha256": "352c3e96fbfbc05c103db0d3b7a606edde7dccc98305a2c7cda794de6cf07683",
+      "expected_version": "absent",
+      "host": "ai395",
+      "index": 2,
+      "operation": "binary_write",
+      "original_tool_response_canonical_sha256": "c3fdff95e1bdf08ebf68ab768f6be08048fbe5915eb1333276c477d131d8e35e",
+      "path": "/run/user/1000/pft-hia-native-twohost-deploy-352c3e96fbfb-91d79.py",
+      "phase": "right",
+      "response": {
+        "mode": 384,
+        "sha256": "352c3e96fbfbc05c103db0d3b7a606edde7dccc98305a2c7cda794de6cf07683",
+        "size": 5830,
+        "version": "55:412197:5830:1797243844595414070:1797243844595437178",
+        "written": 5830
+      },
+      "scope": "non-scientific create-only deployment upload",
+      "started_unix_ms": 1797243841890
+    },
+    {
+      "elapsed_ms": 3059,
+      "ended_unix_ms": 1797243847937,
+      "expected_bytes": 106861,
+      "expected_sha256": "7a38487a4469bf3d533e218f6ada7b2d99468c14728286e842a6d151684c62e7",
+      "expected_version": "absent",
+      "host": "ai395",
+      "index": 3,
+      "operation": "binary_write",
+      "original_tool_response_canonical_sha256": "42906eeb87f2e8453815ae9c45b8ed7216cd0b7b98d3d19359db071033d36c24",
+      "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right.tar.gz",
+      "phase": "right",
+      "response": {
+        "mode": 384,
+        "sha256": "7a38487a4469bf3d533e218f6ada7b2d99468c14728286e842a6d151684c62e7",
+        "size": 106861,
+        "version": "55:412199:106861:1797243847499878971:1797243847499920428",
+        "written": 106861
+      },
+      "scope": "non-scientific create-only deployment upload",
+      "started_unix_ms": 1797243844878
+    },
+    {
+      "arguments": {
+        "command": "python3 -B /run/user/1000/pft-hia-native-twohost-deploy-352c3e96fbfb-91d79.py --package /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left.tar.gz --target /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left --phase left --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072 --expected-package-sha256 a2e4a5aaf81d7d72b5c805be7dea02257bc768f520a5517241eaaa5d2c08c429",
+        "cwd": "/run/user/1000",
+        "host": "rog",
+        "idempotency_key": "pft-hia-native-twohost-deploy-a3cd756418fd-left-20261214-91d79-v1",
+        "timeout_seconds": 30
+      },
+      "elapsed_ms": 2673,
+      "ended_unix_ms": 1797243874195,
+      "host": "rog",
+      "index": 4,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "597ac1042d68b59167396d928419ec06c728c5782ad47a0c3ac0cc4175e20886",
+      "phase": "left",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797243872518,
+          "cwd": "/run/user/1000",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a274152506-10ced-1826a",
+          "idempotency_key": "pft-hia-native-twohost-deploy-a3cd756418fd-left-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "d40ecd102d2de35fd14de94d2ab49e388a3c47560f1cbda4acfec6e4858a64e4"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "non-scientific package verification and extraction",
+      "started_unix_ms": 1797243871522
+    },
+    {
+      "arguments": {
+        "command": "python3 -B /run/user/1000/pft-hia-native-twohost-deploy-352c3e96fbfb-91d79.py --package /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right.tar.gz --target /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right --phase right --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072 --expected-package-sha256 7a38487a4469bf3d533e218f6ada7b2d99468c14728286e842a6d151684c62e7",
+        "cwd": "/run/user/1000",
+        "host": "ai395",
+        "idempotency_key": "pft-hia-native-twohost-deploy-a3cd756418fd-right-20261214-91d79-v1",
+        "timeout_seconds": 30
+      },
+      "elapsed_ms": 1775,
+      "ended_unix_ms": 1797243875971,
+      "host": "ai395",
+      "index": 5,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "bdd3cd013b9e0da556ae77e9f59f9ff676e927102d3c6aa91b7417451ac65497",
+      "phase": "right",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797243874984,
+          "cwd": "/run/user/1000",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a274152ea8-10ced-1826b",
+          "idempotency_key": "pft-hia-native-twohost-deploy-a3cd756418fd-right-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "2924f73db58b8a4ae1987f8b7329a7af01c379a57d2af8160e4251c18b572080"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "non-scientific package verification and extraction",
+      "started_unix_ms": 1797243874196
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a274152506-10ced-1826a"
+      },
+      "elapsed_ms": 3151,
+      "ended_unix_ms": 1797243893807,
+      "host": "rog",
+      "index": 6,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "89cea435da6c2f5310972f55b24f66e0e1baac4accd80335a4f40d47c9fd1209",
+      "phase": "left",
+      "response": {
+        "at_unix_ms": 1797243873996,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a274152506-10ced-1826a",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1906,
+            "stored": 1906
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original deployment identity",
+      "started_unix_ms": 1797243890656
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a274152506-10ced-1826a",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 2955,
+      "ended_unix_ms": 1797243896762,
+      "host": "rog",
+      "index": 7,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "647198d85e8857691c06c2ad2511ce9c08078db3ad8ee52db05a5ce98c871acc",
+      "phase": "left",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a274152506-10ced-1826a",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 1906,
+          "offset": 0,
+          "returned_bytes": 1906,
+          "sha256": "cebe461d2e6207793a263f3c1c885785c0724ff2214a18209904ea0ea561897a",
+          "size": 1906
+        }
+      },
+      "scope": "observe original deployment identity",
+      "started_unix_ms": 1797243893807
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a274152ea8-10ced-1826b"
+      },
+      "elapsed_ms": 2579,
+      "ended_unix_ms": 1797243899341,
+      "host": "ai395",
+      "index": 8,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "a72d40483b59df259574cebe27ca0918f0dae986298b31001e2f104b46a0b980",
+      "phase": "right",
+      "response": {
+        "at_unix_ms": 1797243875735,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a274152ea8-10ced-1826b",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1910,
+            "stored": 1910
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original deployment identity",
+      "started_unix_ms": 1797243896762
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a274152ea8-10ced-1826b",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 1463,
+      "ended_unix_ms": 1797243900804,
+      "host": "ai395",
+      "index": 9,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "2cf7b7ba3dba2544bf18c4f70e5b31bd3171f3b5b0e0cffac71a9be29f2121e9",
+      "phase": "right",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a274152ea8-10ced-1826b",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 1910,
+          "offset": 0,
+          "returned_bytes": 1910,
+          "sha256": "3d48d2510cadfb30292a3e7089b50f2894aa767afab69bdce0f68ef7ed0aa610",
+          "size": 1910
+        }
+      },
+      "scope": "observe original deployment identity",
+      "started_unix_ms": 1797243899341
+    },
+    {
+      "arguments": {
+        "command": "python3 -B /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run_phase.py --root /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left --result-dir /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run --phase left --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+        "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left",
+        "host": "rog",
+        "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-left-20261214-91d79-v1",
+        "timeout_seconds": 90
+      },
+      "elapsed_ms": 2554,
+      "ended_unix_ms": 1797243927149,
+      "host": "rog",
+      "index": 10,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "6bc874784659829a85c55fb66fd129f0ebf25a8a8d021372e1bbbeff5635bc56",
+      "phase": "left",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797243925480,
+          "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a27415f3e8-10ced-18289",
+          "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-left-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "e26f620d9aa79c933e89de324445cef668cee8c076aef10b80c07f2a5193537c"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "single frozen scientific worker; 300 planned calls",
+      "started_unix_ms": 1797243924595
+    },
+    {
+      "arguments": {
+        "command": "python3 -B /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run_phase.py --root /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right --result-dir /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run --phase right --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+        "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right",
+        "host": "ai395",
+        "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-right-20261214-91d79-v1",
+        "timeout_seconds": 90
+      },
+      "elapsed_ms": 6461,
+      "ended_unix_ms": 1797243933610,
+      "host": "ai395",
+      "index": 11,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "24472f70486b41e57b41284fbd696070077dc5aee4f67f08eb17a4c2055601ad",
+      "phase": "right",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797243931584,
+          "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a274160bc0-10ced-1828c",
+          "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-right-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "0d0f6a4700530ff4ee14eb60a96ece5e1677e9b49452514584c440eb0d0195d4"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "single frozen scientific worker; 300 planned calls",
+      "started_unix_ms": 1797243927149
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a27415f3e8-10ced-18289"
+      },
+      "elapsed_ms": 2093,
+      "ended_unix_ms": 1797243945539,
+      "host": "rog",
+      "index": 12,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "1da91e0f448126e1b28817f009eced3bd799837f89f530e31c10629cbc32a935",
+      "phase": "left",
+      "response": {
+        "at_unix_ms": 1797243927069,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a27415f3e8-10ced-18289",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 948,
+            "stored": 948
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original scientific worker",
+      "started_unix_ms": 1797243943446
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a27415f3e8-10ced-18289",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 2087,
+      "ended_unix_ms": 1797243947627,
+      "host": "rog",
+      "index": 13,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "56d64a98228ed3fb82a7a18048977ac429be4a3a068842471ab057343c4e8e72",
+      "phase": "left",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a27415f3e8-10ced-18289",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 948,
+          "offset": 0,
+          "returned_bytes": 948,
+          "sha256": "dd097fbd30fe2d762d67726be868247f926cb4986e6fd183c07c0075df8cd2be",
+          "size": 948
+        }
+      },
+      "scope": "observe original scientific worker",
+      "started_unix_ms": 1797243945540
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a274160bc0-10ced-1828c"
+      },
+      "elapsed_ms": 1847,
+      "ended_unix_ms": 1797243949475,
+      "host": "ai395",
+      "index": 14,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "ce7ae7b23d0a57316496d2cd4ab5a2958ab077e38b6a37d5ee9141aa29fa072e",
+      "phase": "right",
+      "response": {
+        "at_unix_ms": 1797243932482,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a274160bc0-10ced-1828c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 951,
+            "stored": 951
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original scientific worker",
+      "started_unix_ms": 1797243947628
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a274160bc0-10ced-1828c",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 1445,
+      "ended_unix_ms": 1797243950921,
+      "host": "ai395",
+      "index": 15,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "e15c96ccc93a37a9eb398a74f9ccbd338e360e052417a8fce0e59faefee752a4",
+      "phase": "right",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a274160bc0-10ced-1828c",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 951,
+          "offset": 0,
+          "returned_bytes": 951,
+          "sha256": "fad8b856bec913e43a1b85d9445fd062ec85c0d16b2db48121044cc0c51dbde9",
+          "size": 951
+        }
+      },
+      "scope": "observe original scientific worker",
+      "started_unix_ms": 1797243949476
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run/receipt_left.json"
+      },
+      "elapsed_ms": 2608,
+      "ended_unix_ms": 1797243969582,
+      "host": "rog",
+      "index": 16,
+      "operation": "file_info",
+      "original_tool_response_canonical_sha256": "85fe2498a59f4f68352cdd4455c2d709083ad648871f385e1849e2fbfc77b4d2",
+      "phase": "left",
+      "response": {
+        "mode": 384,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run/receipt_left.json",
+        "sha256": "ec31c284efb1cdff2e019ad5077088eee2718467c97003be710ea8e217a3940d",
+        "size": 288487,
+        "version": "68:477383:288487:1797243927001972807:1797243927001972807"
+      },
+      "scope": "original worker receipt / post-run ELF identity",
+      "started_unix_ms": 1797243966974
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/native.so"
+      },
+      "elapsed_ms": 8176,
+      "ended_unix_ms": 1797243977759,
+      "host": "rog",
+      "index": 17,
+      "operation": "file_info",
+      "original_tool_response_canonical_sha256": "4a7ed7bd0b5c23dbc9193ebadc97d65ca4c950733962d2ed06bb7d9a1289919b",
+      "phase": "left",
+      "response": {
+        "mode": 384,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/native.so",
+        "sha256": "7757261f0ddaaf2b78c11ec26b3a44c9250436d8878c216e2bc9342f65ae9f2d",
+        "size": 17952,
+        "version": "68:477331:17952:1797243873964308304:1797243873964308304"
+      },
+      "scope": "original worker receipt / post-run ELF identity",
+      "started_unix_ms": 1797243969583
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 1535,
+      "ended_unix_ms": 1797243979294,
+      "host": "ai395",
+      "index": 18,
+      "operation": "file_info",
+      "original_tool_response_canonical_sha256": "cfc5974c39172f2997ea0faa76da25e6008523d1c497c7babcfaeda17bd8a6df",
+      "phase": "right",
+      "response": {
+        "mode": 384,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "sha256": "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "original worker receipt / post-run ELF identity",
+      "started_unix_ms": 1797243977759
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/native.so"
+      },
+      "elapsed_ms": 1493,
+      "ended_unix_ms": 1797243980787,
+      "host": "ai395",
+      "index": 19,
+      "operation": "file_info",
+      "original_tool_response_canonical_sha256": "b291911122333ccf216972ce4dcfb91f537119ca8947a3293cedf88ae7c96ec6",
+      "phase": "right",
+      "response": {
+        "mode": 384,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/native.so",
+        "sha256": "7757261f0ddaaf2b78c11ec26b3a44c9250436d8878c216e2bc9342f65ae9f2d",
+        "size": 17952,
+        "version": "55:412212:17952:1797243875716233979:1797243875716233979"
+      },
+      "scope": "original worker receipt / post-run ELF identity",
+      "started_unix_ms": 1797243979294
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 0,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 1878,
+      "ended_unix_ms": 1797243997278,
+      "host": "ai395",
+      "index": 20,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "833bbb0d65cfa7154f44944d6a2c25e836afa669a30e021c90606984b1ee6965",
+      "phase": "right",
+      "response": {
+        "chunk_sha256": "ca4218976abde649fc784ad4115160ee60cd069af107497d73d39e14b920ba30",
+        "eof": false,
+        "next_offset": 49152,
+        "offset": 0,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "returned_bytes": 49152,
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "actual raw receipt transfer from original worker",
+      "started_unix_ms": 1797243995400
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 49152,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 2586,
+      "ended_unix_ms": 1797244013263,
+      "host": "ai395",
+      "index": 21,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "242e7801312574ef12ee3f739fe4da5d9525041c37633271073c5cf961f0d30e",
+      "phase": "right",
+      "response": {
+        "chunk_sha256": "39ccc9b007ac76bc9044c830ae37f411aef771b028285bcb8c31129e52f78d49",
+        "eof": false,
+        "next_offset": 98304,
+        "offset": 49152,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "returned_bytes": 49152,
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "actual raw receipt transfer from original worker",
+      "started_unix_ms": 1797244010677
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 98304,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 3602,
+      "ended_unix_ms": 1797244016866,
+      "host": "ai395",
+      "index": 22,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "28013b9145ae97653cd88ef3b23666cc8d80c76fb04f3b9ef0188ab689f82753",
+      "phase": "right",
+      "response": {
+        "chunk_sha256": "04ebfd30c53b1f12ee2be83ba80042e06d6667e25e045f07ad0e22c4a02ce43a",
+        "eof": false,
+        "next_offset": 147456,
+        "offset": 98304,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "returned_bytes": 49152,
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "actual raw receipt transfer from original worker",
+      "started_unix_ms": 1797244013264
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 147456,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 3016,
+      "ended_unix_ms": 1797244019883,
+      "host": "ai395",
+      "index": 23,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "fc8a9aaecd0d11e351c5b980d78856731b8447d27b4ab1547600633771a61412",
+      "phase": "right",
+      "response": {
+        "error_category": "ssh_connection_closed",
+        "error_code": "INVALID_ARGUMENT",
+        "original_text_sha256": "65ad70b947d856239d2b441144932b9cb1ea365256d931f2d1b212fd19a5d16f",
+        "private_connection_routing_redacted": true
+      },
+      "scope": "actual raw receipt transfer from original worker",
+      "started_unix_ms": 1797244016867
+    },
+    {
+      "elapsed_ms": 2707,
+      "ended_unix_ms": 1797244037432,
+      "expected_bytes": 39374,
+      "expected_sha256": "23357aa6ad0d2a39dbe319df98d6b7a4d75c6e25f37308df1279463c1aa18193",
+      "expected_version": "absent",
+      "host": "rog",
+      "index": 24,
+      "operation": "binary_write",
+      "original_tool_response_canonical_sha256": "3f2dbfb5d5542831a402ced3e8170412e59d7d9b0728488148396029d8b26a70",
+      "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate.tar.gz",
+      "phase": "aggregate",
+      "response": {
+        "mode": 384,
+        "sha256": "23357aa6ad0d2a39dbe319df98d6b7a4d75c6e25f37308df1279463c1aa18193",
+        "size": 39374,
+        "version": "68:477469:39374:1797244037066927611:1797244037066960012",
+        "written": 39374
+      },
+      "scope": "non-scientific create-only aggregate deployment upload",
+      "started_unix_ms": 1797244034725
+    },
+    {
+      "arguments": {
+        "command": "python3 -B /run/user/1000/pft-hia-native-twohost-deploy-352c3e96fbfb-91d79.py --package /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate.tar.gz --target /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate --phase aggregate --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072 --expected-package-sha256 23357aa6ad0d2a39dbe319df98d6b7a4d75c6e25f37308df1279463c1aa18193",
+        "cwd": "/run/user/1000",
+        "host": "rog",
+        "idempotency_key": "pft-hia-native-twohost-deploy-a3cd756418fd-aggregate-20261214-91d79-v1",
+        "timeout_seconds": 30
+      },
+      "elapsed_ms": 3042,
+      "ended_unix_ms": 1797244053415,
+      "host": "rog",
+      "index": 25,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "89eece76cef93caf58edb1aef6d9b7b446ee8bb79761765955252138615ad4ae",
+      "phase": "aggregate",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797244051565,
+          "cwd": "/run/user/1000",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a27417e06d-10ced-182d3",
+          "idempotency_key": "pft-hia-native-twohost-deploy-a3cd756418fd-aggregate-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "b2f4c562d6df8c6bb05abde5a530509deed327088b8493b3cc4f41f7db7a4ad2"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "non-scientific aggregate package verification/extraction",
+      "started_unix_ms": 1797244050373
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 147456,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 33407,
+      "ended_unix_ms": 1797244099044,
+      "host": "ai395",
+      "index": 26,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "b2993374a0bec5002728767c7115279eceb067d076c0716ac67e689ff06396a5",
+      "phase": "right",
+      "response": {
+        "chunk_sha256": "7293cd2d75060b4ef25c5a9cf2db38035ec66d14c6e8a5fa60f647001b050690",
+        "eof": false,
+        "next_offset": 196608,
+        "offset": 147456,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "returned_bytes": 49152,
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "same-version original raw receipt continuation; first offset retries prior failed read",
+      "started_unix_ms": 1797244065637
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 196608,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 6373,
+      "ended_unix_ms": 1797244105419,
+      "host": "ai395",
+      "index": 27,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "75234d19e2a8c5fe1feda034ed4007f5c6586435e21e90565661760602dd6b1d",
+      "phase": "right",
+      "response": {
+        "chunk_sha256": "fc86711b558e35f971456cb524c74251acb35227159e5c4df35b41ca6c34cfd5",
+        "eof": false,
+        "next_offset": 245760,
+        "offset": 196608,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "returned_bytes": 49152,
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "same-version original raw receipt continuation; first offset retries prior failed read",
+      "started_unix_ms": 1797244099046
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 245760,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 2115,
+      "ended_unix_ms": 1797244107536,
+      "host": "ai395",
+      "index": 28,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "fc8a9aaecd0d11e351c5b980d78856731b8447d27b4ab1547600633771a61412",
+      "phase": "right",
+      "response": {
+        "error_category": "ssh_connection_closed",
+        "error_code": "INVALID_ARGUMENT",
+        "original_text_sha256": "65ad70b947d856239d2b441144932b9cb1ea365256d931f2d1b212fd19a5d16f",
+        "private_connection_routing_redacted": true
+      },
+      "scope": "same-version original raw receipt continuation; first offset retries prior failed read",
+      "started_unix_ms": 1797244105421
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a27417e06d-10ced-182d3"
+      },
+      "elapsed_ms": 4945,
+      "ended_unix_ms": 1797244137912,
+      "host": "rog",
+      "index": 29,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "383c8d25b6a6c95e25dce8d2267a57e55f42a68d361a7ee4b69dd47bf8a616cb",
+      "phase": "aggregate",
+      "response": {
+        "at_unix_ms": 1797244053268,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a27417e06d-10ced-182d3",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1914,
+            "stored": 1914
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original aggregate deployment",
+      "started_unix_ms": 1797244132967
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a27417e06d-10ced-182d3",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 4560,
+      "ended_unix_ms": 1797244142473,
+      "host": "rog",
+      "index": 30,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "069f902559b13807715c20cfcc541d4d4ea98e0d7354daec24d5eccf342658b1",
+      "phase": "aggregate",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a27417e06d-10ced-182d3",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 1914,
+          "offset": 0,
+          "returned_bytes": 1914,
+          "sha256": "ef7445c2de9291e784f3b496d23c4fca4da4262561ad056fecd606705078ee19",
+          "size": 1914
+        }
+      },
+      "scope": "observe original aggregate deployment",
+      "started_unix_ms": 1797244137913
+    },
+    {
+      "arguments": {
+        "expected_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 245760,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json"
+      },
+      "elapsed_ms": 5426,
+      "ended_unix_ms": 1797244157024,
+      "host": "ai395",
+      "index": 31,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "d1c78d9562553d04749ccb9e8d64e2b3d1312381535467d6359226c891115d56",
+      "phase": "right",
+      "response": {
+        "chunk_sha256": "ea62ca0ce289dfedd3e4710c515bda47835b1344335abda5c11ae7459f4690b9",
+        "eof": true,
+        "next_offset": 288539,
+        "offset": 245760,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "returned_bytes": 42779,
+        "size": 288539,
+        "version": "55:412246:288539:1797243932354510810:1797243932354510810"
+      },
+      "scope": "same-version same-offset continuation after transient SSH read failure",
+      "started_unix_ms": 1797244151598
+    },
+    {
+      "elapsed_ms": 17967,
+      "ended_unix_ms": 1797244202875,
+      "expected_version": "absent",
+      "host": "rog",
+      "index": 32,
+      "logical_payload_bytes": 288539,
+      "operation": "binary_write",
+      "original_tool_response_canonical_sha256": "9ee9c8a70486e9b8dc0ca15bc1e5af4ab247dc6d2ee31d6fc79a74f30e4c1dba",
+      "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/incoming_receipt_right.json",
+      "phase": "aggregate",
+      "response": {
+        "mode": 384,
+        "sha256": "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+        "size": 288539,
+        "version": "68:477580:288539:1797244202485134761:1797244202485218548",
+        "written": 288539
+      },
+      "scope": "actual ai395 receipt bytes transferred through controller to ROG",
+      "source_host": "ai395",
+      "source_path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+      "source_sha256": "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+      "source_version": "55:412246:288539:1797243932354510810:1797243932354510810",
+      "started_unix_ms": 1797244184908
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/incoming_receipt_right.json"
+      },
+      "elapsed_ms": 11548,
+      "ended_unix_ms": 1797244225594,
+      "host": "rog",
+      "index": 33,
+      "operation": "file_info",
+      "original_tool_response_canonical_sha256": "8321831e30386492ec5856c32902e2c4f5db13b6467ee7a9b803b76bf09a8cab",
+      "phase": "aggregate",
+      "response": {
+        "mode": 384,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/incoming_receipt_right.json",
+        "sha256": "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+        "size": 288539,
+        "version": "68:477580:288539:1797244202485134761:1797244202485218548"
+      },
+      "scope": "independent readback of actual transferred right receipt",
+      "started_unix_ms": 1797244214046
+    },
+    {
+      "arguments": {
+        "command": "python3 -B /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/run_phase.py --root /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate --result-dir /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/run --phase aggregate --freeze-sha256 a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072 --left-receipt /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-left/run/receipt_left.json --right-receipt /run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate/incoming_receipt_right.json --expected-left-sha256 ec31c284efb1cdff2e019ad5077088eee2718467c97003be710ea8e217a3940d --expected-right-sha256 d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc",
+        "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate",
+        "host": "rog",
+        "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-aggregate-20261214-91d79-v1",
+        "timeout_seconds": 90
+      },
+      "elapsed_ms": 13495,
+      "ended_unix_ms": 1797244262385,
+      "host": "rog",
+      "index": 34,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "3a3257668203ff36188511709d9a1590a462eed66f49969f0bc62e5dd91cd7ff",
+      "phase": "aggregate",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797244256430,
+          "cwd": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-aggregate",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2741b00ae-10ced-18320",
+          "idempotency_key": "pft-hia-native-twohost-a3cd756418fd-aggregate-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "ad50ddd49bc4a2914a90511d6b5abaa91bf4b27796d16dbe51f821f633a73c66"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "single frozen native aggregation; 300 planned finalize calls",
+      "started_unix_ms": 1797244248890
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a2741b00ae-10ced-18320"
+      },
+      "elapsed_ms": 7982,
+      "ended_unix_ms": 1797244283221,
+      "host": "rog",
+      "index": 35,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "bab39df3a0521c90bcadb16df2e841735ad647d72b60dda3eb4d3dfb8b60f01b",
+      "phase": "aggregate",
+      "response": {
+        "at_unix_ms": 1797244260161,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2741b00ae-10ced-18320",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 954,
+            "stored": 954
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original native aggregate identity",
+      "started_unix_ms": 1797244275239
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a2741b00ae-10ced-18320",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 4309,
+      "ended_unix_ms": 1797244287532,
+      "host": "rog",
+      "index": 36,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "15f2e0345568a07b16f2a979952f3d1c7d5381e7c2424139ad7fa56c6fe2dce3",
+      "phase": "aggregate",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a2741b00ae-10ced-18320",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 954,
+          "offset": 0,
+          "returned_bytes": 954,
+          "sha256": "8406b123c012323c81effee6f590a88972532c8b9c462554abc5328dfe96866f",
+          "size": 954
+        }
+      },
+      "scope": "observe original native aggregate identity",
+      "started_unix_ms": 1797244283223
+    },
+    {
+      "arguments": {
+        "command": "python3 -B - rog 938ab0f6e9b7e5429a8c31e9ca38571d0db24c4dde88c56d7d6d11586c482af0 <<'PY'\n\"\"\"Read completed original evidence, package bytes; never import/load native code.\"\"\"\nfrom pathlib import Path\nimport gzip\nimport hashlib\nimport io\nimport json\nimport os\nimport stat\nimport sys\nimport tarfile\nimport time\n\nFREEZE = \"a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072\"\nPREFIX = \"/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-\"\n\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef canonical(value):\n    return json.dumps(value, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode()\n\n\ndef read_stable(path):\n    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)\n    try:\n        start = os.fstat(fd)\n        if not stat.S_ISREG(start.st_mode) or start.st_nlink != 1:\n            raise ValueError(\"not a singly linked regular file\")\n        parts = []\n        while True:\n            part = os.read(fd, 65536)\n            if not part:\n                break\n            parts.append(part)\n        end = os.fstat(fd)\n    finally:\n        os.close(fd)\n    identity = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)\n    if identity(start) != identity(end):\n        raise ValueError(\"file changed while reading\")\n    raw = b\"\".join(parts)\n    if len(raw) != start.st_size:\n        raise ValueError(\"short read\")\n    return raw, \":\".join(map(str, identity(start)))\n\n\ndef write_new(path, data):\n    with path.open(\"xb\", buffering=0) as stream:\n        view = memoryview(data)\n        while view:\n            count = stream.write(view)\n            if not count:\n                raise OSError(\"zero-length write\")\n            view = view[count:]\n        os.fsync(stream.fileno())\n\n\ndef main():\n    host = sys.argv[1]\n    if host not in (\"rog\", \"ai395\"):\n        raise ValueError(\"unknown host role\")\n    declared_source_sha256 = sys.argv[2]\n    phases = [\"left\", \"aggregate\"] if host == \"rog\" else [\"right\"]\n    started = time.perf_counter_ns()\n    files = {}\n    data = {}\n    checks = {}\n    errors = []\n    for phase in phases:\n        root = Path(PREFIX + phase)\n        freeze_raw, _ = read_stable(root / \"freeze.json\")\n        freeze = json.loads(freeze_raw)\n        checks[phase] = {\"freeze_sha256\": sha(freeze_raw), \"freeze_matches\": sha(freeze_raw) == FREEZE,\n                         \"files\": {}, \"driver_summary\": None}\n        if sha(freeze_raw) != FREEZE:\n            raise ValueError(\"scientific freeze changed\")\n        for name in freeze[\"phase_files\"][phase]:\n            raw, version = read_stable(root / name)\n            expected = freeze[\"files\"][name]\n            checks[phase][\"files\"][name] = {\n                \"bytes\": len(raw), \"sha256\": sha(raw), \"version\": version,\n                \"matches\": len(raw) == expected[\"bytes\"] and sha(raw) == expected[\"sha256\"]}\n        selected = [root / name for name in\n                    (\"freeze.json\", \"native.so\", \"DEPLOY_INTENT.json\", \"DEPLOYMENT.json\")]\n        selected += [p for p in sorted((root / \"run\").rglob(\"*\")) if p.is_file()]\n        if phase == \"aggregate\":\n            selected.append(root / \"incoming_receipt_right.json\")\n        for path in selected:\n            name = phase + \"/\" + path.relative_to(root).as_posix()\n            try:\n                raw, version = read_stable(path)\n                data[name] = raw\n                files[name] = {\"bytes\": len(raw), \"sha256\": sha(raw), \"version\": version}\n            except Exception as exc:\n                errors.append({\"path\": name, \"type\": type(exc).__name__, \"message\": str(exc)})\n        summary = data.get(phase + \"/run/driver_summary.json\")\n        if summary is not None:\n            checks[phase][\"driver_summary\"] = json.loads(summary)\n    manifest = {\n        \"schema\": \"pft-native-twohost-original-evidence-v1\",\n        \"configured_host\": host, \"phases\": phases, \"scientific_freeze_sha256\": FREEZE,\n        \"collector_source_sha256_declared\": declared_source_sha256,\n        \"command_identity_bound_by_operator_request\": True,\n        \"files\": files, \"post_run_frozen_file_checks\": checks, \"collection_errors\": errors,\n        \"complete\": not errors and all(c[\"freeze_matches\"] and\n                    all(v[\"matches\"] for v in c[\"files\"].values()) for c in checks.values()),\n        \"finished_unix_ns\": str(time.time_ns()),\n        \"post_import_read_and_manifest_ns\": time.perf_counter_ns() - started,\n        \"new_native_calls\": 0, \"scientific_jobs_restarted\": 0,\n    }\n    manifest_raw = canonical(manifest) + b\"\\n\"\n    output = Path(PREFIX + \"evidence-\" + host)\n    output.mkdir(exist_ok=False)\n    write_new(output / \"EVIDENCE_MANIFEST.json\", manifest_raw)\n    data[\"EVIDENCE_MANIFEST.json\"] = manifest_raw\n    memory = io.BytesIO()\n    with tarfile.open(fileobj=memory, mode=\"w\", format=tarfile.USTAR_FORMAT) as archive:\n        for name, raw in sorted(data.items()):\n            entry = tarfile.TarInfo(name)\n            entry.size = len(raw)\n            entry.mode = 0o600\n            entry.mtime = 0\n            entry.uid = entry.gid = 0\n            entry.uname = entry.gname = \"\"\n            archive.addfile(entry, io.BytesIO(raw))\n    packed = gzip.compress(memory.getvalue(), compresslevel=9, mtime=0)\n    write_new(output / \"original_evidence.tar.gz\", packed)\n    print(canonical({\n        \"phase\": \"evidence_packaging_only\", \"configured_host\": host,\n        \"archive_path\": str(output / \"original_evidence.tar.gz\"),\n        \"archive_bytes\": len(packed), \"archive_sha256\": sha(packed),\n        \"manifest_path\": str(output / \"EVIDENCE_MANIFEST.json\"),\n        \"manifest_bytes\": len(manifest_raw), \"manifest_sha256\": sha(manifest_raw),\n        \"files\": len(files), \"phases\": phases, \"complete\": manifest[\"complete\"],\n        \"new_native_calls\": 0, \"scientific_jobs_restarted\": 0,\n        \"post_import_total_ns\": time.perf_counter_ns() - started}).decode(), flush=True)\n    return 0 if manifest[\"complete\"] else 2\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\nPY",
+        "cwd": "/run/user/1000",
+        "host": "rog",
+        "idempotency_key": "pft-hia-native-twohost-evidence-a3cd756418fd-rog-20261214-91d79-v1",
+        "timeout_seconds": 45
+      },
+      "collector_source_sha256": "938ab0f6e9b7e5429a8c31e9ca38571d0db24c4dde88c56d7d6d11586c482af0",
+      "elapsed_ms": 12108,
+      "ended_unix_ms": 1797244458107,
+      "host": "rog",
+      "index": 37,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "b217a6024badc882cda1509a089d34dc55bc7e880aa0ec4e8eed3b5e9d2e78a6",
+      "phase": "evidence",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797244447272,
+          "cwd": "/run/user/1000",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2741dea28-10ced-18380",
+          "idempotency_key": "pft-hia-native-twohost-evidence-a3cd756418fd-rog-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "8d375cc18f2904aa14e2923895ee8ab14a9c3a1355500177a2c19564c821c904"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "read and package completed original files; zero new native calls",
+      "started_unix_ms": 1797244445999
+    },
+    {
+      "arguments": {
+        "command": "python3 -B - ai395 938ab0f6e9b7e5429a8c31e9ca38571d0db24c4dde88c56d7d6d11586c482af0 <<'PY'\n\"\"\"Read completed original evidence, package bytes; never import/load native code.\"\"\"\nfrom pathlib import Path\nimport gzip\nimport hashlib\nimport io\nimport json\nimport os\nimport stat\nimport sys\nimport tarfile\nimport time\n\nFREEZE = \"a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072\"\nPREFIX = \"/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-\"\n\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\n\ndef canonical(value):\n    return json.dumps(value, sort_keys=True, separators=(\",\", \":\"), allow_nan=False).encode()\n\n\ndef read_stable(path):\n    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)\n    try:\n        start = os.fstat(fd)\n        if not stat.S_ISREG(start.st_mode) or start.st_nlink != 1:\n            raise ValueError(\"not a singly linked regular file\")\n        parts = []\n        while True:\n            part = os.read(fd, 65536)\n            if not part:\n                break\n            parts.append(part)\n        end = os.fstat(fd)\n    finally:\n        os.close(fd)\n    identity = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)\n    if identity(start) != identity(end):\n        raise ValueError(\"file changed while reading\")\n    raw = b\"\".join(parts)\n    if len(raw) != start.st_size:\n        raise ValueError(\"short read\")\n    return raw, \":\".join(map(str, identity(start)))\n\n\ndef write_new(path, data):\n    with path.open(\"xb\", buffering=0) as stream:\n        view = memoryview(data)\n        while view:\n            count = stream.write(view)\n            if not count:\n                raise OSError(\"zero-length write\")\n            view = view[count:]\n        os.fsync(stream.fileno())\n\n\ndef main():\n    host = sys.argv[1]\n    if host not in (\"rog\", \"ai395\"):\n        raise ValueError(\"unknown host role\")\n    declared_source_sha256 = sys.argv[2]\n    phases = [\"left\", \"aggregate\"] if host == \"rog\" else [\"right\"]\n    started = time.perf_counter_ns()\n    files = {}\n    data = {}\n    checks = {}\n    errors = []\n    for phase in phases:\n        root = Path(PREFIX + phase)\n        freeze_raw, _ = read_stable(root / \"freeze.json\")\n        freeze = json.loads(freeze_raw)\n        checks[phase] = {\"freeze_sha256\": sha(freeze_raw), \"freeze_matches\": sha(freeze_raw) == FREEZE,\n                         \"files\": {}, \"driver_summary\": None}\n        if sha(freeze_raw) != FREEZE:\n            raise ValueError(\"scientific freeze changed\")\n        for name in freeze[\"phase_files\"][phase]:\n            raw, version = read_stable(root / name)\n            expected = freeze[\"files\"][name]\n            checks[phase][\"files\"][name] = {\n                \"bytes\": len(raw), \"sha256\": sha(raw), \"version\": version,\n                \"matches\": len(raw) == expected[\"bytes\"] and sha(raw) == expected[\"sha256\"]}\n        selected = [root / name for name in\n                    (\"freeze.json\", \"native.so\", \"DEPLOY_INTENT.json\", \"DEPLOYMENT.json\")]\n        selected += [p for p in sorted((root / \"run\").rglob(\"*\")) if p.is_file()]\n        if phase == \"aggregate\":\n            selected.append(root / \"incoming_receipt_right.json\")\n        for path in selected:\n            name = phase + \"/\" + path.relative_to(root).as_posix()\n            try:\n                raw, version = read_stable(path)\n                data[name] = raw\n                files[name] = {\"bytes\": len(raw), \"sha256\": sha(raw), \"version\": version}\n            except Exception as exc:\n                errors.append({\"path\": name, \"type\": type(exc).__name__, \"message\": str(exc)})\n        summary = data.get(phase + \"/run/driver_summary.json\")\n        if summary is not None:\n            checks[phase][\"driver_summary\"] = json.loads(summary)\n    manifest = {\n        \"schema\": \"pft-native-twohost-original-evidence-v1\",\n        \"configured_host\": host, \"phases\": phases, \"scientific_freeze_sha256\": FREEZE,\n        \"collector_source_sha256_declared\": declared_source_sha256,\n        \"command_identity_bound_by_operator_request\": True,\n        \"files\": files, \"post_run_frozen_file_checks\": checks, \"collection_errors\": errors,\n        \"complete\": not errors and all(c[\"freeze_matches\"] and\n                    all(v[\"matches\"] for v in c[\"files\"].values()) for c in checks.values()),\n        \"finished_unix_ns\": str(time.time_ns()),\n        \"post_import_read_and_manifest_ns\": time.perf_counter_ns() - started,\n        \"new_native_calls\": 0, \"scientific_jobs_restarted\": 0,\n    }\n    manifest_raw = canonical(manifest) + b\"\\n\"\n    output = Path(PREFIX + \"evidence-\" + host)\n    output.mkdir(exist_ok=False)\n    write_new(output / \"EVIDENCE_MANIFEST.json\", manifest_raw)\n    data[\"EVIDENCE_MANIFEST.json\"] = manifest_raw\n    memory = io.BytesIO()\n    with tarfile.open(fileobj=memory, mode=\"w\", format=tarfile.USTAR_FORMAT) as archive:\n        for name, raw in sorted(data.items()):\n            entry = tarfile.TarInfo(name)\n            entry.size = len(raw)\n            entry.mode = 0o600\n            entry.mtime = 0\n            entry.uid = entry.gid = 0\n            entry.uname = entry.gname = \"\"\n            archive.addfile(entry, io.BytesIO(raw))\n    packed = gzip.compress(memory.getvalue(), compresslevel=9, mtime=0)\n    write_new(output / \"original_evidence.tar.gz\", packed)\n    print(canonical({\n        \"phase\": \"evidence_packaging_only\", \"configured_host\": host,\n        \"archive_path\": str(output / \"original_evidence.tar.gz\"),\n        \"archive_bytes\": len(packed), \"archive_sha256\": sha(packed),\n        \"manifest_path\": str(output / \"EVIDENCE_MANIFEST.json\"),\n        \"manifest_bytes\": len(manifest_raw), \"manifest_sha256\": sha(manifest_raw),\n        \"files\": len(files), \"phases\": phases, \"complete\": manifest[\"complete\"],\n        \"new_native_calls\": 0, \"scientific_jobs_restarted\": 0,\n        \"post_import_total_ns\": time.perf_counter_ns() - started}).decode(), flush=True)\n    return 0 if manifest[\"complete\"] else 2\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\nPY",
+        "cwd": "/run/user/1000",
+        "host": "ai395",
+        "idempotency_key": "pft-hia-native-twohost-evidence-a3cd756418fd-ai395-20261214-91d79-v1",
+        "timeout_seconds": 45
+      },
+      "collector_source_sha256": "938ab0f6e9b7e5429a8c31e9ca38571d0db24c4dde88c56d7d6d11586c482af0",
+      "elapsed_ms": 6886,
+      "ended_unix_ms": 1797244464994,
+      "host": "ai395",
+      "index": 38,
+      "operation": "shell_start",
+      "original_tool_response_canonical_sha256": "739747a56955b74e9acaa21623844b7c6e27b68d857d4386c2a00d0114b90638",
+      "phase": "evidence",
+      "response": {
+        "audit_recorded": true,
+        "job": {
+          "created_unix_ms": 1797244460614,
+          "cwd": "/run/user/1000",
+          "executable": "/bin/sh",
+          "execution_mode": "operator",
+          "host": "ai395",
+          "id": "1a2741e1e46-10ced-18385",
+          "idempotency_key": "pft-hia-native-twohost-evidence-a3cd756418fd-ai395-20261214-91d79-v1",
+          "launch_state": "launched",
+          "request_digest": "ab47671bff7ad07bfc6fe3332b1282381b8eadc76f041783b44effb58dbedbc2"
+        },
+        "local_record_pending": false,
+        "reused": false
+      },
+      "scope": "read and package completed original files; zero new native calls",
+      "started_unix_ms": 1797244458108
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a2741dea28-10ced-18380"
+      },
+      "elapsed_ms": 6033,
+      "ended_unix_ms": 1797244509843,
+      "host": "rog",
+      "index": 39,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "57d213c89fdab84023b2855ec70e703b338278a749a1ec6b684e9ed3805f7c79",
+      "phase": "evidence",
+      "response": {
+        "at_unix_ms": 1797244452509,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2741dea28-10ced-18380",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 637,
+            "stored": 637
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "observe original packaging job; no science relaunch",
+      "started_unix_ms": 1797244503810
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "job_id": "1a2741dea28-10ced-18380",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 5195,
+      "ended_unix_ms": 1797244515039,
+      "host": "rog",
+      "index": 40,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "9679c147751c2ccb428eb1c6f139d15d81ec8987de021c1b6936ccfe7d8b76a2",
+      "phase": "evidence",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a2741dea28-10ced-18380",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 637,
+          "offset": 0,
+          "returned_bytes": 637,
+          "sha256": "3014ea25c1ba2d48ec1bb3b64ecb10cc7dd02076588210ba1b4a946e14add280",
+          "size": 637
+        }
+      },
+      "scope": "observe original packaging job; no science relaunch",
+      "started_unix_ms": 1797244509844
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a2741e1e46-10ced-18385"
+      },
+      "elapsed_ms": 1671,
+      "ended_unix_ms": 1797244516711,
+      "host": "ai395",
+      "index": 41,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "fc8a9aaecd0d11e351c5b980d78856731b8447d27b4ab1547600633771a61412",
+      "phase": "evidence",
+      "response": {
+        "error_category": "ssh_connection_closed",
+        "error_code": "INVALID_ARGUMENT",
+        "original_text_sha256": "65ad70b947d856239d2b441144932b9cb1ea365256d931f2d1b212fd19a5d16f",
+        "private_connection_routing_redacted": true
+      },
+      "scope": "observe original packaging job; no science relaunch",
+      "started_unix_ms": 1797244515040
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a2741e1e46-10ced-18385",
+        "limit": 8192,
+        "stderr_offset": 0,
+        "stdout_offset": 0
+      },
+      "elapsed_ms": 2010,
+      "ended_unix_ms": 1797244518722,
+      "host": "ai395",
+      "index": 42,
+      "operation": "process_read",
+      "original_tool_response_canonical_sha256": "0d85acdff28d35f1919440a23ab6177112fe1e9b3868ef8da124288105147856",
+      "phase": "evidence",
+      "response": {
+        "audit_recorded": true,
+        "job_id": "1a2741e1e46-10ced-18385",
+        "stderr": {
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "returned_bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "eof": true,
+          "next_offset": 630,
+          "offset": 0,
+          "returned_bytes": 630,
+          "sha256": "ba296283084df71856fda77277fae971070961c25efcb42562397cb921a7ac7a",
+          "size": 630
+        }
+      },
+      "scope": "observe original packaging job; no science relaunch",
+      "started_unix_ms": 1797244516712
+    },
+    {
+      "arguments": {
+        "host": "rog",
+        "limit": 49152,
+        "offset": 0,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-evidence-rog/original_evidence.tar.gz"
+      },
+      "elapsed_ms": 16244,
+      "ended_unix_ms": 1797244568884,
+      "expected_archive_sha256": "b7865a2d6d5259f5564ecf964214fa0f2211564ad40f4d0ba139f999280f877d",
+      "host": "rog",
+      "index": 43,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "8922cfb1deeb7680454d311c690303002da4402144816809d2625d9a5636cd0b",
+      "phase": "evidence",
+      "response": {
+        "chunk_sha256": "2f5132bbf83ccfd2697fa9a0de5ca890ce70cde92f15e5fadead32ab687197f4",
+        "eof": false,
+        "next_offset": 49152,
+        "offset": 0,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-evidence-rog/original_evidence.tar.gz",
+        "returned_bytes": 49152,
+        "size": 92900,
+        "version": "68:477745:92900:1797244452490431154:1797244452490431154"
+      },
+      "scope": "full original artifact archive read",
+      "started_unix_ms": 1797244552640
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "limit": 49152,
+        "offset": 0,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-evidence-ai395/original_evidence.tar.gz"
+      },
+      "elapsed_ms": 13806,
+      "ended_unix_ms": 1797244582693,
+      "expected_archive_sha256": "a135c0d7948a37eec1e0ebf1fc733fb49f55c99767ebd9d60842b4310c6baf89",
+      "host": "ai395",
+      "index": 44,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "a042bf513cd4bb391d8e4bcca174e962908162fc54900f473f40ba6bc27f2c66",
+      "phase": "evidence",
+      "response": {
+        "chunk_sha256": "a135c0d7948a37eec1e0ebf1fc733fb49f55c99767ebd9d60842b4310c6baf89",
+        "eof": true,
+        "next_offset": 43238,
+        "offset": 0,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-evidence-ai395/original_evidence.tar.gz",
+        "returned_bytes": 43238,
+        "size": 43238,
+        "version": "55:412380:43238:1797244461858096068:1797244461858096068"
+      },
+      "scope": "full original artifact archive read",
+      "started_unix_ms": 1797244568887
+    },
+    {
+      "arguments": {
+        "expected_version": "68:477745:92900:1797244452490431154:1797244452490431154",
+        "host": "rog",
+        "limit": 49152,
+        "offset": 49152,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-evidence-rog/original_evidence.tar.gz"
+      },
+      "elapsed_ms": 12640,
+      "ended_unix_ms": 1797244610015,
+      "expected_archive_sha256": "b7865a2d6d5259f5564ecf964214fa0f2211564ad40f4d0ba139f999280f877d",
+      "host": "rog",
+      "index": 45,
+      "operation": "binary_read",
+      "original_tool_response_canonical_sha256": "4be13458fcc46b97adab50e8bb36f937781c266ec9be51744cc7322e08d1e2f6",
+      "phase": "evidence",
+      "response": {
+        "chunk_sha256": "9976186613330332f26a2b4c6bfaa5bb73cf88a3b7262be37460bc1ab84c62e2",
+        "eof": true,
+        "next_offset": 92900,
+        "offset": 49152,
+        "path": "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-evidence-rog/original_evidence.tar.gz",
+        "returned_bytes": 43748,
+        "size": 92900,
+        "version": "68:477745:92900:1797244452490431154:1797244452490431154"
+      },
+      "scope": "same-version original archive tail",
+      "started_unix_ms": 1797244597375
+    },
+    {
+      "arguments": {
+        "host": "ai395",
+        "job_id": "1a2741e1e46-10ced-18385"
+      },
+      "elapsed_ms": 9356,
+      "ended_unix_ms": 1797244619374,
+      "host": "ai395",
+      "index": 46,
+      "operation": "process_status",
+      "original_tool_response_canonical_sha256": "470160f63d42549836de89dbb27b803813cb6ecfd9eb0cc499057c4768fefe1e",
+      "phase": "evidence",
+      "response": {
+        "at_unix_ms": 1797244461885,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2741e1e46-10ced-18385",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 630,
+            "stored": 630
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "scope": "same original packaging status after failed read",
+      "started_unix_ms": 1797244610018
+    }
+  ],
+  "schema": "pft-native-twohost-public-rpc-log-v1"
+}

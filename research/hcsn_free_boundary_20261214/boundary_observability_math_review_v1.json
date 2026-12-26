@@ -1,0 +1,42 @@
+{
+  "schema": "hcsn-boundary-observability-readonly-math-review-v1",
+  "reviewer": "free_boundary_math",
+  "status": "accepted_with_stated_scope",
+  "mode": "read_only_source_protocol_result_review_no_rerun",
+  "source_sha256": {
+    "THEORY_BOUNDARY_OBSERVABILITY_ZH.md": "a83aaed9b55fe0c94810575425a7b87120595e572f8c99f02b83b34e400b95ef",
+    "boundary_observability_reference.py": "4722359500ecac9873038bcdc7c2a36433508f6ab16afd92b4436f15f26f43f6",
+    "boundary_observability_protocol_v1.json": "12e94ec1ad372c7cdaec2f420bd7bd3541e1513401e737bc52a1eb1ec453a9fa",
+    "boundary_observability_v1.json": "0c0786856fcf1f274d21eff18a6199a2950ff468d530209a889cbc275c383813",
+    "numpy_contact_reference.py": "7820b281d806702a18b6fd2ca0a962f5aec21c013ee472a4f7ccade78392d149"
+  },
+  "receipt_source_hashes_match_current_files": true,
+  "mathematical_findings": [
+    "The output-state Jacobian determinant is exactly 4*eta^2*(b_z)^3 for the stated known-input three-state model.",
+    "The explicit inverse from (y, y_dot, y_ddot) has the correct chain rule and needs no time derivative of known continuous u.",
+    "Joint C1 contact channels suffice when b is C3; the theorem is local and b_z must be nonzero.",
+    "The five-point derivative formulas are correct and are applied to actual forward/backward DOP853 boundary samples.",
+    "The 65-digit derivatives supply b_z and b_zz, not synthetic replacements for observed time derivatives.",
+    "Zero-amplitude and equal-instantaneous-output counterexamples are valid."
+  ],
+  "result_summary": {
+    "status": "pass",
+    "frozen_conditions": 54,
+    "checks": {
+      "all_54_frozen_conditions_retained": true,
+      "all_forward_backward_integrations": true,
+      "noiseless_frozen_step_state_reconstruction": true,
+      "independent_high_precision_boundary": true,
+      "same_instantaneous_message_different_first_or_second_derivative": true,
+      "zero_amplitude_unobservable": true
+    },
+    "nonreconstructed_conditions_retained": 22,
+    "maximum_high_precision_boundary_difference": 1.4210854715202004e-14
+  },
+  "qualifications": [
+    "The executable protocol tests two positive amplitudes. Its bracketing code is not a test of the theoretical negative-amplitude case.",
+    "Only the frozen noiseless step is an accuracy acceptance gate; noisy and other-step results are descriptive and include large errors and explicit refusals.",
+    "Local mathematical observability does not establish noise robustness, finite-precision certification, unknown-input recovery, network training, or global state recovery.",
+    "The degree-16 channel reference and short sampled trajectories do not inherit an exact-cycle certificate."
+  ]
+}

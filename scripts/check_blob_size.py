@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -11,6 +13,7 @@ from pathlib import Path
 
 
 DEFAULT_MAX_BYTES = 500 * 1024
+MAX_SUMMARY_BYTES = 512 * 1024
 
 
 @dataclass(frozen=True)
@@ -31,13 +34,38 @@ def run_git(*args: str) -> str:
     return result.stdout
 
 
-def load_allowlist(path: Path) -> set[str]:
-    allowlist: set[str] = set()
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
+def load_allowlist(path: Path) -> dict[str, str | None]:
+    allowlist: dict[str, str | None] = {}
+    for number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw_line.split("#", 1)[0].strip()
-        if line:
-            allowlist.add(line)
+        if not line:
+            continue
+        expected_sha256 = None
+        if line.startswith("sha256:"):
+            parts = line.split(maxsplit=1)
+            if (
+                len(parts) != 2
+                or re.fullmatch(r"sha256:[0-9a-f]{64}", parts[0]) is None
+            ):
+                raise ValueError(f"{path}:{number}: malformed SHA-256 asset pin")
+            expected_sha256 = parts[0].removeprefix("sha256:")
+            line = parts[1]
+        if line in allowlist and allowlist[line] != expected_sha256:
+            raise ValueError(f"{path}:{number}: conflicting asset entries for {line}")
+        allowlist[line] = expected_sha256
     return allowlist
+
+
+def is_blob_allowlisted(
+    commit: str, path: str, allowlist: dict[str, str | None]
+) -> bool:
+    if path not in allowlist:
+        return False
+    expected_sha256 = allowlist[path]
+    if expected_sha256 is None:
+        return True
+    data = subprocess.check_output(["git", "cat-file", "blob", f"{commit}:{path}"])
+    return hashlib.sha256(data).hexdigest() == expected_sha256
 
 
 def get_changed_paths(base: str, head: str) -> list[str]:
@@ -76,7 +104,7 @@ def blob_size(commit: str, path: str) -> int:
 
 
 def collect_changed_blobs(
-    base: str, head: str, allowlist: set[str]
+    base: str, head: str, allowlist: dict[str, str | None]
 ) -> list[ChangedBlob]:
     blobs: list[ChangedBlob] = []
     for path in get_changed_paths(base, head):
@@ -84,7 +112,7 @@ def collect_changed_blobs(
             ChangedBlob(
                 path=path,
                 size_bytes=blob_size(head, path),
-                is_allowlisted=path in allowlist,
+                is_allowlisted=is_blob_allowlisted(head, path, allowlist),
                 is_binary=is_binary_change(base, head, path),
             )
         )
@@ -120,13 +148,42 @@ def write_step_summary(
                 "| --- | --- | ---: | --- |",
             ]
         )
-        for blob in blobs:
+        violation_paths = {blob.path for blob in violations}
+        ordered_blobs = violations + [
+            blob for blob in blobs if blob.path not in violation_paths
+        ]
+        footer = [
+            "",
+            f"Changed-file rows omitted from summary: `{len(blobs)}`.",
+            "See the job log for all checked-file rows and all violations.",
+        ]
+        # Reserve the footer with the largest possible omitted-row count.
+        remaining_bytes = MAX_SUMMARY_BYTES - len(
+            ("\n".join(lines + footer) + "\n").encode("utf-8")
+        )
+        omitted = 0
+        for blob in ordered_blobs:
             status = "allowlisted" if blob.is_allowlisted else "ok"
-            if blob in violations:
+            if blob.path in violation_paths:
                 status = "blocked"
             kind = "binary" if blob.is_binary else "non-binary"
-            lines.append(
-                f"| `{blob.path}` | {kind} | `{blob.size_bytes}` bytes ({format_kib(blob.size_bytes)}) | {status} |"
+            row = (
+                f"| `{blob.path}` | {kind} | `{blob.size_bytes}` bytes "
+                f"({format_kib(blob.size_bytes)}) | {status} |"
+            )
+            row_bytes = len((row + "\n").encode("utf-8"))
+            if row_bytes > remaining_bytes:
+                omitted += 1
+                continue
+            lines.append(row)
+            remaining_bytes -= row_bytes
+        if omitted:
+            lines.extend(
+                [
+                    "",
+                    f"Changed-file rows omitted from summary: `{omitted}`.",
+                    footer[-1],
+                ]
             )
     else:
         lines.append("No changed files were detected.")
@@ -153,11 +210,14 @@ def main() -> int:
         "--allowlist",
         type=Path,
         required=True,
-        help="Path to the newline-delimited allowlist file.",
+        help="Exact paths, optionally prefixed with sha256:<digest>, one per line.",
     )
     args = parser.parse_args()
 
-    allowlist = load_allowlist(args.allowlist)
+    try:
+        allowlist = load_allowlist(args.allowlist)
+    except ValueError as error:
+        parser.error(str(error))
     blobs = collect_changed_blobs(args.base, args.head, allowlist)
     violations = [
         blob

@@ -1,6 +1,7 @@
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 pub(crate) fn private_tempdir(label: &str) -> TempDir {
@@ -8,34 +9,45 @@ pub(crate) fn private_tempdir(label: &str) -> TempDir {
     #[cfg(unix)]
     std::fs::set_permissions(temporary.path(), std::fs::Permissions::from_mode(0o700))
         .unwrap_or_else(|error| panic!("secure {label}: {error}"));
+    #[cfg(windows)]
+    {
+        // Replace only this fresh, empty test allocation with an atomically
+        // private directory. Existing product state is never repaired.
+        std::fs::remove_dir(temporary.path())
+            .unwrap_or_else(|error| panic!("prepare private {label}: {error}"));
+        let directory = codex_utils_path::open_private_state_directory(temporary.path())
+            .unwrap_or_else(|error| panic!("secure {label}: {error}"));
+        drop(directory);
+    }
     temporary
 }
 
 pub(crate) struct TestSshIdentity {
-    #[cfg(unix)]
     pub(crate) private_key: std::path::PathBuf,
     pub(crate) public_blob: String,
     pub(crate) fingerprint: String,
 }
 
-#[cfg(unix)]
 pub(crate) fn test_ssh_identity(root: &std::path::Path) -> TestSshIdentity {
-    use std::process::Command;
-
     let private_key = root.join("operator-key");
-    let generated = Command::new("/usr/bin/ssh-keygen")
+    let generated = ssh_keygen()
         .args(["-q", "-t", "ed25519", "-N", "", "-f"])
         .arg(&private_key)
-        .status()
+        .output()
         .expect("start test-only ssh-keygen");
-    assert!(generated.success(), "generate test-only Ed25519 key");
+    assert!(
+        generated.status.success(),
+        "generate test-only Ed25519 key (path length {}): {}",
+        private_key.as_os_str().len(),
+        oracle_exit_diagnostic(&generated)
+    );
     let public_key = private_key.with_extension("pub");
     let public = std::fs::read_to_string(&public_key).expect("read generated public key");
     let mut fields = public.split_ascii_whitespace();
     assert_eq!(fields.next(), Some("ssh-ed25519"));
     let public_blob = fields.next().expect("OpenSSH public key blob").to_string();
 
-    let output = Command::new("/usr/bin/ssh-keygen")
+    let output = ssh_keygen()
         .args(["-E", "sha256", "-lf"])
         .arg(public_key)
         .output()
@@ -54,29 +66,73 @@ pub(crate) fn test_ssh_identity(root: &std::path::Path) -> TestSshIdentity {
     }
 }
 
-#[cfg(not(unix))]
-pub(crate) fn test_ssh_identity(_root: &std::path::Path) -> TestSshIdentity {
-    use base64::Engine as _;
-    use base64::engine::general_purpose::STANDARD;
-    use base64::engine::general_purpose::STANDARD_NO_PAD;
-    use sha2::Digest as _;
-
-    // Provide public material for the portable policy and challenge tests.
-    // Verification still fails closed without the Unix descriptor backend.
-    let public = ed25519_dalek::SigningKey::from_bytes(&[42; 32]).verifying_key();
-    let mut blob = 11_u32.to_be_bytes().to_vec();
-    blob.extend_from_slice(b"ssh-ed25519");
-    blob.extend_from_slice(&32_u32.to_be_bytes());
-    blob.extend_from_slice(public.as_bytes());
-    TestSshIdentity {
-        public_blob: STANDARD.encode(&blob),
-        fingerprint: format!(
-            "SHA256:{}",
-            STANDARD_NO_PAD.encode(sha2::Sha256::digest(&blob))
-        ),
-    }
+pub(crate) fn oracle_exit_diagnostic(output: &std::process::Output) -> String {
+    let format_stream =
+        |bytes: &[u8]| String::from_utf8_lossy(&bytes[..bytes.len().min(512)]).into_owned();
+    let code = output.status.code().map_or_else(
+        || "no exit code".to_string(),
+        |code| format!("{:#010x}", code as u32),
+    );
+    format!(
+        "{} ({code}); stdout={:?}; stderr={:?}",
+        output.status,
+        format_stream(&output.stdout),
+        format_stream(&output.stderr)
+    )
 }
 
-#[cfg(not(unix))]
-pub(crate) const UNSUPPORTED_SSHSIG_TEST_ENVELOPE: &[u8] =
+pub(crate) const MALFORMED_SSHSIG_TEST_ENVELOPE: &[u8] =
     b"-----BEGIN SSH SIGNATURE-----\nbackend-unavailable-test\n-----END SSH SIGNATURE-----\n";
+
+pub(crate) fn capture_tree(
+    root: &std::path::Path,
+) -> std::collections::BTreeMap<std::path::PathBuf, Option<Vec<u8>>> {
+    let mut result = std::collections::BTreeMap::new();
+    let mut pending = vec![root.to_path_buf()];
+    while let Some(directory) = pending.pop() {
+        for entry in std::fs::read_dir(directory).expect("read fixture tree") {
+            let path = entry.expect("fixture entry").path();
+            let relative = path
+                .strip_prefix(root)
+                .expect("fixture child")
+                .to_path_buf();
+            if path.is_dir() {
+                result.insert(relative, None);
+                pending.push(path);
+            } else {
+                result.insert(relative, Some(std::fs::read(path).expect("fixture bytes")));
+            }
+        }
+    }
+    result
+}
+
+// The test oracle is the platform's real OpenSSH executable. Production
+// verification does not spawn it or discover an executable on PATH.
+pub(crate) fn ssh_keygen() -> std::process::Command {
+    #[cfg(windows)]
+    let executable = std::path::PathBuf::from(
+        std::env::var_os("SystemRoot")
+            .expect("Windows SystemRoot is required for the OpenSSH oracle"),
+    )
+    .join("System32")
+    .join("OpenSSH")
+    .join("ssh-keygen.exe");
+    #[cfg(not(windows))]
+    let executable = std::path::PathBuf::from("/usr/bin/ssh-keygen");
+    std::process::Command::new(executable)
+}
+
+#[cfg(windows)]
+pub(crate) fn retain_oracle_output(path: &std::path::Path) {
+    // The test owns this freshly generated OpenSSH output. Preserve its exact
+    // bytes in a new, atomically private file instead of repairing its ACL or
+    // accepting the elevated process token's default owner as a product owner.
+    let bytes = std::fs::read(path).expect("read independent OpenSSH output");
+    std::fs::remove_file(path).expect("remove owned oracle output before private publication");
+    crate::durable::write_private_new(path, &bytes).expect("publish exact private oracle output");
+    assert_eq!(
+        std::fs::read(path).expect("reread retained oracle output"),
+        bytes
+    );
+}

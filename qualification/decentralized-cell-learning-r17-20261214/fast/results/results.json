@@ -1,0 +1,3007 @@
+{
+  "completed_mode": "full",
+  "historical_r16_costs_all_profiles": {
+    "metadata": {
+      "accounts": 87,
+      "arithmetic": "exact integer Gram, exact dyadic/Q24 candidate score, residual certificate",
+      "baseline_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+      "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+      "features": 62,
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "outputs": 27,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "protocol_sha256": "de4b0311a04bce0050523b031dd7f7fa65a9a2c9bccfee1bb93f45924f68d6bb",
+      "python": "3.12.16",
+      "ridge": 16,
+      "rows": 15607,
+      "runner_sha256": "a7b454f62499e5692f79cb34fa920aa6fceb25f16297d6454087faa76138094d",
+      "scipy": "1.17.0",
+      "scope": "exposed public historical replay; no independent task-utility or generalization claim",
+      "source_sha256": "03c2efcd0eb7a7a34401e04247aa2b93a450b564ac05b8a68008322beacd8227",
+      "timing_repeats": 1,
+      "upstream_commit": "791783001fdc277486e13fbbafed48560306b1fc",
+      "withdrawal_seed": 8315
+    },
+    "widths": {
+      "1": {
+        "baselines": {
+          "guard": {
+            "cpu_ns": 1837511264,
+            "float_argmax_disagreements_with_resolve": 0,
+            "phase_cpu_ns": [
+              973338234,
+              864173030
+            ],
+            "prediction_sha256": "64956a5ececc393408537777701766f42ce37305e8fefb7d202068658318d0d5",
+            "wall_ns": 1840636475
+          },
+          "raw": {
+            "cpu_ns": 1411894447,
+            "float_argmax_disagreements_with_resolve": 1,
+            "phase_cpu_ns": [
+              721582534,
+              690311913
+            ],
+            "prediction_sha256": "2b8d8e44529e0dbbf70aa132819bb21edd81dd54c5dd4bddd2b872c56449cb37",
+            "wall_ns": 1414569878
+          },
+          "resolve": {
+            "cpu_ns": 2948757329,
+            "phase_cpu_ns": [
+              1516574823,
+              1432182506
+            ],
+            "prediction_sha256": "64956a5ececc393408537777701766f42ce37305e8fefb7d202068658318d0d5",
+            "wall_ns": 2949690391
+          }
+        },
+        "events": 31214,
+        "profile_execution_order": [
+          "binary64_exact",
+          "q24_exact"
+        ],
+        "profiles": {
+          "binary64_exact": {
+            "abstained_rows": 0,
+            "abstention_ids": [
+              [],
+              []
+            ],
+            "accepted_rows": 31214,
+            "certified_fraction": 1.0,
+            "cost_ns": {
+              "candidate_decision_ns": 67487308917,
+              "candidate_witness_ns": 127374850655,
+              "integer_state_update_ns": 3030352382,
+              "recurrence_update_ns": 2325187705
+            },
+            "counts": [
+              {
+                "candidate_certified": 15606,
+                "decisions": 15607,
+                "zero_rhs": 1
+              },
+              {
+                "candidate_certified": 15606,
+                "decisions": 15607,
+                "zero_rhs": 1
+              }
+            ],
+            "cpu_ns": 203373711440,
+            "cpu_ratio_to_resolve": 68.96929409547896,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 1,
+            "final_candidate_max_abs": 1.331866536686971e-10,
+            "measured_other_cpu_ns": 3156011781,
+            "phase_cpu_ns": [
+              94418379288,
+              108955332152
+            ],
+            "prediction_sha256": "087b047b540a3361b4a1f1cba48e644858b245531856b63c6ded392123c90428",
+            "profile": "binary64_exact",
+            "proposal_sha256": "0c0a718345bd7626ab2ce67563162ba2445ec45d064e7c0f3ed8a149b11fcb6b",
+            "rebuild_checks": 88,
+            "status_sha256": "1605017dde538c26c73fcdea839996a3cb9e308061510732fe43a193cc7f28f6",
+            "wall_ns": 204525263401
+          },
+          "q24_exact": {
+            "abstained_rows": 8,
+            "abstention_ids": [
+              [
+                10749,
+                11927,
+                13588,
+                14353,
+                14968,
+                15092
+              ],
+              [
+                5083,
+                6044
+              ]
+            ],
+            "accepted_rows": 31206,
+            "certified_fraction": 0.9997437047478696,
+            "cost_ns": {
+              "candidate_decision_ns": 24190848678,
+              "candidate_witness_ns": 77949155846,
+              "fallback_decision_ns": 6598038,
+              "fallback_solve_ns": 15403281,
+              "fallback_witness_ns": 19617231,
+              "integer_state_update_ns": 2817602997,
+              "recurrence_update_ns": 2096183887
+            },
+            "counts": [
+              {
+                "candidate_certified": 15600,
+                "decisions": 15607,
+                "fallback_calls": 6,
+                "fallback_rows": 6,
+                "unresolved": 6,
+                "zero_rhs": 1
+              },
+              {
+                "candidate_certified": 15604,
+                "decisions": 15607,
+                "fallback_calls": 2,
+                "fallback_rows": 2,
+                "unresolved": 2,
+                "zero_rhs": 1
+              }
+            ],
+            "cpu_ns": 109745246148,
+            "cpu_ratio_to_resolve": 37.21745600042899,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+            "final_candidate_max_abs": 1.331866536686971e-10,
+            "measured_other_cpu_ns": 2649836190,
+            "phase_cpu_ns": [
+              67289574825,
+              42455671323
+            ],
+            "prediction_sha256": "58d4e45117b9498c652036238ee48f37109119dc6e74f169e1220986615d8c8a",
+            "profile": "q24_exact",
+            "proposal_sha256": "087b047b540a3361b4a1f1cba48e644858b245531856b63c6ded392123c90428",
+            "rebuild_checks": 88,
+            "status_sha256": "3c16c825a1518d7d47773777dd47d09834fa2c3471974f5eeb9e7131e7b97d58",
+            "wall_ns": 111998169562
+          }
+        }
+      },
+      "256": {
+        "baselines": {
+          "guard": {
+            "cpu_ns": 215028254,
+            "float_argmax_disagreements_with_resolve": 0,
+            "phase_cpu_ns": [
+              111136484,
+              103891770
+            ],
+            "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+            "wall_ns": 215049810
+          },
+          "raw": {
+            "cpu_ns": 334733556,
+            "float_argmax_disagreements_with_resolve": 0,
+            "phase_cpu_ns": [
+              186222223,
+              148511333
+            ],
+            "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+            "wall_ns": 334987528
+          },
+          "resolve": {
+            "cpu_ns": 29497729,
+            "phase_cpu_ns": [
+              12651249,
+              16846480
+            ],
+            "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+            "wall_ns": 29507472
+          }
+        },
+        "events": 169,
+        "profile_execution_order": [
+          "q24_exact",
+          "binary64_exact"
+        ],
+        "profiles": {
+          "binary64_exact": {
+            "abstained_rows": 0,
+            "abstention_ids": [
+              [],
+              []
+            ],
+            "accepted_rows": 31214,
+            "certified_fraction": 1.0,
+            "cost_ns": {
+              "candidate_decision_ns": 3100685028,
+              "candidate_witness_ns": 1032315097,
+              "integer_state_update_ns": 342469788,
+              "recurrence_update_ns": 337330535
+            },
+            "counts": [
+              {
+                "candidate_certified": 15351,
+                "decisions": 15607,
+                "zero_rhs": 256
+              },
+              {
+                "candidate_certified": 15498,
+                "decisions": 15607,
+                "zero_rhs": 109
+              }
+            ],
+            "cpu_ns": 4869491959,
+            "cpu_ratio_to_resolve": 165.08023241382412,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+            "final_candidate_max_abs": 2.4197976955520062e-11,
+            "measured_other_cpu_ns": 56691511,
+            "phase_cpu_ns": [
+              2060215526,
+              2809276433
+            ],
+            "prediction_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+            "profile": "binary64_exact",
+            "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+            "rebuild_checks": 88,
+            "status_sha256": "c30620f10d3068dfe743bbacd3c5e323e5d63246e01c0a85f7f7b885c118b794",
+            "wall_ns": 4962414944
+          },
+          "q24_exact": {
+            "abstained_rows": 6,
+            "abstention_ids": [
+              [
+                13121
+              ],
+              [
+                457,
+                4604,
+                4616,
+                5947,
+                8740
+              ]
+            ],
+            "accepted_rows": 31208,
+            "certified_fraction": 0.9998077785609022,
+            "cost_ns": {
+              "candidate_decision_ns": 1103351046,
+              "candidate_witness_ns": 372234605,
+              "fallback_decision_ns": 2468595,
+              "fallback_solve_ns": 413440,
+              "fallback_witness_ns": 7344044,
+              "integer_state_update_ns": 162704857,
+              "recurrence_update_ns": 235316559
+            },
+            "counts": [
+              {
+                "candidate_certified": 15350,
+                "decisions": 15607,
+                "fallback_calls": 1,
+                "fallback_rows": 1,
+                "unresolved": 1,
+                "zero_rhs": 256
+              },
+              {
+                "candidate_certified": 15493,
+                "decisions": 15607,
+                "fallback_calls": 2,
+                "fallback_rows": 5,
+                "unresolved": 5,
+                "zero_rhs": 109
+              }
+            ],
+            "cpu_ns": 1916007826,
+            "cpu_ratio_to_resolve": 64.95441821978906,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+            "final_candidate_max_abs": 2.4197976955520062e-11,
+            "measured_other_cpu_ns": 32174680,
+            "phase_cpu_ns": [
+              847757376,
+              1068250450
+            ],
+            "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+            "profile": "q24_exact",
+            "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+            "rebuild_checks": 88,
+            "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+            "wall_ns": 1917121796
+          }
+        }
+      },
+      "64": {
+        "baselines": {
+          "guard": {
+            "cpu_ns": 291296032,
+            "float_argmax_disagreements_with_resolve": 0,
+            "phase_cpu_ns": [
+              136366635,
+              154929397
+            ],
+            "prediction_sha256": "8e7f1d4950923a8fb04e40f58840abbfa94280dfdd9808adfe9f48a7e7b3cae9",
+            "wall_ns": 291367992
+          },
+          "raw": {
+            "cpu_ns": 153877140,
+            "float_argmax_disagreements_with_resolve": 40,
+            "phase_cpu_ns": [
+              99497354,
+              54379786
+            ],
+            "prediction_sha256": "522f982c815a4438d3f3f96ceeb1942281897285ef5295cf85d585820bfb9c7c",
+            "wall_ns": 153909101
+          },
+          "resolve": {
+            "cpu_ns": 170786244,
+            "phase_cpu_ns": [
+              61955196,
+              108831048
+            ],
+            "prediction_sha256": "8e7f1d4950923a8fb04e40f58840abbfa94280dfdd9808adfe9f48a7e7b3cae9",
+            "wall_ns": 170805176
+          }
+        },
+        "events": 531,
+        "profile_execution_order": [
+          "binary64_exact",
+          "q24_exact"
+        ],
+        "profiles": {
+          "binary64_exact": {
+            "abstained_rows": 0,
+            "abstention_ids": [
+              [],
+              []
+            ],
+            "accepted_rows": 31214,
+            "certified_fraction": 1.0,
+            "cost_ns": {
+              "candidate_decision_ns": 7410181260,
+              "candidate_witness_ns": 4323593771,
+              "integer_state_update_ns": 444732028,
+              "recurrence_update_ns": 396661775
+            },
+            "counts": [
+              {
+                "candidate_certified": 15543,
+                "decisions": 15607,
+                "zero_rhs": 64
+              },
+              {
+                "candidate_certified": 15562,
+                "decisions": 15607,
+                "zero_rhs": 45
+              }
+            ],
+            "cpu_ns": 12731268245,
+            "cpu_ratio_to_resolve": 74.54504500374163,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 40,
+            "final_candidate_max_abs": 9.212856097148013e-12,
+            "measured_other_cpu_ns": 156099411,
+            "phase_cpu_ns": [
+              6536184731,
+              6195083514
+            ],
+            "prediction_sha256": "347988d36be1b1666450c99e56cd4216b67b3b15e9e403b2bdc8195d2d3ce822",
+            "profile": "binary64_exact",
+            "proposal_sha256": "d81c1887be10a1c7ffa5e6077030893c30809a5bd60cec3670ab0f61d5a675f4",
+            "rebuild_checks": 88,
+            "status_sha256": "1669b8ef76ab6be1be3b253a58ce3fa462eb4e654ab4a5f8a6fd1144ad312ec9",
+            "wall_ns": 12932558573
+          },
+          "q24_exact": {
+            "abstained_rows": 7,
+            "abstention_ids": [
+              [
+                8523,
+                10447
+              ],
+              [
+                334,
+                5257,
+                8200,
+                9625,
+                14303
+              ]
+            ],
+            "accepted_rows": 31207,
+            "certified_fraction": 0.9997757416543859,
+            "cost_ns": {
+              "candidate_decision_ns": 1700346644,
+              "candidate_witness_ns": 1174899151,
+              "fallback_decision_ns": 4337473,
+              "fallback_solve_ns": 1011854,
+              "fallback_witness_ns": 13626330,
+              "integer_state_update_ns": 181326777,
+              "recurrence_update_ns": 200738513
+            },
+            "counts": [
+              {
+                "candidate_certified": 15541,
+                "decisions": 15607,
+                "fallback_calls": 2,
+                "fallback_rows": 2,
+                "unresolved": 2,
+                "zero_rhs": 64
+              },
+              {
+                "candidate_certified": 15557,
+                "decisions": 15607,
+                "fallback_calls": 5,
+                "fallback_rows": 5,
+                "unresolved": 5,
+                "zero_rhs": 45
+              }
+            ],
+            "cpu_ns": 3344661129,
+            "cpu_ratio_to_resolve": 19.583902372137185,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+            "final_candidate_max_abs": 9.212856097148013e-12,
+            "measured_other_cpu_ns": 68374387,
+            "phase_cpu_ns": [
+              1470982947,
+              1873678182
+            ],
+            "prediction_sha256": "570ce92adaebc9775c80e7ca8c6c3f0ed0249c2549ec8e8145ed05f4260c508e",
+            "profile": "q24_exact",
+            "proposal_sha256": "347988d36be1b1666450c99e56cd4216b67b3b15e9e403b2bdc8195d2d3ce822",
+            "rebuild_checks": 88,
+            "status_sha256": "1352380f070b761d1baf3170f7583a3211da43795b01c786a7f0cb7f6e23b6de",
+            "wall_ns": 3490226413
+          }
+        }
+      },
+      "8": {
+        "baselines": {
+          "guard": {
+            "cpu_ns": 795208612,
+            "float_argmax_disagreements_with_resolve": 0,
+            "phase_cpu_ns": [
+              429976796,
+              365231816
+            ],
+            "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+            "wall_ns": 892276541
+          },
+          "raw": {
+            "cpu_ns": 709443896,
+            "float_argmax_disagreements_with_resolve": 0,
+            "phase_cpu_ns": [
+              345202854,
+              364241042
+            ],
+            "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+            "wall_ns": 800411514
+          },
+          "resolve": {
+            "cpu_ns": 656242458,
+            "phase_cpu_ns": [
+              321349007,
+              334893451
+            ],
+            "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+            "wall_ns": 715406355
+          }
+        },
+        "events": 3943,
+        "profile_execution_order": [
+          "binary64_exact",
+          "q24_exact"
+        ],
+        "profiles": {
+          "binary64_exact": {
+            "abstained_rows": 0,
+            "abstention_ids": [
+              [],
+              []
+            ],
+            "accepted_rows": 31214,
+            "certified_fraction": 1.0,
+            "cost_ns": {
+              "candidate_decision_ns": 21769861528,
+              "candidate_witness_ns": 24563950881,
+              "integer_state_update_ns": 829608889,
+              "recurrence_update_ns": 1103529021
+            },
+            "counts": [
+              {
+                "candidate_certified": 15599,
+                "decisions": 15607,
+                "zero_rhs": 8
+              },
+              {
+                "candidate_certified": 15602,
+                "decisions": 15607,
+                "zero_rhs": 5
+              }
+            ],
+            "cpu_ns": 48879125964,
+            "cpu_ratio_to_resolve": 74.48333366446094,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+            "final_candidate_max_abs": 1.1310123670948968e-10,
+            "measured_other_cpu_ns": 612175645,
+            "phase_cpu_ns": [
+              21474738802,
+              27404387162
+            ],
+            "prediction_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+            "profile": "binary64_exact",
+            "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+            "rebuild_checks": 88,
+            "status_sha256": "b285c6e51306dfbb3d51e79057e03e6d50f4c1c85e9ac2caa2bde830f0b93a9f",
+            "wall_ns": 56713033888
+          },
+          "q24_exact": {
+            "abstained_rows": 15,
+            "abstention_ids": [
+              [
+                5558,
+                7646,
+                9965,
+                10749,
+                12135,
+                12529,
+                13066,
+                13588,
+                14968,
+                15092
+              ],
+              [
+                5257,
+                5686,
+                6044,
+                14237,
+                14303
+              ]
+            ],
+            "accepted_rows": 31199,
+            "certified_fraction": 0.9995194464022554,
+            "cost_ns": {
+              "candidate_decision_ns": 12332748934,
+              "candidate_witness_ns": 17149878269,
+              "fallback_decision_ns": 19609518,
+              "fallback_solve_ns": 6775990,
+              "fallback_witness_ns": 49706820,
+              "integer_state_update_ns": 917931727,
+              "recurrence_update_ns": 1344031794
+            },
+            "counts": [
+              {
+                "candidate_certified": 15589,
+                "decisions": 15607,
+                "fallback_calls": 10,
+                "fallback_rows": 10,
+                "unresolved": 10,
+                "zero_rhs": 8
+              },
+              {
+                "candidate_certified": 15597,
+                "decisions": 15607,
+                "fallback_calls": 5,
+                "fallback_rows": 5,
+                "unresolved": 5,
+                "zero_rhs": 5
+              }
+            ],
+            "cpu_ns": 32505328411,
+            "cpu_ratio_to_resolve": 49.53249826301242,
+            "diagnostic_certified_vs_float_resolve_disagreements": 0,
+            "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+            "final_candidate_max_abs": 1.1310123670948968e-10,
+            "measured_other_cpu_ns": 684645359,
+            "phase_cpu_ns": [
+              12767860842,
+              19737467569
+            ],
+            "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+            "profile": "q24_exact",
+            "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+            "rebuild_checks": 88,
+            "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+            "wall_ns": 33078377477
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "conditional_engine": "q24_exact_blas",
+    "cpu": "AMD EPYC 7B12",
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "inherited_sha256": {
+      "r16_replay.py": "a7b454f62499e5692f79cb34fa920aa6fceb25f16297d6454087faa76138094d",
+      "residual_guard.py": "03c2efcd0eb7a7a34401e04247aa2b93a450b564ac05b8a68008322beacd8227",
+      "test_residual_guard.py": "c3f1c4cace84386e08ee1d108ed12d15db3dd19bab10ba44aa33eaf32fb73faf"
+    },
+    "machine": "x86_64",
+    "numpy": "2.1.3",
+    "numpy_runtime": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.13.0/lib/python3.13/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.13.0/lib/python3.13/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.27  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.27\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.13.0/lib/python3.13/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.13.0/lib/python3.13/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.27  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.27\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 10.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 10.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.0.11\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-v_9b5grh/bin/python\n  version: '3.13'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  not found:\n  - AVX512F\n  - AVX512CD\n  - AVX512_KNL\n  - AVX512_KNM\n  - AVX512_SKX\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL\n\n[{'numpy_version': '2.1.3',\n  'python': '3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]',\n  'uname': uname_result(system='Linux', node='4c1251c4c6f3', release='6.18.55+', version='#1 SMP Wed Nov  4 17:28:35 UTC 2026', machine='x86_64')},\n {'simd_extensions': {'baseline': ['SSE', 'SSE2', 'SSE3'],\n                      'found': ['SSSE3',\n                                'SSE41',\n                                'POPCNT',\n                                'SSE42',\n                                'AVX',\n                                'F16C',\n                                'FMA3',\n                                'AVX2'],\n                      'not_found': ['AVX512F',\n                                    'AVX512CD',\n                                    'AVX512_KNL',\n                                    'AVX512_KNM',\n                                    'AVX512_SKX',\n                                    'AVX512_CLX',\n                                    'AVX512_CNL',\n                                    'AVX512_ICL']}},\n {'architecture': 'Haswell',\n  'filepath': '/usr/local/lib/python3.13/dist-packages/numpy.libs/libscipy_openblas64_-ff651d7f.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.27'},\n {'architecture': 'Haswell',\n  'filepath': '/usr/local/lib/python3.13/dist-packages/scipy.libs/libscipy_openblas-b75cc656.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.29.dev'}]\n",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "primary_engine": "q24_i64",
+    "python": "3.13.18",
+    "random_order_seed": 17014,
+    "restoration": {
+      "ast_unchanged": true,
+      "canonical_bytes": 9033,
+      "canonical_git_blob": "1549e6b2db31fa0f18d9d9dcde4d0543ede4f829",
+      "canonical_sha256": "24dd3989f6f67377e3b040e1ff2ef7e4cd87a13efaa626df4ba8d41d71690d3e",
+      "original_repository_bytes_unchanged": true,
+      "restored_bytes": 9034,
+      "restored_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+      "transformation": "append exactly one LF at EOF"
+    },
+    "scipy": "1.16.3",
+    "scope": "exposed development replay; exact implementation comparison, no new generalization or BP advantage",
+    "source_sha256": {
+      "BACKEND_CLARIFICATION.md": "896d2e8a58c71f1a3c33e33a22fee8a649346425cfe0615d647229cf618d09bf",
+      "PROTOCOL.md": "e5de06aa54180da3d03fe87cea6b8c42e018b49661844c661fcaede08d735c3c",
+      "fast_blas.py": "da56299aeebc92f0150355d0dc90ce08c77888d42bd19ba9ffac54aa5be90251",
+      "fast_guard.py": "954fbaaa45f9ef245c596519b3e549a6f722810931614371c0e7577c34658686",
+      "references.py": "5cd4955565ad7ea9987e1a9d1f92392a1f865439f25395d48aa90dba40807148",
+      "run.py": "8000042c7226638fff60f3d0fec34bd2cac3ebb44aef71064ba753c15895178c",
+      "test_fast.py": "e68782f014768d4d33304f1aae4af661062d8e5e21d5b8a0cc23cb52b7e0e64a"
+    },
+    "threads": {
+      "BLIS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "timing_repeats": 3,
+    "timing_widths": [
+      8,
+      256
+    ]
+  },
+  "semantic_replays": [
+    {
+      "abstained_rows": 8,
+      "abstention_ids": [
+        [
+          10749,
+          11927,
+          13588,
+          14353,
+          14968,
+          15092
+        ],
+        [
+          5083,
+          6044
+        ]
+      ],
+      "accepted_rows": 31206,
+      "archive_sha256": "c54f531cdfeb49a81dfc87c1908e43b959019484da95a400577cba155446aa34",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 31220,
+        "bounded_i64_norm_columns": 842940,
+        "bounded_i64_products": 62440,
+        "q24_witnesses": 31222,
+        "quantized_coefficients": 52265628,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 4156110326,
+        "candidate_witness_ns": 6187756288,
+        "fallback_decision_ns": 1340212,
+        "fallback_solve_ns": 1975874,
+        "fallback_witness_ns": 2328543,
+        "integer_state_update_ns": 1588380872,
+        "recurrence_update_ns": 1121947519
+      },
+      "counts": [
+        {
+          "candidate_certified": 15600,
+          "decisions": 15607,
+          "fallback_calls": 6,
+          "fallback_rows": 6,
+          "unresolved": 6,
+          "zero_rhs": 1
+        },
+        {
+          "candidate_certified": 15604,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 2,
+          "unresolved": 2,
+          "zero_rhs": 1
+        }
+      ],
+      "cpu_ns": 13947864416,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.1222661618993593e-10,
+      "identity": "semantic-w1-q24_i64-r0",
+      "measured_other_cpu_ns": 888024782,
+      "phase_cpu_ns": [
+        7122962175,
+        6824902241
+      ],
+      "prediction_sha256": "58d4e45117b9498c652036238ee48f37109119dc6e74f169e1220986615d8c8a",
+      "profile": "q24_exact",
+      "proposal_sha256": "087b047b540a3361b4a1f1cba48e644858b245531856b63c6ded392123c90428",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "3c16c825a1518d7d47773777dd47d09834fa2c3471974f5eeb9e7131e7b97d58",
+      "wall_ns": 13967500010,
+      "width": 1
+    },
+    {
+      "abstained_rows": 8,
+      "abstention_ids": [
+        [
+          10749,
+          11927,
+          13588,
+          14353,
+          14968,
+          15092
+        ],
+        [
+          5083,
+          6044
+        ]
+      ],
+      "accepted_rows": 31206,
+      "archive_sha256": "c54f531cdfeb49a81dfc87c1908e43b959019484da95a400577cba155446aa34",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 31220,
+        "bounded_i64_norm_columns": 842940,
+        "conditional_blas_products": 62440,
+        "q24_witnesses": 31222,
+        "quantized_coefficients": 52265628,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 4251334067,
+        "candidate_witness_ns": 4403913995,
+        "fallback_decision_ns": 1182894,
+        "fallback_solve_ns": 908582,
+        "fallback_witness_ns": 1382782,
+        "integer_state_update_ns": 1588580441,
+        "recurrence_update_ns": 1115976352
+      },
+      "counts": [
+        {
+          "candidate_certified": 15600,
+          "decisions": 15607,
+          "fallback_calls": 6,
+          "fallback_rows": 6,
+          "unresolved": 6,
+          "zero_rhs": 1
+        },
+        {
+          "candidate_certified": 15604,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 2,
+          "unresolved": 2,
+          "zero_rhs": 1
+        }
+      ],
+      "cpu_ns": 12271182037,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.1222661618993593e-10,
+      "identity": "semantic-w1-q24_exact_blas-r0",
+      "measured_other_cpu_ns": 907902924,
+      "phase_cpu_ns": [
+        6278720360,
+        5992461677
+      ],
+      "prediction_sha256": "58d4e45117b9498c652036238ee48f37109119dc6e74f169e1220986615d8c8a",
+      "profile": "q24_exact",
+      "proposal_sha256": "087b047b540a3361b4a1f1cba48e644858b245531856b63c6ded392123c90428",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "3c16c825a1518d7d47773777dd47d09834fa2c3471974f5eeb9e7131e7b97d58",
+      "wall_ns": 12275040777,
+      "width": 1
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1165713696,
+        "candidate_witness_ns": 818454610,
+        "fallback_decision_ns": 2212504,
+        "fallback_solve_ns": 1255107,
+        "fallback_witness_ns": 3401567,
+        "integer_state_update_ns": 344932963,
+        "recurrence_update_ns": 370981909
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2847779207,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "semantic-w8-q24_i64-r0",
+      "measured_other_cpu_ns": 140826851,
+      "phase_cpu_ns": [
+        1417084741,
+        1430694466
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2849553178,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "conditional_blas_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1156128417,
+        "candidate_witness_ns": 595660741,
+        "fallback_decision_ns": 2280531,
+        "fallback_solve_ns": 1163973,
+        "fallback_witness_ns": 2583004,
+        "integer_state_update_ns": 345503616,
+        "recurrence_update_ns": 369186122
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2612393631,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "semantic-w8-q24_exact_blas-r0",
+      "measured_other_cpu_ns": 139887227,
+      "phase_cpu_ns": [
+        1298874918,
+        1313518713
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2613005350,
+      "width": 8
+    },
+    {
+      "abstained_rows": 7,
+      "abstention_ids": [
+        [
+          8523,
+          10447
+        ],
+        [
+          334,
+          5257,
+          8200,
+          9625,
+          14303
+        ]
+      ],
+      "accepted_rows": 31207,
+      "archive_sha256": "bc686e02996f4911a79b31fc812afeae25c056d4186ea17cbcde5b4c25edaecb",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 2562,
+        "bounded_i64_norm_columns": 69174,
+        "bounded_i64_products": 1072,
+        "q24_witnesses": 538,
+        "quantized_coefficients": 900612,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 304369654,
+        "candidate_witness_ns": 115731978,
+        "fallback_decision_ns": 1029185,
+        "fallback_solve_ns": 574090,
+        "fallback_witness_ns": 1577954,
+        "integer_state_update_ns": 188408741,
+        "recurrence_update_ns": 110908794
+      },
+      "counts": [
+        {
+          "candidate_certified": 15541,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 2,
+          "unresolved": 2,
+          "zero_rhs": 64
+        },
+        {
+          "candidate_certified": 15557,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 45
+        }
+      ],
+      "cpu_ns": 756956499,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 1.3918776784175155e-11,
+      "identity": "semantic-w64-q24_i64-r0",
+      "measured_other_cpu_ns": 34356103,
+      "phase_cpu_ns": [
+        368577045,
+        388379454
+      ],
+      "prediction_sha256": "570ce92adaebc9775c80e7ca8c6c3f0ed0249c2549ec8e8145ed05f4260c508e",
+      "profile": "q24_exact",
+      "proposal_sha256": "347988d36be1b1666450c99e56cd4216b67b3b15e9e403b2bdc8195d2d3ce822",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "1352380f070b761d1baf3170f7583a3211da43795b01c786a7f0cb7f6e23b6de",
+      "wall_ns": 757048327,
+      "width": 64
+    },
+    {
+      "abstained_rows": 7,
+      "abstention_ids": [
+        [
+          8523,
+          10447
+        ],
+        [
+          334,
+          5257,
+          8200,
+          9625,
+          14303
+        ]
+      ],
+      "accepted_rows": 31207,
+      "archive_sha256": "bc686e02996f4911a79b31fc812afeae25c056d4186ea17cbcde5b4c25edaecb",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 2562,
+        "bounded_i64_norm_columns": 69174,
+        "conditional_blas_products": 1072,
+        "q24_witnesses": 538,
+        "quantized_coefficients": 900612,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 272160274,
+        "candidate_witness_ns": 85511842,
+        "fallback_decision_ns": 1100262,
+        "fallback_solve_ns": 547371,
+        "fallback_witness_ns": 1182556,
+        "integer_state_update_ns": 187352588,
+        "recurrence_update_ns": 109181340
+      },
+      "counts": [
+        {
+          "candidate_certified": 15541,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 2,
+          "unresolved": 2,
+          "zero_rhs": 64
+        },
+        {
+          "candidate_certified": 15557,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 45
+        }
+      ],
+      "cpu_ns": 691019856,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 1.3918776784175155e-11,
+      "identity": "semantic-w64-q24_exact_blas-r0",
+      "measured_other_cpu_ns": 33983623,
+      "phase_cpu_ns": [
+        337119487,
+        353900369
+      ],
+      "prediction_sha256": "570ce92adaebc9775c80e7ca8c6c3f0ed0249c2549ec8e8145ed05f4260c508e",
+      "profile": "q24_exact",
+      "proposal_sha256": "347988d36be1b1666450c99e56cd4216b67b3b15e9e403b2bdc8195d2d3ce822",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "1352380f070b761d1baf3170f7583a3211da43795b01c786a7f0cb7f6e23b6de",
+      "wall_ns": 691262479,
+      "width": 64
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 158791010,
+        "candidate_witness_ns": 38972427,
+        "fallback_decision_ns": 500001,
+        "fallback_solve_ns": 247162,
+        "fallback_witness_ns": 731921,
+        "integer_state_update_ns": 177837640,
+        "recurrence_update_ns": 156309735
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 556041851,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "semantic-w256-q24_i64-r0",
+      "measured_other_cpu_ns": 22651955,
+      "phase_cpu_ns": [
+        270549371,
+        285492480
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 556121473,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "conditional_blas_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 131514358,
+        "candidate_witness_ns": 31631035,
+        "fallback_decision_ns": 486901,
+        "fallback_solve_ns": 265131,
+        "fallback_witness_ns": 559611,
+        "integer_state_update_ns": 179666833,
+        "recurrence_update_ns": 159873212
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 527608369,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "semantic-w256-q24_exact_blas-r0",
+      "measured_other_cpu_ns": 23611288,
+      "phase_cpu_ns": [
+        258240811,
+        269367558
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "semantic",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 527747254,
+      "width": 256
+    }
+  ],
+  "summary": {
+    "256": {
+      "cpu_median_ns": {
+        "float_resolve": 30107345,
+        "q24_exact_blas": 511831892,
+        "q24_i64": 563072498,
+        "r16_q24": 1846192017
+      },
+      "cpu_ratio_to_float": {
+        "float_resolve": 1.0,
+        "q24_exact_blas": 17.00023339819569,
+        "q24_i64": 18.702163807536003,
+        "r16_q24": 61.320319576502015
+      },
+      "paired_repeats": [
+        {
+          "cpu_ns": {
+            "float_resolve": 33237132,
+            "q24_exact_blas": 510778790,
+            "q24_i64": 560805644,
+            "r16_q24": 1761885832
+          },
+          "cpu_ratio_to_float": {
+            "float_resolve": 1.0,
+            "q24_exact_blas": 15.367715541762147,
+            "q24_i64": 16.872865083545715,
+            "r16_q24": 53.009562678272
+          },
+          "r16_cpu_over_engine": {
+            "q24_exact_blas": 3.4494107165256414,
+            "q24_i64": 3.1417048862653743
+          },
+          "repeat": 0
+        },
+        {
+          "cpu_ns": {
+            "float_resolve": 30107345,
+            "q24_exact_blas": 511831892,
+            "q24_i64": 567406492,
+            "r16_q24": 1893483913
+          },
+          "cpu_ratio_to_float": {
+            "float_resolve": 1.0,
+            "q24_exact_blas": 17.00023339819569,
+            "q24_i64": 18.8461151921566,
+            "r16_q24": 62.891095611386525
+          },
+          "r16_cpu_over_engine": {
+            "q24_exact_blas": 3.6994254218922333,
+            "q24_i64": 3.337085387101986
+          },
+          "repeat": 1
+        },
+        {
+          "cpu_ns": {
+            "float_resolve": 29844313,
+            "q24_exact_blas": 514200320,
+            "q24_i64": 563072498,
+            "r16_q24": 1846192017
+          },
+          "cpu_ratio_to_float": {
+            "float_resolve": 1.0,
+            "q24_exact_blas": 17.229423910679397,
+            "q24_i64": 18.86699479394952,
+            "r16_q24": 61.86076446122248
+          },
+          "r16_cpu_over_engine": {
+            "q24_exact_blas": 3.590413979127823,
+            "q24_i64": 3.278782081450549
+          },
+          "repeat": 2
+        }
+      ],
+      "r16_cpu_over_engine": {
+        "q24_exact_blas": 3.6070281001559787,
+        "q24_i64": 3.278782081450549
+      }
+    },
+    "8": {
+      "cpu_median_ns": {
+        "float_resolve": 314406162,
+        "q24_exact_blas": 2624797330,
+        "q24_i64": 2924216769,
+        "r16_q24": 13356991077
+      },
+      "cpu_ratio_to_float": {
+        "float_resolve": 1.0,
+        "q24_exact_blas": 8.34842839371577,
+        "q24_i64": 9.300761633927518,
+        "r16_q24": 42.48323567207948
+      },
+      "paired_repeats": [
+        {
+          "cpu_ns": {
+            "float_resolve": 322002569,
+            "q24_exact_blas": 2684105828,
+            "q24_i64": 2927835384,
+            "r16_q24": 13356991077
+          },
+          "cpu_ratio_to_float": {
+            "float_resolve": 1.0,
+            "q24_exact_blas": 8.335665880976247,
+            "q24_i64": 9.092583929043125,
+            "r16_q24": 41.481007802145825
+          },
+          "r16_cpu_over_engine": {
+            "q24_exact_blas": 4.976328033590485,
+            "q24_i64": 4.562070377997727
+          },
+          "repeat": 0
+        },
+        {
+          "cpu_ns": {
+            "float_resolve": 314406162,
+            "q24_exact_blas": 2624797330,
+            "q24_i64": 2897198497,
+            "r16_q24": 13396892973
+          },
+          "cpu_ratio_to_float": {
+            "float_resolve": 1.0,
+            "q24_exact_blas": 8.34842839371577,
+            "q24_i64": 9.214827338530343,
+            "r16_q24": 42.61014761218325
+          },
+          "r16_cpu_over_engine": {
+            "q24_exact_blas": 5.103972340980704,
+            "q24_i64": 4.624085297183557
+          },
+          "repeat": 1
+        },
+        {
+          "cpu_ns": {
+            "float_resolve": 302274582,
+            "q24_exact_blas": 2623389580,
+            "q24_i64": 2924216769,
+            "r16_q24": 13236085783
+          },
+          "cpu_ratio_to_float": {
+            "float_resolve": 1.0,
+            "q24_exact_blas": 8.678829568276436,
+            "q24_i64": 9.674041229837844,
+            "r16_q24": 43.78828578778747
+          },
+          "r16_cpu_over_engine": {
+            "q24_exact_blas": 5.045413721205677,
+            "q24_i64": 4.526369564430878
+          },
+          "repeat": 2
+        }
+      ],
+      "r16_cpu_over_engine": {
+        "q24_exact_blas": 5.088770444992795,
+        "q24_i64": 4.567715779007627
+      }
+    }
+  },
+  "timing_runs": [
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "r16_q24",
+      "branch_counts": {},
+      "cost_ns": {
+        "candidate_decision_ns": 4931560719,
+        "candidate_witness_ns": 7296310290,
+        "fallback_decision_ns": 8026901,
+        "fallback_solve_ns": 1412022,
+        "fallback_witness_ns": 28761492,
+        "integer_state_update_ns": 378796618,
+        "recurrence_update_ns": 425984743
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 13356991077,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-r16_q24-r0",
+      "measured_other_cpu_ns": 286138292,
+      "phase_cpu_ns": [
+        6512577505,
+        6844413572
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 13361530183,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "conditional_blas_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1189389204,
+        "candidate_witness_ns": 611254295,
+        "fallback_decision_ns": 2308096,
+        "fallback_solve_ns": 1163225,
+        "fallback_witness_ns": 2508134,
+        "integer_state_update_ns": 353980172,
+        "recurrence_update_ns": 378748435
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2684105828,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-q24_exact_blas-r0",
+      "measured_other_cpu_ns": 144754267,
+      "phase_cpu_ns": [
+        1329090722,
+        1355015106
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2685810797,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "float_resolve",
+      "branch_counts": {},
+      "cpu_ns": 322002569,
+      "differences_from_frozen": {
+        "predictions": 0
+      },
+      "identity": "timing-w8-float_resolve-r0",
+      "phase_cpu_ns": [
+        158001402,
+        164001167
+      ],
+      "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+      "repeat": 0,
+      "stage": "timing",
+      "wall_ns": 322103870,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1207445217,
+        "candidate_witness_ns": 833024504,
+        "fallback_decision_ns": 2398733,
+        "fallback_solve_ns": 1299654,
+        "fallback_witness_ns": 3504190,
+        "integer_state_update_ns": 354157453,
+        "recurrence_update_ns": 381301528
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2927835384,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-q24_i64-r0",
+      "measured_other_cpu_ns": 144704105,
+      "phase_cpu_ns": [
+        1467797315,
+        1460038069
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2929552471,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "conditional_blas_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1157490467,
+        "candidate_witness_ns": 600846120,
+        "fallback_decision_ns": 2310756,
+        "fallback_solve_ns": 1146601,
+        "fallback_witness_ns": 2561088,
+        "integer_state_update_ns": 348841814,
+        "recurrence_update_ns": 370527862
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2624797330,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-q24_exact_blas-r1",
+      "measured_other_cpu_ns": 141072622,
+      "phase_cpu_ns": [
+        1319480005,
+        1305317325
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2626796063,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1186117982,
+        "candidate_witness_ns": 829105401,
+        "fallback_decision_ns": 2243015,
+        "fallback_solve_ns": 1230034,
+        "fallback_witness_ns": 3396038,
+        "integer_state_update_ns": 352931518,
+        "recurrence_update_ns": 378208912
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2897198497,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-q24_i64-r1",
+      "measured_other_cpu_ns": 143965597,
+      "phase_cpu_ns": [
+        1454317651,
+        1442880846
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2898722585,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "float_resolve",
+      "branch_counts": {},
+      "cpu_ns": 314406162,
+      "differences_from_frozen": {
+        "predictions": 0
+      },
+      "identity": "timing-w8-float_resolve-r1",
+      "phase_cpu_ns": [
+        158023703,
+        156382459
+      ],
+      "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+      "repeat": 1,
+      "stage": "timing",
+      "wall_ns": 314817774,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "r16_q24",
+      "branch_counts": {},
+      "cost_ns": {
+        "candidate_decision_ns": 4928307086,
+        "candidate_witness_ns": 7351354953,
+        "fallback_decision_ns": 8158330,
+        "fallback_solve_ns": 1349982,
+        "fallback_witness_ns": 28764312,
+        "integer_state_update_ns": 374654871,
+        "recurrence_update_ns": 420811437
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 13396892973,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-r16_q24-r1",
+      "measured_other_cpu_ns": 283492002,
+      "phase_cpu_ns": [
+        6513706753,
+        6883186220
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 13402226052,
+      "width": 8
+    },
+    {
+      "archive_sha256": "78186dd8a97d9854477df656a33b8ab8d503789e23b6cfb3f244d3fdf8b5adca",
+      "arm": "float_resolve",
+      "branch_counts": {},
+      "cpu_ns": 302274582,
+      "differences_from_frozen": {
+        "predictions": 0
+      },
+      "identity": "timing-w8-float_resolve-r2",
+      "phase_cpu_ns": [
+        147014006,
+        155260576
+      ],
+      "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+      "repeat": 2,
+      "stage": "timing",
+      "wall_ns": 302585400,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "conditional_blas_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1160910048,
+        "candidate_witness_ns": 597655432,
+        "fallback_decision_ns": 2280236,
+        "fallback_solve_ns": 1187914,
+        "fallback_witness_ns": 2509585,
+        "integer_state_update_ns": 347971581,
+        "recurrence_update_ns": 370104638
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2623389580,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-q24_exact_blas-r2",
+      "measured_other_cpu_ns": 140770146,
+      "phase_cpu_ns": [
+        1292911994,
+        1330477586
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2624852508,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 11246,
+        "bounded_i64_norm_columns": 303642,
+        "bounded_i64_products": 7912,
+        "q24_witnesses": 3958,
+        "quantized_coefficients": 6625692,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 1208573782,
+        "candidate_witness_ns": 831772010,
+        "fallback_decision_ns": 2263716,
+        "fallback_solve_ns": 1167441,
+        "fallback_witness_ns": 3321350,
+        "integer_state_update_ns": 352378906,
+        "recurrence_update_ns": 379705195
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 2924216769,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-q24_i64-r2",
+      "measured_other_cpu_ns": 145034369,
+      "phase_cpu_ns": [
+        1421192904,
+        1503023865
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 2925745037,
+      "width": 8
+    },
+    {
+      "abstained_rows": 15,
+      "abstention_ids": [
+        [
+          5558,
+          7646,
+          9965,
+          10749,
+          12135,
+          12529,
+          13066,
+          13588,
+          14968,
+          15092
+        ],
+        [
+          5257,
+          5686,
+          6044,
+          14237,
+          14303
+        ]
+      ],
+      "accepted_rows": 31199,
+      "archive_sha256": "6afdafb103d7be86618b906882b0520410db7e36af111b857d12173cec8d7b99",
+      "arm": "r16_q24",
+      "branch_counts": {},
+      "cost_ns": {
+        "candidate_decision_ns": 4916213297,
+        "candidate_witness_ns": 7232219455,
+        "fallback_decision_ns": 8225079,
+        "fallback_solve_ns": 1342072,
+        "fallback_witness_ns": 28715612,
+        "integer_state_update_ns": 366345913,
+        "recurrence_update_ns": 406974814
+      },
+      "counts": [
+        {
+          "candidate_certified": 15589,
+          "decisions": 15607,
+          "fallback_calls": 10,
+          "fallback_rows": 10,
+          "unresolved": 10,
+          "zero_rhs": 8
+        },
+        {
+          "candidate_certified": 15597,
+          "decisions": 15607,
+          "fallback_calls": 5,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 5
+        }
+      ],
+      "cpu_ns": 13236085783,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 9.049824778450954e-11,
+      "identity": "timing-w8-r16_q24-r2",
+      "measured_other_cpu_ns": 276049541,
+      "phase_cpu_ns": [
+        6394361147,
+        6841724636
+      ],
+      "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+      "profile": "q24_exact",
+      "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "stage": "timing",
+      "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+      "wall_ns": 13241582899,
+      "width": 8
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 159961899,
+        "candidate_witness_ns": 39282217,
+        "fallback_decision_ns": 458381,
+        "fallback_solve_ns": 243931,
+        "fallback_witness_ns": 731592,
+        "integer_state_update_ns": 179766381,
+        "recurrence_update_ns": 157430978
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 560805644,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-q24_i64-r0",
+      "measured_other_cpu_ns": 22930265,
+      "phase_cpu_ns": [
+        271487804,
+        289317840
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 561045887,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "r16_q24",
+      "branch_counts": {},
+      "cost_ns": {
+        "candidate_decision_ns": 1033053836,
+        "candidate_witness_ns": 332789985,
+        "fallback_decision_ns": 1638754,
+        "fallback_solve_ns": 306451,
+        "fallback_witness_ns": 5889435,
+        "integer_state_update_ns": 184125317,
+        "recurrence_update_ns": 171812619
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 1761885832,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-r16_q24-r0",
+      "measured_other_cpu_ns": 32269435,
+      "phase_cpu_ns": [
+        815410218,
+        946475614
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 1762829169,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "float_resolve",
+      "branch_counts": {},
+      "cpu_ns": 33237132,
+      "differences_from_frozen": {
+        "predictions": 0
+      },
+      "identity": "timing-w256-float_resolve-r0",
+      "phase_cpu_ns": [
+        14408205,
+        18828927
+      ],
+      "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+      "repeat": 0,
+      "stage": "timing",
+      "wall_ns": 33298864,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "conditional_blas_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 127930220,
+        "candidate_witness_ns": 28984126,
+        "fallback_decision_ns": 486822,
+        "fallback_solve_ns": 261391,
+        "fallback_witness_ns": 518431,
+        "integer_state_update_ns": 177842875,
+        "recurrence_update_ns": 152377284
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 510778790,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-q24_exact_blas-r0",
+      "measured_other_cpu_ns": 22377641,
+      "phase_cpu_ns": [
+        248406207,
+        262372583
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 0,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 510837943,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "r16_q24",
+      "branch_counts": {},
+      "cost_ns": {
+        "candidate_decision_ns": 1132293624,
+        "candidate_witness_ns": 350458543,
+        "fallback_decision_ns": 2268385,
+        "fallback_solve_ns": 315032,
+        "fallback_witness_ns": 6432785,
+        "integer_state_update_ns": 198756536,
+        "recurrence_update_ns": 170658345
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 1893483913,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-r16_q24-r1",
+      "measured_other_cpu_ns": 32300663,
+      "phase_cpu_ns": [
+        856259138,
+        1037224775
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 1894305066,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 157375334,
+        "candidate_witness_ns": 38464356,
+        "fallback_decision_ns": 499762,
+        "fallback_solve_ns": 235860,
+        "fallback_witness_ns": 711102,
+        "integer_state_update_ns": 192044818,
+        "recurrence_update_ns": 155527883
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 567406492,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-q24_i64-r1",
+      "measured_other_cpu_ns": 22547377,
+      "phase_cpu_ns": [
+        274679955,
+        292726537
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 567504398,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "conditional_blas_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 126972185,
+        "candidate_witness_ns": 28709942,
+        "fallback_decision_ns": 474539,
+        "fallback_solve_ns": 247201,
+        "fallback_witness_ns": 526652,
+        "integer_state_update_ns": 178659532,
+        "recurrence_update_ns": 153890783
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 511831892,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-q24_exact_blas-r1",
+      "measured_other_cpu_ns": 22351058,
+      "phase_cpu_ns": [
+        251917246,
+        259914646
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 1,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 512023583,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "float_resolve",
+      "branch_counts": {},
+      "cpu_ns": 30107345,
+      "differences_from_frozen": {
+        "predictions": 0
+      },
+      "identity": "timing-w256-float_resolve-r1",
+      "phase_cpu_ns": [
+        13002303,
+        17105042
+      ],
+      "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+      "repeat": 1,
+      "stage": "timing",
+      "wall_ns": 30126343,
+      "width": 256
+    },
+    {
+      "archive_sha256": "7b32704331f1d0c6f59b151770f04d4b1ccf1a0b4784a44da37207569bf2e51e",
+      "arm": "float_resolve",
+      "branch_counts": {},
+      "cpu_ns": 29844313,
+      "differences_from_frozen": {
+        "predictions": 0
+      },
+      "identity": "timing-w256-float_resolve-r2",
+      "phase_cpu_ns": [
+        12924622,
+        16919691
+      ],
+      "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+      "repeat": 2,
+      "stage": "timing",
+      "wall_ns": 29860672,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_i64",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "bounded_i64_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 156784131,
+        "candidate_witness_ns": 38219087,
+        "fallback_decision_ns": 477411,
+        "fallback_solve_ns": 242580,
+        "fallback_witness_ns": 695602,
+        "integer_state_update_ns": 192284759,
+        "recurrence_update_ns": 152199498
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 563072498,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-q24_i64-r2",
+      "measured_other_cpu_ns": 22169430,
+      "phase_cpu_ns": [
+        272158165,
+        290914333
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 563180118,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "q24_exact_blas",
+      "branch_counts": {
+        "bounded_i64_decision_groups": 992,
+        "bounded_i64_norm_columns": 26784,
+        "conditional_blas_products": 340,
+        "q24_witnesses": 172,
+        "quantized_coefficients": 287928,
+        "zero_products": 4
+      },
+      "cost_ns": {
+        "candidate_decision_ns": 128030006,
+        "candidate_witness_ns": 28916173,
+        "fallback_decision_ns": 479830,
+        "fallback_solve_ns": 270892,
+        "fallback_witness_ns": 532482,
+        "integer_state_update_ns": 179643860,
+        "recurrence_update_ns": 154260361
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 514200320,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-q24_exact_blas-r2",
+      "measured_other_cpu_ns": 22066716,
+      "phase_cpu_ns": [
+        250762063,
+        263438257
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 514351273,
+      "width": 256
+    },
+    {
+      "abstained_rows": 6,
+      "abstention_ids": [
+        [
+          13121
+        ],
+        [
+          457,
+          4604,
+          4616,
+          5947,
+          8740
+        ]
+      ],
+      "accepted_rows": 31208,
+      "archive_sha256": "cb99900abbcd084b751340a2a686e4e19eb11304dec2140d7f1767d4eec7a1f7",
+      "arm": "r16_q24",
+      "branch_counts": {},
+      "cost_ns": {
+        "candidate_decision_ns": 1115153935,
+        "candidate_witness_ns": 336052568,
+        "fallback_decision_ns": 1981464,
+        "fallback_solve_ns": 335751,
+        "fallback_witness_ns": 6203186,
+        "integer_state_update_ns": 194024842,
+        "recurrence_update_ns": 162433695
+      },
+      "counts": [
+        {
+          "candidate_certified": 15350,
+          "decisions": 15607,
+          "fallback_calls": 1,
+          "fallback_rows": 1,
+          "unresolved": 1,
+          "zero_rhs": 256
+        },
+        {
+          "candidate_certified": 15493,
+          "decisions": 15607,
+          "fallback_calls": 2,
+          "fallback_rows": 5,
+          "unresolved": 5,
+          "zero_rhs": 109
+        }
+      ],
+      "cpu_ns": 1846192017,
+      "differences_from_frozen": {
+        "predictions": 0,
+        "proposals": 0,
+        "statuses": 0
+      },
+      "final_candidate_max_abs": 2.695699219401604e-11,
+      "identity": "timing-w256-r16_q24-r2",
+      "measured_other_cpu_ns": 30006576,
+      "phase_cpu_ns": [
+        850130602,
+        996061415
+      ],
+      "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+      "profile": "q24_exact",
+      "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+      "rebuild_checks": 88,
+      "repeat": 2,
+      "stage": "timing",
+      "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+      "wall_ns": 1846474371,
+      "width": 256
+    }
+  ],
+  "unit": {
+    "exercised_branches": {
+      "bounded_i64_decision_groups": 17,
+      "bounded_i64_norm_columns": 43,
+      "bounded_i64_products": 73,
+      "conditional_blas_products": 63,
+      "python_decision_rows": 395,
+      "python_norm_columns": 262,
+      "python_product_fallbacks": 4,
+      "q24_witnesses": 40,
+      "quantized_coefficients": 38044,
+      "zero_products": 50
+    },
+    "fast_blas": {
+      "accepted": 12372,
+      "big_integer_product_cases_passed": 5,
+      "candidate_decisions": 14400,
+      "dyadic_extremes_passed": true,
+      "exact_zero_rhs_decisions": 4800,
+      "false_certificates": 0,
+      "nonfinite_rejection_passed": true,
+      "q24_half_cases_passed": true,
+      "refused": 2028,
+      "scope": "independent numerical API review, no model or consensus validation",
+      "seed": 92616,
+      "strict_squared_boundary_refused": true,
+      "systems": 100,
+      "uint8_count600_passed": true,
+      "withdrawal_phases_per_system": 3
+    },
+    "fast_guard": {
+      "accepted": 12372,
+      "big_integer_product_cases_passed": 5,
+      "candidate_decisions": 14400,
+      "dyadic_extremes_passed": true,
+      "exact_zero_rhs_decisions": 4800,
+      "false_certificates": 0,
+      "nonfinite_rejection_passed": true,
+      "q24_half_cases_passed": true,
+      "refused": 2028,
+      "scope": "independent numerical API review, no model or consensus validation",
+      "seed": 92616,
+      "strict_squared_boundary_refused": true,
+      "systems": 100,
+      "uint8_count600_passed": true,
+      "withdrawal_phases_per_system": 3
+    },
+    "quantizer": {
+      "accepted": 12552,
+      "rejected": 5982,
+      "sampled": 18534,
+      "source_bit_patterns_sha256": "c96b433dccfd42355b6b8d5e525e2b49b4f124e54a69f40dc2d0590b47ea0e01"
+    },
+    "range_checks": {
+      "integer_products": 22,
+      "reference_decisions": 704
+    }
+  }
+}

@@ -111,7 +111,8 @@ pub enum ThreadItemDetails {
     /// Agent's reasoning summary.
     Reasoning(ReasoningItem),
     /// Tracks a command executed by the agent. The item starts when the command is
-    /// spawned, and completes when the process exits with an exit code.
+    /// spawned, and completes when exit is observed or command observation fails.
+    /// A failed item without an exit code does not confirm native process termination.
     CommandExecution(CommandExecutionItem),
     /// Represents a set of file changes by the agent. The item is emitted only as a
     /// completed event once the patch succeeds or fails.
@@ -161,6 +162,7 @@ pub enum CommandExecutionStatus {
 pub struct CommandExecutionItem {
     pub command: String,
     pub aggregated_output: String,
+    /// Present only when a native exit code was observed; otherwise serialized as null.
     pub exit_code: Option<i32>,
     pub status: CommandExecutionStatus,
 }

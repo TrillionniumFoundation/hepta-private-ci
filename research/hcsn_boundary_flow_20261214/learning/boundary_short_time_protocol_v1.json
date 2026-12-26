@@ -1,0 +1,22 @@
+{
+  "schema": "hcsn-boundary-short-time-formal-check-protocol-v1",
+  "source_sha256": "0e6b62799e21229dba38642d71e4525e647ba7f4b737e898fd414be9c03cc5c5",
+  "formal_degree": 4,
+  "fixed_step_counts": [
+    1,
+    2,
+    16,
+    96
+  ],
+  "checks": [
+    "universal all-n nonlinear fourth-order sum",
+    "universal all-n linear-chain fourth-order sum",
+    "fixed-n SSPRK3 rational polynomial arithmetic with exact2/3 and binary64 two-thirds treated as exact rational",
+    "scalar frozen field and actual finite receiver anchor evaluation",
+    "read-only historical period comparison"
+  ],
+  "no_real_data": true,
+  "no_ode_or_encoder_trajectories": true,
+  "no_training": true,
+  "numeric_anchor_values_are_not_interval_bounds": true
+}

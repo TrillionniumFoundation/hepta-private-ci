@@ -38,7 +38,8 @@
       "operation": "load_model",
       "nativeSymbol": "pub fn load_model(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "1c27fa91111d64b636e9c52ce7ad39530be2e7b2"
     },
     {
       "designOperation": "run",
@@ -59,10 +60,45 @@
         },
         {
           "role": "supporting_algorithm",
-          "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+          "path": "codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs",
           "symbol": "pub fn settle_native(",
           "buildTarget": "codex-hepta-infer-core::durable_control::native",
           "ownerModule": "inference.control"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+          "symbol": "from_handoff",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+          "symbol": "validate_receipt",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+          "symbol": "accept_effect_dispatch",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_pre_effect.rs",
+          "symbol": "async fn abort(",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/native_thread_lifecycle.rs",
+          "symbol": "async fn finish(",
+          "buildTarget": "codex-hepta-infer-worker-host::native_app_server",
+          "ownerModule": "inference.worker"
         }
       ],
       "tests": [
@@ -75,13 +111,68 @@
           "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
           "kind": "matching_native_events_and_usage",
           "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "runtime_generation_is_bound_to_handoff_not_process_spawn",
+          "kind": "exact_handoff_dispatch_fencing",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "dispatch_acknowledgement_cannot_drift_or_authorize_replay",
+          "kind": "exact_handoff_dispatch_fencing",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "dispatch_revision_overflow_and_invalid_handoff_are_rejected",
+          "kind": "exact_handoff_dispatch_fencing",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "durable_effect_entry_binds_the_handoff_lifecycle_and_advances_once",
+          "kind": "durable_effect_admission_or_negative_owner_acknowledgement",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+          "symbol": "durable_effect_reply_drift_and_idempotence_never_issue_a_send_permit",
+          "kind": "durable_effect_admission_or_negative_owner_acknowledgement",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_recovery_tests.rs",
+          "symbol": "pure_recovery_refuses_missing_reserved_and_pre_dispatch_stop_without_mutation",
+          "kind": "durable_effect_admission_or_negative_owner_acknowledgement",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_recovery_tests.rs",
+          "symbol": "legacy_missing_exact_recovery_binding_is_rejected_without_inventing_usage",
+          "kind": "durable_effect_admission_or_negative_owner_acknowledgement",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/control_actor_owner_tests.rs",
+          "symbol": "owner_abort_ack_lost_reply_keeps_the_single_writer_result_and_reopens",
+          "kind": "durable_effect_admission_or_negative_owner_acknowledgement",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/control_actor_owner_tests.rs",
+          "symbol": "a_full_ordinary_queue_cannot_discard_an_exact_owner_abort_ack",
+          "kind": "durable_effect_admission_or_negative_owner_acknowledgement",
+          "command": "just test -p codex-hepta-infer-worker-host --lib"
         }
       ],
-      "sourceSemantics": "Reserves through durable inference.control, calls the actual private Agent/App Server once, and commits matching terminal/output/optional-token observations before returning. Reopen and duplicate paths consume the journal without invoking the provider again.",
+      "sourceSemantics": "Reserves through durable inference.control, calls the actual private Agent/App Server once, and commits matching terminal/output/optional-token observations before returning. Reopen and duplicate paths consume the journal without invoking the provider again. The production intelligence handoff uses RetainedIntelligenceRun::from_handoff, validate_receipt and accept_effect_dispatch in native_run_monitor; the historical accept_dispatch assertions remain an explicit legacy fixture path. The authenticated handoff binds the current lifecycle and compiled Codex digest; RunSnapshot.request_digest remains a different original request identity. Only a synchronized fresh non-idempotent owner Enter at the checked next revision permits physical send. Changed identities, terminal or cancellation fields are rejected; duplicate/cold Enter or uncertain acknowledgement is not a send permit. The pre-effect token is consumed before awaiting Enter. Definitely-pre-effect abort stays AbortPendingOwner in the existing single writer until the exact negative owner acknowledgement is committed. Early admission evidence cannot become compiled execution authority. An EffectPossible thread is not unsubscribed before durable terminal settlement. This typed successor replaces the historical matches_new_dispatch predicate without creating another durable run owner. Source contracts do not establish network fault execution or target-host retention.",
       "operation": "run",
       "nativeSymbol": "pub async fn run(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "42168d3907e2d92c98e763dc3a18f8e14f10ecd2"
     },
     {
       "designOperation": "unload",
@@ -104,12 +195,680 @@
       "operation": "unload",
       "nativeSymbol": "pub fn unload_model(",
       "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
-      "sourcePathExists": true
+      "sourcePathExists": true,
+      "sourceBlob": "1c27fa91111d64b636e9c52ce7ad39530be2e7b2"
+    },
+    {
+      "designOperation": "verify_local_resource_grant",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+        "symbol": "pub fn verify(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_tests.rs",
+          "kind": "signed_grant_nonce_revocation_and_semantic_binding",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "The existing ResourceGrantVerifier::verify validates the signed canonical V1 grant, current revocation head, exact worker/generation, model/device tuple and shared nonce state. Its wire encoding and all current tests are retained; the old split-file implementation is not reinstated.",
+      "operation": "verify_local_resource_grant",
+      "nativeSymbol": "pub fn verify(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3b45cc039cd84f0110f64e4a7f741c470acb5da6"
+    },
+    {
+      "designOperation": "load_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+        "symbol": "pub async fn load_model(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_tests.rs",
+          "kind": "aggregate_memory_load_instance_and_unload_failure",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "The current LocalModelWorker reserves aggregate resources before load, validates the independent host observation and binds the load instance. Dropped physical loads and failed unloads retain the current RepairRequired/Zombie states and fences.",
+      "operation": "load_local_model",
+      "nativeSymbol": "pub async fn load_model(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3b45cc039cd84f0110f64e4a7f741c470acb5da6"
+    },
+    {
+      "designOperation": "run_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+        "symbol": "pub async fn run(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_remediation_tests.rs",
+          "kind": "bounded_deadline_duplicate_zero_usage_and_exact_assignment",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "The existing durable request/reservation/assignment and execution pipeline is retained. New deadlines use checked arithmetic, a positive horizon at most 24 hours and grant-expiry bounds. Duplicate receipt fields preserve observed zero usage and never rerun the driver.",
+      "operation": "run_local_model",
+      "nativeSymbol": "pub async fn run(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3b45cc039cd84f0110f64e4a7f741c470acb5da6"
+    },
+    {
+      "designOperation": "reconcile_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model_recovery.rs",
+        "symbol": "pub async fn resolve_indeterminate(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_remediation_tests.rs",
+          "kind": "expired_inspection_exact_identity_no_replay_retained_capacity",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "LocalModelWorker::resolve_indeterminate reads an existing request only, compares the complete original request/reservation/assignment, rechecks the live grant and invokes inspect instead of run. The original deadline stays in durable identities. Unknown outcomes retain resource charges and fences, including a reopened journal; successful inspection never clears a fence.",
+      "operation": "reconcile_local_model",
+      "nativeSymbol": "pub async fn resolve_indeterminate(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_recovery.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "9ecfcccae0e67ec3a0ab4d8ef70e963ffb7744a3"
+    },
+    {
+      "designOperation": "unload_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+        "symbol": "pub async fn unload_model(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_tests.rs",
+          "kind": "current_load_instance_active_usage_and_zombie_retention",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "The current exact-load-instance unload path, live-grant revalidation, active-request exclusion and failure retention remain unchanged. Its stronger Zombie/RepairRequired distinction replaces the older single repair-required spelling.",
+      "operation": "unload_local_model",
+      "nativeSymbol": "pub async fn unload_model(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3b45cc039cd84f0110f64e4a7f741c470acb5da6"
+    },
+    {
+      "designOperation": "resolve_hosted_history",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_recovery.rs",
+        "symbol": "pub async fn resolve_indeterminate(",
+        "buildTarget": "codex-hepta-infer-worker-host::native_app_server"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_recovery_tests.rs",
+          "kind": "original_prompt_identity_deadline_and_durable_terminal_replay",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "The explicit trusted-host compatibility port checks configured Agent/generation/model, the complete original runtime.codex prompt/request binding, and existing durable dispatch. It returns a cached complete terminal record or delegates only to current exact thread/read reconciliation. It refuses governed, protected and retired records; current NativeReconcilerActor remains the production-plan recovery owner.",
+      "operation": "resolve_hosted_history",
+      "nativeSymbol": "pub async fn resolve_indeterminate(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_recovery.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "7dfd321f5397534c3f049379f100e5ec3e843763"
+    },
+    {
+      "designOperation": "apply_provider_terminal_receipt",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_recovery.rs",
+        "symbol": "pub fn resolve_with_provider_receipt(",
+        "buildTarget": "codex-hepta-infer-worker-host::native_app_server"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/provider_receipt.rs",
+          "symbol": "pub fn verify_at(",
+          "buildTarget": "codex-hepta-infer-worker-host::provider_receipt",
+          "ownerModule": "inference.worker"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/provider_receipt_tests.rs",
+          "kind": "signed_v1_receipt_identity_time_and_owner_non_upgrade",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_recovery_tests.rs",
+          "kind": "actual_journal_settlement_cancellation_lost_owner_and_reopen",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "The historical signed receipt format is preserved only for an existing unbound trusted-host dispatch. Signature, all dispatch/source identities and validity are checked, including application-time expiry. Current settle_native performs cancellation, terminal/usage monotonicity and owner-state normalization. Plan-bound/protected/governed/retired records are rejected.",
+      "operation": "apply_provider_terminal_receipt",
+      "nativeSymbol": "pub fn resolve_with_provider_receipt(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_recovery.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "7dfd321f5397534c3f049379f100e5ec3e843763"
+    },
+    {
+      "designOperation": "native_metrics_snapshot",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/native_observability.rs",
+        "symbol": "pub fn native_metrics_snapshot(",
+        "buildTarget": "codex-hepta-infer-worker-host::native_observability"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_observability_tests.rs",
+          "kind": "unknown_vs_missing_usage_and_bounded_tracking",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "Supplemental process-local diagnostics observe actual hosted results and explicit compatibility recovery. Tracking is capped at 4096 IDs of at most 256 bytes and reports dropped observations. Counts do not replace the durable metrics WAL, authorize work, release capacity or establish readiness.",
+      "operation": "native_metrics_snapshot",
+      "nativeSymbol": "pub fn native_metrics_snapshot(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/native_observability.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "0c47c3bf35ae28c1dbfc96c287f6c7d011a9b506"
+    },
+    {
+      "designOperation": "verify_measured_local_grant",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_grant.rs",
+        "symbol": "pub fn verify(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+          "symbol": "signed_measurement_contract_rejects_drift_signature_and_wrong_device",
+          "kind": "explicit_physical_contract_and_current_resource_retention",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "Signed historical physical grant verification preserves its JSON/signing domains and live nonce revocation. MeasuredLocalModelWorker additionally binds it to the actual current authority owner and signing key; neither grant can replace the other.",
+      "operation": "verify_measured_local_grant",
+      "nativeSymbol": "pub fn verify(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_grant.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "8344cbb2a57d119516bdc4c4154db6a632e80e39"
+    },
+    {
+      "designOperation": "load_measured_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+        "symbol": "pub async fn load_model(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_driver.rs",
+          "symbol": "fn attest_loaded(",
+          "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement",
+          "ownerModule": "inference.worker"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+          "symbol": "load_rejects_physical_mismatch_without_forgetting_the_resource",
+          "kind": "explicit_physical_contract_and_current_resource_retention",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "The explicit wrapper calls the original load path through its real driver/observer adapter. It validates exact selected manifest, driver weights/runtime/device digest, independent host device/generation/resident bytes and zero request memory before current load commit.",
+      "operation": "load_measured_local_model",
+      "nativeSymbol": "pub async fn load_model(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "406cbc8055eba865a50898917d8addf20e934437"
+    },
+    {
+      "designOperation": "run_measured_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+        "symbol": "pub async fn run(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_driver.rs",
+          "symbol": "fn run<'a>(",
+          "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement",
+          "ownerModule": "inference.worker"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+          "symbol": "split_measurement_failures_retain_charge_until_exact_inspection",
+          "kind": "explicit_physical_contract_and_current_resource_retention",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "New admission retains the current durable journal, shared nonce authority, device lease, input/usage bounds and exact request. The measured adapter checks separate KV/transient bounds and matching independent per-operation measurements before allowing unchanged current settlement; bad or unknown proof retains resources and fences.",
+      "operation": "run_measured_local_model",
+      "nativeSymbol": "pub async fn run(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "406cbc8055eba865a50898917d8addf20e934437"
+    },
+    {
+      "designOperation": "inspect_measured_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+        "symbol": "pub async fn resolve_indeterminate(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_driver.rs",
+          "symbol": "fn inspect<'a>(",
+          "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement",
+          "ownerModule": "inference.worker"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+          "symbol": "reopened_assignment_cannot_change_selected_split_contract",
+          "kind": "explicit_physical_contract_and_current_resource_retention",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "This explicit compatibility path inspects only the exact original durable assignment, never reruns it. Physical grant witness and selected limits are bound into the original attestation and assignment; altered contracts fail before inspection. Both grants must remain live.",
+      "operation": "inspect_measured_local_model",
+      "nativeSymbol": "pub async fn resolve_indeterminate(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "406cbc8055eba865a50898917d8addf20e934437"
+    },
+    {
+      "designOperation": "unload_measured_local_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+        "symbol": "pub async fn unload_model(",
+        "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_driver.rs",
+          "symbol": "fn unload<'a>(",
+          "buildTarget": "codex-hepta-infer-worker-host::local_model::measurement",
+          "ownerModule": "inference.worker"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+          "symbol": "failed_unload_keeps_handle_and_accounting_without_retrying_effect",
+          "kind": "explicit_physical_contract_and_current_resource_retention",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "The original unload ownership, active-run exclusion and state handling remain. Additional driver release evidence and independent matching physical absence are required before finalization; failed proof retains the cached handle and current Zombie/Draining resource record.",
+      "operation": "unload_measured_local_model",
+      "nativeSymbol": "pub async fn unload_model(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "406cbc8055eba865a50898917d8addf20e934437"
+    },
+    {
+      "designOperation": "archive_and_reconcile_signed_recovery",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+        "symbol": "pub async fn reconcile(",
+        "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_storage.rs",
+          "symbol": "pub(super) fn persist(",
+          "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-core/src/native_control_v2_recovery.rs",
+          "symbol": "pub fn reconcile_native_recovery(",
+          "buildTarget": "codex-hepta-infer-core::DurableInferenceControl",
+          "ownerModule": "inference.control"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "verified_receipt_is_archived_before_current_digest_only_mapping",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "exact_receipt_retry_and_cold_reopen_do_not_append_or_release_twice",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "changed_signed_evidence_and_identity_leave_unknown_execution_owned",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "stale_future_and_tampered_receipts_fail_before_archive_or_admission",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+          "symbol": "changed_receipt_or_signing_identity_cannot_rewrite_committed_recovery",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "actual_archive_open_error_blocks_the_actor_transition",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "incomplete_existing_archive_is_preserved_and_never_admitted",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "symlink_or_hardlink_evidence_never_substitutes_for_a_private_file",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "replaced_archive_directory_retains_the_unknown_record_and_original_files",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+          "symbol": "non_private_directory_cannot_become_recovery_evidence",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "The current recovery CLI calls this explicit adapter. The original execution-authority and fresh signed terminal/usage evidence are verified, then the complete signed bytes and authenticated key identity are durably persisted through retained Unix directory/file handles before invoking the unchanged actor. The actor again checks live time and exact stored execution identity. A retry returns only the exact already committed released record, with the same receipt digest and signing key; it cannot append another event or release another reservation. The current output remains a digest marker and is not recovered provider plaintext. Failed archive IO or byte/owner/identity validation prevents actor dispatch.",
+      "operation": "archive_and_reconcile_signed_recovery",
+      "nativeSymbol": "pub async fn reconcile(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3986b85f67fde8d0381044fcd9c997de17c620d3"
+    },
+    {
+      "designOperation": "archive_and_retire_signed_unknown_execution",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+        "symbol": "pub async fn retire(",
+        "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence"
+      },
+      "delegatedCallees": [
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_storage.rs",
+          "symbol": "pub(super) fn persist(",
+          "buildTarget": "codex-hepta-infer-worker-host::recovery_evidence",
+          "ownerModule": "inference.worker"
+        },
+        {
+          "role": "supporting_algorithm",
+          "path": "codex-rs/hepta-infer-core/src/native_control_v2_recovery.rs",
+          "symbol": "pub fn retire_native_indeterminate_recovery(",
+          "buildTarget": "codex-hepta-infer-core::DurableInferenceControl",
+          "ownerModule": "inference.control"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+          "symbol": "exact_two_person_retirement_retry_observes_one_committed_revision",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+          "symbol": "revision_identity_freshness_and_quorum_failures_cannot_retire_unknown_execution",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+          "symbol": "changed_retirement_or_new_terminal_receipt_cannot_release_again",
+          "kind": "signed_recovery_archive_actor_and_retained_unknown_resource",
+          "command": "just test -p codex-hepta-infer-worker-host"
+        }
+      ],
+      "sourceSemantics": "The explicit recovery CLI verifies the original execution authority plus a fresh revision-bound two-person retirement, durably archives the entire signed bundle and approval, and only then submits to the current reconciler actor. Exact retry requires the same committed approval digest, operator and key identities, original revision plus one, and the same execution/dispatch binding. Changed evidence, stale/future approval or another revision cannot release again. Unknown output usage remains unknown; this port neither dispatches a provider request nor authorizes retry.",
+      "operation": "archive_and_retire_signed_unknown_execution",
+      "nativeSymbol": "pub async fn retire(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "3986b85f67fde8d0381044fcd9c997de17c620d3"
+    },
+    {
+      "designOperation": "reference_load_model",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+        "symbol": "pub fn load_model(",
+        "buildTarget": "codex-hepta-infer-worker-host::model_resource_reference"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "loads_runs_and_unloads_exact_model_tuple",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "rejects_changed_tokenizer_model_or_payload_tuple",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "aggregate_memory_rejects_second_load_before_driver_entry",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "ambiguous_load_failure_retains_capacity_and_fences_generation",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_resources_tests.rs",
+          "symbol": "aggregate_reservations_precede_allocation_and_unused_guards_refund",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_resources_tests.rs",
+          "symbol": "unknown_physical_outcome_never_refunds_or_reopens_generation",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_resources_tests.rs",
+          "symbol": "observed_cleanup_can_release_a_fenced_generation",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_resources_tests.rs",
+          "symbol": "aggregate_counter_overflow_does_not_mutate_reservation_state",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "Reserves the complete declared resident upper bound before the injected synchronous driver enters. This test/experimental reference has an unsigned grant and caller clock; load uncertainty retains capacity and fences the generation. The default generic worker and signed local-model/measurement owners are unchanged.",
+      "operation": "reference_load_model",
+      "nativeSymbol": "pub fn load_model(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "598446ad6056ce473adbac45600e0b3ff87d3bc5"
+    },
+    {
+      "designOperation": "reference_run",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+        "symbol": "pub fn run(",
+        "buildTarget": "codex-hepta-infer-worker-host::model_resource_reference"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "lost_driver_terminality_is_indeterminate",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "executes_authenticated_neuron_feature_tuple_from_loaded_manifest",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "neuron_feature_path_rejects_payload_drift_and_driver_identity_drift",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "neuron_feature_worker_projects_exact_inference_control_receipt",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "terminal_usage_can_remain_unknown_without_becoming_zero",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "neuron_resource_budget_drift_is_part_of_v2_payload_identity",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "Reserves declared KV plus transient upper bounds using checked arithmetic; terminality and optional usage remain distinct. The explicit Neuron v2 payload binds workspace limits. This qualification reference supplies no verified device or grant authority, durable deduplication, production caller or default owner replacement.",
+      "operation": "reference_run",
+      "nativeSymbol": "pub fn run(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "598446ad6056ce473adbac45600e0b3ff87d3bc5"
+    },
+    {
+      "designOperation": "reference_unload",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+        "symbol": "pub fn unload_model(",
+        "buildTarget": "codex-hepta-infer-worker-host::model_resource_reference"
+      },
+      "delegatedCallees": [],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "unload_failure_preserves_handle_and_budget_for_cleanup_retry",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "revoked_or_expired_grant_does_not_prevent_resource_cleanup",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+          "symbol": "invalid_handle_is_cleaned_and_failed_cleanup_is_retained",
+          "kind": "experimental_declared_bound_reference",
+          "command": "just test -p codex-hepta-infer-worker-host --features experimental-local-model"
+        }
+      ],
+      "sourceSemantics": "Borrows the stored handle so failed cleanup retains the handle and reservation. Only this unsigned reference permits cleanup after its policy expires or is revoked. Successful cleanup does not unfence the generation or clear unrelated unknown resources; signed local-model cleanup follows its unchanged current contract.",
+      "operation": "reference_unload",
+      "nativeSymbol": "pub fn unload_model(",
+      "sourcePath": "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+      "sourcePathExists": true,
+      "sourceBlob": "598446ad6056ce473adbac45600e0b3ff87d3bc5"
     }
   ],
   "repositoryControlledGaps": [
     "Implement a local model driver that acquires and proves actual weights, device and memory grants before claiming isolated local inference.",
-    "Implement trusted provider reconciliation for dispatch-unknown/reopened runs and later missing token usage; do not infer zero usage or safe replay from transport loss."
+    "Qualify exact-history and independently governed signed recovery on the deployed target, including the explicit trusted-host compatibility port and feature-gated local inspection recovery. Transport loss never proves zero usage or safe replay."
   ],
   "externalEvidenceGates": [
     "identified real weights/tokenizer/runtime/device",
@@ -141,5 +900,75 @@
   "technicalGuide": "docs/modules/inference.worker/TECHNICAL.md",
   "sourceRoot": [
     "codex-rs/hepta-infer-worker-host"
-  ]
+  ],
+  "mappingSourceIdentityMode": "exact_blob",
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "observedAtHead": {
+    "commit": "7e6e7e4b0f04f3fcc755b0820edf043e6646256e",
+    "tree": "b97a1f3a7162a44b96219e2ed98f5ae1f4ee9fda"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-infer-core/src/native_control.rs",
+    "codex-rs/hepta-infer-worker-host",
+    "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+    "docs/modules/inference.worker/TECHNICAL.md",
+    "codex-rs/hepta-infer-worker-host/src/local_model.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_recovery.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_remediation_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_recovery.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_recovery_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/provider_receipt.rs",
+    "codex-rs/hepta-infer-worker-host/src/provider_receipt_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_observability.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_observability_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_measurement.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_measurement_driver.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_measurement_grant.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_measurement_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/local_model_measurement_cases_tests.rs",
+    "codex-rs/hepta-infer-core/src/native_control_v2_recovery.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_storage.rs",
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-recovery.rs",
+    "codex-rs/hepta-infer-worker-host/src/lib.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_test_support.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_io_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/recovery_evidence_retirement_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_resource_reference.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_resource_reference_types.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_resource_reference_resources.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_resource_reference_neuron.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_resource_reference_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_resource_reference_resources_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_monitor.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_pre_effect.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_thread_lifecycle.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_monitor_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/control_actor_owner_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_pre_effect_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_thread_lifecycle_tests.rs",
+    "codex-rs/hepta-infer-core/src/native_control_v2_control_b.rs"
+  ],
+  "profiles": {
+    "HostedAppServerWorker": "production-candidate; profile eligibility is not execution evidence",
+    "LocalModelWorker": "experimental-non-production; explicit experimental-local-model feature",
+    "LegacyReceiptBoundary": "validation-only; no provider dispatch authority",
+    "DeclaredResourceReference": "test/experimental-only; model_resource_reference::InferenceWorker; declared upper bounds, unsigned policy, no production authority or target-host acceptance"
+  },
+  "reconciliationStatus": {
+    "currentPlanBoundOwner": "NativeReconcilerActor with verified execution/recovery contracts and current output policy",
+    "trustedHostCompatibility": "candidate explicit exact-history/signed-v1 ports; refuses plan-bound/protected/governed/retired records",
+    "localInspection": "candidate feature-gated exact-assignment inspection; original deadline retained; live grant required",
+    "realProviderTargetHostQualification": "not-complete",
+    "durableEffectOwner": "Candidate existing Agentd coordinator frontier and current inference.control single writer: fresh durable Enter before physical send, exact negative AbortPendingOwner acknowledgement before release, cold/idempotent replay grants no send permit."
+  }
 }

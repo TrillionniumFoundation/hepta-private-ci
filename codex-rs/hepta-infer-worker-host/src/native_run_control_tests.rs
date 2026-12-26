@@ -274,15 +274,26 @@ async fn reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown(
 #[test]
 fn intelligence_handoff_is_committed_to_native_admission_identity() {
     let socket = std::path::Path::new("/tmp/native-owner.sock");
-    let none = native_source_payload_digest("prompt", &None, socket, 5000, None).unwrap();
+    let none = native_source_payload_digest(
+        "prompt", &None, socket, /*timeout_ms*/ 5000, /*intelligence*/ None,
+        /*teacher_profile*/ None,
+    )
+    .unwrap();
     let original = NativeIntelligenceRunBinding {
         run_id: "intelligence-run".to_string(),
         expected_revision: 2,
         context_digest: "a".repeat(64),
         envelope_digest: "b".repeat(64),
     };
-    let bound =
-        native_source_payload_digest("prompt", &None, socket, 5000, Some(&original)).unwrap();
+    let bound = native_source_payload_digest(
+        "prompt",
+        &None,
+        socket,
+        /*timeout_ms*/ 5000,
+        Some(&original),
+        /*teacher_profile*/ None,
+    )
+    .unwrap();
     assert_ne!(none, bound);
     for field in 0..4 {
         let mut changed = original.clone();
@@ -294,7 +305,15 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
         }
         assert_ne!(
             bound,
-            native_source_payload_digest("prompt", &None, socket, 5000, Some(&changed)).unwrap()
+            native_source_payload_digest(
+                "prompt",
+                &None,
+                socket,
+                /*timeout_ms*/ 5000,
+                Some(&changed),
+                /*teacher_profile*/ None
+            )
+            .unwrap()
         );
     }
     assert_eq!(
@@ -309,5 +328,273 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
             ))
             .unwrap()
         )
+    );
+}
+
+#[tokio::test]
+async fn changed_teacher_profile_conflicts_before_any_physical_replay() {
+    use crate::native_app_server::NativeTeacherProfileV1;
+    use crate::native_app_server::NativeTurnCaptureCapacityV1;
+    use crate::native_app_server::NativeTurnObservationOwnerV1;
+    use codex_hepta_types::StableId;
+    use std::sync::Arc;
+
+    let (driver, path) = fixture("teacher-profile");
+    let profile = NativeTeacherProfileV1::new(vec![
+        StableId::new("read").unwrap(),
+        StableId::new("abstain").unwrap(),
+    ])
+    .unwrap();
+    let mut original = request(&driver);
+    original.payload_digest = native_source_payload_digest(
+        "prompt",
+        &None,
+        &driver.config.agentd_socket,
+        driver.config.timeout.as_millis(),
+        /*intelligence*/ None,
+        Some(&profile),
+    )
+    .unwrap();
+    let mut durable = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    durable
+        .reserve_native(original.clone(), /*maximum_in_flight*/ 1)
+        .unwrap();
+    durable
+        .stop_native_before_dispatch("r1", "fixture stopped".into())
+        .unwrap();
+    let same_owner = NativeTurnObservationOwnerV1::new(
+        driver.config.agent_id.clone(),
+        driver.config.generation,
+        driver.config.model.clone(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 1,
+            maximum_payload_bytes: 8192,
+        },
+    )
+    .unwrap()
+    .with_teacher_profile(profile.clone());
+    let driver = driver.with_observation_owner(Arc::new(same_owner)).unwrap();
+    let same = driver
+        .run(
+            &mut durable,
+            admission(),
+            "prompt".into(),
+            /*context_query*/ None,
+            &CancellationToken::new(),
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(
+        same.to_string(),
+        "request stopped before dispatch: fixture stopped"
+    );
+    let changed = NativeTeacherProfileV1::new(vec![
+        StableId::new("abstain").unwrap(),
+        StableId::new("read").unwrap(),
+    ])
+    .unwrap();
+    assert_ne!(profile.digest(), changed.digest());
+    let owner = NativeTurnObservationOwnerV1::new(
+        driver.config.agent_id.clone(),
+        driver.config.generation,
+        driver.config.model.clone(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 1,
+            maximum_payload_bytes: 8192,
+        },
+    )
+    .unwrap()
+    .with_teacher_profile(changed);
+    let driver = driver.with_observation_owner(Arc::new(owner)).unwrap();
+    let before = durable.native_record("r1").unwrap().clone();
+    let error = driver
+        .run(
+            &mut durable,
+            admission(),
+            "prompt".into(),
+            /*context_query*/ None,
+            &CancellationToken::new(),
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(
+        error.downcast_ref::<codex_hepta_infer_core::durable_control::Error>(),
+        Some(&codex_hepta_infer_core::durable_control::Error::Conflict),
+    );
+    assert_eq!(durable.native_record("r1"), Some(&before));
+    assert_eq!(before.request, original);
+    drop(durable);
+    std::fs::remove_file(path).unwrap();
+}
+
+fn bounded_input(deadline: std::time::Instant, deadline_ms: u64) -> NativeBoundedIntelligenceRunV1 {
+    NativeBoundedIntelligenceRunV1 {
+        admission: admission(),
+        prompt: "prompt".to_string(),
+        context_query: None,
+        intelligence: NativeIntelligenceRunBinding {
+            run_id: "run:canonical".to_string(),
+            expected_revision: 2,
+            context_digest: "a".repeat(/*n*/ 64),
+            envelope_digest: "b".repeat(/*n*/ 64),
+        },
+        deadline,
+        deadline_ms,
+    }
+}
+
+#[tokio::test]
+async fn canonical_deadline_refuses_before_any_native_reservation() {
+    for monotonic_expired in [true, false] {
+        let (driver, path) = fixture("canonical-expired");
+        let control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+        assert!(control.native_record("r1").is_none());
+        drop(control);
+        let before = std::fs::read(&path).unwrap();
+        let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+        let now_ms = super::super::unix_time_ms().unwrap();
+        let (deadline, wall) = if monotonic_expired {
+            (std::time::Instant::now(), now_ms + 5_000)
+        } else {
+            (
+                std::time::Instant::now() + Duration::from_secs(/*secs*/ 5),
+                now_ms,
+            )
+        };
+        let result = driver
+            .run_intelligence_until(
+                &mut control,
+                bounded_input(deadline, wall),
+                &CancellationToken::new(),
+            )
+            .await;
+        assert!(result.is_err());
+        assert!(control.native_record("r1").is_none());
+        drop(control);
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        std::fs::remove_file(path).unwrap();
+    }
+}
+
+#[tokio::test]
+async fn canonical_deadline_is_bound_to_the_original_no_retry_record() {
+    use pretty_assertions::assert_eq;
+
+    let (driver, path) = fixture("canonical-cutoff-binding");
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    let wall = super::super::unix_time_ms().unwrap() + 5_000;
+    let deadline = std::time::Instant::now() + Duration::from_secs(/*secs*/ 5);
+    let binding = bounded_input(deadline, wall);
+    let original_digest = native_source_payload_digest(
+        &binding.prompt,
+        &binding.context_query,
+        &driver.config.agentd_socket,
+        driver.config.timeout.as_millis(),
+        Some(&binding.intelligence),
+        /*teacher_profile*/ None,
+    )
+    .unwrap();
+    let expected_digest = digest(
+        &serde_json::to_vec(&(
+            "hepta.native-intelligence-original-deadline.v1",
+            original_digest,
+            wall,
+        ))
+        .unwrap(),
+    );
+    // The missing Agentd socket prevents an authenticated owner handoff.
+    // Keep the admitted slot: there is no owner binding or negative ACK that
+    // could justify releasing this intelligence request.
+    assert!(
+        driver
+            .run_intelligence_until(&mut control, binding, &CancellationToken::new(),)
+            .await
+            .is_err()
+    );
+    let recorded = control.native_record("r1").unwrap().clone();
+    assert_eq!(recorded.request.payload_digest, expected_digest);
+    assert_eq!(recorded.state, NativeReservationState::Reserved);
+    assert!(recorded.pre_dispatch_stop.is_none());
+    assert!(recorded.owner_binding.is_none());
+    assert!(recorded.owner_abort.is_none());
+    assert!(recorded.dispatch.is_none());
+    assert!(recorded.turn_id.is_none());
+    assert!(recorded.observation.is_none());
+    assert!(
+        driver
+            .run_intelligence_until(
+                &mut control,
+                bounded_input(deadline, wall + 1),
+                &CancellationToken::new(),
+            )
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    assert!(
+        driver
+            .run_intelligence_until(
+                &mut control,
+                bounded_input(deadline, wall),
+                &CancellationToken::new(),
+            )
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+
+    // A same-identity preparation may fail again before dispatch. That does
+    // not release its capacity or authorize a second request.
+    let capacity_request = NativeRequest {
+        request_id: "r2".to_string(),
+        ..recorded.request.clone()
+    };
+    assert_eq!(
+        control.reserve_native(capacity_request.clone(), /*maximum_in_flight*/ 1),
+        Err(codex_hepta_infer_core::durable_control::Error::CapacityExceeded)
+    );
+    assert!(control.native_record("r2").is_none());
+    drop(control);
+    let retained_bytes = std::fs::read(&path).unwrap();
+
+    // Rebuild both owners from the original configuration and durable journal.
+    // The recovery-only entrypoint must refuse a never-dispatched reservation,
+    // without fabricating a provider observation or an owner-abort ACK.
+    let driver = AppServerModelDriver::new(driver.config).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    assert_eq!(
+        control.reserve_native(capacity_request, /*maximum_in_flight*/ 1),
+        Err(codex_hepta_infer_core::durable_control::Error::CapacityExceeded)
+    );
+    assert!(control.native_record("r2").is_none());
+    assert_eq!(
+        driver
+            .resolve_indeterminate(&mut control, "r1", "prompt")
+            .await
+            .unwrap_err()
+            .to_string(),
+        "native request has no reconcile-only provider dispatch"
+    );
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    drop(control);
+    assert_eq!(std::fs::read(&path).unwrap(), retained_bytes);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn unbounded_native_source_digest_keeps_the_existing_domain() {
+    let (driver, _path) = fixture("ordinary-source");
+    assert_eq!(
+        native_source_payload_digest(
+            "prompt",
+            /*context_query*/ &None,
+            &driver.config.agentd_socket,
+            driver.config.timeout.as_millis(),
+            /*intelligence*/ None,
+            /*teacher_profile*/ None,
+        )
+        .unwrap(),
+        request(&driver).payload_digest,
     );
 }

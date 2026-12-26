@@ -1,0 +1,223 @@
+{
+  "schema": "hcsn-dyadic-fixed-four-branch-micro-protocol-v1",
+  "frozen_before_any_arb_micro_execution": true,
+  "source_sha256": {
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "learning/independent_review.py": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443",
+    "theory/arb_taylor_micro.py": "ca569ab8b4fc19a1a77cf19832330c11cb9115bce37988bb6de6c5f5662634ed",
+    "theory/freeze_arb_taylor_micro.py": "8ad0d003051a5541c89c7d7c01b1cb39d480cec28da213cff5f997db25d23965",
+    "theory/causal_spiking_v1/autonomous_far_large.json": "f110a9a9b30b6a49c505bd15dabc77626810d0a2f6080b1c3b96ee70739973c9",
+    "theory/causal_seam_bounds.py": "b9349f8a8d9136dc873c555a786d7d1045eb4227383f33381f85e1fc1be22faf",
+    "theory/causal_seam_bounds_v1.json": "5e20ae364cb1cf0cf11b3ebe3f0286401f792c5cd573491d00b6b90ca9355082",
+    "theory/causal_return_bounds_protocol_v1.json": "0204cbeda0f19ed946f968c82fe8e96877cd3ecb6ee70a4b8c3034ecc80e5107",
+    "theory/causal_return_bounds_v1.json": "c82c8e6c5e19d3794fed6357ca0f40199399ea51fbd063b1f4feffb60916a2b5",
+    "theory/dyadic_interval_series.py": "d8623a634c91174b16f478c2793aaa52d2f2d2a38c04f87583e29d327aa795d9",
+    "theory/dyadic_taylor_micro.py": "d83c0b8826b75e6bffdc3914e41eec0b9301db396bea35fed1c3c480d1c5322a",
+    "theory/freeze_dyadic_taylor_micro.py": "0b3acec7d31c619e0d513060383fa0f0740b63c25c757fb9c6823c97fd9c3cb1",
+    "theory/arb_taylor_micro_protocol_v1.json": "42f2dfffcbbc8fe7325263a823f4a622d876889fee6d073fcce0e384b34862f0"
+  },
+  "precision_bits": 384,
+  "coefficient_grid_bits": 384,
+  "degree": 64,
+  "step_rational": "1/128",
+  "pure_branch_defect_target_rational": "1/105312291668557186697918027683670432318895095400549111254310977536",
+  "parameters": {
+    "gain": 0.1,
+    "eta": 0.7,
+    "amplitude": 0.0004,
+    "kappa": 2.0,
+    "constant_drive": -0.005000000000000001
+  },
+  "parameter_interpretation": "Every JSON float is first converted to its exact binary64 rational value, including all448 table entries. Original already-rounded Python confinement widths are preserved. No decimal reinterpretation of model parameters.",
+  "coordinates": [
+    "x",
+    "h",
+    "z",
+    "q=z-w/2"
+  ],
+  "coordinate_weights_rational": [
+    "1",
+    "7/100",
+    "2",
+    "1"
+  ],
+  "old_trajectory_path": "theory/causal_spiking_v1/autonomous_far_large.json",
+  "sample_selection": "Previous-to-last old qualified downward crossing, plus fixed offsets1/8/24/40; nearest saved sample, ties by smaller index. No new integration or output-based replacement.",
+  "old_sample_origin_time": 1942.9213455614647,
+  "cases": [
+    {
+      "name": "negative_core",
+      "branch": "negative_core",
+      "predeclared_offset": 1.0,
+      "old_sample_index": 972,
+      "old_sample_time": 1944.0,
+      "old_physical_state_binary64": [
+        -0.02496308206719713,
+        0.12296579400436379,
+        0.003620778880165004,
+        0.02535777426671046
+      ],
+      "exact_transformed_initial_state_rational": [
+        "-7195118534134279/288230376151711744",
+        "8860619264917919/72057594037927936",
+        "4174473834368531/1152921504606846976",
+        "-10443287796159773/1152921504606846976"
+      ]
+    },
+    {
+      "name": "negative_confinement",
+      "branch": "negative_confinement",
+      "predeclared_offset": 8.0,
+      "old_sample_index": 975,
+      "old_sample_time": 1950.0,
+      "old_physical_state_binary64": [
+        -0.18169740971474105,
+        0.16289546746060973,
+        -0.34381845951366447,
+        -0.3231131054179052
+      ],
+      "exact_transformed_initial_state_rational": [
+        "-6546339093483937/36028797018963968",
+        "2934463866223779/18014398509481984",
+        "-6193682744595349/18014398509481984",
+        "-6566677244556291/36028797018963968"
+      ]
+    },
+    {
+      "name": "positive_confinement",
+      "branch": "positive_confinement",
+      "predeclared_offset": 24.0,
+      "old_sample_index": 983,
+      "old_sample_time": 1966.0,
+      "old_physical_state_binary64": [
+        0.20457845549313514,
+        0.19770857683990942,
+        0.36359099890234936,
+        0.3235369116577298
+      ],
+      "exact_transformed_initial_state_rational": [
+        "921339455926915/4503599627370496",
+        "7123202183873337/36028797018963968",
+        "1637468287171887/4503599627370496",
+        "1817855859561421/9007199254740992"
+      ]
+    },
+    {
+      "name": "positive_core",
+      "branch": "positive_core",
+      "predeclared_offset": 40.0,
+      "old_sample_index": 991,
+      "old_sample_time": 1982.0,
+      "old_physical_state_binary64": [
+        0.14960014573471678,
+        0.13655287459034107,
+        0.3156765596312843,
+        0.3239048449476203
+      ],
+      "exact_transformed_initial_state_rational": [
+        "5389913284683539/36028797018963968",
+        "4919835800971441/36028797018963968",
+        "5686723345300209/18014398509481984",
+        "2769247867281007/18014398509481984"
+      ]
+    }
+  ],
+  "coefficient_policy": "Construct normalized-time candidate coefficients recursively, choose each midpoint on exact2^-384 grid, then independently validate the residual of that exact polynomial. Store all integer coefficients and exact endpoint sums. A future connected path must reuse the exact prior endpoint, without discarded rounding jumps.",
+  "defect_method": "Real Taylor-Lagrange theorem: sum absolute low-order coefficients of Q'/h-F(Q) at0 plus the interval p-th coefficient of -F(Q(u+v)) for everyu in[0,1]. Q^(k)(u)/k! enclosed by binomial-Horner; every analytic denominator has strictly positive whole-interval constant term. No finite sampling substitutes for remainder bounds.",
+  "binary64_rhs_reference_absolute_tolerance": 1e-11,
+  "guards": "Full Q([0,1]) must lie strictly inside its declared one-of-four analytic branches and inside the previously proved auxiliary state box. Every reciprocal denominator ball must be strictly positive. Bound failure is a scientific failed gate, not a reason to change points, order, step or precision.",
+  "timing_policy": "Each case reports coefficient generation, complete defect enclosure, total wall/CPU time and series-field call count. Four-case costs only inform a conditional future7808-base-step estimate; they do not prove all full-orbit steps meet this bound or cost.",
+  "cooperative_seconds": 540,
+  "outer_limit_seconds": 600,
+  "resource": {
+    "cpu_cores": 1,
+    "numeric_threads": 1,
+    "memory_bytes": 2147483648
+  },
+  "failure_policy": "Retain each case, exception, full partial progress and failure. No automatic precision/order/step changes or new sample selection. Budget exhaustion keeps available cases and marks incomplete.",
+  "scope": "Same four old samples, degree64, step1/128,384-bit endpoint/coefficient grids and2^-216 residual target. Separate pure-integer backend qualification plus four whole-interval residual checks. No cycle proof or replacement of the pending Arb result.",
+  "original_arb_protocol_sha256": "42f2dfffcbbc8fe7325263a823f4a622d876889fee6d073fcce0e384b34862f0",
+  "frozen_before_any_local_integer_backend_execution": true,
+  "backend_identity": "Pure Python integer intervals with exactly384 fractional bits; independent arithmetic implementation, shared frozen field and Taylor-Lagrange residual algorithm. This does not replace or pretend to execute the pending Arb protocol.",
+  "backend_qualification": {
+    "rational_interval_pairs": [
+      [
+        [
+          "-1/3",
+          "2/7"
+        ],
+        [
+          "4/11",
+          "5/9"
+        ]
+      ],
+      [
+        [
+          "-7/5",
+          "-2/3"
+        ],
+        [
+          "-9/7",
+          "-1/11"
+        ]
+      ],
+      [
+        [
+          "-1/8",
+          "1/16"
+        ],
+        [
+          "-3/5",
+          "7/13"
+        ]
+      ],
+      [
+        [
+          "1/17",
+          "9/11"
+        ],
+        [
+          "-4/3",
+          "-1/7"
+        ]
+      ],
+      [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/3"
+        ]
+      ],
+      [
+        [
+          "17",
+          "19"
+        ],
+        [
+          "1/257",
+          "3/257"
+        ]
+      ]
+    ],
+    "scalar_exp_arguments_rational": [
+      "-4",
+      "-1",
+      "0",
+      "1/8",
+      "1",
+      "6"
+    ],
+    "independent_exp_reference_degree": 192,
+    "series_order": 65,
+    "series_exp_constant_rational": "1/8",
+    "series_exp_linear_rational": "-1/16",
+    "series_inverse_ratio_rational": "1/8",
+    "scope": "Fixed scalar arithmetic cases, independent exact-rational scalar-exp enclosure, and all65 coefficients of exp(a+bv) and1/(1-cv). No parameter/sample tuning and no ODE integration."
+  },
+  "cpu_seconds_limit": 450,
+  "execution_location": "Local scratch only, never concurrently on the official speech ROG host. A completed speech case takes review priority.",
+  "cost_policy": "Stop at the frozen540s wall or450s process-CPU budget at a checkpoint, retain complete and partial cases. Do not change order/step/precision/points to turn a failure into a pass. No training-time speedup conclusion."
+}

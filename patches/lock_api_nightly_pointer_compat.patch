@@ -1,0 +1,343 @@
+diff --git a/src/guard.rs b/src/guard.rs
+index 4dfe95b062c680b2f0ddee317ffa2e640ccd775e..5bc03871d26f08644c9250a674486f34a2bbc672 100644
+--- a/src/guard.rs
++++ b/src/guard.rs
+@@ -55,12 +55,12 @@
+
+     #[inline]
+     pub(crate) unsafe fn as_ref(&self) -> &T {
+-        unsafe { self.0.as_ref_unchecked() }
++        unsafe { &*self.0 }
+     }
+
+     #[inline]
+     pub(crate) unsafe fn as_mut(&mut self) -> &mut T {
+-        unsafe { self.0.as_mut_unchecked() }
++        unsafe { &mut *self.0 }
+     }
+ }
+
+diff --git a/src/mutex.rs b/src/mutex.rs
+index 6293623051aa3470b3082de3f8adc1af18e136dc..851bc4f0ffabc45cc16cd97d37aa248b243a49ca 100644
+--- a/src/mutex.rs
++++ b/src/mutex.rs
+@@ -603,7 +603,7 @@
+         F: FnOnce(&mut T) -> &mut U,
+     {
+         let raw = &s.mutex.raw;
+-        let data = f(unsafe { s.mutex.data.get().as_mut_unchecked() });
++        let data = f(unsafe { &mut *s.mutex.data.get() });
+         let guard = unsafe { ptr::read(&s.guard) };
+         mem::forget(s);
+         MappedMutexGuard {
+@@ -629,7 +629,7 @@
+         F: FnOnce(&mut T) -> Option<&mut U>,
+     {
+         let raw = &s.mutex.raw;
+-        let Some(data) = f(unsafe { s.mutex.data.get().as_mut_unchecked() }) else {
++        let Some(data) = f(unsafe { &mut *s.mutex.data.get() }) else {
+             return Err(s);
+         };
+         let guard = unsafe { ptr::read(&s.guard) };
+@@ -661,7 +661,7 @@
+         F: FnOnce(&mut T) -> Result<&mut U, E>,
+     {
+         let raw = &s.mutex.raw;
+-        let data = match f(unsafe { s.mutex.data.get().as_mut_unchecked() }) {
++        let data = match f(unsafe { &mut *s.mutex.data.get() }) {
+             Ok(data) => data,
+             Err(e) => return Err((s, e)),
+         };
+@@ -705,7 +705,7 @@
+     /// This will leave the `Mutex` in a locked state.
+     #[inline]
+     pub fn leak(s: Self) -> &'a mut T {
+-        let r = unsafe { s.mutex.data.get().as_mut_unchecked() };
++        let r = unsafe { &mut *s.mutex.data.get() };
+         mem::forget(s);
+         r
+     }
+@@ -771,14 +771,14 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.mutex.data.get().as_ref_unchecked() }
++        unsafe { &*self.mutex.data.get() }
+     }
+ }
+
+ impl<'a, R: RawMutex + 'a, T: ?Sized + 'a> DerefMut for MutexGuard<'a, R, T> {
+     #[inline]
+     fn deref_mut(&mut self) -> &mut T {
+-        unsafe { self.mutex.data.get().as_mut_unchecked() }
++        unsafe { &mut *self.mutex.data.get() }
+     }
+ }
+
+@@ -934,7 +934,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.mutex.data.get().as_ref_unchecked() }
++        unsafe { &*self.mutex.data.get() }
+     }
+ }
+
+@@ -942,7 +942,7 @@
+ impl<R: RawMutex, T: ?Sized> DerefMut for ArcMutexGuard<R, T> {
+     #[inline]
+     fn deref_mut(&mut self) -> &mut T {
+-        unsafe { self.mutex.data.get().as_mut_unchecked() }
++        unsafe { &mut *self.mutex.data.get() }
+     }
+ }
+
+diff --git a/src/remutex.rs b/src/remutex.rs
+index 970e5787271ec6b7e3b2418f6c0a1de612b48295..683315085804cb40aa073cb3ff93919f4f4a593b 100644
+--- a/src/remutex.rs
++++ b/src/remutex.rs
+@@ -752,7 +752,7 @@
+         F: FnOnce(&T) -> &U,
+     {
+         let raw = &s.remutex.raw;
+-        let data = f(unsafe { s.remutex.data.get().as_ref_unchecked() });
++        let data = f(unsafe { &*s.remutex.data.get() });
+         mem::forget(s);
+         MappedReentrantMutexGuard {
+             raw,
+@@ -781,7 +781,7 @@
+         F: FnOnce(&T) -> Option<&U>,
+     {
+         let raw = &s.remutex.raw;
+-        let Some(data) = f(unsafe { s.remutex.data.get().as_ref_unchecked() }) else {
++        let Some(data) = f(unsafe { &*s.remutex.data.get() }) else {
+             return Err(s);
+         };
+         mem::forget(s);
+@@ -812,7 +812,7 @@
+         F: FnOnce(&T) -> Result<&U, E>,
+     {
+         let raw = &s.remutex.raw;
+-        let data = match f(unsafe { s.remutex.data.get().as_ref_unchecked() }) {
++        let data = match f(unsafe { &*s.remutex.data.get() }) {
+             Ok(data) => data,
+             Err(e) => return Err((s, e)),
+         };
+@@ -901,7 +901,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.remutex.data.get().as_ref_unchecked() }
++        unsafe { &*self.remutex.data.get() }
+     }
+ }
+
+@@ -1056,7 +1056,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.remutex.data.get().as_ref_unchecked() }
++        unsafe { &*self.remutex.data.get() }
+     }
+ }
+
+diff --git a/src/rwlock.rs b/src/rwlock.rs
+index 70df819e07e267bd69816ce7c9b92c3692eb17fc..e0525b89ee7b16ad8c7406d3e7aa1714c670b165 100644
+--- a/src/rwlock.rs
++++ b/src/rwlock.rs
+@@ -1429,7 +1429,7 @@
+         F: FnOnce(&T) -> &U,
+     {
+         let raw = &s.rwlock.raw;
+-        let data = f(unsafe { s.rwlock.data.get().as_ref_unchecked() });
++        let data = f(unsafe { &*s.rwlock.data.get() });
+         let guard = unsafe { ptr::read(&s.guard) };
+         mem::forget(s);
+         MappedRwLockReadGuard {
+@@ -1455,7 +1455,7 @@
+         F: FnOnce(&T) -> Option<&U>,
+     {
+         let raw = &s.rwlock.raw;
+-        let Some(data) = f(unsafe { s.rwlock.data.get().as_ref_unchecked() }) else {
++        let Some(data) = f(unsafe { &*s.rwlock.data.get() }) else {
+             return Err(s);
+         };
+         let guard = unsafe { ptr::read(&s.guard) };
+@@ -1487,7 +1487,7 @@
+         F: FnOnce(&T) -> Result<&U, E>,
+     {
+         let raw = &s.rwlock.raw;
+-        let data = match f(unsafe { s.rwlock.data.get().as_ref_unchecked() }) {
++        let data = match f(unsafe { &*s.rwlock.data.get() }) {
+             Ok(data) => data,
+             Err(e) => return Err((s, e)),
+         };
+@@ -1588,7 +1588,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.rwlock.data.get().as_ref_unchecked() }
++        unsafe { &*self.rwlock.data.get() }
+     }
+ }
+
+@@ -1744,7 +1744,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.rwlock.data.get().as_ref_unchecked() }
++        unsafe { &*self.rwlock.data.get() }
+     }
+ }
+
+@@ -1809,7 +1809,7 @@
+         F: FnOnce(&mut T) -> &mut U,
+     {
+         let raw = &s.rwlock.raw;
+-        let data = f(unsafe { s.rwlock.data.get().as_mut_unchecked() });
++        let data = f(unsafe { &mut *s.rwlock.data.get() });
+         let guard = unsafe { ptr::read(&s.guard) };
+         mem::forget(s);
+         MappedRwLockWriteGuard {
+@@ -1835,7 +1835,7 @@
+         F: FnOnce(&mut T) -> Option<&mut U>,
+     {
+         let raw = &s.rwlock.raw;
+-        let Some(data) = f(unsafe { s.rwlock.data.get().as_mut_unchecked() }) else {
++        let Some(data) = f(unsafe { &mut *s.rwlock.data.get() }) else {
+             return Err(s);
+         };
+         let guard = unsafe { ptr::read(&s.guard) };
+@@ -1867,7 +1867,7 @@
+         F: FnOnce(&mut T) -> Result<&mut U, E>,
+     {
+         let raw = &s.rwlock.raw;
+-        let data = match f(unsafe { s.rwlock.data.get().as_mut_unchecked() }) {
++        let data = match f(unsafe { &mut *s.rwlock.data.get() }) {
+             Ok(data) => data,
+             Err(e) => return Err((s, e)),
+         };
+@@ -2014,14 +2014,14 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.rwlock.data.get().as_ref_unchecked() }
++        unsafe { &*self.rwlock.data.get() }
+     }
+ }
+
+ impl<'a, R: RawRwLock + 'a, T: ?Sized + 'a> DerefMut for RwLockWriteGuard<'a, R, T> {
+     #[inline]
+     fn deref_mut(&mut self) -> &mut T {
+-        unsafe { self.rwlock.data.get().as_mut_unchecked() }
++        unsafe { &mut *self.rwlock.data.get() }
+     }
+ }
+
+@@ -2220,7 +2220,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.rwlock.data.get().as_ref_unchecked() }
++        unsafe { &*self.rwlock.data.get() }
+     }
+ }
+
+@@ -2228,7 +2228,7 @@
+ impl<R: RawRwLock, T: ?Sized> DerefMut for ArcRwLockWriteGuard<R, T> {
+     #[inline]
+     fn deref_mut(&mut self) -> &mut T {
+-        unsafe { self.rwlock.data.get().as_mut_unchecked() }
++        unsafe { &mut *self.rwlock.data.get() }
+     }
+ }
+
+@@ -2457,7 +2457,7 @@
+             }));
+         };
+         // SAFETY: The exclusive acquisition protects the data until cleanup.
+-        f(unsafe { self.rwlock.data.get().as_mut_unchecked() })
++        f(unsafe { &mut *self.rwlock.data.get() })
+     }
+
+     /// First, tries to atomically upgrade an upgradable read lock into an exclusive write lock.
+@@ -2491,7 +2491,7 @@
+                     }));
+                 };
+                 // SAFETY: The exclusive acquisition protects the data until cleanup.
+-                Some(f(unsafe { self.rwlock.data.get().as_mut_unchecked() }))
++                Some(f(unsafe { &mut *self.rwlock.data.get() }))
+             }
+             Err(guard) => {
+                 self.guard = ManuallyDrop::new(guard);
+@@ -2610,7 +2610,7 @@
+                     }));
+                 };
+                 // SAFETY: The exclusive acquisition protects the data until cleanup.
+-                Some(f(unsafe { self.rwlock.data.get().as_mut_unchecked() }))
++                Some(f(unsafe { &mut *self.rwlock.data.get() }))
+             }
+             Err(guard) => {
+                 self.guard = ManuallyDrop::new(guard);
+@@ -2658,7 +2658,7 @@
+                     }));
+                 };
+                 // SAFETY: The exclusive acquisition protects the data until cleanup.
+-                Some(f(unsafe { self.rwlock.data.get().as_mut_unchecked() }))
++                Some(f(unsafe { &mut *self.rwlock.data.get() }))
+             }
+             Err(guard) => {
+                 self.guard = ManuallyDrop::new(guard);
+@@ -2672,7 +2672,7 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.rwlock.data.get().as_ref_unchecked() }
++        unsafe { &*self.rwlock.data.get() }
+     }
+ }
+
+@@ -2925,7 +2925,7 @@
+             }));
+         };
+         // SAFETY: The exclusive acquisition protects the data until cleanup.
+-        f(unsafe { self.rwlock.data.get().as_mut_unchecked() })
++        f(unsafe { &mut *self.rwlock.data.get() })
+     }
+
+     /// First, tries to atomically upgrade an upgradable read lock into an exclusive write lock.
+@@ -2959,7 +2959,7 @@
+                     }));
+                 };
+                 // SAFETY: The exclusive acquisition protects the data until cleanup.
+-                Some(f(unsafe { self.rwlock.data.get().as_mut_unchecked() }))
++                Some(f(unsafe { &mut *self.rwlock.data.get() }))
+             }
+             Err(guard) => {
+                 self.guard = ManuallyDrop::new(guard);
+@@ -3076,7 +3076,7 @@
+                     }));
+                 };
+                 // SAFETY: The exclusive acquisition protects the data until cleanup.
+-                Some(f(unsafe { self.rwlock.data.get().as_mut_unchecked() }))
++                Some(f(unsafe { &mut *self.rwlock.data.get() }))
+             }
+             Err(guard) => {
+                 self.guard = ManuallyDrop::new(guard);
+@@ -3124,7 +3124,7 @@
+                     }));
+                 };
+                 // SAFETY: The exclusive acquisition protects the data until cleanup.
+-                Some(f(unsafe { self.rwlock.data.get().as_mut_unchecked() }))
++                Some(f(unsafe { &mut *self.rwlock.data.get() }))
+             }
+             Err(guard) => {
+                 self.guard = ManuallyDrop::new(guard);
+@@ -3139,6 +3139,6 @@
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+-        unsafe { self.rwlock.data.get().as_ref_unchecked() }
++        unsafe { &*self.rwlock.data.get() }
+     }
+ }

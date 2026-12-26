@@ -259,7 +259,7 @@ fn artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_af
         assert_eq!(adapter.original.release_count, 1);
         let anchor = runner.holdout_anchor();
         assert_eq!(anchor.record_count, 1);
-        let committed = runner.holdout.store_mut().locked_file_bytes()?;
+        let committed = runner.holdout.store_for_test().snapshot_bytes_for_test()?;
         drop(runner);
         let file = OpenOptions::new().read(true).write(true).open(&path.0)?;
         let store = LockedFileFinalHoldoutCasStoreV1::recover(
@@ -270,7 +270,10 @@ fn artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_af
         let owner = FencedFinalHoldoutOwnerV1::recover(store, digest("artifact-holdout"), fence())?;
         let mut runner = ProductEvaluationRunnerV1::new(owner);
         assert_eq!(runner.holdout_anchor(), anchor);
-        assert_eq!(runner.holdout.store_mut().locked_file_bytes()?, committed);
+        assert_eq!(
+            runner.holdout.store_for_test().snapshot_bytes_for_test()?,
+            committed
+        );
         let replacement = ProductArtifactPairV1 {
             candidate: payload(
                 b"candidate model",
@@ -304,8 +307,7 @@ fn artifact_response_mismatch_keeps_durable_consumption_and_rejects_rebinding_af
 }
 
 #[test]
-fn artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_replay() -> TestResult
-{
+fn artifact_binding_preserves_plan_identity_and_rejects_repeat_release() -> TestResult {
     let artifacts = pair();
     let fixture = fixture();
     let plan = freeze(&fixture, artifacts);
@@ -341,22 +343,24 @@ fn artifact_binding_changes_the_original_frozen_plan_and_preserves_exact_plan_re
         &fixture.baseline_plan,
         artifacts,
         &mut adapter,
-    )?;
-    assert_eq!(
-        replay.holdout.disposition,
-        crate::HoldoutUseDispositionV1::IdempotentReplay
     );
+    assert!(matches!(
+        replay,
+        Err(ProductEvaluationError::Binding(
+            "final holdout already consumed"
+        ))
+    ));
     assert_eq!(runner.holdout_anchor(), anchor);
-    assert_eq!(adapter.original.release_count, 2);
-    assert_eq!(first.candidate, replay.candidate);
-    assert_eq!(first.baseline, replay.baseline);
+    assert_eq!(adapter.original.release_count, 1);
+    assert!(adapter.original.inputs.is_some());
+    assert_eq!(
+        first.holdout.disposition,
+        crate::HoldoutUseDispositionV1::Recorded
+    );
     assert_eq!(first.product_plan, plan.product_plan().clone());
     assert_eq!(
         adapter.observed,
-        vec![
-            (b"candidate model".to_vec(), b"baseline model".to_vec()),
-            (b"candidate model".to_vec(), b"baseline model".to_vec()),
-        ]
+        vec![(b"candidate model".to_vec(), b"baseline model".to_vec())]
     );
     Ok(())
 }

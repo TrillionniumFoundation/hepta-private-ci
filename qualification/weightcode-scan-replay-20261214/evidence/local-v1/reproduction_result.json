@@ -1,0 +1,147 @@
+{
+  "ablations": {
+    "embedding_only": {
+      "canonical_sha256": "9ebb60fa5b49822018bf173fec8fecfe1db2d9c83e62fc3ef27862230fae371d",
+      "changed_scalar_count": 128,
+      "counts": {
+        "new": {
+          "base_correct": 0,
+          "broken": 0,
+          "child_correct": 0,
+          "fixed": 0,
+          "n": 2568
+        },
+        "old": {
+          "base_correct": 996,
+          "broken": 0,
+          "child_correct": 996,
+          "fixed": 0,
+          "n": 1000
+        }
+      },
+      "elapsed_seconds": 24.090410855998925,
+      "state": "completed",
+      "tensor_names": [
+        "tok_emb.weight"
+      ]
+    },
+    "output_only": {
+      "canonical_sha256": "55dd4bf7854be5438f932a1b58db9e67f40e94a60a9bd5af9c9189cd4dd70b04",
+      "changed_scalar_count": 129,
+      "counts": {
+        "new": {
+          "base_correct": 0,
+          "broken": 0,
+          "child_correct": 683,
+          "fixed": 683,
+          "n": 2568
+        },
+        "old": {
+          "base_correct": 996,
+          "broken": 0,
+          "child_correct": 996,
+          "fixed": 0,
+          "n": 1000
+        }
+      },
+      "elapsed_seconds": 20.928312255000492,
+      "state": "completed",
+      "tensor_names": [
+        "head.weight",
+        "head.bias"
+      ]
+    }
+  },
+  "actual": {
+    "base_canonical_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "changed_by_tensor": {
+      "head.bias": 1,
+      "head.weight": 128,
+      "tok_emb.weight": 128
+    },
+    "changed_scalar_count": 257,
+    "child_canonical_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "counts": {
+      "new": {
+        "base_correct": 0,
+        "broken": 0,
+        "child_correct": 2563,
+        "fixed": 2563,
+        "n": 2568
+      },
+      "old": {
+        "base_correct": 996,
+        "broken": 0,
+        "child_correct": 996,
+        "fixed": 0,
+        "n": 1000
+      }
+    },
+    "test_canonical_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+    "weight_count": 803975
+  },
+  "checks": {
+    "base_canonical_sha256": true,
+    "changed_scalar_count": true,
+    "child_canonical_sha256": true,
+    "new_base_correct": true,
+    "new_child_correct": true,
+    "new_n": true,
+    "official_matches_paper": true,
+    "old_base_correct": true,
+    "old_child_correct": true,
+    "old_n": true,
+    "saved_child_roundtrip": true,
+    "test_canonical_sha256": true,
+    "weight_count": true
+  },
+  "completed": true,
+  "elapsed_seconds": 150.198504992999,
+  "elapsed_seconds_with_ablations": 195.21944377199907,
+  "execution_label": "local-fallback-after-confirmed-kaggle-dns-failure",
+  "input_form_coverage": {
+    "actual_recorded_training_experience_labels_used": true,
+    "all_grammar_count": 20910,
+    "all_grammar_unique": 20910,
+    "final_test_labels_given_to_update": false,
+    "grammar_derived_labels_used": false,
+    "grammar_model_query_forms_unique": 14167,
+    "input_overlap": {
+      "new": {
+        "grammar_model_query_forms": 299,
+        "grammar_universe": 2568,
+        "n_unique_test_inputs": 2568
+      },
+      "old": {
+        "grammar_model_query_forms": 1000,
+        "grammar_universe": 1000,
+        "n_unique_test_inputs": 1000
+      }
+    },
+    "jump_free_count": 13203,
+    "replacement_reference_unique_count": 899,
+    "sampled_jump_count": 964
+  },
+  "max_rss_child_kib": 490992,
+  "max_rss_self_kib": 544772,
+  "numerics": {
+    "patch_application": "float32(float64(parent)+float64(delta))",
+    "reference_forward_arithmetic": "float64",
+    "returned_logits": "float32",
+    "stored_parameters": "float32"
+  },
+  "official_clean_points": 0.0,
+  "official_gain_points": 99.80529595015575,
+  "program_replay_seconds": 96.80869537000035,
+  "readout_seconds": 50.43352987099934,
+  "schema": "weightcode-scan-independent-replay-v1",
+  "scope": {
+    "agent_skill_executed": false,
+    "historical_parameter_inverse_solution": false,
+    "llm_calls": 0,
+    "old_unknown_cloud_requests_retried": false,
+    "published_program_replay": true
+  },
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "strict_replication_passed": true
+}

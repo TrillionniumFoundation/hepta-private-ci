@@ -1,0 +1,52 @@
+{
+  "cargo_command": [
+    "/opt/homebrew/opt/rustup/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-neuron",
+    "--lib",
+    "--message-format=json"
+  ],
+  "cargo_exit": 0,
+  "cargo_wall_ns": 10082045375,
+  "rustc_command": [
+    "/opt/homebrew/opt/rustup/bin/rustc",
+    "--edition=2024",
+    "--crate-name",
+    "hepta_native_blocks",
+    "/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/qualification/native_blocks.rs",
+    "-C",
+    "debuginfo=1",
+    "-C",
+    "opt-level=1",
+    "-L",
+    "dependency=/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/target/debug/deps",
+    "-o",
+    "/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/native-build-v1/native_blocks",
+    "--extern",
+    "codex_hepta_neuron=/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/target/debug/libcodex_hepta_neuron.rlib",
+    "--extern",
+    "codex_hepta_types=/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/target/debug/deps/libcodex_hepta_types-d68e2eccb894d325.rlib",
+    "--extern",
+    "serde_json=/Users/qianqi/HeptaRuntimeTasks/cell-r17-f14e5a18275d/native/target/debug/deps/libserde_json-166f89b4446d753b.rlib"
+  ],
+  "rustc_exit": 0,
+  "rustc_wall_ns": 444315750,
+  "application_profile": {
+    "opt_level": "0",
+    "debuginfo": 1,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "test": false
+  },
+  "source_sha256": "685fe161155f453a5bdb00b91d9702aac4fc23de16fc5963c0c480e6d0cbdffb",
+  "library_sha256": {
+    "codex_hepta_types": "a5c02170ad40ea8016dce4cb3199c7a7948d5249eec828508d3022b8ed4269f7",
+    "codex_hepta_neuron": "40fd91c632b533044f5d1acccf48ceccb1a7b624359eb2ce7670c044eb25a191",
+    "serde_json": "3fa534fb9049279278b6a9d1f66aa4cbb94f9f461d8c529e9cbcf10c690fc68e"
+  },
+  "compiler": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "binary_sha256": "7b6e410452f2b54355a439cc1b3aca99a221afec22ddbc8568c40bb41a111ba7"
+}

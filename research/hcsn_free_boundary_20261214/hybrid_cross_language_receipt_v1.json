@@ -1,0 +1,131 @@
+{
+  "schema": "hcsn-hybrid-cross-language-check-v1",
+  "status": "pass",
+  "scope": "one actual two-cell research training fixture; no production worker/publishing or quality claim",
+  "binary_sha256": "12248ec15c1183cc975042f1b190b45f4282108b43b0f0931392cf0cc1f8d22c",
+  "source_sha256": {
+    "research/hcsn_free_boundary_20261214/check_hybrid_recall.py": "da503b624103963df4ad4448d446c94d9faabd70138dda276e2284cb00c7e949",
+    "research/hcsn_free_boundary_20261214/produce_hybrid_recall.py": "6616494984e6d1c88d128c99d5162649c9544c7ad4ed2167680b9530ae0c9855",
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3",
+    "codex-rs/hepta-learning-artifacts/examples/hcsn_hybrid_check.rs": "10532e7fd2baee2ada2ba9e749838c4834a281b2e85d84aed2109f8e8d051674",
+    "codex-rs/hepta-learning-artifacts/src/hcsn_hybrid.rs": "027bc7f438e3aa97e9ccaef90dc8f08023dc73567e9006c0d5211a4e82763c8d",
+    "codex-rs/Cargo.lock": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+  },
+  "transport_identities": {
+    "candidate": true,
+    "dataset": true,
+    "graph": true,
+    "handoff": true,
+    "parameter_layout": true,
+    "receipt": true,
+    "solver_source": true,
+    "training_source": true,
+    "witness": true,
+    "producer_matches_fixture_source": true
+  },
+  "fixture_unchanged_after_negative_probes": true,
+  "fixture_file_sha256": {
+    "fixture_manifest.json": "c6b4c77f82b2d258bb68d5b41af0cdb1eb2690c464e7f9208865bd4a335d8402",
+    "host/admitted.txt": "ed23d3513e3f24972603b0d9ef2d7bbec646430e74ae8adfe29b9fcf44d47a50",
+    "host/request.json": "acb3f3bdc4271e3c691d4c6d51e671caf4dd630dc878becfe80b2a44de60b31e",
+    "host/base_checkpoint.json": "3ef87054105973cabc6c99fd1ff3c2d039d1712b142e5798c3fc921cb8c7a941",
+    "host/runtime.json": "df5eed5bf7d2426d21ec71785febd95117fe063a0f4e3118bad9fb51fc53c5de",
+    "worker/graph.hex": "1583e1132b8f9284a202b84fbf0be4c316027baab266a072e13575e9d44b5eee",
+    "worker/training_source.hex": "a9395287f075e891acdd6a3c562737202e09eb95d8828019969f815a6317fe2a",
+    "worker/parameter_layout.hex": "35c1d40108452dd43b710ce9ff10dc0267a5076090abdb3c85edfa0114ffc2f0",
+    "worker/solver_source.hex": "e91a47b7c8b16e1a40a4da27aba091c0edc1da0ab5fff017117f2d738e451e9b",
+    "worker/candidate.hex": "b5579b654a6a10221613c27e3b5d28071e4a02724290379be1a0c0fce8b2bcd1",
+    "worker/witness.hex": "ad23cff5824c3af55009ee3e1cf81dca7168f72ce0127302432ffd3bf901874b",
+    "worker/receipt.hex": "fd1a4134fbfc037c06617504b5208316cec1fa5f3e3df9932a9bf67c0719636e",
+    "worker/dataset.hex": "8d162799471dbbaf5e3a9ca8cd190b5c60f4ccdf9e5716ec2ea91a32517fc8ce",
+    "worker/handoff.hex": "a3cf34a0c2eb33cbc574a0cbb033af46184135e19e55c6245cc8da5310b04bc0"
+  },
+  "checks": [
+    {
+      "case": "actual_two_cell_fixture",
+      "exit_code": 0,
+      "stdout": "{\"status\":\"pass\",\"scope\":\"research_fixture_v2_evidence\",\"binding_sha256\":\"25b09cfca2bb1f4f9584b3c8905f772556948041bacf3c83da11900340bfa57a\",\"candidate_sha256\":\"f6b53e66651b9073018aff4f24f502ad27b96008f33918b38f12a5fec525c7d3\",\"witness_sha256\":\"964d5c76b36ac5d4a2e8667e2a7e1d137b91716d8797c59dd343df3a339c0747\",\"receipt_sha256\":\"9892fc682565ec1d38f377ed860e3d3fb8c6da338be09908423b11daebca8bbe\",\"independent\":26,\"derived\":6,\"total\":32,\"normal_residual_max\":4.440892098500626e-16,\"residual_budget_ratio_max\":3.975579771639521e-6,\"grants_authority\":false}\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "case": "training_source",
+      "expected_error": "SourceMismatch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "HCSN hybrid evidence rejected: SourceMismatch\n",
+      "passed": true
+    },
+    {
+      "case": "receipt",
+      "expected_error": "IdentityMismatch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "HCSN hybrid evidence rejected: IdentityMismatch\n",
+      "passed": true
+    },
+    {
+      "case": "candidate",
+      "expected_error": "IdentityMismatch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "HCSN hybrid evidence rejected: IdentityMismatch\n",
+      "passed": true
+    },
+    {
+      "case": "tail_rehashed",
+      "expected_error": "InvalidWire",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "HCSN hybrid evidence rejected: InvalidWire\n",
+      "passed": true
+    },
+    {
+      "case": "head_rehashed",
+      "expected_error": "StationarityMismatch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "HCSN hybrid evidence rejected: StationarityMismatch\n",
+      "passed": true
+    },
+    {
+      "case": "cells_rehashed",
+      "expected_error": "InvalidWire",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "HCSN hybrid evidence rejected: InvalidWire\n",
+      "passed": true
+    },
+    {
+      "case": "hex_newline",
+      "expected_error": "noncanonical lowercase hex",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "noncanonical lowercase hex transport\n",
+      "passed": true
+    },
+    {
+      "case": "host_duplicate",
+      "expected_error": "host schema",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "host schema, duplicates or trailing fields\n",
+      "passed": true
+    },
+    {
+      "case": "host_lambda",
+      "expected_error": "admitted binding golden mismatch",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Python/Rust admitted binding golden mismatch\n",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "corruption probes use isolated temporary copies",
+    "host and worker generation occurred in one local process",
+    "Rust recomputes stationarity on supplied H/Y; no graph or derivative replay"
+  ]
+}

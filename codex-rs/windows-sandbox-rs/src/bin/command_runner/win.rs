@@ -10,6 +10,11 @@
 #![allow(unsafe_op_in_unsafe_fn)]
 
 mod cwd_junction;
+mod output;
+mod process_observation;
+
+use self::process_observation::ProcessObservation;
+use self::process_observation::observe_process;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -18,6 +23,7 @@ use codex_windows_sandbox::ConsoleMode;
 use codex_windows_sandbox::ErrorPayload;
 use codex_windows_sandbox::ErrorStage;
 use codex_windows_sandbox::ExitPayload;
+use codex_windows_sandbox::FilesystemPreparationRequest;
 use codex_windows_sandbox::FramedMessage;
 use codex_windows_sandbox::IPC_PROTOCOL_VERSION;
 use codex_windows_sandbox::LocalSid;
@@ -30,6 +36,7 @@ use codex_windows_sandbox::SpawnReady;
 use codex_windows_sandbox::SpawnRequest;
 use codex_windows_sandbox::StderrMode;
 use codex_windows_sandbox::StdinMode;
+use codex_windows_sandbox::UnqualifiedFilesystemPreparation;
 use codex_windows_sandbox::WindowsSandboxTokenMode;
 use codex_windows_sandbox::allow_null_device;
 use codex_windows_sandbox::create_readonly_token_with_caps_and_user_from;
@@ -40,19 +47,22 @@ use codex_windows_sandbox::get_current_token_for_restriction;
 use codex_windows_sandbox::hide_current_user_profile_dir;
 use codex_windows_sandbox::log_note;
 use codex_windows_sandbox::read_frame;
-use codex_windows_sandbox::read_handle_loop;
+use codex_windows_sandbox::require_qualified_windows_filesystem;
 use codex_windows_sandbox::spawn_process_with_pipes;
 use codex_windows_sandbox::to_wide;
 use codex_windows_sandbox::token_mode_for_permission_profile;
 use codex_windows_sandbox::write_frame;
 use std::ffi::OsStr;
 use std::fs::File;
+use std::os::windows::io::BorrowedHandle;
 use std::os::windows::io::FromRawHandle;
 use std::path::Path;
 use std::path::PathBuf;
 use std::ptr;
 use std::sync::Arc;
 use std::sync::Mutex as StdMutex;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::Foundation::ERROR_FILE_NOT_FOUND;
 use windows_sys::Win32::Foundation::GetLastError;
@@ -65,18 +75,19 @@ use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
 use windows_sys::Win32::Storage::FileSystem::OPEN_EXISTING;
 use windows_sys::Win32::System::Console::COORD;
 use windows_sys::Win32::System::Console::ResizePseudoConsole;
-use windows_sys::Win32::System::Threading::GetExitCodeProcess;
 use windows_sys::Win32::System::Threading::GetProcessId;
 use windows_sys::Win32::System::Threading::INFINITE;
 use windows_sys::Win32::System::Threading::MUTEX_ALL_ACCESS;
 use windows_sys::Win32::System::Threading::OpenMutexW;
 use windows_sys::Win32::System::Threading::PROCESS_INFORMATION;
 use windows_sys::Win32::System::Threading::TerminateProcess;
-use windows_sys::Win32::System::Threading::WaitForSingleObject;
 
 const READ_ACL_MUTEX_NAME: &str = "Local\\CodexSandboxReadAcl";
 const TERMINATION_WAIT_MS: u32 = 5_000;
-const WAIT_TIMEOUT: u32 = 0x0000_0102;
+
+#[cfg(test)]
+#[path = "win_boundary_tests.rs"]
+mod boundary_tests;
 
 struct IpcSpawnedProcess {
     log_dir: PathBuf,
@@ -85,10 +96,12 @@ struct IpcSpawnedProcess {
     stdout_handle: HANDLE,
     stderr_handle: HANDLE,
     stdin_handle: Option<HANDLE>,
+    _inactive_tty_input: Option<OwnedWinHandle>,
     conpty_owner: Option<codex_windows_sandbox::ConptyInstance>,
     hpc_handle: Option<HANDLE>,
     pipe_handles: Option<PipeSpawnHandles>,
     loader_diagnostic_token: Option<OwnedWinHandle>,
+    _filesystem_preparation: UnqualifiedFilesystemPreparation,
 }
 
 /// Small RAII wrapper for raw Win32 handles.
@@ -231,17 +244,54 @@ fn effective_cwd(req_cwd: &Path, log_dir: Option<&Path>) -> PathBuf {
 }
 
 fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
+    require_qualified_windows_filesystem()?;
     let log_dir = req.codex_home.clone();
     hide_current_user_profile_dir(req.codex_home.as_path());
+    let root_resolution = req
+        .root_resolution
+        .as_ref()
+        .context("runner: missing original root-resolution context")?;
+    let root_environment = root_resolution.request_environment(&req.env)?;
     let token_mode = token_mode_for_permission_profile(
         &req.permission_profile,
         &req.workspace_roots,
         &req.cwd,
-        &req.env,
+        &root_environment,
     )
     .context("resolve permission profile token mode")?;
+    let filesystem_roles = req
+        .filesystem_roles
+        .as_ref()
+        .context("runner: missing versioned filesystem role plan")?;
+    let permissions = codex_windows_sandbox::ResolvedWindowsSandboxPermissions::try_from_permission_profile_for_workspace_roots(
+        &req.permission_profile, &req.workspace_roots,
+    )?;
+    codex_windows_sandbox::validate_filesystem_plan_for_request(
+        codex_windows_sandbox::SandboxSetupRequest {
+            permissions: &permissions,
+            command_cwd: &req.cwd,
+            env_map: &req.env,
+            codex_home: &req.real_codex_home,
+            proxy_enforced: req.network_proxy_restricting_sid.is_some(),
+        },
+        root_resolution,
+        filesystem_roles,
+    )?;
+    let role = match token_mode {
+        WindowsSandboxTokenMode::ReadOnlyCapability => {
+            codex_windows_sandbox::FilesystemCapabilityRole::Read
+        }
+        WindowsSandboxTokenMode::WritableRootsCapability => {
+            codex_windows_sandbox::FilesystemCapabilityRole::Write
+        }
+    };
+    filesystem_roles.validate_transport_mirror(
+        role,
+        &req.cap_sids,
+        req.network_proxy_restricting_sid.as_deref(),
+    )?;
     let mut cap_psids: Vec<LocalSid> = Vec::new();
-    for sid in &req.cap_sids {
+    for sid in filesystem_roles.capability_sids(role) {
         cap_psids.push(
             LocalSid::from_string(sid)
                 .context("ConvertStringSidToSidW failed for capability SID")?,
@@ -266,6 +316,24 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         .map(LocalSid::as_ptr)
         .collect();
     let base = OwnedWinHandle::new(unsafe { get_current_token_for_restriction()? });
+    let preparation_request = || FilesystemPreparationRequest {
+        setup: codex_windows_sandbox::SandboxSetupRequest {
+            permissions: &permissions,
+            command_cwd: &req.cwd,
+            env_map: &req.env,
+            codex_home: &req.real_codex_home,
+            proxy_enforced: req.network_proxy_restricting_sid.is_some(),
+        },
+        root_resolution,
+        filesystem_roles,
+        role,
+        transport_identities: &req.cap_sids,
+        network_route: req.network_proxy_restricting_sid.as_deref(),
+    };
+    // SAFETY: base owns this live token during observation, which retains its own handle.
+    let borrowed_base = unsafe { BorrowedHandle::borrow_raw(base.raw() as _) };
+    let mut filesystem_preparation =
+        UnqualifiedFilesystemPreparation::observe_existing(preparation_request(), borrowed_base)?;
     let h_token = OwnedWinHandle::new(unsafe {
         match token_mode {
             WindowsSandboxTokenMode::ReadOnlyCapability => {
@@ -299,9 +367,11 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         !req.tty && req.use_private_desktop && matches!(console_mode, ConsoleMode::Detached);
 
     let mut conpty_owner = None;
+    let mut inactive_tty_input = None;
     let mut hpc_handle: Option<HANDLE> = None;
     let mut pipe_handles = None;
     let (pi, job, stdout_handle, stderr_handle, stdin_handle) = if req.tty {
+        filesystem_preparation.revalidate_for(preparation_request())?;
         let (pi, mut conpty) = codex_windows_sandbox::spawn_conpty_process_as_user(
             h_token.raw(),
             &req.command,
@@ -320,9 +390,10 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         let stdin_handle = if req.stdin_open {
             Some(input_write)
         } else {
-            unsafe {
-                CloseHandle(input_write);
-            }
+            // This pipe owns the ConPTY input transport, not a redirected
+            // process stdin. Keep the console alive while application input
+            // is disabled; the input loop still receives no writable handle.
+            inactive_tty_input = Some(OwnedWinHandle::new(input_write));
             None
         };
         (
@@ -338,6 +409,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         } else {
             StdinMode::Closed
         };
+        filesystem_preparation.revalidate_for(preparation_request())?;
         let spawned_pipes: PipeSpawnHandles = spawn_process_with_pipes(
             h_token.raw(),
             &req.command,
@@ -366,10 +438,12 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         stdout_handle,
         stderr_handle,
         stdin_handle,
+        _inactive_tty_input: inactive_tty_input,
         conpty_owner,
         hpc_handle,
         pipe_handles,
         loader_diagnostic_token: diagnose_loader.then_some(h_token),
+        _filesystem_preparation: filesystem_preparation,
     })
 }
 
@@ -378,9 +452,9 @@ fn spawn_output_reader(
     writer: Arc<StdMutex<File>>,
     handle: HANDLE,
     stream: OutputStream,
-    log_dir: Option<PathBuf>,
-) -> std::thread::JoinHandle<()> {
-    read_handle_loop(handle, move |chunk| {
+    root_exited: Option<Arc<AtomicBool>>,
+) -> std::thread::JoinHandle<std::io::Result<()>> {
+    output::read_output(handle, root_exited, move |chunk| {
         let msg = FramedMessage {
             version: IPC_PROTOCOL_VERSION,
             message: Message::Output {
@@ -390,14 +464,10 @@ fn spawn_output_reader(
                 },
             },
         };
-        if let Ok(mut guard) = writer.lock()
-            && let Err(err) = write_frame(&mut *guard, &msg)
-        {
-            log_note(
-                &format!("runner output write failed: {err}"),
-                log_dir.as_deref(),
-            );
-        }
+        let mut guard = writer
+            .lock()
+            .map_err(|_| std::io::Error::other("runner output pipe lock poisoned"))?;
+        write_frame(&mut *guard, &msg).map_err(|error| std::io::Error::other(error.to_string()))
     })
 }
 
@@ -526,6 +596,15 @@ fn spawn_input_loop(
                 Message::Error { .. } => {}
             }
         }
+        // Losing the owner's control transport is not CloseStdin. End only
+        // this runner's job; the existing normal-exit descendant policy still
+        // makes this a no-op after preserve_descendants has committed.
+        if let Err(error) = job.terminate() {
+            log_note(
+                &format!("runner control transport closed; owned job termination failed: {error}"),
+                log_dir.as_deref(),
+            );
+        }
         if let Some(handle) = stdin_handle {
             unsafe {
                 CloseHandle(handle);
@@ -619,18 +698,22 @@ pub fn main() -> Result<()> {
         return Err(err);
     }
     let log_dir_owned = log_dir.map(Path::to_path_buf);
+    let root_exited = Arc::new(AtomicBool::new(false));
+    // A pipe descendant may retain inherited writers after the root exits.
+    // ConPTY keeps its existing close-console and read-to-EOF sequence.
+    let pipe_exit_signal = (!req.tty).then(|| Arc::clone(&root_exited));
     let out_thread = spawn_output_reader(
         Arc::clone(&pipe_write),
         stdout_handle,
         OutputStream::Stdout,
-        log_dir_owned.clone(),
+        pipe_exit_signal.clone(),
     );
     let err_thread = if stderr_handle != windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE {
         Some(spawn_output_reader(
             Arc::clone(&pipe_write),
             stderr_handle,
             OutputStream::Stderr,
-            log_dir_owned.clone(),
+            pipe_exit_signal,
         ))
     } else {
         None
@@ -646,39 +729,40 @@ pub fn main() -> Result<()> {
     );
 
     let timeout = req.timeout_ms.map(|ms| ms as u32).unwrap_or(INFINITE);
-    let wait_res = unsafe { WaitForSingleObject(pi.hProcess, timeout) };
-    let timed_out = wait_res == WAIT_TIMEOUT;
-    let child_stopped = if timed_out {
-        terminate_job_or_process(&job, pi.hProcess, log_dir);
-        let termination_wait = unsafe { WaitForSingleObject(pi.hProcess, TERMINATION_WAIT_MS) };
-        if termination_wait == WAIT_TIMEOUT {
-            log_note(
-                "runner root process did not exit after termination",
-                log_dir,
-            );
-            false
-        } else {
-            true
+    let (timed_out, raw_exit) = {
+        // Borrow only this original PI while its owner still holds the handle.
+        let process = unsafe { BorrowedHandle::borrow_raw(pi.hProcess as _) };
+        match observe_process(process, timeout)? {
+            ProcessObservation::Exited(code) => {
+                if let Err(err) = job.preserve_descendants() {
+                    log_note(
+                        &format!("runner failed to preserve descendants after root exit: {err}"),
+                        log_dir,
+                    );
+                }
+                (false, code)
+            }
+            ProcessObservation::Pending => {
+                terminate_job_or_process(&job, pi.hProcess, log_dir);
+                match observe_process(process, TERMINATION_WAIT_MS)? {
+                    ProcessObservation::Exited(code) => (true, code),
+                    ProcessObservation::Pending => {
+                        log_note(
+                            "runner root process did not exit after termination",
+                            log_dir,
+                        );
+                        anyhow::bail!("runner root process did not exit after termination");
+                    }
+                }
+            }
         }
-    } else {
-        if let Err(err) = job.preserve_descendants() {
-            log_note(
-                &format!("runner failed to preserve descendants after root exit: {err}"),
-                log_dir,
-            );
-        }
-        true
     };
 
-    let exit_code: i32;
+    root_exited.store(/*val*/ true, Ordering::Release);
+
+    // Keep the timeout UI code distinct from the actual observed root exit.
+    let exit_code = if timed_out { 128 + 64 } else { raw_exit as i32 };
     unsafe {
-        if timed_out {
-            exit_code = 128 + 64;
-        } else {
-            let mut raw_exit: u32 = 1;
-            GetExitCodeProcess(pi.hProcess, &mut raw_exit);
-            exit_code = raw_exit as i32;
-        }
         if pi.hThread != 0 {
             CloseHandle(pi.hThread);
         }
@@ -692,16 +776,20 @@ pub fn main() -> Result<()> {
     }
     drop(conpty_owner.take());
 
-    if child_stopped {
-        if out_thread.join().is_err() {
-            log_note("runner stdout reader thread panicked", log_dir);
-        }
-        if let Some(thread) = err_thread
-            && thread.join().is_err()
-        {
-            log_note("runner stderr reader thread panicked", log_dir);
-        }
-    }
+    let stdout_result = out_thread
+        .join()
+        .map_err(|_| anyhow::anyhow!("runner stdout reader thread panicked"))
+        .and_then(|result| result.context("runner stdout reader failed"));
+    let stderr_result = err_thread.map_or(Ok(()), |thread| {
+        thread
+            .join()
+            .map_err(|_| anyhow::anyhow!("runner stderr reader thread panicked"))
+            .and_then(|result| result.context("runner stderr reader failed"))
+    });
+    // Join both readers before reporting any failure; never acknowledge a
+    // successful capture after a read or output-frame write failed.
+    stdout_result?;
+    stderr_result?;
 
     if exit_code == STATUS_DLL_INIT_FAILED
         && let Some(pipes) = ipc_spawn.pipe_handles.as_ref()

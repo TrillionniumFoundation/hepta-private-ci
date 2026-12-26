@@ -120,6 +120,11 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
     if rows.len() < plan.minimum_rows {
         return Err(OpeError::InsufficientRows);
     }
+    let count = i128::try_from(rows.len()).map_err(|_| OpeError::Arithmetic)?;
+    let minimum_ess = i128::from(plan.minimum_ess.raw());
+    let requires_uniform_ratios = minimum_ess == count * SCALE;
+    let mut first_ratio = None;
+    let mut uniform_ratios = true;
     let mut ordered: Vec<_> = rows.iter().collect();
     ordered.sort_by(|left, right| left.decision_id.cmp(&right.decision_id));
     let mut prior = None;
@@ -144,16 +149,23 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
             return Err(OpeError::DuplicateDecision);
         }
         prior = Some(&row.decision_id);
-        let (weight, weighted_outcome, dr, row_digest) = estimate_row(plan, row)?;
-        weight_sum = checked_add(weight_sum, weight)?;
+        let estimate = estimate_row(plan, row)?;
+        if requires_uniform_ratios {
+            let first = first_ratio.get_or_insert(estimate.propensity);
+            uniform_ratios &= estimate.propensity.same_positive_ratio(*first);
+        }
+        weight_sum = checked_add(weight_sum, estimate.weight)?;
         weight_square_sum = checked_add(
             weight_square_sum,
-            weight.checked_mul(weight).ok_or(OpeError::Arithmetic)?,
+            estimate
+                .weight
+                .checked_mul(estimate.weight)
+                .ok_or(OpeError::Arithmetic)?,
         )?;
-        weighted_outcome_sum = checked_add(weighted_outcome_sum, weighted_outcome)?;
-        dr_sum = checked_add(dr_sum, dr)?;
-        max_weight = max_weight.max(weight);
-        digest_bytes.extend_from_slice(row_digest.as_array());
+        weighted_outcome_sum = checked_add(weighted_outcome_sum, estimate.weighted_outcome)?;
+        dr_sum = checked_add(dr_sum, estimate.doubly_robust)?;
+        max_weight = max_weight.max(estimate.weight);
+        digest_bytes.extend_from_slice(estimate.digest.as_array());
     }
     if weight_sum == 0 || weight_square_sum == 0 {
         return Err(OpeError::InsufficientSupport);
@@ -164,11 +176,12 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
             .ok_or(OpeError::Arithmetic)?,
         weight_square_sum,
     )?;
-    // A rounded report must not admit an exact ratio below the support floor.
-    if ess.floor < i128::from(plan.minimum_ess.raw()) {
+    // A rounded report cannot satisfy the support floor. At the maximum ESS
+    // of one per row, Cauchy's equality condition also requires exactly equal
+    // positive propensity ratios; rounded row weights can hide a difference.
+    if ess.floor < minimum_ess || !uniform_ratios {
         return Err(OpeError::InsufficientSupport);
     }
-    let count = i128::try_from(rows.len()).map_err(|_| OpeError::Arithmetic)?;
     let ips = fixed(round_ratio(weighted_outcome_sum, count)?)?;
     let snips = fixed(round_ratio(
         weighted_outcome_sum
@@ -200,7 +213,39 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
     })
 }
 
-fn estimate_row(plan: &OpePlan, row: &OpeRow) -> Result<(i128, i128, i128, Digest32), OpeError> {
+#[derive(Clone, Copy)]
+pub(super) struct PropensityRatio {
+    evaluation: u64,
+    behavior: u64,
+}
+
+impl PropensityRatio {
+    pub(super) fn new(evaluation: ProbabilityQ32, behavior: ProbabilityQ32) -> Self {
+        Self {
+            evaluation: evaluation.raw(),
+            behavior: behavior.raw(),
+        }
+    }
+
+    pub(super) fn same_positive_ratio(self, other: Self) -> bool {
+        self.evaluation != 0
+            && other.evaluation != 0
+            && self.behavior != 0
+            && other.behavior != 0
+            && u128::from(self.evaluation) * u128::from(other.behavior)
+                == u128::from(other.evaluation) * u128::from(self.behavior)
+    }
+}
+
+struct RowEstimate {
+    weight: i128,
+    weighted_outcome: i128,
+    doubly_robust: i128,
+    digest: Digest32,
+    propensity: PropensityRatio,
+}
+
+fn estimate_row(plan: &OpePlan, row: &OpeRow) -> Result<RowEstimate, OpeError> {
     if !row.complete_candidates {
         return Err(OpeError::IncompleteCandidates);
     }
@@ -279,7 +324,16 @@ fn estimate_row(plan: &OpePlan, row: &OpeRow) -> Result<(i128, i128, i128, Diges
         round_ratio(direct_sum, SCALE)?,
         round_ratio(weight * residual, SCALE)?,
     )?;
-    Ok((weight, weighted_outcome, dr, Digest32::of_bytes(&bytes)))
+    Ok(RowEstimate {
+        weight,
+        weighted_outcome,
+        doubly_robust: dr,
+        digest: Digest32::of_bytes(&bytes),
+        propensity: PropensityRatio::new(
+            chosen.evaluation_probability,
+            chosen.behavior_probability,
+        ),
+    })
 }
 
 fn checked_add(left: i128, right: i128) -> Result<i128, OpeError> {

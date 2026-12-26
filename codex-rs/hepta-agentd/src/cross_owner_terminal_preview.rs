@@ -1,4 +1,4 @@
-//! Read-only use of the exact owner-published payload after cross-owner admission.
+//! Exact owner-published predictions after cross-owner admission.
 use std::fs::File;
 use std::sync::Arc;
 
@@ -20,8 +20,11 @@ use super::validation::compatibility_manifest;
 use crate::AgentdSharedReplayHostV1;
 use crate::IntuitionPolicyLearningSink;
 
-/// This model produces DENY_ALL predictions only. The recorded FinalUse binding
-/// is an obligation for a separate effect boundary, never a claim or dispatch.
+#[path = "cross_owner_terminal_use.rs"]
+mod final_use;
+
+/// Predictions remain DENY_ALL. `predict` is read-only; `consume_prediction`
+/// additionally consumes a token from the original recipient FinalUse owner.
 pub struct CrossOwnerTerminalPreviewV1 {
     admission: PreparedCrossOwnerTerminalReuseV1,
     model: LoadedTabularOperatorV1,
@@ -62,7 +65,14 @@ impl PreparedCrossOwnerTerminalReuseV1 {
         admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
     ) -> Result<CrossOwnerTerminalPreviewV1, CrossOwnerTerminalReuseErrorV1> {
         let current = self
-            .with_current_admission(host, recipient_policy, learning, owner, admission, Ok)
+            .with_current_admission(
+                host,
+                recipient_policy,
+                learning,
+                owner,
+                admission,
+                |current, _now| Ok(current),
+            )
             .await?;
         let validated = &self
             .request
@@ -104,7 +114,7 @@ impl PreparedCrossOwnerTerminalReuseV1 {
             learning,
             owner,
             admission,
-            |current| Ok(cache.with_current(current, |_| ())?),
+            |current, now| Ok(cache.with_current(current, now, |_| ())?),
         )
         .await?;
         Ok(CrossOwnerTerminalPreviewV1 {
@@ -166,7 +176,10 @@ impl CrossOwnerTerminalPreviewV1 {
                 learning,
                 owner,
                 admission,
-                |current| Ok(cache.with_current(current, |_| self.model.predict(sensor, action))??),
+                |current, now| {
+                    Ok(cache
+                        .with_current(current, now, |_| self.model.predict(sensor, action))??)
+                },
             )
             .await?;
         if prediction.authority.grants_any() {

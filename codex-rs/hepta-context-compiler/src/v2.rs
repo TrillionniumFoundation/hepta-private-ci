@@ -1908,6 +1908,12 @@ impl ContextDeliveryReceiptV2 {
         self.revocation_epoch
     }
 
+    /// Time attested by the provider delivery verifier.
+    #[must_use]
+    pub const fn provider_recorded_at_unix_ms(&self) -> u64 {
+        self.provider_recorded_at_unix_ms
+    }
+
     #[must_use]
     pub const fn disposition(&self) -> ContextDeliveryDispositionV2 {
         self.disposition

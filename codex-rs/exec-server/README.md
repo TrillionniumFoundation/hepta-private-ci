@@ -122,10 +122,15 @@ by `stream_id`.
 
 Each connection follows this sequence:
 
-1. Send `initialize`.
-2. Wait for the `initialize` response.
+1. Send `initialize`, declaring `processExitObservationV1: true` for process access.
+2. Wait for the response and require its `processExitObservationV1: true` acknowledgement.
 3. Send `initialized`.
 4. Call process or filesystem RPCs.
+
+Older clients may initialize a new filesystem-only session without the field.
+That connection cannot use any `process/*` method or resume an existing session.
+Missing or false confirmation is not a process exit, cleanup acknowledgement,
+or permission to start a replacement process.
 
 Requests run sequentially by default. Pass `--concurrent-requests <COUNT>` to
 enable concurrent processing.
@@ -133,8 +138,11 @@ enable concurrent processing.
 If the server receives any notification other than `initialized`, it replies
 with an error using request id `-1`.
 
-If the websocket connection closes, the server terminates any remaining managed
-processes for that client connection.
+A disconnected connection detaches its session. The existing production session
+retention window is 30 seconds; a confirmed client can resume the same retained
+session before it expires. Session expiry and explicit server shutdown retain
+their existing cleanup behavior. Neither is proof of a known native exit, and
+these in-memory records do not survive a server restart.
 
 ## API
 
@@ -146,7 +154,8 @@ Request params:
 
 ```json
 {
-  "clientName": "my-client"
+  "clientName": "my-client",
+  "processExitObservationV1": true
 }
 ```
 
@@ -155,6 +164,7 @@ Response:
 ```json
 {
   "sessionId": "00000000-0000-4000-8000-000000000001",
+  "processExitObservationV1": true,
   "environmentInfo": {
     "shell": { "name": "bash", "path": "/bin/bash" },
     "cwd": "file:///workspace"
@@ -222,6 +232,8 @@ Behavior notes:
 - Non-PTY processes reject writes unless `pipeStdin` is `true`.
 - Output is streamed asynchronously via `process/output`.
 - Exit is reported asynchronously via `process/exited`.
+- Losing the original native exit observation emits `process/indeterminate`;
+  it does not report an exit code or authorize reusing the process ID.
 
 ### `process/read`
 
@@ -259,6 +271,32 @@ Response:
 }
 ```
 
+When the original exit observer is lost, a read returns `exited: false`,
+`exitCode: null`, and `closed: false`, plus an optional field such as:
+
+```json
+"indeterminate": { "seq": 2, "reason": "exitObservationLost" }
+```
+
+The sequence identifies the actual retained unknown-observation event. It is
+not inferred from a gap in output. A paginated output response can end before
+that sequence. A complete replay must account for that exact event and every
+remaining output sequence; it cannot use an unknown status to fill other gaps.
+The field is omitted for normal processes, preserving their previous wire shape.
+`closed: true` requires an observed exit code and output EOF. A transport failure
+may be reported in `failure`, but is not evidence for either fact. Previously
+observed exit codes, including `-1`, remain actual codes after a later failure.
+
+A client-side replay or transport diagnostic does not discard the original
+process route. Reads on the same usable connection and later lifecycle
+notifications remain available. The first diagnostic is retained while actual
+exit and output-close observations are recorded separately. Recording those
+facts never advances over missing output or invents replay events. A route can
+be removed after its ordered close, or after a failed replay is followed by
+independently validated terminal evidence for that same process. A cancellation,
+start error, termination acknowledgement, or handle unregister request alone
+does not establish those facts.
+
 ### `process/write`
 
 Writes raw bytes to a running process stdin.
@@ -286,6 +324,9 @@ Behavior notes:
 
 - Writes to an unknown `processId` are rejected.
 - Writes to a non-PTY process are rejected unless it started with `pipeStdin`.
+- An indeterminate process rejects new stdin writes. Retrying a previously
+  accepted `writeId` only acknowledges that original write and does not enqueue
+  the bytes again.
 
 ### `process/terminate`
 
@@ -314,6 +355,27 @@ If the process is already unknown or already removed, the server responds with:
   "running": false
 }
 ```
+
+A successful termination response acknowledges a cleanup request on the
+original handle; it does not certify native exit. Unknown exit observation,
+output EOF alone, a failed Read RPC, and a lost cleanup acknowledgement do not
+release a retained process owner or make its ID reusable. The ordinary exited
+retention timer starts only after both an actual exit and output closure.
+These guarantees apply while the owning server/session runtime remains retained;
+there is no durable process fence or recovery owner across server restart.
+
+Core unified execution retains the same process entry and reserved ID on an
+unconfirmed exit. Its LRU policy cannot free capacity using a cleanup ACK, and
+new execution is refused while an unconfirmed failure is retained. Confirming
+cleanup uses the existing 150 ms grace period for one retained Read and observing
+the same handle under one absolute deadline. This does not add a timeout to the
+cleanup request itself. The command item can finish as failed with a null exit
+code without asserting that its process exited. That canonical completed item
+has no legacy `ExecCommandEnd` projection: the legacy event requires an integer
+exit code, so emitting it would invent an observation. Legacy-only consumers
+must not interpret the absence of an end event as permission to reuse a process.
+MCP closes its failed transport
+without treating an unknown exit or disconnected event stream as native EOF.
 
 ## Notifications
 
@@ -356,7 +418,52 @@ Params:
 
 `sandboxDenied` lets streaming clients preserve executor-side sandbox denial
 detection without issuing a final `process/read` request. Clients recover it
-with `process/read` when an older server omits the field.
+with `process/read` if a confirmed peer omits the optional field.
+
+### `process/indeterminate`
+
+The original native exit observer ended without an exit status:
+
+```json
+{
+  "processId": "proc-1",
+  "seq": 2,
+  "reason": "exitObservationLost"
+}
+```
+
+The event shares the process sequence with output and known-exit events. The
+server retains the same owner, output, and process ID, and accepts cleanup on
+that handle. It does not emit `process/exited` or `process/closed` for this loss.
+Output may still arrive; there is no automatic restart or replacement process.
+
+Process access requires both sides to confirm `processExitObservationV1` during
+initialization. An older client ignores this notification but can mistake its
+sequence for a recovery gap and then synthesize a terminal failure. Therefore
+the server refuses its process calls before creating a process, and refuses an
+undeclared resume before attaching to the retained session. Filesystem calls on
+a new legacy session retain their existing behavior.
+
+An updated client refuses an absent or false acknowledgement before sending
+`initialized` or starting a process. This also prevents it from accepting a
+fabricated `-1` from an older server as if that server supported the contract.
+The reader continues draining during initialization so an early notification
+burst cannot block the acknowledgement. It does not publish unconfirmed process
+notifications or invoke their network-policy decider. After a successful resume,
+the existing retained `process/read` restores the sequence from the same owner;
+its existing retention and gap checks still apply. A missing or false response,
+a different session ID, or a failed initialization leaves that connection's
+process-observation gate closed. An explicit resume also checks the requested
+session ID before caching any returned ID, including on a fresh client without
+a previously cached session. An updated Rust client rejects the whole connection
+when the acknowledgement is absent or false, so that client cannot use filesystem
+RPCs against an unconfirmed older server. This differs from an older client's
+new filesystem-only session on an updated server.
+The known-exit message shape and real codes, including `-1`, remain unchanged
+between confirmed peers. This compatibility declaration is not an authorization
+credential and does not upgrade an old peer. This exec-server protocol is
+separate from app-server's process capability negotiation and its generated
+app-server schemas.
 
 ### `process/closed`
 
@@ -382,6 +489,8 @@ for invalid or unavailable paths. Native absolute path strings are rejected;
 callers must convert them to `file:` URIs before sending requests:
 
 - `fs/readFile`
+- `fs/readFileAuthorized` (bounded reads with a required sandbox and the
+  `stableHandleAuthorizedRead` capability)
 - `fs/open`, `fs/readBlock`, and `fs/close` (internal transport for
   `ExecutorFileSystem::read_file_stream`)
 - `fs/writeFile`
@@ -392,11 +501,26 @@ callers must convert them to `file:` URIs before sending requests:
 - `fs/remove`
 - `fs/copy`
 
-Each filesystem request accepts an optional `sandbox` object. When `sandbox`
-contains a `ReadOnly` or `WorkspaceWrite` policy, the operation runs in a
+Ordinary filesystem requests accept an optional `sandbox` object; authorized
+reads require one. When an ordinary request contains a `ReadOnly` or
+`WorkspaceWrite` policy, the operation runs in a
 hidden helper process launched from the top-level `codex` executable and
 prepared through the shared sandbox transform path. Helper requests and
 responses are passed over stdin/stdout.
+
+Authorized reads keep the initial file descriptor alive while admitting a
+second descriptor against the resolved physical path and permission policy.
+The Linux implementation uses `O_PATH` for both path opens without opening an
+unchecked object for I/O. Only a private descriptor already proved regular is
+converted through its kernel proc link to a readable handle and checked again;
+the conversion never falls back to opening the caller's path.
+Linux requires a successful runtime probe of `openat2` link-resolution flags,
+descriptor paths, mount identity, and single-link regular-file checks; a kernel
+without these primitives advertises no capability and rejects the operation.
+Namespace, mount, device/inode and physical-path mismatches reject admission.
+Reads after admission use only the admitted descriptor, so later replacement or
+hardlink creation does not redirect an authorized read. Linux checks link count
+after opening; this does not provide Darwin's atomic `O_UNIQUE` semantics.
 
 ## Errors
 
@@ -405,6 +529,18 @@ The server returns JSON-RPC errors with these codes:
 - `-32600`: invalid request
 - `-32602`: invalid params
 - `-32603`: internal error
+- `-32005`: filesystem execution is unsupported; current helper and remote clients preserve the error kind without interpreting message text.
+
+Authorized-read permission and bound failures retain these existing codes and
+carry version-1 metadata identifying `fs/readFileAuthorized` and the failure
+kind (`permissionDenied` or `boundExceeded`). Clients recognize that metadata
+only when its method, version, kind, and error code agree, then return a fixed
+redacted error. Unrecognized metadata keeps the legacy error handling.
+
+For compatibility with older authorized-read peers, clients also accept the
+legacy `-32012` bound code as a fixed `InvalidData` error. Current servers do
+not emit that code. The existing exact-message `-32603` bound fallback remains;
+neither compatibility path forwards arbitrary remote error messages.
 
 Typical error cases:
 
@@ -444,8 +580,8 @@ provider from Codex auth state before starting remote mode.
 Initialize:
 
 ```json
-{"id":1,"method":"initialize","params":{"clientName":"example-client"}}
-{"id":1,"result":{"sessionId":"00000000-0000-4000-8000-000000000001","environmentInfo":{"shell":{"name":"bash","path":"/bin/bash"},"cwd":"file:///tmp"}}}
+{"id":1,"method":"initialize","params":{"clientName":"example-client","processExitObservationV1":true}}
+{"id":1,"result":{"sessionId":"00000000-0000-4000-8000-000000000001","processExitObservationV1":true,"environmentInfo":{"shell":{"name":"bash","path":"/bin/bash"},"cwd":"file:///tmp"}}}
 {"method":"initialized","params":{}}
 ```
 

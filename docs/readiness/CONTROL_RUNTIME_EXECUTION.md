@@ -323,3 +323,46 @@ global revocation frontier. Existing host authorization and generation checks
 remain required before and after the read. Context bytes exclude the planning
 metadata to avoid a self-referential digest; the host separately bounds the final
 response envelope. Neither helper grants effects or proves long-term improvement.
+
+## Typed global host qualification and recovery
+
+The current typed qualification entry is GlobalControlHostV1::open(evidence,
+already_open_PlannerStoreV1, authority, owner_trust). It accepts the host's
+preconfigured signed store instead of reopening an independent path-based writer.
+It is not constructed by the default daemon. Current product composition,
+production writer activation and owner_native_ops remain unchanged.
+
+The source flow is: actual Fleet allocation and signed AuthBus/Evidence admission,
+exact owner/snapshot/resource binding, current NDU evaluation, complete sealed
+decision, then one signed checkpoint containing decision, operation result and
+optional selection. The exact resource reservation digest distinguishes equal-
+feasibility budgets. Separate wall-clock and monotonic expiries are both checked.
+
+A repeated committed plan identity returns its durable digest before replay
+consumption. committed_plan_receipt and selected_plan_digest both borrow the host
+mutably and return Result<Option<Digest32>, GlobalControlHostError>. A query is
+not an execution receipt or a second operation. Failure after admission but before
+signed commit is fail-closed; the typed qualification path does not establish
+ControlRuntimeOwner publication/restart recovery.
+
+Explicit import handles the two legacy planner.state formats, HCPSTR01 and
+HCPSTR02, while distinguishing signed active.hcp framing with the same first
+header. It retains the old private no-follow planner.lock through signed commit,
+checks complete old bytes and revocation floors, and never writes the legacy
+source or provisions trust. Corruption, replacement, missing initialization and
+indeterminate commit remain errors. Current signed-store backup/anchor protections
+remain authoritative.
+
+New source regressions cover exact-budget identity, backwards monotonic time,
+isolated selection, operation-result referents, signed batch publication, old-lock
+exclusion and both legacy formats. The four original global-host obligations are
+carried by the current global_control_tests module. Registered test identities are
+not native or target-host PASS receipts.
+
+The restored control-runtime-qualification workflow separately records exact
+source and deterministic merge identities. Its original seven-package format,
+locked all-target check and strict Clippy, six package tests with retries disabled,
+closed caller set, semantic/map verification and clean tracked state must actually
+pass. Map identity refresh uses a real source commit and preserves prior execution
+claims. Product construction, physical dispatch/terminal qualification,
+independent acceptance, activation and release remain separate.

@@ -1,0 +1,305 @@
+{
+  "schema": "hepta-historical-metrics-verification-v1",
+  "status": "pass",
+  "script_sha256": "b69dfc119803fe4369400e79be7a674c42c0820caf8ef3b0c244f49adfd36244",
+  "source_receipts_sha256": "7871e2f20750a5f3b8f3f73da2437c0e9274899acfda61afb04402843b0962a3",
+  "speech": {
+    "summary_rows": 60,
+    "matched_rows": 24,
+    "max_arithmetic_error": 2.7929047963226594e-16,
+    "candidate_manifest_seal_matches": 237,
+    "selected": [
+      {
+        "arch": "literal",
+        "method": "keep",
+        "rung": 3,
+        "avg": {
+          "old": 0.8877777777777777,
+          "A": 0.7163461538461539,
+          "B": 0.6621794871794872,
+          "C": 0.3696933010492332
+        },
+        "passes": 0,
+        "quality_gate": false,
+        "third_domain_gate": false,
+        "median_cold_s": 11.726453613001468
+      },
+      {
+        "arch": "literal",
+        "method": "bp",
+        "rung": 3,
+        "avg": {
+          "old": 0.8733333333333334,
+          "A": 0.8371794871794872,
+          "B": 0.7842948717948716,
+          "C": 0.39063761097659405
+        },
+        "passes": 3,
+        "quality_gate": true,
+        "third_domain_gate": false,
+        "median_cold_s": 18.014647683997282
+      },
+      {
+        "arch": "literal",
+        "method": "ridge",
+        "rung": 3,
+        "avg": {
+          "old": 0.8811111111111112,
+          "A": 0.8682692307692307,
+          "B": 0.8121794871794871,
+          "C": 0.3632633844498252
+        },
+        "passes": 3,
+        "quality_gate": true,
+        "third_domain_gate": false,
+        "median_cold_s": 11.956715425000766
+      },
+      {
+        "arch": "literal",
+        "method": "lm_joint",
+        "rung": 3,
+        "avg": {
+          "old": 0.8855555555555554,
+          "A": 0.8496794871794872,
+          "B": 0.7967948717948717,
+          "C": 0.3991592682270648
+        },
+        "passes": 3,
+        "quality_gate": true,
+        "third_domain_gate": false,
+        "median_cold_s": 18.9016593510014
+      }
+    ],
+    "lm_vs_bp": {
+      "arch": "literal",
+      "method": "lm_joint",
+      "comparator": "bp",
+      "editor_rung": 3,
+      "comparator_rung": 3,
+      "cold_ratio": 1.0492383577277542,
+      "seconds": [
+        18.9016593510014,
+        18.014647683997282
+      ],
+      "paired": {
+        "old": {
+          "mean": 0.012222222222222226,
+          "ci": [
+            -0.0011111111111111061,
+            0.02888888888888889
+          ]
+        },
+        "A": {
+          "mean": 0.012499999999999995,
+          "ci": [
+            -0.0009615384615384612,
+            0.025961538461538463
+          ]
+        },
+        "B": {
+          "mean": 0.012499999999999994,
+          "ci": [
+            -0.00032051282051282246,
+            0.024679487179487168
+          ]
+        },
+        "C": {
+          "mean": 0.008521657250470811,
+          "ci": [
+            -0.026035781544256117,
+            0.04355108286252353
+          ]
+        }
+      },
+      "additional_common_seconds_before_20pct_limit": -22.449706019017867,
+      "warm_ratio": 1.1193195671668072,
+      "supported": false
+    }
+  },
+  "image_text": {
+    "max_arithmetic_error": 1.1102230246251565e-16,
+    "frozen_neural_models": 9,
+    "checkpoint_count": 27,
+    "matching_source_code": [
+      "confirm.py",
+      "fit.py",
+      "network.py",
+      "population_mixer.py",
+      "prepare.py",
+      "report.py",
+      "score.py"
+    ],
+    "counts": [
+      6308,
+      742,
+      964,
+      2099
+    ],
+    "parameter_counts": {
+      "literal": [
+        201800
+      ],
+      "smooth": [
+        201800
+      ],
+      "sdpa": [
+        198720
+      ]
+    },
+    "UCM": {
+      "means": {
+        "linear": 0.6404383332139842,
+        "literal": 0.6045630918720905,
+        "smooth": 0.6026288364009004,
+        "sdpa": 0.6025582114355634
+      },
+      "contrasts": {
+        "literal-minus-linear": {
+          "difference": -0.03587524134189378,
+          "caption_cluster_ci95": [
+            -0.09089031493895974,
+            0.014574214632552436
+          ]
+        },
+        "literal-minus-smooth": {
+          "difference": 0.0019342554711900132,
+          "caption_cluster_ci95": [
+            -0.009394159522864489,
+            0.013541263149402726
+          ]
+        },
+        "literal-minus-sdpa": {
+          "difference": 0.002004880436526944,
+          "caption_cluster_ci95": [
+            -0.012157570259079062,
+            0.018006558740019916
+          ]
+        }
+      },
+      "first_all_seed_targets": {
+        "linear": {
+          "step": 0,
+          "min_concordance": 0.6404383332139842,
+          "mean_end_to_end_upper_s": 43.68824662499901
+        },
+        "literal": null,
+        "smooth": null,
+        "sdpa": null
+      },
+      "specific_pass": false
+    },
+    "scope": "aggregate/selection/identity audit; image checkpoint archive was not replayed"
+  },
+  "query": {
+    "finite_witnesses": 180,
+    "all_fp32_identical": true,
+    "maxima": {
+      "moment_residual": 6.196316348905384e-09,
+      "recorded_messages": 1.6531914726058972e-15,
+      "recorded_probabilities": 1.6531914726058972e-15,
+      "recorded_gap": 1.6529336392277809e-15,
+      "primal_vs_twice_dual_bound": 1.4786880053740958e-11
+    },
+    "primary": [
+      {
+        "grid": 129,
+        "errors": {
+          "moment_residual": 1.5276668818842154e-13,
+          "recorded_messages": 0.0,
+          "recorded_probabilities": 0.0,
+          "recorded_gap": 0.0,
+          "primal_vs_twice_dual_bound": 1.9984014443252818e-15
+        },
+        "fp32_identical": true,
+        "gap": 0.3687503766792956,
+        "probabilities": [
+          0.8674054518026336,
+          0.49865507512333807
+        ]
+      },
+      {
+        "grid": 257,
+        "errors": {
+          "moment_residual": 4.517275442594837e-12,
+          "recorded_messages": 0.0,
+          "recorded_probabilities": 0.0,
+          "recorded_gap": 0.0,
+          "primal_vs_twice_dual_bound": 1.0232925617970068e-12
+        },
+        "fp32_identical": true,
+        "gap": 0.37054776277753654,
+        "probabilities": [
+          0.8774580902738203,
+          0.5069103274962837
+        ]
+      },
+      {
+        "grid": 513,
+        "errors": {
+          "moment_residual": 0.0,
+          "recorded_messages": 0.0,
+          "recorded_probabilities": 0.0,
+          "recorded_gap": 0.0,
+          "primal_vs_twice_dual_bound": 1.2212453270876722e-15
+        },
+        "fp32_identical": true,
+        "gap": 0.3729985399886884,
+        "probabilities": [
+          0.8757659160806053,
+          0.5027673760919169
+        ]
+      }
+    ],
+    "strict_interior": [
+      {
+        "cutoff": 67.44151539160374,
+        "errors": {
+          "moment_residual": 2.8421709430404007e-13,
+          "recorded_messages": 0.0,
+          "recorded_probabilities": 0.0,
+          "recorded_gap": 0.0,
+          "primal_vs_twice_dual_bound": 3.885780586188048e-16
+        },
+        "fp32_identical": true,
+        "gap": 0.37103311974970565,
+        "probabilities": [
+          0.8769043108248697,
+          0.5058711910751641
+        ]
+      },
+      {
+        "cutoff": 68.44151539060374,
+        "errors": {
+          "moment_residual": 1.0249578963339445e-12,
+          "recorded_messages": 0.0,
+          "recorded_probabilities": 0.0,
+          "recorded_gap": 0.0,
+          "primal_vs_twice_dual_bound": 3.1086244689504383e-15
+        },
+        "fp32_identical": true,
+        "gap": 0.3446456747080514,
+        "probabilities": [
+          0.8930180107442399,
+          0.5483723360361885
+        ]
+      },
+      {
+        "cutoff": 70.44151539060374,
+        "errors": {
+          "moment_residual": 2.575717417130363e-13,
+          "recorded_messages": 0.0,
+          "recorded_probabilities": 0.0,
+          "recorded_gap": 0.0,
+          "primal_vs_twice_dual_bound": 2.220446049250313e-15
+        },
+        "fp32_identical": true,
+        "gap": 0.2722498426720108,
+        "probabilities": [
+          0.9287811938425177,
+          0.6565313511705069
+        ]
+      }
+    ],
+    "scope": "recomputed financial readouts with frozen financial reference; independently checked supplied primal probabilities and finite uniform dual bounds; no LP solve and no continuum ambiguity theorem"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "artifacts": {
+    "central": {
+      "array": {
+        "bytes": 188416,
+        "dtype": "<f8",
+        "sha256": "b7060945ed410d016e312b2ea3e0017f2a380696c31e3953e61b1fc39552cfba",
+        "shape": [
+          512,
+          46
+        ]
+      },
+      "file": "weights_central.npy",
+      "file_bytes": 188544,
+      "file_sha256": "e1d39d80c6ff8396fa755e0c9f7b379598ff51656d472883fbc63848574d697d"
+    },
+    "distributed": {
+      "array": {
+        "bytes": 188416,
+        "dtype": "<f8",
+        "sha256": "eeeb604ce991d130d4f8a1d2d50e5e875c6cc47da73e5344314c7b1b45892f42",
+        "shape": [
+          512,
+          46
+        ]
+      },
+      "file": "weights_distributed.npy",
+      "file_bytes": 188544,
+      "file_sha256": "69d08e51078d0167c51d4688a4759a452d0e0859c2fbccb047511b746bbc9902"
+    }
+  },
+  "central_kernel_seconds": 0.0018556159920990467,
+  "central_objective": 6882.359420654002,
+  "central_relative_primal_residual": 6.747799853373703e-12,
+  "distributed_objective": 6882.359420654002,
+  "distributed_per_output_relative_residual": [
+    5.525758792505332e-13,
+    1.250128190346952e-12,
+    1.3866042231944401e-11,
+    9.910634276423893e-12,
+    8.15604050525103e-13,
+    4.355444316253363e-13,
+    4.108796167908698e-12,
+    4.143889427321609e-12,
+    9.72362366537265e-13,
+    3.0993441754190327e-13,
+    1.1299814831206088e-12,
+    3.3320653230938337e-13,
+    1.6434111315351505e-12,
+    2.5347616383102085e-11,
+    4.731011736356991e-12,
+    3.853115397560156e-12,
+    2.074566081656676e-13,
+    1.18077444507582e-12,
+    9.691029154727756e-12,
+    3.766330441110933e-12,
+    2.2028992920057324e-11,
+    2.205048190724513e-11,
+    2.2125741683747842e-11,
+    1.1662419730029774e-12,
+    3.2594157718598247e-12,
+    9.220151840053004e-13,
+    9.372164076460573e-12,
+    6.5194655316993484e-12,
+    3.5078893468571357e-12,
+    3.4137056743520416e-11,
+    4.192945343596122e-11,
+    1.4872623491585271e-12,
+    3.158534873152919e-11,
+    1.8371529193465462e-12,
+    3.883933565502581e-12,
+    2.270364732913542e-11,
+    2.5876546278284096e-12,
+    4.10186594284687e-12,
+    6.494596056591864e-12,
+    4.551999082566485e-12,
+    2.062038076827006e-12,
+    8.122099047832014e-13,
+    1.3414790423424846e-12,
+    7.679315437877964e-13,
+    3.7535553378361465e-12,
+    1.2383213150115355e-11
+  ],
+  "distributed_relative_primal_residual": 7.9095744360812e-12,
+  "finished_utc": "2026-12-14T06:48:16.061680+00:00",
+  "fp32_delta_only": {
+    "bitwise_different_words": 1,
+    "central_primal_residual": 6.585775388084435e-07,
+    "distributed_primal_residual": 6.585799789088399e-07,
+    "max_abs_difference": 3.637978807091713e-12,
+    "relative_difference": 1.3100481925941187e-12,
+    "scope": "FP32 conversion of learned B only; no parent model was loaded",
+    "word_count": 23552
+  },
+  "logical_mutation_controls": {
+    "double_regularizer": {
+      "reason": "A shard already added regularization",
+      "rejected": true
+    },
+    "duplicate_shard": {
+      "reason": "Unknown or duplicate shard",
+      "rejected": true
+    },
+    "missing_shard": {
+      "reason": "Exactly two shards required",
+      "rejected": true
+    },
+    "wrong_columns": {
+      "reason": "Wrong stage, owner or column coverage",
+      "rejected": true
+    },
+    "wrong_run": {
+      "reason": "Non-alpha problem/source binding mismatch: run",
+      "rejected": true
+    },
+    "wrong_source": {
+      "reason": "Non-alpha problem/source binding mismatch: worker_sha256",
+      "rejected": true
+    },
+    "wrong_target": {
+      "reason": "Non-alpha problem/source binding mismatch: s",
+      "rejected": true
+    }
+  },
+  "max_abs_parameter_difference": 7.15946399387768e-14,
+  "max_abs_prediction_difference": 1.517468789513643e-11,
+  "problem": {
+    "alpha": 195.4036621435979,
+    "alpha_hex": "0x1.86ceaccdf2c5cp+7",
+    "classes": {
+      "bytes": 368,
+      "dtype": "<i8",
+      "sha256": "43ce762d870ed16d1dada0e77948ed37c0566a3b30a2c139f87e7f26cc280d72",
+      "shape": [
+        46
+      ]
+    },
+    "d": 512,
+    "data_sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82",
+    "n": 268,
+    "protocol_sha256": "d1572063d98cf3a909a6a61fbe32e50f0198cc1c64c1952d80024498c67af218",
+    "q": 46,
+    "rank": 0,
+    "rho": 0.001,
+    "run": "pft-dist-ridge-20261214-r0-rho001-v1",
+    "s": {
+      "bytes": 98624,
+      "dtype": "<f8",
+      "sha256": "c2b058b309e7c0a7482e22d8547af2cc22c1f25d9be78f2d70727cfc1a72750a",
+      "shape": [
+        268,
+        46
+      ]
+    },
+    "static_head_sha256": "b8104668f5f5c6efa4e47fcc217e9a44586136bc1fd0a578379998bbe56a922a",
+    "worker_sha256": "0edccb55eb42a44e8d26dfe3ce098bb268a67640a52bac8c9affdacbd2673568",
+    "x": {
+      "bytes": 1097728,
+      "dtype": "<f8",
+      "sha256": "2e2b50dc07b92bf16bbcb5eacbbc656d726bd4dd217e3151f203fd198cb9e608",
+      "shape": [
+        268,
+        512
+      ]
+    }
+  },
+  "qualification_passed": true,
+  "relative_objective_difference": 0.0,
+  "relative_parameter_difference": 4.55799123470341e-13,
+  "relative_prediction_difference": 3.032684664005789e-12,
+  "runtime": {
+    "hostname_sha256": "2a458b17f1fd373f932a5117ebac962488be4121a5d4f55b848b62842c1c8fee",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "observed_threadpools": null,
+    "python": "3.14.4",
+    "requested_thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "system": "Linux"
+  },
+  "stage": "compare",
+  "state": "succeeded"
+}

@@ -1,5 +1,7 @@
 use std::fmt::Debug;
 
+use pretty_assertions::assert_eq;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
@@ -163,11 +165,17 @@ fn hash_chain_round_trips_and_preserves_selected_pointer() {
     let (snapshot, receipt) = snapshot_and_receipt();
     must(journal.record_snapshot(&snapshot));
     must(journal.record_decision(&receipt));
+    let operation_identity = digest("plan-operation");
+    must(journal.record_operation_result(operation_identity, &receipt));
     must(journal.select_plan(digest("selection-operation"), &receipt));
     let bytes = journal.export_bytes();
     let reopened = must(PlannerJournalV1::reopen(&bytes));
 
     assert_eq!(reopened.entries(), journal.entries());
+    assert_eq!(
+        reopened.operation_result_digest(operation_identity),
+        Some(receipt.receipt_digest())
+    );
     assert_eq!(
         reopened.selected_plan_digest(),
         Some(receipt.receipt_digest())
@@ -292,5 +300,66 @@ fn reopen_rejects_noncanonical_snapshot_and_decision_records() {
     assert_eq!(
         PlannerJournalV1::reopen(&decision).expect_err("decision identity must bind payload"),
         PlannerJournalError::InvalidDecisionRecord
+    );
+}
+
+fn must_err<T, E>(result: Result<T, E>) -> E {
+    match result {
+        Err(error) => error,
+        Ok(_) => panic!("expected an error"),
+    }
+}
+
+#[test]
+fn isolated_selection_cannot_be_appended() {
+    let mut journal = PlannerJournalV1::new();
+    assert_eq!(
+        must_err(journal.append(
+            PlannerJournalKindV1::SelectedPlan,
+            digest("isolated-selection-operation"),
+            digest("unrecorded-decision"),
+        )),
+        PlannerJournalError::DecisionNotRecorded
+    );
+}
+
+#[test]
+fn operation_result_requires_a_recorded_decision() {
+    let mut journal = PlannerJournalV1::new();
+    assert_eq!(
+        must_err(journal.append(
+            PlannerJournalKindV1::OperationResult,
+            digest("plan-operation"),
+            digest("unrecorded-decision"),
+        )),
+        PlannerJournalError::DecisionNotRecorded
+    );
+}
+
+#[test]
+fn hash_valid_isolated_selection_cannot_be_reopened() {
+    let identity = digest("isolated-selection-operation");
+    let payload = digest("unrecorded-decision");
+    let predecessor = Digest32::ZERO;
+    let entry_digest = super::digest_entry(
+        /*sequence*/ 1,
+        PlannerJournalKindV1::SelectedPlan,
+        identity,
+        payload,
+        predecessor,
+    );
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(super::MAGIC);
+    bytes.extend_from_slice(&1_u32.to_be_bytes());
+    bytes.extend_from_slice(&1_u64.to_be_bytes());
+    bytes.push(PlannerJournalKindV1::SelectedPlan.tag());
+    bytes.extend_from_slice(identity.as_array());
+    bytes.extend_from_slice(payload.as_array());
+    bytes.extend_from_slice(predecessor.as_array());
+    bytes.extend_from_slice(entry_digest.as_array());
+
+    assert_eq!(
+        must_err(PlannerJournalV1::reopen(&bytes)),
+        PlannerJournalError::DecisionNotRecorded
     );
 }

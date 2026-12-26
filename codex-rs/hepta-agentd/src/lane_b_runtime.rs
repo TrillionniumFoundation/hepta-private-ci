@@ -1,5 +1,21 @@
 use std::collections::BTreeMap;
 
+#[path = "codex_effect_owner.rs"]
+mod codex_effect;
+
+#[cfg(all(test, unix))]
+#[path = "lane_b_instance.rs"]
+pub(crate) mod instance;
+#[cfg(all(test, unix))]
+#[path = "lane_b_journal.rs"]
+mod journal;
+#[cfg(all(test, unix))]
+#[derive(Clone, Copy)]
+pub(crate) enum JournalOpenMode {
+    Create,
+    Reopen,
+}
+
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 
@@ -9,7 +25,77 @@ const MAX_CANCEL_REASON_BYTES: usize = 512;
 const CANCEL_ACK_TIMEOUT_MS: u64 = 3_000;
 const DEADLINE_CANCEL_REASON: &str = "deadline_elapsed";
 
+/// Pure identity projection; callers still authenticate and revalidate the owner.
+pub(crate) fn revalidated_run_start_snapshot(
+    record: &RunStartRecordV1,
+) -> Result<RunSnapshot, AgentRunError> {
+    if record.objective_function_v1_digest.is_zero()
+        || record.objective_function_v1_bytes.is_empty()
+    {
+        return Err(AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity",
+        ));
+    }
+    if record.disposition != RunStartObjectiveDispositionV1::Compiled {
+        return Err(AgentRunError::InvalidRunStart("objective disposition"));
+    }
+    if record.admission.authority.grants_any() {
+        return Err(AgentRunError::InvalidRunStart("authority"));
+    }
+    let deadline_ms = record
+        .admission
+        .deadline_unix_micros
+        .checked_add(999)
+        .map(|value| value / 1_000)
+        .ok_or(AgentRunError::ArithmeticOverflow)?;
+    Ok(RunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms,
+    })
+}
+
+#[cfg(unix)]
+fn revalidated_checkpointed_run_start_snapshot(
+    record: &codex_hepta_learning_ledger::checkpointed_run_start::RunStartRecordV1,
+) -> Result<RunSnapshot, AgentRunError> {
+    let record = crate::checkpointed_objective_host::runtime_projection(record)
+        .map_err(|_| AgentRunError::InvalidRunStart("checkpointed admission proof or record"))?;
+    if record.objective_function_v1_digest.is_zero()
+        || record.objective_function_v1_bytes.is_empty()
+    {
+        return Err(AgentRunError::InvalidRunStart(
+            "canonical ObjectiveFunctionV1 identity",
+        ));
+    }
+    if record.disposition != RunStartObjectiveDispositionV1::Compiled {
+        return Err(AgentRunError::InvalidRunStart("objective disposition"));
+    }
+    if record.admission.authority.grants_any() {
+        return Err(AgentRunError::InvalidRunStart("authority"));
+    }
+    let deadline_ms = record.admission.deadline_unix_micros / 1_000;
+    Ok(RunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms,
+    })
+}
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
 pub enum RunPhase {
     Admitted,
     ContextAttached,
@@ -39,6 +125,8 @@ impl RunPhase {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(test, serde(deny_unknown_fields))]
 pub struct RuntimeComposition {
     pub agent_id: String,
     pub supervisor_generation: u64,
@@ -49,6 +137,8 @@ pub struct RuntimeComposition {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(test, serde(deny_unknown_fields))]
 pub struct RunSnapshot {
     pub run_id: String,
     pub request_digest: String,
@@ -128,11 +218,26 @@ pub enum AgentRunError {
     TerminalObservationRequired,
     ArithmeticOverflow,
     InvalidRunStart(&'static str),
+    EffectFrontierUnavailable,
+    EffectFrontierCorrupt,
+    #[cfg(all(test, unix))]
+    PersistenceUnavailable,
+    #[cfg(all(test, unix))]
+    InstanceRequired,
+    #[cfg(all(test, unix))]
+    StaleInstance,
+    #[cfg(all(test, unix))]
+    StaleActivation,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
+#[cfg_attr(test, derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(test, serde(deny_unknown_fields))]
 struct RunRecord {
     snapshot: RunSnapshot,
+    incarnation: u64,
+    #[cfg_attr(test, serde(default, skip_serializing_if = "is_false"))]
+    pre_effect_aborted: bool,
     revision: u64,
     phase: RunPhase,
     context_digest: Option<String>,
@@ -153,6 +258,15 @@ pub struct AgentRunCoordinator {
     runs: BTreeMap<String, RunRecord>,
     accepting_runs: bool,
     max_active_runs: usize,
+    admission_sequence: u64,
+    effects: Option<crate::codex_effect_journal::CodexEffectJournal>,
+    effect_path: Option<std::path::PathBuf>,
+    #[cfg(all(test, unix))]
+    journal: Option<journal::LifecycleJournal>,
+    #[cfg(all(test, unix))]
+    instances: Option<instance::InstanceBook>,
+    #[cfg(all(test, unix))]
+    instance_permit: Option<instance::InstancePermit>,
 }
 
 impl AgentRunCoordinator {
@@ -172,6 +286,15 @@ impl AgentRunCoordinator {
             runs: BTreeMap::new(),
             accepting_runs: true,
             max_active_runs,
+            admission_sequence: 0,
+            effects: None,
+            effect_path: None,
+            #[cfg(all(test, unix))]
+            journal: None,
+            #[cfg(all(test, unix))]
+            instances: None,
+            #[cfg(all(test, unix))]
+            instance_permit: None,
         })
     }
 
@@ -184,6 +307,15 @@ impl AgentRunCoordinator {
     }
 
     pub fn close_admissions(&mut self) {
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            // This legacy emergency API has no acknowledgement channel. A
+            // failed durable close still closes RAM and poisons further writes.
+            let _ = self.transact(|staged| {
+                staged.accepting_runs = false;
+                Ok(())
+            });
+        }
         self.accepting_runs = false;
     }
 
@@ -192,11 +324,25 @@ impl AgentRunCoordinator {
         now_ms: u64,
         snapshot: RunSnapshot,
     ) -> Result<RunReceipt, AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(&snapshot.run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| staged.start_run(now_ms, snapshot));
+        }
         validate_snapshot(now_ms, &snapshot)?;
+        self.ensure_effect_frontier()?;
         if let Some(current) = self.runs.get(&snapshot.run_id) {
             if current.snapshot == snapshot {
                 return Ok(receipt(current, /*idempotent*/ true));
             }
+            return Err(AgentRunError::Conflict);
+        }
+        if self
+            .effects
+            .as_ref()
+            .is_some_and(|effects| effects.contains(&snapshot.run_id))
+        {
             return Err(AgentRunError::Conflict);
         }
         if !self.accepting_runs {
@@ -205,8 +351,14 @@ impl AgentRunCoordinator {
         if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
             return Err(AgentRunError::CapacityExceeded);
         }
+        let incarnation = self
+            .admission_sequence
+            .checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
         let record = RunRecord {
             snapshot: snapshot.clone(),
+            incarnation,
+            pre_effect_aborted: false,
             revision: 1,
             phase: RunPhase::Admitted,
             context_digest: None,
@@ -216,6 +368,7 @@ impl AgentRunCoordinator {
         };
         let result = receipt(&record, /*idempotent*/ false);
         self.runs.insert(snapshot.run_id, record);
+        self.admission_sequence = incarnation;
         Ok(result)
     }
 
@@ -228,39 +381,18 @@ impl AgentRunCoordinator {
         now_ms: u64,
         record: &RunStartRecordV1,
     ) -> Result<RunReceipt, AgentRunError> {
-        if record.objective_function_v1_digest.is_zero()
-            || record.objective_function_v1_bytes.is_empty()
-        {
-            return Err(AgentRunError::InvalidRunStart(
-                "canonical ObjectiveFunctionV1 identity",
-            ));
-        }
-        if record.disposition != RunStartObjectiveDispositionV1::Compiled {
-            return Err(AgentRunError::InvalidRunStart("objective disposition"));
-        }
-        if record.admission.authority.grants_any() {
-            return Err(AgentRunError::InvalidRunStart("authority"));
-        }
-        let deadline_ms = record
-            .admission
-            .deadline_unix_micros
-            .checked_add(999)
-            .map(|value| value / 1_000)
-            .ok_or(AgentRunError::ArithmeticOverflow)?;
-        self.start_run(
-            now_ms,
-            RunSnapshot {
-                run_id: record.snapshot.run_id.to_string(),
-                request_digest: record.admission.admitted_source_digest.to_string(),
-                objective_digest: record.snapshot.objective_digest.to_string(),
-                body_digest: record.runtime_body_digest.to_string(),
-                artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
-                authority_epoch: record.snapshot.authority_epoch,
-                generation: record.snapshot.generation,
-                fence_digest: record.snapshot.fence_digest.to_string(),
-                deadline_ms,
-            },
-        )
+        self.start_run(now_ms, revalidated_run_start_snapshot(record)?)
+    }
+
+    /// Explicit checkpointed compatibility admission keeps a conservative
+    /// millisecond cutoff without changing the default journal's rounding.
+    #[cfg(unix)]
+    pub(crate) fn start_revalidated_checkpointed_run_start(
+        &mut self,
+        now_ms: u64,
+        record: &codex_hepta_learning_ledger::checkpointed_run_start::RunStartRecordV1,
+    ) -> Result<RunReceipt, AgentRunError> {
+        self.start_run(now_ms, revalidated_checkpointed_run_start_snapshot(record)?)
     }
 
     pub fn attach_context(
@@ -269,6 +401,13 @@ impl AgentRunCoordinator {
         expected_revision: u64,
         attachment: ContextAttachment,
     ) -> Result<RunReceipt, AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(&attachment.run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self
+                .transact(|staged| staged.attach_context(now_ms, expected_revision, attachment));
+        }
         validate_attachment(&attachment)?;
         let record = self
             .runs
@@ -297,10 +436,10 @@ impl AgentRunCoordinator {
         if record.phase != RunPhase::Admitted {
             return Err(AgentRunError::InvalidTransition);
         }
+        advance_revision(record)?;
         record.context_digest = Some(attachment.context_digest);
         record.compilation_receipt_digest = Some(attachment.compilation_receipt_digest);
         record.phase = RunPhase::ContextAttached;
-        advance_revision(record)?;
         Ok(receipt(record, /*idempotent*/ false))
     }
 
@@ -310,7 +449,15 @@ impl AgentRunCoordinator {
         run_id: &str,
         expected_revision: u64,
     ) -> Result<RunReceipt, AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self
+                .transact(|staged| staged.mark_dispatched(now_ms, run_id, expected_revision));
+        }
         validate_identity(run_id, "run")?;
+        self.ensure_effect_frontier()?;
         let record = self
             .runs
             .get_mut(run_id)
@@ -326,8 +473,37 @@ impl AgentRunCoordinator {
         if record.phase != RunPhase::ContextAttached {
             return Err(AgentRunError::ContextRequired);
         }
-        record.phase = RunPhase::Dispatched;
+        if let Some(effects) = &mut self.effects {
+            let owner_revision = record
+                .revision
+                .checked_add(/*rhs*/ 1)
+                .ok_or(AgentRunError::ArithmeticOverflow)?;
+            effects.commit(
+                &crate::CodexEffectReceipt {
+                    binding: crate::CodexEffectBinding {
+                        run_id: run_id.to_string(),
+                        generation: record.snapshot.generation,
+                        expected_revision: record.revision,
+                        request_digest: record.snapshot.request_digest.clone(),
+                        context_digest: record
+                            .context_digest
+                            .clone()
+                            .ok_or(AgentRunError::ContextRequired)?,
+                        compilation_receipt_digest: record
+                            .compilation_receipt_digest
+                            .clone()
+                            .ok_or(AgentRunError::ContextRequired)?,
+                    },
+                    decision: crate::CodexEffectDecision::Entered,
+                    reason: None,
+                    owner_revision,
+                    idempotent: false,
+                },
+                /*legacy*/ true,
+            )?;
+        }
         advance_revision(record)?;
+        record.phase = RunPhase::Dispatched;
         Ok(receipt(record, /*idempotent*/ false))
     }
 
@@ -338,6 +514,29 @@ impl AgentRunCoordinator {
         expected_revision: u64,
         reason: &str,
     ) -> Result<(CancellationDisposition, RunReceipt), AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| {
+                // The original owner intentionally expires a cancel
+                // acknowledgement timeout before returning InvalidTransition. Preserve
+                // only that completed transition, never arbitrary error-side
+                // mutations such as a revision overflow.
+                let timeout_due = staged.runs.get(run_id).is_some_and(|record| {
+                    record.phase == RunPhase::Cancelling
+                        && record
+                            .cancel_ack_deadline_ms
+                            .is_some_and(|deadline| deadline <= now_ms)
+                });
+                let result = staged.cancel_run(now_ms, run_id, expected_revision, reason);
+                if timeout_due && result == Err(AgentRunError::InvalidTransition) {
+                    Ok(result)
+                } else {
+                    result.map(Ok)
+                }
+            })?;
+        }
         validate_identity(run_id, "run")?;
         validate_cancel_reason(reason)?;
         let record = self
@@ -357,16 +556,17 @@ impl AgentRunCoordinator {
 
         let disposition = match record.phase {
             RunPhase::Admitted | RunPhase::ContextAttached => {
+                advance_revision(record)?;
                 record.phase = RunPhase::Cancelled;
                 record.cancel_reason = Some(reason.to_string());
-                advance_revision(record)?;
                 CancellationDisposition::CancelledBeforeDispatch
             }
             RunPhase::Dispatched => {
+                let ack_deadline = cancel_ack_deadline(now_ms)?;
+                advance_revision(record)?;
                 record.phase = RunPhase::Cancelling;
                 record.cancel_reason = Some(reason.to_string());
-                record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                advance_revision(record)?;
+                record.cancel_ack_deadline_ms = Some(ack_deadline);
                 CancellationDisposition::CancellingAfterDispatch
             }
             RunPhase::Cancelling => {
@@ -396,6 +596,14 @@ impl AgentRunCoordinator {
         phase: RunPhase,
         terminal_observed: bool,
     ) -> Result<RunReceipt, AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| {
+                staged.observe_terminal(run_id, expected_revision, phase, terminal_observed)
+            });
+        }
         validate_identity(run_id, "run")?;
         let record = self
             .runs
@@ -421,9 +629,11 @@ impl AgentRunCoordinator {
         } else if phase != RunPhase::Indeterminate {
             return Err(AgentRunError::TerminalObservationRequired);
         }
+        // A rejected observation must leave the retained unresolved record
+        // intact, including its capacity hold and non-redispatchable phase.
+        advance_revision(record)?;
         record.phase = phase;
         record.cancel_ack_deadline_ms = None;
-        advance_revision(record)?;
         Ok(receipt(record, /*idempotent*/ false))
     }
 
@@ -431,6 +641,12 @@ impl AgentRunCoordinator {
         &mut self,
         recovery: RunRecovery,
     ) -> Result<RunReceipt, AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(&recovery.snapshot.run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| staged.recover_indeterminate(recovery));
+        }
         validate_recovery(&recovery)?;
         let run_id = recovery.snapshot.run_id.clone();
         if let Some(current) = self.runs.get(&run_id) {
@@ -449,8 +665,14 @@ impl AgentRunCoordinator {
         if self.active_run_count() >= self.max_active_runs || self.runs.len() >= MAX_RETAINED_RUNS {
             return Err(AgentRunError::CapacityExceeded);
         }
+        let incarnation = self
+            .admission_sequence
+            .checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
         let record = RunRecord {
             snapshot: recovery.snapshot,
+            incarnation,
+            pre_effect_aborted: false,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
             context_digest: Some(recovery.context_digest),
@@ -460,22 +682,32 @@ impl AgentRunCoordinator {
         };
         let result = receipt(&record, /*idempotent*/ false);
         self.runs.insert(run_id, record);
+        self.admission_sequence = incarnation;
         Ok(result)
     }
 
     pub fn expire_deadlines(&mut self, now_ms: u64) -> Result<usize, AgentRunError> {
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| staged.expire_deadlines(now_ms));
+        }
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
+            let next_changed = changed
+                .checked_add(1)
+                .ok_or(AgentRunError::ArithmeticOverflow)?;
             if expire_record(record, now_ms)? {
-                changed = changed
-                    .checked_add(1)
-                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                changed = next_changed;
             }
         }
         Ok(changed)
     }
 
     pub fn begin_drain(&mut self, now_ms: u64, reason: &str) -> Result<usize, AgentRunError> {
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| staged.begin_drain(now_ms, reason));
+        }
         validate_cancel_reason(reason)?;
         self.accepting_runs = false;
         for record in self.runs.values_mut() {
@@ -484,15 +716,16 @@ impl AgentRunCoordinator {
             }
             match record.phase {
                 RunPhase::Admitted | RunPhase::ContextAttached => {
+                    advance_revision(record)?;
                     record.phase = RunPhase::Cancelled;
                     record.cancel_reason = Some(reason.to_string());
-                    advance_revision(record)?;
                 }
                 RunPhase::Dispatched => {
+                    let ack_deadline = cancel_ack_deadline(now_ms)?;
+                    advance_revision(record)?;
                     record.phase = RunPhase::Cancelling;
                     record.cancel_reason = Some(reason.to_string());
-                    record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-                    advance_revision(record)?;
+                    record.cancel_ack_deadline_ms = Some(ack_deadline);
                 }
                 RunPhase::Cancelling
                 | RunPhase::Cancelled
@@ -505,19 +738,24 @@ impl AgentRunCoordinator {
     }
 
     pub fn mark_unresolved_indeterminate(&mut self, reason: &str) -> Result<usize, AgentRunError> {
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| staged.mark_unresolved_indeterminate(reason));
+        }
         validate_cancel_reason(reason)?;
         let mut changed = 0usize;
         for record in self.runs.values_mut() {
             if matches!(record.phase, RunPhase::Dispatched | RunPhase::Cancelling) {
+                let next_changed = changed
+                    .checked_add(1)
+                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                advance_revision(record)?;
                 record.phase = RunPhase::Indeterminate;
                 record.cancel_ack_deadline_ms = None;
                 if record.cancel_reason.is_none() {
                     record.cancel_reason = Some(reason.to_string());
                 }
-                advance_revision(record)?;
-                changed = changed
-                    .checked_add(1)
-                    .ok_or(AgentRunError::ArithmeticOverflow)?;
+                changed = next_changed;
             }
         }
         Ok(changed)
@@ -528,6 +766,12 @@ impl AgentRunCoordinator {
         run_id: &str,
         expected_revision: u64,
     ) -> Result<RunReceipt, AgentRunError> {
+        #[cfg(all(test, unix))]
+        self.require_instance_access(run_id)?;
+        #[cfg(all(test, unix))]
+        if self.journal.is_some() {
+            return self.transact(|staged| staged.remove_closed_run(run_id, expected_revision));
+        }
         validate_identity(run_id, "run")?;
         let record = self.runs.get(run_id).ok_or(AgentRunError::RunNotFound)?;
         require_revision(record, expected_revision)?;
@@ -535,6 +779,8 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::InvalidTransition);
         }
         let receipt = receipt(record, /*idempotent*/ false);
+        #[cfg(all(test, unix))]
+        self.retain_released_instance(run_id)?;
         self.runs.remove(run_id);
         Ok(receipt)
     }
@@ -543,6 +789,16 @@ impl AgentRunCoordinator {
         self.runs
             .get(run_id)
             .map(|record| receipt(record, /*idempotent*/ false))
+    }
+
+    pub(crate) fn run_observation(&self, run_id: &str) -> Option<(RunSnapshot, u64, RunReceipt)> {
+        self.runs.get(run_id).map(|record| {
+            (
+                record.snapshot.clone(),
+                record.incarnation,
+                receipt(record, /*idempotent*/ false),
+            )
+        })
     }
 
     pub fn active_run_count(&self) -> usize {
@@ -678,9 +934,9 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
             .cancel_ack_deadline_ms
             .is_some_and(|deadline| deadline <= now_ms)
     {
+        advance_revision(record)?;
         record.phase = RunPhase::Indeterminate;
         record.cancel_ack_deadline_ms = None;
-        advance_revision(record)?;
         return Ok(true);
     }
     if record.snapshot.deadline_ms > now_ms {
@@ -688,16 +944,17 @@ fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunEr
     }
     match record.phase {
         RunPhase::Admitted | RunPhase::ContextAttached => {
+            advance_revision(record)?;
             record.phase = RunPhase::Cancelled;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            advance_revision(record)?;
             Ok(true)
         }
         RunPhase::Dispatched => {
+            let ack_deadline = cancel_ack_deadline(now_ms)?;
+            advance_revision(record)?;
             record.phase = RunPhase::Cancelling;
             record.cancel_reason = Some(DEADLINE_CANCEL_REASON.to_string());
-            record.cancel_ack_deadline_ms = Some(cancel_ack_deadline(now_ms)?);
-            advance_revision(record)?;
+            record.cancel_ack_deadline_ms = Some(ack_deadline);
             Ok(true)
         }
         RunPhase::Cancelling
@@ -714,6 +971,7 @@ fn cancel_ack_deadline(now_ms: u64) -> Result<u64, AgentRunError> {
         .ok_or(AgentRunError::ArithmeticOverflow)
 }
 
+// Validate all other fallible inputs before committing this record revision.
 fn advance_revision(record: &mut RunRecord) -> Result<(), AgentRunError> {
     record.revision = record
         .revision
@@ -735,7 +993,7 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
         cancel_reason: record.cancel_reason.clone(),
         cancel_ack_deadline_ms: record.cancel_ack_deadline_ms,
         compilation_receipt_digest: record.compilation_receipt_digest.clone(),
-        terminal_observed: record.phase.terminal_observed(),
+        terminal_observed: record.phase.terminal_observed() && !record.pre_effect_aborted,
         idempotent,
     }
 }
@@ -743,3 +1001,12 @@ fn receipt(record: &RunRecord, idempotent: bool) -> RunReceipt {
 #[cfg(test)]
 #[path = "lane_b_runtime_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "lane_b_runtime_fault_tests.rs"]
+mod fault_tests;
+
+#[cfg(test)]
+fn is_false(value: &bool) -> bool {
+    !*value
+}

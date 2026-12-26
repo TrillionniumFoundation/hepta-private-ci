@@ -3,6 +3,14 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-bellman-operator",
     crate_name = "codex_hepta_bellman_operator",
+    integration_test_dependency_replacements = {
+        "hepta-bellman-operator-final_use_v3-test": {
+            "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
+        },
+    },
+    integration_test_library_targets = {
+        "hepta-bellman-operator-final_use_v3-test": ":hepta-bellman-operator-test-lib",
+    },
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
     },

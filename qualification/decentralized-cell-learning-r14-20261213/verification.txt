@@ -1,0 +1,68 @@
+outcome/replay.py
+shadow/anchors.py
+outcome/sparse.py
+outcome/single_arm.py
+outcome/allocate.py
+shadow/test_node.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.138s
+
+OK
+
+shadow/demo.py
+distill/run.py
+
+edit/check.py
+Source removal, duplicate rejection, independent coefficients and BP parity passed.
+Captured timing totals and counts passed.
+
+circuit/check.py
+c 0
+c 1
+c 2
+c 3
+c 4
+f 0
+f 1
+f 2
+f 3
+f 4
+m 0
+m 1
+m 2
+m 3
+m 4
+o 0
+o 1
+o 2
+o 3
+o 4
+ok
+
+chain/verify_chain.py
+test_compare_retained_checkpoint (__main__.Integration.test_compare_retained_checkpoint) ... ok
+test_independent_replay (__main__.Integration.test_independent_replay) ... ok
+test_recompute_all_derived_totals (__main__.Integration.test_recompute_all_derived_totals) ... ok
+test_refuse_dropped_namespace (__main__.Integration.test_refuse_dropped_namespace) ... ok
+test_refuse_duplicate_allocation (__main__.Integration.test_refuse_duplicate_allocation) ... ok
+test_refuse_mixed_scope (__main__.Integration.test_refuse_mixed_scope) ... ok
+test_refuse_overallocated_family (__main__.Integration.test_refuse_overallocated_family) ... ok
+test_refuse_pending_exposure (__main__.Integration.test_refuse_pending_exposure) ... ok
+test_refuse_two_individually_valid_overlapping_panels (__main__.Integration.test_refuse_two_individually_valid_overlapping_panels) ... ok
+test_variable_members_and_fractional_scores (__main__.Integration.test_variable_members_and_fractional_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.202s
+
+OK
+
+chain/outcome_join.py
+PASS {'archive_reextract': True, 'chain': True, 'circuit_retrained': True}
+{'head': '59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88', 'main_files': 41834, 'refs': 192, 'commits': 190, 'roots': 190, 'trees': 8367, 'file_occurrences': 8179682, 'blobs': 43521, 'gitlinks': []}
+chain 13514 objects selected
+chain 7cb5ca77e451bb82cdf3a359a2dacd72a7b488327991fc2375f286ed0e14f293 428764016
+{'head': '98a3f57d140d50f3c5d6f75b666c196f5c54443a', 'main_files': 12531, 'refs': 6903, 'commits': 6723, 'roots': 6681, 'trees': 80649, 'file_occurrences': 95145684, 'blobs': 234125, 'gitlinks': []}
+hepta 103323 objects selected
+hepta 0225d1345e95202c626af1778384585c4645e4fdace7daaf78f413b69e1fba41 2113415942
+checked

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta-hcsn-causal-boundary-decoder-protocol-v1",
+  "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+  "amplitude": 0.0004,
+  "eta": 0.7,
+  "message_scale": 0.001,
+  "z_interval": [-0.24, 0.4],
+  "period": 64.0,
+  "intervals": 256,
+  "quadrature_orders": [8, 16],
+  "margin": {
+    "constant": 0.05,
+    "sin_harmonic_1": 0.04,
+    "cos_harmonic_3": 0.015
+  },
+  "initial_adaptation": -0.2,
+  "initial_receiver_state": -0.2,
+  "receiver_rates": [0.7, 2.0, 8.0],
+  "inverse_iterations": 60,
+  "noise_seed": 2026121403,
+  "cases": [
+    {"name": "clean", "inverse_coordinate_step_amplitude": 0.0},
+    {"name": "small_steps", "inverse_coordinate_step_amplitude": 0.0001},
+    {"name": "strong_steps", "inverse_coordinate_step_amplitude": 0.01},
+    {"name": "lower_saturation", "message_below_lower_endpoint": 0.1}
+  ],
+  "budgets": {
+    "inverse_max_error": 1e-12,
+    "clean_filter_identity_max_error": 1e-12,
+    "quadrature_refinement_max_difference": 1e-9,
+    "inequality_comparison_slack": 1e-9
+  },
+  "scope": "Analytic causal one-state receiver on a prescribed smooth margin and nonsteady adaptation. Piecewise-constant inverse-coordinate perturbations define their induced message noise; a separately declared saturation case exercises interval projection. This is not a learned neuron trajectory or task benchmark.",
+  "norms": "RMS on [0,T]; 8- and 16-point Gauss-Legendre rules independently evaluate each fixed interval.",
+  "claim_policy": "The analytic inequality is proved separately. Quadrature convergence and binary64 comparisons are numerical checks of these prescribed cases."
+}

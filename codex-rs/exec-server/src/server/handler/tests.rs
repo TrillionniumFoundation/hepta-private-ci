@@ -18,6 +18,8 @@ use crate::protocol::ReadParams;
 use crate::protocol::ReadResponse;
 use crate::protocol::TerminateParams;
 use crate::protocol::TerminateResponse;
+use crate::protocol::WriteParams;
+use crate::protocol::WriteStatus;
 use crate::rpc::RpcNotificationSender;
 use crate::server::session_registry::SessionRegistry;
 
@@ -99,6 +101,7 @@ async fn initialized_handler() -> Arc<ExecServerHandler> {
     ));
     let initialize_response = handler
         .initialize(InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "exec-server-test".to_string(),
             resume_session_id: None,
         })
@@ -178,6 +181,7 @@ async fn long_poll_read_fails_after_session_resume() {
     ));
     let initialize_response = first_handler
         .initialize(InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "exec-server-test".to_string(),
             resume_session_id: None,
         })
@@ -185,40 +189,38 @@ async fn long_poll_read_fails_after_session_resume() {
         .expect("initialize");
     first_handler.initialized().expect("initialized");
 
-    // Keep the process quiet and alive so the pending read can only complete
-    // after session resume, not because the process produced output or exited.
-    first_handler
-        .exec(exec_params_with_argv(
-            "proc-long-poll",
-            shell_argv("sleep 5", "ping -n 6 127.0.0.1 >NUL"),
-        ))
-        .await
-        .expect("start process");
+    // Keep the child quiet until the resumed session explicitly releases it.
+    // A manually polled read establishes the pending state without sleeping.
+    let process_id = ProcessId::from("proc-long-poll");
+    let mut params = exec_params_with_argv(
+        process_id.as_str(),
+        shell_argv(
+            "IFS= read -r _wait && printf 'resumed\\n'",
+            "set /p _wait=&& echo resumed",
+        ),
+    );
+    params.pipe_stdin = true;
+    first_handler.exec(params).await.expect("start process");
 
-    let first_read_handler = Arc::clone(&first_handler);
-    let read_task = tokio::spawn(async move {
-        first_read_handler
-            .exec_read(ReadParams {
-                process_id: ProcessId::from("proc-long-poll"),
-                after_seq: None,
-                max_bytes: None,
-                wait_ms: Some(500),
-            })
-            .await
-    });
-
-    tokio::time::sleep(Duration::from_millis(50)).await;
+    let mut read = Box::pin(first_handler.exec_read(ReadParams {
+        process_id: process_id.clone(),
+        after_seq: None,
+        max_bytes: None,
+        wait_ms: Some(500),
+    }));
+    assert!(futures::poll!(read.as_mut()).is_pending());
     first_handler.shutdown().await;
 
     let (second_tx, _second_rx) = mpsc::channel(16);
     let second_handler = Arc::new(ExecServerHandler::new(
-        registry,
+        Arc::clone(&registry),
         RpcNotificationSender::new(second_tx),
         test_runtime_paths(),
         test_http_client_factory(),
     ));
     second_handler
         .initialize(InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "exec-server-test".to_string(),
             resume_session_id: Some(initialize_response.session_id),
         })
@@ -228,9 +230,19 @@ async fn long_poll_read_fails_after_session_resume() {
         .initialized()
         .expect("initialized second connection");
 
-    let err = read_task
+    let write = second_handler
+        .exec_write(WriteParams {
+            process_id: process_id.clone(),
+            chunk: b"release\r\n".to_vec().into(),
+            write_id: "release-after-resume".to_string(),
+        })
         .await
-        .expect("read task should join")
+        .expect("the resumed session should release the child");
+    assert_eq!(write.status, WriteStatus::Accepted);
+
+    let err = tokio::time::timeout(Duration::from_secs(5), read)
+        .await
+        .expect("an evicted read must finish")
         .expect_err("evicted long-poll read should fail");
     assert_eq!(err.code, -32600);
     assert_eq!(
@@ -238,7 +250,12 @@ async fn long_poll_read_fails_after_session_resume() {
         "session has been resumed by another connection"
     );
 
+    let (output, exit_code) = read_process_until_closed(&second_handler, process_id).await;
+    assert_eq!(output.replace("\r\n", "\n"), "resumed\n");
+    assert_eq!(exit_code, Some(0));
+
     second_handler.shutdown().await;
+    registry.shutdown().await;
 }
 
 #[tokio::test]
@@ -253,6 +270,7 @@ async fn active_session_resume_is_rejected() {
     ));
     let initialize_response = first_handler
         .initialize(InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "exec-server-test".to_string(),
             resume_session_id: None,
         })
@@ -268,6 +286,7 @@ async fn active_session_resume_is_rejected() {
     ));
     let err = second_handler
         .initialize(InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "exec-server-test".to_string(),
             resume_session_id: Some(initialize_response.session_id.clone()),
         })
@@ -297,6 +316,7 @@ async fn output_and_exit_are_retained_after_notification_receiver_closes() {
     ));
     handler
         .initialize(InitializeParams {
+            process_exit_observation_v1: true,
             client_name: "exec-server-test".to_string(),
             resume_session_id: None,
         })
@@ -392,4 +412,200 @@ async fn read_process_until_closed(
             "process should close within 5s"
         );
     }
+}
+
+#[tokio::test]
+async fn undeclared_process_capability_preserves_filesystem_and_refuses_every_process_method() {
+    let (outgoing_tx, _outgoing_rx) = mpsc::channel(16);
+    let registry = SessionRegistry::new(crate::ExecServerTelemetry::default());
+    let handler = Arc::new(ExecServerHandler::new(
+        Arc::clone(&registry),
+        RpcNotificationSender::new(outgoing_tx),
+        test_runtime_paths(),
+        test_http_client_factory(),
+    ));
+    let legacy: InitializeParams = serde_json::from_value(serde_json::json!({
+        "clientName": "legacy-filesystem-client"
+    }))
+    .expect("legacy request without the process declaration");
+    let initialized = handler
+        .initialize(legacy)
+        .await
+        .expect("legacy filesystem initialize");
+    assert!(!initialized.process_exit_observation_v1);
+    handler
+        .initialized()
+        .expect("legacy initialized notification");
+
+    let directory = tempfile::tempdir().expect("fixture directory");
+    let path = directory.path().join("original.txt");
+    std::fs::write(&path, b"original bytes").expect("fixture bytes");
+    let path_uri = PathUri::from_host_native_path(&path).expect("file URI");
+    let metadata = handler
+        .fs_get_metadata(crate::protocol::FsGetMetadataParams {
+            path: path_uri.clone(),
+            follow_symlinks: None,
+            sandbox: None,
+        })
+        .await
+        .expect("legacy filesystem metadata remains available");
+    assert!(metadata.is_file);
+    assert_eq!(metadata.size, b"original bytes".len() as u64);
+    let read = handler
+        .fs_read_file(crate::protocol::FsReadFileParams {
+            path: path_uri,
+            follow_symlinks: None,
+            sandbox: None,
+        })
+        .await
+        .expect("legacy filesystem read remains available");
+    assert_eq!(read.data_base64, "b3JpZ2luYWwgYnl0ZXM=");
+
+    let expected = "process methods require processExitObservationV1";
+    let id = ProcessId::from("undeclared-must-not-start");
+    assert_eq!(
+        handler
+            .exec(exec_params(id.as_str()))
+            .await
+            .expect_err("start must be refused")
+            .message,
+        expected
+    );
+    assert_eq!(
+        handler
+            .exec_read(ReadParams {
+                process_id: id.clone(),
+                after_seq: None,
+                max_bytes: None,
+                wait_ms: Some(0),
+            })
+            .await
+            .expect_err("read must be refused")
+            .message,
+        expected
+    );
+    assert_eq!(
+        handler
+            .exec_write(WriteParams {
+                process_id: id.clone(),
+                chunk: b"must-not-write".to_vec().into(),
+                write_id: "attempt".to_string(),
+            })
+            .await
+            .expect_err("write must be refused")
+            .message,
+        expected
+    );
+    assert_eq!(
+        handler
+            .signal(crate::protocol::SignalParams {
+                process_id: id.clone(),
+                signal: crate::protocol::ProcessSignal::Interrupt,
+            })
+            .await
+            .expect_err("signal must be refused")
+            .message,
+        expected
+    );
+    assert_eq!(
+        handler
+            .terminate(TerminateParams {
+                process_id: id.clone(),
+            })
+            .await
+            .expect_err("terminate must be refused")
+            .message,
+        expected
+    );
+
+    let session = handler.session().expect("original filesystem session");
+    let absent = session
+        .process()
+        .exec_read(ReadParams {
+            process_id: id,
+            after_seq: None,
+            max_bytes: None,
+            wait_ms: Some(0),
+        })
+        .await
+        .expect_err("refused start cannot insert a process");
+    assert!(absent.message.contains("unknown process id"));
+    assert_eq!(
+        std::fs::read(&path).expect("unchanged original bytes"),
+        b"original bytes"
+    );
+    handler.shutdown().await;
+    registry.shutdown().await;
+}
+
+#[tokio::test(start_paused = true)]
+async fn undeclared_resume_is_rejected_before_retained_session_attach() {
+    let registry = SessionRegistry::new(crate::ExecServerTelemetry::default());
+    let (original_tx, _original_rx) = mpsc::channel(16);
+    let original = Arc::new(ExecServerHandler::new(
+        Arc::clone(&registry),
+        RpcNotificationSender::new(original_tx),
+        test_runtime_paths(),
+        test_http_client_factory(),
+    ));
+    let initialized = original
+        .initialize(InitializeParams {
+            client_name: "original-aware-client".to_string(),
+            resume_session_id: None,
+            process_exit_observation_v1: true,
+        })
+        .await
+        .expect("confirmed original session");
+    assert!(initialized.process_exit_observation_v1);
+    original.initialized().expect("original initialized");
+    let retained = original.session().expect("original retained owner");
+    original.shutdown().await;
+
+    let (legacy_tx, _legacy_rx) = mpsc::channel(16);
+    let legacy = Arc::new(ExecServerHandler::new(
+        Arc::clone(&registry),
+        RpcNotificationSender::new(legacy_tx),
+        test_runtime_paths(),
+        test_http_client_factory(),
+    ));
+    let request: InitializeParams = serde_json::from_value(serde_json::json!({
+        "clientName": "legacy-client", "resumeSessionId": initialized.session_id
+    }))
+    .expect("undeclared resume");
+    let error = legacy
+        .initialize(request)
+        .await
+        .expect_err("legacy resume must be refused");
+    assert_eq!(
+        error.message,
+        "session resume requires processExitObservationV1"
+    );
+    assert!(legacy.session().is_none());
+
+    let (confirmed_tx, _confirmed_rx) = mpsc::channel(16);
+    let confirmed = Arc::new(ExecServerHandler::new(
+        Arc::clone(&registry),
+        RpcNotificationSender::new(confirmed_tx),
+        test_runtime_paths(),
+        test_http_client_factory(),
+    ));
+    let response = confirmed
+        .initialize(InitializeParams {
+            client_name: "aware-resumer".to_string(),
+            resume_session_id: Some(initialized.session_id.clone()),
+            process_exit_observation_v1: true,
+        })
+        .await
+        .expect("denied legacy attempt did not take the attachment");
+    confirmed
+        .initialized()
+        .expect("confirmed resumed connection");
+    let resumed = confirmed.session().expect("same retained owner");
+    assert!(response.process_exit_observation_v1);
+    assert_eq!(response.session_id, initialized.session_id);
+    assert!(std::ptr::eq(retained.process(), resumed.process()));
+    assert!(confirmed.is_session_attached());
+    confirmed.shutdown().await;
+    legacy.shutdown().await;
+    registry.shutdown().await;
 }

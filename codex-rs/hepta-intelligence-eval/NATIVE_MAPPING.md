@@ -35,8 +35,10 @@ The normative API classification is in
 | multi-writer fenced holdout owner | `FencedFinalHoldoutOwnerV1` / `FinalHoldoutCasStoreV1` | `src/fenced_holdout.rs` | implemented canonical owner |
 | concrete locked-file CAS + anti-rollback recovery | `LockedFileFinalHoldoutCasStoreV1` / `FinalHoldoutCasAnchorV1` / `HoldoutFenceIssuerV1` | `src/fenced_holdout_file.rs`, `src/fenced_holdout.rs` | implemented cross-process backend |
 | product preregistration/evaluation/qualification | `freeze_product_evaluation_plan_v1` / `ProductEvaluationRunnerV1` | `src/product_runner.rs` | implemented source product composition |
-| signed independent verification primitive | `decide_with_signed_evidence_v2` | `src/signed_evaluation.rs` | crate-internal; invoked by product runner |
-| signed observed-time longitudinal verification primitive | crate-internal `decide_with_signed_longitudinal_evidence_v3` | `src/longitudinal_time.rs` | crate-internal V3; invoked by product runner for `SystemLongitudinal` |
+| durable local product publication | `LockedFileProductEvidenceSinkV1` | `src/product_publication.rs` | bounded, exact-decision idempotency and checkpointed lookup; no receipt-seal recovery or authority |
+| same-execution product consumption | `consume_product_qualification_v1` | `src/product_consumption.rs` | exact sealed bundle/current decision; Qualification scope only |
+| signed independent verification primitive | `decide_with_signed_evidence_v2` | `src/signed_evaluation.rs` | public signed verifier; product runner and attested-decision consumers use it with different provenance guarantees |
+| signed observed-time longitudinal verification primitive | crate-internal `decide_with_signed_longitudinal_evidence_v3` | `src/longitudinal_time.rs` | crate-internal V3; used by product runner and self-evolution selection preparation |
 | trusted direct compatibility | `trusted_inprocess::decide_independently{,_v2}` | `src/lib.rs` | feature-gated; not production ingress |
 | legacy threshold comparator | `trusted_inprocess::evaluate_legacy_inprocess_v1` | `src/lib.rs` | deprecated trusted-only compatibility |
 
@@ -61,7 +63,8 @@ journal history; a stale owner then conflicts on its next write. An
 accepted-or-unknown store commit returns `Indeterminate`, poisons the handle
 and requires reload/reconciliation.
 
-`ProductEvaluationRunnerV1::qualify_and_persist` invokes crate-internal `decide_with_signed_evidence_v2`, which authenticates the generator's frozen-plan
+`ProductEvaluationRunnerV1::qualify_and_persist` invokes the public signed V2
+verifier, which authenticates the generator's frozen-plan
 attestation and the evaluator's exact V2 request bytes against host-owned trust,
 then verifies principal/key/credential/controller separation before invoking the
 bound V2 statistical decision. `decide_with_signed_longitudinal_evidence_v3`
@@ -76,7 +79,24 @@ Ineligible
 InsufficientEvidence
 ```
 
-Even the first state has `DENY_ALL` authority. A separate selector must consume it together with all other gates. The repository's current consumer `codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1` consumes the sealed `ProductQualificationReceiptV1` and does not re-run the low-level evaluator; that composition is still not activation, promotion or release.
+Even the first state has `DENY_ALL` authority. A separate selector must consume
+it with all other gates. `hepta-intelligence/src/evaluated_shadow.rs` consumes a
+sealed `ProductQualificationReceiptV1` and authenticates actual candidate bytes
+and generation. Agentd's cross-owner-terminal consumer additionally binds the
+current selection, source/publication owners and actual terminal artifact.
+Agentd Action compatibility and plasticity instead use signed V2 bundles
+without that product receipt. Their signatures and current-use checks do not
+establish sealed estimator/holdout/publication provenance. An action/proposal ID
+must not be treated as a qualified policy artifact. None of these evaluation
+compositions alone authorizes activation, promotion or release.
+
+Configured Agentd `ObjectiveStart` requires the explicit published-product
+invocation. Its provider call retains the original bounded worker and RunStart
+deadline. The distinct model-qualified Product V2 input binds actual model bytes
+and generation separately from the selected action. Neither path removes the
+public signed V2 primitive or its compatibility consumers. Production
+provider/trust provisioning, persisted seal recovery and FinalUse remain
+separate obligations; source integration does not prove deployment.
 
 ## Identity, causal and statistical obligations
 
@@ -122,3 +142,27 @@ Cross-crate composition is exercised by
 `../hepta-shadow-qualification/src/lane_e_closure_tests.rs`. Exact dossier IDs,
 test functions and CI jobs are registered in
 `../../qualification/lane-e/TEST_TRACEABILITY.json`.
+
+## DecisionCell split mapping
+
+| Boundary | API | Implementation | Obligation |
+| --- | --- | --- | --- |
+| CellSplit subject/estimand binding | `cell_split_bound_estimand_digest_v1` | `src/cell_split_evaluation.rs` | binds `CellSplitV1::evaluation_subject_digest()` before holdout |
+| CellSplit signed long-horizon adapter | `evaluate_cell_split_long_horizon_v1` | `src/cell_split_evaluation.rs` | reuses product runner/V3 timing/role-separated observer; evidence only |
+| CellSplit lifecycle gate | `CellSplitLifecycleJournalV1` | `src/cell_split_lifecycle.rs` | replayable proposal/evaluate/canary/retain/quarantine/retire/rollback boundary |
+| CellSplit autonomous proposal/driver | `CellSplitProposalSourceV1` / `run_cell_split_automation_v1` | `src/cell_split_automation.rs` | deterministic trigger-to-lifecycle driver; durable TaskFlow and learning-ledger adapters retain owner boundaries |
+| CellSplit resource evidence | `CellSplitResourceReceiptV1` | `src/cell_split_resources.rs` | host-observer-signed cost payload; local simulation rejected by production adapter |
+
+The governed planner is implemented by `cell_split_planner.rs`,
+`cell_split_planner_plan.rs` and `cell_split_planner_build.rs`. The
+orchestration, durable ledger, TaskFlow writer, paginated reader and token codec
+are private implementation modules with explicit exports from
+`cell_split_automation.rs`.
+
+`cell_split_lifecycle_tests.rs` retains canary/fence and tamper checks.
+`cell_split_ledger_owner_tests.rs` covers real witnessed files and exact
+last-record payload retries. `cell_split_taskflow_tests.rs` is registered
+under the original automation test module and covers complete role payloads,
+same-run pagination, invalid-candidate zero writes and terminal crash recovery.
+The operator-acceptance target-host fixture remains a source simulation and
+does not establish external target-host or production qualification.

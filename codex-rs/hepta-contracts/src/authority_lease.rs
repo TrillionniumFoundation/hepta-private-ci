@@ -30,6 +30,16 @@ use std::sync::Mutex;
 #[path = "authority_lease_windows.rs"]
 mod windows;
 
+#[path = "authority_lease_revoke.rs"]
+mod revoke;
+
+#[path = "authority_lease_replace.rs"]
+mod replace;
+
+#[path = "authority_lease_pair_boundary.rs"]
+mod pair_boundary;
+pub use pair_boundary::AuthorityLeaseRetirement;
+
 const LEASE_SCHEMA_VERSION: u32 = 1;
 const STORE_SCHEMA_VERSION: u32 = 2;
 pub const MAX_AUTHORITY_LEASES: usize = 16_384;
@@ -194,7 +204,13 @@ pub struct AuthorityLeaseRegistry(Arc<Inner>);
 /// Cloneable least-authority read/verification handle. It cannot create,
 /// replace, revoke, prune or advance leases.
 #[derive(Clone)]
-pub struct AuthorityLeaseVerifier(Arc<Inner>);
+pub struct AuthorityLeaseVerifier(Arc<Inner>, OwnerLockMode);
+
+#[derive(Clone, Copy)]
+enum OwnerLockMode {
+    Blocking,
+    Nonblocking,
+}
 
 impl fmt::Debug for AuthorityLeaseRegistry {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -213,6 +229,16 @@ impl fmt::Debug for AuthorityLeaseVerifier {
 pub struct LeaseVerifiedUseToken {
     owner: Arc<Inner>,
     lease: AuthorityLease,
+}
+
+impl LeaseVerifiedUseToken {
+    /// The exact public lease snapshot retained by this opaque token. Reading
+    /// it grants no authority and does not revalidate time or revocation. The
+    /// token must still be consumed through the original verifier around the
+    /// actual consumer; copying these fields cannot reconstruct that token.
+    pub fn lease(&self) -> &AuthorityLease {
+        &self.lease
+    }
 }
 
 impl fmt::Debug for LeaseVerifiedUseToken {
@@ -339,7 +365,7 @@ impl AuthorityLeaseRegistry {
     }
 
     pub fn verifier(&self) -> AuthorityLeaseVerifier {
-        AuthorityLeaseVerifier(Arc::clone(&self.0))
+        AuthorityLeaseVerifier(Arc::clone(&self.0), OwnerLockMode::Blocking)
     }
 
     pub fn owner_id(&self) -> &str {
@@ -372,8 +398,29 @@ impl AuthorityLeaseRegistry {
         lease: AuthorityLease,
         expected_revision: u64,
     ) -> Result<AuthorityLeaseReadV1, AuthorityLeaseError> {
+        self.put_lease_selected(lease, expected_revision, OwnerLockMode::Blocking)
+    }
+
+    /// Attempt the same original durable CAS without waiting for the owner.
+    /// A busy or poisoned owner is unavailable and no mutation is attempted.
+    /// Once admitted, persistence and permanent failure fencing are unchanged;
+    /// this does not make synchronous durable I/O cancellable.
+    pub fn try_put_lease(
+        &self,
+        lease: AuthorityLease,
+        expected_revision: u64,
+    ) -> Result<AuthorityLeaseReadV1, AuthorityLeaseError> {
+        self.put_lease_selected(lease, expected_revision, OwnerLockMode::Nonblocking)
+    }
+
+    fn put_lease_selected(
+        &self,
+        lease: AuthorityLease,
+        expected_revision: u64,
+        owner_lock: OwnerLockMode,
+    ) -> Result<AuthorityLeaseReadV1, AuthorityLeaseError> {
         lease.validate()?;
-        let mut state = self.lock_state()?;
+        let mut state = lock_owner(&self.0, owner_lock)?;
         if lease.authority_epoch != state.authority_epoch {
             return Err(AuthorityLeaseError::EpochMismatch);
         }
@@ -461,52 +508,14 @@ impl AuthorityLeaseRegistry {
         expected_revision: u64,
         reason_sha256: [u8; 32],
     ) -> Result<RevocationReceipt, AuthorityLeaseError> {
-        if !identifier(lease_id) || reason_sha256 == [0; 32] {
-            return Err(AuthorityLeaseError::InvalidRevocation);
-        }
-        let revoked_at_unix_ms = self.0.clock.now_unix_ms().map_err(map_trust_error)?;
-        if revoked_at_unix_ms == 0 {
-            return Err(AuthorityLeaseError::InvalidRevocation);
-        }
-        let mut state = self.lock_state()?;
-        if let Some(existing) = state.revocations.get(lease_id) {
-            if existing.lease_revision == expected_revision.saturating_add(1)
-                && existing.reason_sha256 == reason_sha256
-            {
-                return Ok(receipt(existing, expected_revision));
-            }
-            return Err(AuthorityLeaseError::Revoked);
-        }
-        if state.revocations.len() >= MAX_CAPABILITY_REVOCATIONS {
-            return Err(AuthorityLeaseError::CapacityExceeded);
-        }
-        let current = state
-            .leases
-            .get(lease_id)
-            .cloned()
-            .ok_or(AuthorityLeaseError::LeaseNotFound)?;
-        if current.revision != expected_revision {
-            return Err(AuthorityLeaseError::RevisionMismatch);
-        }
-        let lease_revision = next_revision(current.revision)?;
-        let mut next = state.clone();
-        next.store_revision = next_revision(next.store_revision)?;
-        let mut revoked_lease = current;
-        revoked_lease.revision = lease_revision;
-        next.leases.insert(lease_id.to_owned(), revoked_lease);
-        let revocation = CapabilityRevocation {
-            schema_version: LEASE_SCHEMA_VERSION,
-            lease_id: lease_id.to_owned(),
-            authority_epoch: next.authority_epoch,
-            lease_revision,
-            store_revision: next.store_revision,
+        revoke::selected(
+            self,
+            lease_id,
+            expected_revision,
             reason_sha256,
-            revoked_at_unix_ms,
-        };
-        next.revocations
-            .insert(lease_id.to_owned(), revocation.clone());
-        self.persist_or_fence(&mut state, next)?;
-        Ok(receipt(&revocation, expected_revision))
+            revoke::Deadline::Unbounded,
+            /*expected_original*/ None,
+        )
     }
 
     /// Remove expired, unrevoked leases in a bounded online batch. Revocation
@@ -577,15 +586,7 @@ impl AuthorityLeaseRegistry {
     }
 
     fn lock_state(&self) -> Result<std::sync::MutexGuard<'_, State>, AuthorityLeaseError> {
-        let state = self
-            .0
-            .state
-            .lock()
-            .map_err(|_| AuthorityLeaseError::Unavailable)?;
-        if state.failed {
-            return Err(AuthorityLeaseError::Unavailable);
-        }
-        Ok(state)
+        lock_owner(&self.0, OwnerLockMode::Blocking)
     }
 
     fn persist_or_fence(
@@ -613,6 +614,17 @@ impl AuthorityLeaseRegistry {
 }
 
 impl AuthorityLeaseVerifier {
+    /// Retain this exact owner Arc while refusing to wait for its mutex.
+    /// Clones retain this admission policy. Read, token validation and every
+    /// single/joint dispatch boundary still use the original owner state,
+    /// complete lease records, current clock and revocation fence.
+    ///
+    /// This only bounds lock admission. Callers retain their original request
+    /// deadline and must reject late results after synchronous clock/backend I/O.
+    pub fn without_owner_waiting(&self) -> Self {
+        Self(Arc::clone(&self.0), OwnerLockMode::Nonblocking)
+    }
+
     pub fn owner_id(&self) -> &str {
         &self.0.owner_id
     }
@@ -785,17 +797,33 @@ impl AuthorityLeaseVerifier {
     }
 
     fn lock_state(&self) -> Result<std::sync::MutexGuard<'_, State>, AuthorityLeaseError> {
-        let state = self
-            .0
-            .state
-            .lock()
-            .map_err(|_| AuthorityLeaseError::Unavailable)?;
-        if state.failed {
-            return Err(AuthorityLeaseError::Unavailable);
-        }
-        Ok(state)
+        lock_owner(&self.0, self.1)
     }
 }
+
+fn lock_owner(
+    owner: &Inner,
+    mode: OwnerLockMode,
+) -> Result<std::sync::MutexGuard<'_, State>, AuthorityLeaseError> {
+    let state = match mode {
+        OwnerLockMode::Blocking => owner
+            .state
+            .lock()
+            .map_err(|_| AuthorityLeaseError::Unavailable),
+        OwnerLockMode::Nonblocking => owner
+            .state
+            .try_lock()
+            .map_err(|_| AuthorityLeaseError::Unavailable),
+    }?;
+    if state.failed {
+        return Err(AuthorityLeaseError::Unavailable);
+    }
+    Ok(state)
+}
+
+#[cfg(all(test, unix))]
+#[path = "authority_lease_owner_admission_tests.rs"]
+mod owner_admission_tests;
 
 /// Consume one live general lease at the final synchronous boundary and emit a
 /// serializable, non-authorizing audit witness for that exact linearization

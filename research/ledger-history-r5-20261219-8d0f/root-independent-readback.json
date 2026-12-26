@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-r5-root-independent-retained-native-readback-v1",
+  "state": "PASS_FIXED_RECORDS_AND_FIVE_FILE_TREE_RECONSTRUCTION_ONLY",
+  "archive": {
+    "bytes": 1325944,
+    "sha256": "65859052c97c0395277eafe4d7dccd70997ca65a116a32e27e1d458b9dd126f7",
+    "members_read": 105,
+    "manifest_payloads_verified": 104
+  },
+  "baseline_commit": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+  "baseline_tree_reconstructed": "4a1d67ec7de0c76cc397ceb4a740cfb01ff53fd8",
+  "git_trees_verified": 1670,
+  "source_file_records_compared": 12595,
+  "native_source_before_after_sha256": "730bb597b6e0d7450c8da87976b9be6927e9c2ea75f36e0711c4e849dbf785e4",
+  "candidate_tree_reconstructed": "7213e427549979c05d51b0883f1b094474cf69a5",
+  "changed_file_git_blob_sha1": {
+    "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs": "bae76b25437cb53b7982df9087fdd2fb4f04e0b2",
+    "codex-rs/hepta-learning-ledger/src/historical_append_tests.rs": "2297a1868ceb2df1437d95bb7b9934de49017a2a",
+    "codex-rs/hepta-learning-ledger/src/historical_append.rs": "240c51a2e6269c9fd587e27ad9a64b9f0a2ddf16",
+    "codex-rs/hepta-learning-ledger/src/causal_v2.rs": "6fa1cbd83bbef9e1a88539d71609f27d5098b3f8",
+    "codex-rs/hepta-intelligence/src/lib.rs": "8ded06915f373a7fdb0e2722d011a4cc1a9b327e"
+  },
+  "native_command_exit": 0,
+  "original_controller_exit": 1,
+  "original_controller_state": "FAILED",
+  "earlier_job_execution_outcome": "UNKNOWN",
+  "native_rerun": false,
+  "native_wall_seconds_through_reap": 195.33000090206042,
+  "junit_sha256": "42768355236ff631e77b9205022a082b9642aa37f1858bad84a1d70179f4f84d",
+  "junit_run_uuid": "a96b42c4-bf9f-4087-93b2-f7e0fff7d686",
+  "test_phase_seconds": 107.219,
+  "suites": {
+    "codex-hepta-intelligence": 97,
+    "codex-hepta-learning-ledger": 137
+  },
+  "passed_cases": 234,
+  "existing_passed_cases": 227,
+  "new_passed_cases": [
+    [
+      "codex-hepta-intelligence",
+      "outcome_credit_v2::tests::historical_closure_missing_requested_id_does_not_deny_another_committed_batch"
+    ],
+    [
+      "codex-hepta-intelligence",
+      "outcome_credit_v2::tests::historical_closure_distinguishes_absence_partial_and_complete_without_writes"
+    ],
+    [
+      "codex-hepta-intelligence",
+      "outcome_credit_v2::tests::historical_closure_rejects_relabelled_or_conflicting_original_inputs"
+    ],
+    [
+      "codex-hepta-intelligence",
+      "outcome_credit_v2::tests::historical_closure_preserves_credit_commit_and_unacknowledged_witness"
+    ],
+    [
+      "codex-hepta-learning-ledger",
+      "production::tests::historical_append_tests::historical_credit_preserves_canonical_order_and_complete_original_evidence"
+    ],
+    [
+      "codex-hepta-learning-ledger",
+      "production::tests::historical_append_tests::historical_credit_keeps_post_commit_witness_failure_unacknowledged_after_reopen"
+    ],
+    [
+      "codex-hepta-learning-ledger",
+      "production::tests::historical_append_tests::historical_credit_survives_expiry_and_cold_owner_reopen_without_writes"
+    ]
+  ],
+  "preexisting_explicitly_ignored_measurement": 1,
+  "new_test_inputs_and_original_lock_changed": false,
+  "source_scope": "All retained archive bytes and metadata reconstructed. The excluded 69 MB source archive and remote running memory were not freshly read by this reader.",
+  "git_index_or_ref_writes": false,
+  "production_qualified": false,
+  "ordinary_hepta_consumer_qualified": false,
+  "final_use_qualified": false,
+  "chain_credit_or_payment_qualified": false
+}

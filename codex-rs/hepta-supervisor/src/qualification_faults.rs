@@ -74,13 +74,13 @@ pub fn publish_qualification_crash_probe(
         agent_id: agent_id.clone(),
         spawn_generation: 1,
         release_id: source_release.clone(),
-        identity: ProcessIdentity::new(42_424, "qualification-crash-probe")
+        identity: ProcessIdentity::new(/*system_id*/ 42_424, "qualification-crash-probe")
             .map_err(|error| QualificationCrashProbeError::Invalid(error.to_string()))?,
     };
     write_lease(run_root, &lease)?;
     claim_restart(
         run_root,
-        3,
+        /*maximum_attempts*/ 3,
         Duration::from_secs(300),
         Duration::from_millis(250),
     )?;
@@ -92,9 +92,9 @@ pub fn publish_qualification_crash_probe(
         H7H89ProductionTransition::Upgrade,
         source_release.to_string(),
         target_release.to_string(),
-        0,
-        1,
-        1,
+        /*expected_control_revision*/ 0,
+        /*expected_lifecycle_generation*/ 1,
+        /*authority_epoch*/ 1,
         SignedIntentStatus::Prepared,
     )?;
     let transaction = DurableReleaseTransaction::new(
@@ -103,12 +103,12 @@ pub fn publish_qualification_crash_probe(
         source_release.to_string(),
         target_release.to_string(),
         Some(source_release.to_string()),
-        None,
-        None,
-        0,
-        1,
+        /*source_binding*/ None,
+        /*target_binding*/ None,
+        /*expected_release_state_generation*/ 0,
+        /*expected_lifecycle_generation*/ 1,
     )?
-    .with_authority(grant_sha256, 1)?
+    .with_authority(grant_sha256, /*authority_epoch*/ 1)?
     .with_phase(ReleaseTransactionPhase::Prepared)?;
     write_release_transaction(run_root, &transaction)?;
     write_intent(run_root, &intent)?;
@@ -122,9 +122,14 @@ pub fn inspect_qualification_crash_probe(
     let lease = read_lease(run_root)?.ok_or_else(|| {
         QualificationCrashProbeError::Invalid("process lease is missing".to_string())
     })?;
-    validate_lease(&lease, expected_agent_id, 1, AgentLifecycle::Starting)?;
-    let restart_pending =
-        recover_restart_budget(run_root, 3)?.is_some_and(|budget| budget.pending.is_some());
+    validate_lease(
+        &lease,
+        expected_agent_id,
+        /*registry_generation*/ 1,
+        AgentLifecycle::Starting,
+    )?;
+    let restart_pending = recover_restart_budget(run_root, /*maximum_attempts*/ 3)?
+        .is_some_and(|budget| budget.pending.is_some());
     let intent = read_intent(run_root)?.ok_or_else(|| {
         QualificationCrashProbeError::Invalid("signed intent is missing".to_string())
     })?;

@@ -1,0 +1,62 @@
+{
+  "all_expected_outcomes": true,
+  "automatic_retry": false,
+  "case_count": 1,
+  "cases": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/worker.py",
+        "--root",
+        "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right",
+        "--output",
+        "/run/user/1000/pft-hia-native-twohost-a3cd756418fd-91d79-right/run/receipt_right.json",
+        "--freeze-sha256",
+        "a3cd756418fdf2485d2cddfb8dfe976ec2c281ecc4d67e1a9fc310013b3d2072",
+        "--side",
+        "right"
+      ],
+      "automatic_retry": false,
+      "case_id": "right",
+      "control_error": null,
+      "elapsed_seconds": 0.11871975753456354,
+      "expected_returncodes": [
+        0
+      ],
+      "partial_output": false,
+      "passed": true,
+      "returncode": 0,
+      "started_unix_ns": 1797243932296240949,
+      "stderr": {
+        "bytes": 0,
+        "path": "stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 256277,
+        "path": "stdout.bin",
+        "sha256": "1fdc13da87a6cba3d03582c1e7d4ed54ed5d86dc442d022ed7cf5b9443fe1d04"
+      },
+      "terminal_observed": true,
+      "termination": null,
+      "timed_out": false,
+      "timeout_seconds": 60.0,
+      "validation": {
+        "native_execution_claim_complete": true,
+        "observed_native_call_records": 300,
+        "passed": true,
+        "phase": "right",
+        "receipt_bytes": 288539,
+        "receipt_sha256": "d2bebe88f11f4cc09fb68beffe9fc99e67c194a2c865b7cc3e43feb9a949e0bc"
+      }
+    }
+  ],
+  "journal": {
+    "bytes": 238,
+    "path": "journal.jsonl",
+    "sha256": "ef0df1989cf3daea1d3d5d9c00d214af27d00b985960e761d02da10d5a8f188d"
+  },
+  "schema": "pft-subprocess-collector-v2",
+  "scope": "one fixed native right subprocess; no retry"
+}

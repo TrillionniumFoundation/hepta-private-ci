@@ -339,4 +339,59 @@ The bootstrap source-location obligation for `control.runtime` is implemented by
 
 - `codex-rs/hepta-control-plane`
 
-The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+The current `.github/workflows/hepta-consolidated-source.yml` defines source/merge aggregate format, package tests and strict Clippy according to dependency selection. It does not supply the original fixed seven-package `cargo check --locked --all-targets` command. The separate caller, semantic, mapping and fixed-package qualification obligations are recorded in Section 18. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Typed global qualification composition
+
+The global qualification API consumes actual signed AuthBus owner summaries and
+durable Evidence receipts, the current Fleet allocation, and the existing NDU
+planning adapter. The exact endowments and essential floors are committed by
+resource_reservation_digest even when different budgets yield the same feasible
+set. Fleet/AuthBus wall-clock expiry and planner monotonic observation/expiry
+remain separate clock domains.
+
+| Historical interface or obligation | Current source binding |
+| --- | --- |
+| GlobalControlHostV1::open(root, recovery_floor, ...) | open(evidence, already_open_PlannerStoreV1, authority, owner_trust); signing trust, store identity and current checkpoint anchor are externally provisioned. |
+| Independent PlannerJournalStoreV1 path writer | Existing PlannerStoreV1 commits the sealed decision envelope, operation result and optional selection under one signed checkpoint. |
+| committed_plan_receipt and journal() | committed_plan_receipt(&mut self, ...) and selected_plan_digest(&mut self) return Result<Option<Digest32>, GlobalControlHostError>; full snapshots remain in sealed decision envelopes. |
+| Legacy planner.state migration | Explicit PlannerStoreV1::migrate_legacy_state uses the bounded no-follow reader and holds the existing planner.lock through signed commit. Legacy state and lock are not created or rewritten. |
+| Product global host composition | This is a typed qualification host. Its default-daemon constructor set is empty; productCallerState/productionWriterState remain not_composed and owner_native_ops is unchanged. |
+
+GlobalControlHostV1::plan checks the durable operation identity before consuming
+another AuthBus sequence. A new request admits owner records, computes the NDU
+plan, seals its complete snapshot/decision, and commits decision, operation and
+optional selection together. A committed duplicate reports the stored digest;
+it does not repeat admission or planning. Failure after replay consumption but
+before signed commit remains fail-closed. This path does not establish restart or
+publication recovery for ControlRuntimeOwner or PlannerExecutionCoordinator.
+
+The legacy reader treats planner.state HCPSTR01/HCPSTR02 as formats distinct from
+signed active.hcp HCPSTR01. The held-directory/same-handle reader rejects nonprivate
+or irregular files, links, replacement, corrupt/oversize frames and regressed
+revocation floors. It retains the existing legacy writer lock across import and
+signed checkpoint resolution. No production signing keys, anchors or legacy
+initializers are manufactured.
+
+The FinalUse bridge validates the complete deny-all request binding and monotonic
+expiry, claims an independently issued signed grant, and crosses only the short
+local dispatch closure under the second live revocation fence. Remote completion
+and terminal reconciliation remain outside this closure.
+
+### Required qualification
+
+The control-runtime-qualification workflow retains the original path-scoped
+PR/main/manual triggers, Ubuntu job, 45-minute limit and separate source-head and
+deterministic synthetic-merge candidates. It runs caller, Lane-D and map verifiers;
+format, locked all-target check and strict Clippy for Control, Supervisor,
+Operations, NDU, AuthBus, State and Agentd; and the six original whole-package test
+commands with retries disabled. Agentd is compiled/linted here, not counted among
+those six test commands. Pinned current Rust, DotSlash and nextest are prerequisites.
+Aggregate dependency selection is not evidence that these fixed seven checks ran.
+
+Qualification needs actual command exits, matching source/base/tested commits and
+trees, and clean tracked state. sourceBase remains immutable provenance; exact
+operation blobs and a real ancestor observedAtHead cover current source/build
+inputs. Lockfile changes require affected Rust maps to be rebound at the actual
+source commit before the unchanged qualification verifier passes. A workflow,
+source map or historical receipt does not prove the current candidate passed.

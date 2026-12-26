@@ -36,9 +36,9 @@ codex_rust_crate(
     deps_extra = [
         "@crates//:opentelemetry",
         "@crates//:opentelemetry_sdk",
-        "@crates//:toml",
     ],
     extra_binaries = [
+        "//codex-rs/test-binary-support:codex-test-helper",
         "//codex-rs/bwrap:bwrap",
     ],
     integration_compile_data_extra = [

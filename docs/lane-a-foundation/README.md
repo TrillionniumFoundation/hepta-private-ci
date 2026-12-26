@@ -54,7 +54,9 @@ pass for the exact source and synthetic merge candidate.
 
 This package deliberately does **not** claim completion of target-only
 implementations, production activation, operator acceptance, promotion, release,
-distributed anti-rollback, durable operations, durable AuthBus policy/quota, or
-any external effect not proven by an exact-candidate receipt. Remaining
+distributed anti-rollback or any external effect not proven by an exact-candidate
+receipt. The standalone and integrated durable Operations owners and durable
+AuthBus policy/quota source are documented current implementations; that source
+does not establish their enrollment, native qualification or external effects. Remaining
 implementation and external gates are listed in
 [`REMAINING_GATES.md`](REMAINING_GATES.md).

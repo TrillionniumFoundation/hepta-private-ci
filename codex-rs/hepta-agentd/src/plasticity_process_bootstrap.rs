@@ -6,12 +6,10 @@
 //! to a fresh bootstrap.
 
 use std::fs::File;
+#[cfg(not(unix))]
 use std::fs::OpenOptions;
-use std::io::Read;
 #[cfg(unix)]
 use std::os::unix::fs::MetadataExt;
-#[cfg(unix)]
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::str::FromStr;
@@ -61,6 +59,25 @@ use crate::reopen_agentd_topology_writer_v1;
 use crate::resume_agentd_plasticity_writer_v1;
 use crate::resume_agentd_topology_writer_v1;
 
+#[path = "plasticity_process_files.rs"]
+mod process_files;
+use process_files::open_existing_read;
+use process_files::open_existing_rw;
+use process_files::read_bounded;
+
+#[path = "plasticity_process_iteration.rs"]
+mod process_iteration;
+
+#[cfg(unix)]
+#[path = "plasticity_process_identity.rs"]
+mod process_identity;
+
+#[path = "plasticity_rollback_domain.rs"]
+mod rollback_domain;
+pub use rollback_domain::PlasticityPathIdentityV1;
+pub use rollback_domain::PlasticityRollbackDomainReceiptV1;
+pub use rollback_domain::verify_plasticity_rollback_domain_profile_v1;
+
 #[path = "neuron_chain_recovery.rs"]
 mod neuron_chain_recovery;
 use neuron_chain_recovery::NeuronSegmentDescriptorV1;
@@ -91,6 +108,8 @@ struct ProcessBootstrapDescriptorV1 {
     owner_policy: OwnerPolicyDescriptorV1,
     parameter_registry: RegistryDescriptorV1,
     topology_registry: RegistryDescriptorV1,
+    #[serde(default)]
+    iteration_journal: Option<process_iteration::IterationJournalDescriptorV1>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -278,7 +297,6 @@ pub fn load_plasticity_process_bootstrap_v1(
     expected_descriptor_digest: Digest32,
     identity: &AgentdIdentity,
 ) -> Result<PlasticityRuntimeBootstrapV1, AgentdError> {
-    require_absolute_regular_file(path, "plasticity bootstrap descriptor")?;
     let bytes = read_bounded(
         path,
         MAX_DESCRIPTOR_BYTES,
@@ -302,6 +320,11 @@ pub fn load_plasticity_process_bootstrap_v1(
         descriptor.neuron.segment_chain.as_deref(),
     )?;
     validate_process_path_separation(&descriptor, &neuron_segments)?;
+    #[cfg(unix)]
+    let identity_guard =
+        process_identity::ProcessIdentityGuard::capture(&descriptor, path, &neuron_segments)?;
+    let iteration_journal =
+        process_iteration::open_for_descriptor(&descriptor, path, &neuron_segments)?;
 
     let objective_digest = digest(&descriptor.objective_digest, "objective digest")?;
     let artifacts = load_artifacts(&descriptor.artifacts)?;
@@ -419,7 +442,7 @@ pub fn load_plasticity_process_bootstrap_v1(
     let (topology_writer, topology_anchor_store) =
         open_topology_writer(&descriptor.topology_registry)?;
 
-    PlasticityRuntimeBootstrapV1::new(
+    let bootstrap = PlasticityRuntimeBootstrapV1::new(
         descriptor.queue_capacity,
         artifacts,
         ledger,
@@ -430,13 +453,22 @@ pub fn load_plasticity_process_bootstrap_v1(
         parameter_anchor_store,
         topology_writer,
         topology_anchor_store,
-    )
+    )?;
+    let bootstrap = match iteration_journal {
+        Some(opened) => {
+            bootstrap.with_iteration_journal(opened.journal, opened.scope, opened.fence)
+        }
+        None => Ok(bootstrap),
+    }?;
+    #[cfg(unix)]
+    identity_guard.verify()?;
+    Ok(bootstrap)
 }
 
 fn load_artifacts(
     descriptor: &ArtifactSnapshotDescriptorV1,
 ) -> Result<ArtifactRegistry, AgentdError> {
-    require_absolute_regular_file(&descriptor.path, "artifact registry snapshot")?;
+    let file = open_existing_read(&descriptor.path, "artifact registry snapshot")?;
     let receipt = RegistrySnapshotReceipt {
         binding: digest(&descriptor.receipt.binding, "artifact snapshot binding")?,
         head_digest: digest(&descriptor.receipt.head_digest, "artifact snapshot head")?,
@@ -447,7 +479,7 @@ fn load_artifacts(
         records: descriptor.receipt.records,
         encoded_bytes: descriptor.receipt.encoded_bytes,
     };
-    read_registry_snapshot(File::open(&descriptor.path)?, receipt).map_err(|error| {
+    read_registry_snapshot(file, receipt).map_err(|error| {
         AgentdError::Invalid(format!("invalid artifact registry snapshot: {error}"))
     })
 }
@@ -825,59 +857,62 @@ fn validate_distinct_registry_paths(descriptor: &RegistryDescriptorV1) -> Result
     Ok(())
 }
 
-fn read_bounded(path: &Path, maximum: u64, label: &str) -> Result<Vec<u8>, AgentdError> {
-    require_absolute_regular_file(path, label)?;
-    let metadata = std::fs::metadata(path)?;
-    if metadata.len() == 0 || metadata.len() > maximum {
-        return invalid(&format!("{label} size is outside the allowed bound"));
-    }
-    let file = File::open(path)?;
-    let capacity = usize::try_from(metadata.len())
-        .map_err(|_| AgentdError::Invalid(format!("{label} is too large")))?;
-    let mut bytes = Vec::with_capacity(capacity);
-    file.take(maximum + 1).read_to_end(&mut bytes)?;
-    if bytes.len() as u64 != metadata.len() {
-        return invalid(&format!("{label} changed while being read"));
-    }
-    Ok(bytes)
-}
-
-fn require_absolute_regular_file(path: &Path, label: &str) -> Result<(), AgentdError> {
-    if !path.is_absolute() {
-        return invalid(&format!("{label} path must be absolute"));
-    }
-    let metadata = std::fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink() || !metadata.is_file() {
-        return invalid(&format!("{label} must be a regular non-symlink file"));
-    }
-    Ok(())
-}
-
-fn open_existing_rw(path: &Path, label: &str) -> Result<File, AgentdError> {
-    require_absolute_regular_file(path, label)?;
-    OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(path)
-        .map_err(Into::into)
-}
-
 fn create_new_rw(path: &Path, label: &str) -> Result<File, AgentdError> {
-    if !path.is_absolute() {
-        return invalid(&format!("{label} path must be absolute"));
-    }
-    let parent = path
-        .parent()
-        .ok_or_else(|| AgentdError::Invalid(format!("{label} has no parent")))?;
-    let parent = parent.canonicalize()?;
-    if path.parent() != Some(parent.as_path()) {
-        return invalid(&format!("{label} parent must be canonical"));
-    }
-    let mut options = OpenOptions::new();
-    options.read(true).write(true).create_new(true);
+    process_files::validate_path(path)
+        .map_err(|error| AgentdError::Invalid(format!("{label}: {error}")))?;
     #[cfg(unix)]
-    options.mode(0o600);
-    options.open(path).map_err(Into::into)
+    {
+        use rustix::fs::AtFlags;
+        use rustix::fs::Mode;
+        use rustix::fs::OFlags;
+
+        let (directory, name) = process_files::open_parent(path)?;
+        let file = File::from(
+            rustix::fs::openat(
+                &directory,
+                name.as_os_str(),
+                OFlags::RDWR
+                    | OFlags::CREATE
+                    | OFlags::EXCL
+                    | OFlags::NOFOLLOW
+                    | OFlags::NONBLOCK
+                    | OFlags::CLOEXEC,
+                Mode::RUSR | Mode::WUSR,
+            )
+            .map_err(std::io::Error::from)?,
+        );
+        let metadata = file.metadata()?;
+        let identity = rustix::fs::fstat(&file).map_err(std::io::Error::from)?;
+        let entry = rustix::fs::statat(&directory, name.as_os_str(), AtFlags::SYMLINK_NOFOLLOW)
+            .map_err(std::io::Error::from)?;
+        if !metadata.is_file()
+            || metadata.nlink() != 1
+            || identity.st_dev != entry.st_dev
+            || identity.st_ino != entry.st_ino
+        {
+            return invalid(&format!("{label} changed identity during creation"));
+        }
+        // Publish the new directory entry; the owner still initializes and
+        // synchronizes its real header through this returned file handle.
+        directory.sync_all()?;
+        Ok(file)
+    }
+    #[cfg(not(unix))]
+    {
+        let parent = path
+            .parent()
+            .ok_or_else(|| AgentdError::Invalid(format!("{label} has no parent")))?;
+        let parent = parent.canonicalize()?;
+        if path.parent() != Some(parent.as_path()) {
+            return invalid(&format!("{label} parent must be canonical"));
+        }
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(path)
+            .map_err(Into::into)
+    }
 }
 
 fn verify_descriptor_bytes(

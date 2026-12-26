@@ -11,27 +11,66 @@ use std::time::Instant;
 
 use super::live_output::LiveCommandOutput;
 use codex_app_server_protocol::CommandExecutionSource as ExecCommandSource;
+use codex_app_server_protocol::CommandExecutionStatus;
 use codex_protocol::parse_command::ParsedCommand;
 use itertools::Either;
 
 const MAX_GROUPED_COMMANDS: usize = 32;
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub(crate) struct CommandOutput {
-    pub(crate) exit_code: i32,
+    /// Typed completion items preserve a missing native exit code.
+    pub(crate) exit_code: Option<i32>,
+    status: CommandExecutionStatus,
     /// The finalized, interleaved stderr and stdout that replaces any streamed preview.
     aggregated_output: String,
     /// The live preview while command-output deltas are still arriving.
     live_output: Option<LiveCommandOutput>,
 }
 
+impl Default for CommandOutput {
+    fn default() -> Self {
+        // Preserve the existing empty successful output fixture and preview.
+        Self::new(/*exit_code*/ 0, String::new())
+    }
+}
+
 impl CommandOutput {
     pub(crate) fn new(exit_code: i32, aggregated_output: String) -> Self {
+        let status = if exit_code == 0 {
+            CommandExecutionStatus::Completed
+        } else {
+            CommandExecutionStatus::Failed
+        };
+        Self::from_execution(status, Some(exit_code), aggregated_output)
+    }
+
+    pub(crate) fn from_execution(
+        status: CommandExecutionStatus,
+        exit_code: Option<i32>,
+        aggregated_output: String,
+    ) -> Self {
         Self {
             exit_code,
+            status,
             aggregated_output,
             live_output: None,
         }
+    }
+
+    /// This classifies the completed UI item, not native process ownership.
+    /// Older completed items without a code keep their existing grouping.
+    pub(super) fn is_success(&self) -> bool {
+        self.status == CommandExecutionStatus::Completed
+            && self.exit_code.is_none_or(|code| code == 0)
+    }
+
+    pub(super) fn exit_unconfirmed(&self) -> bool {
+        self.status == CommandExecutionStatus::Failed && self.exit_code.is_none()
+    }
+
+    pub(super) fn was_declined(&self) -> bool {
+        self.status == CommandExecutionStatus::Declined
     }
 
     /// Returns the total number of logical lines and the number retained for rendering.
@@ -110,7 +149,7 @@ impl ExecCell {
             existing
                 .output
                 .as_ref()
-                .is_some_and(|output| output.exit_code != 0)
+                .is_some_and(|output| !output.is_success())
         });
         if (self.calls.len() >= MAX_GROUPED_COMMANDS && !self.is_active())
             || (!Self::is_groupable_source(call.source) && !self.is_active())
@@ -135,7 +174,7 @@ impl ExecCell {
                 && existing
                     .output
                     .as_ref()
-                    .is_some_and(|output| output.exit_code == 0)
+                    .is_some_and(|output| output.is_success())
         });
         if continues_exploration || continues_compact_group {
             self.calls.push(call);
@@ -171,7 +210,7 @@ impl ExecCell {
                 || call
                     .output
                     .as_ref()
-                    .is_some_and(|output| output.exit_code != 0)
+                    .is_some_and(|output| !output.is_success())
         }) {
             return !self.is_active();
         }
@@ -186,7 +225,7 @@ impl ExecCell {
                 && call
                     .output
                     .as_ref()
-                    .is_some_and(|output| output.exit_code == 0)
+                    .is_some_and(|output| output.is_success())
         }) {
             return false;
         }
@@ -203,9 +242,10 @@ impl ExecCell {
                     .unwrap_or_else(|| Duration::from_millis(0));
                 call.start_time = None;
                 call.duration = Some(elapsed);
-                call.output
-                    .get_or_insert_with(CommandOutput::default)
-                    .exit_code = 1;
+                let output = call.output.get_or_insert_with(CommandOutput::default);
+                // Ending a UI turn does not observe the native process exit.
+                output.exit_code = None;
+                output.status = CommandExecutionStatus::Failed;
             }
         }
     }

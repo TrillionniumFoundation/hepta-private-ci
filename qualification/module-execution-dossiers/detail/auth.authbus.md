@@ -3,8 +3,9 @@
 Parent: `docs/modules/auth.authbus/TECHNICAL.md`. Lane: `LANE-A-FOUNDATION`.
 Status: signed admission/replay, durable authorization/quota/reservation owner,
 external rollback witnesses and the bounded Bao final-use composition are
-source-implemented in the current candidate; exact-candidate qualification and
-independent activation/acceptance remain separate gates. Common requirements:
+source-implemented. Scoped executions at frozen heads are recorded in section 9;
+final-composition qualification and independent activation/acceptance remain
+separate gates. Common requirements:
 `../EXECUTION_SEMANTICS.md` and `../TECHNICAL.md`.
 
 ## 1. Source and work envelope
@@ -65,9 +66,9 @@ latency, contention, recovery and disk budgets remain measurement gates.
 - DB bypass: illegal reservation transitions and deletion of live rows are rejected by SQLite.
 - Product path: Bao TLS read binds operation identity, quota reservation, exact final-use tuple and signed terminal settlement.
 
-The source contains focused tests for these cases. Passing exact-head and
-synthetic-merge execution receipts are still required before changing the
-qualification claim.
+The source contains focused tests for these cases. Section 9 records executions
+at their exact frozen heads. A later combined candidate still requires its own
+exact-head and merge-candidate gates before changing the qualification claim.
 
 ## 7. Integration, rollback and capability ceiling
 
@@ -97,8 +98,35 @@ recovery opportunity.
   `docs/lane-a-foundation/auth.authbus/CURRENT_IMPLEMENTATION.md`,
   `codex-rs/hepta-authbus/SIGNED_ADMISSION.md`,
   `codex-rs/hepta-agentd/AUTHBUS_TEXT.md`.
-- **Remaining work:** exact-head and synthetic-merge qualification on the
-  unchanged candidate; production-durable `kernel.operations` composition;
+- **Remaining work:** exact-head and merge-candidate qualification after the
+  reviewed source changes are composed; production-durable `kernel.operations` composition;
   externally operated trust/time/checkpoint provisioning; target-host
   crash/capacity qualification; independent security review and operator
   activation/acceptance. No source change self-grants promotion or release.
+
+## 9. Recorded scoped execution
+
+Each row identifies the source that actually ran. Counts from separate builds
+are not additive coverage and do not grant activation or release authority.
+
+| Frozen source | Executed scope | Result |
+| --- | --- | --- |
+| `46128ca9dab9a4527f1c14f9b721501e1c14b6ae` | Five Bazel targets: AuthBus, Bao, evidence, qualification, Bao integration | 207 passed; one pre-existing ignored crash-child fixture; zero active skips or retries |
+| `fc0325aa7ab7a3d9bf6961f4e57d606642cf56b0` | Five AuthBus cases inside the 25-case Core/AuthBus native cohort | All 25 passed; exact case identities; zero skips or retries |
+
+The Bazel tree is `b5e2615dde2a4722471f6d0caa90a11f2aadd681` and its
+result receipt SHA-256 is
+`e760400919ab34fd518551d9f5b814af508dd5dc75cc87abd8c943219ca92a62`.
+All 15 resolved targets, including manual targets, passed argument-comment lint.
+The 420 comment edits retain the checked token/AST identity, recorded in receipt
+`489dff3df0d7ce459ad9d7aeae4ef11e9ed734ada292051d63d9ffac1d493a0a`.
+Both restored negative qualification cases executed in the Bazel and native
+cohorts.
+
+The native tree is `6780dba96d1017f3b3a2f8199954b52e6ec5b056` and its
+result receipt SHA-256 is
+`1476ab9af66e787154c1bd7321aaab87ed06e0f446bddf3d7c6da25178c91188`.
+Receipt locations in the implementation map are relative to the retained
+`ci-22661-20261210` audit directory. Earlier failed attempts remain separate
+observations. Final composition, production-durable `kernel.operations`, external
+trust/time/checkpoint provisioning and operator acceptance remain open.

@@ -1,8 +1,36 @@
 {
   "name": "@hepta/control-ui",
+  "version": "0.2.0",
   "private": true,
+  "description": "Robrix-derived Rust/Makepad chat UI for Hepta",
   "type": "module",
+  "files": [
+    "dist/",
+    "README.md",
+    "rust/robrix-ui/UPSTREAM.json"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "test": "node --test"
-  }
+    "build": "node tools/build.mjs",
+    "check": "npm run lint && npm test && npm run test:rust && npm run build && npm run test:tooling && npm run test:python",
+    "lint": "cargo +1.96.0 clippy --locked --manifest-path rust/Cargo.toml -p hepta-robrix-ui --target wasm32-unknown-unknown -- -D warnings",
+    "test": "node --test test/agentd_bridge.test.js test/control.test.js test/runtime-client.test.js",
+    "test:e2e": "playwright test --config=playwright.robrix.config.mjs",
+    "dev": "node tools/build.mjs && node tools/serve-robrix.mjs",
+    "start": "node tools/serve-robrix.mjs",
+    "test:robrix": "playwright test --config=playwright.robrix.config.mjs",
+    "desktop": "python3 tools/run-desktop.py",
+    "prepare:fonts": "python3 tools/prepare-fonts.py",
+    "product": "python3 tools/run-product.py",
+    "test:rust": "rustup run 1.96.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml --workspace --all-targets --retries 0",
+    "test:tooling": "node --test test/*.test.mjs",
+    "test:python": "python3 -m unittest discover -s test -p 'test_*.py'"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0"
+  },
+  "exports": {}
 }

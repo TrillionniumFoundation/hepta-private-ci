@@ -24,6 +24,8 @@ use codex_hepta_types::StableId;
 use crate::FeasiblePlanReceiptV1;
 use crate::GlobalStateSnapshotV1;
 use crate::NduPlanEvaluationInputV1;
+use crate::NduPlanEvaluationV1;
+use crate::PlannerDecisionEnvelopeV1;
 use crate::PlannerError;
 use crate::PlanningEvaluationDispositionV1;
 use crate::PreparedPlanInputV1;
@@ -146,6 +148,20 @@ pub fn evaluate_prepared_plan_with_ndu(
         input.policy,
     )
     .map_err(E::Ndu)?;
+    let binding = bind_evaluation_projection(prepared, &evaluation)?;
+    let plan = finalize_plan(snapshot, prepared, &binding, now_micros).map_err(E::Planner)?;
+    Ok(EvaluatedPlanV1 {
+        ndu_evaluation: evaluation,
+        plan,
+    })
+}
+
+fn bind_evaluation_projection(
+    prepared: &PreparedPlanInputV1,
+    evaluation: &NduEvaluationReceiptV2,
+) -> Result<NduPlanEvaluationV1, NduPlanningError> {
+    use NduPlanningError as E;
+    let policy_digest = prepared.evaluation_policy_digest();
     let base = &evaluation.base;
     let disposition = match base.disposition {
         EvaluationDisposition::InfeasibleExplicitAbstain => {
@@ -193,11 +209,24 @@ pub fn evaluate_prepared_plan_with_ndu(
         disposition,
     })
     .map_err(E::Planner)?;
-    let plan = finalize_plan(snapshot, prepared, &binding, now_micros).map_err(E::Planner)?;
-    Ok(EvaluatedPlanV1 {
-        ndu_evaluation: evaluation,
-        plan,
-    })
+    Ok(binding)
+}
+
+impl EvaluatedPlanV1 {
+    /// Archive this coherent result using the same NDU projection used to seal
+    /// the original receipt. Authentication and live final use remain host duties.
+    pub fn decision_envelope(
+        &self,
+        snapshot: &GlobalStateSnapshotV1,
+        prepared: &PreparedPlanInputV1,
+        now_micros: u64,
+    ) -> Result<PlannerDecisionEnvelopeV1, NduPlanningError> {
+        let binding = bind_evaluation_projection(prepared, &self.ndu_evaluation)?;
+        PlannerDecisionEnvelopeV1::from_sealed_plan(
+            snapshot, prepared, &binding, &self.plan, now_micros,
+        )
+        .map_err(NduPlanningError::Planner)
+    }
 }
 
 #[cfg(test)]

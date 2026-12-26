@@ -45,5 +45,8 @@ wiremock = { workspace = true }
 core_test_support = { path = "../../../core/tests/common" }
 shlex = { workspace = true }
 
+[target.'cfg(windows)'.dependencies]
+dirs = { workspace = true }
+
 [dev-dependencies]
 pretty_assertions = { workspace = true }

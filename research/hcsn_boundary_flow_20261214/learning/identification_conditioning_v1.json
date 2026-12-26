@@ -1,0 +1,318 @@
+{
+  "schema": "hcsn-identification-conditioning-diagnosis-v1",
+  "prespecified_training_gate_changed": false,
+  "post_hoc_after_bp_result": true,
+  "source_sha256": {
+    "protocol": "d283cf7eb81f863dee588a674aff779ac66fa037db76f94c7a417625e41d47c0",
+    "bp_result": "fa649e5a5bd1ea11cf0d77f0428fa27aa663ff171aed7d19353548fd418ce984",
+    "lm_result": null,
+    "analysis_script": "3b21b05fbe5b4d3b7b649e0b7015cd8ee30061623d21ed83f382ee630391ad5a"
+  },
+  "records": [
+    {
+      "name": "teacher",
+      "theta": [
+        0.3,
+        0.9,
+        0.0004
+      ],
+      "parameter_absolute_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parameter_error_relative_to_teacher": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "weight_times_amplitude": 0.00012,
+      "product_relative_to_teacher": 1.0,
+      "trajectory_metrics": {
+        "normalized_mse": 0.0,
+        "normalized_rmse": 0.0,
+        "physical_channel_rmse": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_channel_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "jacobian_diagnostics": {
+        "optimizer_raw": {
+          "singular_values": [
+            0.06550304360890029,
+            0.005634582727803404,
+            6.454062519191029e-05
+          ],
+          "largest_over_smallest": 1014.9118235859703,
+          "weakest_right_direction": [
+            -0.17030019144445274,
+            -0.003686259006525883,
+            0.9853853339118253
+          ],
+          "smallest_observed_singular_value_positive": true
+        },
+        "full_domain_normalized": {
+          "singular_values": [
+            0.25063653255391904,
+            0.025358129171980246,
+            0.0007030351103061519
+          ],
+          "largest_over_smallest": 356.5064231923978,
+          "weakest_right_direction": [
+            -0.5936262408579835,
+            -0.00893947519568588,
+            0.8046912277066557
+          ],
+          "smallest_observed_singular_value_positive": true
+        }
+      }
+    },
+    {
+      "name": "initial_student",
+      "theta": [
+        0.12,
+        0.5,
+        0.0002
+      ],
+      "parameter_absolute_error": [
+        0.18,
+        0.4,
+        0.0002
+      ],
+      "parameter_error_relative_to_teacher": [
+        -0.6,
+        -0.4444444444444445,
+        -0.5
+      ],
+      "weight_times_amplitude": 2.4e-05,
+      "product_relative_to_teacher": 0.2,
+      "trajectory_metrics": {
+        "normalized_mse": 0.0019292787198984306,
+        "normalized_rmse": 0.04392355541049051,
+        "physical_channel_rmse": [
+          0.09544155283852786,
+          0.0007084611029855823,
+          0.05184707855788919
+        ],
+        "physical_channel_max_abs": [
+          0.31306894917930195,
+          0.0028075031292813524,
+          0.19804946502045662
+        ]
+      },
+      "jacobian_diagnostics": {
+        "optimizer_raw": {
+          "singular_values": [
+            0.04033728650095064,
+            0.005518646911725178,
+            0.00010883135338720467
+          ],
+          "largest_over_smallest": 370.6403094835822,
+          "weakest_right_direction": [
+            0.15027726676512632,
+            0.0032433513982905223,
+            -0.9886385708464495
+          ],
+          "smallest_observed_singular_value_positive": true
+        },
+        "full_domain_normalized": {
+          "singular_values": [
+            0.09841145206198411,
+            0.03192438908009179,
+            0.0007839185595238764
+          ],
+          "largest_over_smallest": 125.5378519444107,
+          "weakest_right_direction": [
+            0.510087678108166,
+            0.004045603891502254,
+            -0.8601128959220253
+          ],
+          "smallest_observed_singular_value_positive": true
+        }
+      }
+    },
+    {
+      "name": "adam_final",
+      "theta": [
+        0.4179396212907719,
+        0.9008034287486735,
+        0.000287508914922323
+      ],
+      "parameter_absolute_error": [
+        0.1179396212907719,
+        0.0008034287486734515,
+        0.00011249108507767704
+      ],
+      "parameter_error_relative_to_teacher": [
+        0.3931320709692397,
+        0.0008926986096371683,
+        -0.2812277126941926
+      ],
+      "weight_times_amplitude": 0.00012016136702035643,
+      "product_relative_to_teacher": 1.0013447251696368,
+      "trajectory_metrics": {
+        "normalized_mse": 1.0590403759533878e-08,
+        "normalized_rmse": 0.00010290968739401495,
+        "physical_channel_rmse": [
+          0.00022426167053385697,
+          3.7108396591371614e-06,
+          0.0001164677241662398
+        ],
+        "physical_channel_max_abs": [
+          0.0007408672027824914,
+          1.6949785877073964e-05,
+          0.00041272193949426494
+        ]
+      },
+      "jacobian_diagnostics": {
+        "optimizer_raw": {
+          "singular_values": [
+            0.033269883726876025,
+            0.005619309514819049,
+            6.95619384492171e-05
+          ],
+          "largest_over_smallest": 478.2771220667509,
+          "weakest_right_direction": [
+            -0.7544467906770034,
+            -0.003984994701241224,
+            0.6563491143091464
+          ],
+          "smallest_observed_singular_value_positive": true
+        },
+        "full_domain_normalized": {
+          "singular_values": [
+            0.25262772102970044,
+            0.025331819862001073,
+            0.0005013509309002133
+          ],
+          "largest_over_smallest": 503.89399013598796,
+          "weakest_right_direction": [
+            -0.8191750389677955,
+            -0.006377087841834506,
+            0.5735081414267531
+          ],
+          "smallest_observed_singular_value_positive": true
+        }
+      }
+    }
+  ],
+  "constant_product_diagnostic_curve": [
+    {
+      "theta": [
+        0.25,
+        0.9,
+        0.00048
+      ],
+      "constant_weight_times_amplitude": 0.00012,
+      "metrics": {
+        "normalized_mse": 7.1925796839836446e-09,
+        "normalized_rmse": 8.480907783948393e-05,
+        "physical_channel_rmse": [
+          0.00018414204330295542,
+          2.187501500655128e-06,
+          0.00010109412343529038
+        ],
+        "physical_channel_max_abs": [
+          0.0005400505199597005,
+          8.542348857942805e-06,
+          0.00034259582248064024
+        ]
+      }
+    },
+    {
+      "theta": [
+        0.3,
+        0.9,
+        0.0004
+      ],
+      "constant_weight_times_amplitude": 0.00012,
+      "metrics": {
+        "normalized_mse": 0.0,
+        "normalized_rmse": 0.0,
+        "physical_channel_rmse": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "physical_channel_max_abs": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "theta": [
+        0.36,
+        0.9,
+        0.0003333333333333334
+      ],
+      "constant_weight_times_amplitude": 0.00012,
+      "metrics": {
+        "normalized_mse": 4.996496246417035e-09,
+        "normalized_rmse": 7.068589849762848e-05,
+        "physical_channel_rmse": [
+          0.00015348413427354132,
+          1.8227340849018397e-06,
+          8.4207292793471e-05
+        ],
+        "physical_channel_max_abs": [
+          0.0004498233165130261,
+          7.123637010109096e-06,
+          0.0002854732497499235
+        ]
+      }
+    },
+    {
+      "theta": [
+        0.42,
+        0.9,
+        0.00028571428571428574
+      ],
+      "constant_weight_times_amplitude": 0.00012,
+      "metrics": {
+        "normalized_mse": 1.4685142111023961e-08,
+        "normalized_rmse": 0.0001211822681378095,
+        "physical_channel_rmse": [
+          0.0002631335687487638,
+          3.1245900965562234e-06,
+          0.0001443344520243037
+        ],
+        "physical_channel_max_abs": [
+          0.0007710039692549464,
+          1.2214750571615252e-05,
+          0.0004893699371343319
+        ]
+      }
+    },
+    {
+      "theta": [
+        0.48,
+        0.9,
+        0.00025
+      ],
+      "constant_weight_times_amplitude": 0.00012,
+      "metrics": {
+        "normalized_mse": 2.529946209168381e-08,
+        "normalized_rmse": 0.0001590580462965763,
+        "physical_channel_rmse": [
+          0.00034538038968868985,
+          4.100930632351186e-06,
+          0.00018941836654616179
+        ],
+        "physical_channel_max_abs": [
+          0.0010118229188101624,
+          1.6034622522476116e-05,
+          0.0006422855390504356
+        ]
+      }
+    }
+  ],
+  "scope": "Local finite-dimensional Jacobian conditioning on the existing supervised training panel and a declared post hoc parameter curve. Positive numerical singular values are not a uniform rank proof; a weak direction is not exact/global nonidentifiability. These diagnostics were not used to select checkpoints, alter the data or tune LM."
+}

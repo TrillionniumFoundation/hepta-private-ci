@@ -375,7 +375,7 @@ impl SignedRetentionSelectionReceiptV1 {
             self.expires_at_unix_seconds,
             self.nonce,
             verification_time,
-            false,
+            /*historical*/ false,
         )?;
         self.verify_subject(
             tokenizer,
@@ -409,7 +409,7 @@ impl SignedRetentionSelectionReceiptV1 {
             self.expires_at_unix_seconds,
             self.nonce,
             accepted_at,
-            true,
+            /*historical*/ true,
         )?;
         self.verify_subject(
             tokenizer,
@@ -520,7 +520,7 @@ impl SignedSemanticGenerationReceiptV1 {
             self.expires_at_unix_seconds,
             self.nonce,
             verification_time,
-            false,
+            /*historical*/ false,
         )?;
         self.verify_subject(
             generator,
@@ -561,7 +561,7 @@ impl SignedSemanticGenerationReceiptV1 {
             self.expires_at_unix_seconds,
             self.nonce,
             accepted_at,
-            true,
+            /*historical*/ true,
         )?;
         self.verify_subject(
             generator,
@@ -663,7 +663,7 @@ impl SignedCompactionEvaluationReceiptV1 {
             self.expires_at_unix_seconds,
             self.nonce,
             verification_time,
-            false,
+            /*historical*/ false,
         )?;
         self.verify_subject(candidate, qualification)?;
         verify_signature(
@@ -690,7 +690,7 @@ impl SignedCompactionEvaluationReceiptV1 {
             self.expires_at_unix_seconds,
             self.nonce,
             accepted_at,
-            true,
+            /*historical*/ true,
         )?;
         self.verify_subject(candidate, qualification)?;
         verify_signature(

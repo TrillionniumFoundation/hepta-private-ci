@@ -1,0 +1,57 @@
+hia-asm.v1 hepta.hia.program.v8 cell_information_value_q24
+exports(cell_probe_value)
+fn voi_within(value:i64,lo:i64,hi:i64) -> (bool) effects() entry(start)
+block start(value:i64,lo:i64,hi:i64)
+  ge:bool = compare.ge(value,lo)
+  le:bool = compare.le(value,hi)
+  valid:bool = bool.and(ge,le)
+  ret(valid)
+end
+fn cell_probe_value(goal:i64,mode:i64,noise:i64,cost:i64) -> (i64) effects(trap) entry(start)
+block start(goal:i64,mode:i64,noise:i64,cost:i64)
+  zero:i64 = const() {"value":0}
+  scale:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  goal_ok:bool = call(goal,zero,scale) {"function":"voi_within"}
+  mode_ok:bool = call(mode,zero,scale) {"function":"voi_within"}
+  noise_ok:bool = call(noise,zero,half) {"function":"voi_within"}
+  cost_ok:bool = call(cost,zero,scale) {"function":"voi_within"}
+  beliefs_ok:bool = bool.and(goal_ok,mode_ok)
+  action_ok:bool = bool.and(noise_ok,cost_ok)
+  valid:bool = bool.and(beliefs_ok,action_ok)
+  branch valid calculate(goal,mode,noise,cost) refused()
+block calculate(q:i64,p:i64,e:i64,c:i64)
+  z:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  two:i64 = const() {"value":2}
+  Q:i64 = const() {"value":16777216}
+  H:i64 = const() {"value":8388608}
+  twice_q:i64 = int.mul.checked(two,q)
+  signed_confidence:i64 = int.sub.checked(twice_q,Q)
+  negative:bool = compare.lt(signed_confidence,z)
+  opposite:i64 = int.neg.checked(signed_confidence)
+  goal_confidence:i64 = select(negative,opposite,signed_confidence)
+  alternative:i64 = int.sub.checked(Q,p)
+  positive_mode:bool = compare.ge(p,alternative)
+  mode_confidence:i64 = select(positive_mode,p,alternative)
+  reliability:i64 = int.sub.checked(Q,e)
+  room:i64 = int.sub.checked(reliability,mode_confidence)
+  useful:bool = compare.gt(room,z)
+  potential:i64 = select(useful,room,z)
+  product:i64 = int.mul.checked(goal_confidence,potential)
+  quotient:i64 = int.div.checked(product,Q)
+  remainder:i64 = int.rem.checked(product,Q)
+  above:bool = compare.gt(remainder,H)
+  tie:bool = compare.eq(remainder,H)
+  parity:i64 = bit.and(quotient,one)
+  odd:bool = compare.eq(parity,one)
+  tie_up:bool = bool.and(tie,odd)
+  up:bool = bool.or(above,tie_up)
+  increment:i64 = select(up,one,z)
+  value:i64 = int.add.checked(quotient,increment)
+  net:i64 = int.sub.checked(value,c)
+  ret(net)
+block refused()
+  invalid:i64 = const() {"value":-9223372036854775808}
+  ret(invalid)
+end

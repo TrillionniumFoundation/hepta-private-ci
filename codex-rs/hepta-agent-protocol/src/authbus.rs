@@ -44,6 +44,11 @@ pub struct AuthBusObjectiveBody {
     pub frozen_credit_v1: Option<crate::frozen_credit::FrozenCreditBatchV1>,
 }
 
+impl AuthBusObjectiveBody {
+    pub const MAX_SOURCE_ENVELOPE_JSON_BYTES: usize = 32 * 1024;
+    pub const MAX_CANONICAL_BODY_JSON_BYTES: usize = 48 * 1024;
+}
+
 /// Signed objective ingress. The signature covers the body plus the
 /// host-derived owner and objective route; it carries no effect authority.
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -103,4 +108,41 @@ pub struct AuthBusTextStatus {
     pub state: AuthBusTextState,
     pub delivery_attempts: u32,
     pub queue_receipt_digest: Option<String>,
+}
+
+/// Runtime binding from one admitted checkpointed record. It is not a retained
+/// default RunStart frame and does not grant external-effect authority.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ObjectiveRunExecutionBinding {
+    pub request_digest: String,
+    pub objective_digest: String,
+    pub body_digest: String,
+    pub artifact_set_digest: String,
+    pub authority_epoch: u64,
+    pub generation: u64,
+    pub fence_digest: String,
+    pub deadline_ms: u64,
+}
+
+/// Explicit compatibility response. The current admission wire remains nested
+/// and unchanged, including its optional frozen-credit preview field.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct CheckpointedObjectiveRunAdmission {
+    pub admission: ObjectiveRunAdmission,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub execution: Option<ObjectiveRunExecutionBinding>,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum CheckpointedObjectiveStartOutcome {
+    Admitted {
+        receipt: CheckpointedObjectiveRunAdmission,
+    },
+    Conflict {
+        run_id: String,
+        conflict_digest: String,
+    },
 }

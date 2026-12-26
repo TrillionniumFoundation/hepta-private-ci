@@ -138,6 +138,7 @@ pub enum Error {
     FeatureLimit,
     FeatureOutputMismatch,
     FeatureContract,
+    FinalUseDenied,
 }
 
 impl fmt::Display for Error {
@@ -234,7 +235,12 @@ impl<D: ModelDriver> InferenceWorker<D> {
     ) -> Result<ModelLoadObservation, Error> {
         self.validate_current_grant(now_ms)?;
         validate_manifest(&manifest)?;
-        if self.models.contains_key(&manifest.model_id) {
+        if self.models.contains_key(&manifest.model_id)
+            || self
+                .models
+                .values()
+                .any(|loaded| loaded.manifest.model_digest == manifest.model_digest)
+        {
             return Err(Error::ModelAlreadyLoaded);
         }
         let model_limit = self.grant.maximum_models.min(MAX_MODELS);
@@ -268,6 +274,18 @@ impl<D: ModelDriver> InferenceWorker<D> {
             return Err(error);
         }
         // Do not rely on the driver to honor the budget it was given.
+        // Opaque handles are owned by one loaded model. If a buggy driver
+        // returns an already-live handle for another manifest, unloading the
+        // new handle could also unload the original model. Keep both physical
+        // outcomes quarantined for owner-led generation reconciliation.
+        if self
+            .models
+            .values()
+            .any(|loaded| loaded.handle.opaque_id == handle.opaque_id)
+        {
+            self.poisoned = true;
+            return Err(Error::IndeterminateLifecycle);
+        }
         if handle.observed_memory_bytes > remaining_memory_bytes {
             if self.driver.unload(handle).is_err() {
                 self.poisoned = true;
@@ -314,7 +332,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
         Ok(observation)
     }
 
-    pub fn run(
+    pub(crate) fn run(
         &mut self,
         now_ms: u64,
         model_id: &str,
@@ -330,6 +348,15 @@ impl<D: ModelDriver> InferenceWorker<D> {
         if self.active_requests.len() >= request_limit {
             return Err(Error::RequestCapacity);
         }
+        // Every loaded model retains its residency during the selected run.
+        let other_resident_bytes = self
+            .models
+            .iter()
+            .filter(|(id, _)| id.as_str() != model_id)
+            .try_fold(0_u64, |total, (_, model)| {
+                total.checked_add(model.handle.observed_memory_bytes)
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
         let loaded = self.models.get_mut(model_id).ok_or(Error::ModelNotLoaded)?;
         if request.model_digest != loaded.manifest.model_digest
             || request.reservation_model_digest != loaded.manifest.model_digest
@@ -392,7 +419,10 @@ impl<D: ModelDriver> InferenceWorker<D> {
             .handle
             .observed_memory_bytes
             .max(observed.observed_memory_bytes);
-        if observed_memory_bytes > self.grant.maximum_memory_bytes {
+        if observed_memory_bytes
+            .checked_add(other_resident_bytes)
+            .is_none_or(|bytes| bytes > self.grant.maximum_memory_bytes)
+        {
             self.poisoned = true;
             return Err(Error::ModelCapacity);
         }
@@ -864,18 +894,7 @@ fn parse_digest32(value: &str) -> Result<Digest32, Error> {
 }
 
 pub fn canonical_neuron_feature_payload_digest(request: &NeuronFeatureRequest) -> String {
-    let mut bytes = b"hepta.infer-worker.neuron-feature-request.v1".to_vec();
-    bytes.extend_from_slice(request.authorization.model_digest.as_bytes());
-    bytes.extend_from_slice(request.encoder_digest.as_bytes());
-    bytes.extend_from_slice(request.head_digest.as_bytes());
-    bytes.extend_from_slice(request.weights_digest.as_bytes());
-    bytes.extend_from_slice(request.input_digest.as_bytes());
-    bytes.extend_from_slice(&(request.feature_vector_q24.len() as u64).to_be_bytes());
-    for value in &request.feature_vector_q24 {
-        bytes.extend_from_slice(&value.to_be_bytes());
-    }
-    bytes.extend_from_slice(&(request.expected_output_width as u64).to_be_bytes());
-    Digest32::of_bytes(&bytes).to_string()
+    canonical_neuron_feature_payload_digest_with_slice(request, &request.feature_vector_q24)
 }
 
 fn validate_neuron_feature_request(value: &NeuronFeatureRequest) -> Result<(), Error> {
@@ -926,7 +945,6 @@ fn validate_neuron_feature_output(
 /// Row reports include outputs and distinct scratch buffers, so subtract only
 /// the output floor before adding scratch across the cohort. These reports are
 /// not measured process RSS.
-#[cfg(test)]
 fn neuron_batch_memory_fits_grant<'a>(
     observations: impl IntoIterator<Item = &'a DriverNeuronFeatureObservation>,
     admission_floor: u64,
@@ -962,15 +980,16 @@ fn neuron_batch_memory_fits_grant<'a>(
         .is_some_and(|total| total <= maximum_bytes)
 }
 
-// Keep experimental physical batch dispatch private until signed Final-use
-// authorization and an independently owned model artifact loader are wired.
-#[cfg(test)]
+// Physical batch execution stays crate-private. The signed batch owner owns
+// the already-loaded worker and admits the complete cohort before this path.
 #[path = "model_worker_batch.rs"]
 mod batch;
-#[cfg(test)]
-pub(crate) use batch::NeuronFeatureBatchDriver;
-#[cfg(test)]
-pub(crate) use batch::NeuronFeatureBatchItemObservationV2;
+pub use batch::NeuronFeatureBatchDriver;
+pub use batch::NeuronFeatureBatchItemObservationV2;
+
+#[path = "model_worker_batch_access.rs"]
+mod batch_access;
+pub(crate) use batch_access::canonical_neuron_feature_payload_digest_with_slice;
 
 #[cfg(test)]
 #[path = "model_worker_gated.rs"]
@@ -1019,6 +1038,21 @@ pub use frozen_stem_v4::StemPhysicalErrorV4;
 pub use frozen_stem_v4::StemSourceSequenceV4;
 pub use frozen_stem_v4::canonical_stem_source_digest_v4;
 
+#[path = "model_worker_stem_final_use.rs"]
+mod stem_final_use;
+pub use stem_final_use::BoundStemFeatureExecutionV1;
+pub use stem_final_use::StemFinalUseEntryEvidenceV1;
+pub use stem_final_use::VerifiedStemFeatureDispatchV1;
+pub use stem_final_use::validate_stem_final_use_entry_evidence_v1;
+
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "model_worker_retained_tests.rs"]
+mod retained_tests;
+
+#[cfg(test)]
+#[path = "model_worker_fence_tests.rs"]
+mod fence_tests;

@@ -43,3 +43,26 @@ Completed one-time consolidation workflows are not retained as live automation.
 - If a build/test/clippy check can be expressed in Bazel, prefer putting the PR-time version in `bazel.yml`.
 - Keep `rust-ci.yml` fast enough that it usually does not dominate PR latency.
 - Reserve `rust-ci-full.yml` for heavyweight Cargo-native coverage that Bazel does not replace yet.
+
+## Pinned Bazel and lock regeneration
+
+`.bazelversion` selects Bazel 9.3.0 through the existing Bazelisk setup.
+Upstream [change #30693](https://github.com/bazelbuild/bazel/pull/30693)
+separates inputs discovered after action execution from the map still read by
+asynchronous remote output uploads. The
+[9.3.0 implementation](https://github.com/bazelbuild/bazel/blob/9.3.0/src/main/java/com/google/devtools/build/lib/skyframe/ActionExecutionFunction.java)
+contains this separation. A Bazel internal error is not a Rust test verdict.
+
+The [9.3.0 release notes](https://github.com/bazelbuild/bazel/releases/tag/9.3.0)
+state compatibility with 9.x releases starting at 9.0.1. Moving from 9.0.0 also
+crosses the [9.0.1 CcInfo compatibility change](https://github.com/bazelbuild/bazel/releases/tag/9.0.1);
+check the actual resolved rulesets instead of assuming the version pin alone
+establishes compatibility.
+
+Bazel's lock format changes from 26 in 9.0.0 to 28 in 9.3.0. Use the existing
+`just bazel-lock-update` command to regenerate the complete graph, review the
+actual lock diff, and run `scripts/check-module-bazel-lock.sh`. Do not edit the
+format number by hand. Check a second generation for an unchanged lockfile.
+The pin preserves the existing remote cache, target selection, source and merge
+identity rules, and platform budgets. Lock generation does not replace the
+required build, test, clippy, or dependency-policy checks.

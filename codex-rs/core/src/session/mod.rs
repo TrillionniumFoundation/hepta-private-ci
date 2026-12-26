@@ -216,6 +216,7 @@ use codex_protocol::exec_output::StreamOutput;
 mod code_mode_warning;
 pub(crate) mod context_window;
 mod environment;
+mod exec_approval;
 pub(crate) mod extension_metrics;
 mod handlers;
 mod inject;
@@ -231,6 +232,7 @@ mod rollout_reconstruction;
 #[allow(clippy::module_inception)]
 pub(crate) mod session;
 pub(crate) mod step_context;
+pub(crate) mod terminal_events;
 mod thread_settings;
 pub(crate) mod time_reminder;
 mod token_budget;
@@ -312,6 +314,8 @@ use crate::tools::sandboxing::ApprovalAction;
 use crate::tools::sandboxing::ApprovalStore;
 use crate::turn_timing::TurnTimingState;
 use crate::turn_timing::record_turn_ttfm_metric;
+use crate::unified_exec::ExecApprovalTerminal;
+use crate::unified_exec::PendingExecApprovalCancellation;
 use crate::unified_exec::UnifiedExecProcessManager;
 use crate::windows_sandbox::WindowsSandboxLevelExt;
 use codex_core_plugins::PluginCommandAttribution;
@@ -386,6 +390,8 @@ use codex_utils_stream_parser::ProposedPlanSegment;
 pub(crate) struct SessionIo {
     pub(crate) tx_sub: Sender<Submission>,
     pub(crate) rx_event: Receiver<Event>,
+    pub(crate) terminal_publications: terminal_events::TerminalPublications,
+    pub(crate) event_delivery: terminal_events::PublicEventDelivery,
     // Last known status of the agent.
     pub(crate) agent_status: watch::Receiver<AgentStatus>,
     // Shared future for the background submission loop completion so multiple
@@ -813,6 +819,8 @@ impl Session {
         let io = SessionIo {
             tx_sub,
             rx_event,
+            terminal_publications: session.terminal_publications.clone(),
+            event_delivery: Default::default(),
             agent_status: agent_status_rx,
             session_loop_termination: session_loop_termination_from_handle(session_loop_handle),
         };
@@ -937,12 +945,19 @@ impl SessionIo {
     }
 
     pub(crate) async fn next_event(&self) -> CodexResult<Event> {
-        let event = self
-            .rx_event
-            .recv()
+        self.event_delivery
+            .next(
+                &self.rx_event,
+                &self.terminal_publications,
+                self.session_loop_termination.clone(),
+            )
             .await
-            .map_err(|_| CodexErr::InternalAgentDied)?;
-        Ok(event)
+    }
+
+    pub(crate) async fn next_event_with_completion(&self) -> CodexResult<crate::EventDelivery> {
+        self.event_delivery
+            .next_with_completion(&self.rx_event, &self.terminal_publications)
+            .await
     }
 
     pub(crate) async fn agent_status(&self) -> AgentStatus {
@@ -2170,6 +2185,16 @@ impl Session {
 
     /// Persist the event to rollout and send it to clients.
     pub(crate) async fn send_event(&self, turn_context: &TurnContext, msg: EventMsg) {
+        self.send_event_with_completion(turn_context, msg, /*completion*/ None)
+            .await;
+    }
+
+    pub(crate) async fn send_event_with_completion(
+        &self,
+        turn_context: &TurnContext,
+        msg: EventMsg,
+        completion: Option<Arc<crate::state::StartTransitionCompletion>>,
+    ) {
         let legacy_source = msg.clone();
         if let EventMsg::Error(error) = &legacy_source
             && error
@@ -2193,7 +2218,8 @@ impl Session {
             id: turn_context.sub_id.clone(),
             msg,
         };
-        self.send_event_raw(event).await;
+        self.send_event_raw_with_persistence(event, /*persist*/ true, completion)
+            .await;
         self.maybe_notify_parent_of_terminal_turn(turn_context, &legacy_source)
             .await;
         self.maybe_mirror_event_text_to_realtime(&legacy_source)
@@ -2433,8 +2459,10 @@ impl Session {
     }
 
     pub(crate) async fn send_event_raw(&self, event: Event) {
-        self.send_event_raw_with_persistence(event, /*persist*/ true)
-            .await;
+        self.send_event_raw_with_persistence(
+            event, /*persist*/ true, /*completion*/ None,
+        )
+        .await;
     }
 
     /// Delivers an event without creating a local rollout for a thread that has not materialized.
@@ -2447,10 +2475,16 @@ impl Session {
                 true
             }
         };
-        self.send_event_raw_with_persistence(event, persist).await;
+        self.send_event_raw_with_persistence(event, persist, /*completion*/ None)
+            .await;
     }
 
-    async fn send_event_raw_with_persistence(&self, event: Event, persist: bool) {
+    async fn send_event_raw_with_persistence(
+        &self,
+        event: Event,
+        persist: bool,
+        completion: Option<Arc<crate::state::StartTransitionCompletion>>,
+    ) {
         self.services.mcp_runtime.observe_event(&event.msg);
         // Persist the event into rollout storage; the store applies its persistence policy.
         if persist {
@@ -2460,15 +2494,29 @@ impl Session {
         self.services
             .rollout_thread_trace
             .record_protocol_event(&event.msg);
-        self.deliver_event_raw(event).await;
+        self.deliver_event_raw_with_completion(event, completion)
+            .await;
     }
 
     async fn deliver_event_raw(&self, event: Event) {
+        self.deliver_event_raw_with_completion(event, /*completion*/ None)
+            .await;
+    }
+
+    async fn deliver_event_raw_with_completion(
+        &self,
+        event: Event,
+        completion: Option<Arc<crate::state::StartTransitionCompletion>>,
+    ) {
         // Record the last known agent status.
         if let Some(status) = agent_status_from_event(&event.msg) {
             self.agent_status.send_replace(status);
         }
-        if let Err(e) = self.tx_event.send(event).await {
+        if let Err(e) = self
+            .terminal_publications
+            .deliver(&self.tx_event, event, completion)
+            .await
+        {
             debug!("dropping event because channel is closed: {e}");
         }
     }
@@ -2681,10 +2729,6 @@ impl Session {
     /// be used to derive the available decisions via
     /// [ExecApprovalRequestEvent::default_available_decisions].
     #[allow(clippy::too_many_arguments)]
-    #[expect(
-        clippy::await_holding_invalid_type,
-        reason = "active turn checks and turn state updates must remain atomic"
-    )]
     pub async fn request_command_approval(
         &self,
         turn_context: &TurnContext,
@@ -2699,6 +2743,45 @@ impl Session {
         additional_permissions: Option<AdditionalPermissionProfile>,
         available_decisions: Option<Vec<ReviewDecision>>,
         plugin_attribution_override: Option<PluginCommandAttribution>,
+    ) -> ReviewDecision {
+        self.request_command_approval_with_terminal(
+            turn_context,
+            call_id,
+            approval_id,
+            environment_id,
+            command,
+            cwd,
+            reason,
+            network_approval_context,
+            proposed_execpolicy_amendment,
+            additional_permissions,
+            available_decisions,
+            plugin_attribution_override,
+            /*exec_terminal*/ None,
+        )
+        .await
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    #[expect(
+        clippy::await_holding_invalid_type,
+        reason = "active turn checks and turn state updates must remain atomic"
+    )]
+    pub(crate) async fn request_command_approval_with_terminal(
+        &self,
+        turn_context: &TurnContext,
+        call_id: String,
+        approval_id: Option<String>,
+        environment_id: Option<String>,
+        command: Vec<String>,
+        cwd: AbsolutePathBuf,
+        reason: Option<String>,
+        network_approval_context: Option<NetworkApprovalContext>,
+        proposed_execpolicy_amendment: Option<ExecPolicyAmendment>,
+        additional_permissions: Option<AdditionalPermissionProfile>,
+        available_decisions: Option<Vec<ReviewDecision>>,
+        plugin_attribution_override: Option<PluginCommandAttribution>,
+        exec_terminal: Option<Arc<ExecApprovalTerminal>>,
     ) -> ReviewDecision {
         let _elicitation = self.services.elicitations.register();
         //  command-level approvals use `call_id`.
@@ -2717,7 +2800,20 @@ impl Session {
                         return ReviewDecision::Abort;
                     }
                     let mut ts = at.turn_state.lock().await;
-                    ts.insert_pending_approval(effective_approval_id.clone(), tx_approve)
+                    let exec_cancellation = exec_terminal
+                        .filter(|_| approval_id.is_some())
+                        .and_then(|terminal| {
+                            PendingExecApprovalCancellation::new(
+                                turn_context.sub_id.clone(),
+                                &call_id,
+                                terminal,
+                            )
+                        });
+                    ts.insert_pending_approval_with_exec_cancellation(
+                        effective_approval_id.clone(),
+                        tx_approve,
+                        exec_cancellation,
+                    )
                 }
                 None => return ReviewDecision::Abort,
             }
@@ -4900,6 +4996,7 @@ impl Session {
         state.history.conversation_history_snapshot()
     }
 
+    #[cfg(test)]
     pub(crate) async fn current_window_id(&self) -> String {
         self.current_window().await.0
     }
@@ -5238,7 +5335,15 @@ impl Session {
         // Persist the user message to history, but emit the turn item from `UserInput` so
         // UI-only `text_elements` are preserved. `ResponseItem::Message` does not carry
         // those spans, and `record_response_item_and_emit_turn_item` would drop them.
-        let response_item = self.response_item_from_user_input(input.to_vec());
+        let capture = self
+            .services
+            .thread_extension_data
+            .get::<crate::visible_provider_capture::VisibleProviderCaptureV1>();
+        let mut response_item = self.response_item_from_user_input(input.to_vec());
+        if capture.is_some() {
+            // The original history helper preserves this already assigned id.
+            Self::assign_missing_response_item_id(&mut response_item);
+        }
         self.record_conversation_items(turn_context, std::slice::from_ref(&response_item))
             .await;
         let mut user_message_item = UserMessageItem::new(input);
@@ -5247,6 +5352,13 @@ impl Session {
         self.emit_turn_item_started(turn_context, &turn_item).await;
         self.emit_turn_item_completed(turn_context, turn_item).await;
         self.ensure_rollout_materialized(persist_context).await;
+        if let Some(capture) = capture {
+            capture.record_submitted_input(
+                &self.thread_id().to_string(),
+                &turn_context.sub_id,
+                &response_item,
+            );
+        }
     }
 
     pub(crate) async fn notify_stream_error(

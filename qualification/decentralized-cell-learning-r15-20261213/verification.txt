@@ -1,0 +1,126 @@
+R15 复验记录
+纽约时间 2026-12-13
+
+一、版本与环境
+
+Hepta 研究分支起点 6b4898029736554078e1d7772c2b93562ef5ffbb
+双仓清点版本及摘要见 audit/updated、audit/hepta_all.json、audit/chain_all.json 和 audit/union.json。
+Chain 评估源取 c8cdaf300e5d690c890e6811e90ad783f03c8763，主线清点取 59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88。
+Cell R10 HIA 工具链源取 15bcef428334d8af90779463bf1aab84e7480193。
+https://github.com/AI-Planning/classical-domains 在 4bd0b42d89ea02bd38af6f93cf20a0ab0cbda9d9。
+https://github.com/sierra-research/tau2-bench 在 d92229001ad574251e4696545abcae1e74c3edaf。
+
+Linux x86-64，Python 3.12.16，NumPy 2.3.5，SciPy 1.17.0，Pydantic 2.13.4，scikit-learn 1.8.0，SymPy 1.14.0，zlib 1.3.2，Git 和 g++。
+HeptaRuntime 对 Colab、Kaggle 的 evaluate 多次返回 ACCOUNT_CONFIGURATION_UNAVAILABLE。
+没有云端训练回执。Rust 工具链不可用，本轮未执行整仓 Cargo 构建。HIA 编译与本机调用以 native 和 kernel 下的脚本为准。
+没有设置周期任务。本地试验使用公开模拟、合成任务和来自仓内的已保存投影。没有收集第三方实时会话、执行生产工具或启用结算。
+
+二、入口
+
+在本目录执行。必须启用 Python 断言，严格摘要可能依赖浮点库、压缩库或求解器版本。
+下面路径为复验者对应的本地 Git 副本。Hepta 需要同一 qualification 下的 R13 与 R14，以及上述 HIA 固定提交。Chain candidate 应为固定版本的源目录，Chain git 用来直接检查原始对象。初次获取仓库或缺失的 Git 对象需要相应读取权限。
+
+sha256sum -c --quiet SHA256SUMS
+python3 -B verify.py
+python3 -B verify.py --planning /path/to/classical-domains --chain /path/to/chain-candidate --chain-git /path/to/Trillionnium-Chain --tau /path/to/tau2-bench --hepta /path/to/hepta-private-ci --execute
+
+--walks 额外重训关系选择、主动菜单和恢复问题。--circuit 隔离五组工作进程重建昂贵的嵌套路由。
+--cache 是可选的本机原始扫描记录目录，包含 direct.jsonl、bind.gz、prefix.gz、local.gz、joint.gz，复验已有枚举汇总和冻结头的关键路径重叠。大文件未随本目录发布。各子目录说明列出重建方式。无 --cache 时跳过这些缓存检查。
+全量对象读取是独立操作，按 audit/README.zh-CN.md 重建。必须有全部固定树。两仓的行级哈希缓存分别重算 256 个分组摘要并核对全部共享项。压缩包只检查 Git 中存放的对象字节。
+
+三、执行事实
+
+下面先列综合执行的逐项记录。该次含 --execute 与本机缓存，75 项检查全部通过。在同一轮后续迭代中增加了冻结路径重叠、公开工具目录、顺序请求和受保护的编辑，新增项目分开复验，未把它们说成同一进程的一次性运行。
+校验脚本会调用原始算法、检查静态结果或重建部分试验，具体模式见 verify.py。CPU 时间仅记录当次计量，不要求跨运行逐字相同。重抽复用了已生成预测，没有据此进行独立部署验收。
+
+PASS audit/progress.py obligations.csv
+PASS audit/reconcile.py
+PASS design/verify.py checks.txt
+PASS design/plan.py results.json
+PASS retrieve/check.py
+PASS design/simulate.py simulation.json
+PASS organize/run.py results.json
+PASS organize/reserve.py reserve.json
+PASS organize/abstain.py abstain.json
+PASS organize/paired.py paired.json
+PASS bridge/sidecar.py example.out
+PASS bridge/check.py
+PASS bridge/demo.py result.json
+PASS adapter/interleave.py states.json
+PASS adapter/demo.py result.json
+PASS edit/check.py
+PASS edit/summary.py
+PASS edit/run.py
+PASS refit/compare_heads.py
+PASS refit/hybrid.py
+PASS refit/matched.py
+PASS complement/verify.py
+PASS complement/complement.py results.json
+PASS consensus/verify.py
+PASS account/verify.py
+PASS uniform/verify.py
+PASS uniform/uniform.py results.json
+PASS utility/check.py
+PASS recursive/replay.py
+PASS graph/learn.py results.json
+PASS graph/confidence.py confidence.json
+PASS scale/scale.py
+PASS referee/verify.py checks.txt
+PASS transfer/transfer.py
+PASS transfer/gray.py
+PASS kernel/run.py
+PASS sequence/run.py results.json
+PASS sequence/guard.py guard.json
+PASS sequence/credit.py credit.json
+PASS sequence/isolate.py isolate.json
+PASS federated/run.py results.json
+PASS online/ceiling.py ceiling.json
+PASS online/replay.py results.json
+PASS review/small.py small.json
+PASS prefix/check.py
+PASS online/use.py use.json
+PASS chain/verify.py
+PASS chain/power.py power.json
+PASS chain/roster.py prior.json
+PASS chain/equivalence.py equivalence.json
+PASS review/audit.py audit.json
+PASS edges/index.py results.json
+PASS review/proof.py
+PASS parallel/check.py
+PASS induce/run.py results.json
+PASS active/check.py
+PASS local/check.py
+PASS joint/check.py
+PASS binding/check.py
+PASS focus/exhaust.py exhaust.json
+PASS chain/paired.py paired.json
+PASS active/audit.py
+PASS binding/report.py
+PASS prefix/report.py
+PASS local/report.py
+PASS joint/report.py
+PASS student/run.py episodes.csv paired.csv results.json
+PASS compose/compose.py long.csv operators.json
+PASS compose/forest.py forest.csv exact.json
+PASS native/runtime.py paths.csv results.json
+PASS adoption/experiment.py paired_tasks.csv results.json
+PASS retail/student.py accounts.csv report.json
+PASS retail/factor.py ablation.csv details.csv
+PASS retail/questions.py questions.json
+PASS retail/dialogue.py dialogue.json
+Selected checks complete.
+
+四、分项追加核对
+
+通过 audit/coexist.py，重建 6,741 与 192 个分支头上的路径交集。
+通过 sequence/catalog.py，从 τ² 两个上游域的代码核对 26 个工具名。
+显式固定工具目录后再次重训 sequence 的 run、guard、credit、isolate 及 federated/run，输出与原记录逐字相同。
+通过 request/tree.py、request/short.py 和 request/live.py 的第二次重放。三处接收计数与控制器请求计数一致。
+通过 protected/fit.py 和 protected/integer.py 的重复计算，15,270 次指定保护行的整数分数差全部为零。
+另行执行过 parallel/check.py、parallel/run.py --verify、relay/study.py --verify、menu/choose.py、focus/proof.py、focus/exhaust.py --stress 和 --recover。
+早期整批嵌套路由一次被终止。改为 circuit/bounded.py 分五组处理，最后从 20 个独立折预测重汇总，输出 all ok。
+首版三进程请求将一类两字节索引误作拟合帧。按长度和类别区分后，两次完整重放通过。
+资本上界表达式曾遇负净差时退回浮点。修复后重新导出，并用 referee/verify.py 复算 56 组记录。
+首个 PDDL 清单将对象类型声明计入对象个数。原登记面板保留，另报告按实际对象数更正的结果。
+另一次带缓存的综合复验通过 59 个入口，和前述检查有重叠。该次包括冻结分支路径、公开工具目录和保护点实验。
+通过 probe/run.py 两次，54 次模拟器查询修复 2 个原不可达状态上的局部差异。保持原始生成入口的 operators.json 和 long.csv 逐字不变。

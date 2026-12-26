@@ -1,0 +1,172 @@
+{
+  "schema": "hepta-hcsn-causal-spiking-protocol-v1",
+  "scope": "Finite nonlinear trajectories and paired-pulse responses for the frozen clean four-state compensated-input family; actual inverse SSPRK3 only in predeclared representative windows. No global attraction, absolute refractory or population-reset claim.",
+  "source_sha256": {
+    "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "learning/independent_review.py": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443",
+    "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "theory/causal_hopf_v1.json": "2e8d976b1341d570f5179a3bbdcfe9d7c8d7e6bd720818fa20cb55482d4f65cf",
+    "theory/causal_network_protocol.json": "cac99fe0494323197064d8efa0869b16f2c8e216c06cdc59f86a281e3ba7a7ad"
+  },
+  "critical_gain_reference": 0.00802058094598536,
+  "families": [
+    {
+      "name": "below",
+      "gain": 0.0030205809459853605
+    },
+    {
+      "name": "above",
+      "gain": 0.01302058094598536
+    },
+    {
+      "name": "far",
+      "gain": 0.1
+    }
+  ],
+  "parameters": {
+    "eta": 0.7,
+    "boundary_amplitude": 0.0004,
+    "receiver_ratio": 2.0,
+    "graph": [
+      [
+        1.0
+      ]
+    ],
+    "rest_margin": 0.05,
+    "bias_policy": "v=-gain*rest_margin"
+  },
+  "initial_states": [
+    {
+      "name": "local",
+      "definition": "equilibrium at x=.05,h=1.62 R(.05,.1),z=w=.1, plus [.001,0,0,0]"
+    },
+    {
+      "name": "large",
+      "state": [
+        -0.9,
+        0.05,
+        -0.4,
+        0.5
+      ],
+      "origin": "first cell of the retained four-state protocol; no periodic orbit identity is transferred"
+    }
+  ],
+  "autonomous": {
+    "duration_model_time": 2048.0,
+    "sample_step": 0.25,
+    "summary_tail_length": 512.0,
+    "trajectory_artifact_stride": 8,
+    "last_intervals": 8
+  },
+  "reference_solver": {
+    "method": "DOP853",
+    "rtol": 2e-10,
+    "atol": 2e-12,
+    "max_step": 0.25
+  },
+  "refined_reference_solver": {
+    "method": "DOP853",
+    "rtol": 1e-11,
+    "atol": 1e-13,
+    "max_step": 0.125
+  },
+  "event_contract": {
+    "spike": "x=0 downward crossing",
+    "recovery": "x=0 upward crossing",
+    "phase": "x=.05 upward crossing; reported separately and never counted as a spike",
+    "transverse_speed_min_abs": 1e-06,
+    "deduplication_time_tolerance": 1e-08
+  },
+  "recurrence_diagnostic": {
+    "minimum_tail_spikes": 6,
+    "last_intervals": 5,
+    "relative_interval_spread_max": 0.0001,
+    "section_return_max_inf": 1e-06,
+    "interpretation": "finite numerical recurrence diagnostic only, not a global or interval periodic-orbit proof"
+  },
+  "pulse": {
+    "duration_model_time": 256.0,
+    "sample_step": 0.125,
+    "initial": "the exact-field equilibrium; floating RHS residual recorded",
+    "first_onset": 0.0,
+    "amplitude": -0.04,
+    "width": 2.0,
+    "second_onsets": [
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      96.0
+    ],
+    "response_window": 16.0,
+    "event_comparison_window": 64.0,
+    "baselines": [
+      "no_pulse",
+      "first_only"
+    ],
+    "interpretation": "pair-minus-first-only state response and event latency/phase; a natural next spike in an ongoing train is not attributed as a newly elicited spike"
+  },
+  "ssprk3_checks": {
+    "dt": 0.0078125,
+    "autonomous_windows_all_cases": [
+      {
+        "start": 0.0,
+        "duration": 2.0
+      },
+      {
+        "start": 1024.0,
+        "duration": 2.0
+      }
+    ],
+    "event_window": {
+      "family": "far",
+      "initial": "large",
+      "rule": "first qualified downward x=0 crossing at or after time 1024; start 2 units before, duration 4; if absent record not applicable"
+    },
+    "pulse_windows": [
+      {
+        "family": "far",
+        "pulse_case": "first_only",
+        "start": 0.0,
+        "duration": 4.0
+      },
+      {
+        "family": "above",
+        "pulse_case": "pair_16",
+        "start": 14.0,
+        "duration": 6.0
+      }
+    ]
+  },
+  "refined_reference_checks": [
+    {
+      "kind": "autonomous",
+      "family": "above",
+      "initial": "local"
+    },
+    {
+      "kind": "pulse",
+      "family": "above",
+      "pulse_case": "pair_16"
+    }
+  ],
+  "budgets": {
+    "reference_accepted_sample_domain_excursion": 1e-08,
+    "reference_visited_domain_excursion": 1e-08,
+    "ssprk3_trajectory_max_abs": 0.0002,
+    "ssprk3_event_time_max_abs": 0.001,
+    "refined_reference_trajectory_max_abs": 2e-05,
+    "refined_reference_event_time_max_abs": 0.0001,
+    "numerical_equilibrium_rhs_max_abs": 1e-10
+  },
+  "execution": {
+    "cpu_workers": 2,
+    "write_each_completed_case_before_next_stage": true,
+    "model_time_is_not_wallclock": true,
+    "no_training_comparison": true
+  },
+  "frozen_before_execution": true
+}

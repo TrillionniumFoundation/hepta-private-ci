@@ -1,0 +1,32 @@
+{
+  "boundary_checks": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-O",
+        "/workspace/scratch/f14e5a18275d/r18_sparse_review/describe.py",
+        "--help"
+      ],
+      "exit_code": 1,
+      "expected_error": "must not run under Python -O"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/f14e5a18275d/r18_sparse_review/describe.py"
+      ],
+      "exit_code": 1,
+      "expected_error": "create-only statistics output"
+    }
+  ],
+  "new_statistics_runs": 0,
+  "passed": true,
+  "source_frontiers": 88,
+  "source_groups": 87,
+  "state_kernels_executed": 0,
+  "statistics_sha256": "1ed34aad5415165d0c88728a2ed63a0e934543998be4f78d6849252f88d50a25",
+  "statistics_unchanged": true,
+  "stream_widths": 5,
+  "summary_histograms_checked": 183,
+  "verifier_sha256": "ec8c895cd05b175517be43a71c82da21d45a5aac19170ade67738512f12a6e38"
+}

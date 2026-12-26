@@ -49,6 +49,22 @@ impl Store {
         Store::new_internal()
     }
 
+    /// Build an entry with keyring 3.x's default-target lookup behavior.
+    ///
+    /// Search all collections for `target=default` first. Only when that search
+    /// has no matches, search the default collection by service and user.
+    /// The fallback deliberately retains the old service/user-only matching;
+    /// it does not require the matching item to omit its target attribute.
+    /// Newly created items have `target=default`. The regular `build` method
+    /// retains this store's general, target-optional behavior.
+    pub fn build_legacy_default(&self, service: &str, user: &str) -> Entry {
+        Entry::new_with_credential(Specifier::new_legacy_default(
+            self.ss.clone(),
+            service,
+            user,
+        ))
+    }
+
     fn new_internal() -> Result<Arc<Self>> {
         let now = SystemTime::now();
         let elapsed = if now.lt(&UNIX_EPOCH) {

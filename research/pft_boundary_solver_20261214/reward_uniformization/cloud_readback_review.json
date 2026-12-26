@@ -1,0 +1,53 @@
+{
+  "schema": "hepta-reward-cloud-independent-readback-v1",
+  "scope": "Readback recomputation of aggregate gates and hashes; no independent cloud rerun.",
+  "result_sha256": "ed53dfbc4ef2fa0cbff1cff93f46fff4903fba5e927b5e91e85f74d650ee1bb8",
+  "cloud_manifest_sha256": "a118f2174a91ff90dab073b4decb29d05210349f36ea9c496434b978b5414c58",
+  "checks": {
+    "raw_record_counts": true,
+    "source_hashes": true,
+    "same_frozen_sources_as_local": true,
+    "manifest_result_hash": true,
+    "worker_hash": true,
+    "numeric_bound_rows": true,
+    "correct_margins_positive": true,
+    "fine_accuracy": true,
+    "FD_accuracy": true,
+    "references_agree": true,
+    "polynomial_agreement": true,
+    "four_wrong_state_tails": true,
+    "sharp_equalities": true,
+    "high_precision_rows": true
+  },
+  "passed": true,
+  "execution": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "elapsed_seconds": 1.1826855690000002
+  },
+  "fine_cases": 26,
+  "fine_maxima": {
+    "state_l1": 2.434314382016023e-11,
+    "state_direction_l1": 3.0177262598518606e-12,
+    "reward_linf": 2.3936674864444285e-10,
+    "reward_direction_linf": 1.4052203844983069e-11
+  },
+  "largest_FD_error": 2.4834877210277995e-10,
+  "largest_reference_disagreement": 4.618527782440651e-14,
+  "largest_polynomial_disagreement": 9.769962616701378e-15,
+  "largest_high_precision_raw_positive_excess": 9.055679078826712e-72,
+  "local_vs_cloud_fine_maxima_difference": {
+    "state_l1": -6.192962809237201e-16,
+    "state_direction_l1": -7.849623728795052e-17,
+    "reward_linf": -2.6645352591003757e-15,
+    "reward_direction_linf": 1.1102230246251565e-16
+  },
+  "limitations": [
+    "Finite records only; analytic truncation proof remains separate.",
+    "No rounding enclosure is claimed.",
+    "This first cloud run does not execute the later global-tail supplement."
+  ]
+}

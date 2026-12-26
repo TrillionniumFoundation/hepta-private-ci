@@ -1,3 +1,5 @@
+#[cfg(unix)]
+use super::tests::Fixture;
 use super::*;
 use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
@@ -131,5 +133,120 @@ fn unsealed_release_root_is_not_admitted_or_replaced_after_reopen()
     // Restore permissions only so this test's private fixtures can be removed.
     make_tree_removable(&release_root);
     set_mode(&source, /*mode*/ 0o700)?;
+    Ok(())
+}
+
+#[test]
+fn unsealed_final_name_never_grants_admission_even_after_reopen()
+-> Result<(), Box<dyn std::error::Error>> {
+    use crate::AgentManifest;
+    use crate::ResourceBudget;
+    use crate::WorkspaceBinding;
+
+    let temporary = tempfile::tempdir()?;
+    let source = temporary.path().join("source-program");
+    std::fs::write(&source, b"sealed program bytes")?;
+    let root = HeptaFleetRoot::parse(temporary.path().join("fleet"))?;
+    let registry = FleetRegistry::initialize(root.clone())?;
+    let workspace = temporary.path().join("workspace");
+    std::fs::create_dir(&workspace)?;
+    let workspace = workspace.canonicalize()?;
+    let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?;
+    let record = registry.register(AgentManifest::new(
+        agent.clone(),
+        WorkspaceBinding::new(workspace, &root)?,
+        ResourceBudget::local_default(),
+    )?)?;
+    let release_id = ReleaseId::parse("sealed-publication")?;
+    let installed = registry.install_release(release_id.clone(), &source, Vec::new())?;
+    registry.allow_release(&agent, &release_id)?;
+    let binding = registry.resolve_release_binding(&agent, &release_id)?;
+    let state = registry.load()?;
+    let marker = allowance_path(record.layout.releases_root(), &release_id);
+    let marker_bytes = std::fs::read(&marker)?;
+    let final_root = registry.layout().releases_root().join(release_id.as_str());
+
+    // Model the post-rename/pre-seal residue without granting a repair API.
+    // Even a pre-existing allow marker cannot make this name admissible.
+    set_mode(&final_root, /*mode*/ 0o755)?;
+    validate_immutable_regular_file(&installed.program, /*executable*/ true)?;
+    let reopened = FleetRegistry::open_existing(root)?;
+    for owner in [&registry, &reopened] {
+        assert!(matches!(
+            resolve_catalog_release(owner.layout().releases_root(), &release_id),
+            Err(FleetRegistryError::Corrupt(_))
+        ));
+        assert!(matches!(
+            owner.resolve_release_binding(&agent, &release_id),
+            Err(FleetRegistryError::Corrupt(_))
+        ));
+        assert!(matches!(
+            owner.allow_release(&agent, &release_id),
+            Err(FleetRegistryError::Corrupt(_))
+        ));
+        assert!(matches!(
+            owner.install_release(release_id.clone(), &source, Vec::new()),
+            Err(FleetRegistryError::Invalid(_))
+        ));
+        assert_eq!(owner.load()?, state);
+        assert_eq!(std::fs::read(&marker)?, marker_bytes);
+    }
+    // Fixture-only restoration; production errors never auto-seal residue.
+    set_mode(&final_root, /*mode*/ 0o555)?;
+    sync_directory(&final_root)?;
+    sync_directory(reopened.layout().releases_root())?;
+    assert_eq!(reopened.resolve_release(&agent, &release_id)?, installed);
+    assert_eq!(
+        reopened.resolve_release_binding(&agent, &release_id)?,
+        binding
+    );
+    reopened.revoke_release(&agent, &release_id)?;
+    assert!(reopened.resolve_release(&agent, &release_id).is_err());
+    make_tree_removable(&final_root);
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn unsealed_release_root_cannot_be_resolved_or_first_allowed_after_reopen()
+-> Result<(), FleetRegistryError> {
+    let fixture = Fixture::new()?;
+    let release_id = ReleaseId::parse("interrupted-publication")?;
+    let installed =
+        fixture
+            .registry
+            .install_release(release_id.clone(), &fixture.source, Vec::new())?;
+    let catalog = fixture.registry.layout().releases_root();
+    let release_root = catalog.join(release_id.as_str());
+    let manifest = release_root.join(RELEASE_MANIFEST_FILE);
+    let before = std::fs::read(&manifest)?;
+    // Model interruption after rename but before sealing the private root.
+    set_mode(&release_root, /*mode*/ 0o700)?;
+    let reopened = FleetRegistry::open_existing(fixture.root.clone())?;
+    assert!(matches!(
+        resolve_catalog_release(catalog, &release_id),
+        Err(FleetRegistryError::Corrupt(_))
+    ));
+    assert!(matches!(
+        reopened.allow_release(&fixture.first, &release_id),
+        Err(FleetRegistryError::Corrupt(_))
+    ));
+    assert!(
+        !allowance_path(
+            reopened.layout().agent(&fixture.first).releases_root(),
+            &release_id,
+        )
+        .exists()
+    );
+    set_mode(&release_root, /*mode*/ 0o555)?;
+    sync_directory(&release_root)?;
+    sync_directory(catalog)?;
+    assert_eq!(std::fs::read(&manifest)?, before);
+    reopened.allow_release(&fixture.first, &release_id)?;
+    assert_eq!(
+        reopened.resolve_release(&fixture.first, &release_id)?,
+        installed
+    );
+    make_tree_removable(&release_root);
     Ok(())
 }

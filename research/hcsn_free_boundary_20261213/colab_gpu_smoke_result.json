@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "dtype": "torch.float64",
+      "finite": true,
+      "loss": 65.93538953836182,
+      "max_abs_error_a": 0.0,
+      "max_abs_error_b": 0.0,
+      "name": "matrix_square_loss_gradient",
+      "passed": true,
+      "shapes": [
+        [
+          48,
+          64
+        ],
+        [
+          64,
+          32
+        ]
+      ],
+      "tolerance": 1e-11
+    },
+    {
+      "dtype": "torch.float32",
+      "finite": true,
+      "loss": 62.94033432006836,
+      "max_abs_error_a": 0.0,
+      "max_abs_error_b": 0.0,
+      "name": "matrix_square_loss_gradient",
+      "passed": true,
+      "shapes": [
+        [
+          48,
+          64
+        ],
+        [
+          64,
+          32
+        ]
+      ],
+      "tolerance": 3e-05
+    },
+    {
+      "domain": [
+        -8,
+        8
+      ],
+      "dtype": "torch.float64",
+      "max_abs_error": 5.551115123125783e-17,
+      "name": "normal_cdf_gradient",
+      "passed": true,
+      "points": 257,
+      "tolerance": 1e-12
+    }
+  ],
+  "cuda_available": true,
+  "cuda_runtime": "13.0",
+  "device": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "multiprocessor_count": 40,
+    "name": "Tesla T4",
+    "total_memory_bytes": 15637086208
+  },
+  "elapsed_seconds": 4.142242431640625,
+  "model_quality_claim": false,
+  "passed": true,
+  "purpose": "actual CUDA device and independently checked matrix/CDF gradients",
+  "python": "3.13.18",
+  "request_id": "hcsn-colab-gpu-smoke-20261213-v1",
+  "schema": "hcsn-colab-gpu-smoke-v1",
+  "source_sha256": "eed0f964f34b784c5bf50272bad73dffa83d200a6521875bfd02bd3aca9b26ec",
+  "started_unix_seconds": 1797212089.0316925,
+  "torch_version": "2.14.1+cu130",
+  "training_speedup_claim": false
+}

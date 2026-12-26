@@ -1,0 +1,95 @@
+{
+  "schema": "hcsn-task-informed-weight-construction-v1",
+  "declared_before_execution_utc": "2026-12-14T06:11:02.409984+00:00",
+  "scope": "Post hoc capacity diagnosis prompted by failed recall generalization; new data, fixed construction, no target-network gradients or fitting. Not a model-agnostic repair or an editing benchmark replication.",
+  "base_checkpoint_seed": 2026121401,
+  "base_arm": "financial_endogenous_bp",
+  "base_budget": "steps",
+  "data_seeds": [
+    2026121421,
+    2026121422,
+    2026121423
+  ],
+  "rows": 512,
+  "conditions": [
+    {
+      "name": "twelve_arbitrary_marks",
+      "length": 12,
+      "dt": [
+        0.5,
+        1.5
+      ],
+      "noise": 0.02
+    },
+    {
+      "name": "length_only",
+      "length": 24,
+      "dt": [
+        0.5,
+        1.5
+      ],
+      "noise": 0.02
+    },
+    {
+      "name": "interval_only",
+      "length": 12,
+      "dt": [
+        1.0,
+        3.0
+      ],
+      "noise": 0.02
+    },
+    {
+      "name": "joint_long",
+      "length": 96,
+      "dt": [
+        0.5,
+        6.0
+      ],
+      "noise": 0.02
+    },
+    {
+      "name": "noise",
+      "length": 24,
+      "dt": [
+        0.5,
+        1.5
+      ],
+      "noise": 0.1
+    },
+    {
+      "name": "below_declared_dt",
+      "length": 12,
+      "dt": [
+        0.0001,
+        0.0003
+      ],
+      "noise": 0.02
+    }
+  ],
+  "marks": "Exactly two distinct positions uniformly drawn over the full sequence, sorted chronologically; targets are their clean latent uniform[-1,1] values.",
+  "program": {
+    "margin_gain": 1e-06,
+    "memory_amplitude": 0.001,
+    "gate_gain": 80.0,
+    "counter_amplitude": 0.8
+  },
+  "arms": [
+    "unchanged_trained_bp",
+    "programmed_weights",
+    "programmed_without_first_gate"
+  ],
+  "checks": {
+    "within_dt_domain_prediction_vs_marked_observation_max_abs": 2e-05,
+    "constructor_uses_no_autograd": true,
+    "forward_code_and_shapes_unchanged": true
+  },
+  "prohibited_claims": [
+    "general BP-free pretraining",
+    "task knowledge matched to BP",
+    "learned representation transfer",
+    "Call-channel necessity",
+    "formal neural-trajectory certificate",
+    "twenty hours completed"
+  ]
+}

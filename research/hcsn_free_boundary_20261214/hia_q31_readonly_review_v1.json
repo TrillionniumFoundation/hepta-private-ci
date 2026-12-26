@@ -1,0 +1,42 @@
+{
+  "schema": "hcsn-hia-q31-readonly-review-v1",
+  "status": "accepted_for_declared_finite_workload_scope",
+  "scope": "Read-only source/document/manifest and public native integer-outcome review. No new cloud execution, generation, training or adoption.",
+  "checks": {
+    "manifest_files": 19,
+    "bad_hashes": [],
+    "privacy_pattern_paths_only": [],
+    "canonical_core_matches": true,
+    "normal_cases": 128,
+    "guard_cases": 8,
+    "observations": 136,
+    "workload_cases": 136,
+    "public_native_and_original_q31_disagreements": [],
+    "build_redacted_keys": [
+      "/native_build/commands/0/process_guard/capture_argv/0",
+      "/native_build/commands/1/argv/13",
+      "/native_build/commands/1/argv/16",
+      "/native_build/commands/1/process_guard/capture_argv/0",
+      "/native_build/commands/1/process_guard/capture_argv/20",
+      "/native_build/commands/1/process_guard/capture_argv/23"
+    ],
+    "same_native_baseline_candidate": true,
+    "outcome": "unchanged",
+    "adopted": false,
+    "net_benefit": false
+  },
+  "rounding_and_guard_review": "mul_q31 implements sign(abs(a*b)+Q/2)//Q with nearest ties away from zero. Exported bounds branches reject out-of-domain inputs before internal multiply/negation. Fixed input-domain coefficient bounds keep valid internal products away from signed minimum; helpers are not exported.",
+  "claim_review": "Core admission, same-implementation encoding equality, finite VM/native outcomes, and unproved full-input machine refinement are explicitly distinguished. Same ELF is baseline and candidate; unchanged/no adoption/no optimization benefit is retained.",
+  "private_data_review_scope": "Private full capture was not read by this reviewer. Published native outcomes were independently recomputed against original Q31 coefficients; omitted VM traces were not independently reread. Summarizer source binds original complete artifact hashes before checking VM/native outcomes.",
+  "blocking_findings": [],
+  "source_files": [
+    "build_hia_q31.py",
+    "summarize_hia_q31.py",
+    "HIA_Q31_EXECUTION_ZH.md",
+    "hia_q31_source_manifest_v1.json",
+    "hia_q31_remote_receipt_v1.json",
+    "hia_q31_validation_v1/native_validation.json",
+    "hia_q31_validation_v1/build_sanitized.json",
+    "hia_q31_validation_v1/evaluation.json"
+  ]
+}

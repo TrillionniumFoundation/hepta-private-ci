@@ -1,0 +1,60 @@
+{
+  "request_id": "pft-global-tail-cpu-20261214-27970-v1",
+  "adapter_job_id": "fc0188a1-6df6-4933-a984-5bc8f852ebbc",
+  "original_request_collected": false,
+  "declared_count": 7,
+  "verified_count": 6,
+  "science_result_available_for_independent_review": true,
+  "files": [
+    {
+      "name": "global_cloud_manifest.json",
+      "bytes": 551,
+      "sha256": "d15b6078c31ea3b2de4c0ac11ceb9a5d01180da499b616c2a7f617ade14eb8b4",
+      "agrees_with_original_manifest": true
+    },
+    {
+      "name": "global_protocol.json",
+      "bytes": 1904,
+      "sha256": "ebb4d558d4b403bb0da5a0fa523a0a60acbf07c8130ceb2a98fab67b67762dc6",
+      "agrees_with_original_manifest": true
+    },
+    {
+      "name": "global_source_manifest.json",
+      "bytes": 358,
+      "sha256": "9f6a9d882d5162f00d16496b9cec6092933778e793d36e96e4d8e841a6a9713f",
+      "agrees_with_original_manifest": true
+    },
+    {
+      "name": "global_tail_results.cloud.json",
+      "bytes": 93100,
+      "sha256": "d5baceb04e8ee96e13c0e9c8b5b9b6bf1adbf10a6bc42793916b3a3803103f31",
+      "agrees_with_original_manifest": true
+    },
+    {
+      "name": "global_validation.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "agrees_with_original_manifest": true
+    },
+    {
+      "name": "global_validation.stdout.txt",
+      "bytes": 1870,
+      "sha256": "aa78ad0769ba18b6ee0ea3de5e7478fb37e72f32ed4fa0c94c7f82de75f61ca7",
+      "agrees_with_original_manifest": true
+    }
+  ],
+  "unresolved": {
+    "name": "global_tail_check.py",
+    "expected_bytes": 10096,
+    "expected_sha256": "f8b804f5dda404561e6d1d31aaac31997e08328e53bca8e910e5384f690fa00b",
+    "observed_bytes": null,
+    "observed_sha256": null,
+    "history": [
+      "initial COLAB_ARTIFACT_CONTENT_MISMATCH",
+      "subsequent Contents GET 404"
+    ],
+    "root_cause": "not established"
+  },
+  "checks_unchanged": true,
+  "science_reexecuted": false
+}

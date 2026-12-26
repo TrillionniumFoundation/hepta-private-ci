@@ -387,6 +387,7 @@ pub fn feature_content_digest_v2(features_q24: &[i64]) -> Digest32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pretty_assertions::assert_eq;
 
     fn identity(principal: &str, purpose: &str, epoch: u64) -> SharedFeatureIdentityV2 {
         SharedFeatureIdentityV2 {
@@ -625,44 +626,92 @@ mod tests {
 
     #[test]
     fn late_producer_cannot_reinsert_a_revoked_epoch() {
-        let mut cache = SharedFeatureCacheV2::new(3, 128).expect("cache");
-        let stale = identity("p", "purpose", 2);
-        let current = identity("p", "purpose", 3);
-        let unrelated = identity("other", "purpose", 2);
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 3, /*maximum_bytes*/ 128).expect("cache");
+        let stale = identity("p", "purpose", /*epoch*/ 2);
+        let current = identity("p", "purpose", /*epoch*/ 3);
+        let unrelated = identity("other", "purpose", /*epoch*/ 2);
         let frame = cache
-            .insert(1, stale.clone(), 100, Arc::from([1_i64]))
+            .insert(
+                /*now_ms*/ 1,
+                stale.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([1_i64]),
+            )
             .expect("stale initial");
         let principal = StableId::new("p".to_string()).expect("principal");
         let purpose = StableId::new("purpose".to_string()).expect("purpose");
-        assert_eq!(cache.revoke_before_epoch(&principal, &purpose, 3), 1);
         assert_eq!(
-            cache.insert(2, stale.clone(), 100, Arc::from([1_i64])),
+            cache.revoke_before_epoch(&principal, &purpose, /*minimum_epoch*/ 3),
+            1
+        );
+        assert_eq!(
+            cache.insert(
+                /*now_ms*/ 2,
+                stale.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([1_i64])
+            ),
             Err(SharedFeatureErrorV2::Fenced)
         );
-        assert!(cache.get(2, &stale).expect("stale lookup").is_none());
-        assert_eq!(cache.revoke_before_epoch(&principal, &purpose, 2), 0);
+        assert!(
+            cache
+                .get(/*now_ms*/ 2, &stale)
+                .expect("stale lookup")
+                .is_none()
+        );
         assert_eq!(
-            cache.insert(2, stale, 100, Arc::from([1_i64])),
+            cache.revoke_before_epoch(&principal, &purpose, /*minimum_epoch*/ 2),
+            0
+        );
+        assert_eq!(
+            cache.insert(
+                /*now_ms*/ 2,
+                stale,
+                /*expires_at_ms*/ 100,
+                Arc::from([1_i64])
+            ),
             Err(SharedFeatureErrorV2::Fenced)
         );
         cache
-            .insert(2, current.clone(), 100, Arc::from([2_i64]))
+            .insert(
+                /*now_ms*/ 2,
+                current.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([2_i64]),
+            )
             .expect("new epoch");
         cache
-            .insert(2, unrelated, 100, Arc::from([3_i64]))
+            .insert(
+                /*now_ms*/ 2,
+                unrelated,
+                /*expires_at_ms*/ 100,
+                Arc::from([3_i64]),
+            )
             .expect("unrelated scope");
-        assert!(cache.get(3, &current).expect("new lookup").is_some());
+        assert!(
+            cache
+                .get(/*now_ms*/ 3, &current)
+                .expect("new lookup")
+                .is_some()
+        );
         assert_eq!(frame.features_q24.as_ref(), &[1]);
     }
 
     #[test]
     fn late_producer_cannot_rollback_a_generation_fence() {
-        let mut cache = SharedFeatureCacheV2::new(3, 128).expect("cache");
-        let old = identity("p", "purpose", 2);
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 3, /*maximum_bytes*/ 128).expect("cache");
+        let old = identity("p", "purpose", /*epoch*/ 2);
         let mut current = old.clone();
-        current.generation = Generation::new(8).expect("new generation");
+        current.generation = Generation::new(/*value*/ 8).expect("new generation");
         cache
-            .insert(1, old.clone(), 100, Arc::from([1_i64]))
+            .insert(
+                /*now_ms*/ 1,
+                old.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([1_i64]),
+            )
             .expect("old frame");
         let principal = StableId::new("p".to_string()).expect("principal");
         let purpose = StableId::new("purpose".to_string()).expect("purpose");
@@ -671,43 +720,75 @@ mod tests {
             1
         );
         assert_eq!(
-            cache.insert(2, old.clone(), 100, Arc::from([1_i64])),
+            cache.insert(
+                /*now_ms*/ 2,
+                old.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([1_i64])
+            ),
             Err(SharedFeatureErrorV2::Fenced)
         );
         cache
-            .insert(2, current.clone(), 100, Arc::from([2_i64]))
+            .insert(
+                /*now_ms*/ 2,
+                current.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([2_i64]),
+            )
             .expect("new generation");
         assert_eq!(
             cache.invalidate_other_generations(
                 &principal,
                 &purpose,
-                Generation::new(5).expect("old generation")
+                Generation::new(/*value*/ 5).expect("old generation")
             ),
             0
         );
-        assert!(cache.get(3, &old).expect("old lookup").is_none());
-        assert!(cache.get(3, &current).expect("current lookup").is_some());
+        assert!(cache.get(/*now_ms*/ 3, &old).expect("old lookup").is_none());
+        assert!(
+            cache
+                .get(/*now_ms*/ 3, &current)
+                .expect("current lookup")
+                .is_some()
+        );
     }
 
     #[test]
     fn exhausted_fence_capacity_seals_future_cache_access() {
-        let mut cache = SharedFeatureCacheV2::new(1, 64).expect("cache");
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 1, /*maximum_bytes*/ 64).expect("cache");
         let principal_a = StableId::new("a".to_string()).expect("a");
         let principal_b = StableId::new("b".to_string()).expect("b");
         let purpose = StableId::new("purpose".to_string()).expect("purpose");
-        let identity_a = identity("a", "purpose", 3);
+        let identity_a = identity("a", "purpose", /*epoch*/ 3);
         cache
-            .insert(1, identity_a.clone(), 100, Arc::from([2_i64]))
+            .insert(
+                /*now_ms*/ 1,
+                identity_a.clone(),
+                /*expires_at_ms*/ 100,
+                Arc::from([2_i64]),
+            )
             .expect("initial frame");
-        assert_eq!(cache.revoke_before_epoch(&principal_a, &purpose, 3), 0);
-        assert_eq!(cache.revoke_before_epoch(&principal_b, &purpose, 4), 0);
         assert_eq!(
-            cache.insert(2, identity("b", "purpose", 4), 100, Arc::from([3_i64])),
+            cache.revoke_before_epoch(&principal_a, &purpose, /*minimum_epoch*/ 3),
+            0
+        );
+        assert_eq!(
+            cache.revoke_before_epoch(&principal_b, &purpose, /*minimum_epoch*/ 4),
+            0
+        );
+        assert_eq!(
+            cache.insert(
+                /*now_ms*/ 2,
+                identity("b", "purpose", /*epoch*/ 4),
+                /*expires_at_ms*/ 100,
+                Arc::from([3_i64])
+            ),
             Err(SharedFeatureErrorV2::CapacityExceeded)
         );
         assert!(
             cache
-                .get(2, &identity_a)
+                .get(/*now_ms*/ 2, &identity_a)
                 .expect("fallback lookup")
                 .is_none()
         );
@@ -789,5 +870,125 @@ mod tests {
         changed = source;
         changed.source_frontier_digest = Digest32::ZERO;
         assert_eq!(changed.digest(), Err(SharedFeatureErrorV2::InvalidIdentity));
+    }
+}
+
+// Preserve the original tight-capacity and detached-reader oracles alongside
+// the current monotone-fence and reclamation regressions.
+#[cfg(test)]
+mod original_capacity_tests {
+    use super::*;
+
+    fn identity(principal: &str, purpose: &str, epoch: u64) -> SharedFeatureIdentityV2 {
+        SharedFeatureIdentityV2 {
+            principal_id: StableId::new(principal.to_string()).expect("principal"),
+            purpose_id: StableId::new(purpose.to_string()).expect("purpose"),
+            scope_id: StableId::new("scope.decision").expect("scope"),
+            generation: Generation::new(5).expect("generation"),
+            authority_epoch: epoch,
+            encoder_digest: Digest32::of_bytes(b"encoder"),
+            tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
+            preprocessor_digest: Digest32::of_bytes(b"preprocessor"),
+            normalizer_digest: Digest32::of_bytes(b"normalizer"),
+            quantization_digest: Digest32::of_bytes(b"quantization"),
+            source_frontier_digest: Digest32::of_bytes(b"source frontier revision"),
+            input_digest: Digest32::of_bytes(b"complete question, options and state"),
+        }
+    }
+
+    #[test]
+    fn expired_capacity_is_reclaimed_without_evicting_live_entries() {
+        let mut cache = SharedFeatureCacheV2::new(2, 16).expect("cache");
+        let old_id = identity("old", "purpose", 2);
+        let old_snapshot = cache
+            .insert(10, old_id.clone(), 20, Arc::from([1_i64]))
+            .expect("old snapshot");
+        let live_id = identity("live", "purpose", 2);
+        let live_snapshot = cache
+            .insert(10, live_id.clone(), 40, Arc::from([2_i64]))
+            .expect("live snapshot");
+        let new_id = identity("new", "purpose", 2);
+        assert_eq!(
+            cache.insert(19, new_id.clone(), 40, Arc::from([3_i64])),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
+        assert_eq!(
+            cache.insert(20, new_id.clone(), 40, Arc::from([9_i64 << 24])),
+            Err(SharedFeatureErrorV2::InvalidFeature)
+        );
+        assert_eq!(cache.len(), 2);
+        // The old reader still owns physical memory even after the cache
+        // expires its map entry. Reject admission rather than undercount it.
+        assert_eq!(
+            cache.insert(20, new_id.clone(), 40, Arc::from([3_i64])),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
+        assert_eq!(cache.len(), 1);
+        assert_eq!(cache.resident_bytes(), 16);
+        assert_eq!(old_snapshot.features_q24.as_ref(), &[1]);
+        drop(old_snapshot);
+        cache
+            .insert(20, new_id.clone(), 40, Arc::from([3_i64]))
+            .expect("released expired reader capacity may be reused");
+        assert_eq!(cache.len(), 2);
+        assert_eq!(cache.resident_bytes(), 16);
+        assert!(cache.get(20, &old_id).expect("expired lookup").is_none());
+        assert!(cache.get(20, &new_id).expect("new lookup").is_some());
+        let live_hit = cache
+            .get(20, &live_id)
+            .expect("live lookup")
+            .expect("present");
+        assert!(Arc::ptr_eq(&live_snapshot, &live_hit));
+    }
+
+    #[test]
+    fn expired_identity_can_be_readmitted_without_mutating_old_readers() {
+        let mut cache = SharedFeatureCacheV2::new(1, 16).expect("cache");
+        let id = identity("p", "q", 2);
+        let original = cache
+            .insert(10, id.clone(), 20, Arc::from([1_i64, 2]))
+            .expect("original");
+        assert_eq!(
+            cache.insert(19, id.clone(), 30, Arc::from([3_i64, 4])),
+            Err(SharedFeatureErrorV2::ConflictingSnapshot)
+        );
+        let original_digest = original.content_digest;
+        assert_eq!(
+            cache.insert(20, id.clone(), 30, Arc::from([3_i64, 4])),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
+        assert_eq!(original.features_q24.as_ref(), &[1, 2]);
+        drop(original);
+        let replacement = cache
+            .insert(20, id, 30, Arc::from([3_i64, 4]))
+            .expect("expired identity may be readmitted after old reader drops");
+        assert_ne!(original_digest, replacement.content_digest);
+        assert_eq!(replacement.features_q24.as_ref(), &[3, 4]);
+        assert_eq!(cache.len(), 1);
+        assert_eq!(cache.resident_bytes(), 16);
+    }
+
+    #[test]
+    fn detached_feature_arc_still_consumes_quota_after_snapshot_eviction() {
+        let key = identity("old", "purpose", 2);
+        let new_key = identity("new", "purpose", 2);
+        let mut cache = SharedFeatureCacheV2::new(1, 16).expect("cache");
+        let detached: Arc<[i64]> = Arc::from([1_i64, 2]);
+        let snapshot = cache
+            .insert(1, key, 5, Arc::clone(&detached))
+            .expect("insert");
+        drop(snapshot);
+        assert_eq!(cache.purge_expired(5), 1);
+        assert_eq!(cache.len(), 0);
+        assert_eq!(cache.resident_bytes(), 16);
+        assert_eq!(
+            cache.insert(5, new_key.clone(), 20, Arc::from([3_i64, 4])),
+            Err(SharedFeatureErrorV2::CapacityExceeded)
+        );
+        drop(detached);
+        cache
+            .insert(5, new_key, 20, Arc::from([3_i64, 4]))
+            .expect("detached buffer finally freed");
+        assert_eq!(cache.resident_bytes(), 16);
     }
 }

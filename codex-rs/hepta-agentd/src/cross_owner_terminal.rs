@@ -103,9 +103,11 @@ impl AgentdSharedReplayHostV1 {
                     &request,
                     &recipient_source,
                     recipient_policy,
-                    training,
-                    evaluation,
-                    owner,
+                    validation::ValidationOwners {
+                        ledger: training,
+                        evaluation_ledger: evaluation,
+                        owner,
+                    },
                     ms,
                     us,
                     || Ok(()),
@@ -144,7 +146,10 @@ impl PreparedCrossOwnerTerminalReuseV1 {
         learning: &Arc<IntuitionPolicyLearningSink>,
         owner: &LearningArtifactOwnerService,
         admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
-        consume: impl FnOnce(VerifiedCurrentRegistryViewV1) -> Result<T, CrossOwnerTerminalReuseErrorV1>,
+        consume: impl FnOnce(
+            VerifiedCurrentRegistryViewV1,
+            u64,
+        ) -> Result<T, CrossOwnerTerminalReuseErrorV1>,
     ) -> Result<T, CrossOwnerTerminalReuseErrorV1> {
         if !Arc::ptr_eq(host, &self.recipient_host)
             || !Arc::ptr_eq(learning, &self.training_owner)
@@ -173,9 +178,11 @@ impl PreparedCrossOwnerTerminalReuseV1 {
                     &self.request,
                     &recipient,
                     recipient_policy,
-                    training,
-                    evaluation,
-                    owner,
+                    validation::ValidationOwners {
+                        ledger: training,
+                        evaluation_ledger: evaluation,
+                        owner,
+                    },
                     ms,
                     us,
                     admission,
@@ -187,7 +194,7 @@ impl PreparedCrossOwnerTerminalReuseV1 {
                 }
                 // No writer guard crosses the Memory await above. The bounded
                 // read-only consumer remains within these two owner writer locks.
-                consume(current)
+                consume(current, ms)
             },
         )
     }

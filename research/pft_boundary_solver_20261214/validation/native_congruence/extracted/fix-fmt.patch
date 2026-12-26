@@ -1,0 +1,227 @@
+diff --git a/codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs b/codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs
+index c8071d42..f19a06bb 100644
+--- a/codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs
++++ b/codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs
+@@ -37,12 +37,25 @@ fn fixture(width: usize) -> (CellHeadV1, HeadLearningContractV1, HeadRidgeConfig
+     weights[width] = Q / 4;
+     let bias = vec![0, Q / 8, Q / 4];
+     let digest = canonical_cell_head_digest_v1(
+-        &cell, generation, encoder, width, /*action_width*/ 1,
+-        &weights, &bias, /*abstain_threshold_q24*/ Q / 2,
++        &cell,
++        generation,
++        encoder,
++        width,
++        /*action_width*/ 1,
++        &weights,
++        &bias,
++        /*abstain_threshold_q24*/ Q / 2,
+     );
+     let head = must(CellHeadV1::new(
+-        cell, generation, encoder, digest, width, /*action_width*/ 1,
+-        weights, bias, /*abstain_threshold_q24*/ Q / 2,
++        cell,
++        generation,
++        encoder,
++        digest,
++        width,
++        /*action_width*/ 1,
++        weights,
++        bias,
++        /*abstain_threshold_q24*/ Q / 2,
+     ));
+     let actions = vec![must(StableId::new("action:score"))];
+     let contract = HeadLearningContractV1 {
+@@ -72,24 +85,31 @@ fn singular_and_positive_non_sdd_grams_match_rows_and_closed_form() {
+         (vec![(Q, -Q), (2 * Q, 4 * Q)], vec![1, 0, -3, 5], 5 * Q2, 0),
+     ];
+     for (data, transform, margin, expected_bias) in cases {
+-        let rows: Vec<_> = data.into_iter().enumerate().map(|(index, (x, y))| {
+-            HeadTrainingRowV1 {
++        let rows: Vec<_> = data
++            .into_iter()
++            .enumerate()
++            .map(|(index, (x, y))| HeadTrainingRowV1 {
+                 sample_id: sample_id(index),
+                 features_q24: vec![x],
+                 targets_q24: vec![y],
+-            }
+-        }).collect();
++            })
++            .collect();
+         let rows_moments = must(HeadStatisticsV1::from_rows(contract.clone(), &rows));
+         assert_eq!(
+             HeadSddMomentsV1::from_declared_moments(
+-                contract.clone(), rows.iter().map(|r| r.sample_id).collect(),
+-                rows_moments.gram_q48().to_vec(), rows_moments.rhs_q48().to_vec(),
++                contract.clone(),
++                rows.iter().map(|r| r.sample_id).collect(),
++                rows_moments.gram_q48().to_vec(),
++                rows_moments.rhs_q48().to_vec(),
+             ),
+             Err(HeadSddMomentsErrorV1::NotDiagonallyDominant)
+         );
+         let declared = must(HeadCongruenceMomentsV1::from_declared_moments(
+-            contract.clone(), rows.iter().map(|r| r.sample_id).collect(),
+-            rows_moments.gram_q48().to_vec(), rows_moments.rhs_q48().to_vec(), transform,
++            contract.clone(),
++            rows.iter().map(|r| r.sample_id).collect(),
++            rows_moments.gram_q48().to_vec(),
++            rows_moments.rhs_q48().to_vec(),
++            transform,
+         ));
+         let before = declared.clone();
+         let actual = must(compile_head_congruence_ridge_v1(&declared, &head, &config));
+@@ -98,10 +118,20 @@ fn singular_and_positive_non_sdd_grams_match_rows_and_closed_form() {
+         expected.statistics_digest = declared.digest();
+         assert_eq!(actual, expected);
+         assert_eq!(
+-            (actual.candidate.weights_q24(), actual.candidate.bias_q24(),
+-             actual.maximum_normal_residual_q72, actual.per_action_error_upper_q24,
+-             declared.minimum_transformed_margin_q48()),
+-            ([Q, Q / 4, 0].as_slice(), [expected_bias, Q / 8, Q / 4].as_slice(), 0, 0, margin)
++            (
++                actual.candidate.weights_q24(),
++                actual.candidate.bias_q24(),
++                actual.maximum_normal_residual_q72,
++                actual.per_action_error_upper_q24,
++                declared.minimum_transformed_margin_q48()
++            ),
++            (
++                [Q, Q / 4, 0].as_slice(),
++                [expected_bias, Q / 8, Q / 4].as_slice(),
++                0,
++                0,
++                margin
++            )
+         );
+         assert_eq!(declared, before);
+     }
+@@ -111,9 +141,15 @@ fn singular_and_positive_non_sdd_grams_match_rows_and_closed_form() {
+ fn invalid_changes_of_basis_and_indefinite_gram_are_rejected() {
+     use HeadCongruenceMomentsErrorV1 as E;
+     let (_, contract, _) = fixture(/*width*/ 1);
+-    let check = |gram, transform| HeadCongruenceMomentsV1::from_declared_moments(
+-        contract.clone(), vec![sample_id(0)], gram, vec![0; 2], transform,
+-    );
++    let check = |gram, transform| {
++        HeadCongruenceMomentsV1::from_declared_moments(
++            contract.clone(),
++            vec![sample_id(0)],
++            gram,
++            vec![0; 2],
++            transform,
++        )
++    };
+     let good = vec![4 * Q2, 2 * Q2, 2 * Q2, Q2];
+     for (transform, error) in [
+         (vec![1, 0, 0, 0], E::NotInvertibleLowerTriangular),
+@@ -128,7 +164,10 @@ fn invalid_changes_of_basis_and_indefinite_gram_are_rejected() {
+         Err(E::NotTransformedDiagonallyDominant)
+     );
+     assert_eq!(
+-        check(vec![4 * Q2, 2 * Q2 + i128::from(Q), 2 * Q2, Q2], vec![1, 0, -1, 2]),
++        check(
++            vec![4 * Q2, 2 * Q2 + i128::from(Q), 2 * Q2, Q2],
++            vec![1, 0, -1, 2]
++        ),
+         Err(E::AsymmetricGram)
+     );
+     assert_eq!(
+@@ -144,10 +183,12 @@ fn maximum_profile_handles_large_cancellation_and_rejects_without_row_sum_overfl
+     let n = MAX_ROWS as i128;
+     let mut row = vec![i128::from(MAX_CELL_HEAD_Q24_V1); width];
+     row[width - 1] = i128::from(Q);
+-    let gram: Vec<_> = (0..width).flat_map(|i| {
+-        let row = &row;
+-        (0..width).map(move |j| n * row[i] * row[j])
+-    }).collect();
++    let gram: Vec<_> = (0..width)
++        .flat_map(|i| {
++            let row = &row;
++            (0..width).map(move |j| n * row[i] * row[j])
++        })
++        .collect();
+     let k = MAX_TRANSFORM_WORD as i32;
+     let mut cancel = vec![0; width * width];
+     for i in 0..width {
+@@ -157,11 +198,17 @@ fn maximum_profile_handles_large_cancellation_and_rejects_without_row_sum_overfl
+         }
+     }
+     let admitted = must(HeadCongruenceMomentsV1::from_declared_moments(
+-        contract.clone(), (0..MAX_ROWS).map(sample_id).collect(), gram.clone(),
+-        vec![0; width], cancel,
++        contract.clone(),
++        (0..MAX_ROWS).map(sample_id).collect(),
++        gram.clone(),
++        vec![0; width],
++        cancel,
+     ));
+     assert_eq!(
+-        (admitted.sample_count(), admitted.minimum_transformed_margin_q48()),
++        (
++            admitted.sample_count(),
++            admitted.minimum_transformed_margin_q48()
++        ),
+         (MAX_ROWS, 0)
+     );
+     let mut dense_lower = vec![0; width * width];
+@@ -174,8 +221,11 @@ fn maximum_profile_handles_large_cancellation_and_rejects_without_row_sum_overfl
+     // The admission fails on a preceding row without computing that full sum.
+     assert_eq!(
+         HeadCongruenceMomentsV1::from_declared_moments(
+-            contract, (0..MAX_ROWS).map(sample_id).collect(), gram,
+-            vec![0; width], dense_lower,
++            contract,
++            (0..MAX_ROWS).map(sample_id).collect(),
++            gram,
++            vec![0; width],
++            dense_lower,
+         ),
+         Err(HeadCongruenceMomentsErrorV1::NotTransformedDiagonallyDominant)
+     );
+@@ -185,8 +235,11 @@ fn maximum_profile_handles_large_cancellation_and_rejects_without_row_sum_overfl
+ fn existing_objective_binding_and_exact_delta_budget_are_preserved() {
+     let (head, contract, mut config) = fixture(/*width*/ 1);
+     let declared = must(HeadCongruenceMomentsV1::from_declared_moments(
+-        contract, vec![sample_id(0)], vec![4 * Q2, 2 * Q2, 2 * Q2, Q2],
+-        vec![6 * Q2, 3 * Q2], vec![1, 0, -1, 2],
++        contract,
++        vec![sample_id(0)],
++        vec![4 * Q2, 2 * Q2, 2 * Q2, Q2],
++        vec![6 * Q2, 3 * Q2],
++        vec![1, 0, -1, 2],
+     ));
+     let result = must(compile_head_congruence_ridge_v1(&declared, &head, &config));
+     config.maximum_delta_squared_q48 = result.delta_squared_q48 - 1;
+@@ -195,7 +248,10 @@ fn existing_objective_binding_and_exact_delta_budget_are_preserved() {
+         Err(HeadRidgeErrorV1::TrustRegion)
+     );
+     config.maximum_delta_squared_q48 = result.delta_squared_q48;
+-    assert_eq!(must(compile_head_congruence_ridge_v1(&declared, &head, &config)), result);
++    assert_eq!(
++        must(compile_head_congruence_ridge_v1(&declared, &head, &config)),
++        result
++    );
+     config.regularization_q24 += 1;
+     assert_eq!(
+         compile_head_congruence_ridge_v1(&declared, &head, &config),
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 7f2958c0..48ee2fdb 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -139,12 +139,12 @@ pub use deletion::validate_deletion_rebuild;
+ pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseV1;
+ pub use hcsn_pen_phase::HcsnPenPredictionV1;
++pub use head_congruence_moments::HeadCongruenceMomentsErrorV1;
++pub use head_congruence_moments::HeadCongruenceMomentsV1;
+ pub use head_learning_contract::HeadLearningContractV1;
+ pub use head_learning_contract::HeadLearningErrorV1;
+ pub use head_learning_contract::HeadStatisticsV1;
+ pub use head_learning_contract::HeadTrainingRowV1;
+-pub use head_congruence_moments::HeadCongruenceMomentsErrorV1;
+-pub use head_congruence_moments::HeadCongruenceMomentsV1;
+ pub use head_ridge::HeadRidgeConfigV1;
+ pub use head_ridge::HeadRidgeErrorV1;
+ pub use head_ridge::HeadRidgeSolutionV1;

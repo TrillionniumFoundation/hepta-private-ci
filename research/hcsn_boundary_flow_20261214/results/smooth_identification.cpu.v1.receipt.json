@@ -1,0 +1,185 @@
+{
+  "schema": "hcsn.smooth-four-state-identification.cpu.execution.v1",
+  "request_id": "hcsn-smooth-identification-cpu-execute-20261214-v1",
+  "source_sha256": "ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde",
+  "source_bytes": 103011,
+  "protocol_sha256": "9ca200cbc9a3b9d7fe9ba918a3ff84512fe80afa0f7c9bc6c9d7e1de80ebed34",
+  "source_manifest_file_sha256": "ce61a3d042416ea9c2a0ab8b64e0b645ed6d1ce6386c75cfc29cfff475af153b",
+  "payload_manifest_file_sha256": "4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36",
+  "manifest_identity_note": "Same JSON object and every file identity. Payload compressed archive sorts object keys; reserialized runtime manifest has a different byte hash. Both were verified before launch, and observed runtime manifest agrees.",
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "numeric_threads": 1,
+  "memory_max_bytes": 2147483648,
+  "outer_limit_seconds": 600,
+  "internal_per_method_training_seconds": 210,
+  "internal_per_method_complete_seconds": 240,
+  "internal_payload_budget_seconds": 540,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json,ast,base64,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-smooth-identification-20261214-v1.py\"\nraw=source.read_bytes()\nif source.is_symlink() or hashlib.sha256(raw).hexdigest()!=\"ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(raw.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"DATA\" for t in n.targets))\narchive=json.loads(zlib.decompress(base64.b64decode(packed)))\nprotocol=archive[\"files\"][\"learning/smooth_identification_protocol_v1.json\"]\nif hashlib.sha256(base64.b64decode(protocol[\"base64\"])).hexdigest()!=\"9ca200cbc9a3b9d7fe9ba918a3ff84512fe80afa0f7c9bc6c9d7e1de80ebed34\":raise RuntimeError(\"EMBEDDED_PROTOCOL_CHANGED\")\nmanifest=(json.dumps(archive[\"manifest\"],indent=2)+\"\\n\").encode()\nif hashlib.sha256(manifest).hexdigest()!=\"4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36\":raise RuntimeError(\"EMBEDDED_MANIFEST_CHANGED\")\nfor name,item in archive[\"files\"].items():\n if hashlib.sha256(base64.b64decode(item[\"base64\"])).hexdigest()!=item[\"sha256\"]:raise RuntimeError(\"EMBEDDED_SOURCE_CHANGED\")\noutput=root/\"hcsn_smooth_identification_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_SMOOTH_LEARNING_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde\",\"source_bytes\":103011,\"protocol_sha256\":\"9ca200cbc9a3b9d7fe9ba918a3ff84512fe80afa0f7c9bc6c9d7e1de80ebed34\",\"payload_written_manifest_sha256\":\"4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36\",\"embedded_files_verified\":len(archive[\"files\"]),\"device\":\"cpu\",\"fresh_output_check\":True,\"external_timeout_seconds\":600}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797255407672,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a274c52838-10ced-19458",
+      "idempotency_key": "hcsn-smooth-identification-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274c52838-10ced-19458",
+      "request_digest": "d0625c156d158bd47523a0bbf6116b8de1d7c529c0b83952ee5d40cb56977912",
+      "request_fingerprint": 15015665354700851000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a274c52838-10ced-19458"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a274c52838-10ced-19458"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797255424270,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a274c52838-10ced-19458",
+    "launch_nonce": "bac69ed02a23fa26c10c629cd7ee614f",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3340,
+        "stored": 3340
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_upload": {
+    "mode": 384,
+    "sha256": "ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde",
+    "size": 103011,
+    "version": "66306:45418786:103011:1797255382320107547:1797255382320389462",
+    "written": 103011
+  },
+  "source_readback": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-smooth-identification-20261214-v1.py",
+    "sha256": "ad53d488af9d254e5f61458cbc891f1985dec59640e4805756618c135279bcde",
+    "size": 103011,
+    "version": "66306:45418786:103011:1797255382320107547:1797255382320389462"
+  },
+  "embedded_files_verified": 14,
+  "execution_count": 1,
+  "other_own_runtime_work_parallel": false,
+  "scientific_status": "quality_fail",
+  "method_status": {
+    "adjoint_adam": "quality_fail",
+    "box_gn": "pass"
+  },
+  "failed_method_check": {
+    "method": "adjoint_adam",
+    "check": "heldout_absolute",
+    "observed_normalized_mse": 0.000059071760641281885,
+    "frozen_upper_limit": 0.000025
+  },
+  "qualified_single_cost_comparison": false,
+  "all_planned_methods_completed": true,
+  "artifacts": [
+    {
+      "name": "result",
+      "chunk_sha256": "a9fac02ff8aa8cbc41f0123072e95b8b51367bc0b64274341b7195fff751b83e",
+      "eof": true,
+      "next_offset": 43550,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_identification_v1/smooth_identification.cpu.v1.json",
+      "size": 43550,
+      "version": "66306:48026079:43550:1797255424197660137:1797255424197660137"
+    },
+    {
+      "name": "progress",
+      "chunk_sha256": "7e9f03229fd537319cfbca870dbe86e7da349d6ffb0813071422bc7f2f4019a9",
+      "eof": true,
+      "next_offset": 29736,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_identification_v1/smooth_identification.cpu.v1.progress.jsonl",
+      "size": 29736,
+      "version": "66306:48026047:29736:1797255424194374363:1797255424194374363"
+    },
+    {
+      "name": "manifest",
+      "chunk_sha256": "4ea78c8ea7d736885877190e94a0139ab3822426411cebbd94c29d94604add36",
+      "eof": true,
+      "next_offset": 1781,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_identification_v1/payload_manifest.json",
+      "size": 1781,
+      "version": "66306:48026046:1781:1797255409410987070:1797255409410987070"
+    },
+    {
+      "name": "completed",
+      "chunk_sha256": "74fc71a24c72d4e678bd4f2f98a066b3e250554d5cfc9d7bf29cd1090326105e",
+      "eof": true,
+      "next_offset": 597,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_identification_v1/payload_completed.json",
+      "size": 597,
+      "version": "66306:48026080:597:1797255424205374360:1797255424205374360"
+    }
+  ],
+  "all_artifacts_complete_and_sha256_verified": true,
+  "collection_errors": [],
+  "retuned_after_result": false,
+  "scientific_execution_repeated": false,
+  "scope": "One same-model four-state trajectory-supervised task, four shared parameters, one ordered method pair. Known additive message perturbations are inputs. No internal SSPRK states are training targets. No matched-quality speed ratio, semantic pretraining or foundation-model claim."
+}
+

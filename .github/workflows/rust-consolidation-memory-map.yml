@@ -1,0 +1,194 @@
+name: Rust consolidation memory map artifact
+
+on:
+  push:
+    branches:
+      - integration/rust-reviewed102-full-ci-22661
+    paths:
+      - .github/workflows/rust-consolidation-memory-map.yml
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    name: Generate the selected memory map from a clean published checkout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the published integration commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run the original selected migration once
+        timeout-minutes: 25
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+
+          root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          out = Path(os.environ["RUNNER_TEMP"]) / "memory-federation-migration"
+          out.mkdir(mode=0o700, parents=False, exist_ok=False)
+          map_path = "docs/modules/memory.federation/IMPLEMENTATION_MAP.json"
+          tool_path = "scripts/hepta-implementation-maps.py"
+          argv = ["python3", tool_path, "migrate", "--module", "memory.federation"]
+          expected_tool = "1782a13a13fa1692973f22da2cbdb1d3a008f252"
+          expected_map = "fa75171b0909a9d6b59840cafaa863861b0ab92d"
+          receipt = {
+              "schema": "hepta.memory-federation.migration-artifact.v1",
+              "expectedHead": os.environ["EXPECTED_SHA"],
+              "command": argv,
+              "commandBudgetSeconds": 1200,
+              "migration": "NOT_RUN",
+              "qualification": "NOT_RUN",
+              "nativeTestsRun": 0,
+              "repositoryCommitOrRefWrites": 0,
+              "success": False,
+              "errors": [],
+          }
+          for name in ("stdout.txt", "stderr.txt"):
+              (out / name).write_bytes(b"")
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+          def pin(data):
+              header = ("blob " + str(len(data)) + "\0").encode("ascii")
+              return {
+                  "bytes": len(data),
+                  "gitBlob": hashlib.sha1(header + data).hexdigest(),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+              }
+
+          def git(*args):
+              env = {key: value for key, value in os.environ.items()
+                     if not key.startswith("GIT_")}
+              env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                         GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1",
+                         GIT_TERMINAL_PROMPT="0", GIT_OPTIONAL_LOCKS="0")
+              return subprocess.run(
+                  ["git", "--literal-pathspecs", "-c", "core.fsmonitor=false", *args],
+                  cwd=root, env=env, check=True, capture_output=True,
+              ).stdout
+
+          started = time.monotonic()
+          try:
+              head = git("rev-parse", "HEAD").decode("ascii").strip()
+              tree = git("rev-parse", "HEAD^{tree}").decode("ascii").strip()
+              receipt["source"] = {"commit": head, "tree": tree}
+              require(head == receipt["expectedHead"], "checkout does not match published event head")
+              require(not git("status", "--porcelain=v1", "-z", "--untracked-files=all"),
+                      "checkout must initially be completely clean")
+              hidden = [record for record in git("ls-files", "-v", "-z").split(b"\0")
+                        if record and (record[:1] == b"S" or record[:1].islower())]
+              require(not hidden, "full checkout has hidden index entries")
+              tool = (root / tool_path).read_bytes()
+              before = (root / map_path).read_bytes()
+              receipt["tool"] = pin(tool)
+              receipt["mapBefore"] = pin(before)
+              require(receipt["tool"]["gitBlob"] == expected_tool, "migration tool changed")
+              require(receipt["mapBefore"]["gitBlob"] == expected_map, "reviewed input map changed")
+              before_map = json.loads(before)
+              (out / "map-before.json").write_bytes(before)
+              with (out / "stdout.txt").open("wb") as stdout, (out / "stderr.txt").open("wb") as stderr:
+                  receipt["migration"] = "RUNNING"
+                  command_started = time.monotonic()
+                  try:
+                      result = subprocess.run(
+                          argv, cwd=root, env=os.environ.copy(), stdout=stdout, stderr=stderr,
+                          timeout=1200, check=False,
+                      )
+                      receipt["commandResult"] = {
+                          "exitCode": result.returncode, "timedOut": False,
+                          "durationSeconds": time.monotonic() - command_started,
+                      }
+                      receipt["migration"] = "COMPLETED"
+                  except subprocess.TimeoutExpired:
+                      receipt["commandResult"] = {
+                          "exitCode": None, "timedOut": True,
+                          "durationSeconds": time.monotonic() - command_started,
+                      }
+                      receipt["migration"] = "TIMED_OUT"
+                      raise
+              after = (root / map_path).read_bytes()
+              require(len(after) <= 1024 * 1024, "map output exceeds artifact bound")
+              receipt["mapAfter"] = pin(after)
+              (out / "map-after.json").write_bytes(after)
+              require(git("rev-parse", "HEAD").decode("ascii").strip() == head,
+                      "HEAD moved during migration")
+              require(git("rev-parse", "HEAD^{tree}").decode("ascii").strip() == tree,
+                      "committed tree moved during migration")
+              require(not git("diff", "--cached", "--name-only", "-z"), "index changed")
+              changed = before != after
+              expected_status = (b" M " + map_path.encode("utf-8") + b"\0") if changed else b""
+              status = git("status", "--porcelain=v1", "-z", "--untracked-files=all")
+              require(status == expected_status, "migration changed something outside the selected map")
+              receipt["changedPaths"] = [map_path] if changed else []
+              after_map = json.loads(after)
+              immutable = ("sourceBase", "claimBoundary", "qualificationObservations",
+                           "qualificationObservationBoundary", "productionImplementation")
+              for field in immutable:
+                  require(field in before_map and after_map.get(field) == before_map[field],
+                          "immutable map field changed: " + field)
+              receipt["immutableFieldsPreserved"] = list(immutable)
+              require(receipt["commandResult"]["exitCode"] == 0, "original migration command failed")
+              reported = json.loads((out / "stdout.txt").read_bytes())
+              expected_report = {"migrated": int(changed), "maps": receipt["changedPaths"]}
+              require(reported == expected_report, "command report does not match actual file changes")
+              receipt["originalReport"] = reported
+              receipt["observedAtHead"] = after_map.get("observedAtHead")
+              receipt["success"] = True
+          except Exception as error:
+              receipt["errors"].append(type(error).__name__ + ": " + str(error))
+          finally:
+              receipt["durationSeconds"] = time.monotonic() - started
+              receipt["outputs"] = {
+                  name: pin((out / name).read_bytes())
+                  for name in ("stdout.txt", "stderr.txt", "map-before.json", "map-after.json")
+                  if (out / name).is_file()
+              }
+              rendered = (json.dumps(receipt, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+              (out / "receipt.json").write_bytes(rendered)
+              # These are bounded repository artifacts, not environment or credential dumps.
+              # Base64 log records also allow exact recovery through the ordinary job-log API.
+              for name in ("receipt.json", "stdout.txt", "stderr.txt", "map-before.json", "map-after.json"):
+                  path = out / name
+                  if not path.is_file():
+                      continue
+                  data = path.read_bytes()
+                  if len(data) > 1024 * 1024:
+                      print("HEPTA_MEMORY_ARTIFACT_LOG_OMITTED " + name)
+                      continue
+                  encoded = base64.b64encode(data).decode("ascii")
+                  parts = [encoded[i:i + 8192] for i in range(0, len(encoded), 8192)] or [""]
+                  identity = pin(data)
+                  for index, part in enumerate(parts):
+                      print("HEPTA_MEMORY_ARTIFACT " + json.dumps({
+                          "file": name, "pin": identity, "part": index + 1,
+                          "parts": len(parts), "base64": part,
+                      }, separators=(",", ":")))
+          raise SystemExit(0 if receipt["success"] else 1)
+          PY
+
+      - name: Retain the map and original command results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: memory-federation-migration-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/memory-federation-migration/*
+          if-no-files-found: error
+          retention-days: 14

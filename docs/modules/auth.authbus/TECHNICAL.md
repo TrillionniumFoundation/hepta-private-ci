@@ -48,7 +48,7 @@ None.
 
 ### Native source and scope
 
-The registered primary source is [codex-rs/hepta-authbus/src/lib.rs](../../../codex-rs/hepta-authbus/src/lib.rs). The current candidate exports the signed-ingress compatibility surface plus `AuthBusAuthorityHost`, durable policy/quota/reservation types, issuer/trusted-time verification and rollback/recovery checkpoints. Cross-owner source composition is anchored in Agentd signed-text ingress and `BaoClient::consume_kv_v2_with_authbus`; those callsites do not transfer ownership of AuthBus facts. Read the [current native implementation](../../lane-a-foundation/auth.authbus/CURRENT_IMPLEMENTATION.md) and [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/auth.authbus.md) together. Exact-candidate execution, activation and acceptance remain separate.
+The registered primary source is [codex-rs/hepta-authbus/src/lib.rs](../../../codex-rs/hepta-authbus/src/lib.rs). The current candidate exports the signed-ingress compatibility surface plus `AuthBusAuthorityOwner` and its admin/effect/read ports, durable policy/quota/reservation types, verified issuer/trusted-time interfaces and rollback/recovery checkpoints. The lower-level `AuthBusAuthorityHost` and SQLite store remain crate-private. Cross-owner source composition is anchored in Agentd signed-text ingress and `BaoClient::consume_kv_v2_with_authbus`; those callsites do not transfer ownership of AuthBus facts. Read the [current native implementation](../../lane-a-foundation/auth.authbus/CURRENT_IMPLEMENTATION.md) and [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/auth.authbus.md) together. Exact-candidate execution, activation and acceptance remain separate.
 
 ## 3. Boundary, responsibilities and non-goals
 
@@ -141,7 +141,7 @@ Projection domains rebuild from declared sources and publish complete generation
 
 ## 7. Runtime, concurrency and transaction model
 
-`AuthBusAuthorityHost` is the production-shaped mutation façade for policy/quota/trust state. Its SQLite store uses WAL, FULL synchronous writes and `BEGIN IMMEDIATE`; mutating owner calls must not bypass the host because successful or failed mutations can advance trusted time and every dirty frontier must be published to the independently retained checkpoint before returning. Replay/delivery remains owned by `HeptaEvidenceStore`, with Agentd separately publishing the replay frontier checkpoint. `DispatchAttempted` is committed before the registered effect boundary; restart converts unresolved attempts to `Indeterminate` before new reservation issuance.
+`AuthBusAuthorityOwner` is the public mutation façade for policy/quota/trust state; its single bounded writer retains the private checkpoint host and both writer leases. Its SQLite store uses WAL, FULL synchronous writes and `BEGIN IMMEDIATE`; mutating owner calls must not bypass the host because successful or failed mutations can advance trusted time and every dirty frontier must be published to the independently retained checkpoint before returning. Replay/delivery remains owned by `HeptaEvidenceStore`, with Agentd separately publishing the replay frontier checkpoint. `DispatchAttempted` is committed before the registered effect boundary; restart converts unresolved attempts to `Indeterminate` before new reservation issuance.
 
 [Shared concurrency and transaction requirements](../README.md#shared-concurrency-and-transactions) apply at the corresponding owner boundary.
 
@@ -169,7 +169,7 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-Agentd is a named source-composed caller of durable signed-text admission and requires protected trust plus an external replay checkpoint. `AuthBusAuthorityHost` is the named durable owner façade for policy/quota/trust mutations. The bounded Bao KV-v2 path source-composes that owner with an exact operation identity, reservation/effect digest, kernel `FinalUseBinding`, provider observation and independently signed settlement evidence. These source callsites do not establish production enrollment, operator activation or target-host qualification.
+Agentd is a named source-composed caller of durable signed-text admission and requires protected trust plus an external replay checkpoint. `AuthBusAuthorityOwner` and its ports are the named durable owner façade for policy/quota/trust mutations. The bounded Bao KV-v2 path source-composes that owner with an exact operation identity, reservation/effect digest, kernel `FinalUseBinding`, provider observation and independently signed settlement evidence. These source callsites do not establish production enrollment, operator activation or target-host qualification.
 
 Current operating and state-format references:
 
@@ -270,4 +270,28 @@ The bootstrap source-location obligation for `auth.authbus` is implemented by wo
 - `codex-rs/hepta-authbus`
 - `codex-rs/hepta-authbus-p1-3-qualification`
 
-The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+The source candidate requires exact-candidate evidence from the aggregate native workflows and applicable owner qualifications, including the bounded capability inventory, package tests, all-target compilation, strict Clippy and clean tracked state. These source references identify requirements; they do not assert a successful execution. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Owner observations and failure semantics
+
+The public owner preserves the capacity-first queue and raw return contract.
+Accepted commands continue when their response waiter is cancelled. An explicitly
+issued `AuthBusMutationObservation` observes only the first same-owner command
+directly polled in its Tokio task-local scope. It grants no queue or mutation
+authority, retains no owner, and returns the original future's output unchanged.
+Nested scopes restore their outer observer; spawned tasks do not inherit it.
+
+Domain disposition is separate from checkpoint, lease and acknowledgement
+outcomes. A confirmed commit remains `Committed` if a later publication or
+fencing error prevents success from being returned. Unknown COMMIT outcomes
+and partial maintenance require reconciliation. Successful checkpoint-only
+commands do not fabricate domain commits.
+
+[Ownership and failures](OWNERSHIP_AND_FAILURES.md) records the lifetime,
+cancellation, process-death, recovery and diagnostic contracts, original
+regression mappings, and explicit differences from the historical
+POSIX-lock/raw-pool implementation. [Public capability inventory](PUBLIC_API_INVENTORY.json)
+is generated from bounded definitions; it is neither a workspace-wide proof nor
+runtime authority. Process diagnostics and the `owner_latency` example supply
+observations only after they run. These documents establish no native pass,
+target-host durability, activation or release.

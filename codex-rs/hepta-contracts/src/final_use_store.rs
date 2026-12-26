@@ -4,11 +4,12 @@
 //! fixed-width append-only journal so the dispatch hot path does not rewrite an
 //! ever-growing JSON set.
 
+use super::FinalUseAuthenticationProfile;
 use super::FinalUseError;
 use super::FinalUseRevocations;
 use super::MAX_CLAIMS;
 use super::State;
-use super::valid_head;
+use super::valid_head_with_profile;
 use serde::Deserialize;
 use serde::Serialize;
 use std::collections::BTreeSet;
@@ -18,14 +19,27 @@ use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
 use std::path::Path;
+#[cfg(unix)]
+use std::sync::Mutex;
+
+#[cfg(target_os = "linux")]
+#[path = "final_use_root_observer.rs"]
+mod root_observer;
+#[cfg(target_os = "linux")]
+pub use root_observer::RootFinalUseObserverV1;
 
 #[cfg(windows)]
 #[path = "final_use_store_windows.rs"]
 mod windows;
 
+#[path = "final_use_store_io.rs"]
+mod io;
+use io::Directory;
+
 const STATE_SCHEMA_V1: u32 = 1;
 const STATE_SCHEMA_V2: u32 = 2;
 const STATE_SCHEMA_V3: u32 = 3;
+const STATE_SCHEMA_PQ_V4: u32 = 4;
 const CLAIM_FRAME_BYTES: usize = 8 + 32;
 
 #[derive(Deserialize)]
@@ -72,20 +86,114 @@ struct StoredV3 {
 }
 
 #[derive(Clone, Copy, Deserialize, Eq, PartialEq, Serialize)]
-enum StoreTrust {
+pub(super) enum StoreTrust {
     SingleKey([u8; 32]),
     IssuerKeyRing([u8; 32]),
     ControlledProfileV1([u8; 32]),
+    PqIssuerKeyRing([u8; 32]),
+}
+
+impl StoreTrust {
+    fn profile(self) -> FinalUseAuthenticationProfile {
+        match self {
+            Self::SingleKey(_) | Self::IssuerKeyRing(_) | Self::ControlledProfileV1(_) => {
+                FinalUseAuthenticationProfile::ClassicalV1
+            }
+            Self::PqIssuerKeyRing(_) => FinalUseAuthenticationProfile::MlDsa65V2,
+        }
+    }
+
+    fn schema(self) -> u32 {
+        match self {
+            Self::SingleKey(_) | Self::IssuerKeyRing(_) | Self::ControlledProfileV1(_) => {
+                STATE_SCHEMA_V3
+            }
+            Self::PqIssuerKeyRing(_) => STATE_SCHEMA_PQ_V4,
+        }
+    }
 }
 
 pub(super) struct Store {
-    root: File,
+    root: Directory,
     signer_id: String,
     trust: StoreTrust,
-    _lock: File,
+    #[cfg(unix)]
+    claims: Mutex<Option<ClaimJournal>>,
+    _lock: Option<File>,
+}
+
+#[cfg(unix)]
+struct ClaimJournal {
+    file: File,
+    durable_length: u64,
+}
+
+#[cfg(unix)]
+impl ClaimJournal {
+    fn revalidate(&self, root: &File) -> Result<(), FinalUseError> {
+        use std::os::unix::fs::MetadataExt;
+        let retained = self
+            .file
+            .metadata()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        let named = open_private(root, "authority.claims", Access::Read)?
+            .metadata()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        if retained.dev() != named.dev()
+            || retained.ino() != named.ino()
+            || retained.len() != self.durable_length
+            || named.len() != self.durable_length
+        {
+            return Err(FinalUseError::Unavailable);
+        }
+        Ok(())
+    }
 }
 
 impl Store {
+    #[cfg(windows)]
+    pub(super) fn open_windows(
+        directory: crate::windows_private_owner::PrivateStoreDirectory,
+        signer_id: &str,
+        trust: StoreTrust,
+        initial: FinalUseRevocations,
+        frontier: &dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>,
+    ) -> Result<(Self, State), FinalUseError> {
+        Self::open_locked(
+            io::LockedDirectory::from_windows(directory)?,
+            signer_id,
+            trust,
+            initial,
+            /*allow_startup_head_advance*/ false,
+            Some(frontier),
+        )
+    }
+
+    pub(super) fn open_pq_key_ring_exact(
+        root: &Path,
+        signer_id: &str,
+        issuer_trust_sha256: [u8; 32],
+        initial: FinalUseRevocations,
+    ) -> Result<(Self, State), FinalUseError> {
+        Self::open_inner(
+            root,
+            signer_id,
+            StoreTrust::PqIssuerKeyRing(issuer_trust_sha256),
+            initial,
+            /*allow_startup_head_advance*/ false,
+        )
+    }
+
+    /// Permanently fence a replaced or resized live journal.
+    #[cfg(unix)]
+    pub(super) fn revalidate_owner(&self) -> Result<(), FinalUseError> {
+        let mut claims = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
+        let journal = claims.take().ok_or(FinalUseError::Unavailable)?;
+        journal.revalidate(&self.root)?;
+        *claims = Some(journal);
+        Ok(())
+    }
+
     pub(super) fn open(
         root: &Path,
         signer_id: &str,
@@ -153,15 +261,36 @@ impl Store {
         initial: FinalUseRevocations,
         allow_startup_head_advance: bool,
     ) -> Result<(Self, State), FinalUseError> {
-        let root = prepare_directory(root)?;
-        let initialized = entry_exists(&root, "authority.lock")?;
-        let lock = open_private(&root, "authority.lock", Access::Create)?;
-        lock.try_lock().map_err(|_| FinalUseError::StateLocked)?;
+        Self::open_locked(
+            io::lock_directory(root)?,
+            signer_id,
+            trust,
+            initial,
+            allow_startup_head_advance,
+            #[cfg(windows)]
+            /*frontier*/
+            None,
+        )
+    }
+
+    fn open_locked(
+        opened: io::LockedDirectory,
+        signer_id: &str,
+        trust: StoreTrust,
+        initial: FinalUseRevocations,
+        allow_startup_head_advance: bool,
+        #[cfg(windows)] frontier: Option<
+            &dyn crate::AuthorityFrontierStore<super::FinalUseFrontier>,
+        >,
+    ) -> Result<(Self, State), FinalUseError> {
+        let initialized = opened.initialized;
         let store = Self {
-            root,
+            root: opened.root,
             signer_id: signer_id.to_owned(),
             trust,
-            _lock: lock,
+            #[cfg(unix)]
+            claims: Mutex::new(None),
+            _lock: opened.lock,
         };
         let has_state = entry_exists(&store.root, "authority.json")?;
         let mut state = if has_state {
@@ -206,7 +335,13 @@ impl Store {
                         false,
                     )
                 }
-                (_, STATE_SCHEMA_V3) => {
+                (
+                    StoreTrust::SingleKey(_)
+                    | StoreTrust::IssuerKeyRing(_)
+                    | StoreTrust::ControlledProfileV1(_),
+                    STATE_SCHEMA_V3,
+                )
+                | (StoreTrust::PqIssuerKeyRing(_), STATE_SCHEMA_PQ_V4) => {
                     let stored: StoredV3 =
                         serde_json::from_slice(&bytes).map_err(|_| FinalUseError::InvalidTrust)?;
                     if stored.signer_id != signer_id || stored.trust != trust {
@@ -223,11 +358,15 @@ impl Store {
                 }
                 _ => return Err(FinalUseError::InvalidTrust),
             };
-            if !valid_head(&state.head) || state.used_nonces.len() > MAX_CLAIMS {
+            if !valid_head_with_profile(&state.head, trust.profile())
+                || state.used_nonces.len() > MAX_CLAIMS
+            {
                 return Err(FinalUseError::InvalidTrust);
             }
             state.failed = false;
-            if header.schema != STATE_SCHEMA_V3 {
+            #[cfg(windows)]
+            io::validate_windows_prewrite(&state, &initial, signer_id, trust.profile(), frontier)?;
+            if header.schema != trust.schema() {
                 // Publish a complete legacy nonce set before its journal-based
                 // snapshot. Retrying an interrupted migration is idempotent.
                 if legacy_snapshot {
@@ -248,6 +387,8 @@ impl Store {
                 used_nonces: Default::default(),
                 failed: false,
             };
+            #[cfg(windows)]
+            io::validate_windows_prewrite(&state, &initial, signer_id, trust.profile(), frontier)?;
             store.replace_claims(initial.authority_epoch, &state.used_nonces)?;
             store.persist_snapshot(&initial)?;
             state
@@ -286,6 +427,8 @@ impl Store {
     /// Persist a revocation/epoch transition. This path is not the per-claim
     /// hot path, so it may compact the claim journal to the current epoch.
     pub(super) fn persist(&self, state: &State) -> Result<(), FinalUseError> {
+        #[cfg(unix)]
+        self.revalidate_owner()?;
         self.persist_snapshot(&state.head)?;
         self.replace_claims(state.head.authority_epoch, &state.used_nonces)
     }
@@ -300,30 +443,142 @@ impl Store {
         if authority_epoch == 0 || nonce == [0; 32] {
             return Err(FinalUseError::InvalidTrust);
         }
+        #[cfg(unix)]
+        let mut claims = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        let mut journal = claims.take().ok_or(FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        journal.revalidate(&self.root)?;
+        #[cfg(unix)]
+        let file = &mut journal.file;
+        #[cfg(not(unix))]
         let mut file = open_private(&self.root, "authority.claims", Access::Write)?;
+        #[cfg(unix)]
+        if file
+            .seek(SeekFrom::End(0))
+            .map_err(|_| FinalUseError::Unavailable)?
+            != journal.durable_length
+        {
+            return Err(FinalUseError::Unavailable);
+        }
+        #[cfg(not(unix))]
         file.seek(SeekFrom::End(0))
             .map_err(|_| FinalUseError::Unavailable)?;
         file.write_all(&authority_epoch.to_be_bytes())
             .and_then(|()| file.write_all(&nonce))
             .and_then(|()| file.sync_all())
-            .map_err(|_| FinalUseError::Unavailable)
+            .map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        {
+            journal.durable_length = journal
+                .durable_length
+                .checked_add(CLAIM_FRAME_BYTES as u64)
+                .ok_or(FinalUseError::Unavailable)?;
+            journal.revalidate(&self.root)?;
+            *claims = Some(journal);
+        }
+        Ok(())
+    }
+
+    /// Persist one bounded group in the unchanged fixed-width nonce format.
+    /// The retained journal checks and one fsync cover the complete append.
+    pub(super) fn append_claims(
+        &self,
+        authority_epoch: u64,
+        nonces: &[[u8; 32]],
+    ) -> Result<(), FinalUseError> {
+        if authority_epoch == 0
+            || nonces.is_empty()
+            || nonces.len() > super::MAX_BATCH_CLAIMS
+            || nonces.contains(&[0; 32])
+            || nonces.iter().collect::<BTreeSet<_>>().len() != nonces.len()
+        {
+            return Err(FinalUseError::InvalidTrust);
+        }
+        let mut bytes = Vec::with_capacity(nonces.len() * CLAIM_FRAME_BYTES);
+        for nonce in nonces {
+            bytes.extend_from_slice(&authority_epoch.to_be_bytes());
+            bytes.extend_from_slice(nonce);
+        }
+        #[cfg(unix)]
+        let mut claims = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        let mut journal = claims.take().ok_or(FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        journal.revalidate(&self.root)?;
+        #[cfg(unix)]
+        let file = &mut journal.file;
+        #[cfg(not(unix))]
+        let mut file = open_private(&self.root, "authority.claims", Access::Write)?;
+        #[cfg(unix)]
+        if file
+            .seek(SeekFrom::End(0))
+            .map_err(|_| FinalUseError::Unavailable)?
+            != journal.durable_length
+        {
+            return Err(FinalUseError::Unavailable);
+        }
+        #[cfg(not(unix))]
+        file.seek(SeekFrom::End(0))
+            .map_err(|_| FinalUseError::Unavailable)?;
+        file.write_all(&bytes)
+            .and_then(|()| file.sync_all())
+            .map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        {
+            journal.durable_length = journal
+                .durable_length
+                .checked_add(bytes.len() as u64)
+                .ok_or(FinalUseError::Unavailable)?;
+            journal.revalidate(&self.root)?;
+            *claims = Some(journal);
+        }
+        Ok(())
+    }
+
+    pub(super) fn verify_persisted_state(&self, state: &State) -> Result<(), FinalUseError> {
+        #[cfg(unix)]
+        self.revalidate_owner()?;
+        let bytes = read_bounded(&self.root, "authority.json", 8 * 1024 * 1024)?;
+        let stored: StoredV3 =
+            serde_json::from_slice(&bytes).map_err(|_| FinalUseError::InvalidTrust)?;
+        if stored.schema != self.trust.schema()
+            || stored.signer_id != self.signer_id
+            || stored.trust != self.trust
+            || stored.head != state.head
+            || !valid_head_with_profile(&stored.head, self.trust.profile())
+        {
+            return Err(FinalUseError::InvalidTrust);
+        }
+        let claims = read_bounded(
+            &self.root,
+            "authority.claims",
+            (MAX_CLAIMS + 1) * CLAIM_FRAME_BYTES,
+        )?;
+        if decode_claims(&claims, state.head.authority_epoch)? != state.used_nonces {
+            return Err(FinalUseError::AntiRollbackViolation);
+        }
+        #[cfg(unix)]
+        self.revalidate_owner()?;
+        Ok(())
     }
 
     fn persist_snapshot(&self, head: &FinalUseRevocations) -> Result<(), FinalUseError> {
         let stored = StoredV3 {
-            schema: STATE_SCHEMA_V3,
+            schema: self.trust.schema(),
             signer_id: self.signer_id.clone(),
             trust: self.trust,
             head: head.clone(),
         };
         let bytes = serde_json::to_vec(&stored).map_err(|_| FinalUseError::Unavailable)?;
         let mut file = open_private(&self.root, "authority.next", Access::Create)?;
-        file.set_len(0).map_err(|_| FinalUseError::Unavailable)?;
+        file.set_len(/*size*/ 0)
+            .map_err(|_| FinalUseError::Unavailable)?;
         file.write_all(&bytes)
             .and_then(|()| file.sync_all())
             .map_err(|_| FinalUseError::Unavailable)?;
-        replace_state(&self.root)?;
-        self.root.sync_all().map_err(|_| FinalUseError::Unavailable)
+        replace_state(&self.root, &file)?;
+        io::sync_directory(&self.root)
     }
 
     fn read_claims(&self, authority_epoch: u64) -> Result<BTreeSet<[u8; 32]>, FinalUseError> {
@@ -334,28 +589,31 @@ impl Store {
             .checked_mul(CLAIM_FRAME_BYTES)
             .and_then(|value| value.checked_add(CLAIM_FRAME_BYTES))
             .ok_or(FinalUseError::InvalidTrust)?;
-        let bytes = read_bounded(&self.root, "authority.claims", maximum)?;
-        if bytes.len() % CLAIM_FRAME_BYTES != 0 {
-            return Err(FinalUseError::InvalidTrust);
-        }
-        let mut claims = BTreeSet::new();
-        for frame in bytes.chunks_exact(CLAIM_FRAME_BYTES) {
-            let mut epoch_bytes = [0u8; 8];
-            epoch_bytes.copy_from_slice(&frame[..8]);
-            let epoch = u64::from_be_bytes(epoch_bytes);
-            if epoch == 0 || epoch > authority_epoch {
+        #[cfg(unix)]
+        let mut file = open_private(&self.root, "authority.claims", Access::Write)?;
+        #[cfg(unix)]
+        let bytes = {
+            let mut bytes = Vec::new();
+            Read::by_ref(&mut file)
+                .take(u64::try_from(maximum).map_err(|_| FinalUseError::InvalidTrust)? + 1)
+                .read_to_end(&mut bytes)
+                .map_err(|_| FinalUseError::Unavailable)?;
+            if bytes.len() > maximum {
                 return Err(FinalUseError::InvalidTrust);
             }
-            if epoch == authority_epoch {
-                let mut nonce = [0u8; 32];
-                nonce.copy_from_slice(&frame[8..]);
-                if nonce == [0; 32] || !claims.insert(nonce) {
-                    return Err(FinalUseError::InvalidTrust);
-                }
-            }
-        }
-        if claims.len() > MAX_CLAIMS {
-            return Err(FinalUseError::InvalidTrust);
+            bytes
+        };
+        #[cfg(not(unix))]
+        let bytes = read_bounded(&self.root, "authority.claims", maximum)?;
+        let claims = decode_claims(&bytes, authority_epoch)?;
+        #[cfg(unix)]
+        {
+            let journal = ClaimJournal {
+                file,
+                durable_length: bytes.len() as u64,
+            };
+            journal.revalidate(&self.root)?;
+            *self.claims.lock().map_err(|_| FinalUseError::Unavailable)? = Some(journal);
         }
         Ok(claims)
     }
@@ -365,11 +623,18 @@ impl Store {
         authority_epoch: u64,
         claims: &BTreeSet<[u8; 32]>,
     ) -> Result<(), FinalUseError> {
-        if authority_epoch == 0 || claims.len() > MAX_CLAIMS {
+        if authority_epoch == 0 || claims.len() > MAX_CLAIMS || claims.contains(&[0; 32]) {
             return Err(FinalUseError::InvalidTrust);
         }
+        #[cfg(unix)]
+        let mut current = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        if let Some(journal) = current.take() {
+            journal.revalidate(&self.root)?;
+        }
         let mut file = open_private(&self.root, "authority.claims.next", Access::Create)?;
-        file.set_len(0).map_err(|_| FinalUseError::Unavailable)?;
+        file.set_len(/*size*/ 0)
+            .map_err(|_| FinalUseError::Unavailable)?;
         for nonce in claims {
             if *nonce == [0; 32] {
                 return Err(FinalUseError::InvalidTrust);
@@ -379,12 +644,52 @@ impl Store {
                 .map_err(|_| FinalUseError::Unavailable)?;
         }
         file.sync_all().map_err(|_| FinalUseError::Unavailable)?;
-        replace_claims(&self.root)?;
-        self.root.sync_all().map_err(|_| FinalUseError::Unavailable)
+        replace_claims(&self.root, &file)?;
+        io::sync_directory(&self.root)?;
+        #[cfg(unix)]
+        {
+            let journal = ClaimJournal {
+                file,
+                durable_length: (claims.len() * CLAIM_FRAME_BYTES) as u64,
+            };
+            journal.revalidate(&self.root)?;
+            *current = Some(journal);
+        }
+        Ok(())
     }
 }
 
-fn read_bounded(directory: &File, name: &str, maximum: usize) -> Result<Vec<u8>, FinalUseError> {
+fn decode_claims(bytes: &[u8], authority_epoch: u64) -> Result<BTreeSet<[u8; 32]>, FinalUseError> {
+    if !bytes.len().is_multiple_of(CLAIM_FRAME_BYTES) {
+        return Err(FinalUseError::InvalidTrust);
+    }
+    let mut claims = BTreeSet::new();
+    for frame in bytes.chunks_exact(CLAIM_FRAME_BYTES) {
+        let mut epoch_bytes = [0u8; 8];
+        epoch_bytes.copy_from_slice(&frame[..8]);
+        let epoch = u64::from_be_bytes(epoch_bytes);
+        if epoch == 0 || epoch > authority_epoch {
+            return Err(FinalUseError::InvalidTrust);
+        }
+        if epoch == authority_epoch {
+            let mut nonce = [0u8; 32];
+            nonce.copy_from_slice(&frame[8..]);
+            if nonce == [0; 32] || !claims.insert(nonce) {
+                return Err(FinalUseError::InvalidTrust);
+            }
+        }
+    }
+    if claims.len() > MAX_CLAIMS {
+        return Err(FinalUseError::InvalidTrust);
+    }
+    Ok(claims)
+}
+
+fn read_bounded(
+    directory: &Directory,
+    name: &str,
+    maximum: usize,
+) -> Result<Vec<u8>, FinalUseError> {
     let mut bytes = Vec::new();
     open_private(directory, name, Access::Read)?
         .take(u64::try_from(maximum).map_err(|_| FinalUseError::InvalidTrust)? + 1)
@@ -443,7 +748,8 @@ fn open_private(directory: &File, name: &str, access: Access) -> Result<File, Fi
         Access::Write => OFlags::RDWR,
         Access::Create => OFlags::RDWR | OFlags::CREATE,
     } | OFlags::NOFOLLOW
-        | OFlags::CLOEXEC;
+        | OFlags::CLOEXEC
+        | OFlags::NONBLOCK;
     let file: File = rustix::fs::openat(directory, name, flags, Mode::RUSR | Mode::WUSR)
         .map_err(|_| FinalUseError::Unavailable)?
         .into();
@@ -463,8 +769,12 @@ fn prepare_directory(root: &Path) -> Result<File, FinalUseError> {
     windows::prepare_directory(root)
 }
 #[cfg(windows)]
-fn open_private(directory: &File, name: &str, access: Access) -> Result<File, FinalUseError> {
-    windows::open_private(directory, name, access)
+fn open_private<'owner>(
+    directory: &'owner Directory,
+    name: &str,
+    access: Access,
+) -> Result<io::StoreFile<'owner>, FinalUseError> {
+    io::open_private(directory, name, access)
 }
 #[cfg(all(not(unix), not(windows)))]
 fn prepare_directory(_root: &Path) -> Result<File, FinalUseError> {
@@ -485,13 +795,13 @@ fn entry_exists(directory: &File, name: &str) -> Result<bool, FinalUseError> {
 }
 
 #[cfg(unix)]
-fn replace_state(directory: &File) -> Result<(), FinalUseError> {
+fn replace_state(directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     rustix::fs::renameat(directory, "authority.next", directory, "authority.json")
         .map_err(|_| FinalUseError::Unavailable)
 }
 
 #[cfg(unix)]
-fn replace_claims(directory: &File) -> Result<(), FinalUseError> {
+fn replace_claims(directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     rustix::fs::renameat(
         directory,
         "authority.claims.next",
@@ -502,27 +812,27 @@ fn replace_claims(directory: &File) -> Result<(), FinalUseError> {
 }
 
 #[cfg(windows)]
-fn entry_exists(directory: &File, name: &str) -> Result<bool, FinalUseError> {
-    windows::entry_exists(directory, name)
+fn entry_exists(directory: &Directory, name: &str) -> Result<bool, FinalUseError> {
+    io::entry_exists(directory, name)
 }
 #[cfg(windows)]
-fn replace_state(directory: &File) -> Result<(), FinalUseError> {
-    windows::replace_state(directory)
+fn replace_state(directory: &Directory, stage: &io::StoreFile<'_>) -> Result<(), FinalUseError> {
+    io::replace_state(directory, stage)
 }
 #[cfg(windows)]
-fn replace_claims(directory: &File) -> Result<(), FinalUseError> {
-    windows::replace_claims(directory)
+fn replace_claims(directory: &Directory, stage: &io::StoreFile<'_>) -> Result<(), FinalUseError> {
+    io::replace_claims(directory, stage)
 }
 #[cfg(all(not(unix), not(windows)))]
 fn entry_exists(_directory: &File, _name: &str) -> Result<bool, FinalUseError> {
     Err(FinalUseError::UnsafeStateDirectory)
 }
 #[cfg(all(not(unix), not(windows)))]
-fn replace_state(_directory: &File) -> Result<(), FinalUseError> {
+fn replace_state(_directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     Err(FinalUseError::UnsafeStateDirectory)
 }
 #[cfg(all(not(unix), not(windows)))]
-fn replace_claims(_directory: &File) -> Result<(), FinalUseError> {
+fn replace_claims(_directory: &File, _stage: &File) -> Result<(), FinalUseError> {
     Err(FinalUseError::UnsafeStateDirectory)
 }
 

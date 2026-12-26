@@ -1,0 +1,940 @@
+{
+  "schema": "hcsn.restoring.q24.hia-operations.v1",
+  "scope": "Exact official HIA operation inputs and full scoped checker results. Private home prefixes in build command metadata are redacted; immutable server artifact hashes identify original retained bytes.",
+  "operations": [
+    {
+      "tag": "source",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-source-v1",
+        "source": {
+          "kind": "utf8",
+          "text": "{\"exports\":[\"restoring_q24\"],\"functions\":[{\"blocks\":[{\"id\":\"entry\",\"ops\":[{\"args\":[],\"attrs\":{\"value\":0},\"op\":\"const\",\"out\":[{\"name\":\"zero\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":16777216},\"op\":\"const\",\"out\":[{\"name\":\"scale\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":2},\"op\":\"const\",\"out\":[{\"name\":\"two\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":3},\"op\":\"const\",\"out\":[{\"name\":\"three\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":4},\"op\":\"const\",\"out\":[{\"name\":\"four\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":-16777216},\"op\":\"const\",\"out\":[{\"name\":\"low\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":5033165},\"op\":\"const\",\"out\":[{\"name\":\"high\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":-2013266},\"op\":\"const\",\"out\":[{\"name\":\"core_low\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":3355443},\"op\":\"const\",\"out\":[{\"name\":\"core_high\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":14763950},\"op\":\"const\",\"out\":[{\"name\":\"left_width\",\"type\":\"i64\"}]},{\"args\":[],\"attrs\":{\"value\":1677722},\"op\":\"const\",\"out\":[{\"name\":\"right_width\",\"type\":\"i64\"}]},{\"args\":[\"x\",\"low\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"below\",\"type\":\"bool\"}]},{\"args\":[\"below\",\"low\",\"x\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"lower_clamped\",\"type\":\"i64\"}]},{\"args\":[\"lower_clamped\",\"high\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"above\",\"type\":\"bool\"}]},{\"args\":[\"above\",\"high\",\"lower_clamped\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"bounded\",\"type\":\"i64\"}]},{\"args\":[\"core_low\",\"bounded\"],\"attrs\":{},\"op\":\"int.sub.checked\",\"out\":[{\"name\":\"left_signed\",\"type\":\"i64\"}]},{\"args\":[\"left_signed\",\"zero\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"left_negative\",\"type\":\"bool\"}]},{\"args\":[\"left_negative\",\"zero\",\"left_signed\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"left_delta\",\"type\":\"i64\"}]},{\"args\":[\"left_delta\",\"scale\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"left_numerator\",\"type\":\"i64\"}]},{\"args\":[\"left_numerator\",\"left_width\"],\"attrs\":{},\"op\":\"int.div.checked\",\"out\":[{\"name\":\"left_t\",\"type\":\"i64\"}]},{\"args\":[\"left_t\",\"left_t\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"left_square_wide\",\"type\":\"i64\"}]},{\"args\":[\"left_square_wide\",\"scale\"],\"attrs\":{},\"op\":\"int.div.checked\",\"out\":[{\"name\":\"left_square\",\"type\":\"i64\"}]},{\"args\":[\"left_square\",\"left_t\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"left_cube_wide\",\"type\":\"i64\"}]},{\"args\":[\"left_cube_wide\",\"scale\"],\"attrs\":{},\"op\":\"int.div.checked\",\"out\":[{\"name\":\"left_cube\",\"type\":\"i64\"}]},{\"args\":[\"three\",\"left_square\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"left_three_square\",\"type\":\"i64\"}]},{\"args\":[\"two\",\"left_cube\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"left_two_cube\",\"type\":\"i64\"}]},{\"args\":[\"left_three_square\",\"left_two_cube\"],\"attrs\":{},\"op\":\"int.sub.checked\",\"out\":[{\"name\":\"left_polynomial\",\"type\":\"i64\"}]},{\"args\":[\"left_polynomial\",\"zero\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"left_under\",\"type\":\"bool\"}]},{\"args\":[\"left_under\",\"zero\",\"left_polynomial\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"left_nonnegative\",\"type\":\"i64\"}]},{\"args\":[\"left_nonnegative\",\"scale\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"left_over\",\"type\":\"bool\"}]},{\"args\":[\"left_over\",\"scale\",\"left_nonnegative\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"left_ramp\",\"type\":\"i64\"}]},{\"args\":[\"bounded\",\"core_high\"],\"attrs\":{},\"op\":\"int.sub.checked\",\"out\":[{\"name\":\"right_signed\",\"type\":\"i64\"}]},{\"args\":[\"right_signed\",\"zero\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"right_negative\",\"type\":\"bool\"}]},{\"args\":[\"right_negative\",\"zero\",\"right_signed\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_delta\",\"type\":\"i64\"}]},{\"args\":[\"right_delta\",\"scale\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"right_numerator\",\"type\":\"i64\"}]},{\"args\":[\"right_numerator\",\"right_width\"],\"attrs\":{},\"op\":\"int.div.checked\",\"out\":[{\"name\":\"right_t\",\"type\":\"i64\"}]},{\"args\":[\"right_t\",\"right_t\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"right_square_wide\",\"type\":\"i64\"}]},{\"args\":[\"right_square_wide\",\"scale\"],\"attrs\":{},\"op\":\"int.div.checked\",\"out\":[{\"name\":\"right_square\",\"type\":\"i64\"}]},{\"args\":[\"right_square\",\"right_t\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"right_cube_wide\",\"type\":\"i64\"}]},{\"args\":[\"right_cube_wide\",\"scale\"],\"attrs\":{},\"op\":\"int.div.checked\",\"out\":[{\"name\":\"right_cube\",\"type\":\"i64\"}]},{\"args\":[\"three\",\"right_square\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"right_three_square\",\"type\":\"i64\"}]},{\"args\":[\"two\",\"right_cube\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"right_two_cube\",\"type\":\"i64\"}]},{\"args\":[\"right_three_square\",\"right_two_cube\"],\"attrs\":{},\"op\":\"int.sub.checked\",\"out\":[{\"name\":\"right_polynomial\",\"type\":\"i64\"}]},{\"args\":[\"right_polynomial\",\"zero\"],\"attrs\":{},\"op\":\"compare.lt\",\"out\":[{\"name\":\"right_under\",\"type\":\"bool\"}]},{\"args\":[\"right_under\",\"zero\",\"right_polynomial\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_nonnegative\",\"type\":\"i64\"}]},{\"args\":[\"right_nonnegative\",\"scale\"],\"attrs\":{},\"op\":\"compare.gt\",\"out\":[{\"name\":\"right_over\",\"type\":\"bool\"}]},{\"args\":[\"right_over\",\"scale\",\"right_nonnegative\"],\"attrs\":{},\"op\":\"select\",\"out\":[{\"name\":\"right_ramp\",\"type\":\"i64\"}]},{\"args\":[\"left_ramp\",\"right_ramp\"],\"attrs\":{},\"op\":\"int.sub.checked\",\"out\":[{\"name\":\"difference\",\"type\":\"i64\"}]},{\"args\":[\"four\",\"difference\"],\"attrs\":{},\"op\":\"int.mul.checked\",\"out\":[{\"name\":\"force\",\"type\":\"i64\"}]}],\"params\":[{\"name\":\"x\",\"type\":\"i64\"}],\"term\":{\"op\":\"ret\",\"values\":[\"force\"]}}],\"effects\":[\"trap\"],\"entry\":\"entry\",\"name\":\"restoring_q24\",\"params\":[{\"name\":\"x\",\"type\":\"i64\"}],\"returns\":[\"i64\"]}],\"module\":\"hcsn_restoring_q24_v1\",\"schema\":\"hepta.hia.program.v8\"}\n"
+        }
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a27457107d-10ced-18a1c",
+          "report_artifact": null,
+          "request_sha256": "a4966823049a2c7b163e06c6b62d655ced9503fde8cf0b2383c84d174a05355b"
+        },
+        "request_id": "hia_a4966823049a2c7b163e06c6b62d655ced9503fde8cf0b2383c84d174a05355b",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "a4966823049a2c7b163e06c6b62d655ced9503fde8cf0b2383c84d174a05355b",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-988ec9e5c73bc0aef46d8b54e7ed7da68462356cc87ba825477375b8aae765a4",
+          "result": {
+            "artifact": {
+              "id": "a-79c4de8ac4e04f96b5ebff3d16db3420",
+              "sha256": "d7cc7266a5cabd8e564fa2a2d060c10607cdb3df5f3258cbc1345ee133cadc06",
+              "uri": "hia://artifacts/882ea25b35ae44408254fe7f11b02276"
+            },
+            "byte_length": "5618",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "workload",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-workload-v1",
+        "source": {
+          "kind": "utf8",
+          "text": "{\"cases\":[{\"arguments\":[-20132659],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-20021248],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19909837],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19798426],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19687014],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19575603],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19464192],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19352781],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19241370],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19129958],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-19018547],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18907136],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18795725],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18684314],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18572902],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18461491],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18350080],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18238669],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18127258],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-18015846],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17904435],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17793024],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17681613],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17570202],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17458790],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17347379],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17235968],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17124557],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-17013146],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16901734],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16790323],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16777217],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16777216],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16777216],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16777216],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16777215],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-16678912],\"expected\":{\"status\":\"returned\",\"values\":[67099980]},\"function\":\"restoring_q24\"},{\"arguments\":[-16567501],\"expected\":{\"status\":\"returned\",\"values\":[67068628]},\"function\":\"restoring_q24\"},{\"arguments\":[-16456090],\"expected\":{\"status\":\"returned\",\"values\":[67015004]},\"function\":\"restoring_q24\"},{\"arguments\":[-16344678],\"expected\":{\"status\":\"returned\",\"values\":[66939440]},\"function\":\"restoring_q24\"},{\"arguments\":[-16233267],\"expected\":{\"status\":\"returned\",\"values\":[66842292]},\"function\":\"restoring_q24\"},{\"arguments\":[-16121856],\"expected\":{\"status\":\"returned\",\"values\":[66723908]},\"function\":\"restoring_q24\"},{\"arguments\":[-16010445],\"expected\":{\"status\":\"returned\",\"values\":[66584632]},\"function\":\"restoring_q24\"},{\"arguments\":[-15899034],\"expected\":{\"status\":\"returned\",\"values\":[66424808]},\"function\":\"restoring_q24\"},{\"arguments\":[-15787622],\"expected\":{\"status\":\"returned\",\"values\":[66244780]},\"function\":\"restoring_q24\"},{\"arguments\":[-15676211],\"expected\":{\"status\":\"returned\",\"values\":[66044896]},\"function\":\"restoring_q24\"},{\"arguments\":[-15564800],\"expected\":{\"status\":\"returned\",\"values\":[65825504]},\"function\":\"restoring_q24\"},{\"arguments\":[-15453389],\"expected\":{\"status\":\"returned\",\"values\":[65586956]},\"function\":\"restoring_q24\"},{\"arguments\":[-15341978],\"expected\":{\"status\":\"returned\",\"values\":[65329584]},\"function\":\"restoring_q24\"},{\"arguments\":[-15230566],\"expected\":{\"status\":\"returned\",\"values\":[65053740]},\"function\":\"restoring_q24\"},{\"arguments\":[-15119155],\"expected\":{\"status\":\"returned\",\"values\":[64759776]},\"function\":\"restoring_q24\"},{\"arguments\":[-15007744],\"expected\":{\"status\":\"returned\",\"values\":[64448028]},\"function\":\"restoring_q24\"},{\"arguments\":[-14896333],\"expected\":{\"status\":\"returned\",\"values\":[64118848]},\"function\":\"restoring_q24\"},{\"arguments\":[-14784922],\"expected\":{\"status\":\"returned\",\"values\":[63772588]},\"function\":\"restoring_q24\"},{\"arguments\":[-14673510],\"expected\":{\"status\":\"returned\",\"values\":[63409572]},\"function\":\"restoring_q24\"},{\"arguments\":[-14562099],\"expected\":{\"status\":\"returned\",\"values\":[63030176]},\"function\":\"restoring_q24\"},{\"arguments\":[-14450688],\"expected\":{\"status\":\"returned\",\"values\":[62634732]},\"function\":\"restoring_q24\"},{\"arguments\":[-14339277],\"expected\":{\"status\":\"returned\",\"values\":[62223572]},\"function\":\"restoring_q24\"},{\"arguments\":[-14227866],\"expected\":{\"status\":\"returned\",\"values\":[61797072]},\"function\":\"restoring_q24\"},{\"arguments\":[-14116454],\"expected\":{\"status\":\"returned\",\"values\":[61355544]},\"function\":\"restoring_q24\"},{\"arguments\":[-14005043],\"expected\":{\"status\":\"returned\",\"values\":[60899364]},\"function\":\"restoring_q24\"},{\"arguments\":[-13893632],\"expected\":{\"status\":\"returned\",\"values\":[60428864]},\"function\":\"restoring_q24\"},{\"arguments\":[-13782221],\"expected\":{\"status\":\"returned\",\"values\":[59944392]},\"function\":\"restoring_q24\"},{\"arguments\":[-13670810],\"expected\":{\"status\":\"returned\",\"values\":[59446296]},\"function\":\"restoring_q24\"},{\"arguments\":[-13559398],\"expected\":{\"status\":\"returned\",\"values\":[58934904]},\"function\":\"restoring_q24\"},{\"arguments\":[-13447987],\"expected\":{\"status\":\"returned\",\"values\":[58410592]},\"function\":\"restoring_q24\"},{\"arguments\":[-13336576],\"expected\":{\"status\":\"returned\",\"values\":[57873692]},\"function\":\"restoring_q24\"},{\"arguments\":[-13225165],\"expected\":{\"status\":\"returned\",\"values\":[57324544]},\"function\":\"restoring_q24\"},{\"arguments\":[-13113754],\"expected\":{\"status\":\"returned\",\"values\":[56763508]},\"function\":\"restoring_q24\"},{\"arguments\":[-13002342],\"expected\":{\"status\":\"returned\",\"values\":[56190912]},\"function\":\"restoring_q24\"},{\"arguments\":[-12890931],\"expected\":{\"status\":\"returned\",\"values\":[55607120]},\"function\":\"restoring_q24\"},{\"arguments\":[-12779520],\"expected\":{\"status\":\"returned\",\"values\":[55012464]},\"function\":\"restoring_q24\"},{\"arguments\":[-12668109],\"expected\":{\"status\":\"returned\",\"values\":[54407312]},\"function\":\"restoring_q24\"},{\"arguments\":[-12556698],\"expected\":{\"status\":\"returned\",\"values\":[53791976]},\"function\":\"restoring_q24\"},{\"arguments\":[-12445286],\"expected\":{\"status\":\"returned\",\"values\":[53166820]},\"function\":\"restoring_q24\"},{\"arguments\":[-12333875],\"expected\":{\"status\":\"returned\",\"values\":[52532196]},\"function\":\"restoring_q24\"},{\"arguments\":[-12222464],\"expected\":{\"status\":\"returned\",\"values\":[51888452]},\"function\":\"restoring_q24\"},{\"arguments\":[-12111053],\"expected\":{\"status\":\"returned\",\"values\":[51235916]},\"function\":\"restoring_q24\"},{\"arguments\":[-11999642],\"expected\":{\"status\":\"returned\",\"values\":[50574948]},\"function\":\"restoring_q24\"},{\"arguments\":[-11888230],\"expected\":{\"status\":\"returned\",\"values\":[49905888]},\"function\":\"restoring_q24\"},{\"arguments\":[-11776819],\"expected\":{\"status\":\"returned\",\"values\":[49229088]},\"function\":\"restoring_q24\"},{\"arguments\":[-11665408],\"expected\":{\"status\":\"returned\",\"values\":[48544892]},\"function\":\"restoring_q24\"},{\"arguments\":[-11553997],\"expected\":{\"status\":\"returned\",\"values\":[47853640]},\"function\":\"restoring_q24\"},{\"arguments\":[-11442586],\"expected\":{\"status\":\"returned\",\"values\":[47155696]},\"function\":\"restoring_q24\"},{\"arguments\":[-11331174],\"expected\":{\"status\":\"returned\",\"values\":[46451372]},\"function\":\"restoring_q24\"},{\"arguments\":[-11219763],\"expected\":{\"status\":\"returned\",\"values\":[45741044]},\"function\":\"restoring_q24\"},{\"arguments\":[-11108352],\"expected\":{\"status\":\"returned\",\"values\":[45025060]},\"function\":\"restoring_q24\"},{\"arguments\":[-10996941],\"expected\":{\"status\":\"returned\",\"values\":[44303732]},\"function\":\"restoring_q24\"},{\"arguments\":[-10885530],\"expected\":{\"status\":\"returned\",\"values\":[43577448]},\"function\":\"restoring_q24\"},{\"arguments\":[-10774118],\"expected\":{\"status\":\"returned\",\"values\":[42846524]},\"function\":\"restoring_q24\"},{\"arguments\":[-10662707],\"expected\":{\"status\":\"returned\",\"values\":[42111328]},\"function\":\"restoring_q24\"},{\"arguments\":[-10551296],\"expected\":{\"status\":\"returned\",\"values\":[41372180]},\"function\":\"restoring_q24\"},{\"arguments\":[-10439885],\"expected\":{\"status\":\"returned\",\"values\":[40629460]},\"function\":\"restoring_q24\"},{\"arguments\":[-10328474],\"expected\":{\"status\":\"returned\",\"values\":[39883484]},\"function\":\"restoring_q24\"},{\"arguments\":[-10217062],\"expected\":{\"status\":\"returned\",\"values\":[39134600]},\"function\":\"restoring_q24\"},{\"arguments\":[-10105651],\"expected\":{\"status\":\"returned\",\"values\":[38383184]},\"function\":\"restoring_q24\"},{\"arguments\":[-9994240],\"expected\":{\"status\":\"returned\",\"values\":[37629552]},\"function\":\"restoring_q24\"},{\"arguments\":[-9882829],\"expected\":{\"status\":\"returned\",\"values\":[36874060]},\"function\":\"restoring_q24\"},{\"arguments\":[-9771418],\"expected\":{\"status\":\"returned\",\"values\":[36117048]},\"function\":\"restoring_q24\"},{\"arguments\":[-9660006],\"expected\":{\"status\":\"returned\",\"values\":[35358872]},\"function\":\"restoring_q24\"},{\"arguments\":[-9548595],\"expected\":{\"status\":\"returned\",\"values\":[34599876]},\"function\":\"restoring_q24\"},{\"arguments\":[-9437184],\"expected\":{\"status\":\"returned\",\"values\":[33840404]},\"function\":\"restoring_q24\"},{\"arguments\":[-9395241],\"expected\":{\"status\":\"returned\",\"values\":[33554432]},\"function\":\"restoring_q24\"},{\"arguments\":[-9325773],\"expected\":{\"status\":\"returned\",\"values\":[33080800]},\"function\":\"restoring_q24\"},{\"arguments\":[-9214362],\"expected\":{\"status\":\"returned\",\"values\":[32321412]},\"function\":\"restoring_q24\"},{\"arguments\":[-9102950],\"expected\":{\"status\":\"returned\",\"values\":[31562576]},\"function\":\"restoring_q24\"},{\"arguments\":[-8991539],\"expected\":{\"status\":\"returned\",\"values\":[30804660]},\"function\":\"restoring_q24\"},{\"arguments\":[-8880128],\"expected\":{\"status\":\"returned\",\"values\":[30048004]},\"function\":\"restoring_q24\"},{\"arguments\":[-8768717],\"expected\":{\"status\":\"returned\",\"values\":[29292928]},\"function\":\"restoring_q24\"},{\"arguments\":[-8657306],\"expected\":{\"status\":\"returned\",\"values\":[28539816]},\"function\":\"restoring_q24\"},{\"arguments\":[-8545894],\"expected\":{\"status\":\"returned\",\"values\":[27788976]},\"function\":\"restoring_q24\"},{\"arguments\":[-8434483],\"expected\":{\"status\":\"returned\",\"values\":[27040788]},\"function\":\"restoring_q24\"},{\"arguments\":[-8323072],\"expected\":{\"status\":\"returned\",\"values\":[26295596]},\"function\":\"restoring_q24\"},{\"arguments\":[-8211661],\"expected\":{\"status\":\"returned\",\"values\":[25553712]},\"function\":\"restoring_q24\"},{\"arguments\":[-8100250],\"expected\":{\"status\":\"returned\",\"values\":[24815516]},\"function\":\"restoring_q24\"},{\"arguments\":[-7988838],\"expected\":{\"status\":\"returned\",\"values\":[24081336]},\"function\":\"restoring_q24\"},{\"arguments\":[-7877427],\"expected\":{\"status\":\"returned\",\"values\":[23351528]},\"function\":\"restoring_q24\"},{\"arguments\":[-7766016],\"expected\":{\"status\":\"returned\",\"values\":[22626436]},\"function\":\"restoring_q24\"},{\"arguments\":[-7654605],\"expected\":{\"status\":\"returned\",\"values\":[21906412]},\"function\":\"restoring_q24\"},{\"arguments\":[-7543194],\"expected\":{\"status\":\"returned\",\"values\":[21191792]},\"function\":\"restoring_q24\"},{\"arguments\":[-7431782],\"expected\":{\"status\":\"returned\",\"values\":[20482904]},\"function\":\"restoring_q24\"},{\"arguments\":[-7320371],\"expected\":{\"status\":\"returned\",\"values\":[19780136]},\"function\":\"restoring_q24\"},{\"arguments\":[-7208960],\"expected\":{\"status\":\"returned\",\"values\":[19083800]},\"function\":\"restoring_q24\"},{\"arguments\":[-7097549],\"expected\":{\"status\":\"returned\",\"values\":[18394264]},\"function\":\"restoring_q24\"},{\"arguments\":[-6986138],\"expected\":{\"status\":\"returned\",\"values\":[17711864]},\"function\":\"restoring_q24\"},{\"arguments\":[-6874726],\"expected\":{\"status\":\"returned\",\"values\":[17036936]},\"function\":\"restoring_q24\"},{\"arguments\":[-6763315],\"expected\":{\"status\":\"returned\",\"values\":[16369836]},\"function\":\"restoring_q24\"},{\"arguments\":[-6651904],\"expected\":{\"status\":\"returned\",\"values\":[15710928]},\"function\":\"restoring_q24\"},{\"arguments\":[-6540493],\"expected\":{\"status\":\"returned\",\"values\":[15060544]},\"function\":\"restoring_q24\"},{\"arguments\":[-6429082],\"expected\":{\"status\":\"returned\",\"values\":[14419012]},\"function\":\"restoring_q24\"},{\"arguments\":[-6317670],\"expected\":{\"status\":\"returned\",\"values\":[13786692]},\"function\":\"restoring_q24\"},{\"arguments\":[-6206259],\"expected\":{\"status\":\"returned\",\"values\":[13163928]},\"function\":\"restoring_q24\"},{\"arguments\":[-6094848],\"expected\":{\"status\":\"returned\",\"values\":[12551092]},\"function\":\"restoring_q24\"},{\"arguments\":[-5983437],\"expected\":{\"status\":\"returned\",\"values\":[11948484]},\"function\":\"restoring_q24\"},{\"arguments\":[-5872026],\"expected\":{\"status\":\"returned\",\"values\":[11356484]},\"function\":\"restoring_q24\"},{\"arguments\":[-5760614],\"expected\":{\"status\":\"returned\",\"values\":[10775428]},\"function\":\"restoring_q24\"},{\"arguments\":[-5649203],\"expected\":{\"status\":\"returned\",\"values\":[10205656]},\"function\":\"restoring_q24\"},{\"arguments\":[-5537792],\"expected\":{\"status\":\"returned\",\"values\":[9647528]},\"function\":\"restoring_q24\"},{\"arguments\":[-5426381],\"expected\":{\"status\":\"returned\",\"values\":[9101368]},\"function\":\"restoring_q24\"},{\"arguments\":[-5314970],\"expected\":{\"status\":\"returned\",\"values\":[8567552]},\"function\":\"restoring_q24\"},{\"arguments\":[-5203558],\"expected\":{\"status\":\"returned\",\"values\":[8046396]},\"function\":\"restoring_q24\"},{\"arguments\":[-5092147],\"expected\":{\"status\":\"returned\",\"values\":[7538264]},\"function\":\"restoring_q24\"},{\"arguments\":[-4980736],\"expected\":{\"status\":\"returned\",\"values\":[7043492]},\"function\":\"restoring_q24\"},{\"arguments\":[-4869325],\"expected\":{\"status\":\"returned\",\"values\":[6562436]},\"function\":\"restoring_q24\"},{\"arguments\":[-4757914],\"expected\":{\"status\":\"returned\",\"values\":[6095452]},\"function\":\"restoring_q24\"},{\"arguments\":[-4646502],\"expected\":{\"status\":\"returned\",\"values\":[5642856]},\"function\":\"restoring_q24\"},{\"arguments\":[-4535091],\"expected\":{\"status\":\"returned\",\"values\":[5205008]},\"function\":\"restoring_q24\"},{\"arguments\":[-4423680],\"expected\":{\"status\":\"returned\",\"values\":[4782260]},\"function\":\"restoring_q24\"},{\"arguments\":[-4312269],\"expected\":{\"status\":\"returned\",\"values\":[4374956]},\"function\":\"restoring_q24\"},{\"arguments\":[-4200858],\"expected\":{\"status\":\"returned\",\"values\":[3983440]},\"function\":\"restoring_q24\"},{\"arguments\":[-4089446],\"expected\":{\"status\":\"returned\",\"values\":[3608060]},\"function\":\"restoring_q24\"},{\"arguments\":[-3978035],\"expected\":{\"status\":\"returned\",\"values\":[3249168]},\"function\":\"restoring_q24\"},{\"arguments\":[-3866624],\"expected\":{\"status\":\"returned\",\"values\":[2907080]},\"function\":\"restoring_q24\"},{\"arguments\":[-3755213],\"expected\":{\"status\":\"returned\",\"values\":[2582184]},\"function\":\"restoring_q24\"},{\"arguments\":[-3643802],\"expected\":{\"status\":\"returned\",\"values\":[2274792]},\"function\":\"restoring_q24\"},{\"arguments\":[-3532390],\"expected\":{\"status\":\"returned\",\"values\":[1985268]},\"function\":\"restoring_q24\"},{\"arguments\":[-3420979],\"expected\":{\"status\":\"returned\",\"values\":[1713964]},\"function\":\"restoring_q24\"},{\"arguments\":[-3309568],\"expected\":{\"status\":\"returned\",\"values\":[1461208]},\"function\":\"restoring_q24\"},{\"arguments\":[-3198157],\"expected\":{\"status\":\"returned\",\"values\":[1227356]},\"function\":\"restoring_q24\"},{\"arguments\":[-3086746],\"expected\":{\"status\":\"returned\",\"values\":[1012756]},\"function\":\"restoring_q24\"},{\"arguments\":[-2975334],\"expected\":{\"status\":\"returned\",\"values\":[817744]},\"function\":\"restoring_q24\"},{\"arguments\":[-2863923],\"expected\":{\"status\":\"returned\",\"values\":[642676]},\"function\":\"restoring_q24\"},{\"arguments\":[-2752512],\"expected\":{\"status\":\"returned\",\"values\":[487896]},\"function\":\"restoring_q24\"},{\"arguments\":[-2641101],\"expected\":{\"status\":\"returned\",\"values\":[353748]},\"function\":\"restoring_q24\"},{\"arguments\":[-2529690],\"expected\":{\"status\":\"returned\",\"values\":[240580]},\"function\":\"restoring_q24\"},{\"arguments\":[-2418278],\"expected\":{\"status\":\"returned\",\"values\":[148732]},\"function\":\"restoring_q24\"},{\"arguments\":[-2306867],\"expected\":{\"status\":\"returned\",\"values\":[78560]},\"function\":\"restoring_q24\"},{\"arguments\":[-2195456],\"expected\":{\"status\":\"returned\",\"values\":[30400]},\"function\":\"restoring_q24\"},{\"arguments\":[-2084045],\"expected\":{\"status\":\"returned\",\"values\":[4612]},\"function\":\"restoring_q24\"},{\"arguments\":[-2013267],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-2013266],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-2013266],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-2013266],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-2013265],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1972634],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1861222],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1749811],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1677722],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1638400],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1526989],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1415578],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1342177],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1304166],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1192755],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1081344],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1006633],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-969933],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-858522],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-747110],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-671089],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-635699],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-524288],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-412877],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-335544],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-301466],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-190054],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-78643],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[-1],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[0],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[0],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[0],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[32768],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[144179],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[255590],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[335544],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[367002],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[478413],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[589824],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[671089],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[701235],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[812646],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[924058],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1006633],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1035469],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1146880],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1258291],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1342177],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1369702],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1481114],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1592525],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1677722],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1703936],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1815347],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[1926758],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2013266],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2038170],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2149581],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2260992],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2348810],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2372403],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2483814],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2595226],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2684355],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2706637],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2818048],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[2929459],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3019899],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3040870],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3152282],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3263693],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3355442],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3355443],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3355443],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3355443],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3355444],\"expected\":{\"status\":\"returned\",\"values\":[0]},\"function\":\"restoring_q24\"},{\"arguments\":[3375104],\"expected\":{\"status\":\"returned\",\"values\":[-27432]},\"function\":\"restoring_q24\"},{\"arguments\":[3486515],\"expected\":{\"status\":\"returned\",\"values\":[-1164796]},\"function\":\"restoring_q24\"},{\"arguments\":[3597926],\"expected\":{\"status\":\"returned\",\"values\":[-3800340]},\"function\":\"restoring_q24\"},{\"arguments\":[3709338],\"expected\":{\"status\":\"returned\",\"values\":[-7698264]},\"function\":\"restoring_q24\"},{\"arguments\":[3820749],\"expected\":{\"status\":\"returned\",\"values\":[-12622676]},\"function\":\"restoring_q24\"},{\"arguments\":[3932160],\"expected\":{\"status\":\"returned\",\"values\":[-18337792]},\"function\":\"restoring_q24\"},{\"arguments\":[4043571],\"expected\":{\"status\":\"returned\",\"values\":[-24607792]},\"function\":\"restoring_q24\"},{\"arguments\":[4154982],\"expected\":{\"status\":\"returned\",\"values\":[-31196840]},\"function\":\"restoring_q24\"},{\"arguments\":[4194304],\"expected\":{\"status\":\"returned\",\"values\":[-33554432]},\"function\":\"restoring_q24\"},{\"arguments\":[4266394],\"expected\":{\"status\":\"returned\",\"values\":[-37869180]},\"function\":\"restoring_q24\"},{\"arguments\":[4377805],\"expected\":{\"status\":\"returned\",\"values\":[-44388876]},\"function\":\"restoring_q24\"},{\"arguments\":[4489216],\"expected\":{\"status\":\"returned\",\"values\":[-50520144]},\"function\":\"restoring_q24\"},{\"arguments\":[4600627],\"expected\":{\"status\":\"returned\",\"values\":[-56027188]},\"function\":\"restoring_q24\"},{\"arguments\":[4712038],\"expected\":{\"status\":\"returned\",\"values\":[-60674168]},\"function\":\"restoring_q24\"},{\"arguments\":[4823450],\"expected\":{\"status\":\"returned\",\"values\":[-64225284]},\"function\":\"restoring_q24\"},{\"arguments\":[4934861],\"expected\":{\"status\":\"returned\",\"values\":[-66444664]},\"function\":\"restoring_q24\"},{\"arguments\":[5033164],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5033165],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5033165],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5033165],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5033166],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5046272],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5157683],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5269094],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5380506],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5491917],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5603328],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5714739],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5826150],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[5937562],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6048973],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6160384],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6271795],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6383206],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6494618],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6606029],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6717440],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6828851],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[6940262],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7051674],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7163085],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7274496],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7385907],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7497318],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7608730],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7720141],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7831552],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[7942963],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[8054374],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[8165786],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[8277197],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[8388608],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[-9223372036854775808],\"expected\":{\"status\":\"returned\",\"values\":[67108864]},\"function\":\"restoring_q24\"},{\"arguments\":[9223372036854775807],\"expected\":{\"status\":\"returned\",\"values\":[-67108864]},\"function\":\"restoring_q24\"}],\"repetitions\":5,\"schema\":\"hepta.hia.agent.workload.v1\",\"warmup_iterations\":2}\n"
+        }
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a274572c60-10ced-18a20",
+          "report_artifact": null,
+          "request_sha256": "e97fdcf3f5b717cafd56ea9cb238c65b54d89c69a13e1ecb901bbd8b3f1a209a"
+        },
+        "request_id": "hia_e97fdcf3f5b717cafd56ea9cb238c65b54d89c69a13e1ecb901bbd8b3f1a209a",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "e97fdcf3f5b717cafd56ea9cb238c65b54d89c69a13e1ecb901bbd8b3f1a209a",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-743c7b3776f5c33e4be859c927fb6d603221bc236619768e8ba2edb34c36838b",
+          "result": {
+            "artifact": {
+              "id": "a-23ade25d97444103ae43d1566b743ec8",
+              "sha256": "7d0884d897cc23fe7a6b474f9a7af5597a1da622cad5cf02317aa1e06aa3af67",
+              "uri": "hia://artifacts/ca49d3fd6924419f94fa1f4a531bbb4d"
+            },
+            "byte_length": "31017",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "objective",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-objective-v1",
+        "source": {
+          "kind": "utf8",
+          "text": "{\"allow_unchanged\":true,\"metric\":\"artifact_bytes\",\"min_improvement_ratio\":0.0,\"require_net_benefit\":false,\"required_claims\":[\"core_admission\",\"encoding_check\"],\"schema\":\"hepta.hia.agent.objective.v1\"}\n"
+        }
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a274573b0a-10ced-18a23",
+          "report_artifact": null,
+          "request_sha256": "dbd8fc647410cd480827c23fed224adf776c6a46328cc07607d80fdf20f6307b"
+        },
+        "request_id": "hia_dbd8fc647410cd480827c23fed224adf776c6a46328cc07607d80fdf20f6307b",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "dbd8fc647410cd480827c23fed224adf776c6a46328cc07607d80fdf20f6307b",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-36eb0f1e775790fd270b0d0f72308a967556751cef8df63896d161b0a95ab8e5",
+          "result": {
+            "artifact": {
+              "id": "a-2465edb3a082494cb6347e88c5978ac2",
+              "sha256": "d6884e787f8cd148ae0f59046e8ef8eb5f9ef6b64a136775c70f7a83387222f0",
+              "uri": "hia://artifacts/d885fd00621e4e80b805207e16fc8864"
+            },
+            "byte_length": "201",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "cost",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-cost-v1",
+        "source": {
+          "kind": "utf8",
+          "text": "{\"expected_invocations\":\"0\",\"external_costs\":{\"discovery_wall_ns\":null,\"model_tokens\":null,\"model_wall_ns\":null},\"external_costs_complete\":false,\"schema\":\"hepta.hia.agent.cost-policy.v1\"}\n"
+        }
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a27457480f-10ced-18a27",
+          "report_artifact": null,
+          "request_sha256": "f78ea06af4293493dea100cddcc80c39f705b6aa491ea8e5020947185d6163ac"
+        },
+        "request_id": "hia_f78ea06af4293493dea100cddcc80c39f705b6aa491ea8e5020947185d6163ac",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "f78ea06af4293493dea100cddcc80c39f705b6aa491ea8e5020947185d6163ac",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-39a6e4ec10049ae50c94b029b6ada587d7a39e52ed35f20fbb64d885955ef40d",
+          "result": {
+            "artifact": {
+              "id": "a-692ca0f1e305408181862721cdfc8cec",
+              "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+              "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+            },
+            "byte_length": "188",
+            "content_admitted_as_program": false,
+            "execution_authority_granted": false
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_artifact",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "context",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "hcsn-restoring-q24-20261214-context-v1",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+        },
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+        },
+        "baseline_program": null,
+        "workload": {
+          "id": "a-23ade25d97444103ae43d1566b743ec8",
+          "sha256": "7d0884d897cc23fe7a6b474f9a7af5597a1da622cad5cf02317aa1e06aa3af67",
+          "uri": "hia://artifacts/ca49d3fd6924419f94fa1f4a531bbb4d"
+        },
+        "objective": {
+          "id": "a-2465edb3a082494cb6347e88c5978ac2",
+          "sha256": "d6884e787f8cd148ae0f59046e8ef8eb5f9ef6b64a136775c70f7a83387222f0",
+          "uri": "hia://artifacts/d885fd00621e4e80b805207e16fc8864"
+        },
+        "budget": {
+          "cost_policy": {
+            "id": "a-692ca0f1e305408181862721cdfc8cec",
+            "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f",
+            "uri": "hia://artifacts/f2a24cc4818840beb4c45b20f8710c79"
+          },
+          "max_candidates": 1,
+          "max_model_tokens": 0,
+          "max_total_wall_ms": 1800000,
+          "max_native_wall_ms": 120000,
+          "max_memory_bytes": "268435456"
+        }
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a27457c830-10ced-18a30",
+          "report_artifact": null,
+          "request_sha256": "56abe4de9162c7bbffcf7d798fd38eb85dc0ef2872bea1a6e60a39d9975dc609"
+        },
+        "request_id": "hia_56abe4de9162c7bbffcf7d798fd38eb85dc0ef2872bea1a6e60a39d9975dc609",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "56abe4de9162c7bbffcf7d798fd38eb85dc0ef2872bea1a6e60a39d9975dc609",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-fbf7acd42ba6ecc6cb24c2d0047bedfde7b5c14e35b94fff84d26ba1cc7089d8",
+          "result": {
+            "compiler_profile": {
+              "id": "hia-compiler-v1",
+              "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+            },
+            "context": {
+              "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+              "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+            },
+            "context_is_execution_authority": false,
+            "manifest": {
+              "id": "a-627c4f9bb43e40d7a5107a8479d3ea41",
+              "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1",
+              "uri": "hia://artifacts/a3e593a52b594f3c829e73c528335e32"
+            },
+            "resource_reservation_held": false,
+            "sampled_at": "2026-12-14T11:37:21.196620+00:00",
+            "target_profile": {
+              "id": "hia-target-v1",
+              "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_context",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "candidate",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+          "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-candidate-v1",
+        "change": {
+          "kind": "import",
+          "format": "core-json",
+          "source": {
+            "id": "a-79c4de8ac4e04f96b5ebff3d16db3420",
+            "sha256": "d7cc7266a5cabd8e564fa2a2d060c10607cdb3df5f3258cbc1345ee133cadc06",
+            "uri": "hia://artifacts/882ea25b35ae44408254fe7f11b02276"
+          }
+        }
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2745870d1-10ced-18a44",
+          "report_artifact": null,
+          "request_sha256": "cf49198beffd160d599c16e68e2fdd17048d35cf12148ddc8cc6c7bd82b6271f"
+        },
+        "request_id": "hia_cf49198beffd160d599c16e68e2fdd17048d35cf12148ddc8cc6c7bd82b6271f",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "cf49198beffd160d599c16e68e2fdd17048d35cf12148ddc8cc6c7bd82b6271f",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-faa51bf8ffb883ebc01b9fea1f33511ae6762634d874499c992e19cf8ff29aae",
+          "result": {
+            "adopted": false,
+            "base_program": null,
+            "behavior_equivalence_proved": false,
+            "candidate": {
+              "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+              "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+              "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+            },
+            "core_admitted": true,
+            "diagnostics": {
+              "id": "a-9357ffa24a9f4d1eb2f1041d2cea4791",
+              "sha256": "66765c6c9c4033246ddac31984ea0a4635cfb8b70c31e9ef03c1caaa7eaebe74",
+              "uri": "hia://artifacts/75771dd11ccf4ef3a7a4ffedf8c11d51"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_candidate",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "admission",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+          "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-admission-v1",
+        "candidate": {
+          "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+          "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+          "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a27458ddac-10ced-18a51",
+          "report_artifact": null,
+          "request_sha256": "7824cf4e19f9f1cb88d3f2c62240b13d3d18b763a22083247d37f3d980ba724e"
+        },
+        "request_id": "hia_7824cf4e19f9f1cb88d3f2c62240b13d3d18b763a22083247d37f3d980ba724e",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "7824cf4e19f9f1cb88d3f2c62240b13d3d18b763a22083247d37f3d980ba724e",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-6334f40fa7cedf207130be6e1e4c5a648cfb4b97dda60553ea62d089dc10aae1",
+          "result": {
+            "adopted": false,
+            "candidate": {
+              "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+              "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+              "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+            },
+            "checks": [
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-b613b36976274c26a177a5550392a945",
+                  "sha256": "ac81bf32008d32bfb936148c73850f83d973a9501f2c2b68da77099b14d6169e",
+                  "uri": "hia://artifacts/63808a54aecd4fcb8be5b544b742cfad"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": null,
+                  "installation": {
+                    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+                    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+                    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+                  },
+                  "method": "core_admission",
+                  "name": "hepta.hia_program.verify_program",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": null
+                },
+                "claim": "core_admission",
+                "domain": "Exact canonical Core accepted by the installed whole-program checker; no behavioral or native claim",
+                "evidence_artifact": {
+                  "id": "a-0735a46a049041db84d1c2aa45b27da0",
+                  "sha256": "a02ce28a90931dd128520fa8870d154a5ce2d105bb839c5ca58d4cce47a35780",
+                  "uri": "hia://artifacts/17d61aaf50f54a3da228db972132c378"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+                },
+                "property": {
+                  "id": "core_admission",
+                  "statement": "The installed whole-program verifier accepts these exact canonical Core bytes; this is an admission predicate, not a language soundness theorem."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "base_core_sha256": null,
+                  "base_program": null,
+                  "candidate": {
+                    "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+                    "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+                    "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+                  },
+                  "candidate_core_sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+                  "context": {
+                    "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+                    "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+                  },
+                  "kind": "core",
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+                }
+              }
+            ],
+            "subject": {
+              "kind": "core"
+            },
+            "verification_receipt": {
+              "id": "a-dd2ee20e3a6542a1add29def0e666789",
+              "sha256": "51831bd82615b4a8d35ac1b0ffb5a5a8f8db94c141d9ddce13078cb0de507b05",
+              "uri": "hia://artifacts/9d795398070845f2a55fd2c31d807ed2"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_verify",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "emit",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+          "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-emit-v1",
+        "candidate": {
+          "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+          "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+          "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+        },
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+        },
+        "output_kind": "shared",
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+          }
+        },
+        "verification_receipts": [
+          {
+            "id": "a-dd2ee20e3a6542a1add29def0e666789",
+            "sha256": "51831bd82615b4a8d35ac1b0ffb5a5a8f8db94c141d9ddce13078cb0de507b05",
+            "uri": "hia://artifacts/9d795398070845f2a55fd2c31d807ed2"
+          }
+        ]
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a274592173-10ced-18a57",
+          "report_artifact": null,
+          "request_sha256": "366d7b03f06c734d6fdefabd0dd3cb806458a3df10491bc1cbf99475fa96dff5"
+        },
+        "request_id": "hia_366d7b03f06c734d6fdefabd0dd3cb806458a3df10491bc1cbf99475fa96dff5",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "366d7b03f06c734d6fdefabd0dd3cb806458a3df10491bc1cbf99475fa96dff5",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-c923df8823887ea895a274af4e74a9f5b97681b3ace6b3f75637941c52ffdade",
+          "result": {
+            "adopted": false,
+            "backend_profile": {
+              "id": "hia-backend-v1",
+              "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+            },
+            "build_receipt": {
+              "id": "a-c22657a2d2904d9f953518727723eab1",
+              "sha256": "b3038d4968130cced214a207b2895e7f0e1deb7cc256d6ce5e8b2ba07ccbd236",
+              "uri": "hia://artifacts/fb7f89464e084fba856e0454370592dd"
+            },
+            "candidate": {
+              "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+              "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+              "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+            },
+            "codegen_backend": "hia-direct",
+            "external_assembler_used": false,
+            "linker_used": true,
+            "llvm_codegen_used": false,
+            "native_artifact": {
+              "id": "a-afb77370391c4748b4da08da8c527924",
+              "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+              "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+            },
+            "native_execution_observed": false,
+            "target_profile": {
+              "id": "hia-target-v1",
+              "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_emit",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "encoding",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+          "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-encoding-v1",
+        "candidate": {
+          "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+          "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+          "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+        },
+        "base_program": null,
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": {
+            "id": "hia-backend-v1",
+            "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+          },
+          "native_artifact": {
+            "id": "a-afb77370391c4748b4da08da8c527924",
+            "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+            "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+          },
+          "build_receipt": {
+            "id": "a-c22657a2d2904d9f953518727723eab1",
+            "sha256": "b3038d4968130cced214a207b2895e7f0e1deb7cc256d6ce5e8b2ba07ccbd236",
+            "uri": "hia://artifacts/fb7f89464e084fba856e0454370592dd"
+          }
+        },
+        "claims": [
+          "encoding_check"
+        ]
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a27459e9ad-10ced-18a72",
+          "report_artifact": null,
+          "request_sha256": "1d94ea974a33e0f709441809a5658a478c2b93bcdecb4bb31743df396c91362b"
+        },
+        "request_id": "hia_1d94ea974a33e0f709441809a5658a478c2b93bcdecb4bb31743df396c91362b",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "1d94ea974a33e0f709441809a5658a478c2b93bcdecb4bb31743df396c91362b",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-757a6c30cf6a87432036e14c38cb6e3f2193fa45e6bc8749bc148d08bfb46e3c",
+          "result": {
+            "adopted": false,
+            "candidate": {
+              "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+              "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+              "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+            },
+            "checks": [
+              {
+                "assumptions": [
+                  {
+                    "id": "identified_checker_execution",
+                    "statement": "The identified Python runtime, checker source and hashing implementation execute their specified checks faithfully."
+                  },
+                  {
+                    "id": "same_implementation_rederivation",
+                    "statement": "The retained Core/plan is rechecked and emitted with the same identified lowering, encoder and linkage implementation; matching bytes can preserve a common implementation defect."
+                  }
+                ],
+                "assumptions_artifact": {
+                  "id": "a-b21cc81ef1084bd0b54f29d488cfdbb1",
+                  "sha256": "4fe6e66584ec282de88c798d105a551090a48e47f1abc96ecce36490edec91bb",
+                  "uri": "hia://artifacts/670e8fa3655e42609a5ccae66ff712a7"
+                },
+                "checker": {
+                  "auxiliary_checker_sha256": null,
+                  "installation": {
+                    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+                    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+                    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+                  },
+                  "method": "complete_native_rederivation",
+                  "name": "hepta.hia_agent_service.HIAAgentService._compile",
+                  "python": {
+                    "implementation": "CPython",
+                    "version": "3.12.3"
+                  },
+                  "solver": null
+                },
+                "claim": "encoding_check",
+                "domain": "Exact actual artifact equals reverified Core/plan reemission and linkage by the same installed implementation, with checked closed symbol/ABI inventory; no independent semantic refinement claim",
+                "evidence_artifact": {
+                  "id": "a-baa9d50edf794697832decf8de2db798",
+                  "sha256": "3d06d81f1234c6ef4c287d7c69e172d04723336d5c03dfd324f4b34cddfe396d",
+                  "uri": "hia://artifacts/8513a55da9b34f6eb59508742ec1f32a"
+                },
+                "execution_authority_granted": false,
+                "global_safety_proved": false,
+                "profile": {
+                  "id": "hia-validation-v1",
+                  "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+                },
+                "property": {
+                  "id": "encoding_check",
+                  "statement": "The retained native bytes and object identity equal complete reemission and linkage by the same installed implementation with the checked symbol and ABI inventory."
+                },
+                "schema": "hepta.hia.agent.proof-result.v1",
+                "status": "proved",
+                "subject": {
+                  "backend_profile": {
+                    "id": "hia-backend-v1",
+                    "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+                  },
+                  "base_core_sha256": null,
+                  "base_program": null,
+                  "build_receipt": {
+                    "id": "a-c22657a2d2904d9f953518727723eab1",
+                    "sha256": "b3038d4968130cced214a207b2895e7f0e1deb7cc256d6ce5e8b2ba07ccbd236",
+                    "uri": "hia://artifacts/fb7f89464e084fba856e0454370592dd"
+                  },
+                  "candidate": {
+                    "id": "a-b943458a887440f2b9b1c7c1bd6c908b",
+                    "sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+                    "uri": "hia://artifacts/5fcbf793866645a8ab52cfa8ecb08524"
+                  },
+                  "candidate_core_sha256": "60f61e53c118ea49dc2e877fe2e241ee5ff10e0d4a08150a9e8165d40301cf70",
+                  "context": {
+                    "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+                    "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+                  },
+                  "kind": "native_artifact",
+                  "native_artifact": {
+                    "id": "a-afb77370391c4748b4da08da8c527924",
+                    "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+                    "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+                  },
+                  "target_profile": {
+                    "id": "hia-target-v1",
+                    "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+                  }
+                },
+                "unproved_obligations": [
+                  {
+                    "id": "checker_soundness",
+                    "statement": "No machine-checked soundness proof of the Python checker, its models or optional solver is supplied."
+                  },
+                  {
+                    "id": "whole_language_soundness",
+                    "statement": "No safety theorem for the complete HIA language or arbitrary programs is established."
+                  },
+                  {
+                    "id": "core_to_machine_refinement",
+                    "statement": "No independent semantic refinement from this Core to actual executed machine instructions is established by this check."
+                  },
+                  {
+                    "id": "abi_ffi_loading",
+                    "statement": "Native caller validity, ABI/FFI implementations, loader mapping, symbol interposition and external memory liveness are not proved."
+                  },
+                  {
+                    "id": "native_resources",
+                    "statement": "Native stack, heap, wall-time and process resource bounds, including exhaustion behavior, are not proved."
+                  },
+                  {
+                    "id": "termination_outside_profile",
+                    "statement": "Termination outside the checker's stated domain is not established."
+                  },
+                  {
+                    "id": "concurrency_and_side_channels",
+                    "statement": "Concurrency, signals, hardware faults, timing and side-channel properties are not established."
+                  },
+                  {
+                    "id": "independent_encoding_semantics",
+                    "statement": "Reemission equality is not an independent decoder/ISA semantics check or a verified backend."
+                  }
+                ],
+                "validator": {
+                  "id": "hia-validation-v1",
+                  "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+                }
+              }
+            ],
+            "subject": {
+              "backend_profile": {
+                "id": "hia-backend-v1",
+                "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+              },
+              "build_receipt": {
+                "id": "a-c22657a2d2904d9f953518727723eab1",
+                "sha256": "b3038d4968130cced214a207b2895e7f0e1deb7cc256d6ce5e8b2ba07ccbd236",
+                "uri": "hia://artifacts/fb7f89464e084fba856e0454370592dd"
+              },
+              "kind": "native_artifact",
+              "native_artifact": {
+                "id": "a-afb77370391c4748b4da08da8c527924",
+                "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+                "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+              }
+            },
+            "verification_receipt": {
+              "id": "a-a400c3b42aa64b40a4e01c1e59d4785b",
+              "sha256": "1300379d7bed8c51f7b44b8ac5fb9c1166650da0f83b193da04e7a15adc40373",
+              "uri": "hia://artifacts/2ad5afcf820a47c181deee93d85a94d6"
+            }
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_verify",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    },
+    {
+      "tag": "evaluate",
+      "request": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "id": "ctx-79e6ca86c40e477eb70966db76b985f0",
+          "sha256": "9a61c0a7be29558d2f231a8765f655da8e1c319b428814407c55aca1c4beaad1"
+        },
+        "request_key": "hcsn-restoring-q24-20261214-evaluate-v1",
+        "baseline_artifact": {
+          "id": "a-afb77370391c4748b4da08da8c527924",
+          "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+          "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+        },
+        "candidate_artifact": {
+          "id": "a-afb77370391c4748b4da08da8c527924",
+          "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+          "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+        },
+        "build_receipt": {
+          "id": "a-c22657a2d2904d9f953518727723eab1",
+          "sha256": "b3038d4968130cced214a207b2895e7f0e1deb7cc256d6ce5e8b2ba07ccbd236",
+          "uri": "hia://artifacts/fb7f89464e084fba856e0454370592dd"
+        },
+        "verification_receipts": [
+          {
+            "id": "a-dd2ee20e3a6542a1add29def0e666789",
+            "sha256": "51831bd82615b4a8d35ac1b0ffb5a5a8f8db94c141d9ddce13078cb0de507b05",
+            "uri": "hia://artifacts/9d795398070845f2a55fd2c31d807ed2"
+          },
+          {
+            "id": "a-a400c3b42aa64b40a4e01c1e59d4785b",
+            "sha256": "1300379d7bed8c51f7b44b8ac5fb9c1166650da0f83b193da04e7a15adc40373",
+            "uri": "hia://artifacts/2ad5afcf820a47c181deee93d85a94d6"
+          }
+        ]
+      },
+      "initial": {
+        "contract_version": "hepta.hia.agent-native.v1",
+        "operation": {
+          "host": "x230",
+          "job_id": "1a2745a40e3-10ced-18a79",
+          "report_artifact": null,
+          "request_sha256": "16d568a54acb25a89e61348caadd77037970979e66f84fa1f62ad419a0526cbd"
+        },
+        "request_id": "hia_16d568a54acb25a89e61348caadd77037970979e66f84fa1f62ad419a0526cbd",
+        "status": "accepted"
+      },
+      "observed_worker": {
+        "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "complete": true,
+        "profile_sha256": "697defc1481eceb601c23d14c7f15013dbb2b94fe1cc1a3de75eb44f572ac28d",
+        "request_sha256": "16d568a54acb25a89e61348caadd77037970979e66f84fa1f62ad419a0526cbd",
+        "response": {
+          "contract_version": "hepta.hia.agent-native.v1",
+          "request_id": "r-f1ced16cab2045fda0d925c9e00481eb6f16fd39600d726b38e46b08c193688e",
+          "result": {
+            "adopted": false,
+            "baseline_artifact": {
+              "id": "a-afb77370391c4748b4da08da8c527924",
+              "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+              "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+            },
+            "candidate_artifact": {
+              "id": "a-afb77370391c4748b4da08da8c527924",
+              "sha256": "5a7aa0116f014cdd3705f3a32440926cbc34216af15606c4829d2697e8a72528",
+              "uri": "hia://artifacts/14481c40df5045f599f0cc05ea410245"
+            },
+            "evaluation_receipt": {
+              "id": "a-adc1739805e446189e43a52c16aabed3",
+              "sha256": "26f8335587f49c9b98b76d97ccf32af728353a23aed58d68be67b96b929137de",
+              "uri": "hia://artifacts/f175dc09bb244216b773c917d1783ced"
+            },
+            "full_cost_ledger": {
+              "id": "a-85c2b369c6ba4e91b5f1fc4f9b59167d",
+              "sha256": "b35965b93b8d0fe3a6b98019fef5941d2ad419eac61366300a75e45361390f82",
+              "uri": "hia://artifacts/21214b53af694fb3add7271b584f0a22"
+            },
+            "measurements": {
+              "id": "a-fbc546cc892245e6adf23a56ed0d4648",
+              "sha256": "a7b69f5f30044878908a9309d980789ab68e06e6bef36cf1cb19fd2edf4ccbb3",
+              "uri": "hia://artifacts/410d6ce6af064f1e93298c3e1bc66ab5"
+            },
+            "outcome": "unchanged",
+            "planned_workload_complete": true,
+            "report_complete": true,
+            "termination_confirmed": true
+          },
+          "status": "completed"
+        },
+        "schema": "hia-agent-worker-report-v1",
+        "tool": "hia_evaluate",
+        "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+      }
+    }
+  ],
+  "adopted": false
+}
+

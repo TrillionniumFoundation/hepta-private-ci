@@ -1,0 +1,58 @@
+{
+  "schema": "hcsn-zero-contact-oscillator-protocol-v1",
+  "study_label": "2026-12-14",
+  "frozen_before_proof_and_trajectory": true,
+  "source_sha256": {
+    "model.py": "db80f5c1d2b515589883f6fe004b47b8f324df7f354b12989de97c845fc71ec0",
+    "proof.py": "214c11039e69fb7a869be60303a6dbe0ec4304bba98c79a5377160700dc03cec",
+    "validate.py": "f8a9a5c1a639f3b5cd90901fba782438110aad003217582a9dbfbf4b256deb4f",
+    "../oscillator/model.py": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb",
+    "../oscillator/protocol.json": "ca4a99dcb30590fe3146712176791389f3aa37ca4c836df9fde2f67d4f70f22f",
+    "../oscillator/centre_coefficients.json": "af42724632a28a62a5779be2692c91d00a95b575c973dc06d92a9e28022645a9",
+    "../oscillator/proof.py": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f",
+    "../oscillator/proof.json": "b7186eb8be8da94d600d8608feab557cdbf7426921c62044a4a3daa11c986ffa",
+    "../oscillator/build_cache.py": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf",
+    "../oscillator/validate.py": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba",
+    "../oscillator/test_model.py": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "variant": "Explicit subclass changes BOTH parent restoring target d and observed section from.05 to0; no alteration of parent frozen sources.",
+  "coordinate": "x=log(V/Vb), hence x=0 is the V=Vb contact; x is not V-Vb.",
+  "section": 0.0,
+  "gain": 1.8,
+  "epsilon": 0.03,
+  "outer_interval": [
+    -1.0,
+    0.3
+  ],
+  "guard": {
+    "margin": 0.05,
+    "strength": 8.0
+  },
+  "initial": [
+    0.018,
+    0.0
+  ],
+  "duration": 400.0,
+  "output_step": 0.1,
+  "solver": {
+    "method": "DOP853",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "max_step": 0.05,
+    "max_rhs_calls": 150000
+  },
+  "event_policy": "All numerically detected x=0 roots in both directions. Downward enters the neural default-side branch; upward enters the recovery-side branch. No event reset and no minimum crossing-count requirement.",
+  "raw_policy": "Retain all output states, channels, clocks and guards as deterministic gzip-compressed JSON; record compressed and uncompressed hashes.",
+  "acceptance": "Exact source/cache/sign inequalities pass; one fixed trajectory reachesT400 within budget; sampled states satisfy displayed rectangle/clock bounds; field and Jacobian at the new equilibrium agree with exact formulas within5e-14. No recurrence-count or speed acceptance gate.",
+  "limits": [
+    "The theorem concerns the parent saved-cache coefficients interpreted as real constants, one autonomous cell, fixed gain/epsilon and admitted initial rectangle.",
+    "The contact branch is C1 but generally not C2; C1 suffices for the repeller and Poincare-Bendixson argument.",
+    "No unique cycle, global unique attractor, orbital-stability rate, or nondegenerate Hopf conclusion is supplied.",
+    "Numerical event counts and sampled extrema are not validated continuous-trajectory enclosures.",
+    "The boundary remains constant; the time-varying signal is logarithmic margin or a continuous channel, not a changing boundary-only message.",
+    "This neural continuation has no hard reset or absorbing financial liquidation and establishes no biological, coupled-network, task-training, hardware, or energy advantage.",
+    "The inherited finite-BP result is not rerun here and is not an event-time or long-horizon-gradient certificate."
+  ]
+}

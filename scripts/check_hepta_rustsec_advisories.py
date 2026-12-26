@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail closed if the 19 tracked RustSec advisories are ignored by policy."""
+"""Fail closed if a tracked RustSec advisory is ignored by policy."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ TRACKED_RUSTSEC = frozenset(
     + [f"RUSTSEC-2026-{number:04d}" for number in range(367, 373)]
     + ["RUSTSEC-2026-0381", "RUSTSEC-2026-0382", "RUSTSEC-2026-0383"]
     + ["RUSTSEC-2026-0374", "RUSTSEC-2026-0385", "RUSTSEC-2026-0387"]
+    + [f"RUSTSEC-2026-{number:04d}" for number in range(699, 705)]
 )
 
 POLICIES = (Path("codex-rs/deny.toml"), Path("codex-rs/.cargo/audit.toml"))

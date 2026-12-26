@@ -27,12 +27,14 @@ jobs:
       derived: ${{ steps.scope.outputs.derived }}
       full_repo: ${{ steps.scope.outputs.full_repo }}
       windows_wal: ${{ steps.scope.outputs.windows_wal }}
+      memory_federation: ${{ steps.scope.outputs.memory_federation }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Fetch exact base snapshot for dependency selection
@@ -51,11 +53,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$HEAD_SHA"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git --no-replace-objects cat-file -e "${BASE_SHA}^{commit}"
+          fi
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.test_hepta_ci_history scripts.tests.test_hepta_ci_shallow_snapshots
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
           python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
+          # The scale-evidence matrix validator is a Python qualification gate,
+          # not a Rust package: run its rejection tests on every PR, including
+          # when native owners are unaffected and hepta-scoped is skipped.
+          python3 -m unittest discover -v -s qa/meta-network-scale -p 'test_scale_matrix.py'
           args=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")
           if [ "$EVENT_NAME" = "pull_request" ]; then
             args+=(--base "$BASE_SHA")
@@ -64,6 +74,54 @@ jobs:
           fi
           python3 scripts/hepta_ci_scope.py "${args[@]}"
 
+      - name: Verify learning.plasticity grammar and status contracts
+        if: ${{ !cancelled() && steps.scope.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --timeout-seconds 120 \
+            --output "$RUNNER_TEMP/learning-plasticity-contract.json" \
+            --minimum-tests 30 -- \
+            python3 -m unittest -v scripts.test_learning_plasticity_contract \
+              scripts.test_learning_plasticity_status
+      - name: Record expiring learning.plasticity contract observation
+        if: always()
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Missing or non-applicable records remain not_observed in the artifact.
+          # This observation never replaces the original command or fan-in results.
+          status=0
+          python3 scripts/hepta-learning-plasticity-status.py \
+            --output "$RUNNER_TEMP/learning-plasticity-scope-status.json" \
+            --ttl-hours 336 \
+            --receipt contract="$RUNNER_TEMP/learning-plasticity-contract.json" || status=$?
+          case "$status" in
+            0|1) ;;
+            *) exit "$status" ;;
+          esac
+      - name: Retain learning.plasticity contract observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: learning-plasticity-contract-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/learning-plasticity-contract.json*
+            ${{ runner.temp }}/learning-plasticity-scope-status.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Regression-test scoped fan-in policy
         shell: bash
         run: |
@@ -85,6 +143,12 @@ jobs:
     with:
       profile: development
     secrets: inherit
+
+  memory-federation:
+    name: Memory federation qualification
+    needs: scope
+    if: needs.scope.outputs.memory_federation == 'true'
+    uses: ./.github/workflows/memory-federation-v2-final-verify.yml
 
   bazel:
     name: Bazel
@@ -140,9 +204,9 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Shard 0 can run the complete feature-unified workspace suite. Other shards
+    # need enough time for cold builds without changing any per-test limits.
+    timeout-minutes: ${{ matrix.shard == 0 && 120 || 75 }}
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -178,15 +242,17 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.51.0,nextest@0.9.103
-      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - uses: meta/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
       - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
       - name: Resolve verified V8 artifacts for affected host crates
+        id: v8_ready
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
         run: python3 scripts/hepta_ci_v8.py
 
-      - name: Test this shard of the exact affected owners and reverse consumers
+      - name: Check formatting of this shard of exact affected Cargo owners
+        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -194,11 +260,78 @@ jobs:
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
         run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --shard-count 4 --shard-index "$SHARD_INDEX"
+          --action fmt --record-output "$RUNNER_TEMP/impact-fmt.json"
+
+      - name: Test this shard of the exact affected owners and reverse consumers
+        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: >-
+          python3 scripts/hepta_ci_exec.py --timeout-seconds ${{ matrix.shard == 0 && 6600 || 3600 }}
+          --output "$RUNNER_TEMP/impact-test.json" --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
 
+      - name: Install pinned Supervisor qualification tools
+        if: matrix.shard == 0
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.43.0,nextest@0.9.111
+
+      - name: Verify Supervisor authority distribution and production caller
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
+          git diff --exit-code
+
+      - name: Clippy correctness of this shard of exact affected Cargo owners
+        if: ${{ !cancelled() && steps.v8_ready.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: >-
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --shard-count 4 --shard-index "$SHARD_INDEX"
+          --action clippy --record-output "$RUNNER_TEMP/impact-clippy.json"
+
+      - name: Record expiring learning.plasticity command observations
+        if: always()
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Missing or non-applicable records remain not_observed in the artifact.
+          # This observation never replaces the original command or fan-in results.
+          status=0
+          python3 scripts/hepta-learning-plasticity-status.py \
+            --output "$RUNNER_TEMP/learning-plasticity-shard-status.json" \
+            --ttl-hours 336 \
+            --receipt test="$RUNNER_TEMP/impact-test.json" \
+            --receipt format="$RUNNER_TEMP/impact-fmt.json" \
+            --receipt clippy="$RUNNER_TEMP/impact-clippy.json" || status=$?
+          case "$status" in
+            0|1) ;;
+            *) exit "$status" ;;
+          esac
       - name: Record disk and target usage after native checks
         if: always()
         run: >-
@@ -213,6 +346,9 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/impact-fmt.json*
+            ${{ runner.temp }}/impact-clippy.json*
+            ${{ runner.temp }}/learning-plasticity-shard-status.json
             ${{ runner.temp }}/scoped-disk-*.json
           if-no-files-found: error
           retention-days: 14
@@ -269,6 +405,7 @@ jobs:
     needs:
       - scope
       - hepta-contract-gate
+      - memory-federation
       - bazel
       - blob-size-policy
       - cargo-deny
@@ -279,7 +416,7 @@ jobs:
       - hepta-scoped
       - windows-scope-wal
       - lightweight
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -291,6 +428,7 @@ jobs:
           NATIVE: ${{ needs.scope.outputs.native }}
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
           WINDOWS_WAL: ${{ needs.scope.outputs.windows_wal }}
+          MEMORY_FEDERATION: ${{ needs.scope.outputs.memory_federation }}
         shell: bash
         run: |
           set -euo pipefail

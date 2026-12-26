@@ -22,6 +22,11 @@ pub enum LedgerError {
     EmptyDigest(&'static str),
     InvalidAuthorityEpoch,
     EpisodeAlreadyExists(String),
+    InputReservationAlreadyExists(String),
+    InputReservationBinding,
+    InputReservationCapacity,
+    ReservedDecisionBinding,
+    ReservedDecisionProfileRequired,
     EpisodeNotFound(String),
     EpisodeRevoked(String),
     AuthenticatedDecisionRequired(String),
@@ -84,6 +89,7 @@ impl LedgerError {
             | Self::RetrievalExposureStateMismatch
             | Self::DuplicateRetrievalIndex => "LRN-E002",
             Self::EpisodeAlreadyExists(_)
+            | Self::InputReservationAlreadyExists(_)
             | Self::OutcomeAlreadyExists(_)
             | Self::CreditIdentityAlreadyExists(_)
             | Self::CreditBatchIdentityAlreadyExists(_)
@@ -92,6 +98,7 @@ impl LedgerError {
             Self::EpisodeNotFound(_)
             | Self::EpisodeRevoked(_)
             | Self::AuthenticatedDecisionRequired(_)
+            | Self::ReservedDecisionProfileRequired
             | Self::OutcomeNotFound(_)
             | Self::AuthenticatedOutcomeRequired(_)
             | Self::OutcomeRevoked(_)
@@ -120,9 +127,12 @@ impl LedgerError {
             Self::RevocationOfRevocation => "LRN-E009",
             Self::SequenceOverflow | Self::Arithmetic => "LRN-E010",
             Self::SnapshotHeadMismatch | Self::SnapshotRecordMismatch(_) => "LRN-E011",
-            Self::EmptyDigest(_) | Self::InvalidAuthorityEpoch | Self::InternalInvariant => {
-                "LRN-E012"
-            }
+            Self::EmptyDigest(_)
+            | Self::InvalidAuthorityEpoch
+            | Self::InternalInvariant
+            | Self::InputReservationBinding
+            | Self::ReservedDecisionBinding
+            | Self::InputReservationCapacity => "LRN-E012",
         }
     }
 }
@@ -133,6 +143,12 @@ impl fmt::Display for LedgerError {
             Self::RecordLimitExceeded => {
                 formatter.write_str("learning ledger record limit exceeded")
             }
+            Self::ReservedDecisionBinding => {
+                formatter.write_str("reserved decision does not bind the original reservation")
+            }
+            Self::ReservedDecisionProfileRequired => formatter.write_str(
+                "reserved decision requires a profile that preserves reservation ancestry",
+            ),
             Self::EmptyCandidateSet => formatter.write_str("candidate set must not be empty"),
             Self::CandidateLimitExceeded => {
                 formatter.write_str("candidate set exceeds 128 entries")
@@ -176,6 +192,15 @@ impl fmt::Display for LedgerError {
             Self::EmptyDigest(kind) => write!(formatter, "{kind} digest must not be zero"),
             Self::InvalidAuthorityEpoch => formatter.write_str("authority epoch must be non-zero"),
             Self::EpisodeAlreadyExists(id) => write!(formatter, "episode already exists: {id}"),
+            Self::InputReservationAlreadyExists(id) => {
+                write!(formatter, "episode input already reserved: {id}")
+            }
+            Self::InputReservationBinding => {
+                formatter.write_str("input reservation binding is invalid")
+            }
+            Self::InputReservationCapacity => {
+                formatter.write_str("input reservation length exceeds profile")
+            }
             Self::EpisodeNotFound(id) => write!(formatter, "episode not found: {id}"),
             Self::EpisodeRevoked(id) => write!(formatter, "episode decision is revoked: {id}"),
             Self::AuthenticatedDecisionRequired(id) => write!(

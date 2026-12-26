@@ -70,6 +70,13 @@ Non-goals include becoming a general state store, bypassing the Codex execution 
 
 ## 4. Internal architecture and component decomposition
 
+Converge one shared Encoder owner and bounded per-Cell Head path before structural
+Cell evolution. Feature snapshots bind actual input, model/preprocessing identity,
+scope and generation. Record logical Cell count separately from active concurrency;
+measure the 64/256/1024/4096 profiles with real backend-forward and resource evidence.
+A driver interface or deterministic fixture does not establish pretrained-model
+use or learned efficacy. Preserve the existing runtime and inference owners.
+
 The bounded components are:
 
 - `frozen encoder adapter`
@@ -95,8 +102,15 @@ Required targeted tests: zero-delta equivalence, wrong-base rejection, isolated 
 The shared contract and record design are in
 [DecisionCell mechanics](../../learning/NEURAL_BIOMIMICRY_SPEC.md);
 [organ composition](../../cns/TECHNICAL.md) defines the stable outer boundary.
-This target does not change the current native implementation, source status or
-product/activation evidence recorded below. No existing wire version is redefined.
+The semantic target remains incomplete as an end-to-end DecisionCell runtime.
+The current native source now includes an authority-free `CellStateSplitPlanV1`
+projection for sparse checkpoints. It binds validated parent/child identity,
+scope, generation and exact Q24 state partitions, and emits child payloads with
+parent-context and state digests. It does not publish a journal/CAS checkpoint,
+transfer parameter bundles, update routes, or grant topology/runtime authority;
+those remain owned by the migration, artifact and CNS boundaries. No existing
+wire version is redefined, and this source capability does not change the
+product/activation evidence recorded below.
 
 ### Capacity, depth and learning evidence target
 
@@ -477,3 +491,32 @@ The bootstrap source-location obligation for `neuron.runtime` is implemented by 
 - `codex-rs/hepta-neuron`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+### Shared Encoder and independent Cell heads
+
+`SharedEncoderOwnerV1::encode_for_cells` in
+`hepta-neuron/src/shared_encoder.rs` calls its driver once after request and
+Cell-list validation, validates the returned output, and shares one immutable
+feature slice across the admitted Cell IDs. Invalid requests make no driver
+call; this interface does not memoize across requests. `CellHeadV1::evaluate`
+in `hepta-neuron/src/cell_head.rs` checks Encoder identity, generation, Cell
+membership and feature width before evaluating each head's independent
+parameters and abstention threshold and producing its head/action-bound output.
+Both types are exported by `hepta-neuron/src/lib.rs`.
+
+The library caller `CellCircuitRoutePolicyV1` in
+`hepta-intelligence/src/cell_circuit_route.rs` evaluates its router and selected
+head against the same batch. Its result grants no effect or publication
+authority. `shared_encoder_tests.rs` exercises the driver seam with an explicit
+`FakeDriver`; those fixtures are not authenticated model-host execution.
+Multimodal stems bind ordered modality inputs and missing masks. The adapter
+`group_cell_observation_from_evidence_v1` in
+`hepta-intelligence/src/neuron_observation.rs` projects diagnostic Cell evidence
+to the Group NDU continuation gate, whose result always grants no authority.
+
+The driver trait and deterministic Q24 fixtures establish interfaces and fences.
+A production host must bind real model receipts and full scope/workspace/purpose,
+source frontier, model/adapter/tokenizer/normalizer/calibration and generation
+identity before reusing features across requests. Model throughput, trained
+critics, online learning and production Cell Split still require their separate
+execution and acceptance evidence.

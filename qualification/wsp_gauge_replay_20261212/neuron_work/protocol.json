@@ -1,0 +1,10 @@
+{
+  "purpose": "Historical EUR.USD mechanistic readout audit. No orders, no live update, no selection based on test outcomes.",
+  "parent": "R14/interaction/weights.npz edit arm reconstructed independently",
+  "training": "R13 T only. Earlier archive labels are already explored. No claim of fresh validation.",
+  "test": "R14/outtime N (late November), D (December subset of A), Y, W, X, Z, separate at shared dates",
+  "primary": "ridge_day_slot: constrain effective odd decision score p*O*(w+d_jr) to zero mean on every train day, slot, right. Average squared parent-suffix NDU difference error plus 0.5 times squared distance to initial weights. Training rows use complete three-lag feedback, all training rows enter constraints.",
+  "controls": ["keep", "orthogonal projection without labels", "unconstrained update", "gate-only constraint", "constraint by slot without day", "no continuation in target", "unclipped cash-only target", "16 subsets of four input families in odd scores", "same loss projected GD (16 steps and converged)", "three odd tanh L-BFGS networks on same target", "frozen T selected unconditional side per slot", "same executions with fixed Call, Put, reversed, and prior historical direction", "R14 causal T and joint"],
+  "path": "First-hit side and no-hit, reset and both barriers, separately predicted from T and tested on Y/W/X/Z known at 300s. Compare empirical, direct, GD and MLP. Include class for unavailable outcome and date-centered controls. Keep event grading distinct from the 250ms execution target.",
+  "evaluation": "Endogenous and frozen-entry policies. Prioritize zero holes and strictly positive joint minimum of NDU and cash bp/hour over 1/250/1000ms, 0/.1/.25/.5bp, dropping at most two dates, on all six panels. Report all failures. Exact clipping secant decomposition for nominal path differences. Always-wait baseline zero. Descriptive analyses only."
+}

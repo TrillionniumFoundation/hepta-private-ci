@@ -36,8 +36,6 @@ use super::support::FileSystemImplementation;
 use super::support::absolute_path;
 use super::support::create_file_system_context;
 #[cfg(windows)]
-use super::support::is_unsupported_restricted_token_host;
-#[cfg(windows)]
 use super::support::lock_elevated_sandbox_test_accounts;
 use super::support::read_only_sandbox;
 use super::support::workspace_write_sandbox;
@@ -162,10 +160,6 @@ async fn file_system_create_directory_creates_nested_directories(
             sandbox.as_ref(),
         )
         .await;
-    #[cfg(windows)]
-    if is_unsupported_restricted_token_host(&result) {
-        return Ok(());
-    }
     result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
     assert!(nested_dir.is_dir());
 
@@ -203,10 +197,6 @@ async fn file_system_write_file_writes_bytes(
             sandbox.as_ref(),
         )
         .await;
-    #[cfg(windows)]
-    if is_unsupported_restricted_token_host(&result) {
-        return Ok(());
-    }
     result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
     assert_eq!(std::fs::read(file_path)?, b"hello from trait");
 
@@ -281,6 +271,8 @@ async fn file_system_read_file_returns_bytes(
 async fn file_system_read_file_stream_returns_bounded_chunks(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -672,6 +664,8 @@ async fn file_system_walk_handles_invalid_roots_and_limits(
 async fn file_system_walk_honors_read_sandbox(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -774,10 +768,6 @@ async fn file_system_remove_no_follow_removes_file_and_empty_directory(
             sandbox.as_ref(),
         )
         .await;
-    #[cfg(windows)]
-    if is_unsupported_restricted_token_host(&result) {
-        return Ok(());
-    }
     result.with_context(|| format!("mode={implementation}, sandboxed={sandboxed}"))?;
     assert!(!file_path.exists());
 
@@ -867,6 +857,8 @@ async fn file_system_copy_rejects_directory_without_recursive(
 async fn file_system_sandboxed_metadata_and_read_allow_readable_root(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -1039,6 +1031,8 @@ pub(crate) async fn assert_sandboxed_canonicalize_resolves_directory_alias(
     implementation: FileSystemImplementation,
     create_directory_alias: impl FnOnce(&Path, &Path) -> Result<()>,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -1076,6 +1070,8 @@ pub(crate) async fn assert_sandboxed_canonicalize_resolves_directory_alias(
 async fn file_system_sandboxed_write_allows_additional_write_root(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 

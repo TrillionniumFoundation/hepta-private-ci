@@ -92,3 +92,38 @@ This candidate grants no model, provider, tool, network, filesystem, secret, Mat
 - **Source tests:** [codex-rs/hepta-control-plane/src/planner_tests.rs](../../../codex-rs/hepta-control-plane/src/planner_tests.rs), [codex-rs/hepta-control-plane/src/planner_journal_tests.rs](../../../codex-rs/hepta-control-plane/src/planner_journal_tests.rs), [codex-rs/hepta-control-plane/src/organ_runtime_tests.rs](../../../codex-rs/hepta-control-plane/src/organ_runtime_tests.rs), [codex-rs/hepta-control-plane/src/organ_wire_tests.rs](../../../codex-rs/hepta-control-plane/src/organ_wire_tests.rs), [codex-rs/hepta-control-plane/src/embodiment/io.rs](../../../codex-rs/hepta-control-plane/src/embodiment/io.rs). These are test identities, not execution receipts for this documentation revision.
 - **Implementation and operating references:** [docs/readiness/CONTROL_RUNTIME_EXECUTION.md](../../../docs/readiness/CONTROL_RUNTIME_EXECUTION.md), [codex-rs/hepta-control-plane/src/ORGAN_RUNTIME.md](../../../codex-rs/hepta-control-plane/src/ORGAN_RUNTIME.md), [codex-rs/hepta-control-plane/src/ORGAN_WIRE.md](../../../codex-rs/hepta-control-plane/src/ORGAN_WIRE.md), [docs/readiness/EMBODIED_TYPED_IO.md](../../../docs/readiness/EMBODIED_TYPED_IO.md).
 - **Remaining work:** Compose authenticated owner ports and durable product publication; a grant request remains DENY_ALL and the planner does not issue execution authority or an independent NDU convergence decision. Authenticated canonical producer wiring, durable stateful handoff, real simulator/HIL/device adapters and physical terminal reconciliation remain separate implementations and qualification.
+
+## 9. Restored typed global qualification source
+
+The missing qualification-host composition in Section 8 is supplied by
+GlobalControlHostV1 with the current PlannerStoreV1. The constructor accepts an
+already opened, host-provisioned signed store, Evidence, authority and issuer
+trust. There is no default-daemon constructor or additional independent planner
+path writer. Durable product publication and target-host qualification remain
+open.
+
+The global path binds actual Fleet endowments/essential floors and signed owner
+admission to the current NDU adapter. Exact resource reservations enter the sealed
+plan identity. One signed checkpoint publishes the complete decision envelope,
+operation result and optional selection. Full snapshots remain in the envelope.
+The mutable Result-returning committed_plan_receipt and selected_plan_digest
+queries replace the old journal accessor; no second operation or external effect
+is inferred from a returned digest.
+
+The explicit old-state import retains the existing legacy planner.lock, reads
+bounded private no-follow HCPSTR01/HCPSTR02 planner.state bytes, checks revocation
+floors and commits only through the signed store. Legacy state is not rewritten.
+The unrelated active.hcp format is not decoded as a legacy state. Store trust,
+identity, checkpoint anchors and production signing keys remain host inputs.
+
+CALLERS.toml records the exact source call sets and the empty product constructor
+set. The FinalUse bridge still requires independently signed authority, full
+request/expiry binding and a second live fence at the short local dispatch
+boundary. The current ControlRuntimeOwner and PlannerExecutionCoordinator
+publication state is not promoted by this qualification API.
+
+The original control-runtime-qualification checks are restored without reducing
+their trigger scope, 45-minute limit, source/merge split, seven-package all-target
+check, strict Clippy, six package tests or clean-state checks. Actual matching
+execution receipts and real-commit map identity validation are still required;
+these documents and restored workflow are source evidence only.

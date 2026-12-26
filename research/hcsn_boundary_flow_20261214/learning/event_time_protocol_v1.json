@@ -1,0 +1,102 @@
+{
+  "schema": "hcsn-first-event-discrete-adjoint-learning-protocol-v1",
+  "frozen_before_any_teacher_or_student_rollout": true,
+  "source_sha256": {
+    "smooth_receiver.py": "86d9ec6035fac70c15b773a1a5b4718af96306f6bc63d1c040bbce05e08f4152",
+    "causal_network.py": "61dce2d874fe94d7c9515a0a5496d04367bf8a0ee64cc1e4217bc4cf2b543826",
+    "confinement.py": "611ec6ee3006b4909648e70a3181f2c776b596504a5f223b844f82e76d47df3a",
+    "reference/liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "learning/event_time_learning.py": "ecf218a5ac84832961346b02ccc4655a9b99a7c6f7c247965f93f17659da32fa",
+    "learning/event_time_probe.py": "393bb301844918d661e5aa5d9cbaf0c0f276c78757710991185eb0b28eed1dc8",
+    "learning/make_event_time_payload.py": "79637922acea05e24b07a04d2568b65db40555b72b55feddbd97718154635524"
+  },
+  "graph": [
+    [
+      1.0
+    ]
+  ],
+  "message_noise": 0.0,
+  "fixed_parameters": {
+    "eta": 0.7,
+    "amplitude": 0.0004,
+    "ratio": 2.0
+  },
+  "teacher_gain": 0.18,
+  "initial_gain": 0.05,
+  "initial_state_policy": {
+    "margin": 0.05,
+    "z": 0.1,
+    "w": 0.1,
+    "recovery": "h=1.62*R(.05,.1,e), from the retained financial table",
+    "physical": "Generate a=.05+b(.1,e),h,z,w once at runtime without using teacher gain; hold that physical state fixed for every candidate."
+  },
+  "training_drives": [
+    -0.035,
+    -0.045
+  ],
+  "heldout_drives": [
+    -0.04,
+    -0.05
+  ],
+  "dt": 0.0078125,
+  "maximum_steps": 512,
+  "minimum_downward_speed": 0.0001,
+  "minimum_endpoint_fraction": 1e-09,
+  "event_contract": "First actual discrete pair x_n>0>=x_(n+1); t=n*dt+dt*x_n/(x_n-x_(n+1)). Require negative segment and actual left/interpolated/right RHS speeds, and a strictly interior endpoint fraction. Do not skip an unqualified first crossing to choose a later one.",
+  "gradient_check": {
+    "step": 1e-06,
+    "adjoint_forward_absolute_tolerance": 1e-10,
+    "event_gradient_absolute_tolerance": 1e-06,
+    "loss_gradient_absolute_tolerance": 1e-06,
+    "policy": "Fourth-order event-time differences at gains .05 and .18. Train inputs before optimization, heldout inputs only after it. All four perturbations must share the nominal first-crossing segment."
+  },
+  "optimizer": {
+    "outer_iterations": 16,
+    "gain_box": [
+      -0.5,
+      0.5
+    ],
+    "initial_step": 1.0,
+    "shrink": 0.5,
+    "armijo": 0.0001,
+    "maximum_backtracks": 12,
+    "stationary_tolerance": 1e-12,
+    "recomputed_loss_tolerance": 1e-12,
+    "policy": "Only the actual discrete adjoint loss gradient drives projected descent. Recompute candidate losses even across event segments. No-event/unqualified candidates are rejected and retained. A stationary iteration is a recorded no-op; exhausted search ends with a failed completion gate. No quality-based early stop or best-checkpoint selection."
+  },
+  "quality": {
+    "training_rmse_max": 1e-05,
+    "heldout_rmse_max": 2e-05,
+    "training_loss_fraction_max": 0.0001,
+    "gain_absolute_error_max": 0.0001
+  },
+  "continuous_reference": {
+    "ordinary": {
+      "method": "DOP853",
+      "rtol": 2e-11,
+      "atol": 2e-13,
+      "max_step": 0.03125
+    },
+    "refined": {
+      "method": "DOP853",
+      "rtol": 2e-12,
+      "atol": 2e-14,
+      "max_step": 0.015625
+    },
+    "refinement_error_max": 1e-08,
+    "discrete_time_error_max": 0.0001,
+    "policy": "After training only: the same complete finite-N6 continuous RHS, accepted-node first downward brackets and Brent roots of the dense solution. Separate binary64 continuous reference, not an interval proof and not the trained discrete gradient."
+  },
+  "heldout_policy": "All heldout labels, predictions and derivative diagnostics are generated only after fixed training has ended; they never affect Armijo, update count, parameter choice, or stopping.",
+  "loss": "Half the mean squared first-event-time error over the two training drives, in model-time units; no event-count surrogate or state-target objective.",
+  "cooperative_study_seconds": 550.0,
+  "execution": {
+    "cpu_cores": 1,
+    "numeric_threads": 1,
+    "memory_bytes": 2147483648,
+    "outer_limit_seconds": 600
+  },
+  "failure_policy": "All failed/no-event Armijo trials are retained. Every phase writes JSON/JSONL before proceeding. An exception or cooperative budget expiration yields an incomplete summary; the payload still packages available artifacts. No retries with changed data or thresholds.",
+  "scope": "One-cell actual smooth-saturated finite-N6 SSPRK3 first-event learning; gain-only, fixed teacher and initial state, fixed train/heldout drives. Local fixed-event-segment derivatives. Not a reset/refractory model, general event-sequence smoothness proof, natural-data task, model-size scaling result, or optimizer speed comparison."
+}

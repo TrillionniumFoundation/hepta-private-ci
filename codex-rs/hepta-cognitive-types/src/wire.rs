@@ -30,6 +30,19 @@ use crate::hnmf_learning::ReplaySelectionReceiptV1;
 use crate::hnmf_learning::SynapseV1;
 use crate::hnmf_learning::TopologyProposalV1;
 
+use crate::memory_cell::MemoryCellManifestV1;
+use crate::memory_cell::MemoryCellSplitProposalV1;
+use crate::memory_cell::MemoryCellTickInputV1;
+use crate::memory_cell::MemoryCellTickReceiptV1;
+use crate::memory_meta_network::MemoryCellNextSnapshotCandidateV1;
+use crate::memory_meta_network::MemoryMetaNetworkPolicyV1;
+use crate::memory_meta_network::MemoryMetaRouteReceiptV1;
+use crate::memory_meta_network::MemoryMetaRoutingCandidateV1;
+use crate::meta_network::MetaNetworkNextSnapshotCandidateV1;
+use crate::meta_network::MetaNetworkPlanV1;
+use crate::meta_network::MetaNetworkRouteReceiptV1;
+use crate::meta_network_evidence::MetaNetworkEvidenceCatalogV1;
+
 pub const COGNITIVE_WIRE_VERSION_V1: u32 = 1;
 const MAX_ENVELOPE_OVERHEAD_BYTES: usize = 1_024;
 const DIGEST_DOMAIN_V1: &[u8] = b"hepta.cognitive.contract.canonical-json.v1\0";
@@ -141,6 +154,93 @@ impl_contract!(
     "hepta.hnmf.forget-propagation-receipt.v1",
     65_536,
     ForgetPropagationReceiptV1::validate
+);
+
+impl_contract!(
+    MemoryCellManifestV1,
+    "MemoryCellManifestV1",
+    "hepta.memory-cell.manifest.v1",
+    65_536,
+    MemoryCellManifestV1::validate
+);
+impl_contract!(
+    MemoryCellTickInputV1,
+    "MemoryCellTickInputV1",
+    "hepta.memory-cell.tick-input.v1",
+    65_536,
+    MemoryCellTickInputV1::validate
+);
+impl_contract!(
+    MemoryCellTickReceiptV1,
+    "MemoryCellTickReceiptV1",
+    "hepta.memory-cell.tick-receipt.v1",
+    65_536,
+    MemoryCellTickReceiptV1::validate
+);
+impl_contract!(
+    MemoryCellSplitProposalV1,
+    "MemoryCellSplitProposalV1",
+    "hepta.memory-cell.split-proposal.v1",
+    262_144,
+    MemoryCellSplitProposalV1::validate
+);
+
+impl_contract!(
+    MemoryMetaNetworkPolicyV1,
+    "MemoryMetaNetworkPolicyV1",
+    "hepta.memory-meta.policy.v1",
+    32_768,
+    MemoryMetaNetworkPolicyV1::validate
+);
+impl_contract!(
+    MemoryMetaRoutingCandidateV1,
+    "MemoryMetaRoutingCandidateV1",
+    "hepta.memory-meta.routing-candidate.v1",
+    65_536,
+    MemoryMetaRoutingCandidateV1::validate
+);
+impl_contract!(
+    MemoryMetaRouteReceiptV1,
+    "MemoryMetaRouteReceiptV1",
+    "hepta.memory-meta.route-receipt.v1",
+    262_144,
+    MemoryMetaRouteReceiptV1::validate
+);
+impl_contract!(
+    MemoryCellNextSnapshotCandidateV1,
+    "MemoryCellNextSnapshotCandidateV1",
+    "hepta.memory-cell.next-snapshot-candidate.v1",
+    65_536,
+    MemoryCellNextSnapshotCandidateV1::validate
+);
+
+impl_contract!(
+    MetaNetworkEvidenceCatalogV1,
+    "MetaNetworkEvidenceCatalogV1",
+    "hepta.meta-network.evidence-catalog.v1",
+    65_536,
+    MetaNetworkEvidenceCatalogV1::validate
+);
+impl_contract!(
+    MetaNetworkPlanV1,
+    "MetaNetworkPlanV1",
+    "hepta.meta-network.route-plan.v1",
+    262_144,
+    MetaNetworkPlanV1::validate
+);
+impl_contract!(
+    MetaNetworkRouteReceiptV1,
+    "MetaNetworkRouteReceiptV1",
+    "hepta.meta-network.route-receipt.v1",
+    65_536,
+    MetaNetworkRouteReceiptV1::validate
+);
+impl_contract!(
+    MetaNetworkNextSnapshotCandidateV1,
+    "MetaNetworkNextSnapshotCandidateV1",
+    "hepta.meta-network.next-snapshot-candidate.v1",
+    32_768,
+    MetaNetworkNextSnapshotCandidateV1::validate
 );
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]

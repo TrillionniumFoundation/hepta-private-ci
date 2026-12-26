@@ -33,7 +33,11 @@ async fn hung_up_pty_write_remains_cancellable() -> anyhow::Result<()> {
     });
 
     let bytes = vec![b'x'; 1024 * 1024];
-    let result = tokio::time::timeout(Duration::from_millis(100), write_all(&io.fd, &bytes)).await;
+    let result = tokio::time::timeout(
+        Duration::from_millis(100),
+        write_all(&io.fd, &bytes, &io.diagnostics),
+    )
+    .await;
     let _ = settled_tx.send(());
     let needed_recovery = watchdog
         .join()

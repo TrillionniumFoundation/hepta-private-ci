@@ -39,11 +39,20 @@ const DEFAULT_CONTENTION_READERS: usize = 4;
 const DEFAULT_CONTENTION_ROUNDS: usize = 10;
 
 fn configured_count(name: &str, default: usize, maximum: usize) -> usize {
-    std::env::var(name)
-        .ok()
-        .and_then(|value| value.parse::<usize>().ok())
-        .filter(|value| *value > 0 && *value <= maximum)
-        .unwrap_or(default)
+    match std::env::var(name) {
+        Err(std::env::VarError::NotPresent) => default,
+        Err(_) => panic!("benchmark setting {name} is not valid Unicode"),
+        Ok(raw) => {
+            let value = raw
+                .parse::<usize>()
+                .unwrap_or_else(|_| panic!("benchmark setting {name} must be an integer"));
+            assert!(
+                (1..=maximum).contains(&value),
+                "benchmark setting {name} must be between 1 and {maximum}"
+            );
+            value
+        }
+    }
 }
 
 fn facts() -> KgFactSetDraft {

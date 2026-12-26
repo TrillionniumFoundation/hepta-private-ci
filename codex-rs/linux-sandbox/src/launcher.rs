@@ -12,6 +12,7 @@ use crate::bundled_bwrap;
 use crate::bundled_bwrap::BundledBwrapLauncher;
 use crate::exec_util::argv_to_cstrings;
 use crate::exec_util::make_files_inheritable;
+use crate::parent_lifecycle::ParentLiveness;
 use codex_sandboxing::find_system_bwrap_in_path;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
@@ -36,29 +37,51 @@ struct SystemBwrapCapabilities {
     supports_ro_bind_fd: bool,
 }
 
-pub(crate) fn exec_bwrap(mut argv: Vec<String>, mut preserved_files: Vec<File>) -> ! {
-    // This PID remains the outer Bubblewrap monitor across exec. Pass a stable
-    // identity into the namespace so its reaper can close the exec-time
-    // parent-death-signal race without relying on getppid(), which is zero
-    // when the parent is outside the PID namespace.
-    let launcher_pidfd = crate::parent_lifecycle::open_launcher_pidfd()
-        .unwrap_or_else(|error| panic!("failed to pin bubblewrap launcher lifetime: {error}"));
-    let command_separator = argv
-        .iter()
-        .position(|argument| argument == "--")
-        .unwrap_or_else(|| panic!("bubblewrap argv is missing its command separator"));
-    let inner_options = command_separator + 2;
-    if inner_options > argv.len() {
-        panic!("bubblewrap argv is missing its inner command");
+#[derive(Clone, Copy)]
+pub(crate) enum BwrapCommandRole {
+    SandboxReaper,
+    ProcMountProbe,
+}
+
+pub(crate) fn exec_bwrap(
+    mut argv: Vec<String>,
+    mut preserved_files: Vec<File>,
+    role: BwrapCommandRole,
+) -> ! {
+    if let BwrapCommandRole::SandboxReaper = role {
+        // This PID remains the outer Bubblewrap monitor across exec. Pass a stable
+        // identity into the namespace so its reaper can close the exec-time
+        // parent-death-signal race without relying on getppid(), which is zero
+        // when the parent is outside the PID namespace.
+        let launcher_pidfd = crate::parent_lifecycle::open_launcher_pidfd()
+            .unwrap_or_else(|error| panic!("failed to pin bubblewrap launcher lifetime: {error}"));
+        // Capture this same outer monitor after the optional cleanup fork. The
+        // proc descriptor stays unread until the inner reaper has re-armed.
+        let parent = ParentLiveness::capture_current_process()
+            .unwrap_or_else(|error| panic!("failed to capture original sandbox parent: {error}"));
+        let argument = parent
+            .inheritance_argument()
+            .unwrap_or_else(|error| panic!("failed to identify original sandbox parent: {error}"));
+        let command_separator = argv
+            .iter()
+            .position(|argument| argument == "--")
+            .unwrap_or_else(|| panic!("bubblewrap argv is missing its command separator"));
+        let inner_options = command_separator + 2;
+        if inner_options > argv.len() {
+            panic!("bubblewrap argv is missing its inner command");
+        }
+        argv.splice(
+            inner_options..inner_options,
+            [
+                "--launcher-pidfd".to_string(),
+                launcher_pidfd.as_raw_fd().to_string(),
+                "--parent-liveness".to_string(),
+                argument,
+            ],
+        );
+        preserved_files.push(launcher_pidfd);
+        preserved_files.push(parent.into_file());
     }
-    argv.splice(
-        inner_options..inner_options,
-        [
-            "--launcher-pidfd".to_string(),
-            launcher_pidfd.as_raw_fd().to_string(),
-        ],
-    );
-    preserved_files.push(launcher_pidfd);
     argv.insert(1, "--as-pid-1".to_string());
 
     match preferred_bwrap_launcher() {

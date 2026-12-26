@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "read-only panel/result/event/cost consistency; no candidate fit or certificate replay",
+  "selected_cases": 36,
+  "duplicate_cases": 0,
+  "omitted_original_refusals": 0,
+  "original_artifacts_unchanged": true,
+  "source_protocol_runner_hashes_match": true,
+  "phase_event_live_row_counts_match": true,
+  "cpu_accounting_sums_exactly": true,
+  "posthoc_results_sha256": "38182c144fee0d3b622f74068de48ef4149cde63595a3e3c0d101e6968741efd",
+  "cpu_seconds": 10.247996015,
+  "wall_seconds": 10.341100602,
+  "cost_cpu_seconds": {
+    "dual_refinement": 0.148201292,
+    "float_fallback": 0.012989966,
+    "original_refusal_reproduction": 0.104729065,
+    "state_reconstruction": 9.589390703
+  },
+  "other_cpu_seconds": 0.392684989,
+  "timing_limitations": [
+    "Input/source validation and data loading occur before started clock",
+    "Final JSON result serialization/write occurs after stopped clock",
+    "Only total wall time, not per-component wall time, was recorded"
+  ]
+}

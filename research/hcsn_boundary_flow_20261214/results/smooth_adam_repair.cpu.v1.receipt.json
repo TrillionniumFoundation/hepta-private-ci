@@ -1,0 +1,243 @@
+{
+  "schema": "hcsn.smooth-four-state-fixed128-repair.cpu.execution.v1",
+  "request_id": "hcsn-smooth-adam-repair-cpu-execute-20261214-v1",
+  "source_sha256": "4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb",
+  "source_bytes": 125408,
+  "protocol_sha256": "740305cceaf4a489ae34eae932293f612f8ca33001fd4c8acdc4eca2386d1c24",
+  "source_manifest_file_sha256": "0d45ffca4c46ec12815a5f05429fa2afe3cde50a98d2b4668f664670194d1e85",
+  "payload_manifest_file_sha256": "4155bd724e06f36d202ad5f5e6816c876c0e278ad0cb426bbc8f6cb14ca455b1",
+  "manifest_identity_note": "Same JSON object and individually verified embedded sources; archive key ordering changes runtime manifest byte serialization. Both byte identities were pinned before launch.",
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "numeric_threads": 1,
+  "memory_max_bytes": 2147483648,
+  "outer_limit_seconds": 600,
+  "internal_training_seconds": 210,
+  "internal_complete_seconds": 240,
+  "internal_payload_budget_seconds": 540,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json,ast,base64,zlib\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-smooth-adam-repair-20261214-v1.py\"\nraw=source.read_bytes()\nif source.is_symlink() or hashlib.sha256(raw).hexdigest()!=\"4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb\":raise RuntimeError(\"SOURCE_CHANGED\")\ntree=ast.parse(raw.decode())\npacked=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id==\"DATA\" for t in n.targets))\na=json.loads(zlib.decompress(base64.b64decode(packed)))\nif hashlib.sha256(base64.b64decode(a[\"files\"][\"learning/smooth_adam_repair_protocol_v1.json\"][\"base64\"])).hexdigest()!=\"740305cceaf4a489ae34eae932293f612f8ca33001fd4c8acdc4eca2386d1c24\":raise RuntimeError(\"PROTOCOL_CHANGED\")\nif hashlib.sha256((json.dumps(a[\"manifest\"],indent=2)+\"\\n\").encode()).hexdigest()!=\"4155bd724e06f36d202ad5f5e6816c876c0e278ad0cb426bbc8f6cb14ca455b1\":raise RuntimeError(\"MANIFEST_CHANGED\")\nfor name,item in a[\"files\"].items():\n if hashlib.sha256(base64.b64decode(item[\"base64\"])).hexdigest()!=item[\"sha256\"]:raise RuntimeError(\"EMBEDDED_SOURCE_CHANGED\")\noutput=root/\"hcsn_smooth_adam_repair_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_REPAIR_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb\",\"source_bytes\":125408,\"protocol_sha256\":\"740305cceaf4a489ae34eae932293f612f8ca33001fd4c8acdc4eca2386d1c24\",\"runtime_manifest_sha256\":\"4155bd724e06f36d202ad5f5e6816c876c0e278ad0cb426bbc8f6cb14ca455b1\",\"embedded_files_verified\":len(a[\"files\"]),\"fixed_updates\":128,\"device\":\"cpu\",\"external_timeout_seconds\":600}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797256136883,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a274d048b3-10ced-1956b",
+      "idempotency_key": "hcsn-smooth-adam-repair-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274d048b3-10ced-1956b",
+      "request_digest": "aea852d250ad2c396bfae1988be51480711efc761137257f5a4d85f774dad420",
+      "request_fingerprint": 12585400221936988000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a274d048b3-10ced-1956b"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a274d048b3-10ced-1956b"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797256233100,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a274d048b3-10ced-1956b",
+    "launch_nonce": "12c429c148b30000ba6f7694b9a032d3",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 14995,
+        "stored": 14995
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_upload": {
+    "mode": 384,
+    "sha256": "4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb",
+    "size": 125408,
+    "version": "66306:45419221:125408:1797256116368849190:1797256116369269619",
+    "written": 125408
+  },
+  "source_readback": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-smooth-adam-repair-20261214-v1.py",
+    "sha256": "4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb",
+    "size": 125408,
+    "version": "66306:45419221:125408:1797256116368849190:1797256116369269619"
+  },
+  "embedded_files_verified": 16,
+  "execution_count": 1,
+  "other_own_runtime_work_parallel": false,
+  "artifacts": [
+    {
+      "name": "result",
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_adam_repair_v1/smooth_adam_repair.cpu.v1.json",
+      "size": 187558,
+      "version": "66306:46674026:187558:1797256233040267626:1797256233040267626",
+      "sha256": "962064ce88cce9aae7d36229f4269e3e8ad04df522a7f80365d872ac2a4a41b6",
+      "chunks": [
+        {
+          "offset": 0,
+          "next_offset": 65536,
+          "sha256": "53955a395c4601e4d46fba76a12e8b0a3be9960464195b77a79a50826f35c827"
+        },
+        {
+          "offset": 65536,
+          "next_offset": 131072,
+          "sha256": "e2c7e615747eb4827bb629cc589c305b03a0d99ee28cda47ee983d0a2aad5371"
+        },
+        {
+          "offset": 131072,
+          "next_offset": 187558,
+          "sha256": "472cec08070618cbc345b8f4110a26f6b4f9f48e4ef533c124b5b7ef5d666375"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_adam_repair_v1/smooth_adam_repair.cpu.v1.progress.jsonl",
+      "size": 137661,
+      "version": "66306:46722875:137661:1797256229791267648:1797256229791267648",
+      "sha256": "5363a529e794b0134efd0016ff6304c0462f371ab9cbf24f7ab1499addda562f",
+      "chunks": [
+        {
+          "offset": 0,
+          "next_offset": 65536,
+          "sha256": "89150498eb06b321dc9cca16e9a9b77cbd061ff49de6728ad868d008853aca46"
+        },
+        {
+          "offset": 65536,
+          "next_offset": 131072,
+          "sha256": "ad6365ffd791695acc793259154f41bd16969c6bf5e964c851762acc2b04f3af"
+        },
+        {
+          "offset": 131072,
+          "next_offset": 137661,
+          "sha256": "106ac564eb1443ebf18350f6bb284390afbe95463a131833883942eb5e518ceb"
+        }
+      ]
+    },
+    {
+      "name": "manifest",
+      "chunk_sha256": "4155bd724e06f36d202ad5f5e6816c876c0e278ad0cb426bbc8f6cb14ca455b1",
+      "eof": true,
+      "next_offset": 1998,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_adam_repair_v1/payload_manifest.json",
+      "size": 1998,
+      "version": "66306:46722874:1998:1797256138648633184:1797256138648633184"
+    },
+    {
+      "name": "completed",
+      "chunk_sha256": "de1e8f48955e11f65a401369bf7b9079b0b5e105bba51aa27fed3268b873cb7b",
+      "eof": true,
+      "next_offset": 590,
+      "offset": 0,
+      "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_smooth_adam_repair_v1/payload_completed.json",
+      "size": 590,
+      "version": "66306:46674034:590:1797256233041974298:1797256233041974298"
+    },
+    {
+      "name": "smooth_adam_repair.cpu.v1.stdout.txt",
+      "size": 14995,
+      "sha256": "2ec4869e5c69356009a600807d0eb81e30954ce812e295a72032fef15f532b45"
+    },
+    {
+      "name": "smooth_adam_repair.cpu.v1.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_artifacts_complete_and_sha256_verified": true,
+  "collection_errors": [],
+  "scientific_execution_repeated": false,
+  "retuned_after_this_result": false,
+  "repair_policy": "Post-failure changed stopping rule, prospectively frozen fixed 128 updates and final-only selection; same training teacher and Adam schedule. Original six-update quality failure is retained. New twelve heldout trajectories are first evaluated after optimization.",
+  "scope": "Four shared parameters in the actual four-state finite-N6 SSPRK graph, same-model full trajectory supervision. This run is not a matched-quality optimizer speed comparison, natural-data task, or foundation-model result.",
+  "scientific_status": "pass",
+  "scientific_pass": true,
+  "checks": {
+    "actual_program_gradient_preflight": true,
+    "all_128_fixed_updates_completed": true,
+    "only_final_update_selected": true,
+    "initial_forward_adjoint": true,
+    "final_forward_adjoint": true,
+    "train_absolute": true,
+    "train_relative": true,
+    "new_heldout_absolute": true,
+    "new_heldout_relative": true,
+    "unchanged_train_teacher_byte_identity": true,
+    "derivative_step_accounting": true,
+    "primal_step_accounting": true,
+    "method_complete_budget": true,
+    "whole_payload_budget": true
+  },
+  "iterations_completed": 128,
+  "selected_update": 128,
+  "original_failure_replaced": false,
+  "same_quality_optimizer_speed_comparison_performed": false,
+  "payload_completed": {
+    "payload_sha256": "4104b6ada4160c7fda5b72d9c8122152471f1b3e5a8c04e9b554d0d9d8a406cb",
+    "protocol_sha256": "740305cceaf4a489ae34eae932293f612f8ca33001fd4c8acdc4eca2386d1c24",
+    "payload_seconds": 94.40224979806226,
+    "runner_exit_code": 0,
+    "outputs_sha256": {
+      "payload_manifest.json": "4155bd724e06f36d202ad5f5e6816c876c0e278ad0cb426bbc8f6cb14ca455b1",
+      "smooth_adam_repair.cpu.v1.json": "962064ce88cce9aae7d36229f4269e3e8ad04df522a7f80365d872ac2a4a41b6",
+      "smooth_adam_repair.cpu.v1.progress.jsonl": "5363a529e794b0134efd0016ff6304c0462f371ab9cbf24f7ab1499addda562f"
+    }
+  }
+}

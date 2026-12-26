@@ -1,0 +1,56 @@
+{
+  "schema": "hcsn-moving-boundary-independent-arithmetic-review-v1",
+  "review_source_sha256": "1350ccc720cef473d7084a001770ba9f54f035d74e8fd9e781dd70c4e2a1a1ac",
+  "protocol_sha256": "6a358bfe3cac38e2d013d95df5c0ba60274ff648b010ce2a0cea94a1a7457795",
+  "result_sha256": "92590b010d58314de65a43635078b010553256dbd53a67864af732b2b1177dd1",
+  "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+  "exact_value_matches": {
+    "beta_liquidity_derivative_abs": true,
+    "boundary_z_abs_whole_box": true,
+    "z_speed_abs_whole_box": true,
+    "boundary_speed_abs_whole_box": true,
+    "boundary_speed_abs_fixed_encoder": true
+  },
+  "independent_values": {
+    "beta_liquidity_derivative_abs": {
+      "numerator": "175511314429774957227137591013",
+      "denominator": "20282409603651688438345760768",
+      "display_only": 8.653375898600112
+    },
+    "boundary_z_abs_whole_box": {
+      "numerator": "99151876666871759475510831518641471716150615",
+      "denominator": "23384026197294467460446391462771042436480237568",
+      "display_only": 0.004240154190314055
+    },
+    "z_speed_abs_whole_box": {
+      "numerator": "126562235926786417680823324990505",
+      "denominator": "40564819207303340847894502572032",
+      "display_only": 3.1199999999999997
+    },
+    "boundary_speed_abs_whole_box": {
+      "numerator": "12548883207296252920023969517890293177703298742258905419610072131150024910575",
+      "denominator": "948568795032095115408226857648664924478209183744386051771999732585714392498176",
+      "display_only": 0.01322928107377985
+    },
+    "boundary_speed_abs_fixed_encoder": {
+      "numerator": "95610538722257170246396722317682583568648450214220032961647282378496270873449",
+      "denominator": "15177100720513521846531629722378638791651346939910176828351995721371430279970816",
+      "display_only": 0.006299657654180881
+    }
+  },
+  "checks": {
+    "source_identity": true,
+    "protocol_identity": true,
+    "original_exact_checks": true,
+    "independent_fraction_values": true,
+    "z_domain_is_twice_margin_domain": true,
+    "zero_simulated_trajectories": true,
+    "zero_new_training": true,
+    "debt_loss_not_identified_as_probability": true,
+    "no_stochastic_domain_claim": true
+  },
+  "pass": true,
+  "simulated_trajectories": 0,
+  "gaussian_endpoints_recomputed": false,
+  "scope": "Independent exact rational arithmetic for fixed-along-path amplitude and the stated deterministic z/x domain. Pathwise comparison and stopped-Ito signs are independently reviewed in MOVING_BOUNDARY_REVIEW_ZH.md. Floating Gaussian illustrations are not converted into interval endpoint enclosures."
+}

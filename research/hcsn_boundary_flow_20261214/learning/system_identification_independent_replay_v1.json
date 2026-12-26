@@ -1,0 +1,211 @@
+{
+  "schema": "hcsn-independent-system-identification-replay-v1",
+  "replay_agrees": true,
+  "source_sha256": {
+    "result": "fa649e5a5bd1ea11cf0d77f0428fa27aa663ff171aed7d19353548fd418ce984",
+    "protocol": "d283cf7eb81f863dee588a674aff779ac66fa037db76f94c7a417625e41d47c0",
+    "analytic_field": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443",
+    "review_script": "0a2a403df7ad0190849f6a6f5881c0fa25b2eb52d97a9190b464b95bdc5c4b14"
+  },
+  "replayed_metrics": {
+    "train": {
+      "baseline": {
+        "normalized_mse": 0.0019292787198984306,
+        "normalized_rmse": 0.04392355541049051,
+        "physical_channel_rmse": [
+          0.09544155283852786,
+          0.0007084611029855823,
+          0.05184707855788919
+        ],
+        "physical_channel_max_abs": [
+          0.31306894917930195,
+          0.0028075031292813524,
+          0.19804946502045662
+        ]
+      },
+      "final": {
+        "normalized_mse": 1.0590403759533878e-08,
+        "normalized_rmse": 0.00010290968739401495,
+        "physical_channel_rmse": [
+          0.00022426167053385697,
+          3.7108396591371614e-06,
+          0.0001164677241662398
+        ],
+        "physical_channel_max_abs": [
+          0.0007408672027824914,
+          1.6949785877073964e-05,
+          0.00041272193949426494
+        ]
+      }
+    },
+    "heldout": {
+      "baseline": {
+        "normalized_mse": 0.0008159594094898578,
+        "normalized_rmse": 0.028565003229298922,
+        "physical_channel_rmse": [
+          0.05477172587790655,
+          0.0003803698722697402,
+          0.0674352751017845
+        ],
+        "physical_channel_max_abs": [
+          0.17475004586958204,
+          0.001448542088289595,
+          0.2521514534443855
+        ]
+      },
+      "final": {
+        "normalized_mse": 1.0574822019345726e-08,
+        "normalized_rmse": 0.00010283395363082042,
+        "physical_channel_rmse": [
+          0.0002236974359312137,
+          2.1342050154566574e-06,
+          0.00011951354202514893
+        ],
+        "physical_channel_max_abs": [
+          0.0007389657385540038,
+          7.301073378873646e-06,
+          0.00035871498034978355
+        ]
+      }
+    }
+  },
+  "metric_comparisons": [
+    {
+      "panel": "train",
+      "stage": "baseline",
+      "metric": "normalized_mse",
+      "absolute_difference": 2.8189256484623115e-18
+    },
+    {
+      "panel": "train",
+      "stage": "baseline",
+      "metric": "normalized_rmse",
+      "absolute_difference": 2.7755575615628914e-17
+    },
+    {
+      "panel": "train",
+      "stage": "baseline",
+      "metric": "physical_channel_rmse",
+      "absolute_difference": 5.551115123125783e-17
+    },
+    {
+      "panel": "train",
+      "stage": "baseline",
+      "metric": "physical_channel_max_abs",
+      "absolute_difference": 3.3306690738754696e-16
+    },
+    {
+      "panel": "train",
+      "stage": "final",
+      "metric": "normalized_mse",
+      "absolute_difference": 3.680953725860973e-21
+    },
+    {
+      "panel": "train",
+      "stage": "final",
+      "metric": "normalized_rmse",
+      "absolute_difference": 1.7889335846010823e-17
+    },
+    {
+      "panel": "train",
+      "stage": "final",
+      "metric": "physical_channel_rmse",
+      "absolute_difference": 4.3503612170980865e-17
+    },
+    {
+      "panel": "train",
+      "stage": "final",
+      "metric": "physical_channel_max_abs",
+      "absolute_difference": 3.3306690738754696e-16
+    },
+    {
+      "panel": "heldout",
+      "stage": "baseline",
+      "metric": "normalized_mse",
+      "absolute_difference": 4.336808689942018e-19
+    },
+    {
+      "panel": "heldout",
+      "stage": "baseline",
+      "metric": "normalized_rmse",
+      "absolute_difference": 6.938893903907228e-18
+    },
+    {
+      "panel": "heldout",
+      "stage": "baseline",
+      "metric": "physical_channel_rmse",
+      "absolute_difference": 2.7755575615628914e-17
+    },
+    {
+      "panel": "heldout",
+      "stage": "baseline",
+      "metric": "physical_channel_max_abs",
+      "absolute_difference": 1.6653345369377348e-16
+    },
+    {
+      "panel": "heldout",
+      "stage": "final",
+      "metric": "normalized_mse",
+      "absolute_difference": 5.558653716356346e-22
+    },
+    {
+      "panel": "heldout",
+      "stage": "final",
+      "metric": "normalized_rmse",
+      "absolute_difference": 2.6969529040576923e-18
+    },
+    {
+      "panel": "heldout",
+      "stage": "final",
+      "metric": "physical_channel_rmse",
+      "absolute_difference": 9.351243737687476e-18
+    },
+    {
+      "panel": "heldout",
+      "stage": "final",
+      "metric": "physical_channel_max_abs",
+      "absolute_difference": 1.1102230246251565e-16
+    }
+  ],
+  "gradient_comparisons": [
+    {
+      "coordinate": "raw_parameter_0",
+      "analytic_forward_gradient": -0.003147872396867478,
+      "torch_gradient": -0.003147872396867477,
+      "absolute_difference": 8.673617379884035e-19,
+      "torch_finite_difference_budget_fraction": 2.1527247831011043e-05
+    },
+    {
+      "coordinate": "raw_parameter_1",
+      "analytic_forward_gradient": -9.242931528855952e-05,
+      "torch_gradient": -9.242931528855948e-05,
+      "absolute_difference": 4.0657581468206416e-20,
+      "torch_finite_difference_budget_fraction": 4.473999669124949e-06
+    },
+    {
+      "coordinate": "raw_parameter_2",
+      "analytic_forward_gradient": -0.0004797677241804603,
+      "torch_gradient": -0.0004797677241804602,
+      "absolute_difference": 1.0842021724855044e-19,
+      "torch_finite_difference_budget_fraction": 2.9374122196987022e-06
+    },
+    {
+      "coordinate": "fixed_physical_initial_a_0_0",
+      "analytic_forward_gradient": 0.000398835176926508,
+      "torch_gradient": 0.00039883517692650985,
+      "absolute_difference": 1.8431436932253575e-18,
+      "torch_finite_difference_budget_fraction": 6.294580051205146e-05
+    }
+  ],
+  "quality_checks": {
+    "train_relative_quality": true,
+    "train_absolute_quality": true,
+    "heldout_relative_quality": true,
+    "heldout_absolute_quality": true
+  },
+  "expected_rhs_calls": 27456,
+  "expected_strict_state_checks": 36751,
+  "replay_only_wall_seconds": 2.3984890280007676,
+  "training_reexecuted": false,
+  "scope": "Independent numeric replay of fixed teacher/baseline/final model trajectories and initial objective gradients. Does not establish uniqueness, natural-data generalization or comparative training speed."
+}

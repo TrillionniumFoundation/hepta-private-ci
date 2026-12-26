@@ -108,8 +108,30 @@ impl FeatureCacheV1 {
             if existing.generation() == snapshot.generation() && existing != &snapshot {
                 return Err(CellWorkerError::FeatureSnapshotConflict);
             }
-        } else if self.entries.len() >= MAX_INDEX_ENTRIES {
+        }
+        // Advancing a scope makes all its older feature snapshots unreadable.
+        // Reclaim their slots at admission, not only on explicit cutovers:
+        // otherwise repeated encoder/input rotations exhaust the bounded cache.
+        let advances_scope = self
+            .scope_high_watermarks
+            .get(&scope_id)
+            .is_some_and(|previous| previous.get() < generation.get());
+        // Capacity validation must happen before touching entries or fences.
+        // A full cache may reuse retired keys within this scope, but must not
+        // evict another scope's live features to admit a new key.
+        if !self.entries.contains_key(&key)
+            && self.entries.len() >= MAX_INDEX_ENTRIES
+            && !(advances_scope
+                && self.entries.iter().any(|(cached_key, cached)| {
+                    cached_key.scope_id == scope_id && cached.generation().get() < generation.get()
+                }))
+        {
             return Err(CellWorkerError::IndexCapacity);
+        }
+        if advances_scope {
+            self.entries.retain(|cached_key, cached| {
+                cached_key.scope_id != scope_id || cached.generation() == generation
+            });
         }
         self.entries.insert(key, snapshot);
         self.scope_high_watermarks.insert(scope_id, generation);
@@ -173,16 +195,29 @@ impl FeatureCacheV1 {
 
     /// A globally coordinated cutover; callers with independent scope
     /// generations must use `invalidate_scope_generation` instead.
-    pub fn invalidate_generation(&mut self, generation: Generation) {
-        // Keep a monotone floor. Clearing an entry is not permission to
-        // reintroduce an older snapshot under the same or another cache key.
-        self.minimum_generation = Some(
-            self.minimum_generation
-                .filter(|minimum| minimum.get() > generation.get())
-                .unwrap_or(generation),
-        );
+    pub fn try_invalidate_generation(
+        &mut self,
+        generation: Generation,
+    ) -> Result<(), CellWorkerError> {
+        if self
+            .minimum_generation
+            .is_some_and(|minimum| generation.get() < minimum.get())
+            || self
+                .scope_high_watermarks
+                .values()
+                .any(|current| generation.get() < current.get())
+        {
+            return Err(CellWorkerError::StaleFeatureGeneration);
+        }
+        self.minimum_generation = Some(generation);
         self.entries
             .retain(|_, snapshot| snapshot.generation() == generation);
+        Ok(())
+    }
+
+    /// Compatibility entry point: reject a stale cutover without changing the cache.
+    pub fn invalidate_generation(&mut self, generation: Generation) {
+        let _ = self.try_invalidate_generation(generation);
     }
 
     #[must_use]
@@ -283,11 +318,21 @@ pub struct SharedWorkerBatchV1 {
     pub group_digest: Digest32,
 }
 
+/// Commit counters require independently verified terminal and durable effects.
+/// This scheduling-only pool leaves both committed counters at zero; callers
+/// measuring queue service must use `SharedWorkerPoolV1::scheduling_metrics`.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GroupCommitMetricsV1 {
     pub groups_committed: u64,
     pub activations_committed: u64,
     pub dropped_requests: u64,
+}
+
+/// Queue-service counters; dequeuing is neither execution nor a durable commit.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct GroupSchedulingMetricsV1 {
+    pub groups_dequeued: u64,
+    pub activations_dequeued: u64,
 }
 
 /// One in-process worker pool shared by many logical cells.
@@ -296,6 +341,7 @@ pub struct SharedWorkerPoolV1 {
     queue: FairCellQueueV1,
     maximum_batch: usize,
     metrics: GroupCommitMetricsV1,
+    scheduling_metrics: GroupSchedulingMetricsV1,
 }
 
 impl SharedWorkerPoolV1 {
@@ -314,6 +360,7 @@ impl SharedWorkerPoolV1 {
                 activations_committed: 0,
                 dropped_requests: 0,
             },
+            scheduling_metrics: GroupSchedulingMetricsV1::default(),
         })
     }
 
@@ -329,10 +376,15 @@ impl SharedWorkerPoolV1 {
         let requests = self.queue.drain_batch_same_generation(self.maximum_batch);
         let group_digest = digest_batch(&requests);
         if !requests.is_empty() {
-            self.metrics.groups_committed = self.metrics.groups_committed.saturating_add(1);
-            self.metrics.activations_committed = self
-                .metrics
-                .activations_committed
+            // A queue drain is neither backend execution nor durable commit.
+            // Failed, cancelled or lost batches must not inflate success metrics.
+            self.scheduling_metrics.groups_dequeued = self
+                .scheduling_metrics
+                .groups_dequeued
+                .saturating_add(/*rhs*/ 1);
+            self.scheduling_metrics.activations_dequeued = self
+                .scheduling_metrics
+                .activations_dequeued
                 .saturating_add(requests.len() as u64);
         }
         SharedWorkerBatchV1 {
@@ -344,6 +396,12 @@ impl SharedWorkerPoolV1 {
     #[must_use]
     pub const fn metrics(&self) -> &GroupCommitMetricsV1 {
         &self.metrics
+    }
+
+    /// Observe queue service separately from terminal and durable effects.
+    #[must_use]
+    pub const fn scheduling_metrics(&self) -> &GroupSchedulingMetricsV1 {
+        &self.scheduling_metrics
     }
 }
 

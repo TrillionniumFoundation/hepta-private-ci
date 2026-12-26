@@ -48,7 +48,9 @@ pub fn select_portfolio_audited(
     let mut steps = 0_usize;
 
     while selected.len() < budget.maximum_selected_factors && steps < MAX_POLICY_MARGINAL_STEPS {
-        steps = steps.checked_add(1).ok_or(PolicyError::Arithmetic)?;
+        steps = steps
+            .checked_add(/*rhs*/ 1)
+            .ok_or(PolicyError::Arithmetic)?;
         let mut best: Option<PackageEvaluation> = None;
         for root in &interactions.candidate_factor_ids {
             if selected.contains(root) || !price_map.contains_key(root) {
@@ -56,13 +58,15 @@ pub fn select_portfolio_audited(
             }
             let evaluation = evaluate_package(
                 root,
-                &selected,
-                &price_map,
-                &constraint_index,
-                &interaction_index,
-                interactions.missing_interaction_policy,
-                budget,
-                used_tokens,
+                &PackageEvalContext {
+                    selected: &selected,
+                    price_map: &price_map,
+                    constraints: &constraint_index,
+                    interactions: &interaction_index,
+                    missing_policy: interactions.missing_interaction_policy,
+                    budget,
+                    used_tokens,
+                },
             )?;
             let Some(evaluation) = evaluation else {
                 continue;
@@ -117,9 +121,10 @@ pub fn select_portfolio_audited(
         budget,
         used_tokens,
     )?;
-    let priced_count = u32::try_from(pricing.receipts.len()).map_err(|_| PolicyError::Arithmetic)?;
-    let unavailable_pricing_count = u32::try_from(pricing.unavailable.len())
-        .map_err(|_| PolicyError::Arithmetic)?;
+    let priced_count =
+        u32::try_from(pricing.receipts.len()).map_err(|_| PolicyError::Arithmetic)?;
+    let unavailable_pricing_count =
+        u32::try_from(pricing.unavailable.len()).map_err(|_| PolicyError::Arithmetic)?;
     let audit_digest = digest_portfolio_audit(
         &receipt,
         pricing.complete_eligible_set_digest,

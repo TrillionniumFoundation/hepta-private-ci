@@ -42,6 +42,13 @@ mod tests {
     }
 
     fn evaluate_expression(expression: &str) -> String {
+        // The Windows sandbox-enabled prebuilt V8 artifact initializes a
+        // process-wide configurable address-space pool on the first isolate.
+        // Keep these independent smoke tests from racing that initialization
+        // in Rust's default multi-threaded test harness. This protects only
+        // the test helper; no production V8 concurrency is disabled or waived.
+        static V8_SMOKE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _guard = V8_SMOKE_LOCK.lock().expect("V8 smoke lock");
         initialize_v8();
 
         let isolate = &mut v8::Isolate::new(Default::default());
@@ -68,7 +75,24 @@ mod tests {
 
     #[test]
     fn sandbox_feature_matches_linked_v8() {
-        assert_eq!(super::linked_v8_has_sandbox(), cfg!(feature = "sandbox"));
+        let linked_has_sandbox = super::linked_v8_has_sandbox();
+        // Other workspace members can enable the shared dependency feature
+        // without enabling this crate's forwarding feature.
+        if cfg!(feature = "sandbox") {
+            assert!(
+                linked_has_sandbox,
+                "the sandbox feature requires sandbox-enabled V8"
+            );
+        }
+        // Artifact canaries provide an explicit expectation for both variants.
+        if let Some(expected) = std::env::var_os("SANDBOX") {
+            let expected = expected
+                .into_string()
+                .expect("SANDBOX must be valid Unicode")
+                .parse::<bool>()
+                .expect("SANDBOX must be exactly true or false");
+            assert_eq!(linked_has_sandbox, expected);
+        }
     }
 
     #[test]

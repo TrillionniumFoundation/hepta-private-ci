@@ -19,8 +19,14 @@ import re
 import subprocess
 from pathlib import Path
 
-from hepta_module_source_roots import _path as checked_source_path
-from hepta_module_source_roots import resolve_source_roots
+try:
+    from scripts.hepta_module_source_roots import _path as checked_source_path
+    from scripts.hepta_module_source_roots import resolve_source_roots
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from hepta_module_source_roots import _path as checked_source_path
+    from hepta_module_source_roots import resolve_source_roots
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -656,6 +662,15 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         verify_source_identity(
             row, resolve_source_roots(ROOT, module), current_source_base()
         )
+        manifest = row.get("exactSourceEvidence")
+        if (
+            isinstance(manifest, dict)
+            and manifest.get("kind") == "path_blob_manifest_v1"
+        ):
+            manifest_failures = []
+            validate_path_blob_manifest(row, module["id"], manifest_failures)
+            if manifest_failures:
+                raise SourceDrift("; ".join(manifest_failures))
     roots = [x["path"] for x in module["rootBindings"]]
     declared = row.get("declaredRoots", row.get("sourceRoot", roots))
     if isinstance(declared, str):
@@ -800,10 +815,14 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         migrated["sourceObjects"] = current_source_objects(migrated)
     evidence = migrated.get("exactSourceEvidence")
     if isinstance(evidence, dict) and evidence.get("kind") == "path_blob_manifest_v1":
-        evidence["entries"] = [
-            {**entry, "blobSha": git("rev-parse", f"HEAD:{entry['path']}")}
-            for entry in evidence.get("entries", [])
-        ]
+        # Keep the loaded row unchanged so a manifest-only update is written.
+        migrated["exactSourceEvidence"] = {
+            **evidence,
+            "entries": [
+                {**entry, "blobSha": git("rev-parse", f"HEAD:{entry['path']}")}
+                for entry in evidence.get("entries", [])
+            ],
+        }
     return migrated
 
 
@@ -1301,6 +1320,7 @@ def public_rust_functions(root: str) -> set[str]:
 
 def verify(
     *,
+    selected_modules: list[str] | None = None,
     require_current_source: bool = True,
     expected_sha: str | None = None,
     expected_tree: str | None = None,
@@ -1340,6 +1360,21 @@ def verify(
         ids = [module["id"] for module in modules]
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate module identity")
+        if selected_modules is not None:
+            if (
+                not isinstance(selected_modules, list)
+                or not selected_modules
+                or any(not isinstance(mid, str) or not mid for mid in selected_modules)
+                or len(set(selected_modules)) != len(selected_modules)
+            ):
+                raise ValueError(
+                    "module selection must contain distinct nonempty identities"
+                )
+            unknown = set(selected_modules) - set(ids)
+            if unknown:
+                raise ValueError("unknown modules: " + ", ".join(sorted(unknown)))
+            selected = set(selected_modules)
+            modules = [module for module in modules if module["id"] in selected]
         lanes = lane_by_module()
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"FAIL_HEPTA_IMPLEMENTATION_MAPS: {exc}") from exc
@@ -1543,6 +1578,17 @@ def verify(
                     local = checked_source_path(ROOT, source)
                     if not local.is_file():
                         raise ValueError(f"missing product caller source {source}")
+                    if "blobSha" in caller:
+                        blob = caller["blobSha"]
+                        if (
+                            not isinstance(blob, str)
+                            or re.fullmatch(r"[0-9a-f]{40}", blob) is None
+                        ):
+                            raise ValueError(f"invalid product caller blob: {source}")
+                        if profile == "qualification" and (
+                            git("rev-parse", f"{candidate['commit']}:{source}") != blob
+                        ):
+                            raise ValueError(f"product caller blob drift: {source}")
                     if isinstance(symbol, str) and symbol:
                         if symbol.rsplit("::", 1)[-1] not in local.read_text(
                             encoding="utf-8"
@@ -1584,6 +1630,8 @@ def verify(
                 "productionImplementationProved": False,
                 "candidateSource": candidate,
                 "verificationProfile": profile,
+                "moduleSelection": "all" if selected_modules is None else "explicit",
+                "selectedModules": [module["id"] for module in modules],
                 "currentSourceIdentityRequired": profile == "qualification",
                 "historicalEvidenceRevalidated": profile == "qualification",
                 "candidateBoundMaps": candidate_bound_maps,
@@ -1608,7 +1656,7 @@ def main():
         "--module",
         action="append",
         dest="modules",
-        help="rebind only this module (repeatable; migrate only)",
+        help="select only this module (repeatable; migrate or verify)",
     )
     parser.add_argument(
         "--require-current-source",
@@ -1634,8 +1682,8 @@ def main():
         parser.error("--require-current-source requires the qualification profile")
     if args.require_current_source and args.command != "verify":
         parser.error("--require-current-source applies only to verify")
-    if args.modules is not None and args.command != "migrate":
-        parser.error("--module applies only to migrate")
+    if args.modules is not None and args.command not in {"migrate", "verify"}:
+        parser.error("--module applies only to migrate or verify")
     if (
         args.expected_sha is not None or args.expected_tree is not None
     ) and args.command != "verify":
@@ -1646,6 +1694,7 @@ def main():
         {
             "generate": generate,
             "verify": lambda: verify(
+                selected_modules=args.modules,
                 expected_sha=args.expected_sha,
                 expected_tree=args.expected_tree,
                 profile=args.profile,

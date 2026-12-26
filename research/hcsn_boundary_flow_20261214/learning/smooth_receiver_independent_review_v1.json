@@ -1,0 +1,177 @@
+{
+  "schema": "hcsn-smooth-receiver-independent-review-v1",
+  "audit_pass": true,
+  "checks": {
+    "all_high_precision_scalars": true,
+    "all_high_precision_local_derivatives": true,
+    "exact_bound_identities": true
+  },
+  "official_scientific_outcome": "pass",
+  "official_theory_status": "pass",
+  "mpmath_precision_digits": 90,
+  "high_precision_scalar_review": [
+    {
+      "amplitude": 0.0003,
+      "metrics": {
+        "boundary_endpoints_max_error": 4.440892098500626e-16,
+        "projection_value_max_error": 2.220446049250313e-16,
+        "recorded_projection_max_error": 0.0,
+        "projection_input_derivative_max_error": 1.3322676295501878e-15,
+        "projection_endpoint_chain_scaled_error": 2.8874311868957967e-15,
+        "recorded_inverse_high_precision_max_error": 1.9984014443252818e-15
+      },
+      "checks": {
+        "boundary_endpoints_max_error": true,
+        "projection_value_max_error": true,
+        "recorded_projection_max_error": true,
+        "projection_input_derivative_max_error": true,
+        "projection_endpoint_chain_scaled_error": true,
+        "recorded_inverse_high_precision_max_error": true
+      },
+      "pass": true
+    },
+    {
+      "amplitude": 0.0004,
+      "metrics": {
+        "boundary_endpoints_max_error": 4.440892098500626e-16,
+        "projection_value_max_error": 0.0,
+        "recorded_projection_max_error": 0.0,
+        "projection_input_derivative_max_error": 5.789869838198971e-93,
+        "projection_endpoint_chain_scaled_error": 4.456524038687348e-16,
+        "recorded_inverse_high_precision_max_error": 1.7763568394002505e-15
+      },
+      "checks": {
+        "boundary_endpoints_max_error": true,
+        "projection_value_max_error": true,
+        "recorded_projection_max_error": true,
+        "projection_input_derivative_max_error": true,
+        "projection_endpoint_chain_scaled_error": true,
+        "recorded_inverse_high_precision_max_error": true
+      },
+      "pass": true
+    },
+    {
+      "amplitude": 0.00049,
+      "metrics": {
+        "boundary_endpoints_max_error": 8.881784197001252e-16,
+        "projection_value_max_error": 0.0,
+        "recorded_projection_max_error": 0.0,
+        "projection_input_derivative_max_error": 2.375877272697835e-14,
+        "projection_endpoint_chain_scaled_error": 9.696188015995611e-14,
+        "recorded_inverse_high_precision_max_error": 3.774758283725532e-15
+      },
+      "checks": {
+        "boundary_endpoints_max_error": true,
+        "projection_value_max_error": true,
+        "recorded_projection_max_error": true,
+        "projection_input_derivative_max_error": true,
+        "projection_endpoint_chain_scaled_error": true,
+        "recorded_inverse_high_precision_max_error": true
+      },
+      "pass": true
+    }
+  ],
+  "high_precision_local_review": [
+    {
+      "branches": [
+        "lower_plateau",
+        "lower_transition",
+        "core",
+        "upper_transition"
+      ],
+      "fixed_additive_noise": [
+        -2.022368477287632,
+        -0.14385800989679565,
+        -2.0473022597342174,
+        4.721784156445865
+      ],
+      "metrics": {
+        "rhs_max_error": 4.440892098500626e-16,
+        "state_jacobian_max_error": 1.4854784069484595e-13,
+        "parameter_scaled_jacobian_max_error": 4.3809400551708677e-13,
+        "noise_jacobian_max_error": 2.859934511434403e-13,
+        "receiver_value_max_error": 4.440892098500626e-16,
+        "receiver_state_derivative_max_error": 1.0613732115416497e-13,
+        "receiver_amplitude_derivative_scaled_error": 3.1284798751585186e-13,
+        "receiver_noise_derivative_max_error": 2.0450308113595383e-13
+      },
+      "checks": {
+        "rhs_max_error": true,
+        "state_jacobian_max_error": true,
+        "parameter_scaled_jacobian_max_error": true,
+        "noise_jacobian_max_error": true,
+        "receiver_value_max_error": true,
+        "receiver_state_derivative_max_error": true,
+        "receiver_amplitude_derivative_scaled_error": true,
+        "receiver_noise_derivative_max_error": true
+      },
+      "pass": true,
+      "noise_recomputed_during_parameter_check": false
+    },
+    {
+      "branches": [
+        "upper_plateau",
+        "core",
+        "lower_transition",
+        "upper_transition"
+      ],
+      "fixed_additive_noise": [
+        3.1630079531886346,
+        2.4410676657747565,
+        -4.632227935405769,
+        4.721784156445865
+      ],
+      "metrics": {
+        "rhs_max_error": 1.3322676295501878e-15,
+        "state_jacobian_max_error": 7.7982065249671e-13,
+        "parameter_scaled_jacobian_max_error": 1.5045742429720121e-12,
+        "noise_jacobian_max_error": 2.651212582804874e-13,
+        "receiver_value_max_error": 8.881784197001252e-16,
+        "receiver_state_derivative_max_error": 5.568878691519785e-13,
+        "receiver_amplitude_derivative_scaled_error": 1.0749135981313885e-12,
+        "receiver_noise_derivative_max_error": 1.8918200339612667e-13
+      },
+      "checks": {
+        "rhs_max_error": true,
+        "state_jacobian_max_error": true,
+        "parameter_scaled_jacobian_max_error": true,
+        "noise_jacobian_max_error": true,
+        "receiver_value_max_error": true,
+        "receiver_state_derivative_max_error": true,
+        "receiver_amplitude_derivative_scaled_error": true,
+        "receiver_noise_derivative_max_error": true
+      },
+      "pass": true,
+      "noise_recomputed_during_parameter_check": false
+    }
+  ],
+  "exact_bound_review": {
+    "checks": {
+      "decoded_multilinear_corner_min": true,
+      "decoded_multilinear_corner_max": true,
+      "bounded_noise_input_budget": true,
+      "six_stage_t_error_recurrence": true,
+      "six_stage_z_value_conversion": true,
+      "six_stage_t_derivative_recurrence": true,
+      "six_stage_z_derivative_conversion": true,
+      "derivative_induction_constant": true,
+      "final_error_below_endpoint_gap": true,
+      "core_contains_all_finite_inverse_equilibria": true,
+      "finite_inverse_contraction_strict": true,
+      "nonzero_static_displacement_bound": true
+    },
+    "pass": true,
+    "scope": "Independent exact corner enumeration and Newton/derivative recurrence identities. Static existence/uniqueness additionally relies on the separately reviewed H monotonicity and core self-map argument. These are exact-real truncation statements, not IEEE roundoff bounds."
+  },
+  "source_sha256": {
+    "official_probe": "c244424e9bbf5ae0028b06804d41b1f40a92098872ba2c635491c652d7560a35",
+    "official_bounds": "638b035bf05f72a9aebdd7ff68bcb0a54f12f2dda7457d4d1e07df67c604dbdf",
+    "protocol": "8c666cb8928126b99cf696866bf5c34440c6f17b6a3abeedfa9abe39d15b78d4",
+    "review_script": "6dca5e5cd00f58ceb5f51a8e0960834ed850c56cbc312c4fe1942826dcb0ef21",
+    "independent_neural_field": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443"
+  },
+  "seconds_for_this_small_review": 1.2105750990012893,
+  "full_official_experiment_rerun": false,
+  "training_executed": false,
+  "scope": "High-precision ideal inverse and implicit derivatives compared with actual finite-six-stage values/derivatives; all parameter derivatives hold additive noise fixed. Exact-real tiny bounds do not establish floating-point accuracy at those tiny scales."
+}

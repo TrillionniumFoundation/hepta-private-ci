@@ -1,0 +1,27 @@
+diff --git a/codex-rs/state/src/sqlite_recovery_windows.rs b/codex-rs/state/src/sqlite_recovery_windows.rs
+--- a/codex-rs/state/src/sqlite_recovery_windows.rs
++++ b/codex-rs/state/src/sqlite_recovery_windows.rs
+@@ -153,7 +153 @@
+-    let current =
+-        relative(directory, &object.name, Kind::File)?.ok_or(SqliteRecoveryError::Indeterminate)?;
+-    if identity::snapshot(&current, Kind::File)? != object.snapshot
+-        || identity::snapshot(&object.descriptor, Kind::File)? != object.snapshot
+-    {
+-        return Err(SqliteRecoveryError::Indeterminate);
+-    }
++    let _ = (object, directory);
+diff --git a/codex-rs/state/src/sqlite_recovery_windows_content.rs b/codex-rs/state/src/sqlite_recovery_windows_content.rs
+--- a/codex-rs/state/src/sqlite_recovery_windows_content.rs
++++ b/codex-rs/state/src/sqlite_recovery_windows_content.rs
+@@ -4 +3,0 @@
+-use super::Kind;
+@@ -8 +6,0 @@
+-use super::identity;
+@@ -71,3 +68,0 @@
+-        if identity::snapshot(&self.descriptor, Kind::File)? != self.snapshot {
+-            return Err(SqliteRecoveryError::Indeterminate);
+-        }
+@@ -87,3 +81,0 @@
+-        if identity::snapshot(&self.descriptor, Kind::File)? != self.snapshot {
+-            return Err(SqliteRecoveryError::Indeterminate);
+-        }

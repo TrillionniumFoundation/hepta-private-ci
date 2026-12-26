@@ -1,0 +1,33 @@
+{
+  "stage": "plan",
+  "argv": [
+    "/home/qian-qi/.local/bin/hepta-compute",
+    "plan",
+    "--request-id",
+    "pft-native-sdd-same-binary-kaggle-cpu-20261214-27970-v1",
+    "--source",
+    "/run/user/1000/pft-sdd-kaggle-20261214-v1/kaggle_sdd_worker.py",
+    "--provider",
+    "kaggle",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "300",
+    "--private-input-manifest",
+    "/run/user/1000/pft-sdd-kaggle-20261214-v1/private-input-manifest.json",
+    "--artifact",
+    "sdd_native_package.zip",
+    "--artifact",
+    "sdd_native_package_manifest.json",
+    "--artifact",
+    "sdd_native_summary.json"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 6.757540463935584,
+  "stdout_bytes": 3404,
+  "stdout_sha256": "e57312b1af899df41ff4fa25ab6e4044172fe36c6e599c4f0755db2d329e13e1",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

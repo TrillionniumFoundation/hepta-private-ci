@@ -17,6 +17,13 @@ use codex_hepta_matrix_protocol::MatrixEventId;
 use codex_hepta_matrix_store::OutboxRecord;
 use codex_hepta_paths::HeptaAgentLayout;
 
+#[cfg(feature = "qualification-failpoints")]
+#[path = "qualification_sync_gate.rs"]
+mod sync_gate;
+
+#[cfg(feature = "qualification-failpoints")]
+pub(crate) use sync_gate::SyncAcknowledgementGate;
+
 const QUALIFICATION_SCHEMA_VERSION: u64 = 1;
 const ROOT_NAME: &str = "qualification-outbound-post-send-pre-mark-v1";
 const ARM_NAME: &str = "armed.once";

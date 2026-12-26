@@ -23,6 +23,7 @@ const driver = new SubprocessBrowserDriver({
   launcher: new LinuxBubblewrapLauncher({ bwrapPath: "/usr/bin/bwrap" }),
 });
 const digest = "1".repeat(64);
+let workerStopped = false;
 
 try {
   const started = await driver.start({
@@ -46,6 +47,7 @@ try {
   });
   if (stopped.stopped !== true)
     throw new Error("worker did not stop terminally");
+  workerStopped = true;
   process.stdout.write(
     JSON.stringify({
       schema: "hepta.browser.real-worker-smoke.v1",
@@ -56,5 +58,7 @@ try {
     }) + "\n",
   );
 } finally {
-  await rm(root, { recursive: true, force: true });
+  // A failed start/stop may still own a live worker. The driver retains its
+  // profile until the original child exits; do not erase that parent here.
+  if (workerStopped) await rm(root, { recursive: true, force: true });
 }

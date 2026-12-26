@@ -135,10 +135,6 @@ impl Session {
     }
 
     /// Preserves trusted client provenance while items wait for an active turn.
-    #[expect(
-        clippy::await_holding_invalid_type,
-        reason = "active turn checks and turn state updates must remain atomic"
-    )]
     pub(crate) async fn inject_client_response_items(
         &self,
         items: Vec<ResponseItem>,
@@ -148,6 +144,33 @@ impl Session {
             .into_iter()
             .map(|item| self.annotate_client_response_item(item))
             .collect::<Vec<_>>();
+        self.inject_response_item_envelopes(items, turn_context)
+            .await
+    }
+
+    /// Accepts internally authored context under the same admission and recovery
+    /// guards without granting it trusted client provenance.
+    pub(crate) async fn inject_internal_response_items(
+        &self,
+        items: Vec<ResponseItem>,
+        turn_context: &TurnContext,
+    ) -> CodexResult<()> {
+        self.inject_response_item_envelopes(
+            items.into_iter().map(ResponseItemEnvelope::new).collect(),
+            turn_context,
+        )
+        .await
+    }
+
+    #[expect(
+        clippy::await_holding_invalid_type,
+        reason = "active turn checks and turn state updates must remain atomic"
+    )]
+    async fn inject_response_item_envelopes(
+        &self,
+        items: Vec<ResponseItemEnvelope>,
+        turn_context: &TurnContext,
+    ) -> CodexResult<()> {
         if self.shutdown_started() || self.has_pending_task_terminalization() {
             return Err(codex_protocol::error::CodexErr::InvalidRequest(
                 "turn is terminalizing or shutting down and cannot accept injected context"
@@ -855,6 +878,131 @@ mod tests {
         );
         assert!(!second_authority.ready.load(Ordering::Acquire));
         assert!(second_authority.state.lock().await.poisoned);
+        session.abort_all_tasks(TurnAbortReason::Replaced).await;
+    }
+
+    #[tokio::test]
+    async fn internal_injection_preserves_internal_provenance() {
+        let (mut session, turn_context, _rx) = make_session_and_context_with_rx().await;
+        let _ = Arc::get_mut(&mut session)
+            .expect("fresh test session should be uniquely owned")
+            .features
+            .enable(Feature::RetainClientDeveloperMessages);
+        let _store = attach_in_memory_thread_store(
+            Arc::get_mut(&mut session).expect("test session should remain uniquely owned"),
+        )
+        .await;
+        let task = RecoverablePendingTask {
+            authority: Arc::new(TurnRecoveryAuthority::default()),
+        };
+        session
+            .spawn_task(Arc::clone(&turn_context), Vec::new(), task)
+            .await
+            .expect("provenance fixture task should start");
+
+        let internal = injected_item("internally authored reminder");
+        let client = injected_item("client authored developer input");
+        session
+            .inject_internal_response_items(vec![internal.clone()], turn_context.as_ref())
+            .await
+            .expect("internal injection should be accepted");
+        session
+            .inject_client_response_items(vec![client.clone()], turn_context.as_ref())
+            .await
+            .expect("client injection should be accepted");
+
+        let accepted = session
+            .input_queue
+            .get_pending_input(&session.active_turn)
+            .await
+            .0
+            .into_iter()
+            .map(|input| match input {
+                PendingTurnInput::ResponseItem(envelope) => envelope,
+                _ => panic!("expected only the two injected response items"),
+            })
+            .collect::<Vec<_>>();
+        pretty_assertions::assert_eq!(
+            accepted,
+            vec![
+                ResponseItemEnvelope::new(internal),
+                ResponseItemEnvelope {
+                    item: client,
+                    metadata: Some(CodexHarnessMetadata {
+                        client_authored: true,
+                    }),
+                },
+            ]
+        );
+        session.abort_all_tasks(TurnAbortReason::Replaced).await;
+    }
+
+    #[tokio::test]
+    async fn internal_injection_persists_unready_before_enqueue() {
+        let turn_id = "internal-inject-unready";
+        let (session, turn_context, authority, _store) =
+            recovery_fixture(/*feature_enabled*/ true, turn_id).await;
+        mark_ready(session.as_ref(), turn_id, &authority).await;
+
+        let item = injected_item("accepted internal reminder");
+        session
+            .inject_internal_response_items(vec![item.clone()], turn_context.as_ref())
+            .await
+            .expect("strict recovery revoke should allow internal injection");
+
+        pretty_assertions::assert_eq!(
+            recovery_markers(session.as_ref(), turn_id).await,
+            vec![
+                TurnRecoveryCandidateState::Ready,
+                TurnRecoveryCandidateState::Unready,
+            ]
+        );
+        assert!(!authority.ready.load(Ordering::Acquire));
+        let pending = session
+            .input_queue
+            .get_pending_input(&session.active_turn)
+            .await
+            .0;
+        let [PendingTurnInput::ResponseItem(envelope)] = pending.as_slice() else {
+            panic!("expected exactly the accepted internal reminder");
+        };
+        pretty_assertions::assert_eq!(envelope, &ResponseItemEnvelope::new(item));
+        session.abort_all_tasks(TurnAbortReason::Replaced).await;
+    }
+
+    #[tokio::test]
+    async fn internal_injection_rejects_without_enqueue_when_revoke_fails() {
+        let turn_id = "internal-inject-failed-revoke";
+        let (session, turn_context, authority, _store) =
+            recovery_fixture(/*feature_enabled*/ true, turn_id).await;
+        mark_ready(session.as_ref(), turn_id, &authority).await;
+        authority.state.lock().await.poisoned = true;
+
+        let error = session
+            .inject_internal_response_items(
+                vec![injected_item("rejected internal reminder")],
+                turn_context.as_ref(),
+            )
+            .await
+            .expect_err("internal injection must preserve strict revoke failure");
+
+        assert!(
+            error
+                .to_string()
+                .contains("recovery provenance is poisoned")
+        );
+        assert!(
+            session
+                .input_queue
+                .get_pending_input(&session.active_turn)
+                .await
+                .0
+                .is_empty()
+        );
+        pretty_assertions::assert_eq!(
+            recovery_markers(session.as_ref(), turn_id).await,
+            vec![TurnRecoveryCandidateState::Ready]
+        );
         session.abort_all_tasks(TurnAbortReason::Replaced).await;
     }
 }

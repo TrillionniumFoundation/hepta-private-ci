@@ -15,7 +15,9 @@ use crate::PlanningEvaluationDispositionV1;
 use crate::PreparedPlanInputV1;
 use crate::SearchDisclosureV1;
 
-const MAGIC: &[u8; 8] = b"HCPENV01";
+const MAGIC_V1: &[u8; 8] = b"HCPENV01";
+// Version 2 retains the exact resource-reservation digest in both projections.
+const MAGIC: &[u8; 8] = b"HCPENV02";
 pub const MAX_PLANNER_ENVELOPE_BYTES: usize = 2 * 1024 * 1024;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -81,7 +83,8 @@ impl PlannerDecisionEnvelopeV1 {
         if bytes.len() < 48 || bytes.len() > MAX_PLANNER_ENVELOPE_BYTES {
             return false;
         }
-        if &bytes[..8] != MAGIC || &bytes[8..40] != receipt.as_array() {
+        if (&bytes[..8] != MAGIC && &bytes[..8] != MAGIC_V1) || &bytes[8..40] != receipt.as_array()
+        {
             return false;
         }
         let mut offset = 48_usize;
@@ -155,6 +158,7 @@ fn encode_prepared(value: &PreparedPlanInputV1) -> Result<Vec<u8>, PlannerError>
         value.snapshot_digest(),
         value.evaluation_policy_digest(),
         value.resource_profile_digest(),
+        value.resource_reservation_digest(),
         value.source_candidate_set_digest(),
         value.candidate_set_digest(),
     ] {
@@ -209,6 +213,7 @@ fn encode_receipt(value: &FeasiblePlanReceiptV1) -> Result<Vec<u8>, PlannerError
         value.candidate_set_digest(),
         value.prepared_digest(),
         value.resource_profile_digest(),
+        value.resource_reservation_digest(),
     ] {
         put_digest(&mut out, digest);
     }

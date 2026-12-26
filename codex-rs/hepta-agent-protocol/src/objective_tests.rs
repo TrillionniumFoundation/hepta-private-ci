@@ -86,3 +86,6 @@ fn absent_preview_preserves_the_signed_objective_wire_bytes() {
         opted_in
     );
 }
+
+#[path = "objective_history_tests.rs"]
+mod history;

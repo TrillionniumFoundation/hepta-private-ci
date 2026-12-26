@@ -1,0 +1,12 @@
+--- tested/codex-rs/hepta-neuron/src/cell_head_dual_types.rs
++++ final/codex-rs/hepta-neuron/src/cell_head_dual_types.rs
+@@ -19,7 +19,8 @@
+ impl CellHeadDualGapThresholdV1 {
+     /// Reject alternate encodings: zero is (0,0); a nonzero mantissa is odd.
+     pub fn from_canonical(mantissa: u128, binary_exponent: i32) -> Result<Self, E> {
+-        if (mantissa == 0 && binary_exponent != 0) || (mantissa != 0 && mantissa % 2 == 0) {
++        if (mantissa == 0 && binary_exponent != 0) || (mantissa != 0 && mantissa.is_multiple_of(2))
++        {
+             return Err(E::Plan);
+         }
+         Ok(Self {

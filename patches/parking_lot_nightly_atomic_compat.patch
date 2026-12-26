@@ -1,0 +1,69 @@
+diff --git a/src/once.rs b/src/once.rs
+--- a/src/once.rs
++++ b/src/once.rs
+@@ -399,12 +399,12 @@
+                 continue;
+             }
+ 
+-            // Register that a thread may be parked. `try_update` rechecks the
++            // Register that a thread may be parked. `fetch_update` rechecks the
+             // terminal states on every retry so we cannot miss completion or
+             // poisoning while setting PARKED_BIT.
+             match self
+                 .0
+-                .try_update(Ordering::Relaxed, Ordering::Relaxed, |state| {
++                .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |state| {
+                     if state & DONE_BIT != 0 || (state & POISON_BIT != 0 && !ignore_poison) {
+                         None
+                     } else {
+diff --git a/src/raw_mutex.rs b/src/raw_mutex.rs
+--- a/src/raw_mutex.rs
++++ b/src/raw_mutex.rs
+@@ -73,7 +73,7 @@
+     #[inline]
+     fn try_lock(&self) -> Option<Self::Guard> {
+         self.state
+-            .try_update(Ordering::Acquire, Ordering::Relaxed, |state| {
++            .fetch_update(Ordering::Acquire, Ordering::Relaxed, |state| {
+                 (state & LOCKED_BIT == 0).then_some(state | LOCKED_BIT)
+             })
+             .ok()?;
+@@ -169,7 +169,7 @@
+     #[inline]
+     pub(crate) fn mark_parked_if_locked(&self) -> bool {
+         self.state
+-            .try_update(Ordering::Relaxed, Ordering::Relaxed, |state| {
++            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |state| {
+                 (state & LOCKED_BIT != 0).then_some(state | PARKED_BIT)
+             })
+             .is_ok()
+diff --git a/src/raw_rwlock.rs b/src/raw_rwlock.rs
+--- a/src/raw_rwlock.rs
++++ b/src/raw_rwlock.rs
+@@ -450,7 +450,7 @@
+     #[cold]
+     fn try_lock_shared_slow(&self) -> Option<crate::GuardMarker> {
+         self.state
+-            .try_update(Ordering::Acquire, Ordering::Relaxed, |state| {
++            .fetch_update(Ordering::Acquire, Ordering::Relaxed, |state| {
+                 if state & WRITER_BIT != 0 && (!RECURSIVE || state & READERS_MASK == 0) {
+                     None
+                 } else {
+@@ -485,7 +485,7 @@
+     #[cold]
+     fn try_lock_upgradable_slow(&self) -> Option<crate::GuardMarker> {
+         self.state
+-            .try_update(Ordering::Acquire, Ordering::Relaxed, |state| {
++            .fetch_update(Ordering::Acquire, Ordering::Relaxed, |state| {
+                 // This mirrors the condition in try_lock_upgradable_fast.
+                 if state & (WRITER_BIT | UPGRADABLE_BIT) != 0 {
+                     None
+@@ -754,7 +754,7 @@
+     ) -> Result<crate::GuardMarker, crate::GuardMarker> {
+         match self
+             .state
+-            .try_update(Ordering::Acquire, Ordering::Relaxed, |state| {
++            .fetch_update(Ordering::Acquire, Ordering::Relaxed, |state| {
+                 (state & READERS_MASK == ONE_READER)
+                     .then_some(state - (ONE_READER | UPGRADABLE_BIT) + WRITER_BIT)
+             }) {

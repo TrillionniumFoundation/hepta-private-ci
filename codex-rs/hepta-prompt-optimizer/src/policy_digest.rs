@@ -279,8 +279,8 @@ fn digest_portfolio_audit(
         digest.id(&decision.factor_id);
         digest.u8(portfolio_disposition_code(decision.disposition));
     }
-    digest.u8(0); // GreedyPrerequisiteClosureV1.
-    digest.u8(0); // HeuristicNoCertificate.
+    digest.u8(/*value*/ 0); // GreedyPrerequisiteClosureV1.
+    digest.u8(/*value*/ 0); // HeuristicNoCertificate.
     digest.bool(true);
     digest.finish()
 }

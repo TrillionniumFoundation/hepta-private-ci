@@ -565,7 +565,7 @@ pub fn recall_generated(
     Ok(value)
 }
 
-fn ensure_policy_generators(
+pub(crate) fn ensure_policy_generators(
     policy: &RetrievalPolicyV1,
     input: &GeneratedCandidateInputV1,
 ) -> Result<(), GeneratorErrorV1> {
@@ -600,7 +600,7 @@ fn ensure_policy_generators(
     Ok(())
 }
 
-fn ensure_input_generation(
+pub(crate) fn ensure_input_generation(
     cue: &MemoryCueV1,
     input: &GeneratedCandidateInputV1,
 ) -> Result<(), GeneratorErrorV1> {

@@ -1,15 +1,15 @@
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
-#[cfg(unix)]
-use std::process::Command;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
-#[cfg(unix)]
 use super::SSHSIG_NAMESPACE;
 use super::TRUST_POLICY_SCHEMA;
 use super::TRUST_POLICY_SCOPE;
@@ -22,7 +22,6 @@ use crate::durable::sha256;
 use crate::test_support::private_tempdir;
 use crate::test_support::test_ssh_identity;
 
-#[cfg(unix)]
 #[test]
 fn sshsig_verifies_only_exact_namespace_against_pinned_policy() {
     let fixture = TrustFixture::new();
@@ -56,17 +55,16 @@ fn sshsig_verifies_only_exact_namespace_against_pinned_policy() {
     assert!(anchor.verify(statement, &wrong).is_err());
 }
 
-#[cfg(not(unix))]
 #[test]
-fn sshsig_requires_the_real_unix_descriptor_backend() {
+fn malformed_sshsig_envelope_is_rejected_by_the_native_verifier() {
     let fixture = TrustFixture::new();
     let anchor = fixture.load_anchor();
-    let encoded = STANDARD.encode(crate::test_support::UNSUPPORTED_SSHSIG_TEST_ENVELOPE);
+    let encoded = STANDARD.encode(crate::test_support::MALFORMED_SSHSIG_TEST_ENVELOPE);
     let result = anchor.verify_base64(b"canonical operator acceptance statement", &encoded);
     assert!(matches!(
         result,
         Err(crate::AcceptanceError::Invalid(message))
-            if message == "OpenSSH SSHSIG verification requires Unix inherited descriptors"
+            if message == "SSHSIG body is not valid base64"
     ));
 }
 
@@ -130,7 +128,6 @@ fn weak_ed25519_public_key_is_rejected_before_openssh() {
 struct TrustFixture {
     _temporary: TempDir,
     allowed_signers: PathBuf,
-    #[cfg(unix)]
     key: PathBuf,
     policy: PathBuf,
     policy_sha256: String,
@@ -171,7 +168,6 @@ impl TrustFixture {
         Self {
             _temporary: temporary,
             allowed_signers,
-            #[cfg(unix)]
             key: identity.private_key,
             policy,
             policy_sha256,
@@ -201,11 +197,10 @@ impl TrustFixture {
         self.policy_sha256 = sha256(&bytes);
     }
 
-    #[cfg(unix)]
     fn sign(&self, statement: &[u8], namespace: &str, name: &str) -> PathBuf {
         let statement_path = self.root.join(name);
         write_private(&statement_path, statement);
-        let signed = Command::new("/usr/bin/ssh-keygen")
+        let signed = crate::test_support::ssh_keygen()
             .args(["-Y", "sign", "-f"])
             .arg(&self.key)
             .args(["-n", namespace])
@@ -229,23 +224,93 @@ fn ssh_string(bytes: &[u8]) -> Vec<u8> {
 }
 
 fn write_private(path: &Path, bytes: &[u8]) {
-    let mut options = OpenOptions::new();
-    options.create_new(true).write(true);
-    #[cfg(unix)]
+    #[cfg(windows)]
+    crate::durable::write_private_new(path, bytes).expect("create private Windows fixture");
+    #[cfg(not(windows))]
     {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
+        let mut options = OpenOptions::new();
+        options.create_new(true).write(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600);
+        }
+        let mut file = options.open(path).expect("create private test file");
+        file.write_all(bytes).expect("write private test file");
     }
-    let mut file = options.open(path).expect("create private test file");
-    file.write_all(bytes).expect("write private test file");
 }
 
-#[cfg(unix)]
 fn set_private_permissions(path: &Path) {
+    #[cfg(windows)]
+    crate::test_support::retain_oracle_output(path);
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
             .expect("secure test signature permissions");
     }
+}
+
+#[test]
+fn malformed_sshsig_verification_rejects_without_changing_trust_files() {
+    use crate::AcceptanceError;
+    use crate::test_support::capture_tree;
+
+    let fixture = TrustFixture::new();
+    let anchor = fixture.load_anchor();
+    let bytes = b"-----BEGIN SSH SIGNATURE-----\nAAAA\n-----END SSH SIGNATURE-----\n";
+    let signature = fixture.root.join("malformed.sig");
+    write_private(&signature, bytes);
+    let before = capture_tree(&fixture.root);
+    let error = match anchor.verify(b"statement", &signature) {
+        Ok(_) => panic!("a malformed signature must not verify"),
+        Err(error) => error,
+    };
+    assert!(
+        matches!(error, AcceptanceError::Invalid(message) if message == "SSHSIG magic is invalid")
+    );
+    let error = match anchor.verify_base64(b"statement", &STANDARD.encode(bytes)) {
+        Ok(_) => panic!("stored malformed signatures must not verify"),
+        Err(error) => error,
+    };
+    assert!(
+        matches!(error, AcceptanceError::Invalid(message) if message == "SSHSIG magic is invalid")
+    );
+    assert_eq!(capture_tree(&fixture.root), before);
+}
+
+#[test]
+fn receipt_binding_cannot_replace_the_private_signing_anchor() {
+    let fixture = TrustFixture::new();
+    let other = TrustFixture::new();
+    let mut anchor = fixture.load_anchor();
+    let other_anchor = other.load_anchor();
+    let statement = b"externally pinned signing authority";
+    let signature = fixture.sign(statement, SSHSIG_NAMESPACE, "original");
+    let other_signature = other.sign(statement, SSHSIG_NAMESPACE, "other");
+    anchor
+        .verify(statement, &signature)
+        .expect("original positive control");
+    other_anchor
+        .verify(statement, &other_signature)
+        .expect("independent signer positive control");
+    anchor.binding.key_fingerprint = other_anchor.binding.key_fingerprint;
+    let error = match anchor.verify(statement, &other_signature) {
+        Ok(_) => panic!("mutable receipt metadata cannot replace private trust"),
+        Err(error) => error,
+    };
+    assert!(matches!(error, crate::AcceptanceError::Invalid(message)
+            if message == "signature binding differs from the private trust anchor"));
+}
+
+#[test]
+fn stored_signature_base64_is_bounded_before_decoding() {
+    let fixture = TrustFixture::new();
+    let anchor = fixture.load_anchor();
+    let encoded = "A".repeat(super::MAX_SIGNATURE_BYTES.div_ceil(3) * 4 + 1);
+    let result = anchor.verify_base64(b"statement", &encoded);
+    assert!(
+        matches!(result, Err(crate::AcceptanceError::Invalid(message))
+            if message == "stored SSHSIG base64 exceeds its read bound")
+    );
 }

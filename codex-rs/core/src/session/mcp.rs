@@ -303,7 +303,11 @@ impl Session {
             input.mcp_servers.contains_key(CODEX_APPS_MCP_SERVER_NAME),
             "unknown MCP server '{CODEX_APPS_MCP_SERVER_NAME}'"
         );
-        let refreshed = self.services.mcp_runtime.replace_fresh(input).await;
+        let refreshed = self
+            .services
+            .mcp_runtime
+            .replace_fresh_with_event_sender(input, self.mcp_event_sender())
+            .await;
         self.services.thread_extension_data.insert(selected_plugins);
         refreshed
     }

@@ -7,6 +7,7 @@ use tokio::time::Duration;
 use tokio::time::Instant;
 use tokio::time::Sleep;
 
+use super::ExecApprovalTerminal;
 use super::SharedPluginMetricsSidecar;
 use super::UnifiedExecContext;
 use super::process::OutputHandles;
@@ -152,8 +153,9 @@ pub(crate) fn start_streaming_output(process: &UnifiedExecProcess, context: &Uni
     });
 }
 
-/// Spawn a background watcher that waits for the PTY to exit and then emits a
-/// single ExecCommandEnd event with the aggregated transcript.
+/// Observe command completion or failure and emit one canonical completed item.
+/// Only a known exit can also produce the legacy ExecCommandEnd event; an
+/// unconfirmed operation failure does not release the retained process owner.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn spawn_exit_watcher(
     process: Arc<UnifiedExecProcess>,
@@ -188,7 +190,13 @@ pub(crate) fn spawn_exit_watcher(
         let plugin_metrics_sidecar = plugin_metrics_sidecar
             .as_ref()
             .and_then(take_plugin_metrics_sidecar);
-        if let Some(message) = process.failure_message() {
+        let observed_exit_code = process.exit_code();
+        let failure = process.failure_message().or_else(|| {
+            observed_exit_code
+                .is_none()
+                .then(|| "process operation ended without an observed exit".to_string())
+        });
+        if let Some(message) = failure {
             drop(plugin_metrics_sidecar);
             emit_failed_exec_end_for_unified_exec(
                 session_ref,
@@ -202,10 +210,11 @@ pub(crate) fn spawn_exit_watcher(
                 String::new(),
                 message,
                 duration,
+                observed_exit_code,
+                process.approval_terminal(),
             )
             .await;
-        } else {
-            let exit_code = process.exit_code().unwrap_or(-1);
+        } else if let Some(exit_code) = observed_exit_code {
             finish_and_track_measurements(
                 plugin_metrics_sidecar,
                 exit_code,
@@ -226,6 +235,7 @@ pub(crate) fn spawn_exit_watcher(
                 String::new(),
                 exit_code,
                 duration,
+                process.approval_terminal(),
             )
             .await;
         }
@@ -330,6 +340,7 @@ pub(crate) async fn emit_exec_end_for_unified_exec(
     fallback_output: String,
     exit_code: i32,
     duration: Duration,
+    approval_terminal: Option<Arc<ExecApprovalTerminal>>,
 ) {
     let aggregated_output = resolve_aggregated_output(&transcript, fallback_output).await;
     let output = ExecToolCallOutput {
@@ -352,7 +363,8 @@ pub(crate) async fn emit_exec_end_for_unified_exec(
         ExecCommandSource::UnifiedExecStartup,
         process_id,
         plugin_attribution,
-    );
+    )
+    .with_approval_terminal(approval_terminal);
     emitter
         .emit(
             event_ctx,
@@ -377,6 +389,8 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
     fallback_output: String,
     message: String,
     duration: Duration,
+    exit_code: Option<i32>,
+    approval_terminal: Option<Arc<ExecApprovalTerminal>>,
 ) {
     let stdout = if fallback_output.is_empty() {
         resolve_aggregated_output(&transcript, fallback_output).await
@@ -389,7 +403,7 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
         format!("{stdout}\n{message}")
     };
     let output = ExecToolCallOutput {
-        exit_code: -1,
+        exit_code: exit_code.unwrap_or(/*default*/ -1),
         stdout: StreamOutput::new(stdout),
         stderr: StreamOutput::new(message),
         aggregated_output: StreamOutput::new(aggregated_output),
@@ -408,11 +422,16 @@ pub(crate) async fn emit_failed_exec_end_for_unified_exec(
         ExecCommandSource::UnifiedExecStartup,
         process_id,
         plugin_attribution,
-    );
+    )
+    .with_approval_terminal(approval_terminal);
     emitter
         .emit(
             event_ctx,
-            ToolEventStage::Failure(ToolEventFailure::Output(output)),
+            ToolEventStage::Failure(if exit_code.is_none() {
+                ToolEventFailure::UnconfirmedProcess(output)
+            } else {
+                ToolEventFailure::Output(output)
+            }),
         )
         .await;
 }

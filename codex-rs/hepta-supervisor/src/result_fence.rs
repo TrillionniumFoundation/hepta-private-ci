@@ -129,8 +129,8 @@ mod tests {
                 domain_id: id("memory.test"),
                 source_writer: id("writer.old"),
                 target_writer: id("writer.new"),
-                old_generation: Generation::new(1).expect("generation"),
-                new_generation: Generation::new(2).expect("generation"),
+                old_generation: Generation::new(/*value*/ 1).expect("generation"),
+                new_generation: Generation::new(/*value*/ 2).expect("generation"),
                 authority_epoch: 7,
                 migration_plan_digest: Digest32::of_bytes(b"migration"),
                 schema_digest: Digest32::of_bytes(b"schema"),
@@ -196,7 +196,7 @@ mod tests {
         );
 
         let mut fence = current.issue_new_result_fence().expect("new fence");
-        fence.generation = Generation::new(3).expect("generation");
+        fence.generation = Generation::new(/*value*/ 3).expect("generation");
         assert_eq!(
             current.validate_result_fence(&fence),
             Err(WriterResultFenceErrorV1::StaleWriterOrGeneration)

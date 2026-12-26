@@ -58,8 +58,49 @@ impl Arg0PathEntryGuard {
 }
 
 pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
+    dispatch_helper_mode();
+    prepare_regular_invocation()
+}
+
+/// Dispatch helper modes and point child-process aliases at an explicit executable.
+///
+/// Test harnesses use this when their own executable cannot dispatch helper modes
+/// before the Rust runtime starts. Call only before creating other threads.
+pub fn arg0_dispatch_for_executable(executable: &Path) -> Option<Arg0PathEntryGuard> {
+    dispatch_helper_mode();
+    prepare_regular_invocation_with(|existing_path| {
+        prepare_path_entry_for_executable(existing_path, executable)
+    })
+}
+
+/// Dispatch helper re-execs before product-specific configuration is loaded.
+///
+/// Recognized helpers exit through their own entry points. A regular invocation
+/// returns without loading dotenv, creating aliases, or starting runtime threads,
+/// so the product can bind its private home before calling `arg0_dispatch`.
+pub fn dispatch_helper_mode() {
+    dispatch_helper_mode_with_args(std::env::args_os());
+}
+
+/// Dispatch helper re-execs before a product loads daemon-only configuration.
+/// A recognized helper never returns. Ordinary invocations return without
+/// reading configuration, preparing PATH aliases, or starting runtime threads.
+pub fn dispatch_helper_if_requested() {
+    dispatch_helper_mode();
+}
+
+/// Execute the original hidden helper mode, if one was requested.
+///
+/// This dispatcher returns for an ordinary invocation without loading `.env`,
+/// creating aliases or changing the process environment. Native sealed entry
+/// points call it before their bootstrap checks, so genuine helper re-execs do
+/// not enter the daemon or manufacture a second authority-bearing role.
+pub fn dispatch_hidden_helper_if_requested() {
+    dispatch_helper_mode();
+}
+
+fn dispatch_helper_mode_with_args(mut args: impl Iterator<Item = OsString>) {
     // Determine if we were invoked via the special alias.
-    let mut args = std::env::args_os();
     let argv0 = args.next().unwrap_or_default();
     let exe_name = Path::new(&argv0)
         .file_name()
@@ -153,7 +194,15 @@ pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
         };
         std::process::exit(exit_code);
     }
+}
 
+fn prepare_regular_invocation() -> Option<Arg0PathEntryGuard> {
+    prepare_regular_invocation_with(prepare_path_entry_for_codex_aliases)
+}
+
+fn prepare_regular_invocation_with(
+    prepare_aliases: impl FnOnce(Option<OsString>) -> std::io::Result<(Arg0PathEntryGuard, OsString)>,
+) -> Option<Arg0PathEntryGuard> {
     // This modifies the environment, which is not thread-safe, so do this
     // before creating any threads/the Tokio runtime.
     load_dotenv();
@@ -161,7 +210,7 @@ pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
     let (path_entry_guard, updated_path_env_var) = prepare_path_env_var_with_aliases(
         InstallContext::current(),
         std::env::var_os("PATH"),
-        prepare_path_entry_for_codex_aliases,
+        prepare_aliases,
     );
     if let Some(updated_path_env_var) = updated_path_env_var {
         // It is safe to call set_var() because our process is single-threaded at
@@ -221,10 +270,31 @@ where
     F: FnOnce(Arg0DispatchPaths) -> Fut + Send + 'static,
     Fut: Future<Output = anyhow::Result<()>>,
 {
+    arg0_dispatch_or_else_with_preflight(|| Ok(main_fn))
+}
+
+/// Run a synchronous owner preflight only after helper dispatch and before
+/// creating any threads. The preflight returns the ordinary async entry point.
+/// Alias files and dotenv loading happen afterwards under the final owner, so
+/// an embedding can drop privileges without leaving Root-owned helper aliases.
+/// This does not authorize a privilege transition; the embedding must verify
+/// its original inherited ownership and capabilities itself.
+///
+/// The caller must enter during single-threaded process startup. The preflight
+/// must not spawn threads or create an async runtime: subsequent dotenv and
+/// PATH writes retain the original single-threaded startup requirement.
+pub fn arg0_dispatch_or_else_with_preflight<P, F, Fut>(preflight: P) -> anyhow::Result<()>
+where
+    P: FnOnce() -> anyhow::Result<F>,
+    F: FnOnce(Arg0DispatchPaths) -> Fut + Send + 'static,
+    Fut: Future<Output = anyhow::Result<()>>,
+{
+    dispatch_helper_mode();
+    let main_fn = preflight()?;
     // Retain the TempDir so it exists for the lifetime of the invocation of
     // this executable. Admittedly, we could invoke `keep()` on it, but it
     // would be nice to avoid leaving temporary directories behind, if possible.
-    let path_entry_guard = arg0_dispatch();
+    let path_entry_guard = prepare_regular_invocation();
     let current_exe = std::env::current_exe().ok();
 
     // Regular invocation. Run the async entry point on a thread with the same
@@ -308,17 +378,26 @@ fn load_dotenv() {
     }
 }
 
-/// Helper to set vars from a dotenvy iterator while filtering out `CODEX_` keys.
+/// Preserve host-selected startup configuration while loading user dotenv values.
 fn set_filtered<I>(iter: I)
 where
     I: IntoIterator<Item = Result<(String, String), dotenvy::Error>>,
 {
     for (key, value) in iter.into_iter().flatten() {
-        if !key.to_ascii_uppercase().starts_with(ILLEGAL_ENV_VAR_PREFIX) {
-            // It is safe to call set_var() because our process is
-            // single-threaded at this point in its execution.
-            unsafe { std::env::set_var(&key, &value) };
+        let normalized = key.to_ascii_uppercase();
+        if normalized.starts_with(ILLEGAL_ENV_VAR_PREFIX)
+            || matches!(
+                normalized.as_str(),
+                "HEPTA_SELF_ITERATION_HOST_CONFIG"
+                    | "HEPTA_SELF_ITERATION_HOST_CONFIG_DIGEST"
+                    | "HEPTA_MODEL_CREDENTIAL_PROFILE_HOME"
+            )
+        {
+            continue;
         }
+        // It is safe to call set_var() because our process is
+        // single-threaded at this point in its execution.
+        unsafe { std::env::set_var(&key, &value) };
     }
 }
 
@@ -337,6 +416,13 @@ where
 /// IMPORTANT: Callers must update PATH before multiple threads are spawned.
 fn prepare_path_entry_for_codex_aliases(
     existing_path: Option<OsString>,
+) -> std::io::Result<(Arg0PathEntryGuard, OsString)> {
+    prepare_path_entry_for_executable(existing_path, &std::env::current_exe()?)
+}
+
+fn prepare_path_entry_for_executable(
+    existing_path: Option<OsString>,
+    exe: &Path,
 ) -> std::io::Result<(Arg0PathEntryGuard, OsString)> {
     let codex_home = find_codex_home()?;
     #[cfg(not(debug_assertions))]
@@ -392,12 +478,10 @@ fn prepare_path_entry_for_codex_aliases(
         #[cfg(unix)]
         EXECVE_WRAPPER_ARG0,
     ] {
-        let exe = std::env::current_exe()?;
-
         #[cfg(unix)]
         {
             let link = path.join(filename);
-            symlink(&exe, &link)?;
+            symlink(exe, &link)?;
         }
 
         #[cfg(windows)]
@@ -418,7 +502,7 @@ fn prepare_path_entry_for_codex_aliases(
     let updated_path_env_var = path_env_with_entry(path, existing_path);
 
     let paths = Arg0DispatchPaths {
-        codex_self_exe: std::env::current_exe().ok(),
+        codex_self_exe: Some(exe.to_path_buf()),
         codex_linux_sandbox_exe: {
             #[cfg(target_os = "linux")]
             {
@@ -523,234 +607,8 @@ fn try_lock_dir(dir: &Path) -> std::io::Result<Option<File>> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::Arg0DispatchPaths;
-    use super::Arg0PathEntryGuard;
-    use super::LOCK_FILENAME;
-    use super::janitor_cleanup;
-    use super::linux_sandbox_exe_path;
-    #[cfg(unix)]
-    use super::run_main_with_arg0_guard;
-    #[cfg(unix)]
-    use anyhow::ensure;
-    use codex_install_context::CodexPackageLayout;
-    use codex_install_context::InstallContext;
-    use codex_install_context::InstallMethod;
-    use codex_utils_absolute_path::AbsolutePathBuf;
-    use pretty_assertions::assert_eq;
-    use std::fs;
-    use std::fs::File;
-    use std::path::Path;
-    use std::path::PathBuf;
-    use tempfile::TempDir;
+mod tests;
 
-    struct PackagePathTestFixture {
-        _temp_dir: TempDir,
-        arg0_dir: PathBuf,
-        existing_dir: PathBuf,
-        install_context: InstallContext,
-        path_dir: AbsolutePathBuf,
-    }
-
-    fn create_lock(dir: &Path) -> std::io::Result<File> {
-        let lock_path = dir.join(LOCK_FILENAME);
-        File::options()
-            .read(true)
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(lock_path)
-    }
-
-    fn package_path_test_fixture() -> anyhow::Result<PackagePathTestFixture> {
-        let temp_dir = TempDir::new()?;
-        let arg0_dir = temp_dir.path().join("arg0");
-        let package_dir = temp_dir.path().join("package");
-        let bin_dir = package_dir.join("bin");
-        let path_dir = package_dir.join("codex-path");
-        let existing_dir = temp_dir.path().join("existing-bin");
-        fs::create_dir_all(&arg0_dir)?;
-        fs::create_dir_all(&bin_dir)?;
-        fs::create_dir_all(&path_dir)?;
-        fs::create_dir_all(&existing_dir)?;
-        let path_dir = AbsolutePathBuf::from_absolute_path(path_dir.canonicalize()?)?;
-        let install_context = InstallContext {
-            method: InstallMethod::Other,
-            package_layout: Some(CodexPackageLayout {
-                package_dir: AbsolutePathBuf::from_absolute_path(package_dir.canonicalize()?)?,
-                bin_dir: AbsolutePathBuf::from_absolute_path(bin_dir.canonicalize()?)?,
-                resources_dir: None,
-                path_dir: Some(path_dir.clone()),
-            }),
-        };
-
-        Ok(PackagePathTestFixture {
-            _temp_dir: temp_dir,
-            arg0_dir,
-            existing_dir,
-            install_context,
-            path_dir,
-        })
-    }
-
-    #[test]
-    fn linux_sandbox_exe_path_prefers_codex_linux_sandbox_alias() -> std::io::Result<()> {
-        let temp_dir = TempDir::new()?;
-        let lock_file = create_lock(temp_dir.path())?;
-        let alias_path = temp_dir.path().join("codex-linux-sandbox");
-        let path_entry = Arg0PathEntryGuard::new(
-            temp_dir,
-            lock_file,
-            Arg0DispatchPaths {
-                codex_self_exe: Some(PathBuf::from("/usr/bin/codex")),
-                codex_linux_sandbox_exe: Some(alias_path.clone()),
-                main_execve_wrapper_exe: None,
-            },
-        );
-
-        assert_eq!(
-            linux_sandbox_exe_path(Some(&path_entry), Some(PathBuf::from("/usr/bin/codex"))),
-            Some(alias_path),
-        );
-        Ok(())
-    }
-
-    #[test]
-    fn path_env_can_prepend_package_path_before_arg0_alias_dir() -> anyhow::Result<()> {
-        let fixture = package_path_test_fixture()?;
-
-        let package_path = super::path_env_with_package_path_dir(
-            &fixture.install_context,
-            Some(fixture.existing_dir.as_os_str().to_owned()),
-        )
-        .expect("package path dir should update PATH");
-        let updated_path = super::path_env_with_entry(&fixture.arg0_dir, Some(package_path));
-
-        assert_eq!(
-            std::env::split_paths(&updated_path).collect::<Vec<_>>(),
-            vec![
-                fixture.arg0_dir,
-                fixture.path_dir.as_path().to_path_buf(),
-                fixture.existing_dir
-            ],
-        );
-        Ok(())
-    }
-
-    #[test]
-    fn package_path_survives_arg0_alias_setup_failure() -> anyhow::Result<()> {
-        let fixture = package_path_test_fixture()?;
-
-        let (path_entry_guard, updated_path_env_var) = super::prepare_path_env_var_with_aliases(
-            &fixture.install_context,
-            Some(fixture.existing_dir.as_os_str().to_owned()),
-            |path_for_aliases| {
-                assert_eq!(
-                    std::env::split_paths(
-                        &path_for_aliases.expect("package PATH should be passed to alias setup")
-                    )
-                    .collect::<Vec<_>>(),
-                    vec![
-                        fixture.path_dir.as_path().to_path_buf(),
-                        fixture.existing_dir.clone()
-                    ],
-                );
-                Err(std::io::Error::other("alias setup failed"))
-            },
-        );
-
-        assert!(path_entry_guard.is_none());
-        let updated_path_env_var =
-            updated_path_env_var.expect("package PATH should survive alias setup failure");
-        assert_eq!(
-            std::env::split_paths(&updated_path_env_var).collect::<Vec<_>>(),
-            vec![
-                fixture.path_dir.as_path().to_path_buf(),
-                fixture.existing_dir
-            ],
-        );
-        Ok(())
-    }
-
-    #[cfg(unix)]
-    #[test]
-    fn run_main_with_arg0_guard_keeps_aliases_alive_until_main_returns() -> anyhow::Result<()> {
-        let temp_dir = TempDir::new()?;
-        let alias_path = temp_dir.path().join("codex-helper-alias");
-        fs::write(&alias_path, b"")?;
-        let lock_file = create_lock(temp_dir.path())?;
-        let path_entry = Arg0PathEntryGuard::new(
-            temp_dir,
-            lock_file,
-            Arg0DispatchPaths {
-                codex_self_exe: Some(PathBuf::from("/usr/bin/codex")),
-                codex_linux_sandbox_exe: Some(alias_path.clone()),
-                main_execve_wrapper_exe: Some(alias_path),
-            },
-        );
-
-        super::build_runtime()?.block_on(run_main_with_arg0_guard(
-            /*path_entry_guard*/ Some(path_entry),
-            Some(PathBuf::from("/usr/bin/codex")),
-            |paths| async move {
-                let alias_path = paths
-                    .codex_linux_sandbox_exe
-                    .or(paths.main_execve_wrapper_exe)
-                    .expect("unix dispatch should create at least one alias path");
-                ensure!(
-                    alias_path.exists(),
-                    "alias path disappeared before main future was polled: {}",
-                    alias_path.display()
-                );
-
-                tokio::task::yield_now().await;
-
-                ensure!(
-                    alias_path.exists(),
-                    "alias path disappeared while main future was running: {}",
-                    alias_path.display()
-                );
-                Ok(())
-            },
-        ))
-    }
-
-    #[test]
-    fn janitor_skips_dirs_without_lock_file() -> std::io::Result<()> {
-        let root = tempfile::tempdir()?;
-        let dir = root.path().join("no-lock");
-        fs::create_dir(&dir)?;
-
-        janitor_cleanup(root.path())?;
-
-        assert!(dir.exists());
-        Ok(())
-    }
-
-    #[test]
-    fn janitor_skips_dirs_with_held_lock() -> std::io::Result<()> {
-        let root = tempfile::tempdir()?;
-        let dir = root.path().join("locked");
-        fs::create_dir(&dir)?;
-        let lock_file = create_lock(&dir)?;
-        lock_file.try_lock()?;
-
-        janitor_cleanup(root.path())?;
-
-        assert!(dir.exists());
-        Ok(())
-    }
-
-    #[test]
-    fn janitor_removes_dirs_with_unlocked_lock() -> std::io::Result<()> {
-        let root = tempfile::tempdir()?;
-        let dir = root.path().join("stale");
-        fs::create_dir(&dir)?;
-        create_lock(&dir)?;
-
-        janitor_cleanup(root.path())?;
-
-        assert!(!dir.exists());
-        Ok(())
-    }
-}
+#[cfg(all(test, target_os = "linux"))]
+#[path = "preflight_tests.rs"]
+mod preflight_tests;

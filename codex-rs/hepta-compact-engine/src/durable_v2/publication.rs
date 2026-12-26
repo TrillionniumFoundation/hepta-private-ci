@@ -204,8 +204,9 @@ impl CompactionPublicationRequestV1 {
         self.evidence.policy.protected_record_ids.sort();
     }
 
-    /// Excludes the owner's acceptance clock but includes all signed request
-    /// bytes. Retries cannot change meaning while reusing an operation ID.
+    /// Excludes the owner's acceptance clock and semantic payload bytes, while
+    /// retaining their signed digest and accounting fields. Constructing the
+    /// metadata directly avoids cloning and immediately clearing the payload.
     pub fn request_digest(&self) -> Result<Digest32, CompactionAdmissionErrorV1> {
         let payload = &self.evidence.semantic_payload;
         if payload.payload.len() > crate::durable_v2::MAX_QUALIFIED_COMPACTION_BYTES as usize
@@ -220,9 +221,28 @@ impl CompactionPublicationRequestV1 {
             source_memory_snapshot: self.source_memory_snapshot.clone(),
             generation: self.generation,
             predecessor_checkpoint_digest: self.predecessor_checkpoint_digest,
-            evidence: self.evidence.clone(),
+            evidence: CompactionPublicationEvidenceV1 {
+                policy: self.evidence.policy.clone(),
+                semantic_payload: CompactionSemanticPayloadV2 {
+                    source_snapshot_digest: payload.source_snapshot_digest,
+                    source_memory_snapshot_digest: payload.source_memory_snapshot_digest,
+                    payload_digest: payload.payload_digest,
+                    payload: Vec::new(),
+                    generator_implementation_digest: payload.generator_implementation_digest,
+                    generator_receipt_digest: payload.generator_receipt_digest,
+                    tokenizer_digest: payload.tokenizer_digest,
+                    encoded_bytes: payload.encoded_bytes,
+                    token_count: payload.token_count,
+                    tokenization_receipt: payload.tokenization_receipt.clone(),
+                },
+                inputs: self.evidence.inputs.clone(),
+                selection_receipt: self.evidence.selection_receipt.clone(),
+                generation_receipt: self.evidence.generation_receipt.clone(),
+                token_accounting_receipt: self.evidence.token_accounting_receipt.clone(),
+                qualification: self.evidence.qualification.clone(),
+                evaluation_receipt: self.evidence.evaluation_receipt.clone(),
+            },
         };
-        metadata.evidence.semantic_payload.payload.clear();
         metadata.canonicalize();
         let mut output = Encoder::new(REQUEST_DOMAIN)?;
         metadata.write(&mut output)?;

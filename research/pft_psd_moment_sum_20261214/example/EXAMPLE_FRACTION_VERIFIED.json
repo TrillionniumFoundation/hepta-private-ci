@@ -1,0 +1,147 @@
+{
+  "exact_error_bound_verified": true,
+  "independent_operator_authentication": false,
+  "local_fixture_content_hashes_verified": true,
+  "method": "Python Fraction Gaussian elimination on independent central rows",
+  "moments_equal": true,
+  "native_plan": {
+    "action_execution_allowed": false,
+    "candidate": {
+      "abstain_threshold_q24": 8388608,
+      "action_width": 2,
+      "bias_q24": [
+        7325263,
+        -7325263,
+        2097152,
+        4194304
+      ],
+      "cell_id": "cell:synthetic-psd-example",
+      "encoder_digest": "a6d1c29fd94232ac59e80eae9b8474dcb344230ec71fd5357265b853757246a9",
+      "generation": 1,
+      "head_digest": "fe2d50acb2c4af555f5e5a5bf15e02d1564093d395df831f1ea2018193f4c5f7",
+      "input_width": 2,
+      "weights_q24": [
+        11342343,
+        0,
+        -11342343,
+        0,
+        4194304,
+        0,
+        0,
+        2097152
+      ]
+    },
+    "central_row_oracle": {
+      "complete_solution_equal": true,
+      "moments_equal": true,
+      "sample_coverage_equal": true,
+      "solver": "existing native ridge; independent row-to-moment construction",
+      "statistics_digest": "afc629517b93cbcedd95a5344a546aefd96c5c52e9951f90b8c4d5d182f47664"
+    },
+    "contract_digest": "259bebf56780ca4677de3cc04c285b3e7af6901d2a414eea17806b12fa84295a",
+    "delta_squared_q48_decimal": "364616445497636",
+    "gram_q48_decimal": [
+      "3659174697238528",
+      "0",
+      "1407374883553280",
+      "0",
+      "0",
+      "0",
+      "1407374883553280",
+      "0",
+      "844424930131968"
+    ],
+    "head_installed": false,
+    "maximum_normal_residual_q72_decimal": "1407374883553280",
+    "objective_digest": "20bcc369335df4f6822a2e713a9303fb44165a53746f7ff13e3c24da85a19c4b",
+    "per_action_error_upper_q24_decimal": "5",
+    "prior_digest": "2f942d51b112779dd1087179fd2d36e643b7e17043de2b081a2cf66e8bfcc486",
+    "profile": "hepta.head-psd-sum.row-oracle-result.research.v1",
+    "provenance_claims": {
+      "canonical_candidate_sha256": "255e1a043069c812e616e3880824ebc9ae25388fb3b6813bd402520200967404",
+      "common_sha256": "41b0385b19c37287a6ee2bd4322a84987606c6374f5682d666848e3f5e396d44",
+      "packet_sha256": [
+        "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+        "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+        "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3"
+      ]
+    },
+    "request_sha256": "9c83c4e7c2250a3221395bd5668968f623227d154a627b610489c84524802573",
+    "rhs_q48_decimal": [
+      "3659174697238528",
+      "0",
+      "1688849860263936",
+      "-3659174697238528",
+      "0",
+      "-1688849860263936"
+    ],
+    "sample_count": 3,
+    "sample_ids": [
+      "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043",
+      "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c",
+      "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+    ],
+    "scope": "Local declared-PSD conformance plan; no source authentication, independent operator or installation claim",
+    "shards": [
+      {
+        "admission": "integer_congruence",
+        "packet_sha256_claim": "c4d1b67b9b881fa632764f0defd6b4f52546a3892ffae6cb77573f153a1a53ec",
+        "sample_count": 1,
+        "sample_ids": [
+          "f0f4669248262938b871296ad6f49e6691acad433cec987b6dd3299d35363e0e"
+        ],
+        "source_digests": [
+          "9916807a2a57d0f26b86bc4d536def25c867b8477f40fdbc052331d672604904"
+        ]
+      },
+      {
+        "admission": "integer_congruence",
+        "packet_sha256_claim": "ac7351b6b5be1cd5ac2de63f48c01c32f1d33632d07b844cd8bd06e6dfc8d32c",
+        "sample_count": 1,
+        "sample_ids": [
+          "a6ede14fdb09498a2724d5bbccf191222a433b700bfef6cf87e4b9cebf50d043"
+        ],
+        "source_digests": [
+          "f8dfa151b5b80bfd57642bd8b04d00043466c084500d4627dd236486ee7c73c1"
+        ]
+      },
+      {
+        "admission": "sdd",
+        "packet_sha256_claim": "9ae39b70987342a2b1eccb9f0008539feeaaefe21652862cb8682cfacb7107a3",
+        "sample_count": 1,
+        "sample_ids": [
+          "a9be9f3fdc814783b3779afd3a2214a2c9c37bd08ac129c1d8c9b50091cc721c"
+        ],
+        "source_digests": [
+          "0a262bd01bc693c47ff1eee79a9f20c9650f7414458c69b53a42223a4f46dcea"
+        ]
+      }
+    ],
+    "source_digests": [
+      "0a262bd01bc693c47ff1eee79a9f20c9650f7414458c69b53a42223a4f46dcea",
+      "9916807a2a57d0f26b86bc4d536def25c867b8477f40fdbc052331d672604904",
+      "f8dfa151b5b80bfd57642bd8b04d00043466c084500d4627dd236486ee7c73c1"
+    ],
+    "source_head_digest": "a24d578c3de1f88162d7e5b714af6dfa9bcc8e1028f607731d5960219b8ff261",
+    "statistics_digest": "1a1735f206caedf7df1016471b7ea02af8344b2198e41acd7fd52c6defd27926"
+  },
+  "nearest_q24_words_equal": true,
+  "optimum_parameter_words_rational": [
+    [
+      "805306368/71",
+      "0",
+      "520093696/71"
+    ],
+    [
+      "-805306368/71",
+      "0",
+      "-520093696/71"
+    ]
+  ],
+  "per_action_l2_error_squared_parameter_words": [
+    "754/5041",
+    "754/5041"
+  ],
+  "profile": "hepta.head-psd-sum.fraction-oracle.research.v1",
+  "sample_coverage_equal": true
+}

@@ -1,0 +1,52 @@
+diff --git a/src/verification/requests.rs b/src/verification/requests.rs
+--- a/src/verification/requests.rs
++++ b/src/verification/requests.rs
+@@ -814,27 +814,27 @@
+         // We may have previously started QR verification and generated a QR
+         // code. If we now switch to SAS flow, the previous verification has to
+         // be replaced
+-        cfg_select! {
+-            feature = "qrcode" => {
+-                if self
+-                    .verification_cache
+-                    .get_qr(sas.other_user_id(), sas.flow_id().as_str())
+-                    .is_some()
+-                {
+-                    debug!(
+-                        user_id = ?self.other_user(),
+-                        flow_id = self.flow_id().as_str(),
+-                        "We have an ongoing QR verification, replacing with SAS"
+-                    );
+-                    self.verification_cache.replace(sas.clone().into())
+-                } else {
+-                    self.verification_cache.insert_sas(sas.clone());
+-                }
+-            }
+-            _ => {
+-                self.verification_cache.insert_sas(sas.clone());
+-            }
+-        }
++        #[cfg(feature = "qrcode")]
++        {
++            if self
++                .verification_cache
++                .get_qr(sas.other_user_id(), sas.flow_id().as_str())
++                .is_some()
++            {
++                debug!(
++                    user_id = ?self.other_user(),
++                    flow_id = self.flow_id().as_str(),
++                    "We have an ongoing QR verification, replacing with SAS"
++                );
++                self.verification_cache.replace(sas.clone().into())
++            } else {
++                self.verification_cache.insert_sas(sas.clone());
++            }
++        }
++        #[cfg(not(feature = "qrcode"))]
++        {
++            self.verification_cache.insert_sas(sas.clone());
++        }
+ 
+         let request = match content {
+             OutgoingContent::ToDevice(content) => ToDeviceRequest::with_id(

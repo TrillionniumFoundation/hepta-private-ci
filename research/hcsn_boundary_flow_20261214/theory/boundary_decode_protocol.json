@@ -1,0 +1,21 @@
+{
+  "schema": "hepta-hcsn-boundary-decoder-protocol-v1",
+  "purpose": "Check stable margin decoding from noisy boundary messages for the proved bandlimited memory subsystem, without estimating a second time derivative.",
+  "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+  "amplitude": 0.0004,
+  "eta": 0.7,
+  "message_scale": 0.001,
+  "period": 64.0,
+  "samples": 2048,
+  "harmonic_cap": 3,
+  "margin": "x=.05+.04*sin(2*pi*t/T)+.015*cos(6*pi*t/T)",
+  "z_interval": [-0.24, 0.4],
+  "noise_rms": [0.0, 0.00000001, 0.00001, 0.001],
+  "noise_seed": 2026121402,
+  "inverse_iterations": 60,
+  "noiseless_rms_budget": 0.00000000001,
+  "bound_check_slack": 0.000000000002,
+  "interpretation": "Synthetic periodic margin drives the exact linear adaptation subsystem. This is not a whole-neuron orbit, a dataset benchmark or an online zero-latency receiver.",
+  "projection": "Only the decoder projects noisy received messages to the attainable message interval; original neuron outputs and hidden states are unchanged.",
+  "frozen_before_execution": true
+}

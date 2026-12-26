@@ -1,0 +1,37 @@
+{
+  "schema": "hcsn-liquidity-field-coordinate-dtype-diagnostic-v1",
+  "scope": "Read-only first-interface finding, not an approximation or Torch qualification; original source/table preserved.",
+  "frozen_v1_absolute_promoted_float32": true,
+  "torch_executed": false,
+  "sources": {
+    "liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "liquidity_field_strict.py": "dcf3f7bad1459b14d90a9ce6ff3663e01cc2d7c1f295602a30424d54c766ec82",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "rows": [
+    {
+      "implementation": "frozen_v1",
+      "absolute": false,
+      "rejected": true,
+      "error": "margin requires nonempty binary64 values"
+    },
+    {
+      "implementation": "frozen_v1",
+      "absolute": true,
+      "rejected": false,
+      "output_dtype": "float64"
+    },
+    {
+      "implementation": "strict_coordinate_layer",
+      "absolute": false,
+      "rejected": true,
+      "error": "coordinate requires nonempty binary64 values before conversion"
+    },
+    {
+      "implementation": "strict_coordinate_layer",
+      "absolute": true,
+      "rejected": true,
+      "error": "coordinate requires nonempty binary64 values before conversion"
+    }
+  ]
+}

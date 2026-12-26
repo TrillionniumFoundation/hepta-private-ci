@@ -28,6 +28,21 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
+try:
+    from scripts.hepta_ci_module_paths import literal_module_paths
+    from scripts.hepta_ci_reviewed_inputs import (
+        reviewed_build_script_inputs,
+        reviewed_embedded_include,
+    )
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from hepta_ci_module_paths import literal_module_paths
+    from hepta_ci_reviewed_inputs import (
+        reviewed_build_script_inputs,
+        reviewed_embedded_include,
+    )
+
 OID = re.compile(r"[0-9a-f]{40}\Z")
 WORKSPACE = "codex-rs"
 SHARED = {
@@ -198,9 +213,7 @@ INCLUDE_LITERAL = re.compile(
 )
 
 
-MODULE_PATH = re.compile(r"#\s*\[\s*(?:r#)?path\s*=")
 OUTLINED_MODULE = re.compile(r"\bmod\s+(?:r#)?([A-Za-z_][A-Za-z0-9_]*)\s*;")
-INLINE_MODULE = re.compile(r"\bmod\s+(?:r#)?[A-Za-z_][A-Za-z0-9_]*\s*\{")
 
 
 def module_source_inputs(path: str, text: str, tracked: set[str]):
@@ -214,15 +227,11 @@ def module_source_inputs(path: str, text: str, tracked: set[str]):
     bounded discovery, not a replacement compiler or a proof of valid Rust.
     """
     targets = set()
-    opaque = bool(INLINE_MODULE.search(text)) and bool(MODULE_PATH.search(text))
-    opaque |= bool(re.search(r"#\s*\[\s*(?:r#)?cfg_attr\b", text)) and bool(
-        re.search(r"\bpath\s*=", text)
-    )
+    literals, opaque = literal_module_paths(text)
     directory = posixpath.dirname(path)
-    for attribute in MODULE_PATH.finditer(text):
-        start = re.compile(r"\s*").match(text, attribute.end()).end()
-        literal = INCLUDE_LITERAL.match(text, start)
-        if literal is None or not re.match(r"\s*\]", text[literal.end() :]):
+    for spelling in literals:
+        literal = INCLUDE_LITERAL.fullmatch(spelling)
+        if literal is None:
             opaque = True
             continue
         try:
@@ -378,7 +387,8 @@ def embedded_inputs(
     @lru_cache(maxsize=None)
     def references(path: str):
         try:
-            text = tree.read(path).decode("utf-8")
+            body = tree.read(path)
+            text = body.decode("utf-8")
         except (subprocess.CalledProcessError, UnicodeDecodeError):
             # A comment can mention a nonexistent fragment. Preserve unknown
             # input dependence instead of either breaking unrelated prose work
@@ -390,7 +400,15 @@ def embedded_inputs(
             start = re.compile(r"\s*").match(text, include.end()).end()
             literal = INCLUDE_LITERAL.match(text, start)
             if literal is None:
-                opaque = True
+                reviewed = reviewed_embedded_include(
+                    path, body, include.start(), include.group("macro"), tracked
+                )
+                if reviewed is None:
+                    opaque = True
+                else:
+                    targets.update(reviewed)
+                    if include.group("macro") == "include":
+                        rust_sources.update(reviewed)
                 continue
             try:
                 relative = (
@@ -531,21 +549,30 @@ def _graph(root: Path, revision: str, tree: ExactTree) -> Graph:
     conservative = bool(root_manifest.get("replace"))
     source_inputs = cargo_source_inputs(manifests, owners)
     inputs, opaque = embedded_inputs(root, revision, owners, source_inputs, tree=tree)
-    # Build scripts are programs, not just include! declarations. They can read
-    # an input under another Cargo owner's directory, even without an include
-    # macro. Do not execute them or trust candidate-declared input lists while
-    # planning. Until trusted dep-info can narrow the set, select these owners
-    # (and their reverse consumers) for every nonempty exact-tree change set.
-    # Cargo's automatic build.rs is disabled only by package.build = false.
-    opaque |= frozenset(
-        owners[folder]
-        for folder, document in manifests.items()
-        if document["package"].get("build") is not False
-        and (
-            document["package"].get("build") is not None
-            or f"{folder}/build.rs" in paths
+    # Build scripts can read arbitrary files without include! declarations.
+    # Only a reviewed path AND full-body match supplies explicit inputs; neither
+    # Cargo rerun hints nor candidate-declared lists authorize a narrower scope.
+    # Every other script stays opaque for every nonempty change set. A reviewed
+    # build contract cannot erase an independent unknown module/include reason.
+    build_inputs, build_opaque = set(inputs), set(opaque)
+    for folder, document in manifests.items():
+        build = document["package"].get("build")
+        if build is False or (build is None and f"{folder}/build.rs" not in paths):
+            continue
+        path = posixpath.normpath(
+            posixpath.join(folder, build if isinstance(build, str) else "build.rs")
         )
-    )
+        try:
+            reviewed = reviewed_build_script_inputs(
+                path, tree.read(path), paths, tree.read
+            )
+        except subprocess.CalledProcessError:
+            reviewed = None
+        if reviewed is None:
+            build_opaque.add(owners[folder])
+        else:
+            build_inputs.update((input_path, owners[folder]) for input_path in reviewed)
+    inputs, opaque = frozenset(build_inputs), frozenset(build_opaque)
     return Graph(
         owners,
         edges,
@@ -721,12 +748,20 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # Native Hepta CI resolves the verified ptrcomp_sandbox_release V8 pair.
+    # Keep this wrapper feature aligned without changing the selected packages.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -742,10 +777,11 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "clippy",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
             "--all-targets",
             "--",
             "-D",
-            "clippy::correctness",
+            "warnings",
         ]
     raise ValueError("unknown native check")
 
@@ -816,12 +852,46 @@ def main() -> None:
     if command is not None:
         environment = None
         if binary_plan:
+            preparation_failed = False
             try:
                 artifacts = runtime.build_binaries(
                     args.root / WORKSPACE, binary_plan, args.record_output
                 )
+            except BaseException as error:
+                preparation_failed = not isinstance(
+                    error, SystemExit
+                ) or error.code not in (None, 0)
+                raise
             finally:
-                git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                try:
+                    git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+                except (OSError, subprocess.SubprocessError) as error:
+                    source_exit = (
+                        error.returncode
+                        if isinstance(error, subprocess.CalledProcessError)
+                        else 2
+                    )
+                    print(
+                        json.dumps(
+                            {
+                                "kind": "runtime_binary_source_check",
+                                "tested_sha": args.tested,
+                                "status": "failed",
+                                "source_unchanged": False if source_exit == 1 else None,
+                                "error_type": type(error).__name__,
+                                "preparation_failed": preparation_failed,
+                            },
+                            sort_keys=True,
+                        ),
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                    # The source gate still stops the suite. A secondary check
+                    # failure must not replace the original preparation failure.
+                    if not preparation_failed:
+                        raise SystemExit(
+                            source_exit if source_exit >= 0 else 128 - source_exit
+                        ) from error
             payload["runtime_binary_artifacts"] = artifacts
             git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
             text = json.dumps(payload, sort_keys=True) + "\n"

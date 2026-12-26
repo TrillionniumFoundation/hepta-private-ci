@@ -197,9 +197,12 @@ mod tests {
             kill_calls: 0,
             exit_after_kill: false,
         };
-        let policy =
-            ProcessDeadlinePolicyV1::new(Duration::from_millis(3), Duration::from_millis(1), 8)
-                .expect("policy");
+        let policy = ProcessDeadlinePolicyV1::new(
+            Duration::from_millis(3),
+            Duration::from_millis(1),
+            /*max_logs_per_poll*/ 8,
+        )
+        .expect("policy");
 
         let outcome = enforce_process_deadline_v1(&mut child, policy).expect("deadline outcome");
         assert_eq!(outcome, ProcessDeadlineOutcomeV1::KillRequestedAtDeadline);
@@ -214,9 +217,12 @@ mod tests {
             kill_calls: 0,
             exit_after_kill: true,
         };
-        let policy =
-            ProcessDeadlinePolicyV1::new(Duration::from_millis(2), Duration::from_millis(1), 8)
-                .expect("policy");
+        let policy = ProcessDeadlinePolicyV1::new(
+            Duration::from_millis(2),
+            Duration::from_millis(1),
+            /*max_logs_per_poll*/ 8,
+        )
+        .expect("policy");
 
         let outcome =
             enforce_process_termination_deadline_v1(&mut child, policy, Duration::from_millis(3))
@@ -232,9 +238,12 @@ mod tests {
             kill_calls: 0,
             exit_after_kill: false,
         };
-        let policy =
-            ProcessDeadlinePolicyV1::new(Duration::from_millis(2), Duration::from_millis(1), 8)
-                .expect("policy");
+        let policy = ProcessDeadlinePolicyV1::new(
+            Duration::from_millis(2),
+            Duration::from_millis(1),
+            /*max_logs_per_poll*/ 8,
+        )
+        .expect("policy");
 
         let outcome =
             enforce_process_termination_deadline_v1(&mut child, policy, Duration::from_millis(2))
@@ -246,11 +255,19 @@ mod tests {
     #[test]
     fn invalid_deadline_policy_is_rejected() {
         assert_eq!(
-            ProcessDeadlinePolicyV1::new(Duration::ZERO, Duration::from_millis(1), 1),
+            ProcessDeadlinePolicyV1::new(
+                Duration::ZERO,
+                Duration::from_millis(1),
+                /*max_logs_per_poll*/ 1
+            ),
             Err(ProcessDeadlinePolicyErrorV1::ZeroWallTime)
         );
         assert_eq!(
-            ProcessDeadlinePolicyV1::new(Duration::from_millis(1), Duration::from_millis(2), 1,),
+            ProcessDeadlinePolicyV1::new(
+                Duration::from_millis(1),
+                Duration::from_millis(2),
+                /*max_logs_per_poll*/ 1,
+            ),
             Err(ProcessDeadlinePolicyErrorV1::InvalidPollInterval)
         );
     }

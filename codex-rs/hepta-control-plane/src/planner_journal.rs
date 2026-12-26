@@ -18,6 +18,7 @@ pub enum PlannerJournalKindV1 {
     Decision,
     SelectedPlan,
     Revocation,
+    OperationResult,
 }
 
 impl PlannerJournalKindV1 {
@@ -27,6 +28,7 @@ impl PlannerJournalKindV1 {
             Self::Decision => 1,
             Self::SelectedPlan => 2,
             Self::Revocation => 3,
+            Self::OperationResult => 4,
         }
     }
 
@@ -36,6 +38,7 @@ impl PlannerJournalKindV1 {
             1 => Ok(Self::Decision),
             2 => Ok(Self::SelectedPlan),
             3 => Ok(Self::Revocation),
+            4 => Ok(Self::OperationResult),
             _ => Err(PlannerJournalError::UnknownKind(value)),
         }
     }
@@ -179,6 +182,36 @@ impl PlannerJournalV1 {
         )
     }
 
+    pub fn record_operation_result(
+        &mut self,
+        operation_identity_digest: Digest32,
+        receipt: &FeasiblePlanReceiptV1,
+    ) -> Result<PlannerJournalEntryV1, PlannerJournalError> {
+        self.append(
+            PlannerJournalKindV1::OperationResult,
+            operation_identity_digest,
+            receipt.receipt_digest(),
+        )
+    }
+
+    #[must_use]
+    pub fn operation_result_digest(&self, operation_identity_digest: Digest32) -> Option<Digest32> {
+        self.identities
+            .get(&operation_identity_digest)
+            .and_then(|(kind, payload)| {
+                (*kind == PlannerJournalKindV1::OperationResult).then_some(*payload)
+            })
+    }
+
+    #[must_use]
+    pub fn revoked_digests(&self) -> BTreeSet<Digest32> {
+        self.entries
+            .iter()
+            .filter(|entry| entry.kind == PlannerJournalKindV1::Revocation)
+            .map(|entry| entry.payload_digest)
+            .collect()
+    }
+
     pub fn select_plan(
         &mut self,
         operation_identity_digest: Digest32,
@@ -300,6 +333,11 @@ impl PlannerJournalV1 {
                     return Err(PlannerJournalError::RevokedPlan);
                 }
             }
+            PlannerJournalKindV1::OperationResult => {
+                if !self.decisions.contains(&payload_digest) {
+                    return Err(PlannerJournalError::DecisionNotRecorded);
+                }
+            }
             PlannerJournalKindV1::Revocation => {
                 if !self.decisions.contains(&payload_digest) {
                     return Err(PlannerJournalError::RevocationTargetNotRecorded);
@@ -320,7 +358,9 @@ impl PlannerJournalV1 {
             PlannerJournalKindV1::Revocation => {
                 self.revocations.insert(payload_digest);
             }
-            PlannerJournalKindV1::Snapshot | PlannerJournalKindV1::SelectedPlan => {}
+            PlannerJournalKindV1::Snapshot
+            | PlannerJournalKindV1::SelectedPlan
+            | PlannerJournalKindV1::OperationResult => {}
         }
     }
 

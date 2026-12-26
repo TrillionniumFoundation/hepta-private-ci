@@ -11,6 +11,7 @@ use tokio::sync::watch;
 
 use crate::ExecServerError;
 use crate::ProcessId;
+use crate::protocol::ExecIndeterminateReason;
 use crate::protocol::ExecParams;
 use crate::protocol::ProcessOutputChunk;
 use crate::protocol::ProcessSandboxType;
@@ -44,7 +45,9 @@ pub(crate) fn sandbox_type_from_protocol(
 /// The stream is scoped to one [`ExecProcess`] handle. `Output` events carry
 /// stdout, stderr, or pty bytes. `Exited` reports the process exit status, while
 /// `Closed` means all output streams have ended and no more output events will
-/// arrive. `Failed` is used when the process session cannot continue, for
+/// arrive. `Indeterminate` reports that the original exit observer was lost;
+/// it does not certify exit or release the process owner. `Failed` is used when
+/// the process session cannot continue, for
 /// example because the remote environment connection disconnected.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ExecProcessEvent {
@@ -53,6 +56,10 @@ pub enum ExecProcessEvent {
         seq: u64,
         exit_code: i32,
         sandbox_denied: Option<bool>,
+    },
+    Indeterminate {
+        seq: u64,
+        reason: ExecIndeterminateReason,
     },
     Closed {
         seq: u64,
@@ -92,7 +99,9 @@ impl ExecProcessEvent {
     pub(crate) fn seq(&self) -> Option<u64> {
         match self {
             ExecProcessEvent::Output(chunk) => Some(chunk.seq),
-            ExecProcessEvent::Exited { seq, .. } | ExecProcessEvent::Closed { seq } => Some(*seq),
+            ExecProcessEvent::Exited { seq, .. }
+            | ExecProcessEvent::Indeterminate { seq, .. }
+            | ExecProcessEvent::Closed { seq } => Some(*seq),
             ExecProcessEvent::Failed(_) => None,
         }
     }
@@ -101,7 +110,9 @@ impl ExecProcessEvent {
         match self {
             ExecProcessEvent::Output(chunk) => chunk.chunk.0.len(),
             ExecProcessEvent::Failed(message) => message.len(),
-            ExecProcessEvent::Exited { .. } | ExecProcessEvent::Closed { .. } => 0,
+            ExecProcessEvent::Exited { .. }
+            | ExecProcessEvent::Indeterminate { .. }
+            | ExecProcessEvent::Closed { .. } => 0,
         }
     }
 }
