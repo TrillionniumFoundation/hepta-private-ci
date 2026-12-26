@@ -29,4 +29,4 @@ python3 -B -m unittest test_dispatch_journal
 python3 -B dispatch_replay.py "$TAU" "$work/dispatch" "$RUST" | cmp - dispatch_replay.json
 ~~~
 
-仍缺官方 AutomationStore 的接收、合法分配、宿主读回、真实终局和独立受益记录。本目录不会生成这些凭据。
+[历史原生存储复核](ARCHIVES.md)另验证了上游既有的 102 次调用与字段差别。当前模型仍缺官方 AutomationStore 的接收、合法分配、宿主读回、真实终局和独立受益记录。本目录不会生成这些凭据。
