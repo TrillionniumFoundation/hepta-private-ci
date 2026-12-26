@@ -37,3 +37,9 @@ class TestBox(unittest.TestCase):
         mats = [np.array([[0.,1.]]),np.zeros((1,2)),np.zeros((1,2))]
         r = screen(k,h,mats,v,[1],[[(-1,Fraction(1,2))]*3,[(-1,1)]*3])
         self.assertTrue(r[0,0])
+
+    def test_large_dual(self):
+        k = 2**170
+        a = np.array([[k,0,0],[1,k,0],[0,1,k]],dtype=object)
+        x = solve(a,np.array([1,0,0],dtype=np.int64))
+        self.assertEqual(x,[Fraction(1,k),-Fraction(1,k**2),Fraction(1,k**3)])

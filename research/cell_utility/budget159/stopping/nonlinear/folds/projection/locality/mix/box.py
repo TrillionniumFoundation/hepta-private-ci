@@ -25,7 +25,7 @@ def linear(x,h,weights):
 
 def solve(a,y):
     require(len(y)==len(a)==3)
-    m = [[Fraction(v) for v in r]+[Fraction(b)] for r,b in zip(a,y,strict=True)]
+    m = [[Fraction(int(v)) for v in r]+[Fraction(int(b))] for r,b in zip(a,y,strict=True)]
     for j in range(3):
         if not any(row[j] for row in m[j:]):
             raise ValueError("singular dual")
