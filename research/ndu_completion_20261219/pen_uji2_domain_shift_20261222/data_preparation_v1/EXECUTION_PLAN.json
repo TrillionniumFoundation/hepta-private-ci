@@ -182,3 +182,40 @@
     "additional_cap": 26214400,
     "reason": "Original 3MiB did not implement mandatory all-UJI/PEN collision evidence. Added fixed16MiB collision,4MiB PEN inventory,2MiB runtime,2MiB RESULT with per-file gates; old input construction unchanged.",
     "no_unmeasured_cost_zeroed": true
+  },
+  "failure_semantics": {
+    "first_error_preserved": true,
+    "source_and_visited_inputs_final_hash_attempted": true,
+    "partial_collision_records_preserved": true,
+    "create_only_outputs": true,
+    "write_fsync_full_readback": true,
+    "all_success_requires_H0_manifest_and_RESULT": true,
+    "late_RESULT_or_MF_error_does_not_rewrite_prior_files": true,
+    "deadline_or_kill_may_prevent_final_result": true,
+    "no_auto_retry": true,
+    "no_resume_reexecution": true
+  },
+  "boundaries": {
+    "all_model_calls": 0,
+    "HEADS_calls": 0,
+    "risk_calls": 0,
+    "fit_calls": 0,
+    "exp_calls": 0,
+    "network_calls": 0,
+    "child_Owner_calls": 0,
+    "original_receipt_PEN_collision_field_remains_null": "New audit is independently linked through RESULT/MF; the original converter receipt is not rewritten.",
+    "old_risk_actor": "Parked; prior calibration failure not altered. New fixed48 comparison requires its own separately frozen input binding and execution.",
+    "all_original_PEN_model_exposed": true,
+    "independent_source_not_independent_statistical_sample": true,
+    "domain_accuracy_or_generalization_passed": null,
+    "physical_wall_peak_and_cost": null,
+    "fixture_conversion_does_not_prove_historical_PEN_preprocessor_equivalence": true
+  },
+  "actual": {
+    "H": null,
+    "qualification": null,
+    "RESULT": null,
+    "MANIFEST": null,
+    "Root_approval": false
+  }
+}
