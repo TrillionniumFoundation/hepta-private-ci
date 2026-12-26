@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.english-pair.fixed-reference-objective.v1",
+  "status": "proposed immutable finite reference task; Root selects this exact pin before any scientific execution",
+  "task": "Return the final recorded open/closed state of each named gate; same independent labels and same root law for all compared policies.",
+  "subject": "one Episode per two-output problem",
+  "labels": {
+    "closed": 0,
+    "open": 1
+  },
+  "utility_formula": "minus(error_left + error_right + encoder_attempts/32 + paid_task_readers/1024 + critic_decisions/4096 + preference_attempts/4096)",
+  "abstain": {
+    "outputs": [
+      null,
+      null
+    ],
+    "error_left": 1,
+    "error_right": 1,
+    "paid_task_readers": 0
+  },
+  "costs": {
+    "encoder_attempts": {
+      "numerator": 1,
+      "denominator": 32
+    },
+    "paid_task_readers": {
+      "numerator": 1,
+      "denominator": 1024
+    },
+    "critic_decisions": {
+      "numerator": 1,
+      "denominator": 4096
+    },
+    "preference_attempts": {
+      "numerator": 1,
+      "denominator": 4096
+    }
+  },
+  "critic_scale": {
+    "numerator": 64,
+    "denominator": 1
+  },
+  "preference_gain_scale": {
+    "numerator": 1,
+    "denominator": 1
+  },
+  "teacher_law": "uniform fixed fit rows, conditioned across the entire root support on full selected visible text, ordered history, exact budgets/clock/paid/P; optimize after conditioning",
+  "teacher_failure_scope": "nominal successful finite catalogue only. Unknown environmental failure law is not fitted or assumed zero for production; an actual hard failure stops the reference run and retains its prefix.",
+  "preferences": "Two distinct bounded Q32 evidence-effort state coordinates; this reference external utility and legal class are P-independent conditional on full history. P may assist an approximate critic but no intrinsic-P value gain is implied.",
+  "comparison": "Fixed maximum-evidence baseline, learned-P candidate, and same candidate with computed drift recorded but effective P kept at P0; no selected policy after test.",
+  "scope": "These explicit abstract costs do not price physical Transformer MAC, latency, energy, money or training amortization. Those observations remain separate/unknown. This reference objective does not replace any already registered production J.",
+  "root_selection": null,
+  "production_adoption": false
+}
