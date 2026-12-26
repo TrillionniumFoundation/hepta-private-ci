@@ -1,0 +1,201 @@
+{
+  "schema": "hepta.pnps-fpenv.budget.v2",
+  "status": "source_only_static_upper_bounds_not_actual",
+  "profiles": {
+    "qualification": {
+      "H_seconds": 600,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200
+    }
+  },
+  "commands": {
+    "compile": 1,
+    "listing": 1,
+    "new_exact": 8,
+    "Owner_total": 10,
+    "upper_child_seconds": 460,
+    "shared_work_seconds": 540,
+    "final_deadline_seconds": 580,
+    "H_seconds": 600,
+    "old_command_replays": 0
+  },
+  "workspace": {
+    "source_count": 192,
+    "source_bytes": 2101739,
+    "local_crates": 4,
+    "registry_archives": 24,
+    "registry_archive_bytes": 2210471,
+    "vendor_files": 1068,
+    "vendor_bytes": 13289458,
+    "archive_inflated_cap": 134217728,
+    "each_archive_inflated_cap": 16777216,
+    "tar_members_cap": 20000,
+    "regular_tar_members_cap": 10000,
+    "materialized_files_cap": 10032,
+    "directories_created_cap": 4096,
+    "source_files_are_whole_and_no_fake_dependency": true
+  },
+  "IO": {
+    "inherited_read_cap": 8589934592,
+    "conservative_returned_bytes_plus_Owner_reservation": 1781326271,
+    "components": [
+      {
+        "name": "two_full_compiler_profiles",
+        "bytes": 1454081612,
+        "basis": {
+          "object_bytes": 637943421,
+          "manifest_and_fixed_bytes": 89083605,
+          "plan_bytes": 13780
+        }
+      },
+      {
+        "name": "new_native_source_freeze_AUTH_twice_plus_bootstrap",
+        "bytes": 5881255,
+        "basis": "17 source payloads; freeze <=64KiB; Root AUTH <=256KiB; initial three bounded boot reads additionally charged"
+      },
+      {
+        "name": "four_saved_live8_members_twice",
+        "bytes": 1883398,
+        "basis": "fixed exact result/manifest/two receipts; old compiler outputs and ELF are not replayed"
+      },
+      {
+        "name": "31_original_external_inputs_twice",
+        "bytes": 4653380,
+        "basis": "24 archives plus fixed original support/profile inputs"
+      },
+      {
+        "name": "192_workspace_materialize_and_three_full_reads",
+        "bytes": 8406956,
+        "basis": "one materialize readback, prepare tree, before compiler tree, final tree"
+      },
+      {
+        "name": "1068_vendor_materialize_and_two_full_trees",
+        "bytes": 39868374,
+        "basis": "fixed unchanged 24 archives; includes generated checksum files"
+      },
+      {
+        "name": "one_retained_ELF_five_full_passes",
+        "bytes": 83886080,
+        "basis": "Cargo retain read, independent copy readback, Cargo after, independent after, manifest"
+      },
+      {
+        "name": "ten_command_streams_and_receipts_two_passes_plus_partial",
+        "bytes": 126959616,
+        "basis": "compile 2x16MiB + nine commands 2x1MiB; each receipt<=1MiB; checks then manifest, plus one failed stdout partial scan"
+      },
+      {
+        "name": "Owner_stdout_read_reservation",
+        "bytes": 26214400,
+        "basis": "16MiB compile + 9x1MiB; decremented from inherited READ_CAP; retained even on failure"
+      },
+      {
+        "name": "RESULT_manifest_config_metadata_slack",
+        "bytes": 29491200,
+        "basis": "RESULT readback+manifest; manifest readback; fixed config and bounded source bookkeeping slack"
+      }
+    ],
+    "inherited_read_calls": 200000,
+    "ordinary_read_call_upper": 20000,
+    "call_bound": "Each regular read uses <=ceil(bytes/1MiB)+1 read_block calls; <5000 file-read occurrences (including 3204 vendor reads, 768 workspace reads, full profile/input/source/artifact/evidence reads), plus total chunk allowance and one failed partial. 20000 is a conservative normal-prefix bound; actual gate still 200000.",
+    "inherited_write_cap": 1073741824,
+    "normal_parent_write_upper": 167772160,
+    "parent_write_bound": "192 sources +1068 vendor files+config+16MiB retained ELF+<=96MiB evidence; excludes Cargo child writes, separately bounded by sampled disk/cgroup.",
+    "unmetered_limits": "Python import/readlink/lstat/loader/kernel/Cargo I/O and CPU are not certified by byte_inputs counters; they remain within outer H/memory/CPU/disk contracts."
+  },
+  "disk": {
+    "new_root": "/home/qian-qi/.cache/ndu-pen-stop-readout-fpenv-282018167c22-v1/qualification_v1",
+    "logical_path_cap": 2147483648,
+    "complete_samples_cap": 96,
+    "dirs_per_sample": 20000,
+    "files_per_sample": 60000,
+    "cadence_seconds": 10,
+    "cadence_semantics": "Original Owner completion-spaced check threshold; not a continuously sampled or guaranteed maximum gap. Final full strict scan required.",
+    "old_tree_target_cache_write_authorized": false,
+    "retained_executable_cap": 16777216
+  },
+  "output": {
+    "evidence_file_count_cap": 64,
+    "normal_files_excluding_manifest": 52,
+    "normal_files_including_manifest": 53,
+    "evidence_bytes_cap": 100663296,
+    "stream_bytes_upper": 52428800,
+    "receipt_bytes_upper": 10485760,
+    "argv_bytes_upper": 81920,
+    "result_bytes_cap": 6291456,
+    "manifest_bytes_cap": 65536,
+    "retained_ELF_bytes_cap": 16777216,
+    "entry_stdout_bytes_cap": 1048576,
+    "command_stdin_bytes_actual": 0,
+    "per_native_JSON_line_cap": 16384,
+    "per_test_JSON_rows_cap": 16,
+    "normal_native_records": 33,
+    "normal_native_record_bytes_upper": 540672
+  },
+  "FENV": {
+    "per_case": {
+      "gettid": 2,
+      "fegetround": 2,
+      "stmxcsr": 2
+    },
+    "total": {
+      "samples": 16,
+      "gettid": 16,
+      "fegetround": 16,
+      "stmxcsr": 16
+    },
+    "environment_writes": 0,
+    "TID_before_after_equal_required": true,
+    "controls_before_after_equal_required": true,
+    "sticky_observed_separately": true,
+    "transient_changes_between_endpoints_not_excluded": true,
+    "unsafe_scope": "Three read-only calls in separate local observer crate; original neuron library forbid(unsafe_code) preserved.",
+    "physical_fee": null
+  },
+  "word_comparison": {
+    "records": 17,
+    "pairs": 192,
+    "actual_and_expected_exports": 384,
+    "F64_LE_decode_words_added": 110,
+    "LE_hex_byte_pairs_decoded": 880,
+    "new_model_forward_calls_for_comparison": 0,
+    "paired_original_reference_preserved": true,
+    "nonfinite_failure_word_preserved": true,
+    "integer_format_and_copies_separate": true
+  },
+  "readout_and_original_model": {
+    "eight_case_expected": {
+      "count": 8,
+      "full_real_model_loads": 2,
+      "original_reference_pairs": 3,
+      "new_normal_pairs": 3,
+      "new_late_failure_pairs": 2,
+      "model_begins": 16,
+      "model_points": 96,
+      "original_paid_emits": 15,
+      "model_operations": [
+        192,
+        16,
+        2304,
+        4608,
+        4608,
+        2304,
+        2304,
+        2304,
+        2304,
+        7200,
+        360,
+        2304,
+        2304,
+        96,
+        9216
+      ],
+      "extra_readout_reservations": [
+        16,
+        384,
+        768,
+        15,
+        11,
+        720,
+        720,

@@ -233,3 +233,208 @@
           "--exact",
           "--nocapture",
           "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_feature_words_preserve_sum8_subnormal_ties_and_negative_zero",
+        "command": "pnps8_case2",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_feature_words_preserve_sum8_subnormal_ties_and_negative_zero",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_three_heads_use_each_block_separate_arithmetic_and_lowest_tie",
+        "command": "pnps8_case3",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_three_heads_use_each_block_separate_arithmetic_and_lowest_tie",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_risk_uses_nine_rows_per_output_feasibility_and_lowest_tie",
+        "command": "pnps8_case4",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_risk_uses_nine_rows_per_output_feasibility_and_lowest_tie",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_nonfma_overflow_and_reservation_failure_keep_prefix",
+        "command": "pnps8_case5",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_nonfma_overflow_and_reservation_failure_keep_prefix",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_live_original_paid_pair_all_three_routes",
+        "command": "pnps8_case6",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_live_original_paid_pair_all_three_routes",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_live_readout_failure_keeps_first_paid_emit",
+        "command": "pnps8_case7",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_live_readout_failure_keeps_first_paid_emit",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::tests::pnps_packet_boundary_and_output_are_fixed_no_label_or_id",
+        "command": "pnps8_case8",
+        "seconds": 30,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::tests::pnps_packet_boundary_and_output_are_fixed_no_label_or_id",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      }
+    ],
+    "count": 10,
+    "Owner": {
+      "blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+      "role": "unchanged_live8_parent"
+    }
+  },
+  "workspace": {
+    "base_bundles": 4,
+    "base_files": 183,
+    "base_bytes": 1987197,
+    "live8_files": 186,
+    "live8_bytes": 2036676,
+    "final_files": 192,
+    "final_bytes": 2101739,
+    "overlay_entries": 12,
+    "registry_packages": 24,
+    "original_lock": {
+      "blob": "e5912875bbb213af85264edac4fd1c81018af62e",
+      "bytes": 5811,
+      "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc"
+    },
+    "successor_lock": {
+      "blob": "ff9c95508b35d55bfa8e690f2aa569ccf8f54ede",
+      "bytes": 5909,
+      "sha256": "3b082df7b56d625caae1b63d6ea51087fcd5519eb7fe9351c6e3ead28ba68399"
+    },
+    "lock_regeneration_authorized": false,
+    "new_local_crate": "codex-hepta-fpenv-observer",
+    "new_registry_packages": 0,
+    "no_write_old_source_target_cache": true
+  },
+  "observation": {
+    "same_actual_body_thread": true,
+    "required_FE_TONEAREST": 0,
+    "MXCSR": {
+      "control_mask": 65472,
+      "required_control": 8064,
+      "RC_mask": 24576,
+      "FTZ_mask": 32768,
+      "DAZ_mask": 64,
+      "exception_masks": 8064,
+      "sticky_mask": 63
+    },
+    "per_case": {
+      "before": 1,
+      "after": 1,
+      "gettid": 2,
+      "fegetround": 2,
+      "stmxcsr": 2
+    },
+    "eight_case_totals": {
+      "samples": 16,
+      "gettid": 16,
+      "fegetround": 16,
+      "stmxcsr": 16,
+      "word_rows": 17,
+      "word_pairs": 192,
+      "JSON_rows": 33
+    },
+    "original_library_forbid_unsafe_unchanged": true,
+    "environment_setters": 0,
+    "process_abort_has_no_invented_after": true,
+    "interval_control_stability_not_proved_by_endpoints": true
+  },
+  "caps": {
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "write_bytes": 1073741824,
+    "disk_bytes": 2147483648,
+    "retained_test_ELF_bytes": 16777216,
+    "evidence_bytes": 100663296,
+    "result_bytes": 6291456,
+    "manifest_bytes": 65536,
+    "source_file_bytes": 1048576,
+    "per_test_JSON_line_bytes": 16384,
+    "per_test_stdout_lines": 1024,
+    "per_test_JSON_rows": 16
+  },
+  "future": {
+    "trained_heads": null,
+    "trained_risk": null,
+    "calibration_authority": null,
+    "Python_reference_words": null,
+    "trained_weight_parity": null,
+    "physical_price": null,
+    "compile": null,
+    "eight_tests": null,
+    "current_H": null
+  },
+  "acceptance": "All ten current Owner closures, full source/vendor/compiler/input first-last and fixed 16-name inventory, eight exact single-pass harnesses, sixteen compatible same-thread endpoints, all 192 word pairs and final H/manifest closure. Saved live8 does not qualify any new operation.",
+  "original_work_erratum": "BEGIN+POINT+EMIT formula is a reservation upper; hit ln/exp/expm1 actual counts remain original view.used. New FENV/word formatting work is separate.",
+  "prohibited": [
+    "old live8/teacher/wire8 replay",
+    "MiniLM13 replay",
+    "new trained weights from fixtures",
+    "fast-math or fused head/risk arithmetic",
+    "changing FENV",
+    "writes to existing live8 tree/target/cache",
+    "network install",
+    "HIA native claim"
+  ]
+}
