@@ -510,7 +510,7 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
     assert_eq!(coverage.omitted_peer_candidates, 0, "{coverage:?}");
 }
 
-#[tokio::test]
+#[tokio::test(start_paused = true)]
 async fn bounded_discovery_retains_completed_outcomes_when_one_owner_stalls() {
     let futures: Vec<std::pin::Pin<Box<dyn std::future::Future<Output = &'static str> + Send>>> = vec![
         Box::pin(async { "healthy-a" }),

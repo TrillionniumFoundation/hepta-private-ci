@@ -237,9 +237,15 @@ async fn pre_boundary_proof_guard_definition_is_checked_on_reopen() -> TestResul
     ] {
         let directory = tempfile::tempdir()?;
         let fixture = Fixture::open(directory.path()).await?;
-        sqlx::query("DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace")
-            .execute(&fixture.writer.store.pool).await?;
-        sqlx::raw_sql(replacement).execute(&fixture.writer.store.pool).await?;
+        {
+            let mut connection = fixture.writer.store.pool.acquire().await?;
+            sqlx::query("DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace")
+                .execute(&mut *connection)
+                .await?;
+            sqlx::raw_sql(replacement)
+                .execute(&mut *connection)
+                .await?;
+        }
         fixture.writer.store.pool.close().await;
         drop(fixture);
         let error = match Fixture::open(directory.path()).await {
