@@ -1,0 +1,195 @@
+{
+  "all_bp": {
+    "c": {
+      "changed": 0,
+      "maximum": 5.506039009706143e-05,
+      "rows": 9562
+    },
+    "changes": {
+      "anchor": 217,
+      "colon": 187,
+      "transfer": 223
+    },
+    "correct": 2029,
+    "kl": 0.03660101251211181,
+    "letters": 127,
+    "macro": 0.5408871623907173,
+    "masked_correct": 2031,
+    "nll_delta": 0.022758248135354823,
+    "novel": 3151,
+    "novel_correct": 1596,
+    "passed": {
+      "colon": 0,
+      "eligible": 0,
+      "transfer": 0,
+      "valid": 7
+    },
+    "tools": 0.14918615438765742,
+    "total": 3914,
+    "trained_correct": 916,
+    "trained_valid": 1535,
+    "valid": 3903
+  },
+  "cone": {
+    "c": {
+      "changed": 0,
+      "maximum": 4.828055812677867e-05,
+      "rows": 9562
+    },
+    "changes": {
+      "anchor": 9,
+      "colon": 217,
+      "transfer": 283
+    },
+    "correct": 1945,
+    "kl": 0.050908654451967475,
+    "letters": 108,
+    "macro": 0.5205577777134334,
+    "masked_correct": 1946,
+    "nll_delta": 0.04091893108752423,
+    "novel": 3151,
+    "novel_correct": 1487,
+    "passed": {
+      "colon": 0,
+      "eligible": 8,
+      "transfer": 0,
+      "valid": 7
+    },
+    "tools": 0.199286707595502,
+    "total": 3914,
+    "trained_correct": 957,
+    "trained_valid": 1536,
+    "valid": 3904
+  },
+  "joint": {
+    "c": {
+      "changed": 0,
+      "maximum": 4.923909236442814e-05,
+      "rows": 9562
+    },
+    "changes": {
+      "anchor": 0,
+      "colon": 184,
+      "transfer": 269
+    },
+    "correct": 2008,
+    "kl": 0.03842870980001001,
+    "letters": 76,
+    "macro": 0.5341298981216681,
+    "masked_correct": 2031,
+    "nll_delta": 0.03548809065986409,
+    "novel": 3151,
+    "novel_correct": 1543,
+    "passed": {
+      "colon": 0,
+      "eligible": 8,
+      "transfer": 0,
+      "valid": 5
+    },
+    "tools": 0.1920897636713167,
+    "total": 3914,
+    "trained_correct": 972,
+    "trained_valid": 1536,
+    "valid": 3858
+  },
+  "joint_gates": {
+    "airline_claude": {
+      "bp_macro": true,
+      "bp_tools": true,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": false,
+      "transfer": false,
+      "valid": false
+    },
+    "airline_gpt": {
+      "bp_macro": false,
+      "bp_tools": false,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": false,
+      "transfer": false,
+      "valid": false
+    },
+    "airline_mini": {
+      "bp_macro": false,
+      "bp_tools": true,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": true,
+      "ridge_tools": false,
+      "speed": true,
+      "transfer": false,
+      "valid": true
+    },
+    "airline_o4": {
+      "bp_macro": true,
+      "bp_tools": true,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": true,
+      "transfer": false,
+      "valid": false
+    },
+    "retail_claude": {
+      "bp_macro": false,
+      "bp_tools": false,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": true,
+      "transfer": false,
+      "valid": true
+    },
+    "retail_gpt": {
+      "bp_macro": false,
+      "bp_tools": true,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": true,
+      "transfer": false,
+      "valid": true
+    },
+    "retail_mini": {
+      "bp_macro": true,
+      "bp_tools": true,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": false,
+      "transfer": false,
+      "valid": true
+    },
+    "retail_o4": {
+      "bp_macro": true,
+      "bp_tools": true,
+      "colon": false,
+      "eligible": true,
+      "ridge_macro": false,
+      "ridge_tools": false,
+      "speed": true,
+      "transfer": false,
+      "valid": true
+    }
+  },
+  "joint_pass": 0,
+  "timing": {
+    "cached": 3.4936708303827295,
+    "inclusive": 1.5593565680798298,
+    "median_ms": {
+      "all_bp": 517.4154475,
+      "joint": 179.413746,
+      "shared": 434.7855395
+    }
+  }
+}
