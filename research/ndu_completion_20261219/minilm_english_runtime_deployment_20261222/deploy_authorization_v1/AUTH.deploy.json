@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.minilm.deployment-authorization.v1",
+  "approved": true,
+  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1/source_v1",
+  "source_freeze": {
+    "bytes": 2015,
+    "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
+  },
+  "python_pin": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "abi": {
+    "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1/observations_v1/ABI.json",
+    "pin": {
+      "bytes": 1282,
+      "sha256": "b61353ddf301ba1cb8ea5f2fd937d03499fe3119037b745540ba3444aefc2ca9"
+    },
+    "accepted_by_Root": true,
+    "H": {
+      "job_id": "1a2b1f2288a-d253-2ea88",
+      "request_digest": "ef91c972215cf3ab1e8333e51c0bc1e5aba3490ecb4a911bdb2d4459e049fc2d",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "publication": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "c9cae113a56df959dffb768faa698125a55bd69b",
+      "prefix": "research/ndu_completion_20261219/minilm_english_cpython314_probe_20261222/",
+      "stdout_name": "ABI_ORIGINAL.json",
+      "Root_review_blob": "84fc7e9db6c6e1063f16847b49c8779031b63e70",
+      "Root_review_pin": {
+        "bytes": 3118,
+        "sha256": "d91f3b1937c239401bce530c9bd5f26ca772c2250bc391ca15bf76ff19cc8dcc"
+      }
+    },
+    "terminal_projection": "H.terminal projects published Root review H.terminal_confirmed=true; stdout unmodified."
+  },
+  "bootstrap_roots": [
+    "/usr/lib/python3.14",
+    "/usr/share/python-wheels"
+  ],
+  "original_Owner": {
+    "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "bytes": 18154,
+    "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+  },
+  "retries": 0,
+  "numeric_epoch_admitted": false,
+  "model_calls": 0,
+  "stage": "deploy",
+  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1/deploy_v1",
+  "resolution": {
+    "accepted_by_Root": true,
+    "H": {
+      "job_id": "1a2b20f68f4-d253-2ee90",
+      "request_digest": "bcb842f1c28ef16f203b01d09a5f3e21a0a2240282124066199c4675c4850752",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "stdout_bytes": 138,
+      "stderr_bytes": 0,
+      "timed_out": false,
+      "cancelled": false
+    },
+    "manifest_pin": {
+      "bytes": 16663,
+      "sha256": "4f9a3b2de487de4c7670c299295354356a2360b1e82b34b8bdc78896f0dcf008"
+    },
+    "result_pin": {
+      "bytes": 139166,
+      "sha256": "6272f7f32fc28f52bcd355d20cd64d194aeb8b1980711f91fbdcb5bd5742eaaa"
+    },
+    "resolved_inputs_pin": {
+      "bytes": 7934,
+      "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
+    },
+    "publication": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "257783989b138baacf071ccf99937a5c5899fcdc",
+      "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/resolve_actual_v1/"
+    },
+    "Root_review": {
+      "bytes": 12924,
+      "sha256": "b546b42abd0524d6a0af45771991bec549c75ab53e81c701597d19d97a4e245c"
+    }
+  },
+  "required_Root_review": "Only after complete actual resolve/H/manifest and actual bootstrap source/wheel review. Fill exact prior pins; no metadata prediction.",
+  "root_boundaries": {
+    "reads": [
+      "source_v1",
+      "observations_v1/ABI.json",
+      "resolve_v1/* listed by its exact MF",
+      "/usr/bin/python3.14",
+      "fixed_local_bootstrap_sources_and_pip"
+    ],
+    "writes": [
+      "deploy_v1",
+      "wheelhouse_v1",
+      "model_v1",
+      "venv_v1"
+    ],
+    "network": "20 exact URLs/lengths from approved resolved manifest plus original English6 fixed URLs; no install index/network/dependency search"
+  }
+}

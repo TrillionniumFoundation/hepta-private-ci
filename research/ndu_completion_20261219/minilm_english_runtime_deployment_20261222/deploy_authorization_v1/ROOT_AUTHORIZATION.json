@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.root.minilm-fixed-deploy-authorization.v1",
+  "approved": true,
+  "scope": "One frozen20wheel6model-download deployment and four offline installation/inspection Owners; no numeric model execution or training.",
+  "source_publication": "2218bd102d40bf5449b18ec4f92a86df979f38b3",
+  "actual_resolve_publication": "257783989b138baacf071ccf99937a5c5899fcdc",
+  "actual_resolve_review_pin": {
+    "bytes": 12924,
+    "sha256": "b546b42abd0524d6a0af45771991bec549c75ab53e81c701597d19d97a4e245c"
+  },
+  "AUTH": {
+    "bytes": 3949,
+    "sha256": "be07b0532fd105ca7922cd3c0910d97a5653afca94aae9de81040bc2954036ec"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1/source_v1/run_minilm_deploy.py",
+      "--stage",
+      "deploy",
+      "--auth-sha256",
+      "be07b0532fd105ca7922cd3c0910d97a5653afca94aae9de81040bc2954036ec"
+    ],
+    "timeout_seconds": 900,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v1-deploy"
+  },
+  "limits": {
+    "H_seconds": 900,
+    "work_seconds": 780,
+    "final_seconds": 860,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100
+  },
+  "model": "Original English all-MiniLM-L6-v2 fixed six files; no substitution.",
+  "required_next": "Separate original13 scientific qualification using new installed runtime only after complete deployment closure.",
+  "actual": null
+}
