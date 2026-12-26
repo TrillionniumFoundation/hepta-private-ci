@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.english384.reference-interface-bindings.v1",
+  "current_root": "/dev/shm/ndu-english384-reference-282018167c22-v2",
+  "original_sources": [
+    {
+      "role": "MiniLM original encoder; one frozen model constructor and real batch-one forwards",
+      "blob_sha": "4d5bd376f006ffae458822005bc27584421a1874",
+      "bytes": 8226,
+      "sha256": "8b4442722f476f972cb8473e781702e769aeeaafb17a7b30e4b1fda0b0a04873"
+    },
+    {
+      "role": "MiniLM original observed frontend; full384 F64 words and exactQ24 packet",
+      "blob_sha": "88b674fb5da2102d04979affca2e7eb6fe9bddd9",
+      "bytes": 7883,
+      "sha256": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0"
+    },
+    {
+      "role": "original Rust head artifact format",
+      "blob_sha": "e43151b177892914b9c1c00534ba3678431ac7ba"
+    },
+    {
+      "role": "original Rust Sequence provider",
+      "blob_sha": "3dab490e026f046627c2b018b61c9e134d073449"
+    },
+    {
+      "role": "original Rust Sequence integer kernel",
+      "blob_sha": "898bca71741669dd388f1b8bf5bd68297c3509e9"
+    },
+    {
+      "role": "original Cell reader and generation interfaces",
+      "blob_sha": "d0a21cad82a18ccda7bbdec322f5ab06e9c9745e",
+      "generation_blob": "1c684ee6a8d29e55df9a8454ff15e9326391753e"
+    },
+    {
+      "role": "MiniLM384 typed production bridge, not run by this reference",
+      "blob_sha": "da5996de3e0859733bd1a9362976acbb7bbb040a"
+    },
+    {
+      "role": "original native continuation requires more than current Q estimates",
+      "blob_sha": "779f7f8d05b99fea6c728664b2c3c5609e63db9b"
+    },
+    {
+      "role": "general NDU model types",
+      "blob_sha": "3b261dec7da3be0c829cfc3156263845fa4263f3"
+    }
+  ],

@@ -1,0 +1,38 @@
+--- a/materialize_english384.py
++++ b/materialize_english384.py
+@@ -10,19 +10,19 @@
+ import sys
+ import time
+ 
+-ROOT = "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1"
+-PARENT = "/home/qian-qi/.cache"
+-LEAF = "ndu-english384-reference-282018167c22-v1"
++ROOT = "/dev/shm/ndu-english384-reference-282018167c22-v2"
++PARENT = "/dev/shm"
++LEAF = "ndu-english384-reference-282018167c22-v2"
+ SOURCE = ROOT + "/source_v1"
+ AUTH_NAME = "AUTH.reference.json"
+ RECEIPT_NAME = "MATERIALIZATION_RECEIPT.json"
+-BUNDLE_PIN = {"bytes": 241901, "sha256": "19ab3bc2441b086b73f3c2973ea5765974494bbdcc9cf6713bac87cfbde062d6"}
+-FREEZE_PIN = {"bytes": 3382, "sha256": "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1"}
+-AUTH_TEMPLATE_PIN = {"bytes": 2806, "sha256": "5d23296641aadb3dea6952f182b941a585de26d49cb6aed6f2cf2c4d430b2b1e"}
++BUNDLE_PIN = {"bytes": 241817, "sha256": "018fee31a6dd55eaac963dcc7c0266ffbd7a8833a9113b91c29980c9e56559b4"}
++FREEZE_PIN = {"bytes": 3370, "sha256": "2fa8aff95ae31fdca380084ecbc648f19eec02ff89dfc7a6ee60a6995432e021"}
++AUTH_TEMPLATE_PIN = {"bytes": 2770, "sha256": "2e87e24a79ddd360ba1d17154947980da1e7df4497cf3a94f2e3e50bccc5d1ca"}
+ INPUT_CAP, READ_CAP, WRITE_CAP = 1 << 20, 4 << 20, 512 << 10
+ READ_CALL_CAP, WRITE_CALL_CAP, OPEN_CAP = 2048, 256, 512
+ FSYNC_CAP, STAT_CAP, LIST_CAP, LIVE_FD_CAP = 128, 4096, 128, 16
+-SOURCE_BYTES, SOURCE_COUNT, PY_COUNT = 222792, 23, 14
++SOURCE_BYTES, SOURCE_COUNT, PY_COUNT = 222732, 23, 14
+ START = time.monotonic()
+ WORK_END, FINAL_END = START + 90, START + 110
+ IO = {"read_requested_bytes": 0, "read_returned_bytes": 0, "read_calls": 0,
+@@ -290,7 +290,7 @@
+     try:
+         fd = opened("/", os.O_RDONLY | os.O_DIRECTORY)
+         ordinary_directory(fd)
+-        for name in ("home", "qian-qi", ".cache"):
++        for name in ("dev", "shm"):
+             nxt = opened(name, os.O_RDONLY | os.O_DIRECTORY, parent=fd)
+             ordinary_directory(nxt)
+             error = closed(fd)
