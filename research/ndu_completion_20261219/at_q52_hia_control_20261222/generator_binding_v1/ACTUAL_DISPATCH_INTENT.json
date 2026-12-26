@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.at-hia.generator-binding.science-dispatch-intent.v1",
+  "host": "rog",
+  "idempotency_key": "ndu-at-HIA-keep-omit-282018167c22-v1",
+  "source_publication": "444c9cfed0c261c3a0f28e62a5388e2872bfa14d",
+  "source_freeze_sha256": "222171e75d0a198326ac9fee2fa00b476f2f4818f2fc480d208c86bb9a877d66",
+  "approved_authority": {
+    "bytes": 19408,
+    "sha256": "956d7dc94cf691736cbf8a43b0e1c91a5ac7ab58ccc14745de3d73da947b0198"
+  },
+  "materialization_actual": {
+    "schema": "hepta.at-hia.materializer.root-actual-review.v1",
+    "passed": true,
+    "job": {
+      "host": "rog",
+      "id": "1a2b01b9a62-d253-2b3a8",
+      "request_digest": "4765ac2e41537081eb70d2df024dc47c3e5084f5a8be613f322916dee0327ab5",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "reused": false,
+      "stdout": 92127,
+      "stderr": 0,
+      "both_EOF": true
+    },
+    "result": {
+      "bytes": 92127,
+      "sha256": "ddbb86b3c24147a2613e904402f4bea578092a24cb6a68cc69c5d98898d48aae"
+    },
+    "source_publication": "e43dba5f2097280d1694946e80cba26a1ddec847",
+    "created_files": 45,
+    "created_source_files": 44,
+    "created_bytes": 578515,
+    "all_created_full_pins_and_final_metadata_equal": true,
+    "scientific_input_count": 15,
+    "scientific_input_bytes": 14817999,
+    "all_scientific_first_last_pins_and_metadata_equal": true,
+    "scientific_output_remained_absent": true,
+    "source_inventory_exact": true,
+    "counters": {
+      "close_calls": 233,
+      "directory_fsync": 46,
+      "file_fsync": 45,
+      "mkdir_calls": 1,
+      "opens": 233,
+      "read_calls": 534,
+      "requested": 31571388,
+      "returned": 31566720,
+      "scan_calls": 1,
+      "scan_entries": 44,
+      "stat_calls": 561,
+      "stdin_calls": 190,
+      "stdin_returned": 773692,
+      "write_attempts": 45,
+      "write_calls": 45,
+      "write_requested": 578515,
+      "written": 578515
+    },
+    "wall_before_stdout_seconds": 0.1603209509048611,
+    "model_calls": 0,
+    "payload_execution": false
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v1/pycache",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v1/run_at_hia.py",
+      "--stage",
+      "at_hia_profiles",
+      "--authorization",
+      "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_hia_binding_v1.json",
+      "--authorization-sha256",
+      "956d7dc94cf691736cbf8a43b0e1c91a5ac7ab58ccc14745de3d73da947b0198"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1",
+    "env": {
+      "PYTHONHASHSEED": "0",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2",
+      "NUMEXPR_NUM_THREADS": "2",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "timeout_seconds": 600,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-at-HIA-keep-omit-282018167c22-v1"
+  },
+  "approved": true,
+  "expected_scope": {
+    "qualification_calls": 27,
+    "actual_generated_paths": 1080,
+    "total_generator_calls": 1107,
+    "expected_returns": 1102,
+    "expected_rejections": 5,
+    "HIA_native_decision_bindings": 1098,
+    "FFI_calls": 618,
+    "new_training": 0,
+    "new_random_draws": 0
+  },
+  "prior_original_case_replays": false,
+  "automatic_retry": false
+}
