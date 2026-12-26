@@ -1,0 +1,183 @@
+{
+  "schema": "hepta.minilm.bounded-qualification-plan.v1",
+  "status": "source_only_no_build_no_ORT_no_Rust_execution",
+  "roots": {
+    "root": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+    "source": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1",
+    "tree": "/home/qian-qi/.cache/ndu-mm384-282018-v2/checkout_v1",
+    "cache": "/home/qian-qi/.cache/ndu-mm384-282018-v2/cargo_home",
+    "build": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1",
+    "integration": "/home/qian-qi/.cache/ndu-mm384-282018-v2/integration_run_v1",
+    "target": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/target"
+  },
+  "source_freeze": {
+    "bytes": 3989,
+    "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929",
+    "blob_sha": "b7408d178db1dd64da2c4561be0ef8fd92cd9372"
+  },
+  "science_source_index": "65b8b62099a644c2040b3a7075100862d0eca23b",
+  "shared_owner": {
+    "source_blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "accepted_actual": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
+    "changed": false
+  },
+  "source_input": {
+    "native_count": 21,
+    "native_bytes": 2106642,
+    "workspace_count": 10505,
+    "workspace_bytes": 110829486,
+    "workspace_parent": "70d18433fd973274b3a679f0824e3dc73fff5df7",
+    "original_lock_blob": "ee2ad032e20b615234a3e6239d316f02e40d47da",
+    "default_features_preserved": true,
+    "dependency_primary_count": 2268,
+    "dependency_primary_bytes": 343508292,
+    "complete_SHA_and_total_for_985_parent_null_sizes": true,
+    "initial_cache_links": 1,
+    "fixed_later_pair_exceptions": 10,
+    "historical_cache_path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home"
+  },
+  "stages": [
+    {
+      "name": "build",
+      "request_key": "ndu-minilm384-build-282018167c22-v2",
+      "outer_seconds": 1800,
+      "work_seconds": 1680,
+      "final_seconds": 1760,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200,
+      "commands": 11,
+      "compile_commands": 1,
+      "complete_test_list": 1,
+      "complete_ignored_list": 1,
+      "exact_pure_cases": [
+        "minilm_text_sequence_v1::tests::minilm_q24_exact_ties_signed_zero_and_subnormal",
+        "minilm_text_sequence_v1::tests::minilm_q24_nonfinite_range_and_noncanonical_words_reject",
+        "minilm_text_sequence_v1::tests::minilm_packet_preserves_full384_shared_allocation_and_raw_identity",
+        "minilm_text_sequence_v1::tests::minilm_packet_scope_epoch_request_and_runtime_cannot_be_rebound",
+        "minilm_text_sequence_v1::tests::minilm_packet_last_word_mismatch_and_dimension_truncation_reject",
+        "minilm_text_sequence_v1::tests::minilm_packet_token_masks_profile_and_unreturned_forward_reject",
+        "minilm_text_sequence_v1::tests::minilm_packet_external_pin_and_extra_field_reject",
+        "minilm_text_sequence_v1::tests::minilm_packet_raw_text_and_source_selection_are_independent_exact_inputs"
+      ],
+      "cargo_arguments": [
+        "test",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--no-run",
+        "--profile",
+        "ci-test",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-j1",
+        "--message-format=json"
+      ],
+      "per_command_seconds": {
+        "cargo": 1500,
+        "list": 10,
+        "pure_each": 20
+      },
+      "model_calls": 0,
+      "artifact": {
+        "source": "actual compiler-artifact lib-test inside fixed target/deps",
+        "source_nlink": 1,
+        "copy": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/execution_artifacts/worker_host_lib_test",
+        "max_bytes": 536870912,
+        "copy_mode": "0755",
+        "copy_nlink": 1,
+        "independent_inode": true,
+        "full_readback_fsync": true
+      },
+      "fails_closed_if_Cargo_observes_different_artifact_layout": true,
+      "actual": null
+    },
+    {
+      "name": "integration",
+      "request_key": "ndu-minilm384-integration-282018167c22-v2",
+      "requires": "Root accepted build H0 + complete closed receipts + 8 exact cases + retained artifact whole pin",
+      "outer_seconds": 600,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200,
+      "commands": 2,
+      "numeric_child_seconds": 180,
+      "numeric_work_seconds": 160,
+      "numeric_final_seconds": 175,
+      "Rust_exact_seconds": 120,
+      "model_load_attempts": 1,
+      "real_ORT_forward_attempts": 4,
+      "real_ORT_forward_returns": 4,
+      "texts": [
+        "The agent will report the result on 2026-12-22.",
+        "alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha alpha "
+      ],
+      "call_order": [
+        "text0.untraced_original_operators",
+        "text0.observed_packet",
+        "text1.untraced_original_operators",
+        "text1.observed_packet"
+      ],
+      "word_comparisons": 768,
+      "quantized_words": 768,
+      "batch": 1,
+      "max_tokens": 128,
+      "Rust_exact": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::minilm_real::minilm_two_real_packets_use_original_cell_and_single_completion",
+      "Rust_cases": 1,
+      "real_packets": 2,
+      "expected_receipts": 2,
+      "protocol_fixture_head_loads": 4,
+      "protocol_fixture_driver_calls": 2,
+      "pre_dispatch_rejections": 8,
+      "post_completion_rejections": 4,
+      "semantic_trained_head_supplied": false,
+      "semantic_decoder_supplied": false,
+      "extra_ORT_warmup_or_validation_forwards": 0,
+      "actual": null
+    }
+  ],
+  "admission_order": [
+    "stdlib minilm_start verifies exact21 SOURCE bytes/SHA then selected AUTH SHA before payload import",
+    "AUTH actual booleans/fixed roots; create-only one stage output; original Owner15 current full bytes",
+    "current compiler profile full snapshot exact against Root selected complete profile; no compiler exec here",
+    "complete10505 source tree; build only complete2268 fresh cache/nlink1; fixed root disk+free-space gates",
+    "build real joined worker-host Cargo/defaultfeatures/list/listignored/8 exact; retain independent full lib-test",
+    "integration validates accepted build result, manifest, H and retained artifact before numerical child",
+    "numeric actual model7 complete bytes, source.json semantic original, CPU AVX2/current package catalog",
+    "current complete runtime preflight before third-party imports; one model load; before loaded epoch",
+    "exact4 forwards and two packet writes; final complete runtime/source/model/selected-input identities",
+    "only accepted original packet raw bytes feed one ignored realCell test; original Owner all terminal gates",
+    "after every failure retain actual command prefix; final all source/runtime/tree/copy pins and tmp empty"
+  ],
+  "preserved_flags": [
+    "-I",
+    "-S",
+    "-B",
+    "explicit -X pycache_prefix per process",
+    "CARGO_NET_OFFLINE=true",
+    "CARGO_INCREMENTAL=0",
+    "default features",
+    "one original Owner7 implementation"
+  ],
+  "no_replay": [
+    "old Native35/worker40",
+    "old v6 suite",
+    "PEN/USPS models",
+    "any training",
+    "any failed or successful qualification H"
+  ],
+  "scoped_success": "Protocol transport/currentness/completion on two true MiniLM outputs, not trained semantic quality or production CLI deployment.",
+  "proposed_limits_are_not_measured_sufficiency": true,
+  "actuals": null,
+  "numeric_epoch_revision": {
+    "old_ORT": "1.23.2",
+    "new_ORT": "1.24.1",
+    "numpy": "2.3.5",
+    "tokenizers": "0.22.1",
+    "candidate_Python": "ordinary CPython3.14",
+    "actual_new_numeric_epoch": null,
+    "old_qualification_source_preserved": true
+  }
+}
