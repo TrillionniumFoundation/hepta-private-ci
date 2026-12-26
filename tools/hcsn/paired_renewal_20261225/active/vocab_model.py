@@ -106,7 +106,7 @@ class Backbone:
 
         def change(module, args, out):
             z = out.clone()
-            z[..., UNIT] = activate(args[0][..., UNIT], "option", physical=True)
+            z[..., UNIT] = activate(args[0][..., UNIT], method, physical=True)
             return z
 
         assert torch.equal(self.origin, torch.cat(self.parts))
@@ -114,7 +114,7 @@ class Backbone:
         try:
             if edit is not None:
                 self.install(edit)
-                if method == "option":
+                if method.startswith("option"):
                     callbacks.append(self.mlp.act.register_forward_hook(change))
             callbacks.append(
                 self.mlp.dense_h_to_4h.register_forward_pre_hook(record("x"))

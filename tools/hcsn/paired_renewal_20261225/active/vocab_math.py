@@ -14,11 +14,12 @@ MARGIN = 0.25
 
 
 def activate(u, method, physical=False):
-    if method != "option":
+    if method in ("bp", "gelu"):
         return F.gelu(u)
-    v = u.double()
+    shift = {"option": 0.0, "option2": 2.0, "option3": 3.0}[method]
+    v = u.double() - shift
     f = velocity(v, torch.full_like(v, Q0))
-    ref = velocity(v.new_tensor([4.0]), v.new_tensor([Q0]))
+    ref = velocity(v.new_tensor([4.0 - shift]), v.new_tensor([Q0]))
     scale = F.gelu(v.new_tensor([4.0]))[0] / ref[0]
     if physical:
         shape = f.shape
