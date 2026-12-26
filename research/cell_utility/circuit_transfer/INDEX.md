@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9195f229919641bb665fd6fa8f1b0059dd8cf30b/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd12716ad04b36fa55e3c40d823bc944653d89f/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -63,6 +63,10 @@
 | 拒绝查询后看不到反馈怎么办 | [缺失反馈与实际终局](PAID.md)的 HIA 试验会付费抽查。主策略答对 4,916/5,280，低于校准对照。额外查证有[独立计价下界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/721a4db5b29fec375d4325c3945c92c58b19bbbe/qualification/trajectory-useful-learning/circuit_transfer/PAID.md) |
 | 一个邻居能否替代全读 | [四端实际交换](LINK.md)每套传输减少三分之二，四套总分均高于各自学习，只有两次高于全读。无票对照里换边 48 次也没有一次动作改变 |
 | 贡献估计更准是否足够 | [相同历史和改边重放](CREDIT.md)中估计误差下降 4.45%，四次都没能同时超过原选路和同带宽轮询 |
+| 宿主接管占多大作用 | [MCP 的实际子进程](MCP.md)有 154/176 次由规则接管。[撤掉接管的复测](BIT.md)仅靠结构做对 22 次，允许记录一个额外布尔观察后为 176 次，与手写对照打平 |
+| 谁应得到贡献分 | [Chain 独立复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd12716ad04b36fa55e3c40d823bc944653d89f/qualification/trajectory-useful-learning/circuit_transfer/MARKET.md)逐项重放 112 条路径。[按发送方枚举](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd12716ad04b36fa55e3c40d823bc944653d89f/qualification/trajectory-useful-learning/circuit_transfer/SUPPLIERS.md)显示平均边际与最后加入贡献有 25/64 个符号不一致 |
+
+2026-12-26 12:14 UTC 再查两仓主线未变。Hepta 的 e814 研究线增加了[有延迟的原生学生选择](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/89368d5295baaee35787b1f35f71e09a2c26f649)和[十项拟合锁定](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/84f0d72dcf345c6f44efce40607761ec590bef7b)。本次只据文件变动和提交说明标记进度。Chain 对[431 个引用的更新](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/428c912e5ef95f53b3475158be56f861d7c8c4a1/qualification/trajectory-useful-learning/public_fit_next.md)报告 304,988 个路径与对象组合，原面板最大独立匹配仍为 31/60。本分支当前目录 245 项本地测试、Chain 对应目录 85 项和上一级门控 22 项通过。
 
 ## 阻碍真实部署的证据缺口
 
