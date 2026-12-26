@@ -79,6 +79,7 @@ impl DurableInferenceControl {
         // totals. Unrelated reservations remain fully charged without cloning
         // the retained history on every transition.
         let mut next = NativeJournal {
+            instance: Arc::clone(&self.native.instance),
             maximum_in_flight: self.native.maximum_in_flight,
             in_flight_count: self.native.in_flight_count,
             pending_headroom_bytes: self.native.pending_headroom_bytes,
@@ -333,6 +334,7 @@ impl DurableInferenceControl {
 
         let mut next = NativeJournal::default();
         next.apply(reference)?;
+        next.instance = Arc::clone(&self.native.instance);
         self.native = next;
         self.journal_bytes = next_active.len() as u64;
 

@@ -214,6 +214,7 @@ impl DurableInferenceControl {
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                journal_instance: Arc::clone(&self.native.instance),
             },
         ))
     }
@@ -232,18 +233,25 @@ impl DurableInferenceControl {
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                journal_instance: Arc::clone(&self.native.instance),
             },
         ))
     }
 
-    /// Release a prepared dispatch only while the same live process still owns
-    /// the exact one-shot pre-effect proof. If the process died, this proof is
-    /// gone and recovery must reconcile instead of declaring the effect unsent.
+    /// Release a prepared dispatch only while the same live journal instance
+    /// owns the exact one-shot pre-effect proof. A different owner or reopened
+    /// journal must reconcile instead of declaring the effect unsent.
     pub fn abort_native_before_effect(
         &mut self,
         token: NativePreEffectAbortToken,
         reason: String,
     ) -> Result<NativeRunRecord, Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        if !Arc::ptr_eq(&self.native.instance, &token.journal_instance) {
+            return Err(Error::AssignmentMismatch);
+        }
         let record = self
             .native
             .records

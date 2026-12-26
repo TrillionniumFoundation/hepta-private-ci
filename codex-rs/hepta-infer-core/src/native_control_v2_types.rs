@@ -7,6 +7,7 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -236,11 +237,13 @@ pub struct NativeRetirementAudit {
 /// In-memory proof that this live process has durably prepared one dispatch but
 /// has not crossed the external App Server effect boundary.
 ///
-/// The token is deliberately non-cloneable and non-serializable. Recovery can
-/// never recreate it, so a recovered Dispatching record remains reconcile-only.
+/// The token is deliberately non-cloneable and non-serializable. It belongs to
+/// the exact live journal instance that prepared the dispatch. Reopening a
+/// journal cannot reuse an old token, so recovery remains reconcile-only.
 pub struct NativePreEffectAbortToken {
     request_id: String,
     dispatch_revision: u64,
+    journal_instance: Arc<()>,
 }
 
 impl std::fmt::Debug for NativePreEffectAbortToken {
@@ -299,6 +302,7 @@ pub struct NativeRunRecord {
 
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub(super) struct NativeJournal {
+    instance: Arc<()>,
     maximum_in_flight: Option<usize>,
     // Exact derived totals. They are rebuilt from validated checkpoint records,
     // never serialized, and updated only with the affected record's delta.

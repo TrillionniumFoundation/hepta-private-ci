@@ -30,6 +30,7 @@ impl DurableInferenceControl {
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                journal_instance: Arc::clone(&self.native.instance),
             },
         ))
     }

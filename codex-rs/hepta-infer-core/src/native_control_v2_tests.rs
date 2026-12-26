@@ -710,3 +710,6 @@ fn compaction_preserves_the_owned_regular_journal_identity() {
         );
     }
 }
+
+#[path = "native_pre_effect_owner_tests.rs"]
+mod pre_effect_owner_tests;
