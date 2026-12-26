@@ -1,0 +1,76 @@
+--- a/pen_pair_policy.rs
++++ b/pen_pair_policy.rs
+@@ -51,7 +51,7 @@
+         || r.first_error.is_some() || r.class_comparisons != 0 || r.done {
+         return Err("fresh_prefix_receipt".into());
+     }
+-    let answer = (|| {
++    let answer: Result<(), String> = (|| {
+         for stop in [4, 6, 8] {
+             r.begin_attempts += 1;
+             let mut s = model.model.start_point_session_v1(&input,
+@@ -187,7 +187,7 @@
+         }
+     };
+     r.latest = Some(s.view());
+-    let answer = (|| {
++    let answer: Result<(), String> = (|| {
+         for _ in 0..4 { step(&mut s, Action::Refine(0), r)?; step(&mut s, Action::Refine(1), r)?; }
+         let v = s.view();
+         let mut words = [0; 192];
+--- a/run_pen_pair.py
++++ b/run_pen_pair.py
+@@ -9,7 +9,7 @@
+ import time
+ 
+ ROOT=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE=ROOT/"source_v1"
++SOURCE=ROOT/"source_v2"
+ START=time.monotonic()
+ PROFILE={
+  "build":dict(H_seconds=600,work_seconds=540,final_seconds=580,memory_bytes=8589934592,cpu_percent=200),
+@@ -50,8 +50,8 @@
+     need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+          and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+     phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+-    out=ROOT/({"build":"compile_run_v1","data":"data_run_v1","science":"science_run_v1"}[phase])
+-    authority=ROOT/("AUTH_"+phase+"_v1.json")
++    out=ROOT/({"build":"compile_run_v2","data":"data_run_v1","science":"science_run_v2"}[phase])
++    authority=ROOT/({"build":"AUTH_build_v2.json","data":"AUTH_data_v1.json","science":"AUTH_science_v2.json"}[phase])
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+          and Path(__file__).resolve()==SOURCE/"run_pen_pair.py" and ROOT.resolve(strict=True)==ROOT
+          and not os.path.lexists(out),"fixed_isolated_create_only_entry")
+@@ -116,10 +116,10 @@
+                  {"compile_result","compile_manifest","data_manifest","model","binary"},
+                  "fixed_science_actual_prerequisites")
+             closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
+-            need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v1/RESULT.json") and
+-                 auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v1/MANIFEST.json") and
++            need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v2/RESULT.json") and
++                 auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v2/MANIFEST.json") and
+                  auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
+-                 auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v1/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"),
++                 auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v2/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"),
+                  "only_same_new_stage_outputs_and_original_model")
+             historical=json.loads(source_raw["RUNTIME.json"]);venv=Path(historical["executable"]).parent.parent
+             need(sys.executable==historical["executable"] and
+@@ -161,7 +161,7 @@
+             a=c["execution_artifacts_after"]["inference"]
+             original=c["artifacts"]["inference"];saved=original["execution_artifact"]
+             need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
+-                 a["path"]==str(ROOT/"compile_run_v1/execution_artifacts/inference") and
++                 a["path"]==str(ROOT/"compile_run_v2/execution_artifacts/inference") and
+                  a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
+                  a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
+                  all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
+--- a/pen_pair_transport.py
++++ b/pen_pair_transport.py
+@@ -10,7 +10,7 @@
+ ARCHIVE_PIN = dict(bytes=1668118, sha256=ARCHIVE_SHA256)
+ ROW_CAP = 16384
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-DATA_ROOT, SCIENCE_ROOT = ROOT / "data_run_v1", ROOT / "science_run_v1"
++DATA_ROOT, SCIENCE_ROOT = ROOT / "data_run_v1", ROOT / "science_run_v2"
+ DATA_NAMES = {"INFERENCE.json", "LABELS.json", "DATA_RECEIPT.json", "DATA_RESULT.json", "DATA_MANIFEST.json"}
+ SCIENCE_NAMES = {"DATA_RECEIPT.json", "critic.bin", "FIT.json", "QUALITY.json",
+                  "RESULT.json", "MANIFEST.json", "FAILED.json", "FAILED_STREAM.bin"}

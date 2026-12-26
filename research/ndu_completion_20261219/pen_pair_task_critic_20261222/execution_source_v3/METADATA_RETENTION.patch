@@ -471,3 +471,6 @@
 +
 +两件合计16 MiB复制写入原1 GiB Python账及原2 GiB编译目录；每次复制前调用原完整 meter 核剩余空间。正常新增立即读回、末读、manifest共3遍，≤48 MiB/57次固定完整规则文件读；短读仍用原全局读调用帽。多2次full walk也消耗原96次上限，不称零时间。源/计划变长8977 B，全部32源首末多17954 B。原固定时限与8 GiB build内存未扩大，也没有实际够用证明。
 +
++正常23个manifest成员、加manifest为24文件；把34 MiB stdout、34 MiB stderr、4 MiB已准入receipt、32768 B argv、6 MiB RESULT、16 MiB副本及65536 B manifest全部合计98,664,448 B，低于96 MiB帽1,998,848 B。该式使用已准入receipt≤1 MiB；失败Owner可能先写更大receipt再拒绝，因此不将这个正常上界冒称所有失败前缀的事前硬界。失败保留既有partial和首错；末次manifest或deadline失败可以没有完整manifest，原H失败具有最终否决权。
++
++后续science只依赖受保全的inference副本、原固定model和成功build原件，不需继续存在Cargo target中的binary。compile内仍要求原产物从选择到最后核查不变；本修复不允许故意删除target、改任何旧证据或跳过原门。
