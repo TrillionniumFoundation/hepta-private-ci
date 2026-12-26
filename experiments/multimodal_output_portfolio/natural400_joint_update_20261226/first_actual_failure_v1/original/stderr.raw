@@ -1,0 +1,49 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/run_first_training.py", line 108, in main
+    result=modules["ntrain_study"].run(meter,binding,args.bank_root,out,qualification)
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/ntrain_study.py", line 150, in run
+    ed_scored,ed_pool=generation.score_forest(m,ed,eval_observations,eval_targets,adapter,"eval_dynamic_score")
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/ntrain_generation.py", line 92, in score_forest
+    scores=terminal.score_tree(item.tree,item.emissions,local);sr=latest(m,"score_tree")
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/nobj_support.py", line 95, in wrapped
+    def wrapped(*args,**kwargs):return self.meter.call(label,original,*args,**kwargs)
+                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/nobj_support.py", line 25, in call
+    value=super().call(label,function,*args,**kwargs)
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/n4_meter.py", line 58, in call
+    try:value=function(*args,**kwargs)
+              ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/natural400_terminal.py", line 170, in score_tree
+    returned = tuple(score_leaf(packet, item, target, mode=mode, depth=len(path))
+               ^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/natural400_terminal.py", line 170, in <genexpr>
+    returned = tuple(score_leaf(packet, item, target, mode=mode, depth=len(path))
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/nobj_support.py", line 95, in wrapped
+    def wrapped(*args,**kwargs):return self.meter.call(label,original,*args,**kwargs)
+                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/nobj_support.py", line 25, in call
+    value=super().call(label,function,*args,**kwargs)
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/n4_meter.py", line 58, in call
+    try:value=function(*args,**kwargs)
+              ~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/natural400_terminal.py", line 89, in score_leaf
+    quality = media.exact_reward(packet, emitted, targets)
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/natural400_media.py", line 82, in exact_reward
+    current=codec.decode(m,raw)
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/nobj_support.py", line 95, in wrapped
+    def wrapped(*args,**kwargs):return self.meter.call(label,original,*args,**kwargs)
+                                       ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/nobj_support.py", line 25, in call
+    value=super().call(label,function,*args,**kwargs)
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/n4_meter.py", line 54, in call
+    self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **({"tick_request_words":bound} if label=="q_step" else {})})
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v1/first_training_v1/source/n4_retention.py", line 121, in event
+    raise RuntimeError("Event retained but raw cap crossed before the next operation")
+RuntimeError: Event retained but raw cap crossed before the next operation
+
+{"finalization_error": {"message": "Post-cap event reserve exhausted", "stage": "recorder_finish", "type": "RuntimeError"}}
