@@ -27,6 +27,10 @@ use crate::AgentdRootAuthorityPeer;
 use crate::LearningIterationRuntimeErrorV1 as Error;
 use crate::root_observation_stream::RootObservationStream;
 
+#[cfg(test)]
+#[path = "q24_stage_probe.rs"]
+pub(crate) mod q24_stage_probe;
+
 #[path = "learning_iteration_evidence_wire.rs"]
 mod wire;
 
