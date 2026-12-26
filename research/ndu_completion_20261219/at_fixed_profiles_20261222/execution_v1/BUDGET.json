@@ -158,3 +158,115 @@
       "q52_calls": 3981,
       "q52_ratio_reserved": 26811,
       "q52_div_reserved": 26811
+    },
+    "per_call_max_if_all_checks_hold": {
+      "linear_mac": 14496,
+      "linear_bias_add": 266,
+      "tanh": 112,
+      "sigmoid": 128,
+      "softmax": 26,
+      "add": 74,
+      "sub": 194,
+      "div": 192,
+      "sort": 20,
+      "gather": 2,
+      "copy": 803,
+      "predicates": 16065,
+      "float_export": 218,
+      "scalar_flags": 4,
+      "q52_calls": 4,
+      "q52_ratio_reserved": 26,
+      "q52_div_reserved": 26
+    },
+    "max_events_if_all_checks_hold": 94,
+    "caps": {
+      "per_call": {
+        "linear_mac": 14496,
+        "linear_bias_add": 266,
+        "tanh": 112,
+        "sigmoid": 128,
+        "softmax": 26,
+        "add": 74,
+        "sub": 194,
+        "div": 192,
+        "sort": 20,
+        "gather": 2,
+        "copy": 1024,
+        "predicates": 20000,
+        "float_export": 218,
+        "scalar_flags": 4,
+        "q52_calls": 4,
+        "q52_ratio_reserved": 26,
+        "q52_div_reserved": 26
+      },
+      "per_call_events": 96,
+      "calls": 1107,
+      "exports": 130000,
+      "checks": 1000000,
+      "mass_rows": 2560,
+      "mass_factors": 10240,
+      "ticket_rows": 1100,
+      "ticket_steps": 4400
+    },
+    "expected_aux": {
+      "exports": 126480,
+      "mass_rows": 2560,
+      "mass_factors": 10000,
+      "ticket_rows": 1095,
+      "ticket_steps": 4254,
+      "hash_bytes": 4096
+    },
+    "new_reward": {
+      "certified_exp_calls": 1,
+      "certified_factor_products": 300,
+      "positive_scored_rows": 1080,
+      "total_leaf_slots": 1280,
+      "same_mu_comparisons": 2,
+      "vertices": 4,
+      "new_logs": 0
+    },
+    "wall": null,
+    "memory": null,
+    "total_physical_cost": null
+  },
+  "reward_account": {
+    "new_exp": 1,
+    "products": 300,
+    "admission_record_units": 20000,
+    "fold_record_units": 1280,
+    "blocks": 6,
+    "integer_expression_reservation": 1574912,
+    "per_account_caps_unchanged": true,
+    "integer_bits": 8192,
+    "comparison_instances": 2,
+    "comparison_expression_units_each": 28672,
+    "new_logs": 0
+  },
+  "writes": {
+    "normal_files": 4,
+    "possible_late_failure_file": 1,
+    "reserved_normal_limit": 32505856,
+    "total_limit": 33554432,
+    "normal_sum_of_file_caps": 29425664,
+    "including_late_failure_cap": 30474240,
+    "caps": {
+      "STUDY.json": 14680064,
+      "REWARD.json": 8388608,
+      "RESULT.json": 6291456,
+      "MANIFEST.json": 65536,
+      "FINALIZATION_FAILED.json": 1048576
+    },
+    "attempt_cap": 16,
+    "readback_open_cap": 16,
+    "readback_reserved_cap": 33554448,
+    "STUDY_created_once_then_reward_receives_actual_SHA": true,
+    "failed_same_output_not_retried": true
+  },
+  "uncertainties": {
+    "wall": null,
+    "memory_peak": null,
+    "selector_physical_cost": null,
+    "whole_physical_cost": null,
+    "source_only": true
+  }
+}

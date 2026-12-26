@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.fixed-at-profile.outer-static-check.v1",
+  "whole_payload_names": [
+    "at_profile_control.py",
+    "at_profile_reward.py",
+    "at_profile_study.py",
+    "at_q52_control.py",
+    "bootstrap.py",
+    "canonical_reward_compare.py",
+    "canonical_reward_fold.py",
+    "canonical_reward_math.py",
+    "capture_internal_law.py",
+    "common.py",
+    "CURRENT_PROFILE_1.json",
+    "CURRENT_RUNTIME_ROOT_REVIEW.json",
+    "EPOCH_BINDINGS.json",
+    "exact_law.py",
+    "EXECUTION_PLAN.json",
+    "INPUT_PLAN.json",
+    "interval_math.py",
+    "law_full_metrics.py",
+    "model.py",
+    "path_comparison_reference.py",
+    "path_comparison_study.py",
+    "positive_midpoint.py",
+    "recovered_runtime.py",
+    "rescore_arrays.py",
+    "rescore_runtime.py",
+    "run_at_profile.py",
+    "RUNTIME.json",
+    "selected_metrics.py",
+    "shared_ti_catalog.py",
+    "shared_ti_score.py",
+    "shared_ti_state.py",
+    "single_law_graph.py",
+    "single_path_cases.py",
+    "single_path_generate.py",
+    "single_path_support.py",
+    "train.py",
+    "training_shape.py"
+  ],
+  "core_generator_equal": true,
+  "outer_diff": {
+    "diff": {
+      "hunks": 11,
+      "additions": 108,
+      "deletions": 37,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    "unchanged": [
+      {
+        "name": "def checked(",
+        "exact": true
+      },
+      {
+        "name": "def closed_prior(",
+        "exact": true
+      },
+      {
+        "name": "def admit_history(",
+        "exact": true
+      }
+    ],
+    "candidate_executed": false
+  },
+  "expected_source_files": 37,
+  "expected_native_files": 39,
+  "expected_input_files": 15,
+  "expected_input_bytes": 14817999,
+  "normal_named_reads": 110,
+  "named_bytes_bound_auth_at_65536": 30738864,
+  "map_freeze_member_table": "freeze37 payload; manifest.files same37; separate metadata2 map total39",
+  "candidate_parse_import_compile_execution": false,
+  "host_actions": 0,
+  "H": 0,
+  "ref_mutations": 0,
+  "schema_projection": [
+    {
+      "name": "LAW_initial_baseline_P0.json",
+      "policy": "initial_baseline",
+      "index": 0,
+      "identity": 1059,
+      "status": "complete"
+    },
+    {
+      "name": "LAW_initial_baseline_P1.json",
+      "policy": "initial_baseline",
+      "index": 1,
+      "identity": 205,
+      "status": "complete"
+    },
+    {
+      "name": "LAW_mean600_P0.json",
+      "policy": "mean600",
+      "index": 0,
+      "identity": 1059,
+      "status": "complete"
+    },
+    {
+      "name": "LAW_mean600_P1.json",
+      "policy": "mean600",
+      "index": 1,
+      "identity": 205,
+      "status": "complete"
+    },
+    {
+      "name": "LAW_full_root600_P0.json",
+      "policy": "full_root600",
+      "index": 0,
+      "identity": 1059,
+      "status": "complete"
+    },
+    {
+      "name": "LAW_full_root600_P1.json",
+      "policy": "full_root600",
+      "index": 1,
+      "identity": 205,
+      "status": "complete"
+    }
+  ],
+  "metadata_fix": {
+    "id": "FIX01",
+    "cause": "one support-generation variable used for both output pathname and output budget object",
+    "old_index": {
+      "relative": "at_profile_execution_v1/DELIVERY_INDEX.json",
+      "blob_sha": "b723b95bafa815f1a705c6704fb30bb160f96c8b",
+      "bytes": 18251,
+      "sha256": "f317770b6690741e791805ec5cae45afcf1355cd3a65a3216acaa1234df5702f",
+      "lines": 502,
+      "full_readback": "full_equal"
+    },
+    "code_changed": false,
+    "old_package_executed": false,
+    "old_freeze_immutable": true,
+    "source_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_fixed_profile_source_v1",
+    "output_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_fixed_profile_run_v1",
+    "request_pycache_prefix": "pycache_prefix=/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_fixed_profile_run_v1/pycache",
+    "all_path_fields_string": true,
+    "source_payloads_unchanged_except_EXECUTION_PLAN": 36,
+    "native_files_changed": [
+      "EXECUTION_PLAN.json",
+      "SOURCE_FREEZE.json",
+      "SOURCE_MANIFEST.json"
+    ],
+    "budget_caps_changed": false
+  }
+}
