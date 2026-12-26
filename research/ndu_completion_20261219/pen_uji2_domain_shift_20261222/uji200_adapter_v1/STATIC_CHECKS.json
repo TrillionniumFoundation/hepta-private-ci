@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.uji200.static-checks.v1",
+  "scope": "Source text, exact parent diffs, frozen joins and small integer budget arithmetic only.",
+  "executed": {
+    "Python_parse_compile_import": 0,
+    "qualification": 0,
+    "model": 0,
+    "head": 0,
+    "risk": 0,
+    "Cargo": 0,
+    "Owner": 0,
+    "H": 0,
+    "host": 0,
+    "ref_write": 0
+  },
+  "source_counts": {
+    "Python": 14,
+    "JSON_inside_freeze": 3,
+    "freeze": 1,
+    "native_files": 18,
+    "native_bytes": 249435
+  },
+  "patches": {
+    "support": {
+      "hunks": 7,
+      "additions": 8,
+      "deletions": 8,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parents": [
+        "229e7805b9dfa31068c74f8c5165e7ddeb370e4d",
+        "e381ad5e9cbc7285b7966c44cd1691e1da14219c"
+      ]
+    },
+    "entry": {
+      "hunks": 1,
+      "added": 343,
+      "removed": 266,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent": "437bcc48df2b8422248657f7a74e916c8366750a",
+      "note": "Old source renamed only in diff target mapping, never overwritten at its native path."
+    },
+    "new_cores": {
+      "files": [
+        {
+          "name": "pen_uji200_calls.py",
+          "hunks": 1,
+          "added": 241,
+          "removed": 0
+        },
+        {
+          "name": "pen_uji200_score.py",
+          "hunks": 1,
+          "added": 145,
+          "removed": 0
+        },
+        {
+          "name": "pen_uji200_inputs.py",
+          "hunks": 1,
+          "added": 174,
+          "removed": 0
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true,
+      "empty_file_case_explicit": true
+    }
+  },
+  "arithmetic": {
+    "per_pair": 1777664,
+    "pairs": 200,
+    "pair_total": 355532800,
+    "globals": 25493504,
+    "total": 381026304,
+    "evidence_cap": 536870912,
+    "margin": 155844608,
+    "files_with_MF": 1607,
+    "files_before_MF": 1606,
+    "dirs": 403,
+    "Owner_stdout_reservation": 52428800,
+    "post_reservation_READ_CAP": 8537505792,
+    "new_extra_evidence_over_original_contract_subtotal": 16515072
+  },
+  "gates": {
+    "data_actual_null": true,
+    "parity_actual_null": true,
+    "AUTH_approved_false": true,
+    "request_AUTH_hash_is_placeholder": true,
+    "future_actuals_never_in_source_freeze": true,
+    "Owner_original": true,
+    "source_unchanged_on_prior_stage": true,
+    "original_science_quality_false": true,
+    "original_H1_preserved": true,
+    "all200_barrier_before_three_sensitive_files": true,
+    "finite_same_mu_fraction_gate_reused": true,
+    "negative_coefficient_endpoints_reversed": true,
+    "all200_right_words_classes_checked": true
+  },
+  "not_proved": [
+    "Execution finishes within proposed caps",
+    "Future UJI quality is positive",
+    "Statistical independence/generalization",
+    "Full physical price or Mode A dominance",
+    "External delivery completion",
+    "Python/Rust compilation by this source-only task"
+  ],
+  "peer_status": "Independent peer of the newly complete outer is pending; prior accepted native/data sources do not certify this adapter.",
+  "statement": "No saved output was reweighted or synthesized as a newly generated UJI result. Final response/actual fields remain null."
+}
