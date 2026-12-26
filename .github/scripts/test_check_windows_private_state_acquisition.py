@@ -89,6 +89,46 @@ class AcquisitionOracleTests(unittest.TestCase):
             check_result("unchecked-create", -9, fixture("unchecked-create"))
 
 
+    def test_accepts_nextest_progress_and_repeated_final_status(self):
+        for lane in ("positive", "unchecked-create", "path-check-open"):
+            output = fixture(lane)
+            lines = output.splitlines()
+            for index in range(2):
+                lines[index] = lines[index].replace(
+                    "] codex-utils-path", f"] ({index + 1}/2) codex-utils-path"
+                )
+            output = "\n".join(lines + lines[:2]) + "\n"
+            output = output.replace("PASS", "\x1b[32;1mPASS\x1b[0m")
+            output = output.replace("FAIL", "\x1b[31;1mFAIL\x1b[0m")
+            with self.subTest(lane=lane):
+                check_result(lane, 0 if lane == "positive" else 1, output)
+                check_result(
+                    lane,
+                    0 if lane == "positive" else 1,
+                    output.replace("\n", "\r\n"),
+                )
+
+
+    def test_rejects_inconsistent_progress_or_missing_selected_case(self):
+        output = (
+            fixture("positive")
+            .replace("] codex-utils-path", "] (1/2) codex-utils-path", 1)
+            .replace("] codex-utils-path", "] (2/2) codex-utils-path", 1)
+        )
+        changes = (
+            output.replace("(2/2)", "(1/2)"),
+            output.replace("(2/2)", "(3/2)"),
+            output.replace("(2/2)", "(2/3)"),
+            output.replace("(2/2)", "(0/2)"),
+            "\n".join(line for line in output.splitlines() if SUBSTITUTION not in line),
+            output + f"PASS [ 0.1s] (2/2) codex-utils-path {CREATION}\n",
+        )
+        for changed in changes:
+            with self.subTest(output=changed), self.assertRaises(RuntimeError):
+                check_result("positive", 0, changed)
+
+
+
 # Copied from run 51227231436, artifact 17619899626, positive.log.
 # SHA-256: 75e02b7402ae913ceb7b1b38cf94e56ba57f22ad3381637e082e046a1e26deec
 # This parser fixture qualifies no native negative-control execution.
