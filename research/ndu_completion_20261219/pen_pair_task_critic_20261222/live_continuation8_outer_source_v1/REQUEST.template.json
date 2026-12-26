@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.pen-continuation.request-template.v1",
+  "dispatch_ready": false,
+  "actual": null,
+  "source_freeze": {
+    "blob_sha": "b413448ad6b9ae1c1e83fcd8ed31111575d04caf",
+    "bytes": 2722,
+    "sha256": "04617b89cb3f0ea53fcf64af33c3771c9bdbd461495f0625bdad344f55733cf2",
+    "lines": 78
+  },
+  "authority_template": {
+    "blob_sha": "45f6276d2d4f403ff075a7f7eb6274f1fd6b112b",
+    "bytes": 4019,
+    "sha256": "92de2aeb201d3443017f91e5bd791393a956cfb62a489cbb11c9c789e2325d90",
+    "lines": 115
+  },
+  "source_publication": null,
+  "only_Root_dispatches": true,
+  "preconditions": [
+    "Root complete source review and exact materialization/readback of 19 source files plus approved AUTH",
+    "Root accepted original data H0/build H0 and preserved original science H1/QUALITY=false",
+    "Root accepted new read-only reconciliation H0, complete original archive and all actual input pins",
+    "Source/output roots are this fixed new epoch; output root absent; no automatic retry"
+  ],
+  "root_fills": [
+    "AUTH approved/source_publication",
+    "AUTH compile_H and reconciliation_H",
+    "AUTH twelve exact current input pins",
+    "AUTH reconciliation accepted/publication/input/manifest/archive",
+    "Request authority-sha256 after exact approved AUTH serialization"
+  ],
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_continuation8_v1/run_continuation8.py",
+      "--phase",
+      "continuation",
+      "--source-freeze-sha256",
+      "04617b89cb3f0ea53fcf64af33c3771c9bdbd461495f0625bdad344f55733cf2",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+    "env": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "idempotency_key": "ndu-pen-live-continuation8-282018167c22-v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200
+  },
+  "not_requested": {
+    "wire_tests": 0,
+    "teacher_full_replay": 0,
+    "test_full_replay": 0,
+    "critic_fit": 0,
+    "model_training": 0,
+    "HIA": 0,
+    "second_attempt": 0
+  }
+}

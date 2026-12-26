@@ -4,3 +4,112 @@
   "phase": "continuation",
   "source_freeze": {
     "bytes": 2722,
+    "sha256": "04617b89cb3f0ea53fcf64af33c3771c9bdbd461495f0625bdad344f55733cf2"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_continuation8_v1",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/continuation8_run_v1",
+  "limits": {
+    "H_seconds": 600,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200
+  },
+  "source_publication": null,
+  "prerequisites": {
+    "data_H": {
+      "job_id": "1a2b13457a7-d253-2d53f",
+      "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "compile_H": null,
+    "original_science_H": {
+      "job_id": "1a2b1adfb7d-d253-2e25b",
+      "request_digest": "321e0030d25e71a3a54f5214d6a6ac8dafb7c55dba56f1502ac66f15c278462a",
+      "exit_code": 1,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "reconciliation_H": null,
+    "reconciliation": {
+      "accepted": false,
+      "publication": null,
+      "original_science_exit_code": 1,
+      "quality_passed": false,
+      "all_fixed_work_returned": true,
+      "only_receipt_snapshot_alias": true,
+      "no_science_replay": true,
+      "input": {
+        "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1/RESULT.json",
+        "pin": null
+      },
+      "manifest": {
+        "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1/MANIFEST.json",
+        "pin": null
+      },
+      "archive": null
+    }
+  },
+  "inputs": {
+    "data_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+      "pin": null
+    },
+    "data_receipt": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_RECEIPT.json",
+      "pin": null
+    },
+    "inference": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/INFERENCE.json",
+      "pin": null
+    },
+    "compile_result": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/RESULT.json",
+      "pin": null
+    },
+    "compile_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/MANIFEST.json",
+      "pin": null
+    },
+    "science_result": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/RESULT.json",
+      "pin": null
+    },
+    "science_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/MANIFEST.json",
+      "pin": null
+    },
+    "teacher_shard": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/teacher_00.jsonl",
+      "pin": null
+    },
+    "teacher_receipt": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/commands/teacher.receipt.json",
+      "pin": null
+    },
+    "test_receipt": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/commands/test.receipt.json",
+      "pin": null
+    },
+    "reconciliation": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1/RESULT.json",
+      "pin": null
+    },
+    "reconciliation_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/receipt_reconciliation_v1/MANIFEST.json",
+      "pin": null
+    }
+  }
+}
