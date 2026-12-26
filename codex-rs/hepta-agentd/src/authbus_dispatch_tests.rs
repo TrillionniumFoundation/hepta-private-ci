@@ -485,5 +485,8 @@ async fn matching_receipt_metadata_with_different_queue_input_never_acknowledges
     );
 }
 
+#[path = "authbus_ack_readiness_tests.rs"]
+mod ack_readiness;
+
 #[path = "objective_input_tests.rs"]
 mod objective_input_tests;
