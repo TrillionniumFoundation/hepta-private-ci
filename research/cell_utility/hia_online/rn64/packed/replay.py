@@ -56,12 +56,12 @@ def cases_from_plan(ref):
     last = 1272+448*64
     raw = bytearray(last)
     struct.pack_into("<d",raw,848,1.)
-    extra = [checked_case(raw,64*24,ref)]
+    extra = [checked_case(bytes(raw),64*24,ref)]
     struct.pack_into("<d",raw,last-8,float("nan"))
-    extra.append(checked_case(raw,64*24,ref))
+    extra.append(checked_case(bytes(raw),64*24,ref))
     for pos in (last-8,last-448):
         struct.pack_into("<d",raw,pos,float.fromhex("0x1.fffffffffffffp1023"))
-    extra.append(checked_case(raw,64*24,ref))
+    extra.append(checked_case(bytes(raw),64*24,ref))
     return rows,extra
 
 
