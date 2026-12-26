@@ -890,6 +890,7 @@ def main() -> None:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as stream:
             stream.write(f"has_packages={str(bool(selected['packages'])).lower()}\n")
+            stream.write(f"full_workspace={str(selected['full_workspace']).lower()}\n")
     command = execution_command(
         {**selected, "packages": shard["packages"]}, action,
         test_partition=shard.get("test_partition"),

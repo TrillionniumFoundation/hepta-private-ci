@@ -23,10 +23,12 @@ REQUIREMENTS = {
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
     "codex-hepta-agentd": ("codex",),
+    "codex-linux-sandbox": ("codex-linux-sandbox",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),
     "codex-code-mode-host": ("codex-code-mode-host", "code-mode-host"),
+    "codex-linux-sandbox": ("codex-linux-sandbox", "linux-sandbox"),
     "test_arg0_preflight": ("codex-arg0", "arg0"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),

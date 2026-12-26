@@ -251,6 +251,35 @@ renamed = { package = "leaf", path = "leaf" }
         with self.assertRaises(tomllib.TOMLDecodeError):
             ci.plan(self.root, self.base, head)
 
+    def test_workflow_output_distinguishes_scoped_and_full_plans(self):
+        self.write("codex-rs/leaf/src/lib.rs", "// changed\n")
+        head = self.commit()
+        for full in (False, True):
+            with self.subTest(full=full), tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "github-output"
+                subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPT),
+                        "--root",
+                        str(self.root),
+                        "--base",
+                        self.base,
+                        "--tested",
+                        head,
+                        "--github-output",
+                        str(output),
+                        *(["--full"] if full else []),
+                    ],
+                    check=True,
+                    stdout=subprocess.PIPE,
+                    text=True,
+                )
+                self.assertEqual(
+                    output.read_text(),
+                    f"has_packages=true\nfull_workspace={str(full).lower()}\n",
+                )
+
 
 class DocumentInputTests(unittest.TestCase):
     def setUp(self):
