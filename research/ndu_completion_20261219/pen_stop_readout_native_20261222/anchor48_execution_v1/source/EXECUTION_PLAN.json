@@ -73,3 +73,441 @@
       "sha256": "1318ba4114ea839a9ae57b599f254104e36894b6f44423c73f62cf85c19cb26c"
     },
     "pen_readout_cases.py": {
+      "bytes": 10786,
+      "sha256": "6902c464921dbfe47fae1c085b2abb337789251b0177bafac677846f0720bb33"
+    },
+    "run_anchor48.py": {
+      "bytes": 18221,
+      "sha256": "a0df85493557ea6cd03d8055e6281019483e18f75eb028f66a22cb951ffb62dc"
+    },
+    "WORKSPACE_OVERLAY.json": {
+      "bytes": 163156,
+      "sha256": "dd85fe70ab5a27027c12971ba66ac01b218cedfbf79f4286be6baf01bac92f0e"
+    },
+    "pen_anchor48_cases.py": {
+      "bytes": 20194,
+      "sha256": "5a51fca44bb806b8e6843e6c6a04f39c23bd1bf9d175b02acdb4f96ebaf25d4c"
+    },
+    "ANCHOR48_OVERLAY.json": {
+      "bytes": 118902,
+      "sha256": "2fe1bd1b6edf15f1d21ac4a36bfef96de8e913637613d07ad22850869384408a"
+    },
+    "SAVED_PARITY.json": {
+      "bytes": 3958,
+      "sha256": "79b62c80cf69928f3bcccf3d9f5ff9f223824a50e481fb1c338d50154e9003c0"
+    }
+  },
+  "profiles": {
+    "qualification": {
+      "H_seconds": 600,
+      "work_seconds": 540,
+      "final_seconds": 580,
+      "memory_bytes": 8589934592,
+      "cpu_percent": 200
+    }
+  },
+  "loaded_modules": [
+    "byte_inputs",
+    "build_profile",
+    "worker_checks",
+    "owned_command",
+    "pen_checks",
+    "pen_prepare",
+    "pen_readout_build",
+    "pen_readout_cases",
+    "pen_anchor48_cases"
+  ],
+  "actual_fpenv": {
+    "publication": "b6b3d89282ad067965037895f76b677b40e3f3f5",
+    "files": {
+      "RESULT.json": {
+        "path": "/home/qian-qi/.cache/ndu-pen-stop-readout-fpenv-282018167c22-v1/qualification_v1/RESULT.json",
+        "pin": {
+          "bytes": 968274,
+          "sha256": "0a634cfc60d56e313ba76d799cc4af4471f34b0164df7a070b77c8f5e587743d"
+        }
+      },
+      "MANIFEST.json": {
+        "path": "/home/qian-qi/.cache/ndu-pen-stop-readout-fpenv-282018167c22-v1/qualification_v1/MANIFEST.json",
+        "pin": {
+          "bytes": 6174,
+          "sha256": "50407d8349702955a44624f3d0f81386829de92d12db5ca062a68e163ad1f5ba"
+        }
+      }
+    },
+    "authority_binding": {
+      "publication": "b6b3d89282ad067965037895f76b677b40e3f3f5",
+      "H": {
+        "job_id": "1a2b2644857-d253-2f6e3",
+        "request_digest": "d11618627dde0f6a4254067a000a0c612606b8b8a677f05feff7181d91072fe8",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "cancelled": false,
+        "timed_out": false
+      },
+      "files": {
+        "RESULT.json": {
+          "bytes": 968274,
+          "sha256": "0a634cfc60d56e313ba76d799cc4af4471f34b0164df7a070b77c8f5e587743d"
+        },
+        "MANIFEST.json": {
+          "bytes": 6174,
+          "sha256": "50407d8349702955a44624f3d0f81386829de92d12db5ca062a68e163ad1f5ba"
+        }
+      }
+    }
+  },
+  "trained_parity": {
+    "fit_pair_index": 0,
+    "heads": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/HEADS.bin",
+      "pin": {
+        "bytes": 14168,
+        "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27"
+      }
+    },
+    "reference_pin": {
+      "bytes": 3958,
+      "sha256": "79b62c80cf69928f3bcccf3d9f5ff9f223824a50e481fb1c338d50154e9003c0"
+    },
+    "reference_publication": "fc287bbc26a10812e0480c031c6fb27908c61fea",
+    "reference_blob": "fd4bfd86ccc386c82b7b4b5f215dc5c84276ee90",
+    "deadline_ms": 60000,
+    "tail_reserve_ms": 1000
+  },
+  "compile_argv": {
+    "inference": [
+      "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/workspace/codex-rs/Cargo.toml",
+      "-p",
+      "codex-hepta-neuron",
+      "--bin",
+      "hepta-pen-pair-experiment",
+      "--profile",
+      "ci-test",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-j",
+      "1",
+      "--message-format=json"
+    ],
+    "wire_tests": [
+      "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/qualification_v1/workspace/codex-rs/Cargo.toml",
+      "-p",
+      "codex-hepta-neuron",
+      "--bin",
+      "hepta-pen-pair-experiment",
+      "--no-run",
+      "--profile",
+      "ci-test",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-j",
+      "1",
+      "--message-format=json"
+    ]
+  },
+  "commands": {
+    "compiles": [
+      {
+        "name": "compile_anchor48_binary",
+        "artifact": "inference",
+        "seconds": 210,
+        "stdout_limit": 16777216,
+        "stderr_limit": 16777216
+      },
+      {
+        "name": "compile_anchor48_tests",
+        "artifact": "wire_tests",
+        "seconds": 210,
+        "stdout_limit": 16777216,
+        "stderr_limit": 16777216
+      }
+    ],
+    "inventory": {
+      "name": "anchor48_list",
+      "seconds": 10,
+      "stdout_limit": 1048576,
+      "stderr_limit": 1048576,
+      "argv": [
+        "<new retained wire_tests>",
+        "--list"
+      ],
+      "actual_names_required": 20,
+      "old_wire8_executions": 0,
+      "old_PNPS8_executions": 0
+    },
+    "tests": [
+      {
+        "name": "policy::stop_readout::anchor48::tests::anchor48_baseline_failure_precedes_checkpoint_and_optional",
+        "FENV_label": "anchor48_baseline_failure",
+        "command": "anchor48_case1",
+        "seconds": 90,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::anchor48::tests::anchor48_baseline_failure_precedes_checkpoint_and_optional",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::anchor48::tests::anchor48_optional_head_failure_keeps_complete_pair_and_partial_cost",
+        "FENV_label": "anchor48_optional_head_failure",
+        "command": "anchor48_case2",
+        "seconds": 90,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::anchor48::tests::anchor48_optional_head_failure_keeps_complete_pair_and_partial_cost",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::anchor48::tests::anchor48_optional_success_changes_only_left_after_durable_baseline",
+        "FENV_label": "anchor48_optional_success",
+        "command": "anchor48_case3",
+        "seconds": 90,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::anchor48::tests::anchor48_optional_success_changes_only_left_after_durable_baseline",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      },
+      {
+        "name": "policy::stop_readout::anchor48::tests::anchor48_persistence_failure_never_starts_optional_or_overwrites",
+        "FENV_label": "anchor48_persistence_failure",
+        "command": "anchor48_case4",
+        "seconds": 90,
+        "stdout_limit": 1048576,
+        "stderr_limit": 1048576,
+        "argv": [
+          "<new retained wire_tests>",
+          "policy::stop_readout::anchor48::tests::anchor48_persistence_failure_never_starts_optional_or_overwrites",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ]
+      }
+    ],
+    "parity": {
+      "name": "anchor48_parity",
+      "seconds": 90,
+      "stdout_limit": 1048576,
+      "stderr_limit": 1048576,
+      "argv": [
+        "<new retained inference>",
+        "--stdin-sha256",
+        "<SHA256 of current fixed input packet>"
+      ],
+      "stdin_bytes_cap": 262144,
+      "source_reference": "SAVED_PARITY.json",
+      "fixed_pair_index": 0
+    },
+    "count": 8,
+    "Owner": {
+      "blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+      "role": "unchanged_live8_parent"
+    },
+    "sum_individual_seconds": 880,
+    "shared_work_seconds": 540,
+    "global_deadline_overrides_individual_caps": true,
+    "no_time_sufficiency_claim": true
+  },
+  "workspace": {
+    "base_bundles": 4,
+    "base_files": 183,
+    "base_bytes": 1987197,
+    "live8_files": 186,
+    "live8_bytes": 2036676,
+    "final_files": 196,
+    "final_bytes": 2136696,
+    "overlay_entries": 12,
+    "registry_packages": 24,
+    "original_lock": {
+      "blob": "e5912875bbb213af85264edac4fd1c81018af62e",
+      "bytes": 5811,
+      "sha256": "817c3697cdb69e797a7780adec0e9b214e938bf56657f1b7ad7b3ab75de2cebc"
+    },
+    "successor_lock": {
+      "blob": "ff9c95508b35d55bfa8e690f2aa569ccf8f54ede",
+      "bytes": 5909,
+      "sha256": "3b082df7b56d625caae1b63d6ea51087fcd5519eb7fe9351c6e3ead28ba68399"
+    },
+    "lock_regeneration_authorized": false,
+    "new_local_crate": "codex-hepta-fpenv-observer",
+    "new_registry_packages": 0,
+    "no_write_old_source_target_cache": true,
+    "qualified_parent_files": 192,
+    "qualified_parent_bytes": 2101739,
+    "anchor_overlay_entries": 6,
+    "anchor_original_sources": "5e5ed61d3a2ebb095cb2427901a0b704923c0120",
+    "anchor_FIX01": {
+      "source": "c1f7eb37cf1bcd0c45000c01239ceb29497aaa04",
+      "patch": "5c1dfdfb24c1c9bd571aef50b15c20eb33876c7e",
+      "hunks": 1,
+      "additions": 5,
+      "deletions": 0,
+      "additional_checked_adds_per_complete_pair": 30
+    }
+  },
+  "observation": {
+    "same_actual_body_thread": true,
+    "required_FE_TONEAREST": 0,
+    "MXCSR": {
+      "control_mask": 65472,
+      "required_control": 8064,
+      "RC_mask": 24576,
+      "FTZ_mask": 32768,
+      "DAZ_mask": 64,
+      "exception_masks": 8064,
+      "sticky_mask": 63
+    },
+    "new_body_count": 5,
+    "total": {
+      "samples": 10,
+      "gettid": 10,
+      "fegetround": 10,
+      "stmxcsr": 10,
+      "case_word_rows": 1,
+      "case_word_pairs": 10,
+      "native_JSON_rows": 12
+    },
+    "parity": {
+      "F32_feature_words": 48,
+      "new_left_F64_words": 10,
+      "original_right_F32_words": 10,
+      "class_values": 2
+    },
+    "original_library_forbid_unsafe_unchanged": true,
+    "environment_setters": 0,
+    "process_abort_has_no_invented_after": true,
+    "interval_control_stability_not_proved_by_endpoints": true
+  },
+  "caps": {
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "write_bytes": 1073741824,
+    "disk_bytes": 2147483648,
+    "retained_two_ELFs_aggregate_bytes": 16777216,
+    "evidence_bytes": 100663296,
+    "evidence_file_count": 64,
+    "normal_files_excluding_manifest": 51,
+    "result_bytes": 6291456,
+    "manifest_bytes": 65536,
+    "source_file_bytes": 1048576,
+    "per_case_JSON_line_bytes": 16384,
+    "per_case_stdout_lines": 1024,
+    "per_case_JSON_rows": 3,
+    "parity_JSON_line_bytes": 65536,
+    "parity_JSON_rows": 3,
+    "checkpoint_names_per_directory": 2,
+    "checkpoint_directories": 5,
+    "checkpoint_file_bytes": 32768
+  },
+  "scope": {
+    "allocation": [
+      4,
+      8
+    ],
+    "baseline": "Within the native call, the original full pair must finish, pass all 15 conservation gates and be durably retained before HEADS validation/decoding or new-left readout.",
+    "original_model_and_paid_heads_unchanged": true,
+    "learned_HEADS_source": "3dccf5415221f79b20fbbce00cbce46f3dd4dbda",
+    "trained_HEADS_bytes": 14168,
+    "risk_calls": 0,
+    "FIT_reads": 0,
+    "labels_read_for_selection": 0,
+    "cal_test_reads": 0,
+    "model_fits": 0,
+    "new_exp_log_calls": 0,
+    "session_restores": 0,
+    "normal_extra21": [
+      1,
+      24,
+      48,
+      1,
+      1,
+      48,
+      48,
+      480,
+      480,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "limit_and_tail": "CLI limit is full EXTRA. The smaller fixture limit only exercises fallback. 1000 ms tail is an explicit wall reservation, not a proved physical-cost or delivery guarantee.",
+    "mechanism_not_new_quality_evaluation": true,
+    "original_H1_and_quality_false_retained": true,
+    "exposed_cal_anchor_and_failure_diagnostics_are_post_failure_mechanism_evidence": true,
+    "right_output": "retain original paid stop8 words; the different new-right HEADS prediction is not used",
+    "failure_rule": "Recoverable optional loading/readout failure may select the durable baseline; baseline/persistence/FENV/kill/timeout/final commit failure does not invent successful delivery.",
+    "delivery_committed": null,
+    "physical_price": null,
+    "quality_gain": null,
+    "raw_ingress": "The bounded outer authenticates model/HEADS raw bytes and constructs the fixed stdin before invocation. The original binary parses ingress and loads the original model before baseline execution. These costs/failures are retained and are outside any guarantee conditional on a completed durable baseline."
+  },
+  "erratum": {
+    "preserved_index": "5e5ed61d3a2ebb095cb2427901a0b704923c0120",
+    "old_metadata_Owner_blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "correct_qualified_Owner_blob": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "meaning": "Only the earlier plan/index Owner pointer was wrong; no Rust source depended on it. This outer uses the original effc/b6 qualified PEN Owner unchanged."
+  },
+  "future": {
+    "source_publication": null,
+    "approved_authority": null,
+    "new_compile": null,
+    "new_four_cases": null,
+    "new_trained_parity": null,
+    "current_H": null,
+    "observed_time": null,
+    "observed_memory": null,
+    "observed_disk": null
+  },
+  "acceptance": "Current 8 Owner closures, complete 20-name listing, 4 new single exact tests and actual fit0 trained HEADS parity; 10 same-thread FENV samples; 196 source/vendor/compiler/current-input first-last; both retained ELF full pins; 8 checkpoint names; complete RESULT/MANIFEST and final H closure. Original 16 tests are never run.",
+  "prohibited": [
+    "old sixteen test replay",
+    "new fit or threshold selection",
+    "risk/FIT/label/cal/test selection",
+    "free state restore",
+    "head substitution for original paid right output",
+    "changing FENV",
+    "new Owner",
+    "network install",
+    "writes to old source/target/actual",
+    "waiving current caps after failure",
+    "HIA/quality/delivery success inferred from mechanism success"
+  ]
+}
