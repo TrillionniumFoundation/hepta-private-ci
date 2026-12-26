@@ -1,0 +1,165 @@
+{
+  "schema": "hepta.pen-anchor48.saved-parity.v1",
+  "fit_pair_index": 0,
+  "inputs": [
+    [
+      38,
+      96,
+      6,
+      60,
+      0,
+      19,
+      47,
+      0,
+      99,
+      25,
+      100,
+      65,
+      71,
+      100,
+      17,
+      85
+    ],
+    [
+      63,
+      100,
+      23,
+      77,
+      0,
+      39,
+      3,
+      0,
+      61,
+      7,
+      100,
+      38,
+      99,
+      78,
+      46,
+      96
+    ]
+  ],
+  "input_sha256": "de338e421bf753747831489f06658e14e58dc9d3542ac3972ae5044e402b5af4",
+  "heads_sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+  "feature_words": [
+    1051476980,
+    1053774512,
+    1053770082,
+    1051014201,
+    1050723820,
+    1053843648,
+    1053202558,
+    1050974645,
+    1052464122,
+    1055621896,
+    1055482256,
+    1051294553,
+    1051440503,
+    1051062738,
+    1053019415,
+    1052497376,
+    1052491722,
+    1051078357,
+    1050798680,
+    1051960147,
+    1052959124,
+    1052380587,
+    1051952907,
+    1050556323,
+    1063612187,
+    1065640915,
+    1067222377,
+    1062319373,
+    1062094422,
+    1065857615,
+    1065328797,
+    1062623432,
+    1065428154,
+    1068185587,
+    1069262356,
+    1064039147,
+    1062023955,
+    1062344088,
+    1066210248,
+    1065475149,
+    1063420067,
+    1062290031,
+    1062891699,
+    1063264269,
+    1066297021,
+    1063804216,
+    1064827349,
+    1062187137
+  ],
+  "left_scores_f64_le": [
+    "fb9f3f00c61de13f",
+    "243b83d03fb0a63f",
+    "6fc8a2ba454eb63f",
+    "1e59895189dc913f",
+    "e44da1fb5ab8a6bf",
+    "ce720c8d99d3d53f",
+    "6e1664aed542b53f",
+    "9d94304ae604cdbf",
+    "afa3d3e22ce9b63f",
+    "d48e8453d9dfb23f"
+  ],
+  "right_original_f32": [
+    1082261504,
+    1028915200,
+    1042579456,
+    3204923392,
+    1070440448,
+    3205152768,
+    1065656320,
+    1062862848,
+    1082138624,
+    3216416768
+  ],
+  "output_classes": [
+    0,
+    0
+  ],
+  "source_pins": {
+    "live8_publication": "c6011160c8454a64a9d65131624dc05f34cda8f5",
+    "live8_stdin": {
+      "bytes": 76922,
+      "sha256": "d7b203280e157a0bb59db4fb1dafc9d382b5fbef502c443d322c956d21ea1b9b"
+    },
+    "teacher_shard_sha256": "18b9c840e6f092304acf58d2f1ab69cd0c9dead5b4e79eeaf6a04a6a0633edf2",
+    "teacher_row_sha256": [
+      "45831f0cafb74d41afdf61f1e4839b47510cf2254484ff03e298a4ba47588fac",
+      "ddeeb23c0775273a8055aacb0b8a2230a0333a8bdbd572da2199b0106feeabee"
+    ],
+    "teacher_indices": [
+      0,
+      1
+    ],
+    "inference_sha256": "e1bc03bfca52b5fdbc0b468490214cd9e1d56f760f4fc08ef9146fbbbe53d96b",
+    "data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "original_model": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "trained_heads": {
+      "bytes": 14168,
+      "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/HEADS.bin"
+    },
+    "trained_fit": {
+      "bytes": 379893,
+      "sha256": "72e876896c07dedd6768fe16150ffa3ef6c9cf46fd27d3c7ca5bff845508168d",
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/FIT.json",
+      "publication": "3dccf5415221f79b20fbbce00cbce46f3dd4dbda"
+    }
+  },
+  "extraction": {
+    "new_model_calls": 0,
+    "new_training": 0,
+    "new_exp_or_log": 0,
+    "sample_selection": "Fixed already-retained training pair 0, selected before new native execution.",
+    "left_scores": "Copied from the retained stop4 head output for the original left digit index.",
+    "right_scores": "Copied from the original paid stop8 teacher output; the new right-head class is not substituted.",
+    "features": "Exact binary32 round-to-nearest-even scaling of the retained sum words by 1/8, followed by unchanged last words; integer bit transformation only.",
+    "quality_or_generalization_claim": false
+  }
+}
