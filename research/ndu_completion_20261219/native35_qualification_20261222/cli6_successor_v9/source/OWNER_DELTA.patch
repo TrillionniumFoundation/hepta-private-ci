@@ -196,3 +196,18 @@ index add9c9520cfbf54fa8cacab0e5a03dda94cb9120..f63107c6786ada223029e7ea0a572b5e
                  "meter_attempts_before": free_attempts_before,
                  "meter_attempts_after": getattr(disk_measure, "free_attempted", None)},
 +            "owner_successor": "hepta.native35.linux-subreaper.v1",
++            "owner_parent_sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d",
++            "linux_subreaper": subreaper.record,
+-            "owner_successor": "hepta.native35.free-space-hook.v1",
+-            "owner_parent_sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+             "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+             "disk_measurement": None if disk_measure is None else disk_measure.report(),
+             "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+             "passed": child is not None and child.returncode == 0 and all(eof.values())
++                      and waited and echild and absent and first is None and cleanup is None
++                      and subreaper.enabled and subreaper.record["restored"]
++                      and subreaper.record["phases"].get("natural", {}).get("complete") is True}
+-                      and waited and echild and absent and first is None and cleanup is None}
+         try:
+             write_json(logroot / (name + ".receipt.json"), report)
+         except BaseException as exc:
