@@ -2,10 +2,15 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
-最新结果见完整报告第19节：128 TRAIN世界的固定七tick组合使NDU由−0.13277改善到−0.06960，同时提高均值、降低CVaR与调用数；这是完整抽象行为表，尚未实现为共享权重，NDU仍为负。HIA NORM159通过26个参考案例、52次Core和52次native；精确停止事件扫描通过13项人工资格。原LS159 Direct/Adam负面测试、所有首败与回滚保留，Pocket4生产收益仍未闭合。下表及历史各阶段记录分别保留来源与适用范围。
+最新结果见完整报告第20节：已捕获原完整4×48 GEMV的1,386行U4并逐字恢复全部四输出；两次RN停止阈值直接解通过93项API资格，全区间继续赢家条件通过32项资格；HIA三偏置真实距离通过32参考、64 Core、64 native。Colab固定源码I/O实际执行通过并释放runtime。真实128世界阈值与权重候选仍在接入。前一阶段七tick抽象行为组合的NDU增量+0.0631684、原Direct/Adam负面测试、首败与回滚继续保留；Pocket4生产收益未闭合。
 
 | 最新交付 | 实际结果 | 下一项约束 |
 | --- | --- | --- |
+| [原完整头的U4捕获](e6_head_u4_capture_v1/RESULTS.zh.md) | 1,386个完整4×48 GEMV；5,544个父输出字全部一致 | 保存的u需绑定新偏置与原Actor执行 |
+| [精确停止阈值直接解](e6_bias_threshold_inverse_v1/RESULTS.zh.md) | 93 API通过；两层中点逆像，无参数二分 | 真实行与全局事件曲线另行接入 |
+| [全区间继续赢家条件](e6_rank_lock_qualification_v1/RESULTS.zh.md) | 32 API，9个已证/5个未证程序，18个拒绝 | 实际每行均须通过才能绑定共享偏置族 |
+| [HIA三偏置真实距离](native_bias3_distance_v1/RESULTS.zh.md) | 32参考，64 Core与64 native；最大192,695步 | 最终候选半径与模型质量分别验收 |
+| [Colab固定源码I/O](hepta77092_colab_contract_v1/RESULTS.zh.md) | 原44成员源码ZIP实际逐字核验，runtime已释放 | 不代表完整Hepta来源门或模型测试通过 |
 | [七tick完整组合](e6_saved_train_multitick_v1/RESULTS.zh.md) | NDU +0.0631684；128向量恒等式及独立尾积分通过 | 366新到达状态；共享权重与新数据质量待核 |
 | [终端/共享隐藏诊断](e6_train_terminal_hidden_diagnostic_v1/RESULTS.zh.md) | 286终端目标有23个超出冻结belief的Q-only实现域 | 91个Q目标只形成约束，未宣布全部可实现 |
 | [精确停止事件扫描](e6_stopping_event_sweep_v1/RESULTS.zh.md) | 13方法、35直接前向、41独立尾积分通过 | 真实机器κ/τ与前缀门另行验证 |
@@ -61,7 +66,7 @@
 | `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
 | `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
 | `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第19节 | 当前实现、合成资格与实际收益分别由证据支持 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第20节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
