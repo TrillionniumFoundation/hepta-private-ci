@@ -98,3 +98,15 @@ class IPC(TestCase):
         work[1].interrupt = True
         with self.assertRaises((EOFError,OSError)):
             launch(work,"joint",False)
+
+    def test_hidden_order(self):
+        work = blank()
+        work[0].proposals[1] = {8:4,7:3}
+        work[1].proposals[2] = {8:5,7:6}
+        peer = Local(1,work[1],"free")
+        peer.prepare(1)
+        peer.install(1,{},work[0].proposals[1])
+        peer.prepare(2)
+        self.assertEqual(peer.hidden,[(2,7,6),(2,8,5)])
+        rows,_ = launch(work,"unlimited",False)
+        self.assertEqual(summarize(rows,"unlimited")["prices"],[0,84])

@@ -66,7 +66,7 @@ class Local:
         if self.arm != "free":
             rows = {} if self.used or not rows else {min(rows):rows[min(rows)]}
         self.registered[seq] = rows.copy()
-        for k, v in rows.items():
+        for k, v in sorted(rows.items()):
             self.used = True
             if v < self.public.get(k,INF):
                 bids[k] = v
