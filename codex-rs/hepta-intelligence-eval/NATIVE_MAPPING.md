@@ -8,9 +8,12 @@ remain separate authorities.
 
 | Evaluation operation | Native symbol | Source | Bound |
 |---|---|---|---:|
-| point IPS/SNIPS/DR and exact ESS | `estimate_ope` | `src/ope.rs` | `1,000,000` rows |
+| point IPS/SNIPS/DR and Q32-weight ESS | `estimate_ope` | `src/ope.rs` | `1,000,000` rows |
 | conservative cluster intervals | `estimate_cluster_intervals` | `src/ope_confidence.rs` | point-estimator bound |
 | finite-horizon history-conditioned PDIS/DR | `estimate_sequential` | `src/sequential.rs` | `4,096` trajectories / `65,536` steps / horizon `128` |
+| strict supplied-propensity point estimates | `estimate_ope_strict_support_v3` | `src/ope_strict_support.rs` | original point-estimator bounds |
+| strict supplied-propensity cluster intervals | `estimate_cluster_intervals_strict_support_v3` | `src/ope_confidence_strict_support.rs` | original cluster/point bounds |
+| strict sequential probability-product support | `estimate_sequential_strict_support_v2` | `src/sequential_strict_support.rs` | original sequential bounds |
 | one label-isolated temporal fold | `fit_temporal_fold` | `src/temporal_fold.rs` | `100,000` training or target rows |
 | composed temporal holdout | `evaluate_temporal_holdout` | `src/temporal_evaluation.rs` | `16,384` held-out rows |
 
@@ -22,6 +25,29 @@ outcome watermarks, weight limits, per-depth ESS, lineage separation and exact
 plan digests. They deliberately do not authenticate caller-supplied identities,
 prove causal exchangeability, select a candidate or establish future-calendar
 efficacy.
+
+## Explicit strict numerical profiles
+
+The default point and sequential entry points retain their original V1 evidence
+domains. The explicit strict entry points preserve the original Q64 SNIPS
+weight/outcome accumulation until the final division. Reported ESS still uses
+rounded Q32 weights. A separate fixed Q80 outward calculation certifies ESS
+thresholds on exact ratios of the supplied encoded probabilities, and the
+strict sequential profile also checks cumulative-ratio caps on their exact
+products. Precision-unresolved cases fail closed; some exact boundary cases are
+conservatively rejected. This check does not authenticate the actual assignment
+law or certify unrounded-real point-estimate accuracy. Original Q32 admission
+guards remain in force, so a sequential `WeightLimit` can also describe a
+quantized-product rejection at an exact-real boundary.
+
+`ProductEvaluationRunnerV1::evaluate_temporal_comparison_strict_support_v3`
+and the current retained input/result owners consume these explicit profiles
+through the same current original holdout owner and complete cohort plan.
+Historical no-cohort input, result and qualification readers use distinct
+`HistoricalProduct*` types and explicit `HistoricalProductNumericProfileV1`.
+They preserve original domains and bytes without producing current qualification
+or new computation. Default current APIs, historical reads and fresh strict
+computations remain separate entry points.
 
 ## Added implementation closure
 
@@ -133,6 +159,8 @@ Focused tests live in:
 - `src/lib_tests.rs`;
 - `src/ope_tests.rs` and `src/ope_confidence_tests.rs`;
 - `src/sequential_tests.rs`;
+- `tests/propensity_support.rs`, `tests/snips_precision.rs` and
+  `tests/sequential_strict_intermediate_range.rs` for the explicit strict profiles;
 - `src/temporal_fold_tests.rs` and `src/temporal_evaluation_tests.rs`;
 - `src/closure_tests.rs`;
 - `src/durable_holdout_tests.rs`, `src/fenced_holdout_tests.rs` and `src/fenced_holdout_file_tests.rs`;
