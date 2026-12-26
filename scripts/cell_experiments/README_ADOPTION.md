@@ -91,6 +91,29 @@ evidence is refused. A completed operation returns its recorded result without
 repeating C. An interrupted/failed selected operation remains selected and
 requires explicit reconciliation; the runner does not silently repeat it.
 
+Each output directory belongs to exactly one operation. A create-only admission
+marker is made durable before creating the selection store. Recovery never
+recreates a missing database, table or selected row. A marker without its original
+store, or an occupied directory without a store, requires reconciliation. A
+different operation cannot overwrite the original request, decision or result.
+The request is detached from caller-owned objects before validation, and the
+cold timeout is checked before any C execution.
+
+Completed readback checks the original request, selection, decision, C receipts,
+cold request, cold process output and final result. Missing originals remain
+incomplete and changed originals fail; neither path dispatches another task.
+Legacy completed directories without an admission marker remain readable only
+when their original store and all required receipts agree. These are local
+consistency checks, not a protected native owner or an external freshness anchor;
+replacement of the entire directory and journal is outside this guarantee.
+
+New completions bind the entire canonical cold-process object with
+`cold_process_digest`, including stderr and any retained fields. A legacy result
+without that digest can reconcile the return code, parsed stdout and recorded
+wall time, but cannot establish the original stderr content. Canonical-object
+binding does not authenticate the JSON file's whitespace or encoding choices.
+No digest computed after a legacy run can retroactively supply that evidence.
+
 The result has exactly one status:
 
 | Status | Meaning |
@@ -114,6 +137,38 @@ for equality. This tests loaded-version and deterministic-output continuity;
 it is not an additional independent task, an agentd restart, or recurrent hidden
 state recovery. Backend sampling must be fixed by the frozen runtime profile.
 
+### Optional distinct D tasks after cold recovery
+
+Freeze `plan.d_tasks` and matching request `d_tasks` together, with the same
+metadata/record format as C. D contains 1–64 confirmation records; declared
+sources must be disjoint from A/B/C, and task IDs/digests cannot repeat B/C or
+another D task. Record hashes, splits and the complete panel are checked before
+any C execution. These checks bind declared data; they do not authenticate
+independent origins or prove that a development record was previously unseen.
+
+The cold process reserves a create-only `COLD_ADMISSION.json` before model load.
+It replays the last C input and checks the original prediction before running D
+on the same selected model. Each completed D is retained in `D_RECEIPTS.json`.
+An interrupted attempt cannot automatically repeat D, including by calling the
+recovery entry point again. Missing D originals prevent successful readback.
+
+`fresh_D_status: COMPLETE_ENGINEERING` means this distinct frozen panel executed
+after cold replay. The independent E6 and native-owner gates remain blocked.
+`execution_costs` separates hot C, cold C replay and cold D calls/tokens/reported
+prediction time. Cold process wall time overlaps its inference time and must not
+be added to it. Training/B costs and energy remain unknown; `costs_complete`
+stays false. Omitting D preserves the original replay-only experiment behavior.
+
+Each hot C, cold replay and D inference now retains a dispatch intent before the
+call and its measurements immediately after return, before answer verification.
+`C_INFERENCE.json`, `COLD_REPLAY_INFERENCE.json` and `D_INFERENCE.json` preserve
+these observations even when verification fails or the cold child exits during D.
+`inference_attempts` and `execution_costs` are retained for failed/incomplete
+selected operations as well as completed ones. A failed or lost return leaves
+phase totals null; `observed_complete_prediction_costs` gives only the measured
+subtotal. An intent alone does not prove that the model began execution. Missing
+streams remain unknown, and successful readback checks the original streams.
+
 ## Explicit qualification boundary
 
 The experiment journal is not the existing CellOwner/agentd authority or a
@@ -126,6 +181,8 @@ false, with `authority: DENY_ALL` and `qualification: HOLD_NO_GO`.
 Original native HEPLCP02/03 or HEPLCP04 materials require the corresponding
 existing Chain readers; JSON from this experiment cannot substitute for them.
 
-Tests use explicitly authored fixtures and mock model/process ports. They check
-status separation, immutable selection, cold evidence consistency and refusal
-behavior. They are not model-training or independent-user evidence.
+Tests use explicitly authored fixtures and model ports. Process recovery controls
+include actual spawned OS processes, concurrent contenders and an abrupt exit;
+the model predictions in those controls remain fixtures. They check status
+separation, immutable selection, cold evidence consistency and refusal behavior.
+They are not model-training or independent-user evidence.
