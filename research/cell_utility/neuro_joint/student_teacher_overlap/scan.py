@@ -57,8 +57,8 @@ def run(raw,packet):
     now=t.start()
     files=identity()
     counts,rho=l.source(raw,packet)
-    check(l.p.read("power")["general"]["affinity"]==rho)
-    control=l.p.read("../student_teacher_round/rechecked")["verified"]
+    check(l.p.a.read("../student_teacher_ratio/power")["general"]["affinity"]==rho)
+    control=l.p.a.read("../student_teacher_round/rechecked")["verified"]
     check(control["first"]==control["necessary"]==l.CAP)
     outcomes,times={},{}
     with l.compiled() as (apply,meta):

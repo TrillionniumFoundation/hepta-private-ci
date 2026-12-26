@@ -39,3 +39,9 @@ class Enclosure(TestCase):
         self.assertEqual(case["missing"],[1,1])
         self.assertEqual(case["index"],0)
         self.assertFalse(case["success"])
+
+    def test_links(self):
+        read=a.p.a.read
+        fixed=read("../student_teacher_ratio/fit")["affinity"][0]
+        self.assertEqual(read("../student_teacher_ratio/power")["general"]["affinity"],fixed)
+        self.assertEqual(read("../student_teacher_round/rechecked")["verified"]["first"],a.CAP)

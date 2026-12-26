@@ -51,7 +51,7 @@ def compiled():
 
 def source(raw,packet):
     basis,_=f.projection(raw,packet)
-    record=p.read("fit")
+    record=p.a.read("../student_teacher_ratio/fit")
     _,rho=p.rebuild(basis,record)
     counts=[f.mixture(basis,x,w) for x,w in zip((75,95),record["choices"],strict=True)]
     check(min(map(min,counts))>0 and p.a.affinity(*counts)==rho)
