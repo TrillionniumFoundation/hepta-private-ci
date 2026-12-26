@@ -331,3 +331,6 @@ fn indeterminate_original_read_remains_fenced_after_store_recovers() {
             .expect("recover a new owner without rewriting consumption history");
     assert_eq!(recovered.read_consumption(&frozen), Ok(expected));
 }
+
+#[path = "fenced_holdout_readback_tests.rs"]
+mod readback_tests;

@@ -733,3 +733,6 @@ fn failed_constructors_release_acquired_locks_with_retained_open_descriptions() 
 mod physical;
 #[path = "fenced_holdout_current_tests.rs"]
 mod physical_current;
+
+#[path = "fenced_holdout_file_readback_tests.rs"]
+mod readback_tests;
