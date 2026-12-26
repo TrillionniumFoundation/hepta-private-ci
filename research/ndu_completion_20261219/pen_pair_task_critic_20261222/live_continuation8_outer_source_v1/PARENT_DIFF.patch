@@ -1,0 +1,386 @@
+--- a/worker_checks.py
++++ b/worker_checks.py
+@@ -42,7 +42,10 @@
+ )
+ 
+ 
+-def command(argv, cwd, env, logs, name, deadline, seconds, cap, meter, expected_exit=0):
++def command(argv, cwd, env, logs, name, deadline, seconds, cap, meter, expected_exit=0, stdin=b"", stderr_cap=None):
++    require(type(stdin) is bytes and len(stdin) <= 262144, "bounded_optional_native_stdin")
++    require(stderr_cap is None or type(stderr_cap) is int and 0 <= stderr_cap <= cap,
++            "optional_stderr_within_original_cap")
+     require(len(RESERVATIONS) < 10, "ten_target_commands")
+     require(IO["read_bytes"] + cap <= bio.READ_CAP, "owner_read_reservation")
+     bio.READ_CAP -= cap
+@@ -56,7 +59,8 @@
+     caught, returned = None, None
+     try:
+         returned = run(argv, cwd, env, logs, name, min(deadline, time.monotonic() + seconds),
+-            cap, stderr_limit=cap, disk_root=meter.assets, disk_limit=meter.aggregate_limit,
++            cap, stderr_limit=cap if stderr_cap is None else stderr_cap, stdin=stdin,
++            disk_root=meter.assets, disk_limit=meter.aggregate_limit,
+             disk_measure=meter)
+     except BaseException as exc:
+         caught = exc
+@@ -68,7 +72,8 @@
+         item["receipt_pin"] = {"bytes": len(receipt_raw), "sha256": sha256(receipt_raw).hexdigest()}
+         streams = {}
+         for key in ("stdout", "stderr"):
+-            raw = raw_file(logs / (name + "." + key + ".bin"), deadline, cap)
++            stream_cap = cap if key == "stdout" or stderr_cap is None else stderr_cap
++            raw = raw_file(logs / (name + "." + key + ".bin"), deadline, stream_cap)
+             pin = {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+             require(pin["bytes"] == receipt["observed_bytes"][key] ==
+                     receipt["retained_log_bytes"][key] and
+--- a/pen_pair_build.py
++++ b/pen_continuation_build.py
+@@ -1,28 +1,23 @@
+-"""Two genuine Cargo artifacts plus eight wire tests, using the original PEN preparation/Owner."""
++"""One retained live8 binary and one invocation, using the original PEN preparation/Owner."""
+ from pathlib import Path
+ import json
+ import os
+-import re
+ import byte_inputs as bio
+ import build_profile
+ import pen_prepare
+ import pen_checks
+ import worker_checks as checks
+ 
+-NAMES=tuple("wire_tests::"+n for n in (
+-    "fixed_teacher_shape_is_admitted_without_forward","label_field_is_not_an_inference_input",
+-    "missing_teacher_row_is_rejected","outside_raw_coordinate_domain_is_rejected",
+-    "alternative_model_bytes_are_rejected","zero_data_identity_is_rejected",
+-    "request_pin_is_not_self_declared","failed_prefix_serialization_keeps_the_first_error"))
+ BINARY="hepta-pen-pair-experiment"
+ OVERLAYS={"hepta-pen-pair-experiment.rs":"codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+-          "pen_pair_policy.rs":"codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs"}
++          "pen_pair_policy.rs":"codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs",
++          "continuation.rs":"codex-rs/hepta-neuron/src/bin/pen_pair_support/continuation.rs"}
+ 
+-ARTIFACT_NAMES=("inference","wire_tests")
++ARTIFACT_NAMES=("inference",)
+ ARTIFACT_COPY_CAP=16*1024**2
+ 
+ 
+-# Only the two Cargo-selected executables use this local link contract.
++# Only the one Cargo-selected executable uses this unchanged local link contract.
+ CARGO_LINK_CHECK_CAP=4
+ CARGO_DEPS_ENTRY_CAP=4096
+ CARGO_LINK_STAT_CAP=CARGO_LINK_CHECK_CAP*(CARGO_DEPS_ENTRY_CAP+12)
+@@ -113,12 +108,12 @@
+         error(exc);raise
+ 
+ def retain_artifact(path,target,key,output,work,retention,deadline,meter):
+-    """Preserve the first complete Cargo bytes in two fixed, independent files."""
++    """Preserve the first complete Cargo bytes in one fixed, independent file."""
+     destination=output/"execution_artifacts"/key
+     row=dict(name=key,path=str(destination),source_path=str(path),reserved_bytes=0,
+              source_pin=None,source_metadata=None,source_links=None,pin=None,metadata=None,complete=False,first_error=None)
+-    bio.require(key in ARTIFACT_NAMES and len(retention["attempts"])<2 and
+-        all(r["name"]!=key for r in retention["attempts"]),"two_unique_retained_artifacts")
++    bio.require(key in ARTIFACT_NAMES and len(retention["attempts"])<1 and
++        all(r["name"]!=key for r in retention["attempts"]),"one_unique_retained_artifact")
+     retention["attempts"].append(row)
+     try:
+         bio.check_time(deadline)
+@@ -179,13 +174,14 @@
+     return dict(path=str(path),pin=pin,metadata=metadata,compiler_artifact=chosen[0],
+                 build_finished=finished[0],execution_artifact=saved)
+ 
+-def compile_stage(source,output,base,source_raw,deadline,final_deadline,result):
++def compile_stage(source,output,base,source_raw,live_inputs,deadline,final_deadline,result):
+     bio.require(not output.exists() and output.resolve(strict=False)==output,
+                 "create_only_independent_compile_root")
+     output.mkdir(mode=0o700)
+-    result.update(schema="hepta.pen-pair.compile-result.v1",passed=False,first_error=None,
+-        cleanup_errors=[],inputs_before={},inputs_after={},compiler={},artifacts={},wire_cases=[],
+-        expected_names=list(NAMES),models_executed=0,execution_artifacts_after={},
++    result.update(schema="hepta.pen-continuation.execution-result.v1",passed=False,first_error=None,
++        cleanup_errors=[],inputs_before={},inputs_after={},compiler={},artifacts={},
++        wire_tests_replayed=False,teacher_test_replayed=False,critic_fit_calls=0,
++        live={},execution_artifacts_after={},
+         artifact_retention=dict(schema="hepta.pen-pair.retained-artifacts.v1",
+             root=str(output/"execution_artifacts"),aggregate_limit=ARTIFACT_COPY_CAP,
+             reserved_bytes=0,attempts=[],directory_before=None,directory_after=None,
+@@ -218,10 +214,11 @@
+         result["artifact_retention"]["directory_before"]=list(bio.stamp(preserved.lstat()))
+         expected=dict(base["workspace_after"])
+         for local,relative in OVERLAYS.items():
+-            bio.require(relative not in expected,"two_new_paths_not_parent_overwrite")
++            bio.require(relative not in expected,"three_new_paths_not_parent_overwrite")
+             expected[relative]=pen_prepare.materialize(workspace/relative,source_raw[local],
+                                                      "100644",output,work,deadline)
+-        bio.require(len(expected)==185,"exact_joined_185_source_files")
++        bio.require(len(expected)==186 and sum(r["bytes"] for r in expected.values())==2036676,
++                    "exact_joined_186_source_files_and_bytes")
+         result["workspace_before"]=bio.tree_identities(workspace,expected,deadline)
+         result["configs_before"]=no_configs(workspace/"codex-rs",deadline)
+         tool=Path(current["toolchain"])
+@@ -236,33 +233,19 @@
+             "GIT_TERMINAL_PROMPT":"0","GIT_NO_LAZY_FETCH":"1"}
+         result["environment"]=env
+         meter.sample(output,deadline,strict=True)
+-        for test,name in ((False,"compile_pair_binary"),(True,"compile_pair_wire_tests")):
+-            argv=[str(tool/"bin/cargo"),"test" if test else "build","--offline","--locked",
+-                "--manifest-path",str(workspace/"codex-rs/Cargo.toml"),"-p","codex-hepta-neuron",
+-                "--bin",BINARY]
+-            if test: argv.append("--no-run")
+-            argv+=["--profile","ci-test","--target","x86_64-unknown-linux-gnu","-j","1","--message-format=json"]
+-            streams,_=checks.command(argv,workspace/"codex-rs",env,output,name,deadline,210,16*1024**2,meter)
+-            result["artifacts"]["wire_tests" if test else "inference"]=select(
+-                streams["stdout"],workspace,output/"target",test,deadline,output,work,
+-                result["artifact_retention"],meter)
+-        executable=result["artifacts"]["wire_tests"]["execution_artifact"]["path"]
+-        bio.require(executable!=result["artifacts"]["inference"]["execution_artifact"]["path"],
+-                    "distinct_retained_real_bin_and_test")
+-        streams,_=checks.command([executable,"--list"],workspace/"codex-rs",env,output,
+-            "list_pair_wire_tests",deadline,10,1024**2,meter)
+-        listed=[line[:-6] for line in streams["stdout"].decode().splitlines() if line.endswith(": test")]
+-        bio.require(len(listed)==8 and set(listed)==set(NAMES),"all_eight_names_no_empty_filter")
+-        streams,_=checks.command([executable,"--test-threads=1","--color","never","--format","pretty"],
+-            workspace/"codex-rs",env,output,"all_eight_wire_tests",deadline,30,1024**2,meter)
+-        text=streams["stdout"].decode()
+-        actual=re.findall(r"(?m)^test (\S+) \.\.\. ok$",text)
+-        bio.require(len(actual)==8 and set(actual)==set(NAMES) and
+-            re.search(r"test result: ok\. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;",text),
+-            "eight_actual_wire_tests_no_model_forward")
+-        result["wire_cases"]=actual
+-        bio.require(len(checks.OBSERVED)==4 and all(r["complete"] is True for r in checks.OBSERVED),
+-                    "four_closed_original_owner_commands")
++        argv=[str(tool/"bin/cargo"),"build","--offline","--locked",
++            "--manifest-path",str(workspace/"codex-rs/Cargo.toml"),"-p","codex-hepta-neuron",
++            "--bin",BINARY,"--profile","ci-test","--target","x86_64-unknown-linux-gnu",
++            "-j","1","--message-format=json"]
++        streams,_=checks.command(argv,workspace/"codex-rs",env,output,"compile_continuation_binary",
++            deadline,210,16*1024**2,meter)
++        result["artifacts"]["inference"]=select(streams["stdout"],workspace,output/"target",
++            False,deadline,output,work,result["artifact_retention"],meter)
++        import pen_continuation_live as live
++        live.run(live_inputs,result["artifacts"]["inference"]["execution_artifact"],
++            workspace,env,output,deadline,meter,result["live"])
++        bio.require(len(checks.OBSERVED)==2 and all(r["complete"] is True for r in checks.OBSERVED),
++                    "one_compile_and_one_live8_closed_original_owner")
+         result["passed"]=True
+     except BaseException as exc:
+         result["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
+@@ -285,7 +268,7 @@
+     if expected is not None:
+         def tree_after():
+             result["workspace_after"]=bio.tree_identities(workspace,expected,final_deadline)
+-            bio.require(result["workspace_after"]==result["workspace_before"],"whole_185_join_unchanged")
++            bio.require(result["workspace_after"]==result["workspace_before"],"whole_186_join_unchanged")
+         close("workspace_after",tree_after)
+     if vendor_expected is not None:
+         close("vendor_after",lambda:bio.tree_identities(output/"vendor",vendor_expected,final_deadline))
+@@ -314,7 +297,7 @@
+                         "retained_directory_identity")
+             names=set();total=0
+             for path in sorted(root.iterdir()):
+-                bio.require(path.name in ARTIFACT_NAMES,"only_two_retained_names")
++                bio.require(path.name in ARTIFACT_NAMES,"only_one_retained_name")
+                 p,_,meta=bio.read_file(path,final_deadline,ARTIFACT_COPY_CAP)
+                 total+=p["bytes"];bio.require(total<=ARTIFACT_COPY_CAP,"retained_total_after")
+                 observed=dict(path=str(path),pin=p,metadata=meta)
+@@ -325,9 +308,9 @@
+                         and p==original["pin"],"retained_artifact_first_last_and_Cargo_pin")
+             bio.require(names<={r["name"] for r in retention["attempts"]},"retained_attempt_inventory")
+             if result["passed"]:
+-                bio.require(names==set(ARTIFACT_NAMES) and len(retention["attempts"])==2 and
++                bio.require(names==set(ARTIFACT_NAMES) and len(retention["attempts"])==1 and
+                     all(r["complete"] is True and r["first_error"] is None for r in retention["attempts"]),
+-                    "two_complete_retained_artifacts")
++                    "one_complete_retained_artifact")
+         close("retained_artifacts_after",retained_after)
+     close("disk_final",lambda:meter.sample(output,final_deadline,strict=True))
+     result.update(commands=checks.OBSERVED,stdout_reservations=checks.RESERVATIONS,
+--- a/run_pen_pair.py
++++ b/run_continuation8.py
+@@ -1,4 +1,4 @@
+-"""Fixed build/data/science entry. Original byte reader, Owner, preparation and numerical Epoch."""
++"""One fixed live8 build/call. Original bounded IO, compiler profile, preparation and Owner."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -9,12 +9,10 @@
+ import time
+ 
+ ROOT=Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE=ROOT/"source_v3"
++SOURCE=ROOT/"source_continuation8_v1"
+ START=time.monotonic()
+-PROFILE={
+- "build":dict(H_seconds=600,work_seconds=540,final_seconds=580,memory_bytes=8589934592,cpu_percent=200),
+- "data":dict(H_seconds=120,work_seconds=90,final_seconds=110,memory_bytes=268435456,cpu_percent=100),
+- "science":dict(H_seconds=600,work_seconds=480,final_seconds=540,memory_bytes=2147483648,cpu_percent=100)}
++PROFILE={"continuation":dict(H_seconds=600,work_seconds=540,final_seconds=580,
++    memory_bytes=8589934592,cpu_percent=200)}
+ BOOT=dict(reads=0,returned_bytes=0)
+ LAST_RESULT={}
+ BYTE_PIN=dict(bytes=9535,sha256="f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757")
+@@ -37,12 +35,12 @@
+         need(len(raw)==st.st_size and stamp(os.fstat(stream.fileno()))==stamp(st)==stamp(path.lstat()),
+              "whole_stable_bootstrap")
+     return raw
+-def closed(h):
++def closed(h,expected):
+     need(type(h) is dict and set(h)=={"job_id","request_digest","exit_code","complete","durable",
+         "terminal_confirmed","stdout_eof","stderr_eof","cancelled","timed_out"} and
+         type(h["job_id"]) is str and h["job_id"] and type(h["request_digest"]) is str and
+         len(h["request_digest"])==64 and set(h["request_digest"])<=set("0123456789abcdef") and
+-        type(h["exit_code"]) is int and h["exit_code"]==0 and
++        type(h["exit_code"]) is int and h["exit_code"]==expected and
+         all(h[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof")) and
+         h["cancelled"] is h["timed_out"] is False,"Root_accepted_closed_prerequisite")
+ def main():
+@@ -50,16 +48,16 @@
+     need(len(sys.argv)==7 and sys.argv[1]=="--phase" and sys.argv[3]=="--source-freeze-sha256"
+          and sys.argv[5]=="--authority-sha256" and sys.argv[2] in PROFILE,"fixed_stage_arguments")
+     phase=sys.argv[2];limits=PROFILE[phase];work=START+limits["work_seconds"];final=START+limits["final_seconds"]
+-    out=ROOT/({"build":"compile_run_v3","data":"data_run_v1","science":"science_run_v3"}[phase])
+-    authority=ROOT/({"build":"AUTH_build_v3.json","data":"AUTH_data_v1.json","science":"AUTH_science_v3.json"}[phase])
++    out=ROOT/"continuation8_run_v1"
++    authority=ROOT/"AUTH_continuation8_v1.json"
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
+-         and Path(__file__).resolve()==SOURCE/"run_pen_pair.py" and ROOT.resolve(strict=True)==ROOT
++         and Path(__file__).resolve()==SOURCE/"run_continuation8.py" and ROOT.resolve(strict=True)==ROOT
+          and not os.path.lexists(out),"fixed_isolated_create_only_entry")
+     os.umask(0o077)
+     fr=boot(SOURCE/"SOURCE_FREEZE.json",65536);ar=boot(authority,262144)
+     need(pin(fr)["sha256"]==sys.argv[4] and pin(ar)["sha256"]==sys.argv[6],"Root_fixed_source_AUTH_bytes")
+     freeze,auth=json.loads(fr),json.loads(ar)
+-    need(freeze["schema"]=="hepta.pen-pair.execution-freeze.v1" and
++    need(freeze["schema"]=="hepta.pen-continuation.execution-freeze.v1" and
+          freeze["source_root"]==str(SOURCE) and 1<=len(freeze["files"])<=40 and
+          all(type(n) is str and "/" not in n and "\\" not in n and n not in (".","..","SOURCE_FREEZE.json")
+              for n in freeze["files"]) and
+@@ -67,7 +65,7 @@
+          "whole_flat_frozen_source_inventory")
+     need(set(auth)=={"schema","approved","phase","source_freeze","source_root","output_root",
+                      "limits","source_publication","prerequisites","inputs"} and
+-         auth["schema"]=="hepta.pen-pair.stage-authority.v1" and auth["approved"] is True and
++         auth["schema"]=="hepta.pen-continuation.authority.v1" and auth["approved"] is True and
+          auth["phase"]==phase and auth["source_freeze"]==pin(fr) and
+          auth["source_root"]==str(SOURCE) and auth["output_root"]==str(out) and auth["limits"]==limits and
+          type(auth["source_publication"]) is str and len(auth["source_publication"])==40 and
+@@ -89,100 +87,33 @@
+     need(plan["source_root"]==str(SOURCE) and plan["profiles"]==PROFILE and
+          set(plan["source_names"])==set(freeze["files"]) and
+          plan["source_core"]=={n:freeze["files"][n] for n in plan["source_core"]},"fixed_entry_plan")
+-    record=dict(entry_schema="hepta.pen-pair.entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
++    record=dict(entry_schema="hepta.pen-continuation.entry.v1",phase=phase,source_freeze=pin(fr),authority=pin(ar),
+         source_before=before,source_after={},entry_error=None,entry_cleanup=[],bootstrap_IO=BOOT,
+-        source_publication=auth["source_publication"],actual_previous_portfolio=plan["portfolio_parent"])
+-    result={};LAST_RESULT=result;extra=[];runtime=None
++        source_publication=auth["source_publication"],accepted_parents=plan["accepted_parents"])
++    result=dict(passed=False,first_error=None);LAST_RESULT=result;extra=[]
+     try:
+-        if phase=="build":
+-            need(sys.executable=="/usr/bin/python3.14","compile_bootstrap_interpreter")
+-            need(set(auth["prerequisites"])=={"portfolio_H"} and auth["inputs"]=={},
+-                 "fixed_compile_prerequisite_scope")
+-            closed(auth["prerequisites"]["portfolio_H"])
+-            need(auth["prerequisites"]["portfolio_H"]==plan["portfolio_parent"]["H"],
+-                 "exact_previously_accepted_portfolio_H")
+-            import pen_pair_build
+-            base=json.loads(source_raw["BASE_PEN_PLAN.json"])
+-            result=pen_pair_build.compile_stage(SOURCE,out,base,source_raw,work,final,result)
+-        elif phase=="data":
+-            need(sys.executable=="/usr/bin/python3.14" and auth["prerequisites"]=={},
+-                 "stdlib_data_only_interpreter_and_scope")
+-            import pen_pair_transport as transport
+-            need(set(auth["inputs"])=={"archive"},"only_fixed_archive_input")
+-            need(auth["inputs"]["archive"]["path"]==str(ROOT/"inputs/pendigits.zip"),"one_new_archive_path")
+-            transport.data_only(auth["inputs"]["archive"],transport.new_output_work(),work,result)
+-        else:
+-            need(set(auth["prerequisites"])=={"data_H","compile_H"} and set(auth["inputs"])==
+-                 {"compile_result","compile_manifest","data_manifest","model","binary"},
+-                 "fixed_science_actual_prerequisites")
+-            closed(auth["prerequisites"]["data_H"]);closed(auth["prerequisites"]["compile_H"])
+-            need(auth["inputs"]["compile_result"]["path"]==str(ROOT/"compile_run_v3/RESULT.json") and
+-                 auth["inputs"]["compile_manifest"]["path"]==str(ROOT/"compile_run_v3/MANIFEST.json") and
+-                 auth["inputs"]["data_manifest"]["path"]==str(ROOT/"data_run_v1/DATA_MANIFEST.json") and
+-                 auth["inputs"]["model"]["path"]==str(ROOT/"compile_run_v3/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin"),
+-                 "only_same_new_stage_outputs_and_original_model")
+-            historical=json.loads(source_raw["RUNTIME.json"]);venv=Path(historical["executable"]).parent.parent
+-            need(sys.executable==historical["executable"] and
+-                 sys.pycache_prefix==str(out/"pycache") and not os.path.lexists(out/"pycache"),
+-                 "original_numeric_interpreter_and_absent_bytecode")
+-            sys.path[:]=[str(SOURCE),str(venv/"lib/python3.14/site-packages"),
+-                         "/usr/lib/python314.zip","/usr/lib/python3.14","/usr/lib/python3.14/lib-dynload"]
+-            import ctypes
+-            import numpy as np
+-            import torch
+-            import encodings.cp437
+-            import pen_pair_build
+-            import pen_pair_science as science
+-            import pen_pair_transport as transport
+-            import pen_checks
+-            from rescore_runtime import Epoch
+-            need(np.__version__=="2.3.5" and torch.__version__=="2.14.0+cpu"
+-                 and torch.version.cuda is None and torch.version.hip is None,"original_numeric_packages")
+-            rounding=ctypes.CDLL(None).fegetround;rounding.argtypes=[];rounding.restype=ctypes.c_int
+-            need(rounding()==0,"RNE_before_science")
+-            torch.set_num_threads(1);torch.set_num_interop_threads(1)
+-            torch.use_deterministic_algorithms(True)
+-            for n in plan["loaded_science_modules"]:
+-                need(Path(sys.modules[n].__file__).resolve()==SOURCE/(n+".py"),"actual_frozen_local_module:"+n)
+-            compiled={}
+-            for name in ("compile_result","compile_manifest"):
+-                raw,obs=transport.read(auth["inputs"][name],work,6*1024**2)
+-                extra.append(obs);compiled[name]=json.loads(raw)
+-            c=compiled["compile_result"];m=compiled["compile_manifest"]
+-            need(m["schema"]=="hepta.pen-pair.compile-manifest.v1" and
+-                 c["schema"]=="hepta.pen-pair.compile-result.v1" and c["passed"] is True
+-                 and c["first_error"] is None and not c["cleanup_errors"] and not c["python_cleanup"]
+-                 and c["entry"]["source_freeze"]==pin(fr) and
+-                 c["entry"]["entry_error"] is None and not c["entry"]["entry_cleanup"]
+-                 and set(c["wire_cases"])==set(pen_pair_build.NAMES) and len(c["wire_cases"])==8
+-                 and m["files"]["RESULT.json"]==auth["inputs"]["compile_result"]["pin"]
+-                 and len(c["commands"])==4 and all(r["complete"] is True for r in c["commands"]),
+-                 "actual_independent_compile_and_all_wire_cases")
+-            a=c["execution_artifacts_after"]["inference"]
+-            original=c["artifacts"]["inference"];saved=original["execution_artifact"]
+-            need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
+-                 a["path"]==str(ROOT/"compile_run_v3/execution_artifacts/inference") and
+-                 a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
+-                 a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
+-                 all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
+-                     for name in pen_pair_build.ARTIFACT_NAMES) and
+-                 auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
+-                 stamp(Path(a["path"]).lstat())==a["metadata"],"same_independently_retained_native_artifact")
+-            record["compile_admission"]=dict(actual_artifact=a,
+-                original_Cargo_artifact=c["artifacts_after"]["inference"],
+-                artifact_retention=c["artifact_retention"],
+-                manifest=auth["inputs"]["compile_manifest"],wire_cases=c["wire_cases"],
+-                commands=[r["name"] for r in c["commands"]])
+-            runtime=Epoch(SOURCE,out,historical,plan["current_system"],work,final)
+-            result["numerical_epoch"]=runtime.obs
+-            runtime.preflight()
+-            meter=pen_checks.Meter(out);meter.aggregate_limit=52*1024**2
+-            env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","RUST_BACKTRACE":"0"}
+-            science.run_science(auth["inputs"],env,SOURCE,runtime,work,final,meter,result)
+-            need(rounding()==0 and torch.get_num_threads()==1 and torch.get_num_interop_threads()==1
+-                 and torch.are_deterministic_algorithms_enabled(),"same_numeric_settings_after")
+-            meter.sample(out,final,strict=True)
+-            result["disk"]=meter.report()
++        need(sys.executable=="/usr/bin/python3.14","fixed_stdlib_compile_interpreter")
++        need(set(auth["prerequisites"])=={"data_H","compile_H","original_science_H","reconciliation_H","reconciliation"},
++             "fixed_real_parent_and_readonly_reconciliation_scope")
++        closed(auth["prerequisites"]["data_H"],0);closed(auth["prerequisites"]["compile_H"],0)
++        closed(auth["prerequisites"]["original_science_H"],1)
++        closed(auth["prerequisites"]["reconciliation_H"],0)
++        need(auth["prerequisites"]["original_science_H"]["job_id"]=="1a2b1adfb7d-d253-2e25b" and
++             auth["prerequisites"]["original_science_H"]["request_digest"]==
++             "321e0030d25e71a3a54f5214d6a6ac8dafb7c55dba56f1502ac66f15c278462a",
++             "exact_original_failed_scientific_H")
++        need(auth["prerequisites"]["data_H"]==plan["accepted_parents"]["data_H"],
++             "same_fixed_accepted_data_H")
++        import pen_continuation_build
++        import pen_continuation_live
++        for name in plan["loaded_modules"]:
++            need(Path(sys.modules[name].__file__).resolve()==SOURCE/(name+".py"),
++                 "actual_frozen_local_module:"+name)
++        record["parent_admission"]={"accepted":False}
++        admitted=pen_continuation_live.admit(auth["inputs"],auth["prerequisites"]["reconciliation"],
++            work,extra,record["parent_admission"])
