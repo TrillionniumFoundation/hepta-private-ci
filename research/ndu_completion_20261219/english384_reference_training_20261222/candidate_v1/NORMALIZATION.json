@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.english384.reference-normalization.v1",
+  "raw_text": "Exact fixed DATA_SPEC English text; never an outcome/ID substituted as an encoder feature",
+  "normalization": "Original NFKC; casefold; syntactic date removal; collapse whitespace; no entity/slot arguments",
+  "model": "Pinned English MiniLM-L6, original full384 output. Native batch1, mask mean then L2, max128; this task rejects observed token count >=128.",
+  "feature": "All384 original RNE Q24 coordinates, no projection/truncation/hash/lexical bypass; each abs <=1",
+  "task_targets": "terminal final-state label 0 -> -1/16, 1 -> +1/16; fit only",
+  "typed_head_ids": {
+    "encoder_digest": "8c9ab4a8c2402315d9720099f7e72559da6af12ea1440b030029ef3cd9ab75d2",
+    "tokenizer_digest": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "normalizer_digest": "b8c2650a1205aacdbcb4306f3e810bad06c4edfd967925406c1c5332d5213786",
+    "quantization_digest": "3b4a7c2bf8341a66cb5b9929b63f674ed5b00342a10c9791a0511e2e47429adf",
+    "preprocessing_digest": "92fc0e971f990c54cf671a021dc6d66d3eac257ec8bc11948e984e73479288fd",
+    "adapter_digest": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0"
+  },
+  "coefficient_quantization": "Exact F64.as_integer_ratio then RNE Q24 (heads) or Q32 (preference); original LE words and every exported Q24 error retained",
