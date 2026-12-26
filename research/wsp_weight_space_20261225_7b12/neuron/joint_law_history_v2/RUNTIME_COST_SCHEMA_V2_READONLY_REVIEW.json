@@ -1,0 +1,53 @@
+{
+  "actual_program": {
+    "bytes": 115164,
+    "sha256": "704b98950580cdff49f406718e6411b5b2265a9848897fdb3184de7f43ac52c8"
+  },
+  "correction_to_earlier_review": {
+    "missed_issue": "The earlier static review saw the cost guard but did not compare its assumption with the actual PROGRAM field. PROGRAM.cost is an integer group reference, not the research rational value. The v1 assertion therefore failed closed before real probability loading or value DP.",
+    "old_review_retained": true,
+    "previous_review": {
+      "bytes": 6965,
+      "sha256": "46ea5c8cc5b930f5699efc27bcef38d287bceb4f42ff5947b06fe6d2e6c38a59"
+    },
+    "v1_is_not_a_mathematical_negative_result": true
+  },
+  "counts": {
+    "new_PMF": 0,
+    "new_actual_DP": 0,
+    "new_native": 0,
+    "new_solver": 0,
+    "new_synthetic_qualification": 0
+  },
+  "delta_scope": [
+    "The cost guard now validates original program schema, group6 metadata and Q48 scale; it does not change the research cost or compiler arithmetic.",
+    "Driver and launcher change only the independent request identity. Existing v1 identity remains terminal failure and is not replayed.",
+    "All hull/reference/PMF/qualification/codec/durable numerical and IO sources remain byte-identical; generated input/source pins change with the new guard and identity.",
+    "Exact parameters are not decoded by this new experiment: research c remains explicitly 1/100, while the stored program field is checked as a typed reference."
+  ],
+  "exact_diff": {
+    "bytes": 2903,
+    "sha256": "2d5d8fa7c4d67c334a9350a190def995655d460ca958b01f75a5d4c6dd1e5bc0"
+  },
+  "field_schema": {
+    "cost_group_id": 6,
+    "group": {
+      "kind": "cost",
+      "offset": 6534,
+      "scalars": 1,
+      "shape": [
+        1
+      ]
+    },
+    "new_research_exact_cost": "1/100",
+    "scale": 281474976710656
+  },
+  "reviewer": "wsp_hia_owner_1225",
+  "schema": "hepta-joint-law-history-cost-schema-v2-readonly-review",
+  "source_freeze": {
+    "bytes": 5460,
+    "sha256": "5a9ab503143c39622375b02cbcdfdf9547ff4a05973ce51fa9c5e40dd99e5395"
+  },
+  "verdict": "NO_IDENTIFIED_BLOCKER_IN_V2_DELTA",
+  "verified_frozen_files": 27
+}

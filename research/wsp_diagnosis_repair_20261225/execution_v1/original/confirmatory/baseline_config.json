@@ -1,0 +1,32 @@
+{
+  "analytical": {
+    "margin": 3.0,
+    "pinv_rtol": 1e-05,
+    "precision": "float32",
+    "repair_only_abstain": "candidate repair balanced accuracy must strictly improve and no originally correct repair example may become wrong",
+    "ridge_factor": 1.0,
+    "source_action_indices": [
+      5,
+      7,
+      8
+    ],
+    "source_trace": "astra_results/runs/novalidation__mlp32__7_1pct_no_bias__dataset_known/record.json",
+    "validation_assisted_candidates": [
+      "source",
+      "ridge",
+      "pinv"
+    ],
+    "validation_calls": 3,
+    "validation_selection": "highest balanced validation accuracy among candidates with no per-class recall loss greater than 0.02, ties prefer source then ridge then pinv; accept only strictly positive gain"
+  },
+  "bias_outlier": {
+    "absolute_floor": 1.0,
+    "abstain": "no bias deviation strictly above threshold",
+    "correction": "replace most extreme qualifying bias with median of other nine biases",
+    "mad_consistency_factor": 1.4826,
+    "median_mad_multiplier": 6.0,
+    "tie_break": "smallest class index",
+    "zero_scale": "absolute_floor"
+  },
+  "schema": "mnist-confirmatory-baselines-v1"
+}

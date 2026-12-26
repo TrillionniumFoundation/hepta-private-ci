@@ -1,0 +1,61 @@
+{
+  "schema": "hepta-e6-schur-absorption-protocol-v1",
+  "state": "draft_before_source_freeze_or_science",
+  "paper": "https://arxiv.org/html/2612.29914v2",
+  "implementation_scope": "Independent formula-level G-Schur reproduction on the actual archived E6 head; not author-code execution or reproduction of the paper's full end-to-end experiments.",
+  "checkpoint_gzip_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+  "checkpoint_raw_sha256": "8ce611d55876c97f12f97679decc610c7d2e1c0756fe081f6d3f6bb45101eb49",
+  "graphs_manifest_sha256": "dc913ee196ad39dad18bc695d642f8ccf92cebc8e2596e4b25643ab721149d34",
+  "data": {
+    "source": "Previously exposed 256-world archive; no fresh-world, market-data or population-generalization claim.",
+    "calibration": "First eight worlds in each of iid and ood, preserving manifest order within each split.",
+    "audit": "Next eight worlds in each split; no audit metrics enter selection or compensation.",
+    "calibration_states": "All stored states, equal weight per state; not on-policy occupancy weighting.",
+    "audit_laws": ["learned", "independent"],
+    "random_draws": 0
+  },
+  "method": {
+    "features": "Original 48 tanh responses; original encoder, W1, b1 and output bias fixed.",
+    "projection": "4 x 48 W2, including three continuation logits and one belief logit.",
+    "G": "A^T A / n",
+    "H": "G + 2^-20 diag(diag(G)); abort if any diagonal is nonpositive or numerical factorization fails.",
+    "selection": "One frozen greedy sequence of eight channels using ||w_j||^2 / P_jj and OBS block updates, lowest original index for a numerical tie.",
+    "prefixes": [1, 4, 8],
+    "joint_refit": "For each prefix R, retained update U = W_R H_RS H_SS^-1, removed outgoing columns zero.",
+    "controls": "Same removed channels with no compensation; unchanged parent and F32-rounded-W2 parent.",
+    "stored_weight_precisions": ["original binary64", "binary32 rounded then represented in binary64"],
+    "inference_arithmetic": "Original NumPy binary64 path in all arms; no claim of F32-kernel execution.",
+    "backpropagation_or_iterative_gradient_updates": 0,
+    "candidate_count_excluding_two_parents": 12,
+    "candidate_selection_on_audit": false,
+    "input_weight_edits_or_new_behavior_injection": 0
+  },
+  "metrics": {
+    "local": ["calibration and audit output error", "belief drift", "masked action changes", "strict score-margin retention checks"],
+    "end_to_end": ["exact root mean", "exact CVaR95 of loss", "inclusive calls", "J = mean - CVaR95/4 - calls/100"],
+    "aggregate": "Equal-world pooled payoff PMF per split and law, plus paired per-world deltas; pooled CVaR is recomputed, never averaged.",
+    "controls_and_negative_results_retained": true,
+    "physical_compute_price": null
+  },
+  "execution": {
+    "single_attempt": true,
+    "CPU_soft_hard_seconds": [150, 160],
+    "wall_seconds": 190,
+    "outer_wall_seconds": 210,
+    "address_space_bytes": 2147483648,
+    "maximum_output_bytes": 20971520,
+    "single_core": true,
+    "cloud_preference_observation": "Formal Colab and Kaggle CPU readiness both false at 2026-12-25 15:17 UTC; use a bounded local CPU fallback.",
+    "failure": "Keep original source, intent, partial evidence and failure; no automatic retry, wider budget or changed candidate family."
+  },
+  "scope": {
+    "real_checkpoint_analysis": true,
+    "prospective_model_quality": false,
+    "fresh_market_data": false,
+    "production_adoption": false,
+    "HIA_native_execution": false,
+    "author_full_system_reproduction": false,
+    "universal_preservation_claim": false,
+    "gradient_free_training_replacement_claim": false
+  }
+}

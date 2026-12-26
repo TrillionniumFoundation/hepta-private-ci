@@ -1,0 +1,75 @@
+{
+  "blocking_defect_identified": false,
+  "execution_counts": {
+    "DP": 0,
+    "audited_qualification_rerun": 0,
+    "candidate_generation": 0,
+    "gradient": 0,
+    "native": 0,
+    "new_Actor": 0,
+    "solver": 0
+  },
+  "findings": [
+    {
+      "result": "Exact positive LDL of the stored H minus the frozen positive lower scalar times I supports leverage at most 48/lower on the tanh box. Row energies and the total energy use exact saved dyadic words, not the original real-arithmetic calibration Gram.",
+      "topic": "H metric bound"
+    },
+    {
+      "result": "The real sigmoid-with-clip map has Lipschitz constant 1/4. The two terminal scores therefore use half the belief-logit bound; max(e1,e2,e3,e4/4) is the correct common squared score factor. Parent and candidate floating dot/add and exp errors remain separate unavailable obligations.",
+      "topic": "score map"
+    },
+    {
+      "result": "Margin preservation proves retained actions, not positive utility gain. A small empirical calibration MSE does not certify out-of-distribution occupancy or leverage. The document explicitly requires parent-to-Q-star error before using a greedy-regret bound.",
+      "topic": "direction of quality"
+    },
+    {
+      "result": "The coupling bound uses the same augmented path/fee semantics. CVaR tail sensitivity contributes 5 times expected reward difference for gamma=1/4, alpha=.95, yielding 6eR+.01eN including the mean. The nonlinear recursive result is conditional on a common monotone Lipschitz action operator and matched terminal values; no stochastic FBSDE implementation is established.",
+      "topic": "risk and recursive scope"
+    },
+    {
+      "result": "Pre-phase immutable events and summary precede expensive exact factor/arm work. Catchable result persistence failure forces completed=false before an independent summary attempt. If both result and summary writes fail, external custody still must classify completion unknown; a zero process exit is not sufficient.",
+      "topic": "failure custody"
+    }
+  ],
+  "method": "Read-only source and mathematical-contract review. No import of audited implementation and no re-execution of factorization, qualification, models, or proof solvers.",
+  "schema": "hepta-schur-ndu-independent-source-review-v1",
+  "source_freeze_all_files_verified": [
+    "INPUT.private.zip",
+    "MATHEMATICS.zh.md",
+    "PROTOCOL.json",
+    "SOURCE_MAP.json",
+    "bound_core.py",
+    "driver.py",
+    "prepare.py",
+    "qualification.py",
+    "run_once.py"
+  ],
+  "source_scope": {
+    "MATHEMATICS.zh.md": {
+      "bytes": 11901,
+      "sha256": "1405c99cf221f632169e60f32ea27ba51051dc6cddf3414a6922da6876116f18"
+    },
+    "PROTOCOL.json": {
+      "bytes": 6606,
+      "sha256": "3efda13fa800e2d9a631ad98e477d2cc50088485f20dfe879db1c23d330cfc13"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 1399,
+      "sha256": "312f6a64d3bac4c1abd65bb946bd8b785af3a8280995f0ca8032480c16bbfc8a"
+    },
+    "bound_core.py": {
+      "bytes": 7293,
+      "sha256": "2b5b792c8869e8a9fcc41c1569d88eba3f0cfcd69e752fe5c77e0e8bd8e56e2b"
+    },
+    "driver.py": {
+      "bytes": 11593,
+      "sha256": "f56d154b78e7e2b35c47439fc532a07c99dad814aa8225a54a416830f9193979"
+    }
+  },
+  "unproved": [
+    "Actual per-state hidden features/leverage/margins",
+    "Any BLAS or exp uniform error certificate",
+    "Positive model-quality adoption",
+    "General stochastic recursive NDU implementation"
+  ]
+}

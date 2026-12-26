@@ -1,0 +1,2094 @@
+{
+  "schema": "hepta-constrained-pooled-ndu-qualification-v1",
+  "completed": true,
+  "scope": "six synthetic finite DAGs; no checkpoint or actual Hepta policy evaluation",
+  "source_sha256": "0df290ed2f8524798f224983839e22a8e41167a1d954e4a8b93be8929dd027ed",
+  "eta_source_sha256": "74ac8f1bc0bafe498d57c4864613b97ec29ce7c67be903ac9a36d3b6ee1f53d7",
+  "alpha": {
+    "exact": "19/20",
+    "display": 0.95
+  },
+  "gamma": {
+    "exact": "1/4",
+    "display": 0.25
+  },
+  "lambda": {
+    "exact": "5",
+    "display": 5.0
+  },
+  "cost_including_terminal": {
+    "exact": "1/100",
+    "display": 0.01
+  },
+  "cases": [
+    {
+      "name": "noisy_half_read",
+      "worlds": [
+        {
+          "prior": {
+            "exact": "1/2",
+            "display": 0.5
+          },
+          "accuracy": {
+            "exact": "4/5",
+            "display": 0.8
+          },
+          "read_fee": {
+            "exact": "1/10",
+            "display": 0.1
+          },
+          "reset_fee": {
+            "exact": "1/20",
+            "display": 0.05
+          },
+          "horizon": 1
+        }
+      ],
+      "root_weights": [
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "unique_deterministic_policy_distributions": 10,
+      "hard_budgets_and_parent": {
+        "mean": {
+          "exact": "1/4",
+          "display": 0.25
+        },
+        "risk": {
+          "exact": "11/10",
+          "display": 1.1
+        },
+        "calls": {
+          "exact": "3/2",
+          "display": 1.5
+        },
+        "J": {
+          "exact": "-1/25",
+          "display": -0.04
+        }
+      },
+      "loss_atoms": [
+        {
+          "exact": "-1",
+          "display": -1.0
+        },
+        {
+          "exact": "-19/20",
+          "display": -0.95
+        },
+        {
+          "exact": "-9/10",
+          "display": -0.9
+        },
+        {
+          "exact": "0",
+          "display": 0.0
+        },
+        {
+          "exact": "1/20",
+          "display": 0.05
+        },
+        {
+          "exact": "1/10",
+          "display": 0.1
+        },
+        {
+          "exact": "1",
+          "display": 1.0
+        },
+        {
+          "exact": "21/20",
+          "display": 1.05
+        },
+        {
+          "exact": "11/10",
+          "display": 1.1
+        }
+      ],
+      "best_feasible_deterministic_J": null,
+      "global_randomized_J": {
+        "exact": "-1/25",
+        "display": -0.04
+      },
+      "global_minus_parent": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "chosen_support": [
+        [
+          0,
+          {
+            "exact": "1/2",
+            "display": 0.5
+          }
+        ],
+        [
+          7,
+          {
+            "exact": "1/2",
+            "display": 0.5
+          }
+        ]
+      ],
+      "eta_records": [
+        {
+          "eta": {
+            "exact": "-1",
+            "display": -1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-19/20",
+            "display": -0.95
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-9/10",
+            "display": -0.9
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1/20",
+            "display": 0.05
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1/10",
+            "display": 0.1
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "21/20",
+            "display": 1.05
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "11/10",
+            "display": 1.1
+          },
+          "reference_feasible": true,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 18,
+          "numeric_solver_status": 0,
+          "occupancy_states": 4,
+          "occupancy_variables": 14,
+          "reference_value": {
+            "exact": "-1/25",
+            "display": -0.04
+          },
+          "reference_support": [
+            [
+              0,
+              {
+                "exact": "1/2",
+                "display": 0.5
+              }
+            ],
+            [
+              7,
+              {
+                "exact": "1/2",
+                "display": 0.5
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "1/4",
+              "display": 0.25
+            },
+            "risk": {
+              "exact": "11/10",
+              "display": 1.1
+            },
+            "calls": {
+              "exact": "3/2",
+              "display": 1.5
+            },
+            "J": {
+              "exact": "-1/25",
+              "display": -0.04
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "-9007199254740991/225179981368524800",
+              "display": -0.039999999999999994
+            },
+            "uncorrected": {
+              "exact": "-1801439850948199/45035996273704960",
+              "display": -0.040000000000000015
+            },
+            "max_positive_residual": {
+              "exact": "1/112589990684262400",
+              "display": 8.881784197001253e-18
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "1/225179981368524800",
+            "display": 4.440892098500626e-18
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "19140298416324609/225179981368524800",
+              "display": 0.085
+            },
+            "uncorrected": {
+              "exact": "-7430939385161319/45035996273704960",
+              "display": -0.165
+            },
+            "max_positive_residual": {
+              "exact": "14073748835532801/112589990684262400",
+              "display": 0.125
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "1/4",
+                "display": 0.25
+              },
+              "risk": {
+                "exact": "11/10",
+                "display": 1.1
+              },
+              "calls": {
+                "exact": "3/2",
+                "display": 1.5
+              },
+              "J": {
+                "exact": "-1/25",
+                "display": -0.04
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "randomization_required",
+      "worlds": [
+        {
+          "prior": {
+            "exact": "1/2",
+            "display": 0.5
+          },
+          "accuracy": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "read_fee": {
+            "exact": "2/5",
+            "display": 0.4
+          },
+          "reset_fee": {
+            "exact": "1/20",
+            "display": 0.05
+          },
+          "horizon": 1
+        }
+      ],
+      "root_weights": [
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "unique_deterministic_policy_distributions": 10,
+      "hard_budgets_and_parent": {
+        "mean": {
+          "exact": "3/10",
+          "display": 0.3
+        },
+        "risk": {
+          "exact": "0",
+          "display": 0.0
+        },
+        "calls": {
+          "exact": "3/2",
+          "display": 1.5
+        },
+        "J": {
+          "exact": "57/200",
+          "display": 0.285
+        }
+      },
+      "loss_atoms": [
+        {
+          "exact": "-1",
+          "display": -1.0
+        },
+        {
+          "exact": "-19/20",
+          "display": -0.95
+        },
+        {
+          "exact": "-3/5",
+          "display": -0.6
+        },
+        {
+          "exact": "0",
+          "display": 0.0
+        },
+        {
+          "exact": "1/20",
+          "display": 0.05
+        },
+        {
+          "exact": "2/5",
+          "display": 0.4
+        },
+        {
+          "exact": "1",
+          "display": 1.0
+        },
+        {
+          "exact": "21/20",
+          "display": 1.05
+        },
+        {
+          "exact": "7/5",
+          "display": 1.4
+        }
+      ],
+      "best_feasible_deterministic_J": null,
+      "global_randomized_J": {
+        "exact": "57/200",
+        "display": 0.285
+      },
+      "global_minus_parent": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "chosen_support": [
+        [
+          0,
+          {
+            "exact": "1/2",
+            "display": 0.5
+          }
+        ],
+        [
+          7,
+          {
+            "exact": "1/2",
+            "display": 0.5
+          }
+        ]
+      ],
+      "eta_records": [
+        {
+          "eta": {
+            "exact": "-1",
+            "display": -1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-19/20",
+            "display": -0.95
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-3/5",
+            "display": -0.6
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reference_feasible": true,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 51,
+          "numeric_solver_status": 0,
+          "occupancy_states": 4,
+          "occupancy_variables": 14,
+          "reference_value": {
+            "exact": "57/200",
+            "display": 0.285
+          },
+          "reference_support": [
+            [
+              0,
+              {
+                "exact": "1/2",
+                "display": 0.5
+              }
+            ],
+            [
+              7,
+              {
+                "exact": "1/2",
+                "display": 0.5
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "3/10",
+              "display": 0.3
+            },
+            "risk": {
+              "exact": "0",
+              "display": 0.0
+            },
+            "calls": {
+              "exact": "3/2",
+              "display": 1.5
+            },
+            "J": {
+              "exact": "57/200",
+              "display": 0.285
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "128352589380059153/450359962737049600",
+              "display": 0.28500000000000003
+            },
+            "uncorrected": {
+              "exact": "5134103575202365/18014398509481984",
+              "display": 0.285
+            },
+            "max_positive_residual": {
+              "exact": "7/225179981368524800",
+              "display": 3.1086244689504386e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "17/450359962737049600",
+            "display": 3.7747582837255325e-17
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "184647584722190353/450359962737049600",
+              "display": 0.41000000000000003
+            },
+            "uncorrected": {
+              "exact": "2882303761517117/18014398509481984",
+              "display": 0.15999999999999998
+            },
+            "max_positive_residual": {
+              "exact": "28147497671065607/225179981368524800",
+              "display": 0.12500000000000003
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "3/10",
+                "display": 0.3
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "3/2",
+                "display": 1.5
+              },
+              "J": {
+                "exact": "57/200",
+                "display": 0.285
+              }
+            }
+          }
+        },
+        {
+          "eta": {
+            "exact": "1/20",
+            "display": 0.05
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "2/5",
+            "display": 0.4
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "21/20",
+            "display": 1.05
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "7/5",
+            "display": 1.4
+          },
+          "reference_feasible": false,
+          "reference_systems": 715,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        }
+      ]
+    },
+    {
+      "name": "three_budget_case",
+      "worlds": [
+        {
+          "prior": {
+            "exact": "3/5",
+            "display": 0.6
+          },
+          "accuracy": {
+            "exact": "9/10",
+            "display": 0.9
+          },
+          "read_fee": {
+            "exact": "3/100",
+            "display": 0.03
+          },
+          "reset_fee": {
+            "exact": "1/50",
+            "display": 0.02
+          },
+          "horizon": 1
+        }
+      ],
+      "root_weights": [
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "unique_deterministic_policy_distributions": 15,
+      "hard_budgets_and_parent": {
+        "mean": {
+          "exact": "231/400",
+          "display": 0.5775
+        },
+        "risk": {
+          "exact": "103/100",
+          "display": 1.03
+        },
+        "calls": {
+          "exact": "7/4",
+          "display": 1.75
+        },
+        "J": {
+          "exact": "121/400",
+          "display": 0.3025
+        }
+      },
+      "loss_atoms": [
+        {
+          "exact": "-1",
+          "display": -1.0
+        },
+        {
+          "exact": "-49/50",
+          "display": -0.98
+        },
+        {
+          "exact": "-97/100",
+          "display": -0.97
+        },
+        {
+          "exact": "0",
+          "display": 0.0
+        },
+        {
+          "exact": "1/50",
+          "display": 0.02
+        },
+        {
+          "exact": "3/100",
+          "display": 0.03
+        },
+        {
+          "exact": "1",
+          "display": 1.0
+        },
+        {
+          "exact": "51/50",
+          "display": 1.02
+        },
+        {
+          "exact": "103/100",
+          "display": 1.03
+        }
+      ],
+      "best_feasible_deterministic_J": null,
+      "global_randomized_J": {
+        "exact": "141/400",
+        "display": 0.3525
+      },
+      "global_minus_parent": {
+        "exact": "1/20",
+        "display": 0.05
+      },
+      "chosen_support": [
+        [
+          2,
+          {
+            "exact": "1/4",
+            "display": 0.25
+          }
+        ],
+        [
+          10,
+          {
+            "exact": "3/4",
+            "display": 0.75
+          }
+        ]
+      ],
+      "eta_records": [
+        {
+          "eta": {
+            "exact": "-1",
+            "display": -1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-49/50",
+            "display": -0.98
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-97/100",
+            "display": -0.97
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1/50",
+            "display": 0.02
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "3/100",
+            "display": 0.03
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "51/50",
+            "display": 1.02
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "103/100",
+            "display": 1.03
+          },
+          "reference_feasible": true,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 29,
+          "numeric_solver_status": 0,
+          "occupancy_states": 4,
+          "occupancy_variables": 14,
+          "reference_value": {
+            "exact": "141/400",
+            "display": 0.3525
+          },
+          "reference_support": [
+            [
+              2,
+              {
+                "exact": "1/4",
+                "display": 0.25
+              }
+            ],
+            [
+              10,
+              {
+                "exact": "3/4",
+                "display": 0.75
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "251/400",
+              "display": 0.6275
+            },
+            "risk": {
+              "exact": "103/100",
+              "display": 1.03
+            },
+            "calls": {
+              "exact": "7/4",
+              "display": 1.75
+            },
+            "J": {
+              "exact": "141/400",
+              "display": 0.3525
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "13890790100670879/39406496739491840",
+              "display": 0.35250000000000015
+            },
+            "uncorrected": {
+              "exact": "39687971716202507/112589990684262400",
+              "display": 0.3525000000000001
+            },
+            "max_positive_residual": {
+              "exact": "31/1576259869579673600",
+              "display": 1.9666807864788486e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "27/197032483697459200",
+            "display": 1.3703324189659074e-16
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "18816602193107359/39406496739491840",
+              "display": 0.47750000000000015
+            },
+            "uncorrected": {
+              "exact": "25614222880669707/112589990684262400",
+              "display": 0.2275000000000001
+            },
+            "max_positive_residual": {
+              "exact": "197032483697459231/1576259869579673600",
+              "display": 0.12500000000000003
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "251/400",
+                "display": 0.6275
+              },
+              "risk": {
+                "exact": "103/100",
+                "display": 1.03
+              },
+              "calls": {
+                "exact": "7/4",
+                "display": 1.75
+              },
+              "J": {
+                "exact": "141/400",
+                "display": 0.3525
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "redundant_read_is_removable",
+      "worlds": [
+        {
+          "prior": {
+            "exact": "4/5",
+            "display": 0.8
+          },
+          "accuracy": {
+            "exact": "7/10",
+            "display": 0.7
+          },
+          "read_fee": {
+            "exact": "1/20",
+            "display": 0.05
+          },
+          "reset_fee": {
+            "exact": "1/50",
+            "display": 0.02
+          },
+          "horizon": 1
+        }
+      ],
+      "root_weights": [
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "unique_deterministic_policy_distributions": 15,
+      "hard_budgets_and_parent": {
+        "mean": {
+          "exact": "23/40",
+          "display": 0.575
+        },
+        "risk": {
+          "exact": "21/20",
+          "display": 1.05
+        },
+        "calls": {
+          "exact": "3/2",
+          "display": 1.5
+        },
+        "J": {
+          "exact": "119/400",
+          "display": 0.2975
+        }
+      },
+      "loss_atoms": [
+        {
+          "exact": "-1",
+          "display": -1.0
+        },
+        {
+          "exact": "-49/50",
+          "display": -0.98
+        },
+        {
+          "exact": "-19/20",
+          "display": -0.95
+        },
+        {
+          "exact": "0",
+          "display": 0.0
+        },
+        {
+          "exact": "1/50",
+          "display": 0.02
+        },
+        {
+          "exact": "1/20",
+          "display": 0.05
+        },
+        {
+          "exact": "1",
+          "display": 1.0
+        },
+        {
+          "exact": "51/50",
+          "display": 1.02
+        },
+        {
+          "exact": "21/20",
+          "display": 1.05
+        }
+      ],
+      "best_feasible_deterministic_J": {
+        "exact": "17/50",
+        "display": 0.34
+      },
+      "global_randomized_J": {
+        "exact": "17/50",
+        "display": 0.34
+      },
+      "global_minus_parent": {
+        "exact": "17/400",
+        "display": 0.0425
+      },
+      "chosen_support": [
+        [
+          2,
+          {
+            "exact": "1",
+            "display": 1.0
+          }
+        ]
+      ],
+      "eta_records": [
+        {
+          "eta": {
+            "exact": "-1",
+            "display": -1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-49/50",
+            "display": -0.98
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "-19/20",
+            "display": -0.95
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1/50",
+            "display": 0.02
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1/20",
+            "display": 0.05
+          },
+          "reference_feasible": false,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 4,
+          "occupancy_variables": 14
+        },
+        {
+          "eta": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "reference_feasible": true,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 63,
+          "numeric_solver_status": 0,
+          "occupancy_states": 4,
+          "occupancy_variables": 14,
+          "reference_value": {
+            "exact": "17/50",
+            "display": 0.34
+          },
+          "reference_support": [
+            [
+              2,
+              {
+                "exact": "1",
+                "display": 1.0
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "3/5",
+              "display": 0.6
+            },
+            "risk": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "calls": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "J": {
+              "exact": "17/50",
+              "display": 0.34
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "76561193665298439/225179981368524800",
+              "display": 0.34
+            },
+            "uncorrected": {
+              "exact": "3062447746611937/9007199254740992",
+              "display": 0.33999999999999997
+            },
+            "max_positive_residual": {
+              "exact": "7/225179981368524800",
+              "display": 3.1086244689504386e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "7/225179981368524800",
+            "display": 3.1086244689504386e-17
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "104708691336364039/225179981368524800",
+              "display": 0.465
+            },
+            "uncorrected": {
+              "exact": "1936547839769313/9007199254740992",
+              "display": 0.21499999999999997
+            },
+            "max_positive_residual": {
+              "exact": "28147497671065607/225179981368524800",
+              "display": 0.12500000000000003
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "3/5",
+                "display": 0.6
+              },
+              "risk": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "calls": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "J": {
+                "exact": "17/50",
+                "display": 0.34
+              }
+            }
+          }
+        },
+        {
+          "eta": {
+            "exact": "51/50",
+            "display": 1.02
+          },
+          "reference_feasible": true,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 52,
+          "numeric_solver_status": 0,
+          "occupancy_states": 4,
+          "occupancy_variables": 14,
+          "reference_value": {
+            "exact": "67/200",
+            "display": 0.335
+          },
+          "reference_support": [
+            [
+              2,
+              {
+                "exact": "1",
+                "display": 1.0
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "3/5",
+              "display": 0.6
+            },
+            "risk": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "calls": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "J": {
+              "exact": "17/50",
+              "display": 0.34
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "15087058751691163/45035996273704960",
+              "display": 0.335
+            },
+            "uncorrected": {
+              "exact": "75435293758455801/225179981368524800",
+              "display": 0.33499999999999996
+            },
+            "max_positive_residual": {
+              "exact": "7/225179981368524800",
+              "display": 3.1086244689504386e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "7/225179981368524800",
+            "display": 3.1086244689504386e-17
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "20716558285904283/45035996273704960",
+              "display": 0.46
+            },
+            "uncorrected": {
+              "exact": "47287796087390201/225179981368524800",
+              "display": 0.20999999999999996
+            },
+            "max_positive_residual": {
+              "exact": "28147497671065607/225179981368524800",
+              "display": 0.12500000000000003
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "3/5",
+                "display": 0.6
+              },
+              "risk": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "calls": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "J": {
+                "exact": "17/50",
+                "display": 0.34
+              }
+            }
+          }
+        },
+        {
+          "eta": {
+            "exact": "21/20",
+            "display": 1.05
+          },
+          "reference_feasible": true,
+          "reference_systems": 3060,
+          "reference_feasible_vertices": 41,
+          "numeric_solver_status": 0,
+          "occupancy_states": 4,
+          "occupancy_variables": 14,
+          "reference_value": {
+            "exact": "131/400",
+            "display": 0.3275
+          },
+          "reference_support": [
+            [
+              2,
+              {
+                "exact": "1",
+                "display": 1.0
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "3/5",
+              "display": 0.6
+            },
+            "risk": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "calls": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "J": {
+              "exact": "17/50",
+              "display": 0.34
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "73746443898191879/225179981368524800",
+              "display": 0.3275
+            },
+            "uncorrected": {
+              "exact": "14749288779638373/45035996273704960",
+              "display": 0.32749999999999996
+            },
+            "max_positive_residual": {
+              "exact": "7/225179981368524800",
+              "display": 3.1086244689504386e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "7/225179981368524800",
+            "display": 3.1086244689504386e-17
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "101893941569257479/225179981368524800",
+              "display": 0.4525
+            },
+            "uncorrected": {
+              "exact": "9119789245425253/45035996273704960",
+              "display": 0.20249999999999996
+            },
+            "max_positive_residual": {
+              "exact": "28147497671065607/225179981368524800",
+              "display": 0.12500000000000003
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "3/5",
+                "display": 0.6
+              },
+              "risk": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "calls": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "J": {
+                "exact": "17/50",
+                "display": 0.34
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "eta_feasibility_is_not_Lipschitz",
+      "worlds": [
+        {
+          "prior": {
+            "exact": "1/2",
+            "display": 0.5
+          },
+          "accuracy": {
+            "exact": "1/2",
+            "display": 0.5
+          },
+          "read_fee": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reset_fee": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "horizon": 0
+        }
+      ],
+      "root_weights": [
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "unique_deterministic_policy_distributions": 2,
+      "hard_budgets_and_parent": {
+        "mean": {
+          "exact": "0",
+          "display": 0.0
+        },
+        "risk": {
+          "exact": "0",
+          "display": 0.0
+        },
+        "calls": {
+          "exact": "1",
+          "display": 1.0
+        },
+        "J": {
+          "exact": "-1/100",
+          "display": -0.01
+        }
+      },
+      "loss_atoms": [
+        {
+          "exact": "-1",
+          "display": -1.0
+        },
+        {
+          "exact": "0",
+          "display": 0.0
+        },
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "best_feasible_deterministic_J": {
+        "exact": "-1/100",
+        "display": -0.01
+      },
+      "global_randomized_J": {
+        "exact": "-1/100",
+        "display": -0.01
+      },
+      "global_minus_parent": {
+        "exact": "0",
+        "display": 0.0
+      },
+      "chosen_support": [
+        [
+          0,
+          {
+            "exact": "1",
+            "display": 1.0
+          }
+        ]
+      ],
+      "eta_records": [
+        {
+          "eta": {
+            "exact": "-1",
+            "display": -1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 5,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 1,
+          "occupancy_variables": 3
+        },
+        {
+          "eta": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reference_feasible": true,
+          "reference_systems": 5,
+          "reference_feasible_vertices": 2,
+          "numeric_solver_status": 0,
+          "occupancy_states": 1,
+          "occupancy_variables": 3,
+          "reference_value": {
+            "exact": "-1/100",
+            "display": -0.01
+          },
+          "reference_support": [
+            [
+              0,
+              {
+                "exact": "1",
+                "display": 1.0
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "0",
+              "display": 0.0
+            },
+            "risk": {
+              "exact": "0",
+              "display": 0.0
+            },
+            "calls": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "J": {
+              "exact": "-1/100",
+              "display": -0.01
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "-1/100",
+              "display": -0.01
+            },
+            "uncorrected": {
+              "exact": "-5764607523034235/576460752303423488",
+              "display": -0.01
+            },
+            "max_positive_residual": {
+              "exact": "3/14411518807585587200",
+              "display": 2.0816681711721684e-19
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "-1/100",
+              "display": -0.01
+            },
+            "uncorrected": {
+              "exact": "-77822201560962171/576460752303423488",
+              "display": -0.135
+            },
+            "max_positive_residual": {
+              "exact": "1801439850948198403/14411518807585587200",
+              "display": 0.125
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "J": {
+                "exact": "-1/100",
+                "display": -0.01
+              }
+            }
+          }
+        },
+        {
+          "eta": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 5,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 1,
+          "occupancy_variables": 3
+        }
+      ]
+    },
+    {
+      "name": "two_world_shared_eta",
+      "worlds": [
+        {
+          "prior": {
+            "exact": "9/10",
+            "display": 0.9
+          },
+          "accuracy": {
+            "exact": "1/2",
+            "display": 0.5
+          },
+          "read_fee": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reset_fee": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "horizon": 0
+        },
+        {
+          "prior": {
+            "exact": "2/5",
+            "display": 0.4
+          },
+          "accuracy": {
+            "exact": "1/2",
+            "display": 0.5
+          },
+          "read_fee": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reset_fee": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "horizon": 0
+        }
+      ],
+      "root_weights": [
+        {
+          "exact": "1/2",
+          "display": 0.5
+        },
+        {
+          "exact": "1/2",
+          "display": 0.5
+        }
+      ],
+      "unique_deterministic_policy_distributions": 9,
+      "hard_budgets_and_parent": {
+        "mean": {
+          "exact": "2/5",
+          "display": 0.4
+        },
+        "risk": {
+          "exact": "1",
+          "display": 1.0
+        },
+        "calls": {
+          "exact": "1",
+          "display": 1.0
+        },
+        "J": {
+          "exact": "7/50",
+          "display": 0.14
+        }
+      },
+      "loss_atoms": [
+        {
+          "exact": "-1",
+          "display": -1.0
+        },
+        {
+          "exact": "0",
+          "display": 0.0
+        },
+        {
+          "exact": "1",
+          "display": 1.0
+        }
+      ],
+      "best_feasible_deterministic_J": {
+        "exact": "6/25",
+        "display": 0.24
+      },
+      "global_randomized_J": {
+        "exact": "6/25",
+        "display": 0.24
+      },
+      "global_minus_parent": {
+        "exact": "1/10",
+        "display": 0.1
+      },
+      "chosen_support": [
+        [
+          7,
+          {
+            "exact": "1",
+            "display": 1.0
+          }
+        ]
+      ],
+      "eta_records": [
+        {
+          "eta": {
+            "exact": "-1",
+            "display": -1.0
+          },
+          "reference_feasible": false,
+          "reference_systems": 495,
+          "reference_feasible_vertices": 0,
+          "numeric_solver_status": 2,
+          "occupancy_states": 2,
+          "occupancy_variables": 6
+        },
+        {
+          "eta": {
+            "exact": "0",
+            "display": 0.0
+          },
+          "reference_feasible": true,
+          "reference_systems": 495,
+          "reference_feasible_vertices": 42,
+          "numeric_solver_status": 0,
+          "occupancy_states": 2,
+          "occupancy_variables": 6,
+          "reference_value": {
+            "exact": "7/50",
+            "display": 0.14
+          },
+          "reference_support": [
+            [
+              6,
+              {
+                "exact": "1",
+                "display": 1.0
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "2/5",
+              "display": 0.4
+            },
+            "risk": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "calls": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "J": {
+              "exact": "7/50",
+              "display": 0.14
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "4035225266123965501/28823037615171174400",
+              "display": 0.14000000000000004
+            },
+            "uncorrected": {
+              "exact": "161409010644958533/1152921504606846976",
+              "display": 0.13999999999999996
+            },
+            "max_positive_residual": {
+              "exact": "17/225179981368524800",
+              "display": 7.549516567451065e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "217/5764607523034234880",
+            "display": 3.764349942869671e-17
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "4035225266123965501/28823037615171174400",
+              "display": 0.14000000000000004
+            },
+            "uncorrected": {
+              "exact": "17293822569102661/1152921504606846976",
+              "display": 0.014999999999999961
+            },
+            "max_positive_residual": {
+              "exact": "28147497671065617/225179981368524800",
+              "display": 0.12500000000000008
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "2/5",
+                "display": 0.4
+              },
+              "risk": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "calls": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "J": {
+                "exact": "7/50",
+                "display": 0.14
+              }
+            }
+          }
+        },
+        {
+          "eta": {
+            "exact": "1",
+            "display": 1.0
+          },
+          "reference_feasible": true,
+          "reference_systems": 495,
+          "reference_feasible_vertices": 17,
+          "numeric_solver_status": 0,
+          "occupancy_states": 2,
+          "occupancy_variables": 6,
+          "reference_value": {
+            "exact": "6/25",
+            "display": 0.24
+          },
+          "reference_support": [
+            [
+              7,
+              {
+                "exact": "1",
+                "display": 1.0
+              }
+            ]
+          ],
+          "reference_statistics": {
+            "mean": {
+              "exact": "1/2",
+              "display": 0.5
+            },
+            "risk": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "calls": {
+              "exact": "1",
+              "display": 1.0
+            },
+            "J": {
+              "exact": "6/25",
+              "display": 0.24
+            }
+          },
+          "exact_dual": {
+            "upper": {
+              "exact": "27021597764222981/112589990684262400",
+              "display": 0.24000000000000005
+            },
+            "uncorrected": {
+              "exact": "1080863910568919/4503599627370496",
+              "display": 0.24
+            },
+            "max_positive_residual": {
+              "exact": "3/56294995342131200",
+              "display": 5.329070518200751e-17
+            }
+          },
+          "exact_dual_gap": {
+            "exact": "1/22517998136852480",
+            "display": 4.4408920985006264e-17
+          },
+          "deliberately_invalid_dual": {
+            "upper": {
+              "exact": "27021597764222981/112589990684262400",
+              "display": 0.24000000000000005
+            },
+            "uncorrected": {
+              "exact": "517913957147607/4503599627370496",
+              "display": 0.11499999999999999
+            },
+            "max_positive_residual": {
+              "exact": "7036874417766403/56294995342131200",
+              "display": 0.12500000000000006
+            }
+          },
+          "numeric_policy_replay": {
+            "feasible_exact_replay": true,
+            "violations": {
+              "mean": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "risk": {
+                "exact": "0",
+                "display": 0.0
+              },
+              "calls": {
+                "exact": "0",
+                "display": 0.0
+              }
+            },
+            "statistics": {
+              "mean": {
+                "exact": "1/2",
+                "display": 0.5
+              },
+              "risk": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "calls": {
+                "exact": "1",
+                "display": 1.0
+              },
+              "J": {
+                "exact": "6/25",
+                "display": 0.24
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reference_linear_systems": 69450,
+  "feasible_eta_problems": 9,
+  "exact_dual_gap_max": {
+    "exact": "27/197032483697459200",
+    "display": 1.3703324189659074e-16
+  },
+  "numeric_replay_fails_exact_budget": 0,
+  "invalid_uncorrected_dual_counterexamples": 9,
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.17.0",
+  "new_Hepta_worlds": 0,
+  "new_checkpoint_forwards": 0,
+  "parameter_gradient_steps": 0,
+  "production_applied": false,
+  "CPU_seconds": 3.913294588
+}

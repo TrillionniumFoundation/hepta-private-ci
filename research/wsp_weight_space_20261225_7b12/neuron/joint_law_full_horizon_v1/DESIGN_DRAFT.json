@@ -1,0 +1,85 @@
+{
+  "schema": "joint-law-full-horizon-design-draft-v1",
+  "status": "DESIGN_ONLY_NO_VALUE_DP_DISPATCH",
+  "source_problem": "joint_law_history_v2 identical original 396-node conditional-law graph",
+  "profile": {
+    "node": 0,
+    "depth": 6,
+    "prefix_calls": 0,
+    "deadline_tick": 6
+  },
+  "unchanged": [
+    "original development_000",
+    "both declared planning laws",
+    "eta",
+    "gamma",
+    "alpha",
+    "physical fees",
+    "inclusive decision cost",
+    "strict least-index tie",
+    "zero-mixture completion theta=0"
+  ],
+  "reuse": {
+    "node": 66,
+    "depth": 2,
+    "proof": "old complete two-step Cartesian all-theta certificate",
+    "identity_pins_required": [
+      "input closure",
+      "exact heads",
+      "depth",
+      "eta",
+      "cost",
+      "original source and result"
+    ]
+  },
+  "proof": "independent per-node Bellman equality: canonical hull, independently transformed child knots, endpoint equality of continuation functions, slope-location global envelope dominance and membership, finite-DAG induction",
+  "full_Cartesian_policy_tree_expansion": false,
+  "retained_old_two_step_Cartesian_qualification": true,
+  "limits_proposed": {
+    "nodes": 396,
+    "new_node_heads_if_one_cached_head_reused": 395,
+    "lines_per_head": 128,
+    "input_lines_per_upper_call": 4096,
+    "cuts_per_action_or_root_partition": 385,
+    "normalized_Bayes_root_queries": 769,
+    "normalized_Bayes_cache_per_root_query": 512,
+    "normalized_Bayes_caches_accumulated_across_queries": false,
+    "fraction_bits": 65536,
+    "science_CPU_soft_hard_seconds": [
+      180,
+      190
+    ],
+    "science_wall_alarm_seconds": 225,
+    "outer_child_timeout_seconds": 240,
+    "address_space_bytes": 2147483648,
+    "single_core": true,
+    "fixed_evidence_slots": 14,
+    "maximum_actual_ZIP_bytes_per_slot": 3145728,
+    "reserved_terminal_slot": 13,
+    "total_evidence_capacity_is_a_fail_closed_gate": true,
+    "merged_claimed_and_transformed_certificate_cuts": 513,
+    "PMF_atoms": 1188,
+    "PMF_cache_entries": 4096,
+    "certificate_checked_Fraction_results": 4000000,
+    "compiler_checked_Fraction_results": 2000000
+  },
+  "fixed_PMF_prior_menu": [
+    "0",
+    "1/2",
+    "1"
+  ],
+  "component_PMFS": 6,
+  "mixture_PMFS": 3,
+  "PMF_metrics": 9,
+  "claims_excluded": [
+    "new world",
+    "fresh confirmation",
+    "full177 quality gain",
+    "global eta optimum",
+    "hard budget optimum",
+    "unknown-law minimax optimum",
+    "original 147/159 radius edit",
+    "production adoption"
+  ],
+  "actual_execution_requires_source_freeze_and_independent_review": true
+}

@@ -1,0 +1,288 @@
+{
+  "schema": "heptatrader.wsp.diagnosis.public_summary.v1",
+  "qualified": true,
+  "source_cases": 3,
+  "method_families": 8,
+  "sealed_outcomes": 24,
+  "candidate_weights_verified": 114,
+  "unique_selected_states_across_cases": 18,
+  "original_AST_nodes_verified": 18,
+  "source_training_updates": 0,
+  "repair_Adam_updates": 24000,
+  "new_LLM_calls": 0,
+  "actual_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cpu",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "affinity": [
+      0
+    ],
+    "torch_threads_initial": 1,
+    "device": "cpu"
+  },
+  "science_CPU_seconds": 38.430676761,
+  "science_wall_seconds": 157.74889867399997,
+  "method_CPU_seconds": {
+    "arithmetic_environment_qualification": 0.07819270899999964,
+    "analytical_directions_and_original_equality_check": 0.018902439000001436,
+    "QP": 0.12035165699999872,
+    "adam_all": 6.690543027000013,
+    "adam_row": 7.793411219000143
+  },
+  "prior_failed_science_CPU_seconds": 10.802063306,
+  "prior_failed_science_wall_seconds": 16.9181841799998,
+  "method_aggregates": [
+    {
+      "family": "analytical_all_full",
+      "cases": 3,
+      "validation_acceptances": 1,
+      "heldout_successes": 1,
+      "mean_test_gain_pp": 1.6115617453549502,
+      "total_newly_correct": 539,
+      "total_previously_correct_lost": 42
+    },
+    {
+      "family": "analytical_row_full",
+      "cases": 3,
+      "validation_acceptances": 2,
+      "heldout_successes": 2,
+      "mean_test_gain_pp": 2.995463273680025,
+      "total_newly_correct": 930,
+      "total_previously_correct_lost": 17
+    },
+    {
+      "family": "analytical_all_damped",
+      "cases": 3,
+      "validation_acceptances": 3,
+      "heldout_successes": 2,
+      "mean_test_gain_pp": 2.3148950786882803,
+      "total_newly_correct": 847,
+      "total_previously_correct_lost": 139
+    },
+    {
+      "family": "analytical_row_damped",
+      "cases": 3,
+      "validation_acceptances": 3,
+      "heldout_successes": 3,
+      "mean_test_gain_pp": 3.62212994034669,
+      "total_newly_correct": 1130,
+      "total_previously_correct_lost": 29
+    },
+    {
+      "family": "adam_all_capped",
+      "cases": 3,
+      "validation_acceptances": 2,
+      "heldout_successes": 1,
+      "mean_test_gain_pp": 0.5630073138035799,
+      "total_newly_correct": 250,
+      "total_previously_correct_lost": 77
+    },
+    {
+      "family": "adam_row_capped",
+      "cases": 3,
+      "validation_acceptances": 3,
+      "heldout_successes": 2,
+      "mean_test_gain_pp": 4.097736831893017,
+      "total_newly_correct": 1330,
+      "total_previously_correct_lost": 84
+    },
+    {
+      "family": "qp_full",
+      "cases": 3,
+      "validation_acceptances": 0,
+      "heldout_successes": 0,
+      "mean_test_gain_pp": 0.0,
+      "total_newly_correct": 0,
+      "total_previously_correct_lost": 0
+    },
+    {
+      "family": "qp_damped",
+      "cases": 3,
+      "validation_acceptances": 3,
+      "heldout_successes": 3,
+      "mean_test_gain_pp": 3.5415277169836052,
+      "total_newly_correct": 1113,
+      "total_previously_correct_lost": 35
+    }
+  ],
+  "strict_validation_counts_not_used_for_selection": [
+    {
+      "case": "MNIST_7_1001",
+      "family": "analytical_all_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 2,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "analytical_row_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 1,
+      "menu_size": 2,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "analytical_all_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 8,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "analytical_row_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 5,
+      "menu_size": 8,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "adam_all_capped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 9,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "adam_row_capped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 3,
+      "menu_size": 9,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "qp_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 1,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "MNIST_7_1001",
+      "family": "qp_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 4,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "analytical_all_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 2,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "analytical_row_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 2,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "analytical_all_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 8,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "analytical_row_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 4,
+      "menu_size": 8,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "adam_all_capped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 9,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "adam_row_capped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 2,
+      "menu_size": 9,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "qp_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 1,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "family": "qp_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 4,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "analytical_all_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 2,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "analytical_row_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 2,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "analytical_all_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 8,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "analytical_row_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 1,
+      "menu_size": 8,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "adam_all_capped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 9,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "adam_row_capped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 9,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "qp_full",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 1,
+      "not_used_to_select_or_test_new_candidates": true
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "family": "qp_damped",
+      "existing_candidates_with_positive_gain_and_zero_original_correct_loss": 0,
+      "menu_size": 4,
+      "not_used_to_select_or_test_new_candidates": true
+    }
+  ],
+  "same_loss": false,
+  "same_validation_candidate_budget": false,
+  "same_final_norm": false,
+  "same_frozen_encoder_and_bias": true,
+  "same_final_one_thread_F32_model_validation": true,
+  "three_sources_are_not_population_sample": true,
+  "Hepta_production_quality_claim": false,
+  "audit_sha256": "5067936d2b1715e10882d0856aff4ccd665193da088d92f8af2088384c25fb00"
+}

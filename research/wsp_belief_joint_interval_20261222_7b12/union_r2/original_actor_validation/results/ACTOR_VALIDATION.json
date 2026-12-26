@@ -1,0 +1,121 @@
+{
+  "archived_action_inference_drift_vs_r2_contract": 0,
+  "archived_original_full_Q_snapshot_available": false,
+  "automatic_promotion": false,
+  "candidate": {
+    "bytes": 1568,
+    "sha256": "f51f30195db1ed5d3fe5cc9903889ae67948ae2c33e58be3a71048ff49ee0033"
+  },
+  "candidate_changes_parent_action_states": 0,
+  "candidate_probability_changed_states": 0,
+  "candidate_strict_brier_improvement_states_against_live": 0,
+  "candidate_teacher_action_mismatches": 4,
+  "confirmation_rows_read": 0,
+  "cost": {
+    "cpu_seconds": 0.491549994,
+    "wall_seconds": 0.5039024201687425
+  },
+  "current_parent_action_drift_vs_r2_contract": 0,
+  "current_parent_fixed_q_drift_rows_vs_r2_contract": 343,
+  "current_parent_probability_drift_vs_planning_rows": 115,
+  "current_producer_parent_support_complete_verified": true,
+  "development_states": 466,
+  "development_worlds": 64,
+  "exact_actual_max_abs_delta": "0",
+  "exact_actual_norm2": "0",
+  "failures": {
+    "against_archived_p_current_Q_hybrid": {
+      "any_contract": 62,
+      "brier": 62,
+      "sign": 0,
+      "stopping": 0
+    },
+    "against_archived_parent": {
+      "any_contract": 62,
+      "brier": 62,
+      "sign": 0,
+      "stopping": 0
+    },
+    "against_planning_parent": {
+      "any_contract": 60,
+      "brier": 60,
+      "sign": 0,
+      "stopping": 0
+    },
+    "against_same_producer_parent": {
+      "any_contract": 0,
+      "brier": 0,
+      "sign": 0,
+      "stopping": 0
+    },
+    "parent_platform_drift_alone": {
+      "any_contract": 62,
+      "brier": 62,
+      "sign": 0,
+      "stopping": 0
+    }
+  },
+  "full_original_Actor_forwards": {
+    "candidate": {
+      "count": 466,
+      "cpu_seconds": 0.015440975000000967,
+      "wall_seconds": 0.015503381378948689
+    },
+    "parent": {
+      "count": 466,
+      "cpu_seconds": 0.017717109999999592,
+      "wall_seconds": 0.023772102082148194
+    }
+  },
+  "max_current_parent_fixed_q_drift_vs_r2_contract": 2.7755575615628914e-16,
+  "max_current_parent_probability_drift_vs_planning": 3.3306690738754696e-16,
+  "max_parent_probability_drift": 3.3306690738754696e-16,
+  "mutable_parameter_words": 49,
+  "new_candidate_bodies": 0,
+  "new_optimizer_calls": 0,
+  "new_worlds": 0,
+  "parent_action_drift_states": 0,
+  "parent_probability_drift_states": 119,
+  "parent_sha256": "f51f30195db1ed5d3fe5cc9903889ae67948ae2c33e58be3a71048ff49ee0033",
+  "production_changes": 0,
+  "protected_output_failures": {
+    "bank": 0,
+    "mass": 0,
+    "q0_to_q3": 0
+  },
+  "protected_parameter_words": 147,
+  "protocol_sha256": "f91d69794557cf03fefc9e21ecf1289c5221ca29ed18e612e687a97ca57d74b8",
+  "r2_contract_rows": {
+    "bytes": 333796,
+    "sha256": "9ab31699a202b957494464e0e2d949462c8c2134d6f32fc0e80e15c5a0c66773"
+  },
+  "r2_fixed_q_reference_scope": "r2 fixed Q reconstructed from frozen phi/head; original development rows did not store complete original Actor Q values",
+  "references": {
+    "against_archived_p_current_Q_hybrid": "diagnostic hybrid of archived p0 and current producer Q; not a full archived baseline",
+    "against_archived_parent": "archived p0, archived parent action inferred from protected teacher category and terminal sign, archived q envelope",
+    "against_planning_parent": "r2 planning p0/action from saved-feature head arithmetic, archived q envelope",
+    "against_same_producer_parent": "same original Actor producer parent p0/action, with archived q envelope held fixed; current bank envelope recorded separately",
+    "parent_platform_drift_alone": "same parent bytes evaluated on this producer against archived p0/action/envelope; not edit benefit"
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "thread_env": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "schema": "hepta-union-r2-original-actor-development-validation-v1",
+  "scientific_scope": "development-only posthoc candidate diagnosis, no confirmation use",
+  "semantic_union_contract": "robust Brier AND parent continuation/STOP preservation AND robust terminal sign, regardless of teacher-selected branch",
+  "source_closure_manifest": {
+    "bytes": 3318,
+    "sha256": "513a41c9cf3066b22eefa288cb7a5c787d9f8e5fa7f8aa63e7c343c7dbc0f643"
+  },
+  "strict_all_three_reference_contracts_passed": false,
+  "validator": {
+    "bytes": 10994,
+    "sha256": "7ea3fa070b18053b0ec6d5a83200154f7b93b485550d3a5e18fe60998bc16e1a"
+  }
+}

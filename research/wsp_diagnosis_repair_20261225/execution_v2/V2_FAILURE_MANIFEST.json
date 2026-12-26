@@ -1,0 +1,127 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.failed_execution.v2",
+  "at_utc": "2026-12-25T12:21:38.757460+00:00",
+  "source_sha256": "c172baa866cc1417ae18d6717762723a559883f8e27f0b1ea32e6a4ad26284b6",
+  "archive_sha256": "c714aaf72dce93cc75afcb6c02f1470c79b8b18dcb4baa358195989636cf7f3e",
+  "request_id": "wsp25-7b12-diagnosis-public-v2",
+  "cloud_state": "COLLECTED",
+  "resource_release": "released",
+  "submit_attempts": 1,
+  "scientific_complete": false,
+  "actual_Adam_updates": 0,
+  "persisted_candidates": 0,
+  "selected_cases": 0,
+  "test_access": false,
+  "failure": {
+    "type": "AssertionError",
+    "message": ""
+  },
+  "failure_window": "Original m.directions call after source serialization; source did not persist analytical cost or candidate. Includes original inner baseline checks.",
+  "root_cause_status": "Thread-dependent arithmetic is a hypothesis pending fixed1-vs2 original-function diagnostics; no stack trace existed in v2.",
+  "source_tensor_identity_matches_actual_Torch_and_independent_restricted_decode": "13efd1250e5b81910f25c4d8287ccffbe93419fe036cce283fcba0f42dc3d3d7",
+  "original_AST_nodes_verified": 18,
+  "AST_dump_format": "Actual CPython3.13 default show_empty=False; independent formatter; exact all18 hashes. Initial3.12-format audit failure retained.",
+  "source_noop_and_serialization": {
+    "full_model_cache_noop": true,
+    "source_serialization": true,
+    "feature_dtype": "torch.float32"
+  },
+  "synthetic_qualification": {
+    "CE_gradient_max_absolute_error": 1.3877787807814457e-17,
+    "Adam_defaults_checked": [
+      "betas",
+      "eps",
+      "weight_decay",
+      "amsgrad"
+    ],
+    "gate_cases": 3,
+    "synthetic_optimizer_steps": 0,
+    "real_model_updates": 0
+  },
+  "CPU_seconds": 10.802063306,
+  "wall_seconds": 16.9181841799998,
+  "started_at_utc": "2026-12-25T12:15:29.894522+00:00",
+  "finished_at_utc": "2026-12-25T12:15:46.812661+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cpu",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "affinity": [
+      0
+    ],
+    "torch_threads_initial": 1,
+    "device": "cpu"
+  },
+  "original_files": [
+    {
+      "path": "JOB_PROGRESS.json",
+      "bytes": 383,
+      "sha256": "e29a0d4e597343a7a819c475451c79faeaabb9f6bf3094879d5c0e714245d552"
+    },
+    {
+      "path": "JOB_SUMMARY.json",
+      "bytes": 2975,
+      "sha256": "9457c5773fb0f2efc9e540bc33f3a8741307120896fff889668586f135a3c5a6"
+    },
+    {
+      "path": "PUBLIC_DOWNLOAD_RECEIPTS.json",
+      "bytes": 3686,
+      "sha256": "3afe12254236f695355bdd6041b73830c7a617e19179ba601fb9ea70c841cfef"
+    },
+    {
+      "path": "SCIENCE_STDERR.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SCIENCE_STDOUT.log",
+      "bytes": 262,
+      "sha256": "0d65ca01b539e7ba559165534e824c919e36d4522117f0512a24d39b6a8bc9b9"
+    },
+    {
+      "path": "science/COMPLETION.json",
+      "bytes": 2369,
+      "sha256": "821b1bdf33e2e2cf22ecbfb83178c6e086c7e3a51234c417a307d58f0cd78913"
+    },
+    {
+      "path": "science/ENVIRONMENT_BEFORE_MODEL_WORK.json",
+      "bytes": 518,
+      "sha256": "48643612ba411a4984e7993ce5488d669f5834f8e97547c2c81773f8003d9fc2"
+    },
+    {
+      "path": "science/INPUTS_QUALIFIED_BEFORE_FITTING.json",
+      "bytes": 1951,
+      "sha256": "ec30409ed79213a2a8804ce464456e837522c63a08e7b8511084786076787070"
+    },
+    {
+      "path": "science/MNIST_7_1001/selection_in_progress.json",
+      "bytes": 3739,
+      "sha256": "97a47232403cb5689b869dfd86fe8699e3bb584310824f7bec7968d133227609"
+    },
+    {
+      "path": "science/MNIST_7_1001/source.pt",
+      "bytes": 103965,
+      "sha256": "7e40af8f857fb300c8871dccb47ea7091fad62a7e2156e5d2a765eccaed6866c"
+    },
+    {
+      "path": "science/ORIGINAL_FUNCTION_AST_BINDING.json",
+      "bytes": 4913,
+      "sha256": "440843c60e9b198cd4476cffca01fc90b9cb8f863472e772f2a7cc372987d777"
+    },
+    {
+      "path": "science/PROGRESS.json",
+      "bytes": 6509,
+      "sha256": "b6f317618c2da5c126e818943076c47b17bb9b5394c347a9018748485cd6e52f"
+    },
+    {
+      "path": "science/SYNTHETIC_QUALIFICATION.json",
+      "bytes": 235,
+      "sha256": "b4af7d40241eb4d149bc54a550e4d070377a6ea9c6c610dd3ec2ff7f1662c3fd"
+    }
+  ],
+  "audit_model_calls": 0,
+  "audit_optimizer_updates": 0,
+  "transfer_note": "Initial combined143KB base64 exec argument was rejected before local process creation (E2BIG); original remote artifacts were not read again or scientifically rerun. Stored64KB/42KB chunks then reconstructed with per-chunk and full SHA verification."
+}

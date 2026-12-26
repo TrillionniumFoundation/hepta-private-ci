@@ -1,0 +1,103 @@
+{
+  "schema": "direct-ray-readonly-review-v1",
+  "reviewed_utc_date": "2026-12-25",
+  "scope": "Three frozen direct directions; core mathematical sweep, learned PMFs and candidate selection.",
+  "verdict": "No blocking error identified in the reviewed direct-ray core; constrained full-ray optimum reporting is narrower than unconstrained theory reporting.",
+  "executed_source_matches": [
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 2621,
+      "sha256": "050d8d4e5bf32ee4d23676152bc41211ec511b134dc993d0a195903aba6be552",
+      "matches_executed_intent": true
+    },
+    {
+      "name": "ray_math.py",
+      "bytes": 3790,
+      "sha256": "cecbed525c7b0cce6f8c59a2b1067367a88485af16d2f6ef63a787b56963fa5a",
+      "matches_executed_intent": true
+    },
+    {
+      "name": "reference_data.py",
+      "bytes": 5856,
+      "sha256": "06f32930b980cb42b50247543b2fe12f0746227a72686eb08e94809fa34bab86",
+      "matches_executed_intent": true
+    },
+    {
+      "name": "search.py",
+      "bytes": 13507,
+      "sha256": "c13b245912515924b35438c5739aad29cc4b325e233108fe82c3fbc79f2f241e",
+      "matches_executed_intent": true
+    }
+  ],
+  "test_source": {
+    "name": "test_ray_math.py",
+    "sha256": "156a695724afccc09c8bafddd646e30aa93803aaa7d4c5049f4ae8f88bdaa365",
+    "test_methods_read": 4,
+    "rerun_by_reviewer": false
+  },
+  "reviewed_dependency_functions": [
+    {
+      "name": "value_core.py",
+      "functions": [
+        "word",
+        "bounded",
+        "parse_law"
+      ],
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+    },
+    {
+      "name": "risk_graph.py",
+      "functions": [
+        "rebind",
+        "policy_pmf"
+      ],
+      "sha256": "0e0fb02c2a300b6e661f01e42efd78ce8ec0f85b4f1b521d7c1e280f66aa4c4a"
+    },
+    {
+      "name": "risk_summary.py",
+      "functions": [
+        "metrics",
+        "scalar",
+        "display"
+      ],
+      "sha256": "6297ed7b6abd4716d2b64795d1e084bccd71fe19d77ec3d5bc580fbc1dd6618f"
+    },
+    {
+      "name": "prepare_teacher.py",
+      "functions": [
+        "feature_rows"
+      ],
+      "sha256": "6920bd48553ed0652bdd3324ab11ce9371d8e8823ac2372bd6a2c7e89ed78eae"
+    }
+  ],
+  "existing_root_execution": {
+    "completed": true,
+    "cpu_seconds": 113.355500454,
+    "compiled_states": 241275,
+    "state_switch_events": 53500,
+    "unique_event_positions": 48026,
+    "evaluated_internal_points": 48026,
+    "evaluated_open_cells": 48029,
+    "evaluated_endpoints": 6,
+    "affected_world_recomputations": 1198
+  },
+  "checks": {
+    "fixed_terminal_collapse": "valid under fixed legal masks",
+    "exact_first_index_ties": "valid",
+    "simultaneous_event_batching": "valid",
+    "reachable_world_skip": "valid for fixed normalized kernels",
+    "exact_dyadic_dot": "integer accumulation verified by source review",
+    "pooled_cvar": "exact Fraction arithmetic and fractional tail mass",
+    "candidate_freeze": "one final float conversion of rational product plus exact norm check"
+  },
+  "reporting_limits": [
+    "Only unconstrained theoretical_best includes internal exact points; constrained candidates use permitted midpoints and endpoints.",
+    "Smallest-t tie break is among finite representatives, not all real maximizers.",
+    "Source review is not a formal verification or a second scientific run.",
+    "F64 realization results were reported separately by the main thread and were not executed by this reviewer.",
+    "Matched Adam wrapper and fresh evaluation protocol are outside this reviewed source closure."
+  ],
+  "reviewer_scientific_executions": 0,
+  "reviewer_root_file_modifications": 0,
+  "private_rows_or_parameters_in_receipt": false
+}

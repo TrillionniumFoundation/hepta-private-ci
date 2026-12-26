@@ -1,0 +1,61 @@
+--- retained/numpy_pgd.py
++++ adaptive_fit.py
+@@ -1,7 +1,7 @@
+ """Explicit-gradient training; no autograd or neural-network backward pass.
+ 
+ This is a separately frozen execution revision, not the unexecuted Torch arm.
+-Only the last, predetermined iterate is a candidate.
++Checks are frozen at powers of two; only the first proved or maximum-step state is a candidate.
+ """
+ import math
+ import time
+@@ -16,7 +16,7 @@
+     return D @ G - N
+ 
+ 
+-def projected_gd(stats, rows, R, progress=None, steps=STEPS):
++def adaptive_projected_gd(stats, rows, R, check, progress=None, steps=STEPS):
+     start = time.process_time()
+     wall = time.perf_counter()
+     N = stats['N'][list(rows)]
+@@ -38,6 +38,9 @@
+     callback_CPU = callback_wall = projection_CPU = projection_wall = 0.
+     gradient_CPU = gradient_wall = 0.
+     max_increase = 0.
++    checks = []
++    stop_proved = False
++    check_CPU = check_wall = 0.
+     trace = []
+     min_loss = min_step = min_norm2 = max_norm2 = None
+     initial_loss = loss_numpy(D, G, N, C)
+@@ -91,11 +94,30 @@
+         previous_loss = current_loss
+         notify({'phase': 'numpy_projection_complete', 'step': step,
+                 'actual_updates_completed': updates})
++        if step & (step - 1) == 0 or step == steps:
++            before_check = D.tobytes()
++            c = time.process_time()
++            w = time.perf_counter()
++            evidence = check(step, D.copy(), settings)
++            check_CPU += time.process_time() - c
++            check_wall += time.perf_counter() - w
++            assert D.tobytes() == before_check, 'STOP_CHECK_MUTATED_ITERATE'
++            checks.append(evidence)
++            if evidence['stop_proved']:
++                stop_proved = True
++                break
+ 
+     final_norm2 = norm2(D)
+     assert (core.fq(R) * (1 - core.NORM_TOL)) ** 2 <= final_norm2 <= core.fq(R) ** 2, 'FINAL_MATCHED_RADIUS'
+     return D.copy(), {
+         'actual_updates': updates, 'zero_radius': False, **settings,
++        'fixed_maximum_updates': steps,
++        'checked_steps': [x['step'] for x in checks],
++        'check_records': checks,
++        'stop_proved': stop_proved,
++        'stop_reason': 'STRICT_F32_CELL_PROVED' if stop_proved else 'MAXIMUM_UPDATES_REACHED_WITHOUT_PROOF',
++        'check_compute_and_IO_CPU_seconds_included': check_CPU,
++        'check_compute_and_IO_wall_seconds_included': check_wall,
+         'optimizer': 'NumPy explicit Euclidean closed-ball projected gradient',
+         'explicit_gradient': 'D @ G - N', 'model_BP': 0, 'Torch_updates': 0,
+         'parameter_domain': 'D only',

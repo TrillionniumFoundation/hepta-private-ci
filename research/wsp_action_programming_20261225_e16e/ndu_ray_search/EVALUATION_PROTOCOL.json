@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.wsp.ndu-ray-evaluation.e16e.v1",
+  "frozen_before_candidate_evaluation": true,
+  "parameter_source": "Completed frozen three-ray search, all rule-selected candidates retained",
+  "controls": ["e6", "zero159", "teacher_support_adam"],
+  "forward": "Original single-state binary64 risk159 policy.action",
+  "action_order": "Freeze all parameter words, then all actions, before consuming independent transition semantics",
+  "metrics": ["mean", "pooled_CVaR95", "calls", "J"],
+  "baselines": ["e6", "zero159"],
+  "laws": ["learned", "independent"],
+  "realization": "Report every mismatch against the exact real-affine action program; do not silently substitute the theoretical actions",
+  "selection_after_independent_evaluation": false,
+  "CPU_soft_seconds": 240,
+  "CPU_hard_seconds": 260,
+  "wall_seconds": 300,
+  "address_space_bytes": 2147483648,
+  "per_file_bytes": 4194304,
+  "total_output_bytes": 67108864,
+  "maximum_candidates": 12,
+  "production_adoption": false,
+  "data_scope": "Previously exposed finite development177, not a new held-out dataset"
+}

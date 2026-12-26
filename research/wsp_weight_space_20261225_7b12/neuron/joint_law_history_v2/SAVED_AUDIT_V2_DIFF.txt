@@ -1,0 +1,45 @@
+--- audit_saved.py
++++ audit_saved_v2.py
+@@ -10,6 +10,7 @@
+ import signal
+ import sys
+ import time
++import traceback
+ import zipfile
+ 
+ 
+@@ -45,7 +46,7 @@
+ 
+ 
+ def certificate(hull, original):
+-    original = {tuple(v) for v in original}
++    original = [tuple(v) for v in original]  # Preserve declared Cartesian multiplicity.
+     assert all(tuple(v) in original for v in hull['vectors'])
+     assert hull['cuts'][0] == 0 and hull['cuts'][-1] == 1
+     assert len(hull['cuts']) == len(hull['vectors']) + 1
+@@ -235,7 +236,7 @@
+         CPU_soft_hard_seconds=[10,12], wall_alarm_seconds=15,
+         original_science_reexecutions_allowed=0,
+         no_model_or_DP_imports=True, no_policy_optimization=True)
+-    save_new(study/'SAVED_AUDIT_INTENT.json', (json.dumps(intent,indent=2)+'\n').encode())
++    save_new(study/'SAVED_AUDIT_V2_INTENT.json', (json.dumps(intent,indent=2)+'\n').encode())
+     start_cpu, start_wall = time.process_time(), time.monotonic()
+     result = dict(passed=False, source_pin=source)
+     try:
+@@ -243,14 +244,14 @@
+         save_new(study/'ROOT_POLICY_CATALOG.private.json', catalog)
+     except BaseException as error:
+         result.update(passed=False, failure_type=type(error).__name__,
+-                      failure_message=str(error)[:2000])
++                      failure_message=str(error)[:2000], failure_traceback=traceback.format_exc()[-8000:])
+     finally:
+         signal.alarm(0)
+         signal.signal(signal.SIGXCPU, signal.SIG_IGN)
+         result.update(source_pin=source, audit_CPU_seconds=time.process_time()-start_cpu,
+                       audit_wall_seconds=time.monotonic()-start_wall,
+                       counters_scope='saved artifact validation and exact scalar algebra only')
+-        save_new(study/'INDEPENDENT_SAVED_AUDIT.json',
++        save_new(study/'INDEPENDENT_SAVED_AUDIT_V2.json',
+                  (json.dumps(result,indent=2,sort_keys=True)+'\n').encode())
+     print(json.dumps({k:result[k] for k in ('passed','audit_CPU_seconds','audit_wall_seconds')}))
+     return 0 if result['passed'] else 1

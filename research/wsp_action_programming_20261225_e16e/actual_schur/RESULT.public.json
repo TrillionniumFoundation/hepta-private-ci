@@ -1,0 +1,1035 @@
+{
+  "includes_raw_parameters_worlds_or_features": false,
+  "intent": {
+    "already_exposed_fresh2_aggregate_results": true,
+    "before_calibration": true,
+    "input_descriptor": {
+      "bytes": 675,
+      "sha256": "15043be87b0984bde2915981cea738e0b2c55bf79048304f8510e8228dc88304"
+    },
+    "protocol": {
+      "CPU_hard_seconds": 240,
+      "CPU_soft_seconds": 220,
+      "QR_qualification": "Maximum Gram discrepancy<=1e-12; finite orthogonal compression does not establish bit-exact function equivalence",
+      "actual_forward": "Original source-bound Actor.predict for baseline and each fixed compensated/no-compensation/permuted model; report legal action differences and all4-logit errors; no policy selection on shift results",
+      "address_space_bytes": 2147483648,
+      "base_model_sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d",
+      "calibration": "All76984 original physical-state H48 rows from177 frozen development worlds; equal-world weight, uniform within each world; no fee-augmentation duplicates",
+      "candidate_family": "All48 single-neuron outgoing-column removals; compensate the other47 outgoing columns jointly for all4 original readouts, including learned belief logit; fixed bias and encoder",
+      "date": "2026-12-25",
+      "failure_rule": "Preserve partial plans, source pins, attempt costs and exception; no automatic retry, rank threshold adjustment or holdout-dependent reselection",
+      "frozen_fields": "Original first layer,both biases,CTMC tables,confusion,state representation and public data; only4by48 readout weights vary in isolated in-memory diagnostic copies",
+      "negative_controls": [
+        "remove same neuron without compensation",
+        "cyclically permute the47 compensating columns"
+      ],
+      "new_PMFS": 0,
+      "new_gradient_steps": 0,
+      "new_neuron_behavior": "None; outgoing absorption only. An available readout slot alone does not establish useful programmable input response or protected-domain write capacity.",
+      "new_worlds": 0,
+      "output_bytes": 16777216,
+      "population_or_NDU_quality_claim": false,
+      "production_adoption": false,
+      "radius": "708199901541993/1125899906842624",
+      "radius_scope": "Joint delta in all4by48 outgoing weights; this is a separate192-coordinate readout class and not the original159 continuation-only profile; reporting radius feasibility is not production admission",
+      "research_role": "Actual checkpoint mechanism reproduction of fixed-readout G-Schur absorption; planned after both fresh512 aggregate outcomes were exposed; not a new confirmation trial",
+      "schema": "hepta.wsp.actual-e6-readout-absorption.v1",
+      "selection": "Freeze all48 plans before shift probing; diagnostic minimum weighted four-logit squared error and minimum-error plan within original numerical radius, if one exists; tie by neuron index; keep duplicate labels",
+      "shift_probe": "First16 IID and first16 OOD worlds in already completed fresh512-v2 manifest order; fixed32world exploratory stress set, not random resampling or unseen holdout",
+      "solver": "One weighted thin QR, then SVD least-squares on its48by48 triangular factor; rcond1e-12; reuse independent synthetic-tested schur_core.absorb_readout; compare direct full-row residual and Schur prediction",
+      "source_method": "NeuroCRISPR arXiv2612.29914v2 fixed linear readout absorption; independent implementation, not author benchmark reproduction",
+      "wall_seconds": 300
+    },
+    "sources": {
+      "actual_schur/PROTOCOL.json": {
+        "bytes": 3076,
+        "sha256": "906f54e19b1231af3bdbf1fffa35c847bc07ed52d29bcfb9b8374f41eda262ee"
+      },
+      "actual_schur/run.py": {
+        "bytes": 12953,
+        "sha256": "eff0c233bea8e9d280db51f0ccb7a2f846e20790de3abe3ceb04919d0a0c5283"
+      },
+      "ndu_ray_search/reference_data.py": {
+        "bytes": 5856,
+        "sha256": "06f32930b980cb42b50247543b2fe12f0746227a72686eb08e94809fa34bab86"
+      },
+      "structural_methods/schur_core.py": {
+        "bytes": 15471,
+        "sha256": "9a2f7d0a70c96673f8bc3bab801c53e25763f0ad7919accb8ec1be03bcc48b38"
+      }
+    }
+  },
+  "intent_identity": {
+    "bytes": 3994,
+    "sha256": "1aeb3934136f9be757d898989d7b2c987f2e27186afbf298e2d89ae39cdaf003"
+  },
+  "production_adoption": false,
+  "result": {
+    "CPU_seconds": 14.10367698,
+    "calibration": {
+      "QR_gram_maximum_error": 4.996003610813204e-16,
+      "cache_manifest": {
+        "bytes": 24225,
+        "sha256": "e1922d6181a26b58296c0712354beb49e5c1c7f85a4ee7bdfdb572c36d2848c5"
+      },
+      "calibration_CPU_seconds": 0.835741914,
+      "calibration_states": 76984,
+      "calibration_worlds": 177,
+      "full_hidden_numeric_singular_values": [
+        1.8694079540320439,
+        0.8377476304832234,
+        0.4971185976167394,
+        0.4864670959761197,
+        0.41778582006846554,
+        0.35321129247913624,
+        0.3227102918561243,
+        0.29472867097969063,
+        0.259209071213096,
+        0.23717834236475718,
+        0.17747409899096486,
+        0.17598134050147743,
+        0.1439379375629119,
+        0.12170337960250135,
+        0.11527357687976254,
+        0.10745707112264875,
+        0.09734586985672648,
+        0.09613963577542967,
+        0.08578795290747088,
+        0.07946460801308203,
+        0.0747003271337648,
+        0.0688228284748564,
+        0.06396516844558421,
+        0.06295611681362644,
+        0.05536565392701302,
+        0.052814020622225434,
+        0.04826606037048013,
+        0.04402897194328088,
+        0.04114875343885222,
+        0.03975198489273407,
+        0.03612477035896307,
+        0.033837946844760186,
+        0.03220070962764822,
+        0.029845700720375394,
+        0.027712205083887935,
+        0.02567399760979197,
+        0.023445535893362953,
+        0.020392913803758593,
+        0.01870048129674299,
+        0.017853336873294268,
+        0.015616269161941209,
+        0.014819053462839451,
+        0.013406820307589475,
+        0.011395725072121256,
+        0.010712141191872106,
+        0.010173131930095027,
+        0.008256816128225769,
+        0.007196161904859478
+      ],
+      "plans": [
+        {
+          "delta_norm": 0.7004474051063759,
+          "exact_delta_norm_squared": "10434473100126982882227906359493715789/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 2.4972258476247686e-14,
+          "maximum_logit_error": 0.032471061089286574,
+          "neuron": 0,
+          "normal_equation_residual": 1.3044576190150998e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_00.f64le",
+            "sha256": "41643d81a589df0a007fdb40c9614f2ffc09503fb93aedea3fc775b11dd72688"
+          },
+          "schur_prediction": 3.666208073161394e-05,
+          "weighted_four_logit_error": 3.6662080731155866e-05
+        },
+        {
+          "delta_norm": 0.41161556380781716,
+          "exact_delta_norm_squared": "3603321705678733374877840297013839617/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 3.498650048054815e-15,
+          "maximum_logit_error": 0.01893243518975821,
+          "neuron": 1,
+          "normal_equation_residual": 5.286465267547633e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_01.f64le",
+            "sha256": "ece8586a5722aa99a040318ea4b51eaf5cf864a9f750e47806157ec576814703"
+          },
+          "schur_prediction": 1.915883373906067e-05,
+          "weighted_four_logit_error": 1.915883373906493e-05
+        },
+        {
+          "delta_norm": 0.388369024930776,
+          "exact_delta_norm_squared": "801952490351038524414477281744085133/5316911983139663491615228241121378304",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 7.525328832795061e-16,
+          "maximum_logit_error": 0.01986124323476862,
+          "neuron": 2,
+          "normal_equation_residual": 5.097164838705822e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_02.f64le",
+            "sha256": "d99bdf044aafe685ff1e799fab542a1bb17ec69cad26be03272771f925998ea6"
+          },
+          "schur_prediction": 1.1342659109750254e-05,
+          "weighted_four_logit_error": 1.1342659109870722e-05
+        },
+        {
+          "delta_norm": 0.31067020203309614,
+          "exact_delta_norm_squared": "2052667764072397534245260663872893825/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.205085095425812e-15,
+          "maximum_logit_error": 0.014493119104165049,
+          "neuron": 3,
+          "normal_equation_residual": 1.2014190300181648e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_03.f64le",
+            "sha256": "1a74efff6d923d2648ae0aec3639ff31abd54eeafa9a505fa58492bb3ae31ed3"
+          },
+          "schur_prediction": 1.488706071789957e-05,
+          "weighted_four_logit_error": 1.4887060717964885e-05
+        },
+        {
+          "delta_norm": 0.3777185026258053,
+          "exact_delta_norm_squared": "3034282281452020348897175508520701157/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 4.297931934490828e-15,
+          "maximum_logit_error": 0.029325512527178355,
+          "neuron": 4,
+          "normal_equation_residual": 5.508615249709342e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_04.f64le",
+            "sha256": "0ea24e609552f5fcc45df586c305cdb6ac943945e5ef642a536195ba4476e5f5"
+          },
+          "schur_prediction": 2.5374858118476394e-05,
+          "weighted_four_logit_error": 2.5374858119753564e-05
+        },
+        {
+          "delta_norm": 0.47311163513237575,
+          "exact_delta_norm_squared": "4760435878340299880866944572765890017/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.1337862251221546e-15,
+          "maximum_logit_error": 0.041699916552077006,
+          "neuron": 5,
+          "normal_equation_residual": 7.257581716382951e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_05.f64le",
+            "sha256": "054a42530d0940e0dc2b6be3aba6138f8201b225e3d0463ab7bb960bcdd2edb1"
+          },
+          "schur_prediction": 6.161170836041155e-05,
+          "weighted_four_logit_error": 6.161170836087372e-05
+        },
+        {
+          "delta_norm": 0.6515454345949476,
+          "exact_delta_norm_squared": "9028360133006229395778175737673949817/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 6.943507837090859e-15,
+          "maximum_logit_error": 0.04298416635462714,
+          "neuron": 6,
+          "normal_equation_residual": 1.3261473671997691e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_06.f64le",
+            "sha256": "499b6c354b8f09049588f224bc4ad6b6ce935e4d5d93c6e0f2d7aae6c3ead9df"
+          },
+          "schur_prediction": 2.541186540646332e-05,
+          "weighted_four_logit_error": 2.5411865406738303e-05
+        },
+        {
+          "delta_norm": 0.37129170664153194,
+          "exact_delta_norm_squared": "2931905443108821685639361201779545505/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 7.192586169566264e-16,
+          "maximum_logit_error": 0.020147737320534615,
+          "neuron": 7,
+          "normal_equation_residual": 8.003039002107916e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_07.f64le",
+            "sha256": "7a669b8290029f23ad9a8521d79e465af66b31c7e6d3b33ac5e9490a07d64c83"
+          },
+          "schur_prediction": 1.269989658438746e-05,
+          "weighted_four_logit_error": 1.2699896584339246e-05
+        },
+        {
+          "delta_norm": 0.8939514986097518,
+          "exact_delta_norm_squared": "16996025572296374866278639079690028997/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 2.374846031287407e-15,
+          "maximum_logit_error": 0.033815424630393116,
+          "neuron": 8,
+          "normal_equation_residual": 1.1130021686392622e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_08.f64le",
+            "sha256": "fc93e8dca7965db1b5a9f320df67541da1e38dbf6c01d8c09aaf6ed415024383"
+          },
+          "schur_prediction": 9.739865888392223e-05,
+          "weighted_four_logit_error": 9.739865888378392e-05
+        },
+        {
+          "delta_norm": 0.6116223753860323,
+          "exact_delta_norm_squared": "3977921393360727280943800366133333709/10633823966279326983230456482242756608",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 4.959457980380732e-15,
+          "maximum_logit_error": 0.061306348454602234,
+          "neuron": 9,
+          "normal_equation_residual": 4.544954391399486e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_09.f64le",
+            "sha256": "6b2e77bd991e7f36f3b5ce8e3af6606c2b1a8cf72658fe1260b231047ded0eb1"
+          },
+          "schur_prediction": 0.00020875825421289986,
+          "weighted_four_logit_error": 0.00020875825421388467
+        },
+        {
+          "delta_norm": 0.43557664704322935,
+          "exact_delta_norm_squared": "4035047367873424019610603155524262289/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 2.084105735921631e-14,
+          "maximum_logit_error": 0.020541660101708364,
+          "neuron": 10,
+          "normal_equation_residual": 6.797086271333446e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_10.f64le",
+            "sha256": "22dd614e82cd660a877c81ad28873344748ddd3e41e5fc130f24300f0abeb1cb"
+          },
+          "schur_prediction": 4.602808606454476e-05,
+          "weighted_four_logit_error": 4.602808606455184e-05
+        },
+        {
+          "delta_norm": 0.5275290646295057,
+          "exact_delta_norm_squared": "23674032447217849407280553682146171765/85070591730234615865843651857942052864",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 2.2057890590021486e-15,
+          "maximum_logit_error": 0.032679962948894914,
+          "neuron": 11,
+          "normal_equation_residual": 4.0615321520653475e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_11.f64le",
+            "sha256": "2fa292281b87c8e46dea5aef14a38b44c0ba7616fe8df027ccc6f071c251e021"
+          },
+          "schur_prediction": 2.3079642539875785e-05,
+          "weighted_four_logit_error": 2.3079642539995887e-05
+        },
+        {
+          "delta_norm": 0.4494753163983554,
+          "exact_delta_norm_squared": "4296661653671029218062410779767497841/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.4259023410233338e-15,
+          "maximum_logit_error": 0.025143767015065696,
+          "neuron": 12,
+          "normal_equation_residual": 7.578227474700805e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_12.f64le",
+            "sha256": "bd93ffa84b165e86d9f9c03b848ad78b1c8d45b41bb6df5bcf7033848c278827"
+          },
+          "schur_prediction": 2.6861824320571484e-05,
+          "weighted_four_logit_error": 2.6861824320265658e-05
+        },
+        {
+          "delta_norm": 0.5244546670326266,
+          "exact_delta_norm_squared": "5849723939121805705573363116567090737/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 2.533719986408429e-15,
+          "maximum_logit_error": 0.034177344250118515,
+          "neuron": 13,
+          "normal_equation_residual": 9.323623102183685e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_13.f64le",
+            "sha256": "e078d7fc5f3b7767e6d52c28f041f20e64e0fa5ad4590e1ace0ec5ca200c8a72"
+          },
+          "schur_prediction": 3.5237065461086294e-05,
+          "weighted_four_logit_error": 3.5237065461160264e-05
+        },
+        {
+          "delta_norm": 0.8212138219689202,
+          "exact_delta_norm_squared": "7171367315813208088724621690683216137/10633823966279326983230456482242756608",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 1.194175360608077e-15,
+          "maximum_logit_error": 0.056223093863964,
+          "neuron": 14,
+          "normal_equation_residual": 1.4027661204846994e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_14.f64le",
+            "sha256": "daf1b95c3bd9e869753b3a22e5b9ed714d8e3ac975a09e3de55a760002ff7ab3"
+          },
+          "schur_prediction": 0.00010299745134071669,
+          "weighted_four_logit_error": 0.00010299745134039522
+        },
+        {
+          "delta_norm": 0.18813730401249767,
+          "exact_delta_norm_squared": "752782119631856129501398769237181381/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 4.30428601728542e-15,
+          "maximum_logit_error": 0.009687887159624677,
+          "neuron": 15,
+          "normal_equation_residual": 8.457258449105176e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_15.f64le",
+            "sha256": "b84272d17d2a7f54201c7b17162e43f594344a8d4b398d0f8aec41128cb307c7"
+          },
+          "schur_prediction": 8.366840614071894e-06,
+          "weighted_four_logit_error": 8.366840613800615e-06
+        },
+        {
+          "delta_norm": 0.41568449659754686,
+          "exact_delta_norm_squared": "58798615438919809682168140985396470889/340282366920938463463374607431768211456",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 7.097921022547117e-15,
+          "maximum_logit_error": 0.037675220464597765,
+          "neuron": 16,
+          "normal_equation_residual": 3.6848575748993504e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_16.f64le",
+            "sha256": "814f93194b1f62df775cb19d1b82bc53008ef707a9b71b9cf215385a4e6b8072"
+          },
+          "schur_prediction": 5.617589481996924e-05,
+          "weighted_four_logit_error": 5.6175894816499e-05
+        },
+        {
+          "delta_norm": 0.4217678934908738,
+          "exact_delta_norm_squared": "15133050690995822515246899588451944977/85070591730234615865843651857942052864",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.3156513913562014e-14,
+          "maximum_logit_error": 0.035719736435501845,
+          "neuron": 17,
+          "normal_equation_residual": 7.111569305910069e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_17.f64le",
+            "sha256": "e7087f3ba21dfae4d2124f878f5525f14572409b6a1899db0ef3fea12bc5d729"
+          },
+          "schur_prediction": 2.1594063091993635e-05,
+          "weighted_four_logit_error": 2.159406309228079e-05
+        },
+        {
+          "delta_norm": 0.36525302188013514,
+          "exact_delta_norm_squared": "2837312018965617490062170066410502353/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 7.576236391052962e-16,
+          "maximum_logit_error": 0.017588840429177206,
+          "neuron": 18,
+          "normal_equation_residual": 4.682414835727001e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_18.f64le",
+            "sha256": "e4e3f3be80318be1fa63b5a3d11918ebf19221e83830bddd76a34fe07427ce35"
+          },
+          "schur_prediction": 1.8710175319185814e-05,
+          "weighted_four_logit_error": 1.871017531932646e-05
+        },
+        {
+          "delta_norm": 0.3552024503821383,
+          "exact_delta_norm_squared": "2683313209230168132673160463037065041/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 4.6067457287604204e-15,
+          "maximum_logit_error": 0.02773954679156882,
+          "neuron": 19,
+          "normal_equation_residual": 2.19004431425353e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_19.f64le",
+            "sha256": "36c99cb79caa6fad003496d9ddab40a0f57759fc39ab858fd199b8eba2bdf2f5"
+          },
+          "schur_prediction": 1.4587232367371319e-05,
+          "weighted_four_logit_error": 1.458723236746939e-05
+        },
+        {
+          "delta_norm": 0.569389712208873,
+          "exact_delta_norm_squared": "6895070234546725220554871570265332725/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 3.0701450516700798e-15,
+          "maximum_logit_error": 0.024193667109764845,
+          "neuron": 20,
+          "normal_equation_residual": 1.2004463362516811e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_20.f64le",
+            "sha256": "6ca4a8a62fd6c6eb66ffe59f15b251e42f5f05b859d01a310e3b07c858284978"
+          },
+          "schur_prediction": 3.8017142459393666e-05,
+          "weighted_four_logit_error": 3.801714245943635e-05
+        },
+        {
+          "delta_norm": 0.517876587876866,
+          "exact_delta_norm_squared": "356493844594211929357015224035185321/1329227995784915872903807060280344576",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.276110351112549e-14,
+          "maximum_logit_error": 0.024803514232002007,
+          "neuron": 21,
+          "normal_equation_residual": 1.3434184413635574e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_21.f64le",
+            "sha256": "19da2732bee2a264ed345d153f59d0e4fd6410f56cefe0fd8c839c11d8215373"
+          },
+          "schur_prediction": 4.000474379150679e-05,
+          "weighted_four_logit_error": 4.0004743791371476e-05
+        },
+        {
+          "delta_norm": 0.3899419599615747,
+          "exact_delta_norm_squared": "3233846509604837473671631573111106033/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.0298092117987214e-14,
+          "maximum_logit_error": 0.03379145592839092,
+          "neuron": 22,
+          "normal_equation_residual": 4.042603669891048e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_22.f64le",
+            "sha256": "b7a1fe5e8c0237efb8b882d3d075de67f17195476c84e67401d17a544d3e5aee"
+          },
+          "schur_prediction": 1.4035922972148327e-05,
+          "weighted_four_logit_error": 1.4035922972127078e-05
+        },
+        {
+          "delta_norm": 0.2772652849284953,
+          "exact_delta_norm_squared": "1634972515450690136803307423944830001/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 4.816088617325412e-15,
+          "maximum_logit_error": 0.01427283684098909,
+          "neuron": 23,
+          "normal_equation_residual": 5.1512455318590893e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_23.f64le",
+            "sha256": "44f21fa495978d308c01f06c80b67c7dfde278d50703f7ad1bf8823a582f0a3e"
+          },
+          "schur_prediction": 6.477234137562232e-06,
+          "weighted_four_logit_error": 6.4772341375634955e-06
+        },
+        {
+          "delta_norm": 0.2933345540418961,
+          "exact_delta_norm_squared": "1829978181834037304659444377165730481/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 6.280376724912461e-16,
+          "maximum_logit_error": 0.017713795360417613,
+          "neuron": 24,
+          "normal_equation_residual": 3.805186408395238e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_24.f64le",
+            "sha256": "97a3c8831f936e0ccf353f2a2be600b2c593de4e044093eaa91551dcdeb3549e"
+          },
+          "schur_prediction": 1.7120003489321098e-05,
+          "weighted_four_logit_error": 1.7120003488820376e-05
+        },
+        {
+          "delta_norm": 0.31671843427617014,
+          "exact_delta_norm_squared": "2133369814584369409759352327895037537/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 3.926494807218539e-15,
+          "maximum_logit_error": 0.02595686033666598,
+          "neuron": 25,
+          "normal_equation_residual": 4.2926698146442667e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_25.f64le",
+            "sha256": "5a3604a19657a47add0389cd7ce158658235f9cb1074731ea0eb77d355b66159"
+          },
+          "schur_prediction": 1.730215147611896e-05,
+          "weighted_four_logit_error": 1.7302151476131603e-05
+        },
+        {
+          "delta_norm": 0.4242884756713762,
+          "exact_delta_norm_squared": "3828617093344834880257579676212491633/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 2.297419718094838e-14,
+          "maximum_logit_error": 0.043360917930403094,
+          "neuron": 26,
+          "normal_equation_residual": 1.2843678966398308e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_26.f64le",
+            "sha256": "50e8323f920ec8c8fd50cd4591e8ddbdd2ec02aadadebafc7cb4e3bf873d972f"
+          },
+          "schur_prediction": 3.378796381748268e-05,
+          "weighted_four_logit_error": 3.37879638179099e-05
+        },
+        {
+          "delta_norm": 0.6490029615619941,
+          "exact_delta_norm_squared": "8958036332152424860106647086554735945/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 1.0733331494063177e-15,
+          "maximum_logit_error": 0.03263830944898386,
+          "neuron": 27,
+          "normal_equation_residual": 6.207869777082066e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_27.f64le",
+            "sha256": "f7d68f5138e7cda9acbea852539741ee4d8496ded4096d0edd01726a2445f204"
+          },
+          "schur_prediction": 4.878347904015799e-05,
+          "weighted_four_logit_error": 4.878347904031315e-05
+        },
+        {
+          "delta_norm": 0.8763285956783051,
+          "exact_delta_norm_squared": "16332528673283477515266863213534328017/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 1.4307472341015298e-15,
+          "maximum_logit_error": 0.031864313086058256,
+          "neuron": 28,
+          "normal_equation_residual": 7.853523556309005e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_28.f64le",
+            "sha256": "ee99d83071cc98388f0c55b72eb99fa852b4bd5f89b686d3e3bd54b59bb1acdb"
+          },
+          "schur_prediction": 0.00010943828307139073,
+          "weighted_four_logit_error": 0.0001094382830709677
+        },
+        {
+          "delta_norm": 0.5672050103845796,
+          "exact_delta_norm_squared": "27369040402475671938366896506971285333/85070591730234615865843651857942052864",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 9.591851319602753e-15,
+          "maximum_logit_error": 0.041782703466451375,
+          "neuron": 29,
+          "normal_equation_residual": 1.3232299803561616e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_29.f64le",
+            "sha256": "e90f5a4523034f39116e0b050bc326ee991c74f1618e89d6fc24988a1a2a0aa0"
+          },
+          "schur_prediction": 4.6091491768448564e-05,
+          "weighted_four_logit_error": 4.609149176806276e-05
+        },
+        {
+          "delta_norm": 0.5098140976653074,
+          "exact_delta_norm_squared": "1381920795687351382583345958038499369/5316911983139663491615228241121378304",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 5.862611648661046e-15,
+          "maximum_logit_error": 0.03110603564622848,
+          "neuron": 30,
+          "normal_equation_residual": 8.4678765406525685e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_30.f64le",
+            "sha256": "9eeee5ae2373bea0b36f90fd74f7a963eb37ec6a66bd295dce1feb0f76b8a0d5"
+          },
+          "schur_prediction": 2.40603468605253e-05,
+          "weighted_four_logit_error": 2.4060346860402668e-05
+        },
+        {
+          "delta_norm": 0.8435241123265744,
+          "exact_delta_norm_squared": "15132631806750080904171209223038524929/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 4.098181838583478e-15,
+          "maximum_logit_error": 0.05249097669334676,
+          "neuron": 31,
+          "normal_equation_residual": 1.8266220467260956e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_31.f64le",
+            "sha256": "b13660ed32bc5c029df6488b209b12693c9d41df9b5be4fa318289bd433e9719"
+          },
+          "schur_prediction": 8.389292170858659e-05,
+          "weighted_four_logit_error": 8.389292170916592e-05
+        },
+        {
+          "delta_norm": 0.6093878679895405,
+          "exact_delta_norm_squared": "7897817062946040625383488433858586377/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 7.560130670373232e-15,
+          "maximum_logit_error": 0.03895505024249387,
+          "neuron": 32,
+          "normal_equation_residual": 1.5432141915378218e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_32.f64le",
+            "sha256": "13c57fc1f8eec18a58e7fbc3a29e7efbcf08568d0f740bc6809165e3d10a04ca"
+          },
+          "schur_prediction": 3.387136955512042e-05,
+          "weighted_four_logit_error": 3.3871369553555544e-05
+        },
+        {
+          "delta_norm": 0.5869651361320924,
+          "exact_delta_norm_squared": "7327301717646705544427906437522412833/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.4619144410045289e-15,
+          "maximum_logit_error": 0.043508638134921056,
+          "neuron": 33,
+          "normal_equation_residual": 6.15053990955237e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_33.f64le",
+            "sha256": "c6563664ae9d927a335fbcc95ce7ae5301ecd2c9f4a04c5de49fb208d7fc96d9"
+          },
+          "schur_prediction": 5.410400682184944e-05,
+          "weighted_four_logit_error": 5.410400682180949e-05
+        },
+        {
+          "delta_norm": 0.663898956512664,
+          "exact_delta_norm_squared": "9373967304697813467319113924862115889/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 3.527346540528888e-15,
+          "maximum_logit_error": 0.059916323592383684,
+          "neuron": 34,
+          "normal_equation_residual": 1.0362574002529032e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_34.f64le",
+            "sha256": "bc3f97a4b138102032a37e0059b5901834bca3ece070a8622ccbac8892b15a71"
+          },
+          "schur_prediction": 0.0001292893577516423,
+          "weighted_four_logit_error": 0.00012928935775105514
+        },
+        {
+          "delta_norm": 0.5225258507089902,
+          "exact_delta_norm_squared": "92908405546367896275145915414527546001/340282366920938463463374607431768211456",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.4715683566126463e-15,
+          "maximum_logit_error": 0.027010187764534888,
+          "neuron": 35,
+          "normal_equation_residual": 6.463995542068327e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_35.f64le",
+            "sha256": "14cb6fd143742c78c62524b556b2b4df11ac24f60b27a50f234cfe7ab8ecc194"
+          },
+          "schur_prediction": 2.8417166078270523e-05,
+          "weighted_four_logit_error": 2.841716607828526e-05
+        },
+        {
+          "delta_norm": 0.427948664227367,
+          "exact_delta_norm_squared": "249277331309506184173341983245584929553/1361129467683753853853498429727072845824",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 7.661610319906093e-16,
+          "maximum_logit_error": 0.01707558968588923,
+          "neuron": 36,
+          "normal_equation_residual": 9.291820935237685e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_36.f64le",
+            "sha256": "2147cfc2e51a552da6d6b92324a4db65c2879532d131b09ffd38ba7b6708dc27"
+          },
+          "schur_prediction": 1.6113780564545735e-05,
+          "weighted_four_logit_error": 1.6113780564185438e-05
+        },
+        {
+          "delta_norm": 0.4397783279586754,
+          "exact_delta_norm_squared": "1028317243755981586204469359290705385/5316911983139663491615228241121378304",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.0012590337772402e-15,
+          "maximum_logit_error": 0.01749569969046126,
+          "neuron": 37,
+          "normal_equation_residual": 7.611667514645508e-17,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_37.f64le",
+            "sha256": "b8a57fa5dcaba5bd41a9d014de5fd091e5d6829d9479f0c0525ee2305d53d66a"
+          },
+          "schur_prediction": 2.090420116803094e-05,
+          "weighted_four_logit_error": 2.0904201168275514e-05
+        },
+        {
+          "delta_norm": 0.41521577683264405,
+          "exact_delta_norm_squared": "3666630579937178260426678801100660337/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.62671287406381e-15,
+          "maximum_logit_error": 0.028486917333580844,
+          "neuron": 38,
+          "normal_equation_residual": 3.5165627188579217e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_38.f64le",
+            "sha256": "a333526dd965c8c7e9ae07ddc89ada500219aad8e50c012f08be4c2953bd67ca"
+          },
+          "schur_prediction": 2.7866144657740048e-05,
+          "weighted_four_logit_error": 2.786614465779214e-05
+        },
+        {
+          "delta_norm": 0.27454122583055146,
+          "exact_delta_norm_squared": "801501987523553748573233822541364427/10633823966279326983230456482242756608",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.7096845809331023e-15,
+          "maximum_logit_error": 0.01620927700225665,
+          "neuron": 39,
+          "normal_equation_residual": 6.203331575704359e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_39.f64le",
+            "sha256": "15cad50b7ebc81c5ed6b9891a1d330cb9333216102a776adc6dcf1cc43d28e91"
+          },
+          "schur_prediction": 6.022701492768239e-06,
+          "weighted_four_logit_error": 6.022701492877395e-06
+        },
+        {
+          "delta_norm": 0.33581012753900147,
+          "exact_delta_norm_squared": "1199159758603647248636643635660173861/10633823966279326983230456482242756608",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 8.367520299009822e-16,
+          "maximum_logit_error": 0.025135521353034374,
+          "neuron": 40,
+          "normal_equation_residual": 6.8383999013023e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_40.f64le",
+            "sha256": "eec5dc3fa4d1c8ea7f23d5a689cc9a2ca4f5453a3169a26ce4c12e98eadfaa19"
+          },
+          "schur_prediction": 2.0924944786931376e-05,
+          "weighted_four_logit_error": 2.0924944786903817e-05
+        },
+        {
+          "delta_norm": 0.4271456779505203,
+          "exact_delta_norm_squared": "3880355317407074141087496649544457701/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 2.7244020416094124e-14,
+          "maximum_logit_error": 0.03041580870910156,
+          "neuron": 41,
+          "normal_equation_residual": 6.975300046411831e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_41.f64le",
+            "sha256": "87f0e439f760b7802874756c8d7811e896eb21e3debc626b4c92991b85eccad8"
+          },
+          "schur_prediction": 1.8401073084431257e-05,
+          "weighted_four_logit_error": 1.8401073084354848e-05
+        },
+        {
+          "delta_norm": 0.6943049350498983,
+          "exact_delta_norm_squared": "10252268386007788137707893853428235521/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 2.34007532621139e-14,
+          "maximum_logit_error": 0.06017827349485391,
+          "neuron": 42,
+          "normal_equation_residual": 1.2611181724034152e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_42.f64le",
+            "sha256": "1d951742f07656b0cd8938191c1b95311b3dda18ad1ad016cfa7d97c37e9cc99"
+          },
+          "schur_prediction": 5.5637482754689606e-05,
+          "weighted_four_logit_error": 5.5637482754594325e-05
+        },
+        {
+          "delta_norm": 2.34029191692623,
+          "exact_delta_norm_squared": "116482190080262308595274984411595972753/21267647932558653966460912964485513216",
+          "inside_numeric_radius": false,
+          "lstsq_difference": 4.956353275470809e-15,
+          "maximum_logit_error": 0.21319540841461615,
+          "neuron": 43,
+          "normal_equation_residual": 2.368492333015535e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_43.f64le",
+            "sha256": "102a96e258a0c4d6e54dcae8dc66bd834878b3dd08e54e5cba7258ca291e01ef"
+          },
+          "schur_prediction": 0.0027894538802920085,
+          "weighted_four_logit_error": 0.0027894538803151727
+        },
+        {
+          "delta_norm": 0.39812727304681034,
+          "exact_delta_norm_squared": "3371035459098783486680617401135565185/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 8.12953355209875e-16,
+          "maximum_logit_error": 0.026712528764366302,
+          "neuron": 44,
+          "normal_equation_residual": 7.175806510989921e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_44.f64le",
+            "sha256": "f4f3ae61d396cc6383e33f2ccc884a9a60ba35125fe0d0833923d21f02c8ea6c"
+          },
+          "schur_prediction": 3.131900039852481e-05,
+          "weighted_four_logit_error": 3.131900039840763e-05
+        },
+        {
+          "delta_norm": 0.5646764886868457,
+          "exact_delta_norm_squared": "27125569480844828852908978525728524669/85070591730234615865843651857942052864",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 8.455988863712697e-15,
+          "maximum_logit_error": 0.02785095600464104,
+          "neuron": 45,
+          "normal_equation_residual": 8.12193495367445e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_45.f64le",
+            "sha256": "5fe49e5ece913a46c069aa228df1f808d64fcb5de7104d6594c715456a3d5f0d"
+          },
+          "schur_prediction": 2.6910085354702315e-05,
+          "weighted_four_logit_error": 2.691008535482365e-05
+        },
+        {
+          "delta_norm": 0.3265352388738471,
+          "exact_delta_norm_squared": "2267668537747828812778669661908293025/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 2.2902022900689764e-15,
+          "maximum_logit_error": 0.01131627324948844,
+          "neuron": 46,
+          "normal_equation_residual": 4.338985181784443e-16,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_46.f64le",
+            "sha256": "93f359e4aa34f59475997134e7defa77653c189955ee20c10612202ee41affdf"
+          },
+          "schur_prediction": 8.932070804393609e-06,
+          "weighted_four_logit_error": 8.932070804435223e-06
+        },
+        {
+          "delta_norm": 0.5013498828798691,
+          "exact_delta_norm_squared": "5345659570542210002208638653063540801/21267647932558653966460912964485513216",
+          "inside_numeric_radius": true,
+          "lstsq_difference": 1.3633907007246286e-15,
+          "maximum_logit_error": 0.031204867428892998,
+          "neuron": 47,
+          "normal_equation_residual": 1.1122226944137766e-15,
+          "rank": 47,
+          "readout": {
+            "bytes": 1536,
+            "file": "readout_47.f64le",
+            "sha256": "a65c721fd69bbec72a9d0fcf2814c25cd120976f8c9f085ea80c3610b2ddf808"
+          },
+          "schur_prediction": 4.368363686720094e-05,
+          "weighted_four_logit_error": 4.368363686763756e-05
+        }
+      ],
+      "selection_before_shift_probe": true,
+      "selections": {
+        "minimum_calibration_error": 39,
+        "minimum_error_within_numeric_radius": 39
+      }
+    },
+    "completed": true,
+    "counts": {
+      "modified_Actor_predict_calls": 87630,
+      "original_Actor_predict_calls": 14605,
+      "probe_worlds": 32
+    },
+    "exact_redundancy_proven": false,
+    "freed_slot_production_admitted": false,
+    "new_PMFS": 0,
+    "new_gradient_steps": 0,
+    "new_worlds": 0,
+    "peak_rss_kib": 178000,
+    "plans": {
+      "bytes": 34259,
+      "sha256": "cc55c9d42445dc21567f635395a2c9521f0738ee069535b65f735baa772c3240"
+    },
+    "probe": {
+      "labels": {
+        "minimum_calibration_error__compensated": {
+          "action_changes": 29,
+          "changed_model_sha256": "a0b704dc9898c66e793335f7de70e001ae43588a646ebd6494d119cd800451e2",
+          "equal_world_logit_MSE": 8.566174156881459e-06,
+          "maximum_logit_error": 0.013139409774961253,
+          "neuron": 39,
+          "states": 14605
+        },
+        "minimum_calibration_error__permuted": {
+          "action_changes": 680,
+          "changed_model_sha256": "3fe0389c0f37d0a39d5f861b7213db0797147a1a24cfe54497dce7106ddff74c",
+          "equal_world_logit_MSE": 0.004731909026456829,
+          "maximum_logit_error": 0.13725414606075864,
+          "neuron": 39,
+          "states": 14605
+        },
+        "minimum_calibration_error__uncompensated": {
+          "action_changes": 362,
+          "changed_model_sha256": "2105490d1dc43c04769e5f0f4e9d44896a7c6ad1e91ce6a41f00790b04ae09af",
+          "equal_world_logit_MSE": 0.0011796427547953847,
+          "maximum_logit_error": 0.06545766792882102,
+          "neuron": 39,
+          "states": 14605
+        },
+        "minimum_error_within_numeric_radius__compensated": {
+          "action_changes": 29,
+          "changed_model_sha256": "a0b704dc9898c66e793335f7de70e001ae43588a646ebd6494d119cd800451e2",
+          "equal_world_logit_MSE": 8.566174156881459e-06,
+          "maximum_logit_error": 0.013139409774961253,
+          "neuron": 39,
+          "states": 14605
+        },
+        "minimum_error_within_numeric_radius__permuted": {
+          "action_changes": 680,
+          "changed_model_sha256": "3fe0389c0f37d0a39d5f861b7213db0797147a1a24cfe54497dce7106ddff74c",
+          "equal_world_logit_MSE": 0.004731909026456829,
+          "maximum_logit_error": 0.13725414606075864,
+          "neuron": 39,
+          "states": 14605
+        },
+        "minimum_error_within_numeric_radius__uncompensated": {
+          "action_changes": 362,
+          "changed_model_sha256": "2105490d1dc43c04769e5f0f4e9d44896a7c6ad1e91ce6a41f00790b04ae09af",
+          "equal_world_logit_MSE": 0.0011796427547953847,
+          "maximum_logit_error": 0.06545766792882102,
+          "neuron": 39,
+          "states": 14605
+        }
+      },
+      "outcomes_used_for_reselection": false,
+      "preexisting_fresh_manifest_identity": {
+        "bytes": 388405,
+        "sha256": "266030cb8bb2ac80c8b3327141f86ecbd26ba494c0f099cc4de6324dc6a5389c"
+      },
+      "worlds": 32
+    },
+    "production_adoption": false,
+    "useful_new_behavior_written": false,
+    "wall_seconds": 14.390023266001663
+  },
+  "result_identity": {
+    "bytes": 38969,
+    "sha256": "27b579bf734f4d135a47916c07893421816245e34b1de668087c7290173b6d4a"
+  },
+  "schema": "hepta.wsp.actual-schur-public.v1"
+}

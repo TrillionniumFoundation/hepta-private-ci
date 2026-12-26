@@ -1,0 +1,13 @@
+{
+  "audit_CPU_seconds": 0.010597199000000002,
+  "audit_wall_seconds": 0.012199542999951518,
+  "counters_scope": "saved artifact validation and exact scalar algebra only",
+  "failure_message": "",
+  "failure_traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/7b12a506fb38/wsp_continue_20261225/math/joint_law_history_v2/audit_saved_v2.py\", line 243, in main\n    result, catalog = audit(study, old_bundle)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/7b12a506fb38/wsp_continue_20261225/math/joint_law_history_v2/audit_saved_v2.py\", line 145, in audit\n    old_pmfs[(law, label)] = decoder.pmf(raw)\n                             ^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/7b12a506fb38/wsp_continue_20261225/math/joint_law_history_v2/code/evidence_decode.py\", line 36, in pmf\n    assert magic==b'HPTGPM1\\0' and 1<=count<=54 and 1<=size<=8192 and 16+size<=len(raw)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "failure_type": "AssertionError",
+  "passed": false,
+  "source_pin": {
+    "bytes": 13426,
+    "sha256": "56fa2c2d91ec3958e1ddc6e067901fb5859bb40c8d20dc528e14a430dd70d985"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "background_products_are_static_linear_probe_checks_not_model_forward": true,
+  "nullspace_cases": [
+    {
+      "diagnostics_pre_cast": {
+        "bg_mean_output_norm": 0.4999999950000001,
+        "delta_frobenius_norm": 0.9999999900000002,
+        "edit_rel_err": 9.999999828202988e-09
+      },
+      "name": "low_variance_full_rank",
+      "stored_background_exact_zero": false,
+      "stored_bg_mean_output_norm": 0.5,
+      "stored_delta": [
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "stored_dtype": "float32",
+      "stored_edit_rel_err": 0.0,
+      "stored_squared_norm_exact": {
+        "denominator": "1",
+        "numerator": "1"
+      }
+    },
+    {
+      "diagnostics_pre_cast": {
+        "bg_mean_output_norm": 0.0,
+        "delta_frobenius_norm": 0.9999999900000002,
+        "edit_rel_err": 9.999999828202988e-09
+      },
+      "name": "exact_null_direction",
+      "stored_background_exact_zero": true,
+      "stored_bg_mean_output_norm": 0.0,
+      "stored_delta": [
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "stored_dtype": "float32",
+      "stored_edit_rel_err": 0.0,
+      "stored_squared_norm_exact": {
+        "denominator": "1",
+        "numerator": "1"
+      }
+    }
+  ],
+  "zero_delta_svd": {
+    "col_norm_max_over_median": 0.0,
+    "effective_rank": 0.0,
+    "energy_frac_top_k": 0.0,
+    "frobenius_norm": 1e-09,
+    "left_vectors_top_k": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "right_vectors_top_k": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "row_norm_max_over_median": 0.0,
+    "singular_values_top_k": [
+      0.0,
+      0.0
+    ],
+    "stable_rank": 1.0,
+    "top_col_indices": [
+      0,
+      1
+    ],
+    "top_row_indices": [
+      0,
+      1
+    ]
+  }
+}

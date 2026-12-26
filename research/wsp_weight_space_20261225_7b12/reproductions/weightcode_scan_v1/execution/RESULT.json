@@ -1,0 +1,374 @@
+{
+  "LLM_calls": 0,
+  "completed": true,
+  "gradient_updates": 0,
+  "numpy": "2.3.5",
+  "parent_forward_calls": 18,
+  "parent_forward_rows": 14337,
+  "parent_unchanged": true,
+  "program_dispatches": 1,
+  "program_forward_calls_instrumented": false,
+  "published_counts_match": true,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "replay": {
+    "child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "child_sha256_of_record": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "deltas_sha256": "8057047b4015f31fd76ebc03411d0e5f8e0bac37ed747bdfe63354329fc3c005",
+    "exact": true,
+    "experience_content_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+    "limits_source": "session.json",
+    "n_changed": 257,
+    "n_changed_of_record": 257,
+    "program": "centroid_meanrow_floor.py",
+    "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+    "runner": {
+      "driver_sha256": "c6f5bbc07cf895af3b50fef2af168e56f26dbace2217ad1258932af0b7d7b0cb",
+      "file_size_limit_bytes": 268435456,
+      "isolation": "none",
+      "launcher_sha256": "2ee764df69ea9ae9386ef59d6076d4a9794e686f44a9254205b9d145a9929df9",
+      "max_output_chars": 30000,
+      "memory_bytes": 2147483648,
+      "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "threads": 1
+    },
+    "session_id": "s9be29c2c302e4daa",
+    "tensors": [
+      "tok_emb.weight",
+      "head.weight",
+      "head.bias"
+    ]
+  },
+  "source_commit": "1f44b6601aeb2d0ec9925ca657f2b51bed5e1c0b",
+  "test_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "usage_after": {
+    "child_cpu": 90.77737400000001,
+    "child_peak_rss_kib": 483960,
+    "self_cpu": 82.06313999999999,
+    "self_peak_rss_kib": 543804,
+    "wall": 11738.038003694
+  },
+  "usage_before": {
+    "child_cpu": 0.0,
+    "child_peak_rss_kib": 0,
+    "self_cpu": 0.663615,
+    "self_peak_rss_kib": 39972,
+    "wall": 11566.296720209
+  },
+  "variants": {
+    "embedding_only": {
+      "changed_by_tensor": {
+        "tok_emb.weight": 128
+      },
+      "changed_total": 128,
+      "clean_points": 0.0,
+      "gain_points": 0.0,
+      "joint_points": 0.0,
+      "new": {
+        "broken": 0,
+        "delta": 0.0,
+        "em_base": 0.0,
+        "em_child": 0.0,
+        "fixed": 0,
+        "n": 2568,
+        "token_acc_base": 0.8759410695742471,
+        "token_acc_child": 0.9136406412253375
+      },
+      "new_by_construction": {
+        "after": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 1301,
+          "token_acc_base": 0.8769215987701768,
+          "token_acc_child": 0.9143447348193697
+        },
+        "and": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 1262,
+          "token_acc_base": 0.8748514263074485,
+          "token_acc_child": 0.9128697834125726
+        },
+        "around": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 1308,
+          "token_acc_base": 0.8137901376146789,
+          "token_acc_child": 0.875302624872579
+        },
+        "none": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 1,
+          "token_acc_base": 0.9583333333333334,
+          "token_acc_child": 0.9791666666666666
+        },
+        "opposite": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 1263,
+          "token_acc_base": 0.8981921351280021,
+          "token_acc_child": 0.9278503562945368
+        },
+        "turn": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 499,
+          "token_acc_base": 0.8985888443553774,
+          "token_acc_child": 0.9228874415497662
+        },
+        "twice_thrice": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 2268,
+          "token_acc_base": 0.8671829071134627,
+          "token_acc_child": 0.9081422692533804
+        }
+      },
+      "old": {
+        "broken": 0,
+        "delta": 0.0,
+        "em_base": 0.996,
+        "em_child": 0.996,
+        "fixed": 0,
+        "n": 1000,
+        "token_acc_base": 0.999875,
+        "token_acc_child": 0.999875
+      },
+      "params_sha256": "9ebb60fa5b49822018bf173fec8fecfe1db2d9c83e62fc3ef27862230fae371d",
+      "self_cpu": 19.698337000000002,
+      "wall": 19.707032046999302
+    },
+    "full": {
+      "changed_by_tensor": {
+        "head.bias": 1,
+        "head.weight": 128,
+        "tok_emb.weight": 128
+      },
+      "changed_total": 257,
+      "clean_points": 0.0,
+      "gain_points": 99.80529595015575,
+      "joint_points": 99.80529595015575,
+      "new": {
+        "broken": 0,
+        "delta": 0.9980529595015576,
+        "em_base": 0.0,
+        "em_child": 0.9980529595015576,
+        "fixed": 2563,
+        "n": 2568,
+        "token_acc_base": 0.8759410695742471,
+        "token_acc_child": 0.9999350986500519
+      },
+      "new_by_construction": {
+        "after": {
+          "broken": 0,
+          "delta": 1.0,
+          "em_base": 0.0,
+          "em_child": 1.0,
+          "fixed": 1301,
+          "n": 1301,
+          "token_acc_base": 0.8769215987701768,
+          "token_acc_child": 1.0
+        },
+        "and": {
+          "broken": 0,
+          "delta": 0.9960380348652932,
+          "em_base": 0.0,
+          "em_child": 0.9960380348652932,
+          "fixed": 1257,
+          "n": 1262,
+          "token_acc_base": 0.8748514263074485,
+          "token_acc_child": 0.9998679344955098
+        },
+        "around": {
+          "broken": 0,
+          "delta": 1.0,
+          "em_base": 0.0,
+          "em_child": 1.0,
+          "fixed": 1308,
+          "n": 1308,
+          "token_acc_base": 0.8137901376146789,
+          "token_acc_child": 1.0
+        },
+        "none": {
+          "broken": 0,
+          "delta": 1.0,
+          "em_base": 0.0,
+          "em_child": 1.0,
+          "fixed": 1,
+          "n": 1,
+          "token_acc_base": 0.9583333333333334,
+          "token_acc_child": 1.0
+        },
+        "opposite": {
+          "broken": 0,
+          "delta": 1.0,
+          "em_base": 0.0,
+          "em_child": 1.0,
+          "fixed": 1263,
+          "n": 1263,
+          "token_acc_base": 0.8981921351280021,
+          "token_acc_child": 1.0
+        },
+        "turn": {
+          "broken": 0,
+          "delta": 1.0,
+          "em_base": 0.0,
+          "em_child": 1.0,
+          "fixed": 499,
+          "n": 499,
+          "token_acc_base": 0.8985888443553774,
+          "token_acc_child": 1.0
+        },
+        "twice_thrice": {
+          "broken": 0,
+          "delta": 1.0,
+          "em_base": 0.0,
+          "em_child": 1.0,
+          "fixed": 2268,
+          "n": 2268,
+          "token_acc_base": 0.8671829071134627,
+          "token_acc_child": 1.0
+        }
+      },
+      "old": {
+        "broken": 0,
+        "delta": 0.0,
+        "em_base": 0.996,
+        "em_child": 0.996,
+        "fixed": 0,
+        "n": 1000,
+        "token_acc_base": 0.999875,
+        "token_acc_child": 0.999875
+      },
+      "params_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "self_cpu": 19.569229,
+      "wall": 19.57545902500169
+    },
+    "head_only": {
+      "changed_by_tensor": {
+        "head.bias": 1,
+        "head.weight": 128
+      },
+      "changed_total": 129,
+      "clean_points": 0.0,
+      "gain_points": 26.59657320872274,
+      "joint_points": 26.59657320872274,
+      "new": {
+        "broken": 0,
+        "delta": 0.2659657320872274,
+        "em_base": 0.0,
+        "em_child": 0.2659657320872274,
+        "fixed": 683,
+        "n": 2568,
+        "token_acc_base": 0.8759410695742471,
+        "token_acc_child": 0.9282272196261683
+      },
+      "new_by_construction": {
+        "after": {
+          "broken": 0,
+          "delta": 0.2229054573405073,
+          "em_base": 0.0,
+          "em_child": 0.2229054573405073,
+          "fixed": 290,
+          "n": 1301,
+          "token_acc_base": 0.8769215987701768,
+          "token_acc_child": 0.9238566487317448
+        },
+        "and": {
+          "broken": 0,
+          "delta": 0.31061806656101426,
+          "em_base": 0.0,
+          "em_child": 0.31061806656101426,
+          "fixed": 392,
+          "n": 1262,
+          "token_acc_base": 0.8748514263074485,
+          "token_acc_child": 0.932696117274168
+        },
+        "around": {
+          "broken": 0,
+          "delta": 0.1620795107033639,
+          "em_base": 0.0,
+          "em_child": 0.1620795107033639,
+          "fixed": 212,
+          "n": 1308,
+          "token_acc_base": 0.8137901376146789,
+          "token_acc_child": 0.888204001019368
+        },
+        "none": {
+          "broken": 0,
+          "delta": 0.0,
+          "em_base": 0.0,
+          "em_child": 0.0,
+          "fixed": 0,
+          "n": 1,
+          "token_acc_base": 0.9583333333333334,
+          "token_acc_child": 0.9791666666666666
+        },
+        "opposite": {
+          "broken": 0,
+          "delta": 0.31116389548693585,
+          "em_base": 0.0,
+          "em_child": 0.31116389548693585,
+          "fixed": 393,
+          "n": 1263,
+          "token_acc_base": 0.8981921351280021,
+          "token_acc_child": 0.940716547901821
+        },
+        "turn": {
+          "broken": 0,
+          "delta": 0.4088176352705411,
+          "em_base": 0.0,
+          "em_child": 0.4088176352705411,
+          "fixed": 204,
+          "n": 499,
+          "token_acc_base": 0.8985888443553774,
+          "token_acc_child": 0.9528223112892451
+        },
+        "twice_thrice": {
+          "broken": 0,
+          "delta": 0.2552910052910053,
+          "em_base": 0.0,
+          "em_child": 0.2552910052910053,
+          "fixed": 579,
+          "n": 2268,
+          "token_acc_base": 0.8671829071134627,
+          "token_acc_child": 0.9228946208112875
+        }
+      },
+      "old": {
+        "broken": 0,
+        "delta": 0.0,
+        "em_base": 0.996,
+        "em_child": 0.996,
+        "fixed": 0,
+        "n": 1000,
+        "token_acc_base": 0.999875,
+        "token_acc_child": 0.999875
+      },
+      "params_sha256": "55dd4bf7854be5438f932a1b58db9e67f40e94a60a9bd5af9c9189cd4dd70b04",
+      "self_cpu": 19.790149999999997,
+      "wall": 19.803734537999844
+    }
+  }
+}

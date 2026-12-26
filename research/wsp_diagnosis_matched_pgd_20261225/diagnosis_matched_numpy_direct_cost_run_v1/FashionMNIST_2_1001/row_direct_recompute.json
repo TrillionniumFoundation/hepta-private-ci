@@ -1,0 +1,169 @@
+{
+  "case": "FashionMNIST_2_1001",
+  "domain": "row",
+  "rows": [
+    2
+  ],
+  "fit": {
+    "mu": 719.6536007588644,
+    "iterations": 52,
+    "initial_mu_bracket": [
+      661.5428816910737,
+      1205.025413007887
+    ],
+    "final_mu_bracket": [
+      719.6536007588643,
+      719.6536007588644
+    ],
+    "exact_shift_condition_upper": {
+      "numerator": "11110662917449668",
+      "denominator": "6330140016041909"
+    },
+    "zero_radius": false,
+    "model_BP": 0,
+    "CPU_seconds": 0.0009559659999998082,
+    "wall_seconds": 0.002522279000004346
+  },
+  "continuous_J_exact": {
+    "numerator": "41982135029920867531858029854035628848540305016814330738869",
+    "denominator": "9807971461541688693493420973761978775159930381975053926400"
+  },
+  "continuous_LB_exact": {
+    "numerator": "1741637503626524927756923325073091649475737289116657856537822615282508707013564511",
+    "denominator": "406885712690558343098395614053662744140657019317142365769831228095866454671360000"
+  },
+  "continuous_gap_exact": {
+    "numerator": "95968614214404240716481797928564046094870881127346159356273358301089",
+    "denominator": "406885712690558343098395614053662744140657019317142365769831228095866454671360000"
+  },
+  "stored_F32_J_exact": {
+    "numerator": "142241005436876847705481439227807648281",
+    "denominator": "33230699894622896822595176507008614400"
+  },
+  "physical_cap_LB_exact": {
+    "numerator": "1741626689397707329072156961906047846298056271163313552670857872428715193581410399",
+    "denominator": "406885712690558343098395614053662744140657019317142365769831228095866454671360000"
+  },
+  "stored_physical_gap_exact": {
+    "numerator": "10804080730805484564248503406701624130965328719056936886237920578392270596001",
+    "denominator": "406885712690558343098395614053662744140657019317142365769831228095866454671360000"
+  },
+  "serialization": {
+    "effective_norm2_exact": {
+      "numerator": "415438840894361",
+      "denominator": "1152921504606846976"
+    },
+    "rounding_error2_exact": {
+      "numerator": "9528178102936640515479713",
+      "denominator": "21778071482940061661655974875633165533184"
+    },
+    "rounding_error_upper": 2.091679903289332e-08,
+    "effective_norm_float": 0.01898251182183277,
+    "effective_norm_interval_exact": [
+      {
+        "numerator": "5874795818798910138751623",
+        "denominator": "309485009821345068724781056"
+      },
+      {
+        "numerator": "717139741944870225917",
+        "denominator": "37778931862957161709568"
+      }
+    ],
+    "unchanged_rows_exact": true,
+    "actual_physical_cap_verified": true,
+    "F32_weight_sha256": "8f4870177934feda6a460de6e01efb4aed6d1bdcd6d571363c19aa607283b4e3"
+  },
+  "full_tensor_byte_gate": {
+    "all_four_tensor_bytes_equal_to_same_domain_direct": true,
+    "all_four_tensor_bytes_equal_to_source": false,
+    "candidate_tensor_identity": "280e98a7030bde5c43ab694264401730b3e7a576558168336d75324e0e24089e",
+    "reference_tensor_identity": "280e98a7030bde5c43ab694264401730b3e7a576558168336d75324e0e24089e",
+    "source_tensor_identity": "729f867d47f0e3808cd4435cdcd5e8b8d1cc4137822900c33fad77628f5f9bd4",
+    "tensor_checks": {
+      "classifier.bias": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "f2372a121306531f9d21435c8f1ace0de4c8c811c47cb789b8993671fd599065",
+        "reference_SHA256": "f2372a121306531f9d21435c8f1ace0de4c8c811c47cb789b8993671fd599065",
+        "equal": true
+      },
+      "classifier.weight": {
+        "shape": [
+          10,
+          32
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "8f4870177934feda6a460de6e01efb4aed6d1bdcd6d571363c19aa607283b4e3",
+        "reference_SHA256": "8f4870177934feda6a460de6e01efb4aed6d1bdcd6d571363c19aa607283b4e3",
+        "equal": true
+      },
+      "features.1.bias": {
+        "shape": [
+          32
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "6f89bc0231e63292bc27d9f138984f378546bf01e07e649e39557ff04cbb6c8c",
+        "reference_SHA256": "6f89bc0231e63292bc27d9f138984f378546bf01e07e649e39557ff04cbb6c8c",
+        "equal": true
+      },
+      "features.1.weight": {
+        "shape": [
+          32,
+          784
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "e3bf79a363d7638ee49c8853ec9ead5aa1f9f8f97ddd2d81e6250a0673b76441",
+        "reference_SHA256": "e3bf79a363d7638ee49c8853ec9ead5aa1f9f8f97ddd2d81e6250a0673b76441",
+        "equal": true
+      }
+    },
+    "unchanged_bias_and_feature_tensor_bytes": true,
+    "artifact_container_bytes_not_claimed_identical": true,
+    "allowed_reference_menu": [
+      "same_domain_retained_direct",
+      "source"
+    ],
+    "new_forward_calls": 0
+  },
+  "same_all_four_tensor_bytes_as_new_PGD": true,
+  "quality_cache_reuse_allowed": true,
+  "quality": "retained-v2 F32 prediction audit identical",
+  "quality_source_SHA256": "a6d515ea33dd9ca97f02e3432abfc2fba4e1d8396b433cffd1da2c1fc98ace5b",
+  "new_prediction_or_test_array_reads": 0,
+  "new_model_calls": 0,
+  "original_choice_retained": {
+    "selected": "source",
+    "accepted": false,
+    "numerically_eligible": true,
+    "BA_gain_exact": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "worst_recall_loss_exact": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "logical_validation_budget": 2,
+    "logical_menu": [
+      "source",
+      "final"
+    ],
+    "test_used": false,
+    "selected_state": "source",
+    "selected_weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9"
+  },
+  "artifact": "row_direct_recompute.npz",
+  "artifact_SHA256": "57116b95d53ec1218c15b048748256237444c0f72948960c13353896f9cffdb9",
+  "full_state_artifact": "row_direct_recompute_full_state.npz",
+  "full_state_artifact_SHA256": "6afef81d93ba4725957af8e40f715ed7084b064147fa120a7851708d0736c220",
+  "verification": {
+    "CPU_seconds": 0.02888244899999992,
+    "wall_seconds": 0.02998949100037862
+  },
+  "save_reload": {
+    "CPU_seconds": 0.003390573000000119,
+    "wall_seconds": 0.006569731000126922
+  }
+}

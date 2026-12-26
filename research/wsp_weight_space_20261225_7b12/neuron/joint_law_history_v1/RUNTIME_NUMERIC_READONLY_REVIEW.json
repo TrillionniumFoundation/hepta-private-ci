@@ -1,0 +1,67 @@
+{
+  "execution_counts": {
+    "DP": 0,
+    "model": 0,
+    "native": 0,
+    "new_worlds": 0,
+    "solver": 0,
+    "synthetic_qualification": 0
+  },
+  "files": {
+    "data.py": {
+      "bytes": 2771,
+      "sha256": "2342613344af2f93d07aa13de86f5738aa00c87e1616e40e8ba791f6e49ec8ea"
+    },
+    "hull_core.py": {
+      "bytes": 9191,
+      "sha256": "edef487dcbdcdb7687d2b3fbb0a6c233452b3320261124605f767165d0b73ac9"
+    },
+    "pmf.py": {
+      "bytes": 4911,
+      "sha256": "07450e9bf9a7eec083974cc4bd6b43b8e546c6c6e26734524f623cdb606696fe"
+    },
+    "qualification.py": {
+      "bytes": 5023,
+      "sha256": "12d2c111842eeaa4454dce9083878f35465853c105c99064e792b4682d96e97e"
+    },
+    "reference.py": {
+      "bytes": 5335,
+      "sha256": "9837aa2bb472f5242ecfe0be59709c856f14fa679d997b942c48f116b6bb1ad2"
+    }
+  },
+  "findings": [
+    {
+      "conclusion": "For child vector (v0,v1), component edge weights give theta*p0*v0+(1-theta)*p1*v1: the unnormalized Bayes continuation value. Observations distinguish branches, so branch maxima sum. One shared action is selected by action_at; component never selects actions in PMF replay.",
+      "topic": "common-policy recursion"
+    },
+    {
+      "conclusion": "Union of branch-envelope breakpoints partitions [0,1]. Every branch is affine on each open cell; summing active vectors and one current call cost gives a genuine Cartesian policy-tree vector. Continuity gives endpoint equality. Independent full-Cartesian membership plus endpoint inequalities checks all-theta value equality.",
+      "topic": "noncartesian branch sum"
+    },
+    {
+      "conclusion": "upper stores value envelopes, not tie policies. Removing isolated-point-optimal vectors preserves values, but retained vectors must not be used as arbitrary policy traces. Current code re-evaluates every legal action at each actual posterior with strict > in sorted action order, including explicit endpoints. PMF recursively uses this common selector. Future native adapters must preserve this distinction.",
+      "topic": "ties and point-only vectors"
+    },
+    {
+      "conclusion": "Physical fees appear once in terminal reward; edges do not charge them again. Terminal and continuation each subtract current c once. PMF adds one call per decision including terminal; metrics adds frozen prefix calls separately. Compiler value equals fixed_eta_lower_bound + eta/4 + c*prior_calls for c=1/100. Existing pure qualification uses prior_calls=0.",
+      "topic": "fees and calls"
+    },
+    {
+      "conclusion": "Bayes uses theta*p0/(theta*p0+(1-theta)*p1), skipping only zero mixture mass. Both component PMFs replay the same controller. Off-prior zero-mixture histories use frozen theta=0 completion independent of component. This is one hidden episode law, not a new law each step.",
+      "topic": "law posterior"
+    },
+    {
+      "conclusion": "Matching fee/tick/state/legal/ordered children, probabilities, topological indices and both deterministic prefixes are checked. These are two exposed conditional laws on one 396-node history graph, not two identified 33-state transition kernels. Secondary reuse for planning is explicit; no heldout claim remains.",
+      "topic": "input scope"
+    }
+  ],
+  "limits": [
+    "driver, launcher, budget hierarchy, final source freeze and failure persistence are not reviewed here; this is not execution approval",
+    "No synthetic check, actual DP, model/gradient/native call or new world was run",
+    "All-theta certificate concerns exact fixed-eta depth<=2 values in the frozen history domain, not full stochastic NDU optimality or generalization",
+    "Stored result/intermediate bit limits and source counters do not prove global wall/RSS bounds; separate frozen execution limits remain necessary"
+  ],
+  "review_mode": "read source and independent algebra; no module imports or qualification execution",
+  "schema": "hepta-joint-two-law-history-readonly-review-v1",
+  "status": "no_identified_blocking_defect_in_reviewed_draft"
+}

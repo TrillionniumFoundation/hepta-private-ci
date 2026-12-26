@@ -1,0 +1,58 @@
+{
+  "schema": "hepta-coolmc-precision-local-qualification-v1",
+  "source_sha256": "726dac737609b5feaec6c625608de069c1383f096af30c6a679605b31851a9f6",
+  "cases": [
+    {
+      "case": "goal",
+      "exact_initial": "1",
+      "graph": {
+        "unknown_states": 0,
+        "no_goal_path_states": 0,
+        "exact_residual_zero": true
+      }
+    },
+    {
+      "case": "closed_loop",
+      "exact_initial": "0",
+      "graph": {
+        "unknown_states": 0,
+        "no_goal_path_states": 1,
+        "exact_residual_zero": true
+      }
+    },
+    {
+      "case": "mixed",
+      "exact_initial": "1/2",
+      "graph": {
+        "unknown_states": 1,
+        "no_goal_path_states": 1,
+        "exact_residual_zero": true
+      }
+    },
+    {
+      "case": "retry",
+      "exact_initial": "1",
+      "graph": {
+        "unknown_states": 1,
+        "no_goal_path_states": 0,
+        "exact_residual_zero": true
+      }
+    },
+    {
+      "case": "coupled",
+      "exact_initial": "1/3",
+      "graph": {
+        "unknown_states": 2,
+        "no_goal_path_states": 1,
+        "exact_residual_zero": true
+      }
+    }
+  ],
+  "counts": {
+    "fraction_linear_solve_attempts": 5,
+    "fraction_linear_solve_completed": 5
+  },
+  "CPU_seconds": 0.0002996540000000103,
+  "network_forwards": 0,
+  "Storm_calls": 0
+}

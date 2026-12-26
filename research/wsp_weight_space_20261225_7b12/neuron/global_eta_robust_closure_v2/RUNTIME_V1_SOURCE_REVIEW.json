@@ -1,0 +1,83 @@
+{
+  "files": {
+    "BINDING_DIFF.txt": {
+      "bytes": 1742,
+      "sha256": "1d47e42fbbbae64c3abda7de73f400d0ee678b1eb8c598aacbee6eb3bf027e5f"
+    },
+    "INPUTS.json": {
+      "bytes": 9644,
+      "sha256": "299db6958b56b66a14ad333f641ae822a0eacf6212b86c9dc736fe128674f664"
+    },
+    "MATHEMATICS.zh.md": {
+      "bytes": 5275,
+      "sha256": "b0438cfe5843a97abae382825fcace299f0fd7a5929d69880d821cd8420ffb07"
+    },
+    "PRE_EXECUTION_BINDING_REVISION.json": {
+      "bytes": 371,
+      "sha256": "2a07415f10bb8e8d05836ba2ea8478307f72a89f1147a333626c4c236316691c"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1118,
+      "sha256": "f8715e59386bca3592f2b369942c643cffd3ef3107fccfc32429c31cadf3dbad"
+    },
+    "SOURCE_FREEZE.initial.json": {
+      "bytes": 969,
+      "sha256": "2ce3e5ced03b58e13da06cec11f0c05e2738dd018680a3de68ff99774e24dfef"
+    },
+    "audit.initial.py": {
+      "bytes": 15248,
+      "sha256": "30e67a2cceef1492baadb17f169a76607e4413c5bb89c13fbfdff833448a6bbe"
+    },
+    "audit.py": {
+      "bytes": 16512,
+      "sha256": "e347518859cdbe195e925f7321d3ad0bb16a7434c3ecb27e9c830d2d99419c4d"
+    },
+    "evidence_decode.py": {
+      "bytes": 2190,
+      "sha256": "2ff01632e14d5eeb8b445e70551fa7db2a92589b12f89866c968e4c58aa17515"
+    },
+    "run_once.py": {
+      "bytes": 3380,
+      "sha256": "d10c59bc6d39aa09e67b9a1471404b8b9d0c0f705597861d9735f3668d11dfb9"
+    }
+  },
+  "freeze": {
+    "bytes": 1545,
+    "sha256": "10bb08175816c21459166ae363b2b80b7b7fedea92ee4906b2667689d162ef7b"
+  },
+  "implementation": {
+    "PMFs": "Strict canonical reduced fractions, positive probability, ordered unique atoms and1..7calls. Exact sorted tail integration. Four old global/E6 PMFs plus six saved complete controller PMFs are checked. Quality gates remain separate from unconstrained optimum.",
+    "completion": "Create-only intent,15/20CPU,25alarm/30outer,1GiBAS and bounded output. Parent completion requiresexit0 and identical RESULT/SUMMARY with completed true. Result-write failure resets false; hard kill/persistence failure remainsunknown.",
+    "identity": "Original exact input/source/protocol, official COLLECTED observation,25-member archive,396nodes/437edges/833fraction entries, same fee keys/row sums/source provenance are pinned. Existing42merged-posterior equalities are not independently recomputed.",
+    "upper": "276complete eta scores and109296legal action bytes checked against92fees and complete loss knots. Selected maximum and policy hash are exact. No new per-node Bellman certificate or repricing is claimed."
+  },
+  "mathematics": {
+    "CVaR_mixture_scope": "CVaR is concave as a functional of mixed distributions via infimum of affine threshold objectives; this differs from convexity on coupled random variables.",
+    "all_theta_witness": "Correct conditional certificate. Same maximum loss eta with each component mass at least1/20 implies mixture CVaR95 exactly eta for every theta. Mean and calls are affine; endpoint J inequalities then prove the common-policy lower bound. Code checks the tail condition explicitly.",
+    "finite_eta_upper": "Correct. Each fixed pure policy is affine between common terminal-loss knots. Max over policies is convex piecewise affine there; maximum on the interval is at an endpoint. Exterior slopes have the stated signs. Fixed-eta linearity also bounds root randomized policies. Merged-state sufficiency remains tied to original exact closure execution.",
+    "robust_upper": "Correct. theta=1 is allowed, so every common-history or randomized policy worst-law value is at most learned-law value and the reused known-law upper. No minimax exchange or endpoint-minimum assumption is needed."
+  },
+  "requested_fix": [
+    {
+      "file": "run_once.py",
+      "issue": "answer sets actual_audit_dispatches=1 before openingstdout/stderr and before subprocess.run. A pre-open or Popen failure could therefore report exactone with zero actual dispatches.",
+      "resolution_required": "Initialize nullable/bounds[0,1]; set exactone only after returned subprocess evidence, or exactzero when independently proven before spawn. The scientific completion gate itself is already conservative.",
+      "severity": "failure accounting"
+    }
+  ],
+  "schema": "wsp.global-eta-robust-source-review.v1",
+  "scope": [
+    "one exposed first-world two-law finite conditional graph",
+    "original known-law exact execution reused, not independent repricing",
+    "hard budgets,177pooled quality,parameter feasibility and production remainopen"
+  ],
+  "type": "independent read-only source review before observed dispatch",
+  "verdict": "No identified numerical or false-scientific-acceptance blocker; dispatch counter fix requested before execution.",
+  "verification": {
+    "Python_AST": 4,
+    "RUN_INTENT_and_RESULT_absent_at_read": true,
+    "file_pins": 10,
+    "new_DP_Actor_probability_gradient_native_VM_solver": 0,
+    "no_audit_execution": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "fresh512-pre-entropy-readonly-review-v1",
+  "reviewed_utc_date": "2026-12-25",
+  "source_identities": {
+    "PROTOCOL.json": {
+      "bytes": 4196,
+      "sha256": "cb10ed15dfca6256dae4dfa66985c95c5404a74f1f82cdb23feed8daddd7c36e"
+    },
+    "inputs.py": {
+      "bytes": 5293,
+      "sha256": "1e68c504b9a2fd1445c7b592ecd8e21bdcc5227e8dbec0093c15275aa770c0f3"
+    },
+    "worlds.py": {
+      "bytes": 9905,
+      "sha256": "db230a3ad99864a02073eb68b2902dae344953fe4a19e98d540d84fb5817a73f"
+    },
+    "statistics.py": {
+      "bytes": 6535,
+      "sha256": "299023096d98632d9f032505e0730f273689005c5134e6766791001551e8cfdf"
+    },
+    "run.py": {
+      "bytes": 6671,
+      "sha256": "ef897b76a4f6bf0278c31bed158ae57e42ba8670e41e924aceaa6bb66d3c9184"
+    }
+  },
+  "blocking_scientific_error_identified": false,
+  "known_nonblocking_issue": {
+    "identifier": "failure_result_output_quota",
+    "file": "run.py",
+    "locations": [
+      35,
+      113
+    ],
+    "finding": "A total-output quota failure may prevent saving the final error RESULT with the same Evidence.save quota.",
+    "reported_before_entropy": true,
+    "source_modified_by_reviewer": false,
+    "live_run_instruction": "Preserve frozen source, original tape and partial output; no redraw."
+  },
+  "closed_issues": [
+    "Missing qualification_fixture identity",
+    "Ambiguous target population for 96 comparisons"
+  ],
+  "contract": {
+    "formal_population_target": "pooled equal IID/OOD mixture only",
+    "scalar_one_sided_comparisons": 96,
+    "domain_inference": "descriptive only",
+    "population_cvar_or_ndu_guarantee": false,
+    "bootstrap_replicates": 4000,
+    "bootstrap": "paired stratified approximate marginal percentile intervals",
+    "exact_log_upper": 8,
+    "dyadic_square_root": "upward"
+  },
+  "ordered_checks": {
+    "source_and_concrete_parameter_family_before_entropy": true,
+    "history_and_generator_support_bound_before_entropy": true,
+    "original_177_qualification_before_entropy": true,
+    "tape_fsync_before_sampling": true,
+    "all_publics_before_graphs": true,
+    "all_graphs_before_edited_policies": true,
+    "all_actions_before_independent_pmfs": true
+  },
+  "limits": {
+    "cpu_soft_seconds": 540,
+    "cpu_hard_seconds": 560,
+    "per_world_augmented_states": 32768,
+    "total_augmented_states": 524288,
+    "completion_within_limits_proven": false
+  },
+  "additional_dependency": {
+    "name": "ndu_ray_search/evaluate.py",
+    "sha256": "c44e9c1d2c7df00d2ff1e492a150fab2fbfa9e1596882f9595b06ac504f0935a",
+    "functions_read": [
+      "load_candidates"
+    ]
+  },
+  "reviewer_actions": {
+    "entropy_calls": 0,
+    "world_samples": 0,
+    "actor_calls": 0,
+    "teacher_calls": 0,
+    "bootstrap_runs": 0,
+    "sweep_runs": 0,
+    "root_file_modifications": 0
+  },
+  "run_status": "Main thread later reported starting the frozen run; this receipt does not claim completion or successful results.",
+  "artifact_write_failure": {
+    "observed": true,
+    "reason": "Shared workspace disk full while first writing the narrative; failed file was empty; retry followed main-thread relocation of its own code. No scientific run was repeated."
+  }
+}

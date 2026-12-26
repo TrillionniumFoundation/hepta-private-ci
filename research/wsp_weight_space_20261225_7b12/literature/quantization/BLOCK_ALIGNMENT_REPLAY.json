@@ -1,0 +1,296 @@
+{
+  "schema": "wsp.block-alignment-mechanism-replay.v1",
+  "completed": true,
+  "author_commit": "92bf7bf72f24d52fa289c685f18faeb37917eea5",
+  "gguf_commit": "5090ef2882aa8c665218b633b840ef48afd186c0",
+  "sources": {
+    "author/src/wsp/gguf_patch.py": {
+      "bytes": 10512,
+      "sha256": "adefb300b37a17b01fecf06a11bccf1ab513109e669fd2db69f062519529959a",
+      "git_blob": "f75a9a7a471ff8fcb88d4290a3f094708597b9e4"
+    },
+    "gguf/gguf-py/gguf/quants.py": {
+      "bytes": 73179,
+      "sha256": "466a8e7219b00bf9744fa09d34072aafe36174f6a22a0f3b9b80d9ae3618c133",
+      "git_blob": "4d0159af46d68f2f9e083156b51e4c1f9a42a1ba"
+    },
+    "gguf/gguf-py/gguf/constants.py": {
+      "bytes": 328525,
+      "sha256": "07aa33b9671407e91ee624983a7444abb60aa7833a340e73feb42d10f756636a",
+      "git_blob": "4b9c42bd410dfa4c0cb9c195bc78ed53cfc1c3aa"
+    },
+    "gguf/gguf-py/gguf/lazy.py": {
+      "bytes": 11989,
+      "sha256": "90bd94c9d619368de61d94cc4302cb936ca6cb17a29c36bbf973fef86617000f",
+      "git_blob": "3aa10ec5e3d58a0576e6732e821bd1b2dd438e7e"
+    },
+    "executed_author_fragment": {
+      "bytes": 1350,
+      "sha256": "a1f2c6819e9c4a92241cd79d81a9e9a0efecf75368fe5c6ce30b7c466d6053fb",
+      "git_blob": "b90d787c4b5f9826325f65877712c4a1c867993a"
+    }
+  },
+  "script": {
+    "bytes": 10234,
+    "sha256": "31e6dd5200a6f5bbe1e573336d528134ec7f2b28b3d10ad830992335edb63d3c",
+    "git_blob": "1b5b0b8be6d09b641b290429eb2cb6979956fda1"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "seed": 20261225,
+  "results": [
+    {
+      "width": 256,
+      "rows": 16,
+      "edited_neurons": 32,
+      "quantizer": "Q4_0",
+      "quantizer_backend": "pinned upstream gguf-py, no llama-quantize subprocess",
+      "scattered": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.39782806646658,
+        "cosine": 0.9983621602395785,
+        "projection_retention": 1.000029271911069,
+        "collateral_to_signal": 0.05730530421633039,
+        "unedited_entries_changed": 3149,
+        "unedited_entries": 3584,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 128,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 5.364418029785156e-07
+      },
+      "aligned": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.366057910423283,
+        "cosine": 0.9999999804797763,
+        "projection_retention": 1.000029271911069,
+        "collateral_to_signal": 0.0,
+        "unedited_entries_changed": 0,
+        "unedited_entries": 3584,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 0,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 0.06714073568582535
+      }
+    },
+    {
+      "width": 256,
+      "rows": 16,
+      "edited_neurons": 32,
+      "quantizer": "Q4_1",
+      "quantizer_backend": "pinned upstream gguf-py, no llama-quantize subprocess",
+      "scattered": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.401756963927227,
+        "cosine": 0.9984075166777836,
+        "projection_retention": 1.0002772623818215,
+        "collateral_to_signal": 0.05648945181042417,
+        "unedited_entries_changed": 3423,
+        "unedited_entries": 3584,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 128,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 4.76837158203125e-07
+      },
+      "aligned": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.366057910423283,
+        "cosine": 0.9999999804797763,
+        "projection_retention": 1.000029271911069,
+        "collateral_to_signal": 0.0,
+        "unedited_entries_changed": 0,
+        "unedited_entries": 3584,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 0,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 0.1048940122127533
+      }
+    },
+    {
+      "width": 256,
+      "rows": 16,
+      "edited_neurons": 32,
+      "quantizer": "Q8_0",
+      "quantizer_backend": "pinned upstream gguf-py, no llama-quantize subprocess",
+      "scattered": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.365019752143077,
+        "cosine": 0.9999818752989301,
+        "projection_retention": 0.9999575584973225,
+        "collateral_to_signal": 0.006016859123487568,
+        "unedited_entries_changed": 3557,
+        "unedited_entries": 3584,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 128,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 4.76837158203125e-07
+      },
+      "aligned": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.364669199950452,
+        "cosine": 0.999999977639608,
+        "projection_retention": 0.9999575584973225,
+        "collateral_to_signal": 0.0,
+        "unedited_entries_changed": 0,
+        "unedited_entries": 3584,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 0,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 0.005243878811597824
+      }
+    },
+    {
+      "width": 1024,
+      "rows": 16,
+      "edited_neurons": 32,
+      "quantizer": "Q4_0",
+      "quantizer_backend": "pinned upstream gguf-py, no llama-quantize subprocess",
+      "scattered": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.507192165047652,
+        "cosine": 0.992764995010044,
+        "projection_retention": 1.000029271911069,
+        "collateral_to_signal": 0.12095202333176455,
+        "unedited_entries_changed": 14120,
+        "unedited_entries": 15872,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 512,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 2.384185791015625e-06
+      },
+      "aligned": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.366057910423283,
+        "cosine": 0.9999999804797763,
+        "projection_retention": 1.000029271911069,
+        "collateral_to_signal": 0.0,
+        "unedited_entries_changed": 0,
+        "unedited_entries": 15872,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 0,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 0.14011555910110474
+      }
+    },
+    {
+      "width": 1024,
+      "rows": 16,
+      "edited_neurons": 32,
+      "quantizer": "Q4_1",
+      "quantizer_backend": "pinned upstream gguf-py, no llama-quantize subprocess",
+      "scattered": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.50458158576644,
+        "cosine": 0.9928270592605013,
+        "projection_retention": 0.9999579515136573,
+        "collateral_to_signal": 0.12040471042945694,
+        "unedited_entries_changed": 15187,
+        "unedited_entries": 15872,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 512,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 1.7881393432617188e-06
+      },
+      "aligned": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.366057910423283,
+        "cosine": 0.9999999804797763,
+        "projection_retention": 1.000029271911069,
+        "collateral_to_signal": 0.0,
+        "unedited_entries_changed": 0,
+        "unedited_entries": 15872,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 0,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 0.19673587381839752
+      }
+    },
+    {
+      "width": 1024,
+      "rows": 16,
+      "edited_neurons": 32,
+      "quantizer": "Q8_0",
+      "quantizer_backend": "pinned upstream gguf-py, no llama-quantize subprocess",
+      "scattered": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.366230983548654,
+        "cosine": 0.9999193329563649,
+        "projection_retention": 0.9999575584973225,
+        "collateral_to_signal": 0.01270020464430539,
+        "unedited_entries_changed": 15757,
+        "unedited_entries": 15872,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 512,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 1.7881393432617188e-06
+      },
+      "aligned": {
+        "edit_frobenius": 19.365490667472873,
+        "quantized_edit_frobenius": 19.364669199950452,
+        "cosine": 0.999999977639608,
+        "projection_retention": 0.9999575584973225,
+        "collateral_to_signal": 0.0,
+        "unedited_entries_changed": 0,
+        "unedited_entries": 15872,
+        "untouched_blocks_byte_changed": 0,
+        "mixed_blocks": 0,
+        "matched_noop_comparison": "quantize(base[:,permutation]) before edit; no use of permuted previously quantized weights",
+        "permutation_noop_forward_max_abs_vs_original_quantized": 0.010390222072601318
+      }
+    }
+  ],
+  "arithmetic_scope": {
+    "swiglu_synthetic_forward": [
+      {
+        "dtype": "float64",
+        "permutation_max_absolute_difference": 8.881784197001252e-15,
+        "permutation_bitwise_identical": false,
+        "up_down_gauge_max_absolute_difference": 2.6645352591003757e-15,
+        "up_down_gauge_bitwise_identical": false
+      },
+      {
+        "dtype": "float32",
+        "permutation_max_absolute_difference": 1.9073486328125e-06,
+        "permutation_bitwise_identical": false,
+        "up_down_gauge_max_absolute_difference": 1.430511474609375e-06,
+        "up_down_gauge_bitwise_identical": false
+      }
+    ],
+    "explicit_F32_reduction": {
+      "original": 0.0,
+      "permuted": 1.0,
+      "inputs": [
+        16777216,
+        1,
+        -16777216
+      ],
+      "scope": "sequential rounded reduction, not a claim about every BLAS kernel"
+    },
+    "nonhomogeneous_activation_counterexamples": {
+      "scale": 2.0,
+      "input_grid": [
+        -2.0,
+        -1.0,
+        -0.5,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "GELU_max_abs_gelu_scaled_over_scale_minus_gelu": 0.13590512198327787,
+      "tanh_max_abs_tanh_scaled_over_scale_minus_tanh": 0.4643629302062834
+    },
+    "transfer_rule": "SwiGLU up/down gauge leaves the nonlinear gate unchanged; it does not authorize scaling the argument of GELU or tanh."
+  },
+  "actual_checkpoint_weights_used": false,
+  "fresh_LLM_responses": 0,
+  "production_mutations": 0,
+  "neural_optimizer_steps": 0,
+  "model_quality_improvement_claimed": false,
+  "uncovered": [
+    "GGUF K-quant superblocks",
+    "BitsAndBytes double quantization",
+    "actual large-model quality",
+    "Pocket4 or Hepta quantized checkpoint deployment"
+  ],
+  "wall_seconds": 0.13860561399997096,
+  "cpu_seconds": 0.13860683399999996
+}

@@ -1,0 +1,49 @@
+{
+  "counters": {
+    "new_alpha_compilations": 0,
+    "new_model_calls": 0,
+    "new_native_calls": 0,
+    "new_training_or_dual_gradients": 0,
+    "new_worlds": 0
+  },
+  "findings": {
+    "absolute_33_term_sum_maximum": "792 * 2^48 < 2^63",
+    "atomic_rejection_requires": "immutable disjoint input buffers and output extent enforced by owner/ABI",
+    "canonical_endpoint_words": "physical binary64 equals scaled / 2^48; exponent 975..1027 and aligned significand; positive zero only",
+    "cross_strict_upper": "25 * 2^48 < 2^53",
+    "digest_scope": "native checks fixed profile and nonzero digest words; adapter must hash actual payloads",
+    "early_leaf_scope": "mask49 at tick<6 rejected; three early depth2 roots valid, later truncated leaf execution needs explicit contract",
+    "interval_corners": "nonnegative belief and signed coefficient endpoints handled correctly",
+    "max_enclosure": "max lower and max upper enclose exact max; returned endpoint argmax indices are not exact argmax certificates",
+    "quotient_maximum": "24 * 2^48 < 2^53",
+    "rounding": "nonzero remainder increments magnitude iff upper != negative; signed floor and ceil correct",
+    "tail_strict_upper": "tail < 2 * 2^48 = 2^49",
+    "validation_before_write": true
+  },
+  "mathematical_blockers_found": false,
+  "real_artifact_qualification_pending": true,
+  "review_kind": "independent source arithmetic and validation review; no native or model execution",
+  "schema": "hepta-alpha33-native-dot-readonly-review-v2",
+  "source_pins": {
+    "dot_contract.py": {
+      "bytes": 6533,
+      "sha256": "609aa809b7d81393ffe7339bb0445431b7a954d6a9a32fbd32d2e920b6b9d907"
+    },
+    "endpoint_codec.py": {
+      "bytes": 3572,
+      "sha256": "fd930370a0c5ce8de0188b2ad7689d50ba840ce92075e594e507dab1d7a7a90a"
+    },
+    "generate_dot_hia.py": {
+      "bytes": 10330,
+      "sha256": "8e8e8d91fbdc7dc4f2d20f52ed9cef7f29476384c442bfdc0bc4de04c9929375"
+    }
+  },
+  "text_correction": {
+    "additional_experiments": 0,
+    "change": "2*2^48 equals 2^49. The actual tail is strictly below this shared bound. Source, experiments and conclusion unchanged.",
+    "superseded_review": {
+      "bytes": 1946,
+      "sha256": "af90a63e081126b6569e655b410702bf4751022218915513157748e4288ab9f2"
+    }
+  }
+}

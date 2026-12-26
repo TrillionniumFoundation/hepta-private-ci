@@ -1,0 +1,259 @@
+{
+  "closure_complete_for_all_static_import_nodes": true,
+  "dynamic_module_helper": "io_tools.module is unchanged, retained for source fidelity, and not called by this fixed driver dependency path.",
+  "includes_delayed_imports": true,
+  "modules": {
+    "codec": {
+      "local_imports": [
+        "evidence_decode",
+        "quantize"
+      ],
+      "pin": {
+        "bytes": 2436,
+        "sha256": "8ffad8700f5d4fe7e9d52049360353856cffe00f6e7e9ab532128b4468190818"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "hashlib",
+        "json",
+        "struct"
+      ]
+    },
+    "data": {
+      "local_imports": [
+        "input_contract",
+        "io_tools"
+      ],
+      "pin": {
+        "bytes": 3436,
+        "sha256": "5fb71fb20707976577e88fe3dd93739bbc5913d8f028abd36ea14e30fc301c85"
+      },
+      "stdlib_imports": [
+        "fractions"
+      ]
+    },
+    "driver": {
+      "local_imports": [
+        "codec",
+        "data",
+        "durable",
+        "frozen_policy",
+        "hull_core",
+        "local_certificate",
+        "pmf",
+        "qualify_local_certificate",
+        "reference",
+        "reused_head"
+      ],
+      "pin": {
+        "bytes": 16012,
+        "sha256": "5ec28cde61f9d9f99cd80240c856deb153d7d4f384bfa94f0880337b028d4f87"
+      },
+      "stdlib_imports": [
+        "collections",
+        "fractions",
+        "json",
+        "os",
+        "pathlib",
+        "resource",
+        "signal",
+        "sys",
+        "time"
+      ]
+    },
+    "durable": {
+      "local_imports": [],
+      "pin": {
+        "bytes": 3345,
+        "sha256": "3deea2666fb0d700f3647174b062a702ca83233062315fc7aac51553cf779190"
+      },
+      "stdlib_imports": [
+        "hashlib",
+        "io",
+        "json",
+        "os",
+        "pathlib",
+        "zipfile"
+      ]
+    },
+    "evidence": {
+      "local_imports": [
+        "io_tools",
+        "quantize"
+      ],
+      "pin": {
+        "bytes": 6005,
+        "sha256": "d077097251bbbf8617d681e1c91c50c2b22e448c25d864be818fdce43f0d139f"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "hashlib",
+        "math",
+        "os",
+        "pathlib",
+        "struct"
+      ]
+    },
+    "evidence_decode": {
+      "local_imports": [],
+      "pin": {
+        "bytes": 2190,
+        "sha256": "2ff01632e14d5eeb8b445e70551fa7db2a92589b12f89866c968e4c58aa17515"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "math",
+        "struct"
+      ]
+    },
+    "frozen_policy": {
+      "local_imports": [
+        "hull_core"
+      ],
+      "pin": {
+        "bytes": 1122,
+        "sha256": "bd3b20051b45a5399a1510d9f2795e69b0861578eeb0f06b65e54ea40afa5a21"
+      },
+      "stdlib_imports": [
+        "types"
+      ]
+    },
+    "hull_core": {
+      "local_imports": [],
+      "pin": {
+        "bytes": 9193,
+        "sha256": "300759a8264393383ac78824fdfe6ae9b5041517625867f42663bdcb0d5abe5e"
+      },
+      "stdlib_imports": [
+        "fractions"
+      ]
+    },
+    "input_contract": {
+      "local_imports": [
+        "evidence",
+        "evidence_decode",
+        "io_tools"
+      ],
+      "pin": {
+        "bytes": 3222,
+        "sha256": "279bcf181b27db413cb0fee8ee14929435f74e7575327df54c6cb26ad5061601"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "types"
+      ]
+    },
+    "io_tools": {
+      "local_imports": [],
+      "pin": {
+        "bytes": 1793,
+        "sha256": "68274567bf400c42e8f1b98f4449a141b866874c52ef6330c63bf89f92e6ae3f"
+      },
+      "stdlib_imports": [
+        "gzip",
+        "hashlib",
+        "importlib",
+        "json",
+        "os",
+        "pathlib"
+      ]
+    },
+    "legacy_qualification": {
+      "local_imports": [
+        "hull_core",
+        "pmf",
+        "reference"
+      ],
+      "pin": {
+        "bytes": 5023,
+        "sha256": "12d2c111842eeaa4454dce9083878f35465853c105c99064e792b4682d96e97e"
+      },
+      "stdlib_imports": [
+        "collections",
+        "fractions"
+      ]
+    },
+    "local_certificate": {
+      "local_imports": [],
+      "pin": {
+        "bytes": 6919,
+        "sha256": "c7021e82f4330422be993e55c47f4396b6d34b2266f7bde9e314c4625bb47e00"
+      },
+      "stdlib_imports": [
+        "bisect",
+        "fractions"
+      ]
+    },
+    "pmf": {
+      "local_imports": [
+        "hull_core"
+      ],
+      "pin": {
+        "bytes": 4913,
+        "sha256": "7c28e8643e3df771951d788539777a1aac8485be77f06fa8b312b0be47f35470"
+      },
+      "stdlib_imports": [
+        "collections",
+        "fractions"
+      ]
+    },
+    "qualify_local_certificate": {
+      "local_imports": [
+        "hull_core",
+        "legacy_qualification",
+        "local_certificate",
+        "reference"
+      ],
+      "pin": {
+        "bytes": 6650,
+        "sha256": "65c1764d9121d495b4ff9612bc6a490670b329f9b1762dfa38f8adc010194cc7"
+      },
+      "stdlib_imports": [
+        "collections",
+        "copy",
+        "fractions"
+      ]
+    },
+    "quantize": {
+      "local_imports": [
+        "io_tools"
+      ],
+      "pin": {
+        "bytes": 7408,
+        "sha256": "38585a3a2df18e1160c11de7ace355afde55c08c2d2e2a3ccbbefd3cdceaa28d"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "hashlib",
+        "struct"
+      ]
+    },
+    "reference": {
+      "local_imports": [],
+      "pin": {
+        "bytes": 5333,
+        "sha256": "69c72ffc2538dd94b9b7420d6a4c2f91be03b81a102ccd79a6c00f62b262a412"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "itertools"
+      ]
+    },
+    "reused_head": {
+      "local_imports": [
+        "evidence_decode"
+      ],
+      "pin": {
+        "bytes": 2696,
+        "sha256": "eef1946375e404783d790348f96bb0b88ccc61f1937bc9e750bc35327a78e796"
+      },
+      "stdlib_imports": [
+        "fractions",
+        "hashlib",
+        "json"
+      ]
+    }
+  },
+  "schema": "joint-law-full-horizon-static-module-closure-v2",
+  "scientific_imports_or_qualification_runs": 0
+}

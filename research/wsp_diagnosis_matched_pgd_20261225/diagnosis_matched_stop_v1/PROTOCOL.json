@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.wsp.stop_gap_readonly_protocol.v1",
+  "frozen_at_utc": "2026-12-25T14:56:42.892603+00:00",
+  "mode": "retrospective final-vector and scalar trace audit only",
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "row": 7,
+      "R": 0.018536309135928266,
+      "H_SHA256": "ae4ce45a33ad49a777659d0ba1f01fdd39997d84fbbafb48860ceee349a5556d",
+      "T_SHA256": "5b68340393162bb3f460d40b91f5c4f888f681d9dad68873697f6faca13af241",
+      "candidate_sha256": {
+        "full": "1fdcc7ce785750479590b626098696dc57d9518e48bbd117c84714a1ba5729a3",
+        "row": "65f0df3ab767f2cb8210e188d2567497bde26df336f6ebd86065e4c4549dd8dc"
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "row": 9,
+      "R": 0.012776222811264858,
+      "H_SHA256": "9fcb720768297a43c8af4ecf230441d2346c0e709925dd901fd248a2403d37ce",
+      "T_SHA256": "3cd4fea0f2e27d155d613ff1870390ec6635e2c091bf11482f88a0ced154ac58",
+      "candidate_sha256": {
+        "full": "bc2e51f7b21e1af8e0b9d666f8ce5063cb08f0a437e20d4eaeb5ce81bcfabac4",
+        "row": "cedfc7b6e6479735d7a3edf126c8e0d44d1499a93611733b8408f35d5e2aebd6"
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "row": 2,
+      "R": 0.01898250999609946,
+      "H_SHA256": "20e6e5a1058ecc27fe24be9ede36f6722632fe5101a964680642cad529af6a4b",
+      "T_SHA256": "e87313d24f990d2789d80f70e9106c842b78a73c0f25237ce16632d50860f8af",
+      "candidate_sha256": {
+        "full": "dea290f0fd1410118724dcb86d116fb1441e9e023e60f9a51e84bc3fea32e076",
+        "row": "196d0ac6733adb813a5c75dfeb4f9bc2f4f5dcb2d474858442e71e33cdd7162e"
+      }
+    }
+  ],
+  "new_optimizer_updates": 0,
+  "new_direct_solves": 0,
+  "new_model_calls": 0,
+  "new_test_array_reads": 0,
+  "exact_existing_vector_gradient_evaluations": 6,
+  "stopping_epsilon": null,
+  "cadence": null,
+  "method": "Any positive dyadic lambda gives exact radius-slack plus stationarity-residual squared upper bound. No direct solution or optimal multiplier is read by the bound.",
+  "trace_limitation": "Only loss/norm/step are retained at sampled times; no intermediate D/gradient, so earliest KKT stop and saved updates cannot be claimed.",
+  "source_functions_unchanged": true
+}

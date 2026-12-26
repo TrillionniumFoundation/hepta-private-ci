@@ -1,0 +1,1195 @@
+{
+  "analysis_CPU_seconds": 0.967478006,
+  "calibration_states": 76984,
+  "calibration_worlds": 177,
+  "completed": true,
+  "coordinate_scope": "Separate4x48=192 outgoing parameters, not159 continuation-only parameters",
+  "identities": {
+    "INTENT": {
+      "bytes": 3994,
+      "sha256": "1aeb3934136f9be757d898989d7b2c987f2e27186afbf298e2d89ae39cdaf003"
+    },
+    "PLANS": {
+      "bytes": 34259,
+      "sha256": "cc55c9d42445dc21567f635395a2c9521f0738ee069535b65f735baa772c3240"
+    },
+    "RESULT": {
+      "bytes": 38969,
+      "sha256": "27b579bf734f4d135a47916c07893421816245e34b1de668087c7290173b6d4a"
+    },
+    "calibration": {
+      "base_model": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "cache_manifest": {
+        "bytes": 24225,
+        "sha256": "e1922d6181a26b58296c0712354beb49e5c1c7f85a4ee7bdfdb572c36d2848c5"
+      },
+      "dataset": {
+        "bytes": 485319,
+        "sha256": "04fbbf7c6ba67347cbb26172c8b682877c4c49993a5f7e74ee5f4fdea1e4fc43"
+      },
+      "evaluation_protocol": {
+        "bytes": 1117,
+        "sha256": "816261dec454f0d3075a65a6de8f7b76c685d13515d300745ec61356c85796bc"
+      },
+      "input_descriptor": {
+        "bytes": 675,
+        "sha256": "15043be87b0984bde2915981cea738e0b2c55bf79048304f8510e8228dc88304"
+      },
+      "maximum_exact_world_weight_error": "7001/13060294804186362544128",
+      "scientific_protocol": {
+        "bytes": 5311,
+        "sha256": "d4614bd44dfef980d168f26dac99e2c5ce0b63cf0618ff9917ff99ce12e20cbe"
+      }
+    },
+    "preflight": {
+      "bytes": 7821,
+      "sha256": "7900bf61e8b411703157a5920c6db49c6552f904989d73ae798414748223a7ad"
+    }
+  },
+  "limitations": [
+    "Floating-point numerical verification, not exact redundancy or exact-rank proof",
+    "Radius selection is over48 frozen unconstrained absorption plans, not all feasible192-dimensional programs",
+    "Protected calibration uses76984 observed activation rows and is not data-free",
+    "Outgoing zeros do not establish useful new detector response, protected-domain capacity, action invariance or quality admission",
+    "Fresh-v2 stress worlds and outcomes were already exposed; no holdout claim",
+    "Probe action/error aggregates cannot be independently reproduced without unsaved per-state outputs or forbidden new Actor calls",
+    "ndu_ray_search/PROTOCOL.json remains outside the executed source pin list; current dependency identity is separately recorded"
+  ],
+  "new_Actor_calls": 0,
+  "new_PMFS": 0,
+  "new_training_steps": 0,
+  "new_worlds": 0,
+  "original_files_modified": false,
+  "plan_review": {
+    "QR_gram_maximum_error": 4.996003610813204e-16,
+    "full_feature_numerical_rank": 48,
+    "inside_numeric_radius_count": 38,
+    "maximum_singular_value": 1.8694079540320439,
+    "minimum_singular_value": 0.007196161904859478,
+    "plans": [
+      {
+        "compressed_loss": 3.666208073115589e-05,
+        "exact_delta_norm_squared": "10434473100126982882227906359493715789/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 3.6662080731155866e-05,
+        "independent_calibration_four_logit_error": 3.6662080731155866e-05,
+        "independent_maximum_logit_error": 0.032471061089286574,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 0,
+        "normal_equation_residual": 1.275673671565625e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "41643d81a589df0a007fdb40c9614f2ffc09503fb93aedea3fc775b11dd72688"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 3.666208073161394e-05,
+        "transfer_difference_norm": 1.821713804044082e-15
+      },
+      {
+        "compressed_loss": 1.915883373906491e-05,
+        "exact_delta_norm_squared": "3603321705678733374877840297013839617/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.9158833739064907e-05,
+        "independent_calibration_four_logit_error": 1.915883373906493e-05,
+        "independent_maximum_logit_error": 0.01893243518975821,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 1,
+        "normal_equation_residual": 5.341134569873421e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "ece8586a5722aa99a040318ea4b51eaf5cf864a9f750e47806157ec576814703"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.915883373906067e-05,
+        "transfer_difference_norm": 1.2681519811731217e-15
+      },
+      {
+        "compressed_loss": 1.134265910987072e-05,
+        "exact_delta_norm_squared": "801952490351038524414477281744085133/5316911983139663491615228241121378304",
+        "independent_Schur_prediction": 1.1342659109870716e-05,
+        "independent_calibration_four_logit_error": 1.1342659109870722e-05,
+        "independent_maximum_logit_error": 0.01986124323476862,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 2,
+        "normal_equation_residual": 7.780928737841073e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "d99bdf044aafe685ff1e799fab542a1bb17ec69cad26be03272771f925998ea6"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.1342659109750254e-05,
+        "transfer_difference_norm": 1.2217730126689815e-15
+      },
+      {
+        "compressed_loss": 1.4887060717964878e-05,
+        "exact_delta_norm_squared": "2052667764072397534245260663872893825/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.4887060717964881e-05,
+        "independent_calibration_four_logit_error": 1.4887060717964885e-05,
+        "independent_maximum_logit_error": 0.014493119104165049,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 3,
+        "normal_equation_residual": 1.3466868735648706e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "1a74efff6d923d2648ae0aec3639ff31abd54eeafa9a505fa58492bb3ae31ed3"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.488706071789957e-05,
+        "transfer_difference_norm": 1.3397948828210961e-15
+      },
+      {
+        "compressed_loss": 2.5374858119753557e-05,
+        "exact_delta_norm_squared": "3034282281452020348897175508520701157/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 2.5374858119753547e-05,
+        "independent_calibration_four_logit_error": 2.5374858119753564e-05,
+        "independent_maximum_logit_error": 0.029325512527178355,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 4,
+        "normal_equation_residual": 5.206937494543716e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "0ea24e609552f5fcc45df586c305cdb6ac943945e5ef642a536195ba4476e5f5"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.5374858118476394e-05,
+        "transfer_difference_norm": 2.2353502513754163e-15
+      },
+      {
+        "compressed_loss": 6.161170836087373e-05,
+        "exact_delta_norm_squared": "4760435878340299880866944572765890017/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 6.161170836087372e-05,
+        "independent_calibration_four_logit_error": 6.161170836087372e-05,
+        "independent_maximum_logit_error": 0.041699916552077006,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 5,
+        "normal_equation_residual": 6.805948130971222e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "054a42530d0940e0dc2b6be3aba6138f8201b225e3d0463ab7bb960bcdd2edb1"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 6.161170836041155e-05,
+        "transfer_difference_norm": 1.6179234973939848e-15
+      },
+      {
+        "compressed_loss": 2.54118654067383e-05,
+        "exact_delta_norm_squared": "9028360133006229395778175737673949817/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 2.54118654067383e-05,
+        "independent_calibration_four_logit_error": 2.5411865406738303e-05,
+        "independent_maximum_logit_error": 0.04298416635462714,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 6,
+        "normal_equation_residual": 1.3287214855358525e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "499b6c354b8f09049588f224bc4ad6b6ce935e4d5d93c6e0f2d7aae6c3ead9df"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.541186540646332e-05,
+        "transfer_difference_norm": 1.4727922820223388e-15
+      },
+      {
+        "compressed_loss": 1.2699896584339237e-05,
+        "exact_delta_norm_squared": "2931905443108821685639361201779545505/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.2699896584339232e-05,
+        "independent_calibration_four_logit_error": 1.2699896584339246e-05,
+        "independent_maximum_logit_error": 0.020147737320534615,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 7,
+        "normal_equation_residual": 8.174637760578778e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "7a669b8290029f23ad9a8521d79e465af66b31c7e6d3b33ac5e9490a07d64c83"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.269989658438746e-05,
+        "transfer_difference_norm": 6.21209163096177e-16
+      },
+      {
+        "compressed_loss": 9.739865888378394e-05,
+        "exact_delta_norm_squared": "16996025572296374866278639079690028997/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 9.73986588837839e-05,
+        "independent_calibration_four_logit_error": 9.739865888378392e-05,
+        "independent_maximum_logit_error": 0.033815424630393116,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 8,
+        "normal_equation_residual": 1.122757897386859e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "fc93e8dca7965db1b5a9f320df67541da1e38dbf6c01d8c09aaf6ed415024383"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 9.739865888392223e-05,
+        "transfer_difference_norm": 1.8024033094168764e-15
+      },
+      {
+        "compressed_loss": 0.00020875825421388483,
+        "exact_delta_norm_squared": "3977921393360727280943800366133333709/10633823966279326983230456482242756608",
+        "independent_Schur_prediction": 0.00020875825421388472,
+        "independent_calibration_four_logit_error": 0.00020875825421388467,
+        "independent_maximum_logit_error": 0.061306348454602234,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 9,
+        "normal_equation_residual": 4.2287076750985925e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "6b2e77bd991e7f36f3b5ce8e3af6606c2b1a8cf72658fe1260b231047ded0eb1"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 0.00020875825421289986,
+        "transfer_difference_norm": 3.463694712520191e-15
+      },
+      {
+        "compressed_loss": 4.6028086064551814e-05,
+        "exact_delta_norm_squared": "4035047367873424019610603155524262289/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 4.602808606455184e-05,
+        "independent_calibration_four_logit_error": 4.602808606455184e-05,
+        "independent_maximum_logit_error": 0.020541660101708364,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 10,
+        "normal_equation_residual": 6.377473120488125e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "22dd614e82cd660a877c81ad28873344748ddd3e41e5fc130f24300f0abeb1cb"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 4.602808606454476e-05,
+        "transfer_difference_norm": 1.8640547012374154e-15
+      },
+      {
+        "compressed_loss": 2.3079642539995854e-05,
+        "exact_delta_norm_squared": "23674032447217849407280553682146171765/85070591730234615865843651857942052864",
+        "independent_Schur_prediction": 2.307964253999586e-05,
+        "independent_calibration_four_logit_error": 2.3079642539995887e-05,
+        "independent_maximum_logit_error": 0.032679962948894914,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 11,
+        "normal_equation_residual": 3.785593610043931e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "2fa292281b87c8e46dea5aef14a38b44c0ba7616fe8df027ccc6f071c251e021"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.3079642539875785e-05,
+        "transfer_difference_norm": 1.4378208372544485e-15
+      },
+      {
+        "compressed_loss": 2.6861824320265634e-05,
+        "exact_delta_norm_squared": "4296661653671029218062410779767497841/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 2.686182432026564e-05,
+        "independent_calibration_four_logit_error": 2.6861824320265658e-05,
+        "independent_maximum_logit_error": 0.025143767015065696,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 12,
+        "normal_equation_residual": 8.420642256507981e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "bd93ffa84b165e86d9f9c03b848ad78b1c8d45b41bb6df5bcf7033848c278827"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.6861824320571484e-05,
+        "transfer_difference_norm": 1.3701160757140305e-15
+      },
+      {
+        "compressed_loss": 3.523706546116023e-05,
+        "exact_delta_norm_squared": "5849723939121805705573363116567090737/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 3.523706546116023e-05,
+        "independent_calibration_four_logit_error": 3.5237065461160264e-05,
+        "independent_maximum_logit_error": 0.034177344250118515,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 13,
+        "normal_equation_residual": 8.63977310295025e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "e078d7fc5f3b7767e6d52c28f041f20e64e0fa5ad4590e1ace0ec5ca200c8a72"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 3.5237065461086294e-05,
+        "transfer_difference_norm": 1.7250646602884324e-15
+      },
+      {
+        "compressed_loss": 0.00010299745134039522,
+        "exact_delta_norm_squared": "7171367315813208088724621690683216137/10633823966279326983230456482242756608",
+        "independent_Schur_prediction": 0.00010299745134039517,
+        "independent_calibration_four_logit_error": 0.00010299745134039522,
+        "independent_maximum_logit_error": 0.056223093863964,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 14,
+        "normal_equation_residual": 1.3597780728500994e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "daf1b95c3bd9e869753b3a22e5b9ed714d8e3ac975a09e3de55a760002ff7ab3"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 0.00010299745134071669,
+        "transfer_difference_norm": 4.213709390492442e-15
+      },
+      {
+        "compressed_loss": 8.36684061380061e-06,
+        "exact_delta_norm_squared": "752782119631856129501398769237181381/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 8.366840613800608e-06,
+        "independent_calibration_four_logit_error": 8.366840613800615e-06,
+        "independent_maximum_logit_error": 0.009687887159624677,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 15,
+        "normal_equation_residual": 9.619153078603373e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "b84272d17d2a7f54201c7b17162e43f594344a8d4b398d0f8aec41128cb307c7"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 8.366840614071894e-06,
+        "transfer_difference_norm": 6.75945424579272e-16
+      },
+      {
+        "compressed_loss": 5.6175894816499025e-05,
+        "exact_delta_norm_squared": "58798615438919809682168140985396470889/340282366920938463463374607431768211456",
+        "independent_Schur_prediction": 5.617589481649903e-05,
+        "independent_calibration_four_logit_error": 5.6175894816499e-05,
+        "independent_maximum_logit_error": 0.037675220464597765,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 16,
+        "normal_equation_residual": 3.5011169079047607e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "814f93194b1f62df775cb19d1b82bc53008ef707a9b71b9cf215385a4e6b8072"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 5.617589481996924e-05,
+        "transfer_difference_norm": 1.7382868394095018e-15
+      },
+      {
+        "compressed_loss": 2.15940630922808e-05,
+        "exact_delta_norm_squared": "15133050690995822515246899588451944977/85070591730234615865843651857942052864",
+        "independent_Schur_prediction": 2.15940630922808e-05,
+        "independent_calibration_four_logit_error": 2.159406309228079e-05,
+        "independent_maximum_logit_error": 0.035719736435501845,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 17,
+        "normal_equation_residual": 1.0229118096575296e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "e7087f3ba21dfae4d2124f878f5525f14572409b6a1899db0ef3fea12bc5d729"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.1594063091993635e-05,
+        "transfer_difference_norm": 2.8022060479650108e-15
+      },
+      {
+        "compressed_loss": 1.8710175319326462e-05,
+        "exact_delta_norm_squared": "2837312018965617490062170066410502353/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.8710175319326462e-05,
+        "independent_calibration_four_logit_error": 1.871017531932646e-05,
+        "independent_maximum_logit_error": 0.017588840429177206,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 18,
+        "normal_equation_residual": 4.85153686387676e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "e4e3f3be80318be1fa63b5a3d11918ebf19221e83830bddd76a34fe07427ce35"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.8710175319185814e-05,
+        "transfer_difference_norm": 1.0701777363424115e-15
+      },
+      {
+        "compressed_loss": 1.458723236746938e-05,
+        "exact_delta_norm_squared": "2683313209230168132673160463037065041/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.4587232367469378e-05,
+        "independent_calibration_four_logit_error": 1.458723236746939e-05,
+        "independent_maximum_logit_error": 0.02773954679156882,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 19,
+        "normal_equation_residual": 2.4861509405620734e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "36c99cb79caa6fad003496d9ddab40a0f57759fc39ab858fd199b8eba2bdf2f5"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.4587232367371319e-05,
+        "transfer_difference_norm": 9.079914081036438e-16
+      },
+      {
+        "compressed_loss": 3.801714245943639e-05,
+        "exact_delta_norm_squared": "6895070234546725220554871570265332725/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 3.80171424594364e-05,
+        "independent_calibration_four_logit_error": 3.801714245943635e-05,
+        "independent_maximum_logit_error": 0.024193667109764845,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 20,
+        "normal_equation_residual": 1.1632978094704911e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "6ca4a8a62fd6c6eb66ffe59f15b251e42f5f05b859d01a310e3b07c858284978"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 3.8017142459393666e-05,
+        "transfer_difference_norm": 1.9272142428087223e-15
+      },
+      {
+        "compressed_loss": 4.000474379137144e-05,
+        "exact_delta_norm_squared": "356493844594211929357015224035185321/1329227995784915872903807060280344576",
+        "independent_Schur_prediction": 4.0004743791371455e-05,
+        "independent_calibration_four_logit_error": 4.0004743791371476e-05,
+        "independent_maximum_logit_error": 0.024803514232002007,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 21,
+        "normal_equation_residual": 1.3480688632594489e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "19da2732bee2a264ed345d153f59d0e4fd6410f56cefe0fd8c839c11d8215373"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 4.000474379150679e-05,
+        "transfer_difference_norm": 2.7760814951637124e-15
+      },
+      {
+        "compressed_loss": 1.4035922972127073e-05,
+        "exact_delta_norm_squared": "3233846509604837473671631573111106033/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.4035922972127078e-05,
+        "independent_calibration_four_logit_error": 1.4035922972127078e-05,
+        "independent_maximum_logit_error": 0.03379145592839092,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 22,
+        "normal_equation_residual": 4.24409979099252e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "b7a1fe5e8c0237efb8b882d3d075de67f17195476c84e67401d17a544d3e5aee"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.4035922972148327e-05,
+        "transfer_difference_norm": 1.0141508486240924e-15
+      },
+      {
+        "compressed_loss": 6.477234137563499e-06,
+        "exact_delta_norm_squared": "1634972515450690136803307423944830001/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 6.477234137563498e-06,
+        "independent_calibration_four_logit_error": 6.4772341375634955e-06,
+        "independent_maximum_logit_error": 0.01427283684098909,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 23,
+        "normal_equation_residual": 3.483165086344038e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "44f21fa495978d308c01f06c80b67c7dfde278d50703f7ad1bf8823a582f0a3e"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 6.477234137562232e-06,
+        "transfer_difference_norm": 7.627562582726079e-16
+      },
+      {
+        "compressed_loss": 1.7120003488820383e-05,
+        "exact_delta_norm_squared": "1829978181834037304659444377165730481/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.712000348882039e-05,
+        "independent_calibration_four_logit_error": 1.7120003488820376e-05,
+        "independent_maximum_logit_error": 0.017713795360417613,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 24,
+        "normal_equation_residual": 4.727957576116103e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "97a3c8831f936e0ccf353f2a2be600b2c593de4e044093eaa91551dcdeb3549e"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.7120003489321098e-05,
+        "transfer_difference_norm": 9.016438835130336e-16
+      },
+      {
+        "compressed_loss": 1.7302151476131603e-05,
+        "exact_delta_norm_squared": "2133369814584369409759352327895037537/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.73021514761316e-05,
+        "independent_calibration_four_logit_error": 1.7302151476131603e-05,
+        "independent_maximum_logit_error": 0.02595686033666598,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 25,
+        "normal_equation_residual": 4.110669756819624e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "5a3604a19657a47add0389cd7ce158658235f9cb1074731ea0eb77d355b66159"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.730215147611896e-05,
+        "transfer_difference_norm": 1.3668370216705702e-15
+      },
+      {
+        "compressed_loss": 3.3787963817909936e-05,
+        "exact_delta_norm_squared": "3828617093344834880257579676212491633/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 3.3787963817909936e-05,
+        "independent_calibration_four_logit_error": 3.37879638179099e-05,
+        "independent_maximum_logit_error": 0.043360917930403094,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 26,
+        "normal_equation_residual": 1.2703684173781203e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "50e8323f920ec8c8fd50cd4591e8ddbdd2ec02aadadebafc7cb4e3bf873d972f"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 3.378796381748268e-05,
+        "transfer_difference_norm": 1.3389425145418591e-15
+      },
+      {
+        "compressed_loss": 4.878347904031313e-05,
+        "exact_delta_norm_squared": "8958036332152424860106647086554735945/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 4.878347904031316e-05,
+        "independent_calibration_four_logit_error": 4.878347904031315e-05,
+        "independent_maximum_logit_error": 0.03263830944898386,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 27,
+        "normal_equation_residual": 6.850068075414468e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "f7d68f5138e7cda9acbea852539741ee4d8496ded4096d0edd01726a2445f204"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 4.878347904015799e-05,
+        "transfer_difference_norm": 2.157475868649326e-15
+      },
+      {
+        "compressed_loss": 0.00010943828307096777,
+        "exact_delta_norm_squared": "16332528673283477515266863213534328017/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 0.00010943828307096777,
+        "independent_calibration_four_logit_error": 0.0001094382830709677,
+        "independent_maximum_logit_error": 0.031864313086058256,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 28,
+        "normal_equation_residual": 1.0445310383372014e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "ee99d83071cc98388f0c55b72eb99fa852b4bd5f89b686d3e3bd54b59bb1acdb"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 0.00010943828307139073,
+        "transfer_difference_norm": 2.8913670710976353e-15
+      },
+      {
+        "compressed_loss": 4.609149176806278e-05,
+        "exact_delta_norm_squared": "27369040402475671938366896506971285333/85070591730234615865843651857942052864",
+        "independent_Schur_prediction": 4.6091491768062764e-05,
+        "independent_calibration_four_logit_error": 4.609149176806276e-05,
+        "independent_maximum_logit_error": 0.041782703466451375,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 29,
+        "normal_equation_residual": 1.2882331196979425e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "e90f5a4523034f39116e0b050bc326ee991c74f1618e89d6fc24988a1a2a0aa0"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 4.6091491768448564e-05,
+        "transfer_difference_norm": 1.3752514299233814e-15
+      },
+      {
+        "compressed_loss": 2.4060346860402654e-05,
+        "exact_delta_norm_squared": "1381920795687351382583345958038499369/5316911983139663491615228241121378304",
+        "independent_Schur_prediction": 2.4060346860402668e-05,
+        "independent_calibration_four_logit_error": 2.4060346860402668e-05,
+        "independent_maximum_logit_error": 0.03110603564622848,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 30,
+        "normal_equation_residual": 8.762106093757384e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "9eeee5ae2373bea0b36f90fd74f7a963eb37ec6a66bd295dce1feb0f76b8a0d5"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.40603468605253e-05,
+        "transfer_difference_norm": 9.534078681827008e-16
+      },
+      {
+        "compressed_loss": 8.389292170916586e-05,
+        "exact_delta_norm_squared": "15132631806750080904171209223038524929/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 8.389292170916583e-05,
+        "independent_calibration_four_logit_error": 8.389292170916592e-05,
+        "independent_maximum_logit_error": 0.05249097669334676,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 31,
+        "normal_equation_residual": 1.845125748602213e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "b13660ed32bc5c029df6488b209b12693c9d41df9b5be4fa318289bd433e9719"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 8.389292170858659e-05,
+        "transfer_difference_norm": 2.6668413373898887e-15
+      },
+      {
+        "compressed_loss": 3.387136955355555e-05,
+        "exact_delta_norm_squared": "7897817062946040625383488433858586377/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 3.387136955355555e-05,
+        "independent_calibration_four_logit_error": 3.3871369553555544e-05,
+        "independent_maximum_logit_error": 0.03895505024249387,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 32,
+        "normal_equation_residual": 1.7354837792687815e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "13c57fc1f8eec18a58e7fbc3a29e7efbcf08568d0f740bc6809165e3d10a04ca"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 3.387136955512042e-05,
+        "transfer_difference_norm": 2.2000378887303857e-15
+      },
+      {
+        "compressed_loss": 5.4104006821809484e-05,
+        "exact_delta_norm_squared": "7327301717646705544427906437522412833/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 5.410400682180947e-05,
+        "independent_calibration_four_logit_error": 5.410400682180949e-05,
+        "independent_maximum_logit_error": 0.043508638134921056,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 33,
+        "normal_equation_residual": 6.359689343831884e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "c6563664ae9d927a335fbcc95ce7ae5301ecd2c9f4a04c5de49fb208d7fc96d9"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 5.410400682184944e-05,
+        "transfer_difference_norm": 1.5034421634672492e-15
+      },
+      {
+        "compressed_loss": 0.00012928935775105514,
+        "exact_delta_norm_squared": "9373967304697813467319113924862115889/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 0.00012928935775105517,
+        "independent_calibration_four_logit_error": 0.00012928935775105514,
+        "independent_maximum_logit_error": 0.059916323592383684,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 34,
+        "normal_equation_residual": 1.0538529685480715e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "bc3f97a4b138102032a37e0059b5901834bca3ece070a8622ccbac8892b15a71"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 0.0001292893577516423,
+        "transfer_difference_norm": 2.2922136304387474e-15
+      },
+      {
+        "compressed_loss": 2.8417166078285255e-05,
+        "exact_delta_norm_squared": "92908405546367896275145915414527546001/340282366920938463463374607431768211456",
+        "independent_Schur_prediction": 2.8417166078285248e-05,
+        "independent_calibration_four_logit_error": 2.841716607828526e-05,
+        "independent_maximum_logit_error": 0.027010187764534888,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 35,
+        "normal_equation_residual": 6.736874254630948e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "14cb6fd143742c78c62524b556b2b4df11ac24f60b27a50f234cfe7ab8ecc194"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.8417166078270523e-05,
+        "transfer_difference_norm": 1.6270775175629827e-15
+      },
+      {
+        "compressed_loss": 1.6113780564185427e-05,
+        "exact_delta_norm_squared": "249277331309506184173341983245584929553/1361129467683753853853498429727072845824",
+        "independent_Schur_prediction": 1.611378056418543e-05,
+        "independent_calibration_four_logit_error": 1.6113780564185438e-05,
+        "independent_maximum_logit_error": 0.01707558968588923,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 36,
+        "normal_equation_residual": 8.233016727456457e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "2147cfc2e51a552da6d6b92324a4db65c2879532d131b09ffd38ba7b6708dc27"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.6113780564545735e-05,
+        "transfer_difference_norm": 8.945409801980934e-16
+      },
+      {
+        "compressed_loss": 2.0904201168275517e-05,
+        "exact_delta_norm_squared": "1028317243755981586204469359290705385/5316911983139663491615228241121378304",
+        "independent_Schur_prediction": 2.0904201168275517e-05,
+        "independent_calibration_four_logit_error": 2.0904201168275514e-05,
+        "independent_maximum_logit_error": 0.01749569969046126,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 37,
+        "normal_equation_residual": 8.464302035312083e-17,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "b8a57fa5dcaba5bd41a9d014de5fd091e5d6829d9479f0c0525ee2305d53d66a"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.090420116803094e-05,
+        "transfer_difference_norm": 1.4197266462696374e-15
+      },
+      {
+        "compressed_loss": 2.7866144657792147e-05,
+        "exact_delta_norm_squared": "3666630579937178260426678801100660337/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 2.7866144657792137e-05,
+        "independent_calibration_four_logit_error": 2.786614465779214e-05,
+        "independent_maximum_logit_error": 0.028486917333580844,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 38,
+        "normal_equation_residual": 3.9527830257367817e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "a333526dd965c8c7e9ae07ddc89ada500219aad8e50c012f08be4c2953bd67ca"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.7866144657740048e-05,
+        "transfer_difference_norm": 1.2829551192638468e-15
+      },
+      {
+        "compressed_loss": 6.022701492877396e-06,
+        "exact_delta_norm_squared": "801501987523553748573233822541364427/10633823966279326983230456482242756608",
+        "independent_Schur_prediction": 6.022701492877396e-06,
+        "independent_calibration_four_logit_error": 6.022701492877395e-06,
+        "independent_maximum_logit_error": 0.01620927700225665,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 39,
+        "normal_equation_residual": 6.085278691028382e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "15cad50b7ebc81c5ed6b9891a1d330cb9333216102a776adc6dcf1cc43d28e91"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 6.022701492768239e-06,
+        "transfer_difference_norm": 9.200395983231542e-16
+      },
+      {
+        "compressed_loss": 2.0924944786903814e-05,
+        "exact_delta_norm_squared": "1199159758603647248636643635660173861/10633823966279326983230456482242756608",
+        "independent_Schur_prediction": 2.0924944786903817e-05,
+        "independent_calibration_four_logit_error": 2.0924944786903817e-05,
+        "independent_maximum_logit_error": 0.025135521353034374,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 40,
+        "normal_equation_residual": 6.974388046182e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "eec5dc3fa4d1c8ea7f23d5a689cc9a2ca4f5453a3169a26ce4c12e98eadfaa19"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.0924944786931376e-05,
+        "transfer_difference_norm": 6.413437211380156e-16
+      },
+      {
+        "compressed_loss": 1.8401073084354848e-05,
+        "exact_delta_norm_squared": "3880355317407074141087496649544457701/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 1.840107308435485e-05,
+        "independent_calibration_four_logit_error": 1.8401073084354848e-05,
+        "independent_maximum_logit_error": 0.03041580870910156,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 41,
+        "normal_equation_residual": 7.61650719585395e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "87f0e439f760b7802874756c8d7811e896eb21e3debc626b4c92991b85eccad8"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 1.8401073084431257e-05,
+        "transfer_difference_norm": 1.0301269436112413e-15
+      },
+      {
+        "compressed_loss": 5.563748275459431e-05,
+        "exact_delta_norm_squared": "10252268386007788137707893853428235521/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 5.56374827545943e-05,
+        "independent_calibration_four_logit_error": 5.5637482754594325e-05,
+        "independent_maximum_logit_error": 0.06017827349485391,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 42,
+        "normal_equation_residual": 1.2943362892256215e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "1d951742f07656b0cd8938191c1b95311b3dda18ad1ad016cfa7d97c37e9cc99"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 5.5637482754689606e-05,
+        "transfer_difference_norm": 2.952286155397823e-15
+      },
+      {
+        "compressed_loss": 0.0027894538803151744,
+        "exact_delta_norm_squared": "116482190080262308595274984411595972753/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 0.0027894538803151744,
+        "independent_calibration_four_logit_error": 0.0027894538803151727,
+        "independent_maximum_logit_error": 0.21319540841461615,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": false,
+        "neuron": 43,
+        "normal_equation_residual": 2.493855810372384e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "102a96e258a0c4d6e54dcae8dc66bd834878b3dd08e54e5cba7258ca291e01ef"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 0.0027894538802920085,
+        "transfer_difference_norm": 6.7169978278185965e-15
+      },
+      {
+        "compressed_loss": 3.1319000398407635e-05,
+        "exact_delta_norm_squared": "3371035459098783486680617401135565185/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 3.131900039840762e-05,
+        "independent_calibration_four_logit_error": 3.131900039840763e-05,
+        "independent_maximum_logit_error": 0.026712528764366302,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 44,
+        "normal_equation_residual": 7.126212129859107e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "f4f3ae61d396cc6383e33f2ccc884a9a60ba35125fe0d0833923d21f02c8ea6c"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 3.131900039852481e-05,
+        "transfer_difference_norm": 1.4621556567933896e-15
+      },
+      {
+        "compressed_loss": 2.6910085354823644e-05,
+        "exact_delta_norm_squared": "27125569480844828852908978525728524669/85070591730234615865843651857942052864",
+        "independent_Schur_prediction": 2.6910085354823647e-05,
+        "independent_calibration_four_logit_error": 2.691008535482365e-05,
+        "independent_maximum_logit_error": 0.02785095600464104,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 45,
+        "normal_equation_residual": 7.642706643231315e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "5fe49e5ece913a46c069aa228df1f808d64fcb5de7104d6594c715456a3d5f0d"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 2.6910085354702315e-05,
+        "transfer_difference_norm": 1.8505428762442882e-15
+      },
+      {
+        "compressed_loss": 8.932070804435227e-06,
+        "exact_delta_norm_squared": "2267668537747828812778669661908293025/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 8.932070804435227e-06,
+        "independent_calibration_four_logit_error": 8.932070804435223e-06,
+        "independent_maximum_logit_error": 0.01131627324948844,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 46,
+        "normal_equation_residual": 4.534939780835021e-16,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "93f359e4aa34f59475997134e7defa77653c189955ee20c10612202ee41affdf"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 8.932070804393609e-06,
+        "transfer_difference_norm": 8.446971580527032e-16
+      },
+      {
+        "compressed_loss": 4.368363686763757e-05,
+        "exact_delta_norm_squared": "5345659570542210002208638653063540801/21267647932558653966460912964485513216",
+        "independent_Schur_prediction": 4.368363686763757e-05,
+        "independent_calibration_four_logit_error": 4.368363686763756e-05,
+        "independent_maximum_logit_error": 0.031204867428892998,
+        "independent_method": "full-rank inverse-Gram leave-one-column identity from QR triangular inverse",
+        "inside_numeric_radius": true,
+        "neuron": 47,
+        "normal_equation_residual": 1.115845610096949e-15,
+        "outgoing_column_zero": true,
+        "parameter_identity": {
+          "bytes": 1536,
+          "sha256": "a65c721fd69bbec72a9d0fcf2814c25cd120976f8c9f085ea80c3610b2ddf808"
+        },
+        "reinstallation_maximum_absolute_difference": 0.0,
+        "reinstallation_word_mismatches": 0,
+        "retained_numerical_rank": 47,
+        "saved_Schur_prediction": 4.368363686720094e-05,
+        "transfer_difference_norm": 1.638871742927505e-15
+      }
+    ],
+    "rank_is_numerical_not_exact_dyadic_proof": true,
+    "selections": {
+      "minimum_calibration_error": 39,
+      "minimum_error_within_numeric_radius": 39
+    }
+  },
+  "probe_review": {
+    "fresh_manifest_identity": {
+      "bytes": 388405,
+      "sha256": "266030cb8bb2ac80c8b3327141f86ecbd26ba494c0f099cc4de6324dc6a5389c"
+    },
+    "labels": {
+      "minimum_calibration_error__compensated": {
+        "actual_stress_forwards_independently_replayed": false,
+        "calibration_four_logit_error_recomputed": 6.022701492877395e-06,
+        "changed_model_identity": {
+          "bytes": 404408,
+          "sha256": "a0b704dc9898c66e793335f7de70e001ae43588a646ebd6494d119cd800451e2"
+        },
+        "frozen_plan_equal_probed_readout": true,
+        "neuron": 39,
+        "reported_stress_action_changes": 29,
+        "reported_stress_equal_world_four_logit_squared_error": 8.566174156881459e-06,
+        "reported_stress_maximum_logit_error": 0.013139409774961253,
+        "reported_stress_states": 14605
+      },
+      "minimum_calibration_error__permuted": {
+        "actual_stress_forwards_independently_replayed": false,
+        "calibration_four_logit_error_recomputed": 0.004941535112549476,
+        "changed_model_identity": {
+          "bytes": 404415,
+          "sha256": "3fe0389c0f37d0a39d5f861b7213db0797147a1a24cfe54497dce7106ddff74c"
+        },
+        "frozen_plan_equal_probed_readout": null,
+        "neuron": 39,
+        "reported_stress_action_changes": 680,
+        "reported_stress_equal_world_four_logit_squared_error": 0.004731909026456829,
+        "reported_stress_maximum_logit_error": 0.13725414606075864,
+        "reported_stress_states": 14605
+      },
+      "minimum_calibration_error__uncompensated": {
+        "actual_stress_forwards_independently_replayed": false,
+        "calibration_four_logit_error_recomputed": 0.001170170913385703,
+        "changed_model_identity": {
+          "bytes": 404421,
+          "sha256": "2105490d1dc43c04769e5f0f4e9d44896a7c6ad1e91ce6a41f00790b04ae09af"
+        },
+        "frozen_plan_equal_probed_readout": null,
+        "neuron": 39,
+        "reported_stress_action_changes": 362,
+        "reported_stress_equal_world_four_logit_squared_error": 0.0011796427547953847,
+        "reported_stress_maximum_logit_error": 0.06545766792882102,
+        "reported_stress_states": 14605
+      },
+      "minimum_error_within_numeric_radius__compensated": {
+        "actual_stress_forwards_independently_replayed": false,
+        "calibration_four_logit_error_recomputed": 6.022701492877395e-06,
+        "changed_model_identity": {
+          "bytes": 404408,
+          "sha256": "a0b704dc9898c66e793335f7de70e001ae43588a646ebd6494d119cd800451e2"
+        },
+        "frozen_plan_equal_probed_readout": true,
+        "neuron": 39,
+        "reported_stress_action_changes": 29,
+        "reported_stress_equal_world_four_logit_squared_error": 8.566174156881459e-06,
+        "reported_stress_maximum_logit_error": 0.013139409774961253,
+        "reported_stress_states": 14605
+      },
+      "minimum_error_within_numeric_radius__permuted": {
+        "actual_stress_forwards_independently_replayed": false,
+        "calibration_four_logit_error_recomputed": 0.004941535112549476,
+        "changed_model_identity": {
+          "bytes": 404415,
+          "sha256": "3fe0389c0f37d0a39d5f861b7213db0797147a1a24cfe54497dce7106ddff74c"
+        },
+        "frozen_plan_equal_probed_readout": null,
+        "neuron": 39,
+        "reported_stress_action_changes": 680,
+        "reported_stress_equal_world_four_logit_squared_error": 0.004731909026456829,
+        "reported_stress_maximum_logit_error": 0.13725414606075864,
+        "reported_stress_states": 14605
+      },
+      "minimum_error_within_numeric_radius__uncompensated": {
+        "actual_stress_forwards_independently_replayed": false,
+        "calibration_four_logit_error_recomputed": 0.001170170913385703,
+        "changed_model_identity": {
+          "bytes": 404421,
+          "sha256": "2105490d1dc43c04769e5f0f4e9d44896a7c6ad1e91ce6a41f00790b04ae09af"
+        },
+        "frozen_plan_equal_probed_readout": null,
+        "neuron": 39,
+        "reported_stress_action_changes": 362,
+        "reported_stress_equal_world_four_logit_squared_error": 0.0011796427547953847,
+        "reported_stress_maximum_logit_error": 0.06545766792882102,
+        "reported_stress_states": 14605
+      }
+    },
+    "negative_controls_reconstructed": true,
+    "probe_INTENT_identity": {
+      "bytes": 29364,
+      "sha256": "5e794c9308db5baa9f818a85d74444bddc0d8757463a369bc1a68a740a74dd12"
+    },
+    "probe_metrics_verification": "Pinned aggregate identities, family, counters, model construction and necessary numerical envelopes only; no per-state outputs were saved for independent stress metric replay",
+    "states": 14605,
+    "worlds": 32
+  },
+  "process_CPU_seconds": 1.12132063,
+  "schema": "actual-schur-independent-review-v1",
+  "source_core_or_Actor_imported": false,
+  "verifier_source": {
+    "bytes": 23005,
+    "sha256": "697da8b1351411533c6d91b5e6c3a8434f30f7dd8f6d76a7ded02997ed03acfe"
+  }
+}

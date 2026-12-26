@@ -1,0 +1,41 @@
+{
+  "archived_comparisons_reexecuted": 0,
+  "blocking_findings": [],
+  "checks": [
+    "For a shared normalized environment and complete fee/control state, the common-randomness coupling is identical until first action divergence. Counting only first-hit undistributed mass yields TV<=delta, mean change<=range*delta, and calls change<=6*delta.",
+    "Positive-part Lipschitz continuity yields the CVaR bound by W1/(1-alpha), capped by the common support width. For rewards[-3,1], alpha=.95, gamma=.25 and call cost .01, the implemented J bound is W1+.25*min(4,20*W1)+.06*delta.",
+    "The distances implementation integrates absolute left CDF differences over sorted atom gaps and computes TV as half the signed mass absolute sum. Exact Fraction comparisons verify the claimed inequalities.",
+    "The first-hit signed tail identity is valid when K is the remaining-payoff law conditioned on the complete state and current fee. Shifting each tail by its actual accumulated fee is essential before nonlinear hinge/CVaR evaluation.",
+    "Action-gap certification over every parent-reachable state implies no first divergence; delta0 then preserves complete path-dependent observables. Strict margin, legal-mask, kernel and tie semantics are necessary.",
+    "Replay pins saved action vectors and upstream code and reuses saved first_mass. It does not traverse the graph, call an Actor or compute a new value DP; all2048 comparisons are checks of the already exposed archive."
+  ],
+  "limits": [
+    "If the policy uses fee, a cached continuation distribution must be keyed by fee-augmented state; writing K(s) must not be interpreted as permitting reuse across different fees.",
+    "The signed-tail decomposition is a mathematical interface here, not an implemented incremental recomputation or measured speedup.",
+    "The archived replay checks reward PMF equality and expected calls when delta0. Full call-distribution equality follows the common-path theorem, but that distribution is not newly reconstructed or compared by this replay.",
+    "These absolute-change bounds do not establish positive quality improvement and provide no new independent confirmation or population guarantee."
+  ],
+  "new_Actor_calls": 0,
+  "new_DPs": 0,
+  "new_native_calls": 0,
+  "new_worlds": 0,
+  "reviewed_files": [
+    {
+      "bytes": 5437,
+      "file": "root/ndu_distribution_reuse_v1/THEORY.zh.md",
+      "sha256": "430f750337672a1796324217bb695ff96ef210d5dc757f83896b25688261c152"
+    },
+    {
+      "bytes": 8460,
+      "file": "root/ndu_distribution_reuse_v1/replay.py",
+      "sha256": "0b2f272e8e8839f5d8cd895462ac3da548db5ea4622f3cd43d23a2f20a91808d"
+    },
+    {
+      "bytes": 1839,
+      "file": "root/ndu_distribution_reuse_v1/PROTOCOL.json",
+      "sha256": "8fe9be9fd0a6994b3a0a10115ba4a35d9116776bdb866dfbb9785e230a2c4e62"
+    }
+  ],
+  "schema": "hepta-distribution-reuse-readonly-review-v1",
+  "scope": "source and mathematics only, no archived evaluation replay"
+}

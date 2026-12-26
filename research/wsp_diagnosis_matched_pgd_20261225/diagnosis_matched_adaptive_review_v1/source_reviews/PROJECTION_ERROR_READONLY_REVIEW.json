@@ -1,0 +1,33 @@
+{
+  "checked": [
+    "For outside p and nonnegative a with a*norm(p)<=R, norm(RN64(a*p)-P_R(p))<=R-norm(z)+2*e follows from collinearity and reverse triangle inequality.",
+    "Coordinate RNE errors combine as e<=2^-53*R+ceil(sqrt(m))*2^-1074, assuming finite products.",
+    "The frozen project_ball uses an exact upper square-root bound on the exact proposal norm and a downward dyadic scale, establishing a*norm(p)<=R; a saved final norm alone would not establish this.",
+    "The audit reads existing scalar min/max norm metadata and the contraction bound; it does not reconstruct absent intermediate proposals.",
+    "The reported e_projection/(1-q) is solely a projection contribution; rounded Gram/RHS and proposal kernel errors remain excluded.",
+    "The separate final rounding-cell certificate does not rely on a whole F64 trajectory contraction claim."
+  ],
+  "conclusion": "No mathematical blocker under the stated RNE finite-range and source projection assumptions.",
+  "new_gradient_array_solver_model_or_optimizer_calls": 0,
+  "new_numeric_audit_execution": false,
+  "review_kind": "source-and-mathematics-only",
+  "schema": "hepta-projection-error-readonly-review-v1",
+  "sources": {
+    "pocket4/diagnosis_matched_numpy_v1/numpy_pgd.py": {
+      "bytes": 5461,
+      "sha256": "b670c31a8fbbdedefc62bdd9af25d3f085e60bdaf7fc15a4d716efb979f486cc"
+    },
+    "pocket4/diagnosis_matched_pgd_v1/pgd_baseline.py": {
+      "bytes": 7698,
+      "sha256": "28113ad6f7389932745e166211b55a7f6d8310e227d5049158a8179f4dc68b65"
+    },
+    "pocket4/diagnosis_matched_projection_error_v1/BOUND.md": {
+      "bytes": 2317,
+      "sha256": "0af2a3c6ae9343308d0e50a33504ceea2cae98e8d3719c5eaf1ac9ea2abf43e8"
+    },
+    "pocket4/diagnosis_matched_projection_error_v1/audit.py": {
+      "bytes": 3623,
+      "sha256": "da34795042986bf6f0c822b708a6051ccae0540126dbf01af73803708c57995d"
+    }
+  }
+}

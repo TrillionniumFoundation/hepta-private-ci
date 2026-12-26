@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.wsp.numpy_pgd.control_history.public.v1",
+  "original_prepared_Torch_request_id": "wsp25-7b12-diagnosis-pgd-v1",
+  "Torch_manager_plan_attempts": 0,
+  "Torch_manager_execute_attempts": 0,
+  "Torch_scientific_updates": 0,
+  "formal_readiness": {
+    "kaggle": {
+      "schema": "hepta-compute-evaluation-v1",
+      "observed_at": "2026-12-25T14:14:22.103935+00:00",
+      "elapsed_seconds": 7.681,
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "provider": "kaggle",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "observed_at": "2026-12-25T14:14:14.423379+00:00",
+          "completed_at": "2026-12-25T14:14:22.103658+00:00",
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "sunfo",
+          "provider": "kaggle",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "observed_at": "2026-12-25T14:14:14.423702+00:00",
+          "completed_at": "2026-12-25T14:14:21.041414+00:00",
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "tomas",
+          "provider": "kaggle",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "observed_at": "2026-12-25T14:14:14.423893+00:00",
+          "completed_at": "2026-12-25T14:14:21.355237+00:00",
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ]
+    },
+    "qiqian": {
+      "schema": "hepta-compute-evaluation-v1",
+      "observed_at": "2026-12-25T14:14:19.159270+00:00",
+      "elapsed_seconds": 0.862,
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "provider": "colab",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "AUTH_KEYRING_LOCKED"
+          ],
+          "observed_at": "2026-12-25T14:14:18.297156+00:00",
+          "completed_at": "2026-12-25T14:14:19.159075+00:00",
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ]
+    },
+    "sunfo": {
+      "schema": "hepta-compute-evaluation-v1",
+      "observed_at": "2026-12-25T14:17:24.063356+00:00",
+      "elapsed_seconds": 0.94,
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "sunfo",
+          "provider": "colab",
+          "authenticated": false,
+          "ready": false,
+          "blockers": [
+            "AUTH_KEYRING_LOCKED"
+          ],
+          "observed_at": "2026-12-25T14:17:23.123613+00:00",
+          "completed_at": "2026-12-25T14:17:24.063159+00:00",
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ]
+    }
+  },
+  "read_only_interpreter_discovery": {
+    "rog": {
+      "at_unix": 1798208407.954952,
+      "scope": "bounded interpreter metadata and pressure only; no Torch/model import",
+      "interpreters": [
+        {
+          "python": "3.14.4",
+          "torch_available": false,
+          "numpy_available": true,
+          "exit_code": 0
+        },
+        {
+          "python": "3.14.4",
+          "torch_available": false,
+          "numpy_available": true,
+          "exit_code": 0
+        }
+      ],
+      "candidate_cap": 32,
+      "cpu_count": 32,
+      "load_average": [
+        3.12060546875,
+        2.36279296875,
+        2.27197265625
+      ],
+      "memory": {
+        "MemTotal": "128651320 kB",
+        "MemAvailable": "23255584 kB",
+        "SwapFree": "64 kB"
+      },
+      "PSI": {
+        "cpu": "some avg10=0.00 avg60=0.00 avg300=0.11 total=23322982323\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=0.00 avg60=0.00 avg300=0.01 total=14765463786\nfull avg10=0.00 avg60=0.00 avg300=0.01 total=14611724705\n",
+        "io": "some avg10=6.97 avg60=2.74 avg300=1.55 total=92597383547\nfull avg10=6.82 avg60=2.71 avg300=1.53 total=82981530145\n"
+      },
+      "model_calls": 0,
+      "optimizer_updates": 0
+    },
+    "pocket4": {
+      "at_unix": 1798208544.0091908,
+      "scope": "bounded interpreter metadata and pressure only; no Torch/model import",
+      "interpreters": [
+        {
+          "python": "3.14.4",
+          "torch_available": false,
+          "numpy_available": true,
+          "exit_code": 0
+        },
+        {
+          "python": "3.14.4",
+          "torch_available": false,
+          "numpy_available": true,
+          "exit_code": 0
+        }
+      ],
+      "candidate_cap": 32,
+      "cpu_count": 24,
+      "load_average": [
+        2.7939453125,
+        2.83349609375,
+        3.19921875
+      ],
+      "memory": {
+        "MemTotal": "31417076 kB",
+        "MemAvailable": "9830612 kB",
+        "SwapFree": "9129928 kB"
+      },
+      "PSI": {
+        "cpu": "some avg10=0.13 avg60=1.02 avg300=1.30 total=82361437639\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+        "memory": "some avg10=0.11 avg60=0.65 avg300=0.33 total=35134201650\nfull avg10=0.11 avg60=0.65 avg300=0.32 total=33979659476\n",
+        "io": "some avg10=1.31 avg60=4.88 avg300=2.95 total=82579004328\nfull avg10=1.25 avg60=4.63 avg300=2.82 total=56006724712\n"
+      },
+      "model_calls": 0,
+      "optimizer_updates": 0
+    }
+  },
+  "probe_scope_note": "Bounded metadata of discovered candidates only, not a claim that all environments on a host lack Torch. Pocket4 was not used for scientific execution; its training-window/pressure blocker was respected.",
+  "formal_evaluate_provider_choices": [
+    "kaggle",
+    "colab"
+  ],
+  "primary_fallback": "Separately frozen Python3.12.16/NumPy2.3.5 explicit-gradient implementation; no dependency installation.",
+  "source_identity_preserved": true,
+  "other_unknown_request_ledgers_changed": false,
+  "existing_runtime_binding": false,
+  "control_and_preparation_cost": "Formal evaluation elapsed seconds recorded; remote RPC waiting and read-only probe CPU were not measured as scientific fitting cost.",
+  "transport_failures": [
+    {
+      "operation": "Github binary blob UTF8 loader",
+      "error": "HTTP400 binary UTF8 decode",
+      "scientific_calls": 0,
+      "resolution": "fixed commit fetch_file encoding base64; all three SHA256/Git-blob checks passed"
+    }
+  ],
+  "storage_event": {
+    "observed_at_utc": "2026-12-25T14:29:36.817931+00:00",
+    "tmp_free_bytes": 0,
+    "solution": "separately owned workspace output directory before source freeze; no other task cleanup"
+  },
+  "persistent_backups": [
+    {
+      "purpose": "new revision source and public input closure",
+      "bytes": 444225,
+      "sha256": "e3f007f314e502d83089b80d84b31379b6afcde2d272a25c00f83699f114c7f3",
+      "remote_host": "rog",
+      "mode": "0600",
+      "write_confirmed": true
+    },
+    {
+      "purpose": "complete PGD results and first independent exact audit",
+      "bytes": 695874,
+      "sha256": "209590b56c9d6ea5c9b924fc9f0d68892a031036ab2b78306ae0ae3712125f3e",
+      "remote_host": "rog",
+      "mode": "0600",
+      "write_confirmed": true
+    }
+  ],
+  "scientific_real_PGD_updates": 6144,
+  "new_model_calls": 0,
+  "training_fallback_runs": 1,
+  "same_environment_direct_cost_runs": 1,
+  "same_environment_actual_direct_solves": 6
+}

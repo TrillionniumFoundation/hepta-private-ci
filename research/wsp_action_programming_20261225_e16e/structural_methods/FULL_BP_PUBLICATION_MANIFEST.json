@@ -1,0 +1,55 @@
+{
+  "schema": "full-bp-independent-review-public-allowlist-v1",
+  "date": "2026-12-25",
+  "scope": "Independent full BP secondary result review; code, hashes and aggregates only",
+  "public_files": [
+    {
+      "file": "full_bp_result_review.py",
+      "bytes": 23281,
+      "sha256": "47e865c004b1d29a63b3e89e67f778cc93e17f392135b772e84760867374d391"
+    },
+    {
+      "file": "regret_result_review.py",
+      "bytes": 33825,
+      "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d"
+    },
+    {
+      "file": "FULL_BP_REVIEW_PREFLIGHT.json",
+      "bytes": 2769,
+      "sha256": "c79084dc3aeac42a36559955d772c459edc0fd6b45aa1b206e2495d633743112"
+    },
+    {
+      "file": "FULL_BP_REVIEW_RESULT.json",
+      "bytes": 560566,
+      "sha256": "657e06dbc2d52a4cf31c9be00e2301facfbfc4191b79b9e78236950d9b215e88"
+    },
+    {
+      "file": "FULL_BP_REVIEW.zh.md",
+      "bytes": 7995,
+      "sha256": "18f9a538340f3a3fb7591eca5a591a62ef0bffbe153a5b9b9b189b160a0547a4"
+    },
+    {
+      "file": "FULL_BP_REVIEW_RECEIPT.json",
+      "bytes": 3873,
+      "sha256": "58f11168345b02ab2c35fb38816fb890cd2952b0a7a6b479ebb15a3c8b99113a"
+    }
+  ],
+  "this_manifest_public": true,
+  "self_file": "FULL_BP_PUBLICATION_MANIFEST.json",
+  "dependency_already_published_allowed": true,
+  "exclude": [
+    "raw checkpoints",
+    "parameter and delta arrays",
+    "worlds and PMFs",
+    "per-state forward/action records",
+    "private input descriptors and absolute private paths",
+    "catchup_diagnostics_private and all diagnostic diffs"
+  ],
+  "new_Actor_calls": 0,
+  "new_worlds": 0,
+  "new_training": 0,
+  "primary_96_unchanged": true,
+  "secondary_family_size": 60,
+  "outcome": "1464 scalar checks agree; 0 mean and 2 calls simultaneous positive lower bounds",
+  "publication_performed": false
+}

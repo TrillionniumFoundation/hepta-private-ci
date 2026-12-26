@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.wsp.full-bp-secondary-evaluation.e16e.v1",
+  "date": "2026-12-25",
+  "status_at_design": "fresh512-v2 completed; root has read execution counts only; no fresh2 outcomes, worlds, entropy or PMFs accessed; BP fit pending parameter freeze",
+  "candidate": "full_bp_4287_adam4096",
+  "candidate_source": "separately frozen full_bp_baseline/PROTOCOL.json and SOURCE_FREEZE.json; exactly4096 encoder-backprop Adam updates on original177 only",
+  "candidate_admission": "Require completed fit,4096 updates, PARAMETER_FROZEN identity, unchanged source/input pins and exact joint delta norm within original radius before any fresh2 outcome access",
+  "checkpoint_class": "4287 editable parameters:85to48 tanh encoder, three continuation heads and12 risk-feature coefficients;159-dimensional affine class is contained in real arithmetic; not an equal-parameter-count optimizer comparison",
+  "datasets": {
+    "development": "all original177 frozen worlds, already exposed; no population inference",
+    "confirmation": "all512 already saved fresh-v2 worlds,256IID and256OOD; no new entropy, replacement or data-dependent filtering"
+  },
+  "laws": ["learned", "independent"],
+  "terminal_decoder": "Fixed learned-law posterior, STOP=0, PUT=-(2p-1)-rho/A, CALL=(2p-1)-rho/A; same analytic fee-dependent decoder as zero159 and all direct159 candidates",
+  "forward_contract": "Run source-bound original Actor with updated checkpoint on every physical state; continuation scores are its first three learned outputs plus the12 frozen risk coefficients multiplied by canonical four features; single-state F64 operations and original legal first-index argmax",
+  "representation": "Original43 public,33 full belief mass and9 bank inputs; fixed CTMC/confusion law; do not replace it with a learned scalar belief or regenerate transition laws from edited network",
+  "cross_check": "Compare actual Actor continuation output and action to frozen full_bp_baseline/core.py single-state decode; retain all numerical or action discrepancies and use declared original-Actor forward as authoritative, without retuning",
+  "phase_order": "Freeze source, candidate and input pins; generate and save all BP actions before reading independent-law PMFs; compute exact complete payoff PMFs under both existing laws; then aggregate all labels",
+  "confirmation_comparators": [
+    "e6", "zero159", "exact_fixed_eta_teacher",
+    "all_policy_occupancy_bound_adam__base", "all_policy_occupancy_bound_adam__budget_bias",
+    "all_policy_occupancy_bound_direct__base", "all_policy_occupancy_bound_direct__budget_bias",
+    "original_support_adam__base", "original_support_adam__budget_bias",
+    "original_support_direct__base", "original_support_direct__budget_bias",
+    "teacher_occupancy_adam__base", "teacher_occupancy_adam__budget_bias",
+    "teacher_occupancy_direct__base", "teacher_occupancy_direct__budget_bias"
+  ],
+  "development_comparators": "Same12 parameter labels plus e6 andzero159, all frozen bias-validation records; fixed-eta teacher absent from this14-label development validation and not regenerated for comparison",
+  "metrics": "Exact equal-world expected payoff, pooled loss CVaR95, expected calls, J=mean-CVaR95/4-calls/100, fixed-eta value and eta gap; report pooled,IID,OOD confirmation separately",
+  "empirical_admission": "For each baseline e6 andzero159 separately:mean>=baseline, CVaR95<=baseline, calls<=baseline andJ>baseline; no post-outcome tolerance changes",
+  "inference": {
+    "role": "secondary comparison fixed after fresh-v2 entropy but before any outcome access; original12-label family and96 primary comparisons remain unchanged",
+    "family_size": 60,
+    "family_alpha": "1/20",
+    "comparisons": "BP versus all15 confirmation comparators, two laws, two directions:mean improvement andcall reduction",
+    "formal_target": "Pooled equal IID/OOD mixture conditioned on fixed6992-history exclusion; independent nonidentical observations; domain results descriptive",
+    "formal_method": "Maurer-Pontil2009Theorem11 empirical Bernstein, conservative80-bit dyadic means/variance and upward square-root enclosures; logupper8 verified with positive rational exp series above2*60/(1/20)",
+    "range_widths": {"mean_difference": 8, "call_reduction": 12},
+    "population_CVaR_or_J_claim": false,
+    "bootstrap": "none; preserve primary4000-bootstrap output without altering or expanding it",
+    "combined_primary_secondary95percent_claim": false,
+    "across_research_iterations95percent_claim": false
+  },
+  "resource_contract": {
+    "CPU_soft_seconds": 360,
+    "CPU_hard_seconds": 380,
+    "wall_seconds": 480,
+    "address_space_bytes": 2147483648,
+    "output_bytes": 134217728,
+    "blas_threads": 1
+  },
+  "failure_policy": "Preserve source freezes, candidate, input identities, partial actions and exception; no training, candidate repair, world redraw, automatic retry or budget extension",
+  "new_gradients": 0,
+  "new_worlds": 0,
+  "production_adoption": false,
+  "limitations": "Finite procedurally generated control models, not new market labels or realizedPnL; nonlinear Adam convergence is not guaranteed; no claim that a failed4287 baseline makes every traditional training algorithm inferior"
+}

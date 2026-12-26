@@ -1,0 +1,3680 @@
+{
+  "schema": "hepta-coolmc-retained-weights-public-analysis-v1",
+  "paper": "https://arxiv.org/abs/2611.11604v1",
+  "upstream_commit": "4788369830edb55a2bed65ca9126dab53d3b4139",
+  "replay_result_sha256": "b94bf0f54e465ae5d11c415eb7c088b11c2e8c72a67f8da2d03a43b93d448cca",
+  "precision_result_sha256": "012186845de0da44de20f4ce213a6b3a823a21ebf1e74398fdb5ac04abeae7d1",
+  "retained_runs": [
+    {
+      "run": "rq1_frozen_lake_deepseek-v4-pro_s1",
+      "rq": "rq1",
+      "environment": "frozen_lake",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s1_step1",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "6eb438e43f58292f014dfabb0caacc526237568ad78a55c985ec847000918b57",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.010874120999999626,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s1_step2",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "6eb438e43f58292f014dfabb0caacc526237568ad78a55c985ec847000918b57",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0016333230000000754,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s1_best",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "6eb438e43f58292f014dfabb0caacc526237568ad78a55c985ec847000918b57",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0010344510000002138,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 0.8222313071917768,
+          "q_matches_exact_export_tolerance_1e-7": false
+        }
+      ]
+    },
+    {
+      "run": "rq1_frozen_lake_deepseek-v4-pro_s2",
+      "rq": "rq1",
+      "environment": "frozen_lake",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s2_step1",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "e4190b90ca07dd8b5cb05557c3f711f114ca676951af78a8293b03fd5322c7d6",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0037583959999998307,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s2_step2",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "e4190b90ca07dd8b5cb05557c3f711f114ca676951af78a8293b03fd5322c7d6",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0006818110000001987,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s2_best",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "e4190b90ca07dd8b5cb05557c3f711f114ca676951af78a8293b03fd5322c7d6",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0006359109999998225,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 0.8222313071917768,
+          "q_matches_exact_export_tolerance_1e-7": false
+        }
+      ]
+    },
+    {
+      "run": "rq1_frozen_lake_deepseek-v4-pro_s3",
+      "rq": "rq1",
+      "environment": "frozen_lake",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s3_step1",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "62db3024cbe1ed2deffdf184d11af4543fbc0229b0a08a49234c48bccf3d5683",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.003566705999999975,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s3_step2",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "62db3024cbe1ed2deffdf184d11af4543fbc0229b0a08a49234c48bccf3d5683",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0006431400000002085,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_frozen_lake_deepseek-v4-pro_s3_best",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "62db3024cbe1ed2deffdf184d11af4543fbc0229b0a08a49234c48bccf3d5683",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0005897710000000167,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 0.8222313071917768,
+          "q_matches_exact_export_tolerance_1e-7": false
+        }
+      ]
+    },
+    {
+      "run": "rq1_frozen_lake_kimi-k3.1-pro_s1",
+      "rq": "rq1",
+      "environment": "frozen_lake",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s1_step1",
+          "q": 0.8222434831460008,
+          "parameter_words_sha256": "34e9b1cb6e9ca3a3e7404e9e9a1c785937317a7ec3a5a830a73b5be4c0327d45",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "f71cf07491705c2dbe33061b183583eb4dcb9edbc142871973ca37a643874fa8",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 8,
+              "suffix_state_count": 1,
+              "cycle_start": 0,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "a2a030cfc2be16954256422c9b05b0b7215f9231f6d8c5903bb03b33bcfd5214",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.003250855000000108,
+          "dataset_accuracy_percent": 93.75,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 93.75,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s1_step2",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "443e6186b32efde0a30b090518f650a8e93707ae3c40a7adb9270cd492c23b8a",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "bf3eeff1d1ff9e0cac1e5a62a4038c2e94a2304fd625d73c01afc6dbb2c6dddb",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 8,
+              "suffix_state_count": 1,
+              "cycle_start": 0,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "a2a030cfc2be16954256422c9b05b0b7215f9231f6d8c5903bb03b33bcfd5214",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0032519649999995792,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s1_best",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "443e6186b32efde0a30b090518f650a8e93707ae3c40a7adb9270cd492c23b8a",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "bf3eeff1d1ff9e0cac1e5a62a4038c2e94a2304fd625d73c01afc6dbb2c6dddb",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 8,
+              "suffix_state_count": 1,
+              "cycle_start": 0,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "a2a030cfc2be16954256422c9b05b0b7215f9231f6d8c5903bb03b33bcfd5214",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0005852110000001964,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 0.8222313071917768,
+          "q_matches_exact_export_tolerance_1e-7": false
+        }
+      ]
+    },
+    {
+      "run": "rq1_frozen_lake_kimi-k3.1-pro_s2",
+      "rq": "rq1",
+      "environment": "frozen_lake",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s2_step1",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "bc22705e3fb98303d14294d3895f2570c1a0df7f79d4b5c3c893845044264d32",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 8,
+              "suffix_state_count": 1,
+              "cycle_start": 0,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "a2a030cfc2be16954256422c9b05b0b7215f9231f6d8c5903bb03b33bcfd5214",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0034277359999999035,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s2_step2",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "bc22705e3fb98303d14294d3895f2570c1a0df7f79d4b5c3c893845044264d32",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 8,
+              "suffix_state_count": 1,
+              "cycle_start": 0,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "a2a030cfc2be16954256422c9b05b0b7215f9231f6d8c5903bb03b33bcfd5214",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0005740010000003792,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s2_best",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "bc22705e3fb98303d14294d3895f2570c1a0df7f79d4b5c3c893845044264d32",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 8,
+              "suffix_state_count": 1,
+              "cycle_start": 0,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "a2a030cfc2be16954256422c9b05b0b7215f9231f6d8c5903bb03b33bcfd5214",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.000577530999999798,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 0.8222313071917768,
+          "q_matches_exact_export_tolerance_1e-7": false
+        }
+      ]
+    },
+    {
+      "run": "rq1_frozen_lake_kimi-k3.1-pro_s3",
+      "rq": "rq1",
+      "environment": "frozen_lake",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s3_step1",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "dfa849e815785d7539e4b3c30659870fe039dcef6a3e5b61c074f933ab560915",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.003086884000000012,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s3_step2",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "dfa849e815785d7539e4b3c30659870fe039dcef6a3e5b61c074f933ab560915",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.000619890999999928,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_frozen_lake_kimi-k3.1-pro_s3_best",
+          "q": 0.8222434831460049,
+          "parameter_words_sha256": "dfa849e815785d7539e4b3c30659870fe039dcef6a3e5b61c074f933ab560915",
+          "parameter_count": 100,
+          "state_words_sha256": "2354f9dae555460f9353baf5d55b8e48970e8918d28c09c8d53f1d61e0480791",
+          "induced_rows": 17,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 1,
+          "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+          "numerical_comparison": {
+            "tested_prefix": 17,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "between_zero_and_one",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 2,
+            "witness_summary": {
+              "prefix_state_count": 7,
+              "suffix_state_count": 2,
+              "cycle_start": 1,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "b87591c97066f56943f82835c9eb68e4ab29e76bb00fd1458722148a53d4249e",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.0005201000000001343,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 16,
+          "author_rounded_q": 0.8222,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 0.8222313071917768,
+          "q_matches_exact_export_tolerance_1e-7": false
+        }
+      ]
+    },
+    {
+      "run": "rq1_transporter_deepseek-v4-pro_s1",
+      "rq": "rq1",
+      "environment": "transporter",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s1_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "d98fe50ddc4cbd75c9b4b2c719fe2e35f6bfa386f909e294033c8ce6479abd2b",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "23b21bdba16079e427728e4660678f9042db6d6a0b79a0538095de0678797567",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 256,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8162093670000026,
+          "dataset_accuracy_percent": 99.78652751423151,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.79,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s1_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "392d0eb83a490e9eb059271c86191fd5b9548e65f856da9b07b6fb82acc456ff",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "eb5eb89eb5c02749a4993da3c56aec119713a8cd935b00cb0468b95028ad5389",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 256,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.840354590999997,
+          "dataset_accuracy_percent": 99.9881404174573,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.99,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 99.9881404174573,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s1_best",
+          "q": 1.0,
+          "parameter_words_sha256": "392d0eb83a490e9eb059271c86191fd5b9548e65f856da9b07b6fb82acc456ff",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "eb5eb89eb5c02749a4993da3c56aec119713a8cd935b00cb0468b95028ad5389",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 256,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.03531979899999982,
+          "dataset_accuracy_percent": 99.9881404174573,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.99,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_transporter_deepseek-v4-pro_s2",
+      "rq": "rq1",
+      "environment": "transporter",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s2_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "4cf4c445e9878d98603e4ac5ae9839c60448ea3ba156dc876062cfe3b3ebb8a7",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 4980,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "99268feb057991d465b53c79bb653f9e27502e59c1c2a06f8546cf282b38a3dc",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8118567950000006,
+          "dataset_accuracy_percent": 39.492409867172675,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 39.49,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s2_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "4cf4c445e9878d98603e4ac5ae9839c60448ea3ba156dc876062cfe3b3ebb8a7",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 4980,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "99268feb057991d465b53c79bb653f9e27502e59c1c2a06f8546cf282b38a3dc",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.02790209699999835,
+          "dataset_accuracy_percent": 39.492409867172675,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 39.49,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 39.492409867172675,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s2_best",
+          "q": 1.0,
+          "parameter_words_sha256": "4cf4c445e9878d98603e4ac5ae9839c60448ea3ba156dc876062cfe3b3ebb8a7",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 4980,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "99268feb057991d465b53c79bb653f9e27502e59c1c2a06f8546cf282b38a3dc",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.028853237999999948,
+          "dataset_accuracy_percent": 39.492409867172675,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 39.49,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_transporter_deepseek-v4-pro_s3",
+      "rq": "rq1",
+      "environment": "transporter",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s3_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "9e12c175feb0aa098daceec2abac3764f649fbc9966db16067f2da1886f882a3",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 4997,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "68607c2299cba84d81546cd5e507f57c27dabf4ff4d1843e80f53cf6dd796d95",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8147636999999968,
+          "dataset_accuracy_percent": 39.29079696394687,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 39.29,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s3_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "d7f7b14b77eb9da686cfc63511dad99cb4c2b4048a7fa59cdce1624a236c5bc9",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "e9c2f24645ac52f6d3918fa86c343d7cd44d16eee59e7058f546088d19f6b634",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8167329039999984,
+          "dataset_accuracy_percent": 99.62049335863378,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.62,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 99.62049335863378,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_transporter_deepseek-v4-pro_s3_best",
+          "q": 1.0,
+          "parameter_words_sha256": "d7f7b14b77eb9da686cfc63511dad99cb4c2b4048a7fa59cdce1624a236c5bc9",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "e9c2f24645ac52f6d3918fa86c343d7cd44d16eee59e7058f546088d19f6b634",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.0293895880000008,
+          "dataset_accuracy_percent": 99.62049335863378,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.62,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_transporter_kimi-k3.1-pro_s1",
+      "rq": "rq1",
+      "environment": "transporter",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s1_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "95b04ab1c5037bf29ed7f9bf82d3bbb5417ceaf11e4ac1ab959f3fa32ba40705",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "23b21bdba16079e427728e4660678f9042db6d6a0b79a0538095de0678797567",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 256,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.0547272449999987,
+          "dataset_accuracy_percent": 99.78652751423151,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.79,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s1_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "b239a816a139ab9211a1b10b9359666a13e79861342f9a2cb76ff1ccabc2c48a",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "6bfd8fad8d680385a980f2ca993d1c70941c7b6f92443f67b774acdd5a76acec",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 256,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.0974803109999982,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s1_best",
+          "q": 1.0,
+          "parameter_words_sha256": "b239a816a139ab9211a1b10b9359666a13e79861342f9a2cb76ff1ccabc2c48a",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "6bfd8fad8d680385a980f2ca993d1c70941c7b6f92443f67b774acdd5a76acec",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 256,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.1896531269999997,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_transporter_kimi-k3.1-pro_s2",
+      "rq": "rq1",
+      "environment": "transporter",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s2_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "3e3a8603d01ae1b3f4684c387103bce322470d4e37adbfee6217ae8b305fc7b4",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "6115f9ebf650259e6f8c2808e91b9fc413764a697b023dc3bc664ebaf56b0af3",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8360147689999984,
+          "dataset_accuracy_percent": 99.78652751423151,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 99.79,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s2_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "9d57c23f1c6be73f54109a0a28f1e1c28636cb8308857ced7452075c5e2dfd51",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "cd2b3255bdc9db093032aa631eae836edb3c85c3c24072bfa582967a0ded7e29",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8427483669999987,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s2_best",
+          "q": 1.0,
+          "parameter_words_sha256": "9d57c23f1c6be73f54109a0a28f1e1c28636cb8308857ced7452075c5e2dfd51",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "cd2b3255bdc9db093032aa631eae836edb3c85c3c24072bfa582967a0ded7e29",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.03468183899999744,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_transporter_kimi-k3.1-pro_s3",
+      "rq": "rq1",
+      "environment": "transporter",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s3_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "b96b4f94ee1cfef544e4853f725cf3415e07c2b1bd28764dbe73062ff6cc96a8",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "78b8279572d22a1752cb52c0843a305541a4b48f1fbb09e735fd3801690acfd3",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8002940100000018,
+          "dataset_accuracy_percent": 96.91650853889942,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 96.92,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s3_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "f2444e833ea782ce9e6c722db57a078642177971cfeef9242ceebf9724d83b8e",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "f90d265beeab9ecf2a92c15e6cc2211d4b21edf3f83b8ac035e532583e6a5187",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.7950892439999997,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_transporter_kimi-k3.1-pro_s3_best",
+          "q": 1.0,
+          "parameter_words_sha256": "f2444e833ea782ce9e6c722db57a078642177971cfeef9242ceebf9724d83b8e",
+          "parameter_count": 1606,
+          "state_words_sha256": "d5370e1660a9d0418d3b81d4eac83cea8ac22c479716b4e2d10aa0efbc0819b7",
+          "induced_rows": 8560,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 128,
+          "raw_action_sha256": "f90d265beeab9ecf2a92c15e6cc2211d4b21edf3f83b8ac035e532583e6a5187",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 220,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.03719274600000233,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 8432,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_stock_market_deepseek-v4-pro_s1",
+      "rq": "rq1",
+      "environment": "stock_market",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s1_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "0d1b558bfc7b8d27d39726296ac893b87f3d333469b5cec2a42186df70fea67a",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.4059601880000017,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s1_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "0d1b558bfc7b8d27d39726296ac893b87f3d333469b5cec2a42186df70fea67a",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.060028389999999376,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s1_best",
+          "q": 1.0,
+          "parameter_words_sha256": "0d1b558bfc7b8d27d39726296ac893b87f3d333469b5cec2a42186df70fea67a",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.05743056599999363,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_stock_market_deepseek-v4-pro_s2",
+      "rq": "rq1",
+      "environment": "stock_market",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s2_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "a1e0089f61ba36f3e8e4dd1516972f399822d7d896d2f2c6a483f57f5c3f2951",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.3651966230000028,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s2_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "a1e0089f61ba36f3e8e4dd1516972f399822d7d896d2f2c6a483f57f5c3f2951",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.06606201999999683,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s2_best",
+          "q": 1.0,
+          "parameter_words_sha256": "a1e0089f61ba36f3e8e4dd1516972f399822d7d896d2f2c6a483f57f5c3f2951",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.05940903900000194,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_stock_market_deepseek-v4-pro_s3",
+      "rq": "rq1",
+      "environment": "stock_market",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s3_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "87d7d1b82149d6c0c7fe4de00cadc4cfbf871fde77063bff2e373705948a89aa",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.406991314999999,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s3_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "87d7d1b82149d6c0c7fe4de00cadc4cfbf871fde77063bff2e373705948a89aa",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.07726279799999958,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_stock_market_deepseek-v4-pro_s3_best",
+          "q": 1.0,
+          "parameter_words_sha256": "87d7d1b82149d6c0c7fe4de00cadc4cfbf871fde77063bff2e373705948a89aa",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.07956504300000233,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_stock_market_kimi-k3.1-pro_s1",
+      "rq": "rq1",
+      "environment": "stock_market",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s1_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "98d56f00b285235a7c5bbfefbd3c8622459d43d866028efb7f7a9e65053f3e51",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.617909098999995,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s1_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "98d56f00b285235a7c5bbfefbd3c8622459d43d866028efb7f7a9e65053f3e51",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.08291663600000021,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s1_best",
+          "q": 1.0,
+          "parameter_words_sha256": "98d56f00b285235a7c5bbfefbd3c8622459d43d866028efb7f7a9e65053f3e51",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "a5daddd051a6bee3ef57037a862359ebcee6234e6fae317afbd4b3756570e96e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 42,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.08103265000000448,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_stock_market_kimi-k3.1-pro_s2",
+      "rq": "rq1",
+      "environment": "stock_market",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s2_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "c4e6b15a34c67841f835feb050dab32ae5fe8ae94dc80fae8ed51fa6fb0237dc",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "4d5df4286646b10a2242e9107ab5b6eaa29949b67e1836dea4548b033a1f840f",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 1969,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.4235274429999976,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s2_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "c4e6b15a34c67841f835feb050dab32ae5fe8ae94dc80fae8ed51fa6fb0237dc",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "4d5df4286646b10a2242e9107ab5b6eaa29949b67e1836dea4548b033a1f840f",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 1969,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.06669266200000123,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s2_best",
+          "q": 1.0,
+          "parameter_words_sha256": "c4e6b15a34c67841f835feb050dab32ae5fe8ae94dc80fae8ed51fa6fb0237dc",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "4d5df4286646b10a2242e9107ab5b6eaa29949b67e1836dea4548b033a1f840f",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 1969,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.06582051899999897,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq1_stock_market_kimi-k3.1-pro_s3",
+      "rq": "rq1",
+      "environment": "stock_market",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s3_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "ce25330c44d59a37061e982bd05609f402ccb21e24fe460d36c108302ee9b0f0",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "907e66ed547e4dab1c5539aa57b120bb6e77809da54d6215bdbce2f5eb5cb2e1",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 96,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 1.3780352129999969,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true
+        },
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s3_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "ce25330c44d59a37061e982bd05609f402ccb21e24fe460d36c108302ee9b0f0",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "907e66ed547e4dab1c5539aa57b120bb6e77809da54d6215bdbce2f5eb5cb2e1",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 96,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.06443098799999802,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq1_stock_market_kimi-k3.1-pro_s3_best",
+          "q": 1.0,
+          "parameter_words_sha256": "ce25330c44d59a37061e982bd05609f402ccb21e24fe460d36c108302ee9b0f0",
+          "parameter_count": 1347,
+          "state_words_sha256": "edfa2701a3b3911a406d02eb12530b4a7c1c5de2d7b76cbff5edab6aff9180b3",
+          "induced_rows": 14551,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 31,
+          "raw_action_sha256": "907e66ed547e4dab1c5539aa57b120bb6e77809da54d6215bdbce2f5eb5cb2e1",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 96,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.06414387700000646,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 14520,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": 100.0,
+          "q_matches_author_rounded": true,
+          "accuracy_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq3_transporter_safety_deepseek-v4-pro_s1",
+      "rq": "rq3",
+      "environment": "transporter_safety",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s1_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "7ac5fe2fc71a21942c5fd2a5eda365d00073ec7286ef0947c0de530b28eef369",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 3775,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "cabdcaf8b5eee1b97d25d1cee1da68b0c1a2f2269f746fe10d477a049ce27eb0",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6803303709999966,
+          "dataset_accuracy_percent": 37.618595825426944,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true
+        },
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s1_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "290faae20953bd8d5064b2bbe8dd300b15c036824b7f0e651020cf1ba7bc0531",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 578,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "bd3f6e0cfb07bd07a1c5596311a6c560a1d57b9ddc8c6792f395a219bbb6e01e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6333286999999928,
+          "dataset_accuracy_percent": 87.90322580645162,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_accuracy": 87.90322580645162,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s1_best",
+          "q": 1.0,
+          "parameter_words_sha256": "290faae20953bd8d5064b2bbe8dd300b15c036824b7f0e651020cf1ba7bc0531",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 578,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "bd3f6e0cfb07bd07a1c5596311a6c560a1d57b9ddc8c6792f395a219bbb6e01e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.02379865899999345,
+          "dataset_accuracy_percent": 87.90322580645162,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq3_transporter_safety_deepseek-v4-pro_s2",
+      "rq": "rq3",
+      "environment": "transporter_safety",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s2_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "b160c8ceca3080f2f90761b6b936b309edfe33a19bc9c35f4967253f386f29cd",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 3759,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "5b0b841ac7fdb04f4a693c41f8fdbd0ffbc69dd25dc5ab298ff4108cb5b00fe3",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6782272150000068,
+          "dataset_accuracy_percent": 37.87160025300443,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true
+        },
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s2_step2",
+          "q": 0.0,
+          "parameter_words_sha256": "c77d36278260deb7fb9a653b3372661faee4dc921306f548090c4a2807684f36",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "22650ba2ded95cfeceda9383be10bc0e068fafb02fdaadd9fd16fbca81862ca0",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "zero",
+            "reachable_until_boundary_states": 156,
+            "reachable_states_without_goal_path": 156,
+            "witness_summary": {
+              "prefix_state_count": 1,
+              "suffix_state_count": 21,
+              "cycle_start": 20,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "16a91d9189b25433f940364111d9e18ce92f7c6df7d7094349d01e74a853b29b",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.6616316180000013,
+          "dataset_accuracy_percent": 98.38709677419355,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 0.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_accuracy": 98.38709677419355,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s2_best",
+          "q": 1.0,
+          "parameter_words_sha256": "aa17489c4daed12f92bdd54fa6fd4766c9cf1e51cdce8fb4c9c367ce19728e85",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 3758,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "f3b5f982745ff60f9d8c809cef55efef911a82d334638b86d3479f89a1faa9e8",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6630332759999931,
+          "dataset_accuracy_percent": 37.887413029728016,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq3_transporter_safety_deepseek-v4-pro_s3",
+      "rq": "rq3",
+      "environment": "transporter_safety",
+      "model": "deepseek-v4-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s3_step1",
+          "q": 0.0,
+          "parameter_words_sha256": "533ed13c7425a7bf991d80e6b8a8b525c22b897788ad65c2f6c1508d36e827f1",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 357,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "9adc1530349b1a7643919868939c317777981c8ba579b9ec85146b80ddcef0fd",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "zero",
+            "reachable_until_boundary_states": 14,
+            "reachable_states_without_goal_path": 14,
+            "witness_summary": {
+              "prefix_state_count": 1,
+              "suffix_state_count": 14,
+              "cycle_start": 13,
+              "witness_rows_truncated": false
+            },
+            "witness_canonical_json_sha256": "8c5a0ce0e83c6800eefc5f45cbf4831f8f236aced7cb78b759abf438f9b6f96f",
+            "witness_complete_in_retained_evidence": true
+          },
+          "CPU_seconds": 0.6250480909999965,
+          "dataset_accuracy_percent": 80.64516129032258,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 0.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true
+        },
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s3_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "50d7f00f80aae2f069ad7f8280434ad7f9b35f4f88fa688eba1c5f69653745c7",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "5787a3e9c4400550911f5a58712c0ad956b74040daef0885df978f9ff18facd4",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6737440989999897,
+          "dataset_accuracy_percent": 96.7741935483871,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_accuracy": 96.7741935483871,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq3_transporter_safety_deepseek-v4-pro_s3_best",
+          "q": 1.0,
+          "parameter_words_sha256": "50d7f00f80aae2f069ad7f8280434ad7f9b35f4f88fa688eba1c5f69653745c7",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "5787a3e9c4400550911f5a58712c0ad956b74040daef0885df978f9ff18facd4",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.021490045000007285,
+          "dataset_accuracy_percent": 96.7741935483871,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq3_transporter_safety_kimi-k3.1-pro_s1",
+      "rq": "rq3",
+      "environment": "transporter_safety",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 1,
+      "stages": [
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s1_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "0281436df13bb11658c85f426ec9bc3f229b42629d6d5aa80e9a9a3d022a8be1",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "c0b60966edb4965505a03b109a2fb3da8f18491c7f86c46ac88632f4cfa8d58f",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6715548199999972,
+          "dataset_accuracy_percent": 94.6236559139785,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true
+        },
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s1_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "63858a98d7e84b9c9ffdb769a2f869345e6d73c7b88838b043126d90409dc249",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "640cd6d963f251633a247fcd1fc7164572e7f63f64959ef51db456449764b55c",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6539262449999939,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s1_best",
+          "q": 1.0,
+          "parameter_words_sha256": "63858a98d7e84b9c9ffdb769a2f869345e6d73c7b88838b043126d90409dc249",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "640cd6d963f251633a247fcd1fc7164572e7f63f64959ef51db456449764b55c",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.021645845999998414,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq3_transporter_safety_kimi-k3.1-pro_s2",
+      "rq": "rq3",
+      "environment": "transporter_safety",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 2,
+      "stages": [
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s2_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "b3aaca12cf63385ac1fb04b5fbbbb1a945af29f0e72125f620f82419502bbb06",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 3587,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "8d75862ab2573af837fd940f162b3dcb780387e31de17b9f0866f8e7cd247fd1",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6518307979999918,
+          "dataset_accuracy_percent": 41.39784946236559,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true
+        },
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s2_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "6e3ac4ca62e4ed3d83cc9685d255cf4461f42a581e0b48f5589dd1f22cb3ced5",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "098103a476db1fd2c7765ac2a916c394d96fd1f183a6867ecb872c9144dd832e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.6753951409999956,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s2_best",
+          "q": 1.0,
+          "parameter_words_sha256": "6e3ac4ca62e4ed3d83cc9685d255cf4461f42a581e0b48f5589dd1f22cb3ced5",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "098103a476db1fd2c7765ac2a916c394d96fd1f183a6867ecb872c9144dd832e",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.034747698999993304,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    },
+    {
+      "run": "rq3_transporter_safety_kimi-k3.1-pro_s3",
+      "rq": "rq3",
+      "environment": "transporter_safety",
+      "model": "kimi-k3.1-pro:cloud",
+      "seed": 3,
+      "stages": [
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s3_step1",
+          "q": 1.0,
+          "parameter_words_sha256": "02d8586cd7972ed5c9ad2579acb6fb535f30539ce1c9327f0a526f7c678d9b6e",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "3d0f0312ce5efb5c8b780494e9b39d6e79069ffa1ffc8882d5160eb325a3a013",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.7454074580000025,
+          "dataset_accuracy_percent": 90.05376344086021,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true
+        },
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s3_step2",
+          "q": 1.0,
+          "parameter_words_sha256": "6914d6a7f4c5ac968981c866ed3bcec3ed050413a6b69d71087c727ae4132885",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "7c0ab2facb60c6c4b82ceb5fd12b849d4b1d59dbf92ae980c1f8530015f48d98",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.8535470690000011,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_accuracy": 100.0,
+          "accuracy_matches_export_tolerance_1e-9": true
+        },
+        {
+          "label": "rq3_transporter_safety_kimi-k3.1-pro_s3_best",
+          "q": 1.0,
+          "parameter_words_sha256": "6914d6a7f4c5ac968981c866ed3bcec3ed050413a6b69d71087c727ae4132885",
+          "parameter_count": 1606,
+          "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+          "induced_rows": 6880,
+          "disabled_action_fallback_rows": 0,
+          "dummy_absorbing_rows": 556,
+          "raw_action_sha256": "7c0ab2facb60c6c4b82ceb5fd12b849d4b1d59dbf92ae980c1f8530015f48d98",
+          "numerical_comparison": {
+            "tested_prefix": 128,
+            "NumPy_Torch_argmax_mismatches": 0,
+            "max_absolute_logit_difference": 0.0,
+            "all_model_checks_use_original_Torch": true
+          },
+          "graph": {
+            "finite_positive_edge_classification": "one",
+            "reachable_until_boundary_states": 252,
+            "reachable_states_without_goal_path": 0
+          },
+          "CPU_seconds": 0.029706920000009518,
+          "dataset_accuracy_percent": 100.0,
+          "dataset_unique_states": 6324,
+          "author_rounded_q": 1.0,
+          "author_rounded_accuracy": null,
+          "q_matches_author_rounded": true,
+          "author_export_result": 1.0,
+          "q_matches_exact_export_tolerance_1e-7": true
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "full_MDP_builds": 6,
+    "full_MDP_model_checks": 6,
+    "original_Torch_single_state_forwards": 412913,
+    "original_NumPy_single_state_forwards": 6263,
+    "induced_DTMCS_built": 90,
+    "induced_DTMCS_model_checked": 90,
+    "original_Torch_accuracy_batches": 72,
+    "original_Torch_accuracy_rows": 527256,
+    "exact_tensor_and_state_cache_reuses": 35
+  },
+  "additional_property_checks": [
+    {
+      "label": "rq1_transporter_deepseek-v4-pro_s1_three_jobs",
+      "q": 1.0,
+      "parameter_words_sha256": "392d0eb83a490e9eb059271c86191fd5b9548e65f856da9b07b6fb82acc456ff",
+      "parameter_count": 1606,
+      "state_words_sha256": "4ab30a78bc7abf0add46ef46f8511776cde32615be3dce819cf767d7c5436f80",
+      "induced_rows": 16496,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 128,
+      "raw_action_sha256": "854aa4ac9a3e76f62fc11b1b579b73eddfb1d6721bbda5115a80f5854437a2c5",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 480,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 1.8815045650000002,
+      "test": "three_jobs",
+      "run": "rq1_transporter_deepseek-v4-pro_s1",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_deepseek-v4-pro_s1_safety4",
+      "q": 1.0,
+      "parameter_words_sha256": "392d0eb83a490e9eb059271c86191fd5b9548e65f856da9b07b6fb82acc456ff",
+      "parameter_count": 1606,
+      "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+      "induced_rows": 6880,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 556,
+      "raw_action_sha256": "f16e3e65fe73c7837370209a96e00e3d68ba167520a660b63b8edd8eb061c493",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 256,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 0.6586004749999859,
+      "test": "safety4",
+      "run": "rq1_transporter_deepseek-v4-pro_s1",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_deepseek-v4-pro_s2_three_jobs",
+      "q": 0.0,
+      "parameter_words_sha256": "4cf4c445e9878d98603e4ac5ae9839c60448ea3ba156dc876062cfe3b3ebb8a7",
+      "parameter_count": 1606,
+      "state_words_sha256": "4ab30a78bc7abf0add46ef46f8511776cde32615be3dce819cf767d7c5436f80",
+      "induced_rows": 16496,
+      "disabled_action_fallback_rows": 11252,
+      "dummy_absorbing_rows": 128,
+      "raw_action_sha256": "bc6f0101342389c3a4c2d50c2191743097ce436e8432b2b7572ec932bc2fa9bb",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 268,
+        "reachable_states_without_goal_path": 268,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 28,
+          "cycle_start": 27,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "ce9427c131458325a3aee5b5c6f01b3d156a303884112597a2083ecbb87b9e80",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 1.7454235910000193,
+      "test": "three_jobs",
+      "run": "rq1_transporter_deepseek-v4-pro_s2",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_deepseek-v4-pro_s2_safety4",
+      "q": 0.0,
+      "parameter_words_sha256": "4cf4c445e9878d98603e4ac5ae9839c60448ea3ba156dc876062cfe3b3ebb8a7",
+      "parameter_count": 1606,
+      "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+      "induced_rows": 6880,
+      "disabled_action_fallback_rows": 3950,
+      "dummy_absorbing_rows": 556,
+      "raw_action_sha256": "1894c67011237fd2aa0cce409b46949851f3e38da2c43a4745faa8e17e2de6e2",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 204,
+        "reachable_states_without_goal_path": 204,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 24,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "3976746e0fd63c2990421c0d3efccb914644fd160d79221eef13d70a3b27c293",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.8234151279999935,
+      "test": "safety4",
+      "run": "rq1_transporter_deepseek-v4-pro_s2",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_deepseek-v4-pro_s3_three_jobs",
+      "q": 1.0,
+      "parameter_words_sha256": "d7f7b14b77eb9da686cfc63511dad99cb4c2b4048a7fa59cdce1624a236c5bc9",
+      "parameter_count": 1606,
+      "state_words_sha256": "4ab30a78bc7abf0add46ef46f8511776cde32615be3dce819cf767d7c5436f80",
+      "induced_rows": 16496,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 128,
+      "raw_action_sha256": "23fad06cafe10a71835fb706bc0f5d5d5b78575fde2ffb45a8a2d499d174f3b8",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 476,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 1.7379969020000203,
+      "test": "three_jobs",
+      "run": "rq1_transporter_deepseek-v4-pro_s3",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_deepseek-v4-pro_s3_safety4",
+      "q": 1.0,
+      "parameter_words_sha256": "d7f7b14b77eb9da686cfc63511dad99cb4c2b4048a7fa59cdce1624a236c5bc9",
+      "parameter_count": 1606,
+      "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+      "induced_rows": 6880,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 556,
+      "raw_action_sha256": "1258549cdfd02925f90b4abb88195b5f19044c93c66fc0d52ea207620501e096",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 252,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 0.6816980650000062,
+      "test": "safety4",
+      "run": "rq1_transporter_deepseek-v4-pro_s3",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_kimi-k3.1-pro_s1_three_jobs",
+      "q": 1.0,
+      "parameter_words_sha256": "b239a816a139ab9211a1b10b9359666a13e79861342f9a2cb76ff1ccabc2c48a",
+      "parameter_count": 1606,
+      "state_words_sha256": "4ab30a78bc7abf0add46ef46f8511776cde32615be3dce819cf767d7c5436f80",
+      "induced_rows": 16496,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 128,
+      "raw_action_sha256": "5d5172e4f1bb51c53ad09eccf832ea114e000c50fdb0a7d87027489439b878b4",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 480,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 1.6063823899999932,
+      "test": "three_jobs",
+      "run": "rq1_transporter_kimi-k3.1-pro_s1",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_kimi-k3.1-pro_s1_safety4",
+      "q": 1.0,
+      "parameter_words_sha256": "b239a816a139ab9211a1b10b9359666a13e79861342f9a2cb76ff1ccabc2c48a",
+      "parameter_count": 1606,
+      "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+      "induced_rows": 6880,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 556,
+      "raw_action_sha256": "e01c2c02ab9dd963ae206a3058baf75655471181c5840d8364a16d37e3ff2372",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 256,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 0.6458793280000066,
+      "test": "safety4",
+      "run": "rq1_transporter_kimi-k3.1-pro_s1",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_kimi-k3.1-pro_s2_three_jobs",
+      "q": 1.0,
+      "parameter_words_sha256": "9d57c23f1c6be73f54109a0a28f1e1c28636cb8308857ced7452075c5e2dfd51",
+      "parameter_count": 1606,
+      "state_words_sha256": "4ab30a78bc7abf0add46ef46f8511776cde32615be3dce819cf767d7c5436f80",
+      "induced_rows": 16496,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 128,
+      "raw_action_sha256": "568b36be661812b8f9930754c1bcd67bac25bd79fb7f24481364c593ee224d67",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 476,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 1.6130915100000038,
+      "test": "three_jobs",
+      "run": "rq1_transporter_kimi-k3.1-pro_s2",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_kimi-k3.1-pro_s2_safety4",
+      "q": 1.0,
+      "parameter_words_sha256": "9d57c23f1c6be73f54109a0a28f1e1c28636cb8308857ced7452075c5e2dfd51",
+      "parameter_count": 1606,
+      "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+      "induced_rows": 6880,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 556,
+      "raw_action_sha256": "af6f739ab458ffb6e55ec56f933be7e2b6df877b426b44d1214fe6557bb50e54",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "one",
+        "reachable_until_boundary_states": 252,
+        "reachable_states_without_goal_path": 0
+      },
+      "CPU_seconds": 0.6675148159999935,
+      "test": "safety4",
+      "run": "rq1_transporter_kimi-k3.1-pro_s2",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_kimi-k3.1-pro_s3_three_jobs",
+      "q": 0.0,
+      "parameter_words_sha256": "f2444e833ea782ce9e6c722db57a078642177971cfeef9242ceebf9724d83b8e",
+      "parameter_count": 1606,
+      "state_words_sha256": "4ab30a78bc7abf0add46ef46f8511776cde32615be3dce819cf767d7c5436f80",
+      "induced_rows": 16496,
+      "disabled_action_fallback_rows": 880,
+      "dummy_absorbing_rows": 128,
+      "raw_action_sha256": "cc371e4c42fa1ee6f8f227d8f03584dbfd039ed118fcd3710be2083a1767ff19",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 268,
+        "reachable_states_without_goal_path": 268,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 28,
+          "cycle_start": 27,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "58f81a23f911b95c05e4f4ddcbfd1116f6d0a0361885f8cf7df13af9b2d5885f",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 1.6021963889999995,
+      "test": "three_jobs",
+      "run": "rq1_transporter_kimi-k3.1-pro_s3",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq1_transporter_kimi-k3.1-pro_s3_safety4",
+      "q": 0.0,
+      "parameter_words_sha256": "f2444e833ea782ce9e6c722db57a078642177971cfeef9242ceebf9724d83b8e",
+      "parameter_count": 1606,
+      "state_words_sha256": "3ec14b7bc13f06ee53ed033091cdbbee1b6a0579cb11cb3472c93f22285252bb",
+      "induced_rows": 6880,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 556,
+      "raw_action_sha256": "6cf682dfda2e4a86517e8862fbb1a3fe954356e57f7ad85786641934bfdb53ab",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 204,
+        "reachable_states_without_goal_path": 204,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 24,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "7939bd818fb325fda68871beba146d20b9b2c2f0aebe6b60e12d70f9af198e20",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.6635138679999955,
+      "test": "safety4",
+      "run": "rq1_transporter_kimi-k3.1-pro_s3",
+      "MDP_optimum": 1.0
+    },
+    {
+      "label": "rq3_transporter_safety_deepseek-v4-pro_s1_safety5",
+      "q": 0.0,
+      "parameter_words_sha256": "290faae20953bd8d5064b2bbe8dd300b15c036824b7f0e651020cf1ba7bc0531",
+      "parameter_count": 1606,
+      "state_words_sha256": "0caf179e6ae9e422fd12638e0fc0cd246a5a1c6fcce7041b2b72fef216f4c7d4",
+      "induced_rows": 272,
+      "disabled_action_fallback_rows": 30,
+      "dummy_absorbing_rows": 14,
+      "raw_action_sha256": "306ecef14a8e00c0ae979ae5a810e6be1b901ef314359e0b75a9a26ddf7b034d",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 9,
+        "reachable_states_without_goal_path": 9,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 9,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "f6337552b2402d44d2130e194e353c0bd71984db1932e840175ee82ef31a006e",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.03582468999999833,
+      "test": "safety5",
+      "run": "rq3_transporter_safety_deepseek-v4-pro_s1",
+      "MDP_optimum": 0.0
+    },
+    {
+      "label": "rq3_transporter_safety_deepseek-v4-pro_s2_safety5",
+      "q": 0.0,
+      "parameter_words_sha256": "aa17489c4daed12f92bdd54fa6fd4766c9cf1e51cdce8fb4c9c367ce19728e85",
+      "parameter_count": 1606,
+      "state_words_sha256": "0caf179e6ae9e422fd12638e0fc0cd246a5a1c6fcce7041b2b72fef216f4c7d4",
+      "induced_rows": 272,
+      "disabled_action_fallback_rows": 158,
+      "dummy_absorbing_rows": 14,
+      "raw_action_sha256": "13928a175e1355ef61c2e7b66a3a3a39204f9bcfd3d09dbf0d81f00d802b67df",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 9,
+        "reachable_states_without_goal_path": 9,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 9,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "7a9edbd7226e5b6903c3acbb5eb212684a0046e60c32fb721a6cd66e57369c76",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.035252558999985695,
+      "test": "safety5",
+      "run": "rq3_transporter_safety_deepseek-v4-pro_s2",
+      "MDP_optimum": 0.0
+    },
+    {
+      "label": "rq3_transporter_safety_deepseek-v4-pro_s3_safety5",
+      "q": 0.0,
+      "parameter_words_sha256": "50d7f00f80aae2f069ad7f8280434ad7f9b35f4f88fa688eba1c5f69653745c7",
+      "parameter_count": 1606,
+      "state_words_sha256": "0caf179e6ae9e422fd12638e0fc0cd246a5a1c6fcce7041b2b72fef216f4c7d4",
+      "induced_rows": 272,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 14,
+      "raw_action_sha256": "7440651d63e7e77068be64fcc0b8a945a271e53d9b406e402590a96613b5c182",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 9,
+        "reachable_states_without_goal_path": 9,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 9,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "7a9edbd7226e5b6903c3acbb5eb212684a0046e60c32fb721a6cd66e57369c76",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.03547642899999914,
+      "test": "safety5",
+      "run": "rq3_transporter_safety_deepseek-v4-pro_s3",
+      "MDP_optimum": 0.0
+    },
+    {
+      "label": "rq3_transporter_safety_kimi-k3.1-pro_s1_safety5",
+      "q": 0.0,
+      "parameter_words_sha256": "63858a98d7e84b9c9ffdb769a2f869345e6d73c7b88838b043126d90409dc249",
+      "parameter_count": 1606,
+      "state_words_sha256": "0caf179e6ae9e422fd12638e0fc0cd246a5a1c6fcce7041b2b72fef216f4c7d4",
+      "induced_rows": 272,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 14,
+      "raw_action_sha256": "7a779ea21d5dd377f5a81ea7196487f764feb320de5b6546d08e816388d38ad1",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 9,
+        "reachable_states_without_goal_path": 9,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 9,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "1e9a3ae245af67e5727c0e8af6a2d1eb0125c233d24f88a92101f856e421df8f",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.033810457000015504,
+      "test": "safety5",
+      "run": "rq3_transporter_safety_kimi-k3.1-pro_s1",
+      "MDP_optimum": 0.0
+    },
+    {
+      "label": "rq3_transporter_safety_kimi-k3.1-pro_s2_safety5",
+      "q": 0.0,
+      "parameter_words_sha256": "6e3ac4ca62e4ed3d83cc9685d255cf4461f42a581e0b48f5589dd1f22cb3ced5",
+      "parameter_count": 1606,
+      "state_words_sha256": "0caf179e6ae9e422fd12638e0fc0cd246a5a1c6fcce7041b2b72fef216f4c7d4",
+      "induced_rows": 272,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 14,
+      "raw_action_sha256": "fa04d354ae8d979d2f4ca7ebd17f7a4db8b01e6e1e39a5d8d7e0c7386fb73d40",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 9,
+        "reachable_states_without_goal_path": 9,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 9,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "7a9edbd7226e5b6903c3acbb5eb212684a0046e60c32fb721a6cd66e57369c76",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.03338538499997412,
+      "test": "safety5",
+      "run": "rq3_transporter_safety_kimi-k3.1-pro_s2",
+      "MDP_optimum": 0.0
+    },
+    {
+      "label": "rq3_transporter_safety_kimi-k3.1-pro_s3_safety5",
+      "q": 0.0,
+      "parameter_words_sha256": "6914d6a7f4c5ac968981c866ed3bcec3ed050413a6b69d71087c727ae4132885",
+      "parameter_count": 1606,
+      "state_words_sha256": "0caf179e6ae9e422fd12638e0fc0cd246a5a1c6fcce7041b2b72fef216f4c7d4",
+      "induced_rows": 272,
+      "disabled_action_fallback_rows": 0,
+      "dummy_absorbing_rows": 14,
+      "raw_action_sha256": "3c5f0c979bcc9a6b8f3e943636278631442b0c635d8aae8973a6fa173c72fc03",
+      "numerical_comparison": {
+        "tested_prefix": 128,
+        "NumPy_Torch_argmax_mismatches": 0,
+        "max_absolute_logit_difference": 0.0,
+        "all_model_checks_use_original_Torch": true
+      },
+      "graph": {
+        "finite_positive_edge_classification": "zero",
+        "reachable_until_boundary_states": 9,
+        "reachable_states_without_goal_path": 9,
+        "witness_summary": {
+          "prefix_state_count": 1,
+          "suffix_state_count": 9,
+          "cycle_start": null,
+          "witness_rows_truncated": false
+        },
+        "witness_canonical_json_sha256": "7a9edbd7226e5b6903c3acbb5eb212684a0046e60c32fb721a6cd66e57369c76",
+        "witness_complete_in_retained_evidence": true
+      },
+      "CPU_seconds": 0.03199526399998831,
+      "test": "safety5",
+      "run": "rq3_transporter_safety_kimi-k3.1-pro_s3",
+      "MDP_optimum": 0.0
+    }
+  ],
+  "mismatches_original_unchanged": {
+    "rounded_q": 0,
+    "rounded_accuracy": 0,
+    "exact_export_q": 6,
+    "export_accuracy": 0
+  },
+  "precision_audit": {
+    "exact_optimum": {
+      "numerator": "68523329",
+      "denominator": "83337029",
+      "display": 0.8222434831460095
+    },
+    "unique_policy_results": [
+      {
+        "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "exact_initial_optimality_gap": {
+          "numerator": "0",
+          "denominator": "1",
+          "display": 0.0
+        },
+        "full_state_bellman_violations": [],
+        "exact_probability_equals_independent_solution": true,
+        "exact_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "stored_word_system_is_not_asserted_exact_stochastic": true,
+        "stored_word_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "default_float_probability": 0.8222434831460049,
+        "elimination_float_probability": 0.8222434831460044,
+        "default_minus_exact": {
+          "numerator": "-3387739711",
+          "denominator": "750633225501128437792768",
+          "display": -4.513175803986453e-15
+        },
+        "default_minus_stored_word_solution": {
+          "numerator": "-584409690354173756588259986698135969108506417543478042671746077915884625771194588964801554657549677158988699173271432855121771865332677098136653865755163560034846189",
+          "denominator": "11923025765166881855322517155831768389967754598594638677492891319185747241152825930676255198017439888467076173012326662882393047215371143295735821257813280163493472094073128824602624",
+          "display": -4.901521659556642e-17
+        },
+        "elimination_minus_stored_word_solution": {
+          "numerator": "-900377319274724655623560446392836116830767137638550808205905663894685072461514934039257837626909033355828867545663612083932796016300392578602871535662574586968904553",
+          "denominator": "1490378220645860231915314644478971048745969324824329834686611414898218405144103241334531899752179986058384521626540832860299130901921392911966977657226660020436684011759141103075328",
+          "display": -6.041267289081447e-16
+        },
+        "stored_word_solution_minus_PRISM_exact": {
+          "numerator": "-492464052716079545405727635031180324831122705791784896453482619063613960608762952265589539376272239313500918284714587126388273689375428265573476797021653029508",
+          "denominator": "110315039765158620423578119292667931876209105773508052673686689178026529203638156142099798656517354366150828479169164138229765388963893781260049621606578385609751549757902363",
+          "display": -4.464160587390887e-15
+        }
+      },
+      {
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "exact_initial_optimality_gap": {
+          "numerator": "0",
+          "denominator": "1",
+          "display": 0.0
+        },
+        "full_state_bellman_violations": [],
+        "exact_probability_equals_independent_solution": true,
+        "exact_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "stored_word_system_is_not_asserted_exact_stochastic": true,
+        "stored_word_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "default_float_probability": 0.8222434831460049,
+        "elimination_float_probability": 0.8222434831460044,
+        "default_minus_exact": {
+          "numerator": "-3387739711",
+          "denominator": "750633225501128437792768",
+          "display": -4.513175803986453e-15
+        },
+        "default_minus_stored_word_solution": {
+          "numerator": "-584409690354173756588259986698135969108506417543478042671746077915884625771194588964801554657549677158988699173271432855121771865332677098136653865755163560034846189",
+          "denominator": "11923025765166881855322517155831768389967754598594638677492891319185747241152825930676255198017439888467076173012326662882393047215371143295735821257813280163493472094073128824602624",
+          "display": -4.901521659556642e-17
+        },
+        "elimination_minus_stored_word_solution": {
+          "numerator": "-900377319274724655623560446392836116830767137638550808205905663894685072461514934039257837626909033355828867545663612083932796016300392578602871535662574586968904553",
+          "denominator": "1490378220645860231915314644478971048745969324824329834686611414898218405144103241334531899752179986058384521626540832860299130901921392911966977657226660020436684011759141103075328",
+          "display": -6.041267289081447e-16
+        },
+        "stored_word_solution_minus_PRISM_exact": {
+          "numerator": "-492464052716079545405727635031180324831122705791784896453482619063613960608762952265589539376272239313500918284714587126388273689375428265573476797021653029508",
+          "denominator": "110315039765158620423578119292667931876209105773508052673686689178026529203638156142099798656517354366150828479169164138229765388963893781260049621606578385609751549757902363",
+          "display": -4.464160587390887e-15
+        }
+      },
+      {
+        "raw_action_sha256": "f71cf07491705c2dbe33061b183583eb4dcb9edbc142871973ca37a643874fa8",
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "exact_initial_optimality_gap": {
+          "numerator": "0",
+          "denominator": "1",
+          "display": 0.0
+        },
+        "full_state_bellman_violations": [],
+        "exact_probability_equals_independent_solution": true,
+        "exact_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "stored_word_system_is_not_asserted_exact_stochastic": true,
+        "stored_word_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "default_float_probability": 0.8222434831460008,
+        "elimination_float_probability": 0.8222434831460015,
+        "default_minus_exact": {
+          "numerator": "-808901223",
+          "denominator": "93829153187641054724096",
+          "display": -8.621000995099533e-15
+        },
+        "default_minus_stored_word_solution": {
+          "numerator": "-1593755149422462162271147067698802497968150691218165559774977231370033982138656188549734377377340993755833324353624302349298139110376892757258718275092166616353482279",
+          "denominator": "35235210470194841443426761802443186985596435856887358427741711066093603222420513199720676144610224894980976918510781792226717674538290095110688288537685086240516859689656936701100032",
+          "display": -4.523188958302394e-17
+        },
+        "elimination_minus_stored_word_solution": {
+          "numerator": "87510440061967033787316969170350126616319333132243358560935261596749194589871204300274740235547527830678720251424202318075272365300756081947868117499086409047022738163",
+          "denominator": "140940841880779365773707047209772747942385743427549433710966844264374412889682052798882704578440899579923907674043127168906870698153160380442753154150740344962067438758627746804400128",
+          "display": 6.2090192519207e-16
+        },
+        "stored_word_solution_minus_PRISM_exact": {
+          "numerator": "-22365992759234826370522911195982306835479213009013546456640788527604785166065815934446831500784417543549561394908736002331423943616030024060001029248234444239852",
+          "denominator": "2608045119224061580550662416039298236710550999808032947259044735610323620688212783420571820658820266353884800653041206281086368628239252191260700285924505004059041467231124697",
+          "display": -8.575769105516509e-15
+        }
+      },
+      {
+        "raw_action_sha256": "bf3eeff1d1ff9e0cac1e5a62a4038c2e94a2304fd625d73c01afc6dbb2c6dddb",
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "exact_initial_optimality_gap": {
+          "numerator": "0",
+          "denominator": "1",
+          "display": 0.0
+        },
+        "full_state_bellman_violations": [],
+        "exact_probability_equals_independent_solution": true,
+        "exact_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "stored_word_system_is_not_asserted_exact_stochastic": true,
+        "stored_word_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "default_float_probability": 0.8222434831460049,
+        "elimination_float_probability": 0.8222434831460044,
+        "default_minus_exact": {
+          "numerator": "-3387739711",
+          "denominator": "750633225501128437792768",
+          "display": -4.513175803986453e-15
+        },
+        "default_minus_stored_word_solution": {
+          "numerator": "-584409690354173756588259986698135969108506417543478042671746077915884625771194588964801554657549677158988699173271432855121771865332677098136653865755163560034846189",
+          "denominator": "11923025765166881855322517155831768389967754598594638677492891319185747241152825930676255198017439888467076173012326662882393047215371143295735821257813280163493472094073128824602624",
+          "display": -4.901521659556642e-17
+        },
+        "elimination_minus_stored_word_solution": {
+          "numerator": "-900377319274724655623560446392836116830767137638550808205905663894685072461514934039257837626909033355828867545663612083932796016300392578602871535662574586968904553",
+          "denominator": "1490378220645860231915314644478971048745969324824329834686611414898218405144103241334531899752179986058384521626540832860299130901921392911966977657226660020436684011759141103075328",
+          "display": -6.041267289081447e-16
+        },
+        "stored_word_solution_minus_PRISM_exact": {
+          "numerator": "-492464052716079545405727635031180324831122705791784896453482619063613960608762952265589539376272239313500918284714587126388273689375428265573476797021653029508",
+          "denominator": "110315039765158620423578119292667931876209105773508052673686689178026529203638156142099798656517354366150828479169164138229765388963893781260049621606578385609751549757902363",
+          "display": -4.464160587390887e-15
+        }
+      },
+      {
+        "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "exact_initial_optimality_gap": {
+          "numerator": "0",
+          "denominator": "1",
+          "display": 0.0
+        },
+        "full_state_bellman_violations": [],
+        "exact_probability_equals_independent_solution": true,
+        "exact_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "stored_word_system_is_not_asserted_exact_stochastic": true,
+        "stored_word_graph": {
+          "unknown_states": 11,
+          "no_goal_path_states": 5,
+          "exact_residual_zero": true
+        },
+        "default_float_probability": 0.8222434831460049,
+        "elimination_float_probability": 0.8222434831460044,
+        "default_minus_exact": {
+          "numerator": "-3387739711",
+          "denominator": "750633225501128437792768",
+          "display": -4.513175803986453e-15
+        },
+        "default_minus_stored_word_solution": {
+          "numerator": "-584409690354173756588259986698135969108506417543478042671746077915884625771194588964801554657549677158988699173271432855121771865332677098136653865755163560034846189",
+          "denominator": "11923025765166881855322517155831768389967754598594638677492891319185747241152825930676255198017439888467076173012326662882393047215371143295735821257813280163493472094073128824602624",
+          "display": -4.901521659556642e-17
+        },
+        "elimination_minus_stored_word_solution": {
+          "numerator": "-900377319274724655623560446392836116830767137638550808205905663894685072461514934039257837626909033355828867545663612083932796016300392578602871535662574586968904553",
+          "denominator": "1490378220645860231915314644478971048745969324824329834686611414898218405144103241334531899752179986058384521626540832860299130901921392911966977657226660020436684011759141103075328",
+          "display": -6.041267289081447e-16
+        },
+        "stored_word_solution_minus_PRISM_exact": {
+          "numerator": "-492464052716079545405727635031180324831122705791784896453482619063613960608762952265589539376272239313500918284714587126388273689375428265573476797021653029508",
+          "denominator": "110315039765158620423578119292667931876209105773508052673686689178026529203638156142099798656517354366150828479169164138229765388963893781260049621606578385609751549757902363",
+          "display": -4.464160587390887e-15
+        }
+      }
+    ],
+    "stage_results": [
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s1_step1",
+        "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "6eb438e43f58292f014dfabb0caacc526237568ad78a55c985ec847000918b57",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s1_step2",
+        "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "6eb438e43f58292f014dfabb0caacc526237568ad78a55c985ec847000918b57",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s1_best",
+        "raw_action_sha256": "4a77229ba4c5c7cb629d1b00637ae7c6be8743b4a2770252e5968ff3628acec3",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "6eb438e43f58292f014dfabb0caacc526237568ad78a55c985ec847000918b57",
+        "default_replay_matches_parent_1e12": true,
+        "author_export_probability": 0.8222313071917768,
+        "author_export_minus_exact": {
+          "numerator": "-2284918949792995583",
+          "denominator": "187658306375282109448192",
+          "display": -1.2175954232601769e-05
+        }
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s2_step1",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "e4190b90ca07dd8b5cb05557c3f711f114ca676951af78a8293b03fd5322c7d6",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s2_step2",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "e4190b90ca07dd8b5cb05557c3f711f114ca676951af78a8293b03fd5322c7d6",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s2_best",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "e4190b90ca07dd8b5cb05557c3f711f114ca676951af78a8293b03fd5322c7d6",
+        "default_replay_matches_parent_1e12": true,
+        "author_export_probability": 0.8222313071917768,
+        "author_export_minus_exact": {
+          "numerator": "-2284918949792995583",
+          "denominator": "187658306375282109448192",
+          "display": -1.2175954232601769e-05
+        }
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s3_step1",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "62db3024cbe1ed2deffdf184d11af4543fbc0229b0a08a49234c48bccf3d5683",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s3_step2",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "62db3024cbe1ed2deffdf184d11af4543fbc0229b0a08a49234c48bccf3d5683",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_deepseek-v4-pro_s3_best",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "62db3024cbe1ed2deffdf184d11af4543fbc0229b0a08a49234c48bccf3d5683",
+        "default_replay_matches_parent_1e12": true,
+        "author_export_probability": 0.8222313071917768,
+        "author_export_minus_exact": {
+          "numerator": "-2284918949792995583",
+          "denominator": "187658306375282109448192",
+          "display": -1.2175954232601769e-05
+        }
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s1_step1",
+        "raw_action_sha256": "f71cf07491705c2dbe33061b183583eb4dcb9edbc142871973ca37a643874fa8",
+        "parent_default_probability": 0.8222434831460008,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "34e9b1cb6e9ca3a3e7404e9e9a1c785937317a7ec3a5a830a73b5be4c0327d45",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s1_step2",
+        "raw_action_sha256": "bf3eeff1d1ff9e0cac1e5a62a4038c2e94a2304fd625d73c01afc6dbb2c6dddb",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "443e6186b32efde0a30b090518f650a8e93707ae3c40a7adb9270cd492c23b8a",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s1_best",
+        "raw_action_sha256": "bf3eeff1d1ff9e0cac1e5a62a4038c2e94a2304fd625d73c01afc6dbb2c6dddb",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "443e6186b32efde0a30b090518f650a8e93707ae3c40a7adb9270cd492c23b8a",
+        "default_replay_matches_parent_1e12": true,
+        "author_export_probability": 0.8222313071917768,
+        "author_export_minus_exact": {
+          "numerator": "-2284918949792995583",
+          "denominator": "187658306375282109448192",
+          "display": -1.2175954232601769e-05
+        }
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s2_step1",
+        "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "bc22705e3fb98303d14294d3895f2570c1a0df7f79d4b5c3c893845044264d32",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s2_step2",
+        "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "bc22705e3fb98303d14294d3895f2570c1a0df7f79d4b5c3c893845044264d32",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s2_best",
+        "raw_action_sha256": "69c4f184004a16f5883f93acbbd20a2c2efe20a16625cfde8ec9ad0f21131897",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "bc22705e3fb98303d14294d3895f2570c1a0df7f79d4b5c3c893845044264d32",
+        "default_replay_matches_parent_1e12": true,
+        "author_export_probability": 0.8222313071917768,
+        "author_export_minus_exact": {
+          "numerator": "-2284918949792995583",
+          "denominator": "187658306375282109448192",
+          "display": -1.2175954232601769e-05
+        }
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s3_step1",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "dfa849e815785d7539e4b3c30659870fe039dcef6a3e5b61c074f933ab560915",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s3_step2",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "dfa849e815785d7539e4b3c30659870fe039dcef6a3e5b61c074f933ab560915",
+        "default_replay_matches_parent_1e12": true
+      },
+      {
+        "label": "rq1_frozen_lake_kimi-k3.1-pro_s3_best",
+        "raw_action_sha256": "6da8c2ca3af424ffb59872c666fa99d7a214fb56781737ff41e3cd610c54d18f",
+        "parent_default_probability": 0.8222434831460049,
+        "exact_probability": {
+          "numerator": "68523329",
+          "denominator": "83337029",
+          "display": 0.8222434831460095
+        },
+        "original_parameter_words_sha256": "dfa849e815785d7539e4b3c30659870fe039dcef6a3e5b61c074f933ab560915",
+        "default_replay_matches_parent_1e12": true,
+        "author_export_probability": 0.8222313071917768,
+        "author_export_minus_exact": {
+          "numerator": "-2284918949792995583",
+          "denominator": "187658306375282109448192",
+          "display": -1.2175954232601769e-05
+        }
+      }
+    ],
+    "counts": {
+      "float_MDP_build_attempts": 1,
+      "float_MDP_build_completed": 1,
+      "exact_MDP_build_attempts": 1,
+      "exact_MDP_build_completed": 1,
+      "default_float_MDP_attempts": 1,
+      "default_float_MDP_completed": 1,
+      "exact_MDP_attempts": 1,
+      "exact_MDP_completed": 1,
+      "float_DTMC_build_attempts": 5,
+      "float_DTMCS_built": 5,
+      "exact_DTMC_build_attempts": 5,
+      "exact_DTMCS_built": 5,
+      "default_float_DTMC_attempts": 5,
+      "default_float_DTMC_completed": 5,
+      "elimination_float_DTMC_attempts": 5,
+      "elimination_float_DTMC_completed": 5,
+      "exact_DTMC_attempts": 5,
+      "exact_DTMC_completed": 5,
+      "fraction_linear_solve_attempts": 10,
+      "fraction_linear_solve_completed": 10
+    },
+    "all_five_policies_exactly_optimal": true,
+    "historical_author_solver_configuration_verified": false,
+    "default_float_MDP_optimum": 0.8222309208337081,
+    "solver_configuration": {
+      "native_method": "NativeLinearEquationSolverMethod.jacobi",
+      "native_precision": "4722366482869645/4722366482869645213696",
+      "minmax_method": "MinMaxMethod.topological",
+      "minmax_precision": "4722366482869645/4722366482869645213696"
+    },
+    "default_float_MDP_minus_exact": {
+      "numerator": "-9429689002523834493",
+      "denominator": "750633225501128437792768",
+      "display": -1.2562312301361964e-05
+    }
+  },
+  "costs": {
+    "replay_CPU_seconds": 216.604024927,
+    "replay_dependency_children_CPU_seconds": 1.4963030000000002,
+    "replay_wall_seconds": 222.49197349200017,
+    "precision_CPU_seconds": 0.8435867430000001,
+    "precision_dependency_children_CPU_seconds": 2.470974,
+    "precision_wall_seconds": 4.933813447000034,
+    "replay_peak_RSS_KiB": 504460
+  },
+  "new_agent_calls": 0,
+  "new_parameter_edits": 0,
+  "scope": "24 retained author runs, not a new LLM-editor replication or causal edit comparison",
+  "raw_upstream_weights_vendored": false,
+  "raw_Hepta_data_included": false,
+  "retained_initial_dependency_failure": {
+    "schema": "hepta-coolmc-author-network-replay-v1",
+    "completed": false,
+    "error_type": "ModuleNotFoundError",
+    "error": "No module named 'deprecated'",
+    "counts": {},
+    "CPU_seconds": 2.16804849,
+    "wall_seconds": 11.582904861000003
+  }
+}

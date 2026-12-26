@@ -1,0 +1,505 @@
+{
+  "schema": "heptatrader.wsp.looped_maze.reset_circuit_inspection.v1",
+  "at_utc": "2026-12-25T11:44:12.311531+00:00",
+  "source_sha256": "39f08aececb64fb86f1e29b9842597d23b2afb6f3b922ca5cf1f45b39f67fe43",
+  "author_commit": "ced6af4f31c0d603ac51f739b59ab1c23e9a724b",
+  "blocks": [
+    {
+      "name": "wave",
+      "rows_half_open": [
+        0,
+        6
+      ],
+      "W1_input_coordinates": [
+        4,
+        7,
+        8,
+        9,
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32
+      ],
+      "W2_output_coordinates": [
+        7,
+        8,
+        9
+      ],
+      "W2_nonzero_count": 6,
+      "copied_input_L1_preactivation_sensitivity": 8.0
+    },
+    {
+      "name": "pointer_write",
+      "rows_half_open": [
+        6,
+        30
+      ],
+      "W1_input_coordinates": [
+        7,
+        8,
+        9,
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        27,
+        30,
+        31,
+        32
+      ],
+      "W2_output_coordinates": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "W2_nonzero_count": 24,
+      "copied_input_L1_preactivation_sensitivity": 8.0
+    },
+    {
+      "name": "pointer_cleanup",
+      "rows_half_open": [
+        30,
+        38
+      ],
+      "W1_input_coordinates": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "W2_output_coordinates": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "W2_nonzero_count": 8,
+      "copied_input_L1_preactivation_sensitivity": 0.0
+    },
+    {
+      "name": "path_write",
+      "rows_half_open": [
+        38,
+        46
+      ],
+      "W1_input_coordinates": [
+        14,
+        18,
+        19,
+        23,
+        24,
+        28,
+        29,
+        33,
+        34
+      ],
+      "W2_output_coordinates": [
+        14
+      ],
+      "W2_nonzero_count": 8,
+      "copied_input_L1_preactivation_sensitivity": 4.0
+    },
+    {
+      "name": "buffer_cleanup",
+      "rows_half_open": [
+        46,
+        86
+      ],
+      "W1_input_coordinates": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "W2_output_coordinates": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "W2_nonzero_count": 40,
+      "copied_input_L1_preactivation_sensitivity": 1.0
+    }
+  ],
+  "exact_reset_pairs": [
+    {
+      "input_output_coordinate": 10,
+      "MLP_rows": [
+        30,
+        31
+      ]
+    },
+    {
+      "input_output_coordinate": 11,
+      "MLP_rows": [
+        32,
+        33
+      ]
+    },
+    {
+      "input_output_coordinate": 12,
+      "MLP_rows": [
+        34,
+        35
+      ]
+    },
+    {
+      "input_output_coordinate": 13,
+      "MLP_rows": [
+        36,
+        37
+      ]
+    },
+    {
+      "input_output_coordinate": 15,
+      "MLP_rows": [
+        46,
+        47
+      ]
+    },
+    {
+      "input_output_coordinate": 16,
+      "MLP_rows": [
+        48,
+        49
+      ]
+    },
+    {
+      "input_output_coordinate": 17,
+      "MLP_rows": [
+        50,
+        51
+      ]
+    },
+    {
+      "input_output_coordinate": 18,
+      "MLP_rows": [
+        52,
+        53
+      ]
+    },
+    {
+      "input_output_coordinate": 19,
+      "MLP_rows": [
+        54,
+        55
+      ]
+    },
+    {
+      "input_output_coordinate": 20,
+      "MLP_rows": [
+        56,
+        57
+      ]
+    },
+    {
+      "input_output_coordinate": 21,
+      "MLP_rows": [
+        58,
+        59
+      ]
+    },
+    {
+      "input_output_coordinate": 22,
+      "MLP_rows": [
+        60,
+        61
+      ]
+    },
+    {
+      "input_output_coordinate": 23,
+      "MLP_rows": [
+        62,
+        63
+      ]
+    },
+    {
+      "input_output_coordinate": 24,
+      "MLP_rows": [
+        64,
+        65
+      ]
+    },
+    {
+      "input_output_coordinate": 25,
+      "MLP_rows": [
+        66,
+        67
+      ]
+    },
+    {
+      "input_output_coordinate": 26,
+      "MLP_rows": [
+        68,
+        69
+      ]
+    },
+    {
+      "input_output_coordinate": 27,
+      "MLP_rows": [
+        70,
+        71
+      ]
+    },
+    {
+      "input_output_coordinate": 28,
+      "MLP_rows": [
+        72,
+        73
+      ]
+    },
+    {
+      "input_output_coordinate": 29,
+      "MLP_rows": [
+        74,
+        75
+      ]
+    },
+    {
+      "input_output_coordinate": 30,
+      "MLP_rows": [
+        76,
+        77
+      ]
+    },
+    {
+      "input_output_coordinate": 31,
+      "MLP_rows": [
+        78,
+        79
+      ]
+    },
+    {
+      "input_output_coordinate": 32,
+      "MLP_rows": [
+        80,
+        81
+      ]
+    },
+    {
+      "input_output_coordinate": 33,
+      "MLP_rows": [
+        82,
+        83
+      ]
+    },
+    {
+      "input_output_coordinate": 34,
+      "MLP_rows": [
+        84,
+        85
+      ]
+    }
+  ],
+  "exact_clipped_relu_pairs": [
+    {
+      "rows": [
+        0,
+        1
+      ],
+      "bias_first": -0.5,
+      "copied_L1": 8.0
+    },
+    {
+      "rows": [
+        2,
+        3
+      ],
+      "bias_first": -0.5,
+      "copied_L1": 8.0
+    },
+    {
+      "rows": [
+        4,
+        5
+      ],
+      "bias_first": -0.5,
+      "copied_L1": 8.0
+    },
+    {
+      "rows": [
+        6,
+        7
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 2.0
+    },
+    {
+      "rows": [
+        8,
+        9
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 2.0
+    },
+    {
+      "rows": [
+        10,
+        11
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 2.0
+    },
+    {
+      "rows": [
+        12,
+        13
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    },
+    {
+      "rows": [
+        14,
+        15
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    },
+    {
+      "rows": [
+        16,
+        17
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    },
+    {
+      "rows": [
+        18,
+        19
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 6.0
+    },
+    {
+      "rows": [
+        20,
+        21
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 6.0
+    },
+    {
+      "rows": [
+        22,
+        23
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 6.0
+    },
+    {
+      "rows": [
+        24,
+        25
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 8.0
+    },
+    {
+      "rows": [
+        26,
+        27
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 8.0
+    },
+    {
+      "rows": [
+        28,
+        29
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 8.0
+    },
+    {
+      "rows": [
+        38,
+        39
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    },
+    {
+      "rows": [
+        40,
+        41
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    },
+    {
+      "rows": [
+        42,
+        43
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    },
+    {
+      "rows": [
+        44,
+        45
+      ],
+      "bias_first": -2.5,
+      "copied_L1": 4.0
+    }
+  ],
+  "buffer_only_modified_by_reset_rows_in_MLP": true,
+  "MLP_output_bias_is_zero": true,
+  "copied_noise_sufficient_bound": {
+    "max_coefficient_L1": 8,
+    "assumed_boolean_preactivation_margin": "1/2 outside the [0,1] transition interval",
+    "strict_total_copy_error_per_coordinate": "epsilon < 1/16",
+    "scope": "Exact real arithmetic, exact other Boolean state and parameters; includes attention-copy error and injected copy error together",
+    "not_claimed": "Arbitrary weight error, persistent-state noise, F32 rounding or corrupted position lookup"
+  },
+  "full_maze_solver_calls": 0,
+  "optimizer_updates": 0,
+  "private_Pocket4_inputs_read": 0
+}

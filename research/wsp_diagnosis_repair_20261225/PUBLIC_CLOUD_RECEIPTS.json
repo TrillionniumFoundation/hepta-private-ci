@@ -1,0 +1,252 @@
+{
+  "schema": "heptatrader.wsp.diagnosis.public_cloud_projection.v1",
+  "runs": [
+    {
+      "version": "v2",
+      "original_receipt_sha256": "5f0ed35f404103471578d84cde9639552ec577bb4aa34b62a3860a78d38ddbb6",
+      "request_id": "wsp25-7b12-diagnosis-public-v2",
+      "state": "COLLECTED",
+      "created_at": "2026-12-25T12:14:20.392366+00:00",
+      "updated_at": "2026-12-25T12:16:56.971879+00:00",
+      "source_sha256": "c172baa866cc1417ae18d6717762723a559883f8e27f0b1ea32e6a4ad26284b6",
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "events": [
+        {
+          "at": "2026-12-25T12:14:20.392374+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-25T12:14:37.843945+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-25T12:14:42.668674+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T12:14:58.821884+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T12:14:58.825815+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T12:15:15.702519+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T12:15:15.708205+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T12:15:16.592052+00:00",
+          "event": "effect_response_received",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T12:15:16.614733+00:00",
+          "event": "adapter_job_bound"
+        },
+        {
+          "at": "2026-12-25T12:15:16.624200+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T12:16:02.156513+00:00",
+          "event": "effect_response_received",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T12:16:08.260061+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:16:42.147388+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:16:45.432692+00:00",
+          "event": "artifacts_verified_and_retained"
+        },
+        {
+          "at": "2026-12-25T12:16:45.437305+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T12:16:56.963682+00:00",
+          "event": "effect_response_received",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T12:16:56.971885+00:00",
+          "event": "complete_and_resources_reconciled"
+        }
+      ],
+      "run": {
+        "cloud_execution_stopped": true,
+        "error_code": null,
+        "state": "succeeded",
+        "submit_attempts": 1
+      },
+      "release_phase": "released",
+      "release_effect": {
+        "at": "2026-12-25T12:16:45.437296+00:00",
+        "status": "confirmed"
+      },
+      "artifact_manifest": {
+        "DIAGNOSIS_EVIDENCE.zip": {
+          "sha256": "c714aaf72dce93cc75afcb6c02f1470c79b8b18dcb4baa358195989636cf7f3e",
+          "size": 107751
+        },
+        "JOB_SUMMARY.json": {
+          "sha256": "9457c5773fb0f2efc9e540bc33f3a8741307120896fff889668586f135a3c5a6",
+          "size": 2975
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "57f4308b8534886ac770e98a756ba1dae14a6efec2701bdfd5b8c7790657f120",
+          "size": 147
+        }
+      }
+    },
+    {
+      "version": "v3",
+      "original_receipt_sha256": "8e1df161a68056ce8ab69525a0a9610d3c0c0782ecf31698cc25b9ddf30a1d17",
+      "request_id": "wsp25-7b12-diagnosis-public-v3",
+      "state": "COLLECTED",
+      "created_at": "2026-12-25T12:48:41.560093+00:00",
+      "updated_at": "2026-12-25T12:54:57.516643+00:00",
+      "source_sha256": "f9103b58659346b1936e025a1b390b1207f2180cc20ee42352ea0d4ae9877ead",
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "events": [
+        {
+          "at": "2026-12-25T12:48:41.560101+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-25T12:48:51.465479+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-25T12:48:55.704220+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T12:49:11.468410+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T12:49:11.472036+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T12:49:26.791167+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T12:49:26.795521+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T12:49:28.107874+00:00",
+          "event": "effect_response_received",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T12:49:28.114218+00:00",
+          "event": "adapter_job_bound"
+        },
+        {
+          "at": "2026-12-25T12:49:28.120659+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T12:50:17.023717+00:00",
+          "event": "effect_response_received",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T12:50:22.102306+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:51:38.862588+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:53:26.693271+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:54:02.783491+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:54:06.203209+00:00",
+          "event": "artifacts_verified_and_retained"
+        },
+        {
+          "at": "2026-12-25T12:54:06.216243+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T12:54:57.508492+00:00",
+          "event": "effect_response_received",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T12:54:57.516652+00:00",
+          "event": "complete_and_resources_reconciled"
+        }
+      ],
+      "run": {
+        "cloud_execution_stopped": true,
+        "error_code": null,
+        "state": "succeeded",
+        "submit_attempts": 1
+      },
+      "release_phase": "released",
+      "release_effect": {
+        "at": "2026-12-25T12:54:06.216228+00:00",
+        "status": "confirmed"
+      },
+      "artifact_manifest": {
+        "DIAGNOSIS_EVIDENCE.zip": {
+          "sha256": "452b4e672016434541f72c700a94b847212e2b602fc11a2c4fd59520c7f6a8a8",
+          "size": 2506456
+        },
+        "JOB_SUMMARY.json": {
+          "sha256": "bdd12fa989cd8356dcee2b48241d0db3c6d400c7f9a2d8f553dad393e3db129b",
+          "size": 3334
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "9101721cf033783c14748fe8ec91d26c48c06f683e790f73ca8485956cd361ea",
+          "size": 151
+        }
+      }
+    }
+  ],
+  "omitted": "account identities, endpoints, session/kernel identifiers and host state paths"
+}

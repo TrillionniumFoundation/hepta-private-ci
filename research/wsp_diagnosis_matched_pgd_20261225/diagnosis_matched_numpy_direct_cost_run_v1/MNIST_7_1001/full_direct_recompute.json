@@ -1,0 +1,178 @@
+{
+  "case": "MNIST_7_1001",
+  "domain": "full",
+  "rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "fit": {
+    "mu": 324.82061512688813,
+    "iterations": 52,
+    "initial_mu_bracket": [
+      253.72974627972405,
+      483.87389080041856
+    ],
+    "final_mu_bracket": [
+      324.8206151268881,
+      324.82061512688813
+    ],
+    "exact_shift_condition_upper": {
+      "numerator": "19526086599629761",
+      "denominator": "11428609384747724"
+    },
+    "zero_radius": false,
+    "model_BP": 0,
+    "CPU_seconds": 0.002122135000000025,
+    "wall_seconds": 0.0036802109998461674
+  },
+  "continuous_J_exact": {
+    "numerator": "6521809738198809880999071212869269632490723804673948775194404137",
+    "denominator": "2571100870814384440867139347745860164035524790052468536482201600"
+  },
+  "continuous_LB_exact": {
+    "numerator": "30529624465209357647663700689913184199186676000165796602888666556850293955536925403563",
+    "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+  },
+  "continuous_gap_exact": {
+    "numerator": "1221512729157105933838806788334973011390929357594063802283732807318001237",
+    "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+  },
+  "stored_F32_J_exact": {
+    "numerator": "5394714607546652435581658041757221799509",
+    "denominator": "2126764793255865396646091296448551321600"
+  },
+  "physical_cap_LB_exact": {
+    "numerator": "30249928173037284774019365817251700421177811734507695346473294307618998200574043400619",
+    "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+  },
+  "stored_physical_gap_exact": {
+    "numerator": "279696480901402004343256026205906485446843291594703154348476193997731638705599632981",
+    "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+  },
+  "serialization": {
+    "effective_norm2_exact": {
+      "numerator": "1622579905342140737",
+      "denominator": "4722366482869645213696"
+    },
+    "rounding_error2_exact": {
+      "numerator": "1038739516299086049174818356565",
+      "denominator": "89202980794122492566142873090593446023921664"
+    },
+    "rounding_error_upper": 1.0791048471852632e-07,
+    "effective_norm_float": 0.018536306531895433,
+    "effective_norm_interval_exact": [
+      {
+        "numerator": "91786822687566469179898953",
+        "denominator": "4951760157141521099596496896"
+      },
+      {
+        "numerator": "350143018289896890983",
+        "denominator": "18889465931478580854784"
+      }
+    ],
+    "unchanged_rows_exact": true,
+    "actual_physical_cap_verified": true,
+    "F32_weight_sha256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb"
+  },
+  "full_tensor_byte_gate": {
+    "all_four_tensor_bytes_equal_to_same_domain_direct": true,
+    "all_four_tensor_bytes_equal_to_source": false,
+    "candidate_tensor_identity": "6d352d1394b4f4e77d5ac2239383b8909f5c3c22b1d625378e15fff5a9453d77",
+    "reference_tensor_identity": "6d352d1394b4f4e77d5ac2239383b8909f5c3c22b1d625378e15fff5a9453d77",
+    "source_tensor_identity": "13efd1250e5b81910f25c4d8287ccffbe93419fe036cce283fcba0f42dc3d3d7",
+    "tensor_checks": {
+      "classifier.bias": {
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "8d96cef399f60a8da196bc6dd2c3a96906c355c5b9e109ca61a1a0ec5526f80a",
+        "reference_SHA256": "8d96cef399f60a8da196bc6dd2c3a96906c355c5b9e109ca61a1a0ec5526f80a",
+        "equal": true
+      },
+      "classifier.weight": {
+        "shape": [
+          10,
+          32
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb",
+        "reference_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb",
+        "equal": true
+      },
+      "features.1.bias": {
+        "shape": [
+          32
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "45bdd679517774121e8983269c954c601fce2955662a5da3724259e25196dc3e",
+        "reference_SHA256": "45bdd679517774121e8983269c954c601fce2955662a5da3724259e25196dc3e",
+        "equal": true
+      },
+      "features.1.weight": {
+        "shape": [
+          32,
+          784
+        ],
+        "dtype": "float32",
+        "candidate_SHA256": "ba0ea6a37c9909c36a16dead5a485645f07ded5f349549571390747cbaa1c064",
+        "reference_SHA256": "ba0ea6a37c9909c36a16dead5a485645f07ded5f349549571390747cbaa1c064",
+        "equal": true
+      }
+    },
+    "unchanged_bias_and_feature_tensor_bytes": true,
+    "artifact_container_bytes_not_claimed_identical": true,
+    "allowed_reference_menu": [
+      "same_domain_retained_direct",
+      "source"
+    ],
+    "new_forward_calls": 0
+  },
+  "same_all_four_tensor_bytes_as_new_PGD": true,
+  "quality_cache_reuse_allowed": true,
+  "quality": "retained-v2 F32 prediction audit identical",
+  "quality_source_SHA256": "a6d515ea33dd9ca97f02e3432abfc2fba4e1d8396b433cffd1da2c1fc98ace5b",
+  "new_prediction_or_test_array_reads": 0,
+  "new_model_calls": 0,
+  "original_choice_retained": {
+    "selected": "final",
+    "accepted": true,
+    "numerically_eligible": true,
+    "BA_gain_exact": {
+      "numerator": "40151",
+      "denominator": "13152480"
+    },
+    "worst_recall_loss_exact": {
+      "numerator": "1",
+      "denominator": "611"
+    },
+    "logical_validation_budget": 2,
+    "logical_menu": [
+      "source",
+      "final"
+    ],
+    "test_used": false,
+    "selected_state": "full_direct",
+    "selected_weight_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb"
+  },
+  "artifact": "full_direct_recompute.npz",
+  "artifact_SHA256": "96e83579eeb036a96a4d114c00b2b12da5d15ad17773d2307e81ba867638502b",
+  "full_state_artifact": "full_direct_recompute_full_state.npz",
+  "full_state_artifact_SHA256": "8936f2629b60a8aa8cb754456fd8b1a4b0144100cb0073ffcd39ca2638e29240",
+  "verification": {
+    "CPU_seconds": 0.256778777,
+    "wall_seconds": 0.2592901139996684
+  },
+  "save_reload": {
+    "CPU_seconds": 0.0033926770000000106,
+    "wall_seconds": 0.00767721000011079
+  }
+}

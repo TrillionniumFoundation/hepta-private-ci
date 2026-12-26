@@ -1,0 +1,11 @@
+--- v1/run_once.py
++++ v2/run_once.py
+@@ -47,7 +47,7 @@
+             raise ValueError('frozen source/input identity changed')
+     if (ROOT / 'run').exists():
+         raise ValueError('existing output is not restartable')
+-    intent = {'request_id': 'wsp25-7b12-schur-box-pair-v1',
++    intent = {'request_id': 'wsp25-7b12-schur-box-pair-v2',
+               'source_freeze': pin(freeze_raw), 'dispatch_attempt_bound': [0, 1],
+               'backend': 'LOCAL_EXACT_SCALAR_AUDIT_NO_MODEL_OR_GRAPH_EXECUTION',
+               'child_CPU_soft_hard_seconds': [5, 8], 'child_wall_seconds': 12,

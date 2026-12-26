@@ -1,0 +1,31 @@
+{
+  "schema": "hepta-schur-box-pair-root-review-v2",
+  "observed_at_utc": "2026-12-25 16:31:04 UTC",
+  "source_freeze_sha256": "1792f08bb5c7e24640bdc54099406c48880812f8c40a2a657a425c93b5934403",
+  "protocol_sha256": "e447efd9681661384329cf948193b79493452d889acbd3411d74f8fa1e4b8aad",
+  "all_16_pins_and_python_AST_verified": true,
+  "original_v1_unexecuted": true,
+  "review": "Read mathematics, box_core, qualification, driver and launcher. Verify numerical code and saved input unchanged from v1. Correct action index names against the actual joint_task ACTIONS and study.head order.",
+  "correct_action_order": [
+    "STOP",
+    "WAIT",
+    "READ",
+    "REPAIR",
+    "SUBMIT_0",
+    "SUBMIT_1"
+  ],
+  "mathematical_scope": [
+    "Exact row L1 bound is tight only on the relaxed independent hidden box.",
+    "Mixed continuation/terminal gap uses a single monotone sigmoid secant in [0,1/2]; convex L1 dependence permits endpoint upper bounds.",
+    "Intersection with prior outward Q80 bounds preserves validity.",
+    "Per-state gaps, reachable extrema and floating implementation error remain unverified."
+  ],
+  "authorized_execution": "One unchanged v2 14-head/210-pair audit, child 5/8 CPU seconds, 12 seconds internal wall and 15 seconds outer wall. No model/DP/gradient/Gram/candidate generation.",
+  "review_execution_counts": {
+    "model": 0,
+    "DP": 0,
+    "gradient": 0,
+    "solver": 0,
+    "head_bound_audit": 0
+  }
+}

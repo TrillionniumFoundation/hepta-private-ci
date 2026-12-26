@@ -1,0 +1,80 @@
+{
+  "schema": "full-bp-independent-outcome-review-preflight-v1",
+  "date": "2026-12-25",
+  "verifier_source": {
+    "file": "full_bp_result_review.py",
+    "bytes": 23281,
+    "sha256": "47e865c004b1d29a63b3e89e67f778cc93e17f392135b772e84760867374d391"
+  },
+  "CDF_dependency": {
+    "file": "regret_result_review.py",
+    "bytes": 33825,
+    "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d"
+  },
+  "evaluation_source_freeze": {
+    "bytes": 2523,
+    "sha256": "b5fa74f6f837696d7a9c8fc6bb5626e8543b62415d50f31f1272297c817718a0"
+  },
+  "fit_source_freeze": {
+    "bytes": 2759,
+    "sha256": "77ce787f2489cbf8ff17512496f2da64b0f7534e146ab9e5c355f7929970e0b9"
+  },
+  "checkpoint_admission": {
+    "bytes": 1275,
+    "sha256": "6bdd2a941f4d2ee25ec18452cdf1f79348ec34ece200643b25f80d69187ae7ef"
+  },
+  "parameters_frozen": {
+    "bytes": 1351,
+    "sha256": "9cd7e0b92a46bdf496a60c98bbcf5a5a6c34cee6968241a43e6422ce74e50faf"
+  },
+  "eta": "84307385024375687/72057594037927936",
+  "known_before_numeric_outcome_read": [
+    "Root reports completed BP evaluation.",
+    "Read full source, candidate freeze/admission metadata and parameter norm; no cohort or secondary bound outcomes read.",
+    "Both original development and primary fresh-v2 statistics are already exposed."
+  ],
+  "scope": {
+    "worlds": 689,
+    "development": 177,
+    "confirmation": 512,
+    "primary_comparisons_unchanged": 96,
+    "secondary_comparisons": 60,
+    "full_BP_parameter_count": 4287,
+    "complete_loss_CDF": true,
+    "saved_comparator_PMFS_unchanged": true,
+    "checkpoint_norm_exact": true,
+    "saved_forward_discrepancy_arrays_checked": true,
+    "no_Actor_or_fit_or_PMFS_or_bootstrap_reexecution": true
+  },
+  "independent_bound": {
+    "theorem": "Maurer-Pontil2009Theorem11, independent nonidentical bounded observations",
+    "alpha": "1/20",
+    "per_comparison_failure": "1/1200",
+    "log_upper": 8,
+    "log_argument": 2400,
+    "positive_series_degree": 32,
+    "dyadic_rounding_bits": 80,
+    "variance_padding": "width/2^80",
+    "widths": {
+      "mean": 8,
+      "calls": 12
+    },
+    "bound": "mean_lower-upward_sqrt(16*variance_upper/512)-56*width/(3*511)"
+  },
+  "limits": {
+    "CPU_soft_seconds": 28,
+    "CPU_hard_seconds": 30,
+    "cooperative_CPU_seconds": 26,
+    "wall_seconds": 90,
+    "address_space_bytes": 1073741824
+  },
+  "static_check": {
+    "file": "full_bp_result_review.py",
+    "bytes": 23281,
+    "sha256": "47e865c004b1d29a63b3e89e67f778cc93e17f392135b772e84760867374d391",
+    "lines": 307,
+    "static_CPU_seconds": 0.025076041
+  },
+  "prior_numeric_verification_attempts": 0,
+  "publication": "Code/hash/aggregate only; checkpoint, parameter arrays, world/forward/PMF records and descriptors remain private"
+}

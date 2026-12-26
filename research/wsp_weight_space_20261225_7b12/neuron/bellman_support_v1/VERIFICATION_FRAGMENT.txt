@@ -1,0 +1,24 @@
+                    if penalty == data['penalty0']:
+                        values, greedy = initial_values, initial_greedy
+                        counts['exact_pricing_identity_reuses'] += 1
+                        result['verification_price_reused_initial_certificate'] = True
+                    else:
+                        result['verification_pricing_DP_completed_exact'] = None
+                        result['verification_pricing_DP_call_interval'] = [0, 1]
+                        result['pricing_DP_completed_exact'] = None
+                        result['pricing_DP_call_interval'] = [1, 2]
+                        phase('ONE_SECANT_BELLMAN_VERIFICATION', {'new_pricing_DP': [0, 1],
+                            'node_completions': [0, 396], 'action_evaluations': [0, 1453]})
+                        values, greedy = graph.price(data['nodes'], penalty, counts)
+                        result['verification_pricing_DP_completed_exact'] = 1
+                        result['verification_pricing_DP_call_interval'] = [1, 1]
+                        result['pricing_DP_completed_exact'] = counts['pricing_DP_completed']
+                        result['pricing_DP_call_interval'] = [2, 2]
+                    evidence.store('PRICE.policy', greedy, raw=True)
+                    evidence.value_parts(values)
+                    phase('PRICING_VALUES_DURABLE', {'new_local_certificate_action_checks': [0, 1453],
+                                                     'new_pricing_DP': [0, 0]})
+                    if penalty != data['penalty0']:
+                        graph.certify(data['nodes'], values, greedy, penalty, counts)
+                    else:
+                        counts['exact_local_certificate_identity_reuses'] += 1

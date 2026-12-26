@@ -1,0 +1,365 @@
+{
+  "schema": "hepta.wsp.readonly_stopping_gap_audit.v1",
+  "at_utc": "2026-12-25T14:56:45.333917+00:00",
+  "records": [
+    {
+      "case": "MNIST_7_1001",
+      "domain": "full",
+      "existing_candidate_step": 1024,
+      "direct_answer_independent_bound": {
+        "bound": {
+          "numerator": "76370284545686169799493769979096305022529937817504420471812063677701977",
+          "denominator": "752233153058110844166127281715528086599959491866065882758267247863891070665359360000"
+        },
+        "zero_case": false,
+        "radius_slack_term": {
+          "numerator": "79660149865870501207854423097900289917717279",
+          "denominator": "784637716923335095479473677900958302012794430558004314112"
+        },
+        "stationarity_term": {
+          "numerator": "34723195279124593054874858544356441470153292353705528581977",
+          "denominator": "752233153058110844166127281715528086599959491866065882758267247863891070665359360000"
+        },
+        "lambda": {
+          "numerator": "5714304692375833",
+          "denominator": "17592186044416"
+        },
+        "lambda_rule": "positive binary64 estimate sqrt(float(exact_g2))/R; any positive lambda is valid",
+        "exact_gradient_norm2": {
+          "numerator": "41977114923169053860119579141684439907161074242099269624501371415862237141586796377",
+          "denominator": "1157920892373161954235709850086879078532699846656405640394575840079131296399360000"
+        },
+        "exact_D_norm2": {
+          "numerator": "7662419113627804403969244211700953436937",
+          "denominator": "22300745198530623141535718272648361505980416"
+        }
+      },
+      "bound_float": 1.0152475231277992e-13,
+      "sampled_steps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "trace_fields": [
+        "loss",
+        "norm",
+        "step"
+      ],
+      "first_sample_with_same_rounded_loss_as_final": 64,
+      "loss_equality_is_retrospective_not_stopping_evidence": true,
+      "intermediate_D_or_gradient_retained": false,
+      "earliest_certified_stop": null,
+      "counterfactual_saved_updates": null,
+      "new_optimizer_updates": 0
+    },
+    {
+      "case": "MNIST_7_1001",
+      "domain": "row",
+      "existing_candidate_step": 1024,
+      "direct_answer_independent_bound": {
+        "bound": {
+          "numerator": "819228584069823033624068678923521004901104726450149038849078661897",
+          "denominator": "8607894575442378906823856952100929139968315315571372929766285927664133865472000"
+        },
+        "zero_case": false,
+        "radius_slack_term": {
+          "numerator": "4557822404454618197812255847959740415855",
+          "denominator": "47890485652059026823698344598447161988085597568237568"
+        },
+        "stationarity_term": {
+          "numerator": "372598178653679598236341414007541419615929156580741897",
+          "denominator": "8607894575442378906823856952100929139968315315571372929766285927664133865472000"
+        },
+        "lambda": {
+          "numerator": "5356705945319597",
+          "denominator": "17592186044416"
+        },
+        "lambda_rule": "positive binary64 estimate sqrt(float(exact_g2))/R; any positive lambda is valid",
+        "exact_gradient_norm2": {
+          "numerator": "450289135467219564894178966570219542351790154198974648325167164923959332311817",
+          "denominator": "14134776518227074636666380005943348126619871175004951664972849610340958208000"
+        },
+        "exact_D_norm2": {
+          "numerator": "467676947853259542602082244890013685",
+          "denominator": "1361129467683753853853498429727072845824"
+        }
+      },
+      "bound_float": 9.517177248046409e-14,
+      "sampled_steps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "trace_fields": [
+        "loss",
+        "norm",
+        "step"
+      ],
+      "first_sample_with_same_rounded_loss_as_final": 16,
+      "loss_equality_is_retrospective_not_stopping_evidence": true,
+      "intermediate_D_or_gradient_retained": false,
+      "earliest_certified_stop": null,
+      "counterfactual_saved_updates": null,
+      "new_optimizer_updates": 0
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "full",
+      "existing_candidate_step": 1024,
+      "direct_answer_independent_bound": {
+        "bound": {
+          "numerator": "199445320878853933994687449077949160981372448053868301683199275922528172224861",
+          "denominator": "1277011128800366163591420992059140876483313586308171252944698175301258647402844216360960000"
+        },
+        "zero_case": false,
+        "radius_slack_term": {
+          "numerator": "4015580026095505025574802743838065890010423037161",
+          "denominator": "25711008708143844408671393477458601640355247900524685364822016"
+        },
+        "stationarity_term": {
+          "numerator": "90704948556816501563852258079036158073529178361556742441040064861",
+          "denominator": "1277011128800366163591420992059140876483313586308171252944698175301258647402844216360960000"
+        },
+        "lambda": {
+          "numerator": "289105074062659",
+          "denominator": "274877906944"
+        },
+        "lambda_rule": "positive binary64 estimate sqrt(float(exact_g2))/R; any positive lambda is valid",
+        "exact_gradient_norm2": {
+          "numerator": "109618920093733374945828110165121369435243031363138883280095057424429900989916867360960861",
+          "denominator": "607084028820540334662331845882349658325752137203793600391191378043407589126627655680000"
+        },
+        "exact_D_norm2": {
+          "numerator": "7634036616954813797981308083480778534340613021",
+          "denominator": "46768052394588893382517914646921056628989841375232"
+        }
+      },
+      "bound_float": 1.5618134907423585e-13,
+      "sampled_steps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "trace_fields": [
+        "loss",
+        "norm",
+        "step"
+      ],
+      "first_sample_with_same_rounded_loss_as_final": 16,
+      "loss_equality_is_retrospective_not_stopping_evidence": true,
+      "intermediate_D_or_gradient_retained": false,
+      "earliest_certified_stop": null,
+      "counterfactual_saved_updates": null,
+      "new_optimizer_updates": 0
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "row",
+      "existing_candidate_step": 1024,
+      "direct_answer_independent_bound": {
+        "bound": {
+          "numerator": "734319050925496354714278775836241237617549780977492929324360835186753901",
+          "denominator": "6053266051620155760982010346168086576783098768095083102725873914428986461855416320000"
+        },
+        "zero_case": false,
+        "radius_slack_term": {
+          "numerator": "1522944919183300292265031573068427720566563545",
+          "denominator": "12554203470773361527671578846415332832204710888928069025792"
+        },
+        "stationarity_term": {
+          "numerator": "334053869853164960491855517901993584606641963379682623553901",
+          "denominator": "6053266051620155760982010346168086576783098768095083102725873914428986461855416320000"
+        },
+        "lambda": {
+          "numerator": "3592449867266695",
+          "denominator": "4398046511104"
+        },
+        "lambda_rule": "positive binary64 estimate sqrt(float(exact_g2))/R; any positive lambda is valid",
+        "exact_gradient_norm2": {
+          "numerator": "403548390212380705814552039850837012528932365372696310605432829079589442030120206701",
+          "denominator": "3705346855594118253554271520278013051304639509300498049262642688253220148477952000"
+        },
+        "exact_D_norm2": {
+          "numerator": "232972308867029180047365915599219841667169",
+          "denominator": "1427247692705959881058285969449495136382746624"
+        }
+      },
+      "bound_float": 1.2130956159261429e-13,
+      "sampled_steps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "trace_fields": [
+        "loss",
+        "norm",
+        "step"
+      ],
+      "first_sample_with_same_rounded_loss_as_final": 16,
+      "loss_equality_is_retrospective_not_stopping_evidence": true,
+      "intermediate_D_or_gradient_retained": false,
+      "earliest_certified_stop": null,
+      "counterfactual_saved_updates": null,
+      "new_optimizer_updates": 0
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "full",
+      "existing_candidate_step": 1024,
+      "direct_answer_independent_bound": {
+        "bound": {
+          "numerator": "138172536308563174693456060532535363146049781003640542657257828267583363",
+          "denominator": "510223794953484226831062253082919117506593809510905519494283645175330868115275776000"
+        },
+        "zero_case": false,
+        "radius_slack_term": {
+          "numerator": "212485941469061176531532103013212169004153529",
+          "denominator": "784637716923335095479473677900958302012794430558004314112"
+        },
+        "stationarity_term": {
+          "numerator": "62846731818768354484395080262660767272432641258144675391363",
+          "denominator": "510223794953484226831062253082919117506593809510905519494283645175330868115275776000"
+        },
+        "lambda": {
+          "numerator": "7267296915719199",
+          "denominator": "8796093022208"
+        },
+        "lambda_rule": "positive binary64 estimate sqrt(float(exact_g2))/R; any positive lambda is valid",
+        "exact_gradient_norm2": {
+          "numerator": "227846484907096880775846646053423357539927892104263231004055860641348433670991754889",
+          "denominator": "926336713898529563388567880069503262826159877325124512315660672063305037119488000"
+        },
+        "exact_D_norm2": {
+          "numerator": "16071508627757780823303954827145887521241",
+          "denominator": "44601490397061246283071436545296723011960832"
+        }
+      },
+      "bound_float": 2.7080770766710324e-13,
+      "sampled_steps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "trace_fields": [
+        "loss",
+        "norm",
+        "step"
+      ],
+      "first_sample_with_same_rounded_loss_as_final": 16,
+      "loss_equality_is_retrospective_not_stopping_evidence": true,
+      "intermediate_D_or_gradient_retained": false,
+      "earliest_certified_stop": null,
+      "counterfactual_saved_updates": null,
+      "new_optimizer_updates": 0
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "row",
+      "existing_candidate_step": 1024,
+      "direct_answer_independent_bound": {
+        "bound": {
+          "numerator": "383885035645994710468332687929697510827611968664973961467868859291537",
+          "denominator": "1627542850763139685450544526730056643182708492976391985567818407542575794749440000"
+        },
+        "zero_case": false,
+        "radius_slack_term": {
+          "numerator": "45183303857139056163549819489619254746151",
+          "denominator": "191561942608236107294793378393788647952342390272950272"
+        },
+        "stationarity_term": {
+          "numerator": "174598256530244120044158924067595544483571933963471771537",
+          "denominator": "1627542850763139685450544526730056643182708492976391985567818407542575794749440000"
+        },
+        "lambda": {
+          "numerator": "3165070008022717",
+          "denominator": "4398046511104"
+        },
+        "lambda_rule": "positive binary64 estimate sqrt(float(exact_g2))/R; any positive lambda is valid",
+        "exact_gradient_norm2": {
+          "numerator": "211024661963600705550109881740160479918649431994091191532323003559631706875189137",
+          "denominator": "1130782121458165970933310400475467850129589694000396133197827968827276656640000"
+        },
+        "exact_D_norm2": {
+          "numerator": "7847416322147354991940356483088888141",
+          "denominator": "21778071482940061661655974875633165533184"
+        }
+      },
+      "bound_float": 2.3586785163044685e-13,
+      "sampled_steps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "trace_fields": [
+        "loss",
+        "norm",
+        "step"
+      ],
+      "first_sample_with_same_rounded_loss_as_final": 16,
+      "loss_equality_is_retrospective_not_stopping_evidence": true,
+      "intermediate_D_or_gradient_retained": false,
+      "earliest_certified_stop": null,
+      "counterfactual_saved_updates": null,
+      "new_optimizer_updates": 0
+    }
+  ],
+  "new_exact_gradient_evaluations": 6,
+  "new_optimizer_updates": 0,
+  "new_direct_solves": 0,
+  "new_model_calls": 0,
+  "new_test_array_reads": 0,
+  "stopping_epsilon_chosen": null,
+  "cadence_chosen": null,
+  "earlier_stop_claimed": false,
+  "continuous_gap_not_F32_or_quality_acceptance": true,
+  "CPU_seconds": 2.218665687,
+  "wall_seconds": 2.230160364999392
+}

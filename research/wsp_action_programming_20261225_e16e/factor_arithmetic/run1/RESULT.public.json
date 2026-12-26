@@ -1,0 +1,83 @@
+{
+  "completed": true,
+  "rows": [
+    {
+      "exponent": 0,
+      "effective_matrix_norm_squared": "0",
+      "exact_output": "0",
+      "observed_output": "1/4194304",
+      "output_word": 880803840,
+      "conditioning_quantity": "100663299/8388608",
+      "arithmetic_error_upper": "423311888646141/384271892212613120",
+      "bound_covers_observed": true
+    },
+    {
+      "exponent": 10,
+      "effective_matrix_norm_squared": "0",
+      "exact_output": "0",
+      "observed_output": "1/4096",
+      "output_word": 964689920,
+      "conditioning_quantity": "100663299/8192",
+      "arithmetic_error_upper": "423311888646141/375265519738880",
+      "bound_covers_observed": true
+    },
+    {
+      "exponent": 20,
+      "effective_matrix_norm_squared": "0",
+      "exact_output": "0",
+      "observed_output": "1/4",
+      "output_word": 1048576000,
+      "conditioning_quantity": "100663299/8",
+      "arithmetic_error_upper": "423311888646141/366470234120",
+      "bound_covers_observed": true
+    },
+    {
+      "exponent": 40,
+      "effective_matrix_norm_squared": "0",
+      "exact_output": "0",
+      "observed_output": "262144",
+      "output_word": 1216348160,
+      "conditioning_quantity": "13194139926528",
+      "arithmetic_error_upper": "55484335868626993152/45808779265",
+      "bound_covers_observed": true
+    },
+    {
+      "exponent": 60,
+      "effective_matrix_norm_squared": "0",
+      "exact_output": "0",
+      "observed_output": "274877906944",
+      "output_word": 1384120320,
+      "conditioning_quantity": "13835058467599024128",
+      "arithmetic_error_upper": "58179542967781417971351552/45808779265",
+      "bound_covers_observed": true
+    },
+    {
+      "exponent": 100,
+      "effective_matrix_norm_squared": "0",
+      "exact_output": "0",
+      "observed_output": "302231454903657293676544",
+      "output_word": 1719664640,
+      "conditioning_quantity": "15211807656085935173446378979328",
+      "arithmetic_error_upper": "63969083991769080797046164674263908352/45808779265",
+      "bound_covers_observed": true
+    }
+  ],
+  "count": 6,
+  "runtime_output": {
+    "bytes": 608,
+    "sha256": "6f1db01d7f3ee02dd65da59cc2862f5991ba148af674507a9ebb9e9859131c9c"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "scalar_model": "round-to-nearest ties-to-even binary32, separate multiplication and addition",
+  "n": 768,
+  "rank": 2,
+  "gamma_factor": "12615677/137426337795",
+  "theorem": "An effective-matrix norm guard alone does not bound the arithmetic error of arbitrary unmerged factors",
+  "scope": "Six constructed counterexamples; no live model mutation and no original-ROCm impossibility claim",
+  "actual_checkpoint_access": false,
+  "new_model_training_steps": 0,
+  "host_cpu_seconds": 0.013910725000000006,
+  "child_cpu_seconds": 0.6926920000000001,
+  "wall_seconds": 0.7181495240001823,
+  "finished_utc": "2026-12-25T13:15:01.752199+00:00"
+}

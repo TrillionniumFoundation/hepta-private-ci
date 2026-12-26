@@ -1,0 +1,258 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.thread_qualification.v1",
+  "protocol": "Fixed modes 1 then2; mode2 is required because unchanged original baseline explicitly sets2.",
+  "original_function_bodies_changed": false,
+  "modes": [
+    {
+      "requested_threads": 1,
+      "CPU_affinity_before": [
+        0
+      ],
+      "source_parameter_updates": 0,
+      "test_or_validation_evaluations": 0,
+      "original_function_succeeded": false,
+      "error": {
+        "type": "AssertionError",
+        "message": "",
+        "traceback": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/69b02545-e59b-41c6-83b3-30fb84909a90/work/diagnosis_program_v3/numerical_qualification.py\", line 48, in one_mode\n    m.directions(state, images, labels, row, fixed)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/content/hepta_jobs/69b02545-e59b-41c6-83b3-30fb84909a90/work/diagnosis_program_v3/original/review_followup/methods.py\", line 79, in directions\n    assert byte_equal(state[WEIGHT]+delta,expected[method][WEIGHT])\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+      },
+      "CPU_seconds": 0.0070017749999991,
+      "wall_seconds": 0.007159125000043787,
+      "threads_after_original_call": 2,
+      "exception_events": [
+        {
+          "function": "directions",
+          "line": 79,
+          "type": "AssertionError",
+          "message": ""
+        }
+      ],
+      "CPU_affinity_after": [
+        0
+      ],
+      "intermediate_comparison": {
+        "H": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "20e6e5a1058ecc27fe24be9ede36f6722632fe5101a964680642cad529af6a4b",
+          "right_sha256": "5af54e50965511d4e218fa7ae383e1a78e7c57c22aa36f5f0064f74bd605dfcb",
+          "different_elements": 3787,
+          "max_absolute_difference": 6.67572021484375e-06,
+          "difference_Frobenius": 6.27892116572263e-05
+        },
+        "logits": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            200,
+            10
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "b04f3928627ce4f1d2b1782b3dc50bb8ecb2a5fdfdd9aa1482975bdae40961e7",
+          "right_sha256": "69ffb2931672b8167bd2a047e7c563cc0e99a66888777db40f5867b56a0058e7",
+          "different_elements": 1652,
+          "max_absolute_difference": 5.7220458984375e-06,
+          "difference_Frobenius": 5.11806745823012e-05
+        },
+        "residual": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            200,
+            10
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "9655b3fb51843f51da15bdf46a912c08b984b2fdf1b8f3ee6e40b45f25923223",
+          "right_sha256": "2a7a50aa48f3e8c01a353a5e995233e6f414943381495235096f198d38ec9bfe",
+          "different_elements": 90,
+          "max_absolute_difference": 4.76837158203125e-06,
+          "difference_Frobenius": 1.6101640705969853e-05
+        },
+        "gram": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "c65aae8b30a42e5c40a3f1791bb42f28c10df23d3ae626308d7b16a90ee9253f",
+          "right_sha256": "903fe38441c337cff59df78abcae0e8256a523de13e63f6ac71ad30eeb7d7eda",
+          "different_elements": 488,
+          "max_absolute_difference": 0.001953125,
+          "difference_Frobenius": 0.008597620179283947
+        },
+        "ridge": {
+          "same_shape_and_dtype": true,
+          "shape": [],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "55e44d8cd799f54147a00c33d338406eacca0e577e65f5a7796b949b0017aea4",
+          "right_sha256": "13f1fb20718134211e7499a6b2586d242fea6776f5d35fe784456ab4b0f906bc",
+          "different_elements": 1,
+          "max_absolute_difference": 0.00048828125,
+          "difference_Frobenius": 0.00048828125
+        }
+      },
+      "final_weights": {
+        "ridge": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            10,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "b77634fef2dec8877e49a191f41bbaddefb97536dd715a9650c59299febe5672",
+          "right_sha256": "3b058993f4066bb7c046122895e3b51c545437a7c5c7bd3d3063953050d71ca2",
+          "different_elements": 71,
+          "max_absolute_difference": 7.450580596923828e-08,
+          "difference_Frobenius": 1.828809119598089e-07
+        },
+        "pinv": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            10,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": false,
+          "left_sha256": "f912b6b0a8436667f1bf1ea3fd01f64d8f6a466c8d5f62417f8d95339716d48e",
+          "right_sha256": "252769954ea6d5fe4fdd2326777f1bf8e02bbab5aa5271c16517e29e1c7b01e8",
+          "different_elements": 299,
+          "max_absolute_difference": 7.987022399902344e-06,
+          "difference_Frobenius": 1.8836310998761646e-05
+        }
+      }
+    },
+    {
+      "requested_threads": 2,
+      "CPU_affinity_before": [
+        0
+      ],
+      "source_parameter_updates": 0,
+      "test_or_validation_evaluations": 0,
+      "original_function_succeeded": true,
+      "CPU_seconds": 0.0072439350000017555,
+      "wall_seconds": 0.007302322999976241,
+      "threads_after_original_call": 2,
+      "exception_events": [],
+      "CPU_affinity_after": [
+        0
+      ],
+      "intermediate_comparison": {
+        "H": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "5af54e50965511d4e218fa7ae383e1a78e7c57c22aa36f5f0064f74bd605dfcb",
+          "right_sha256": "5af54e50965511d4e218fa7ae383e1a78e7c57c22aa36f5f0064f74bd605dfcb",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        },
+        "logits": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            200,
+            10
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "69ffb2931672b8167bd2a047e7c563cc0e99a66888777db40f5867b56a0058e7",
+          "right_sha256": "69ffb2931672b8167bd2a047e7c563cc0e99a66888777db40f5867b56a0058e7",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        },
+        "residual": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            200,
+            10
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "2a7a50aa48f3e8c01a353a5e995233e6f414943381495235096f198d38ec9bfe",
+          "right_sha256": "2a7a50aa48f3e8c01a353a5e995233e6f414943381495235096f198d38ec9bfe",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        },
+        "gram": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "903fe38441c337cff59df78abcae0e8256a523de13e63f6ac71ad30eeb7d7eda",
+          "right_sha256": "903fe38441c337cff59df78abcae0e8256a523de13e63f6ac71ad30eeb7d7eda",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        },
+        "ridge": {
+          "same_shape_and_dtype": true,
+          "shape": [],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "13f1fb20718134211e7499a6b2586d242fea6776f5d35fe784456ab4b0f906bc",
+          "right_sha256": "13f1fb20718134211e7499a6b2586d242fea6776f5d35fe784456ab4b0f906bc",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        }
+      },
+      "final_weights": {
+        "ridge": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            10,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "3b058993f4066bb7c046122895e3b51c545437a7c5c7bd3d3063953050d71ca2",
+          "right_sha256": "3b058993f4066bb7c046122895e3b51c545437a7c5c7bd3d3063953050d71ca2",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        },
+        "pinv": {
+          "same_shape_and_dtype": true,
+          "shape": [
+            10,
+            32
+          ],
+          "dtype": "torch.float32",
+          "byte_equal": true,
+          "left_sha256": "252769954ea6d5fe4fdd2326777f1bf8e02bbab5aa5271c16517e29e1c7b01e8",
+          "right_sha256": "252769954ea6d5fe4fdd2326777f1bf8e02bbab5aa5271c16517e29e1c7b01e8",
+          "different_elements": 0,
+          "max_absolute_difference": 0.0,
+          "difference_Frobenius": 0.0
+        }
+      }
+    }
+  ],
+  "qualified": true,
+  "validation_or_test_used": false,
+  "optimizer_updates": 0,
+  "original_directions_invocations": 2,
+  "failure": null,
+  "CPU_seconds": 0.018606703999999752,
+  "wall_seconds": 0.0349366820000796,
+  "validation_or_test_scoring_performed": false,
+  "extra_original_direction_invocations": 2
+}

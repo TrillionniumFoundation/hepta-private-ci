@@ -1,0 +1,273 @@
+{
+  "schema": "hepta.wsp.numpy_pgd.independent_exact_audit.v1",
+  "at_utc": "2026-12-25T14:36:52.086282+00:00",
+  "passed": true,
+  "method": "Raw residual integer arithmetic plus independently rebuilt exact Gram and residual-corrected dual bound; no matched_core import",
+  "records": [
+    {
+      "case": "MNIST_7_1001",
+      "domain": "full",
+      "raw_residual_exact_loss": {
+        "numerator": "407613108637425623060861600968035304956018389323997036571412183",
+        "denominator": "160693804425899027554196209234116260252220299378279283530137600"
+      },
+      "independent_exact_lower_bound": {
+        "numerator": "30529624465209357647663700689872693581596946064366248794983562577665352803668429932763",
+        "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+      },
+      "exact_gap": {
+        "numerator": "1221924552730770650430417030495488994118609250804863240791350727780038437",
+        "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+      },
+      "exact_gap_float": 1.0152475231279765e-13,
+      "continuous_norm2": {
+        "numerator": "7662419113627804403969244211700953436937",
+        "denominator": "22300745198530623141535718272648361505980416"
+      },
+      "stored_effective_norm2": {
+        "numerator": "1622579905342140737",
+        "denominator": "4722366482869645213696"
+      },
+      "stored_exact_loss": {
+        "numerator": "5394714607546652435581658041757221799509",
+        "denominator": "2126764793255865396646091296448551321600"
+      },
+      "physical_lower_bound": {
+        "numerator": "30249928173037284774019365817211209803588081798708147538568190328434057048705547929819",
+        "denominator": "12035730448925622096120461983148817456948061581415043279471586319856612191911280640000"
+      },
+      "all_four_tensor_bytes_equal": true,
+      "per_tensor_equal": {
+        "features.1.weight": true,
+        "features.1.bias": true,
+        "classifier.weight": true,
+        "classifier.bias": true
+      },
+      "distance_to_retained_direct": 4.130108818577536e-15,
+      "source_bias_and_features_unchanged": true,
+      "actual_updates": 1024
+    },
+    {
+      "case": "MNIST_7_1001",
+      "domain": "row",
+      "raw_residual_exact_loss": {
+        "numerator": "4990814760039877821937960292412655204734674981160895142293",
+        "denominator": "1961594292308337738698684194752395755031986076395010785280"
+      },
+      "independent_exact_lower_bound": {
+        "numerator": "1752060860634498899907159653127424886560140439542533991333449969179984087305537047",
+        "denominator": "688631566035148629064052004030632820098777114390290495051037942170701382287360000"
+      },
+      "exact_gap": {
+        "numerator": "65538286725575534931258954725654892016865819932358980036316082878953",
+        "denominator": "688631566035148629064052004030632820098777114390290495051037942170701382287360000"
+      },
+      "exact_gap_float": 9.517177248048251e-14,
+      "continuous_norm2": {
+        "numerator": "467676947853259542602082244890013685",
+        "denominator": "1361129467683753853853498429727072845824"
+      },
+      "stored_effective_norm2": {
+        "numerator": "1584551593363625",
+        "denominator": "4611686018427387904"
+      },
+      "stored_exact_loss": {
+        "numerator": "2642115318875284386766116715384596463",
+        "denominator": "1038459371706965525706099265844019200"
+      },
+      "physical_lower_bound": {
+        "numerator": "1737059329225531852240009893132251654176108562796153765220345007540071127512892951",
+        "denominator": "688631566035148629064052004030632820098777114390290495051037942170701382287360000"
+      },
+      "all_four_tensor_bytes_equal": true,
+      "per_tensor_equal": {
+        "features.1.weight": true,
+        "features.1.bias": true,
+        "classifier.weight": true,
+        "classifier.bias": true
+      },
+      "distance_to_retained_direct": 4.3405084907349015e-15,
+      "source_bias_and_features_unchanged": true,
+      "actual_updates": 1024
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "full",
+      "raw_residual_exact_loss": {
+        "numerator": "1010421528802850452196567681664528011789895574497273867913966919360413",
+        "denominator": "336999333339382997433337688587745383420464305281757156013795128115200"
+      },
+      "independent_exact_lower_bound": {
+        "numerator": "30630791444584437323948391056013744264799368648216772700162832916709047846011357199658872467",
+        "denominator": "10216089030400367380487439279195231230490431458617420171907115754920792850230879432212480000"
+      },
+      "exact_gap": {
+        "numerator": "1595562567030564983690345443981642773087951349245121961116634124956445590458733",
+        "denominator": "10216089030400367380487439279195231230490431458617420171907115754920792850230879432212480000"
+      },
+      "exact_gap_float": 1.5618134907424893e-13,
+      "continuous_norm2": {
+        "numerator": "7634036616954813797981308083480778534340613021",
+        "denominator": "46768052394588893382517914646921056628989841375232"
+      },
+      "stored_effective_norm2": {
+        "numerator": "6022190205074489",
+        "denominator": "36893488147419103232"
+      },
+      "stored_exact_loss": {
+        "numerator": "199270513148858927043744534279196611609",
+        "denominator": "66461399789245793645190353014017228800"
+      },
+      "physical_lower_bound": {
+        "numerator": "5929509673369179851399651116001492985377692031132108549617562340522706685980586973771116471",
+        "denominator": "2043217806080073476097487855839046246098086291723484034381423150984158570046175886442496000"
+      },
+      "all_four_tensor_bytes_equal": true,
+      "per_tensor_equal": {
+        "features.1.weight": true,
+        "features.1.bias": true,
+        "classifier.weight": true,
+        "classifier.bias": true
+      },
+      "distance_to_retained_direct": 2.03042283782895e-15,
+      "source_bias_and_features_unchanged": true,
+      "actual_updates": 1024
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "domain": "row",
+      "raw_residual_exact_loss": {
+        "numerator": "31310851287452220614091628297140367909105169898740811609959873633",
+        "denominator": "10284403483257537763468557390983440656142099160209874145928806400"
+      },
+      "independent_exact_lower_bound": {
+        "numerator": "89986130841269129504831786357561806468417669016047415079125739454418516780432461383",
+        "denominator": "29556963142670218950408465659181879769114747834273876799964984192172868428103680000"
+      },
+      "exact_gap": {
+        "numerator": "3585542240846720045064385786677974772175399874182423024404136900318217",
+        "denominator": "29556963142670218950408465659181879769114747834273876799964984192172868428103680000"
+      },
+      "exact_gap_float": 1.2130956159262567e-13,
+      "continuous_norm2": {
+        "numerator": "232972308867029180047365915599219841667169",
+        "denominator": "1427247692705959881058285969449495136382746624"
+      },
+      "stored_effective_norm2": {
+        "numerator": "192710129031684393",
+        "denominator": "1180591620717411303424"
+      },
+      "stored_exact_loss": {
+        "numerator": "6474932322285294490547619159979502293729",
+        "denominator": "2126764793255865396646091296448551321600"
+      },
+      "physical_lower_bound": {
+        "numerator": "87776849329782470382449244262662528700591698018846478014535996312646664797488647751",
+        "denominator": "29556963142670218950408465659181879769114747834273876799964984192172868428103680000"
+      },
+      "all_four_tensor_bytes_equal": true,
+      "per_tensor_equal": {
+        "features.1.weight": true,
+        "features.1.bias": true,
+        "classifier.weight": true,
+        "classifier.bias": true
+      },
+      "distance_to_retained_direct": 2.1920518688126585e-15,
+      "source_bias_and_features_unchanged": true,
+      "actual_updates": 1024
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "full",
+      "raw_residual_exact_loss": {
+        "numerator": "136298565693807920184835919197012068695501624870973599274627841",
+        "denominator": "32138760885179805510839241846823252050444059875655856706027520"
+      },
+      "independent_exact_lower_bound": {
+        "numerator": "2077275499702263435735802656710751186880870668926873664732992491054687538386997349987359",
+        "denominator": "489814843155100600641015378163062669649641659276566146186044081781638834681806848000000"
+      },
+      "exact_gap": {
+        "numerator": "132645634856179024285995182255200665119927366896632053588252050052608412641",
+        "denominator": "489814843155100600641015378163062669649641659276566146186044081781638834681806848000000"
+      },
+      "exact_gap_float": 2.7080770766715327e-13,
+      "continuous_norm2": {
+        "numerator": "16071508627757780823303954827145887521241",
+        "denominator": "44601490397061246283071436545296723011960832"
+      },
+      "stored_effective_norm2": {
+        "numerator": "1701636933745960177",
+        "denominator": "4722366482869645213696"
+      },
+      "stored_exact_loss": {
+        "numerator": "577246881784461113845622658974867447850009",
+        "denominator": "136112946768375385385349842972707284582400"
+      },
+      "physical_lower_bound": {
+        "numerator": "2077260554057900431764571388567667462344307300083507229761748385365205026830580715107359",
+        "denominator": "489814843155100600641015378163062669649641659276566146186044081781638834681806848000000"
+      },
+      "all_four_tensor_bytes_equal": true,
+      "per_tensor_equal": {
+        "features.1.weight": true,
+        "features.1.bias": true,
+        "classifier.weight": true,
+        "classifier.bias": true
+      },
+      "distance_to_retained_direct": 2.960831270252706e-15,
+      "source_bias_and_features_unchanged": true,
+      "actual_updates": 1024
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "domain": "row",
+      "raw_residual_exact_loss": {
+        "numerator": "10495533757480216898902099102685742834378898626335537271241",
+        "denominator": "2451992865385422173373355243440494693789982595493763481600"
+      },
+      "independent_exact_lower_bound": {
+        "numerator": "6803271498541111924307824972658854741919163148275912706120658754857635307626781",
+        "denominator": "1589397315197493276644038451929889540867864553400930722194185456188097822720000"
+      },
+      "exact_gap": {
+        "numerator": "374887730122923774594520957762886798869174934017190186247477960419",
+        "denominator": "1589397315197493276644038451929889540867864553400930722194185456188097822720000"
+      },
+      "exact_gap_float": 2.35867851630504e-13,
+      "continuous_norm2": {
+        "numerator": "7847416322147354991940356483088888141",
+        "denominator": "21778071482940061661655974875633165533184"
+      },
+      "stored_effective_norm2": {
+        "numerator": "415438840894361",
+        "denominator": "1152921504606846976"
+      },
+      "stored_exact_loss": {
+        "numerator": "142241005436876847705481439227807648281",
+        "denominator": "33230699894622896822595176507008614400"
+      },
+      "physical_lower_bound": {
+        "numerator": "6803229255459793179458803016441602115319810413452625812179269556561289738232093",
+        "denominator": "1589397315197493276644038451929889540867864553400930722194185456188097822720000"
+      },
+      "all_four_tensor_bytes_equal": true,
+      "per_tensor_equal": {
+        "features.1.weight": true,
+        "features.1.bias": true,
+        "classifier.weight": true,
+        "classifier.bias": true
+      },
+      "distance_to_retained_direct": 3.4879355649842623e-15,
+      "source_bias_and_features_unchanged": true,
+      "actual_updates": 1024
+    }
+  ],
+  "candidate_count": 6,
+  "new_optimizer_updates": 0,
+  "new_model_calls": 0,
+  "new_direct_solves": 0,
+  "new_test_label_reads": 0,
+  "CPU_seconds": 0.8687224069999999,
+  "wall_seconds": 0.8780733589996998
+}

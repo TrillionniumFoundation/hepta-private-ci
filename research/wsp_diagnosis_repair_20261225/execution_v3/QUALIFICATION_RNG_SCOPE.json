@@ -1,0 +1,18 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.qualification_rng_scope.v1",
+  "scientific_source_sha256": "f9103b58659346b1936e025a1b390b1207f2180cc20ee42352ea0d4ae9877ead",
+  "issue": "Extra original-model instantiations in thread qualification can consume global Torch RNG, so they must not alter the comparator's stochastic trajectory.",
+  "verified_source_facts": [
+    "MLP32 has only Flatten, Linear784→32, ReLU and Linear32→10; no Dropout or stochastic forward layer.",
+    "Every newly instantiated model loads the complete fixed four-key state before use.",
+    "Original Adam creates its own torch.Generator with cfg batch_seed20261118 for every trajectory.",
+    "Every torch.randperm in original Adam explicitly receives that private generator.",
+    "Extra qualification does not call Adam or mutate source parameter tensors; required source-byte equality is checked.",
+    "Actual scoring and Adam arithmetic threads are restored to1; all execution remains within oneCPU affinity."
+  ],
+  "conclusion_scope": "Global initialization RNG consumption cannot change the explicit Adam shuffle generator or the fully reloaded deterministic model. Actual numerical qualification remains required and is not claimed passed by this static audit.",
+  "original_methods_sha256": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2",
+  "model_calls": 0,
+  "optimizer_updates": 0,
+  "source_changed": false
+}

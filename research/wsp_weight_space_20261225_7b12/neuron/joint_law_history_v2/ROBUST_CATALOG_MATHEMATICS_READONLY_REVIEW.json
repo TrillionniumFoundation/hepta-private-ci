@@ -1,0 +1,37 @@
+{
+  "schema": "robust-two-law-catalog-mathematics-readonly-review-v1",
+  "status": "no_identified_mathematical_blocker_under_stated_research_parameters",
+  "source_pin": {
+    "bytes": 7475,
+    "sha256": "ec3df9d5b3cdfed24942410c6ba84b5c16a6c5a7e1c123ef393a3c8ca9560d30"
+  },
+  "verified": [
+    "Finite threshold-game duality followed by concavity/Jensen proves min_theta max_eta = max_eta min_l for each fixed q. Exchanging the subsequent two maxima is valid.",
+    "For fixed eta, the two-row simplex LP has an optimal support of at most two. Upper-hull pruning is valid only for this eta without added constraints.",
+    "Balanced pair value determinant/(difference of law gaps) and derivative quadratic coefficients are correct. The enumerated sign-domain boundaries, pure intersections, loss knots and stationary points cover branch maxima.",
+    "A simultaneous zero denominator has both environment gaps zero; any mixed value at that point is bounded by the best pure value. It is not a valid numeric 0/0 candidate.",
+    "For fixed q, maximizing the minimum of two piecewise-affine eta functions and constructing theta halfspace witnesses is correct.",
+    "Uniform root-probability quantization error is bounded by abs(delta_q)*((1+gamma/(1-alpha))*reward_range+c*call_range) for c>=0, simultaneously for all theta. This also bounds the worst-theta value difference."
+  ],
+  "clarification": "The displayed general quantization constant assumes c>=0, as the research c=1/100 satisfies. If arbitrary signed c is allowed, replace c by abs(c). Quantization value loss alone does not certify hard budget preservation.",
+  "actual_catalog": {
+    "evidence_pin": {
+      "bytes": 9403,
+      "sha256": "d7283c7736ea00a4ca761b95b69157913b58ed8dcca19efe6317a882f394981d"
+    },
+    "root_profiles": [
+      0,
+      66
+    ],
+    "per_profile_distributionally_distinct_complete_joint_PMFS": 1,
+    "proof": "For each fixed profile and each law, all three frozen controllers have identical joint P(R,N). Therefore any root mixture q has exactly the same P_l and P_theta, every fixed-eta value, CVaR, expected calls and J. This holds for all q and eta and needs no new mixture optimization.",
+    "root0_matches_old_safe": true,
+    "root66_with_four_call_prefix_matches_old_global": true,
+    "different_profiles_are_not_merged": true
+  },
+  "new_model_calls": 0,
+  "new_graph_DP": 0,
+  "new_PMF_replay": 0,
+  "new_optimizer": 0,
+  "new_worlds": 0
+}

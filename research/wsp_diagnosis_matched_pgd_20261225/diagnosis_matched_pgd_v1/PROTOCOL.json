@@ -1,0 +1,641 @@
+{
+  "schema": "heptatrader.wsp.matched.pgd.v1",
+  "frozen_at_utc": "2026-12-25T14:06:47.387923+00:00",
+  "post_v2_exposure": true,
+  "prior_v2_SOURCE_SHA256": "73fb88efec11aef3191b97694dbf9ced7d33a895ab9f8baeb359ac89431e0ff0",
+  "prior_v2_zip_SHA256": "7906350c5a7fcab8886a35a81757a05402874004c330e6f48230b6af1a0d6b98",
+  "new_real_updates_before_protocol": 0,
+  "new_model_calls_before_protocol": 0,
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "checkpoint_SHA256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11",
+      "source_tensor_identity": "13efd1250e5b81910f25c4d8287ccffbe93419fe036cce283fcba0f42dc3d3d7",
+      "H_F32_SHA256": "ae4ce45a33ad49a777659d0ba1f01fdd39997d84fbbafb48860ceee349a5556d",
+      "T_F64_SHA256": "5b68340393162bb3f460d40b91f5c4f888f681d9dad68873697f6faca13af241",
+      "diagnosed_row": 7,
+      "radius": {
+        "radius": 0.018536309135928266,
+        "physical_cap2_exact": {
+          "numerator": "22982903755133147605601",
+          "denominator": "47223664828696452136960000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "2552974853092672114261555571267959307899352598103140589281842945490681856005",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 5.664269410177261e-07,
+        "physical_cap_lower_float": 0.02206086846894992,
+        "row": 7,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      },
+      "direct_candidates": {
+        "full_direct": {
+          "metadata_SHA256": "678207ccdbf5929f79b75a66245c312277f3eab2f2b3a9d0e2397ca1de316109",
+          "artifact_SHA256": "83a5a73a16cb776e59609dab579391bb002881dddfaaf98baba2ae0d48eaf9eb",
+          "choice": {
+            "selected": "final",
+            "accepted": true,
+            "numerically_eligible": true,
+            "BA_gain_exact": {
+              "numerator": "40151",
+              "denominator": "13152480"
+            },
+            "worst_recall_loss_exact": {
+              "numerator": "1",
+              "denominator": "611"
+            },
+            "logical_validation_budget": 2,
+            "logical_menu": [
+              "source",
+              "final"
+            ],
+            "test_used": false,
+            "selected_state": "full_direct",
+            "selected_weight_SHA256": "b4228bd743c296d10edfb0cf3a35d31661b21cdd5b24ebe203ef4389f3a1cdcb"
+          }
+        },
+        "row_direct": {
+          "metadata_SHA256": "9b32eeeeadad2502b69799e35d04a50ec055e36a1de7f47d7e9a5ed7987e3db6",
+          "artifact_SHA256": "14a55e4dfe04e23a2fc8ba5cfa4178e635e7e08e8c3890e22e7adc5871d3c51d",
+          "choice": {
+            "selected": "final",
+            "accepted": true,
+            "numerically_eligible": true,
+            "BA_gain_exact": {
+              "numerator": "11",
+              "denominator": "3120"
+            },
+            "worst_recall_loss_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "logical_validation_budget": 2,
+            "logical_menu": [
+              "source",
+              "final"
+            ],
+            "test_used": false,
+            "selected_state": "row_direct",
+            "selected_weight_SHA256": "9aa816e88aac713c5ee45a72905926b6034877ebd89ae6fbb747dec56c614803"
+          }
+        }
+      },
+      "prediction_bridge": {
+        "repair": {
+          "original_npz_sha256": "fde62bfb17defe226e7fc67b7e763e114bc5b6191dec6a922ec255f23382ac68",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "e939e099c3608c9319f0895a123bfcb13c8d369efbe10fe8c3de2f9b2d37854b"
+            },
+            "source": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "75ec9a831f8f5724d395f3010cf2102ea0bc4d01719e4a846372fa4f4e34ed7f"
+            },
+            "full_direct": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "6913f44748c5646dccf069c5d748408b7bd84996107dc084468fa67c2bd4aafb"
+            },
+            "row_direct": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "6913f44748c5646dccf069c5d748408b7bd84996107dc084468fa67c2bd4aafb"
+            }
+          }
+        },
+        "validation": {
+          "original_npz_sha256": "f7e9ac3eef1805d5afdc4a586e668598d462ee1fe336ecd29d05c76d26daf4f1",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                5979
+              ],
+              "dtype": "int64",
+              "sha256": "e30c57f5c707dc2bda249783ef175986ea39ca09aed82dbd1fcbb8e54d10d0b7"
+            },
+            "source": {
+              "shape": [
+                5979
+              ],
+              "dtype": "int64",
+              "sha256": "41c0d758aa1437e504c6f7eeefc6670811cf29c6e6487d9c5cc2108b1ab22766"
+            },
+            "full_direct": {
+              "shape": [
+                5979
+              ],
+              "dtype": "int64",
+              "sha256": "774c9cf34d2844a1c64f1b9d470b26e5b3e01acc028089aa8b1e831188d46b43"
+            },
+            "row_direct": {
+              "shape": [
+                5979
+              ],
+              "dtype": "int64",
+              "sha256": "b7c06781677efe27eaf148667de2a95c11b144ba4206a56808bdbc1f7b6f95f4"
+            }
+          }
+        },
+        "exposed_test_repeat": {
+          "original_npz_sha256": "2032e5b71d3f0736c7b282f11c7bd48ecd63fc9dee65e84794b368a99f016032",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "2fd8de6bdb8d11780b4b96dc57847bcfe6953f7c32aa48bfcd8237c3b7847243"
+            },
+            "source": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "4660e513255f0a659bada9f8d758ac25467177cbf35188837c3ad846dafb348c"
+            },
+            "full_direct": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "da54d26d2a1a4f626c5ae338237c3513c07943aac5cf6f3b817fd812e201c4ca"
+            },
+            "row_direct": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "e69106e80f4d5a79921fece4cd742713114abb723d652337087f99c9570a3305"
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "checkpoint_SHA256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc",
+      "source_tensor_identity": "0e2d026cfa51f689a22cc5a7b2e053b8215930caa0dc4e310a9ef360fff9d94b",
+      "H_F32_SHA256": "9fcb720768297a43c8af4ecf230441d2346c0e709925dd901fd248a2403d37ce",
+      "T_F64_SHA256": "3cd4fea0f2e27d155d613ff1870390ec6635e2c091bf11482f88a0ced154ac58",
+      "diagnosed_row": 9,
+      "radius": {
+        "radius": 0.012776222811264858,
+        "physical_cap2_exact": {
+          "numerator": "1021944932843528440493",
+          "denominator": "2951479051793528258560000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "1803933085105426794995066301100049695368866271309886867947029314138886111237",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 4.7613580906091355e-07,
+        "physical_cap_lower_float": 0.018607751378369734,
+        "row": 9,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      },
+      "direct_candidates": {
+        "full_direct": {
+          "metadata_SHA256": "e0a94ea0ce65aae3b04cc3a93c7bc2ddf5e1a06759037b4be06bbaf9a20390e4",
+          "artifact_SHA256": "98289a5f645b45e66c9b54b25994ea0e8e8cacf3f29deb9a3cde26397d114263",
+          "choice": {
+            "selected": "final",
+            "accepted": true,
+            "numerically_eligible": true,
+            "BA_gain_exact": {
+              "numerator": "7",
+              "denominator": "1196"
+            },
+            "worst_recall_loss_exact": {
+              "numerator": "3",
+              "denominator": "299"
+            },
+            "logical_validation_budget": 2,
+            "logical_menu": [
+              "source",
+              "final"
+            ],
+            "test_used": false,
+            "selected_state": "full_direct",
+            "selected_weight_SHA256": "ab93c78da6ea49584eb5d117555f4d6ffef9709978516b17c0d5709ca4c841c7"
+          }
+        },
+        "row_direct": {
+          "metadata_SHA256": "d5df3032028979ab8b7e1bf1ce876e7a76b45b27433da28c08cde5fc7e0e0809",
+          "artifact_SHA256": "ede796b064cf4437f740b64cc093692cb4345493e617876b5c179cff720f9d2e",
+          "choice": {
+            "selected": "final",
+            "accepted": true,
+            "numerically_eligible": true,
+            "BA_gain_exact": {
+              "numerator": "33",
+              "denominator": "5980"
+            },
+            "worst_recall_loss_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "logical_validation_budget": 2,
+            "logical_menu": [
+              "source",
+              "final"
+            ],
+            "test_used": false,
+            "selected_state": "row_direct",
+            "selected_weight_SHA256": "1db59c487dd612ee47b6dc0ce8af9eb7746e21bd9ae0b64707b5146aab8e1027"
+          }
+        }
+      },
+      "prediction_bridge": {
+        "repair": {
+          "original_npz_sha256": "4b8f4531b491476fa0209562c1dd4e2dc7d9f01e13e66f4d24b6126fdddbf53a",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "e939e099c3608c9319f0895a123bfcb13c8d369efbe10fe8c3de2f9b2d37854b"
+            },
+            "source": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "9eeba8ee98515cf4207ef35181a9099904d97de61c64547e1f5fd2a37112491c"
+            },
+            "full_direct": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "b8629d732925dae0f1207e20476b5797888e6ebbceff985c6d6f15e1d53161ef"
+            },
+            "row_direct": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "069788dff07427f0a9f37116257731ab95540f3b7017046edbb4cd098d2ae92d"
+            }
+          }
+        },
+        "validation": {
+          "original_npz_sha256": "021599ab0f70c1864b6d5d6e69615e1ece0b30a9e729d285b7fc592a37ec11f4",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "462fa067228b035b1a1b4e729492711d1073bfe70a0fb98365b732311e394f2b"
+            },
+            "source": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "8a68dbffad0c6045175c69c8fbd83673b216fce2081870a695449341284bcb24"
+            },
+            "full_direct": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "e0bdc08d877f609dd116e67c0abf72127b876a64a92fa2abd7f7981904973cb9"
+            },
+            "row_direct": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "b842074910b47c39a0af2cb1f2f709bc088d290cec3dc9ce33e03b5f2732d8b8"
+            }
+          }
+        },
+        "exposed_test_repeat": {
+          "original_npz_sha256": "759fc6529babffe53c13bce80bbef928cccbd442afbcb0b2492cbe470c3352ca",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+            },
+            "source": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "8539c1b6b69613131e982c4c4621ccf49f25a8babaea317dee2b3ee902c503e8"
+            },
+            "full_direct": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "2647fa89f450d147895a58a48b575e390886572c7811b948e0780673f7cfa108"
+            },
+            "row_direct": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "6033bd230b94b6c8a888ca9c4344c6e48b4cef0e2314603413a94af7aaa6d847"
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "checkpoint_SHA256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433",
+      "source_tensor_identity": "729f867d47f0e3808cd4435cdcd5e8b8d1cc4137822900c33fad77628f5f9bd4",
+      "H_F32_SHA256": "20e6e5a1058ecc27fe24be9ede36f6722632fe5101a964680642cad529af6a4b",
+      "T_F64_SHA256": "e87313d24f990d2789d80f70e9106c842b78a73c0f25237ce16632d50860f8af",
+      "diagnosed_row": 2,
+      "radius": {
+        "radius": 0.01898250999609946,
+        "physical_cap2_exact": {
+          "numerator": "4254964938181307964367",
+          "denominator": "11805916207174113034240000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "1882288509599998275337377624292371252548677169618762591930605782379836473349",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 4.863665836490293e-07,
+        "physical_cap_lower_float": 0.01898445546243406,
+        "row": 2,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      },
+      "direct_candidates": {
+        "full_direct": {
+          "metadata_SHA256": "b3d34798b9493019060139f6d1e66d90ba0da943e85bdf2d08f4a685ab893613",
+          "artifact_SHA256": "e623c1ce849e340bb274c013594c8465c411811aa7e9405584d66c48ef74c670",
+          "choice": {
+            "selected": "final",
+            "accepted": true,
+            "numerically_eligible": true,
+            "BA_gain_exact": {
+              "numerator": "3",
+              "denominator": "5980"
+            },
+            "worst_recall_loss_exact": {
+              "numerator": "7",
+              "denominator": "598"
+            },
+            "logical_validation_budget": 2,
+            "logical_menu": [
+              "source",
+              "final"
+            ],
+            "test_used": false,
+            "selected_state": "full_direct",
+            "selected_weight_SHA256": "e4ac09014cefe7510bc77f691fd4f5ab71f82a524a321d4b0bc6c62438dede4e"
+          }
+        },
+        "row_direct": {
+          "metadata_SHA256": "3ab9aabeb78b1a2a4f7fd79ee564c6af28d40668a05f6d0b2833cf5533c0ed95",
+          "artifact_SHA256": "bb5105b5404872e3b6ff27a3f683e08382a217afbb93b9cee9d354b31c22e1f2",
+          "choice": {
+            "selected": "source",
+            "accepted": false,
+            "numerically_eligible": true,
+            "BA_gain_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "worst_recall_loss_exact": {
+              "numerator": "0",
+              "denominator": "1"
+            },
+            "logical_validation_budget": 2,
+            "logical_menu": [
+              "source",
+              "final"
+            ],
+            "test_used": false,
+            "selected_state": "source",
+            "selected_weight_SHA256": "34ac3235ca42d779925f3dc0b3f8e7fb370ab5955eeb015c7a832dcc4b296bc9"
+          }
+        }
+      },
+      "prediction_bridge": {
+        "repair": {
+          "original_npz_sha256": "ff8585bb43d7c71af30ab46f127ada7e923d7cac187bf30c2a3e58b25db77557",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "e939e099c3608c9319f0895a123bfcb13c8d369efbe10fe8c3de2f9b2d37854b"
+            },
+            "source": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "5a146174fa276bea8d257cdc6b488e84e1337af33faef486170df60efd649d1a"
+            },
+            "full_direct": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "fe328f280f5776467ec6b4a3cc3058e934314243c788214213d4eba3d13774d0"
+            },
+            "row_direct": {
+              "shape": [
+                200
+              ],
+              "dtype": "int64",
+              "sha256": "5a146174fa276bea8d257cdc6b488e84e1337af33faef486170df60efd649d1a"
+            }
+          }
+        },
+        "validation": {
+          "original_npz_sha256": "8edb09c1643cf23f99495fb1f48a988a8ef8afd1c29bc7012bec8b6f42167063",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "462fa067228b035b1a1b4e729492711d1073bfe70a0fb98365b732311e394f2b"
+            },
+            "source": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "436484fb7724c4fc4e63079e6e61ea5998e59e74d4aa1537aaa0c78dcbf1dc53"
+            },
+            "full_direct": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "3a45345530ea2efed366860fc0a18f630c85641dab85163eefa362e32cc876b2"
+            },
+            "row_direct": {
+              "shape": [
+                5980
+              ],
+              "dtype": "int64",
+              "sha256": "436484fb7724c4fc4e63079e6e61ea5998e59e74d4aa1537aaa0c78dcbf1dc53"
+            }
+          }
+        },
+        "exposed_test_repeat": {
+          "original_npz_sha256": "d757b7d274f1d4994082f190e3ac0ec558eb1f9f7c750d10cf51e861a3841300",
+          "keys": [
+            "labels",
+            "source",
+            "full_direct",
+            "full_Adam",
+            "row_direct",
+            "row_Adam"
+          ],
+          "arrays": {
+            "labels": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+            },
+            "source": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "f4ed88645258eb1fce60db0540c882f0bc4200b878b543a7526ceb6aa82d1c24"
+            },
+            "full_direct": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "2ca548e4538942b5cd7499ddc07249ec01fdaa2dc820c216764442e475a51e24"
+            },
+            "row_direct": {
+              "shape": [
+                10000
+              ],
+              "dtype": "int64",
+              "sha256": "f4ed88645258eb1fce60db0540c882f0bc4200b878b543a7526ceb6aa82d1c24"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "methods": [
+    "full_PGD",
+    "row_PGD"
+  ],
+  "domain_and_objective": "Original v2 fixed H/T and full320 / diagnosed-row32 quadratic D; bias/encoder frozen",
+  "optimizer": "Torch SGD, momentum0, weight_decay0, foreachFalse, exactly1024steps",
+  "step_rule": "downward 1 / upward max(exact Gram Frobenius norm, rounded G Frobenius norm)",
+  "projection": "Closed ball identity for inside, 2^-40 inward for outside, exact norm verification",
+  "init": "Original v2 project_sphere(N,R), same bytes when same inputs",
+  "no_final_sphere_repair": true,
+  "steps_per_domain": 1024,
+  "total_updates_ceiling": 6144,
+  "new_direct_solves": 0,
+  "new_Adam_updates": 0,
+  "surrogate_increase_limit": "2^-40*max(1,C), record all positive changes; larger fails no retries",
+  "same_continuous_norm_interval": "[R*(1-2^-34),R] exact rational comparisons",
+  "paired_stored_norm_rule": "original direct+newPGD rounding envelope <=R/4096, physical cap exact",
+  "selection": "source/final only; BA strictly improves and all recall losses <=2pp; same original numerical norm/serialization eligibility; final objective gap reported, not tuned",
+  "logical_new_PGD_validation_slots": 12,
+  "comparison_direct_validation_slots": 12,
+  "old_direct_choices_frozen": true,
+  "model_evaluation_menu": "source, old full_direct, old row_direct, final full_PGD, final row_PGD; old predictions checked bitwise",
+  "test": "All new choices seal before exposed test repeat; not a new holdout; no new test claim",
+  "environment": "runtime-bound, one CPU and one Torch/BLAS thread; exact input/output bridge and qualification govern comparability, no production installation",
+  "finite_cloud_contract": "public-ml-600s-work1g-art32m-v1; scienceCPU500/550,wall540,wrapper565;outermanager1800",
+  "costs": "Every update, autograd, projection norm checks, durable IO, bridge replay, qualification, downloads and final exact verification counted separately; old direct fit cost not re-billed as new execution",
+  "no_backtracking_or_extra_LR_menu": true
+}

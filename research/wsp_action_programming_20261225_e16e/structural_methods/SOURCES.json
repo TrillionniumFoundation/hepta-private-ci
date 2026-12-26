@@ -1,0 +1,111 @@
+{
+  "schema": "structural-methods-primary-source-review-v1",
+  "inspected_utc_date": "2026-12-25",
+  "policy": {
+    "primary_sources_only": true,
+    "git_operations": 0,
+    "library_operations": 0,
+    "model_downloads": 0,
+    "paid_api_calls": 0,
+    "author_code_executed": false
+  },
+  "papers": [
+    {
+      "id": "standard_library",
+      "arxiv": "2612.22773v1",
+      "title": "Weight-Space Programming Needs a Standard Library",
+      "first_submitted_utc": "2026-12-14T17:43:06Z",
+      "reviewed_version_utc": "2026-12-14T17:43:06Z",
+      "abstract_url": "https://arxiv.org/abs/2612.22773",
+      "primary_url": "https://arxiv.org/html/2612.22773v1",
+      "reviewed_sections": [
+        "3.1",
+        "3.2",
+        "5",
+        "Appendix A.1"
+      ],
+      "author_code_url": "https://github.com/Exorust/wsp-toolkit",
+      "author_project_url": "https://weightspacetools.dev/",
+      "code_evidence": "Repository README, public interface map and paper implementation appendix read; core module source retrieval failed.",
+      "source_access_failures": [
+        "https://github.com/Exorust/wsp-toolkit/tree/main/src/wsp_toolkit",
+        "https://github.com/Exorust/wsp-toolkit/blob/main/src/wsp_toolkit/rank1_steer.py",
+        "https://github.com/Exorust/wsp-toolkit/blob/main/src/wsp_toolkit/linear_patch.py"
+      ],
+      "code_revision": "Public main presentation; no commit identity established."
+    },
+    {
+      "id": "neurocrispr",
+      "arxiv": "2612.29914v2",
+      "title": "NeuroCRISPR: A Weight-Space Programming System via Generalized Schur-Complement Absorption",
+      "first_submitted_utc": "2026-12-18T02:40:42Z",
+      "reviewed_version_utc": "2026-12-22T14:02:50Z",
+      "abstract_url": "https://arxiv.org/abs/2612.29914v2",
+      "primary_url": "https://arxiv.org/html/2612.29914v2",
+      "reviewed_sections": [
+        "3.2.1 Proposition 3.1",
+        "3.2.2",
+        "3.3",
+        "4.1.1",
+        "4.3.6",
+        "5.2",
+        "Appendix A.1-A.2",
+        "Appendix B.1 and B.6",
+        "Appendix C.2-C.4",
+        "Appendix D-E"
+      ],
+      "author_project_url": "https://neurocrispr.github.io/",
+      "author_code_url": null,
+      "code_evidence": "No author implementation link identified on the inspected arXiv/project pages or targeted search. This is an access finding, not a claim that no code exists.",
+      "implementation_boundary": "Independent synthetic implementation of fixed-readout identities; not an author-code or whole-system reproduction.",
+      "version_note": "Project page says 17 experiments; reviewed v2 paper says 21. Method claims are tied to v2."
+    },
+    {
+      "id": "sim_to_real",
+      "arxiv": "2612.17806v1",
+      "title": "Sim-to-Real Policy Repair using Weight-Space Programming",
+      "first_submitted_utc": "2026-12-11T00:37:31Z",
+      "reviewed_version_utc": "2026-12-11T00:37:31Z",
+      "abstract_url": "https://arxiv.org/abs/2612.17806",
+      "primary_url": "https://arxiv.org/html/2612.17806v1",
+      "reviewed_sections": [
+        "III-B",
+        "III-C",
+        "IV-C",
+        "Appendix B-C"
+      ],
+      "author_project_url": "https://sim2realwsp.pages.dev/",
+      "author_code_entry": "https://sim2realwsp.pages.dev/coming_soon?what=code",
+      "author_logs_url": "https://github.com/MinahilRaza/sim2realwsp_logs",
+      "code_evidence": "Code button resolves to a Coming soon placeholder. Public session-log repository README and file layout read; individual input/reply retrieval failed.",
+      "source_access_failures": [
+        "https://github.com/MinahilRaza/sim2realwsp_logs/blob/main/lift/actuation/opus-5.5/t001_reply.md",
+        "https://raw.githubusercontent.com/MinahilRaza/sim2realwsp_logs/main/lift/actuation/opus-5.5/t001_input.txt"
+      ],
+      "code_revision": "No complete runnable author implementation verified."
+    },
+    {
+      "id": "weightcode",
+      "arxiv": "2611.25476v2",
+      "title": "WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming",
+      "first_submitted_utc": "2026-11-19T04:04:29Z",
+      "reviewed_version_utc": "2026-11-26T07:50:25Z",
+      "abstract_url": "https://arxiv.org/abs/2611.25476v2",
+      "primary_url": "https://arxiv.org/html/2611.25476v2",
+      "reviewed_sections": [
+        "3.1",
+        "3.2",
+        "Appendix A.1",
+        "Appendix A.11"
+      ],
+      "original_code_url": "https://github.com/Gen-Verse/WeightCode",
+      "resolved_code_url": "https://github.com/Gen-Verse/Weight-Intelligence",
+      "source_read_url": "https://github.com/Gen-Verse/Weight-Intelligence/blob/main/programs/resnet18-ridge-head/program.py",
+      "source_read_function": "update(student, experience)",
+      "code_evidence": "Read full 34-line reusable example. It reads features, uses label-derived residual targets, solves a ridge head update and bounds its matrix norm. Author explicitly labels it as not a reported paper program.",
+      "code_revision": "Public main source as displayed; no commit identity established.",
+      "scope_warning": "Do not transfer the demo's label-target solver permission into the paper's stricter main protocol."
+    }
+  ],
+  "distinction": "Paper mechanisms, author repository documentation, readable source and independent synthetic evidence are separate evidence levels."
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.analysis_protocol.v1",
+  "scope": "Analysis of already frozen8-family outcomes and retained validation candidates; no new candidate, training or model evaluation",
+  "before_v3_execution": true,
+  "primary_rows": "3 source cases×8 fixed families; validation acceptance, selected method/strength/epoch, actual test balanced accuracy and gain, worst class recall loss, paired newly-correct and previously-correct-lost, effective F32 update norm, logical validation-call budget",
+  "aggregates": "Unweighted mean across the fixed3 checkpoints; report counts and complete case rows. These3 are not a random model population and do not justify population-wide superiority.",
+  "integrity": "Recompute all file hashes, restricted public tensor identities, immutable tensors/rows, source/current identities, metric algebra and exact frozen-menu ranking; AST hashes use actualCPython3.13 default serialization.",
+  "supplemental_gate_sensitivity": "Count existing validation candidates with positive balanced-accuracy gain and zero previously-correct examples lost. Report counts only; do not select or test new candidates by this stricter rule.",
+  "gate_scope": "Zero previously-correct loss is still weaker than keeping all previously winning predictions unchanged, as in Pocket4's71 protected dev rows. Original paper gate allows up to2pp recall loss per class.",
+  "costs": "Show full trajectory updates and CPU/wall, direct shared-direction and original equality-check cost, separately added thread qualification, data/import/scoring/serialization overhead via total run, and v2 failed attempt10.802063306CPU seconds. Do not count source-retained fallback as a successful edit.",
+  "differences": "DirectLS and AdamCE have different objectives; menus have different predeclared budgets3/3/9/9/10/10/2/5. Do not claim exact equal validation-budget or same-loss optimality.",
+  "statistical_scope": "Descriptive finite benchmark results; no invented candidate-vs-candidate paired counts, no claimed unseen Hepta business value.",
+  "new_model_calls": 0,
+  "new_optimizer_updates": 0
+}

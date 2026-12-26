@@ -1,0 +1,20 @@
+[
+  {
+    "file": "hull_core.py",
+    "original_sha256": "edef487dcbdcdb7687d2b3fbb0a6c233452b3320261124605f767165d0b73ac9",
+    "new_sha256": "300759a8264393383ac78824fdfe6ae9b5041517625867f42663bdcb0d5abe5e",
+    "diff": "--- v2/hull_core.py\n+++ full/hull_core.py\n@@ -136,7 +136,7 @@\n         if key in self.cache:\n             self.counts['compiler_cache_hits'] += 1\n             return self.cache[key]\n-        assert 0 <= depth <= 2 and len(self.cache) < 64\n+        assert 0 <= depth <= 6 and len(self.cache) < 396\n         node = self.laws[0][index]\n         actions = {action: self.algebra.upper([self.terminal(index, action)]) for action in (0, 4, 5)}\n         if depth:\n@@ -151,7 +151,7 @@\n                     branch_hulls.append(self.algebra.upper(transformed))\n                     self.counts['conditional_branch_transforms'] += 1\n                 cuts = sorted({cut for hull in branch_hulls for cut in hull['cuts']})\n-                assert cuts[0] == 0 and cuts[-1] == 1 and len(cuts) <= 257\n+                assert cuts[0] == 0 and cuts[-1] == 1 and len(cuts) <= 385\n                 candidates = []\n                 for low, high in zip(cuts, cuts[1:]):\n                     theta = self.algebra.checked((low + high) / 2)\n@@ -163,7 +163,7 @@\n                     self.counts['noncartesian_sum_segments'] += 1\n                 actions[action] = self.algebra.upper(candidates)\n         result = {'actions': actions, 'value': self.algebra.upper([vector for action in sorted(actions) for vector in actions[action]['vectors']])}\n-        assert len(self.cache) < 64\n+        assert len(self.cache) < 396\n         self.cache[key] = result\n         self.counts['compiler_nodes_completed'] += 1\n         self.counts['compiler_action_heads_completed'] += len(actions)\n@@ -183,7 +183,7 @@\n \n def partition(algebra, heads):\n     cuts = sorted({cut for hull in [heads['value'], *heads['actions'].values()] for cut in hull['cuts']})\n-    assert 2 <= len(cuts) <= 257\n+    assert 2 <= len(cuts) <= 385\n     points = []\n     intervals = []\n     for theta in cuts:\n"
+  },
+  {
+    "file": "reference.py",
+    "original_sha256": "9837aa2bb472f5242ecfe0be59709c856f14fa679d997b942c48f116b6bb1ad2",
+    "new_sha256": "69c72ffc2538dd94b9b7420d6a4c2f91be03b81a102ccd79a6c00f62b262a412",
+    "diff": "--- v2/reference.py\n+++ full/reference.py\n@@ -78,7 +78,7 @@\n         if key in self.bayes_cache:\n             self.counts['normalized_Bayes_cache_hits'] += 1\n             return self.bayes_cache[key]\n-        assert len(self.bayes_cache) < 8192\n+        assert len(self.bayes_cache) < 512\n         left, right = (nodes[index] for nodes in self.laws)\n         assert left['fee'] == right['fee']\n         fee = left['fee']\n@@ -105,7 +105,7 @@\n                         self.counts['normalized_Bayes_zero_branches'] += 1\n                 assert probabilities == 1\n                 answer[action] = total\n-        assert len(self.bayes_cache) < 8192\n+        assert len(self.bayes_cache) < 512\n         self.bayes_cache[key] = answer\n         self.counts['normalized_Bayes_nodes_completed'] += 1\n         return answer\n"
+  },
+  {
+    "file": "pmf.py",
+    "original_sha256": "07450e9bf9a7eec083974cc4bd6b43b8e546c6c6e26734524f623cdb606696fe",
+    "new_sha256": "7c28e8643e3df771951d788539777a1aac8485be77f06fa8b312b0be47f35470",
+    "diff": "--- v2/pmf.py\n+++ full/pmf.py\n@@ -64,7 +64,7 @@\n                     atom = (reward, calls + 1)\n                     values[atom] = self.checked(values[atom] + probability * weight)\n                 self.counts['PMF_positive_component_edges'] += 1\n-        assert 1 <= len(values) <= 32\n+        assert 1 <= len(values) <= 1188\n         assert all(0 < p <= 1 and -3 <= reward <= 1 and 1 <= calls <= depth + 1\n                    for (reward, calls), p in values.items())\n         assert sum(values.values(), F(0)) == 1\n"
+  }
+]

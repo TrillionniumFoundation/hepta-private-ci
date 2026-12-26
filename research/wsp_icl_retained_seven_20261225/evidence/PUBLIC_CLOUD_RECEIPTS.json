@@ -1,0 +1,258 @@
+{
+  "schema": "hepta-icl-cloud-public-projection-v1",
+  "runs": [
+    {
+      "version": 1,
+      "original_receipt_sha256": "115f2ab3e693a77bf0ab224516c0d7c0211b1e2f887cae718b37fec93a7b36e7",
+      "request_id": "wsp25-7b12-icl-retained-seven-v1",
+      "state": "COLLECTED",
+      "created_at": "2026-12-25T11:51:48.384009+00:00",
+      "updated_at": "2026-12-25T11:55:40.746396+00:00",
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "source_sha256": "626301b7696edbbb8b95f8c9c331f4f0edb5c14a8ee01f9dc312e7918d4434d7",
+      "events": [
+        {
+          "at": "2026-12-25T11:51:48.384025+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-25T11:52:08.964390+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-25T11:52:14.909541+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T11:52:32.060316+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T11:52:32.064160+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T11:52:49.482260+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T11:52:49.492080+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T11:52:50.908995+00:00",
+          "event": "effect_response_received",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T11:52:50.914263+00:00",
+          "event": "adapter_job_bound"
+        },
+        {
+          "at": "2026-12-25T11:52:50.917242+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T11:53:33.245157+00:00",
+          "event": "effect_response_received",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T11:53:40.538057+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T11:55:25.165264+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T11:55:28.488964+00:00",
+          "event": "artifacts_verified_and_retained"
+        },
+        {
+          "at": "2026-12-25T11:55:28.495827+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T11:55:40.740140+00:00",
+          "event": "effect_response_received",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T11:55:40.746409+00:00",
+          "event": "complete_and_resources_reconciled"
+        }
+      ],
+      "provider": "colab",
+      "outcome": {
+        "accelerator_requested": "T4",
+        "compute_succeeded": true,
+        "provider_terminal_state": "succeeded"
+      },
+      "run": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "626301b7696edbbb8b95f8c9c331f4f0edb5c14a8ee01f9dc312e7918d4434d7",
+        "error_code": null,
+        "state": "succeeded",
+        "submit_attempts": 1
+      },
+      "release_effect": {
+        "at": "2026-12-25T11:55:28.495817+00:00",
+        "status": "confirmed"
+      },
+      "release_phase": "released",
+      "artifact_manifest": {
+        "ICL_EVIDENCE.zip": {
+          "sha256": "32374fae36c9dd54451c1d9ae65acb4a44e19cdc6eff47982f45aaafd1eda700",
+          "size": 7946
+        },
+        "JOB_SUMMARY.json": {
+          "sha256": "b131136d69aa3f6f9587cee81dc57368a3a42efb3cc88023968051249b01f427",
+          "size": 299
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "f6aa69926edbf8146339b7061b8c1f3b9455b9e2fb33e52d69786c3dfebae1f0",
+          "size": 283
+        }
+      }
+    },
+    {
+      "version": 2,
+      "original_receipt_sha256": "2f68cb43b37653fe427594980b53c26a998df16524b1c7c7b25fa12ec54ee57f",
+      "request_id": "wsp25-7b12-icl-retained-seven-v2",
+      "state": "COLLECTED",
+      "created_at": "2026-12-25T12:18:10.762936+00:00",
+      "updated_at": "2026-12-25T12:31:00.557380+00:00",
+      "profile": "public-ml-600s-work1g-art32m-v1",
+      "source_sha256": "a5401edf6fe7aedc14b622af0f5a6726a9af7cb5179f77dee5fe59c2f15b090e",
+      "events": [
+        {
+          "at": "2026-12-25T12:18:10.762945+00:00",
+          "event": "planned"
+        },
+        {
+          "at": "2026-12-25T12:23:38.920419+00:00",
+          "event": "execution_claimed"
+        },
+        {
+          "at": "2026-12-25T12:23:45.952109+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T12:23:59.466137+00:00",
+          "event": "effect_response_received",
+          "stage": "allocate"
+        },
+        {
+          "at": "2026-12-25T12:23:59.469975+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T12:24:17.808458+00:00",
+          "event": "effect_response_received",
+          "stage": "bind"
+        },
+        {
+          "at": "2026-12-25T12:24:17.812055+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T12:24:18.627874+00:00",
+          "event": "effect_response_received",
+          "stage": "submit_local"
+        },
+        {
+          "at": "2026-12-25T12:24:18.631888+00:00",
+          "event": "adapter_job_bound"
+        },
+        {
+          "at": "2026-12-25T12:24:18.634392+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T12:28:43.949383+00:00",
+          "event": "effect_response_received",
+          "stage": "run"
+        },
+        {
+          "at": "2026-12-25T12:28:51.502763+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:30:39.090586+00:00",
+          "event": "observed_original_binding"
+        },
+        {
+          "at": "2026-12-25T12:30:42.288292+00:00",
+          "event": "artifacts_verified_and_retained"
+        },
+        {
+          "at": "2026-12-25T12:30:42.294080+00:00",
+          "event": "effect_intent_persisted",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T12:31:00.553255+00:00",
+          "event": "effect_response_received",
+          "stage": "release"
+        },
+        {
+          "at": "2026-12-25T12:31:00.557388+00:00",
+          "event": "complete_and_resources_reconciled"
+        }
+      ],
+      "provider": "colab",
+      "outcome": {
+        "accelerator_requested": "T4",
+        "compute_succeeded": true,
+        "provider_terminal_state": "succeeded"
+      },
+      "run": {
+        "cloud_execution_stopped": true,
+        "code_sha256": "a5401edf6fe7aedc14b622af0f5a6726a9af7cb5179f77dee5fe59c2f15b090e",
+        "error_code": null,
+        "state": "succeeded",
+        "submit_attempts": 1
+      },
+      "release_effect": {
+        "at": "2026-12-25T12:30:42.294069+00:00",
+        "status": "confirmed"
+      },
+      "release_phase": "released",
+      "artifact_manifest": {
+        "ICL_EVIDENCE.zip": {
+          "sha256": "6bd07831e04659e805220dc8f159ad97590c89711a803a6b5a89bbe5106b252c",
+          "size": 107288
+        },
+        "JOB_SUMMARY.json": {
+          "sha256": "488f685fc7fc5e96dce76957544ef0f0d8a9163884de63795a2a43b4db1f763b",
+          "size": 1357
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout": {
+          "sha256": "c45b9e6608057797570ed6c130e7fb4a50efe5eb4bbfe9dfa40c77514c1afca9",
+          "size": 1185
+        }
+      }
+    }
+  ],
+  "omitted": "account identity, endpoint, kernel/session IDs, host paths and raw credentials"
+}

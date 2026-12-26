@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-wsp-generation-owner-independent-static-review-v1",
+  "reviewer": "wsp_math_ndu_1225",
+  "files_sha256": {
+    "manifest_contract.py": "57e091feb68bd24e1642f51069170d90a0eda6947e538c4f19dc0efa66963940",
+    "generation_owner.py": "95cc5e9f61e11aace62d4c8a1cfe49e73f3312e61be72873d9947e603f67085c",
+    "quality_gates.py": "da17140ed726a32543bef42f3dac9bf617a35476c32238db08977b0e9f94a9aa",
+    "CONTRACT_DRAFT.md": "ca96db18c522bf9f2afacc63c473b46d5b9884ac3a2e4caadf23b2406b491fee"
+  },
+  "blocking_findings": [],
+  "checked": [
+    "Exact complete layout, endpoint pairs, and before-to-after declared byte relation precede staging.",
+    "SQLite reserves parent head and candidate generation before validator dispatch; dispatch uncertainty [0,1] is durable first.",
+    "Callback receives immutable bytes and copied bound context/evidence; all source bytes and persisted manifests are checked again before atomic head publication.",
+    "Exception after validation intent remains unknown and nonretryable; complete replay does not re-invoke validator.",
+    "Reader lease pins one complete manifest generation; future head publication does not redirect old readers.",
+    "Actual numerical-probe scope is incapable of accepted publication even if a validator returns true; only synthetic fixtures can cover the accept branch."
+  ],
+  "scope_limits": [
+    "The validator and its Python execution environment remain trusted; source-file identity is not a hostile in-process code-integrity sandbox.",
+    "Artifact immutability and rehash-on-read are required; after-the-check external mutation can cause subsequent read rejection, not silent delivery of a different generation.",
+    "No actual model-quality improvement, production promotion, or multi-owner database mutation is inferred from this transaction qualification."
+  ],
+  "new_native_calls": 0,
+  "new_model_calls": 0,
+  "new_scientific_experiments": 0,
+  "new_tests": 0
+}

@@ -1,0 +1,348 @@
+{
+  "action_pairs": {
+    "0:1": {
+      "a": 0,
+      "b": 1,
+      "bound": {
+        "denominator_hex": "200000000",
+        "display": 2.112883774447255,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "439cbe6ef"
+      },
+      "method": "unchanged STOP versus continuation"
+    },
+    "0:2": {
+      "a": 0,
+      "b": 2,
+      "bound": {
+        "denominator_hex": "2000000000",
+        "display": 1.784095462258847,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "39174f5deb"
+      },
+      "method": "unchanged STOP versus continuation"
+    },
+    "0:3": {
+      "a": 0,
+      "b": 3,
+      "bound": {
+        "denominator_hex": "1000000000",
+        "display": 0.9683461502281716,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "f7e588867"
+      },
+      "method": "unchanged STOP versus continuation"
+    },
+    "0:4": {
+      "a": 0,
+      "b": 4,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 1.6289896113638014,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "d082bb492a674b39"
+      },
+      "method": "unchanged STOP versus negative terminal"
+    },
+    "0:5": {
+      "a": 0,
+      "b": 5,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 1.6289896113638014,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "d082bb492a674b39"
+      },
+      "method": "unchanged STOP versus positive terminal"
+    },
+    "1:2": {
+      "a": 1,
+      "b": 2,
+      "bound": {
+        "denominator_hex": "2000000000",
+        "display": 2.432104993109533,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "4dd3cdd9bb"
+      },
+      "method": "linear difference L1 intersected with row bounds"
+    },
+    "1:3": {
+      "a": 1,
+      "b": 3,
+      "bound": {
+        "denominator_hex": "1000000000",
+        "display": 2.274923557866714,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "2466163e9f"
+      },
+      "method": "linear difference L1 intersected with row bounds"
+    },
+    "1:4": {
+      "a": 1,
+      "b": 4,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 3.2963466684349485,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "1a5eeb0089a73d139"
+      },
+      "method": "monotone sigmoid secant endpoints intersected with row bounds"
+    },
+    "1:5": {
+      "a": 1,
+      "b": 5,
+      "bound": {
+        "denominator_hex": "200000000",
+        "display": 2.112883774447255,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "439cbe6ef"
+      },
+      "method": "monotone sigmoid secant endpoints intersected with row bounds"
+    },
+    "2:3": {
+      "a": 2,
+      "b": 3,
+      "bound": {
+        "denominator_hex": "2000000000",
+        "display": 2.1858939998273854,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "45f2d7f939"
+      },
+      "method": "linear difference L1 intersected with row bounds"
+    },
+    "2:4": {
+      "a": 2,
+      "b": 4,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 2.711348560325713,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "15b0d783953eb5979"
+      },
+      "method": "monotone sigmoid secant endpoints intersected with row bounds"
+    },
+    "2:5": {
+      "a": 2,
+      "b": 5,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 2.1115206830027446,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "10e464f4b298506b9"
+      },
+      "method": "monotone sigmoid secant endpoints intersected with row bounds"
+    },
+    "3:4": {
+      "a": 3,
+      "b": 4,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 2.285651802794578,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "124903cff85e85f39"
+      },
+      "method": "monotone sigmoid secant endpoints intersected with row bounds"
+    },
+    "3:5": {
+      "a": 3,
+      "b": 5,
+      "bound": {
+        "denominator_hex": "8000000000000000",
+        "display": 1.2062069471438217,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "9a64fd3f186957f9"
+      },
+      "method": "monotone sigmoid secant endpoints intersected with row bounds"
+    },
+    "4:5": {
+      "a": 4,
+      "b": 5,
+      "bound": {
+        "denominator_hex": "4000000000000000",
+        "display": 3.2579792227276028,
+        "display_is_not_an_outward_bound": true,
+        "signed_numerator_hex": "d082bb492a674b39"
+      },
+      "method": "shared belief change with opposite terminal signs"
+    }
+  },
+  "actual_tanh_reachability_or_state_margin_claim": false,
+  "all_pair_extrema_simultaneously_attainable_claim": false,
+  "arm": "compensated_r8_f32_roundtrip",
+  "common_upper_strictly_smaller": true,
+  "floating_implementation_error_or_NDU_adoption_claim": false,
+  "linear_endpoint_L1": {
+    "continuation_1_2": {
+      "denominator_hex": "2000000000",
+      "display": 2.432104993109533,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "4dd3cdd9bb"
+    },
+    "continuation_1_3": {
+      "denominator_hex": "1000000000",
+      "display": 2.274923557866714,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "2466163e9f"
+    },
+    "continuation_1_terminal_4": {
+      "denominator_hex": "8000000000000000",
+      "display": 3.2963466684349485,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "1a5eeb0089a73d139"
+    },
+    "continuation_1_terminal_5": {
+      "denominator_hex": "8000000000000000",
+      "display": 1.945981144147038,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "f915e8fe5f41a039"
+    },
+    "continuation_2_3": {
+      "denominator_hex": "2000000000",
+      "display": 2.1858939998273854,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "45f2d7f939"
+    },
+    "continuation_2_terminal_4": {
+      "denominator_hex": "8000000000000000",
+      "display": 2.711348560325713,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "15b0d783953eb5979"
+    },
+    "continuation_2_terminal_5": {
+      "denominator_hex": "8000000000000000",
+      "display": 2.1115206830027446,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "10e464f4b298506b9"
+    },
+    "continuation_3_terminal_4": {
+      "denominator_hex": "8000000000000000",
+      "display": 2.285651802794578,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "124903cff85e85f39"
+    },
+    "continuation_3_terminal_5": {
+      "denominator_hex": "8000000000000000",
+      "display": 1.2062069471438217,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "9a64fd3f186957f9"
+    }
+  },
+  "pair_bounds_strictly_smaller_than_prior_two_common": 15,
+  "patch": {
+    "bytes": 3573,
+    "sha256": "d6bf92b73acf31d5423a5881f84ff24f057c60ee47703dc038e7096ad2f4b462"
+  },
+  "per_action_score_upper": [
+    {
+      "denominator_hex": "1",
+      "display": 0.0,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "0"
+    },
+    {
+      "denominator_hex": "200000000",
+      "display": 2.112883774447255,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "439cbe6ef"
+    },
+    {
+      "denominator_hex": "2000000000",
+      "display": 1.784095462258847,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "39174f5deb"
+    },
+    {
+      "denominator_hex": "1000000000",
+      "display": 0.9683461502281716,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "f7e588867"
+    },
+    {
+      "denominator_hex": "8000000000000000",
+      "display": 1.6289896113638014,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "d082bb492a674b39"
+    },
+    {
+      "denominator_hex": "8000000000000000",
+      "display": 1.6289896113638014,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "d082bb492a674b39"
+    }
+  ],
+  "prior_common_score_upper_Q80": {
+    "denominator_hex": "10000000000000000000",
+    "display": 129.98752176224588,
+    "display_is_not_an_outward_bound": true,
+    "signed_numerator_hex": "81fcce39e8ef2ed81211d"
+  },
+  "prior_complete_result": {
+    "bytes": 57087,
+    "sha256": "1785b2b0dfc0fb4b2c7fe0fff01a0d40450eab9833e0a45faa188388b37b3b7e"
+  },
+  "reference": "parent_f64",
+  "refined_common_score_upper": {
+    "denominator_hex": "200000000",
+    "display": 2.112883774447255,
+    "display_is_not_an_outward_bound": true,
+    "signed_numerator_hex": "439cbe6ef"
+  },
+  "refined_raw_belief_logit_upper": {
+    "denominator_hex": "4000000000000000",
+    "display": 3.2579792227276028,
+    "display_is_not_an_outward_bound": true,
+    "signed_numerator_hex": "d082bb492a674b39"
+  },
+  "reused_energy_row_upper_Q80": [
+    {
+      "denominator_hex": "100000000000000000000",
+      "display": 116.22510677140684,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "7439a098ed4cf18d97ba27"
+    },
+    {
+      "denominator_hex": "10000000000000000000",
+      "display": 129.98752176224588,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "81fcce39e8ef2ed81211d"
+    },
+    {
+      "denominator_hex": "40000000000000000000",
+      "display": 58.299473286810844,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "e932a9201383451f0e9f9"
+    },
+    {
+      "denominator_hex": "40000000000000000000",
+      "display": 177.73678689568018,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "2c6f27843944558ab6a7ed"
+    }
+  ],
+  "row_L1": [
+    {
+      "denominator_hex": "200000000",
+      "display": 2.112883774447255,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "439cbe6ef"
+    },
+    {
+      "denominator_hex": "2000000000",
+      "display": 1.784095462258847,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "39174f5deb"
+    },
+    {
+      "denominator_hex": "1000000000",
+      "display": 0.9683461502281716,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "f7e588867"
+    },
+    {
+      "denominator_hex": "4000000000000000",
+      "display": 3.2579792227276028,
+      "display_is_not_an_outward_bound": true,
+      "signed_numerator_hex": "d082bb492a674b39"
+    }
+  ]
+}

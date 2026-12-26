@@ -1,0 +1,45 @@
+{
+  "schema": "statistical-planning-independent-review-receipt-v1",
+  "completed": true,
+  "source_and_result_identities": {
+    "FREEZE.json": {
+      "bytes": 601,
+      "sha256": "e94669d651d6ea4d15b3690f4517b60c9755468650f76175f045040d444f17e1"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1993,
+      "sha256": "e6e057c116c41a3cee1ea37fad92ad4b1b761f51a612570509d9afc5fb027bd6"
+    },
+    "RESULT.json": {
+      "bytes": 16471,
+      "sha256": "1227860edd2742ecfbe61da6e14703ac0fce6f6ee149603daaa02f1014c1de56"
+    },
+    "plan.py": {
+      "bytes": 7324,
+      "sha256": "cb89cf3023fb149d86007648cad1e175681204a8527f71cd860ce7084e2a9bd1"
+    }
+  },
+  "independent_verifier": {
+    "bytes": 8048,
+    "sha256": "95615bf3f65d550874178c1251053389807c38f76567298f5c8c300f563ccdc8"
+  },
+  "independent_CPU_seconds": 0.344152994,
+  "prior_source_inspection_CPU_seconds": 0.016338752000000005,
+  "saved_members": 512,
+  "independent_Bernstein_minimum_checks": 48,
+  "independent_Hoeffding_minimum_checks": 48,
+  "nonblocking_issues": [
+    "Generic even-count helper omits n=2; current values >=558 unaffected",
+    "Rounded pilot display fields are not directed enclosures; exact search and current n unaffected"
+  ],
+  "observed_wrong_direction_display_counts": {
+    "pilot_mean_lower": 10,
+    "pilot_mean_upper": 6,
+    "pilot_variance_upper": 6
+  },
+  "original_files_modified": false,
+  "new_experiments": false,
+  "planning_only": true,
+  "power_or_population_CVaR_or_J_claim": false,
+  "result_file": "STATISTICAL_PLANNING_REVIEW_RESULT.json"
+}

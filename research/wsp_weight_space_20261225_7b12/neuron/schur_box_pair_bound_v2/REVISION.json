@@ -1,0 +1,98 @@
+{
+  "actual_synthetic_algebra_Actor_DP_gradient_calls": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "changes": {
+    "PROTOCOL.json": {
+      "after": {
+        "bytes": 6787,
+        "sha256": "e447efd9681661384329cf948193b79493452d889acbd3411d74f8fa1e4b8aad"
+      },
+      "before": {
+        "bytes": 6787,
+        "sha256": "6f11fd4d166161e34745a8dbae1f8d94685eabe05884c4078829d6b3bdc6b103"
+      },
+      "changed_JSON_paths": [
+        "request_id",
+        "input_semantics.action_order"
+      ]
+    },
+    "PROTOCOL_SPEC.json": {
+      "after": {
+        "bytes": 5613,
+        "sha256": "2674f49428a49a31f18819aa2bf676b7c34eb41833c570593fc1bba89f5b390c"
+      },
+      "before": {
+        "bytes": 5377,
+        "sha256": "b6ffb9bf1f4e128f0911bae4f4a3716a4cf4a75dd3787f6fc56271bd5ab88b78"
+      },
+      "changed_JSON_paths": [
+        "request_id",
+        "input_semantics.action_order"
+      ]
+    },
+    "run_once.py": {
+      "after": {
+        "bytes": 5517,
+        "sha256": "ab34c880c5a78ec4848fc6ac2a02ba34d158aa3ab6463678bea877cf5a8e0d0f"
+      },
+      "before": {
+        "bytes": 5517,
+        "sha256": "24b41d378d024708cdbae4804e19a629fbf05900434a86693b09d2b057cf352e"
+      },
+      "only_literal_change": "unique request identity v1 to v2"
+    }
+  },
+  "new_request_identity": "wsp25-7b12-schur-box-pair-v2",
+  "preparation_program": "prepare_revision.py replaces metadata-only prepare.py; no qualification, core, driver, resource or scientific input change.",
+  "previous_frozen_source": {
+    "bytes": 1945,
+    "sha256": "c06b3ee60fb57d329e7e166bbf56ce600a57380376e1c42c7d011b29663c463d"
+  },
+  "previous_source_preserved_and_unexecuted": true,
+  "reason": "Actual joint_task action order is STOP,WAIT,READ,REPAIR,SUBMIT_0,SUBMIT_1; v1 incorrectly rotated only the three labels.",
+  "schema": "hepta-Schur-box-pair-preexecution-label-revision-v2",
+  "supervisor_reuse": "Inherited SUPERVISOR_REUSE describes v1; apply the separately recorded single request literal change to obtain v2.",
+  "unchanged_bytes": {
+    "INPUT.private.zip": {
+      "bytes": 72863,
+      "sha256": "a037c8b033b4f039fd7dbcc4da346741f88efd3d297b179c72c3b654474ea612"
+    },
+    "IO_REUSE.json": {
+      "bytes": 986,
+      "sha256": "e313fbd8439df462a9e8226d3a17cf838fdd0b0d6da7c58e843d5f9cbe68c649"
+    },
+    "MATHEMATICS.zh.md": {
+      "bytes": 4344,
+      "sha256": "5712003f2a5c63cd67db3a6626750995b611cb43f8d37f196e2bf49e55365066"
+    },
+    "SOURCE_MAP.json": {
+      "bytes": 1948,
+      "sha256": "18761944539ee5f88e3328ca481a7fd9c8884462073b1d07d48d9ca997b5c3cb"
+    },
+    "SUPERVISOR_REUSE.json": {
+      "bytes": 1644,
+      "sha256": "fb67e439918b0b96f59585882237cabb1478fbec21eaf7f46a4730ecc551dd33"
+    },
+    "box_core.py": {
+      "bytes": 5609,
+      "sha256": "814341122ccc6fe207161e7d677e772b28b50f8ab413931950a00f7473d3eb4a"
+    },
+    "driver.py": {
+      "bytes": 10161,
+      "sha256": "fb0655eaa887bc078a71e172b4a833212bc9c487045ca0ef6c9d57fbef3a4332"
+    },
+    "io_utils.py": {
+      "bytes": 1824,
+      "sha256": "55086dd012f374d7f92ff2d6144aef27fa4b2f068e7ce1e2021a45e5a58d182e"
+    },
+    "qualification.py": {
+      "bytes": 2768,
+      "sha256": "e7f8a3db6723e24a892a114a1c4111e5893dd71b07e116b1dfcd5666b7b74bf4"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "portable-dual-witness-publication-lineage-v1",
+  "evidence_policy": "Original executed scripts and private numerical evidence are preserved unchanged; only identities are published.",
+  "original_private_evidence": {
+    "RESULT.json": {
+      "bytes": 67946,
+      "sha256": "e2de2e5a18cbe4ae1536f3feb6ee08ba04fa428e6828c697ac1d6e780edb1c44"
+    },
+    "THEORY.md": {
+      "bytes": 7755,
+      "sha256": "60bd9353815c31fd6fc08ab2b4814d05e188dcf721b9f5fff96f01fa3f081404"
+    },
+    "dual_witness.json": {
+      "bytes": 66246,
+      "sha256": "1c13b60ca06ac1e1f8526b312127b8bc6fcdf5f96f54cf8b37f6c751179a9dbc"
+    },
+    "independent_review.py": {
+      "bytes": 15532,
+      "sha256": "3606601e707501434ca9db6ac020153ac3f5c803f71aa4043ada2da7025d83cf"
+    },
+    "verify_dual_witness.py": {
+      "bytes": 7311,
+      "sha256": "aa1ec22633732e83c1a61f683a2a1f7121ffcebdbf053d444814727a3c6fad0f"
+    }
+  },
+  "original_runs": [
+    {
+      "source": "independent_review.py",
+      "cpu_seconds": 9.512382309000001,
+      "role": "Independent reconstruction and numerical exploration; not rerun for publication."
+    },
+    {
+      "source": "verify_dual_witness.py",
+      "cpu_seconds": 5.25260369,
+      "role": "Original integer dual_witness recheck; not rerun for publication."
+    }
+  ],
+  "portable_versions": [
+    {
+      "version": "portable-v1",
+      "source": {
+        "bytes": 16999,
+        "sha256": "b9e4004577c87f55b9f103f768bd559ac6997189dae02051c1bb6bf86be5fb83"
+      },
+      "verification": {
+        "bytes": 2677,
+        "sha256": "193fe9edcc3d9ef699c31cb31509d248614db49a0fa18f0fd4a54c5506802b0e"
+      },
+      "cpu_seconds": 6.463601303,
+      "retention": "Private snapshots preserved before protocol-binding revision."
+    },
+    {
+      "version": "portable-v2-protocol-binding",
+      "source": {
+        "bytes": 17892,
+        "sha256": "c488fd3ad9f48b22a7fafda4b82f53a75df959f6746b0bbcc82acf51aaaec49f"
+      },
+      "verification": {
+        "bytes": 2677,
+        "sha256": "71671c16876d8ecd20bd8c69a1367e1bd79775e553f660fe904ac9c92ac1c32b"
+      },
+      "cpu_seconds": 6.160786056,
+      "completed": true
+    }
+  ],
+  "transformations": [
+    "Descriptive identifiers, four portable CLI inputs, no future import and no inline comments.",
+    "Independent integer accumulation without solver or project-code imports.",
+    "Sanitized aggregate outputs without private rows, vectors, examples or filesystem locations.",
+    "Fixed scientific and evaluation protocol content identities.",
+    "Cross-checked case, prepared and saved names, world/features mapping and preparation target/audit identities."
+  ],
+  "scientific_equivalence": {
+    "weak_closed_exact_lower_bound_equal": true,
+    "strong_adjustable_margin_exact_lower_bound_equal": true,
+    "alias_scope_equal": true,
+    "conditional_f64_only": true,
+    "actual_blas_arithmetic_profile_qualified": false
+  },
+  "original_private_files_unchanged": true,
+  "cpu_ledger": {
+    "publication_verification_run_count": 2,
+    "publication_verification_cpu_seconds": 12.624387359,
+    "publication_cpu_budget_seconds": 40,
+    "latest_additional_verification_cpu_seconds": 6.160786056
+  },
+  "excluded_work": {
+    "solver_calls": 0,
+    "teacher_dp_calls": 0,
+    "model_forwards": 0,
+    "new_fits": 0,
+    "sampling": 0
+  }
+}

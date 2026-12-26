@@ -1,0 +1,30 @@
+--- v1/run_once.py
++++ v2/run_once.py
+@@ -36,12 +36,15 @@
+         if hasattr(os,'sched_getaffinity'):
+             os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+     before=resource.getrusage(resource.RUSAGE_CHILDREN)
+-    started=time.perf_counter();answer={'request_id':protocol['request_id'],'actual_audit_dispatches':1,
++    started=time.perf_counter();answer={'request_id':protocol['request_id'],'actual_audit_dispatches':None,
++        'audit_dispatch_bound':[0,1],
+         'new_Actor':0,'new_DP':0,'new_worlds':0,'new_gradients':0,'scientific_completed':False}
+     try:
+         with (BASE/'stdout.log').open('xb') as out,(BASE/'stderr.log').open('xb') as err:
+             proc=subprocess.run([sys.executable,str(BASE/'audit.py')],cwd=BASE,stdout=out,stderr=err,
+                 timeout=30,check=False,preexec_fn=limits,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'))
++        answer['actual_audit_dispatches']=1
++        answer['audit_dispatch_bound']=[1,1]
+         answer['returncode']=proc.returncode
+         if (BASE/'RESULT.json').exists() and (BASE/'SUMMARY.json').exists():
+             raw=(BASE/'RESULT.json').read_bytes()
+--- v1/PROTOCOL.json
++++ v2/PROTOCOL.json
+@@ -27,7 +27,7 @@
+   "one_child": true,
+   "outer_wall": 30,
+   "quality_adoption_claim": false,
+-  "request_id": "wsp25-7b12-global-eta-robust-closure-v1",
++  "request_id": "wsp25-7b12-global-eta-robust-closure-v2",
+   "schema": "hepta-saved-global-eta-robust-closure-protocol-v1",
+   "scope": "one exposed full396 node graph; reused exact known-law upper and fixed common-policy PMF witness",
+   "wall_alarm": 25

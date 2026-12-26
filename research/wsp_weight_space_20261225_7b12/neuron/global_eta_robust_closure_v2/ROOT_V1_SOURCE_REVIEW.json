@@ -1,0 +1,41 @@
+{
+  "schema": "global-eta-robust-closure-root-source-review-v1",
+  "reviewer": "/root",
+  "source_freeze": {"bytes":1545,"sha256":"10bb08175816c21459166ae363b2b80b7b7fedea92ee4906b2667689d162ef7b"},
+  "reviewed_sources": ["audit.py","evidence_decode.py","run_once.py","MATHEMATICS.zh.md","PROTOCOL.json","SOURCE_FREEZE.json","INPUTS.json"],
+  "static_checks": {
+    "frozen_files": 10,
+    "Python_ASTs_without_import": 4,
+    "source_check_CPU_seconds": 0.024655417000000006,
+    "original_input_files": 32,
+    "original_input_bytes": 4845790,
+    "all_source_and_input_pins_match": true,
+    "input_hash_check_CPU_seconds": 0.014870836000000002,
+    "workspace_free_bytes_at_check": 128450560,
+    "numeric_or_scientific_imports": 0,
+    "audit_executions": 0
+  },
+  "findings": [
+    "The audit checks the original single collected and released request identity, exact old protocol/source/input and full-graph provenance before interpreting saved scores.",
+    "The old and current fee-augmented node/edge layouts, 833 exact probability scalars and original input members are compared. Node legal masks, increasing DAG child indices and row probability normalization are checked.",
+    "The 276 original thresholds must exactly equal the complete sorted fee-plus-terminal-offset loss set. Every saved score and 396-action policy is bound to the old records; the selected original ordinal must be the exact first maximum.",
+    "The known-law upper uses the original exact complete-DAG execution. This audit does not independently reprice all eta nodes or claim a new complete Bellman proof for those old values.",
+    "For the fixed old common policy, complete joint reward/call PMFs are decoded and independently evaluated by upper-tail mass filling. Its learned-law J and support value must exactly equal the old all-eta upper.",
+    "Both laws must have the same exact maximum loss, with probability at least one twentieth at that loss. Only then does the code use constant CVaR and affine J over all episode-level law mixtures.",
+    "The secondary-law value must exceed or equal the known-law upper; all six current complete-root component PMFs must equal the old policy PMFs. No unobserved law ID is supplied to the policy.",
+    "The old four quality gates are recomputed and retained. An unconstrained robust optimum does not establish a hard-budget optimum, parameter-domain realizability, population generalization or adoption."
+  ],
+  "authorized_execution": {
+    "request_id": "wsp25-7b12-global-eta-robust-closure-v1",
+    "original_child_count": 1,
+    "CPU_soft_hard_seconds": [15,20],
+    "wall_alarm_outer_seconds": [25,30],
+    "address_space_bytes": 1073741824,
+    "source_Library": "libfile_fde3_f-cb6872cec194819193a10dea837d2881_8da960a3c0b48191a74898256d846263",
+    "recovered_original_Library": "libfile_fde3_f-9f1662ca1ae48191b826eaee76b1f9e7_8da960a3c0b48191a74898256d846263",
+    "automatic_retry_or_new_pricing": false,
+    "new_DP_Actor_gradient_candidate_world_native_calls": 0
+  },
+  "scope": "Standard-library saved-evidence audit only. Missing or inconsistent terminal records retain the original request as incomplete; no replay of the original 276-eta computation.",
+  "finding": "No identified blocker to the one frozen saved-arithmetic audit."
+}

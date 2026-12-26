@@ -1,0 +1,1413 @@
+{
+  "adam_fit_CPU_seconds": 2.570039994,
+  "comparison_scope": "Matched affine edit-domain objective and radius, not full-model end-to-end training.",
+  "completed": true,
+  "constraint_counts": {
+    "all_states": 80425,
+    "all_states_constraints": 83607,
+    "root_constraints": 572,
+    "teacher_support_constraints": 2765,
+    "teacher_support_states": 1052
+  },
+  "data_scope": "Previously exposed finite development177; both transition laws belong to the existing simulated system.",
+  "direct_fit_CPU_seconds": 0.06315904500000008,
+  "evaluation": {
+    "CPU_seconds": 37.252546026000005,
+    "budgets": {
+      "independent": {
+        "e6": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": true,
+          "risk": true
+        },
+        "negative_support_direct": {
+          "NDU_strict": false,
+          "calls": false,
+          "mean": false,
+          "risk": false
+        },
+        "prior_MSE_adam": {
+          "NDU_strict": false,
+          "calls": false,
+          "mean": false,
+          "risk": false
+        },
+        "prior_MSE_direct": {
+          "NDU_strict": false,
+          "calls": false,
+          "mean": false,
+          "risk": false
+        },
+        "root_adam": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "root_direct": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "teacher": {
+          "NDU_strict": true,
+          "calls": true,
+          "mean": true,
+          "risk": true
+        },
+        "teacher_support_adam": {
+          "NDU_strict": true,
+          "calls": true,
+          "mean": true,
+          "risk": true
+        },
+        "teacher_support_direct": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "teacher_support_no_extra_features_adam": {
+          "NDU_strict": true,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "teacher_support_no_extra_features_direct": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "zero159": {
+          "NDU_strict": true,
+          "calls": false,
+          "mean": true,
+          "risk": true
+        }
+      },
+      "learned": {
+        "e6": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": true,
+          "risk": true
+        },
+        "negative_support_direct": {
+          "NDU_strict": false,
+          "calls": false,
+          "mean": false,
+          "risk": false
+        },
+        "prior_MSE_adam": {
+          "NDU_strict": false,
+          "calls": false,
+          "mean": false,
+          "risk": false
+        },
+        "prior_MSE_direct": {
+          "NDU_strict": false,
+          "calls": false,
+          "mean": false,
+          "risk": false
+        },
+        "root_adam": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "root_direct": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "teacher": {
+          "NDU_strict": true,
+          "calls": true,
+          "mean": true,
+          "risk": true
+        },
+        "teacher_support_adam": {
+          "NDU_strict": true,
+          "calls": true,
+          "mean": true,
+          "risk": true
+        },
+        "teacher_support_direct": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "teacher_support_no_extra_features_adam": {
+          "NDU_strict": true,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "teacher_support_no_extra_features_direct": {
+          "NDU_strict": false,
+          "calls": true,
+          "mean": false,
+          "risk": true
+        },
+        "zero159": {
+          "NDU_strict": true,
+          "calls": false,
+          "mean": true,
+          "risk": true
+        }
+      }
+    },
+    "completed": true,
+    "counts": {
+      "PMF_positive_states": 31124,
+      "PMF_selected_edges": 26958,
+      "all_states": 80425,
+      "complete_binary_PMFs": 4166,
+      "single_state_residual_forwards": 804250,
+      "teacher_support_states": 1052
+    },
+    "finite_development_only": true,
+    "labels": [
+      "e6",
+      "teacher",
+      "root_adam",
+      "root_direct",
+      "teacher_support_adam",
+      "teacher_support_direct",
+      "teacher_support_no_extra_features_adam",
+      "teacher_support_no_extra_features_direct",
+      "zero159",
+      "negative_support_direct",
+      "prior_MSE_direct",
+      "prior_MSE_adam"
+    ],
+    "model_backward_calls": 0,
+    "new_worlds": 0,
+    "peak_rss_kib": 47528,
+    "production_adoption": false,
+    "rollback_policy_parent": "analytic_terminal_only + zero159, not original E6",
+    "root_mean_changes": {
+      "independent": {
+        "e6": {
+          "equal": 177,
+          "negative": 0,
+          "positive": 0
+        },
+        "negative_support_direct": {
+          "equal": 81,
+          "negative": 67,
+          "positive": 29
+        },
+        "prior_MSE_adam": {
+          "equal": 47,
+          "negative": 75,
+          "positive": 55
+        },
+        "prior_MSE_direct": {
+          "equal": 36,
+          "negative": 85,
+          "positive": 56
+        },
+        "root_adam": {
+          "equal": 45,
+          "negative": 80,
+          "positive": 52
+        },
+        "root_direct": {
+          "equal": 44,
+          "negative": 84,
+          "positive": 49
+        },
+        "teacher": {
+          "equal": 47,
+          "negative": 6,
+          "positive": 124
+        },
+        "teacher_support_adam": {
+          "equal": 62,
+          "negative": 50,
+          "positive": 65
+        },
+        "teacher_support_direct": {
+          "equal": 57,
+          "negative": 67,
+          "positive": 53
+        },
+        "teacher_support_no_extra_features_adam": {
+          "equal": 54,
+          "negative": 59,
+          "positive": 64
+        },
+        "teacher_support_no_extra_features_direct": {
+          "equal": 55,
+          "negative": 69,
+          "positive": 53
+        },
+        "zero159": {
+          "equal": 111,
+          "negative": 33,
+          "positive": 33
+        }
+      },
+      "learned": {
+        "e6": {
+          "equal": 177,
+          "negative": 0,
+          "positive": 0
+        },
+        "negative_support_direct": {
+          "equal": 81,
+          "negative": 67,
+          "positive": 29
+        },
+        "prior_MSE_adam": {
+          "equal": 47,
+          "negative": 77,
+          "positive": 53
+        },
+        "prior_MSE_direct": {
+          "equal": 36,
+          "negative": 82,
+          "positive": 59
+        },
+        "root_adam": {
+          "equal": 45,
+          "negative": 81,
+          "positive": 51
+        },
+        "root_direct": {
+          "equal": 44,
+          "negative": 86,
+          "positive": 47
+        },
+        "teacher": {
+          "equal": 47,
+          "negative": 7,
+          "positive": 123
+        },
+        "teacher_support_adam": {
+          "equal": 62,
+          "negative": 50,
+          "positive": 65
+        },
+        "teacher_support_direct": {
+          "equal": 57,
+          "negative": 66,
+          "positive": 54
+        },
+        "teacher_support_no_extra_features_adam": {
+          "equal": 54,
+          "negative": 60,
+          "positive": 63
+        },
+        "teacher_support_no_extra_features_direct": {
+          "equal": 55,
+          "negative": 69,
+          "positive": 53
+        },
+        "zero159": {
+          "equal": 111,
+          "negative": 31,
+          "positive": 35
+        }
+      }
+    },
+    "teacher_action_agreement": {
+      "e6": {
+        "all_states": 36069,
+        "roots": 121,
+        "teacher_support": 728
+      },
+      "negative_support_direct": {
+        "all_states": 58608,
+        "roots": 130,
+        "teacher_support": 712
+      },
+      "prior_MSE_adam": {
+        "all_states": 62507,
+        "roots": 124,
+        "teacher_support": 755
+      },
+      "prior_MSE_direct": {
+        "all_states": 62591,
+        "roots": 114,
+        "teacher_support": 757
+      },
+      "root_adam": {
+        "all_states": 61383,
+        "roots": 127,
+        "teacher_support": 624
+      },
+      "root_direct": {
+        "all_states": 60674,
+        "roots": 124,
+        "teacher_support": 600
+      },
+      "teacher": {
+        "all_states": 80425,
+        "roots": 177,
+        "teacher_support": 1052
+      },
+      "teacher_support_adam": {
+        "all_states": 57018,
+        "roots": 131,
+        "teacher_support": 767
+      },
+      "teacher_support_direct": {
+        "all_states": 55402,
+        "roots": 121,
+        "teacher_support": 737
+      },
+      "teacher_support_no_extra_features_adam": {
+        "all_states": 60899,
+        "roots": 130,
+        "teacher_support": 743
+      },
+      "teacher_support_no_extra_features_direct": {
+        "all_states": 57227,
+        "roots": 124,
+        "teacher_support": 728
+      },
+      "zero159": {
+        "all_states": 58886,
+        "roots": 131,
+        "teacher_support": 752
+      }
+    },
+    "wall_seconds": 37.52599712300071
+  },
+  "execution_provider": "local single-thread CPU after recorded HeptaRuntime Colab failure",
+  "fit": {
+    "CPU_seconds": 2.715500349,
+    "arms": {
+      "root_adam": {
+        "CPU_seconds": 0.29956214699999995,
+        "dual_lower_bound": -0.0004126318546460849,
+        "exact_radius_pass": true,
+        "gradient_scope": "exact weight gradient of the affine action hinge; no encoder backpropagation",
+        "loss": 0.0005831922995351495,
+        "model_backward_calls": 0,
+        "norm": 0.6290078693827794,
+        "optimizer_gradient_steps": 4096,
+        "sha256": "12cd41dbd56d0e0c83227e5284af9f5b6106576a24589451318842c4abc39479"
+      },
+      "root_direct": {
+        "CPU_seconds": 0.020007614000000007,
+        "dual_lower_bound": 0.0004647516367892574,
+        "exact_radius_pass": true,
+        "gap": 1.0842021724855044e-19,
+        "iterations": 6,
+        "loss": 0.0004647516367892575,
+        "model_backward_calls": 0,
+        "norm": 0.6290078693827794,
+        "numerical_surrogate_optimality": true,
+        "optimizer_gradient_steps": 0,
+        "projected_gradient_fallbacks": 0,
+        "sha256": "7c4d3005f99ee84ff42c4ae9cdafd4ae2fe1d3e69cbf46c3642e2faf1a876edb"
+      },
+      "teacher_support_adam": {
+        "CPU_seconds": 1.091591735,
+        "dual_lower_bound": -1.1461625804892652e-05,
+        "exact_radius_pass": true,
+        "gradient_scope": "exact weight gradient of the affine action hinge; no encoder backpropagation",
+        "loss": 0.0010030476018513508,
+        "model_backward_calls": 0,
+        "norm": 0.6290078693827794,
+        "optimizer_gradient_steps": 4096,
+        "sha256": "202a5653541a1bb23b5ac4234527ba4ae71117348f06b7382321f16f0d829d3d"
+      },
+      "teacher_support_direct": {
+        "CPU_seconds": 0.020012356000000064,
+        "dual_lower_bound": 0.0006398330756342812,
+        "exact_radius_pass": true,
+        "gap": -1.0842021724855044e-19,
+        "iterations": 5,
+        "loss": 0.0006398330756342811,
+        "model_backward_calls": 0,
+        "norm": 0.6290078693827797,
+        "numerical_surrogate_optimality": true,
+        "optimizer_gradient_steps": 0,
+        "projected_gradient_fallbacks": 0,
+        "sha256": "9aab1f9033f564c9d0b20fd856cb4d0b7614604b4ee92e5eb809d1d32347b142"
+      },
+      "teacher_support_no_extra_features_adam": {
+        "CPU_seconds": 1.178886112,
+        "dual_lower_bound": 0.00011544972532992123,
+        "exact_radius_pass": true,
+        "gradient_scope": "exact weight gradient of the affine action hinge; no encoder backpropagation",
+        "loss": 0.0010989969546648531,
+        "model_backward_calls": 0,
+        "norm": 0.6290078693827794,
+        "optimizer_gradient_steps": 4096,
+        "sha256": "b3250faa05fc017c47391fb3536e8803d7528286de55514f03759b19d34f1e3c"
+      },
+      "teacher_support_no_extra_features_direct": {
+        "CPU_seconds": 0.02313907500000001,
+        "dual_lower_bound": 0.0007371561263227065,
+        "exact_radius_pass": true,
+        "gap": 3.8781022664025055e-13,
+        "iterations": 4,
+        "loss": 0.0007371561267105167,
+        "model_backward_calls": 0,
+        "norm": 0.6290078693827796,
+        "numerical_surrogate_optimality": true,
+        "optimizer_gradient_steps": 0,
+        "projected_gradient_fallbacks": 0,
+        "sha256": "3a2654ddb6ccd87b7da7c87d1fe33474edb276c23c4616cb8c2eec76eb438384"
+      }
+    },
+    "completed": true,
+    "numpy_version": "2.3.5",
+    "peak_rss_kib": 36312,
+    "production_adoption": false,
+    "python_version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "schema": "hepta.wsp.action-fit.e16e.v1",
+    "source_sha256": "d7ee65b71d279d0d23b4dbae859f8948da1a609a6ed7f5a2719d260930445767"
+  },
+  "fit_only_adam_over_direct_CPU_ratio": 40.691558809985125,
+  "gradient_qualification": "Direct solves use explicit surrogate derivatives and linear algebra. All observed direct projected-gradient fallback counts are zero. Both methods use zero model backpropagation.",
+  "lineage": {
+    "collector": {
+      "bytes": 3011,
+      "sha256": "bf149f49292ecf2b9b1f3e261a7957deab2b5c8b3aec6fa9665733ced48016e8"
+    },
+    "constraint_audit": {
+      "bytes": 1001,
+      "sha256": "577f9a218416569fd1d2d1e049dcf9abb0e79c44108c1f767d4b3d20d4a9f0ee"
+    },
+    "evaluation": {
+      "bytes": 88581,
+      "sha256": "416a5f26ea0a168abbf0cfc12dea1aabacc7ed8e5b23d124c83a6a4839fb6f6c"
+    },
+    "fit": {
+      "bytes": 2983,
+      "sha256": "00dc70d539d4c5038764bdb5eb5c7ae998d0372a2035a772bf09da25764b9d3d"
+    }
+  },
+  "metrics": {
+    "independent": {
+      "e6": {
+        "F_eta": {
+          "display": -0.13615052987742418,
+          "exact_rational_identity_sha256": "5bf7826fd1918a1990d3851b031be4d9ca0cb617e431c64a8e4f5a44e4951c06",
+          "lower": -0.13615052987742418,
+          "upper": -0.13615052987742415
+        },
+        "J": {
+          "display": -0.13615052987742418,
+          "exact_rational_identity_sha256": "72cb91426b967d0c614d1d618859f426c003bfc09ea8786779fe9fdcd01dcfa9",
+          "lower": -0.13615052987742418,
+          "upper": -0.13615052987742415
+        },
+        "calls": {
+          "display": 4.435783277694688,
+          "exact_rational_identity_sha256": "34708a18e00eb89d640bdd9f52873b16e6319f7aa0bb0f76e32bef5ed606104c",
+          "lower": 4.4357832776946875,
+          "upper": 4.435783277694688
+        },
+        "eta_gap": {
+          "display": 2.3894482023242023e-20,
+          "exact_rational_identity_sha256": "c868e7f66cf7e3a24b5324f78c9bb6ad874f6ab6549645abdb80104af491458d",
+          "lower": 2.389448202324202e-20,
+          "upper": 2.3894482023242023e-20
+        },
+        "mean": {
+          "display": 0.2124574114937304,
+          "exact_rational_identity_sha256": "6bfa43a9819976eb2593ba16c92fbed24f3b19a7ab1b15a57a36bd5a31567064",
+          "lower": 0.2124574114937304,
+          "upper": 0.21245741149373043
+        },
+        "pooled_CVaR95": {
+          "display": 1.2170004343768308,
+          "exact_rational_identity_sha256": "7004a9e2e8314c4e6017865f255951f5e8426d4ea5281cff597c06eaf530aadb",
+          "lower": 1.2170004343768308,
+          "upper": 1.217000434376831
+        }
+      },
+      "negative_support_direct": {
+        "F_eta": {
+          "display": -0.15286635432740384,
+          "exact_rational_identity_sha256": "afb8709cf6fa1a80be78f64742e27f0f2f4f3580bef600434ae6d4aaaf79d1cb",
+          "lower": -0.15286635432740386,
+          "upper": -0.15286635432740384
+        },
+        "J": {
+          "display": -0.15286635432740384,
+          "exact_rational_identity_sha256": "5c154211d29344cea96df28f08f9b97f9b08ece2d04ed1446be49a2c738ea7d3",
+          "lower": -0.15286635432740386,
+          "upper": -0.15286635432740384
+        },
+        "calls": {
+          "display": 4.6540338268453825,
+          "exact_rational_identity_sha256": "918fc8cc66477cc6129d1ff677b410f211c26524fe1ea1c7fa2adc39fe7eebdb",
+          "lower": 4.6540338268453825,
+          "upper": 4.654033826845383
+        },
+        "eta_gap": {
+          "display": 1.723037672233724e-19,
+          "exact_rational_identity_sha256": "160296c0968d18d6d8f67813ba516e103625da4030215cc4170ad85e8bb0d9e5",
+          "lower": 1.7230376722337238e-19,
+          "upper": 1.723037672233724e-19
+        },
+        "mean": {
+          "display": 0.19807916779047557,
+          "exact_rational_identity_sha256": "4cbe106bb359baa0673d9b50dc2d37c8888184e25d8916030737261131d5726e",
+          "lower": 0.19807916779047557,
+          "upper": 0.1980791677904756
+        },
+        "pooled_CVaR95": {
+          "display": 1.2176207353977024,
+          "exact_rational_identity_sha256": "03a13ae5aecf6fefed6e4c7aa6c42fa2ce635571aa949bb3e35f3a7a27bfad6e",
+          "lower": 1.2176207353977022,
+          "upper": 1.2176207353977024
+        }
+      },
+      "prior_MSE_adam": {
+        "F_eta": {
+          "display": -0.14665182129507923,
+          "exact_rational_identity_sha256": "6b2bcac62fea4441428f5a61c4b96634713d7e8337e08485144c4d33e27185bf",
+          "lower": -0.14665182129507925,
+          "upper": -0.14665182129507923
+        },
+        "J": {
+          "display": -0.14665182129507923,
+          "exact_rational_identity_sha256": "198cd68018bbfa0abd892022851ffe2654882cd3acdc2df08745363a57257176",
+          "lower": -0.14665182129507925,
+          "upper": -0.14665182129507923
+        },
+        "calls": {
+          "display": 4.631195949220386,
+          "exact_rational_identity_sha256": "6fd2bdd8ebffd9612c6fbfd64483ca5d5ce44614a09ea5c5f889ed64f0831f1f",
+          "lower": 4.631195949220385,
+          "upper": 4.631195949220386
+        },
+        "eta_gap": {
+          "display": 3.6259807928453207e-19,
+          "exact_rational_identity_sha256": "bf2c513bf191b33d04f43623ef41c16d8eced0fe10fe2f087fe324bc61735039",
+          "lower": 3.6259807928453207e-19,
+          "upper": 3.625980792845321e-19
+        },
+        "mean": {
+          "display": 0.20438912152383812,
+          "exact_rational_identity_sha256": "ee2d5df7dfad3935bc9d04618af8585ab49adae8069fe155812165b9b4071c46",
+          "lower": 0.20438912152383812,
+          "upper": 0.20438912152383815
+        },
+        "pooled_CVaR95": {
+          "display": 1.218915933306854,
+          "exact_rational_identity_sha256": "11f9c26e3fce0990dbfcbde78327742216fdc4aba747b0872b77fd3de21214ad",
+          "lower": 1.2189159333068538,
+          "upper": 1.218915933306854
+        }
+      },
+      "prior_MSE_direct": {
+        "F_eta": {
+          "display": -0.15814165079138537,
+          "exact_rational_identity_sha256": "6a8393014822767d56698702b302cda114189e370818be8c53afd4f56b7d71e9",
+          "lower": -0.1581416507913854,
+          "upper": -0.15814165079138537
+        },
+        "J": {
+          "display": -0.15800556624924858,
+          "exact_rational_identity_sha256": "cb6bc0b906d593472681a7e34cd4204e445354d6c763fc85621701eb29cf8c1c",
+          "lower": -0.15800556624924858,
+          "upper": -0.15800556624924855
+        },
+        "calls": {
+          "display": 5.136463643292343,
+          "exact_rational_identity_sha256": "ddc6fe5ca20ca867ca442059dbc5997eac630f53f86fd9d2a0c5cac1c5aaadf9",
+          "lower": 5.136463643292343,
+          "upper": 5.136463643292344
+        },
+        "eta_gap": {
+          "display": 0.000136084542136805,
+          "exact_rational_identity_sha256": "4678ec058f8bc772cd55438735c68fafbab938ab4d939690c08a1cd868d3d617",
+          "lower": 0.00013608454213680498,
+          "upper": 0.000136084542136805
+        },
+        "mean": {
+          "display": 0.1991572984726568,
+          "exact_rational_identity_sha256": "231eda7f7e4292188fb2fb1e0908b237575cfd5f657106b43b4b2c45863587f9",
+          "lower": 0.1991572984726568,
+          "upper": 0.19915729847265684
+        },
+        "pooled_CVaR95": {
+          "display": 1.2231929131559278,
+          "exact_rational_identity_sha256": "a5cd735a36cadd1d8ff88504ae600576a79f1b08949dc8f40d40d4c0a74bead0",
+          "lower": 1.2231929131559276,
+          "upper": 1.2231929131559278
+        }
+      },
+      "root_adam": {
+        "F_eta": {
+          "display": -0.15931982603443737,
+          "exact_rational_identity_sha256": "19906c7303b8463151e5d14722f486df140ac4c247fe9e43db0a731de386cf62",
+          "lower": -0.1593198260344374,
+          "upper": -0.15931982603443737
+        },
+        "J": {
+          "display": -0.15890417958133893,
+          "exact_rational_identity_sha256": "356ffb36966e0d5c650b2e77f40d6e0021c855161a84146cfb563793dbdc9713",
+          "lower": -0.15890417958133893,
+          "upper": -0.1589041795813389
+        },
+        "calls": {
+          "display": 3.042899615331023,
+          "exact_rational_identity_sha256": "e1ba10b9daad6b449c9309cb89c86d3c2150078fa14fcaf84b0d23223ec8d88a",
+          "lower": 3.0428996153310224,
+          "upper": 3.042899615331023
+        },
+        "eta_gap": {
+          "display": 0.0004156464530984459,
+          "exact_rational_identity_sha256": "20bc3e13dd8fc324daa5967b98f55bef53a075a5cfeeff2866385e6d984039ec",
+          "lower": 0.00041564645309844585,
+          "upper": 0.0004156464530984459
+        },
+        "mean": {
+          "display": 0.1731546974485428,
+          "exact_rational_identity_sha256": "50fb8e3d9a2d8ff9cfb67cea924fea5ed53954573f01f4f8f40e978f14f88ff9",
+          "lower": 0.1731546974485428,
+          "upper": 0.17315469744854284
+        },
+        "pooled_CVaR95": {
+          "display": 1.206519523506286,
+          "exact_rational_identity_sha256": "e4c7e25391c053b65cbf6e15e36c80358a9658b4f2b6cb9b9d278b9ed83683e9",
+          "lower": 1.206519523506286,
+          "upper": 1.2065195235062862
+        }
+      },
+      "root_direct": {
+        "F_eta": {
+          "display": -0.17751645217289747,
+          "exact_rational_identity_sha256": "368178e79b335a7259cfed70f3d45d7405c009d7e85a59d3cbd3663f93d0c9e2",
+          "lower": -0.1775164521728975,
+          "upper": -0.17751645217289747
+        },
+        "J": {
+          "display": -0.17709740432976148,
+          "exact_rational_identity_sha256": "78dbb7a311f880e5098cd2a7988434d8c0e5ba773285a15d9c63a0fe6d793f7e",
+          "lower": -0.1770974043297615,
+          "upper": -0.17709740432976148
+        },
+        "calls": {
+          "display": 3.0154939980242297,
+          "exact_rational_identity_sha256": "d1866e2fad2d84f633d9db69b01e0802e02eed43adbbabeae8a157c25ddc73a7",
+          "lower": 3.0154939980242292,
+          "upper": 3.0154939980242297
+        },
+        "eta_gap": {
+          "display": 0.0004190478431359829,
+          "exact_rational_identity_sha256": "388af2d094c9212787720781e55ed1292e8c97eb3a09b502413ce1a314f858c4",
+          "lower": 0.0004190478431359828,
+          "upper": 0.0004190478431359829
+        },
+        "mean": {
+          "display": 0.15581666088977975,
+          "exact_rational_identity_sha256": "ce9af32202fdbee31c603e772182d1f99c733be2359e5adab22233a37a60530b",
+          "lower": 0.15581666088977972,
+          "upper": 0.15581666088977975
+        },
+        "pooled_CVaR95": {
+          "display": 1.2110365009571957,
+          "exact_rational_identity_sha256": "f0d8df65284880dbb4a922010a520d065b9e7425211a7b48dab9f8f0df47f525",
+          "lower": 1.2110365009571957,
+          "upper": 1.211036500957196
+        }
+      },
+      "teacher": {
+        "F_eta": {
+          "display": -0.01638573857078817,
+          "exact_rational_identity_sha256": "7790fb35f4d80cad76c3d0c5cc4596969c8bbda84a1189086071f260122da5fb",
+          "lower": -0.016385738570788174,
+          "upper": -0.01638573857078817
+        },
+        "J": {
+          "display": -0.014710334534152372,
+          "exact_rational_identity_sha256": "803afecbd108496fe480379a7a1777c9e6561847e94c89fff85b6969994ca7a8",
+          "lower": -0.014710334534152372,
+          "upper": -0.01471033453415237
+        },
+        "calls": {
+          "display": 4.245431454581307,
+          "exact_rational_identity_sha256": "355e936328d4c1a358b802d8788074fa5f4ede533a24e73a283992a6cc89bd17",
+          "lower": 4.245431454581306,
+          "upper": 4.245431454581307
+        },
+        "eta_gap": {
+          "display": 0.0016754040366357991,
+          "exact_rational_identity_sha256": "f925bb25a711ea7f935677cb14396368abfb07b1b6ae6fee74aabc9d68e23c39",
+          "lower": 0.001675404036635799,
+          "upper": 0.0016754040366357991
+        },
+        "mean": {
+          "display": 0.32391237199244755,
+          "exact_rational_identity_sha256": "f550b7076e6f5f16eca76259df8ac169a652adaa4e5fbab0f11f1dcb0e6dcfd4",
+          "lower": 0.32391237199244755,
+          "upper": 0.3239123719924476
+        },
+        "pooled_CVaR95": {
+          "display": 1.1846735679231475,
+          "exact_rational_identity_sha256": "b55536a730219d49c145e587d8a31bd4d40f9a4eb4592dd2cf72405362f0c511",
+          "lower": 1.1846735679231473,
+          "upper": 1.1846735679231475
+        }
+      },
+      "teacher_support_adam": {
+        "F_eta": {
+          "display": -0.11121282620226963,
+          "exact_rational_identity_sha256": "6f48acc0e17bb6432e0c89250e96a13caf691c48d09ededf76699fd83daa563c",
+          "lower": -0.11121282620226963,
+          "upper": -0.11121282620226962
+        },
+        "J": {
+          "display": -0.11105521499075864,
+          "exact_rational_identity_sha256": "ef6b85298bb66dee44b9176db56c30e9b74790cdb131141bc9c14a3684239c08",
+          "lower": -0.11105521499075865,
+          "upper": -0.11105521499075864
+        },
+        "calls": {
+          "display": 3.817796551595532,
+          "exact_rational_identity_sha256": "6d29ea6721629780d8668c2b86009661d889b74f3cb428e5a76cc3a36859572a",
+          "lower": 3.8177965515955314,
+          "upper": 3.817796551595532
+        },
+        "eta_gap": {
+          "display": 0.0001576112115109867,
+          "exact_rational_identity_sha256": "132346ae2740217e395a3cf82458e7968d3c9a83f48f5516116a93b67eb5ac67",
+          "lower": 0.0001576112115109867,
+          "upper": 0.00015761121151098672
+        },
+        "mean": {
+          "display": 0.22478725669451943,
+          "exact_rational_identity_sha256": "eb860f87df02046e5e3b05b6f9cc92a6896edb3d0eef5e37bb27faab76c12552",
+          "lower": 0.2247872566945194,
+          "upper": 0.22478725669451943
+        },
+        "pooled_CVaR95": {
+          "display": 1.190658024677291,
+          "exact_rational_identity_sha256": "9870caac8aff03a964d05d7251d84a5de526b2ecb37ef617220df0d39f653f01",
+          "lower": 1.1906580246772909,
+          "upper": 1.190658024677291
+        }
+      },
+      "teacher_support_direct": {
+        "F_eta": {
+          "display": -0.14192901349122486,
+          "exact_rational_identity_sha256": "8400c0c206c41606f0deda4cc5033d3efdd40b6e435710b27919b7c6e00b1d9c",
+          "lower": -0.1419290134912249,
+          "upper": -0.14192901349122486
+        },
+        "J": {
+          "display": -0.14192901349122486,
+          "exact_rational_identity_sha256": "8400c0c206c41606f0deda4cc5033d3efdd40b6e435710b27919b7c6e00b1d9c",
+          "lower": -0.1419290134912249,
+          "upper": -0.14192901349122486
+        },
+        "calls": {
+          "display": 3.625304513076057,
+          "exact_rational_identity_sha256": "f47981b25404f0452a354cda41473f0c74b651074130eb12469f8ea3b977bbd1",
+          "lower": 3.625304513076057,
+          "upper": 3.6253045130760575
+        },
+        "eta_gap": {
+          "display": 0.0,
+          "exact_rational_identity_sha256": "4afa95a51aa121c287a40c773e32ac5aa55068df81185dd827034cd4951eb14e",
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "mean": {
+          "display": 0.19763156558303485,
+          "exact_rational_identity_sha256": "e8061810c0faa4bd8bb5a3288e63bce63daaf33e4214da06631eb1b56b77af42",
+          "lower": 0.19763156558303482,
+          "upper": 0.19763156558303485
+        },
+        "pooled_CVaR95": {
+          "display": 1.2132301357739965,
+          "exact_rational_identity_sha256": "28b791bf6b2f11189e3e5e9fd58a589de3421819c3fa40ac8e82e516f5b98b78",
+          "lower": 1.2132301357739965,
+          "upper": 1.2132301357739967
+        }
+      },
+      "teacher_support_no_extra_features_adam": {
+        "F_eta": {
+          "display": -0.12481924776763015,
+          "exact_rational_identity_sha256": "c31e4a6d88177e78271bc3c6e25a1631d87604f411b09809dd0c30b105a43aed",
+          "lower": -0.12481924776763016,
+          "upper": -0.12481924776763015
+        },
+        "J": {
+          "display": -0.12450151822509688,
+          "exact_rational_identity_sha256": "7057d3f09f7a3dd78c641102fa50130cd9a6f127af8b370e0a7aaef3f43a53eb",
+          "lower": -0.12450151822509688,
+          "upper": -0.12450151822509686
+        },
+        "calls": {
+          "display": 3.731640378617679,
+          "exact_rational_identity_sha256": "159ede7502ed0ab3ba3c5e4db2a82b7a84773299cc3aa4cc538ca679751c0910",
+          "lower": 3.7316403786176786,
+          "upper": 3.731640378617679
+        },
+        "eta_gap": {
+          "display": 0.0003177295425332792,
+          "exact_rational_identity_sha256": "f76565f49efdfeb814561cc4011b87ffba8a256c5228b277ae52f84697abc952",
+          "lower": 0.00031772954253327915,
+          "upper": 0.0003177295425332792
+        },
+        "mean": {
+          "display": 0.2110978934627774,
+          "exact_rational_identity_sha256": "db11b0414384fd09d27a7186e8c89e72c6e3d68f80e453c0852194807d125b8b",
+          "lower": 0.21109789346277738,
+          "upper": 0.2110978934627774
+        },
+        "pooled_CVaR95": {
+          "display": 1.19313203160679,
+          "exact_rational_identity_sha256": "0f1ddb18001e15cd64e6ee75ded43a67b9a9f1b257b2ad3803257b9bec5bb2bb",
+          "lower": 1.19313203160679,
+          "upper": 1.1931320316067902
+        }
+      },
+      "teacher_support_no_extra_features_direct": {
+        "F_eta": {
+          "display": -0.14238661728768887,
+          "exact_rational_identity_sha256": "0509e12a15691a6d783866f52ce0bb7e4b8be95cb2c23507fc1782191070bec4",
+          "lower": -0.1423866172876889,
+          "upper": -0.14238661728768887
+        },
+        "J": {
+          "display": -0.14238661728768887,
+          "exact_rational_identity_sha256": "2bffbc77fe94937d3fe15c7284a900c20f8b605575c7f58542d04983a03c5abe",
+          "lower": -0.1423866172876889,
+          "upper": -0.14238661728768887
+        },
+        "calls": {
+          "display": 3.6912620757393744,
+          "exact_rational_identity_sha256": "c64b76960bbf0e2b9869869ddde5ed23b781cca1d7b0831831ade0d19f83f88c",
+          "lower": 3.691262075739374,
+          "upper": 3.6912620757393744
+        },
+        "eta_gap": {
+          "display": 2.2741721607702124e-19,
+          "exact_rational_identity_sha256": "717a3f646f59ace41cc649ccb484ee5dec7c9c15fc09917548e9279faafdbd89",
+          "lower": 2.274172160770212e-19,
+          "upper": 2.2741721607702124e-19
+        },
+        "mean": {
+          "display": 0.19515976575867833,
+          "exact_rational_identity_sha256": "bed0466ef03f174e7db371d85880929a568f2d3f4a65ef2204006f570faf8384",
+          "lower": 0.19515976575867833,
+          "upper": 0.19515976575867836
+        },
+        "pooled_CVaR95": {
+          "display": 1.202535049155894,
+          "exact_rational_identity_sha256": "3be64ddc5e5940ed9106107230b174c6c92759bbb0f7f5d406cde64016b8da26",
+          "lower": 1.2025350491558937,
+          "upper": 1.202535049155894
+        }
+      },
+      "zero159": {
+        "F_eta": {
+          "display": -0.11549096596724774,
+          "exact_rational_identity_sha256": "33e62714a4a9131c46c0ad35ee009bbd3a5a4162a0f8f8728e88f50867509583",
+          "lower": -0.11549096596724774,
+          "upper": -0.11549096596724773
+        },
+        "J": {
+          "display": -0.11549096596724774,
+          "exact_rational_identity_sha256": "9366354af314a1ba2b5ca17a1fb6336ff080ce3e9fd7ba9337c1d24e69f4a4b2",
+          "lower": -0.11549096596724774,
+          "upper": -0.11549096596724773
+        },
+        "calls": {
+          "display": 4.580668535287163,
+          "exact_rational_identity_sha256": "64ab5f1a3ad53c2e361948c3c678395ad77f2914e2036048ac136c34037cc57d",
+          "lower": 4.580668535287162,
+          "upper": 4.580668535287163
+        },
+        "eta_gap": {
+          "display": 6.693574327900569e-19,
+          "exact_rational_identity_sha256": "e8e25c80a0e519717a42ad34b4418c30c463e7905623982df539a1f320f32f71",
+          "lower": 6.693574327900568e-19,
+          "upper": 6.693574327900569e-19
+        },
+        "mean": {
+          "display": 0.2304227902655695,
+          "exact_rational_identity_sha256": "54ee395678d5801c215c27c174d9a72519989a458dd4ff07c4a1dd2143b51f34",
+          "lower": 0.23042279026556947,
+          "upper": 0.2304227902655695
+        },
+        "pooled_CVaR95": {
+          "display": 1.2004282835197824,
+          "exact_rational_identity_sha256": "f6f1ce740e25ad4e1c10a6320a364df5bafd39be37b023b8ac334d8e2cd6009b",
+          "lower": 1.2004282835197824,
+          "upper": 1.2004282835197826
+        }
+      }
+    },
+    "learned": {
+      "e6": {
+        "F_eta": {
+          "display": -0.1446482441118423,
+          "exact_rational_identity_sha256": "e74afa47cb3423edaa924ff87f3dda6671c9da60a7c3ff4175026c1c59b394f0",
+          "lower": -0.1446482441118423,
+          "upper": -0.14464824411184227
+        },
+        "J": {
+          "display": -0.1446482441118423,
+          "exact_rational_identity_sha256": "e74afa47cb3423edaa924ff87f3dda6671c9da60a7c3ff4175026c1c59b394f0",
+          "lower": -0.1446482441118423,
+          "upper": -0.14464824411184227
+        },
+        "calls": {
+          "display": 4.435873961072483,
+          "exact_rational_identity_sha256": "1ee83890f397843190181a92af7085a8a17ca2bbe695b197405bea8589d30943",
+          "lower": 4.435873961072483,
+          "upper": 4.435873961072484
+        },
+        "eta_gap": {
+          "display": 0.0,
+          "exact_rational_identity_sha256": "4afa95a51aa121c287a40c773e32ac5aa55068df81185dd827034cd4951eb14e",
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "mean": {
+          "display": 0.2041383001362646,
+          "exact_rational_identity_sha256": "2a7e8a837f82e50b9af2f0c8ae7498762e39d50c254c280542568233a1ee97c9",
+          "lower": 0.20413830013626458,
+          "upper": 0.2041383001362646
+        },
+        "pooled_CVaR95": {
+          "display": 1.2177112185495282,
+          "exact_rational_identity_sha256": "1ba30ed6766fb58c4748f1313d3c67c229a2c1d7f3cbcd773f9ae416dddd7896",
+          "lower": 1.217711218549528,
+          "upper": 1.2177112185495282
+        }
+      },
+      "negative_support_direct": {
+        "F_eta": {
+          "display": -0.1659142204422324,
+          "exact_rational_identity_sha256": "e31d941d475d37e1f4a6fa07bd1687806d2143083f756c85b32f1e7a38508092",
+          "lower": -0.1659142204422324,
+          "upper": -0.16591422044223236
+        },
+        "J": {
+          "display": -0.1659142204422324,
+          "exact_rational_identity_sha256": "608cd8b1a75ee510480da92446b28827dfc8c29a71d635f9abe2f9778eea5f13",
+          "lower": -0.1659142204422324,
+          "upper": -0.16591422044223236
+        },
+        "calls": {
+          "display": 4.653053087859806,
+          "exact_rational_identity_sha256": "6868c8be9873e644413b521bb3a8289053856e2b6e69e1431b7802bfca7cd6eb",
+          "lower": 4.653053087859806,
+          "upper": 4.653053087859807
+        },
+        "eta_gap": {
+          "display": 9.332094338911055e-20,
+          "exact_rational_identity_sha256": "e8a25d61480b5f732efc4a8db1e5638032bec22827b9a85116d72821406022e1",
+          "lower": 9.332094338911054e-20,
+          "upper": 9.332094338911055e-20
+        },
+        "mean": {
+          "display": 0.18554275138100448,
+          "exact_rational_identity_sha256": "fba09027a76151e261bb7ff64098d424f527b836dd3da7c399acda1818458c87",
+          "lower": 0.18554275138100446,
+          "upper": 0.18554275138100448
+        },
+        "pooled_CVaR95": {
+          "display": 1.219705763778555,
+          "exact_rational_identity_sha256": "5b067fdba7fd3b3a62e08382deb73e2959551839fb49ec9454bc6c67c76c1b47",
+          "lower": 1.219705763778555,
+          "upper": 1.2197057637785553
+        }
+      },
+      "prior_MSE_adam": {
+        "F_eta": {
+          "display": -0.1624306129408192,
+          "exact_rational_identity_sha256": "1ac8b578ce07320bcdf31e0cc1139aa73cd261f4cc2cbb95793067639df7bafb",
+          "lower": -0.1624306129408192,
+          "upper": -0.16243061294081917
+        },
+        "J": {
+          "display": -0.1624306129408192,
+          "exact_rational_identity_sha256": "76f89aa17b382ad840c56baf6b92ffe6a326eb5df3b54ca9df03a822856b98fd",
+          "lower": -0.1624306129408192,
+          "upper": -0.16243061294081917
+        },
+        "calls": {
+          "display": 4.631378552087514,
+          "exact_rational_identity_sha256": "3e4764b022a83394b2b6278f9c875e173528ad707d1defcf988e6b30eb6cc54a",
+          "lower": 4.631378552087513,
+          "upper": 4.631378552087514
+        },
+        "eta_gap": {
+          "display": 2.829710703457169e-19,
+          "exact_rational_identity_sha256": "00080255fd074cf8b5b126899a7034207732036920d3e9427f855c1a8d46370d",
+          "lower": 2.8297107034571684e-19,
+          "upper": 2.829710703457169e-19
+        },
+        "mean": {
+          "display": 0.18904876548433425,
+          "exact_rational_identity_sha256": "643b9ac6ad8c18d9b5784a4768869c1fdd3cd88f508a43e25f5254a40ae6c42f",
+          "lower": 0.18904876548433422,
+          "upper": 0.18904876548433425
+        },
+        "pooled_CVaR95": {
+          "display": 1.2206623716171132,
+          "exact_rational_identity_sha256": "486c2615b3118a524c5c24d39ff7f0354305e3a7ff2214230bb272e7a54e191a",
+          "lower": 1.220662371617113,
+          "upper": 1.2206623716171132
+        }
+      },
+      "prior_MSE_direct": {
+        "F_eta": {
+          "display": -0.17265729712781702,
+          "exact_rational_identity_sha256": "b2c783711503454849e055e7f4f7720c9b68a6494aa98286e2675a20a4776799",
+          "lower": -0.17265729712781705,
+          "upper": -0.17265729712781702
+        },
+        "J": {
+          "display": -0.17248809017531982,
+          "exact_rational_identity_sha256": "fee6dff86fc14b6037f6e1e3cac6e367e776f1123f0414566fc5ea1bc5673431",
+          "lower": -0.17248809017531985,
+          "upper": -0.17248809017531982
+        },
+        "calls": {
+          "display": 5.13673272077813,
+          "exact_rational_identity_sha256": "28a7f5647aee6e20320bd335c070415a395ad29c28f4a100f8935329ed17409f",
+          "lower": 5.13673272077813,
+          "upper": 5.136732720778131
+        },
+        "eta_gap": {
+          "display": 0.00016920695249720424,
+          "exact_rational_identity_sha256": "56c33d9bb1f17df7d4c1f6cab38adc0654a0f7c4412f8d08217a33bc11db8b74",
+          "lower": 0.00016920695249720422,
+          "upper": 0.00016920695249720424
+        },
+        "mean": {
+          "display": 0.18512966396330519,
+          "exact_rational_identity_sha256": "854563cc8dacbee282d80607dbe5201f63b85b08d14b62b3e75330dd5651204c",
+          "lower": 0.18512966396330516,
+          "upper": 0.18512966396330519
+        },
+        "pooled_CVaR95": {
+          "display": 1.2250017077233748,
+          "exact_rational_identity_sha256": "7bebe5cfa2d6543fc5721e026a58af3eb1d56a3fdf80c593285397731ccb9d89",
+          "lower": 1.2250017077233748,
+          "upper": 1.225001707723375
+        }
+      },
+      "root_adam": {
+        "F_eta": {
+          "display": -0.17727159084536248,
+          "exact_rational_identity_sha256": "7f1b400931ff73dbc2efd0e591ba2048e530e666ebebce0dae817014c5dfea0c",
+          "lower": -0.17727159084536248,
+          "upper": -0.17727159084536245
+        },
+        "J": {
+          "display": -0.1769110274064577,
+          "exact_rational_identity_sha256": "f58382bb9b321d3bf30f8e7280f393c49f38fc903c7cdec3d7fd66a6085f2aaf",
+          "lower": -0.17691102740645773,
+          "upper": -0.1769110274064577
+        },
+        "calls": {
+          "display": 3.0436534339514263,
+          "exact_rational_identity_sha256": "d6d45774e77487e71b8ab8f8700c10fa86cf4441ab935b670e83045a1b3f5086",
+          "lower": 3.0436534339514263,
+          "upper": 3.0436534339514267
+        },
+        "eta_gap": {
+          "display": 0.0003605634389047713,
+          "exact_rational_identity_sha256": "729def2098b651cbf0fa22d0d4928600cab56fd4e6ea3d530129081e7e215cc7",
+          "lower": 0.0003605634389047713,
+          "upper": 0.00036056343890477136
+        },
+        "mean": {
+          "display": 0.15546020649821574,
+          "exact_rational_identity_sha256": "b7cc1f1fd16255291aa8b4b2d7bc250e73d2da7fdc05164b0484b087ef9bdbdd",
+          "lower": 0.15546020649821574,
+          "upper": 0.15546020649821576
+        },
+        "pooled_CVaR95": {
+          "display": 1.2077387982606367,
+          "exact_rational_identity_sha256": "321999722fd936d7539ec8ac2bf31cb1ab1a1680f8e7b6306f52bcca70d25410",
+          "lower": 1.2077387982606367,
+          "upper": 1.207738798260637
+        }
+      },
+      "root_direct": {
+        "F_eta": {
+          "display": -0.19523517891698056,
+          "exact_rational_identity_sha256": "7e983465fdab908d9d5f92a4508d8a44867963bd565b8f0148970fc67f0d1287",
+          "lower": -0.19523517891698058,
+          "upper": -0.19523517891698056
+        },
+        "J": {
+          "display": -0.19488935887892916,
+          "exact_rational_identity_sha256": "aad121a68fe93c7448e948f36e59be9661bfc148617f847f211b286b2ebb299f",
+          "lower": -0.1948893588789292,
+          "upper": -0.19488935887892916
+        },
+        "calls": {
+          "display": 3.0161489105069204,
+          "exact_rational_identity_sha256": "a5db1b1f3f2d0e0ce962c7ce83e89581d243603f65ce0c1484cece30be802e71",
+          "lower": 3.0161489105069204,
+          "upper": 3.016148910506921
+        },
+        "eta_gap": {
+          "display": 0.0003458200380513829,
+          "exact_rational_identity_sha256": "3190816cffeffc04aaa3d6ee9bfe12411727c8fe1dd4de48fa7b76b51d2a4512",
+          "lower": 0.00034582003805138284,
+          "upper": 0.0003458200380513829
+        },
+        "mean": {
+          "display": 0.13847437075704816,
+          "exact_rational_identity_sha256": "f6eb33b46e2872ca4436fb9307aeb84fd5c7917bb3721dfbb68fa4b6e444d53f",
+          "lower": 0.13847437075704813,
+          "upper": 0.13847437075704816
+        },
+        "pooled_CVaR95": {
+          "display": 1.2128089621236324,
+          "exact_rational_identity_sha256": "22e88986951a1280e56effb8b685d7890549ffd0f1140285345b5476abcce252",
+          "lower": 1.2128089621236324,
+          "upper": 1.2128089621236327
+        }
+      },
+      "teacher": {
+        "F_eta": {
+          "display": -0.029174636517056752,
+          "exact_rational_identity_sha256": "ad6f160f61b0fdef4becddb38f01fa712d51c6463ae743ec4fa1cc48baa8f0af",
+          "lower": -0.029174636517056752,
+          "upper": -0.02917463651705675
+        },
+        "J": {
+          "display": -0.02769584188412885,
+          "exact_rational_identity_sha256": "d0321a7c26f1841fa8ad8bb8225a17a171388885d5fb113d79dee567511a6832",
+          "lower": -0.027695841884128852,
+          "upper": -0.02769584188412885
+        },
+        "calls": {
+          "display": 4.245521104396987,
+          "exact_rational_identity_sha256": "ba2234ce53da2ffdc17bb066c7efa6fb41b79692d40e66b880dc15eddcb63433",
+          "lower": 4.245521104396986,
+          "upper": 4.245521104396987
+        },
+        "eta_gap": {
+          "display": 0.0014787946329279014,
+          "exact_rational_identity_sha256": "9c06577f39cffebdd18e31362eb0c7ad0dca3c6b431ec72026681b9bc717651b",
+          "lower": 0.0014787946329279011,
+          "upper": 0.0014787946329279014
+        },
+        "mean": {
+          "display": 0.31117959846591353,
+          "exact_rational_identity_sha256": "1bb40a525e153e786af65db6c6babd7a581cf457f8e328165eeb64613fa02f59",
+          "lower": 0.3111795984659135,
+          "upper": 0.31117959846591353
+        },
+        "pooled_CVaR95": {
+          "display": 1.18568091722429,
+          "exact_rational_identity_sha256": "d8ca357adae26116a8a7b6bc19067427b39fa1f58a819f4e1cc0bec1d9deef53",
+          "lower": 1.18568091722429,
+          "upper": 1.1856809172242901
+        }
+      },
+      "teacher_support_adam": {
+        "F_eta": {
+          "display": -0.12532194795209137,
+          "exact_rational_identity_sha256": "511e323209eb83edfec1721088fb4b6ddc826b096212547f95080898e797d524",
+          "lower": -0.1253219479520914,
+          "upper": -0.12532194795209137
+        },
+        "J": {
+          "display": -0.1252070563090355,
+          "exact_rational_identity_sha256": "91717614cc30b6b76b18d0025982175660227e91e6a8a1e06de85c71f7cc8cba",
+          "lower": -0.1252070563090355,
+          "upper": -0.12520705630903547
+        },
+        "calls": {
+          "display": 3.8177006654600176,
+          "exact_rational_identity_sha256": "68a5892102878db854f864bb70a453ed9965f4c87777c378b91845d4f1a3c0de",
+          "lower": 3.817700665460017,
+          "upper": 3.8177006654600176
+        },
+        "eta_gap": {
+          "display": 0.00011489164305587692,
+          "exact_rational_identity_sha256": "2c3782fda08b2893012643410a53c00eff32f09a27c5b2bd209015f482b47dad",
+          "lower": 0.00011489164305587691,
+          "upper": 0.00011489164305587692
+        },
+        "mean": {
+          "display": 0.21087504134935997,
+          "exact_rational_identity_sha256": "fb7c254ac63b88961927b7d3ae1bc4d919c7647e83e4c994135045398e497c59",
+          "lower": 0.21087504134935997,
+          "upper": 0.21087504134936
+        },
+        "pooled_CVaR95": {
+          "display": 1.1916203640151812,
+          "exact_rational_identity_sha256": "892edc59052dce9a59d4c36ae5c455fc061bb90c9ddad5b2ee044010b5faf32a",
+          "lower": 1.191620364015181,
+          "upper": 1.1916203640151812
+        }
+      },
+      "teacher_support_direct": {
+        "F_eta": {
+          "display": -0.15665485578429794,
+          "exact_rational_identity_sha256": "81010cb84b048aa207b887348da8b5fc4e7c3836217325e6e01a8cab2dada9b7",
+          "lower": -0.15665485578429794,
+          "upper": -0.15665485578429791
+        },
+        "J": {
+          "display": -0.15665485578429794,
+          "exact_rational_identity_sha256": "74e99249e25a05d852629ac4e20b68ca0755720d41367ecf71d31a8cf4cad0ed",
+          "lower": -0.15665485578429794,
+          "upper": -0.15665485578429791
+        },
+        "calls": {
+          "display": 3.62529490473696,
+          "exact_rational_identity_sha256": "dd47f8317ff5dabae59635beae4490f4f6b3b701029edc52cee7fa665a071390",
+          "lower": 3.62529490473696,
+          "upper": 3.6252949047369603
+        },
+        "eta_gap": {
+          "display": 2.723749011766991e-20,
+          "exact_rational_identity_sha256": "3b710adb0c2c5ace790ed33207d36b3996a8f778a0a3c0b3dc0f00d16132e52c",
+          "lower": 2.72374901176699e-20,
+          "upper": 2.723749011766991e-20
+        },
+        "mean": {
+          "display": 0.18321103487593215,
+          "exact_rational_identity_sha256": "0e22a881f2dc5f63f6d9f078a93094a65cc29dab78549f1232566f9d71609a9b",
+          "lower": 0.18321103487593215,
+          "upper": 0.18321103487593218
+        },
+        "pooled_CVaR95": {
+          "display": 1.214451766451442,
+          "exact_rational_identity_sha256": "d998dc8ed098875d31e976726fe3d3edae5f1e3b19cb8ca7b15c61a5469aa685",
+          "lower": 1.2144517664514418,
+          "upper": 1.214451766451442
+        }
+      },
+      "teacher_support_no_extra_features_adam": {
+        "F_eta": {
+          "display": -0.13988714762347068,
+          "exact_rational_identity_sha256": "0eb52fc88ffa2fc5d0f7bc0bbd0693cce8d8c032183f0c960383f4a47deb71ee",
+          "lower": -0.13988714762347068,
+          "upper": -0.13988714762347065
+        },
+        "J": {
+          "display": -0.13962223315676797,
+          "exact_rational_identity_sha256": "c10968a5b4d91ffc81eb871a4468bc1f015f0ca8dac4edf76fd580984d40f866",
+          "lower": -0.139622233156768,
+          "upper": -0.13962223315676797
+        },
+        "calls": {
+          "display": 3.731882964646788,
+          "exact_rational_identity_sha256": "04330bdb10c222ab20a604f7bc1b0d66f9b7ac503988f3a95e6b2764b611bb7e",
+          "lower": 3.731882964646788,
+          "upper": 3.7318829646467884
+        },
+        "eta_gap": {
+          "display": 0.0002649144667026954,
+          "exact_rational_identity_sha256": "70200974c3bfd349bf95ab96ba9e1ce07dd6ada227b53489d6b607740b120a19",
+          "lower": 0.0002649144667026954,
+          "upper": 0.00026491446670269547
+        },
+        "mean": {
+          "display": 0.19618632549857715,
+          "exact_rational_identity_sha256": "4a05aecc38affe18f0b088cb51855e52552a71d203f7cb0adbf15f851d58c1bf",
+          "lower": 0.19618632549857715,
+          "upper": 0.19618632549857717
+        },
+        "pooled_CVaR95": {
+          "display": 1.193958916035509,
+          "exact_rational_identity_sha256": "022e0edcf215e065ac23f910c4918cba07278fbe71820578eb7ce351587fe263",
+          "lower": 1.1939589160355089,
+          "upper": 1.193958916035509
+        }
+      },
+      "teacher_support_no_extra_features_direct": {
+        "F_eta": {
+          "display": -0.15773013203167077,
+          "exact_rational_identity_sha256": "f22594ee75843b890081cbbea220f254c8cfb8698de880f62077203590489742",
+          "lower": -0.15773013203167077,
+          "upper": -0.15773013203167074
+        },
+        "J": {
+          "display": -0.15773013203167077,
+          "exact_rational_identity_sha256": "6fe4cd370d9b5bc1df976715e36dd0a55e7393c34c17978416a8479702fbc735",
+          "lower": -0.15773013203167077,
+          "upper": -0.15773013203167074
+        },
+        "calls": {
+          "display": 3.6915134057998107,
+          "exact_rational_identity_sha256": "c33236c6acfa90e51fece1dfa68d1849dfb53e479a65ed06d61850f1eefb1a58",
+          "lower": 3.6915134057998102,
+          "upper": 3.6915134057998107
+        },
+        "eta_gap": {
+          "display": 1.5599248129062393e-19,
+          "exact_rational_identity_sha256": "c422d885974bddc638f1f0c6390e45311bdf0ce55af385dd8e4a3700205ad2b4",
+          "lower": 1.5599248129062393e-19,
+          "upper": 1.5599248129062395e-19
+        },
+        "mean": {
+          "display": 0.18010166587389764,
+          "exact_rational_identity_sha256": "77e4932c83f3cece0fb4b7a5b90be80ed864f345148d3bcb8bc1538a6c70e511",
+          "lower": 0.18010166587389762,
+          "upper": 0.18010166587389764
+        },
+        "pooled_CVaR95": {
+          "display": 1.203666655390281,
+          "exact_rational_identity_sha256": "2824a4f8a8ba7182b4c5ba46ceffeae913933110a817330f3b36733b0e9a9ae8",
+          "lower": 1.203666655390281,
+          "upper": 1.2036666553902813
+        }
+      },
+      "zero159": {
+        "F_eta": {
+          "display": -0.1288248779843286,
+          "exact_rational_identity_sha256": "b130bc39873b67674acd8cd5ee9e96fe52907173431d426c8562ea56c9e1c647",
+          "lower": -0.1288248779843286,
+          "upper": -0.12882487798432857
+        },
+        "J": {
+          "display": -0.1288248779843286,
+          "exact_rational_identity_sha256": "ab1959f2566dcadf5e5650dca5a04bd2dbcce7a926b1ea8d5805eb059e6a6357",
+          "lower": -0.1288248779843286,
+          "upper": -0.12882487798432857
+        },
+        "calls": {
+          "display": 4.580407048063658,
+          "exact_rational_identity_sha256": "103e2391d560a4fffd6f48e3795f910c2a3fc34419b32483e6e2d26b08c8e033",
+          "lower": 4.580407048063658,
+          "upper": 4.580407048063659
+        },
+        "eta_gap": {
+          "display": 6.064409154168099e-19,
+          "exact_rational_identity_sha256": "0d61f79047a384beeaf299b933d78dfd0fe4c919a6b8135172303eb5b2e323d7",
+          "lower": 6.064409154168098e-19,
+          "upper": 6.064409154168099e-19
+        },
+        "mean": {
+          "display": 0.21732743611062913,
+          "exact_rational_identity_sha256": "efab806a46515d27a50ef6e906ad90f0cbb01af7db644cad2d67ab86c11fbd38",
+          "lower": 0.2173274361106291,
+          "upper": 0.21732743611062913
+        },
+        "pooled_CVaR95": {
+          "display": 1.2013929744572847,
+          "exact_rational_identity_sha256": "54a3606fb800fb685f460cc876cf4be052d29a07a2113e283756781ab4e4f28b",
+          "lower": 1.2013929744572844,
+          "upper": 1.2013929744572847
+        }
+      }
+    }
+  },
+  "production_adoption": false,
+  "schema": "hepta.wsp.action-comparison.public.e16e.v1"
+}

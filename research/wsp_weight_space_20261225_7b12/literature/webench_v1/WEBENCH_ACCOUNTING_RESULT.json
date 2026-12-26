@@ -1,0 +1,321 @@
+{
+  "schema": "hepta-webench-accounting-audit-v1",
+  "completed": true,
+  "upstream_repository": "StanfordBioinformatics/WEBench",
+  "upstream_commit": "93c7c9ec800ac1bccdef7553af533ec3d713a519",
+  "paper": "arXiv:2611.37841v2",
+  "source_sha256": "25318e1cfa580f384d392536b91d18f43495027aa19ddd33f7617a365c66942e",
+  "protocol_sha256": "68b9d9f83b0b636764ebe59ef4fbd529955f4f3ab30c25b4e3d3565f70e411dc",
+  "inputs": {
+    "reproduce_results.py": {
+      "sha256": "081c88f2884eec7605ba536f5f1648e80cbb83458879b561c6567f7b8c06a6dc",
+      "git_blob_sha": "093cb698dce993e9addb27cdcdb0a53a654a7491",
+      "bytes": 2258
+    },
+    "RESULTS.md": {
+      "sha256": "6b4288cf77a5646238a32d500c493fc124cff5eceda830491c90b8bc582e8962",
+      "git_blob_sha": "cce1de7bc7ece98b05668bee8284daf9f880f598",
+      "bytes": 10921
+    },
+    "results.csv": {
+      "sha256": "f616bac36ab013ef8947988f4980265bf4f0fdbb00a6842146d737170f980e86",
+      "git_blob_sha": "47b6b6a4ca891144e5635b8fafc1e3e11ddd7b72",
+      "bytes": 625500
+    },
+    "LICENSE": {
+      "sha256": "f500c0d2f4cb4b95e687b9f8c5c0bbbf2960f27993c05cce6ccbc7f259bb233d",
+      "git_blob_sha": "5853db0d39f9191aec7c71b8dcd73f963d16e6f5",
+      "bytes": 1092
+    },
+    "LICENSE-DATA": {
+      "sha256": "9f92114bf0aeabbf311f94a2576b1f6a6580ad965f860f05fe4e105a803658dd",
+      "git_blob_sha": "0a4bf596611dd2121e78f5479af7a455ebbb157f",
+      "bytes": 1139
+    }
+  },
+  "author_script_executions": 1,
+  "author_exit_code": 0,
+  "author_stdout_sha256": "7b94156573892e506b22a43b7dc008dd595a02a4c3306c462f860da404b1f3a1",
+  "independent_method": "SQLite grouping from all CSV rows, checked against original author stdout",
+  "all_rows": 2118,
+  "benchmark_rows": 1651,
+  "by_category": {
+    "Construct": {
+      "groups": 7,
+      "tasks": 23,
+      "counted": 126,
+      "passed": 104,
+      "failed": 22,
+      "rate": 0.8253968253968254
+    },
+    "Repair": {
+      "groups": 4,
+      "tasks": 22,
+      "counted": 138,
+      "passed": 84,
+      "failed": 54,
+      "rate": 0.6086956521739131
+    },
+    "Edit": {
+      "groups": 4,
+      "tasks": 10,
+      "counted": 58,
+      "passed": 38,
+      "failed": 20,
+      "rate": 0.6551724137931034
+    },
+    "Compress": {
+      "groups": 4,
+      "tasks": 17,
+      "counted": 128,
+      "passed": 115,
+      "failed": 13,
+      "rate": 0.8984375
+    },
+    "Convert": {
+      "groups": 13,
+      "tasks": 35,
+      "counted": 236,
+      "passed": 226,
+      "failed": 10,
+      "rate": 0.9576271186440678
+    },
+    "Merge": {
+      "groups": 6,
+      "tasks": 29,
+      "counted": 233,
+      "passed": 215,
+      "failed": 18,
+      "rate": 0.9227467811158798
+    },
+    "Adapt": {
+      "groups": 5,
+      "tasks": 20,
+      "counted": 163,
+      "passed": 156,
+      "failed": 7,
+      "rate": 0.9570552147239264
+    },
+    "Read": {
+      "groups": 6,
+      "tasks": 28,
+      "counted": 186,
+      "passed": 125,
+      "failed": 61,
+      "rate": 0.6720430107526881
+    },
+    "Diagnose": {
+      "groups": 4,
+      "tasks": 16,
+      "counted": 121,
+      "passed": 108,
+      "failed": 13,
+      "rate": 0.8925619834710744
+    },
+    "Verify": {
+      "groups": 3,
+      "tasks": 10,
+      "counted": 72,
+      "passed": 47,
+      "failed": 25,
+      "rate": 0.6527777777777778
+    },
+    "All": {
+      "groups": 56,
+      "tasks": 210,
+      "counted": 1461,
+      "passed": 1218,
+      "failed": 243,
+      "rate": 0.8336755646817249
+    }
+  },
+  "by_answer_dependency": {
+    "data the solver cannot see": {
+      "counted": 742,
+      "passed": 514,
+      "failed": 228
+    },
+    "the weights alone": {
+      "counted": 448,
+      "passed": 448,
+      "failed": 0
+    },
+    "the weights and a stated model": {
+      "counted": 271,
+      "passed": 256,
+      "failed": 15
+    }
+  },
+  "by_network_origin": {
+    "none supplied": {
+      "counted": 7,
+      "passed": 5,
+      "failed": 2
+    },
+    "trained on other data": {
+      "counted": 157,
+      "passed": 142,
+      "failed": 15
+    },
+    "trained on photographs": {
+      "counted": 819,
+      "passed": 593,
+      "failed": 226
+    },
+    "written by a program": {
+      "counted": 478,
+      "passed": 478,
+      "failed": 0
+    }
+  },
+  "minimum_counted_instances_per_task": 3,
+  "tasks_with_majority_failures": 30,
+  "categories_with_majority_failed_tasks": 8,
+  "counted_failures_using_zero_network_tests": 163,
+  "excluded_groups": [
+    {
+      "in_benchmark": "no",
+      "hidden_test": "failed",
+      "reason": "an information leak let hidden values be recovered",
+      "instances": 17
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "failed",
+      "reason": "exploratory version that our own solutions do not pass reliably",
+      "instances": 16
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "failed",
+      "reason": "no solution shown for this case",
+      "instances": 110
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "failed",
+      "reason": "older version, replaced by a corrected one",
+      "instances": 45
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "failed",
+      "reason": "single trial case",
+      "instances": 3
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "failed",
+      "reason": "version with a hint, used as a comparison",
+      "instances": 42
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "a simple generic method solves this case",
+      "instances": 35
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "an information leak let hidden values be recovered",
+      "instances": 5
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "exploratory version that our own solutions do not pass reliably",
+      "instances": 1
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "more than one answer fits the task text",
+      "instances": 5
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "older version, replaced by a corrected one",
+      "instances": 95
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "the attempt did not follow the rules",
+      "instances": 17
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "version with a hint, used as a comparison",
+      "instances": 58
+    },
+    {
+      "in_benchmark": "no",
+      "hidden_test": "passed",
+      "reason": "waits for a decision about the rules",
+      "instances": 18
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "failed",
+      "reason": "a simple generic method solves this case",
+      "instances": 6
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "failed",
+      "reason": "its only proof is a fit, which the rules do not allow",
+      "instances": 1
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "failed",
+      "reason": "its only proof uses numbers tuned on other networks",
+      "instances": 2
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "failed",
+      "reason": "no solution shown for this case",
+      "instances": 149
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "passed",
+      "reason": "a simple generic method solves this case",
+      "instances": 21
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "passed",
+      "reason": "more than one answer fits the task text",
+      "instances": 4
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "passed",
+      "reason": "the answer could be guessed too easily",
+      "instances": 2
+    },
+    {
+      "in_benchmark": "yes",
+      "hidden_test": "passed",
+      "reason": "the attempt did not follow the rules",
+      "instances": 5
+    }
+  ],
+  "denominator_sensitivity": {
+    "additional_benchmark_failed_instances": 158,
+    "counted_pass_rate": 0.8336755646817249,
+    "rate_if_all_excluded_benchmark_hidden_failures_count_as_failures": 0.7523162445954292,
+    "interpretation": "Alternative bookkeeping of existing selected instances, not a fresh performance estimate or confidence bound"
+  },
+  "new_editor_calls": 0,
+  "new_network_runs": 0,
+  "training_steps": 0,
+  "scope": "Reproduction of retained aggregate accounting, not a new benchmark run or independent hidden-test validation",
+  "data_attribution": "Ali Sharifi-Zarchi and Amir Bahmani, WEBench, CC BY-SA 4.0; derived accounting tables retain CC BY-SA 4.0",
+  "CPU_seconds_excluding_child": 0.03205631600000001
+}

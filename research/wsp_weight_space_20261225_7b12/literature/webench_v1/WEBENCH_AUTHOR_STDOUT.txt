@@ -1,0 +1,16 @@
+All instances: 2118 | on benchmark tasks: 1651 | counted: 1461
+Category   Groups  Tasks Instances  Passed  the weights alone weights + model   unseen data       Failed
+Construct       7     23       126  104 (83%)  85/85             --                19/41                 22
+Repair          4     22       138   84 (61%)  59/59             --                25/79                 54
+Edit            4     10        58   38 (66%)  15/15             --                23/43                 20
+Compress        4     17       128  115 (90%)  20/20             20/20             75/88                 13
+Convert        13     35       236  226 (96%)  130/130           --                96/106                10
+Merge           6     29       233  215 (92%)  55/55             70/70             90/108                18
+Adapt           5     20       163  156 (96%)  20/20             47/49             89/94                  7
+Read            6     28       186  125 (67%)  40/40             20/20             65/126                61
+Diagnose        4     16       121  108 (89%)  9/9               99/112            --                    13
+Verify          3     10        72   47 (65%)  15/15             --                32/57                 25
+All            56    210      1461 1218 (83%)  448/448           256/271           514/742              243
+Fewest counted instances in a task: 3
+Tasks where most counted instances failed: 30 in 8 categories
+Failures without any test run: 163 of 243

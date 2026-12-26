@@ -1,0 +1,40 @@
+{
+  "implementation_checks": [
+    "explicit gradient D@G-N matches symmetric quadratic objective in restored pgd_baseline.setup",
+    "NumPy revision truthfully records explicit gradients, model_BP0 and Torch_updates0",
+    "shared setup/project_ball preserves fixed LR and inward guard, final predetermined iterate and source/final selection scope",
+    "raw residual gradient and centered finite differences in synthetic qualification test correct row expansion and noneditable row invariance",
+    "update intent/completion and projection completion are distinct; raw-byte and postprojection change counts are diagnostics"
+  ],
+  "limits": [
+    "ideal exact-map contraction is not a sub-machine-precision assertion for rounded G/gradients or the inward numerical projector",
+    "each-step small F64 positive changes remain recorded, not promoted to exact descent",
+    "final exact original-data objective, radius and serialized F32 gates remain necessary",
+    "no conclusions here about the separately running actual outcomes"
+  ],
+  "new_model_fits_Actor_DP_solver_native_calls": 0,
+  "proof_checks": [
+    "Projection normal cone gives <y-p,p-p*> >= 0",
+    "At spherical optimum y*-p*=eta*mu*p*, minus its dot with p-p* is at least eta*mu*||p-p*||^2/2",
+    "Thus <y-y*,p-p*> >= (1+eta*mu/2)||p-p*||^2 and Cauchy yields factor 2/(2+eta*mu)",
+    "PSD G and eta*||G||op<=1 imply ||I-eta*G||op<=1; no strictly positive minimum Gram eigenvalue is required",
+    "n>=2R||G||F>0 implies positive multiplier mu>=n/R-||G||op>=||G||F; uniqueness follows from G+mu I positive definite",
+    "This contraction holds for any feasible initial point, even an interior point; no all-iterates-on-sphere assumption is used"
+  ],
+  "schema": "hepta-matched-numpy-pgd-and-contraction-readonly-review-v1",
+  "sources": {
+    "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/pocket4/diagnosis_matched_numpy_v1/numpy_pgd.py": {
+      "bytes": 5461,
+      "sha256": "b670c31a8fbbdedefc62bdd9af25d3f085e60bdaf7fc15a4d716efb979f486cc"
+    },
+    "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/pocket4/diagnosis_matched_numpy_v1/qualify_numpy.py": {
+      "bytes": 4975,
+      "sha256": "836a57651e1dd5914c32e85355bc6055ac94307c1ddc71027998058e270626f1"
+    },
+    "/workspace/scratch/7b12a506fb38/wsp_continue_20261225/pocket4/diagnosis_matched_pgd_review_v1/CONTRACTION.md": {
+      "bytes": 2463,
+      "sha256": "91d7581059b27b45caa081c18d5267806f413565520a5f42d3e12054bed8574b"
+    }
+  },
+  "status": "no mathematical or explicit-gradient translation blocker found under the fixed exact-data hypotheses"
+}

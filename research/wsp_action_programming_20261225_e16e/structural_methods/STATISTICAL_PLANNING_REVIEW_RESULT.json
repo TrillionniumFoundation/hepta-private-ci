@@ -1,0 +1,532 @@
+{
+  "Bernstein_minimal_even_checks": 48,
+  "CPU_seconds": 0.344152994,
+  "Hoeffding_minimal_even_checks": 48,
+  "completed": true,
+  "current_primary_96_unchanged": true,
+  "family_size": 16,
+  "generic_n2_helper_gap_affects_current_results": false,
+  "inputs": {
+    "FREEZE.json": {
+      "bytes": 601,
+      "sha256": "e94669d651d6ea4d15b3690f4517b60c9755468650f76175f045040d444f17e1"
+    },
+    "PROTOCOL.json": {
+      "bytes": 1993,
+      "sha256": "e6e057c116c41a3cee1ea37fad92ad4b1b761f51a612570509d9afc5fb027bd6"
+    },
+    "RESULT.json": {
+      "bytes": 16471,
+      "sha256": "1227860edd2742ecfbe61da6e14703ac0fce6f6ee149603daaa02f1014c1de56"
+    },
+    "plan.py": {
+      "bytes": 7324,
+      "sha256": "cb89cf3023fb149d86007648cad1e175681204a8527f71cd860ce7084e2a9bd1"
+    }
+  },
+  "minimum_current_Bernstein_n": 558,
+  "new_Actor_calls": 0,
+  "new_PMFS": 0,
+  "new_fits": 0,
+  "new_worlds": 0,
+  "original_files_modified": false,
+  "planning_only": true,
+  "power_or_population_CVaR_or_J_claim": false,
+  "review_source": {
+    "bytes": 8048,
+    "sha256": "95615bf3f65d550874178c1251053389807c38f76567298f5c8c300f563ccdc8"
+  },
+  "rounded_display_fields_not_outward_count": {
+    "pilot_mean_lower": 10,
+    "pilot_mean_upper": 6,
+    "pilot_variance_upper": 6
+  },
+  "rows": [
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "4528088821138783603223125/154742504910672534362390528",
+      "exact_pilot_mean_upper": "9056177642277567206446351/309485009821345068724781056",
+      "exact_pilot_variance_upper": "6710087961411206765147246237224679881572312710017907/382375596378158792295466470153226558998620943083896832",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 5752,
+          "Hoeffding_n": 261600,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 12758,
+          "Hoeffding_n": 1046400,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 29500,
+          "Hoeffding_n": 4185598,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "65907192485068416257549551/154742504910672534362390528",
+      "exact_pilot_mean_upper": "32953596242534208128774789/77371252455336267181195264",
+      "exact_pilot_variance_upper": "256771726508209493365782806751473053524740720458298603/95593899094539698073866617538306639749655235770974208",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 892,
+          "Hoeffding_n": 2780,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 2304,
+          "Hoeffding_n": 11114,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 6476,
+          "Hoeffding_n": 44454,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "7835242632411006177574443/618970019642690137449562112",
+      "exact_pilot_mean_upper": "3917621316205503088787303/309485009821345068724781056",
+      "exact_pilot_variance_upper": "18678621553938112055877457270207632330337826739663389/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 14220,
+          "Hoeffding_n": 1397922,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 32406,
+          "Hoeffding_n": 5591682,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 77716,
+          "Hoeffding_n": 22366722,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "90033169780158958859105209/154742504910672534362390528",
+      "exact_pilot_mean_upper": "360132679120635835436420947/618970019642690137449562112",
+      "exact_pilot_variance_upper": "3453468942906965514520250952415198095132437850210986657/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "learned",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 568,
+          "Hoeffding_n": 1490,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 1398,
+          "Hoeffding_n": 5956,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 3700,
+          "Hoeffding_n": 23822,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "1253974338421035501933963/38685626227668133590597632",
+      "exact_pilot_mean_upper": "10031794707368284015471805/309485009821345068724781056",
+      "exact_pilot_variance_upper": "1028082881193379235377797363096571654488041801010317/54625085196879827470780924307603794142660134726270976",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 5172,
+          "Hoeffding_n": 213192,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 11454,
+          "Hoeffding_n": 852768,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 26422,
+          "Hoeffding_n": 3411066,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "263750992353091878690614587/618970019642690137449562112",
+      "exact_pilot_mean_upper": "263750992353091878690614695/618970019642690137449562112",
+      "exact_pilot_variance_upper": "1027031468136505624099869304179722448025967328585170809/382375596378158792295466470153226558998620943083896832",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 890,
+          "Hoeffding_n": 2776,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 2302,
+          "Hoeffding_n": 11104,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 6472,
+          "Hoeffding_n": 44414,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "7825188534746634781860249/618970019642690137449562112",
+      "exact_pilot_mean_upper": "1956297133686658695465103/154742504910672534362390528",
+      "exact_pilot_variance_upper": "18703920729033609788484206971861389953987436823680949/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 14244,
+          "Hoeffding_n": 1401516,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 32468,
+          "Hoeffding_n": 5606060,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 77878,
+          "Hoeffding_n": 22424234,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "360319823024920307231371289/618970019642690137449562112",
+      "exact_pilot_mean_upper": "45039977878115038403921425/77371252455336267181195264",
+      "exact_pilot_variance_upper": "3453266200093514064578622096353677877927862065735419293/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_direct__budget_bias",
+      "law": "independent",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 568,
+          "Hoeffding_n": 1488,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 1396,
+          "Hoeffding_n": 5950,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 3696,
+          "Hoeffding_n": 23798,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "18021487132735863939340293/618970019642690137449562112",
+      "exact_pilot_mean_upper": "9010743566367931969670253/309485009821345068724781056",
+      "exact_pilot_variance_upper": "26409527552217788449382200046925680836471274698108305/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 5772,
+          "Hoeffding_n": 264246,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 12798,
+          "Hoeffding_n": 1056980,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 29568,
+          "Hoeffding_n": 4227914,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "272815033020481069869036209/618970019642690137449562112",
+      "exact_pilot_mean_upper": "272815033020481069869036337/618970019642690137449562112",
+      "exact_pilot_variance_upper": "1069042311368658824150930453821650004030794146167961075/382375596378158792295466470153226558998620943083896832",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 862,
+          "Hoeffding_n": 2596,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 2232,
+          "Hoeffding_n": 10378,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 6278,
+          "Hoeffding_n": 41512,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "968046810073966963002777/77371252455336267181195264",
+      "exact_pilot_mean_upper": "7744374480591735704022413/618970019642690137449562112",
+      "exact_pilot_variance_upper": "18438914322713268940518993635767738153889167315980033/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 14384,
+          "Hoeffding_n": 1430918,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 32778,
+          "Hoeffding_n": 5723670,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 78598,
+          "Hoeffding_n": 22894678,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "369318942200843240275258843/618970019642690137449562112",
+      "exact_pilot_mean_upper": "369318942200843240275258973/618970019642690137449562112",
+      "exact_pilot_variance_upper": "113322713940096026022790948213661949613390162033295743/47796949547269849036933308769153319874827617885487104",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "learned",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 558,
+          "Hoeffding_n": 1416,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 1374,
+          "Hoeffding_n": 5664,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 3648,
+          "Hoeffding_n": 22652,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "4951920516138299259858385/154742504910672534362390528",
+      "exact_pilot_mean_upper": "19807682064553197039433753/618970019642690137449562112",
+      "exact_pilot_variance_upper": "28245287184035522261156671575458853548252634739702409/1529502385512635169181865880612906235994483772335587328",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 5234,
+          "Hoeffding_n": 218736,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 11588,
+          "Hoeffding_n": 874944,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 26724,
+          "Hoeffding_n": 3499774,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "e6",
+      "exact_pilot_mean_lower": "17058282099282179402368501/38685626227668133590597632",
+      "exact_pilot_mean_upper": "17058282099282179402368509/38685626227668133590597632",
+      "exact_pilot_variance_upper": "2386256641008360759263463522065572694869304815135423/853516956201247304230951942306309283479064605097984",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 862,
+          "Hoeffding_n": 2594,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 2230,
+          "Hoeffding_n": 10370,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 6274,
+          "Hoeffding_n": 41476,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "7569281184563263790350365/618970019642690137449562112",
+      "exact_pilot_mean_upper": "3784640592281631895175281/309485009821345068724781056",
+      "exact_pilot_variance_upper": "2620525489115008451707579686207554164257412134811491/218500340787519309883123697230415176570640538905083904",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "metric": "mean",
+      "scenarios": [
+        {
+          "Bernstein_n": 14758,
+          "Hoeffding_n": 1497884,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 33668,
+          "Hoeffding_n": 5991534,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 80854,
+          "Hoeffding_n": 23966134,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    },
+    {
+      "baseline": "zero159",
+      "exact_pilot_mean_lower": "369501344260343298978652721/618970019642690137449562112",
+      "exact_pilot_mean_upper": "369501344260343298978652851/618970019642690137449562112",
+      "exact_pilot_variance_upper": "226607714654192251543632578937051985217188583052068519/95593899094539698073866617538306639749655235770974208",
+      "label": "teacher_occupancy_adam__budget_bias",
+      "law": "independent",
+      "metric": "calls",
+      "scenarios": [
+        {
+          "Bernstein_n": 558,
+          "Hoeffding_n": 1416,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1"
+        },
+        {
+          "Bernstein_n": 1374,
+          "Hoeffding_n": 5658,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/2"
+        },
+        {
+          "Bernstein_n": 3644,
+          "Hoeffding_n": 22630,
+          "current_passes_previous_even_fails": true,
+          "effect_fraction": "1/4"
+        }
+      ]
+    }
+  ],
+  "saved_world_members": 512,
+  "scenarios": [
+    {
+      "effect_fraction": "1",
+      "maximum_Hoeffding_planning_n": 1497884,
+      "maximum_empirical_Bernstein_planning_n": 14758,
+      "old_15_label_pipeline_linear_CPU_hours": 2.786623361557264
+    },
+    {
+      "effect_fraction": "1/2",
+      "maximum_Hoeffding_planning_n": 5991534,
+      "maximum_empirical_Bernstein_planning_n": 33668,
+      "old_15_label_pipeline_linear_CPU_hours": 6.357232371385687
+    },
+    {
+      "effect_fraction": "1/4",
+      "maximum_Hoeffding_planning_n": 23966134,
+      "maximum_empirical_Bernstein_planning_n": 80854,
+      "old_15_label_pipeline_linear_CPU_hours": 15.266949808602186
+    }
+  ],
+  "schema": "independent-saved-pilot-planning-review-v1"
+}

@@ -1,0 +1,139 @@
+{
+  "analysis_CPU_seconds": 3.2483684040000003,
+  "comparison_to_original": {
+    "minimum_calibration_error__compensated": {
+      "absolute_metric_errors_to_original": {
+        "equal_world_logit_MSE": 1.6940658945086007e-21,
+        "maximum_logit_error": 0.0
+      },
+      "exact_action_count_match": true
+    },
+    "minimum_calibration_error__permuted": {
+      "absolute_metric_errors_to_original": {
+        "equal_world_logit_MSE": 8.673617379884035e-19,
+        "maximum_logit_error": 0.0
+      },
+      "exact_action_count_match": true
+    },
+    "minimum_calibration_error__uncompensated": {
+      "absolute_metric_errors_to_original": {
+        "equal_world_logit_MSE": 4.336808689942018e-19,
+        "maximum_logit_error": 0.0
+      },
+      "exact_action_count_match": true
+    },
+    "minimum_error_within_numeric_radius__compensated": {
+      "absolute_metric_errors_to_original": {
+        "equal_world_logit_MSE": 1.6940658945086007e-21,
+        "maximum_logit_error": 0.0
+      },
+      "exact_action_count_match": true
+    },
+    "minimum_error_within_numeric_radius__permuted": {
+      "absolute_metric_errors_to_original": {
+        "equal_world_logit_MSE": 8.673617379884035e-19,
+        "maximum_logit_error": 0.0
+      },
+      "exact_action_count_match": true
+    },
+    "minimum_error_within_numeric_radius__uncompensated": {
+      "absolute_metric_errors_to_original": {
+        "equal_world_logit_MSE": 4.336808689942018e-19,
+        "maximum_logit_error": 0.0
+      },
+      "exact_action_count_match": true
+    }
+  },
+  "completed": true,
+  "historical_claim": "New explicitly pinned same-input replay plus independent reconstruction; not proof that the original run had these pins or statewise records",
+  "identities": {
+    "family": {
+      "bytes": 1633,
+      "sha256": "2631a6d8605d4fcdc5c8d0465f96e9afd10517cd4980d43543637345588de690"
+    },
+    "ordered_records_sha256": "99964229964c35d28a16a76f4870b3396bb3d5891b261afdb4d83ec47cf828b4",
+    "protocol": {
+      "bytes": 12194,
+      "sha256": "58f7340c0a2bf5b1a16bfe7a9a827204b606ca5557d0cfedcf81590afe3ecf88"
+    },
+    "records_manifest": {
+      "bytes": 15095,
+      "sha256": "d240742256c8c0a30ba2084e0d2e8098abcc4d08c186030a9dd41be3f83dde83"
+    },
+    "source_freeze": {
+      "bytes": 2996,
+      "sha256": "daa3fedc97d46ac85599d27611bcbbc472d02dc4b2c0bf81a989326add41170c"
+    },
+    "validation_RESULT": {
+      "bytes": 2971,
+      "sha256": "e6b997b3719a79c2a979443e556d07ea64726d87a0cb659000f2ba73a7c3f0f0"
+    }
+  },
+  "labels": [
+    "minimum_calibration_error__compensated",
+    "minimum_calibration_error__uncompensated",
+    "minimum_calibration_error__permuted",
+    "minimum_error_within_numeric_radius__compensated",
+    "minimum_error_within_numeric_radius__uncompensated",
+    "minimum_error_within_numeric_radius__permuted"
+  ],
+  "maximum_absolute_errors": {
+    "q": 0.0,
+    "raw4": 0.0
+  },
+  "models_including_original": 7,
+  "new_Actor_calls": 0,
+  "new_PMFS": 0,
+  "new_fits": 0,
+  "new_worlds": 0,
+  "original_edited_statewise_history_was_not_saved": true,
+  "physical_states": 14605,
+  "process_CPU_seconds": 3.432392805,
+  "schema": "actual-schur-independent-record-reconstruction-v1",
+  "state_model_checks": 102235,
+  "summaries": {
+    "minimum_calibration_error__compensated": {
+      "action_changes": 29,
+      "equal_world_logit_MSE": 8.566174156881457e-06,
+      "maximum_logit_error": 0.013139409774961253,
+      "states": 14605
+    },
+    "minimum_calibration_error__permuted": {
+      "action_changes": 680,
+      "equal_world_logit_MSE": 0.004731909026456828,
+      "maximum_logit_error": 0.13725414606075864,
+      "states": 14605
+    },
+    "minimum_calibration_error__uncompensated": {
+      "action_changes": 362,
+      "equal_world_logit_MSE": 0.0011796427547953851,
+      "maximum_logit_error": 0.06545766792882102,
+      "states": 14605
+    },
+    "minimum_error_within_numeric_radius__compensated": {
+      "action_changes": 29,
+      "equal_world_logit_MSE": 8.566174156881457e-06,
+      "maximum_logit_error": 0.013139409774961253,
+      "states": 14605
+    },
+    "minimum_error_within_numeric_radius__permuted": {
+      "action_changes": 680,
+      "equal_world_logit_MSE": 0.004731909026456828,
+      "maximum_logit_error": 0.13725414606075864,
+      "states": 14605
+    },
+    "minimum_error_within_numeric_radius__uncompensated": {
+      "action_changes": 362,
+      "equal_world_logit_MSE": 0.0011796427547953851,
+      "maximum_logit_error": 0.06545766792882102,
+      "states": 14605
+    }
+  },
+  "validation_output_bytes": 7616958,
+  "word_or_action_mismatches": {
+    "actions": 0,
+    "q_words": 0,
+    "raw4_words": 0
+  },
+  "worlds": 32
+}

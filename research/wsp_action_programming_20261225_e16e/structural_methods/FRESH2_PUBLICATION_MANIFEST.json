@@ -1,0 +1,53 @@
+{
+  "schema": "fresh-v2-independent-review-publication-manifest-v1",
+  "date": "2026-12-25",
+  "public_files": [
+    {
+      "file": "fresh_v2_result_review.py",
+      "bytes": 28220,
+      "sha256": "8d9d9c65974aafde9a8226f0e6683210e93f943e46ebc67623351fa2092d6809"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW_PREFLIGHT.json",
+      "bytes": 15195,
+      "sha256": "0c0800dee741303fbaccd811f4bab9fb2efefa9a5b44617a7cd0345480cd0e30"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW.json",
+      "bytes": 604491,
+      "sha256": "dae0095de64ead524e9a4ce0b4b60601e6b0823cb3306fb1eaf3e3ad930f9b86"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW.zh.md",
+      "bytes": 9303,
+      "sha256": "659a88f679fb2f676d2c8a6928475f18b0e389ad9db830a1d95098b2e648eccf"
+    },
+    {
+      "file": "FRESH2_RESULT_REVIEW_RECEIPT.json",
+      "bytes": 5261,
+      "sha256": "21d6fc4e703a988cd58b66fbac0eef77ec7dbf6b913aaef0484e5d1094e14f44"
+    }
+  ],
+  "reused_public_dependencies": [
+    {
+      "file": "regret_result_review.py",
+      "bytes": 33825,
+      "sha256": "b8ff22cb6afc30e41c29ea8a5fb1149ec4c201f7439d1a6121a045a4b296008d",
+      "modified": false
+    }
+  ],
+  "manifest_self_hash_omitted": true,
+  "exclusions": [
+    "All original per-world records and full PMFs",
+    "Raw action or parameter arrays, entropy and private input descriptors",
+    "BP training/evaluation artifacts",
+    "Any artifact outside this explicitly listed fresh-v2 review bundle"
+  ],
+  "scope": [
+    "Independent completed primary15-label review; 96 pooled one-sided comparisons unchanged.",
+    "No BP label, new sampling, Actor, PMF replay, training, bootstrap resampling or Git.",
+    "The missing pre-entropy ndu_ray_search/PROTOCOL.json pin is recorded without historical rewriting.",
+    "Existing global publication manifest and previous files remain unchanged."
+  ],
+  "publication_performed_by_sidecar": false
+}

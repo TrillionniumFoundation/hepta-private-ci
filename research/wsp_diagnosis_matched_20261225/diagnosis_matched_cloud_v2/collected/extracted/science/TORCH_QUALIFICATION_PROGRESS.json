@@ -1,0 +1,79 @@
+{
+  "qualified": false,
+  "failure": null,
+  "domains": [
+    {
+      "rows": [
+        0,
+        1
+      ],
+      "gradient_max_error": 8.881784197001252e-16,
+      "Adam_difference": 1.8526854844795106e-18,
+      "R": 0.005683860351404065,
+      "fit": {
+        "actual_updates": 16,
+        "zero_radius": false,
+        "lr": 5.6838603514040656e-05,
+        "optimizer": "torch.optim.Adam",
+        "parameter_domain": "D only; encoder/bias fixed",
+        "objective": "same F64 fixed quadratic",
+        "trace_not_selectable": [
+          {
+            "step": 1,
+            "loss": 4.604252983873307,
+            "norm": 0.005683860351398895
+          },
+          {
+            "step": 2,
+            "loss": 4.6042582857557175,
+            "norm": 0.005683860351398895
+          },
+          {
+            "step": 4,
+            "loss": 4.604278348837101,
+            "norm": 0.005683860351398895
+          },
+          {
+            "step": 8,
+            "loss": 4.604350843495088,
+            "norm": 0.005683860351398896
+          },
+          {
+            "step": 16,
+            "loss": 4.604587788581519,
+            "norm": 0.005683860351398897
+          }
+        ],
+        "momentum_preserved": true,
+        "CPU_seconds": 0.04554347699999983,
+        "wall_seconds": 0.29704420500002016,
+        "progress_callback_CPU_seconds_included": 0.028622045999998846,
+        "progress_callback_wall_seconds_included": 0.2589512639997338
+      }
+    }
+  ],
+  "real_model_calls": 0,
+  "real_updates": 0,
+  "synthetic_Torch_updates": 16,
+  "synthetic_NumPy_updates": 32,
+  "active": {
+    "rows": [
+      1
+    ],
+    "phase": "adam_update_complete",
+    "step": 16,
+    "actual_updates_completed": 16
+  },
+  "torch": "2.14.1+cpu",
+  "numpy": "2.4.6",
+  "python": "3.13.18",
+  "threads": 1,
+  "affinity": [
+    0
+  ],
+  "source_SHA256": {
+    "qualify_torch.py": "0f0a831b304502aad0f80c4d6ed8a4f91f19465aa7b5ccbb0bbf7bf91c71c60e",
+    "matched_core.py": "e099b9c0cc9e4a2e96bac9ed4befa2ff23e856364071fee8882be6bd717aa702",
+    "torch_baseline.py": "3dd0ef8ff90692047c1f8ea69625cd9035f8b570ea819d4417040e8871bacb7e"
+  }
+}

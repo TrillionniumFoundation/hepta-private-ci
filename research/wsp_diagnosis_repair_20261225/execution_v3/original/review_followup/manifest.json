@@ -1,0 +1,206 @@
+{
+  "code": {
+    "review_followup/panel.py": "1f72a2d5672a35702ae941c86c5e99f9827500fc386381b71218342e9e2aabfe",
+    "review_followup/methods.py": "4eb64ef631042ec4c9ab6a6c2401a1dbba57d2774272fc1aadd55f1d555450d2",
+    "review_followup/selfcheck.py": "e0892acc762f6b8aef089202420db06331750ce099686390f7a7086c6558cdf6",
+    "review_followup/config.json": "2df7d13eeb030b235ddd087d763e2dd34138b31afb71b48c63a131aa73224b3b",
+    "confirmatory/baselines.py": "1f65ec62087f322473ecd35312ae6f99f7d7687d4b2bbbaaf46e9760389c882d",
+    "confirmatory/baseline_config.json": "e6c9bb6e203d784bded0944332a0baf2294d67e91c699578b13451536c66e4d7",
+    "harness.py": "0a5287e1e642b46f54bb67b3cad66d9f934a865344267255da27dcc008d4d690",
+    "train_small_models.py": "e8ef50ecc916e0372fe83724c0bae252dfe6c6da20de115b5873b42b37ce65e5",
+    "finetune_mlp32.py": "3dcd0436de72a0c07979b1be4e713108e66dfd27cb83c1227189801ce1d9f565",
+    "confirmatory/prepare.py": "ff241d7109c732cb07fac024987b81c0cf180846c89b7891496d38f444b34caf",
+    "manuscript_checks/fine_tuning/plan.json": "259408971039587048cc838fc6485797662044efdfa4730db9d91999fcdcbb23"
+  },
+  "input_hashes": {
+    "harness_private/manifest.json": "8ff293fd25a220c2a86378d61dcd0622b7ed264bc99a6358efe319ab032785bd",
+    "harness_private/repair.npz": "7acb80b74e866753d5a6fb15219b596480fc17bf04b1758e8e6fb2ece7dba3f8",
+    "data/MNIST/raw/train-images-idx3-ubyte": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
+    "fashion_panel/private/manifest.json": "f91dab47e76544f8e7b059b9b6a1bc205c7c1635cb5b9e1849eff4195b7986ef",
+    "fashion_panel/private/repair.npz": "f5e8278077fd7a381f7b13d968a377afba76fb0ed4bbbc648d70b0fd56753830",
+    "data/FashionMNIST/raw/train-images-idx3-ubyte": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+    "data/FashionMNIST/raw/train-labels-idx1-ubyte": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+    "data/FashionMNIST/raw/t10k-images-idx3-ubyte": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+    "data/FashionMNIST/raw/t10k-labels-idx1-ubyte": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+  },
+  "runtime": {
+    "torch": "2.6.0+cu118",
+    "scipy": "1.13.1",
+    "numpy": "1.26.4",
+    "cpu": true
+  },
+  "settings": {
+    "adam": {
+      "epochs": 1000,
+      "candidate_epochs": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100,
+        300,
+        1000
+      ],
+      "early_stopping": false,
+      "optimizer": "torch.optim.Adam defaults",
+      "loss": "cross_entropy over all 200 repair examples",
+      "batch_size": 50,
+      "learning_rate": 0.001,
+      "batch_seed": 20261118,
+      "seed": 42,
+      "cpu_threads": 4
+    },
+    "strengths": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "direction_order": [
+      "ridge",
+      "pinv"
+    ],
+    "retention_tolerance": 0.02,
+    "validation_budget": 10,
+    "constraint": {
+      "solver": "scipy.optimize.minimize SLSQP",
+      "ftol": 1e-10,
+      "maxiter": 750,
+      "lambda_floor": 1e-08,
+      "lambda_scale": 0.01,
+      "epsilon_max": 0.0001,
+      "solver_violation_tolerance": 1e-08,
+      "serialized_violation_tolerance": 1e-05
+    },
+    "diagnosis": "lowest source recall on labeled repair examples, tie by lowest class index",
+    "selection": "maximum admissible balanced accuracy, then minimum update L2 norm, then earlier evaluation order",
+    "fallback": "unchanged source",
+    "raw_if_no_admissible": "highest scoring valid changed candidate under the same tie-breaks, marked diagnostic",
+    "analytical_math": "copied factorization from confirmatory.baselines and verified against its implementation"
+  },
+  "historical_adam_settings": {
+    "seed": 42,
+    "batch_seed": 20261118,
+    "epochs": 1000,
+    "batch_size": 50,
+    "learning_rate": 0.001,
+    "validation_fraction": 0.1,
+    "keep_fraction_by_digit": {
+      "7": 1.0
+    },
+    "cpu_threads": 4,
+    "training_split": "repair",
+    "validation_every": 1,
+    "early_stopping_patience": 100
+  },
+  "historical_analytical": {
+    "margin": 3.0,
+    "pinv_rtol": 1e-05,
+    "precision": "float32",
+    "repair_only_abstain": "candidate repair balanced accuracy must strictly improve and no originally correct repair example may become wrong",
+    "ridge_factor": 1.0,
+    "source_action_indices": [
+      5,
+      7,
+      8
+    ],
+    "source_trace": "astra_results/runs/novalidation__mlp32__7_1pct_no_bias__dataset_known/record.json",
+    "validation_assisted_candidates": [
+      "source",
+      "ridge",
+      "pinv"
+    ],
+    "validation_calls": 3,
+    "validation_selection": "highest balanced validation accuracy among candidates with no per-class recall loss greater than 0.02, ties prefer source then ridge then pinv; accept only strictly positive gain"
+  },
+  "cases": [
+    {
+      "id": "MNIST_7_1001",
+      "dataset": "MNIST",
+      "seed": 1001,
+      "target": 7,
+      "source": "confirmatory/checkpoints/1001/US1/model.pt",
+      "source_sha256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11",
+      "historical_case": "s1001_A"
+    },
+    {
+      "id": "MNIST_7_2002",
+      "dataset": "MNIST",
+      "seed": 2002,
+      "target": 7,
+      "source": "confirmatory/checkpoints/2002/US1/model.pt",
+      "source_sha256": "f28ef14fd9193f98105d89094109806552e795005837672c96272db40044883d",
+      "historical_case": "s2002_A"
+    },
+    {
+      "id": "MNIST_7_3003",
+      "dataset": "MNIST",
+      "seed": 3003,
+      "target": 7,
+      "source": "confirmatory/checkpoints/3003/US1/model.pt",
+      "source_sha256": "d830c70de37c5ba3bbe5e23e5fbf23b9f032b5ae70963ed23de2e5cf50ca1098",
+      "historical_case": "s3003_A"
+    },
+    {
+      "id": "FashionMNIST_9_1001",
+      "dataset": "Fashion-MNIST",
+      "seed": 1001,
+      "target": 9,
+      "source": "fashion_panel/checkpoints/1001/US1_9/model.pt",
+      "source_sha256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc",
+      "historical_case": "s1001_A9"
+    },
+    {
+      "id": "FashionMNIST_9_2002",
+      "dataset": "Fashion-MNIST",
+      "seed": 2002,
+      "target": 9,
+      "source": "fashion_panel/checkpoints/2002/US1_9/model.pt",
+      "source_sha256": "84b38bc9b5f34ea605715a81eeef526ac16bfeb837f4cf0b308f4de8af4885ea",
+      "historical_case": "s2002_A9"
+    },
+    {
+      "id": "FashionMNIST_9_3003",
+      "dataset": "Fashion-MNIST",
+      "seed": 3003,
+      "target": 9,
+      "source": "fashion_panel/checkpoints/3003/US1_9/model.pt",
+      "source_sha256": "94de707094e277587cf8ec514a5868861355f98c6bc0c27716275659846cc1b2",
+      "historical_case": "s3003_A9"
+    },
+    {
+      "id": "FashionMNIST_2_1001",
+      "dataset": "Fashion-MNIST",
+      "seed": 1001,
+      "target": 2,
+      "source": "fashion_panel/checkpoints/1001/US1_2/model.pt",
+      "source_sha256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433",
+      "historical_case": "s1001_A2"
+    },
+    {
+      "id": "FashionMNIST_2_2002",
+      "dataset": "Fashion-MNIST",
+      "seed": 2002,
+      "target": 2,
+      "source": "fashion_panel/checkpoints/2002/US1_2/model.pt",
+      "source_sha256": "8c40fd4a4784cfe5cb7b51ef74f7a38dd8e91fe2ad01e6d8be32de452b509059",
+      "historical_case": "s2002_A2"
+    },
+    {
+      "id": "FashionMNIST_2_3003",
+      "dataset": "Fashion-MNIST",
+      "seed": 3003,
+      "target": 2,
+      "source": "fashion_panel/checkpoints/3003/US1_2/model.pt",
+      "source_sha256": "51e5f708195c5f5cf42a22c4dc7e40b4efeb2c5d6c75430d71e715b88ed9cc88",
+      "historical_case": "s3003_A2"
+    }
+  ],
+  "unit": "existing checkpoint, paired",
+  "design": "review-motivated existing-panel comparison"
+}

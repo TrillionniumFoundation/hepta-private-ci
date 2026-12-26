@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.wsp.same_primary_direct_cost.v1",
+  "frozen_at_utc": "2026-12-25T14:40:48.732905+00:00",
+  "post_PGD_outcome_revision": true,
+  "reason": "Resolve hardware confound in actual direct-vs-strong-gradient cost comparison. Original NumPy PGD result and exact audit already complete and backed up; this adds only one six-solve cost recomputation.",
+  "NumPy_PGD_source_freeze_SHA256": "543e1e4e36eec9a9eaf1b732cb87d3f891a1201ca886e83e7fb2c470eb5a1ca1",
+  "prior_PGD_result_SHA256": {
+    "RUN_RECEIPT.json": "3b22429048d159a753509e1b8f14718b4fc473329a9d0b8e0650095596018c82",
+    "RESULT.json": "01efcc311d71476b4cff23674f125c08199a57803429e138dbd42e669cde6689",
+    "CACHED_QUALITY.json": "a6d515ea33dd9ca97f02e3432abfc2fba4e1d8396b433cffd1da2c1fc98ace5b",
+    "CANDIDATE_SEAL.json": "f5245bbc9a84ca9b8e245b455a05a54715644fb846cb74b53762608ed23c836c",
+    "MNIST_7_1001/full_NumPy_PGD.npz": "1fdcc7ce785750479590b626098696dc57d9518e48bbd117c84714a1ba5729a3",
+    "MNIST_7_1001/full_NumPy_PGD_full_state.npz": "8936f2629b60a8aa8cb754456fd8b1a4b0144100cb0073ffcd39ca2638e29240",
+    "MNIST_7_1001/row_NumPy_PGD.npz": "65f0df3ab767f2cb8210e188d2567497bde26df336f6ebd86065e4c4549dd8dc",
+    "MNIST_7_1001/row_NumPy_PGD_full_state.npz": "fe098da3c6104e0cc9ca4ce672c2e2877d889daad8e9a3f2120cd9f4e0365ee2",
+    "FashionMNIST_9_1001/full_NumPy_PGD.npz": "bc2e51f7b21e1af8e0b9d666f8ce5063cb08f0a437e20d4eaeb5ce81bcfabac4",
+    "FashionMNIST_9_1001/full_NumPy_PGD_full_state.npz": "6c6b14d9170ec340a1836db5f29f86821ad53f7b2d18eb6baf7a924500a89653",
+    "FashionMNIST_9_1001/row_NumPy_PGD.npz": "cedfc7b6e6479735d7a3edf126c8e0d44d1499a93611733b8408f35d5e2aebd6",
+    "FashionMNIST_9_1001/row_NumPy_PGD_full_state.npz": "6590389450571ccc40f8d562ee1dc3f5b87192b537e075747c31aa1104b32025",
+    "FashionMNIST_2_1001/full_NumPy_PGD.npz": "dea290f0fd1410118724dcb86d116fb1441e9e023e60f9a51e84bc3fea32e076",
+    "FashionMNIST_2_1001/full_NumPy_PGD_full_state.npz": "658da3d2692c396ee9a1db668f3aa56923067dfcf49e893e57922468cc4eed3e",
+    "FashionMNIST_2_1001/row_NumPy_PGD.npz": "196d0ac6733adb813a5c75dfeb4f9bc2f4f5dcb2d474858442e71e33cdd7162e",
+    "FashionMNIST_2_1001/row_NumPy_PGD_full_state.npz": "6afef81d93ba4725957af8e40f715ed7084b064147fa120a7851708d0736c220"
+  },
+  "cases_order": [
+    "MNIST_7_1001",
+    "FashionMNIST_9_1001",
+    "FashionMNIST_2_1001"
+  ],
+  "domain_order": [
+    "full320",
+    "diagnosed_row32"
+  ],
+  "solver": "Exactly frozen matched_core.direct_solve, same G/N/R, <=96 multiplier bisection iterations, original final radial inward guard; no extra variants",
+  "direct_solves": 6,
+  "new_optimizer_updates": 0,
+  "new_model_calls": 0,
+  "new_test_array_reads": 0,
+  "same_continuous_radius": "Same binary64 R and exact physical-cap squared as PGD and v2",
+  "source_params": "Same public checkpoints, all four tensors; only existing head domain editable, bias/encoder frozen",
+  "environment": "Same primary Python3.12.16 NumPy2.3.5, affinity to minimum allowed CPU, all five BLAS thread variables1, nice10, CPU500/550, wall540,AS1536MiB",
+  "thread_variables": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "BLIS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "qualification": "Source/environment/all input hashes and exact-H/T identity before solves. Each solve independently checked against exact objective and residual-corrected lower bound, exact cap and F32 storage. No new synthetic gradient qualification or original Torch execution.",
+  "quality_gate": "Full four-tensor raw-byte equality to both the retained same-domain direct state and completed NumPy PGD state required for existing F32 cache reuse. Otherwise quality unknown. No new inference, dataset access, selection, or tolerance change.",
+  "menu": "Original source/final validation menu and old choices unchanged; this cost revision has zero new validation or test array reads.",
+  "costs": "Raw direct_solve CPU/wall separated from common exact G/N and input preparation, exact objective/norm and identity verification, save/reload, environment/import/glue. Compare raw solver with separately reported PGD explicit-gradient, Fraction projection and per-step durable IO; no universal speedup claim.",
+  "failure": "Stop at first failure, preserve started/completed counts and bytes; no retry.",
+  "solves_before_freeze": 0
+}

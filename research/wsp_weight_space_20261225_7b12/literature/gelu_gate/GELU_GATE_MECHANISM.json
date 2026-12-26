@@ -1,0 +1,267 @@
+{
+  "schema": "hepta-gelu-gate-mechanism.v1",
+  "author_commit": "1f44b6601aeb2d0ec9925ca657f2b51bed5e1c0b",
+  "source": {
+    "template": {
+      "bytes": 9376,
+      "sha256": "626f87145429cdf5b4f73c3c1dc7402b28d6e39773194878dc183b4da575353e",
+      "git_blob": "4462a127e6f8f4fda8f0ba89bbb1b48c20adf3a8"
+    },
+    "fragment": {
+      "bytes": 114,
+      "sha256": "cbf5ccc7986f1828c56b561abe77339388c86eb305e57e91896de87726ea06e4",
+      "git_blob": "d734d3e35c424321ce42df51277af594a45c4e09"
+    }
+  },
+  "own_source": {
+    "bytes": 8782,
+    "sha256": "fe7226abf58aa59dfcbfa751b23fe9834584f0eaae1e700c6ddc6671fcaa0728",
+    "git_blob": "54236671524da91699a78a334fc9b03319efd60d"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "K": 3.0,
+  "gates": [
+    {
+      "kind": "author_tanh",
+      "points": [
+        -8.0,
+        -4.0,
+        -2.0,
+        -0.75,
+        0.0,
+        0.75,
+        1.5,
+        2.25,
+        3.0,
+        3.75,
+        5.0,
+        7.0,
+        11.0
+      ],
+      "normalized_values": [
+        0.0,
+        -2.3415316063387277e-05,
+        -0.01513402557753507,
+        -0.056606730920646,
+        0.0012124640272576648,
+        0.20238729502096964,
+        0.5,
+        0.7976127049790303,
+        0.9987875359727423,
+        1.056606730920646,
+        1.0151340255775352,
+        1.0000234153160632,
+        1.0
+      ],
+      "observed_grid_min": -0.056608274617489435,
+      "observed_grid_max": 1.0566082746174894,
+      "observed_negative_count": 7181,
+      "observed_above_one_count": 7101
+    },
+    {
+      "kind": "exact_erf",
+      "points": [
+        -8.0,
+        -4.0,
+        -2.0,
+        -0.75,
+        0.0,
+        0.75,
+        1.5,
+        2.25,
+        3.0,
+        3.75,
+        5.0,
+        7.0,
+        11.0
+      ],
+      "normalized_values": [
+        -1.658922819805097e-15,
+        -4.222831945793055e-05,
+        -0.015166276879499665,
+        -0.05654631648771604,
+        0.0013498980316300933,
+        0.20251151639706647,
+        0.5,
+        0.7974884836029336,
+        0.9986501019683699,
+        1.056546316487716,
+        1.0151662768794996,
+        1.0000422283194579,
+        1.0000000000000018
+      ],
+      "observed_grid_min": -0.056547847387511,
+      "observed_grid_max": 1.0565478473875107,
+      "observed_negative_count": 11993,
+      "observed_above_one_count": 8285
+    }
+  ],
+  "tail_checks": [
+    {
+      "kind": "author_tanh",
+      "margin": 1.0,
+      "real_tail_bound": 0.18885950238728355,
+      "observed_grid_tail_max": 0.15873776344353097
+    },
+    {
+      "kind": "author_tanh",
+      "margin": 2.0,
+      "real_tail_bound": 0.0464571610071432,
+      "observed_grid_tail_max": 0.04540207673260577
+    },
+    {
+      "kind": "author_tanh",
+      "margin": 4.0,
+      "real_tail_bound": 7.02471818396621e-05,
+      "observed_grid_tail_max": 7.024594819016183e-05
+    },
+    {
+      "kind": "author_tanh",
+      "margin": 6.0,
+      "real_tail_bound": 8.439646700881023e-11,
+      "observed_grid_tail_max": 8.43964897967453e-11
+    },
+    {
+      "kind": "exact_erf",
+      "margin": 1.0,
+      "real_tail_bound": 0.24210455474490825,
+      "observed_grid_tail_max": 0.1585285689641247
+    },
+    {
+      "kind": "exact_erf",
+      "margin": 2.0,
+      "real_tail_bound": 0.0539924532327028,
+      "observed_grid_tail_max": 0.045498830638498994
+    },
+    {
+      "kind": "exact_erf",
+      "margin": 4.0,
+      "real_tail_bound": 0.00013383023489960577,
+      "observed_grid_tail_max": 0.00012668495837379166
+    },
+    {
+      "kind": "exact_erf",
+      "margin": 6.0,
+      "real_tail_bound": 6.075882850851263e-09,
+      "observed_grid_tail_max": 5.9195262025468764e-09
+    }
+  ],
+  "compiled_MLPs": [
+    {
+      "kind": "author_tanh",
+      "cohorts": [
+        {
+          "cohort": "protected",
+          "rows": 64,
+          "real_preactivation_margin": 4.006317804205889,
+          "formula_replay_max_error": 4.0239994225210046e-17,
+          "max_error_from_ideal_shift": 9.503032738750194e-06,
+          "max_real_bound": 1.3584727593742699e-05,
+          "old_mean_fold_max_residual": 9.523739704743684e-06,
+          "finite_sample_logit_bound_checked": true,
+          "protected_decisions_with_margin_bound": 64,
+          "observed_parent_decisions_unchanged": 64
+        },
+        {
+          "cohort": "affected",
+          "rows": 64,
+          "real_preactivation_margin": 5.029567018102782,
+          "formula_replay_max_error": 1.1102230246251565e-16,
+          "max_error_from_ideal_shift": 2.6748863303519e-05,
+          "max_real_bound": 2.6751989154858487e-05,
+          "old_mean_fold_max_residual": 2.674886330349138e-05,
+          "finite_sample_logit_bound_checked": true,
+          "protected_decisions_with_margin_bound": null,
+          "observed_parent_decisions_unchanged": 53
+        }
+      ],
+      "changed_tensors": {
+        "w1": {
+          "changed_entries": 10,
+          "relative_frobenius": 4.823501202038391,
+          "update_rank": 2
+        },
+        "b1": {
+          "changed_entries": 2,
+          "relative_frobenius": 7.6238454857276095,
+          "update_rank": null
+        },
+        "w2": {
+          "changed_entries": 6,
+          "relative_frobenius": 0.15836114565274434,
+          "update_rank": 2
+        },
+        "b2": {
+          "changed_entries": 3,
+          "relative_frobenius": 2.9831287960011067e-05,
+          "update_rank": null
+        }
+      },
+      "f32_vs_f64_protected_output_max_abs": 3.169699902549894e-08,
+      "float_bounds_scope": "Analytic inequalities concern real GELU; F64 checked with stated tolerance; F32 difference observed separately",
+      "gradient_updates": 0,
+      "actual_checkpoint_forwards": 0,
+      "author_model_quality_reproduced": false
+    },
+    {
+      "kind": "exact_erf",
+      "cohorts": [
+        {
+          "cohort": "protected",
+          "rows": 64,
+          "real_preactivation_margin": 4.006317804205889,
+          "formula_replay_max_error": 3.945818281489433e-17,
+          "max_error_from_ideal_shift": 9.438682919665764e-06,
+          "max_real_bound": 1.7739915684629915e-05,
+          "old_mean_fold_max_residual": 9.523650102089142e-06,
+          "finite_sample_logit_bound_checked": true,
+          "protected_decisions_with_margin_bound": 64,
+          "observed_parent_decisions_unchanged": 64
+        },
+        {
+          "cohort": "affected",
+          "rows": 64,
+          "real_preactivation_margin": 5.029567018102782,
+          "formula_replay_max_error": 1.1102230246251565e-16,
+          "max_error_from_ideal_shift": 2.6751245873507523e-05,
+          "max_real_bound": 2.6772609943713704e-05,
+          "old_mean_fold_max_residual": 2.6751245873482468e-05,
+          "finite_sample_logit_bound_checked": true,
+          "protected_decisions_with_margin_bound": null,
+          "observed_parent_decisions_unchanged": 53
+        }
+      ],
+      "changed_tensors": {
+        "w1": {
+          "changed_entries": 10,
+          "relative_frobenius": 4.823501202038391,
+          "update_rank": 2
+        },
+        "b1": {
+          "changed_entries": 2,
+          "relative_frobenius": 7.6238454857276095,
+          "update_rank": null
+        },
+        "w2": {
+          "changed_entries": 6,
+          "relative_frobenius": 0.15836114565274434,
+          "update_rank": 2
+        },
+        "b2": {
+          "changed_entries": 3,
+          "relative_frobenius": 2.983097929001269e-05,
+          "update_rank": null
+        }
+      },
+      "f32_vs_f64_protected_output_max_abs": 2.9613188179400396e-08,
+      "float_bounds_scope": "Analytic inequalities concern real GELU; F64 checked with stated tolerance; F32 difference observed separately",
+      "gradient_updates": 0,
+      "actual_checkpoint_forwards": 0,
+      "author_model_quality_reproduced": false
+    }
+  ],
+  "scope": "Synthetic mechanism and algebra qualification; no ImageNet reproduction, no Hepta quality result",
+  "CPU_seconds": 0.010895074000000005,
+  "wall_seconds": 0.01112770100007765
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.wsp.inward_projection_error_readonly_protocol.v1",
+  "frozen_at_utc": "2026-12-25T15:12:27.319232+00:00",
+  "quantized_result_SHA256": "04420441c254ebd88a94f70284842490ed9f1939cdf50a03888164930158a9da",
+  "quantized_protocol_SHA256": "aa4324f207c6fdb088c9070321eefb85ec8c676c9977fad9d57aaa1183d8a44d",
+  "bounds_source_SHA256": "896ec707ec545e3f239397f3b6b5378a64e336a80840c87d43ff5dc474d92ac8",
+  "metadata_SHA256": {
+    "MNIST_7_1001": {
+      "full": "5aec7e8dc003ac233ab1569cdf8f0ecd65d3bc30b09eadc7ebe4c5aaea24d845",
+      "row": "1f9f8c1228facd756ad69ea6ae43c2a7bd8884bdee8c9a684ef95c409692db0d"
+    },
+    "FashionMNIST_9_1001": {
+      "full": "cd1e1c96e8985234aadf7146d31cd1fcf0d3cb9b41bfe535991e5c3d205f0495",
+      "row": "375f17508cffab777f659bbd4c67e02f238fc175688598bcddefd8f9fa9037d3"
+    },
+    "FashionMNIST_2_1001": {
+      "full": "aea02b20e300cf75905a228681737c6f92d9acc4dc296fcaf9c5e8f2bc0613bf",
+      "row": "3cf6fbe223930e149c0f32a7ccca1f76538de57b3c2075bda0c759423b41210b"
+    }
+  },
+  "radius": {
+    "MNIST_7_1001": 0.018536309135928266,
+    "FashionMNIST_9_1001": 0.012776222811264858,
+    "FashionMNIST_2_1001": 0.01898250999609946
+  },
+  "source_projector_SHA256": "28113ad6f7389932745e166211b55a7f6d8310e227d5049158a8179f4dc68b65",
+  "source_fit_SHA256": "b670c31a8fbbdedefc62bdd9af25d3f085e60bdaf7fc15a4d716efb979f486cc",
+  "fixed_sqrt_fractional_bits": 192,
+  "new_optimizer_updates": 0,
+  "new_model_calls": 0,
+  "new_vendor_primitive_calls": 0,
+  "new_weight_array_reads": 0,
+  "new_gradient_evaluations": 0,
+  "scope": "Only the projection-component perturbation of the already completed six runs; exact retained scalar minima and contraction bounds. No total F64 trajectory or earlier stopping claim.",
+  "floating_assumptions": "IEEE RNE binary64 multiplication, gradual underflow, finite range. Does not independently prove historical hardware rounding mode.",
+  "failure": "Preserve failure; do not change norm guards, bounds, source, inputs, candidates or iterations."
+}

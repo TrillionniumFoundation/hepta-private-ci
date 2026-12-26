@@ -1,0 +1,12 @@
+{
+  "schema": "heptatrader.wsp.diagnosis_repair.local_audit_failure.v1",
+  "phase": "Local Python3.12 default AST dump comparison against cloud Python3.13 default AST dump",
+  "outcome": "AssertionError before any output manifest was written",
+  "model_calls": 0,
+  "optimizer_updates": 0,
+  "source_or_result_modified": false,
+  "cause": "CPython3.13 adds show_empty=False by default and omits empty optional fields; CPython3.12 default dumps them. CONFIG and string assignments matched while15 function/class nodes did not.",
+  "reference": "https://github.com/python/cpython/blob/v3.13.0/Lib/ast.py",
+  "Git_blob_sha1": "d7e51aba5957062a0c2adaf9ee334a8d0bbe80a1",
+  "resolution": "Use a separately recorded formatter for the actual3.13 default syntax, then require exact equality of all18 SHA hashes; no scientific AST edit."
+}

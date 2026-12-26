@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.wsp.quantized_stop_readonly_protocol.v1",
+  "frozen_at_utc": "2026-12-25T15:04:26.179010+00:00",
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "row": 7,
+      "R": 0.018536309135928266,
+      "H_SHA256": "ae4ce45a33ad49a777659d0ba1f01fdd39997d84fbbafb48860ceee349a5556d",
+      "T_SHA256": "5b68340393162bb3f460d40b91f5c4f888f681d9dad68873697f6faca13af241",
+      "candidate_SHA256": {
+        "full": "1fdcc7ce785750479590b626098696dc57d9518e48bbd117c84714a1ba5729a3",
+        "row": "65f0df3ab767f2cb8210e188d2567497bde26df336f6ebd86065e4c4549dd8dc"
+      },
+      "metadata_SHA256": {
+        "full": "5aec7e8dc003ac233ab1569cdf8f0ecd65d3bc30b09eadc7ebe4c5aaea24d845",
+        "row": "1f9f8c1228facd756ad69ea6ae43c2a7bd8884bdee8c9a684ef95c409692db0d"
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "row": 9,
+      "R": 0.012776222811264858,
+      "H_SHA256": "9fcb720768297a43c8af4ecf230441d2346c0e709925dd901fd248a2403d37ce",
+      "T_SHA256": "3cd4fea0f2e27d155d613ff1870390ec6635e2c091bf11482f88a0ced154ac58",
+      "candidate_SHA256": {
+        "full": "bc2e51f7b21e1af8e0b9d666f8ce5063cb08f0a437e20d4eaeb5ce81bcfabac4",
+        "row": "cedfc7b6e6479735d7a3edf126c8e0d44d1499a93611733b8408f35d5e2aebd6"
+      },
+      "metadata_SHA256": {
+        "full": "cd1e1c96e8985234aadf7146d31cd1fcf0d3cb9b41bfe535991e5c3d205f0495",
+        "row": "375f17508cffab777f659bbd4c67e02f238fc175688598bcddefd8f9fa9037d3"
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "row": 2,
+      "R": 0.01898250999609946,
+      "H_SHA256": "20e6e5a1058ecc27fe24be9ede36f6722632fe5101a964680642cad529af6a4b",
+      "T_SHA256": "e87313d24f990d2789d80f70e9106c842b78a73c0f25237ce16632d50860f8af",
+      "candidate_SHA256": {
+        "full": "dea290f0fd1410118724dcb86d116fb1441e9e023e60f9a51e84bc3fea32e076",
+        "row": "196d0ac6733adb813a5c75dfeb4f9bc2f4f5dcb2d474858442e71e33cdd7162e"
+      },
+      "metadata_SHA256": {
+        "full": "aea02b20e300cf75905a228681737c6f92d9acc4dc296fcaf9c5e8f2bc0613bf",
+        "row": "3cf6fbe223930e149c0f32a7ccca1f76538de57b3c2075bda0c759423b41210b"
+      }
+    }
+  ],
+  "prior_scalar_result_SHA256": "e598fa9b7bc02bc42e7190da5699bf3b9ad9f69fa82d9cb714643730b836c79e",
+  "prior_scalar_freeze_SHA256": "07f8b6e2b7c2a4e2c621ab3a348d684bfe356bcb23424095e867293e4c91f16f",
+  "statistics_helper_SHA256": "43a708fb6c18df90f5b0cb15fd5245a2a22116969869780c72c7d96c9963dbea",
+  "fixed_sqrt_fractional_bits": 192,
+  "oracle": "No direct candidate or multiplier is input to distance or cell proof. Reuse sealed exact PGD gradient scalar records.",
+  "assumptions": "Exact PSD Gram from frozen H, active-radius condition, eta Gram Frobenius bound, actual D feasible, IEEE round-to-nearest binary64 then binary32 with explicit two-rounding margin, finite checked range.",
+  "candidate_source": "Only original six step1024 PGD states; no intermediate vector or new candidate",
+  "stopping_epsilon": null,
+  "cadence": null,
+  "new_optimizer_updates": 0,
+  "new_model_calls": 0,
+  "new_direct_solves": 0,
+  "new_test_array_reads": 0,
+  "reused_scalar_sets": 6,
+  "new_exact_gradient_evaluations": 0,
+  "new_exact_Gram_N_rebuilds": 3,
+  "failure": "Record cell proof false/unsupported without changing precision, margin, radius, step or candidate; failed mathematical preconditions stop the audit."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "heptatrader.wsp.looped_maze.protocol_wording_erratum.v1",
+  "at_utc": "2026-12-25T11:44:29.880495+00:00",
+  "original_protocol_sha256": "fe1dea3a3586353253047c292f372934a26f8a602e5cdb4ebe24a907fd90612f",
+  "frozen_source_unchanged": true,
+  "observation_phase": "Original frozen execution completed before this durable erratum; outcomes partly observed, no input or algorithm change",
+  "completed_solver_calls_at_record": 140,
+  "wording": "protocol primary_inputs.generator says exactly n seeded wall openings",
+  "implementation": "There are exactly n seeded assignments of a random interior cell to space. A draw may repeat a coordinate or select an already open cell; it does not guarantee n distinct newly opened walls.",
+  "consequence": "All twelve maze bytes and independent oracles were persisted before first inference. No result-driven resampling or replacement occurred. Report actual deterministic generator and input hash; do not claim n distinct openings.",
+  "scientific_reruns": 0,
+  "input_identity_sha256": "1a2eb543a6076fdbfca3f3a44f6f01b8cc2928ccea5e87737139f132fbafcf25"
+}

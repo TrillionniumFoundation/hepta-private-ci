@@ -1,0 +1,355 @@
+{
+  "schema": "heptatrader.wsp.matched.public.control.v2",
+  "request_id": "wsp25-7b12-diagnosis-matched-v2",
+  "request_digest": "fd15d7f95247c989ac9204f009daafa93c126588fca61781d4e88fe37f88c3ed",
+  "provider": "colab",
+  "account_alias": "qiqian",
+  "provider_job_id": "b25bd848-94ee-4f3f-9d0c-1029be5f8e21",
+  "state": "COLLECTED",
+  "created_at": "2026-12-25T13:46:44.991872+00:00",
+  "updated_at": "2026-12-25T13:52:54.890949+00:00",
+  "readiness": [
+    {
+      "provider": "kaggle",
+      "account": "qiqian",
+      "observed_at": "2026-12-25T13:43:20.496418+00:00",
+      "completed_at": "2026-12-25T13:43:22.453060+00:00",
+      "authenticated": false,
+      "ready": false,
+      "active_runtime_count": null,
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "account": "sunfo",
+      "observed_at": "2026-12-25T13:43:20.496712+00:00",
+      "completed_at": "2026-12-25T13:43:22.896998+00:00",
+      "authenticated": false,
+      "ready": false,
+      "active_runtime_count": null,
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "kaggle",
+      "account": "tomas",
+      "observed_at": "2026-12-25T13:43:20.496987+00:00",
+      "completed_at": "2026-12-25T13:43:22.471610+00:00",
+      "authenticated": false,
+      "ready": false,
+      "active_runtime_count": null,
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    {
+      "provider": "colab",
+      "account": "sunfo",
+      "observed_at": "2026-12-25T13:43:23.218037+00:00",
+      "completed_at": "2026-12-25T13:43:49.241483+00:00",
+      "authenticated": true,
+      "ready": false,
+      "active_runtime_count": 1,
+      "blockers": [
+        "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+      ]
+    },
+    {
+      "provider": "colab",
+      "account": "qiqian",
+      "observed_at": "2026-12-25T13:45:36.174429+00:00",
+      "completed_at": "2026-12-25T13:45:52.342839+00:00",
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": []
+    },
+    {
+      "provider": "colab",
+      "account": "tomas",
+      "observed_at": "2026-12-25T13:45:47.784748+00:00",
+      "completed_at": "2026-12-25T13:46:07.380589+00:00",
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "blockers": []
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-25T13:46:44.991886+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-25T13:47:33.345250+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-25T13:47:39.771189+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-25T13:47:57.264570+00:00",
+      "event": "effect_response_received",
+      "stage": "allocate"
+    },
+    {
+      "at": "2026-12-25T13:47:57.269070+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-25T13:48:16.560151+00:00",
+      "event": "effect_response_received",
+      "stage": "bind"
+    },
+    {
+      "at": "2026-12-25T13:48:16.564140+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-25T13:48:17.918428+00:00",
+      "event": "effect_response_received",
+      "stage": "submit_local"
+    },
+    {
+      "at": "2026-12-25T13:48:17.927162+00:00",
+      "event": "adapter_job_bound"
+    },
+    {
+      "at": "2026-12-25T13:48:17.929565+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-25T13:51:07.354308+00:00",
+      "event": "effect_response_received",
+      "stage": "run"
+    },
+    {
+      "at": "2026-12-25T13:51:14.572934+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-25T13:52:42.199253+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-25T13:52:45.576134+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-25T13:52:45.580592+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-25T13:52:54.886789+00:00",
+      "event": "effect_response_received",
+      "stage": "release"
+    },
+    {
+      "at": "2026-12-25T13:52:54.890956+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "effects": {
+    "allocate": {
+      "at": "2026-12-25T13:47:39.771165+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-25T13:47:57.269062+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-25T13:52:45.580582+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-25T13:48:17.929558+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-25T13:48:16.564132+00:00",
+      "status": "confirmed"
+    }
+  },
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "receipts": {
+    "allocate": {
+      "phase": "runtime_ready",
+      "state": null,
+      "updated_at": "2026-12-25T13:47:57.189074+00:00",
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 0,
+      "release_submit_attempts": null,
+      "submit_attempts": null,
+      "cloud_execution_stopped": null,
+      "code_sha256": null,
+      "payload_sha256": null,
+      "resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    },
+    "bind": {
+      "phase": "bound",
+      "state": null,
+      "updated_at": "2026-12-25T13:48:16.487282+00:00",
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "release_submit_attempts": null,
+      "submit_attempts": null,
+      "cloud_execution_stopped": null,
+      "code_sha256": null,
+      "payload_sha256": null,
+      "resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    },
+    "observation": {
+      "phase": null,
+      "state": "succeeded",
+      "updated_at": 1798206657.8260915,
+      "runtime_submit_attempts": null,
+      "kernel_submit_attempts": null,
+      "release_submit_attempts": null,
+      "submit_attempts": 1,
+      "cloud_execution_stopped": true,
+      "code_sha256": "73fb88efec11aef3191b97694dbf9ced7d33a895ab9f8baeb359ac89431e0ff0",
+      "payload_sha256": "b0b0c03bf566b5a3784217a8a0ab1b06ba87fc09ea0bd6d10cea0f00ff32357c",
+      "resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    },
+    "release": {
+      "phase": "released",
+      "state": null,
+      "updated_at": "2026-12-25T13:52:54.804917+00:00",
+      "runtime_submit_attempts": 1,
+      "kernel_submit_attempts": 1,
+      "release_submit_attempts": 1,
+      "submit_attempts": null,
+      "cloud_execution_stopped": null,
+      "code_sha256": null,
+      "payload_sha256": null,
+      "resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    },
+    "run": {
+      "phase": null,
+      "state": "succeeded",
+      "updated_at": 1798206657.8260915,
+      "runtime_submit_attempts": null,
+      "kernel_submit_attempts": null,
+      "release_submit_attempts": null,
+      "submit_attempts": 1,
+      "cloud_execution_stopped": true,
+      "code_sha256": "73fb88efec11aef3191b97694dbf9ced7d33a895ab9f8baeb359ac89431e0ff0",
+      "payload_sha256": "b0b0c03bf566b5a3784217a8a0ab1b06ba87fc09ea0bd6d10cea0f00ff32357c",
+      "resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    },
+    "submit_local": {
+      "phase": null,
+      "state": "queued",
+      "updated_at": 1798206497.8751447,
+      "runtime_submit_attempts": null,
+      "kernel_submit_attempts": null,
+      "release_submit_attempts": null,
+      "submit_attempts": 0,
+      "cloud_execution_stopped": false,
+      "code_sha256": "73fb88efec11aef3191b97694dbf9ced7d33a895ab9f8baeb359ac89431e0ff0",
+      "payload_sha256": "b0b0c03bf566b5a3784217a8a0ab1b06ba87fc09ea0bd6d10cea0f00ff32357c",
+      "resource_contract": {
+        "limits": {
+          "max_artifact_bytes": 33554432,
+          "max_output_bytes": 8388608,
+          "max_wall_seconds": 600,
+          "max_work_file_bytes": 1073741824
+        },
+        "name": "public-ml-600s-work1g-art32m-v1",
+        "schema": "hepta-colab-resource-v2",
+        "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+      }
+    }
+  },
+  "artifact_manifest": {
+    "JOB_SUMMARY.json": {
+      "sha256": "6a99bf46eca6db0e8276a6d4fab4cd42e94fa2613fd6474646a12830ec9e181b",
+      "size": 1586
+    },
+    "MATCHED_EVIDENCE.zip": {
+      "sha256": "7906350c5a7fcab8886a35a81757a05402874004c330e6f48230b6af1a0d6b98",
+      "size": 416965
+    },
+    "stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stdout": {
+      "sha256": "869b651242dc3e49aa4ef27074c22cb681a74248804977cbb25383a6cbac1f41",
+      "size": 116
+    }
+  },
+  "private_receipt_SHA256": "714a513899dd30200053f4610aef18b4d532bba2527b2f59d34ae5dbaf9e9bda",
+  "retained_other_request_limit": "Tomas readiness active0 did not close or bind the unrelated earlier unknown Tomas request. Sunfo active runtime was not bound.",
+  "public_projection_omits": [
+    "account identity hashes",
+    "host paths",
+    "session/kernel/endpoint identities",
+    "full CLI envelopes"
+  ]
+}

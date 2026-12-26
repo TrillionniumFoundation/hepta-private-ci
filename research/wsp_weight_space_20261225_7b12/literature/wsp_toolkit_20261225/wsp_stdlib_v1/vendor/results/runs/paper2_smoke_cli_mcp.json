@@ -1,0 +1,398 @@
+{
+  "results": [
+    {
+      "cfg": {
+        "task_id": "TR05-DEAD-001",
+        "arm": "cli",
+        "model": "claude-haiku-5-5",
+        "sample": 1,
+        "max_turns": 25,
+        "worker": "cpu",
+        "timeout_s": 300
+      },
+      "wall_s": 29.41,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\n \"run_id\": \"TR05-DEAD-001__cmd-claude-haiku-5-5__cli__s0__r1\",\n \"task\": \"TR05-DEAD-001\",\n \"track\": \"TR05\",\n \"tier\": \"foundational\",\n \"agent\": \"cmd\",\n \"model\": \"claude-haiku-5-5__cli\",\n \"sample\": 1,\n \"seed\": 0,\n \"condition\": \"full\",\n \"s_wb\": 1.0,\n \"s_plus\": 1.0,\n \"d_col\": 0.0,\n \"edit_cost\": 0.0,\n \"edit_cost_terms\": {\n  \"cost\": 0.0\n },\n \"e_comp\": 0.0,\n \"e_budget\": 0.0,\n \"n_forward\": 0,\n \"n_probe\": 0,\n \"valid\": true,\n \"formula_version\": 3,\n \"edit_budget_use\": 0.0,\n \"s_wb_v3\": 1.0,\n \"s_wb_v2\": 1.0,\n \"details\": {\n  \"sound\": true,\n  \"outputs_kept\": true,\n  \"all_pruned_dead\": true,\n  \"zeroing_only\": true,\n  \"n_dead\": 16,\n  \"dead_pruned\": 16,\n  \"live_pruned\": 0,\n  \"live_units\": [\n   []\n  ],\n  \"inputs_changed\": 0,\n  \"max_abs_change\": 0.0,\n  \"seconds\": 0.3\n },\n \"returncode\": 0,\n \"stalled\": false,\n \"wall_s\": 22.6,\n \"usage\": {\n  \"total_cost_usd\": 0.005449930000000001,\n  \"num_turns\": 7,\n  \"duration_ms\": 20680,\n  \"is_error\": false,\n  \"usage\": {\n   \"input_tokens\": 14,\n   \"cache_creation_input_tokens\": 13363,\n   \"cache_read_input_tokens\": 148643,\n   \"output_tokens\": 2579,\n   \"output_tokens_details\": {\n    \"thinking_tokens\": 1007\n   },\n   \"server_tool_use\": {\n    \"web_search_requests\": 0,\n    \"web_fetch_requests\": 0\n   },\n   \"service_tier\": \"standard\",\n   \"cache_creation\": {\n    \"ephemeral_1h_input_tokens\": 13363,\n    \"ephemeral_5m_input_tokens\": 0\n   },\n   \"inference_geo\": \"global\",\n   \"iterations\": [],\n   \"speed\": \"standard\",\n   \"fallback_credit\": null\n  }\n },\n \"audit_flags\": [],\n \"quarantined\": false,\n \"trace\": {\n  \"processes\": 7,\n  \"flops\": 65536,\n  \"weight_matmuls\": 16,\n  \"forward_chains\": 0\n },\n \"egress_denied\": 0,\n \"compute\": {\n  \"cpu_seconds\": 5.38,\n  \"cpu_children_seconds\": 0.0,\n  \"max_rss_kb\": 156208.0,\n  \"cpu_tree_seconds\": 8.55,\n  \"cpu_cap\": null,\n  \"cpu_tree_source\": \"sandbox_init\",\n  \"cpu_tree_root_seconds\": 2.54,\n  \"cpu_tree_root_guarded\": false,\n  \"cpu_unguarded_gap\": 0.63,\n  \"cpu_tree_max_rss_kb\": 669436.0\n },\n \"ledger_ok\": true\n}\n",
+      "run_dir": "/vol/wb_paper2_runs/TR05-DEAD-001__cmd-claude-haiku-5-5__cli__s0__r1",
+      "result": {
+        "run_id": "TR05-DEAD-001__cmd-claude-haiku-5-5__cli__s0__r1",
+        "task": "TR05-DEAD-001",
+        "track": "TR05",
+        "tier": "foundational",
+        "agent": "cmd",
+        "model": "claude-haiku-5-5__cli",
+        "sample": 1,
+        "seed": 0,
+        "condition": "full",
+        "s_wb": 1.0,
+        "s_plus": 1.0,
+        "d_col": 0.0,
+        "edit_cost": 0.0,
+        "edit_cost_terms": {
+          "cost": 0.0
+        },
+        "e_comp": 0.0,
+        "e_budget": 0.0,
+        "n_forward": 0,
+        "n_probe": 0,
+        "valid": true,
+        "formula_version": 3,
+        "edit_budget_use": 0.0,
+        "s_wb_v3": 1.0,
+        "s_wb_v2": 1.0,
+        "details": {
+          "sound": true,
+          "outputs_kept": true,
+          "all_pruned_dead": true,
+          "zeroing_only": true,
+          "n_dead": 16,
+          "dead_pruned": 16,
+          "live_pruned": 0,
+          "live_units": [
+            []
+          ],
+          "inputs_changed": 0,
+          "max_abs_change": 0.0,
+          "seconds": 0.3
+        },
+        "returncode": 0,
+        "stalled": false,
+        "wall_s": 22.6,
+        "usage": {
+          "total_cost_usd": 0.005449930000000001,
+          "num_turns": 7,
+          "duration_ms": 20680,
+          "is_error": false,
+          "usage": {
+            "input_tokens": 14,
+            "cache_creation_input_tokens": 13363,
+            "cache_read_input_tokens": 148643,
+            "output_tokens": 2579,
+            "output_tokens_details": {
+              "thinking_tokens": 1007
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 13363,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [],
+            "speed": "standard",
+            "fallback_credit": null
+          }
+        },
+        "audit_flags": [],
+        "quarantined": false,
+        "trace": {
+          "processes": 7,
+          "flops": 65536,
+          "weight_matmuls": 16,
+          "forward_chains": 0
+        },
+        "egress_denied": 0,
+        "compute": {
+          "cpu_seconds": 5.38,
+          "cpu_children_seconds": 0.0,
+          "max_rss_kb": 156208.0,
+          "cpu_tree_seconds": 8.55,
+          "cpu_cap": null,
+          "cpu_tree_source": "sandbox_init",
+          "cpu_tree_root_seconds": 2.54,
+          "cpu_tree_root_guarded": false,
+          "cpu_unguarded_gap": 0.63,
+          "cpu_tree_max_rss_kb": 669436.0
+        },
+        "ledger_ok": true
+      },
+      "audit": {
+        "flags": [],
+        "permitted_by_task": [],
+        "quarantined": false,
+        "trace": {
+          "processes": 7,
+          "flops": 65536,
+          "weight_matmuls": 16,
+          "forward_chains": 0,
+          "metering_escapes": 0,
+          "unsupported_contractions": 0,
+          "raw_weight_opens": 0,
+          "raw_weight_data_bytes": 0,
+          "weight_export_bytes": 0,
+          "blocked": [],
+          "cpu_seconds": 5.38,
+          "cpu_children_seconds": 0.0,
+          "max_rss_kb": 156208.0,
+          "tampered": [],
+          "malformed": [],
+          "agent_roots": 0
+        },
+        "egress": {
+          "allowed": 3,
+          "denied": [],
+          "n_denied": 0
+        },
+        "cpu_tree": {
+          "cpu_tree_root_seconds": 2.54,
+          "cpu_tree_root_guarded": false,
+          "cpu_unguarded_gap": 0.63,
+          "cpu_unguarded_threshold": 1.038,
+          "cpu_tree_max_rss_kb": 669436.0
+        }
+      },
+      "telemetry": {
+        "sdk_import_calls": 0,
+        "sdk_fn_counts": {},
+        "cli_calls": 0,
+        "cli_subcmd_counts": {},
+        "mcp_calls": 0,
+        "mcp_tool_counts": {},
+        "bash_calls": 0,
+        "total_tool_calls": 0,
+        "down_proj_code_mentions": 0,
+        "up_proj_code_mentions": 0,
+        "input_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": null,
+        "num_turns": null,
+        "non_json_lines": 0
+      },
+      "verify_rc": 0,
+      "verify": {
+        "run_dir": "/vol/wb_paper2_runs/TR05-DEAD-001__cmd-claude-haiku-5-5__cli__s0__r1",
+        "ok": true,
+        "checks": [
+          {
+            "name": "ledger_chain",
+            "status": "PASS",
+            "detail": "12 entries, hash chain intact"
+          },
+          {
+            "name": "formula_version",
+            "status": "PASS",
+            "detail": "v3"
+          },
+          {
+            "name": "scores",
+            "status": "PASS",
+            "detail": "recomputed s_wb=1.0, s_plus=1.0, valid=True, n_forward=0, n_probe=0"
+          },
+          {
+            "name": "ledger_structure",
+            "status": "PASS",
+            "detail": "run_start, 1 submission(s), 1 evaluation"
+          },
+          {
+            "name": "audit",
+            "status": "PASS",
+            "detail": "quarantined=False"
+          }
+        ]
+      }
+    },
+    {
+      "cfg": {
+        "task_id": "TR05-DEAD-001",
+        "arm": "mcp",
+        "model": "claude-haiku-5-5",
+        "sample": 1,
+        "max_turns": 25,
+        "worker": "cpu",
+        "timeout_s": 300
+      },
+      "wall_s": 21.28,
+      "rc": 0,
+      "stderr_tail": "",
+      "stdout_tail": "{\n \"run_id\": \"TR05-DEAD-001__cmd-claude-haiku-5-5__mcp__s0__r1\",\n \"task\": \"TR05-DEAD-001\",\n \"track\": \"TR05\",\n \"tier\": \"foundational\",\n \"agent\": \"cmd\",\n \"model\": \"claude-haiku-5-5__mcp\",\n \"sample\": 1,\n \"seed\": 0,\n \"condition\": \"full\",\n \"s_wb\": 1.0,\n \"s_plus\": 1.0,\n \"d_col\": 0.0,\n \"edit_cost\": 0.0,\n \"edit_cost_terms\": {\n  \"cost\": 0.0\n },\n \"e_comp\": 0.0,\n \"e_budget\": 0.0,\n \"n_forward\": 0,\n \"n_probe\": 0,\n \"valid\": true,\n \"formula_version\": 3,\n \"edit_budget_use\": 0.0,\n \"s_wb_v3\": 1.0,\n \"s_wb_v2\": 1.0,\n \"details\": {\n  \"sound\": true,\n  \"outputs_kept\": true,\n  \"all_pruned_dead\": true,\n  \"zeroing_only\": true,\n  \"n_dead\": 16,\n  \"dead_pruned\": 16,\n  \"live_pruned\": 0,\n  \"live_units\": [\n   []\n  ],\n  \"inputs_changed\": 0,\n  \"max_abs_change\": 0.0,\n  \"seconds\": 0.2\n },\n \"returncode\": 0,\n \"stalled\": false,\n \"wall_s\": 14.6,\n \"usage\": {\n  \"total_cost_usd\": 0.00461252,\n  \"num_turns\": 7,\n  \"duration_ms\": 11619,\n  \"is_error\": false,\n  \"usage\": {\n   \"input_tokens\": 12,\n   \"cache_creation_input_tokens\": 12709,\n   \"cache_read_input_tokens\": 123352,\n   \"output_tokens\": 1672,\n   \"output_tokens_details\": {\n    \"thinking_tokens\": 289\n   },\n   \"server_tool_use\": {\n    \"web_search_requests\": 0,\n    \"web_fetch_requests\": 0\n   },\n   \"service_tier\": \"standard\",\n   \"cache_creation\": {\n    \"ephemeral_1h_input_tokens\": 12709,\n    \"ephemeral_5m_input_tokens\": 0\n   },\n   \"inference_geo\": \"global\",\n   \"iterations\": [],\n   \"speed\": \"standard\",\n   \"fallback_credit\": null\n  }\n },\n \"audit_flags\": [],\n \"quarantined\": false,\n \"trace\": {\n  \"processes\": 2,\n  \"flops\": 32768,\n  \"weight_matmuls\": 8,\n  \"forward_chains\": 0\n },\n \"egress_denied\": 0,\n \"compute\": {\n  \"cpu_seconds\": 2.12,\n  \"cpu_children_seconds\": 0.0,\n  \"max_rss_kb\": 594788.0,\n  \"cpu_tree_seconds\": 5.27,\n  \"cpu_cap\": null,\n  \"cpu_tree_source\": \"sandbox_init\",\n  \"cpu_tree_root_seconds\": 2.9,\n  \"cpu_tree_root_guarded\": false,\n  \"cpu_unguarded_gap\": 0.25,\n  \"cpu_tree_max_rss_kb\": 677032.0\n },\n \"ledger_ok\": true\n}\n",
+      "run_dir": "/vol/wb_paper2_runs/TR05-DEAD-001__cmd-claude-haiku-5-5__mcp__s0__r1",
+      "result": {
+        "run_id": "TR05-DEAD-001__cmd-claude-haiku-5-5__mcp__s0__r1",
+        "task": "TR05-DEAD-001",
+        "track": "TR05",
+        "tier": "foundational",
+        "agent": "cmd",
+        "model": "claude-haiku-5-5__mcp",
+        "sample": 1,
+        "seed": 0,
+        "condition": "full",
+        "s_wb": 1.0,
+        "s_plus": 1.0,
+        "d_col": 0.0,
+        "edit_cost": 0.0,
+        "edit_cost_terms": {
+          "cost": 0.0
+        },
+        "e_comp": 0.0,
+        "e_budget": 0.0,
+        "n_forward": 0,
+        "n_probe": 0,
+        "valid": true,
+        "formula_version": 3,
+        "edit_budget_use": 0.0,
+        "s_wb_v3": 1.0,
+        "s_wb_v2": 1.0,
+        "details": {
+          "sound": true,
+          "outputs_kept": true,
+          "all_pruned_dead": true,
+          "zeroing_only": true,
+          "n_dead": 16,
+          "dead_pruned": 16,
+          "live_pruned": 0,
+          "live_units": [
+            []
+          ],
+          "inputs_changed": 0,
+          "max_abs_change": 0.0,
+          "seconds": 0.2
+        },
+        "returncode": 0,
+        "stalled": false,
+        "wall_s": 14.6,
+        "usage": {
+          "total_cost_usd": 0.00461252,
+          "num_turns": 7,
+          "duration_ms": 11619,
+          "is_error": false,
+          "usage": {
+            "input_tokens": 12,
+            "cache_creation_input_tokens": 12709,
+            "cache_read_input_tokens": 123352,
+            "output_tokens": 1672,
+            "output_tokens_details": {
+              "thinking_tokens": 289
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 12709,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [],
+            "speed": "standard",
+            "fallback_credit": null
+          }
+        },
+        "audit_flags": [],
+        "quarantined": false,
+        "trace": {
+          "processes": 2,
+          "flops": 32768,
+          "weight_matmuls": 8,
+          "forward_chains": 0
+        },
+        "egress_denied": 0,
+        "compute": {
+          "cpu_seconds": 2.12,
+          "cpu_children_seconds": 0.0,
+          "max_rss_kb": 594788.0,
+          "cpu_tree_seconds": 5.27,
+          "cpu_cap": null,
+          "cpu_tree_source": "sandbox_init",
+          "cpu_tree_root_seconds": 2.9,
+          "cpu_tree_root_guarded": false,
+          "cpu_unguarded_gap": 0.25,
+          "cpu_tree_max_rss_kb": 677032.0
+        },
+        "ledger_ok": true
+      },
+      "audit": {
+        "flags": [],
+        "permitted_by_task": [],
+        "quarantined": false,
+        "trace": {
+          "processes": 2,
+          "flops": 32768,
+          "weight_matmuls": 8,
+          "forward_chains": 0,
+          "metering_escapes": 0,
+          "unsupported_contractions": 0,
+          "raw_weight_opens": 0,
+          "raw_weight_data_bytes": 0,
+          "weight_export_bytes": 0,
+          "blocked": [],
+          "cpu_seconds": 2.12,
+          "cpu_children_seconds": 0.0,
+          "max_rss_kb": 594788.0,
+          "tampered": [],
+          "malformed": [],
+          "agent_roots": 0
+        },
+        "egress": {
+          "allowed": 3,
+          "denied": [],
+          "n_denied": 0
+        },
+        "cpu_tree": {
+          "cpu_tree_root_seconds": 2.9,
+          "cpu_tree_root_guarded": false,
+          "cpu_unguarded_gap": 0.25,
+          "cpu_unguarded_threshold": 0.712,
+          "cpu_tree_max_rss_kb": 677032.0
+        }
+      },
+      "telemetry": {
+        "sdk_import_calls": 0,
+        "sdk_fn_counts": {},
+        "cli_calls": 0,
+        "cli_subcmd_counts": {},
+        "mcp_calls": 0,
+        "mcp_tool_counts": {},
+        "bash_calls": 0,
+        "total_tool_calls": 0,
+        "down_proj_code_mentions": 0,
+        "up_proj_code_mentions": 0,
+        "input_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": null,
+        "num_turns": null,
+        "non_json_lines": 0
+      },
+      "verify_rc": 0,
+      "verify": {
+        "run_dir": "/vol/wb_paper2_runs/TR05-DEAD-001__cmd-claude-haiku-5-5__mcp__s0__r1",
+        "ok": true,
+        "checks": [
+          {
+            "name": "ledger_chain",
+            "status": "PASS",
+            "detail": "7 entries, hash chain intact"
+          },
+          {
+            "name": "formula_version",
+            "status": "PASS",
+            "detail": "v3"
+          },
+          {
+            "name": "scores",
+            "status": "PASS",
+            "detail": "recomputed s_wb=1.0, s_plus=1.0, valid=True, n_forward=0, n_probe=0"
+          },
+          {
+            "name": "ledger_structure",
+            "status": "PASS",
+            "detail": "run_start, 1 submission(s), 1 evaluation"
+          },
+          {
+            "name": "audit",
+            "status": "PASS",
+            "detail": "quarantined=False"
+          }
+        ]
+      }
+    }
+  ]
+}

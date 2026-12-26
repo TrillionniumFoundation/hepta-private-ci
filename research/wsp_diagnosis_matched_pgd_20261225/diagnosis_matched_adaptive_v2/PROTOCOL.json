@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.wsp.adaptive_matched_protocol.v1",
+  "frozen_at_utc": "2026-12-25T15:32:30.331893+00:00",
+  "cases": [
+    {
+      "case": "MNIST_7_1001",
+      "diagnosed_row": 7,
+      "checkpoint_SHA256": "b67a5a9c612f0b052c403eed7603f1ff67f1491488531e66ee2b9fc80f047b11",
+      "source_tensor_identity": "13efd1250e5b81910f25c4d8287ccffbe93419fe036cce283fcba0f42dc3d3d7",
+      "H_F32_SHA256": "ae4ce45a33ad49a777659d0ba1f01fdd39997d84fbbafb48860ceee349a5556d",
+      "T_F64_SHA256": "5b68340393162bb3f460d40b91f5c4f888f681d9dad68873697f6faca13af241",
+      "radius": {
+        "radius": 0.018536309135928266,
+        "physical_cap2_exact": {
+          "numerator": "22982903755133147605601",
+          "denominator": "47223664828696452136960000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "2552974853092672114261555571267959307899352598103140589281842945490681856005",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 5.664269410177261e-07,
+        "physical_cap_lower_float": 0.02206086846894992,
+        "row": 7,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      }
+    },
+    {
+      "case": "FashionMNIST_9_1001",
+      "diagnosed_row": 9,
+      "checkpoint_SHA256": "1c8c470cf25ed38c3597c67633bc7f2ce866149b43a0e4f1c1065582a3d84cdc",
+      "source_tensor_identity": "0e2d026cfa51f689a22cc5a7b2e053b8215930caa0dc4e310a9ef360fff9d94b",
+      "H_F32_SHA256": "9fcb720768297a43c8af4ecf230441d2346c0e709925dd901fd248a2403d37ce",
+      "T_F64_SHA256": "3cd4fea0f2e27d155d613ff1870390ec6635e2c091bf11482f88a0ced154ac58",
+      "radius": {
+        "radius": 0.012776222811264858,
+        "physical_cap2_exact": {
+          "numerator": "1021944932843528440493",
+          "denominator": "2951479051793528258560000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "1803933085105426794995066301100049695368866271309886867947029314138886111237",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 4.7613580906091355e-07,
+        "physical_cap_lower_float": 0.018607751378369734,
+        "row": 9,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      }
+    },
+    {
+      "case": "FashionMNIST_2_1001",
+      "diagnosed_row": 2,
+      "checkpoint_SHA256": "3b38138fbcc7c7909e090dc525ea426d5e919f2a486979bb7dd2fa639270d433",
+      "source_tensor_identity": "729f867d47f0e3808cd4435cdcd5e8b8d1cc4137822900c33fad77628f5f9bd4",
+      "H_F32_SHA256": "20e6e5a1058ecc27fe24be9ede36f6722632fe5101a964680642cad529af6a4b",
+      "T_F64_SHA256": "e87313d24f990d2789d80f70e9106c842b78a73c0f25237ce16632d50860f8af",
+      "radius": {
+        "radius": 0.01898250999609946,
+        "physical_cap2_exact": {
+          "numerator": "4254964938181307964367",
+          "denominator": "11805916207174113034240000"
+        },
+        "rounding_guard2_exact": {
+          "numerator": "1882288509599998275337377624292371252548677169618762591930605782379836473349",
+          "denominator": "7957171782556586274486115970349133441607298412757563479047423630290551952200534008528896"
+        },
+        "rounding_guard_upper": 4.863665836490293e-07,
+        "physical_cap_lower_float": 0.01898445546243406,
+        "row": 2,
+        "reason": "COMMON_SOURCE_CAP_AND_REPAIR_ONLY_ACTIVE_BOUND",
+        "same_all_four": true
+      }
+    }
+  ],
+  "case_order": [
+    "MNIST_7_1001",
+    "FashionMNIST_9_1001",
+    "FashionMNIST_2_1001"
+  ],
+  "domain_order": [
+    "full",
+    "row"
+  ],
+  "check_steps": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "maximum_updates_per_domain": 1024,
+  "maximum_real_updates": 6144,
+  "maximum_real_exact_checks": 66,
+  "candidate_rule": "First strictly proved F32-cell check; otherwise sole step1024 final state marked unproved. No best-loss or test selection.",
+  "epsilon": null,
+  "sqrt_fractional_bits": 192,
+  "update": "Unchanged D@G-N, downward reciprocal Frobenius step, initialization, closed ball inward guard, per-step loss gate, and three durable progress callbacks.",
+  "check": "Persist each checked D before exact current-state gradient/residual/distance/cell computation; each result is durable. No direct-answer input.",
+  "exact_stats_reuse": "Build original exact H/T sufficient statistics once per case; new stop scalars use those exact fractions. Qualification compares to independent raw-H/T implementation.",
+  "postseal_references": {
+    "full_state_SHA256": {
+      "MNIST_7_1001": {
+        "full": "8936f2629b60a8aa8cb754456fd8b1a4b0144100cb0073ffcd39ca2638e29240",
+        "row": "fe098da3c6104e0cc9ca4ce672c2e2877d889daad8e9a3f2120cd9f4e0365ee2"
+      },
+      "FashionMNIST_9_1001": {
+        "full": "6c6b14d9170ec340a1836db5f29f86821ad53f7b2d18eb6baf7a924500a89653",
+        "row": "6590389450571ccc40f8d562ee1dc3f5b87192b537e075747c31aa1104b32025"
+      },
+      "FashionMNIST_2_1001": {
+        "full": "658da3d2692c396ee9a1db668f3aa56923067dfcf49e893e57922468cc4eed3e",
+        "row": "6afef81d93ba4725957af8e40f715ed7084b064147fa120a7851708d0736c220"
+      }
+    },
+    "quality_cache_SHA256": "a6d515ea33dd9ca97f02e3432abfc2fba4e1d8396b433cffd1da2c1fc98ace5b",
+    "earlier_published_commit": "6ef3fd2293772f93f3978711d4a3821199a37785",
+    "read_rule": "Only after all six new final candidates are atomically sealed. No old continuous delta, optimum, multiplier, validation or test data enters the stopping rule."
+  },
+  "bias_encoder_and_noneditable_rows": "All frozen; exact complete four-tensor identity required for old prediction aggregates to be reused.",
+  "validation_test": "Earlier labels have been exposed. No new validation menu, label scan or test arrays; reuse already sealed aggregates only after full state identity, otherwise quality unknown.",
+  "known_revision_context": "Designed after observing old fixed1024 traces and final states; this new run is prospective and does not reconstruct old intermediate iterates.",
+  "limits": {
+    "CPU_soft_seconds": 59,
+    "CPU_hard_seconds": 60,
+    "wall_seconds": 90,
+    "address_space_bytes": 2147483648,
+    "single_CPU_affinity": true,
+    "file_bytes": 33554432
+  },
+  "thread_variables": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "BLIS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "qualification": {
+    "raw_gradient_comparisons": 4,
+    "analytic_scalar_cell_cases": 2,
+    "synthetic_optimizer_updates": 0,
+    "synthetic_direct_solver_calls": 0,
+    "new_model_calls": 0,
+    "synthetic_exact_gradient_evaluations": 10
+  },
+  "failure": "One run only; preserve partial durable states, fail without budget/source/precision/radius changes or automatic retry. No failed arm replacement.",
+  "formal_cloud_status_reference": "Fresh CPU readiness at 15:17 UTC returned not ready; account identifiers remain in controlled original receipt/public privacy projection.",
+  "method": "Explicit-gradient NumPy PGD; not a gradient-free optimizer and no neural-network backpropagation.",
+  "new_direct_solves": 0,
+  "new_model_calls": 0,
+  "new_Hepta_future_label_reads": 0
+}

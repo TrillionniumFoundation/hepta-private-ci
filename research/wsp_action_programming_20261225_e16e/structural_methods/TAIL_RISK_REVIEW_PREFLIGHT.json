@@ -1,0 +1,45 @@
+{
+  "schema": "independent-tail-risk-review-preflight-v1",
+  "scope": "Mathematics, primary-source theorem, static code and bounded adversarial helper verification only",
+  "maximum_additional_CPU_seconds": 60,
+  "initial_sources": {
+    "tail_risk_admission/PROTOCOL.json": {
+      "bytes": 4562,
+      "sha256": "a0b09ddfa79f0ba1fe900d888336a306464127d60f1e5530b6538d83602e8642"
+    },
+    "tail_risk_admission/DESIGN.md": {
+      "bytes": 6695,
+      "sha256": "ce8b9c2d7a758b0b76ec3e9f3bb48a34f8fdaa49823ae58668ca1a8bd7f196b6"
+    }
+  },
+  "reference": {
+    "title": "Empirical Bernstein Bounds and Sample Variance Penalization",
+    "authors": [
+      "Andreas Maurer",
+      "Massimiliano Pontil"
+    ],
+    "version": "arXiv:0907.3740v1",
+    "original_date": "2009-07-21",
+    "html_url": "https://arxiv.org/html/0907.3740v1",
+    "pdf_url": "https://arxiv.org/pdf/0907.3740",
+    "examined_location": "Theorem11 and proof, HTML lines219-235; PDF page4",
+    "confirmed_assumption": "Independent bounded variables; identical distribution not required",
+    "unnecessary_stratum_only_restriction": false
+  },
+  "ownership": "Only structural_methods/TAIL_RISK_REVIEW*",
+  "prohibited": [
+    "Original source mutation",
+    "Scientific new worlds",
+    "Scientific PMF generation",
+    "Actor",
+    "Training",
+    "Git",
+    "Library"
+  ],
+  "initial_code_available": false,
+  "math_issues_seen": [
+    "DESIGN line36 malformed math escape; correction requested in commentary"
+  ],
+  "design_formulas_changed": false,
+  "validity_pending_code_verification": true
+}

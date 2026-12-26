@@ -1,0 +1,127 @@
+{
+  "schema": "joint-law-history-v1-complete-failure-audit",
+  "all_14_parts_and_all_members_verified": true,
+  "entry_count": 6,
+  "parts": [
+    {
+      "file": "EVIDENCE_00.zip",
+      "bytes": 5850,
+      "sha256": "203a549cd722020c20823f0b96632a75912499785536dca1d527a064aecb8a85"
+    },
+    {
+      "file": "EVIDENCE_01.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_02.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_03.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_04.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_05.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_06.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_07.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_08.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_09.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_10.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_11.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_12.zip",
+      "bytes": 185,
+      "sha256": "f764bd330565bd7737da2b5cca1f7ea59ccab9be4c925ebff3fd36e030675914"
+    },
+    {
+      "file": "EVIDENCE_13.zip",
+      "bytes": 1303,
+      "sha256": "f4d1bded15fadf91ea5a5ef44ede7896f6415b22f3f37e9e94da4a7c2f5c532c"
+    }
+  ],
+  "source_schema_error": {
+    "PROGRAM_pin": {
+      "bytes": 115164,
+      "sha256": "704b98950580cdff49f406718e6411b5b2265a9848897fdb3184de7f43ac52c8"
+    },
+    "PROGRAM_cost_is_group_id": 6,
+    "referenced_group": {
+      "kind": "cost",
+      "offset": 6534,
+      "scalars": 1,
+      "shape": [
+        1
+      ]
+    },
+    "incorrect_v1_guard": "Fraction(program[cost]) == Fraction(1,100)",
+    "actual_parameter_source_pin": {
+      "bytes": 253472,
+      "sha256": "2564e43d99f4a66da5a67cb5638939d09afbbb04d442988f3315f525f65b2785"
+    },
+    "parameter_header_bytes": 16,
+    "cost_Q48_pair": [
+      2814749767106,
+      2814749767107
+    ],
+    "exact_research_cost": "1/100",
+    "Q48_pair_is_exact_floor_and_ceil_of_research_cost": true
+  },
+  "synthetic_qualification": {
+    "passed": true,
+    "fixtures": 4,
+    "line_families": 5
+  },
+  "actual_value_DP": 0,
+  "Actor_calls": 0,
+  "actual_component_PMFS": 0,
+  "new_worlds": 0,
+  "new_gradients": 0,
+  "all_failure_flags_false_completion": true,
+  "result_pin": {
+    "bytes": 1687,
+    "sha256": "7021adb4c528086f45b59fa6e6254f2779d9786053d5b063edfa0487d6a6d7e7"
+  },
+  "interpretation": "Schema guard failure before primary graph loading; not mathematical negative evidence. No scientific retry of v1.",
+  "read_only_scalar_inspection": {
+    "parameter_scalars_decoded": 1,
+    "DP_or_model_calls": 0,
+    "earlier_ad_hoc_offset_check": "Rejected because it omitted the 16-byte Q48 file header; no scientific replay or data mutation."
+  },
+  "audit_CPU_seconds": 0.008999396999999992,
+  "audit_wall_seconds": 0.008999607000077958
+}
