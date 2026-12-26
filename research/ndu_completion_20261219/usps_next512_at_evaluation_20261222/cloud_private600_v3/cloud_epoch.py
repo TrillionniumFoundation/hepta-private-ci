@@ -165,3 +165,87 @@ def snapshot(io, work_root, fenv):
                  "exact_original_entry_module_alias")
             # Entry bytes are gated separately; job-specific paths are not numeric identities.
             entry_aliases[name] = dict(alias_of="__main__", entry_name="code.py", same_object=True)
+            continue
+        if origin == "frozen":
+            frozen.append(name)
+        if not isinstance(filename, str) or filename.startswith("<"):
+            continue
+        path = Path(filename)
+        need(path.is_absolute(), "absolute_loaded_module:" + name)
+        resolved = path.resolve(strict=True)
+        if resolved.is_relative_to(source_root):
+            continue  # All candidate sources have a separate full-byte gate.
+        need(resolved == exe or any(resolved.is_relative_to(r) for r in roots),
+             "loaded_module_outside_numeric_roots:" + name)
+        need(resolved.suffix in (".py", ".pyc", ".so") or ".so." in resolved.name,
+             "ordinary_numeric_module_file:" + name)
+        paths.add(resolved)
+        modules.append(dict(name=name, path=str(resolved), origin=origin))
+    need(set(virtual) == set(VIRTUAL) and "__main__" in entry_aliases,
+         "both_exact_torch_virtual_singletons_and_original_entry")
+    for name, (_, owner_name, _, _) in VIRTUAL.items():
+        need(any(row["name"] == owner_name and row["path"] == virtual[name]["source_file"]
+                 for row in modules) and Path(virtual[name]["source_file"]) in paths,
+             "virtual_alias_source_in_full_SHA_set")
+    maps = io.proc("/proc/self/maps", 4 << 20).decode("utf-8", "strict")
+    objects = set()
+    for row in maps.splitlines():
+        fields = row.split(None, 5)
+        need(len(fields) >= 5, "ordinary_proc_maps_row")
+        name = fields[5] if len(fields) == 6 else ""
+        if name.startswith("/"):
+            need(not name.endswith(" (deleted)"), "no_deleted_loaded_object")
+            path = Path(name).resolve(strict=True)
+            need(path == exe or any(path.is_relative_to(r) for r in roots), "mapped_object_outside_roots")
+            if "x" in fields[1] or ".so" in path.name:
+                paths.add(path)
+                objects.add(str(path))
+        elif "x" in fields[1]:
+            need(name in ("[vdso]", "[vsyscall]"), "unidentified_executable_mapping")
+    need(len(paths) <= FILE_COUNT, "bounded_numeric_file_closure")
+    files = {}
+    for path in sorted(paths):
+        _, row = io.read(path, 1 << 30)
+        files[str(path)] = row
+    uname = os.uname()
+    result = dict(schema="hepta.usps-cloud.numeric-epoch.v1",
+        python=dict(executable=str(exe), version=sys.version, cache_tag=sys.implementation.cache_tag),
+        numpy=np.__version__, torch=str(torch.__version__), torch_configuration=config,
+        byteorder=sys.byteorder, floating_rounding="FE_TONEAREST", threads=1, interop_threads=1,
+        deterministic_algorithms=True, gradient_enabled=False, device="cpu",
+        cpu=cpu, affinity=affinity, uname=[uname.sysname, uname.release, uname.version, uname.machine],
+        modules=modules, frozen_modules=frozen, virtual_modules=virtual, entry_aliases=entry_aliases,
+        mapped_objects=sorted(objects), files=files,
+        identity_scope="whole imported runtime files and mapped ordinary shared objects; kernel vDSO bound only by uname; no universal floating-point correctness claim")
+    canonical(result, EPOCH_BYTES)
+    return result
+
+
+def fixed_numeric_qualification(deadline, record, io, byte_case_root):
+    import single_path_cases
+    import holdout_at_cases
+    import cloud_cases
+    need(type(record) is dict and not record, "fresh_cloud_qualification_record")
+    record.update(schema="hepta.usps-cloud.fixed-qualification.v1", passed=False,
+                  numeric=None, science={}, outer_bytes={}, model_MAC_upper=738848, real_cohort_forward_calls=0,
+                  first_error=None)
+    cloud_cases.run_cases(io, byte_case_root, deadline, record["outer_bytes"])
+    numerical = single_path_cases.run_checks(deadline)
+    record["numeric"] = numerical
+    need(numerical["schema"] == "hepta.single-path.qualification.v2"
+         and numerical["passed"] is True and numerical["first_error"] is None
+         and tuple(r["name"] for r in numerical["cases"]) == single_path_cases.NAMES
+         and len(numerical["cases"]) == 16
+         and numerical["expected_total_linear_MAC"] == 738848
+         and numerical["actual_reverse_calls"] == numerical["training_updates"] == 0,
+         "new_cloud_fixed_word_controls")
+    science = record["science"]
+    holdout_at_cases.run_cases(science, deadline)
+    need(science["complete"] is True and science["first_error"] is None
+         and tuple(r["name"] for r in science["cases"]) == holdout_at_cases.NAMES
+         and len(science["cases"]) == 16
+         and science["model_calls"] == science["exp_calls"] == science["log_calls"] == 0,
+         "new_cloud_sixteen_science_boundaries")
+    record.update(passed=True, model_MAC=738848, reverse_calls=0,
+        scope="eight new outer-byte cases, fixed nonzero synthetic selected paths plus one paid reference, and sixteen new pure boundaries; no equivalence claim for all512")
+    return record
