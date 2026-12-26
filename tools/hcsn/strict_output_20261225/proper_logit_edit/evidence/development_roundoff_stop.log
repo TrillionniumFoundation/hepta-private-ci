@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/eff61133a936/repo/tools/hcsn/strict_output_20261225/proper_logit_edit/check.py", line 158, in <module>
+    result = run()
+             ^^^^^
+  File "/workspace/scratch/eff61133a936/repo/tools/hcsn/strict_output_20261225/proper_logit_edit/check.py", line 89, in run
+    delta, audit = model.solve(domain, max_outer=1024, max_seconds=10., tol=1e-9)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/eff61133a936/repo/tools/hcsn/strict_output_20261225/proper_logit_edit/logit_edit.py", line 211, in solve
+    raise ArithmeticError("robust logit solver did not converge: " + status)
+ArithmeticError: robust logit solver did not converge: outer_budget

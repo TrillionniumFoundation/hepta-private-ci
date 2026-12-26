@@ -1,0 +1,1797 @@
+{
+  "schema": "hcsn.proper-logit.summary.v1",
+  "conditions": 12,
+  "methods": {
+    "target_only": {
+      "returned": 12,
+      "execution_failures": 0,
+      "converged": 12,
+      "status_counts": {
+        "returned": 12
+      },
+      "factor_seconds": 0.033468395001364115,
+      "edit_seconds": 0.5563845360011328,
+      "factor_plus_edit_seconds": 0.5898529310024969,
+      "median_edit_seconds": 0.03204727799993634,
+      "evaluation_seconds": 0.2676903150004364,
+      "query": {
+        "exposures": 11112,
+        "hits": 8871,
+        "mean_nll": 2.5773812014167117,
+        "mean_brier": 0.8968656674606905,
+        "maximum_mass_error": 5.551115123125783e-16,
+        "probability_argmax_mismatches": 0
+      },
+      "older": {
+        "exposures": 15344,
+        "hits": 8898,
+        "mean_nll": 2.6603509287555607,
+        "mean_brier": 0.9086524588035658,
+        "maximum_mass_error": 5.551115123125783e-16,
+        "probability_argmax_mismatches": 0
+      },
+      "protected_anchor": {
+        "maximum_logit_drift": 3.3029134982598407e-15,
+        "maximum_probability_drift": 2.498001805406602e-16
+      },
+      "all_primary_counts_match": true
+    },
+    "strict_output": {
+      "returned": 12,
+      "execution_failures": 0,
+      "converged": 12,
+      "status_counts": {
+        "returned": 12
+      },
+      "factor_seconds": 0.30216798600031325,
+      "edit_seconds": 2.478246468999714,
+      "factor_plus_edit_seconds": 2.7804144550000274,
+      "median_edit_seconds": 0.073212458999933,
+      "evaluation_seconds": 0.16458630499982974,
+      "query": {
+        "exposures": 11112,
+        "hits": 8817,
+        "mean_nll": 2.5993742693430124,
+        "mean_brier": 0.9001557677666309,
+        "maximum_mass_error": 4.440892098500626e-16,
+        "probability_argmax_mismatches": 0
+      },
+      "older": {
+        "exposures": 15344,
+        "hits": 8865,
+        "mean_nll": 2.6724378491114726,
+        "mean_brier": 0.910364492013524,
+        "maximum_mass_error": 5.551115123125783e-16,
+        "probability_argmax_mismatches": 0
+      },
+      "protected_anchor": {
+        "maximum_logit_drift": 2.3175905639050143e-15,
+        "maximum_probability_drift": 1.5265566588595902e-16
+      },
+      "all_primary_counts_match": true
+    },
+    "proper_logit": {
+      "returned": 12,
+      "execution_failures": 0,
+      "converged": 12,
+      "status_counts": {
+        "converged": 12
+      },
+      "factor_seconds": 0.17150659099934273,
+      "edit_seconds": 2.615681457999017,
+      "factor_plus_edit_seconds": 2.7871880489983596,
+      "median_edit_seconds": 0.12017585949979548,
+      "evaluation_seconds": 0.1736034749992541,
+      "query": {
+        "exposures": 11112,
+        "hits": 8968,
+        "mean_nll": 2.161970197786395,
+        "mean_brier": 0.804910391282219,
+        "maximum_mass_error": 5.551115123125783e-16,
+        "probability_argmax_mismatches": 0
+      },
+      "older": {
+        "exposures": 15344,
+        "hits": 8441,
+        "mean_nll": 2.466250806471157,
+        "mean_brier": 0.8743202434676336,
+        "maximum_mass_error": 4.440892098500626e-16,
+        "probability_argmax_mismatches": 0
+      },
+      "protected_anchor": {
+        "maximum_logit_drift": 2.55351295663786e-15,
+        "maximum_probability_drift": 2.7755575615628914e-16
+      },
+      "maximum_wall_overrun_seconds": 0.0,
+      "outer_iterations": [
+        33,
+        2,
+        34,
+        1,
+        38,
+        1,
+        9,
+        1,
+        40,
+        1,
+        10,
+        1
+      ],
+      "maximum_relative_gap": 9.672262186907817e-09
+    }
+  },
+  "comparisons": {
+    "target_only": {
+      "query": {
+        "hits": {
+          "pairs": 12,
+          "proper_better": 8,
+          "same": 1,
+          "proper_worse": 3,
+          "minimum_delta": -7,
+          "maximum_delta": 29
+        },
+        "mean_nll": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.885662825215114,
+          "maximum_delta": -0.07442645383610369
+        },
+        "mean_brier": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.21959745756812488,
+          "maximum_delta": -0.010710354743978856
+        }
+      },
+      "older": {
+        "hits": {
+          "pairs": 12,
+          "proper_better": 4,
+          "same": 0,
+          "proper_worse": 8,
+          "minimum_delta": -126,
+          "maximum_delta": 11
+        },
+        "mean_nll": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.439485076373173,
+          "maximum_delta": -0.012108874863400398
+        },
+        "mean_brier": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.08566063569830584,
+          "maximum_delta": -0.0016402223562608231
+        }
+      }
+    },
+    "strict_output": {
+      "query": {
+        "hits": {
+          "pairs": 12,
+          "proper_better": 8,
+          "same": 1,
+          "proper_worse": 3,
+          "minimum_delta": -5,
+          "maximum_delta": 34
+        },
+        "mean_nll": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.9159163366184551,
+          "maximum_delta": -0.09033693515409924
+        },
+        "mean_brier": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.2244788663757321,
+          "maximum_delta": -0.01276965188065593
+        }
+      },
+      "older": {
+        "hits": {
+          "pairs": 12,
+          "proper_better": 2,
+          "same": 0,
+          "proper_worse": 10,
+          "minimum_delta": -105,
+          "maximum_delta": 21
+        },
+        "mean_nll": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.4602419222103258,
+          "maximum_delta": -0.017336988669994557
+        },
+        "mean_brier": {
+          "pairs": 12,
+          "proper_better": 12,
+          "same": 0,
+          "proper_worse": 0,
+          "minimum_delta": -0.08874678739928721,
+          "maximum_delta": -0.0023285131918011626
+        }
+      }
+    }
+  },
+  "panels": [
+    {
+      "group": 0,
+      "k": 11,
+      "protected": false,
+      "level": "physical12",
+      "before": {
+        "query": {
+          "n": 978,
+          "hits": 382,
+          "mean_nll": 2.7405378960583424,
+          "mean_brier": 0.9199649253381386,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 1840,
+          "hits": 1407,
+          "mean_nll": 2.58209890527078,
+          "mean_brier": 0.8975766520834412,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 685,
+              "mean_nll": 2.6829801836390654,
+              "mean_brier": 0.9124130667270928,
+              "minimum": 0.03263048568151695,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1360,
+              "mean_nll": 2.603030931859703,
+              "mean_brier": 0.9007370860573927,
+              "minimum": 0.03081662852097269,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.29926918879746295,
+              "probability_drift": 0.019500706247424435
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.23894079599995166,
+          "gap": 4.9656561529332066e-08
+        },
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 690,
+              "mean_nll": 2.6640145335215664,
+              "mean_brier": 0.9098101223402265,
+              "minimum": 0.03267814675460992,
+              "mass_error": 5.551115123125783e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1380,
+              "mean_nll": 2.5837376547161877,
+              "mean_brier": 0.8978965142987313,
+              "minimum": 0.03008598483859353,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.2898397541294445,
+              "probability_drift": 0.018705997903265624
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.05792545100030111,
+          "gap": 1.2993517373161012e-10
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 719,
+              "mean_nll": 2.114658686625508,
+              "mean_brier": 0.8063171312444376,
+              "minimum": 0.013018855147327505,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1255,
+              "mean_nll": 2.170951865304325,
+              "mean_brier": 0.8193839537620987,
+              "minimum": 0.010640847405633305,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.205136169221123,
+              "probability_drift": 0.11453241514536665
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.44863600799999404,
+          "gap": 3.1171320102885147e-07
+        }
+      }
+    },
+    {
+      "group": 0,
+      "k": 11,
+      "protected": false,
+      "level": "direct12",
+      "before": {
+        "query": {
+          "n": 978,
+          "hits": 382,
+          "mean_nll": 2.7405378960583424,
+          "mean_brier": 0.9199649253381386,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 1840,
+          "hits": 1407,
+          "mean_nll": 2.58209890527078,
+          "mean_brier": 0.8975766520834412,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 703,
+              "mean_nll": 2.6497560056210063,
+              "mean_brier": 0.9077605926072083,
+              "minimum": 0.032249330682622576,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1374,
+              "mean_nll": 2.5758447460709397,
+              "mean_brier": 0.8966628595123978,
+              "minimum": 0.029502278612244897,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.32283460779002204,
+              "probability_drift": 0.02105873023670112
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.007567075999759254,
+          "gap": 1.2434497875801753e-14
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 717,
+              "mean_nll": 2.0708252450428986,
+              "mean_brier": 0.795329982029819,
+              "minimum": 0.01053087003691186,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1248,
+              "mean_nll": 2.1363596696977667,
+              "mean_brier": 0.8110022238140919,
+              "minimum": 0.010031273070954085,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.3093853355969083,
+              "probability_drift": 0.12872795681675447
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.06958748800025205,
+          "gap": 2.967353367466785e-07
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 696,
+              "mean_nll": 2.6706438419901235,
+              "mean_brier": 0.910669135590696,
+              "minimum": 0.03210663987558932,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1343,
+              "mean_nll": 2.5966015919080925,
+              "mean_brier": 0.8997490112133791,
+              "minimum": 0.03019988778235455,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.32198598256191724,
+              "probability_drift": 0.020864907480289907
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.018305345000044326,
+          "gap": -7.638334409421077e-14
+        }
+      }
+    },
+    {
+      "group": 0,
+      "k": 11,
+      "protected": true,
+      "level": "physical12",
+      "before": {
+        "query": {
+          "n": 978,
+          "hits": 382,
+          "mean_nll": 2.7405378960583424,
+          "mean_brier": 0.9199649253381386,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 1840,
+          "hits": 1407,
+          "mean_nll": 2.58209890527078,
+          "mean_brier": 0.8975766520834412,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 543,
+              "mean_nll": 2.723046530987852,
+              "mean_brier": 0.9176964521279333,
+              "minimum": 0.03151895978531916,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1413,
+              "mean_nll": 2.5910675706311306,
+              "mean_brier": 0.8989274840932933,
+              "minimum": 0.03386077790479733,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.8041124150158794e-15,
+              "probability_drift": 1.3877787807814457e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.23669074700046622,
+          "gap": 4.529709940470639e-14
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 561,
+              "mean_nll": 2.6327095958337527,
+              "mean_brier": 0.9049268002472773,
+              "minimum": 0.029740439302528468,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1427,
+              "mean_nll": 2.5544588018224728,
+              "mean_brier": 0.8930804377055247,
+              "minimum": 0.03072939422271152,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.887379141862766e-15,
+              "probability_drift": 1.942890293094024e-16
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.4623075299996344,
+          "gap": 4.6794069419320294e-07
+        },
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 550,
+              "mean_nll": 2.7071360496698564,
+              "mean_brier": 0.9156371549912562,
+              "minimum": 0.032071195383938475,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1419,
+              "mean_nll": 2.5821085650225353,
+              "mean_brier": 0.8975728153516771,
+              "minimum": 0.033471621757243844,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.55351295663786e-15,
+              "probability_drift": 1.8041124150158794e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.10009257100045943,
+          "gap": 4.221476501697907e-10
+        }
+      }
+    },
+    {
+      "group": 0,
+      "k": 11,
+      "protected": true,
+      "level": "direct12",
+      "before": {
+        "query": {
+          "n": 978,
+          "hits": 382,
+          "mean_nll": 2.7405378960583424,
+          "mean_brier": 0.9199649253381386,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 1840,
+          "hits": 1407,
+          "mean_nll": 2.58209890527078,
+          "mean_brier": 0.8975766520834412,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 562,
+              "mean_nll": 2.7021481160874767,
+              "mean_brier": 0.9149790957089807,
+              "minimum": 0.03216211655086911,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1423,
+              "mean_nll": 2.5808710330301268,
+              "mean_brier": 0.8973889702124795,
+              "minimum": 0.033397115960898276,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.6645352591003757e-15,
+              "probability_drift": 2.0816681711721685e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.00966328800041083,
+          "gap": 2.6645352591003757e-15
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 570,
+              "mean_nll": 2.6248625035798656,
+              "mean_brier": 0.9037668531369079,
+              "minimum": 0.02936939792746209,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1434,
+              "mean_nll": 2.5515499782368605,
+              "mean_brier": 0.8926134689465595,
+              "minimum": 0.030459893900780625,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.6653345369377348e-15,
+              "probability_drift": 1.3877787807814457e-16
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.04761209600019356,
+          "gap": 4.46312995450171e-08
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 978,
+              "hits": 551,
+              "mean_nll": 2.7186335632280056,
+              "mean_brier": 0.9171185147177673,
+              "minimum": 0.031594576390512524,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 1840,
+              "hits": 1413,
+              "mean_nll": 2.590007790978907,
+              "mean_brier": 0.8987719379450695,
+              "minimum": 0.03377600464392886,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.4432899320127035e-15,
+              "probability_drift": 1.5265566588595902e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.020217025999954785,
+          "gap": -1.9273471707492718e-13
+        }
+      }
+    },
+    {
+      "group": 9,
+      "k": 4,
+      "protected": false,
+      "level": "physical12",
+      "before": {
+        "query": {
+          "n": 880,
+          "hits": 667,
+          "mean_nll": 2.6045090397510577,
+          "mean_brier": 0.9010999109860911,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 784,
+              "mean_nll": 2.5198791208811455,
+              "mean_brier": 0.8885976191985419,
+              "minimum": 0.032874331705230186,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 376,
+              "mean_nll": 2.743681878249876,
+              "mean_brier": 0.9201680601760928,
+              "minimum": 0.030749848467578285,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.30602993985294796,
+              "probability_drift": 0.016370433277694676
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.03892916000040714,
+          "gap": 2.41229258790554e-12
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 783,
+              "mean_nll": 1.6843678942768316,
+              "mean_brier": 0.6895345762362315,
+              "minimum": 0.00978559881566054,
+              "mass_error": 5.551115123125783e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 320,
+              "mean_nll": 2.5113670020883365,
+              "mean_brier": 0.8862184172064241,
+              "minimum": 0.011758002586946863,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.3250403441046803,
+              "probability_drift": 0.17325673915687115
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.4547371740000017,
+          "gap": 3.1046786830302153e-07
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 788,
+              "mean_nll": 2.5455646425641807,
+              "mean_brier": 0.892674877087334,
+              "minimum": 0.033500499179795834,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 384,
+              "mean_nll": 2.753992494338652,
+              "mean_brier": 0.921548181078071,
+              "minimum": 0.0319079715430428,
+              "mass_error": 5.551115123125783e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.30279992401054456,
+              "probability_drift": 0.01744693726210761
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.11957603700011532,
+          "gap": 3.871629505880492e-08
+        }
+      }
+    },
+    {
+      "group": 9,
+      "k": 4,
+      "protected": false,
+      "level": "direct12",
+      "before": {
+        "query": {
+          "n": 880,
+          "hits": 667,
+          "mean_nll": 2.6045090397510577,
+          "mean_brier": 0.9010999109860911,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 790,
+              "mean_nll": 1.6125959818430196,
+              "mean_brier": 0.6655018810267262,
+              "minimum": 0.007821803825692406,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 305,
+              "mean_nll": 2.5003872894463024,
+              "mean_brier": 0.8841465070278526,
+              "minimum": 0.009387000912829737,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.4601334838591356,
+              "probability_drift": 0.21383179151044998
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.04823289500018291,
+          "gap": 5.1877524498422645e-08
+        },
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 790,
+              "mean_nll": 2.4982588070581335,
+              "mean_brier": 0.8850993385948511,
+              "minimum": 0.03271683265370051,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 370,
+              "mean_nll": 2.7398092044217655,
+              "mean_brier": 0.9196039783360103,
+              "minimum": 0.030109229797460797,
+              "mass_error": 3.3306690738754696e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.3214021872166464,
+              "probability_drift": 0.017185689841910587
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.007560786000794906,
+          "gap": 8.881784197001252e-16
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 793,
+              "mean_nll": 2.5285123184614746,
+              "mean_brier": 0.8899807474024584,
+              "minimum": 0.033164241759316794,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 377,
+              "mean_nll": 2.7518629245328676,
+              "mean_brier": 0.9212209840527891,
+              "minimum": 0.0313433926083858,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.3229613669558917,
+              "probability_drift": 0.018279904170542316
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.015841800999623956,
+          "gap": 8.43769498715119e-14
+        }
+      }
+    },
+    {
+      "group": 9,
+      "k": 4,
+      "protected": true,
+      "level": "physical12",
+      "before": {
+        "query": {
+          "n": 880,
+          "hits": 667,
+          "mean_nll": 2.6045090397510577,
+          "mean_brier": 0.9010999109860911,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 746,
+              "mean_nll": 2.594342608434927,
+              "mean_brier": 0.8997426174977192,
+              "minimum": 0.03396126711465235,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 416,
+              "mean_nll": 2.7455138261411074,
+              "mean_brier": 0.9206014241692478,
+              "minimum": 0.03182788084817049,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.0435042547006788e-15,
+              "probability_drift": 1.3877787807814457e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 1.0452491420001024,
+          "gap": 4.631309558078556e-09
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 763,
+              "mean_nll": 2.4847676375529364,
+              "mean_brier": 0.8824263615480781,
+              "minimum": 0.02948605768406386,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 372,
+              "mean_nll": 2.728176837471113,
+              "mean_brier": 0.9182729109774467,
+              "minimum": 0.031174302802892632,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.55351295663786e-15,
+              "probability_drift": 2.7755575615628914e-16
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.1707642309993389,
+          "gap": 3.625974898113782e-07
+        },
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 748,
+              "mean_nll": 2.5732650832458055,
+              "mean_brier": 0.8965908970658023,
+              "minimum": 0.03428967133592049,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 402,
+              "mean_nll": 2.7402857123345132,
+              "mean_brier": 0.9199131333337075,
+              "minimum": 0.031529384566066604,
+              "mass_error": 5.551115123125783e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.5396351688300456e-15,
+              "probability_drift": 2.0816681711721685e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.09762546000001748,
+          "gap": 8.322942335325934e-11
+        }
+      }
+    },
+    {
+      "group": 9,
+      "k": 4,
+      "protected": true,
+      "level": "direct12",
+      "before": {
+        "query": {
+          "n": 880,
+          "hits": 667,
+          "mean_nll": 2.6045090397510577,
+          "mean_brier": 0.9010999109860911,
+          "minimum": 0.03303652917173962,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 754,
+              "mean_nll": 2.5669213156387722,
+              "mean_brier": 0.895620406424277,
+              "minimum": 0.03434112318275329,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 404,
+              "mean_nll": 2.739892955683109,
+              "mean_brier": 0.9198614133365199,
+              "minimum": 0.03150111134591748,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.9976021664879227e-15,
+              "probability_drift": 2.3592239273284576e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.025165395999465545,
+          "gap": 1.6526291446439245e-10
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 748,
+              "mean_nll": 2.589582957307718,
+              "mean_brier": 0.8990278521326285,
+              "minimum": 0.033936913541178504,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 416,
+              "mean_nll": 2.7451444106977423,
+              "mean_brier": 0.9205514678842631,
+              "minimum": 0.03176228971391142,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.3175905639050143e-15,
+              "probability_drift": 1.3877787807814457e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.0266401050002969,
+          "gap": -9.85878045867139e-14
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 880,
+              "hits": 763,
+              "mean_nll": 2.4743320850968242,
+              "mean_brier": 0.8806686889777506,
+              "minimum": 0.029057983313865342,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 370,
+              "mean_nll": 2.7273486299955394,
+              "mean_brier": 0.9181567950737379,
+              "minimum": 0.030920983878290655,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 2.3175905639050143e-15,
+              "probability_drift": 1.8041124150158794e-16
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.04847994100055075,
+          "gap": 7.105427357601002e-15
+        }
+      }
+    },
+    {
+      "group": 18,
+      "k": 5,
+      "protected": false,
+      "level": "physical12",
+      "before": {
+        "query": {
+          "n": 920,
+          "hits": 708,
+          "mean_nll": 2.5613958909236274,
+          "mean_brier": 0.8943306976333425,
+          "minimum": 0.03436150208005624,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 867,
+              "mean_nll": 2.484234283559769,
+              "mean_brier": 0.8831423310893525,
+              "minimum": 0.03248882845005417,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 462,
+              "mean_nll": 2.7223962576869036,
+              "mean_brier": 0.917701297135073,
+              "minimum": 0.030322339165274177,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.28374609940387924,
+              "probability_drift": 0.023047531249861627
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.04957030399964424,
+          "gap": 8.030465181718682e-11
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 878,
+              "mean_nll": 1.6771769905590113,
+              "mean_brier": 0.6928688013599288,
+              "minimum": 0.012065830291758527,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 443,
+              "mean_nll": 2.3561758306915594,
+              "mean_brier": 0.8569792114362649,
+              "minimum": 0.012618681821193306,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.3025654396382784,
+              "probability_drift": 0.1725689998158943
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.5845014399992579,
+          "gap": 3.073689995858331e-07
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 859,
+              "mean_nll": 2.50627905420843,
+              "mean_brier": 0.886648614279361,
+              "minimum": 0.03256304289105593,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 453,
+              "mean_nll": 2.7346721271935395,
+              "mean_brier": 0.919299356576161,
+              "minimum": 0.03048242930212078,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.3041903932649006,
+              "probability_drift": 0.02143171643774927
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.13895670900001278,
+          "gap": 3.712222973462076e-08
+        }
+      }
+    },
+    {
+      "group": 18,
+      "k": 5,
+      "protected": false,
+      "level": "direct12",
+      "before": {
+        "query": {
+          "n": 920,
+          "hits": 708,
+          "mean_nll": 2.5613958909236274,
+          "mean_brier": 0.8943306976333425,
+          "minimum": 0.03436150208005624,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 878,
+              "mean_nll": 1.6108648421626859,
+              "mean_brier": 0.6711102224772241,
+              "minimum": 0.010440345087233979,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 430,
+              "mean_nll": 2.3268483512880707,
+              "mean_brier": 0.8507306271168027,
+              "minimum": 0.011275639001383514,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.4061479943634785,
+              "probability_drift": 0.19264088942045293
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.057753968999350036,
+          "gap": -2.1316282072803006e-14
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 859,
+              "mean_nll": 2.489126071454841,
+              "mean_brier": 0.8838669960950831,
+              "minimum": 0.03190439004495489,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 450,
+              "mean_nll": 2.728273687929424,
+              "mean_brier": 0.9184224591167999,
+              "minimum": 0.029879139883664228,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.3414196784739668,
+              "probability_drift": 0.02401578460365217
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.02224484099951951,
+          "gap": -1.5187850976872141e-13
+        },
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 867,
+              "mean_nll": 2.4638484871126463,
+              "mean_brier": 0.8797708569270052,
+              "minimum": 0.03219090404568853,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 455,
+              "mean_nll": 2.714558688610664,
+              "mean_brier": 0.91661305151987,
+              "minimum": 0.02966477531660672,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 0.31901367285195653,
+              "probability_drift": 0.02636396737454333
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.010950431999845023,
+          "gap": 5.100107003386256e-10
+        }
+      }
+    },
+    {
+      "group": 18,
+      "k": 5,
+      "protected": true,
+      "level": "physical12",
+      "before": {
+        "query": {
+          "n": 920,
+          "hits": 708,
+          "mean_nll": 2.5613958909236274,
+          "mean_brier": 0.8943306976333425,
+          "minimum": 0.03436150208005624,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 777,
+              "mean_nll": 2.536043582052521,
+              "mean_brier": 0.8907546276662301,
+              "minimum": 0.03501758170334219,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 418,
+              "mean_nll": 2.735779402907304,
+              "mean_brier": 0.9193539741035495,
+              "minimum": 0.03160616779269294,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 3.0531133177191805e-15,
+              "probability_drift": 2.498001805406602e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.12757597400013765,
+          "gap": 9.914469245586588e-11
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 773,
+              "mean_nll": 2.5587606474188096,
+              "mean_brier": 0.8941738623628485,
+              "minimum": 0.035169855682945804,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 421,
+              "mean_nll": 2.7454999978835732,
+              "mean_brier": 0.9206124871932527,
+              "minimum": 0.03135298551548317,
+              "mass_error": 3.3306690738754696e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.609823385706477e-15,
+              "probability_drift": 9.71445146547012e-17
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.5687350389998755,
+          "gap": 7.032350701763335e-09
+        },
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 770,
+              "mean_nll": 2.4495842255323277,
+              "mean_brier": 0.87588870932518,
+              "minimum": 0.032748427137631715,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 419,
+              "mean_nll": 2.707669771103685,
+              "mean_brier": 0.9151027447442784,
+              "minimum": 0.02848515567793502,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.7277845820728999e-15,
+              "probability_drift": 1.5265566588595902e-16
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.18076396600008593,
+          "gap": 4.6275283693830715e-07
+        }
+      }
+    },
+    {
+      "group": 18,
+      "k": 5,
+      "protected": true,
+      "level": "direct12",
+      "before": {
+        "query": {
+          "n": 920,
+          "hits": 708,
+          "mean_nll": 2.5613958909236274,
+          "mean_brier": 0.8943306976333425,
+          "minimum": 0.03436150208005624,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "older": {
+          "n": 998,
+          "hits": 392,
+          "mean_nll": 2.7397383011446617,
+          "mean_brier": 0.9198684064103874,
+          "minimum": 0.031173764909882738,
+          "mass_error": 4.440892098500626e-16,
+          "probability_argmax_mismatch": 0
+        },
+        "anchor": {
+          "logit_drift": 0.0,
+          "probability_drift": 0.0
+        }
+      },
+      "methods": {
+        "proper_logit": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 776,
+              "mean_nll": 2.439730542275261,
+              "mean_brier": 0.8741488660571558,
+              "minimum": 0.03224181263739413,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 418,
+              "mean_nll": 2.70479481975949,
+              "mean_brier": 0.9146637892101237,
+              "minimum": 0.02790356616300435,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.887379141862766e-15,
+              "probability_drift": 1.6653345369377348e-16
+            }
+          },
+          "status": "converged",
+          "converged": true,
+          "seconds": 0.04230472000017471,
+          "gap": 0.0
+        },
+        "strict_output": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 776,
+              "mean_nll": 2.5538746923255222,
+              "mean_brier": 0.8934110676487801,
+              "minimum": 0.0351400566279821,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 419,
+              "mean_nll": 2.74432294377931,
+              "mean_brier": 0.9204404434631861,
+              "minimum": 0.03123005232625735,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 1.6653345369377348e-15,
+              "probability_drift": 1.5265566588595902e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.02684888099975069,
+          "gap": 9.14823772291129e-14
+        },
+        "target_only": {
+          "evaluation": {
+            "query": {
+              "n": 920,
+              "hits": 779,
+              "mean_nll": 2.5304247354765868,
+              "mean_brier": 0.8898595478938401,
+              "minimum": 0.03497781958149361,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "older": {
+              "n": 998,
+              "hits": 415,
+              "mean_nll": 2.7342477768194016,
+              "mean_brier": 0.9191341848761997,
+              "minimum": 0.03148983721057259,
+              "mass_error": 4.440892098500626e-16,
+              "probability_argmax_mismatch": 0
+            },
+            "anchor": {
+              "logit_drift": 3.3029134982598407e-15,
+              "probability_drift": 2.220446049250313e-16
+            }
+          },
+          "status": "returned",
+          "converged": true,
+          "seconds": 0.023758637999890198,
+          "gap": 9.42934619274638e-11
+        }
+      }
+    }
+  ],
+  "total_wall_seconds": 8.576332800999808,
+  "shared_setup": {
+    "cache_load_seconds": 1.410738329999731,
+    "protection_seconds": 0.07640672399975301,
+    "cached_teacher_setup": {
+      "sha": "8f364c2a5a26b670511dc1facf9221d4e2d8741b2aa9fe5c26795f6294f0229b",
+      "old": "749acc12dff0b8ee8e2370cc4defa96c72eac8e5644c3fb88f31eeaa7aea1512",
+      "rows": 27,
+      "n": 1620,
+      "base_sec": 1.926817566999489,
+      "transmission": {
+        "physical12": {
+          "n": 32400,
+          "width": 0.13164504027415364,
+          "maximum": 0.26614761628175687,
+          "mean_a": 0.013466774400157812,
+          "mean_d": 0.24982330614814705,
+          "max_error": 0.07821187860181508,
+          "encode": 0.01346348900005978,
+          "pricing": 0.013188475000788458,
+          "decode": 1.0683197830003337,
+          "silent": 0,
+          "words": "613cef8c4df5e878ffdd333af1a8b84f7171c6049e70c9436daf8a133d51fe9f"
+        },
+        "direct12": {
+          "n": 32400,
+          "width": 0.0002589502372509329,
+          "maximum": 0.0003452669830013022,
+          "mean_a": 0.00017263349150061869,
+          "mean_d": 0.0003452669830012403,
+          "max_error": 0.00017261905528243027,
+          "encode": 0.0002556059998823912,
+          "decode": 0.00040186100068240194,
+          "words": "51680bab0fa4e66354ad9bc6eece2b882df543a2143497898d063b6729443ba6"
+        },
+        "physical16": {
+          "n": 32400,
+          "width": 0.00864447985027508,
+          "maximum": 0.016487972879807324,
+          "mean_a": 0.0015825485820837972,
+          "mean_d": 0.015706411118466435,
+          "max_error": 0.006160234128144777,
+          "encode": 0.011833993000436749,
+          "pricing": 0.011537888000020757,
+          "decode": 1.5521003980002206,
+          "silent": 0,
+          "words": "993d5a087e0db25d629b6e505cce015f45ecd3eec786f7dd1e5d41131af7b008"
+        },
+        "direct16": {
+          "n": 32400,
+          "width": 1.618438982818322e-05,
+          "maximum": 2.15791864376369e-05,
+          "mean_a": 1.078959321878855e-05,
+          "mean_d": 2.1579186437577295e-05,
+          "max_error": 1.078914769604167e-05,
+          "encode": 0.0003158939998684218,
+          "decode": 0.00026139399960811716,
+          "words": "b37330d8ca038971cfb3dd7dbfbf14c7dd22cef65f693e0ed252775a3bce3e67"
+        },
+        "physical20": {
+          "n": 32400,
+          "width": 0.0005545933479237539,
+          "maximum": 0.0010295598187746698,
+          "mean_a": 0.00011857868079157375,
+          "mean_d": 0.0009906080150559342,
+          "max_error": 0.0003850988956569622,
+          "encode": 0.00977404400055093,
+          "pricing": 0.009465180000006512,
+          "decode": 1.0326567739994061,
+          "silent": 0,
+          "words": "8be23832662a3816bf356eb092ea6e2360429def433a822a3b5ecd1109500dbe"
+        },
+        "direct20": {
+          "n": 32400,
+          "width": 1.0115243642614529e-06,
+          "maximum": 1.348699152359245e-06,
+          "mean_a": 6.743495761742691e-07,
+          "mean_d": 1.3486991523485992e-06,
+          "max_error": 6.742760647604484e-07,
+          "encode": 0.0001532260002932162,
+          "decode": 0.00026371799958724296,
+          "words": "923cda9d932b6a7cfe7ccd500b7cf143a04265b77a37788dbddda72f89f0fc3f"
+        }
+      }
+    },
+    "teacher_recomputed": false
+  },
+  "scope": {
+    "fixed_features": true,
+    "query_calibration": false,
+    "query_labels_enter_updates": false,
+    "same_interval_geometry": true,
+    "equal_objectives": false,
+    "reverse_autodiff": false,
+    "production_adoption": false,
+    "repeated_query_exposures": true
+  },
+  "result_sha256": "3395d2ce0750686f501ca32dcdc6e460828b9330b538304c7da93616ebc407d0"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "hcsn.proper-logit.protocol.v1",
+  "cache_sha256": "11d2881fcade00b5e11876a920f1fb42d50bcf9d67d733d549ee20dc8a06f052",
+  "selection_rule": "Each of the three registered speakers, smallest registered seed 151, one-shot condition; selection uses metadata, not quality outcomes.",
+  "group_indices": [0, 9, 18],
+  "speaker_ids": [11, 4, 5],
+  "protected": [false, true],
+  "levels": ["physical12", "direct12"],
+  "conditions": 12,
+  "methods": ["target_only", "strict_output", "proper_logit"],
+  "method_order_seed": 2026122588,
+  "ridge": 0.25,
+  "proper_budget": {
+    "max_outer": 512,
+    "max_inner": 24,
+    "max_seconds": 20.0,
+    "tol": 1e-8,
+    "inner_tol": 1e-9
+  },
+  "baseline_budgets": {
+    "target_only": {"maxiter": 4096, "tol": 1e-10},
+    "strict_output": {"maxiter": 4096, "tol": 1e-8, "inner_maxiter": 2048, "inner_tol": 1e-11}
+  },
+  "output_decoder": {"temperature": 1.0, "decision": "raw logit argmax"},
+  "metrics": ["query_hits", "query_nll", "query_brier", "retention_hits", "retention_nll", "retention_brier", "anchor_logit_drift", "anchor_probability_drift", "convergence_gap", "all_setup_and_edit_cost"],
+  "query_labels_enter_updates": false,
+  "query_calibration": false,
+  "feature_training": false,
+  "same_teacher_interval_information": true,
+  "same_interval_geometry": true,
+  "objectives_differ": true,
+  "equal_iteration_counts_or_flops_claimed": false,
+  "clock_scope": "CPU4, one BLAS/Torch thread; factorization shared across the two levels and reported separately; all three editors reconstructed in randomized order.",
+  "failure_policy": "Retain every status, gap, consumed counter and available candidate; no test-driven budget adjustment or favorable condition filtering.",
+  "caps": "Proper solver checks wall budget between actual operations; any single-call overshoot is reported. Maximum scheduled proper-solver wall budgets total240s, plus setup, baselines, evaluation and any indivisible-call overshoot.",
+  "statistical_scope": "Fixed descriptive 12-condition panel with overlapping queries; no independent-exposure or foundation-model claim."
+}

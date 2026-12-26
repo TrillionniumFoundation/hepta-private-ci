@@ -1,0 +1,6 @@
+{
+  "source_sha256": "cb6037b644b253c41fc1c4ae665af472b76e2d18c2341309f8bfdc17c621ebd4",
+  "status": "outer_budget",
+  "cause": "Stopping tiny Newton decrements avoids false line-search failure but can leave an outer target gap above the fixed tolerance.",
+  "resolution": "Use stable actual loss differences with expm1/log1p remainders; keep the original convergence tolerance."
+}
