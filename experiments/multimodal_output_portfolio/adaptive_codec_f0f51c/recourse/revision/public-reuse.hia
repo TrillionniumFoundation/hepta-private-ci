@@ -1,0 +1,65 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_recourse
+fn before(node:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  k0:u8 = const 0
+  k1:u8 = const 1
+  k2:u8 = const 2
+  k3:u8 = const 3
+  k100:u8 = const 100
+  k255:u8 = const 255
+  ok0_1:bool = compare.eq(item,k1)
+  v0_1:u8 = select(ok0_1,k100,k255)
+  same0:bool = compare.eq(node,k0)
+  answer0:u8 = select(same0,v0_1,k255)
+  ok1_1:bool = compare.eq(item,k1)
+  v1_1:u8 = select(ok1_1,k100,k255)
+  same1:bool = compare.eq(node,k1)
+  answer1:u8 = select(same1,v1_1,answer0)
+  ok2_0:bool = compare.eq(item,k0)
+  v2_0:u8 = select(ok2_0,k0,k255)
+  ok2_1:bool = compare.eq(item,k1)
+  v2_1:u8 = select(ok2_1,k100,v2_0)
+  same2:bool = compare.eq(node,k2)
+  answer2:u8 = select(same2,v2_1,answer1)
+  ok3_0:bool = compare.eq(item,k0)
+  v3_0:u8 = select(ok3_0,k0,k255)
+  ok3_1:bool = compare.eq(item,k1)
+  v3_1:u8 = select(ok3_1,k100,v3_0)
+  same3:bool = compare.eq(node,k3)
+  answer3:u8 = select(same3,v3_1,answer2)
+  ret(answer3)
+end
+fn after(node:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  k0:u8 = const 0
+  k1:u8 = const 1
+  k2:u8 = const 2
+  k3:u8 = const 3
+  k5:u8 = const 5
+  k255:u8 = const 255
+  ok0_0:bool = compare.eq(item,k0)
+  v0_0:u8 = select(ok0_0,k5,k255)
+  ok0_1:bool = compare.eq(item,k1)
+  v0_1:u8 = select(ok0_1,k1,v0_0)
+  same0:bool = compare.eq(node,k0)
+  answer0:u8 = select(same0,v0_1,k255)
+  ok1_0:bool = compare.eq(item,k0)
+  v1_0:u8 = select(ok1_0,k5,k255)
+  ok1_1:bool = compare.eq(item,k1)
+  v1_1:u8 = select(ok1_1,k1,v1_0)
+  same1:bool = compare.eq(node,k1)
+  answer1:u8 = select(same1,v1_1,answer0)
+  ok2_0:bool = compare.eq(item,k0)
+  v2_0:u8 = select(ok2_0,k5,k255)
+  ok2_1:bool = compare.eq(item,k1)
+  v2_1:u8 = select(ok2_1,k1,v2_0)
+  same2:bool = compare.eq(node,k2)
+  answer2:u8 = select(same2,v2_1,answer1)
+  ok3_0:bool = compare.eq(item,k0)
+  v3_0:u8 = select(ok3_0,k5,k255)
+  ok3_1:bool = compare.eq(item,k1)
+  v3_1:u8 = select(ok3_1,k1,v3_0)
+  same3:bool = compare.eq(node,k3)
+  answer3:u8 = select(same3,v3_1,answer2)
+  ret(answer3)
+end
