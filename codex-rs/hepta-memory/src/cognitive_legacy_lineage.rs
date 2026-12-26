@@ -663,6 +663,15 @@ pub(super) async fn normal_migrator(
         // This exact original canonical-prefix branch appended its guard at 24.
         // Preserve that ordinary upgrade without rewriting its Replay23 record.
         Some(LegacyPrefix::ReplayGrant23) => Ok(&REPLAY_GRANT_MIGRATOR),
+        Some(
+            prefix @ (LegacyPrefix::Original18
+            | LegacyPrefix::Original19
+            | LegacyPrefix::Original20
+            | LegacyPrefix::Original21),
+        ) => Err(CognitiveStoreError::Corrupt(format!(
+            "original ARM migration lineage beginning at migration 18, prefix {}; explicit independently authenticated Current transition is required",
+            prefix.version()
+        ))),
         Some(prefix) => Err(CognitiveStoreError::Corrupt(format!(
             "original migration lineage at prefix {}; explicit independently authenticated Current transition is required",
             prefix.version()

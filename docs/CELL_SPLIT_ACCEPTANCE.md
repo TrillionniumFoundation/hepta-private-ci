@@ -75,3 +75,20 @@ automatic long-horizon selection,
 the production result remains **0/8 fully complete** until the external
 evidence column is supplied. The missing evidence is intentionally represented
 as typed gates rather than inferred from a digest or a unit test.
+
+
+## Retained original DecisionCell source contracts
+
+The [complete original acceptance contract](../qualification/main-consolidation/retained174-cell-split/CELL_SPLIT_ACCEPTANCE.original.md)
+is retained byte-for-byte from commit
+`174c43db6e458c2364532f0d511467697841e311`, including the P0 controls,
+owner readback, independent observer, rollback and policy-pin requirements.
+The [original execution contract](../codex-rs/hepta-operator-acceptance/CELL_SPLIT_EXECUTION.md)
+and [dated role audit](learning/CELL_ROLE_PRODUCTION_AUDIT_2026-10-09.md)
+provide the corresponding historical interfaces and unexecuted obligations.
+
+These historical contracts do not replace the Current non-test CNS publication
+refusal, Control B / effect / Control C composition policy, or the runtime
+feature's disabled-by-default posture. They do not constitute a new target-host,
+production or activation qualification. The acceptance matrix and status above
+remain the current record.
