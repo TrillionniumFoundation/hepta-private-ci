@@ -17,6 +17,7 @@
 | 并发与传输 | [1 至 8 进程](PEERS.md)复现固定权重并撤回 mini。[二叉树](TREES.md)少传约 32% / 35% | 一致编码下交换可加统计，避免重复正则与重复成员 |
 | HIA | [原生时间核](TEMPORAL_HIA.md)、[训练统计](HIA_COUNTS.md)、[残差核](HIA.md)均过数值对照。当前计数实现显著慢于 C++ | 使用确定性核与重放，保留主机授权、训练器和测量 |
 | 模型核验 | [离散回路原生输出](VALIDATION.md)逐字节复现。验证选择遗漏坐标时仍会失效 | 另设独立任务抽样，区分模型正确、效用和资格 |
+| 在线风险 | [双向顺序检验](SEQUENTIAL.md)减少低错误拒但接近四倍逻辑观察。[完整读出](HEAD.md)在四个面板均未超过分差排序 | 分开处理验收、建议、弃权和真实执行 |
 | 有用工作 | [链侧复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/984e9c48f3d3c491d9154bef586d7b9cea9a9450/qualification/cell-routing-20261226/MARGINAL.md)六个来源与领域组合最后加入时都让至少一类示范者退步 | 暂无可支付项，无共识与生产开关变化 |
 
 ## 最小闭环与未决条件
