@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.root.native29-artifact-recovery.materialization-review.v1",
+  "source_normal_ref": "33feeafa018a5e01b53a88ecb0217918ab217687",
+  "authority_normal_ref": "ddb5321b411dd962ba3a646610ea189b35da7348",
+  "previous_materializer_actual_normal_ref": "6f42fcc5e3295ba391fd808291eb809af867c63d",
+  "pins": {
+    "program": {
+      "bytes": 12027,
+      "sha256": "14d60be0de04a785b2f0e63f16cfbe71becd984b137dbd89207960969f42bb11"
+    },
+    "stdin": {
+      "bytes": 292674,
+      "sha256": "12c587dc597f092b9f7364dcbbde9bc01d29c4228366f0bc143b7e378c830529"
+    }
+  },
+  "source_create_files": 12,
+  "authority_create_files": 1,
+  "write_bytes": 218872,
+  "read_only_old_files": [
+    {
+      "name": "native35_install.py",
+      "bytes": 7647,
+      "sha256": "913870ea7c8fcd473e17f13c82e92554f676499d0a48e1d1e864c1777eb13b1e"
+    },
+    {
+      "name": "native35_tests.py",
+      "bytes": 20637,
+      "sha256": "ff6be5bb1d304f81621c6165d8c5bbc180f66722252964c81eb137a321d22803"
+    },
+    {
+      "name": "native35_proc.py",
+      "bytes": 10139,
+      "sha256": "8dae83824fa108e7151044d662dfba22ca81a49446760d08f40fcc69c6636f89"
+    },
+    {
+      "name": "SOURCE_TARGET_MAP.json",
+      "bytes": 1447,
+      "sha256": "ff0e764d1a356e7f45a7407bdf88d7cbe78250174c93528cee83ecd750ea5dcd"
+    },
+    {
+      "name": "SOURCE_CANDIDATES.json",
+      "bytes": 14180,
+      "sha256": "d372620a410f6c795a48e0046e796b4ad050b3aa34898a9eb8a589c5d06ebb2a"
+    },
+    {
+      "name": "owned_command.py",
+      "bytes": 11465,
+      "sha256": "ff34751cdaea344b186b7df44b94710aa2dbce6ac16ee36c59aa3b46b28cfb0d"
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "bytes": 8016,
+      "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972"
+    }
+  ],
+  "code_delta": {
+    "literal_changes": [
+      {
+        "old": "hepta.cli6-v7.materialization-result.v1",
+        "new": "hepta.native29-artifact-recovery.materialization-result.v1",
+        "count": 1
+      },
+      {
+        "old": "hepta.cli6-v7.materialization-stdin.v1",
+        "new": "hepta.native29-artifact-recovery.materialization-stdin.v1",
+        "count": 1
+      },
+      {
+        "old": "len(CFG[\"create\"])==12",
+        "new": "len(CFG[\"create\"])==13",
+        "count": 1
+      },
+      {
+        "old": "\"exact_twelve_payloads\"",
+        "new": "\"exact_thirteen_payloads\"",
+        "count": 1
+      },
+      {
+        "old": "reserve(\"write_attempts\",1,12)",
+        "new": "reserve(\"write_attempts\",1,13)",
+        "count": 1
+      },
+      {
+        "old": "len(R[\"created\"])==len(R[\"created_after\"])==12",
+        "new": "len(R[\"created\"])==len(R[\"created_after\"])==13",
+        "count": 1
+      },
+      {
+        "old": "C[\"file_fsync\"]==12 and C[\"directory_fsync\"]==14",
+        "new": "C[\"file_fsync\"]==13 and C[\"directory_fsync\"]==15",
+        "count": 1
+      },
+      {
+        "old": "absent(roots[\"base\"],CFG[\"absent_base\"]); absent(roots[\"cache\"],CFG[\"absent_cache\"])",
+        "new": "absent(roots[\"base\"],CFG[\"absent_base\"])",
+        "count": 2
+      }
+    ],
+    "fixed_size_old": 199303,
+    "fixed_size_new": 218872,
+    "configuration": "new exact recovery source/transport/output paths; original source_cli6_v7 retained; no short root creation or absence assumption"
+  },
+  "scope": "Creates two new directories and thirteen exact data files, fsyncs and two complete internal reads. Does not import payloads, execute Cargo/tests, clear old temporary directories, or modify original source/evidence.",
+  "caps": {
+    "H_seconds": 120,
+    "work_seconds": 100,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "write_bytes": 262144,
+    "read_requested_bytes": 2097152,
+    "stdin_bytes": 524288,
+    "opens": 96,
+    "stats": 384,
+    "reads": 128,
+    "write_calls": 64,
+    "stdout_bytes": 65536
+  },
+  "one_logical_operation": "ndu-native35-artifact-recovery-materialize-282018167c22-v1",
+  "automatic_retry": false,
+  "actual": null
+}
