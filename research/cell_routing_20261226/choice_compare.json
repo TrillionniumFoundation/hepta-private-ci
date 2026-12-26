@@ -1,0 +1,204 @@
+{
+  "clean": 1311,
+  "clean_calls": 3504,
+  "dirty": 2890,
+  "dirty_calls_both_positive": 8034,
+  "methods": {
+    "blind_mix": {
+      "clean_histogram": [
+        680,
+        404,
+        170,
+        49,
+        6,
+        2
+      ],
+      "clean_lost": 631,
+      "clean_wrong": 925,
+      "dirty_wrong": 2157,
+      "extra": 294
+    },
+    "bp": {
+      "clean_histogram": [
+        821,
+        247,
+        159,
+        60,
+        19,
+        3,
+        0,
+        2
+      ],
+      "clean_lost": 490,
+      "clean_wrong": 850,
+      "dirty_wrong": 2243,
+      "extra": 360
+    },
+    "direct": {
+      "clean_histogram": [
+        520,
+        415,
+        254,
+        94,
+        23,
+        3,
+        2
+      ],
+      "clean_lost": 791,
+      "clean_wrong": 1324,
+      "dirty_wrong": 3550,
+      "extra": 533
+    },
+    "newton": {
+      "clean_histogram": [
+        751,
+        348,
+        149,
+        50,
+        10,
+        2,
+        1
+      ],
+      "clean_lost": 560,
+      "clean_wrong": 852,
+      "dirty_wrong": 2032,
+      "extra": 292
+    },
+    "no_action": {
+      "clean_histogram": [
+        597,
+        429,
+        212,
+        59,
+        11,
+        2,
+        1
+      ],
+      "clean_lost": 714,
+      "clean_wrong": 1090,
+      "dirty_wrong": 2456,
+      "extra": 376
+    },
+    "pair": {
+      "clean_histogram": [
+        629,
+        386,
+        199,
+        74,
+        18,
+        5
+      ],
+      "clean_lost": 682,
+      "clean_wrong": 1103,
+      "dirty_wrong": 2647,
+      "extra": 421
+    },
+    "softmax": {
+      "clean_histogram": [
+        751,
+        345,
+        152,
+        49,
+        11,
+        2,
+        1
+      ],
+      "clean_lost": 560,
+      "clean_wrong": 856,
+      "dirty_wrong": 2052,
+      "extra": 296
+    }
+  },
+  "paired": {
+    "blind_mix minus bp": {
+      "estimate": [
+        0.0004154392325704358,
+        -0.033563437276838845
+      ],
+      "interval": [
+        [
+          -0.003027894647284675,
+          -0.040466555582004286
+        ],
+        [
+          0.004028281513299249,
+          -0.026898357533920496
+        ]
+      ],
+      "perfect_only_left": 44,
+      "perfect_only_right": 185
+    },
+    "direct minus bp": {
+      "estimate": [
+        -0.06726338847344966,
+        -0.07164960723637229
+      ],
+      "interval": [
+        [
+          -0.07097200843834776,
+          -0.07974291835277315
+        ],
+        [
+          -0.06332949165701302,
+          -0.06355629611997143
+        ]
+      ],
+      "perfect_only_left": 10,
+      "perfect_only_right": 311
+    },
+    "newton minus bp": {
+      "estimate": [
+        0.007893345418838281,
+        -0.016662699357295883
+      ],
+      "interval": [
+        [
+          0.004802918290299476,
+          -0.0223756248512259
+        ],
+        [
+          0.01104558781899404,
+          -0.010949773863365866
+        ]
+      ],
+      "perfect_only_left": 45,
+      "perfect_only_right": 115
+    },
+    "pair minus bp": {
+      "estimate": [
+        -0.024813052345343305,
+        -0.04570340395144013
+      ],
+      "interval": [
+        [
+          -0.028549013925123344,
+          -0.05332063794334682
+        ],
+        [
+          -0.02141501813575812,
+          -0.03832420852178053
+        ]
+      ],
+      "perfect_only_left": 35,
+      "perfect_only_right": 227
+    },
+    "softmax minus bp": {
+      "estimate": [
+        0.006986932547775512,
+        -0.016662699357295883
+      ],
+      "interval": [
+        [
+          0.003799016891362306,
+          -0.022381575815282075
+        ],
+        [
+          0.010216760333142418,
+          -0.010943822899309721
+        ]
+      ],
+      "perfect_only_left": 46,
+      "perfect_only_right": 116
+    }
+  }
+}
