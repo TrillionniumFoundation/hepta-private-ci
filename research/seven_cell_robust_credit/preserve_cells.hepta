@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_preserve_set
+exports(set_allowed)
+fn set_allowed(old:u64,proposed:u64,book:u64) -> (u64) effects(trap) entry(entry)
+block entry(old:u64,proposed:u64,book:u64)
+  limit:u64 = const() {"value":2047}
+  a:bool = compare.le(old,limit)
+  b:bool = compare.le(proposed,limit)
+  c:bool = compare.le(book,limit)
+  pair:bool = bool.and(a,b)
+  valid:bool = bool.and(pair,c)
+  branch valid test(old,proposed,book) refuse()
+block test(x:u64,y:u64,z:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  xp:bool = compare.gt(x,zero)
+  yp:bool = compare.gt(y,zero)
+  decrement_x:u64 = select(xp,one,zero)
+  decrement_y:u64 = select(yp,one,zero)
+  prev_x:u64 = int.sub.checked(x,decrement_x)
+  prev_y:u64 = int.sub.checked(y,decrement_y)
+  extra_x:u64 = bit.and(x,prev_x)
+  extra_y:u64 = bit.and(y,prev_y)
+  small:bool = compare.eq(extra_x,zero)
+  many:bool = compare.gt(extra_y,zero)
+  equal:bool = compare.eq(x,y)
+  stable:bool = bool.or(small,equal)
+  asks:u64 = bit.and(y,z)
+  overlap:u64 = bit.and(asks,x)
+  subset:bool = compare.eq(asks,overlap)
+  safe:bool = bool.and(stable,subset)
+  allow:u64 = select(safe,one,zero)
+  flag:u64 = select(many,two,zero)
+  result:u64 = int.add.checked(allow,flag)
+  ret(result)
+block refuse()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
