@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-qualification-plan.v1",
+  "source": {
+    "relative": "pen_stop_readout_v1/readout_cases.py",
+    "blob_sha": "6b8795cfb5c50dc3880faf359777872e4e9b6129",
+    "bytes": 9919,
+    "sha256": "bc65d244f67c6195d0738c990323642866bc6ece01452890bb97ee7b6becb6cf",
+    "lines": 197,
+    "full_readback": true
+  },
+  "executed": false,
+  "groups": 12,
+  "expected_rejection_count": 15,
+  "synthetic_solve_count": 1,
+  "candidate_fits": 0,
+  "new_model_calls": 0,
+  "new_exp_calls": 0,
+  "cases": [
+    {
+      "name": "sum_over_eight_and_F32_subnormal_ties",
+      "expected_sum_bits": [
+        "3f800000",
+        "80000000",
+        "00000000",
+        "00000002",
+        "80000002",
+        "7dffffff"
+      ],
+      "expected_last_0": "40000000",
+      "rejects": 0
+    },
+    {
+      "name": "nonfinite_or_nonword_state_rejected_before_feature_work",
+      "bad_values": [
+        "infinity",
+        "NaN",
+        "-1",
+        "2^32",
+        "bool"
+      ],
+      "zero_arithmetic": true,
+      "rejects": 5
+    },
+    {
+      "name": "three_distinct_stop_heads_and_lowest_class_tie",
+      "stops": [
+        4,
+        6,
+        8
+      ],
+      "selected": [
+        0,
+        1,
+        2
+      ],
+      "class9_ties_selected": true,
+      "rejects": 0
+    },
+    {
+      "name": "nonzero_sum_last_head_uses_separate_F64_operations",
+      "selected": 1,
+      "score": 5,
+      "multiplies": 480,
+      "additions": 480,
+      "rejects": 0
+    },
+    {
+      "name": "wrong_head_wire_identity_rejected",
+      "errors": [
+        "truncated",
+        "wrong data",
+        "wrong contract",
+        "unsupported stop"
+      ],
+      "rejects": 4
+    },
+    {
+      "name": "nine_targets_preserve_each_output_and_joint_correctness",
+      "target_order": [
+        "M0",
+        "L0",
+        "R0",
+        "M1",
+        "L1",
+        "R1",
+        "M2",
+        "L2",
+        "R2"
+      ],
+      "synthetic_rows": 256,
+      "rejects": 0
+    },
+    {
+      "name": "joint_best_with_worse_right_risk_is_filtered",
+      "selected": 1,
+      "estimated_feasible": [
+        1,
+        2
+      ],
+      "certified_risk": false,
+      "rejects": 0
+    },
+    {
+      "name": "clipping_and_lowest_action_tie_match_independent_reference",
+      "selected": 0,
+      "reference": "independent clipped scalar values and full feasible action enumeration",
+      "rejects": 1
+    },
+    {
+      "name": "two_row_ridge_keeps_intercept_and_constant_feature_floor",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "rhs": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "mean": [
+        2
+      ],
+      "scale": [
+        0.000001
+      ],
+      "weights": [
+        [
+          0,
+          0.5
+        ]
+      ],
+      "residual": 0,
+      "solves": 1,
+      "rejects": 0
+    },
+    {
+      "name": "risk_artifact_for_another_head_rejected",
+      "errors": [
+        "wrong final head digest",
+        "wrong contract"
+      ],
+      "rejects": 2
+    },
+    {
+      "name": "calibration_and_full_freeze_required_before_test",
+      "success": 1,
+      "errors": [
+        "adopted false",
+        "HEADS readback incomplete",
+        "test already attempted"
+      ],
+      "rejects": 3
+    },
+    {
+      "name": "joint_gain_alone_fails_original_per_output_gate",
+      "first_joint_strict": true,
+      "first_right_error_positive": true,
+      "first_quality": false,
+      "all_correct_quality": true,
+      "synthetic_atoms": [
+        "1",
+        "1/8",
+        "1/64"
+      ],
+      "rejects": 0
+    }
+  ],
+  "scope": "source-predicted outcomes only; not a qualification result"
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.pen-pair.readout-counter-semantics.v1",
+  "legacy_new_model_calls": "The reused saved-core/outer field counts original PEN neuron/generator calls only. It is zero; it does NOT say no new head or risk model predictions.",
+  "new_predictions": {
+    "head_started": "consumer_work.arithmetic.head_predictions",
+    "head_returned": "consumer_work.arithmetic.head_prediction_returns",
+    "risk_started": "consumer_work.arithmetic.risk_predictions",
+    "risk_returned": "consumer_work.arithmetic.risk_prediction_returns"
+  },
+  "fits": {
+    "candidate_attempts": "RESULT.candidate_fit_attempts, maximum 4",
+    "candidate_returns": "RESULT.candidate_fit_returns",
+    "qualification_attempts": "RESULT.qualification_solve_attempts, maximum 1",
+    "qualification_returns": "RESULT.qualification_solve_returns",
+    "new_fit_calls": "legacy total sum of candidate and synthetic solve attempts, maximum 5"
+  },
+  "reservations": "Scalar slots are charged before each attempted operation. Clip checks reserve up to two per scalar; matrix dot terms and conversion reservations are not complete BLAS or wall-time accounts.",
+  "native": "No new live original PEN session/Owner/native Emit or HIA execution. All saved original paid counts are retained separately.",
+  "calibration_reject": "1536 risk-training-head + 768 calibration-head = 2304 new-head returns, 128 new-risk returns; exactly 4 candidate fits and 0 test shard reads.",
+  "full_branch": "3840 new-head returns and 384 new-risk returns; qualification synthetic predictions are separate case_arithmetic.",
+  "physical_pass": null
+}

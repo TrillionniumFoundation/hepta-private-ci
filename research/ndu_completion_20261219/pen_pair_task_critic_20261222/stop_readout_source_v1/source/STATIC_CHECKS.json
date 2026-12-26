@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-source-static-checks.v1",
+  "checks": [
+    {
+      "name": "21_exact_native_names",
+      "passed": true
+    },
+    {
+      "name": "20_source_payload_names",
+      "passed": true
+    },
+    {
+      "name": "15_python_exact_pins",
+      "passed": true
+    },
+    {
+      "name": "11_unchanged_python",
+      "passed": true
+    },
+    {
+      "name": "source_and_output_paths",
+      "passed": true
+    },
+    {
+      "name": "AUTH_and_request_exact_freeze",
+      "passed": true
+    },
+    {
+      "name": "runtime_and_reconciliation_no_future_success",
+      "passed": true
+    },
+    {
+      "name": "explicit_original_sum8",
+      "passed": true
+    },
+    {
+      "name": "separate_F64_multiply_add",
+      "passed": true
+    },
+    {
+      "name": "fixed_fit_slices",
+      "passed": true
+    },
+    {
+      "name": "gated_test_after_selection",
+      "passed": true
+    },
+    {
+      "name": "source_delta_both_directions",
+      "passed": true
+    },
+    {
+      "name": "only_new_twelve_cases_imported",
+      "passed": true
+    },
+    {
+      "name": "old_input_37_caps_unchanged",
+      "passed": true
+    },
+    {
+      "name": "budget_caps_sum",
+      "passed": true
+    }
+  ],
+  "check_count": 15,
+  "scope": "string/schema/pin/zero-fuzz diff checks only; no Python parse/import or candidate execution",
+  "not_claimed": [
+    "Python syntax compilation",
+    "12 qualification execution",
+    "fit or decoder predictions",
+    "numerical result or quality pass",
+    "new native or HIA live Emit"
+  ],
+  "actual": null
+}

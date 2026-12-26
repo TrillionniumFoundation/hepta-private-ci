@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-artifact-contract.v1",
+  "contract_sha256": "98ad135805ef847217c1343af8138694aa6c438fb91f610b13d4ee4fff319479",
+  "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+  "HEADS": {
+    "bytes": 14168,
+    "magic": "PNPSH001",
+    "header": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "field": "magic"
+      },
+      {
+        "offset": 8,
+        "bytes": 32,
+        "field": "original model SHA256"
+      },
+      {
+        "offset": 40,
+        "bytes": 32,
+        "field": "data receipt SHA256"
+      },
+      {
+        "offset": 72,
+        "bytes": 32,
+        "field": "preregistration SHA256"
+      }
+    ],
+    "blocks": [
+      {
+        "stop": 4,
+        "offset": 104,
+        "bytes": 4688,
+        "mean": {
+          "offset": 104,
+          "count": 48
+        },
+        "scale": {
+          "offset": 488,
+          "count": 48
+        },
+        "weights": {
+          "offset": 872,
+          "shape": [
+            10,
+            49
+          ],
+          "order": "C; 48 slopes then intercept"
+        }
+      },
+      {
+        "stop": 6,
+        "offset": 4792,
+        "bytes": 4688,
+        "mean": {
+          "offset": 4792,
+          "count": 48
+        },
+        "scale": {
+          "offset": 5176,
+          "count": 48
+        },
+        "weights": {
+          "offset": 5560,
+          "shape": [
+            10,
+            49
+          ],
+          "order": "C; 48 slopes then intercept"
+        }
+      },
+      {
+        "stop": 8,
+        "offset": 9480,
+        "bytes": 4688,
+        "mean": {
+          "offset": 9480,
+          "count": 48
+        },
+        "scale": {
+          "offset": 9864,
+          "count": 48
+        },
+        "weights": {
+          "offset": 10248,
+          "shape": [
+            10,
+            49
+          ],
+          "order": "C; 48 slopes then intercept"
+        }
+      }
+    ],
+    "dtype": "little-endian finite F64; scales >= 1e-6"
+  },
+  "RISK": {
+    "bytes": 17104,
+    "magic": "PNPSR001",
+    "header": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "field": "magic"
+      },
+      {
+        "offset": 8,
+        "bytes": 32,
+        "field": "original model SHA256"
+      },
+      {
+        "offset": 40,
+        "bytes": 32,
+        "field": "data receipt SHA256"
+      },
+      {
+        "offset": 72,
+        "bytes": 32,
+        "field": "complete HEADS SHA256"
+      },
+      {
+        "offset": 104,
+        "bytes": 32,
+        "field": "preregistration SHA256"
+      }
+    ],
+    "mean": {
+      "offset": 136,
+      "count": 192
+    },
+    "scale": {
+      "offset": 1672,
+      "count": 192
+    },
+    "weights": {
+      "offset": 3208,
+      "shape": [
+        9,
+        193
+      ],
+      "order": "C; 192 slopes then intercept; targets = action0(M,L,R), action1(M,L,R), action2(M,L,R)"
+    },
+    "dtype": "little-endian finite F64; scales >= 1e-6"
+  },
+  "prediction": {
+    "input_words": "48 or 192 exact uint32 words representing finite binary32, no NaN/Inf",
+    "head_feature": "round-to-binary32(sum/8) plus last; then exact F32-to-F64 conversion",
+    "arithmetic": "each term w[j]*z[j], then separate value += term; intercept initialized first; no FMA or BLAS",
+    "head_class": "strict > update, lowest class index tie",
+    "risk_choice": "clip estimates; both risks <= new-head static2 estimate; lowest action index on same clipped moment",
+    "confidence_claim": false
+  },
+  "native_required_next": {
+    "owner": "original point/portfolio owner, same current state and budget; no new owner defined",
+    "state": "post selected original paid Emit; exact sum/last words; original head cost retained",
+    "artifact_checks": "complete bytes/SHA + model/data/contract/head binding, exact dimensions/endian/finite; no default values",
+    "numerical_check": "new native sequential F64 outputs must match this proposal word-for-word on the frozen accepted inputs",
+    "physical_fees": null,
+    "status": "not implemented or executed by this saved-state package"
+  },
+  "reports": {
+    "FIT": "three head fits plus one risk fit; permanent same-head targets; exact raw input payload pins",
+    "CALIBRATION": "original reference baseline2, 3 diagnostic static gates and sole actor gate; no search",
+    "SELECTION": "all prior output pins and adopted flag; frozen before first test shard",
+    "TEST": "if and only if sole candidate calibrated true; same old reference and exact exp160 atom gates",
+    "RESULT": "outer qualification + fit attempt/return/partial/error + source/runtime/visited-input closure",
+    "MANIFEST": "complete pinned produced files; H/dual EOF required"
+  },
+  "actual": {
+    "heads": null,
+    "risk": null,
+    "calibration": null,
+    "test": null,
+    "native_or_HIA": null
+  }
+}
