@@ -1,0 +1,162 @@
+{
+  "schema": "hcsn.persistent_passage.learning_checks.v1",
+  "torch_version": "2.10.0+cpu",
+  "dtype": "float64",
+  "real_ad_parity": [
+    {
+      "memory": "persistent",
+      "weights": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "objective_error": 0.0,
+      "maximum_gradient_error": 2.6645352591003757e-15
+    },
+    {
+      "memory": "persistent",
+      "weights": [
+        0.1,
+        -0.2,
+        0.3
+      ],
+      "objective_error": 0.0,
+      "maximum_gradient_error": 2.6645352591003757e-15
+    },
+    {
+      "memory": "persistent",
+      "weights": [
+        -0.3,
+        0.2,
+        -0.1
+      ],
+      "objective_error": 1.7763568394002505e-15,
+      "maximum_gradient_error": 2.6645352591003757e-15
+    },
+    {
+      "memory": "persistent",
+      "weights": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "objective_error": 0.0,
+      "maximum_gradient_error": 1.27675647831893e-15
+    },
+    {
+      "memory": "persistent",
+      "weights": [
+        -0.6,
+        -0.6,
+        -0.6
+      ],
+      "objective_error": 7.105427357601002e-15,
+      "maximum_gradient_error": 8.881784197001252e-16
+    },
+    {
+      "memory": "persistent",
+      "weights": [
+        0.10125,
+        0.0,
+        0.0
+      ],
+      "objective_error": 3.197442310920451e-14,
+      "maximum_gradient_error": 6.217248937900877e-15
+    },
+    {
+      "memory": "restart",
+      "weights": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "objective_error": 0.0,
+      "maximum_gradient_error": 3.552713678800501e-15
+    },
+    {
+      "memory": "restart",
+      "weights": [
+        0.1,
+        -0.2,
+        0.3
+      ],
+      "objective_error": 3.552713678800501e-15,
+      "maximum_gradient_error": 3.552713678800501e-15
+    },
+    {
+      "memory": "restart",
+      "weights": [
+        -0.3,
+        0.2,
+        -0.1
+      ],
+      "objective_error": 5.329070518200751e-15,
+      "maximum_gradient_error": 1.9984014443252818e-15
+    },
+    {
+      "memory": "restart",
+      "weights": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "objective_error": 0.0,
+      "maximum_gradient_error": 8.881784197001252e-16
+    },
+    {
+      "memory": "restart",
+      "weights": [
+        -0.6,
+        -0.6,
+        -0.6
+      ],
+      "objective_error": 7.105427357601002e-15,
+      "maximum_gradient_error": 2.220446049250313e-15
+    },
+    {
+      "memory": "restart",
+      "weights": [
+        0.10125,
+        0.0,
+        0.0
+      ],
+      "objective_error": 2.842170943040401e-14,
+      "maximum_gradient_error": 4.218847493575595e-15
+    }
+  ],
+  "identified_fixture": {
+    "fisher_eigenvalues": [
+      0.2434271710748425,
+      0.646136317540158,
+      2.362907175416608
+    ],
+    "probability_jacobian_singular_values": [
+      0.7170112832904,
+      0.35224396455316215,
+      0.1840769808049682
+    ],
+    "probability_range": [
+      0.07044149087589699,
+      0.4702112877365937
+    ]
+  },
+  "exact_gauge_fixture": {
+    "fisher_eigenvalues": [
+      0.0,
+      5.199977419727283
+    ],
+    "probability_difference": 1.6653345369377348e-16,
+    "null_direction_jacobian_error": 0.0,
+    "gauge_direction": [
+      1.0,
+      1.0
+    ]
+  },
+  "scope": "fixed finite grid, conditional truncated law; local identified fixture is not a global theorem",
+  "source_sha256": {
+    "persistent.py": "d262fbf47e43eb05281f01448502bb7d2e25cbf032a2fca04ad088c411a275f9",
+    "torch_reference.py": "0acb60155aaccf61cf2943a70d8e0590d3234138eef809c369d0979ad7529176",
+    "check_learning.py": "24565f6212460d29b540a21858273ec4e6af5b4bdb3406db5cfb5aced3b2cf13"
+  },
+  "elapsed_seconds": 1.4800542530001621
+}
