@@ -83,6 +83,21 @@ class EvidenceCheckTests(unittest.TestCase):
             with self.subTest(index=index), self.assertRaises(ValueError):
                 gate.verify_findings([tuple(changed)], self.expected)
 
+    def test_scanner_suggestion_with_apostrophe_is_not_truncated(self):
+        token = "i" + "st"
+        suggestion = "is, it, " + "i" + "ts, it" + "'s, sit, list"
+        truncated = suggestion.split("'")[0]
+        output = f"./sample.txt:1: {token} ==> {suggestion}\n"
+        finding = ("sample.txt", 1, token, suggestion)
+        expected = Counter(
+            {("sample.txt", 1, gate.diagnostic_digest(token, suggestion)): 1}
+        )
+        findings = gate.parse_output(output, "1\n", 65)
+        self.assertEqual(findings, [finding])
+        gate.verify_findings(findings, expected)
+        with self.assertRaises(ValueError):
+            gate.verify_findings([("sample.txt", 1, token, truncated)], expected)
+
     def test_missing_reviewed_diagnostic_fails(self):
         with self.assertRaises(ValueError):
             gate.verify_findings([], self.expected)
