@@ -1,0 +1,216 @@
+{
+  "schema": "hepta.encoder-recovery.v2-root-original-review.v1",
+  "status": "COMPLETE_FAILED_AND_PASSED_RESULTS_PRESERVED",
+  "source_commit": "50431a12b13397c2ac3463328905f5511f5b0372",
+  "source_manifest_sha256": "63de0f4eff3b2ae184ba6686589851ece1df76c6af74d3aa845b4e28755320e2",
+  "groups": 5,
+  "payload_texts": 54,
+  "root_complete_payload_hashes_verified": true,
+  "original_archives": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/model_v2/CONTROL_ARCHIVE.original.zip",
+      "bytes": 197085,
+      "sha256": "1930ef3e0d4053550f3f7742dc116fa374108d5c2ba8134425466e1a22ce8bdb"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/CONTROL_ARCHIVE.original.zip",
+      "bytes": 243473,
+      "sha256": "75b0af5ac1fa7497569f00490fb5cdb259cd7c21397ee55ae521ab83461b3716"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2/CONTROL_ARCHIVE.original.zip",
+      "bytes": 1505455,
+      "sha256": "4db925ccf10b3acdc20477311a2c59344e563f178200b524aaa5c97a54538245"
+    }
+  ],
+  "root_redownloaded_control_zips": false,
+  "roles": {
+    "model": {
+      "job": "1a2b2c7c737-d253-30360",
+      "exit_code": 1,
+      "status": "FAILED",
+      "stdout_bytes": 973,
+      "stderr_bytes": 0,
+      "complete_durable": true,
+      "wall_seconds": 181.18700732399884,
+      "journal_events": 27,
+      "result_exists": false,
+      "returned_ranges": [
+        {
+          "error": null,
+          "file_prefix_sha256": "76ecb922f0007f16bd7d6e85b40230808d4f4eeefd58942ffe6a8694798323a9",
+          "last_written_offset": 14225681,
+          "requested_end": 14225681,
+          "requested_span_complete": true,
+          "returned_bytes": 8388608,
+          "short_positive_eof": false,
+          "start": 5837074,
+          "written_bytes": 8388608
+        },
+        {
+          "error": null,
+          "file_prefix_sha256": "8079f3b732d076d60c1b353f7f99580319ed984463216056a420d6bd7377b9a6",
+          "last_written_offset": 22614289,
+          "requested_end": 22614289,
+          "requested_span_complete": true,
+          "returned_bytes": 8388608,
+          "short_positive_eof": false,
+          "start": 14225682,
+          "written_bytes": 8388608
+        },
+        {
+          "error": {
+            "errno": null,
+            "http_status": null,
+            "message": "[redacted external exception message]",
+            "message_chars": 28,
+            "message_redacted": true,
+            "message_sha256": "693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff",
+            "traceback_locations": [
+              {
+                "file": "range_assets.py",
+                "function": "download",
+                "line": 117
+              },
+              {
+                "file": "client.py",
+                "function": "read",
+                "line": 493
+              },
+              {
+                "file": "socket.py",
+                "function": "readinto",
+                "line": 707
+              },
+              {
+                "file": "ssl.py",
+                "function": "recv_into",
+                "line": 1265
+              },
+              {
+                "file": "ssl.py",
+                "function": "read",
+                "line": 1117
+              }
+            ],
+            "type": "builtins.TimeoutError"
+          },
+          "file_prefix_sha256": "96702707930b04ed11bf1438e1747924f29a60a24c8f31b15e4b7891e31d54dd",
+          "last_written_offset": 24252689,
+          "requested_end": 31002897,
+          "requested_span_complete": false,
+          "returned_bytes": 1638400,
+          "short_positive_eof": false,
+          "start": 22614290,
+          "written_bytes": 1638400
+        }
+      ],
+      "failure": {
+        "errno": null,
+        "http_status": null,
+        "message": "[redacted external exception message]",
+        "message_chars": 28,
+        "message_redacted": true,
+        "message_sha256": "693919be92a592d0ab39d3a80a50801930732ee20d6dee5aaf1c0eb0cda7c5ff",
+        "traceback_locations": [
+          {
+            "file": "restore_once.py",
+            "function": "main",
+            "line": 22
+          },
+          {
+            "file": "restore_model.py",
+            "function": "run",
+            "line": 41
+          },
+          {
+            "file": "range_assets.py",
+            "function": "download",
+            "line": 154
+          },
+          {
+            "file": "range_assets.py",
+            "function": "download",
+            "line": 117
+          },
+          {
+            "file": "client.py",
+            "function": "read",
+            "line": 493
+          },
+          {
+            "file": "socket.py",
+            "function": "readinto",
+            "line": 707
+          },
+          {
+            "file": "ssl.py",
+            "function": "recv_into",
+            "line": 1265
+          },
+          {
+            "file": "ssl.py",
+            "function": "read",
+            "line": 1117
+          }
+        ],
+        "type": "builtins.TimeoutError"
+      }
+    },
+    "resolve": {
+      "job": "1a2b2c7d728-d253-30364",
+      "exit_code": 0,
+      "status": "PASSED",
+      "stdout_bytes": 219,
+      "stderr_bytes": 0,
+      "complete_durable": true,
+      "wall_seconds": 21.912594723999064,
+      "journal_events": 39,
+      "result_exists": true
+    },
+    "environment": {
+      "job": "1a2b2ceeeaf-d253-30486",
+      "exit_code": 1,
+      "status": "FAILED",
+      "stdout_bytes": 691,
+      "stderr_bytes": 0,
+      "complete_durable": true,
+      "wall_seconds": 167.54543189999822,
+      "journal_events": 46,
+      "result_exists": false,
+      "complete_wheels": 21,
+      "complete_wheel_bytes": 55320282,
+      "partial": {
+        "complete": false,
+        "partial": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/environment_v2/wheelhouse/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.partial",
+        "returned_bytes": 6585546,
+        "sha256": "61157721c64372c9713a5b294866545a2c0e8728cce3b13fc53beb441a4051d4"
+      },
+      "pip_commands": 0,
+      "venv_success_claim": false
+    }
+  },
+  "readback_first": {
+    "candidate_imports": 0,
+    "error": {
+      "message": "",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/RESOLVE_READBACK_V2.py\", line 66, in <module>\n    archive=ROOT/\"CONTROL_ARCHIVE.original.zip\";ab=raw(archive,268435456)\n                                                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/RESOLVE_READBACK_V2.py\", line 20, in raw\n    b=f.read(cap+1);z=os.fstat(f.fileno())\n      ^^^^^^^^^^^^^\nMemoryError\n",
+      "type": "MemoryError"
+    },
+    "model_imports": 0,
+    "network_calls": 0,
+    "original_job_id": "1a2b2c7d728-d253-30364",
+    "original_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2",
+    "readonly": true,
+    "readonly_job_id": "1a2b2c9f80a-d253-303bc",
+    "readonly_wall_seconds": 1.9900031889992533,
+    "schema": "hepta.encoder-recovery.resolver-independent-readback.v2",
+    "science_calls": 0,
+    "status": "FAILED"
+  },
+  "readback_second": {
+    "status": "PASSED",
+    "report_sha256": "4fcb612a5bb88119b9501598cbfb64d7c6e6cd495a0d31200affcc5f345e337b"
+  },
+  "scope": "Failed model/environment do not gain RESULT.json or success from resolver; V3 independent runs do not rewrite V2; no new scientific or network execution by this root review."
+}
