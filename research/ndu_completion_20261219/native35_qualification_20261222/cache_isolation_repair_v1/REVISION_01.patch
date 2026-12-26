@@ -642,3 +642,483 @@
 -            path = root / relative
 -            g[role + "_path"], g[role + "_name"] = str(path), path.name
 -            g[role + "_parent"] = directory(path.parent)
+-            st = lst(g[role + "_parent"], path.name)
+-            need(stamp(st) == expected, "six_current_observations_still_exact:" + str(path))
+-            STATE["before"].append(dict(path=str(path), metadata=shown(st)))
+-        groups.append(g)
+-    info = meta(lambda: os.fstatvfs(groups[0]["root_fd"]))
+-    STATE["available_bytes_before"] = info.f_bavail * info.f_frsize
+-    need(STATE["available_bytes_before"] >= 3 * B + 8 * 1024**2, "temporary_space_reservation")
+-    return groups
+-def isolate(plan, groups, journal):
+-    global OLD
+-    expected = plan["current_observation"]["stamp"]
+-    old = opened(groups[0]["primary_name"], os.O_RDONLY | os.O_NOATIME | os.O_NONBLOCK,
+-                 parent=groups[0]["primary_parent"])
+-    OLD = old
+-    need(shown(fst(old)) == expected, "old_fd_matches_current_observation")
+-    need(meta(lambda: os.listxattr(old)) == [], "initial_old_xattrs_empty")
+-    found, _, _ = hash_fd(old, B)
+-    need(found == {"bytes": B, "sha256": DIGEST}, "initial_old_payload")
+-    STATE["old_before"] = dict(pin=found, metadata=shown(fst(old)))
+-    STATE["phase"] = "stage_three_independent_copies"
++        g=dict(row,old_fd=None,new_fd=None,old_removed=0,old_current=None,
++               new_current=None,record={"label":row["label"],"pin":row["pin"],
++               "status":"preflight_started","historical_primary":row["historical_primary"],
++               "historical_alias":row["historical_alias"],"published":[]})
++        groups.append(g); STATE["groups"].append(g["record"])
++        found=[]
++        for role in ("primary","alias"):
++            parent,name=relparent(cache,g[role])
++            g[role+"_parent"],g[role+"_name"]=parent,name
++            g[role+"_path"]=str(CACHE/g[role])
++            s=lst(parent,name)
++            need(s.st_nlink>=2,"two_names_require_two_links")
++            regular(s,g,s.st_nlink); found.append(s)
++            STATE["before"].append({"path":g[role+"_path"],"metadata":shown(s)})
++        need(stamp(found[0])==stamp(found[1]),"fixed_pair_same_current_inode")
++        g["initial"]=shown(found[0]); g["initial_atime"]=found[0].st_atime_ns
++        g["repair"]=found[0].st_nlink>2
++        g["old_fd"]=opened(g["primary_name"],os.O_RDONLY|os.O_NOATIME|os.O_NONBLOCK,
++                           parent=g["primary_parent"])
++        g["old_current"]=g["initial"]
++        old_check(g)
++        pin,_,_=hash_fd(g["old_fd"],g["pin"]["bytes"])
++        need(pin==g["pin"],"fresh_current_original_payload")
++        for role in ("primary","alias"):
++            same_name(g[role+"_parent"],g[role+"_name"],g["old_fd"],g,found[0].st_nlink)
++        old_check(g)
++        g["record"].update(status="repair_required" if g["repair"] else "already_valid",
++            current_epoch_initial=g["initial"],original_payload_pin=pin,
++            historical_metadata_equal=g["initial"]==[str(n) for n in g["historical_primary"]],
++            current_epoch_not_failure_time=True)
++        if not g["repair"]:
++            STATE["already_valid_pairs"]+=1
++    identities={(int(g["initial"][0]),int(g["initial"][1])) for g in groups}
++    need(len(groups)==len(identities)==4,"four_distinct_original_payload_inodes")
+     for g in groups:
+-        mutate(journal, "mkdir_stage", [str(g["stage"])],
+-               lambda g=g: os.mkdir(g["stage_name"], 0o700, dir_fd=g["root_fd"]),
+-               [g["root_fd"]], old, expected)
+-        g["stage_fd"] = opened(g["stage_name"], os.O_RDONLY | os.O_DIRECTORY, parent=g["root_fd"])
+-        st = fst(g["stage_fd"])
+-        need(stat.S_IMODE(st.st_mode) == 0o700 and st.st_uid == st.st_gid == 1000, "private_stage")
+-        g["new_fd"] = mutate(journal, "create_payload", [str(g["stage"] / "new.payload")],
+-            lambda g=g: opened("new.payload", os.O_RDWR | os.O_CREAT | os.O_EXCL, parent=g["stage_fd"]),
+-            [g["stage_fd"]], old, expected)
+-        before, offset, digest = stamp(old_check(old, expected, 0)), 0, hashlib.sha256()
+-        while offset < B:
+-            data = read_at(old, offset, min(1048576, B-offset))
+-            need(data, "copy_short_input")
+-            digest.update(data)
+-            write_all(g["new_fd"], data)
+-            offset += len(data)
+-        need(read_at(old, B, 1) == b"" and digest.hexdigest() == DIGEST and
+-             stamp(fst(old)) == before, "copied_original_bytes_and_stable_old_inode")
+-        meta(lambda g=g: os.utime(g["new_fd"], ns=(fst(old).st_atime_ns, int(expected[7]))))
++        old_check(g)
++    space=meta(lambda:os.fstatvfs(root))
++    current_required=sum(g["pin"]["bytes"] for g in groups if g["repair"])+16*1024**2
++    STATE["space_before"]={"available_bytes":space.f_bavail*space.f_frsize,
++        "required_bytes":current_required,"new_payload_bytes":current_required-16*1024**2,
++        "external_allocations_not_excluded":True}
++    need(STATE["space_before"]["available_bytes"]>=current_required,"temporary_space_reservation")
++def new_guard(g,links):
++    s=fst(g["new_fd"]); regular(s,g,links)
++    need(shown(s)==g["new_current"],"new_inode_changed_since_last_observation")
++    need(meta(lambda:os.listxattr(g["new_fd"]))==[],"new_xattrs_empty")
++    return s
++def new_shift(g,delta):
++    after=shown(fst(g["new_fd"])); before=g["new_current"]
++    STATE["steps"][-1]["new_after"]=after
++    a,b=[int(x) for x in after],[int(x) for x in before]
++    need(a[:5]==b[:5] and a[6:8]==b[6:8] and a[5]==b[5]+delta,
++         "new_inode_expected_link_delta")
++    g["new_current"]=after
++def target_pair(g,fd,links):
++    for role in ("primary","alias"):
++        same_name(g[role+"_parent"],g[role+"_name"],fd,g,links)
++def isolate(plan,groups,journal,root,cache):
++    stage=None; active=[g for g in groups if g["repair"]]
++    STATE["phase"]="stage_all_new_two_link_pairs"
++    if active:
++        mutate(journal,"mkdir_stage",[str(STAGE)],
++               lambda:os.mkdir(STAGE.name,0o700,dir_fd=root),[root])
++        STATE["stage_created"]=True
++        stage=opened(STAGE.name,os.O_RDONLY|os.O_DIRECTORY,parent=root)
++        private(stage)
++        STATE["stage_fd"]=stage
++    for i,g in enumerate(groups):
++        if not g["repair"]:
++            continue
++        g["new_names"]={r:g["label"]+".new_"+r for r in ("primary","alias")}
++        g["backup_names"]={r:g["label"]+".old_"+r for r in ("primary","alias")}
++        for name in list(g["new_names"].values())+list(g["backup_names"].values()):
++            absent(stage,name)
++        newname=g["new_names"]["primary"]
++        g["new_fd"]=mutate(journal,"create_copy",[str(STAGE/newname)],
++            lambda:opened(newname,os.O_RDWR|os.O_CREAT|os.O_EXCL,parent=stage),[stage],g)
++        start=shown(old_check(g)); offset=0; digest=hashlib.sha256()
++        while offset<g["pin"]["bytes"]:
++            block=read_at(g["old_fd"],offset,min(CAPS["chunk_bytes"],g["pin"]["bytes"]-offset))
++            need(block,"copy_short_input"); digest.update(block); write_all(g["new_fd"],block)
++            offset+=len(block)
++        need(read_at(g["old_fd"],offset,1)==b"" and shown(old_check(g))==start and
++             {"bytes":offset,"sha256":digest.hexdigest()}==g["pin"],"copied_exact_original")
++        mutate(journal,"preserve_new_copy_times",[str(STAGE/newname)],
++            lambda:os.utime(g["new_fd"],ns=(g["initial_atime"],int(g["initial"][7]))),
++            [],g,kind="metadata")
+         sync(g["new_fd"])
+-        actual, _, identity = hash_fd(g["new_fd"], B)
+-        regular(fst(g["new_fd"]), 1)
+-        need(actual == found and meta(lambda g=g: os.listxattr(g["new_fd"])) == [], "new_copy_bytes_xattrs")
+-        STATE["copies"] += 1
+-        STATE["groups"].append(dict(label=g["label"], stage=str(g["stage"]),
+-                                    copy_pin=actual, staged_metadata=identity))
+-    inodes = {(fst(g["new_fd"]).st_dev, fst(g["new_fd"]).st_ino) for g in groups}
+-    need(len(inodes) == 3 and tuple(stamp(fst(old))[:2]) not in inodes, "three_independent_new_inodes")
+-    STATE["phase"] = "install_six_known_names"
+-    for g in groups:
+-        for role in ("primary", "alias"):
+-            parent, name, backup = g[role+"_parent"], g[role+"_name"], "old_"+role
+-            same_name(parent, name, old, 17)
+-            absent(g["stage_fd"], backup)
+-            mutate(journal, "retain_old_name", [g[role+"_path"], str(g["stage"]/backup)],
+-                lambda parent=parent,name=name,backup=backup,g=g:
+-                    os.rename(name, backup, src_dir_fd=parent, dst_dir_fd=g["stage_fd"]),
+-                [parent, g["stage_fd"]], old, expected)
+-            same_name(g["stage_fd"], backup, old, 17)
+-            absent(parent, name)
+-            mutate(journal, "link_new_name", [str(g["stage"]/"new.payload"), g[role+"_path"]],
+-                lambda parent=parent,name=name,g=g:
+-                    os.link("new.payload", name, src_dir_fd=g["stage_fd"],
+-                            dst_dir_fd=parent, follow_symlinks=False),
+-                [parent], old, expected)
+-        new_check(g, 3)
+-        mutate(journal, "remove_new_staging_link", [str(g["stage"]/"new.payload")],
+-               lambda g=g: os.unlink("new.payload", dir_fd=g["stage_fd"]),
+-               [g["stage_fd"]], old, expected)
+-        new_check(g, 2)
+-        STATE["installed_groups"] += 1
+-    STATE["phase"] = "remove_only_six_known_backup_names"
++        regular(fst(g["new_fd"]),g,1)
++        need(meta(lambda:os.listxattr(g["new_fd"]))==[],"copied_file_xattrs_empty")
++        alias=g["new_names"]["alias"]
++        mutate(journal,"stage_second_new_link",[str(STAGE/newname),str(STAGE/alias)],
++            lambda:os.link(newname,alias,src_dir_fd=stage,dst_dir_fd=stage,follow_symlinks=False),
++            [stage],g)
++        copied,_,identity=hash_fd(g["new_fd"],g["pin"]["bytes"])
++        need(copied==g["pin"],"staged_copy_full_readback")
++        for name in g["new_names"].values():
++            same_name(stage,name,g["new_fd"],g,2)
++        g["new_current"]=identity; STATE["copies"]+=1
++        g["record"].update(copy_pin=copied,staged_two_link_metadata=identity,status="staged")
++        journal.emit("copy_two_links_verified",g["record"])
++    old_ids={tuple(g["initial"][:2]) for g in groups}
++    new_ids={tuple(g["new_current"][:2]) for g in active}
++    need(len(new_ids)==len(active) and not old_ids.intersection(new_ids),"independent_new_inodes")
++    STATE["phase"]="prepublish_all_original_pins"
+     for g in groups:
+-        new_check(g, 2)
+-        for role in ("primary", "alias"):
+-            backup = "old_" + role
+-            same_name(g["stage_fd"], backup, old, 17-STATE["old_removed"])
+-            mutate(journal, "unlink_old_backup", [str(g["stage"]/backup)],
+-                   lambda g=g,backup=backup: os.unlink(backup, dir_fd=g["stage_fd"]),
+-                   [g["stage_fd"]], old, expected, removed=1)
+-        mutate(journal, "rmdir_empty_stage", [str(g["stage"])],
+-               lambda g=g: os.rmdir(g["stage_name"], dir_fd=g["root_fd"]),
+-               [g["root_fd"]], old, expected)
+-    STATE["phase"] = "final_payload_and_namespace_verification"
++        for role in ("primary","alias"):
++            canonical_parent(g,role,STATE["cache_root_before"])
++        old_check(g); target_pair(g,g["old_fd"],int(g["initial"][5]))
++        before_pin,_,_=hash_fd(g["old_fd"],g["pin"]["bytes"])
++        need(before_pin==g["pin"],"all_old_full_pins_before_first_publish"); old_check(g)
++        if g["repair"]:
++            new_guard(g,2)
++            for name in g["new_names"].values():
++                same_name(stage,name,g["new_fd"],g,2)
++    journal.emit("all_staging_complete_before_cache_publish",{
++        "pairs_to_publish":len(active),"staged_independent_inodes":len(new_ids),
++        "copy_bytes":sum(g["pin"]["bytes"] for g in active)})
++    STATE["phase"]="publish_only_fixed_eight_names"
++    for g in active:
++        for role in ("primary","alias"):
++            canonical_parent(g,role,STATE["cache_root_before"])
++            parent,name=g[role+"_parent"],g[role+"_name"]
++            backup,newname=g["backup_names"][role],g["new_names"][role]
++            old_check(g); same_name(parent,name,g["old_fd"],g,int(g["initial"][5]))
++            new_guard(g,2); same_name(stage,newname,g["new_fd"],g,2); absent(stage,backup)
++            mutate(journal,"retain_old_name",[g[role+"_path"],str(STAGE/backup)],
++                lambda:os.rename(name,backup,src_dir_fd=parent,dst_dir_fd=stage),
++                [parent,stage],g,touch_old=True)
++            same_name(stage,backup,g["old_fd"],g,int(g["initial"][5]))
++            absent(parent,name); new_guard(g,2)
++            mutate(journal,"link_new_into_empty_target",[str(STAGE/newname),g[role+"_path"]],
++                lambda:os.link(newname,name,src_dir_fd=stage,dst_dir_fd=parent,follow_symlinks=False),
++                [parent],g)
++            new_shift(g,1); same_name(parent,name,g["new_fd"],g,3)
++            same_name(stage,newname,g["new_fd"],g,3); new_guard(g,3)
++            mutate(journal,"remove_only_new_staging_link",[str(STAGE/newname)],
++                lambda:os.unlink(newname,dir_fd=stage),[stage],g)
++            new_shift(g,-1); same_name(parent,name,g["new_fd"],g,2); new_guard(g,2)
++            g["record"]["published"].append(role)
++        target_pair(g,g["new_fd"],2); STATE["installed_pairs"]+=1
++        g["record"]["status"]="published_old_backups_retained"
++    STATE["phase"]="all_new_payloads_verified_before_backup_removal"
++    for g in active:
++        new_guard(g,2); target_pair(g,g["new_fd"],2)
++        pin,_,_=hash_fd(g["new_fd"],g["pin"]["bytes"])
++        need(pin==g["pin"],"installed_new_full_pin_before_backup_cleanup")
++    STATE["phase"]="remove_only_fixed_old_backups"
++    for g in active:
++        new_guard(g,2); target_pair(g,g["new_fd"],2)
++        for role in ("primary","alias"):
++            backup=g["backup_names"][role]
++            old_check(g)
++            same_name(stage,backup,g["old_fd"],g,int(g["initial"][5])-g["old_removed"])
++            mutate(journal,"unlink_fixed_old_backup",[str(STAGE/backup)],
++                lambda:os.unlink(backup,dir_fd=stage),[stage],g,removed=1,touch_old=True)
++        g["record"]["status"]="old_backups_removed"
++    if active:
++        mutate(journal,"remove_empty_stage",[str(STAGE)],
++               lambda:os.rmdir(STAGE.name,dir_fd=root),[root])
++        STATE["stage_removed"]=True
++    return stage
++def final_verify(groups,root):
++    STATE["phase"]="final_full_payload_and_name_checks"
+     for g in groups:
+-        actual, _, _ = hash_fd(g["new_fd"], B)
+-        need(actual == found, "final_new_payload")
+-        for role in ("primary", "alias"):
+-            reopened = directory(Path(g[role+"_path"]).parent)
+-            try:
+-                need(stamp(fst(reopened))[:2] == stamp(fst(g[role+"_parent"]))[:2],
+-                     "final_canonical_parent")
+-                st = same_name(reopened, g[role+"_name"], g["new_fd"], 2)
+-                STATE["after"].append(dict(path=g[role+"_path"], pin=actual, metadata=shown(st)))
+-            finally:
+-                closed(reopened)
+-        absent(g["root_fd"], g["stage_name"])
+-    actual, _, _ = hash_fd(old, B)
+-    need(actual == found, "final_old_payload_unchanged")
+-    STATE["old_after"] = dict(pin=actual, metadata=shown(old_check(old, expected, 6)))
+-    return old
++        fd=g["new_fd"] if g["repair"] else g["old_fd"]
++        if g["repair"]:
++            new_guard(g,2)
++        else:
++            old_check(g)
++        pin,_,_=hash_fd(fd,g["pin"]["bytes"])
++        need(pin==g["pin"],"final_target_full_pin")
++        for role in ("primary","alias"):
++            canonical_parent(g,role,STATE["cache_root_before"])
++            s=same_name(g[role+"_parent"],g[role+"_name"],fd,g,2)
++            STATE["after"].append({"path":g[role+"_path"],"pin":pin,"metadata":shown(s)})
++        old_check(g)
++        old_pin,_,_=hash_fd(g["old_fd"],g["pin"]["bytes"])
++        need(old_pin==g["pin"],"final_old_payload_unchanged")
++        old=old_check(g)
++        need(old.st_nlink==int(g["initial"][5])-g["old_removed"] and
++             g["old_removed"]==(2 if g["repair"] else 0),"exact_owned_old_link_delta")
++        g["record"].update(status="isolated" if g["repair"] else "already_valid_verified",
++            target_final_metadata=shown(fst(fd)),old_final_metadata=shown(old),
++            old_final_pin=old_pin,old_links_removed=g["old_removed"])
++    absent(root,STAGE.name)
+ def source_after():
+-    after = {}
+-    for path, row in INPUTS.items():
+-        pin, _, identity = file_read(path, row["limit"], row["pin"])
+-        need(identity == row["metadata"], "same_run_source_metadata:" + path)
+-        after[path] = {"pin":pin, "metadata":identity}
+-    STATE["source_after"] = after
+-def partial_observation(groups, old):
+-    observed = {"old_fd":None, "known_paths":[], "stages":[]}
+-    if old is not None:
++    expected=len(INPUTS)
++    for path,row in list(INPUTS.items()):
+         try:
+-            observed["old_fd"] = shown(fst(old))
+-            if STATE["phase"] == "complete":
+-                need(observed["old_fd"] == STATE["old_after"]["metadata"], "post_verification_old_inode_changed")
++            found,_,identity=file_read(path,row["limit"],row["pin"])
++            STATE["source_after"][path]={"pin":found,"metadata":identity}
++            need(identity==row["metadata"],"same_run_source_metadata:"+path)
+         except BaseException as exc:
+-            ERRORS.append({"phase":"partial_old_fd", "type":type(exc).__name__, "message":str(exc)})
++            fail("source_after:"+path,exc)
++    STATE["source_after_complete"]=len(STATE["source_after"])==expected and all(
++        STATE["source_after"].get(p)=={"pin":r["pin"],"metadata":r["metadata"]}
++        for p,r in INPUTS.items())
++def partial_observation(groups):
++    out={"old_fds":[],"known_names":[],"temporary_names":[]}
++    complete=STATE["phase"]=="complete"
+     for g in groups:
+-        for role in ("primary", "alias"):
++        if g.get("old_fd") in FDS:
+             try:
+-                s = lst(g[role+"_parent"], g[role+"_name"])
+-                observed["known_paths"].append({"path":g[role+"_path"], "metadata":shown(s)})
+-                if STATE["phase"] == "complete":
+-                    prior = next(x for x in STATE["after"] if x["path"] == g[role+"_path"])
+-                    need(shown(s) == prior["metadata"], "post_verification_known_name_changed")
++                s=shown(fst(g["old_fd"]))
++                out["old_fds"].append({"label":g["label"],"metadata":s})
++                if complete:
++                    need(s==g["record"]["old_final_metadata"],"late_old_inode_change")
+             except BaseException as exc:
+-                observed["known_paths"].append({"path":g[role+"_path"], "error":type(exc).__name__+":"+str(exc)})
+-                if STATE["phase"] == "complete":
+-                    ERRORS.append({"phase":"post_verification", "type":type(exc).__name__, "message":str(exc)})
+-        for name in ("new.payload", "old_primary", "old_alias"):
+-            if g["stage_fd"] is not None:
++                out["old_fds"].append({"label":g["label"],"error":str(exc)[:320]})
++                fail("partial_old_fd",exc)
++        for role in ("primary","alias"):
++            if g.get(role+"_parent") not in FDS:
++                continue
++            row={"path":g[role+"_path"]}
++            try:
++                row["metadata"]=shown(lst(g[role+"_parent"],g[role+"_name"]))
++                if complete:
++                    need(row["metadata"]==g["record"]["target_final_metadata"],
++                         "late_target_name_change")
++            except BaseException as exc:
++                row["error"]=type(exc).__name__+":"+str(exc)[:320]
++                if complete:
++                    fail("late_target_name",exc)
++            out["known_names"].append(row)
++        stage=STATE.get("stage_fd")
++        if stage in FDS:
++            for name in [g["label"]+"."+kind+"_"+role for kind in ("new","old")
++                         for role in ("primary","alias")]:
++                row={"path":str(STAGE/name)}
+                 try:
+-                    s = lst(g["stage_fd"], name)
+-                    observed["stages"].append({"path":str(g["stage"]/name), "metadata":shown(s)})
++                    row["metadata"]=shown(lst(stage,name))
++                    if complete:
++                        raise RuntimeError("late_temporary_name_present")
++                except FileNotFoundError:
++                    row["absent"]=True
+                 except BaseException as exc:
+-                    observed["stages"].append({"path":str(g["stage"]/name), "error":type(exc).__name__+":"+str(exc)})
+-    return observed
+-def output_json(out, name, value, cap):
+-    raw = encode(value)
+-    need(len(raw) <= cap, "output_cap:" + name)
+-    charge("namespace_mutations", 1, 64)
+-    fd = opened(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, parent=out)
++                    row["error"]=type(exc).__name__+":"+str(exc)[:320]
++                    if complete:
++                        fail("late_temporary_name",exc)
++                out["temporary_names"].append(row)
++    return out
++def output_json(out,name,value,cap):
++    raw=encode(value); need(len(raw)<=cap,"output_cap:"+name)
++    charge("namespace_mutations")
++    fd=traced("create",name,lambda:opened(name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,parent=out))
+     try:
+-        write_all(fd, raw)
+-        sync(fd)
++        write_all(fd,raw); sync(fd)
++    except BaseException as exc:
++        fail("output_write:"+name,exc)
++        raise
+     finally:
+         closed(fd)
+     sync(out)
+-    expected = {"bytes":len(raw), "sha256":hashlib.sha256(raw).hexdigest()}
+-    found, _, _ = file_read(OUTPUT/name, cap, expected)
++    expected={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++    found,_,_=file_read(OUTPUT/name,cap,expected)
+     return found
+ def main():
+-    global CLOSING, OLD
+-    need(len(sys.argv) == 3 and sys.argv[1] == str(AUTH), "fixed_authority_arguments")
+-    groups, journal, out = [], None, None
++    global CLOSING
++    groups,journal,out,root,cache=[],None,None,None,None
++    report_pins={}
+     try:
+-        plan = admission(sys.argv[2])
+-        root = directory(ROOT)
+-        absent(root, OUTPUT.name)
+-        charge("namespace_mutations", 1, 64)
+-        os.mkdir(OUTPUT.name, 0o700, dir_fd=root)
+-        sync(root)
+-        out = opened(OUTPUT.name, os.O_RDONLY | os.O_DIRECTORY, parent=root)
+-        journal = Journal(out)
+-        journal.emit("admitted", {"key":plan["key"], "known_task_scope":"Root evidence only", "external_writer_exclusion":None})
+-        groups = prepare_groups(plan)
+-        isolate(plan, groups, journal)
+-        CLOSING = True
+-        source_after()
+-        need(STATE["first_error"] is None and not ERRORS, "final_identity_closure")
+-        STATE["phase"] = "complete"
+-        journal.emit("verified_complete", {"old_removed":STATE["old_removed"], "copies":STATE["copies"],
+-                                         "installed_groups":STATE["installed_groups"]})
++        need(len(sys.argv)==3 and sys.argv[1]==str(AUTH),"fixed_authority_arguments")
++        plan=admission(sys.argv[2]); os.umask(0o077)
++        root=directory(ROOT); private(root)
++        absent(root,OUTPUT.name); absent(root,STAGE.name)
++        charge("namespace_mutations")
++        traced("mkdir",str(OUTPUT),lambda:os.mkdir(OUTPUT.name,0o700,dir_fd=root))
++        sync(root); out=opened(OUTPUT.name,os.O_RDONLY|os.O_DIRECTORY,parent=root); private(out)
++        journal=Journal(out)
++        journal.emit("admitted",{"key":plan["key"],"external_writer_exclusion":None,
++            "known_scope_only":True,"cache_guard_not_weakened":True})
++        cache=directory(CACHE)
++        prepare_groups(plan,groups,root,cache)
++        journal.emit("fresh_epoch_classification",{"groups":STATE["groups"],"space":STATE["space_before"]})
++        isolate(plan,groups,journal,root,cache)
++        CLOSING=True
++        final_verify(groups,root)
+     except BaseException as exc:
+-        CLOSING = True
+-        STATE["first_error"] = STATE["first_error"] or {"type":type(exc).__name__, "message":str(exc)}
+-        if journal is not None:
+-            try:
+-                journal.emit("first_error", STATE["first_error"])
+-            except BaseException as secondary:
+-                ERRORS.append({"phase":"failure_journal", "type":type(secondary).__name__, "message":str(secondary)})
+-    STATE["partial_observation"] = partial_observation(groups, OLD)
++        CLOSING=True; fail(STATE["phase"],exc)
++    CLOSING=True
++    source_after()
++    if STATE["first_error"] is None and not ERRORS and STATE["source_after_complete"]:
++        STATE["phase"]="complete"
++    STATE["partial_observation"]=partial_observation(groups)
+     if journal is not None:
++        try:
++            if STATE["first_error"] is None and not ERRORS:
++                journal.emit("verified_complete",{"copies":STATE["copies"],
++                    "installed_pairs":STATE["installed_pairs"],
++                    "already_valid_pairs":STATE["already_valid_pairs"],
++                    "old_links_removed":[g["old_removed"] for g in groups]})
++            else:
++                journal.emit("first_error",{"first_error":STATE["first_error"],"phase":STATE["phase"]})
++        except BaseException as exc:
++            fail("final_journal",exc)
+         closed(journal.fd)
+-    for fd in list(FDS - ({out} if out is not None else set())):
+-        closed(fd)
+-    if STATE["first_error"] is None and ERRORS:
+-        STATE["first_error"] = dict(ERRORS[0])
+-    result = dict(schema="ndu.worker-cache-isolation.result.v1",
+-                  passed=STATE["phase"] == "complete" and STATE["first_error"] is None and not ERRORS,
+-                  state=STATE, source_before=INPUTS, cleanup_errors=ERRORS,
+-                  work_before_outputs=dict(WORK), namespace_exclusion_verified_by_script=False,
+-                  unknown_names_addressed=False, old_payload_write_calls=0,
+-                  observed_now_not_failure_time=True, old_failure_rewritten=False,
+-                  automatic_rollback=False, new_retained_epoch_established=False)
+-    code = 0 if result["passed"] else 1
++    for fd in list(FDS):
++        if fd!=out:
++            closed(fd)
++    result={"schema":"hepta.native35.cache-isolation-repair.result.v1",
++        "passed":STATE["phase"]=="complete" and STATE["first_error"] is None and not ERRORS,
++        "state":STATE,"source_before":INPUTS,"cleanup_errors":ERRORS,
++        "work_before_outputs":dict(WORK),"syscall_trace_before_outputs":TRACE,
++        "namespace_exclusion_verified_by_script":False,"unknown_names_addressed":False,
