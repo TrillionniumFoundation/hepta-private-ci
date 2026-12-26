@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.pnps-fpenv.request-template.v2",
+  "dispatch_ready": false,
+  "authority_template": {
+    "blob": "e1377e89a63effe9cf2c845bbad99b8f9dd3c317",
+    "bytes": 1829,
+    "sha256": "3c2cd2eb24232d4e84c3f145d090188cb9174f7700fcf41c7447769738452571"
+  },
+  "required_before_dispatch": [
+    "Root full source/parent/difference review; normal immutable source publication",
+    "exact create-only 18 source files and separate AUTH.json; full byte readback",
+    "Root sets approved=true and source_publication to actual normal source commit, then full approved AUTH SHA256",
+    "current exact saved live8 inputs and current compiler profile must remain accessible; no gate waiver"
+  ],
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-stop-readout-fpenv-282018167c22-v1/source_v1/run_pnps8.py",
+      "--phase",
+      "qualification",
+      "--source-freeze-sha256",
+      "ba11b53f44d5d75d99292378eac666a88745b482d5cc7ccbb9b4b358d0512d70",
+      "--authority-sha256",
+      "<Root-approved AUTH.json SHA256>"
+    ],
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-stop-readout-fpenv-282018167c22-v1-qualification"
+  },
+  "actual_request_digest": null,
+  "actual_job_id": null,
+  "automatic_replay_allowed": false,
+  "unknown_launch_rule": "Reconcile only the identical original request/key by the runtime's supported durable identity contract; never create an alternate key or replay a terminal job.",
+  "source_mutation_authorized_by_template": false
+}
