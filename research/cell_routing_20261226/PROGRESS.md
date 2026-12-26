@@ -101,3 +101,28 @@ python3 -B -m unittest test_main14
 ~~~sh
 python3 -B main15.py "$HEPTA_94019531" | cmp - main15_results.json
 ~~~
+
+## 14:44 UTC 复查与独立推导
+
+[Hepta 新增的 17 个文件](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/9401953172233b11358783d826fc36e927664786...3f5116a5208b63a2a667ed5c6d0dd9f3820d0ab7)共 52,381 字节，主线增至 20,419 个文件。[清单](main_files16.json)的每个 Git 对象都已核实。Chain 主线仍为 660e56dd。新材料涉及五类独立审查和 [Belief 保护条件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3f5116a5208b63a2a667ed5c6d0dd9f3820d0ab7/research/wsp_continuation_20261226_e044/root_theory/BELIEF_PROTECTED_REPRESENTATION.zh.md)。未重新执行其限定身份的资格协议。以下为[独立程序](main16.py)与[两次一致的结果](main16_results.json)，只从已发布的 E6 结构回执读出条件，未读取原权重或执行 Actor。
+
+### 一条受保护的读出如何影响编辑
+
+[Sussmann 1992](https://doi.org/10.1016/S0893-6080(05)80037-1)证明单输出不可约浅层 tanh 网络只存在排列和同时变号等对称。[Bioli 等 2026](https://arxiv.org/abs/2611.30553v1)研究固定宽度下的函数空间几何。若实数标量 logit 在非空开集完全一致，由实解析延拓和不可约性，同宽替代不会使全零输入列变成非零。E6 记录有 48 个非恒定隐藏单元、非零 Belief 读出，1,128 对仿射参数都不相等或相反，费用列全零。因此在这些前提下，4,324 个参数中仅剩 147 个其他线性头参数可自由连续编辑。增加一条单独读费用的通道并让它到 Belief 的权重严格为零，可在实数模型中保持原函数，同时让其他头利用费用。这样会增加宽度并使保护子网可约。共用预处理、浮点执行顺序和实际收益仍应分开验证。
+
+有限输入即使是两列的笛卡尔积也不够。设 x,z 各取 ±1。旧输出为 tanh(x)+tanh(2x)。同宽新输出为 c[tanh(x+z)+tanh(x−z)]，c=(tanh(1)+tanh(2))/tanh(2)。两者都不可约。每个角点都有一项为零，另一项为 x tanh(2)，所以精确相同。新动作头 tanh(x+z)−tanh(x−z) 的符号却能区分 z，旧隐藏层无法区分。到 (1,0) 时，两个保护输出差约 1.000905。这是实数反例，无法据此判断真实可达域上的编辑是否可行。
+
+### 同时写隐藏层与读出时的更紧界
+
+对每项令 h=tanh(a)，t=|δa|，D=2 tanh(t/2)。tanh 的导数偶对称且在正半轴递减，因此长度 t 的区间上最大增量来自以零为中心的区间，故 |δh|≤D≤t。由二阶导数上界 4/(3√3) 及三角不等式，单元的一阶余项同时受两式约束，合计取
+
+    B = Σ |v| min(2t²/(3√3), D+t(1−h²)) + Σ |δv|D
+    |Δlogit| ≤ min( |L|+B, |δd| + Σ (|v|D+|δv|) )
+
+L 为完整一阶项，δd 为偏置变化。此式不大于原 2/5 系数加交叉项的界。每个随机点使用单独的偏置抵消一阶项，五档各 4,096 例，全部满足数值检查。扰动尺度 0.1 时仍有 3,463 例真实变化超过 0.01。尺度 1 和 10 时新旧上界比值的中位数分别为 0.907 和 0.110。每点独立抵消只用来检查局部余项，未构造同时保护 20,480 点的一组共享参数。实数不等式来自推导，浮点测试没有区间证书。
+
+相邻研究分支的[十端缩到两端](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bb0c512f232e2588189e631230b5ff77fda28e92/research/cell_utility/circuit_transfer/HUB.md)报告最低保留约 98.15% 的净分，但十种状态均少救回任务。Chain [枚举转交](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/HANDOFF.md)报告另有 22、42 种重连同时多救回并少调用。另外两头为 [Hepta 学生回放](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/39525389c26d448ad47199522947914fd4d7b05e)和 [Chain 分段成本](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/69a5064c65929b458dafb470cc51ed63012e75ec)的程序或产物。相邻分支数值保留原作者证据级别。
+
+~~~sh
+python3 -B main16.py "$HEPTA_3f5116a5" "$HEPTA_94019531" | cmp - main16_results.json
+~~~
