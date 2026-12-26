@@ -1,0 +1,286 @@
+{
+  "schema": "hepta.uji200.independent-static-review.v1",
+  "reviewed_index": {
+    "blob_sha": "1219ee4c83a723a8d9beee1bcef0d0c0e92cd0e9",
+    "bytes": 16661,
+    "sha256": "dfc7ee3abab2d537a59504b4075d053fd9d3d767e946be0d1a7deaed94dcee46"
+  },
+  "scope": "Exact frozen text/JSON/parent diffs, saved-data provenance joins and integer budget arithmetic; no candidate evaluation",
+  "patches": [
+    {
+      "patch": "SUPPORT_DELTA.patch",
+      "target": "worker_checks.py",
+      "parent": "parent_worker_checks.py",
+      "hunks": 2,
+      "added": 2,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_pin": {
+        "bytes": 16322,
+        "sha256": "9ad1b7287c9fe7549724d2c851669ca2653a142705bc40c7d78a92bdf9e53758"
+      },
+      "target_pin": {
+        "bytes": 16334,
+        "sha256": "4fcf1eaf99de8db5d107d43a1887a75092f1287ff8a7e8e2306f9ad1bd584435"
+      }
+    },
+    {
+      "patch": "SUPPORT_DELTA.patch",
+      "target": "pen_checks.py",
+      "parent": "parent_pen_checks.py",
+      "hunks": 5,
+      "added": 6,
+      "removed": 6,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_pin": {
+        "bytes": 15013,
+        "sha256": "99c265b3bb71463f389e2a0a35b41ca7771488156bca5f44c867da7cddd380db"
+      },
+      "target_pin": {
+        "bytes": 15005,
+        "sha256": "e17a619b637faaff12a4ba6ea50180cc5bd897cd63ef9535241ce0f4b32b1cc9"
+      }
+    },
+    {
+      "patch": "ENTRY_DELTA.patch",
+      "target": "run_uji200.py",
+      "parent": "parent_run_anchor48_parity.py",
+      "hunks": 1,
+      "added": 343,
+      "removed": 266,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_pin": {
+        "bytes": 20915,
+        "sha256": "795eda502e6e76aed38fbe06b3ba5385d6db13c16af595c025b1d831c68ea86a"
+      },
+      "target_pin": {
+        "bytes": 26156,
+        "sha256": "e3b1457bf2724c835b83c7bc98edf2ebe537ee62d470cbadef401139813cdebd"
+      }
+    },
+    {
+      "patch": "CORE_CREATE.patch",
+      "target": "pen_uji200_calls.py",
+      "parent": null,
+      "hunks": 1,
+      "added": 241,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target_pin": {
+        "bytes": 15787,
+        "sha256": "77d202febec17401b67c3876ec350ac66c9a4b6362032b2727023748d77f8544"
+      }
+    },
+    {
+      "patch": "CORE_CREATE.patch",
+      "target": "pen_uji200_score.py",
+      "parent": null,
+      "hunks": 1,
+      "added": 145,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target_pin": {
+        "bytes": 9857,
+        "sha256": "e020b284c2f95288a82dfb220d18743a5c1087ab409ab0541b9c971a9624e0ec"
+      }
+    },
+    {
+      "patch": "CORE_CREATE.patch",
+      "target": "pen_uji200_inputs.py",
+      "parent": null,
+      "hunks": 1,
+      "added": 174,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_pin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "target_pin": {
+        "bytes": 12446,
+        "sha256": "d249e3b926fda504ae8bee8f6098dc41492e5ef349b14412778ec982f5959787"
+      }
+    }
+  ],
+  "patch_totals": {
+    "hunks": 11,
+    "added": 911,
+    "removed": 274,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "metadata_checks": [
+    {
+      "name": "28 full payload pins",
+      "passed": true
+    },
+    {
+      "name": "MF byte sum",
+      "passed": true
+    },
+    {
+      "name": "INDEX payload list",
+      "passed": true
+    },
+    {
+      "name": "source freeze all17",
+      "passed": true
+    },
+    {
+      "name": "map full17",
+      "passed": true
+    },
+    {
+      "name": "materialization18",
+      "passed": true
+    },
+    {
+      "name": "plan source names",
+      "passed": true
+    },
+    {
+      "name": "plan core pins",
+      "passed": true
+    },
+    {
+      "name": "freeze AUTH binding",
+      "passed": true
+    },
+    {
+      "name": "future AUTH false/null",
+      "passed": true
+    },
+    {
+      "name": "CLI exact source/hash/time/caps",
+      "passed": true
+    },
+    {
+      "name": "contract exact bound",
+      "passed": true
+    },
+    {
+      "name": "per-pair caps sum",
+      "passed": true
+    },
+    {
+      "name": "global+pair byte sum",
+      "passed": true
+    },
+    {
+      "name": "evidence margin",
+      "passed": true
+    },
+    {
+      "name": "files dirs exact",
+      "passed": true
+    },
+    {
+      "name": "Owner read reserve",
+      "passed": true
+    },
+    {
+      "name": "native15 vector scaling",
+      "passed": true
+    },
+    {
+      "name": "Extra21 vector scaling and zero risk",
+      "passed": true
+    },
+    {
+      "name": "all paid count arithmetic",
+      "passed": true
+    },
+    {
+      "name": "full vector inherited from comparison",
+      "passed": true
+    },
+    {
+      "name": "support original Owner pin",
+      "passed": true
+    },
+    {
+      "name": "patch counts",
+      "passed": true
+    }
+  ],
+  "saved_data_admission": {
+    "source": "saved data-only original bytes, not new data conversion or model execution",
+    "original_publication": "28a129d5a0540f9bd5a698888d10e77a0f980294",
+    "read_names": [
+      "RESULT.json",
+      "MANIFEST.json",
+      "DATA_RECEIPT.json",
+      "INFERENCE.json"
+    ],
+    "payload_pairs": 200,
+    "payload_rows": 400,
+    "unique_ordinals": 400,
+    "payload_sha256_joins": 400,
+    "writer_count": 20,
+    "site_writer_counts": {
+      "UJI": 5,
+      "UPV": 15
+    },
+    "each_writer_pairs": 10,
+    "each_writer_repetition_pairs": [
+      5,
+      5
+    ],
+    "identity_record_fields": [
+      "geometry",
+      "ordinal",
+      "payload_sha256",
+      "session",
+      "source_line"
+    ],
+    "label_character_digit_fields_in_identity_records": false,
+    "sensitive_file_full_reads": 0,
+    "prior_collision_summary_preexists_in_RESULT": true,
+    "manifest_safe_pins_matched": true
+  },
+  "manual_source_findings": {
+    "normal_fixed_path_blocker_found": false,
+    "all_200_output_file_barrier": true,
+    "first_hard_failure_stops_remaining_rows": true,
+    "optional_fallback_requires_actual_baseline_and_charged_prefix": true,
+    "original_same_mu_signed_Fraction_gate": true,
+    "no_new_exp_log_model_in_scoring": true,
+    "late_result_manifest_IO_failure_not_success": true,
+    "original_Owner_and_reader_unchanged": true
+  },
+  "scope_limits": [
+    "Strict delayed reads apply to LABELS.json, COLLISIONS.json and PEN_INVENTORY.json. Prior RESULT already carries collision aggregate; the adapter does not use it to select/filter rows.",
+    "Current runtime modules/files/maps are observed, not inferred from a deployment inventory; unchanged after-snapshot is required. Source review is not actual epoch qualification.",
+    "A full returned successful 200-row run can still have quality_passed=false.",
+    "RESULT.passed alone is insufficient after later write/readback/manifest error; Root must accept actual exit, final summary and full manifest.",
+    "Future corrected parity and new UJI200 results remain null; no native program or candidate tests executed.",
+    "No population/generalization, continuous physical peak, external delivery or Mode A dominance claim."
+  ],
+  "execution": {
+    "candidate_source": 0,
+    "Python_parse_import": 0,
+    "model": 0,
+    "head": 0,
+    "risk": 0,
+    "fit": 0,
+    "exp_log": 0,
+    "Cargo": 0,
+    "H": 0,
+    "host": 0,
+    "normal_ref_write": 0
+  }
+}
