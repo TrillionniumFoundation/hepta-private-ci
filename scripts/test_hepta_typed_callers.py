@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 from hepta_typed_callers import (
     UnresolvedTypedReceiver,
@@ -95,6 +96,48 @@ class TypedAuthorityCallTests(unittest.TestCase):
                 "fn f(same: &Other) { same.enter(); } fn g(same: &Gate) { same.enter(); }"
             )
         )
+
+
+class ManagedCaptureCallTests(unittest.TestCase):
+    def match(self, extra=""):
+        from verify_hepta_callers import _strip_cfg_test_items, _strip_rust_non_code
+
+        source = (
+            Path(__file__).resolve().parents[1]
+            / "codex-rs/windows-sandbox-rs/src/fresh_managed_base.rs"
+        ).read_text(encoding="utf-8")
+        code = _strip_cfg_test_items(_strip_rust_non_code(source + extra))
+        # Deliberately model a global field owner whose name also occurs in
+        # the capture's imports. Its method homonym must not grant authority.
+        index = {
+            "capture": code,
+            "independent-owner": "struct Context { authority: FinalUseAuthority }",
+        }
+        return has_authority_call(
+            code,
+            "FinalUseAuthority",
+            "claim",
+            authority_fields(index, "FinalUseAuthority"),
+        )
+
+    def test_retained_capture_method_is_explicitly_unrelated(self):
+        self.assertFalse(self.match())
+
+    def test_real_authority_call_remains_visible_beside_capture(self):
+        self.assertTrue(
+            self.match(
+                "fn actual(authority: &FinalUseAuthority) { authority.claim(input); }"
+            )
+        )
+
+    def test_opaque_possible_authority_still_refuses_beside_capture(self):
+        with self.assertRaisesRegex(
+            UnresolvedTypedReceiver, "unresolved possible FinalUseAuthority::claim"
+        ):
+            self.match(
+                "fn uncertain(authority: &FinalUseAuthority) { "
+                "let opaque = opaque_factory(authority); opaque.claim(input); }"
+            )
 
 
 class NominalAuthorityCallTests(unittest.TestCase):

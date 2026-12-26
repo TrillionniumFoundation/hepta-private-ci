@@ -15,6 +15,8 @@ on:
       - ".github/actions/setup-ci/**"
       - ".github/actions/setup-rusty-v8/**"
       - ".github/workflows/hepta-neuron-windows-durable-ledger.yml"
+      - "scripts/hepta_cargo_fmt_check.py"
+      - "scripts/test_hepta_cargo_fmt_check.py"
 
 permissions:
   contents: read
@@ -139,7 +141,15 @@ jobs:
         shell: pwsh
         working-directory: codex-rs
         run: |
-          cargo fmt --all -- --check
+          python -B -m unittest discover -s ../scripts -p test_hepta_cargo_fmt_check.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($env:RUSTFMT) {
+            $rustfmt = $env:RUSTFMT
+          } else {
+            $rustfmt = (rustup which rustfmt).Trim()
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python -B ../scripts/hepta_cargo_fmt_check.py --rustfmt $rustfmt
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Real generation pointer publication and invalid-root rejection
         shell: pwsh

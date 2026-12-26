@@ -1,5 +1,5 @@
 use super::*;
-use pretty_assertions::assert_eq;
+use std::assert_eq;
 
 #[test]
 fn effect_binding_has_strict_bounded_identity_and_round_trips() {
@@ -24,7 +24,11 @@ fn effect_binding_has_strict_bounded_identity_and_round_trips() {
         changed.expected_revision = revision;
         assert!(changed.validate().is_err());
     }
-    for digest in ["0".repeat(/*n*/ 64), "F".repeat(/*n*/ 64), "1".repeat(65)] {
+    for digest in [
+        "0".repeat(/*n*/ 64),
+        "F".repeat(/*n*/ 64),
+        "1".repeat(/*n*/ 65),
+    ] {
         let mut changed = value.clone();
         changed.request_digest = digest;
         assert!(changed.validate().is_err());

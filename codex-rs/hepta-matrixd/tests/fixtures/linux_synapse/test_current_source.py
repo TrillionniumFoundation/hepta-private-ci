@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -395,6 +396,78 @@ class CurrentSourceCandidate(unittest.TestCase):
                     self.assertEqual(value, original_metadata)
         finally:
             lock.write_bytes(original)
+
+
+    def test_committed_policy_matches_active_locked_dependency_identities(self):
+        repo = Path(__file__).resolve().parents[5]
+        recipe = self.common.load_recipe(repo)
+        locked = tomllib.loads((repo / "codex-rs/Cargo.lock").read_text())["package"]
+        for expected in recipe["expected_packages"]:
+            with self.subTest(package=expected["name"]):
+                selected = [item for item in locked if item["name"] == expected["name"]]
+                self.assertEqual(len(selected), 1)
+                self.assertEqual(selected[0]["version"], expected["version"])
+                if expected["source"] == "path":
+                    self.assertIsNone(selected[0].get("source"))
+                    self.assertIsNone(selected[0].get("checksum"))
+                else:
+                    self.assertTrue(selected[0]["source"].startswith("registry+"))
+                    self.assertRegex(selected[0]["checksum"], r"^[0-9a-f]{64}$")
+
+    def test_committed_matrix_policy_follows_workspace_and_locked_edges(self):
+        repo = Path(__file__).resolve().parents[5]
+        recipe = self.common.load_recipe(repo)
+        expected = {item["name"]: item for item in recipe["expected_packages"]}
+        workspace = tomllib.loads((repo / "codex-rs/Cargo.toml").read_text())["workspace"]
+        adapter = tomllib.loads((repo / "codex-rs/hepta-matrix-sdk/Cargo.toml").read_text())
+        locked = tomllib.loads((repo / "codex-rs/Cargo.lock").read_text())["package"]
+        sdk = [item for item in locked if item["name"] == "matrix-sdk"]
+        sqlite = [item for item in locked if item["name"] == "matrix-sdk-sqlite"]
+        self.assertEqual(len(sdk), 1)
+        self.assertEqual(len(sqlite), 1)
+        self.assertEqual(
+            workspace["dependencies"]["matrix-sdk"]["version"],
+            "=" + expected["matrix-sdk"]["version"],
+        )
+        self.assertTrue(
+            set(expected["matrix-sdk"]["required_features"])
+            <= set(workspace["dependencies"]["matrix-sdk"]["features"])
+        )
+        self.assertEqual(
+            adapter["dev-dependencies"]["matrix-sdk-sqlite"]["version"],
+            "=" + expected["matrix-sdk-sqlite"]["version"],
+        )
+        self.assertEqual(
+            [expected[name]["source"] for name in ("matrix-sdk", "matrix-sdk-sqlite")],
+            ["registry", "registry"],
+        )
+        self.assertIsNone(expected["matrix-sdk-sqlite"]["manifest_path"])
+        self.assertIn("anymap3", sdk[0]["dependencies"])
+        self.assertIn("matrix-sdk-sqlite", sdk[0]["dependencies"])
+        self.assertNotIn("anymap2", expected)
+        self.assertNotIn("anymap2", {item["name"] for item in locked})
+
+    def test_unused_patch_cannot_satisfy_an_active_package_requirement(self):
+        lock = self.root / "codex-rs/Cargo.lock"
+        changed = lock.read_bytes() + (
+            '[[patch.unused]]\nname="unused-compat"\nversion="1.0.0"\n'
+        ).encode()
+        lock.write_bytes(changed)
+        self.common.validate_graph(self.root, self.recipe, self.metadata)
+        recipe = copy.deepcopy(self.recipe)
+        recipe["expected_packages"].append({
+            "name": "unused-compat",
+            "version": "1.0.0",
+            "source": "path",
+            "manifest_path": "codex-rs/unused-compat/Cargo.toml",
+            "required_features": [],
+        })
+        original_metadata = copy.deepcopy(self.metadata)
+        with self.assertRaisesRegex(ValueError, "Expected exactly one reviewed dependency version"):
+            self.common.validate_graph(self.root, recipe, self.metadata)
+        self.assertEqual(lock.read_bytes(), changed)
+        self.assertEqual(self.metadata, original_metadata)
+
 
 
 if __name__ == "__main__":

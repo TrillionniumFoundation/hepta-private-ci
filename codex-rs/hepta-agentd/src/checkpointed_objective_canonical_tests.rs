@@ -105,15 +105,16 @@ async fn actual_checkpointed_host_preserves_canonical_binding_and_exact_authenti
     assert_eq!(f.record(), record);
     assert_eq!(f.state.active_run_count().expect("same run"), 1);
     assert_eq!(runner.telemetry().snapshot().tracked_run_dwell, 1);
-    let contexts = provider.contexts.lock().expect("contexts");
-    assert_eq!(contexts.len(), 2);
-    assert!(!contexts[0].authenticated_replay());
-    assert!(contexts[1].authenticated_replay());
-    assert_eq!(contexts[0].original, contexts[1].original);
-    assert!(Arc::ptr_eq(&contexts[0].root, &f.host.owned_root));
-    assert!(Arc::ptr_eq(&contexts[1].root, &f.host.owned_root));
-    let retained = contexts[0].clone();
-    drop(contexts);
+    let retained = {
+        let contexts = provider.contexts.lock().expect("contexts");
+        assert_eq!(contexts.len(), 2);
+        assert!(!contexts[0].authenticated_replay());
+        assert!(contexts[1].authenticated_replay());
+        assert_eq!(contexts[0].original, contexts[1].original);
+        assert!(Arc::ptr_eq(&contexts[0].root, &f.host.owned_root));
+        assert!(Arc::ptr_eq(&contexts[1].root, &f.host.owned_root));
+        contexts[0].clone()
+    };
     let mut changed = record.clone();
     changed.snapshot.fence_digest = support::digest("substituted-fence");
     assert!(retained.require_record(&changed).is_err());
