@@ -27,8 +27,12 @@ mod dual_completion;
 #[path = "cell_head_training_dual_material.rs"]
 mod dual_material;
 pub use dual_completion::CellHeadTrainingDualEvidenceV1;
+#[path = "cell_training_data.rs"]
+mod data;
 #[path = "cell_head_training_frame_store.rs"]
 mod frame_store;
+pub use data::CellTrainingDataJournalV1;
+pub use data::CellTrainingDataProfileV1;
 #[path = "cell_head_training_material.rs"]
 mod material;
 #[path = "cell_head_source_set_training_completion.rs"]
