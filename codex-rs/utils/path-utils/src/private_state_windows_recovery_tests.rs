@@ -250,3 +250,51 @@ fn identity_uses_every_file_id_byte_and_kind_but_not_mutation_metadata() -> io::
     assert_ne!(original, changed_metadata);
     Ok(())
 }
+
+#[test]
+fn retained_snapshot_observes_real_allocation_growth_without_changing_file_identity()
+-> io::Result<()> {
+    use std::io::Seek;
+    use windows_sys::Win32::Storage::FileSystem::FILE_ALLOCATION_INFO;
+    use windows_sys::Win32::Storage::FileSystem::FileAllocationInfo;
+
+    let temporary = tempfile::tempdir()?;
+    let directory = open_private_state_directory(&temporary.path().join("private"))?;
+    let mut file = create_new_private_state_child(&directory, "allocated")?;
+    file.write_all(b"retained bytes")?;
+    file.sync_all()?;
+    let before = private_state_file_snapshot(&file)?;
+    let requested = before
+        .allocation
+        .checked_add(65_536)
+        .expect("small retained fixture allocation");
+    let allocation = FILE_ALLOCATION_INFO {
+        AllocationSize: requested,
+    };
+    // The original handle performs a real allocation change without extending
+    // EOF or rewriting data. No path is reopened for the metadata operation.
+    if unsafe {
+        SetFileInformationByHandle(
+            file.as_raw_handle() as HANDLE,
+            FileAllocationInfo,
+            (&allocation as *const FILE_ALLOCATION_INFO).cast(),
+            size_of::<FILE_ALLOCATION_INFO>() as u32,
+        )
+    } == 0
+    {
+        return Err(io::Error::last_os_error());
+    }
+    file.sync_all()?;
+    let after = private_state_file_snapshot(&file)?;
+    assert!(after.allocation >= requested);
+    assert_ne!(before.allocation, after.allocation);
+    assert_eq!(before.length, after.length);
+    assert!(before.same_file_identity(&after));
+    assert_ne!(before, after);
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes)?;
+    assert_eq!(bytes, b"retained bytes");
+    assert_eq!(private_state_file_snapshot(&file)?, after);
+    Ok(())
+}

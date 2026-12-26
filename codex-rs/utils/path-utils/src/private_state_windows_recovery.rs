@@ -3,8 +3,10 @@
 //! These handles never create or repair a source. Their observations are not
 //! current-cut authentication or an independent writer fence.
 
+use super::CurrentUser;
 use super::HandleKind;
 use super::child_path;
+use super::dacl_grants_untrusted_access;
 use super::final_path;
 use super::open_existing_private_state_directory;
 use super::unsafe_state;
@@ -25,12 +27,16 @@ use std::ptr;
 use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::HLOCAL;
 use windows_sys::Win32::Foundation::LocalFree;
+use windows_sys::Win32::Security::ACL;
 use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
 use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
+use windows_sys::Win32::Security::EqualSid;
 use windows_sys::Win32::Security::GetSecurityDescriptorLength;
 use windows_sys::Win32::Security::IsValidSecurityDescriptor;
+use windows_sys::Win32::Security::IsValidSid;
 use windows_sys::Win32::Security::OWNER_SECURITY_INFORMATION;
 use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_DIRECTORY;
+use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_REPARSE_POINT;
 use windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_DISPOSITION_INFO;
 use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
@@ -60,6 +66,7 @@ pub struct PrivateStateSnapshot {
     attributes: u32,
     links: u32,
     length: i64,
+    allocation: i64,
     created: i64,
     written: i64,
     changed: i64,
@@ -261,6 +268,12 @@ fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
             "recovery object is deleted or has invalid length",
         ));
     }
+    if basic.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
+        || standard.Directory == 0 && standard.NumberOfLinks != 1
+        || standard.AllocationSize < 0
+    {
+        return Err(unsafe_state("retained private state metadata is unsafe"));
+    }
     struct Descriptor(*mut c_void);
     impl Drop for Descriptor {
         fn drop(&mut self) {
@@ -269,15 +282,18 @@ fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
             }
         }
     }
+    let current_user = CurrentUser::read()?;
+    let mut owner = ptr::null_mut();
+    let mut dacl: *mut ACL = ptr::null_mut();
     let mut raw = ptr::null_mut();
     let code = unsafe {
         GetSecurityInfo(
             file.as_raw_handle() as HANDLE,
             1,
             OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
+            &mut owner,
             ptr::null_mut(),
-            ptr::null_mut(),
-            ptr::null_mut(),
+            &mut dacl,
             ptr::null_mut(),
             &mut raw,
         )
@@ -292,6 +308,20 @@ fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
     {
         return Err(unsafe_state("recovery descriptor is malformed"));
     }
+    // Validate the very owner and DACL retained in this descriptor. The
+    // surrounding handle checks are separate observations, not substitutes.
+    if owner.is_null()
+        || dacl.is_null()
+        || unsafe {
+            IsValidSid(owner) == 0
+                || EqualSid(owner, current_user.sid()) == 0
+                || dacl_grants_untrusted_access(dacl, current_user.sid())
+        }
+    {
+        return Err(unsafe_state(
+            "retained private state owner or DACL is unsafe",
+        ));
+    }
     let bytes = unsafe { std::slice::from_raw_parts(descriptor.0.cast::<u8>(), length) }.to_vec();
     validate_handle(file, kind)?;
     Ok(PrivateStateSnapshot {
@@ -300,6 +330,7 @@ fn snapshot(file: &File, kind: HandleKind) -> io::Result<PrivateStateSnapshot> {
         attributes: basic.FileAttributes,
         links: standard.NumberOfLinks,
         length: standard.EndOfFile,
+        allocation: standard.AllocationSize,
         created: basic.CreationTime,
         written: basic.LastWriteTime,
         changed: basic.ChangeTime,
