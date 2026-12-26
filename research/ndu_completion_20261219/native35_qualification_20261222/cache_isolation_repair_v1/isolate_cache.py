@@ -478,3 +478,289 @@ def isolate(plan,groups,journal,root,cache):
         STATE["stage_created"]=True
         stage=opened(STAGE.name,os.O_RDONLY|os.O_DIRECTORY,parent=root)
         private(stage)
+        STATE["stage_fd"]=stage
+    for i,g in enumerate(groups):
+        if not g["repair"]:
+            continue
+        g["new_names"]={r:g["label"]+".new_"+r for r in ("primary","alias")}
+        g["backup_names"]={r:g["label"]+".old_"+r for r in ("primary","alias")}
+        for name in list(g["new_names"].values())+list(g["backup_names"].values()):
+            absent(stage,name)
+        newname=g["new_names"]["primary"]
+        g["new_fd"]=mutate(journal,"create_copy",[str(STAGE/newname)],
+            lambda:opened(newname,os.O_RDWR|os.O_CREAT|os.O_EXCL,parent=stage),[stage],g)
+        start=shown(old_check(g)); offset=0; digest=hashlib.sha256()
+        while offset<g["pin"]["bytes"]:
+            block=read_at(g["old_fd"],offset,min(CAPS["chunk_bytes"],g["pin"]["bytes"]-offset))
+            need(block,"copy_short_input"); digest.update(block); write_all(g["new_fd"],block)
+            offset+=len(block)
+        need(read_at(g["old_fd"],offset,1)==b"" and shown(old_check(g))==start and
+             {"bytes":offset,"sha256":digest.hexdigest()}==g["pin"],"copied_exact_original")
+        mutate(journal,"preserve_new_copy_times",[str(STAGE/newname)],
+            lambda:os.utime(g["new_fd"],ns=(g["initial_atime"],int(g["initial"][7]))),
+            [],g,kind="metadata")
+        sync(g["new_fd"])
+        regular(fst(g["new_fd"]),g,1)
+        need(meta(lambda:os.listxattr(g["new_fd"]))==[],"copied_file_xattrs_empty")
+        alias=g["new_names"]["alias"]
+        mutate(journal,"stage_second_new_link",[str(STAGE/newname),str(STAGE/alias)],
+            lambda:os.link(newname,alias,src_dir_fd=stage,dst_dir_fd=stage,follow_symlinks=False),
+            [stage],g)
+        copied,_,identity=hash_fd(g["new_fd"],g["pin"]["bytes"])
+        need(copied==g["pin"],"staged_copy_full_readback")
+        for name in g["new_names"].values():
+            same_name(stage,name,g["new_fd"],g,2)
+        g["new_current"]=identity; STATE["copies"]+=1
+        g["record"].update(copy_pin=copied,staged_two_link_metadata=identity,status="staged")
+        journal.emit("copy_two_links_verified",g["record"])
+    old_ids={tuple(g["initial"][:2]) for g in groups}
+    new_ids={tuple(g["new_current"][:2]) for g in active}
+    need(len(new_ids)==len(active) and not old_ids.intersection(new_ids),"independent_new_inodes")
+    STATE["phase"]="prepublish_all_original_pins"
+    for g in groups:
+        for role in ("primary","alias"):
+            canonical_parent(g,role,STATE["cache_root_before"])
+        old_check(g); target_pair(g,g["old_fd"],int(g["initial"][5]))
+        before_pin,_,_=hash_fd(g["old_fd"],g["pin"]["bytes"])
+        need(before_pin==g["pin"],"all_old_full_pins_before_first_publish"); old_check(g)
+        if g["repair"]:
+            new_guard(g,2)
+            for name in g["new_names"].values():
+                same_name(stage,name,g["new_fd"],g,2)
+    journal.emit("all_staging_complete_before_cache_publish",{
+        "pairs_to_publish":len(active),"staged_independent_inodes":len(new_ids),
+        "copy_bytes":sum(g["pin"]["bytes"] for g in active)})
+    STATE["phase"]="publish_only_fixed_eight_names"
+    for g in active:
+        for role in ("primary","alias"):
+            canonical_parent(g,role,STATE["cache_root_before"])
+            parent,name=g[role+"_parent"],g[role+"_name"]
+            backup,newname=g["backup_names"][role],g["new_names"][role]
+            old_check(g); same_name(parent,name,g["old_fd"],g,int(g["initial"][5]))
+            new_guard(g,2); same_name(stage,newname,g["new_fd"],g,2); absent(stage,backup)
+            mutate(journal,"retain_old_name",[g[role+"_path"],str(STAGE/backup)],
+                lambda:os.rename(name,backup,src_dir_fd=parent,dst_dir_fd=stage),
+                [parent,stage],g,touch_old=True)
+            same_name(stage,backup,g["old_fd"],g,int(g["initial"][5]))
+            absent(parent,name); new_guard(g,2)
+            mutate(journal,"link_new_into_empty_target",[str(STAGE/newname),g[role+"_path"]],
+                lambda:os.link(newname,name,src_dir_fd=stage,dst_dir_fd=parent,follow_symlinks=False),
+                [parent],g)
+            new_shift(g,1); same_name(parent,name,g["new_fd"],g,3)
+            same_name(stage,newname,g["new_fd"],g,3); new_guard(g,3)
+            mutate(journal,"remove_only_new_staging_link",[str(STAGE/newname)],
+                lambda:os.unlink(newname,dir_fd=stage),[stage],g)
+            new_shift(g,-1); same_name(parent,name,g["new_fd"],g,2); new_guard(g,2)
+            g["record"]["published"].append(role)
+        target_pair(g,g["new_fd"],2); STATE["installed_pairs"]+=1
+        g["record"]["status"]="published_old_backups_retained"
+    STATE["phase"]="all_new_payloads_verified_before_backup_removal"
+    for g in active:
+        new_guard(g,2); target_pair(g,g["new_fd"],2)
+        pin,_,_=hash_fd(g["new_fd"],g["pin"]["bytes"])
+        need(pin==g["pin"],"installed_new_full_pin_before_backup_cleanup")
+    STATE["phase"]="remove_only_fixed_old_backups"
+    for g in active:
+        new_guard(g,2); target_pair(g,g["new_fd"],2)
+        for role in ("primary","alias"):
+            backup=g["backup_names"][role]
+            old_check(g)
+            same_name(stage,backup,g["old_fd"],g,int(g["initial"][5])-g["old_removed"])
+            mutate(journal,"unlink_fixed_old_backup",[str(STAGE/backup)],
+                lambda:os.unlink(backup,dir_fd=stage),[stage],g,removed=1,touch_old=True)
+        g["record"]["status"]="old_backups_removed"
+    if active:
+        mutate(journal,"remove_empty_stage",[str(STAGE)],
+               lambda:os.rmdir(STAGE.name,dir_fd=root),[root])
+        STATE["stage_removed"]=True
+    return stage
+def final_verify(groups,root):
+    STATE["phase"]="final_full_payload_and_name_checks"
+    for g in groups:
+        fd=g["new_fd"] if g["repair"] else g["old_fd"]
+        if g["repair"]:
+            new_guard(g,2)
+        else:
+            old_check(g)
+        pin,_,_=hash_fd(fd,g["pin"]["bytes"])
+        need(pin==g["pin"],"final_target_full_pin")
+        for role in ("primary","alias"):
+            canonical_parent(g,role,STATE["cache_root_before"])
+            s=same_name(g[role+"_parent"],g[role+"_name"],fd,g,2)
+            STATE["after"].append({"path":g[role+"_path"],"pin":pin,"metadata":shown(s)})
+        old_check(g)
+        old_pin,_,_=hash_fd(g["old_fd"],g["pin"]["bytes"])
+        need(old_pin==g["pin"],"final_old_payload_unchanged")
+        old=old_check(g)
+        need(old.st_nlink==int(g["initial"][5])-g["old_removed"] and
+             g["old_removed"]==(2 if g["repair"] else 0),"exact_owned_old_link_delta")
+        g["record"].update(status="isolated" if g["repair"] else "already_valid_verified",
+            target_final_metadata=shown(fst(fd)),old_final_metadata=shown(old),
+            old_final_pin=old_pin,old_links_removed=g["old_removed"])
+    absent(root,STAGE.name)
+def source_after():
+    expected=len(INPUTS)
+    for path,row in list(INPUTS.items()):
+        try:
+            found,_,identity=file_read(path,row["limit"],row["pin"])
+            STATE["source_after"][path]={"pin":found,"metadata":identity}
+            need(identity==row["metadata"],"same_run_source_metadata:"+path)
+        except BaseException as exc:
+            fail("source_after:"+path,exc)
+    STATE["source_after_complete"]=len(STATE["source_after"])==expected and all(
+        STATE["source_after"].get(p)=={"pin":r["pin"],"metadata":r["metadata"]}
+        for p,r in INPUTS.items())
+def partial_observation(groups):
+    out={"old_fds":[],"known_names":[],"temporary_names":[]}
+    complete=STATE["phase"]=="complete"
+    for g in groups:
+        if g.get("old_fd") in FDS:
+            try:
+                s=shown(fst(g["old_fd"]))
+                out["old_fds"].append({"label":g["label"],"metadata":s})
+                if complete:
+                    need(s==g["record"]["old_final_metadata"],"late_old_inode_change")
+            except BaseException as exc:
+                out["old_fds"].append({"label":g["label"],"error":str(exc)[:320]})
+                fail("partial_old_fd",exc)
+        for role in ("primary","alias"):
+            if g.get(role+"_parent") not in FDS:
+                continue
+            row={"path":g[role+"_path"]}
+            try:
+                row["metadata"]=shown(lst(g[role+"_parent"],g[role+"_name"]))
+                if complete:
+                    need(row["metadata"]==g["record"]["target_final_metadata"],
+                         "late_target_name_change")
+            except BaseException as exc:
+                row["error"]=type(exc).__name__+":"+str(exc)[:320]
+                if complete:
+                    fail("late_target_name",exc)
+            out["known_names"].append(row)
+        stage=STATE.get("stage_fd")
+        if stage in FDS:
+            for name in [g["label"]+"."+kind+"_"+role for kind in ("new","old")
+                         for role in ("primary","alias")]:
+                row={"path":str(STAGE/name)}
+                try:
+                    row["metadata"]=shown(lst(stage,name))
+                    if complete:
+                        raise RuntimeError("late_temporary_name_present")
+                except FileNotFoundError:
+                    row["absent"]=True
+                except BaseException as exc:
+                    row["error"]=type(exc).__name__+":"+str(exc)[:320]
+                    if complete:
+                        fail("late_temporary_name",exc)
+                out["temporary_names"].append(row)
+    return out
+def output_json(out,name,value,cap):
+    raw=encode(value); need(len(raw)<=cap,"output_cap:"+name)
+    charge("namespace_mutations")
+    fd=traced("create",name,lambda:opened(name,os.O_WRONLY|os.O_CREAT|os.O_EXCL,parent=out))
+    try:
+        write_all(fd,raw); sync(fd)
+    except BaseException as exc:
+        fail("output_write:"+name,exc)
+        raise
+    finally:
+        closed(fd)
+    sync(out)
+    expected={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+    found,_,_=file_read(OUTPUT/name,cap,expected)
+    return found
+def main():
+    global CLOSING
+    groups,journal,out,root,cache=[],None,None,None,None
+    report_pins={}
+    try:
+        need(len(sys.argv)==3 and sys.argv[1]==str(AUTH),"fixed_authority_arguments")
+        plan=admission(sys.argv[2]); os.umask(0o077)
+        root=directory(ROOT); private(root)
+        absent(root,OUTPUT.name); absent(root,STAGE.name)
+        charge("namespace_mutations")
+        traced("mkdir",str(OUTPUT),lambda:os.mkdir(OUTPUT.name,0o700,dir_fd=root))
+        sync(root); out=opened(OUTPUT.name,os.O_RDONLY|os.O_DIRECTORY,parent=root); private(out)
+        journal=Journal(out)
+        journal.emit("admitted",{"key":plan["key"],"external_writer_exclusion":None,
+            "known_scope_only":True,"cache_guard_not_weakened":True})
+        cache=directory(CACHE)
+        prepare_groups(plan,groups,root,cache)
+        journal.emit("fresh_epoch_classification",{"groups":STATE["groups"],"space":STATE["space_before"]})
+        isolate(plan,groups,journal,root,cache)
+        CLOSING=True
+        final_verify(groups,root)
+    except BaseException as exc:
+        CLOSING=True; fail(STATE["phase"],exc)
+    CLOSING=True
+    source_after()
+    if STATE["first_error"] is None and not ERRORS and STATE["source_after_complete"]:
+        STATE["phase"]="complete"
+    STATE["partial_observation"]=partial_observation(groups)
+    if journal is not None:
+        try:
+            if STATE["first_error"] is None and not ERRORS:
+                journal.emit("verified_complete",{"copies":STATE["copies"],
+                    "installed_pairs":STATE["installed_pairs"],
+                    "already_valid_pairs":STATE["already_valid_pairs"],
+                    "old_links_removed":[g["old_removed"] for g in groups]})
+            else:
+                journal.emit("first_error",{"first_error":STATE["first_error"],"phase":STATE["phase"]})
+        except BaseException as exc:
+            fail("final_journal",exc)
+        closed(journal.fd)
+    for fd in list(FDS):
+        if fd!=out:
+            closed(fd)
+    result={"schema":"hepta.native35.cache-isolation-repair.result.v1",
+        "passed":STATE["phase"]=="complete" and STATE["first_error"] is None and not ERRORS,
+        "state":STATE,"source_before":INPUTS,"cleanup_errors":ERRORS,
+        "work_before_outputs":dict(WORK),"syscall_trace_before_outputs":TRACE,
+        "namespace_exclusion_verified_by_script":False,"unknown_names_addressed":False,
+        "old_payload_write_calls":0,"old_failure_rewritten":False,
+        "current_epoch_not_failure_time":True,"automatic_rollback":False,"automatic_retry":False,
+        "complete_2278_live_guard":None,"CLI7_authorized":False,
+        "new_retained_epoch_established_for_future_job":False}
+    code=0 if result["passed"] else 1
+    try:
+        need(out is not None and journal is not None,"no_report_namespace_before_admission")
+        jp,_,_=file_read(OUTPUT/"JOURNAL.jsonl",CAPS["journal_bytes"])
+        report_pins["JOURNAL.jsonl"]=jp
+        result["journal"]={"pin":jp,"complete_records_written":journal.written,
+                          "complete_records_fsynced":journal.durable}
+        report_pins["RESULT.json"]=output_json(out,"RESULT.json",result,CAPS["result_bytes"])
+        report_pins["MANIFEST.json"]=output_json(out,"MANIFEST.json",{
+            "schema":"hepta.native35.cache-isolation-repair.files.v1",
+            "files":dict(report_pins)},CAPS["manifest_bytes"])
+    except BaseException as exc:
+        code=1; fail("final_outputs",exc)
+    for fd in list(FDS):
+        closed(fd)
+    if ERRORS or FDS or STATE["first_error"] is not None:
+        code=1
+    terminal={"schema":"hepta.native35.cache-isolation-repair.terminal.v1",
+        "exit_code":code,"phase":STATE["phase"],"first_error":STATE["first_error"],
+        "errors":ERRORS,"state":STATE,"work_after_outputs":WORK,"syscall_trace":TRACE,
+        "report_pins":report_pins,"tracked_descriptors_remaining":len(FDS),
+        "complete_prefix":True,"elapsed_seconds":time.monotonic()-START,
+        "stdout_emission":"independently bounded below; counters above precede stdout"}
+    raw=encode(terminal)
+    if len(raw)>CAPS["terminal_bytes"]:
+        code=1
+        raw=encode({"schema":terminal["schema"],"exit_code":1,"complete_prefix":False,
+            "phase":STATE["phase"],"first_error":STATE["first_error"],"work_after_outputs":WORK,
+            "report_pins":report_pins,"terminal_error":"terminal_bytes_cap"})
+    calls,requested,offset=0,0,0
+    try:
+        need(len(raw)<=CAPS["terminal_bytes"],"bounded_terminal")
+        while offset<len(raw):
+            need(calls<CAPS["terminal_write_calls"] and
+                 len(raw)-offset<=CAPS["terminal_requested_bytes"]-requested,"stdout_budget")
+            calls+=1; requested+=len(raw)-offset
+            n=os.write(1,raw[offset:]); need(0<n<=len(raw)-offset,"stdout_short_zero")
+            offset+=n
+    except BaseException:
+        return 1
+    return code
+if __name__=="__main__":
+    raise SystemExit(main())
