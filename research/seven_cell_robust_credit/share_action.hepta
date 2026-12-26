@@ -1,0 +1,36 @@
+hia-asm.v1 hepta.hia.program.v8 share_action
+exports(share_action)
+fn share_action(mass:u64,factor:u64,den:u64) -> (u64) effects(trap) entry(entry)
+block entry(mass:u64,factor:u64,den:u64)
+  unit:u64 = const() {"value":16777216}
+  maximum:u64 = const() {"value":1073742272}
+  one:u64 = const() {"value":1}
+  fast:u64 = const() {"value":32}
+  slow:u64 = const() {"value":63}
+  hit:u64 = const() {"value":64}
+  a:bool = compare.eq(factor,fast)
+  b:bool = compare.eq(factor,slow)
+  c:bool = compare.eq(factor,hit)
+  miss:bool = bool.or(a,b)
+  legal:bool = bool.or(miss,c)
+  d:bool = compare.ge(mass,one)
+  e:bool = compare.le(mass,unit)
+  part:bool = bool.and(d,e)
+  cap:bool = compare.le(den,maximum)
+  bounds:bool = bool.and(part,cap)
+  ready:bool = bool.and(legal,bounds)
+  branch ready product(mass,factor,den,unit,one) reject()
+block product(old:u64,price:u64,total:u64,scale:u64,inc:u64)
+  paid:u64 = int.mul.checked(old,price)
+  valid:bool = compare.le(paid,total)
+  branch valid update(paid,total,scale,inc) reject()
+block update(piece:u64,sum:u64,w:u64,offset:u64)
+  raw:u64 = int.mul.checked(piece,w)
+  less:u64 = int.sub.checked(sum,offset)
+  top:u64 = int.add.checked(raw,less)
+  next:u64 = int.div.checked(top,sum)
+  ret(next)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
