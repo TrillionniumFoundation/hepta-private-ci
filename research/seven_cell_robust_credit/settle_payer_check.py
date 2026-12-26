@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from cache_tasks import HERE
 from scale_audit import check
-from settle_check import audit
+from settle_check import RUST,audit
 from settle_payer import ask,initialise,supply
 from settle_store import Store,prepare
 from settle_test import rejects,state,stop
@@ -24,9 +24,9 @@ def entries(folder,pin):
         return db.execute("SELECT * FROM response ORDER BY position").fetchall()
 
 
-def reconcile(archive,root):
+def reconcile(archive,root,*,expected_rust=RUST):
     original = json.loads((HERE/"settle_check.json").read_bytes())
-    runs = audit(archive,root,separate=True)
+    runs = audit(archive,root,separate=True,expected_rust=expected_rust)
     results = []
     for row,old in zip(runs,original,strict=True):
         check(dict(old,physical=old["charged"])==row)

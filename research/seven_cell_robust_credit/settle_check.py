@@ -94,11 +94,11 @@ def verify_run(root,log,ref,tables,separate):
                 receipts=[v["receipts"] for v in state["logs"]])
 
 
-def audit(archive,root,separate=False):
+def audit(archive,root,separate=False,*,expected_rust=RUST):
     raw,_ = source(archive,"washington")
     tables = [{tag(t):t for group in period for t in group} for period in raw]
     runs = json.loads((root/"runs").read_bytes())
-    check(runs["binary"]=={"rust":RUST,"fixture":None}[runs["source"]])
+    check(runs["binary"]=={"rust":expected_rust,"fixture":None}[runs["source"]])
     items = []
     for i,mode in enumerate(["clock","value"]):
         ref = replay(archive,mode)

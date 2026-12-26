@@ -39,9 +39,9 @@ def trials(names,expected,build,roots=None):
             archive,root = roots[0],roots[index+1]
             require(data==json.loads((root/"runs").read_bytes()),"raw run")
             if method=="baseline":
-                require(audit(archive,root)==receipts,"direct accounts")
+                require(audit(archive,root,expected_rust=expected)==receipts,"direct accounts")
             else:
-                require(reconcile(archive,root)==paid,"two accounts")
+                require(reconcile(archive,root,expected_rust=expected)==paid,"two accounts")
                 if method=="resident":
                     for row in paid:
                         case = root/(row["mode"]+"-"+row["case"])

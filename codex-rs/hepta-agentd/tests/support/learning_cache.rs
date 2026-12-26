@@ -63,6 +63,74 @@ fn request_for_panel(evaluation: Digest32) -> LearningIterationRequestV1 {
     request
 }
 
+// Aborting the driver does not join every terminal worker. In this isolated
+// test there is one writer and no new admissions after shutdown. Make its
+// release of *both* original files observable before starting the reader.
+fn terminal_released(root: &Path) -> std::io::Result<bool> {
+    let witness = File::open(root.join("witness"))?;
+    let ledger = File::open(root.join("ledger"))?;
+    for file in [&witness, &ledger] {
+        match file.try_lock() {
+            Ok(()) => {}
+            Err(std::fs::TryLockError::WouldBlock) => return Ok(false),
+            Err(std::fs::TryLockError::Error(error)) => return Err(error),
+        }
+    }
+    Ok(true)
+}
+
+async fn wait_for_terminal_release(root: &Path, budget: Duration) -> std::io::Result<()> {
+    let start = std::time::Instant::now();
+    while !terminal_released(root)? {
+        let left = budget.saturating_sub(start.elapsed());
+        if left.is_zero() {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::TimedOut,
+                "terminal owner still holds history",
+            ));
+        }
+        tokio::time::sleep(left.min(Duration::from_millis(2))).await;
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn cold_reader_waits_for_both_terminal_files() -> TestResult<()> {
+    let temp = tempfile::tempdir()?;
+    let root = temp.path();
+    assert_eq!(
+        terminal_released(root).unwrap_err().kind(),
+        std::io::ErrorKind::NotFound
+    );
+    for name in ["witness", "ledger"] {
+        std::fs::write(root.join(name), name.as_bytes())?;
+    }
+    for name in ["witness", "ledger"] {
+        let writer = File::open(root.join(name))?;
+        writer.try_lock()?;
+        assert!(!terminal_released(root)?);
+        assert_eq!(
+            wait_for_terminal_release(root, Duration::ZERO)
+                .await
+                .unwrap_err()
+                .kind(),
+            std::io::ErrorKind::TimedOut
+        );
+        let release = async move {
+            tokio::task::yield_now().await;
+            drop(writer);
+        };
+        let (ready, ()) = tokio::join!(
+            wait_for_terminal_release(root, Duration::from_secs(1)),
+            release
+        );
+        ready?;
+        assert!(terminal_released(root)?);
+        assert_eq!(std::fs::read(root.join(name))?, name.as_bytes());
+    }
+    Ok(())
+}
+
 async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     let (assignment, labels, tasks) = if std::env::var_os(deferred::DEFERRED).is_some() {
         let assignment = deferred::Assignment::open(peer, slot)?;
@@ -290,13 +358,15 @@ async fn run_slot(peer: &Questions, slot: u8) -> TestResult<()> {
     let retained_root = std::mem::replace(&mut host.root, tempfile::tempdir()?);
     host.shutdown().await;
     drop(lane);
+    let history = retained_root.path().join("learning");
+    wait_for_terminal_release(&history, Duration::from_secs(3)).await?;
     let head = done.head_digest;
     let restart = restart_input(&ports, &binding, head, &selected_bundle, use_id.as_str())?;
     let status = std::process::Command::new(std::env::current_exe()?)
         .current_dir(&dir)
         .env(COLD, restart)
         .env_remove(PENDING)
-        .env(HISTORY, retained_root.path().join("learning"))
+        .env(HISTORY, history)
         .env_remove(PEER)
         .env_remove(SLOT)
         .args(["--ignored", "--exact", TEST])

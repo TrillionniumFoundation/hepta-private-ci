@@ -36,11 +36,19 @@ def connect(path):
 def prepare(archive,native,mode,root):
     from deferred_owner import assign
     rows = assign(archive,native,mode)
-    ids = [[ref(t) for t in block] for block in rows]
-    require(len({h for seq in ids for h in seq})==72,"ids")
+    install(root,mode,rows,"ABC")
+
+
+def install(root,mode,rows,phases):
+    require(phases in ("ABC","AC","B") and len(rows)==8 and all(len(r)==9 for r in rows),"layout")
+    keep = {seq//2 for phase in phases for seq in STEPS[phase]}
+    require(all((t is not None)==(i in keep) for block in rows for i,t in enumerate(block)),"period")
+    ids = [[ref(t) if t is not None else None for t in block] for block in rows]
+    require(len({seq[i] for seq in ids for i in keep})==8*len(keep),"ids")
     root.mkdir()
     pins = {}
-    for phase,steps in STEPS.items():
+    for phase in phases:
+        steps = STEPS[phase]
         folder = root/phase
         folder.mkdir()
         data = []
