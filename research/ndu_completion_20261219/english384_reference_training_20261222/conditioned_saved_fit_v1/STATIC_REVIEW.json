@@ -1,0 +1,239 @@
+{
+  "schema": "hepta.english384.conditioned-static-review.v1",
+  "author_self_review": true,
+  "independent_peer_pending": true,
+  "candidate_execution": false,
+  "operator_cases_executed": false,
+  "critic_fit_executed": false,
+  "host_calls": 0,
+  "normal_ref_writes": 0,
+  "native_readback": {
+    "files": 24,
+    "bytes": 557156,
+    "all": true
+  },
+  "entry_delta": {
+    "hunks": 14,
+    "added": 159,
+    "removed": 209,
+    "roundtrip": true,
+    "inherited_functions": [
+      {
+        "name": "need",
+        "exact": true
+      },
+      {
+        "name": "error",
+        "exact": true
+      },
+      {
+        "name": "unique",
+        "exact": true
+      },
+      {
+        "name": "decode",
+        "exact": true
+      },
+      {
+        "name": "canonical",
+        "exact": true
+      },
+      {
+        "name": "pin",
+        "exact": true
+      },
+      {
+        "name": "hex64",
+        "exact": true
+      },
+      {
+        "name": "stamp",
+        "exact": true
+      },
+      {
+        "name": "clock",
+        "exact": true
+      },
+      {
+        "name": "opened",
+        "exact": true
+      },
+      {
+        "name": "closed",
+        "exact": true
+      },
+      {
+        "name": "synced",
+        "exact": true
+      },
+      {
+        "name": "read_file",
+        "exact": true
+      },
+      {
+        "name": "fsync_directory",
+        "exact": true
+      },
+      {
+        "name": "put",
+        "exact": true
+      },
+      {
+        "name": "persist",
+        "exact": true
+      },
+      {
+        "name": "source_snapshot",
+        "exact": true
+      },
+      {
+        "name": "free_observe",
+        "exact": true
+      },
+      {
+        "name": "tick",
+        "exact": true
+      },
+      {
+        "name": "cpu_observation",
+        "exact": true
+      },
+      {
+        "name": "check_authority",
+        "exact": true
+      },
+      {
+        "name": "check_observer",
+        "exact": true
+      }
+    ],
+    "phase_fix": {
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "bidirectional_exact": true
+    }
+  },
+  "materializer_delta": {
+    "hunks": 9,
+    "added": 19,
+    "removed": 22,
+    "bidirectional_exact": true,
+    "parent": {
+      "blob_sha": "33cfab53a523e02a79b74aa6251a1c1fcd7338c6",
+      "bytes": 23415,
+      "sha256": "fcb734f29f493e247695b0a7b7a132059ebff22f6345a6d44329e7f49b5bd7a4"
+    }
+  },
+  "core_reference_delta": {
+    "hunks": 2,
+    "added": 3,
+    "removed": 2,
+    "scope": "Keyword-only critic fit kernel and one dispatch; original task/P/teacher/rollout defaults unchanged."
+  },
+  "actual_named_receipt_checks": [
+    {
+      "name": "schema",
+      "passed": true
+    },
+    {
+      "name": "immutable",
+      "passed": true
+    },
+    {
+      "name": "actual_named_receipt:PREFERENCE_Q32.json",
+      "passed": true
+    },
+    {
+      "name": "actual_named_receipt:TASK_HEAD_left.json",
+      "passed": true
+    },
+    {
+      "name": "actual_named_receipt:TASK_HEAD_right.json",
+      "passed": true
+    },
+    {
+      "name": "actual_named_receipt:TRAIN_CRITIC.json",
+      "passed": true
+    },
+    {
+      "name": "actual_named_receipt:CRITIC_Q24.json",
+      "passed": true
+    },
+    {
+      "name": "teacher_P0",
+      "passed": true
+    },
+    {
+      "name": "teacher_learned_P",
+      "passed": true
+    },
+    {
+      "name": "data_provenance",
+      "passed": true
+    },
+    {
+      "name": "actual_head_identity",
+      "passed": true
+    },
+    {
+      "name": "acquisition_counts",
+      "passed": true
+    },
+    {
+      "name": "packet0",
+      "passed": true
+    },
+    {
+      "name": "packet1",
+      "passed": true
+    },
+    {
+      "name": "packet2",
+      "passed": true
+    },
+    {
+      "name": "packet3",
+      "passed": true
+    },
+    {
+      "name": "packet4",
+      "passed": true
+    },
+    {
+      "name": "packet5",
+      "passed": true
+    },
+    {
+      "name": "packet6",
+      "passed": true
+    },
+    {
+      "name": "packet7",
+      "passed": true
+    },
+    {
+      "name": "packet8",
+      "passed": true
+    },
+    {
+      "name": "packet9",
+      "passed": true
+    },
+    {
+      "name": "packet10",
+      "passed": true
+    },
+    {
+      "name": "packet11",
+      "passed": true
+    },
+    {
+      "name": "packet12",
+      "passed": true
+    },
+    {
+      "name": "packet13",
+      "passed": true
+    },
+    {

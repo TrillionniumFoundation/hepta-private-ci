@@ -1,3 +1,101 @@
 {
   "schema": "hepta.english384.conditioned-provenance.v1",
   "old_source": {
+    "publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+    "entry": {
+      "blob_sha": "a067ca10a7736ca14d138e8cc5d03b1a64023d1a",
+      "bytes": 38452,
+      "sha256": "87f95003a7e45205024a71e89d56b51389869b06e1c7e6bfb21c59271f62732e"
+    }
+  },
+  "stable_core": {
+    "original_index": "f7257f9242f38b19335d6cf5c5530991b441cc59",
+    "use_FIX01_index": "6854225c84aaaae44f990d3aa7b5f9cef0ffa023",
+    "core": {
+      "name": "english_critic_conditioned.py",
+      "blob_sha": "88fea676f01da443eaa4f05d80158474e028b721",
+      "bytes": 17566,
+      "sha256": "3079df6ee7e377b24decb72d1171482cf003c49161632e2e0e2104c3bad0f897"
+    },
+    "adapter": {
+      "name": "refit_saved_critic.py",
+      "blob_sha": "36c59192c5dd78a0634729e9301e4bd601cdd971",
+      "bytes": 11813,
+      "sha256": "54d2638d76d57bb06d44e747afd6364bec2aec4cc39d185466317770a33e43cf"
+    },
+    "old_adapter_not_dispatchable": true
+  },
+  "actual_original": {
+    "H": {
+      "cancelled": false,
+      "complete": true,
+      "durable": true,
+      "exit_code": 0,
+      "host": "rog",
+      "id": "1a2b44c649a-d253-34b2d",
+      "request_digest": "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e",
+      "stderr_eof": true,
+      "stdout_eof": true,
+      "terminal": true,
+      "terminal_reviewed": true,
+      "timed_out": false
+    },
+    "manifest_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+    "manifest": {
+      "name": "ORIGINAL_OUTPUT_MANIFEST.json",
+      "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+      "bytes": 232415,
+      "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+    },
+    "H_status": {
+      "name": "ORIGINAL_H_STATUS.json",
+      "blob_sha": "b8f9051e99e6f631f9ae9f22d7d28d7ad4d11a63",
+      "bytes": 560,
+      "sha256": "c88777c857026c224ca9d47aa9825db21632e6dc3d74c63a80aa7d81d91e3848"
+    },
+    "H_read": {
+      "name": "ORIGINAL_H_READ.json",
+      "blob_sha": "e8d4bc26dbbf9d10c7e774a69250bdf5909dbdf4",
+      "bytes": 2688,
+      "sha256": "33a6573e04f97f0725e74312ad63e09a3fc60d10ccdeb46922df5cb17a680c98"
+    },
+    "archive_publication": "2f875a328a8112fc2d4a597ed4d242a0959974fa",
+    "archive_mapping": {
+      "blob_sha": "90e0910f6fd0a6bbf858c31e20a00241c7e14d7b",
+      "bytes": 2037262,
+      "sha256": "1ee3c8aa31823c74f9cf929aba60d7adc16996a549fa36f0ce2710feefe18148",
+      "ref": "2f875a328a8112fc2d4a597ed4d242a0959974fa",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/output_transport_v1/actual/original_run_v1/MAPPING.json"
+    },
+    "epoch_extraction": {
+      "ref": "dc0abf4122bfbae484fc9ed8d171ca3dd9a5846d",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/extracted_fit_inputs/EPOCH_OBSERVATIONS.json",
+      "blob_sha": "dce10559fad9a341ad9526f72772d6f6a6c1dc1f",
+      "bytes": 425273,
+      "sha256": "5002984182ea799b8417e3bb4c151f6e68decf387d1af65b2b76d77d0da63e32"
+    },
+    "FIT_ACQUISITION": {
+      "ref": "dc0abf4122bfbae484fc9ed8d171ca3dd9a5846d",
+      "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/extracted_fit_inputs/FIT_ACQUISITION.json",
+      "blob_sha": "e4d50244f01714ed38a70ee35c1f545b76305811",
+      "bytes": 47188,
+      "sha256": "35f33c2d68561f99813e6500ab5f289475900e88515bb22c19579d1221f06101"
+    },
+    "TRAINED_BUNDLE": {
+      "blob_sha": "85a541bb821a99e1678e1152fef145ac41a49897",
+      "bytes": 6842,
+      "sha256": "f9583ed70f4d2c8806be8946d5252c99ebabac01da3d266a080433467779d1ab",
+      "publication": "7a5f9cad9cb618a02ab966d051333b559da82c61"
+    },
+    "quality": "Original f0 fit completed technically but all calibration roots saturated and tie-abstained. Preserve this negative result; no new calibration/test evaluation."
+  },
+  "reading_scope": {
+    "mapping": "Whole2037262B read. Numeric tokens converted losslessly to decimal strings for metadata extraction, never JS Number.",
+    "all1982_archived_bytes": "Root independently verified and published the archive; this agent does not claim a second full decompression/read.",
+    "actual_fit_join_checks": 268,
+    "original_calibration_or_test_rows_parsed_for_refit": 0,
+    "original_RESULT": "Whole hash at execution; not JSON parsed.",
+    "future_epoch": "Old snapshots are lineage, not current temporal identity. New independent before/after required."
+  },
+  "source_execution": false
+}

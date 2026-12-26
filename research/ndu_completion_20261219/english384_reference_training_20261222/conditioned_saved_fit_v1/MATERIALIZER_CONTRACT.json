@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.english384.conditioned-materializer-contract.v1",
+  "parent": {
+    "blob_sha": "33cfab53a523e02a79b74aa6251a1c1fcd7338c6",
+    "bytes": 23415,
+    "sha256": "fcb734f29f493e247695b0a7b7a132059ebff22f6345a6d44329e7f49b5bd7a4"
+  },
+  "delta": {
+    "hunks": 9,
+    "added": 19,
+    "removed": 22,
+    "bidirectional_exact": true,
+    "parent": {
+      "blob_sha": "33cfab53a523e02a79b74aa6251a1c1fcd7338c6",
+      "bytes": 23415,
+      "sha256": "fcb734f29f493e247695b0a7b7a132059ebff22f6345a6d44329e7f49b5bd7a4"
+    }
+  },
+  "root": "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1",
+  "source": "source_v1",
+  "transport": "transport_v1",
+  "source_members": 24,
+  "source_bytes": 557156,
+  "source_directories": 1,
+  "authority": "transport_v1/AUTH.critic.json",
+  "receipt": "transport_v1/MATERIALIZATION_RECEIPT.json",
+  "forbidden_run_creation": "run_v1",
+  "input_fields": [
+    "bundle_utf8",
+    "authority"
+  ],
+  "fixed_bundle": {
+    "bytes": 604036,
+    "sha256": "8ec83d56d83dbb3373d916c7920332aaae2dca5b7b67000fb26c4906771091a7"
+  },
+  "fixed_freeze": {
+    "bytes": 3448,
+    "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+  },
+  "fixed_template": {
+    "bytes": 4364,
+    "sha256": "c061fbdcd750aead238bb2bddd8697c27c9775c5187f9566ae2993c5a5b2143d"
+  },
+  "authority_rule": {
+    "only_Root_changes": [
+      "approved",
+      "source_publication",
+      "source_freeze",
+      "expires_at_ms"
+    ],
+    "approved": true,
+    "source_publication": "Actual normal source commit; lowercase40 nonzero",
+    "source_freeze": {
+      "bytes": 3448,
+      "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+    },
+    "expiry": "now+600000 < expires_at_ms <=now+86400000, checked at materialization and again by science entry/finalization",
+    "serialization": "sort_keys=True, ensure_ascii=True, separators=(comma,colon), allow_nan=False, one LF. Returned authority pin is computed from these actual UTF8 bytes.",
+    "template_current_slots": null
+  },
+  "validation_order": [
+    "Bound complete stdin; reject duplicate JSON keys and nonfinite JSON.",
+    "Whole bundle exact pin, complete23 member map plus separately pinned SOURCE_FREEZE; reject duplicate/illegal paths and perfile mismatches.",
+    "Exact AUTH type-sensitive template equality except four Root fields; no arbitrary source budget overrides.",
+    "Compile-only all13 Python texts and discard code before any mkdir/file write; execute/import none.",
+    "Open fixed /dev/shm ancestry with O_NOFOLLOW and held dirfds. Preserve existing root top-level names/metadata; require source,transport,run absent.",
+    "Create dirs700/files600 with umask077/O_EXCL/O_NOFOLLOW; retain every failed prefix and never delete or overwrite.",
+    "Two full25-file source+AUTH readbacks, SHA/mode/nlink/uid/ninefield stamps and exact directory sets; run absent.",
+    "Close source descriptors, create-only receipt, full receipt readback, final transport set, all closes/umask/clock and terminal stdout."
+  ],
+  "acceptance": "Only actual H0/full durable terminal+dualEOF AND final stdout passed/materialization_complete AND whole receipt+all25 exact outputs. Receipt was written before its own final close and cannot override later stdout/H failure.",
+  "does_not_run": [
+    "critic",
+    "operator cases",
+    "model",
+    "encoder",
+    "task/P fit",
+    "old13",
+    "Cargo",
+    "network"
+  ],
+  "future": {
+    "approved_AUTH": null,
+    "actual_config_pin": null,
+    "H": null,
+    "receipt": null,
+    "Root_acceptance": null
+  }
+}
