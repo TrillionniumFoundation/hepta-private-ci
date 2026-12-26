@@ -114,3 +114,46 @@ class MiniLmTextFrontendV1:
                          "forward_attempts", "forward_returns", "pooled_returns"):
                 if observed.get(name) != 1:
                     raise ValueError("single physical call receipt incomplete")
+            ids = observed["token_ids"]
+            mask = observed["attention_mask"]
+            types = observed["token_type_ids"]
+            if (not 1 <= len(ids) <= 128 or len(mask) != len(ids) or len(types) != len(ids)
+                    or any(type(x) is not int or not 0 <= x <= 0xFFFFFFFF for x in ids + types)
+                    or any(type(x) is not int or x != 1 for x in mask)
+                    or any(x != 0 for x in types)):
+                raise ValueError("un-padded single-sequence token profile mismatch")
+            words = []
+            quantized = []
+            for value in result[0]:
+                value = float(value)
+                words.append(struct.pack(">d", value).hex())
+                quantized.append(q24_rne(value))
+                trace["quantized_words"] += 1
+            normalized = observed["normalized_text"]
+            packet = {
+                "schema": "hepta.minilm-text.packet.v1",
+                "invocation_sha256": invocation,
+                "raw_input_sha256": sha(text.encode("utf-8")),
+                "normalized_text": normalized,
+                "normalized_sha256": sha(normalized.encode("utf-8")),
+                "source_sha256": SOURCE_SHA, "encoder_sha256": ENCODER_SHA,
+                "model_sha256": MODEL_SHA, "tokenizer_sha256": TOKENIZER_SHA,
+                "selection": dict(self.selection),
+                "token_ids": ids, "attention_mask": mask, "token_type_ids": types,
+                "embedding_f64_be": words, "feature_q24": quantized,
+                "work": {"native_batch": 1, "tokenizer_attempts": 1, "tokenizer_returns": 1,
+                         "forward_attempts": 1, "forward_returns": 1, "pooled_returns": 1,
+                         "quantized_words": DIMENSION},
+            }
+            raw = canonical(packet)
+            if len(raw) > PACKET_CAP:
+                raise ValueError("packet byte cap")
+            trace["packet_sha256"] = sha(raw)
+            trace["packet_bytes"] = len(raw)
+            trace["packet_complete"] = True
+            return raw
+        except Exception as error:
+            trace["first_error"] = {"type": type(error).__name__, "message": str(error)}
+            raise
+        finally:
+            trace["elapsed_seconds"] = time.perf_counter() - started
