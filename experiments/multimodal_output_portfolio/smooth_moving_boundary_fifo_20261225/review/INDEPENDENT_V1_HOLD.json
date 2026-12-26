@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.smooth-moving-boundary-fifo.independent-review.v1",
+  "status": "HOLD_tangent_existence_scope_until_two_assumptions_are_repaired",
+  "reviewed_document_manifest": {
+    "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/DOCUMENT_MANIFEST.json",
+    "bytes": 1612,
+    "sha256": "b1d8c6c2f1540f1313dd41ed7267591c1c2b777f17cab99cce0811400c30d538"
+  },
+  "candidate_groups": [
+    {
+      "blob": "357b01db541673d610e7625500bf9a4370b4d8d7"
+    },
+    {
+      "blob": "76dcf042fde0cb2695b3ea930ca378a349167b0b"
+    }
+  ],
+  "reviewed_all_six_documents": [
+    {
+      "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/THEORY_ZH.md",
+      "bytes": 30049,
+      "sha256": "22eb62c8ca7392783f21f0a76dcfa0b468d2b041c4aa8d203fa3cecd1cb5a83c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/SOURCE_SEMANTICS_ZH.md",
+      "bytes": 5918,
+      "sha256": "1fed514a2c49749c67fbaf11d7cc6c12bd6eaba6803309246d10fbb426566147"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/QUALIFICATION_DESIGN_ZH.md",
+      "bytes": 6140,
+      "sha256": "984e8e58579f7bf7aca2a208a6aac1e1a53b5b396827dbe08617ea5de1b2f431"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/SOURCE_BINDINGS.json",
+      "bytes": 6955,
+      "sha256": "dd3239dac441e59d89fe104c9de976e17f7b2926b833778de7508b41ff5e7f2c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/README_ZH.md",
+      "bytes": 2392,
+      "sha256": "0a0227e19083affbe6548d5d3fde596232c73fdb7a5616c689fee57d2bc3af96"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/smooth_moving_boundary_fifo_20261225/DOCUMENT_MANIFEST.json",
+      "bytes": 1612,
+      "sha256": "b1d8c6c2f1540f1313dd41ed7267591c1c2b777f17cab99cce0811400c30d538"
+    }
+  ],
+  "review_method": "Read every candidate document in full, independently derive distributional/clock formulas, and read three exact inherited implementation blobs. No import, numerical example execution, model, solver, ROG, native, HIA, or Git ref operation.",
+  "scope_exclusions": [
+    "The author's ten-source read declaration is not adopted as this reviewer's own full ten-source coverage.",
+    "No full400 continuum convergence or feedback well-posedness theorem is supplied.",
+    "No future qualification is declared passed."
+  ],
+  "inherited_source_checks": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "blob": "bf8a50aa595d30513303ee744c6fcbcf6ecc2890",
+      "bytes": 18739,
+      "sha256": "540d06d0bb38d1e5bf8ffcbdc10fadfcfbf7c782286b5c060a03290372f15d00",
+      "coverage": "Full text; constants, law_step, B3, phase, state and boundary driver."
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/frozen_first_passage_fifo_20261225/source/v1/fixed_operator.py",
+      "blob": "0d2203900b7681f3f0e9c7927c8615415d85d722",
+      "bytes": 3739,
+      "sha256": "c905600fc38872ba8e3ccdfe3bf864faca34b5fc088408ba18dd2953b5cc2361",
+      "coverage": "Full text; column-mass transition, source release, FIFO impulse convention."
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/frozen_first_passage_fifo_20261225/source/v1/b3_exact.py",
+      "blob": "1b6838c1385b0a5d0a76517e8e612398e7fc0bbf",
+      "bytes": 1381,
+      "sha256": "292a8e8d41cdd9dfdefcbfbaf610ed0a539f33c50a7524a4b2d2a35e116a3524",
+      "coverage": "Full text; four exact weights and spatial derivatives, strict interior support."
+    }
+  ],
+  "findings": [
+    {
+      "id": "FIFO_TANGENT_INITIAL_C1",
+      "severity": "blocking_for_claimed_parameter_differentiability",
+      "location": "THEORY §2 A3 and §5.2",
+      "issue": "A3 imposes positivity, total mass and spatial regularity but no explicit C1 parameter-family hypothesis. Allowing parameter derivatives to be interpreted in a weak space does not assert that those derivatives exist. §5.2 therefore does not follow from the currently stated assumptions.",
+      "analytic_counterexample": "Take fixed smooth b,r with internal reset z, rho0(theta)=0, u0(theta)=(1/2+|theta|) delta_z, E0(theta)=1/2-|theta| for |theta|<=1/4. All stated mass/positivity/internal-source conditions hold. At theta=0 the initial family and, for 0<t<tau, u_theta(t)=(1/2+|theta|) U(t,0)delta_z are not differentiable. This is a symbolic counterexample, not an executed fixture.",
+      "required_repair": "Require explicit C1 maps for active, age and escape initial data in named topologies, plus uniform integrable endpoint-flux difference-quotient bounds. State stronger time regularity/compatibility separately for pointwise interface and trace claims."
+    },
+    {
+      "id": "FIFO_DIRICHLET_TEST_SPACE",
+      "severity": "blocking_for_the_present_evolution_difference_quotient_argument",
+      "location": "THEORY §4.1 and §5.2",
+      "issue": "X=(H0^2)' does contain interior delta and delta-prime, and the delta-position derivative formula is correct. It is not the natural Dirichlet Laplacian extrapolation space used by the displayed evolution argument: H0^2 imposes both value and normal-derivative zero traces and is not invariant under the Dirichlet heat semigroup.",
+      "analytic_witness": "Choose nonzero nonnegative smooth compactly supported phi. It belongs to H0^2. At positive time its Dirichlet heat evolution still has zero boundary value but has a nonzero inward derivative by boundary positivity/Hopf behavior. Thus it no longer belongs to H0^2; the claimed evolution cannot simply be transposed on that test space.",
+      "required_repair": "Use Y=H^2(0,L) intersect H0^1(0,L), with the Dirichlet Laplacian graph norm, and X_D=Y'. Alternatively keep (H0^2)' solely as a distribution-comparison space and provide a positive-time interior-kernel difference-quotient construction without asserting a C0 evolution on that dual.",
+      "qualification": "This is a proof-space issue. It does not change the correct delta-prime sign, jump formulas, or finite-dimensional Rust law."
+    }
+  ],
+  "strict_sufficient_repair": {
+    "test_space": "Y=D(Delta_D)=H^2 intersect H0^1; X_D=Y'. Y is Hilbert/reflexive. The Dirichlet heat semigroup is strongly continuous on Y in graph norm; its dual is strongly continuous on X_D.",
+    "bounded_perturbation": "The gauge factors exp(a(t)y) preserve Y, with bounded inverse on the compact time/parameter range. V(t,y)=nu(t)^2/(4D)+nu'(t)y/(2D) is a bounded W^{2,infinity} multiplier on Y, hence on X_D. This supplies the two-parameter killed evolution after the gauge transform; it is not a time-homogeneous semigroup in general.",
+    "initial_family": "Require theta -> u0(theta) to be C1 into X_D, with all u0 and their difference quotients/derivatives supported in a common compact K within (0,L); require theta -> rho0(theta) to be C1 into L1(0,tau), and theta -> E0(theta) to be C1 into R. Retain nonnegativity and unit mass. A concrete sufficient subclass is fixed finite sums of internal Dirac atoms with C1 weights/locations plus common-support C1 smooth densities. Fixed-partition piecewise time regularity is an additional condition for pointwise statements.",
+    "endpoint_control": "Require an integrable G(sigma) bounding the endpoint kernels at internal source points and their needed theta/source-point derivatives and parameter difference quotients uniformly in theta and source time, for 0<sigma<=T. For the separated smooth case a Gaussian form C sigma^{-m} exp(-d^2/(C sigma)) is sufficient. Require a corresponding g0 in L1(0,T) for the initial flux and its difference quotients. Merely requiring C1 into a negative norm does not, without trace control, justify taking endpoint derivatives.",
+    "induction": "On the first delay interval, I and gamma are respectively reflected initial-age data and their C1 derivative. Differentiate the gauge/Duhamel expression in X_D, use the trace domination to obtain C1 endpoint flux into L1, and transport that flux to the next delay interval. Repeat finitely many times. This gives the asserted weak tangent; classical one-sided/reset traces remain limited to the explicitly compatible smooth times.",
+    "mass": "A cutoff equal to one on the common initial support identifies the initial active mass derivative; its sum with integral rho0_dot and E0_dot is zero. At later times use the separate full weak flux identity with constant test function, not the zero-boundary test space."
+  },
+  "formulas_checked": [
+    "Translation y=x-b gives nu=mu-b'; both interval endpoints translate.",
+    "Outward rates F0=D u_y(0), FL=-D u_y(L), plus age and permanent escape give exact real mass conservation.",
+    "Elapsed-age and remaining-age equations have opposite transport signs and the corresponding opposite inflow endpoints.",
+    "The source in the evolution integral is z(s) at release time s, not z(t) at future observation.",
+    "The gauge potential nu^2/(4D)+nu' y/(2D) and source factor exp(-a z) have the displayed signs.",
+    "The moving Dirac derivative is -zeta delta'_z, acting as +zeta phi'(z).",
+    "Primal continuity and D[u_y]=-I imply [v]=I zeta/D. The time-singular term -z'[v] delta gives D[v_y]+(z'-nu)[v]=-gamma.",
+    "For positive fixed tau, successive left events differ by at least tau; the stated finite event-count upper bound is safe.",
+    "The new left-hit mass enters queue N-1 at t_(n+1), releases at t_(n+N+1), and waits exactly N h; released mass is not transported a second time in that same tick.",
+    "B3 weak second-order source and derivative moments match the exact four-weight formulas under complete internal support.",
+    "Column-stochastic real transition matrices give same-grid l1 contraction. This alone supplies no continuum consistency rate or uniform tangent estimate.",
+    "The boundary relaxation interval invariant holds for every already-existing solution. Existence, feedback visibility and tangent stability remain separate."
+  ],
+  "scope_assessment": {
+    "no_additional_formula_blocker_found": "Within fixed D,L,tau, exogenous smooth visible paths, interior reset and the stated classical-trace restrictions.",
+    "full400_boundary": "Native state-dependent eight-cell feedback, parameterized initial laws, piecewise inputs, nonlinear phase and finite-grained endpoint treatment remain outside the continuum proof. Existing native cap38/39/40 and IEEE/quantized output contracts remain untouched.",
+    "future_qualification": "The source and resource/threshold/oracle implementation is not yet present. QUALIFICATION_DESIGN is a candidate plan, not a runnable or passed qualification."
+  },
+  "operations": {
+    "numeric_execution": 0,
+    "imports": 0,
+    "ROG": 0,
+    "HIA": 0,
+    "native_build_test": 0,
+    "model_calls": 0,
+    "git_ref_mutations": 0
+  },
+  "original_documents_modified": false
+}
