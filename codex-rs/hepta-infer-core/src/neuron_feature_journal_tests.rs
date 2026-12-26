@@ -803,3 +803,6 @@ fn owned_descriptor_replay_sync_does_not_reopen_its_diagnostic_path() {
         Err(Error::WriterUnavailable)
     ));
 }
+
+#[path = "neuron_feature_request_retention_tests.rs"]
+mod request_retention_tests;
