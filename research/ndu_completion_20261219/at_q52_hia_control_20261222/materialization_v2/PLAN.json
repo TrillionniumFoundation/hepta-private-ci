@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.at-hia-binding.fixed-materialize.plan.v2",
+  "state": "source_only_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scientific_source_publication": "a38532bdf31e1b756cf5bb02ad761929d08f1cb1",
+  "scientific_delivery_index": {
+    "blob_sha": "93855530c99a07019a99238231600bd2e096c4b0",
+    "bytes": 10313,
+    "sha256": "141d792312a3e44a4ca028ea3250cf3e17d1169ed4437905fb169596736797af"
+  },
+  "original_materialization_map": {
+    "blob_sha": "29c98e907ad393472281dd713bdd168b99f81c1f",
+    "bytes": 46274,
+    "sha256": "1a9b7c4d54529df7f85a7bb8a8fe5204cda60595020d6026cb647c14a6810988",
+    "unchanged": true
+  },
+  "parent_materializer": {
+    "blob_sha": "3b7434d39f9beb0f0659ec1a8bbd1c7f3ca50ff8",
+    "bytes": 26113,
+    "sha256": "77c03688f625a2bbaa4968ae1bf24abf7cfcd93e447a6651335ca2c0bb74e63d",
+    "normal_ref": "e43dba5f2097280d1694946e80cba26a1ddec847",
+    "retained_unmodified": true
+  },
+  "script": {
+    "relative": "at_hia_materialization_v2/materialize_hia_fixed.py",
+    "blob_sha": "9e02f0c73a0a987a4c8159cffb00bb2f881ba759",
+    "bytes": 26116,
+    "sha256": "f937e3e5a4ba257809da2fbf85b38581ebcccd9e18a99874b4b8d3dfa8924ee9",
+    "lines": 337,
+    "full_readback": "full_equal"
+  },
+  "stdin": {
+    "relative": "at_hia_materialization_v2/STDIN.json",
+    "blob_sha": "782eb38ee1a72bc1126a7762704ce9c8629e77af",
+    "bytes": 775847,
+    "sha256": "ac5a16f5a97ab3089b39f58ea3383982d6b4ad4da9d24aafc8e05c9fbb44625b",
+    "lines": 1,
+    "full_readback": "full_equal"
+  },
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "flags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "interpreter_gate": {
+    "sys_executable": "/usr/bin/python3.14",
+    "major_minor": [
+      3,
+      14
+    ],
+    "isolated": true,
+    "no_site": true,
+    "dont_write_bytecode": true,
+    "scope": "This preparer gates interpreter path/version/flags; it does not claim a new interpreter or stdlib full-byte epoch. Original scientific Epoch bytes remain unchanged."
+  },
+  "source_directory": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v2",
+  "source_precondition": "absent; then mkdir 0700 under held nofollow existing base; never overwrite or adopt an existing source directory",
+  "authorization": {
+    "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_hia_binding_v2.json",
+    "blob_sha": "a99a86b1b94943f77ec5d4d7fb2addd59ea3daed",
+    "bytes": 19583,
+    "sha256": "5d6d0ede5ccf61733731c1a8398849bb91868915f03c8e4050aa1da9d8454c33",
+    "normal_ref": "8dd8b83d28a59e53166720cde323add11addaa9d",
+    "precondition": "absent",
+    "change_from_template": [
+      {
+        "path": "/source_review_complete",
+        "before": false,
+        "after": true
+      },
+      {
+        "path": "/previous_results_review_complete",
+        "before": false,
+        "after": true
+      },
+      {
+        "path": "/source_publication",
+        "before": null,
+        "after": "a38532bdf31e1b756cf5bb02ad761929d08f1cb1"
+      }
+    ]
+  },
