@@ -1,0 +1,385 @@
+{
+  "census": {
+    "authorized": 108,
+    "detail_reads": 180,
+    "episodes": 60,
+    "failed": 48,
+    "not_covered": 27,
+    "observed_account": 30,
+    "profile_reads": 60
+  },
+  "files": {
+    "../../inputs.json": "5fd70c6ed3758e7d7cbb5a9f705aab9a25dff802ffe643cab8404cb795c323fd",
+    "../../moments.py": "bf5ae826607a297241cf33152b600c72d86c93aa433cbe4e55cef225560f0500",
+    "../../prefix.py": "e4e149a621ff11e6607d714f4b368c432955c030801713d0fcd4f3c646a471e4",
+    "../../student/retail.py": "0270860f906643b8c83da2c76503449a3a13c8240a87444644f91cdda793884c",
+    "../../student/search/host.py": "e63ef1289bcc260f9b1155fcb1a08a4b0bf64f63c1b2e30e525f3fdee12c4862",
+    "../../student/search/policy.py": "030596cd4e129b9e4c8ec80c5227ca4c06b9fb53f755a1807f90d3e8dd87c73e",
+    "../student_origins/visible.py": "c0cf5538f48b8ca540e611de8f4637712479daa7a893ff633994fc0e355a4474",
+    "../student_teacher_objective/gateway.py": "7f8f09d7f615c50496eb49bdc5255e4f302915c740a7c3fab763ab62c707cf66",
+    "../student_teacher_objective/lock.json": "83b0bebbb6884de4c93dba5ce64e35fdad0cebdec4376948a602a30e43c6c723",
+    "../student_teacher_objective/ranker.py": "cb1f46676f35f42787885f0a1c6108f714d98663b934c7b9fc80434cf488fb9d",
+    "../student_teacher_objective/train.py": "05a24227f140475ef82a41269ed6e1622cb4da6de1268a9b47b7c6874c3adf45",
+    "PLAN.md": "c5034d49c358d7bd0280621c21e76eb3b1c040c1f289ed99165a8bbc06c61fe0",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gateway.py": "169a9b65f074f7a96b9bbb71ffc96109bcaeeb98382a490f426bd0313a98758f",
+    "test_gateway.py": "c801a3ced03ee1f737d252a4fa98f3cf870e17115e15247a60d84c1736620824",
+    "test_train.py": "930017477fee9278104ae419b24364126eade3e7eb9afa70c16571de969b9bbe",
+    "train.py": "7cfd7cf5355f8e4320967eefc79048bb939b61bf9a79b1dc8f8b95ca3d88fb4b"
+  },
+  "heads": {
+    "air_0": "fd342af7b1c0b28223d30bbf7c185a89bd8b9bf60eb08e5490df3be07748c13d",
+    "air_1": "d4bcf177abf2c8ff2e29a179c431fc69113bf66b3f7f75658a76cae29cbff5d4",
+    "air_2": "53be0a508de434cade8e1b0e55e1f01752b62e36c7d38de73c928cd162561452",
+    "air_4": "4535d7beb2750e287c29f143649c8d140477d9c2a33dea550fadfeeb4d51bf68",
+    "air_8": "03146167e2aed7b6a5c1e848b3b7a98f174b41bdafb565207120869b6bc175b8",
+    "air_9": "3e13a2b6d6beb4c168ea2ba6e5630b2d69e7bd948089f0f1f83daf28d80c7ed7",
+    "anchor_0": "0366a1b11bd1c30b133a02553cc6e2c57bcd763640a0c332ef2425e6c5c51a54",
+    "anchor_1": "ff4b9ce9ac24c3380373968a046e16ee7af0bda78082e0a5a2ace5f0f55f1f39",
+    "anchor_2": "834156b53af0f5ea3d3a390a0ad8bd471eb5ec862425baabbe4ea107495209bc",
+    "anchor_4": "888a6a0b21b05e61b234e9a5156a8099bead78ad8f30b34fe16f4fb1918dfe60",
+    "anchor_8": "70e6f400f9762bedebe016176f487a20290d02476d67de52868a7998d89a3b59",
+    "anchor_9": "c2c33fb5286a2f14a5cf4d77d2a30f740476acac5dbef5e7724f5986125a4aae",
+    "balanced_0": "fd342af7b1c0b28223d30bbf7c185a89bd8b9bf60eb08e5490df3be07748c13d",
+    "balanced_1": "b51a7a8eec18d546411df33c8c8a576e031fcb952cf9dfa6cbf21969b865767e",
+    "balanced_2": "1876a7f9d2ffcbc25fba6ffe2f728c83ed0b8a0501b5698eb95ef5f0c0183120",
+    "balanced_4": "9ce42ebda4e60aa1fadb1ac11f17795742efc77cfb140cf12748d2fc70bdd545",
+    "balanced_8": "f579056bb17b00247b6e639282dffde15774b3161b31318e6f00cc3ec641bfb1",
+    "balanced_9": "3f1c745375794f790879dd841950fbd9fde127ae906a2c4dc09fbcbca045e119",
+    "pooled_0": "0366a1b11bd1c30b133a02553cc6e2c57bcd763640a0c332ef2425e6c5c51a54",
+    "pooled_1": "14ceade95fa7ad72e0d8fd872024395919ef10600260ed57a9979cb1eee982f5",
+    "pooled_2": "8801c4356116e995d6fc9925d59f49e201a4f52bdf9e4b7102f367c7ae1dd6e4",
+    "pooled_4": "3d8d78f4dec7c6b6214371beee8db4380174a8608d1848c489ed703b45aaa063",
+    "pooled_8": "f8666c2bfe41fc3319896525c5feabc9e46f63247addfde53d7435f35f4fe38f",
+    "pooled_9": "415fe223fbaf6854980eb5eb9ba3606b0edb238db5dab3a1bcc462e435f5b8ff",
+    "retail": "0366a1b11bd1c30b133a02553cc6e2c57bcd763640a0c332ef2425e6c5c51a54",
+    "retail_claude": "8084c1033819b408fc10c8473e39f7e1569032505242ce136fd12e9bb701e2ba",
+    "retail_equal_0": "fd342af7b1c0b28223d30bbf7c185a89bd8b9bf60eb08e5490df3be07748c13d",
+    "retail_equal_1": "c652dcefdbe00b2eb2a8c98a4b0473665d6bbdd8d13ce8f23e4bb8676b5eff0e",
+    "retail_equal_2": "64ad110cc2931e1d53c8a84a3fdd97fca788fe24501e2a0221a522a3be3f058f",
+    "retail_equal_4": "0635fb87bc468596e0c761dcd5873834012943d94eebac2f939875e5da0fa824",
+    "retail_equal_8": "f010753d6e6a9effee1b402070c7e481686be0359d0d9c384808d086428327cc",
+    "retail_equal_9": "4f8b2944fe64457e1bd95aa9edaecbb221b1e271d66baab775468cab76630b94",
+    "retail_gpt": "37f7f0fafa2f93cc5b3e7df9d28b68763f8c6480ebd6eec7c9eea74c52f41640",
+    "retail_o4": "354fef241ff95da033e0cc5911854c8259f29d666b521bae4a479e33cfbc07a6"
+  },
+  "inputs": {
+    "data/tau2/domains/airline/db.json": "1af9fea6e03ca7ca15a22bb3fcaf3e351393e3fc9070b6777947da8996f7531b",
+    "src/tau2/domains/airline/data_model.py": "a8083e2f590e4b9b66a65d7cd50b7a0247e4fa33d6961aaeb02e4d92488b3cff",
+    "src/tau2/domains/airline/tools.py": "6ec01c8c362ab0242eff658fc79547cf9519b93422ab113b6930cb627d202779",
+    "src/tau2/utils/text_match.py": "7580b760a4dd88d986e720f45df33b0fc1fafaa44a780d41ce0b6e108f38065a"
+  },
+  "moment_bytes": 29920,
+  "reports": {
+    "fit": {
+      "0": {
+        "air": {
+          "accounts": 0,
+          "details": 0,
+          "lessons": 0,
+          "pairs": 0,
+          "sources": [
+            0,
+            0,
+            0
+          ]
+        },
+        "balanced": {
+          "air": {
+            "accounts": 0,
+            "details": 0,
+            "lessons": 0,
+            "pairs": 0,
+            "sources": [
+              0,
+              0,
+              0
+            ]
+          },
+          "retail": {
+            "accounts": 0,
+            "details": 0,
+            "lessons": 0,
+            "pairs": 0,
+            "sources": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "retail_equal": {
+          "accounts": 0,
+          "details": 0,
+          "lessons": 0,
+          "pairs": 0,
+          "sources": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "1": {
+        "air": {
+          "accounts": 1,
+          "details": 12,
+          "lessons": 4,
+          "pairs": 44,
+          "sources": [
+            2,
+            0,
+            2
+          ]
+        },
+        "balanced": {
+          "air": {
+            "accounts": 1,
+            "details": 6,
+            "lessons": 2,
+            "pairs": 22,
+            "sources": [
+              2,
+              0,
+              0
+            ]
+          },
+          "retail": {
+            "accounts": 2,
+            "details": 5,
+            "lessons": 2,
+            "pairs": 15,
+            "sources": [
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "retail_equal": {
+          "accounts": 4,
+          "details": 9,
+          "lessons": 4,
+          "pairs": 27,
+          "sources": [
+            3,
+            0,
+            1
+          ]
+        }
+      },
+      "2": {
+        "air": {
+          "accounts": 2,
+          "details": 45,
+          "lessons": 15,
+          "pairs": 165,
+          "sources": [
+            6,
+            4,
+            5
+          ]
+        },
+        "balanced": {
+          "air": {
+            "accounts": 2,
+            "details": 21,
+            "lessons": 7,
+            "pairs": 77,
+            "sources": [
+              5,
+              0,
+              2
+            ]
+          },
+          "retail": {
+            "accounts": 8,
+            "details": 19,
+            "lessons": 8,
+            "pairs": 57,
+            "sources": [
+              5,
+              1,
+              2
+            ]
+          }
+        },
+        "retail_equal": {
+          "accounts": 12,
+          "details": 39,
+          "lessons": 15,
+          "pairs": 127,
+          "sources": [
+            8,
+            3,
+            4
+          ]
+        }
+      },
+      "4": {
+        "air": {
+          "accounts": 4,
+          "details": 111,
+          "lessons": 37,
+          "pairs": 407,
+          "sources": [
+            14,
+            12,
+            11
+          ]
+        },
+        "balanced": {
+          "air": {
+            "accounts": 3,
+            "details": 54,
+            "lessons": 18,
+            "pairs": 198,
+            "sources": [
+              9,
+              4,
+              5
+            ]
+          },
+          "retail": {
+            "accounts": 12,
+            "details": 51,
+            "lessons": 19,
+            "pairs": 171,
+            "sources": [
+              11,
+              4,
+              4
+            ]
+          }
+        },
+        "retail_equal": {
+          "accounts": 14,
+          "details": 101,
+          "lessons": 37,
+          "pairs": 349,
+          "sources": [
+            19,
+            9,
+            9
+          ]
+        }
+      },
+      "8": {
+        "air": {
+          "accounts": 7,
+          "details": 168,
+          "lessons": 56,
+          "pairs": 616,
+          "sources": [
+            20,
+            22,
+            14
+          ]
+        },
+        "balanced": {
+          "air": {
+            "accounts": 4,
+            "details": 84,
+            "lessons": 28,
+            "pairs": 308,
+            "sources": [
+              11,
+              8,
+              9
+            ]
+          },
+          "retail": {
+            "accounts": 12,
+            "details": 76,
+            "lessons": 28,
+            "pairs": 260,
+            "sources": [
+              17,
+              4,
+              7
+            ]
+          }
+        },
+        "retail_equal": {
+          "accounts": 15,
+          "details": 150,
+          "lessons": 56,
+          "pairs": 506,
+          "sources": [
+            25,
+            16,
+            15
+          ]
+        }
+      },
+      "9": {
+        "air": {
+          "accounts": 8,
+          "details": 180,
+          "lessons": 60,
+          "pairs": 660,
+          "sources": [
+            20,
+            23,
+            17
+          ]
+        },
+        "balanced": {
+          "air": {
+            "accounts": 4,
+            "details": 90,
+            "lessons": 30,
+            "pairs": 330,
+            "sources": [
+              13,
+              8,
+              9
+            ]
+          },
+          "retail": {
+            "accounts": 12,
+            "details": 82,
+            "lessons": 30,
+            "pairs": 282,
+            "sources": [
+              18,
+              5,
+              7
+            ]
+          }
+        },
+        "retail_equal": {
+          "accounts": 15,
+          "details": 160,
+          "lessons": 60,
+          "pairs": 536,
+          "sources": [
+            26,
+            18,
+            16
+          ]
+        }
+      }
+    },
+    "prior": {
+      "accounts": 20,
+      "details": 722,
+      "lessons": 275,
+      "pairs": 2396,
+      "sources": [
+        105,
+        97,
+        73
+      ]
+    },
+    "updates": 9,
+    "withdrawals": 9
+  },
+  "serial_bytes": 340,
+  "teachers": [
+    "gpt",
+    "claude",
+    "o4"
+  ],
+  "unit": 16777216
+}
