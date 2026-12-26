@@ -1,3 +1,5 @@
+[两仓研究索引与当前结论](INDEX.md) · [审计增量](REFRESH.md) · [隐层直接编辑](HIDDEN.md) · [原生决策实测](NATIVE_GRAPH.md)
+
 # 读出直接解能较快拟合，拆分的专家没有通过
 
 2026-12-26 UTC · [预案](PROTOCOL.md) · [冻结](freeze.json) · [组级结果](panel.json) · [首次计时](times.json) · [进程复算](repeat_times.json)
