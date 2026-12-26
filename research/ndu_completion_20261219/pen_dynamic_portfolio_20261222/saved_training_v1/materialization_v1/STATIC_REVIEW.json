@@ -1,0 +1,295 @@
+{
+  "schema": "hepta.pen-dynamic.saved-materializer-static-review.v1",
+  "scope": "Read/hash/text-diff and bounded arithmetic only; no Python parse/compile/import/exec, H, host call, or model execution performed during preparation.",
+  "source": {
+    "bytes": 17808,
+    "sha256": "1bf59c8c4445c6d0e54654d0403026bf7a6ae114478e3e8b6bb141323f02b3f0",
+    "lines": 377
+  },
+  "config": {
+    "bytes": 260035,
+    "sha256": "600d153e3b72e142f595850ab5e0d034d1061c0b3265d8241a80a9a49912a8a2",
+    "lines": 218
+  },
+  "exact_delta": {
+    "hunks": 8,
+    "added": 82,
+    "removed": 60,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "checks": [
+    {
+      "name": "22_payload_sources_232409",
+      "passed": true
+    },
+    {
+      "name": "all_22_pins_and_utf8_unchanged",
+      "passed": true
+    },
+    {
+      "name": "15_Python_188356",
+      "passed": true
+    },
+    {
+      "name": "original_source_freeze_unchanged",
+      "passed": true
+    },
+    {
+      "name": "source_config_fits_384KiB",
+      "passed": true
+    },
+    {
+      "name": "one_compile_call_site_fixed_arguments",
+      "passed": true
+    },
+    {
+      "name": "compile_code_released_in_finally",
+      "passed": true
+    },
+    {
+      "name": "all_compile_before_main_opens",
+      "passed": true
+    },
+    {
+      "name": "existing_root_no_mkdir_branch",
+      "passed": true
+    },
+    {
+      "name": "one_mkdir_site_source_only",
+      "passed": true
+    },
+    {
+      "name": "fixed_missing_output",
+      "passed": true
+    },
+    {
+      "name": "approval_template_is_original",
+      "passed": true
+    },
+    {
+      "name": "AUTH_exact_keys_and_canonical_values",
+      "passed": true
+    },
+    {
+      "name": "complete_fixed_config_Root_dispatch_only",
+      "passed": true
+    },
+    {
+      "name": "late_close_and_receipt_success_gate",
+      "passed": true
+    },
+    {
+      "name": "read_request_bound",
+      "passed": true
+    },
+    {
+      "name": "file_write_bound",
+      "passed": true
+    },
+    {
+      "name": "IO_parent_functions_unchanged",
+      "passed": true
+    },
+    {
+      "name": "parent_normal_source_equality",
+      "passed": true
+    },
+    {
+      "name": "exact_patch_both_directions",
+      "passed": true
+    },
+    {
+      "name": "materializer_delimiters_only_no_errors",
+      "passed": true
+    },
+    {
+      "name": "all15_delimiters_only_no_errors",
+      "passed": true
+    },
+    {
+      "name": "source_publication_fixed_actual_a86cd127",
+      "passed": true
+    },
+    {
+      "name": "fixed_request_stdin_length_hash_and_source",
+      "passed": true
+    }
+  ],
+  "unchanged_parent_IO_functions": [
+    {
+      "name": "need",
+      "bytes": 74,
+      "sha256": "b428c3500258012e9d357fe01d5a6468db63954ff4a15d8ccf521dedeb7a1331",
+      "unchanged": true
+    },
+    {
+      "name": "tick",
+      "bytes": 79,
+      "sha256": "91ea6350a4f183d464adb7109d359409a814919c024f3e45f3ae1a580104c3c7",
+      "unchanged": true
+    },
+    {
+      "name": "sha",
+      "bytes": 57,
+      "sha256": "2f1541faf4c4ebe2f74c17d4b666982327a0f1e144708a531c92f08669705d57",
+      "unchanged": true
+    },
+    {
+      "name": "pin",
+      "bytes": 65,
+      "sha256": "d912d470e5a19654032e9243087c72bc280a6eddf398be285937ea23bd9b745b",
+      "unchanged": true
+    },
+    {
+      "name": "hexword",
+      "bytes": 151,
+      "sha256": "055599717317cef121ff66385e1b0e424df4be149ae803abb0e1a3677905e500",
+      "unchanged": true
+    },
+    {
+      "name": "stamp",
+      "bytes": 176,
+      "sha256": "a07ef9293ad3975047706abd0ca2e55db27250d438d42a8708e023fea654afdc",
+      "unchanged": true
+    },
+    {
+      "name": "unique",
+      "bytes": 164,
+      "sha256": "405fede440ee9ddf823245cab62a1c4a786a10dfa5ad92d100053edaada4e83e",
+      "unchanged": true
+    },
+    {
+      "name": "parse",
+      "bytes": 173,
+      "sha256": "27bae09ad57eac62813a05ee2743af8e52c3fb79b64f39bca02441a065a689cf",
+      "unchanged": true
+    },
+    {
+      "name": "remember",
+      "bytes": 130,
+      "sha256": "ec71576a4e00c95375abe2577e039414cbe01940d46d5709f2b15f6d0a49ebaf",
+      "unchanged": true
+    },
+    {
+      "name": "open_fd",
+      "bytes": 259,
+      "sha256": "36df071b989d08a8c87da304abdd98caf4b79fed96e7a1af2548b1a9a6132be9",
+      "unchanged": true
+    },
+    {
+      "name": "close",
+      "bytes": 237,
+      "sha256": "eddfc9f6fce3080f894b46ae7aba2ae4335828ceb8afdedff7382087fa7de3f5",
+      "unchanged": true
+    },
+    {
+      "name": "metadata",
+      "bytes": 250,
+      "sha256": "f348e9fd679af9c2f953abbae4f02820e696fb7b9c7ff9f2e57d8fcb38dc4a64",
+      "unchanged": true
+    },
+    {
+      "name": "sync",
+      "bytes": 119,
+      "sha256": "36a87ef851ff462f8a03010d2aae37b5c19adbc1f417941fa852daaf18fa4ecf",
+      "unchanged": true
+    },
+    {
+      "name": "names",
+      "bytes": 320,
+      "sha256": "7e61d7253687649af65341e5813830d173249d8d55ea0f864867fe9741e00669",
+      "unchanged": true
+    },
+    {
+      "name": "top_inventory",
+      "bytes": 263,
+      "sha256": "fe6fccd733e2d2a87a3a75c29eb269e6cdcc82ca37938211582976c149444021",
+      "unchanged": true
+    },
+    {
+      "name": "request_read",
+      "bytes": 229,
+      "sha256": "e44552374fd73d17a7ef08883a2e3c4d668ad06e4ec36fcaac5efb85cd140089",
+      "unchanged": true
+    },
+    {
+      "name": "read_file",
+      "bytes": 1475,
+      "sha256": "27060283efc5dd0b2008ede775a91c402d2567a3a6d0d40a492940fae3e31c69",
+      "unchanged": true
+    },
+    {
+      "name": "write_new",
+      "bytes": 1050,
+      "sha256": "cecfee839ac3ec0dc0942dd91b95524ab1d64368922c89c39dc534fd85641bf3",
+      "unchanged": true
+    }
+  ],
+  "syntax_concern_resolution": {
+    "blob": "7cc4d86eb6b8949371699ebc496444c699f1206a",
+    "pin": {
+      "bytes": 16562,
+      "sha256": "1c125c84ab81a88e1d14e5179a4d90245af90c83e481f03ab5362b30777f3c4d",
+      "lines": 264
+    },
+    "line252": "             and all(x[\"ridge\"][\"attempts\"]==x[\"ridge\"][\"returns\"]==1 for x in work[\"fit_work\"][\"fits\"])",
+    "last32": "r x in work[\"fit_work\"][\"fits\"])",
+    "last32_ASCII": [
+      114,
+      32,
+      120,
+      32,
+      105,
+      110,
+      32,
+      119,
+      111,
+      114,
+      107,
+      91,
+      34,
+      102,
+      105,
+      116,
+      95,
+      119,
+      111,
+      114,
+      107,
+      34,
+      93,
+      91,
+      34,
+      102,
+      105,
+      116,
+      115,
+      34,
+      93,
+      41
+    ],
+    "trailing_parentheses": 1,
+    "depths_at_line_start": [
+      {
+        "line": 251,
+        "depth": 0
+      },
+      {
+        "line": 252,
+        "depth": 1
+      },
+      {
+        "line": 253,
+        "depth": 1
+      },
+      {
+        "line": 254,
+        "depth": 1
+      },
+      {
+        "line": 255,
+        "depth": 1
+      },
+      {
+        "line": 256,
