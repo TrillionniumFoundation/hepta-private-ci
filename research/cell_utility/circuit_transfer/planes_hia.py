@@ -6,26 +6,8 @@ import numpy as np
 from planes_read import check, parse
 
 
-def emit(nodes):
-    lines = ["""hia-asm.v1 hepta.hia.program.v8 six_fields_64
-fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
-block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
-  size:usize = buffer.len(input)
-  want:usize = buffer.len(output)
-  sizein:usize = const() {"value":96}
-  sizeout:usize = const() {"value":24}
-  a:bool = compare.eq(size,sizein)
-  b:bool = compare.eq(want,sizeout)
-  enough:bool = bool.and(a,b)
-  branch enough apply(input,output) bad()
-block apply(src:readbuf,dst:mutbuf)
-  zero:u64 = const() {"value":0}
-  one:u64 = const() {"value":1}
-  full:u64 = int.sub.wrap(zero,one)
-  eight:usize = const() {"value":8}"""]
-    for i in range(12):
-        lines.extend((f'  at{i}:usize = const() {{"value":{8*i}}}',
-                      f'  x{i}:u64 = call(src,at{i},eight) {{"function":"hr_read"}}'))
+def logic(nodes):
+    lines = []
     memo = {}
     def gate(op,a,b):
         if op == "xor":
@@ -63,7 +45,32 @@ block apply(src:readbuf,dst:mutbuf)
             upper = mux(low,bits[s2][p],bits[s3][p])
             out.append(mux(high,lower,upper))
         bits.append(out)
-    for p,v in enumerate(bits[-1]):
+    return lines, bits[-1], len(memo)
+
+
+def emit(nodes):
+    lines = ["""hia-asm.v1 hepta.hia.program.v8 six_fields_64
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  size:usize = buffer.len(input)
+  want:usize = buffer.len(output)
+  sizein:usize = const() {"value":96}
+  sizeout:usize = const() {"value":24}
+  a:bool = compare.eq(size,sizein)
+  b:bool = compare.eq(want,sizeout)
+  enough:bool = bool.and(a,b)
+  branch enough apply(input,output) bad()
+block apply(src:readbuf,dst:mutbuf)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  full:u64 = int.sub.wrap(zero,one)
+  eight:usize = const() {"value":8}"""]
+    for i in range(12):
+        lines.extend((f'  at{i}:usize = const() {{"value":{8*i}}}',
+                      f'  x{i}:u64 = call(src,at{i},eight) {{"function":"hr_read"}}'))
+    operations, result, gates = logic(nodes)
+    lines.extend(operations)
+    for p,v in enumerate(result):
         lines.append(f'  save{p}:u32 = call(dst,at{p},{v}) {{"function":"store64"}}')
     lines.append("""  ok:u32 = const() {"value":0}
   ret(ok)
@@ -78,7 +85,7 @@ end
     helpers = "fn hr_read("+raw.decode().split("fn hr_read(",1)[1]
     helpers = helpers.replace("fn write32(","fn store64(").replace(
         'width:usize = const() {"value":4}', 'width:usize = const() {"value":8}')
-    return ("\n".join(lines)+"\n"+helpers).encode(),len(memo)
+    return ("\n".join(lines)+"\n"+helpers).encode(),gates
 
 
 def program(config,weights):

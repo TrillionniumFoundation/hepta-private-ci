@@ -17,9 +17,9 @@ def cases():
     return np.array(list(product(range(4),repeat=6)),dtype=np.uint8)
 
 
-def compile_model(folder, name, hia, compiler):
-    code, gates = program(folder/(name+".json"),folder/(name+".npz"))
-    folder = folder/name
+def compile_model(folder, name, hia, compiler, generate=program, suffix=''):
+    code, gates = generate(folder/(name+".json"),folder/(name+".npz"))
+    folder = folder/(name+suffix)
     folder.mkdir()
     kernel, log = compile_head(hia,compiler,folder,64,generator=lambda _:code)
     return kernel,dict(log,gates=gates,assembly_bytes=len(code))

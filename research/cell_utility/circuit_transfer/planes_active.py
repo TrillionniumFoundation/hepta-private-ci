@@ -17,7 +17,11 @@ from planes_hia import dispatch, pack, unpack
 from table_trial import panel_cases
 
 
-def session(folder,held,shifted,native,nodes,prior):
+def packed_actions(native,array):
+    return unpack(dispatch(native,pack(array)),len(array)).tolist()
+
+
+def session(folder,held,shifted,native,nodes,prior,evaluate=packed_actions):
     cases = panel_cases(held,shifted)
     env, judge = Environment(folder),Judge(folder)
     features = np.zeros((len(cases),6),dtype=np.uint8)
@@ -34,8 +38,7 @@ def session(folder,held,shifted,native,nodes,prior):
         for start in range(0,len(active),64):
             ix = active[start:start+64]
             sizes[len(ix)] += 1
-            raw = dispatch(native,pack(features[ix]))
-            actions = unpack(raw,len(ix)).tolist()
+            actions = evaluate(native,features[ix])
             for i,a in zip(ix,actions,strict=True):
                 if a==6:
                     check(minima[i]<INF or len(trace[i])==6,"no offer")
