@@ -124,6 +124,7 @@ fn fixture() -> Result<(NativeRunRecord, CodexOperationIntent)> {
         protected_output: None,
         reconciliation: None,
         retirement: None,
+        prepared_input_v2: None,
     };
     Ok((record, intent))
 }

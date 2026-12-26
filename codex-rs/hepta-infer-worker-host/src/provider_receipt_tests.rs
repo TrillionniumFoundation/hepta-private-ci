@@ -57,6 +57,7 @@ fn record() -> NativeRunRecord {
         protected_output: None,
         reconciliation: None,
         retirement: None,
+        prepared_input_v2: None,
         observation: Some(NativeRunOutput {
             thread_id: "thread.1".to_string(),
             turn_id: "turn.1".to_string(),

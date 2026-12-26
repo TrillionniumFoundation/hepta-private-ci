@@ -270,6 +270,10 @@ pub struct NativeDispatchRejection {
 #[serde(deny_unknown_fields)]
 pub struct NativeRunRecord {
     pub request: NativeRequest,
+    /// Explicit original input saved in the reservation event. Digest-only
+    /// historical records remain absent; no later caller can backfill them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prepared_input_v2: Option<NativePreparedInputV2>,
     pub revision: u64,
     pub state: NativeReservationState,
     pub dispatch: Option<NativeDispatch>,
@@ -328,6 +332,11 @@ enum Event {
     Reserve {
         request: NativeRequest,
         maximum_in_flight: usize,
+    },
+    ReservePreparedV2 {
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: Box<NativePreparedInputV2>,
     },
     BindExecution {
         request_id: String,

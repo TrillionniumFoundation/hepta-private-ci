@@ -6,6 +6,29 @@ impl DurableInferenceControl {
         request: NativeRequest,
         maximum_in_flight: usize,
     ) -> Result<NativeRunRecord, Error> {
+        self.reserve_native_with_input(request, maximum_in_flight, /*input*/ None)
+    }
+
+    /// Reserves using explicitly supplied original input whose format and
+    /// payload digest match the request. This preserves the existing local
+    /// admission checks; it does not establish current execution authority.
+    /// An existing digest-only reservation is returned without input backfill.
+    pub fn reserve_native_prepared_v2(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: NativePreparedInputV2,
+    ) -> Result<NativeRunRecord, Error> {
+        input.validate_request(&request)?;
+        self.reserve_native_with_input(request, maximum_in_flight, Some(input))
+    }
+
+    fn reserve_native_with_input(
+        &mut self,
+        request: NativeRequest,
+        maximum_in_flight: usize,
+        input: Option<NativePreparedInputV2>,
+    ) -> Result<NativeRunRecord, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -26,7 +49,12 @@ impl DurableInferenceControl {
             return Err(Error::Conflict);
         }
         if let Some(record) = self.native.records.get(&request.request_id) {
-            return if record.request == request {
+            return if record.request == request
+                && !matches!(
+                    (&record.prepared_input_v2, &input),
+                    (Some(original), Some(retry)) if original != retry
+                )
+            {
                 Ok(record.clone())
             } else {
                 Err(Error::Conflict)
@@ -39,13 +67,18 @@ impl DurableInferenceControl {
         }
         self.ensure_native_dispatch_space()?;
         let id = request.request_id.clone();
-        self.commit_native(
-            &id,
-            Event::Reserve {
+        let event = match input {
+            Some(input) => Event::ReservePreparedV2 {
+                request,
+                maximum_in_flight,
+                input: Box::new(input),
+            },
+            None => Event::Reserve {
                 request,
                 maximum_in_flight,
             },
-        )
+        };
+        self.commit_native(&id, event)
     }
 
     /// Persist the exact signed manifest, quota, resource, and data-policy

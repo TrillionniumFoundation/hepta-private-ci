@@ -257,6 +257,9 @@ fn apply_observation(
 
 fn validate_checkpoint_record(record: &NativeRunRecord) -> Result<(), Error> {
     validate_native_request(&record.request)?;
+    if let Some(input) = &record.prepared_input_v2 {
+        input.validate_request(&record.request)?;
+    }
     if record.revision == 0 {
         return Err(Error::CorruptJournal("native checkpoint revision"));
     }

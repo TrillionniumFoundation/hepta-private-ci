@@ -25,6 +25,24 @@ impl NativeJournal {
                 &archive_chain_digest,
             );
         }
+        if let Event::ReservePreparedV2 {
+            request,
+            maximum_in_flight,
+            input,
+        } = event
+        {
+            input.validate_request(&request)?;
+            let request_id = request.request_id.clone();
+            self.apply(Event::Reserve {
+                request,
+                maximum_in_flight,
+            })?;
+            self.records
+                .get_mut(&request_id)
+                .ok_or(Error::RequestNotFound)?
+                .prepared_input_v2 = Some(*input);
+            return Ok(());
+        }
         if let Event::Reserve {
             request,
             maximum_in_flight,
@@ -46,6 +64,7 @@ impl NativeJournal {
             }
             let record = NativeRunRecord {
                 request,
+                prepared_input_v2: None,
                 revision: 1,
                 state: NativeReservationState::Reserved,
                 dispatch: None,
@@ -77,6 +96,7 @@ impl NativeJournal {
         let id = match &event {
             Event::NduFinalUseEvidence { .. }
             | Event::Reserve { .. }
+            | Event::ReservePreparedV2 { .. }
             | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
             }
@@ -98,6 +118,7 @@ impl NativeJournal {
         match event {
             Event::NduFinalUseEvidence { .. }
             | Event::Reserve { .. }
+            | Event::ReservePreparedV2 { .. }
             | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
             }
@@ -397,6 +418,7 @@ impl NativeJournal {
             if id != &saved.evidence.native_request_id
                 || id != &owner.request.request_id
                 || current.request != owner.request
+                || current.prepared_input_v2 != owner.prepared_input_v2
                 || current.dispatch != owner.dispatch
                 || current.execution_binding != owner.execution_binding
                 || current.revision < owner.revision

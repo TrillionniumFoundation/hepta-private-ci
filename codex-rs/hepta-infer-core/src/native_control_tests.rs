@@ -815,3 +815,7 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
     }
     std::fs::remove_file(location).unwrap();
 }
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "native_prepared_input_v2_tests.rs"]
+mod prepared_input_v2;

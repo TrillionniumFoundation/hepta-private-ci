@@ -11,6 +11,12 @@ pub use ndu_evidence::MAX_NATIVE_NDU_EVIDENCE_BYTES_V1;
 pub use ndu_evidence::NativeNduFinalUseEvidenceV1;
 pub use ndu_evidence::native_ndu_record_digest_v1;
 
+#[path = "native_prepared_input_v2.rs"]
+mod prepared_input_v2;
+pub use prepared_input_v2::NativeIntelligenceInputBindingV2;
+pub use prepared_input_v2::NativePreparedInputV2;
+pub use prepared_input_v2::NativeRunSnapshotV2;
+
 include!("native_control_v2_types.rs");
 include!("native_liability.rs");
 include!("native_control_v2_control_a.rs");
