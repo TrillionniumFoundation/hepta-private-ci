@@ -59,10 +59,7 @@ impl PlannerStoreV1 {
                 Some(existing)
                     if existing.kind == kind
                         && existing.target == target
-                        && existing.body == body =>
-                {
-                    ()
-                }
+                        && existing.body == body => {}
                 Some(_) => return Err(PlannerStoreError::IdentityConflict),
                 None => pending.push((kind, identity, target, body)),
             }

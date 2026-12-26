@@ -19,6 +19,7 @@ use codex_hepta_control_plane::FLEET_ACCELERATOR_MILLIS_AXIS;
 use codex_hepta_control_plane::FLEET_CPU_MILLIS_AXIS;
 use codex_hepta_control_plane::FLEET_MEMORY_MIB_AXIS;
 use codex_hepta_control_plane::FleetEssentialFloorsV1;
+use codex_hepta_control_plane::GrantRequestDispatchContextV1;
 use codex_hepta_control_plane::NduPlanningInputV1;
 use codex_hepta_control_plane::OwnerReadinessV1;
 use codex_hepta_control_plane::OwnerSummaryV1;
@@ -600,10 +601,12 @@ async fn planner_expiry_and_current_final_use_revocation_block_local_dispatch_bo
     let expired = host.with_authorized_request(
         &signed,
         grant_request,
-        grant_request.expires_at_micros,
-        &subject,
-        &destination,
-        scope,
+        GrantRequestDispatchContextV1 {
+            now_micros: grant_request.expires_at_micros,
+            subject_id: &subject,
+            destination_id: &destination,
+            scope_digest: scope,
+        },
         || expired_entered = true,
     );
     assert!(matches!(
@@ -626,10 +629,12 @@ async fn planner_expiry_and_current_final_use_revocation_block_local_dispatch_bo
     let result = host.with_authorized_request(
         &signed,
         grant_request,
-        grant_request.expires_at_micros - 1,
-        &subject,
-        &destination,
-        scope,
+        GrantRequestDispatchContextV1 {
+            now_micros: grant_request.expires_at_micros - 1,
+            subject_id: &subject,
+            destination_id: &destination,
+            scope_digest: scope,
+        },
         || entered = true,
     );
     assert!(result.is_err());

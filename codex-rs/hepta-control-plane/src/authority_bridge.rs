@@ -105,6 +105,17 @@ pub fn claim_final_use_for_grant_request_v1(
     claim_final_use(authority, signed_grant, &expected_binding).map_err(Into::into)
 }
 
+/// Host-selected inputs to the planner expiry and final-use binding checks.
+/// This context carries no verified authority; the signed grant is still
+/// independently claimed and checked at the dispatch boundary.
+#[derive(Clone, Copy, Debug)]
+pub struct GrantRequestDispatchContextV1<'a> {
+    pub now_micros: u64,
+    pub subject_id: &'a StableId,
+    pub destination_id: &'a StableId,
+    pub scope_digest: Digest32,
+}
+
 /// Preferred irreversible-dispatch helper. The caller crosses only its short,
 /// local durable-intent/worker boundary inside the planner-expiry check and
 /// second live revocation fence after durable nonce claim. Remote execution and
@@ -114,18 +125,15 @@ pub fn with_authorized_grant_request_v1<T>(
     authority: &FinalUseAuthority,
     signed_grant: &SignedFinalUseGrant,
     request: &GrantRequestV1,
-    now_micros: u64,
-    subject_id: &StableId,
-    destination_id: &StableId,
-    scope_digest: Digest32,
+    context: GrantRequestDispatchContextV1<'_>,
     dispatch_boundary: impl FnOnce() -> T,
 ) -> Result<T, AuthorityBridgeError> {
     let binding = current_final_use_binding(
         request,
-        now_micros,
-        subject_id,
-        destination_id,
-        scope_digest,
+        context.now_micros,
+        context.subject_id,
+        context.destination_id,
+        context.scope_digest,
     )?;
     let token = claim_final_use(authority, signed_grant, &binding)?;
     dispatch_final_use(authority, token, &binding, dispatch_boundary).map_err(Into::into)

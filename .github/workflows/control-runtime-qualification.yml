@@ -69,8 +69,22 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
+
+      - name: Fetch exact qualification history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          history_args=(--full-history --with-blobs --commit "$SOURCE_SHA")
+          if [ "${{ matrix.candidate }}" = "synthetic-merge" ]; then
+            history_args+=(--commit "$BASE_SHA")
+          fi
+          python3 scripts/hepta_ci_history.py "${history_args[@]}"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = "false"
 
       - name: Construct deterministic synthetic merge
         if: matrix.candidate == 'synthetic-merge'
@@ -233,8 +247,22 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.SOURCE_SHA }}
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
+
+      - name: Fetch exact qualification history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          history_args=(--full-history --with-blobs --commit "$SOURCE_SHA")
+          if [ "${{ matrix.candidate }}" = "synthetic-merge" ]; then
+            history_args+=(--commit "$BASE_SHA")
+          fi
+          python3 scripts/hepta_ci_history.py "${history_args[@]}"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = "false"
 
       - name: Construct deterministic synthetic merge
         if: matrix.candidate == 'synthetic-merge'

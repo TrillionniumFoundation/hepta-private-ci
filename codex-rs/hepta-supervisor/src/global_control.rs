@@ -22,6 +22,7 @@ use codex_hepta_control_plane::AuthorityBridgeError;
 use codex_hepta_control_plane::FleetEssentialFloorsV1;
 use codex_hepta_control_plane::GlobalControlPlanV1;
 use codex_hepta_control_plane::GlobalPlaneError;
+use codex_hepta_control_plane::GrantRequestDispatchContextV1;
 use codex_hepta_control_plane::GrantRequestV1;
 use codex_hepta_control_plane::NduPlanningInputV1;
 use codex_hepta_control_plane::OwnerSummaryV1;
@@ -276,20 +277,14 @@ impl GlobalControlHostV1 {
         &self,
         signed_grant: &SignedFinalUseGrant,
         request: &GrantRequestV1,
-        now_micros: u64,
-        subject_id: &StableId,
-        destination_id: &StableId,
-        scope_digest: Digest32,
+        context: GrantRequestDispatchContextV1<'_>,
         dispatch_boundary: impl FnOnce() -> T,
     ) -> Result<T, GlobalControlHostError> {
         with_authorized_grant_request_v1(
             &self.authority,
             signed_grant,
             request,
-            now_micros,
-            subject_id,
-            destination_id,
-            scope_digest,
+            context,
             dispatch_boundary,
         )
         .map_err(Into::into)

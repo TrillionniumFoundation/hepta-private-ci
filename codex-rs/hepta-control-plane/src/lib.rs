@@ -72,6 +72,7 @@ pub use authenticated_context::AuthenticatedContextRecordV1;
 pub use authenticated_context::AuthenticatedObservedContextV1;
 pub use authenticated_context::plan_authenticated_observed_context;
 pub use authority_bridge::AuthorityBridgeError;
+pub use authority_bridge::GrantRequestDispatchContextV1;
 pub use authority_bridge::claim_final_use_for_grant_request_v1;
 pub use authority_bridge::final_use_binding_for_grant_request_v1;
 pub use authority_bridge::grant_request_digest_v1;

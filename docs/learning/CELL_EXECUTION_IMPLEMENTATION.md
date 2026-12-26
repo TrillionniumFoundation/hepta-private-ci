@@ -8,7 +8,8 @@ adds a typed cell-to-execution boundary around it.
 
 ## P0 — versioned execution boundary
 
-`codex-hepta-codex-adapter` now owns the following authority-free contracts:
+`codex-hepta-types` owns the following authority-free contracts, re-exported by
+`codex-hepta-codex-adapter`:
 
 - `CellExecutionIntentV1` — operation, cell, organ, generation, input and final-payload binding;
 - `ExecutionReceiptV1` — intent/generation/payload-bound observation and recovery posture;
@@ -34,6 +35,12 @@ binding from the request. Existing V1 values, constructors and validation remain
 unchanged. These checks establish contract consistency, not a physical tool effect
 or final-use authority.
 
+Both V1 and V2 receipt validators permit a native `retryable` hint only for
+`Rejected / RetryBeforeAdmission`, with no observed tool result. Failed,
+indeterminate and quarantined outcomes cannot request a fresh attempt through
+the tool-outcome flag. The effect owner must still establish physical
+pre-admission rejection; structural validation alone does not establish it.
+
 ## P1–P2 — shared encoder and worker host
 
 The intended implementation uses one immutable feature snapshot per batch, a shared
@@ -55,6 +62,13 @@ Required fixtures are:
 Only after these fixtures pass should the host add feature batching, activation
 batching, reusable immutable buffers, a compatible-model second index, per-scope
 worker lanes and group-commit metrics.
+
+`SharedWorkerPoolV1::drain` advances `GroupSchedulingMetricsV1` through
+`groups_dequeued` and `activations_dequeued`, exposed by `scheduling_metrics()`.
+It leaves the `GroupCommitMetricsV1` success counters returned by `metrics()`
+at zero: dequeuing a batch establishes neither terminal execution nor durable
+commit. Successful group and activation counts require a real terminal worker
+receipt and durable metrics writer before they can advance.
 
 ## P3 — native hepta-runtime fast path
 
