@@ -137,3 +137,259 @@ class Meter:
         bio.require(Path(root) == self.assets and self.assets.resolve(strict=True) == self.assets,
                     "single_independent_agentd_root")
         bio.require(len(self.samples) < 256, "finite_complete_disk_samples")
+        row = {"root": str(self.assets), "started_ns": time.monotonic_ns(),
+            "completed_ns": None, "complete": False, "strict": strict, "bytes": 0, "files": 0,
+            "directories": 0, "transient_absent": 0, "first_error": None}
+        self.samples.append(row)
+        def onerror(exc):
+            if isinstance(exc, FileNotFoundError) and not strict and exc.filename and \
+                    Path(exc.filename).is_relative_to(self.active_target):
+                row["transient_absent"] += 1
+                return
+            raise exc
+        try:
+            for directory, dirs, files in os.walk(self.assets, followlinks=False, onerror=onerror):
+                bio.check_time(deadline)
+                self.check_free(deadline, "independent_disk_walk")
+                row["directories"] += 1
+                bio.require(row["directories"] <= 30000, "owned_directory_sample_bound")
+                for name in dirs:
+                    p = Path(directory) / name
+                    try:
+                        st = p.lstat()
+                    except FileNotFoundError:
+                        bio.require(not strict and p.is_relative_to(self.active_target),
+                                    "only_active_target_transient_directory")
+                        row["transient_absent"] += 1
+                        continue
+                    bio.require(stat.S_ISDIR(st.st_mode), "no_owned_directory_symlink")
+                for name in files:
+                    bio.check_time(deadline)
+                    self.check_free(deadline, "independent_file_sample")
+                    p = Path(directory) / name
+                    try:
+                        st = p.lstat()
+                    except FileNotFoundError:
+                        bio.require(not strict and p.is_relative_to(self.active_target),
+                                    "only_active_target_transient_file")
+                        row["transient_absent"] += 1
+                        continue
+                    if stat.S_ISLNK(st.st_mode):
+                        self.license(p, st, deadline)
+                    else:
+                        bio.require(stat.S_ISREG(st.st_mode) and st.st_nlink >= 1, "owned_regular_file")
+                    row["bytes"] += st.st_size
+                    row["files"] += 1
+                    bio.require(row["files"] <= 100000 and row["bytes"] <= self.aggregate_limit,
+                                "independent_agentd_disk_cap")
+            row["complete"] = True
+            row["completed_ns"] = time.monotonic_ns()
+            self.last_completed_ns = row["completed_ns"]
+            self.last_completed_source = dict(row)
+            return row["bytes"]
+        except BaseException as exc:
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
+    def report(self):
+        return {"scope": "whole original Agentd task root, including old evidence, reused generated state and new run_v2",
+            "old_workspace_target_cache_writes_requested": True,
+            "workspace_writes_authorized": False,
+            "active_generated_paths": ["run_v1/cargo_home", "run_v1/target", "run_v1/tmp"],
+            "full_tree_cadence_ns": 60000000000,
+            "free_interval_is_a_throttle_not_a_sampling_guarantee": True,
+            "unbounded_external_writer_and_observation_gaps_remain": True,
+            "sampled_not_continuous_OS_disk_enforcement": True,
+            "logical_path_bytes_count_hardlinks_each_time": True,
+            "aggregate_limit": self.aggregate_limit, "samples": self.samples,
+            "license_identities": self.licenses, "headroom": self.headroom,
+            "free_space": {"reserve_bytes": FREE_RESERVE, "interval_ns": FREE_INTERVAL_NS,
+                "attempt_cap": FREE_SAMPLE_CAP, "attempted": self.free_attempted,
+                "accepted": self.free_accepted, "statvfs_calls": self.free_statvfs_calls,
+                "statvfs_returns": self.free_statvfs_returns, "lstat_calls": self.free_lstat_calls,
+                "last": self.free_last, "minimum_bytes": self.free_minimum_bytes,
+                "maximum_observation_gap_ns": self.free_max_gap_ns,
+                "first_error": self.free_first_error, "wall_ns": self.free_wall_ns}}
+
+
+def sync_directory(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    primary = None
+    try:
+        os.fsync(fd)
+    except BaseException as exc:
+        primary = exc
+        raise
+    finally:
+        try:
+            os.close(fd)
+        except BaseException as exc:
+            bio.CLEANUP.append({"type": type(exc).__name__, "message": str(exc)})
+            if primary is None:
+                raise
+
+
+def select(stdout, workspace, target, output, deadline, meter):
+    rows, finished = [], []
+    lines = stdout.splitlines()
+    bio.require(len(lines) <= 20000, "bounded_cargo_json_lines")
+    crate = workspace / "codex-rs/hepta-agentd"
+    for line in lines:
+        bio.check_time(deadline)
+        entry = json.loads(line)
+        if entry.get("reason") == "build-finished":
+            finished.append(entry)
+        if entry.get("reason") != "compiler-artifact":
+            continue
+        item = entry["target"]
+        if item["name"] != "codex_hepta_agentd" or entry["profile"]["test"] is not True:
+            continue
+        bio.require(entry["manifest_path"] == str(crate / "Cargo.toml") and
+            item["kind"] == ["lib"] and item["crate_types"] == ["lib"] and
+            item["src_path"] == str(crate / "src/lib.rs") and
+            set(entry["features"]) == {"default", "production-cognitive-write"} and
+            type(entry.get("executable")) is str and entry["executable"],
+            "actual_joined_agentd_lib_test_default_features")
+        rows.append(entry)
+    bio.require(len(finished) == len(rows) == 1 and finished[0]["success"] is True,
+                "one_successful_actual_Agentd_lib_build")
+    path = Path(rows[0]["executable"])
+    bio.require(str(path) in rows[0]["filenames"] and path.resolve(strict=True) == path and
+        path.is_relative_to(target) and os.access(path, os.X_OK), "new_target_actual_executable")
+    cap = 512 * 1024 ** 2
+    before = path.lstat()
+    bio.require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+                not before.st_mode & 0o7000 and 0 < before.st_size <= cap,
+                "bounded_ordinary_compiler_artifact")
+    meter.sample(meter.assets, deadline, strict=True)
+    bio.require(meter.last_completed_source["bytes"] + before.st_size <= meter.aggregate_limit,
+                "artifact_copy_inside_same_12GiB_cap")
+    free = meter.check_free(deadline, "before_artifact_preservation", force=True)
+    bio.require(free["free_bytes"] >= before.st_size + FREE_RESERVE,
+                "artifact_copy_plus_free_reserve")
+    destination = output / "execution_artifacts"
+    row = {"source_path": str(path), "copy_path": str(destination / path.name),
+           "cap_bytes": cap, "source_pin": None, "source_metadata": None,
+           "copy_pin": None, "copy_metadata": None, "copy_created": False,
+           "complete": False, "first_error": None, "source_after": None, "copy_after": None,
+           "source_read_is_copy_read": True, "execution_uses_independent_copy": True}
+    OBSERVED["artifact_preservation"] = row
+    destination.mkdir(mode=0o700)
+    sync_directory(output)
+    copy = Path(row["copy_path"])
+    stream = None
+    primary = None
+    try:
+        fd = os.open(copy, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        row["copy_created"] = True
+        try:
+            stream = os.fdopen(fd, "wb")
+        except BaseException:
+            try:
+                os.close(fd)
+            except BaseException as exc:
+                bio.CLEANUP.append({"type": type(exc).__name__, "message": str(exc)})
+            raise
+        actual, _, metadata = bio.read_file(path, deadline, cap, dest=stream)
+        row.update(source_pin=actual, source_metadata=metadata)
+        bio.require(metadata == list(bio.stamp(before)), "source_same_as_reserved_artifact")
+        stream.flush()
+        os.fchmod(stream.fileno(), stat.S_IMODE(before.st_mode))
+        os.fsync(stream.fileno())
+    except BaseException as exc:
+        primary = exc
+        row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        raise
+    finally:
+        if stream is not None:
+            bio.close_one(stream, primary)
+    sync_directory(destination)
+    # This is the second full artifact read; source hashing was combined with copying.
+    copied, _, copied_metadata = bio.read_file(copy, deadline, cap)
+    row.update(copy_pin=copied, copy_metadata=copied_metadata)
+    bio.require(copied == actual and copied_metadata[:2] != metadata[:2] and
+                copied_metadata[5] == 1 and copied_metadata[3] == os.geteuid() and
+                stat.S_IMODE(copied_metadata[2]) == stat.S_IMODE(metadata[2]),
+                "independent_single_link_exact_artifact_copy")
+    row["complete"] = True
+    meter.sample(meter.assets, deadline, strict=True)
+    return {"path": str(path), "pin": actual, "metadata": metadata,
+            "execution_path": str(copy), "execution_pin": copied,
+            "execution_metadata": copied_metadata, "compiler_artifact": rows[0],
+            "build_finished": finished[0]}
+
+
+def artifact_metadata(artifact, deadline):
+    for path_key, metadata_key in (("path", "metadata"),
+                                   ("execution_path", "execution_metadata")):
+        bio.check_time(deadline)
+        path = Path(artifact[path_key])
+        bio.require(path.resolve(strict=True) == path and
+                    list(bio.stamp(path.lstat())) == artifact[metadata_key],
+                    "same_artifact_metadata_between_Owner_commands")
+
+
+def artifact_final(which, deadline):
+    row = OBSERVED["artifact_preservation"]
+    if row is None or (which == "source" and row["source_pin"] is None) or \
+            (which == "copy" and not row["copy_created"]):
+        return None
+    path = Path(row[which + "_path"])
+    actual, _, metadata = bio.read_file(path, deadline, row["cap_bytes"])
+    value = {"path": str(path), "pin": actual, "metadata": metadata}
+    row[which + "_after"] = value
+    bio.require(actual == row[which + "_pin"] and metadata == row[which + "_metadata"],
+                "preserved_" + which + "_full_bytes_and_metadata_after")
+    return value
+
+
+def run(plan, workspace, output, target, env, compiler, deadline, meter):
+    argv = [str(Path(compiler["toolchain"]) / "bin/cargo"), "test", "--offline", "--locked",
+        "--manifest-path", str(workspace / "codex-rs/Cargo.toml"), "-p", "codex-hepta-agentd",
+        "--lib", "--no-run", "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu",
+        "-j", "1", "--message-format=json"]
+    bio.require(plan["names"] == list(NAMES) and argv[1:] == plan["compile_argv"][1:],
+                "same_eight_names_and_original_full_crate_compile")
+    OBSERVED["compile"] = "started"
+    streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
+        "compile_real_agentd_lib", deadline, 1500, 16 * 1024 ** 2, meter)
+    artifact = select(streams["stdout"], workspace, target, output, deadline, meter)
+    OBSERVED.update(compile="completed", artifact=artifact)
+    OBSERVED["listing"] = "started"
+    artifact_metadata(artifact, deadline)
+    streams, _ = checks.command([artifact["execution_path"], "--list"], workspace / "codex-rs", env,
+        output, "agentd_lib_list", deadline, 10, 1024 ** 2, meter)
+    artifact_metadata(artifact, deadline)
+    text = streams["stdout"].decode("utf-8")
+    names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+    OBSERVED["actual_list_names"] = names
+    bio.require(len(names) == len(set(names)) and 8 <= len(names) <= 5000 and
+        {n for n in names if n.startswith("neuron_runtime::task::tests::")} == set(NAMES) and
+        re.search(r"(?m)^" + str(len(names)) + r" tests, 0 benchmarks$", text) is not None,
+        "actual_full_inventory_contains_exact_eight_new_names")
+    OBSERVED["listing"] = "completed"
+    for index, row in enumerate(OBSERVED["cases"]):
+        row["status"] = "started"
+        try:
+            artifact_metadata(artifact, deadline)
+            streams, item = checks.command([artifact["execution_path"], row["name"], "--exact",
+                "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+                "agentd_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
+            artifact_metadata(artifact, deadline)
+            text = streams["stdout"].decode("utf-8")
+            actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+            row["actual_names"] = actual
+            row["summary_present"] = re.search(
+                r"(?m)^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; " +
+                str(len(names) - 1) + r" filtered out;", text) is not None
+            bio.require(actual == [row["name"]] and row["summary_present"] and
+                        "running 1 test" in text, "one_named_case_no_empty_filter_or_skips")
+            row.update(status="completed", passed=True, command=item["name"],
+                       stdout_pin=item["stdout_pin"])
+        except BaseException as exc:
+            row["status"] = "incomplete"
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+    bio.require(len(checks.OBSERVED) == 10 and
+                all(c["complete"] is True for c in checks.OBSERVED), "exact_ten_original_Owner_commands")
+    return artifact
