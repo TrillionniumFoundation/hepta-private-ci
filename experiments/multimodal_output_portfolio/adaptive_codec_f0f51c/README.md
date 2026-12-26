@@ -2,6 +2,12 @@
 
 **可以把生成建模为从初值出发、受信息和资源约束的随机控制过程。** 当前证据支持在小型、有限菜单上联合优化内容和交付。还没有证明这种训练能普遍胜过监督训练，或 Hepta 的物理演化优于参数量接近的直接循环。对真实请求，优先保住随时可交付的初稿，再判断一次新增观测或局部修订能带来多少净收益。
 
+## 已经跑通的最小闭环
+
+文字指令、声音、静帧和视频变化共同初始化八个边界。视觉内容和物理状态可以在固定的 64 字节里共同定价。真实录制上的[初值试验](continuation/RESULTS_ZH.md)说明，可见参考图带来相当大的影响。[相同预算](continuation/memory/RESULTS_ZH.md)下粗糙编码会在同一套背景上失去优势。用[整数位数分配](continuation/memory/rate/RESULTS_ZH.md)和[有偿格式选择](continuation/memory/hybrid/RESULTS_ZH.md)后，相对把 64 字节全给八个边界的对照，IEO 和 RAVDESS 的 J 分别增加 0.013795、0.014733。这两套演员已在其他问题上使用过。
+
+[原生 HIA](continuation/memory/hybrid/native/RESULTS_ZH.md)负责计分、选择和写包。10,392 条请求由独立进程交付，首轮 41,568 个文件全部与重排重启后的文件一致。接收端仍使用 PyTorch、共享变换表和媒体编解码库。生成范围为四种短句、固定相位的短时声音、32×32 静图和四帧视频。低分辨率预测与全模态大模型还有明确的能力差距。
+
 ## 先读哪些结果
 
 |想回答的问题|主要证据|适用边界|
@@ -17,9 +23,16 @@
 |HIA 和 Rust 实际做了什么|[Rust 会话](recourse/native/RESULTS_ZH.md)、[HIA 分派](recourse/hedge/DELIVERY_ZH.md)、[精确投影](projection/PROJECTION_ZH.md)|覆盖动作选择、费用、状态、分派与媒体回读的不同组合，尚未整合为普通服务的全链路上线证据|
 |计算能否加速|[输运化简](recourse/transport/SHORT_ZH.md)、[T4 实测](recourse/transport/PERFORMANCE_ZH.md)|仅对新初值后前 12 步、只取边界及其导数有效。未测得整模训练的同倍增益|
 
+## 哪些增量没有迁移
+
+- [纯初值训练](initial/RESULTS_ZH.md)与[真实声画](continuation/RESULTS_ZH.md)均未确立 H 相对保持边界或直接循环的可靠净优势。可恢复性证明只解释信息通道。
+- [单个偏置的事件搜索](continuation/event/RESULTS_ZH.md)能改善训练人员得分。[服务持有的 HIA 写回与恢复](continuation/event/OWNER_ZH.md)可以执行候选，但留出人员表现没有给出采纳依据。
+- [覆盖界](continuation/coverage/METHOD_ZH.md)保证付费分支的权重。[真实训练](continuation/coverage/RESULTS_ZH.md)中唯一通过八项探索比较的小差异在[另一语料](continuation/coverage/transfer/RESULTS_ZH.md)未复现。保留监督对照。
+- [进入价格的整数证书](continuation/coverage/pricing/RESULTS_ZH.md)解释了为什么所有原价树都立即停止。半价政策能在实际降价时获益，若训练降价、交付仍按原价结算则损失。
+
 ## 三个层次的最优性
 
-**内容生成。** 先按时间和来源编码文本、声音、静图和视频，确定初始物理状态、可见记忆、已完成前缀、模态义务和剩余资金。一个共同的向前演化过程给出各输出头的候选。把可见编码直连解码器和只传初始物理状态列为两种不同结构。前者在九句试验中已经实现，后者需要单独验证。每一次更新都须保留之前已经承诺的内容和时钟。
+**内容生成。** 先按时间和来源编码文本、声音、静图和视频，确定初始物理状态、可见记忆、已完成前缀、模态义务和剩余资金。一个共同的向前演化过程给出各输出头的候选。把可见编码直连解码器和只传初始物理状态列为两种不同结构。前者在九句试验中实现，后者用只传八个边界、共享训练常量的 B 方案单独测试。每一次更新都须保留之前已经承诺的内容和时钟。
 
 **请求内调度。** 对每个可见历史，比较立即交付、买入新增声音或画面、继续生成和部分修订的联合价值。先排除不满足预算、输出完整性和信息规则的动作，再用向后递推决定是否继续。训练可缓存按历史获得的联合结果，固定当前最优分支求价值余切，再重放对应祖先求内容梯度。改变离散答案、策略切换点和分布会影响可用性，最终核对真实交付。
 
@@ -37,4 +50,4 @@
 
 - [确定性修复](DOMINANCE_ZH.md)、[RAVDESS](speech/RESULTS_ZH.md)、[共享生成器](content/shared/RESULTS_ZH.md)、[两句 CREMA-D](external/RESULTS_ZH.md)和[端到端更新](envelope/RESULTS_ZH.md)说明哪些改进未能迁移。
 - [合成动态控制](allocation_tree/GUARDED_ZH.md)、[T4 上的组合试验](allocation_tree/COLAB_ZH.md)、[信息分区](formation/RESULTS_ZH.md)和[有限混合](recourse/mixture/PRIVATE_ZH.md)用于分离信息时机、费用与随机化。
-- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)和[WSP 20](recourse/MAIN20_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
+- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)和[WSP 22](recourse/MAIN22_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
