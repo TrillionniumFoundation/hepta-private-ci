@@ -1,0 +1,1232 @@
+--- predecessor/range_file.py
++++ cohort/range_file.py
+@@ -1,290 +1,290 @@
+ """One pinned MP4, bounded immutable Range blocks, and no implicit URL decoder."""
+ from hashlib import sha256
+ from pathlib import Path
+ import io
+ import os
+ import threading
+ import time
+ from urllib.error import HTTPError
+ from urllib.request import HTTPRedirectHandler, HTTPSHandler, ProxyHandler, Request, build_opener
+ from fresh_io import stable, relative
+ 
+ BLOCK=1024*1024
+ MAX_GETS=64
+ MAX_READS=8192
+ MAX_SEEKS=8192
+ BODY_READ=65536
+ PRESERVE_RESERVE=16*1024*1024
+ HEAD_KEYS=("Content-Length","Content-Type","Content-Encoding","Transfer-Encoding",
+            "Content-Range","ETag","Last-Modified","Location","Accept-Ranges")
+ 
+ class NoRedirect(HTTPRedirectHandler):
+     def redirect_request(self,*args,**kwargs):return None
+ 
+ def error(exc):
+     out={"class":type(exc).__name__,"module":type(exc).__module__,"message":str(exc),"repr":repr(exc)}
+     reason=getattr(exc,"reason",None)
+     if reason is not None:out["reason"]={"class":type(reason).__name__,"repr":repr(reason)}
+     return out
+ 
+ def header_return(response,request):
+     return {"request":request,"status":response.status if hasattr(response,"status") else response.code,
+             "final_url":response.geturl(),"header_pairs":[list(x) for x in response.headers.raw_items()],
+             "headers":{k:response.headers.get_all(k,[]) for k in HEAD_KEYS}}
+ 
+ class RangeCache:
+     def __init__(self,source,output,*,opener=None):
+         # source admission is performed by the caller before this constructor.
+         self.source=dict(source);self.output=output
+         self.opener=build_opener(ProxyHandler({}),HTTPSHandler(),NoRedirect()) if opener is None else opener
+         self.owner_thread=threading.get_ident();self.blocks={};self.attempts=[]
+         self.body_reads_attempted=0;self.body_reads_returned=0;self.body_bytes_observed=0
+         self.body_bytes_written=0;self.committed_bytes=0;self.failed=None
+         self.io_reads_attempted=0;self.io_reads_computed=0;self.io_reads_retained=0
+         self.io_seeks_attempted=0;self.io_seeks_retained=0
+ 
+     def guard(self):
+         if threading.get_ident()!=self.owner_thread:raise RuntimeError("Single calling thread only")
+         if self.failed is not None:raise RuntimeError("Original Range failure is terminal; no replay")
+         self.output.check()
+ 
+     def state(self):
+         return {"source":self.source,"GET_attempts":list(self.attempts),
+                 "complete_blocks":[self.blocks[k] for k in sorted(self.blocks)],
+                 "body_reads_attempted":self.body_reads_attempted,"body_reads_returned":self.body_reads_returned,
+                 "body_bytes_observed":self.body_bytes_observed,"body_bytes_written":self.body_bytes_written,
+                 "committed_bytes":self.committed_bytes,"failed":self.failed,
+                 "io_reads_attempted":self.io_reads_attempted,"io_reads_computed":self.io_reads_computed,
+                 "io_reads_retained":self.io_reads_retained,"io_seeks_attempted":self.io_seeks_attempted,
+                 "io_seeks_retained":self.io_seeks_retained,"full_media_MD5_verified":False,
+                 "complete_media_SHA256_known":False,"retries":0,"redirects":0}
+ 
+     def block(self,index):
+         self.guard()
+         if type(index) is not int or index<0 or index*BLOCK>=self.source["bytes"]:
+             raise ValueError("Range block index")
+         if index in self.blocks:
+             item=self.blocks[index]
+             raw=stable(relative(self.output.root,item["name"]),BLOCK)
+             if len(raw)!=item["bytes"] or sha256(raw).hexdigest()!=item["sha256"]:
+                 raise ValueError("Previously retained Range bytes changed")
+             return raw,item
+         if any(x["block"]==index for x in self.attempts):raise RuntimeError("No block retry")
+         if len(self.attempts)>=MAX_GETS:raise RuntimeError("Before-next-GET fixed count cap")
+         start=index*BLOCK;end=min(self.source["bytes"],start+BLOCK)-1;n=end-start+1
+         if self.output.bytes+n+PRESERVE_RESERVE>self.output.cap:
+             raise RuntimeError("Before-GET complete-response preservation space")
+         request={"call":len(self.attempts)+1,"block":index,"url":self.source["url"],"method":"GET",
+                  "start":start,"end_inclusive":end,"expected_bytes":n,"source_total_bytes":self.source["bytes"],
+                  "headers":{"Range":f"bytes={start}-{end}","If-Match":self.source["etag"],
+                             "Accept-Encoding":"identity","User-Agent":"hepta-frozen-range-window/1"},
+                  "socket_timeout_seconds":15,"redirects_allowed":False}
+         self.output.record("range_intent",request)
+         self.attempts.append(dict(request))
+         response=None;fd=None;failure=None;observed=0;written=0;header=None;record=None
+         name=f"ranges/block_{index:08d}.partial"
+         partial=relative(self.output.root,name);partial.parent.mkdir(parents=True,exist_ok=True)
+         started=time.monotonic()
+         try:
+             try:response=self.opener.open(Request(request["url"],method="GET",headers=request["headers"]),timeout=15)
+             except HTTPError as exc:response=exc
+             header=header_return(response,request)
+             # The actual status/headers are durable BEFORE any semantic access below.
+             self.output.record("range_headers_return",header)
+             h=header["headers"]
+             if (header["status"]!=206 or header["final_url"]!=self.source["url"]
+                 or h["Content-Range"]!=[f"bytes {start}-{end}/{self.source['bytes']}"]
+                 or h["Content-Length"]!=[str(n)] or h["ETag"]!=[self.source["etag"]]
+                 or h["Content-Type"]!=["video/mp4"]
+                 or h["Content-Encoding"] not in ([],["identity"]) or h["Transfer-Encoding"]
+                 or h["Location"]):
+                 raise ValueError("Exact 206/range/length/strong-ETag identity required before body read")
+             fd=os.open(partial,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+             while written<n:
+                 self.guard()
+                 want=min(BODY_READ,n-written);self.body_reads_attempted+=1
+                 chunk=response.read(want)
+                 self.body_reads_returned+=1
+                 if type(chunk) is not bytes:raise TypeError("Actual response read must return bytes")
+                 observed+=len(chunk);self.body_bytes_observed+=len(chunk)
+                 # A complete returned byte string is written before subsequent assertions.
+                 view=memoryview(chunk)
+                 while view:
+                     k=os.write(fd,view)
+                     if type(k) is not int or not 0<k<=len(view):raise OSError("Nonprogressing Range write")
+                     written+=k;self.body_bytes_written+=k;self.output.bytes+=k;view=view[k:]
+                 os.fsync(fd)
+                 if not chunk:raise EOFError("Truncated ranged response; retained prefix remains")
+                 if len(chunk)>want or written>n:raise ValueError("Unexpected response body overflow")
+             self.guard();self.body_reads_attempted+=1
+             extra=response.read(1);self.body_reads_returned+=1
+             if type(extra) is not bytes:raise TypeError("Actual final read must return bytes")
+             observed+=len(extra);self.body_bytes_observed+=len(extra)
+             if extra:
+                 view=memoryview(extra)
+                 while view:
+                     k=os.write(fd,view)
+                     if not 0<k<=len(view):raise OSError("Nonprogressing excess byte write")
+                     written+=k;self.body_bytes_written+=k;self.output.bytes+=k;view=view[k:]
+                 os.fsync(fd)
+                 raise ValueError("Unexpected excess parsed response body")
+         except BaseException as exc:
+             failure=exc
+             # Preserve an exception-owned byte prefix, if this HTTP implementation supplies one.
+             partial_return=getattr(exc,"partial",None)
+             if type(partial_return) is bytes and partial_return:
+                 try:
+                     self.output.put(f"ranges/block_{index:08d}.exception_partial",partial_return)
+                 except BaseException as capture_error:exc.add_note("Exception partial retention failed: "+repr(capture_error))
+         finally:
+             if fd is not None:
+                 try:os.fsync(fd)
+                 except BaseException as exc:
+                     if failure is None:failure=exc
+                     else:failure.add_note("Additional Range fsync failure: "+repr(exc))
+                 try:os.close(fd)
+                 except BaseException as exc:
+                     if failure is None:failure=exc
+                     else:failure.add_note("Additional Range close failure: "+repr(exc))
+             if response is not None:
+                 try:response.close()
+                 except BaseException as exc:
+                     if failure is None:failure=exc
+                     else:failure.add_note("Additional HTTP close failure: "+repr(exc))
+             if partial.exists():
+                 try:
+                     raw=stable(partial,BLOCK+1)
+                     if len(raw)!=written:raise ValueError("Retained Range prefix length")
+                     if failure is None:
+                         name=f"ranges/block_{index:08d}.bin";target=relative(self.output.root,name)
+                         if target.exists():raise ValueError("Create-only complete block")
+                         os.rename(partial,target)
+                     record={"name":name,"bytes":len(raw),"sha256":sha256(raw).hexdigest()}
+                     self.output.files.append(record)
+                 except BaseException as exc:
+                     if failure is None:failure=exc
+                     else:failure.add_note("Additional Range prefix readback failure: "+repr(exc))
+             terminal={"request":request,"observed_body_bytes":observed,"written_body_bytes":written,
+                       "retained_prefix":record,"headers_returned":header is not None,"original_headers_return":header,
+                       "wall_seconds":time.monotonic()-started,
+                       "error":None if failure is None else error(failure),
+                       "remote_effect_unknown":header is None}
+             try:self.output.record("range_terminal",terminal)
+             except BaseException as exc:
+                 if failure is None:failure=exc
+                 else:failure.add_note("Additional terminal retention failure: "+repr(exc))
+         if failure is not None:
+             self.failed=error(failure);raise failure
+         item={**record,"start":start,"end_inclusive":end,"etag":self.source["etag"],
+               "source_total_bytes":self.source["bytes"],"url":self.source["url"]}
+         self.blocks[index]=item;self.committed_bytes+=n
+         raw=stable(relative(self.output.root,item["name"]),BLOCK)
+         if len(raw)!=item["bytes"] or sha256(raw).hexdigest()!=item["sha256"]:
+             raise ValueError("New complete Range bytes changed before use")
+         return raw,item
+ 
+     def read_at(self,position,length):
+         self.guard()
+         if (type(position) is not int or type(length) is not int or not 0<=position<=self.source["bytes"]
+             or not 0<=length<=BLOCK):
+             raise ValueError("Bounded explicit virtual read")
+         end=min(self.source["bytes"],position+length);parts=[];spans=[];cursor=position
+         while cursor<end:
+             raw,item=self.block(cursor//BLOCK)
+             offset=cursor-item["start"];take=min(end-cursor,len(raw)-offset)
+             if take<=0:raise ValueError("Bound Range span progress")
+             parts.append(raw[offset:offset+take])
+             spans.append({"block_name":item["name"],"block_sha256":item["sha256"],"offset":offset,"bytes":take})
+             cursor+=take
+         return b"".join(parts),spans
+ 
+ class RangeFile(io.RawIOBase):
+     def __init__(self,cache,ordinal):
+         super().__init__();self.cache=cache;self.position=0;self.ordinal=ordinal
++        self.name="pinned-"+self.cache.source["episode_id"]+".MP4";self.mode="rb"
+-        self.name="pinned-P25_05.MP4";self.mode="rb"
+     def readable(self):return True
+     def writable(self):return False
+     def seekable(self):return True
+     def tell(self):return self.position
+     def read(self,size=-1):
+         self.cache.io_reads_attempted+=1
+         try:return self._read(size)
+         except BaseException as exc:
+             if self.cache.failed is None:self.cache.failed=error(exc)
+             raise
+     def _read(self,size):
+         if self.closed:raise ValueError("Closed Range file")
+         self.cache.guard()
+         if self.cache.io_reads_attempted>MAX_READS:raise RuntimeError("Virtual read call cap")
+         if type(size) is not int or not 0<=size<=BLOCK:raise ValueError("No unbounded read/all-file fallback")
+         start=self.position
+         raw,spans=self.cache.read_at(start,size);self.cache.io_reads_computed+=1
+         self.cache.output.record("virtual_read_return",{"file_ordinal":self.ordinal,"start":start,
+             "requested":size,"bytes":len(raw),"sha256":sha256(raw).hexdigest(),"spans":spans,
+             "EOF":start+len(raw)==self.cache.source["bytes"]})
+         self.cache.io_reads_retained+=1;self.position+=len(raw)
+         return raw
+     def readinto(self,buffer):
+         raw=self.read(len(buffer));buffer[:len(raw)]=raw;return len(raw)
+     def seek(self,offset,whence=0):
+         self.cache.io_seeks_attempted+=1
+         try:return self._seek(offset,whence)
+         except BaseException as exc:
+             if self.cache.failed is None:self.cache.failed=error(exc)
+             raise
+     def _seek(self,offset,whence):
+         if self.closed:raise ValueError("Closed Range file")
+         self.cache.guard()
+         if self.cache.io_seeks_attempted>MAX_SEEKS:raise RuntimeError("Virtual seek call cap")
+         if type(offset) is not int or type(whence) is not int:raise ValueError("Integer seek")
+         if whence==0:position=offset
+         elif whence==1:position=self.position+offset
+         elif whence==2:position=self.cache.source["bytes"]+offset
+         elif whence==0x10000 and offset==0:
+             self.cache.output.record("virtual_size_return",{"file_ordinal":self.ordinal,"bytes":self.cache.source["bytes"]})
+             self.cache.io_seeks_retained+=1;return self.cache.source["bytes"]
+         else:raise ValueError("Supported explicit seek modes only")
+         if not 0<=position<=self.cache.source["bytes"]:raise ValueError("Seek outside fixed source")
+         self.cache.output.record("virtual_seek_return",{"file_ordinal":self.ordinal,"old":self.position,
+             "offset":offset,"whence":whence,"position":position})
+         self.cache.io_seeks_retained+=1;self.position=position;return position
+     def close(self):
+         try:
+             if not self.closed:
+                 self.cache.output.record("virtual_close",{"file_ordinal":self.ordinal,"position":self.position})
+         finally:super().close()
+ 
+ class AvRangeProxy:
+     """Explicit local custom-IO route; never hand an HTTP URL to libavformat."""
+     def __init__(self,av,cache):
+         self.av=av;self.cache=cache;self.open_attempts=0;self.open_returns=0;self.files=[]
+     def deny_external(self,url,flags,options):
+         self.cache.output.record("decoder_external_open_refused",{"url":str(url),"flags":int(flags),"options":repr(options)})
+         exc=PermissionError("No external dref, protocol, credential or secondary file")
+         self.cache.failed=error(exc);raise exc
+     def open(self,path,mode="r"):
++        if path!="range-pinned:"+self.cache.source["episode_id"] or mode!="r":raise ValueError("Only explicitly bound virtual MP4")
+-        if path!="range-pinned:P25_05" or mode!="r":raise ValueError("Only explicitly bound virtual MP4")
+         self.cache.guard();self.open_attempts+=1
+         if self.open_attempts>2:raise RuntimeError("Exactly video and audio container opens")
+         file=RangeFile(self.cache,self.open_attempts);self.files.append(file)
+         self.cache.output.record("av_open_intent",{"ordinal":self.open_attempts,"virtual_file":file.name,
+             "format":"mp4","buffer_size":32768,"external_open":"deny"})
+         container=self.av.open(file,mode="r",format="mp4",buffer_size=32768,
+             io_open=self.deny_external,container_options={"protocol_whitelist":"","enable_drefs":"0","use_absolute_path":"0"})
+         self.open_returns+=1
+         try:self.cache.output.record("av_open_return",{"ordinal":self.open_attempts,"returned_type":type(container).__name__})
+         except BaseException as exc:
+             self.cache.failed=error(exc)
+             try:container.close()
+             except BaseException as close_error:exc.add_note("Returned container close failed: "+repr(close_error))
+             raise
+         return container
+     def close_all(self):
+         failure=None
+         for file in self.files:
+             try:file.close()
+             except BaseException as exc:
+                 if failure is None:failure=exc
+                 else:failure.add_note("Additional virtual close failure: "+repr(exc))
+         if failure is not None:raise failure
+ 
+
+--- predecessor/range_runtime.py
++++ cohort/range_cohort_runtime.py
+@@ -1,152 +1,164 @@
++"""The same codec build plus exactly three separately frozen system files; no installation."""
+-"""Admit the independently built three-package codec environment; no installation."""
+ from hashlib import sha256
+ import importlib.metadata
+ import importlib.util
+ import os
+ from pathlib import Path
+ import re
+ import sys
+ from fresh_io import parse,stable
+ NATIVE_MODULES=("av","av._bundle","numpy","numpy._core._multiarray_umath")
+ CODEC_BUILD_MANIFEST="7f39a700fc166bdb2a295eea2fbcfe12c042297cdb1ab6696c5395c46936c05a"
+ 
+ def descriptor(raw):return {"bytes":len(raw),"sha256":sha256(raw).hexdigest()}
+ def checked(record,cap):
+     if type(record) is not dict or set(record)!={"path","bytes","sha256"}:
+         raise ValueError("Exact external file descriptor")
+     raw=stable(Path(record["path"]),cap)
+     if descriptor(raw)!={k:record[k] for k in ("bytes","sha256")}:raise ValueError("Bound original changed")
+     return raw
+ def terminal(value):
+     if type(value) is not dict:raise ValueError("Original normal status object")
+     if "content" in value:
+         if value.get("isError"):raise ValueError("Original normal status error")
+         structured=value.get("structuredContent")
+         if structured is not None:value=structured
+         else:
+             texts=[v["text"] for v in value["content"] if v.get("type")=="text"]
+             if len(texts)!=1:raise ValueError("One original normal status JSON")
+             value=parse(texts[0])
+     if (value.get("state")!="succeeded" or value.get("exit_code")!=0
+         or value.get("output_complete") is not True or value.get("output_durable") is not True
+         or value.get("timed_out") is not False or value.get("cancelled") is not False
+         or value.get("log_truncated")!={"stdout":False,"stderr":False}):
+         raise ValueError("Actual complete successful normal codec build")
+     return value
+ def verify_files(env):
+     root=Path(env["sys_prefix"])
+     inv=env["venv_inventory"];names=set()
+     for p in root.rglob("*"):
+         name=p.relative_to(root).as_posix()
+         if p.is_symlink():
+             if name!="lib64" or os.readlink(p)!="lib":raise ValueError("Unexpected venv symlink")
+         elif p.is_file():names.add(name)
+         elif not p.is_dir():raise ValueError("Special venv member")
+     if inv["links"]!={"lib64":"lib"} or names!=set(inv["files"]):
+         raise ValueError("Complete original codec venv inventory")
+     total=0
+     for name,pin in inv["files"].items():
+         if name.startswith("/") or any(x in ("",".","..") for x in name.split("/")):
+             raise ValueError("Canonical venv member")
+         raw=stable(root/name,128*1024*1024);total+=len(raw)
+         if descriptor(raw)!=pin:raise ValueError("Installed codec file changed: "+name)
+     if total!=inv["total_bytes"] or total>512*1024*1024:raise ValueError("Codec inventory total")
+     for record in env["actual_mapped_files"]:checked(record,128*1024*1024)
+     return {"files":len(names),"bytes":total,"mapped_files":len(env["actual_mapped_files"])}
+ def verify_native(env,output,label):
++    # New source-owned dependency domain; the original build manifest is unchanged.
++    extension_raw=stable(Path(__file__).parent/"NATIVE_EXTENSION.json",65536)
++    if sha256(extension_raw).hexdigest()!="38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672":
++        raise ValueError("Exact separately admitted three-file extension")
++    extension=parse(extension_raw)
++    if descriptor(stable(output.root/"CODEC_ENVIRONMENT.original.json",8*1024*1024))!=extension["original_codec_environment"]:
++        raise ValueError("Original codec environment words")
++    extra={r["path"]:{k:r[k] for k in ("path","bytes","sha256")} for r in extension["exact_additional_system_files"]}
++    known={r["path"]:r for r in env["actual_mapped_files"]}
++    if len(extra)!=3 or set(extra)&set(known):raise ValueError("Three new explicit system paths only")
++    for record in extra.values():checked(record,128*1024*1024)
+     from codec_probe import mapped_files
+     raw,records=mapped_files()
+     output.put("NATIVE_MAPS_"+label+".original.txt",raw.encode())
+     output.json("NATIVE_FILES_"+label+".json",records)
++    prefix=Path(env["sys_prefix"]);loaded_extra=[]
+-    known={r["path"]:r for r in env["actual_mapped_files"]}
+-    prefix=Path(env["sys_prefix"])
+     for record in records:
+         path=Path(record["path"])
+         if path.is_relative_to(prefix):
+             name=path.relative_to(prefix).as_posix()
+             if env["native_inventory"].get(name)!={k:record[k] for k in ("bytes","sha256")}:
+                 raise ValueError("Unbound actual codec native file")
+         elif known.get(record["path"])!=record:
++            if extra.get(record["path"])!=record:raise ValueError("Unbound actual extended system file")
++            loaded_extra.append(record)
++    return {"actual_loaded_files":len(records),"all_bound_to_original_or_explicit_three":True,
++            "actually_loaded_extension":loaded_extra,"original_build_manifest_not_rewritten":True}
+-            raise ValueError("Unbound actual system native file")
+-    return {"actual_loaded_files":len(records),"all_bound_to_codec_build":True}
+ 
+ def environment(binding,plan_raw,output):
+     expected=binding["environment"];plan=parse(plan_raw);plan_sha=sha256(plan_raw).hexdigest()
+     if plan.get("schema")!="natural400.minimal-codec-install-plan.v1":
+         raise ValueError("Independent minimal codec plan")
+     status=terminal(expected["normal_status_original"])
+     originals={}
+     for key in ("environment","build_result","archive_receipt","build_binding"):
+         raw=checked(expected[key],8*1024*1024)
+         output.put("CODEC_"+key.upper()+".original.json",raw)
+         originals[key]=parse(raw)
+     env=originals["environment"];built=originals["build_result"];archive=originals["archive_receipt"]
+     bind=originals["build_binding"]
+     if (expected["normal_job_id"]!=status["job_id"]
+         or expected["install_plan_sha256"]!=plan_sha
+         or env.get("schema")!="natural400.minimal-codec-environment.v1"
+         or env.get("complete") is not True or env.get("install_plan_sha256")!=plan_sha
+         or env.get("source_manifest_sha256")!=CODEC_BUILD_MANIFEST
+         or env.get("packages")!=plan["packages"] or env.get("media_opens")!=0
+         or built.get("schema")!="natural400.minimal-codec-build-result.v1"
+         or built.get("passed") is not True or built.get("error") is not None
+         or built.get("environment_file")!={k:expected["environment"][k] for k in ("bytes","sha256")}
+         or bind.get("schema")!="natural400.minimal-codec-environment-binding.v1"
+         or bind.get("environment")!=expected["environment"]
+         or bind.get("install_plan_sha256")!=plan_sha
+         or bind.get("source_manifest_sha256")!=env.get("source_manifest_sha256")
+         or built.get("source_manifest_sha256")!=env.get("source_manifest_sha256")
+         or built.get("source_commit")!=bind.get("source_commit")
+         or archive.get("all_member_SHA_CRC_EOF") is not True):
+         raise ValueError("Actual minimal codec build/normal/publication identity")
+     if (sys.version_info[:3]!=(3,12,3) or sys.implementation.name!="cpython"
+         or sys.executable!=env["invoked_python"] or str(Path(sys.executable).resolve())!=env["resolved_python"]
+         or sys.prefix!=env["sys_prefix"] or sys.base_prefix!=env["sys_base_prefix"]):
+         raise ValueError("Exact actual codec interpreter/prefix")
+     if {k:env["python"][k] for k in ("bytes","sha256")}!={k:plan["base_python"][k] for k in ("bytes","sha256")}:
+         raise ValueError("Original copied Python binary identity")
+     checked(env["python"],32*1024*1024)
+     for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+         if os.environ.get(name)!="1":raise ValueError("Four fixed single-thread settings")
+     normalize=lambda name:re.sub(r"[-_.]+","-",name).lower()
+     packages={}
+     for dist in importlib.metadata.distributions():
+         name=normalize(dist.metadata["Name"])
+         if name in packages:raise ValueError("Duplicate installed distribution")
+         packages[name]=dist.version
+     if packages!=plan["packages"]:raise ValueError("Exactly the three-package codec environment")
+     inventory=verify_files(env)
+     records=env["module_files"]
+     if set(records)!=set(NATIVE_MODULES):raise ValueError("Four actual source/native module identities")
+     for record in records.values():checked(record,128*1024*1024)
+     import av
+     import numpy as np
+     if av.__version__!="19.1.0" or np.__version__!="2.4.6":raise ValueError("Original codec numeric versions")
+     for module in NATIVE_MODULES:
+         spec=importlib.util.find_spec(module)
+         if spec is None or not spec.origin or str(Path(spec.origin).resolve())!=records[module]["path"]:
+             raise ValueError("Imported codec origin: "+module)
+     if "torch" in sys.modules or "transformers" in sys.modules:raise ValueError("No encoder/model import")
+     result={"normal_job_id":status["job_id"],"install_plan_sha256":plan_sha,
+         "source_manifest_sha256":env["source_manifest_sha256"],"codec_environment":env,
+         "verified_inventory":inventory,"packages":packages,
+         "av_library_versions":{k:list(v) for k,v in av.library_versions.items()},
+         "new_installations":0,"model_imports":0,"not_full39_encoder_environment":True}
+     if result["av_library_versions"]!=env["av_library_versions"]:raise ValueError("Same linked libav versions")
+     result["native_before"]=verify_native(env,output,"BEFORE")
+     output.json("ACTUAL_ENVIRONMENT.json",result)
+     return av,np,result
+ def input_binding(raw,pin):
+     if type(raw) is not bytes or sha256(raw).hexdigest()!=pin:raise ValueError("Root actual input binding")
+     value=parse(raw)
+     if (value.get("schema")!="natural400.single-range-window-input.v1"
+         or value.get("fixed_episode")!="P25_05" or value.get("fixed_selection_index")!=0
+         or value.get("private_window_rule")!="earliest_legal_action_centered_one_second_v2"
+         or value.get("media_GET_authorized_for_this_source") is not True):
+         raise ValueError("Explicit source-specific one-window authorization")
+     if set(value["annotations"])!={"train","validation"}:raise ValueError("Two original private annotations")
+     from fresh_private_window import PINS
+     for split,record in value["annotations"].items():
+         if (record["bytes"],record["sha256"])!=PINS[split]:raise ValueError("Original annotation identity")
+     return value
+ 
+
+--- predecessor/capture_validation.py
++++ cohort/range_cohort_capture.py
+@@ -1,167 +1,162 @@
+ """Read complete already-saved graphs. No codec, video, audio, selector or model call."""
+ from fractions import Fraction
+ from hashlib import sha256
+ import math
+ from pathlib import Path
+ import re
+ import struct
+ from fresh_io import parse,stable,checked,canonical
++from range_cohort_inputs import need,typed_selector
+-from window_validation import need
+ 
+ def digest(raw):return sha256(raw).hexdigest()
+ 
+ class Reader:
+     def __init__(self,root):
+         self.root=root;self.nodes=0;self.byte_records={}
+     def decode(self,value,depth=0):
+         self.nodes+=1
+         need(depth<=64 and self.nodes<=300000,"Bounded complete retained graph")
+         if value is None or type(value) in (bool,str):return value
+         if type(value) is int:
+             need(value.bit_length()<=4096,"Stored integer range");return value
+         need(type(value) is dict and type(value.get("type")) is str,"Exact tagged saved node")
+         tag=value["type"]
+         if tag=="bytes":
+             need(set(value)=={"type","record"},"Exact saved bytes tag")
+             record=value["record"];raw=checked(self.root,record,16*1024*1024)
+             prior=self.byte_records.get(record["name"])
+             need(prior is None or prior==record,"Same byte path has one identity")
+             self.byte_records[record["name"]]=record
+             return raw
+         if tag=="float64":
+             need(set(value)=={"type","word"} and type(value["word"]) is str,"Exact saved F64 tag")
+             x=float.fromhex(value["word"])
+             need(math.isfinite(x) and x.hex()==value["word"],"Canonical finite saved F64 word")
+             return x
+         if tag=="Fraction":
+             need(set(value)=={"type","numerator","denominator"},"Exact saved Fraction")
+             a,b=value["numerator"],value["denominator"]
+             need(type(a) is str and type(b) is str and len(a)<=1235 and len(b)<=1235
+                  and re.fullmatch(r"0|-?[1-9][0-9]*",a) and re.fullmatch(r"[1-9][0-9]*",b),
+                  "Canonical rational integer text")
+             n,d=int(a),int(b)
+             need(n.bit_length()<=4096 and d.bit_length()<=4096 and math.gcd(n,d)==1,"Canonical rational range")
+             return Fraction(n,d)
+         if tag in ("tuple","list"):
+             need(set(value)=={"type","items"} and type(value["items"]) is list,"Exact saved sequence")
+             xs=[self.decode(v,depth+1) for v in value["items"]]
+             return tuple(xs) if tag=="tuple" else xs
+         if tag=="dict":
+             need(set(value)=={"type","items"} and type(value["items"]) is dict
+                  and all(type(k) is str for k in value["items"]),"Exact saved mapping")
+             return {k:self.decode(v,depth+1) for k,v in value["items"].items()}
+         raise ValueError("Unsupported saved node; no replacement or codec recomputation")
+ 
+ def timestamp(value):
+     need(type(value) is str,"Saved publisher timestamp")
+     h,m,s=value.split(":")
+     return 3600*int(h)+60*int(m)+Fraction(s)
+ 
+ def validate(root):
+     window=root/"window"
+     prefix=parse(stable(window/"ACTUAL_PREFIX.json",8*1024*1024))
+     result=parse(stable(window/"RESULT.json",8*1024*1024))
+     private=parse(checked(window,result["private_targets"],8*1024*1024))
+     public=parse(checked(window,result["public_observations"],8*1024*1024))
+     index=prefix["capture_index"]
++    need(len(index)==29 and [v["sequence"] for v in index]==list(range(1,30)),"29 complete current-window capture identities")
+-    need(len(index)==31 and [v["sequence"] for v in index]==list(range(1,32)),"31 complete original capture identities")
+     reader=Reader(window);saved={}
+     for item in index:
+         event=parse(checked(window,item["record"],8*1024*1024))
+         need(set(event)=={"sequence","name","value"} and event["sequence"]==item["sequence"]
+              and event["name"]==item["name"] and item["name"] not in saved,"Complete capture-index identity")
+         saved[item["name"]]=reader.decode(event["value"])
++    names=["retained_original_window","extract_request",
+-    names=["private_annotation_originals","original_private_windows_return",
+-           "original_fourth_block_completed_before_open","extract_request",
+            "original_video_pixels_return","original_audio_samples_return"]
+     for k in range(1,9):
+         names+=["codec_decode_request_%02d"%k,"codec_decode_return_%02d"%k,
+                 ("original_target_pack_return_" if k<=4 else "original_observed_pack_return_")+str((k-1)%4)]
+     names+=["complete_extract_return"]
+     need(list(saved)==names,"Original call order: video before audio, returned bytes before assertions")
++    selected,_=typed_selector(stable(window/"private"/"ORIGINAL_SELECTOR_CAPTURE.json",65536))
++    ordinal=result["fixed_selection_index"]
++    need(type(ordinal) is int and 1<=ordinal<=15,"Fixed remaining ordinal")
++    row=saved["retained_original_window"]
++    need(type(row) is dict and row==selected[ordinal],"Exact typed retained selector row")
++    need(canonical(row)==canonical(private["row"]),"Exact row projected at plain JSON boundary")
++    need(row["id"]==result["episode_id"] and row["candidate_index"]==ordinal
++         and row["source_url"]==result["source"]["url"],"No reselection or changed physical source")
+-    original_input=parse(stable(root/"INPUT_BINDING.original.json",262144))["window_input"]
+-    ann=saved["private_annotation_originals"]
+-    need(set(ann)=={"train","validation"},"Both original CSV byte returns")
+-    for split,raw in ann.items():
+-        need(type(raw) is bytes and len(raw)==original_input["annotations"][split]["bytes"]
+-             and digest(raw)==original_input["annotations"][split]["sha256"],"Original CSV bytes, no selector reexecution")
+-    selected=saved["original_private_windows_return"]
+-    need(type(selected) is tuple and len(selected)==16,"Original tuple of sixteen selector rows")
+-    need(canonical(selected[0])==canonical(private["row"]),"Exact original row projected by the JSON writer")
+-    row=selected[0]
+-    need(row["id"]=="P25_05" and row["candidate_index"]==0 and row["source_url"]==result["source"]["url"],
+-         "No reselection or changed physical source")
+     start,end=Fraction(row["window_start_seconds_exact"]),Fraction(row["window_end_seconds_exact"])
+     low,high=timestamp(row["annotation"]["start_timestamp"]),timestamp(row["annotation"]["stop_timestamp"])
+     need(end-start==1 and start==(low+high-1)/2 and low+Fraction(1,10)<=start<end<=high-Fraction(1,10),
+          "Saved exact original action-centered window")
++    need(saved["extract_request"]=={"virtual_path":"range-pinned:"+result["episode_id"],"row":row,"source":result["source"]},
+-    need(saved["extract_request"]=={"virtual_path":"range-pinned:P25_05","row":row,"source":result["source"]},
+          "Retained request and complete actual row")
+     complete=saved["complete_extract_return"]
+     need(type(complete) is tuple and len(complete)==3,"Original complete extract tuple")
+     inputs,targets,trace=complete
+     need(type(inputs) is list and type(targets) is list and len(inputs)==len(targets)==4
+          and all(type(v) is bytes for v in inputs+targets),"Eight exact original payloads")
+     need(canonical(trace)==canonical(private["trace"])
+          and canonical(trace["video"])==canonical(result["video_audit"])
+          and canonical(trace["audio"])==canonical(result["audio_audit"])
+          and trace["window"]==[str(start),str(end)],
+          "Same saved PTS/audio trace in complete return/private/result")
+     for mode in range(4):
+         need(inputs[mode]==checked(window,public["inputs"][mode],32768)
+              and targets[mode]==checked(window,private["targets"][mode],32768)
+              and inputs[mode]==saved["original_observed_pack_return_"+str(mode)]
+              and targets[mode]==saved["original_target_pack_return_"+str(mode)],
+              "Complete original public/private payload equality")
+     decoded=[]
+     for k,(raw,mode) in enumerate(zip(targets+inputs,list(range(4))*2),1):
+         req=saved["codec_decode_request_%02d"%k];ret=saved["codec_decode_return_%02d"%k]
+         need(req=={"mode":mode,"raw":raw} and type(ret) is tuple and len(ret)==3
+              and ret[0] is True and ret[2]=="ok" and type(ret[1]) is tuple,"Actual saved codec request/return")
+         vals=ret[1];need(all(type(v) is int for v in vals),"Saved codec scalar type")
+         if mode==0:
+             need(tuple(raw)==vals and 1<=len(raw)<=63,"Saved UTF8 decoded bytes")
+         elif mode==2:
+             need(len(vals)==16000 and all(-32768<=v<=32767 for v in vals),"Saved signed PCM output")
+         else:
+             need(len(vals)==(3072 if mode==1 else 12288) and all(0<=v<=255 for v in vals),"Saved RGB byte output")
+         decoded.append(vals)
+     image,video,vi=saved["original_video_pixels_return"]
+     audio,au=saved["original_audio_samples_return"]
+     need(vi==trace["video"] and au==trace["audio"] and type(image) is bytes and len(image)==3072
+          and type(video) is bytes and len(video)==12288 and type(audio) is bytes and len(audio)==32000,
+          "Actual raw video/audio return identities")
+     need(bytes(decoded[1])==image and bytes(decoded[3])==video
+          and struct.pack("<16000h",*decoded[2])==audio,"Stored decoded values agree with stored original pixels/PCM")
+     v=trace["video"];a=trace["audio"]
+     need(v["stream"]["start_time"]==0 and a["stream"]["start_time"]==0
+          and v["stream"]["thread_count"]==a["stream"]["thread_count"]==1,
+          "Original time origin and one-thread decoding")
+     queries={"v0":start+Fraction(1,8),"v1":start+Fraction(3,8),"v2":start+Fraction(5,8),
+              "v3":start+Fraction(7,8),"image":start+Fraction(1,2)}
+     need(len(v["selected"])==5 and {z["role"] for z in v["selected"]}==set(queries),"Five original real-PTS samples")
+     for z in v["selected"]:
+         q=queries[z["role"]];t=Fraction(z["pts"])*Fraction(z["time_base"])
+         declared=t+Fraction(z["duration_ticks"])*Fraction(z["time_base"])
+         next_time=Fraction(z["next_pts"])*Fraction(z["next_time_base"])
+         need(Fraction(z["query_seconds"])==q and Fraction(z["seconds"])==t
+              and Fraction(z["next_seconds"])==next_time and Fraction(z["declared_coverage_end_seconds"])==declared
+              and Fraction(z["effective_coverage_end_seconds"])==min(declared,next_time)
+              and z["duration_ticks"]>0 and t<=q<min(declared,next_time),
+              "Saved positive-duration PTS coverage; no hole")
+         pixels=image if z["role"]=="image" else video[3072*int(z["role"][1:]):3072*(int(z["role"][1:])+1)]
+         need(digest(pixels)==z["rgb32_sha256"],"Saved selected frame and real returned RGB words")
+     rule=a["coordinate_rule"]
+     need(a["interpolation_count"]==16000 and rule["query_count"]==16000
+          and Fraction(rule["query_first"])==start+Fraction(1,32000)
+          and Fraction(rule["query_step"])==Fraction(1,16000)
+          and Fraction(a["decoded_support_end_seconds"])>=end
+          and Fraction(a["maximum_bracket_span_seconds"])==Fraction(1,a["native_rate"]),
+          "Original 16kHz midpoint and adjacent native-time bracket trace")
++    return {"complete_saved_captures":29,"typed_graph_nodes_read":reader.nodes,"byte_objects_read":len(reader.byte_records),
+-    return {"complete_saved_captures":31,"typed_graph_nodes_read":reader.nodes,"byte_objects_read":len(reader.byte_records),
+             "actual_original_codec_returns_verified":8,"actual_video_pts_rows_checked":5,"original_window_seconds":[str(start),str(end)],
+             "new_codec_calls":0,"new_container_opens":0,"new_window_selectors":0,"new_media_GETs":0,
+             "public_payloads":[{"bytes":len(x),"sha256":digest(x)} for x in inputs],
+             "private_payload_commitments":[{"bytes":len(x),"sha256":digest(x)} for x in targets],
+             "scope":"Hash/identity and saved scalar/trace consistency; no pixel conversion or PCM interpolation recomputation"}
+ 
+
+--- predecessor/window_validation.py
++++ cohort/range_cohort_validate.py
+@@ -1,218 +1,178 @@
++"""Complete current-window prefix and typed readback; no codec or selector rerun."""
+-"""New saved-data admission; the original V2 child and outer remain FAILED."""
+ from hashlib import sha256
+-from pathlib import Path
+ from fresh_io import parse,stable,checked,relative
++from range_resumable import BLOCK,MAX_DISTINCT_BLOCKS,MAX_NEW_GETS,MAX_ATTEMPTS_PER_BLOCK,MAX_RECONNECTS,SOCKET_SECONDS
++from range_cohort_inputs import need
+-BLOCK=1048576
+-MAX_DISTINCT_BLOCKS=64
+-MAX_NEW_GETS=65
+-MAX_ATTEMPTS_PER_BLOCK=3
+-MAX_RECONNECTS=4
+-SOCKET_SECONDS=30
+-OLD_MF="deeebcadb62d9009af82e11f3e16ec932bede45458d5b6de14f79c0888d49ff1"
+-OLD_COMMIT="6a1745fecd9b44b43baa4b29d175f61155b7fa1e"
+-OLD_JOB="1a2b3159d52-d253-30f29"
+-ARCHIVE_SHA="5f24311f8c6349172d72aed4cd225a6d0aca3d02b74759d8e43be25bbf1dd537"
+-HANDOFF_SHA="d6d786bbef955c8431d180b584077e5abc930480e4d1d2feec76ef3c81c959e4"
+-OLD_INPUT_SHA="540048617e8dc256175511aa0bbeac78b85c6de9831c860eb63368d60461cf21"
+-
+ def desc(raw):return {"bytes":len(raw),"sha256":sha256(raw).hexdigest()}
++def validate(root,io,ordinal):
+-def need(value,message):
+-    if not value:raise ValueError(message)
+-
+-def validate(root,io,role):
+-    need(role=="window","Only the independently published continuation role")
+-    failure=parse(stable(root/"FAILURE.json",1024*1024))
+-    expected={"class":"ValueError","message":"Unbound actual system native file"}
+-    need(failure.get("class")==expected["class"] and failure.get("message")==expected["message"]
+-         and failure.get("returned_complete_result") is True,"Only the pinned post-return native-binding failure")
+     child=parse(stable(root/"CHILD_RESULT.json",1024*1024))
++    need(child["passed"] is True and child["error"] is None and child["complete_window_returned"] is True
++         and child["new_pure_calls"]==0,"Actual successful single-window child")
++    window=root/"window";result=parse(stable(window/"RESULT.json",8*1024*1024))
+-    need(child.get("passed") is False and child.get("error")==expected
+-         and child.get("complete_window_returned") is True,"Original failed child with complete saved return")
+-    pure=parse(stable(root/"PURE_RESULT.json",8*1024*1024))
+-    need(pure.get("schema")=="natural400.range-resume-pure-ten.v2"
+-         and pure.get("passed") is True and len(pure["cases"])==10 and pure["subruns"]==15
+-         and pure["fake_GET_calls"]==27 and pure["network_calls"]==0 and pure["codec_calls"]==0
+-         and pure["annotation_reads"]==0 and pure["old_pure8_reexecuted"] is False
+-         and all(g["passed"] is True and all(v["passed"] is True for v in g["subruns"]) for g in pure["cases"]),
+-         "Ten complete new pure groups; no old eight rerun")
+-    window=root/"window"
+-    result=parse(stable(window/"RESULT.json",8*1024*1024))
+     process=parse(stable(window/"PROCESS.json",16*1024*1024))
+     index=parse(stable(window/"OUTPUT_INDEX.json",16*1024*1024))
+     prefix=parse(stable(window/"ACTUAL_PREFIX.json",8*1024*1024))
++    gate=parse(stable(window/"SAVED_ADMISSION_GATE.json",4*1024*1024))
++    need(result["schema"]=="natural400.remaining-range-window-result.v1" and result["complete"] is True
++         and result["fixed_selection_index"]==ordinal and type(ordinal) is int and 1<=ordinal<=15
++         and result["actual_media_windows_extracted"]==1 and result["retained_original_windows"]==16
++         and result["new_window_selector_calls"]==0 and result["new_encoder_calls"]==0
++         and result["model_or_training_calls"]==0 and result["whole_source_MD5_unverified"] is True
++         and result["reselection"] is False,"One unchanged original remaining window")
+-    seed=parse(stable(window/"PRIOR_SEED_RESULT.json",1024*1024))
+-    need(result.get("schema")=="natural400.single-range-window-result.v2"
+-         and result.get("complete") is True and result.get("episode_id")=="P25_05"
+-         and result.get("actual_media_windows_extracted")==1 and result.get("original_private_windows_returned")==16
+-         and result.get("container_opens_attempted")==2 and result.get("container_opens_returned")==2
+-         and result.get("codec_decode_attempted")==8 and result.get("codec_decode_returned")==8
+-         and result.get("new_encoder_calls")==0 and result.get("model_or_training_calls")==0
+-         and result.get("whole_source_MD5_unverified") is True and result.get("reselection") is False,
+-         "One unchanged original window, two containers, eight actual decodes")
+     need(prefix["error"] is None and prefix["extract_returned"] is True
++         and process["status"]=="PASSED" and process["error"] is None and process["pending"] is None
+-         and process["status"]=="FAILED" and process["error"]==expected and process["pending"] is None
+          and process["finalization_errors"]==[] and index["finalization_errors"]==[],
++         "Complete returned result and preservation")
++    for obj in (result,prefix):
++        need(obj["container_opens_attempted"]==obj["container_opens_returned"]==2
++             and obj["codec_decode_attempted"]==obj["codec_decode_returned"]==8,"Two containers and eight codec returns")
++    cache=prefix["cache"];source=cache["source"]
++    need(cache==result["cache"] and source==prefix["source"]==result["source"]
++         and source["selection_index"]==ordinal and source["episode_id"]==result["episode_id"]
++         and cache["seed_identity"] is None,"Same fixed source, no index-zero cache reuse")
+-         "No incomplete preservation or close")
+-    need(prefix["container_opens_attempted"]==prefix["container_opens_returned"]==2
+-         and prefix["codec_decode_attempted"]==prefix["codec_decode_returned"]==8,
+-         "Complete codec and container prefix")
+-    cache=prefix["cache"];source=cache["source"];identity=cache["seed_identity"]
+-    need(cache==result["cache"] and source==seed["source"]==result["source"]==prefix["source"],
+-         "Same returned source/cache in result and final preserved prefix")
+-    need(identity==seed["identity"] and identity["old_source_manifest_sha256"]==OLD_MF
+-         and identity["old_commit"]==OLD_COMMIT and identity["old_job"]==OLD_JOB
+-         and identity["old_status"]=="FAILED" and identity["old_archive_sha256"]==ARCHIVE_SHA
+-         and identity["old_handoff_sha256"]==HANDOFF_SHA and identity["old_input_binding_sha256"]==OLD_INPUT_SHA
+-         and identity["prior_pure8_passed"] is True and identity["new_readback_members"]==175
+-         and seed["old_window_remains_failed"] is True and seed["new_network_calls"]==0
+-         and seed["old_pure_cases_replayed"]==0,"Exact failed predecessor and qualified component provenance")
+     need(cache["transport_revision"]=="bounded_resume_v2" and cache["failed"] is None
+          and cache["redirects"]==0 and cache["full_media_MD5_verified"] is False
++         and cache["complete_media_SHA256_known"] is False,"Fragment-only transport scope")
+-         and cache["complete_media_SHA256_known"] is False,"Explicit fragment-only transport scope")
+     need(cache["limits"]=={"distinct_blocks":MAX_DISTINCT_BLOCKS,"new_GETs":MAX_NEW_GETS,
+          "attempts_per_block":MAX_ATTEMPTS_PER_BLOCK,"reconnects":MAX_RECONNECTS,"socket_seconds":SOCKET_SECONDS},
++         "Unchanged bounded transport")
+-         "Actual unchanged declared limits")
+     attempts=cache["GET_attempts"];blocks=cache["complete_blocks"];parts=cache["block_parts"]
++    need(1<=len(attempts)<=MAX_NEW_GETS and 1<=len(blocks)<=MAX_DISTINCT_BLOCKS
++         and cache["imported_complete_bytes"]==0 and cache["imported_partial_bytes"]==0
+-    need(1<=len(attempts)<=MAX_NEW_GETS and 4<=len(blocks)<=MAX_DISTINCT_BLOCKS
+-         and cache["imported_complete_bytes"]==3145728 and cache["imported_partial_bytes"]==720896
+          and 0<=cache["retries"]<=MAX_RECONNECTS and cache["retry_decisions_retained"]==cache["retries"],
+          "Actual imported counts and bounded new requests")
+-    need(attempts[0]["block"]==5354 and attempts[0]["start"]==5614796800
+-         and attempts[0]["end_inclusive"]==5614967063 and attempts[0]["expected_bytes"]==170264,
+-         "First new GET is exactly the unpaid suffix")
+     need(cache["io_reads_attempted"]==cache["io_reads_computed"]==cache["io_reads_retained"]
+          and cache["io_seeks_attempted"]==cache["io_seeks_retained"],
+          "Every returned virtual IO result retained")
+     seen=set();events={}
+     for record in index["members"]:
+         need(record["name"] not in seen,"Unique retained file")
+         seen.add(record["name"])
+         raw=checked(window,record,16*1024*1024)
+         if record["name"].startswith("records/") and record["name"].endswith(".json"):
+             events[record["name"]]=parse(raw)
+     need(index["process"]==desc(stable(window/"PROCESS.json",16*1024*1024)),"Complete PROCESS identity")
+     terminals=[v for k,v in sorted(events.items()) if k.endswith("_range_terminal.json")]
+     decisions=[v for k,v in sorted(events.items()) if k.endswith("_range_resume_decision.json")]
+     intents=[v for k,v in sorted(events.items()) if k.endswith("_range_intent.json")]
+     headers=[v for k,v in sorted(events.items()) if k.endswith("_range_headers_return.json")]
+     need(intents==attempts and len(terminals)==len(attempts)
+          and len(decisions)==cache["retry_decisions_retained"],"Every request and actual terminal retained")
+     per_block={};returned_parts={};normal=exception=read_errors=0;header_values=[]
+     for call,(request,terminal) in enumerate(zip(attempts,terminals),1):
+         need(terminal["request"]==request and request["call"]==call,
+              "Ordered actual request/terminal identity")
+         number=request["block"];key=str(number)
+         per_block[key]=per_block.get(key,0)+1
+         need(request["block_attempt"]==per_block[key] and request["block_attempt"]<=MAX_ATTEMPTS_PER_BLOCK
+              and request["is_reconnect"] is (request["block_attempt"]>1)
+              and request["socket_timeout_seconds"]==SOCKET_SECONDS
+              and request["url"]==source["url"] and request["method"]=="GET"
+              and request["source_total_bytes"]==source["bytes"] and request["redirects_allowed"] is False,
+              "Single exact bounded representation")
+         begin=number*BLOCK;end=min(source["bytes"],begin+BLOCK)-1
+         need(begin<=request["start"]<=end and request["end_inclusive"]==end
+              and request["already_retained_leading_bytes"]==request["start"]-begin
+              and request["expected_bytes"]==end-request["start"]+1
+              and request["headers"]=={"Range":f"bytes={request['start']}-{end}",
+                  "If-Match":source["etag"],"Accept-Encoding":"identity",
+                  "User-Agent":"hepta-frozen-range-window/2"},"Actual absolute offset and byte identity")
+         header=terminal["original_headers_return"]
+         need(terminal["headers_returned"] is (header is not None)
+              and terminal["local_retention_or_close_failure"] is False,"Complete actual terminal, no local failure")
+         if header is not None:
+             header_values.append(header);h=header["headers"]
+             need(header["request"]==request and header["status"]==206 and header["final_url"]==source["url"]
+                  and h["Content-Range"]==[f"bytes {request['start']}-{end}/{source['bytes']}"]
+                  and h["Content-Length"]==[str(request["expected_bytes"])]
+                  and h["ETag"]==[source["etag"]] and h["Content-Type"]==["video/mp4"]
+                  and h["Content-Encoding"] in ([],["identity"]) and not h["Transfer-Encoding"] and not h["Location"],
+                  "Every returned header kept and admitted")
+         rec=terminal["retained_prefix"];returned_parts[request["call"]]=rec
+         count=0
+         if rec is not None:
+             raw=stable(relative(window,rec["name"]),BLOCK+1)
+             need(desc(raw)=={k:rec[k] for k in ("bytes","sha256")}
+                  and rec["start"]==request["start"] and rec["end_inclusive"]==rec["start"]+len(raw)-1
+                  and rec["request_call"]==request["call"] and rec["imported"] is False,
+                  "Durable response-prefix descriptor")
+             count=len(raw)
+         need(count==terminal["normal_returned_body_bytes_written"]+terminal["exception_partial_bytes_written"]
+              and terminal["normal_returned_body_bytes_written"]==terminal["observed_body_bytes"]
+              and terminal["exception_partial_bytes_written"]==terminal["exception_partial_bytes_observed"],
+              "Observed bytes retained before continuation")
+         normal+=terminal["normal_returned_body_bytes_written"];exception+=terminal["exception_partial_bytes_written"]
+         if terminal["error"] is None:
+             need(terminal["complete_HTTP_EOF_observed"] is True
+                  and terminal["eligible_for_bounded_resume"] is False and count==request["expected_bytes"],
+                  "Complete suffix requires actual EOF")
+         else:
+             need(terminal["eligible_for_bounded_resume"] is True and count<request["expected_bytes"]
+                  and terminal["error_origin"] in ("open","body","short_eof"),
+                  "Only retained transient prefixes can precede successful completion")
+             read_errors+=1
+             matching=[v for v in decisions if v["after_call"]==request["call"]]
+             need(len(matching)==1 and matching[0]["block"]==number
+                  and matching[0]["next_absolute_offset"]==request["start"]+count
+                  and matching[0]["remaining_bytes"]==request["expected_bytes"]-count,
+                  "Next request starts strictly after the actual durable prefix")
+     need(headers==header_values and per_block==cache["block_attempt_counts"]
+          and sum(1 for v in attempts if v["is_reconnect"])==cache["retries"]
+          and read_errors==len(cache["attempt_failures"])==cache["retries"],
+          "Actual failure/reconnect/header counters")
+     need(normal==cache["body_bytes_written"]==cache["body_bytes_observed"]
+          and exception==cache["exception_partial_bytes_written"]==cache["exception_partial_bytes_observed"]
+          and normal+exception==cache["new_network_bytes_retained"],"Separate normal and exception byte accounting")
+     need(set(parts)==set(str(v) for v in cache["distinct_blocks"])
+          and sorted(int(k) for k in parts)==cache["distinct_blocks"],"Exact canonical block-index inventory")
+     actual_complete=0;imported_complete=0;imported_partial=0;calls_seen=set()
+     for block in blocks:
+         number=block["start"]//BLOCK;key=str(number);cursor=block["start"];pieces=[]
+         need(block["start"]==number*BLOCK and block["end_inclusive"]==min(source["bytes"],cursor+BLOCK)-1
+              and block["etag"]==source["etag"] and block["url"]==source["url"]
+              and block["source_total_bytes"]==source["bytes"],"Complete block representation")
+         for part in parts[key]:
+             raw=stable(relative(window,part["name"]),BLOCK+1)
+             need(desc(raw)=={k:part[k] for k in ("bytes","sha256")}
+                  and part["start"]==cursor and part["end_inclusive"]==cursor+len(raw)-1,"No prefix gap or overlap")
+             cursor+=len(raw);pieces.append(raw)
++            need(part["imported"] is False and returned_parts.get(part["request_call"])==part
++                 and part["request_call"] not in calls_seen,"Only new actual parts, consumed once")
++            calls_seen.add(part["request_call"])
+-            if part["imported"] is True:
+-                need(part["request_call"] is None,"Imported part is not a new request")
+-                if number in (0,5352,5353):imported_complete+=len(raw)
+-                else:
+-                    need(number==5354 and len(raw)==720896,"Only original partial segment")
+-                    imported_partial+=len(raw)
+-            else:
+-                need(returned_parts.get(part["request_call"])==part and part["request_call"] not in calls_seen,
+-                     "Each actual response prefix consumed once")
+-                calls_seen.add(part["request_call"])
+         body=stable(relative(window,block["name"]),BLOCK)
+         need(body==b"".join(pieces) and desc(body)=={k:block[k] for k in ("bytes","sha256")}
+              and cursor==block["end_inclusive"]+1,"Complete assembled bytes independently read back")
+         actual_complete+=len(body)
++    need(len(blocks)==len(parts) and imported_complete==0 and imported_partial==0
+-    need(len(blocks)==len(parts) and imported_complete==3145728 and imported_partial==720896
+          and actual_complete==cache["committed_bytes"]<=64*BLOCK
+          and actual_complete==imported_complete+imported_partial+normal+exception,
+          "Complete imported/new byte conservation")
+     need(calls_seen=={call for call,part in returned_parts.items() if part is not None},
+          "No omitted returned response part")
+     for kind in ("public_observations","private_targets"):
+         value=parse(checked(window,result[kind],8*1024*1024))
+         if kind=="public_observations":
++            need(value["schema"]=="natural400.single-ranged-observation.v3" and len(value["inputs"])==4
+-            need(value["schema"]=="natural400.single-ranged-observation.v2" and len(value["inputs"])==4
+                  and value["annotations_or_target_paths_in_manifest"] is False
+                  and value["preparation_identity"]==result["producer_identity"],"Four observed-only unchanged-codec payloads")
+             for item in value["inputs"]:checked(window,item,1024*1024)
+             need(value["private_target_commitment"]==result["private_targets"]["sha256"],
+                  "Observed/private complete-return commitment")
+         else:
+             need(len(value["targets"])==4,"Four retained private targets")
+             for item in value["targets"]:checked(window,item,1024*1024)
++    env=parse(stable(window/"ENVIRONMENT_AFTER.json",8*1024*1024))
++    need(env["native_after"]["all_bound_to_original_or_explicit_three"] is True
++         and env["complete_same_inventory"]==env["actual_environment"]["verified_inventory"],
++         "Complete unchanged codec inventory and exact separate native domain")
++    from range_cohort_capture import validate as capture_readback
++    captures=capture_readback(root)
++    need(captures["complete_saved_captures"]==29,"All 29 current captures read back")
++    return {"complete":True,"fixed_selection_index":ordinal,"episode_id":result["episode_id"],
++            "actual_new_GETs":len(attempts),"actual_reconnects":cache["retries"],
++            "new_response_bytes":normal,"exception_partial_bytes":exception,
++            "complete_cached_fragment_bytes":actual_complete,"containers":2,"codec_calls":8,
++            "complete_capture_readback":captures,"inherited_first_saved_gate":gate,
++            "new_HEADs":0,"new_selectors":0,"new_pure_calls":0,"new_models":0,
++            "source_full_MD5_unverified":True,"window_result":desc(stable(window/"RESULT.json",8*1024*1024))}
+-    return {"complete":True,"original_child_status":"FAILED","original_outer_validation":None,
+-        "new_saved_data_validation_only":True,"episode_id":"P25_05","actual_new_GETs":len(attempts),
+-        "actual_reconnects":cache["retries"],"old_GETs":4,"old_status":"FAILED",
+-        "imported_complete_bytes":3145728,"imported_partial_bytes":720896,
+-        "new_response_bytes":normal,"exception_partial_bytes":exception,
+-        "complete_cached_fragment_bytes":actual_complete,"pure_groups":10,"pure_subruns":15,"fake_GETs":27,
+-        "old_pure8_inherited_without_replay":True,"source_full_MD5_unverified":True,
+-        "window_result":desc(stable(window/"RESULT.json",8*1024*1024))}
+ 
+
+--- predecessor/run_range_window.py
++++ cohort/run_cohort_window.py
+@@ -1,266 +1,268 @@
++"""One separately bounded original remaining window; no HEAD/selector replay."""
+-"""One published v2 continuation of the same original private window; no CSV GET."""
+ import argparse
+ import hashlib
+ import importlib.util
+ import json
+ import os
+ from pathlib import Path
+ import re
+ import resource
+ import shutil
+ import stat
+ import subprocess
+ import sys
+ import time
+ import traceback
+ import zipfile
+ 
+ IO_SHA="cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+ RAW_CAP=192*1024*1024
+ ZIP_CAP=256*1024*1024
+ 
+ def desc(raw):return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+ def canonical(v):return (json.dumps(v,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+ def parse(raw):
+     def pairs(xs):
+         out={}
+         for k,v in xs:
+             if k in out:raise ValueError("Duplicate JSON key")
+             out[k]=v
+         return out
+     return json.loads(raw,object_pairs_hook=pairs,
+         parse_constant=lambda _:(_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+ def read(path,cap):
+     p=Path(path)
+     if not p.is_absolute() or any(x.is_symlink() for x in (p,*p.parents)):raise ValueError("Absolute nonsymlink original")
+     with p.open("rb") as h:
+         a=os.fstat(h.fileno())
+         if not stat.S_ISREG(a.st_mode) or a.st_nlink!=1 or not 0<=a.st_size<=cap:raise ValueError("Bounded regular file")
+         raw=h.read(cap+1);b=os.fstat(h.fileno())
+     token=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+     if token(a)!=token(b) or len(raw)!=a.st_size:raise ValueError("Original file changed")
+     return raw
+ 
+ def source_admission(args):
+     root=Path(args.source)
+     if not root.is_absolute() or root.resolve()!=root:raise ValueError("Canonical frozen source")
+     mf=read(root/"SOURCE_MANIFEST.json",65536)
+     if desc(mf)["sha256"]!=args.source_manifest_sha256:raise ValueError("Source manifest pin")
+     value=parse(mf)
++    if value.get("schema")!="natural400.remaining-range-window-source.v1":raise ValueError("Source profile")
+-    if value.get("schema")!="natural400.single-range-window-source.v2":raise ValueError("Source profile")
+     members=value["members"]
+     if not 10<=len(members)<=32 or set(p.name for p in root.iterdir())!=set(members)|{"SOURCE_MANIFEST.json"}:
+         raise ValueError("Exact complete source directory")
+     originals={}
+     for name,pin in members.items():
+         if not re.fullmatch(r"[A-Za-z0-9_]+[.][A-Za-z0-9_]+",name):raise ValueError("Frozen filename")
+         raw=read(root/name,1024*1024)
+         if desc(raw)!=pin:raise ValueError("Source differs: "+name)
+         originals[name]=raw
+     originals["SOURCE_MANIFEST.json"]=mf
+     if sum(map(len,originals.values()))>2*1024*1024:raise ValueError("Small source closure")
+     if desc(originals["fresh_io.py"])["sha256"]!=IO_SHA:raise ValueError("Original checked IO helper")
++    if Path(__file__).resolve()!=root/"run_cohort_window.py":raise ValueError("Execute admitted entry")
++    plan=parse(originals["EXECUTION_PLAN.json"])
++    if (plan.get("schema")!="natural400.remaining-range-execution-plan.v1"
++        or plan.get("indices")!=list(range(1,16)) or plan.get("max_concurrent_jobs")!=2):
++        raise ValueError("Fixed independent-window schedule")
++    expected=Path(plan["owned_root"])/("first_window_%02d_v1"%args.selection_index)
++    if args.child:expected=expected/"science"
++    if str(expected)!=args.output:raise ValueError("One create-only output per original index")
++
+-    if Path(__file__).resolve()!=root/"run_range_window.py":raise ValueError("Execute admitted entry")
+     spec=importlib.util.spec_from_file_location("fresh_io",root/"fresh_io.py")
+     io=importlib.util.module_from_spec(spec);sys.modules["fresh_io"]=io;spec.loader.exec_module(io)
+     pub_raw=read(args.publication,262144)
+     if desc(pub_raw)["sha256"]!=args.publication_sha256:raise ValueError("Actual source publication bytes")
+     pub=parse(pub_raw)
++    if (pub.get("schema")!="natural400.remaining-range-window-publication.v1"
+-    if (pub.get("schema")!="natural400.single-range-window-publication.v2"
+         or pub.get("repository")!="TrillionniumFoundation/hepta-private-ci"
+         or pub.get("commit")!=args.published_commit or not re.fullmatch("[0-9a-f]{40}",args.published_commit)
+         or not re.fullmatch("[0-9a-f]{40}",pub.get("tree",""))
+         or pub.get("source_manifest_sha256")!=args.source_manifest_sha256
+         or pub.get("all_source_paths_verified") is not True
+         or pub.get("source_files")!={k:desc(v) for k,v in originals.items()}):
+         raise ValueError("Actual root publication provenance")
+     binding_raw=read(args.input_binding,262144)
+     if desc(binding_raw)["sha256"]!=args.input_binding_sha256:raise ValueError("Actual root input binding")
+     return originals,io,pub_raw,pub,binding_raw
+ 
+ def child(args,originals,io,pub_raw,pub,binding_raw):
+     root=Path(args.output)
+     root.mkdir(mode=0o700)
+     primary=None;result=None;out=None
+     sys.path.insert(0,args.source)
+     try:
+         io.write(root/"PUBLICATION.original.json",pub_raw)
+         io.write(root/"INPUT_BINDING.original.json",binding_raw)
+-        from range_resume_cases import run as pure_run
+-        pure=pure_run(root/"resume_pure10")
+-        io.write(root/"PURE_RESULT.json",canonical(pure))
+-        if (pure.get("passed") is not True or len(pure["cases"])!=10 or pure["subruns"]!=15
+-            or pure["fake_GET_calls"]!=27 or pure["network_calls"]!=0):
+-            raise ValueError("All ten new pure groups before original inputs/GET")
+         out=io.Output(root/"window",960,RAW_CAP)
+         out.json("SOURCE_ADMISSION.json",{"source_manifest_sha256":args.source_manifest_sha256,
+             "files":{k:desc(v) for k,v in originals.items()},"publication":pub,
++            "input_binding_sha256":args.input_binding_sha256,"new_pure_calls":0})
++        from range_cohort_runtime import environment,verify_files,verify_native
++        from range_cohort_inputs import admit
++        source,row,codec_binding,input_report=admit(binding_raw,args.input_binding_sha256,
++                                                   args.selection_index,originals,out)
++        av,np,env=environment(codec_binding,originals["CODEC_INSTALL_PLAN.json"],out)
+-            "input_binding_sha256":args.input_binding_sha256,"new_pure10_passed":True})
+-        from range_runtime import environment,checked,verify_files,verify_native
+-        from range_prior import input_binding,recover
+-        binding,prior=input_binding(binding_raw,args.input_binding_sha256)
+-        seed=recover(prior,binding,originals["SELECTED_METADATA.json"],originals["PRIOR_HEAD_original.json"],out)
+-        av,np,env=environment(binding,originals["CODEC_INSTALL_PLAN.json"],out)
+-        annotation_raws={}
+-        for split in ("train","validation"):
+-            out.check()
+-            raw=checked(binding["annotations"][split],10*1024*1024)
+-            # Original complete bytes are retained before the window selector sees them.
+-            out.put("private/annotations/"+split+".csv",raw)
+-            annotation_raws[split]=raw
+         import neural_media_codecs as codec
++        from range_cohort_window import run
++        result=run(source,row,av=av,np=np,codec=codec,output=out,
++                   producer_identity={"source_profile":"natural400.remaining-range-window-source.v1",
+-        from range_window_once import run
+-        result=run(originals["SELECTED_METADATA.json"],originals["PRIOR_HEAD_original.json"],
+-                   annotation_raws,av=av,np=np,codec=codec,output=out,
+-                   producer_identity={"source_profile":"natural400.single-range-window-source.v2",
+                        "source_manifest_sha256":args.source_manifest_sha256,"source_commit":args.published_commit,
++                       "publication_sha256":args.publication_sha256,"input_binding_sha256":args.input_binding_sha256})
+-                       "publication_sha256":args.publication_sha256,"input_binding_sha256":args.input_binding_sha256},
+-                   recovery_seed=seed)
+         if not result["complete"]:raise ValueError("Complete one-window return")
+         after=verify_files(env["codec_environment"])
+         native_after=verify_native(env["codec_environment"],out,"AFTER")
+         out.json("ENVIRONMENT_AFTER.json",{"complete_same_inventory":after,"native_after":native_after,
+             "actual_environment":env})
+     except BaseException as exc:
+         primary=exc
+         try:io.write(root/"FAILURE.json",canonical({"class":type(exc).__name__,"message":str(exc),
+             "traceback":traceback.format_exc(),"returned_complete_result":result is not None}))
+         except BaseException as other:exc.add_note("Additional failure retention: "+repr(other))
+     finally:
+         try:
+             after={name:desc(read(Path(args.source)/name,1024*1024)) for name in originals}
+             same=after=={name:desc(raw) for name,raw in originals.items()}
+             io.write(root/"SOURCE_AFTER.json",canonical({"same":same,"files":after}))
+             if not same:raise ValueError("Source changed")
+         except BaseException as exc:
+             if primary is None:primary=exc
+             else:primary.add_note("Additional source after: "+repr(exc))
+         if out is not None:
+             try:out.finish("PASSED" if primary is None else "FAILED",
+                            None if primary is None else {"class":type(primary).__name__,"message":str(primary)})
+             except BaseException as exc:
+                 if primary is None:primary=exc
+                 else:primary.add_note("Additional output finalization: "+repr(exc))
+         try:io.write(root/"CHILD_RESULT.json",canonical({"passed":primary is None,
++            "complete_window_returned":result is not None,"new_pure_calls":0,
+-            "complete_window_returned":result is not None,"pure10_path":"PURE_RESULT.json",
+             "error":None if primary is None else {"class":type(primary).__name__,"message":str(primary)},
+             "new_encoder_calls":0,"new_model_calls":0}))
+         except BaseException as exc:
+             if primary is None:primary=exc
+             else:primary.add_note("Additional child result: "+repr(exc))
+     if primary is not None:raise primary
++    print(json.dumps({"complete_window":True,"episode_id":result["episode_id"],"fixed_selection_index":args.selection_index,"GETs":len(result["cache"]["GET_attempts"]),
+-    print(json.dumps({"complete_window":True,"episode_id":"P25_05","GETs":len(result["cache"]["GET_attempts"]),
+         "partial_source_bytes":result["cache"]["committed_bytes"],"full_media_MD5_verified":False},sort_keys=True))
+     return 0
+ 
+ def child_limits(role):
+     if role!="window":raise ValueError("No annotations/network role in this revision")
+     resource.setrlimit(resource.RLIMIT_CPU,(180,190))
+     resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,2*1024**3))
+     resource.setrlimit(resource.RLIMIT_FSIZE,(64*1024**2,64*1024**2))
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ 
++def validate(root,io,ordinal):
++    from range_cohort_validate import validate as readback
++    return readback(root,io,ordinal)
+-def validate(root,io,role):
+-    from range_validate import validate as readback
+-    return readback(root,io,role)
+ 
+ def archive(root,io):
+     members={}
+     for path in sorted(root.rglob("*")):
+         if path.is_symlink():raise ValueError("No archive symlink")
+         if path.is_file():members[path.relative_to(root).as_posix()]=desc(io.stable(path,64*1024*1024))
+     if len(members)>40000 or sum(v["bytes"] for v in members.values())>240*1024*1024:
+         raise ValueError("Bounded complete archival payload")
++    mf_raw=canonical({"schema":"natural400.single-range-archive.v1","members":members})
++    if len(mf_raw)>16*1024*1024:raise ValueError("Bounded complete archive manifest")
++    mf=io.write(root/"FILE_MANIFEST.json",mf_raw)
+-    mf=io.write(root/"FILE_MANIFEST.json",canonical({"schema":"natural400.single-range-archive.v1","members":members}))
+     members["FILE_MANIFEST.json"]=mf
+     target=Path(str(root)+".original.zip")
+     with zipfile.ZipFile(target,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+         for name in sorted(members):z.writestr(name,io.stable(io.relative(root,name),64*1024*1024))
+     if target.stat().st_size>ZIP_CAP:raise ValueError("Frozen complete ZIP cap")
+     with zipfile.ZipFile(target) as z:
+         if len(z.infolist())!=len(members) or set(z.namelist())!=set(members):raise ValueError("Exact archive membership")
+         for name,pin in members.items():
+             if desc(z.read(name))!=pin:raise ValueError("Original ZIP SHA/CRC/EOF")
+     h=hashlib.sha256();n=0
+     with target.open("rb") as stream:
+         for chunk in iter(lambda:stream.read(1048576),b""):h.update(chunk);n+=len(chunk)
+     return {"path":str(target),"bytes":n,"sha256":h.hexdigest(),"members":len(members),
+             "all_member_SHA_CRC_EOF":True,"private_originals_included":True}
+ 
+ def outer(args,originals,io,pub_raw,pub,binding_raw):
+     root=Path(args.output)
+     if not root.is_absolute() or root.resolve()!=root:raise ValueError("Canonical owned output")
+     if shutil.disk_usage(root.parent).free<1024**3:raise ValueError("One GiB original-preservation space")
+     root.mkdir(mode=0o700)
+     primary=None;terminal=None;verified=None;arch=None
+     try:
+         (root/"source").mkdir(mode=0o700)
+         for name,raw in originals.items():io.write(root/"source"/name,raw)
+         io.write(root/"PUBLICATION.original.json",pub_raw)
+         io.write(root/"INPUT_BINDING.original.json",binding_raw)
++        command=[sys.executable,"-I","-B",str(root/"source"/"run_cohort_window.py"),"--child","--role",args.role,
+-        command=[sys.executable,"-I","-B",str(root/"source"/"run_range_window.py"),"--child","--role",args.role,
+                  "--source",str(root/"source"),"--source-manifest-sha256",args.source_manifest_sha256,
+                  "--publication",str(root/"PUBLICATION.original.json"),"--publication-sha256",args.publication_sha256,
+                  "--published-commit",args.published_commit,"--input-binding",str(root/"INPUT_BINDING.original.json"),
++                 "--input-binding-sha256",args.input_binding_sha256,"--selection-index",str(args.selection_index),
++                 "--output",str(root/"science")]
+-                 "--input-binding-sha256",args.input_binding_sha256,"--output",str(root/"science")]
+         wait_seconds=1080
+         normal_seconds=1140
+         io.write(root/"REQUEST.json",canonical({"command":command,"role":args.role,"child_wait_seconds":wait_seconds,
+             "normal_timeout_seconds":normal_seconds,"source_manifest_sha256":args.source_manifest_sha256,
+             "input_binding_sha256":args.input_binding_sha256,"no_operator_replay":True,
++            "transport_max_attempts_per_block":3,"transport_max_reconnects":4,
++            "fixed_selection_index":args.selection_index,
++            "normal_key_expected":"ndu-original-range-window-%02d-29c21622-20261226-v1"%args.selection_index}))
+-            "transport_max_attempts_per_block":3,"transport_max_reconnects":4}))
+         started=time.monotonic();killed=False
+         with (root/"stdout.original").open("xb") as out,(root/"stderr.original").open("xb") as err:
+             process=subprocess.Popen(command,cwd=root,stdin=subprocess.DEVNULL,stdout=out,stderr=err,
+                                      preexec_fn=lambda:child_limits(args.role))
+             try:code=process.wait(timeout=wait_seconds)
+             except subprocess.TimeoutExpired:
+                 killed=True;process.kill();code=process.wait()
+             out.flush();os.fsync(out.fileno());err.flush();os.fsync(err.fileno())
+         terminal={"command":command,"exit_code":code,"timed_out":killed,
+                   "wall_seconds":time.monotonic()-started,"stdout":desc(io.stable(root/"stdout.original",64*1024*1024)),
+                   "stderr":desc(io.stable(root/"stderr.original",64*1024*1024)),
+                   "normal_operator_complete_durable_exit0_separately_required":True}
+         io.write(root/"PROCESS.json",canonical(terminal))
+         if killed or code!=0:raise RuntimeError("Original first child did not complete")
+         sys.path.insert(0,str(root/"source"))
++        verified=validate(root/"science",io,args.selection_index)
+-        verified=validate(root/"science",io,args.role)
+         io.write(root/"READBACK.json",canonical(verified))
+     except BaseException as exc:
+         primary=exc
+         try:io.write(root/"OUTER_FAILURE.json",canonical({"class":type(exc).__name__,"message":str(exc),
+             "traceback":traceback.format_exc(),"terminal":terminal}))
+         except BaseException as other:exc.add_note("Additional outer failure capture: "+repr(other))
+     finally:
+         try:io.write(root/"OUTER_RESULT.json",canonical({"validation":verified,
+              "error":None if primary is None else {"class":type(primary).__name__,"message":str(primary)},
+              "archive_and_normal_terminal_still_required":True}))
+         except BaseException as exc:
+             if primary is None:primary=exc
+             else:primary.add_note("Additional outer-result finalization: "+repr(exc))
+         try:
+             arch=archive(root,io)
++            receipt_raw=canonical(arch)
++            if len(receipt_raw)>1024*1024:raise ValueError("Bounded post-archive control")
++            io.write(root/"ARCHIVE_RECEIPT.json",receipt_raw)
+-            io.write(root/"ARCHIVE_RECEIPT.json",canonical(arch))
+         except BaseException as exc:
+             if primary is None:primary=exc
+             else:primary.add_note("Additional archival failure: "+repr(exc))
+             try:io.write(root/"FINALIZATION_FAILURE.json",canonical({"error":repr(exc)}))
+             except BaseException:pass
+     if primary is not None:raise primary
+     print(json.dumps({"validation":verified,"archive":arch},sort_keys=True))
+     return 0
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+     for name in ("source","source-manifest-sha256","publication","publication-sha256",
+                  "published-commit","input-binding","input-binding-sha256","output"):
+         parser.add_argument("--"+name,required=True)
+     parser.add_argument("--child",action="store_true")
++    parser.add_argument("--selection-index",type=int,required=True)
+     parser.add_argument("--role",choices=("window",),required=True)
+     args=parser.parse_args()
++    if not 1<=args.selection_index<=15:raise ValueError("Fixed remaining index")
+     for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+         if os.environ.get(name)!="1":raise ValueError("Explicit single-thread operator environment")
+     originals,io,pub_raw,pub,binding_raw=source_admission(args)
+     return child(args,originals,io,pub_raw,pub,binding_raw) if args.child else outer(args,originals,io,pub_raw,pub,binding_raw)
+ if __name__=="__main__":raise SystemExit(main())
+ 

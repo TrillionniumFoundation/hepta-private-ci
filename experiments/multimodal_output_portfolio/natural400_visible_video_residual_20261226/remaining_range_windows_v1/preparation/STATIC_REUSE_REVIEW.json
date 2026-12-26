@@ -1,0 +1,141 @@
+{
+  "schema": "natural400.remaining-window-static-reuse.v1",
+  "inherited_exact": [
+    {
+      "name": "fresh_io.py",
+      "bytes": 5790,
+      "sha256": "cea1eaa283138a7c9ab484730b1b1c0b71fdd79a48beb88e1dac6072dd272ca4"
+    },
+    {
+      "name": "range_resumable.py",
+      "bytes": 17484,
+      "sha256": "d9f597d8358cb6e2e79c472f908f667354634652c87a2b7a1f90f2d43d6dc6ce"
+    },
+    {
+      "name": "range_window_once.py",
+      "bytes": 12716,
+      "sha256": "6276064685082df089d01b5059f503297438152a4229b6e36eef120efa6be1b7"
+    },
+    {
+      "name": "fresh_private_window.py",
+      "bytes": 5439,
+      "sha256": "08d4b7b3f43e2276a23738009ece9f19503f038277bb6cce775a52d43bed2dc5"
+    },
+    {
+      "name": "epic_media_windows.py",
+      "bytes": 14647,
+      "sha256": "abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0"
+    },
+    {
+      "name": "neural_media_codecs.py",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    {
+      "name": "codec_probe.py",
+      "bytes": 7917,
+      "sha256": "974005af72026e5fea5de4f528d1e381d9d0dbd249a3c89382d9222748f22eb8"
+    },
+    {
+      "name": "CODEC_INSTALL_PLAN.json",
+      "bytes": 2651,
+      "sha256": "f2fa1b393393a0aa8d7ba8f90563b7a12a895c1e7c91dcc1486eaa8586edb17b"
+    },
+    {
+      "name": "SELECTED_METADATA.json",
+      "bytes": 8351,
+      "sha256": "7ac4267dbccc592657a3f93e8b77fca90a30f05eae28b03c2713921a160ad76b"
+    }
+  ],
+  "additional_exact_environment_extension": {
+    "bytes": 2552,
+    "sha256": "38d903a857382e46a8f542111f4f471fca8a1869b62c3706d88c872860f3a672"
+  },
+  "changed_filelike_literals": [
+    [
+      "self.name=\"pinned-P25_05.MP4\";self.mode=\"rb\"",
+      "self.name=\"pinned-\"+self.cache.source[\"episode_id\"]+\".MP4\";self.mode=\"rb\""
+    ],
+    [
+      "if path!=\"range-pinned:P25_05\" or mode!=\"r\":raise ValueError(\"Only explicitly bound virtual MP4\")",
+      "if path!=\"range-pinned:\"+self.cache.source[\"episode_id\"] or mode!=\"r\":raise ValueError(\"Only explicitly bound virtual MP4\")"
+    ]
+  ],
+  "original_extract_retained_and_pack_and_decoders_unmodified": true,
+  "new_pure_or_media_or_model_calls": 0,
+  "normal_jobs_not_started": true,
+  "source_manifest_sha256": "1e300219cab8346011b8b9b7e7f4060bcbebac26a01633e5f389b5adae644ccc",
+  "comparisons": [
+    {
+      "old_file": "range_file.py",
+      "new_file": "range_file.py",
+      "old": {
+        "bytes": 16789,
+        "sha256": "36a4170b847600056faf2a92245c4f2cd74ffaa7db11debcb2671296b84ac383"
+      },
+      "new": {
+        "bytes": 16844,
+        "sha256": "7b538183e3d4d5a613fee15b1db92164fb2170ccc782ab908f4055ceadbd0978"
+      }
+    },
+    {
+      "old_file": "range_runtime.py",
+      "new_file": "range_cohort_runtime.py",
+      "old": {
+        "bytes": 9082,
+        "sha256": "e46f61f999d13b1162fb1d0772956833e8ca5b813f61b2e0caf3f8167bf408d4"
+      },
+      "new": {
+        "bytes": 10154,
+        "sha256": "3d61b750da8604114504470cbb28ce80e9039ce4cbb947c8538c4691597e65a8"
+      }
+    },
+    {
+      "old_file": "capture_validation.py",
+      "new_file": "range_cohort_capture.py",
+      "old": {
+        "bytes": 10761,
+        "sha256": "eb6d0fe7977e034a85725c75583e547bf933d94fb471b6dc1d66e9116f48d7de"
+      },
+      "new": {
+        "bytes": 10419,
+        "sha256": "a530b22ce9d89a338ed001434baaa08b67b6c6c5f67f50fbcf6f202d84d7444c"
+      }
+    },
+    {
+      "old_file": "window_validation.py",
+      "new_file": "range_cohort_validate.py",
+      "old": {
+        "bytes": 15710,
+        "sha256": "e6627ad5948ec2c99a959a6e8b66f3daaa29d6960d701f29bff3a5d061100feb"
+      },
+      "new": {
+        "bytes": 13333,
+        "sha256": "c89e9ad8df9bb3829cd6a9c449e850e0199636a2b21a4b9c11f82b190ab12cad"
+      }
+    },
+    {
+      "old_file": "run_range_window.py",
+      "new_file": "run_cohort_window.py",
+      "old": {
+        "bytes": 15631,
+        "sha256": "42fe163ce5494501c9f6c3919b989151364016a2905802a0e7012fe30619cfe4"
+      },
+      "new": {
+        "bytes": 15907,
+        "sha256": "c78b8c917c7a67e69cdff48ae7a4c91023695ab86358d185b19af15fee599e21"
+      }
+    }
+  ],
+  "new_modules": [
+    "range_cohort_inputs.py",
+    "range_cohort_window.py"
+  ],
+  "new_codecs_models_network_calls": 0,
+  "new_alias_semantics": "The admitted episode determines only the virtual URI/name. No HTTP offset or representation logic changed.",
+  "actual_prior_readback": {
+    "job_id": "1a2b362598f-d253-31e94",
+    "source_manifest_sha256": "ad479f93d1821ea40e3b88ffdfb532f54f675bd14e35370816c1bb213c69434b",
+    "result_sha256": "c559ba89eeb5d840fad09df3a63bb468bbf601fa9c7816a768a1af825c8ee4a5"
+  }
+}
