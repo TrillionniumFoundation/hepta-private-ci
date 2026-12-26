@@ -186,6 +186,7 @@ enum WriterSource {
 }
 
 pub struct AgentdConfig {
+    borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
     identity: AgentdIdentity,
     sockets: AgentdSocketInputs,
     registry: FleetRegistry,
@@ -385,6 +386,7 @@ impl AgentdConfig {
         let app_server_socket = layout.app_server_socket().to_path_buf();
 
         Ok(Self {
+            borrowed_provider_auth_store: None,
             identity: AgentdIdentity {
                 agent_id,
                 layout,
@@ -479,6 +481,28 @@ impl AgentdConfig {
 
     pub(crate) fn original_notes_seed_only(&self) -> bool {
         self.original_notes_seed_only
+    }
+
+    /// Attach an explicitly opened same-host provider store without changing
+    /// this agent's private data home or granting any learning authority.
+    pub fn with_borrowed_provider_auth_store(
+        mut self,
+        store: codex_app_server::BorrowedProviderAuthStore,
+    ) -> Result<Self, AgentdError> {
+        if self.borrowed_provider_auth_store.is_some() {
+            return Err(AgentdError::Invalid(
+                "provider auth store already configured".into(),
+            ));
+        }
+        store.require_runtime_home(&self.identity.home_root)?;
+        self.borrowed_provider_auth_store = Some(store);
+        Ok(self)
+    }
+
+    pub(crate) fn take_borrowed_provider_auth_store(
+        &mut self,
+    ) -> Option<codex_app_server::BorrowedProviderAuthStore> {
+        self.borrowed_provider_auth_store.take()
     }
 
     /// Explicit owner-managed public-key/route registry. No file is generated

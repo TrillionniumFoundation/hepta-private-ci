@@ -31,12 +31,22 @@ pub async fn run_with_borrowed_provider_auth_store(
 }
 
 pub(super) async fn run_composed_with_provider(
-    config: AgentdConfig,
+    mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     memory_bootstrap: Option<MemoryRuntimeBootstrapV1>,
     borrowed_provider_auth_store: Option<BorrowedProviderAuthStore>,
 ) -> Result<(), AgentdError> {
+    let configured_provider = config.take_borrowed_provider_auth_store();
+    let borrowed_provider_auth_store = match (borrowed_provider_auth_store, configured_provider) {
+        (Some(_), Some(_)) => {
+            return Err(AgentdError::Invalid(
+                "provider auth store already configured".into(),
+            ));
+        }
+        (Some(provider), None) | (None, Some(provider)) => Some(provider),
+        (None, None) => None,
+    };
     if let Some(provider) = &borrowed_provider_auth_store {
         provider.require_runtime_home(&config.identity().home_root)?;
     }
