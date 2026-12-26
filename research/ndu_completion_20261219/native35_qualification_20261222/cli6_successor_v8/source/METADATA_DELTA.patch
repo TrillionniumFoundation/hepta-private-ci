@@ -509,3 +509,483 @@
 +      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
 +    },
 +    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/COMPILER_AFTER.json": {
++      "bytes": 64682,
++      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/OUTPUT_MANIFEST.json": {
++      "bytes": 533,
++      "sha256": "03e05236d26c67ac1529170ec84f7870a8b0838663c2462dd453bbe6d5013f68"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/OUTPUT_MANIFEST.json": {
++      "bytes": 6759,
++      "sha256": "75e0a4aba14579db9cea197100dc48989f265ee4936c31aa578567a54c7c2878"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_artifact_recovery_v1/SOURCE_FREEZE.json": {
++      "bytes": 9339,
++      "sha256": "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189"
+     }
+   },
+   "dynamic_unit29_inputs": {
+@@ -281,35 +305,116 @@
+       "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
+     }
+   },
+-  "authority_destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_cli6_v7/AUTH.cli6.json",
++  "authority_destination": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_cli6_v8/AUTH.cli6.json",
+   "runner_creates_only": {
+-    "output": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7",
+-    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v2"
++    "output": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v8",
++    "short_tmp": "/home/qian-qi/.cache/n35c6-282018167c22-v3"
+   },
+   "actual_materialization": null,
+   "source_file_count": 11,
+-  "source_total_bytes": 194849,
+-  "new_or_changed_native": 5,
+-  "unchanged_reused_native": 6,
++  "source_total_bytes": 217353,
++  "new_or_changed_native": [
++    "run_native35.py",
++    "native35_disk.py",
++    "TEST_PLAN.json",
++    "native_cli6.py",
++    "SOURCE_FREEZE.json"
++  ],
++  "unchanged_reused_native": [
++    "native35_install.py",
++    "native35_tests.py",
++    "native35_proc.py",
++    "SOURCE_TARGET_MAP.json",
++    "SOURCE_CANDIDATES.json",
++    "owned_command.py"
++  ],
+   "retained_short_root": {
+     "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+-    "original_identity": [
++    "identity": [
+       66306,
+       47633450,
+       16832,
+       1000,
+       1000
+     ],
+-    "must_exist": true,
+-    "must_remain_completely_empty": true,
+-    "new_metadata_epoch_first_last_required": true,
+-    "runner_modifies": false
++    "must_be_same_owned_empty_directory": true
+   },
+   "dynamic_cache_recovery_inputs": {
+-    "inventory": null,
+-    "repair": null,
++    "inventory": {
++      "H": {
++        "complete": true,
++        "durable": true,
++        "exit_code": 0,
++        "job_id": "1a2b0262154-d253-2b439",
++        "request_digest": "239421e7c4f5e601d22400855313b4941c1c51cc7576f055a764e5249cd4c226",
++        "stderr_eof": true,
++        "stdout_eof": true,
++        "terminal_confirmed": true
++      },
++      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0262154-d253-2b439/stdout.log",
++      "pin": {
++        "bytes": 2346863,
++        "sha256": "1193568f2eabbc5c8e7b07b602981bce25d72d6e0ef6b9d9ede527f0f31a2b0b"
++      }
++    },
++    "publication_commit": "5404ce2b7de7b0ba93befb97074ba5b52642d8e6",
++    "repair": {
++      "H": {
++        "complete": true,
++        "durable": true,
++        "exit_code": 0,
++        "job_id": "1a2b0552d46-d253-2b9de",
++        "request_digest": "6b6a50db5363a686ed1c7f3047ec7c7077daa448bb0010c8a3df973a83c73bb6",
++        "stderr_eof": true,
++        "stdout_eof": true,
++        "terminal_confirmed": true
++      },
++      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/run_v1/RESULT.json",
++      "pin": {
++        "bytes": 95809,
++        "sha256": "3db0bb74c6c98bc55a91bd46d0f99abef86324f917935d56a7d5e86a1d6571ac"
++      }
++    },
++    "root_reviewed_success": true,
++    "max_bytes_each": 8388608,
++    "complete_raw_and_metadata_before_after": true
++  },
++  "retained_cli7_short_root": {
++    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++    "identity": [
++      66306,
++      47710550,
++      16832,
++      1000,
++      1000
++    ],
++    "must_be_same_owned_empty_directory": true
++  },
++  "dynamic_artifact_recovery_inputs": {
++    "result": null,
++    "manifest": null,
++    "authority": null,
++    "H": null,
++    "root_review": null,
+     "publication_commit": null,
+     "root_reviewed_success": false,
++    "producer_source_index": "9a220bf5b582cd6c354feeb40edc63906694a3a0",
++    "producer_contract": "d15a5d093cceb6a89033eed22a7de5744adb0d7b",
++    "output_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/artifact_recovery_v1",
++    "authority_path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_artifact_recovery_v1/AUTH.recover.json",
++    "payload_names": [
++      "RESULT.json",
++      "COMPILER_BEFORE.json",
++      "COMPILER_AFTER.json",
++      "commands/compile_native35_three_lib_tests.argv.json",
++      "commands/compile_native35_three_lib_tests.stdin.bin",
++      "commands/compile_native35_three_lib_tests.stdout.bin",
++      "commands/compile_native35_three_lib_tests.stderr.bin",
++      "commands/compile_native35_three_lib_tests.receipt.json"
++    ],
++    "manifest_name": "OUTPUT_MANIFEST.json",
++    "Root_review": "Root supplies the original separately pinned ROOT_REVIEW.json path; no schema invented",
++    "total_input_files": 11,
+     "max_bytes_each": 8388608,
+     "complete_raw_and_metadata_before_after": true
+   }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.native35.cli6-cache-successor-budget.v1",
++  "schema": "hepta.native35.cli8-original-artifact-successor-budget.v1",
+   "caps": {
+     "H_seconds": 600,
+     "memory_bytes": 8589934592,
+@@ -51,14 +51,14 @@
+   },
+   "source": {
+     "runtime_payloads": 10,
+-    "runtime_payload_bytes": 186833,
++    "runtime_payload_bytes": 207848,
+     "native_with_freeze_files": 11,
+-    "native_with_freeze_bytes": 194849,
++    "native_with_freeze_bytes": 217353,
+     "bootstrap_reads": 17,
+     "bootstrap_reads_cap": 32,
+     "bootstrap_bytes_cap": 2097152,
+-    "external_static_files": 26,
+-    "external_static_bytes_one_pass": 17540184,
++    "external_static_files": 32,
++    "external_static_bytes_one_pass": 18977667,
+     "dynamic_unit29_files": 4,
+     "source_before_after_required": true,
+     "input_before_after_required": true,
+@@ -114,14 +114,100 @@
+       "max_bytes_each": 8388608,
+       "max_bytes_one_pass": 16777216,
+       "max_bytes_two_passes": 33554432,
+-      "names_and_pins": null,
++      "names_and_pins": {
++        "inventory": {
++          "H": {
++            "complete": true,
++            "durable": true,
++            "exit_code": 0,
++            "job_id": "1a2b0262154-d253-2b439",
++            "request_digest": "239421e7c4f5e601d22400855313b4941c1c51cc7576f055a764e5249cd4c226",
++            "stderr_eof": true,
++            "stdout_eof": true,
++            "terminal_confirmed": true
++          },
++          "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0262154-d253-2b439/stdout.log",
++          "pin": {
++            "bytes": 2346863,
++            "sha256": "1193568f2eabbc5c8e7b07b602981bce25d72d6e0ef6b9d9ede527f0f31a2b0b"
++          }
++        },
++        "publication_commit": "5404ce2b7de7b0ba93befb97074ba5b52642d8e6",
++        "repair": {
++          "H": {
++            "complete": true,
++            "durable": true,
++            "exit_code": 0,
++            "job_id": "1a2b0552d46-d253-2b9de",
++            "request_digest": "6b6a50db5363a686ed1c7f3047ec7c7077daa448bb0010c8a3df973a83c73bb6",
++            "stderr_eof": true,
++            "stdout_eof": true,
++            "terminal_confirmed": true
++          },
++          "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/run_v1/RESULT.json",
++          "pin": {
++            "bytes": 95809,
++            "sha256": "3db0bb74c6c98bc55a91bd46d0f99abef86324f917935d56a7d5e86a1d6571ac"
++          }
++        },
++        "root_reviewed_success": true
++      },
+       "complete_raw_and_metadata_two_passes": true,
+-      "not_free": true
++      "not_free": true,
++      "status": "Already actual and bound by retained CLI7; current full cache live guard remains required"
+     },
+-    "added_fixed_plus_max_future_bytes_two_passes": 33912914,
+-    "bootstrap_normal_known_bytes_excluding_AUTH": 305375,
++    "added_fixed_plus_max_future_bytes_two_passes": 187424342,
++    "bootstrap_normal_known_bytes_excluding_AUTH": 327879,
+     "AUTH_bytes_cap": 65536,
+-    "bootstrap_normal_max_bytes": 370911
++    "bootstrap_normal_max_bytes": 393415,
++    "added_v7_and_recovery_source_fixed_files": [
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/RESULT.json",
++        "bytes": 1291488,
++        "sha256": "1291da2b391c675aa54820ca12b1c4f2f9e22ccb748c3517bfa2500f0f71a6bc"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/COMPILER_BEFORE.json",
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/COMPILER_AFTER.json",
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7/OUTPUT_MANIFEST.json",
++        "bytes": 533,
++        "sha256": "03e05236d26c67ac1529170ec84f7870a8b0838663c2462dd453bbe6d5013f68"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/OUTPUT_MANIFEST.json",
++        "bytes": 6759,
++        "sha256": "75e0a4aba14579db9cea197100dc48989f265ee4936c31aa578567a54c7c2878"
++      },
++      {
++        "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_artifact_recovery_v1/SOURCE_FREEZE.json",
++        "bytes": 9339,
++        "sha256": "a793070066b705690463eb369dba9ea9d7aa598356d997ecf8a12b4fdfbb5189"
++      }
++    ],
++    "added_v7_and_recovery_source_fixed_bytes_one_pass": 1437483,
++    "added_v7_and_recovery_source_fixed_bytes_two_passes": 2874966,
++    "future_artifact_recovery": {
++      "files": 11,
++      "eight_output_payloads": 8,
++      "manifest": 1,
++      "approved_authority": 1,
++      "Root_review": 1,
++      "max_bytes_each": 8388608,
++      "max_bytes_one_pass": 92274688,
++      "max_bytes_two_passes": 184549376,
++      "pins": null,
++      "complete_raw_and_metadata_two_passes": true,
++      "not_free": true
++    },
++    "added_fixed_plus_max_future_scope": "CLI8 delta relative to CLI7: six fixed inputs plus eleven actual recovery originals. Previous cache evidence remains separately counted."
+   },
+   "original_complete_reads": {
+     "tree_files": 10494,
+@@ -140,10 +226,13 @@
+     "cache_alias_payload_bytes_per_complete_pair_pass": 77310790,
+     "cache_manifest_plus_alias_bytes_per_complete_pair_pass": 420819082,
+     "cache_manifest_plus_alias_bytes_two_passes": 841638164,
+-    "cache_alias_scope": "Additional alias payloads are charged by the unchanged original cache reader. The 343508292 number describes the 2268 manifest primaries, not these aliases. No reader algorithm was replaced."
++    "cache_alias_scope": "Additional alias payloads are charged by the unchanged original cache reader. The 343508292 number describes the 2268 manifest primaries, not these aliases. No reader algorithm was replaced.",
++    "current_three_artifact_bytes_each_pass": 496730512,
++    "current_three_artifact_bytes_two_passes": 993461024,
++    "CLI_normal_bytes": 573508304
+   },
+   "short_tmp": {
+-    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v3",
+     "create_only": true,
+     "mode": "0700",
+     "filesystem": "must equal counted RUN_ROOT",
+@@ -169,22 +258,22 @@
+     }
+   },
+   "disk": {
+-    "roots_before": 22,
+-    "roots_after": 23,
++    "roots_before": 23,
++    "roots_after": 24,
+     "active_roots_before": 3,
+     "active_roots_after": 3,
+     "active_limit_L_bytes": 12884901888,
+     "aggregate_limit_bytes": 21474836480,
+     "minimum_free_reserve_bytes": 2147483648,
+-    "admission": "Fresh full strict sample includes the same prior roots, old empty short v1 retained, and new empty short v2 active: 1 old-assets +19 retained +3 active=23. Active A and F >= (12GiB-A)+2GiB rule are unchanged.",
++    "admission": "Fresh full strict sample: 1 old-assets +20 retained (old empty short v1 and v2) +3 active (warm v6, original namespace, new empty short v3)=24. Original active A and F >= (12GiB-A)+2GiB rule are unchanged. No exclusive free reservation.",
+     "cheap_free_interval_ns": 1000000000,
+     "full_scan_interval_ns": 10000000000,
+     "full_scan_attempt_cap": 600,
+     "free_sample_cap": 4096,
+     "hard_realtime_latency_guarantee": false,
+     "exclusive_free_reservation": false,
+-    "retained_roots_before": 18,
+-    "retained_roots_after": 19,
++    "retained_roots_before": 19,
++    "retained_roots_after": 20,
+     "old_assets_roots": 1,
+     "retained_old_short": {
+       "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+@@ -201,6 +290,22 @@
+       "strict": true,
+       "metadata_epoch": "fresh first strict scan, then exact same within this run",
+       "per_full_scan_extra_directory": true
++    },
++    "retained_cli7_short": {
++      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
++      "original_identity": [
++        66306,
++        47710550,
++        16832,
++        1000,
++        1000
++      ],
++      "entries": 0,
++      "regular_bytes": 0,
++      "directories": 1,
++      "strict": true,
++      "metadata_epoch": "Fresh first strict scan then exact same within this run; original directory identity retained",
++      "per_full_scan_extra_directory": true
+     }
+   },
+   "output": {
+@@ -248,5 +353,19 @@
+     "Cargo": 0,
+     "tests": 0
+   },
+-  "cache_repair_and_inventory_work": "Separate Root-authorized requests, not executed by this runner and not claimed free; their original evidence is fully read twice here."
++  "cache_repair_and_inventory_work": "Separate Root-authorized requests, not executed by this runner and not claimed free; their original evidence is fully read twice here.",
++  "prior_failed_cli7_observation": {
++    "result": {
++      "bytes": 1291488,
++      "sha256": "1291da2b391c675aa54820ca12b1c4f2f9e22ccb748c3517bfa2500f0f71a6bc"
++    },
++    "passed_cases": 0,
++    "Owner": 0,
++    "Cargo": 0,
++    "artifacts_missing_at_that_time": 3,
++    "scope": "Historical complete failure; current recovery and current artifact presence remain independent."
++  },
++  "artifact_recovery_work": "A separate Root-authorized H/Cargo recovery, not run by CLI8. All eight original output payloads plus manifest, approved authority and separate Root review are read in full before/after under the unchanged byte meter. Recovery itself produces no test passes.",
++  "recovery_input_size_guard": "Each original dynamic evidence file must fit the inherited 8MiB evidence read limit. If actual recovery exceeds this, reject before CLI tests; no truncation and no assumed successful completion.",
++  "scope": "Source-only finite plan. Numeric caps unchanged. New JSON evidence is summarized by pins and extracted facts in RESULT, not embedded twice. Existing whole cache, tree, artifact, backup and compiler reads are still charged; no wall-time or successful-run promise."
+ }
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,25 +1,21 @@
+ {
+-  "schema": "hepta.native35.cli6-v7-source-bindings.v1",
++  "schema": "hepta.native35.cli8-original-artifact-source-bindings.v1",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+-  "status": "source_only_pending_actual_inventory_and_repair",
++  "status": "source_only_pending_actual_original_artifact_recovery",
+   "parent_source_index": {
+-    "blob_sha": "4af62060cc1d34ce83ecd8f905fe8944aee66fdd",
+-    "bytes": 10796,
+-    "sha256": "b806a39b59401dac70c1ba4434ba9a4d205ffaeaee35f839edd09790a745a692"
++    "blob_sha": "3ffc6a0390324f6bd5f3b3ae8fadc3b8c4c1087c",
++    "bytes": 11679,
++    "sha256": "d83b151d19c7a902ca8dbc4176ea91075f658425722111090aeeffa55b112c91"
+   },
+   "parent_source_bindings": {
+-    "name": "SOURCE_BINDINGS.json",
+-    "blob_sha": "d523554fc583c3b6242009acaad84ae90f094b29",
+-    "bytes": 9639,
+-    "sha256": "aede72b10b5a16bcda136d9e35968a3bbf917f05a2a4e46c855c16048a4b06ce",
+-    "lines": 243
++    "blob_sha": "87d39d79524cd1af44da336c3f416fd645d8aceb",
++    "bytes": 9770,
++    "sha256": "25f0b3b98b397b218470ace2a90c17920b1a697d1a83bb9deb4980fbe88e5273"
+   },
+   "parent_freeze": {
+-    "name": "SOURCE_FREEZE.json",
+-    "blob_sha": "213b0251e74fc749a8ee15345563785edf3acf65",
+-    "bytes": 7100,
+-    "sha256": "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf",
+-    "lines": 143
++    "blob_sha": "5014b6f0011c3729eb2ce1aa3546336e2e620e9b",
++    "bytes": 8016,
++    "sha256": "b08b1c7ac4cf07bf6e2f13aaec4d2e180f95736c2c4897fd731bade01af86972"
+   },
+   "actual_unit29_tree": {
+     "commit": "3ab66ce49fce3ad8085eea7074eb9ecaf5b4af8d",
+@@ -95,7 +91,8 @@
+       "bytes": 74347,
+       "sha256": "f09b86c5bb9860e64a0da44023495d819b3b772957c2d1dedaefd8d5e9e62b61",
+       "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_inputs.py",
+-      "scope": "Full unchanged source pin, already included in the fixed source freeze; no guessed blob locator."
++      "scope": "Full bytes/hash read; cache_snapshot lines 308-336 independently checked: all pins, nlink/alias contract, metadata equality only for non-pair primaries. No source change.",
++      "blob_sha": "f1860766015f753fe5e80290c4bce1a5c77ebdc4"
+     }
+   },
+   "exact_cases": [
+@@ -156,11 +153,43 @@
+     "known_alias_bytes": 77310790,
+     "changed": false,
+     "allowed": "ordinary single_new_cache_file nlink1, or original fixed two-name pair condition nlink2",
+-    "inventory_result": null,
+-    "repair_result": null,
+-    "repair_publication": null,
+-    "root_reviewed_success": false,
+-    "runtime": "Both full original inventory evidence and repair bytes/H are admitted; unchanged cache_snapshot still runs before and after cases."
++    "inventory_result": {
++      "H": {
++        "complete": true,
++        "durable": true,
++        "exit_code": 0,
++        "job_id": "1a2b0262154-d253-2b439",
++        "request_digest": "239421e7c4f5e601d22400855313b4941c1c51cc7576f055a764e5249cd4c226",
++        "stderr_eof": true,
++        "stdout_eof": true,
++        "terminal_confirmed": true
++      },
++      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0262154-d253-2b439/stdout.log",
++      "pin": {
++        "bytes": 2346863,
++        "sha256": "1193568f2eabbc5c8e7b07b602981bce25d72d6e0ef6b9d9ede527f0f31a2b0b"
++      }
++    },
++    "repair_result": {
++      "H": {
++        "complete": true,
++        "durable": true,
++        "exit_code": 0,
++        "job_id": "1a2b0552d46-d253-2b9de",
++        "request_digest": "6b6a50db5363a686ed1c7f3047ec7c7077daa448bb0010c8a3df973a83c73bb6",
++        "stderr_eof": true,
++        "stdout_eof": true,
++        "terminal_confirmed": true
++      },
++      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cache_isolation_repair_v1/run_v1/RESULT.json",
++      "pin": {
++        "bytes": 95809,
++        "sha256": "3db0bb74c6c98bc55a91bd46d0f99abef86324f917935d56a7d5e86a1d6571ac"
++      }
++    },
++    "repair_publication": "5404ce2b7de7b0ba93befb97074ba5b52642d8e6",
++    "root_reviewed_success": true,
++    "runtime": "Original live cache before/after gate unchanged. Saved artifact-recovery cache requires all 2268 names/pins and original ten primary metadata exceptions only."
+   },
+   "retained_short": {
+     "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+@@ -177,16 +206,18 @@
+   },
+   "new_roots": {
+     "base": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+-    "source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
+-    "output": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v7",
+-    "transport": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_cli6_v7",
++    "source": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8",
++    "output": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v8",
++    "transport": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_cli6_v8",
+     "root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+-    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7",
++    "source_root": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8",
