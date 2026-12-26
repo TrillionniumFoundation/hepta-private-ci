@@ -139,3 +139,76 @@
       "parameters": "psi only",
       "action": "propose a policy on observable state; no unpaid decoder or hidden-label query"
     },
+    {
+      "stage": "verify_menu",
+      "action": "evaluate the complete same feasible menu using the declared operator; compute Bellman/terminal residual, approximate argmax alpha, model/operator error and resource zeta"
+    },
+    {
+      "stage": "accept",
+      "action": "accept only if all resource gates pass and the lower external-NDU improvement bound is strictly positive; otherwise retain the incumbent with explicit reason"
+    },
+    {
+      "stage": "generator_change",
+      "parameters": "theta proposal",
+      "action": "new model epoch; legal state lift, stopped-law drift, new costs and resources are rechecked before any policy comparison"
+    },
+    {
+      "stage": "utility_change",
+      "parameters": "external target proposal",
+      "action": "separate calibration and task epoch; no comparison of each policy under its own self-selected utility"
+    }
+  ],
+  "acceptance_formulae": {
+    "node_error": "max(eta_e + beta_e + kappa_e*max(child_error), delta_e + beta_e + L_e*max(child_error), epsilon_terminal + beta_terminal), on the factorized common finite DAG",
+    "same_action_defect": "abs(B_a(y)-Bhat_a(y)) over the complete required continuation domain",
+    "continuous_discrete_gap": "add action-hold/intervention timing and feasible-menu gap; interior PDE consistency alone is insufficient",
+    "external_calibration_error": "exp(L_eff*T)*max(1,LJ)^N*(epsilon_G+T*epsilon_f+N*epsilon_J), only under the stated time conditions; N counts every explicit bounded-count J application, including at positive/random-duration paid-head completion",
+    "external_gain_lower": "reported_difference - E_new - E_old",
+    "decision": "strictly positive lower bound AND all exact/robust resource gates; unknown bounds mean unestablished, not zero",
+    "root_transport": "apply the actual monotone root aggregator and its proved sensitivity; do not average conditional CEs",
+    "natural_jump_calibration_error": "for fixed lambda/R, raw-driver error epsilon_raw and natural reset-map errors epsilon_r contribute at most epsilon_raw+sum(lambda_r*(1+Gamma_r)*epsilon_r) to the complete transformed-driver error; changed lambda/R requires a separately bounded model/operator defect",
+    "paid_head_error": "eta_B + beta_head + kappa_B*max(delta_E + L_E*max_success(child_error), max_forced(epsilon_G)); only reachable positive-mass branches are included, and any beta not already included must be added",
+    "error_units": "beta_e is a separately bounded whole-box boundary/event/transport defect in the node output-value units; do not double count errors already in eta or delta",
+    "head_time_factor": "for fixed duration d, kappa_B <= exp(L_eff*d); otherwise retain a proved kappa_B or the actual time-weighted positive transport",
+    "global_time_condition": "exp(L_eff*T) and T*epsilon require either additive pathwise edge-time bounds, or a joint same-Gamma inequality for the full operator difference: abs(B xi-Bhat xihat)<=sup_Gamma E[Gamma_tau*abs(xi-xihat)+integral(Gamma_s*epsilon ds)]; separate suprema for local and child errors are insufficient",
+    "random_head_joint_proof": "Gamma_tilde=Gamma*exp(-L_eff*(s-t)); integration by parts gives E[Gamma_tilde_tau*(T-tau)+integral(Gamma_tilde_s ds)]<=T-t, and E[Gamma_tilde_tau]<=1. Use the same Gamma for both terms before taking a supremum."
+  },
+  "actual_evidence_separation": {
+    "point_actual": {
+      "publication": "018d7da4bdcc4b325e676ea1e879537b76c50a59",
+      "reported_by": "Root; accepted 29 originals and 35 checks",
+      "use": "point mechanism and paid readout only"
+    },
+    "joint_js_actual": {
+      "publication": "afd15ec5ee5519ae1fc864301c030e931c9d7f42",
+      "result_sha256": "98489fca66f32f789b97a2091c101ced71fcd96e26e2bff551aeba20b445c648",
+      "use": "fixed synthetic count utility, 40 states and 88 words"
+    },
+    "joint_rust_actual": null,
+    "new_reference_actual": null,
+    "real_task_utility_accepted": null,
+    "full_physical_cost_accepted": null,
+    "general_continuous_qvi_accepted": null
+  },
+  "next_experiment": {
+    "owner": "Root; real PEN data/provenance and fixed critic proposal coordinated with repository_audit_v3",
+    "document": "NEXT_PEN_EXPERIMENT_ZH.md",
+    "execution_authorized_by_this_contract": false,
+    "source_only": true
+  },
+  "review_revision": {
+    "parent_delivery_index": "cd53df9435bd7a275fada6b6766084e756e7fc85",
+    "parent_proof": "44250aa433a83a7a64934a793fa7daa4e71734cc",
+    "reviewer": "runtime_hia",
+    "implemented": [
+      "success-only terminal map; forced branches retain their G",
+      "explicit beta in all node-error cases",
+      "paid-head time factor times terminal J Lipschitz",
+      "finite N includes all explicit terminal J applications",
+      "actual-clock condition for global time factor",
+      "same-Gamma joint local/child error transport; rejects the independent-supremum substitution"
+    ],
+    "natural_jump_fix": "already present in parent and retained",
+    "new_candidate_execution": 0
+  }
+}
