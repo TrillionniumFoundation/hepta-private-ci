@@ -1,0 +1,236 @@
+{
+  "schema": "hepta.ndu.hia-fixed40-adapter-source-bindings.v1",
+  "status": "source-only; no current installation or execution observation",
+  "predecessor": {
+    "index": "b3c827a46857f53465e95d99d9e47d5784ab6326",
+    "source_bindings": "7dd425a68e0a77d425220aeefdde06e509a2315b"
+  },
+  "unchanged_inputs": [
+    {
+      "name": "ndu_s7_risk_row.hiaasm",
+      "bytes": 2002,
+      "sha256": "c79d52a73ac1853bd5262ceaae871637d2a63d3116ee183bbe7e4c6483d50069",
+      "lines": 51,
+      "blob_sha": "c579025153ac6d78a42540cefd9b89d5aa38af95",
+      "readback_equal": true
+    },
+    {
+      "name": "ndu_budget_coordinate.hiaasm",
+      "bytes": 1708,
+      "sha256": "f6f2afb603ff194758c6bfd553bc03b6986b51a44ba5eb5a7dbd3276507d28ed",
+      "lines": 39,
+      "blob_sha": "c97a32e4dbc9d08134a0cf8e6e29ce020f35e5f6",
+      "readback_equal": true
+    },
+    {
+      "name": "FIXED_CASES.json",
+      "bytes": 13324,
+      "sha256": "db44e9eafaa8ab46f83d534c5a0c933bedfe66be4434e9002b0dbe250dc05a53",
+      "lines": 568,
+      "blob_sha": "b49cf9776cdeacc893d636305717e809b57003a2",
+      "readback_equal": true
+    },
+    {
+      "name": "ABI_CONTRACT.json",
+      "bytes": 7617,
+      "sha256": "b068566e3deabc9fd5577d6e9b1fb79d899793ca1e719ab06b75979141d376e0",
+      "lines": 243,
+      "blob_sha": "553f6a638bde4cdb261da1bbaa46287136b4907e",
+      "readback_equal": true
+    },
+    {
+      "name": "STATIC.json",
+      "bytes": 2437,
+      "sha256": "61c97f47f4d9858f2ba5342234b8bb9dbc8fe59064db4536c445de2c7ce72737",
+      "lines": 104,
+      "blob_sha": "6ac57d4c69f2fcf719971156314d71dbbcef4dbc",
+      "readback_equal": true
+    }
+  ],
+  "new_source_reads": [
+    {
+      "key": "runtime_contract_body",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "normal_ref": "ffc085a6bd719bad530e5b6ff3f2c7d221597a01",
+      "path": "hia/authoring/public_hia_service_current/hepta/hia_agent_contract.py",
+      "blob_sha": "e72c71aaf9edeb266a4be4e91c32bfe8694423f6",
+      "bytes": 29649,
+      "sha256": "e0942afab9c08add5dd18cedc4d0f7378b48618d0156202e5a2e67aad67392f0",
+      "lines": 580,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "256-289",
+        "451-526"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/ffc085a6bd719bad530e5b6ff3f2c7d221597a01/hia/authoring/public_hia_service_current/hepta/hia_agent_contract.py"
+    },
+    {
+      "key": "retained_catalog",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "normal_ref": "ffc085a6bd719bad530e5b6ff3f2c7d221597a01",
+      "path": "src/mcp/hia_tool_catalog_retained_61325_v1.json",
+      "blob_sha": "9b6ff8f96518a50b7d348ec732981610aa4c9ed1",
+      "bytes": 226542,
+      "sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+      "lines": 6966,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "11 tool descriptions and complete relevant input/output schema objects"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/ffc085a6bd719bad530e5b6ff3f2c7d221597a01/src/mcp/hia_tool_catalog_retained_61325_v1.json"
+    },
+    {
+      "key": "service",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_agent_service.py",
+      "blob_sha": "2c238064dff7c2bd289c6847ae355128dbc53084",
+      "bytes": 259172,
+      "sha256": "1f783d7ccb34e4bca69e4f88ec1ee1d496bc9b2232f15e5d4c6ec669b3098068",
+      "lines": 3589,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "341-399",
+        "899-945",
+        "1399-1511",
+        "1513-1730",
+        "1910-2095",
+        "2386-2525",
+        "2760-2925",
+        "3001-3252"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_agent_service.py"
+    },
+    {
+      "key": "runner",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_agent_runner.py",
+      "blob_sha": "df3f4f241c4859fd74e6f31e718890cb2ce502b7",
+      "bytes": 23425,
+      "sha256": "1d2961b04d8d49d3bacd0cc568710bf9004a52fa8e934c8be6af1f6e95e174e1",
+      "lines": 456,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "21-167",
+        "280-324",
+        "340-456"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_agent_runner.py"
+    },
+    {
+      "key": "runtime_provider",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "normal_ref": "ffc085a6bd719bad530e5b6ff3f2c7d221597a01",
+      "path": "src/mcp/hia_provider.rs",
+      "blob_sha": "a80c93c20fdbe15cfbda1f6703bee5d75713f5bf",
+      "bytes": 98930,
+      "sha256": "bdf66940cf830542c28edd08d22785a6e916ef7a4c4a992c9b8610fcf817a78d",
+      "lines": 2658,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "2223-2313",
+        "2399-2501"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/ffc085a6bd719bad530e5b6ff3f2c7d221597a01/src/mcp/hia_provider.rs"
+    },
+    {
+      "key": "buffers",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_agent_buffers.py",
+      "blob_sha": "8c1074a9437d4343f0d00c36b8dc3c24c68ce2a0",
+      "bytes": 8823,
+      "sha256": "e71239529e0900c2efed0cbeecfacb308690de2b46bdcef4f7b122d3bf5695b3",
+      "lines": 180,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "80-106"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_agent_buffers.py"
+    },
+    {
+      "key": "proof_contract",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_proof_contract.py",
+      "blob_sha": "54b3b75525836eb1f02ee44004be5ce4749afbad",
+      "bytes": 43954,
+      "sha256": "796f5700e7aeb08060b80340c52f8d9510b33d04f3e8023032cc5bb8df8a512c",
+      "lines": 574,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "31-79",
+        "92-183"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_proof_contract.py"
+    },
+    {
+      "key": "source_map",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_source_map.py",
+      "blob_sha": "2d6b1af34e17622e682a26e8026e080f64ccdda8",
+      "bytes": 37017,
+      "sha256": "a1cb584ada1ca3c77984318a835cd6e333df495f4a2f32c0cc385de5c4752a93",
+      "lines": 645,
+      "acquisition": "whole UTF-8 bytes retained; semantic review scoped to listed portions",
+      "semantic_lines": [
+        "14-21",
+        "105-143"
+      ],
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_source_map.py"
+    }
+  ],
+  "reused_source_reads": [
+    {
+      "id": "S02",
+      "key": "opcodes",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_opcodes.py",
+      "blob_sha": "16dd0f0eb9c7d69cc0bbccc64ec28d4d85f58cf5",
+      "bytes": 25433,
+      "sha256": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+      "lines": 360,
+      "read": "complete returned UTF-8 body retained",
+      "semantic_scope": "exact opcode signatures, widths and effects",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_opcodes.py",
+      "reused_from": "7dd425a68e0a77d425220aeefdde06e509a2315b"
+    },
+    {
+      "id": "S03",
+      "key": "program",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_program.py",
+      "blob_sha": "1b6d74cd96378ee5a5c229cf9aef22a9df2113f8",
+      "bytes": 49522,
+      "sha256": "be01d89f00518a23ebd229a6fa906fec9fac00607f4b451b501a37c8b61ede11",
+      "lines": 1031,
+      "read": "complete returned UTF-8 body retained",
+      "semantic_scope": "typed SSA/CFG and ownership admission; selected checker boundaries",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_program.py",
+      "reused_from": "7dd425a68e0a77d425220aeefdde06e509a2315b"
+    },
+    {
+      "id": "S04",
+      "key": "assembly",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_agent_assembly.py",
+      "blob_sha": "e197a77670b72a37b5e2ec34b8f8b7f76f8c06fa",
+      "bytes": 38179,
+      "sha256": "2c7c2a62ec3a118f7118bc586adc6dd53ce38c9a51f7997548a0f887c9b6f2a7",
+      "lines": 754,
+      "read": "complete returned UTF-8 body retained",
+      "semantic_scope": "actual grammar and whole-Core handoff",
+      "url": "https://github.com/TrillionniumFoundation/Hepta/blob/e8e4620c38ddad64a57a8fc54aed027fb85b82b7/hepta/hia_agent_assembly.py",
+      "reused_from": "7dd425a68e0a77d425220aeefdde06e509a2315b"
+    },
+    {
+      "id": "S05",
+      "key": "native",
+      "repository": "TrillionniumFoundation/Hepta",
+      "normal_ref": "e8e4620c38ddad64a57a8fc54aed027fb85b82b7",
+      "path": "hepta/hia_program_native.py",
