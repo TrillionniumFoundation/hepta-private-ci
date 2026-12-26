@@ -11,3 +11,310 @@
  LEGACY_ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1")
  ORT_PIN = {"bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
 -SOURCE = ROOT / "source_v3"
++SOURCE = ROOT / "source_v4"
++ACQUISITION_SOURCE = ROOT / "source_v3"
+ FAILED_RESULT_PIN = {"bytes": 380539, "sha256": "61e12817ea9ffe55d2cfdb259a15da72413c2dd0b977b40b84053fff8e4a8bef"}
+ FAILED_MANIFEST_PIN = {"bytes": 15893, "sha256": "5e116e067341d570fbc8fbe9669ca7ace0746abd8f3d04ecbd6a6503ce1065d6"}
+ FAILED_STDOUT_PIN = {"bytes": 3226, "sha256": "f4b974f7c94688eb60818bf6b3729ce700c6221546f2d77c34443b37124596ff"}
+@@ -48,10 +49,10 @@
+     return raw, {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+ 
+ need(len(sys.argv) == 5 and sys.argv[1] == "--stage"
+-     and sys.argv[2] in ("acquire", "install") and sys.argv[3] == "--auth-sha256",
++     and sys.argv[2] == "install" and sys.argv[3] == "--auth-sha256",
+      "fixed_stage_arguments")
+ STAGE = sys.argv[2]
+-AUTH_PATH = ROOT / "transport_v3" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_v4" / "AUTH.install.json"
+ auth_raw, auth_pin = boot_read(AUTH_PATH, 1 << 20)
+ need(auth_pin["sha256"] == sys.argv[4], "approved_auth_complete_sha")
+ AUTH = json.loads(auth_raw)
+@@ -80,7 +81,7 @@
+ need(io.ROOT == ROOT and io.SOURCE == SOURCE, "same_deployment_root")
+ DEADLINE = STARTED + (5160 if STAGE == "acquire" else 780)
+ FINAL_DEADLINE = STARTED + (5320 if STAGE == "acquire" else 860)
+-OUTPUT = ROOT / (STAGE + "_v3")
++OUTPUT = ROOT / "install_v4"
+ EXPECTED_NAMES = (["fetch_%02d" % i for i in range(22, 26)] if STAGE == "acquire" else
+     ["bootstrap_private_venv", "offline_install_fixed_wheels",
+      "offline_pip_check", "installed_distribution_inventory"])
+@@ -100,6 +101,8 @@
+           "network_retries": 0, "numeric_forwards": 0}
+ need(AUTH["output"] == str(OUTPUT) and AUTH["limits"] == LIMITS, "exact_stage_contract")
+ STATE = {"schema": "hepta.minilm.continued-deployment-result.v1", "stage": STAGE,
++         "execution_revision": 4, "previous_install_failure": None,
++         "acquisition_source_binding": None,
+          "passed": False, "first_error": None, "cleanup_errors": [], "commands": [],
+          "source_before": boot_sources, "source_after": None, "auth_pin": auth_pin,
+          "source_freeze": freeze_pin, "ABI_before": None, "ABI_after": None,
+@@ -691,7 +694,7 @@
+          and binding["stdout_pin"] == REDIRECT_STDOUT_PIN
+          and binding["Root_review"] == REDIRECT_ROOT_REVIEW,
+          "one_actual_published_redirect_observation")
+-    path = SOURCE / "REDIRECT_OBSERVATION.json"
++    path = ACQUISITION_SOURCE / "REDIRECT_OBSERVATION.json"
+     need(binding["path"] == str(path), "one_fixed_redacted_observation_input")
+     observed = json.loads(prior_file(path, binding["stdout_pin"], DEADLINE, 16384, True))
+     original = model["files"]["onnx/model_quint8_avx2.onnx"]["url"]
+@@ -755,7 +758,118 @@
+     return result
+ 
+ 
++def consume_acquisition_source():
++    frozen, pin, _ = support.read_json(SOURCE / "ACQUISITION_SOURCE_FREEZE.json",
++                                       DEADLINE, 65536)
++    need(pin == {"bytes": 2594, "sha256":
++         "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"}
++         and frozen["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
++         and frozen["source"] == str(ACQUISITION_SOURCE)
++         and len(frozen["files"]) == 17, "exact_original_acquisition_source_freeze")
++    prior_file(ACQUISITION_SOURCE / "SOURCE_FREEZE.json", pin, DEADLINE, 65536)
++    for name, expected in sorted(frozen["files"].items()):
++        need(name and "/" not in name and "\\" not in name and name not in (".", ".."),
++             "original_acquisition_source_basename")
++        prior_file(ACQUISITION_SOURCE / name, expected, DEADLINE, 1 << 20)
++    binding = {"source": str(ACQUISITION_SOURCE), "freeze_pin": pin,
++               "files": frozen["files"], "complete": True}
++    STATE["acquisition_source_binding"] = binding
++    return binding
++
++
++def consume_failed_install(expected):
++    frozen, _, _ = support.read_json(SOURCE / "FAILED_INSTALL_BINDING.json",
++                                     DEADLINE, 16384)
++    binding = AUTH["previous_install_failure"]
++    need(binding == frozen and binding["schema"] == "hepta.minilm.retained-install-failure.v1"
++         and binding["accepted_by_Root"] is True
++         and binding["H"]["job_id"] == "1a2b36e2c91-d253-320bf"
++         and binding["H"]["request_digest"] ==
++             "2dcb9e8b9a33da150a98abed26f12357f0febc65306a150bb177e9ef84885d96"
++         and binding["H"]["exit_code"] == 1
++         and all(binding["H"][k] is True for k in
++                 ("complete", "durable", "terminal", "stdout_eof", "stderr_eof"))
++         and binding["H"]["cancelled"] is False and binding["H"]["timed_out"] is False
++         and binding["publication"] == "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
++         "retained_closed_H1_is_not_install_success")
++    root = ROOT / "install_v3"
++    old_auth_path = ROOT / "transport_v3/AUTH.install.json"
++    need(binding["output"] == str(root) and binding["authorization"] == str(old_auth_path),
++         "fixed_failed_install_paths")
++    manifest = json.loads(prior_file(root / "OUTPUT_MANIFEST.json",
++        binding["manifest_pin"], DEADLINE, 65536, True))
++    need(manifest == {"schema": "hepta.minilm.continued-output-manifest.v1",
++                      "stage": "install", "files": {
++                          "RESULT.json": binding["result_pin"],
++                          "RESOLVED_INPUTS.json": binding["resolved_inputs_pin"]}},
++         "exact_two_member_failed_install_manifest")
++    prior_file(root / "RESOLVED_INPUTS.json", binding["resolved_inputs_pin"], DEADLINE, 65536)
++    previous = json.loads(prior_file(root / "RESULT.json", binding["result_pin"],
++                                    DEADLINE, 2 << 20, True))
++    old_auth = json.loads(prior_file(old_auth_path, binding["auth_pin"], DEADLINE, 65536, True))
++    inherited = ("python_pin", "abi", "bootstrap_roots", "original_Owner", "limits",
++                 "resolution", "ort_acquisition", "bootstrap_actual_reference",
++                 "previous_failed_acquisition", "redirect_observation", "continuation_acquisition")
++    need(old_auth["schema"] == AUTH["schema"] and old_auth["approved"] is True
++         and old_auth["stage"] == "install" and old_auth["source"] == str(ACQUISITION_SOURCE)
++         and old_auth["output"] == str(root)
++         and old_auth["source_freeze"] == binding["acquisition_source_freeze"]
++         and all(old_auth[k] == AUTH[k] for k in inherited),
++         "same_original_acquisition_ABI_bootstrap_authority_and_limits")
++    original = STATE["acquisition_source_binding"]
++    need(previous["schema"] == STATE["schema"] and previous["stage"] == "install"
++         and previous["passed"] is False and previous["first_error"] == binding["first_error"]
++         and previous["auth_pin"] == binding["auth_pin"]
++         and previous["commands"] == [] and previous["installed"] is None
++         and previous["phases"] == {"acquisition_inputs": "complete", "admission": "complete"}
++         and not previous["cleanup_errors"] and not previous["python_cleanup"]
++         and previous["source_freeze"] == original["freeze_pin"] ==
++             binding["acquisition_source_freeze"]
++         and previous["source_before"] == previous["source_after"] == original["files"]
++         and previous["numeric_forward_calls"] == previous["inference_library_imports"] ==
++             previous["training_calls"] == previous["retries"] == 0
++         and previous["new_numeric_epoch_admitted"] is False
++         and previous["artifacts_after"] is None,
++         "exact_zero_Owner_tag_failure_not_a_partial_install")
++    for field in ("ABI", "bootstrap", "resolve_inputs", "owner_runtime"):
++        need(previous[field + "_before"] == previous[field + "_after"] ==
++             STATE[field + "_before"], "failed_install_original_context:" + field)
++    for field in ("resolved_inputs", "resolved_inputs_pin", "ort_binding",
++                  "previous_acquisition_failure", "redirect_observation_binding",
++                  "acquisition_binding"):
++        need(previous[field] == STATE[field], "failed_install_original_binding:" + field)
++    need(previous["prior_inputs_before"] == previous["prior_inputs_after"]
++         and all(PRIOR_INPUTS.get(path) == item
++                 for path, item in previous["prior_inputs_before"].items()),
++         "failed_install_complete_prior_set_reverified")
++    need(previous["artifacts_before"] == STATE["artifacts_before"]
++         and set(previous["artifacts_before"]) == set(expected),
++         "same_twenty_seven_objects_freshly_rehashed")
++    checked = previous["wheel_checks"]
++    need(checked["actual_metadata"] is None and len(checked["archives"]) == 20
++         and checked["entries"] == 3559
++         and checked["uncompressed_bytes"] == checked["expanded_read_bytes"] == 164001087,
++         "old_twenty_archive_integrity_complete_metadata_gate_incomplete")
++    for row, selected in zip(checked["archives"], STATE["resolved_inputs"]["wheels"]):
++        relative = "wheelhouse_v2/" + selected["filename"]
++        need(row["path"] == str(ROOT / relative) and row["bootstrap"] is False
++             and row["complete"] is True and row["expected"] == row["actual"] == expected[relative]
++             and row["stamp"] == STATE["artifacts_before"][relative]["metadata"],
++             "old_wheel_archive_identity")
++    need(not os.path.lexists(ROOT / "venv_v1"), "failed_install_venv_still_absent_live")
++    STATE["previous_install_failure"] = {
++        "H": binding["H"], "publication": binding["publication"],
++        "Root_review": binding["Root_review"], "result_pin": binding["result_pin"],
++        "manifest_pin": binding["manifest_pin"], "auth_pin": binding["auth_pin"],
++        "first_error": previous["first_error"], "passed": False, "commands": 0,
++        "old_artifacts_after": None, "fresh_artifacts_reverified": 27,
++        "old_venv_absence_not_inferred": True, "current_venv_absent": True,
++        "complete_evidence_binding": True}
++    STATE["phases"]["retained_install_failure"] = "complete"
++
++
+ def consume_acquired(resolved, expected):
++    acquisition_source = consume_acquisition_source()
+     binding = AUTH["continuation_acquisition"]
+     need(binding["H"]["stdout_eof"] is True and binding["H"]["stderr_eof"] is True,
+          "actual_continuation_H_dual_EOF")
+@@ -771,8 +885,8 @@
+     need(result["schema"] == STATE["schema"] and result["stage"] == "acquire"
+          and result["passed"] is True and result["first_error"] is None
+          and not result["cleanup_errors"] and not result["python_cleanup"]
+-         and result["source_freeze"] == freeze_pin
+-         and result["source_before"] == result["source_after"] == boot_sources
++         and result["source_freeze"] == acquisition_source["freeze_pin"]
++         and result["source_before"] == result["source_after"] == acquisition_source["files"]
+          and result["ABI_before"] == result["ABI_after"] == STATE["ABI_before"]
+          and result["bootstrap_before"] == result["bootstrap_after"] == STATE["bootstrap_before"]
+          and result["resolve_inputs_before"] == result["resolve_inputs_after"] ==
+@@ -967,6 +1081,7 @@
+     else:
+         expected = expected_artifacts(resolved, model, model_pin)
+         consume_acquired(resolved, expected)
++        consume_failed_install(expected)
+         wheels.verify_all(resolved, ROOT / "wheelhouse_v2", graph, DEADLINE, STATE["wheel_checks"])
+         pip = STATE["bootstrap_before"]["selected_pip"]
+         pip_record = wheels.inspect_archive(Path(pip["path"]), pip["pin"], DEADLINE,
+@@ -977,7 +1092,7 @@
+         need(support.bootstrap_inventory(ABI, AUTH["bootstrap_roots"], DEADLINE)
+              == STATE["bootstrap_before"], "bootstrap_immediately_before_use")
+         venv = ROOT / "venv_v1"
+-        need(not venv.exists() and not venv.is_symlink(), "new_private_venv_only")
++        need(not os.path.lexists(venv), "new_private_venv_only")
+         invoke("bootstrap_private_venv", [sys.executable, "-I", "-S", "-B", "-m", "venv",
+                "--copies", "--without-scm-ignore-files", str(venv)],
+                120, stdout_cap=1 << 20, stderr_cap=4 << 20)
+@@ -1054,6 +1169,14 @@
+                 need(STATE[field] == STATE[before], "failure_after_identity:" + field)
+             except BaseException as exc:
+                 STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
++    if STATE["artifacts_before"] is not None and STATE["artifacts_after"] is None:
++        try:
++            fixed = {name: item["pin"] for name, item in STATE["artifacts_before"].items()}
++            STATE["artifacts_after"] = artifact_snapshot(fixed, FINAL_DEADLINE,
++                                                        STATE["artifacts_before"])
++        except BaseException as exc:
++            STATE["cleanup_errors"].append({"role": "artifact_failure_after",
++                "type": type(exc).__name__, "message": str(exc)})
+     if STATE["source_after"] is None:
+         try:
+             STATE["source_after"] = source_after()
+--- a/producer/source/byte_inputs.py
++++ b/producer/source/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
+-SOURCE = ROOT / "source_v3"
++SOURCE = ROOT / "source_v4"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
+--- a/producer/source/deploy_wheels.py
++++ b/producer/source/deploy_wheels.py
+@@ -22,6 +22,28 @@
+     need(len(values) == 1 and type(values[0]) is str, "one_metadata_header:" + name)
+     return values[0]
+ 
++def expanded_wheel_tags(raw_tags, parse_tag):
++    # WHEEL Tag headers may use the same dot-compressed Cartesian product as
++    # wheel filenames. Compare their complete atomic sets before the ABI gate.
++    need(type(raw_tags) is list and 0 < len(raw_tags) <= 128,
++         "bounded_wheel_tag_headers")
++    expanded, products = set(), 0
++    for raw in raw_tags:
++        need(type(raw) is str and 0 < len(raw) <= 256,
++             "bounded_wheel_tag_header")
++        parts = raw.split("-")
++        need(len(parts) == 3 and all(re.fullmatch(
++             r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*", part) for part in parts),
++             "well_formed_compressed_wheel_tag")
++        count = 1
++        for part in parts:
++            count *= len(part.split("."))
++        need(count <= 256 - products, "bounded_atomic_wheel_tags")
++        products += count
++        expanded.update(parse_tag(raw))
++    need(0 < len(expanded) <= 256, "nonempty_atomic_wheel_tags")
++    return expanded
++
+ def safe_name(name):
+     path = PurePosixPath(name.rstrip("/"))
+     need(type(name) is str and 0 < len(name) <= 1024 and "\\" not in name
+@@ -160,7 +182,7 @@
+     from packaging.requirements import Requirement
+     from packaging.specifiers import SpecifierSet
+     from packaging.markers import default_environment
+-    from packaging.tags import sys_tags
++    from packaging.tags import parse_tag, sys_tags
+     from packaging.utils import parse_wheel_filename
+     need(parser_version == "25.0", "fixed_parser_version")
+     for name, module in tuple(sys.modules.items()):
+@@ -181,9 +203,17 @@
+     for row in rows:
+         item = verified[row["name"]]
+         filename_name, filename_version, _, filename_tags = parse_wheel_filename(row["filename"])
++        metadata_tags = expanded_wheel_tags(item["wheel"]["tags"], parse_tag)
++        tag_check = {"filename": row["filename"],
++                     "filename_tags": sorted(str(x) for x in filename_tags),
++                     "metadata_tags": sorted(str(x) for x in metadata_tags),
++                     "runtime_matches": sorted(str(x) for x in filename_tags & tags),
++                     "complete": False}
++        work.setdefault("tag_checks", []).append(tag_check)
+         need(normalized(filename_name) == row["name"] and str(filename_version) == row["version"]
+-             and {str(x) for x in filename_tags} == set(item["wheel"]["tags"])
++             and filename_tags == metadata_tags
+              and bool(filename_tags & tags), "actual_filename_wheel_tag_compatibility")
++        tag_check["complete"] = True
+         specifier = item["metadata"]["requires_python"]
+         need(specifier is None or environment["python_full_version"] in SpecifierSet(specifier),
+              "actual_requires_python")
+@@ -212,16 +242,26 @@
+ def verify_bootstrap(record, expected_version, work):
+     from packaging.requirements import Requirement
+     from packaging.specifiers import SpecifierSet
+-    from packaging.tags import sys_tags
++    from packaging.tags import parse_tag, sys_tags
+     from packaging.utils import parse_wheel_filename
+     environment = work["actual_metadata"]["environment"]
+     need(normalized(record["metadata"]["name"]) == "pip"
+          and record["metadata"]["version"] == expected_version,
+          "actual_bootstrap_distribution_identity")
+     name, version, _, tags = parse_wheel_filename(Path(record["path"]).name)
++    metadata_tags = expanded_wheel_tags(record["wheel"]["tags"], parse_tag)
++    runtime_tags = set(sys_tags())
++    need(0 < len(runtime_tags) <= 4096, "bounded_bootstrap_runtime_tags")
++    work["bootstrap_tag_check"] = {
++        "filename": Path(record["path"]).name,
++        "filename_tags": sorted(str(x) for x in tags),
++        "metadata_tags": sorted(str(x) for x in metadata_tags),
++        "runtime_matches": sorted(str(x) for x in tags & runtime_tags),
++        "complete": False}
+     need(normalized(name) == "pip" and str(version) == expected_version
+-         and {str(x) for x in tags} == set(record["wheel"]["tags"])
+-         and bool(tags & set(sys_tags())), "actual_bootstrap_wheel_tags")
++         and tags == metadata_tags
++         and bool(tags & runtime_tags), "actual_bootstrap_wheel_tags")
++    work["bootstrap_tag_check"]["complete"] = True
+     specifier = record["metadata"]["requires_python"]
+     need(specifier is None or environment["python_full_version"] in SpecifierSet(specifier),
+          "bootstrap_requires_python")

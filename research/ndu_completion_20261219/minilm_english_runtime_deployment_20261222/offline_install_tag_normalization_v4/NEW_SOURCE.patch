@@ -1,0 +1,149 @@
+--- /dev/null
++++ b/producer/source/ACQUISITION_SOURCE_FREEZE.json
+@@ -0,0 +1,74 @@
++{
++  "schema": "hepta.minilm.continued-deployment-source-freeze.v1",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v3",
++  "files": {
++    "run_minilm_continued.py": {
++      "bytes": 67447,
++      "sha256": "2763a1661a62505ca51debb0b44d07a90626a89681c8b7ab399db09a37cfc659"
++    },
++    "deploy_network.py": {
++      "bytes": 14518,
++      "sha256": "8c4a5096ec4a1f3602a0c0e89be0a760f68414d9fd49b996f54fd80ccaf73faf"
++    },
++    "deploy_wheels.py": {
++      "bytes": 12494,
++      "sha256": "377c33ad9a002fd8b078cc47a7394ff5571e2293d49485bfa00eda7e42e0ec42"
++    },
++    "deploy_support.py": {
++      "bytes": 11019,
++      "sha256": "35ab623ee3fe104eebaf014db39b5045bc208022223c55a8cdb1e4f33e30085b"
++    },
++    "inspect_minilm_install.py": {
++      "bytes": 2862,
++      "sha256": "2173bb95d9f8e8b8a0ee8ce3dfd91199d5e4618054c05761628aece32e2c5224"
++    },
++    "byte_inputs.py": {
++      "bytes": 9429,
++      "sha256": "7184de7a540fd43cf6af790043bfd662cf6c7e6fd736ea3248ce09fbd5b081cf"
++    },
++    "owned_command.py": {
++      "bytes": 18154,
++      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
++    },
++    "WHEEL_INPUTS.json": {
++      "bytes": 10065,
++      "sha256": "382045b7e492235024ed9553d51503525b71720a6ce1a43a3c84aeab8850d6d6"
++    },
++    "DEPENDENCY_GRAPH.json": {
++      "bytes": 7240,
++      "sha256": "28faa1449231b3ccb35d1169e839b58c118712b1cfe4dad33499a6dbf7d8fae3"
++    },
++    "requirements-cp314.lock": {
++      "bytes": 2140,
++      "sha256": "a31d47bfa8735b02cbd4b12cae78d9d175bdc4ce859766d345de2ca0e3600a7c"
++    },
++    "MODEL_SOURCE.json": {
++      "bytes": 2151,
++      "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279"
++    },
++    "LEGACY_SOURCE_FREEZE.json": {
++      "bytes": 2015,
++      "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb"
++    },
++    "ORT_SOURCE_FREEZE.json": {
++      "bytes": 1288,
++      "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
++    },
++    "OWNER_RUNTIME.json": {
++      "bytes": 2872,
++      "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
++    },
++    "RESOLVED_INPUTS.original.json": {
++      "bytes": 7934,
++      "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
++    },
++    "FAILED_STAGE_SOURCE_FREEZE.json": {
++      "bytes": 2290,
++      "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
++    },
++    "REDIRECT_OBSERVATION.json": {
++      "bytes": 3821,
++      "sha256": "7fe119b89b063a6e27feef721034b2fe06e0988c660fc196ac194f7d409e42aa"
++    }
++  }
++}
+--- /dev/null
++++ b/producer/source/FAILED_INSTALL_BINDING.json
+@@ -0,0 +1,69 @@
++{
++  "schema": "hepta.minilm.retained-install-failure.v1",
++  "accepted_by_Root": true,
++  "H": {
++    "job_id": "1a2b36e2c91-d253-320bf",
++    "request_digest": "2dcb9e8b9a33da150a98abed26f12357f0febc65306a150bb177e9ef84885d96",
++    "exit_code": 1,
++    "complete": true,
++    "durable": true,
++    "terminal": true,
++    "stdout_eof": true,
++    "stderr_eof": true,
++    "cancelled": false,
++    "timed_out": false
++  },
++  "publication": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
++  "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/",
++  "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v3",
++  "authorization": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v3/AUTH.install.json",
++  "result_pin": {
++    "bytes": 717510,
++    "sha256": "2c072b3d64d279398e3917bd4f43cd4d9986b44939e82c7f909d799a2fadeff0"
++  },
++  "manifest_pin": {
++    "bytes": 304,
++    "sha256": "482ee6d025d119caf1dcd0c58bcdfc7f2d15915240db70bb875b85f236462c14"
++  },
++  "resolved_inputs_pin": {
++    "bytes": 7934,
++    "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
++  },
++  "auth_pin": {
++    "bytes": 9278,
++    "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"
++  },
++  "acquisition_source_freeze": {
++    "bytes": 2594,
++    "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
++  },
++  "first_error": {
++    "message": "actual_filename_wheel_tag_compatibility",
++    "type": "RuntimeError"
++  },
++  "commands": 0,
++  "install_completed": false,
++  "numeric_forward_calls": 0,
++  "Root_review": {
++    "name": "ROOT_REVIEW.json",
++    "blob": "84a07f09bebe218a48304a40f00029cb87776c31",
++    "bytes": 2865,
++    "sha256": "3d673b747e5305d019d686a2496a4a66e4c0a3edddc1a1d90576c5a43a5c3d60",
++    "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/actual/ROOT_REVIEW.json",
++    "ref": "18012fbb5b1c56f82fcef99283df4b85ab7e8217"
++  },
++  "original_H_status": {
++    "name": "ORIGINAL_H_STATUS.json",
++    "blob": "7bc9845eb46eb68eea21df81a68e2bba112d175a",
++    "bytes": 557,
++    "sha256": "e508d30273777d0ab0a96af486cde006672bece6299d1b7ef6f5bf44c241cdbb"
++  },
++  "original_H_read": {
++    "name": "ORIGINAL_H_READ.json",
++    "blob": "718cfc4da0a090a1c64af088eca722e708b3e4cc",
++    "bytes": 880,
++    "sha256": "fe16e9e76b4865dc33a493514da339e52c6e1481bd0b13d5ea4d20c65d9ffbc8"
++  },
++  "venv_absence": "Not inferred from the old H. New live lexists(venv_v1)==false is mandatory before wheel work and again immediately before bootstrap.",
++  "old_artifacts_after": null
++}
