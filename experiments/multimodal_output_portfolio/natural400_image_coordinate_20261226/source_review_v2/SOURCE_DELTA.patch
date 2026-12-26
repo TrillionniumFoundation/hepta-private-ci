@@ -1,0 +1,2641 @@
+--- /dev/null
++++ b/science/ENVIRONMENT_LOCK.json
+@@ -0,0 +1,37 @@
++{
++  "schema": "hepta.natural400.environment-lock.v1",
++  "python": {
++    "bytes": 7477160,
++    "path": "/usr/bin/python3.14",
++    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
++  },
++  "version": "3.14.4",
++  "implementation": "CPython",
++  "system": "Linux",
++  "machine": "x86_64",
++  "byteorder": "little",
++  "numpy_version": "2.3.5",
++  "numpy_origin": "/usr/lib/python3/dist-packages/numpy/__init__.py",
++  "numpy_loader": "_frozen_importlib_external.SourceFileLoader",
++  "dependency_files": {
++    "numpy/__init__.py": {
++      "bytes": 25919,
++      "path": "/usr/lib/python3/dist-packages/numpy/__init__.py",
++      "sha256": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38"
++    },
++    "numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so": {
++      "bytes": 9270336,
++      "path": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
++      "sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102"
++    }
++  },
++  "provenance": {
++    "source_only_metadata_probe": "natural400 environment metadata v2",
++    "job_id": "1a2b0a29107-d253-2c375",
++    "stdout_bytes": 1583,
++    "stdout_sha256": "04a5c72c66cf178edaffb81f0d089a6d93df2b21f5a8b8dc64420da9d2d75115",
++    "distribution_record_files": null,
++    "initial_metadata_probe_failed_before_model_or_numpy_import": true
++  },
++  "scope": "The executable, NumPy version/origin and two selected package files are frozen. All actually loaded native libraries and NumPy source files are recorded before and after qualification; this is not a claim to have pre-hashed the complete operating system."
++}
+--- a/science/QUALIFICATION_PLAN_DRAFT.json
++++ b/science/QUALIFICATION_PLAN_DRAFT.json
+@@ -1,44 +1,103 @@
+ {
+-  "schema": "natural400.multi-image-coordinate.qualification-plan.draft.v1",
+-  "status": "Source-only acceptance design; none of these cases has executed",
+-  "no_bank_no_model_no_exp_or_log_for_interval_tests": true,
+-  "groups": [
+-    {
+-      "id": "Q01",
+-      "scope": "Exact x=0 gives[1,1], both integer division directions and complete68-division prefix"
+-    },
+-    {
+-      "id": "Q02",
+-      "scope": "Positive/negative endpoint and rational arguments: replay saved divmod identities, recurrence inequalities and outward reciprocal algebra; do not label a floating reference as a proof"
+-    },
+-    {
+-      "id": "Q03",
+-      "scope": "Range and original/formed Fraction bit caps reject before arithmetic; signed endpoints are retained without clamping"
+-    },
+-    {
+-      "id": "Q04",
+-      "scope": "Controlled check/retain failures preserve actual attempted and returned integer prefixes and never certify"
+-    },
+-    {
+-      "id": "Q05",
+-      "scope": "Independent incumbent/current/historical vectors plus exact fixed baseline word; failed or overlapping interval gates keep incumbent"
+-    },
+-    {
+-      "id": "Q06",
+-      "scope": "All1025 ordered proposal rows required; absent/duplicate/changed law-owner/changed fee and output types reject; ties prefer incumbent then coordinate and code"
+-    },
+-    {
+-      "id": "Q07",
+-      "scope": "Actual unchanged original head/codec owner gate for each chosen code, only17 words editable, all other outputs and states identical; this requires a later separately frozen execution closure"
+-    },
+-    {
+-      "id": "Q08",
+-      "scope": "Finalization/first-failure/capacity checks under future bounded runner; failed archive never authorizes adoption"
+-    }
++  "schema": "natural400.image-interval.fixed-qualification-plan.v2",
++  "status": "Complete pure qualification source, not executed or resource admitted",
++  "source_old_draft_preserved": "d1da9a529c30b707d936523edec9d95a430d0381",
++  "runtime_entry": "qualify_image_intervals.run_fixed_cases(keep=durable_typed_callback, check=bounded_deadline_callback, state={})",
++  "case_order": [
++    "E01_zero",
++    "E02_plus_four",
++    "E03_minus_four",
++    "E04_plus_third",
++    "E05_minus_third",
++    "G01_three_bounds_certified",
++    "G02_intervals_overlap_keep_incumbent",
++    "G03_original_real_law_is_stronger",
++    "G04_original_word_threshold_is_stronger",
++    "R01_non_fraction",
++    "R02_above_plus_four",
++    "R03_below_minus_four",
++    "R04_original_denominator_257_bits",
++    "R05_formed_argument_overflow",
++    "F01_complete_prefix_unacknowledged",
++    "F02_deadline_partial_prefix",
++    "F03_primary_survives_secondary_retainer",
++    "F04_final_gate_not_acknowledged"
+   ],
+-  "notes": [
+-    "Exact fixture values and call counts must be fixed in the subsequent executable qualification before any new science.",
+-    "This document is not a claim that the current constant-v2 seven cases cover these added modules.",
+-    "The integer interval algorithm may be statically proved without executing an exponential; runtime correctness and resource costs still require its own fixed qualifier."
++  "reference": "Original independent exact degree64 Fraction helper9940b9c7, five fixed inputs only; no exp/log/F64 reference",
++  "expected": {
++    "cases": 18,
++    "complete_case_returns": 9,
++    "expected_admission_failures": 5,
++    "expected_callback_failures": 4,
++    "direct_exp_invocations": 12,
++    "direct_exp_returns": 5,
++    "gate_invocations": 6,
++    "gate_returns": 4,
++    "reference_calls": 5,
++    "reference_returns": 5,
++    "dyadic_prefixes": 138,
++    "complete_math_answers_in_prefixes": 136,
++    "partial_math_prefixes": 2,
++    "aggregate_prefixes": 6,
++    "directed_divisions_attempted": 9428,
++    "directed_divisions_returned": 9428,
++    "series_stages_returned": 4354,
++    "nested_enclosures_requested": 131,
++    "nested_enclosures_returned": 130,
++    "all_enclosure_entries_derived": 143,
++    "all_enclosure_returns_derived": 135,
++    "keep_calls_before_summary": 199,
++    "keep_calls_after_final_assertion": 201
++  },
++  "explicit_count_scope": "Integer division and loop-prefix counts are not a count of all Python integer/Fraction primitive operations. Nested enclosure entries come from actual retained gate requested/completed fields.",
++  "no_old_replays": true,
++  "math_exp_calls": 0,
++  "math_log_calls": 0,
++  "bank_reads": 0,
++  "codec_calls": 0,
++  "model_calls": 0,
++  "durable_boundary": "Each source prefix and complete returned case record is passed to the original typed durable keeper before qualifier assertions. Expected callback failures are explicitly injected after the outer keeper has saved that prefix. They are not claims about actual filesystem fsync failure.",
++  "first_unexpected_failure": "Stop and preserve original prefix; no parameter change or automatic retry; final process/archive required before passed result use",
++  "future_pure_resource_proposal": {
++    "work_seconds": 60,
++    "child_wait_seconds": 120,
++    "outer_deadline_seconds": 180,
++    "normal_operator_seconds": 210,
++    "cpu_percent": 100,
++    "memory_bytes": 1073741824,
++    "nice": 15,
++    "child_limits": {
++      "RLIMIT_CPU": [
++        75,
++        90
++      ],
++      "RLIMIT_AS": [
++        1073741824,
++        1073741824
++      ],
++      "RLIMIT_FSIZE": [
++        268435456,
++        268435456
++      ],
++      "RLIMIT_CORE": [
++        0,
++        0
++      ]
++    },
++    "raw_cap": 67108864,
++    "archive_cap": 134217728,
++    "outer_archive_cap": 268435456,
++    "min_new_free_disk": 536870912,
++    "four_thread_vars_one": true,
++    "parent_IO_and_scheduling_not_hard_realtime": true,
++    "status": "Source contract only; not allocated. The1GiB limit includes the unchanged NumPy-dependent typed retention helper. No models or NumPy numerical arrays are created by the qualifier."
++  },
++  "full_natural_runtime_not_covered": [
++    "Selected-owner restoration",
++    "Original C versus selected baseline and target order",
++    "Coordinate-J actual owner factory and codec reachability",
++    "Unselected full state/parameter/payload byte comparisons",
++    "Complete raw-byte capacity",
++    "HIA fixed-point ABI or multi-precision machine execution"
+   ]
+ }
+--- /dev/null
++++ b/science/QUALIFICATION_PROTOCOL.json
+@@ -0,0 +1,86 @@
++{
++  "schema": "natural400.image-interval.actual-protocol.v1",
++  "status": "Unexecuted first pure qualification source",
++  "resources": {
++    "work_seconds": 60,
++    "child_wait_seconds": 120,
++    "outer_deadline_seconds": 180,
++    "normal_operator_seconds": 210,
++    "cpu_percent": 100,
++    "memory_bytes": 1073741824,
++    "nice": 15,
++    "child_limits": {
++      "RLIMIT_CPU": [
++        75,
++        90
++      ],
++      "RLIMIT_AS": [
++        1073741824,
++        1073741824
++      ],
++      "RLIMIT_FSIZE": [
++        268435456,
++        268435456
++      ],
++      "RLIMIT_CORE": [
++        0,
++        0
++      ]
++    },
++    "raw_cap": 67108864,
++    "archive_cap": 134217728,
++    "outer_archive_cap": 268435456,
++    "min_new_free_disk": 536870912,
++    "four_thread_vars_one": true,
++    "parent_IO_and_scheduling_not_hard_realtime": true
++  },
++  "qualified_imports": [
++    "n4_fraction",
++    "n4_return_pack",
++    "n4_retention",
++    "n4_return_reader",
++    "image_coordinate_exact_gate",
++    "reference_exp64",
++    "qualification_support",
++    "qualification_exp_cases",
++    "qualification_gate_cases",
++    "qualification_failure_cases",
++    "qualify_image_intervals"
++  ],
++  "entry": "run_interval_qualification.py",
++  "case_names": [
++    "E01_zero",
++    "E02_plus_four",
++    "E03_minus_four",
++    "E04_plus_third",
++    "E05_minus_third",
++    "G01_three_bounds_certified",
++    "G02_intervals_overlap_keep_incumbent",
++    "G03_original_real_law_is_stronger",
++    "G04_original_word_threshold_is_stronger",
++    "R01_non_fraction",
++    "R02_above_plus_four",
++    "R03_below_minus_four",
++    "R04_original_denominator_257_bits",
++    "R05_formed_argument_overflow",
++    "F01_complete_prefix_unacknowledged",
++    "F02_deadline_partial_prefix",
++    "F03_primary_survives_secondary_retainer",
++    "F04_final_gate_not_acknowledged"
++  ],
++  "case_count": 18,
++  "mathematical_scope": "Python bounded integers/Fraction; no HIA multi-precision implementation, no certified natural model or codec",
++  "baseline_words_and_observed_datasets_used": 0,
++  "all_scientific_fixtures_are_fixed_synthetic_rationals": true,
++  "fixed_dyadic_math_source_unchanged_from_draft_v1": true,
++  "source_private_or_original_bank_bytes": 0,
++  "required_actual_keeper_calls": 201,
++  "complete_typed_readbacks": 202,
++  "expected_refusals": {
++    "admission": 5,
++    "injected_callbacks": 4
++  },
++  "preservation": "All prefix callbacks and case-return records are durable before assertions. Unexpected failure stops first attempt; no retry or new key. Outer actual terminal/exit/archive remain mandatory.",
++  "dependency_scope": "Unchanged original typed-frame/streaming-archive/runtime/environment helpers. NumPy import is solely for shared typed retention; no physical/head numerical imports.",
++  "selected_owner_recovery_and_multi_coordinate_bank_runner": "Not included or admitted by this pure qualification"
++}
+--- a/science/README_ZH.md
++++ b/science/README_ZH.md
+@@ -20,3 +20,18 @@
+ 5. 原constant-v2源码、负结果、任何失败和旧预算不改。所有新增实际工作另计，不重放旧资格。
+ 
+ 已有常数v2源发布commit：e53ea83617528d1641c59ed4a9a05eb4bdb0c3a8。原完整packet f4a4d79a9faa2ed5ec63d4e5c243cc42740f49a1及handoff21f2d1c3735b6d33c6c08a6ba4f2788e00887c39保留。本草案坐标/步数早于新RESULT读取固定；不根据eval或新实跑结果改变候选集。
++
++
++## r2 固定纯资格入口（仍未执行）
++
++新增18组完整可调用资格、独立有理数degree64参考、受限child及单次outer。原三份数值模块逐字保留；仅THEORY修正512bit保护口径、明确父接口适配和回退。它不启动后续自然pilot。
++
++根完成真实Git publication后，唯一CLI由执行目录PLAN_FIXED绑定：
++
++`/usr/bin/python3.14 -I -S -B execution/supervise.py --commit <真实publishedcommit> --executor-manifest <新清单SHA> --publication <真实publication回执> --output /home/qian-qi/work/ndu-natural400-image-interval-29c21622-20261226-v1/first_qualification_v1`
++
++outer会用-I -B启动实际child，以允许原NumPy-dependent typed retainer，4线程变量固定1；纯资格本身不用NumPy数组或数值模型。1CPU/1GiB、60秒cooperative、120秒child wait、180秒outer预算、210秒normal operator、64MiB raw/128MiB science ZIP/256MiB outer ZIP。此完整合同尚未分配或执行。首次任何未知/失败保留原key/目录，不换名重跑。
++
++固定18组计划9428个定向整数除法返回、4354个series stage、138个dyadic前缀和6个gate汇总前缀；135个enclosure正常返回与136个已算完整答案前缀不同（含1个retainer中断）。五个入站拒绝与四个回调注入均单列。201次资格keep之后实际child另存完整返回并批量读回202份；不通过重复扫描每个capture制造O(n²)代价。
++
++新增纯组未运行，不替代原7常数码资格、实际codec、selected-owner恢复、全8模型或HIA ABI资格。当前完整多坐标自然运行器尚未交付；不得把本纯入口当作它。
+--- a/science/SOURCE_MANIFEST.json
++++ b/science/SOURCE_MANIFEST.json
+@@ -1,47 +1,109 @@
+ {
+-  "schema": "natural400.multi-image-coordinate.source-manifest.draft.v1",
+-  "status": "Unexecuted source and proof draft, no AST or import",
+-  "parent_constant_source_commit": "e53ea83617528d1641c59ed4a9a05eb4bdb0c3a8",
+-  "constant_source_packet": "f4a4d79a9faa2ed5ec63d4e5c243cc42740f49a1",
+-  "files": [
+-    {
+-      "path": "image_coordinate_proposal.py",
++  "schema": "natural400.image-interval.source-manifest.v1",
++  "files": {
++    "image_coordinate_proposal.py": {
+       "bytes": 6708,
+       "sha256": "fd10f0503dfd086ff046cc0ecf881cd5f55282d194b27623b12ec1d79a080d23"
+     },
+-    {
+-      "path": "image_coordinate_exact_gate.py",
++    "image_coordinate_exact_gate.py": {
+       "bytes": 9022,
+       "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e"
+     },
+-    {
+-      "path": "constant_image_proposal.py",
++    "constant_image_proposal.py": {
+       "bytes": 8174,
+       "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844"
+     },
+-    {
+-      "path": "THEORY_ZH.md",
+-      "bytes": 9086,
+-      "sha256": "e362c1970f463bf8feace4843fad37175e247e61ff7d72a1b55d8f4c2bdcbbb0"
++    "THEORY_ZH.md": {
++      "bytes": 11290,
++      "sha256": "e7b655ebbd2baf8092a9318bf1ff9e4417f5c720c6f5a8bc91db031564344a30"
+     },
+-    {
+-      "path": "PROTOCOL_DRAFT.json",
++    "PROTOCOL_DRAFT.json": {
+       "bytes": 2667,
+       "sha256": "0570001cbaeb623ad50fdd8f888a69364270bc8268e0d4c50d8434c8df9c913a"
+     },
+-    {
+-      "path": "QUALIFICATION_PLAN_DRAFT.json",
+-      "bytes": 2141,
+-      "sha256": "9d06b5afed4b77419e1927f324a7b91425b79590693ddc3de354b76da2ad95e7"
++    "QUALIFICATION_PLAN_DRAFT.json": {
++      "bytes": 4035,
++      "sha256": "b5c60fae58b36b7eca66411c139e21fb2d3583b87ccd185f13225d23f36d75c3"
+     },
+-    {
+-      "path": "README_ZH.md",
+-      "bytes": 2296,
+-      "sha256": "3cddc8fa537adc4054c54889fedc26a7feef9a209919f2caf99cc94fa3cdfddd"
++    "README_ZH.md": {
++      "bytes": 3929,
++      "sha256": "4de0645ac4273c8fc8ec572df1423229438b8604018dbe16a67da138e9f22231"
++    },
++    "reference_exp64.py": {
++      "bytes": 998,
++      "sha256": "234e1cbd9c82c4b673df5663adf0ca68e55acee410c480e6a7875c0ad00ccf70"
++    },
++    "qualification_support.py": {
++      "bytes": 4402,
++      "sha256": "1f8d471afcac19f3847e95529662cd8574b949fba8862991e1e462ff469e7347"
++    },
++    "qualification_exp_cases.py": {
++      "bytes": 3674,
++      "sha256": "a31c1a90018069c3197863fcf8eb44d24220e8e0ed567d8fc51a212253eddcdd"
++    },
++    "qualification_gate_cases.py": {
++      "bytes": 3535,
++      "sha256": "f045476f16e8017339652f77b331e243ae2ceae7b0989b9706b435cf1ae4c940"
++    },
++    "qualification_failure_cases.py": {
++      "bytes": 4082,
++      "sha256": "37a28b26dce8619ea8458f0a35119d39fabec6e43028c0877fa3307dec6ce0d5"
++    },
++    "qualify_image_intervals.py": {
++      "bytes": 5574,
++      "sha256": "c8c1be604229607571298c18135669ff7be5b6fb6bc584860ed8506bc1fb7705"
++    },
++    "run_interval_qualification.py": {
++      "bytes": 10557,
++      "sha256": "0c903ed8c40911edf358b7c20100a2245f2fb7bfe56f115222ec46394adc4701"
++    },
++    "interval_success.py": {
++      "bytes": 7083,
++      "sha256": "ff2d65b66a20dbb4ce3c70973aa0edbe16770e75f61715a7d7c17051089d88a4"
++    },
++    "n4_fraction.py": {
++      "bytes": 1613,
++      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++    },
++    "n4_return_pack.py": {
++      "bytes": 17404,
++      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++    },
++    "n4_retention.py": {
++      "bytes": 12140,
++      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++    },
++    "n4_return_reader.py": {
++      "bytes": 9391,
++      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
++    "outer_support.py": {
++      "bytes": 4986,
++      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
++    },
++    "natural400_identity.py": {
++      "bytes": 2837,
++      "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
++    },
++    "natural400_runtime.py": {
++      "bytes": 7450,
++      "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
++    },
++    "ENVIRONMENT_LOCK.json": {
++      "bytes": 1655,
++      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
++    },
++    "QUALIFICATION_PROTOCOL.json": {
++      "bytes": 2863,
++      "sha256": "1f49d4d34eb970f8f0590320a982158cbd3e262cf2b49eb532007fd30bd7959b"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 3437,
++      "sha256": "86d1d2f5bf82b6127334c9aca7236374fc30ad1c543061e6d7d5bf36aea02c29"
+     }
+-  ],
+-  "executions": 0,
+-  "bank_reads": 0,
+-  "model_calls": 0,
+-  "resource_requests": 0
++  }
+ }
+--- /dev/null
++++ b/science/SOURCE_PROVENANCE.json
+@@ -0,0 +1,102 @@
++{
++  "schema": "natural400.image-interval.source-provenance.v1",
++  "old_draft": {
++    "blob": "d1da9a529c30b707d936523edec9d95a430d0381",
++    "sha256": "2d50b4ea98335688312d6e431793544e59dc970267f87e180e04887cb1bd6a93"
++  },
++  "old_draft_independent_review": {
++    "blob": "7524505d3737dde82aaa5c2fed4d53cdeb9dc575",
++    "sha256": "f9daedd6274922dc28d812022be979753c661e309762fae2d5039142c6cadc55"
++  },
++  "unchanged_pure_numeric": [
++    {
++      "path": "image_coordinate_proposal.py",
++      "sha256": "fd10f0503dfd086ff046cc0ecf881cd5f55282d194b27623b12ec1d79a080d23",
++      "bytes": 6708
++    },
++    {
++      "path": "image_coordinate_exact_gate.py",
++      "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e",
++      "bytes": 9022
++    },
++    {
++      "path": "constant_image_proposal.py",
++      "sha256": "24d5470e9961d336b15e628be65fe29df9d82ddd93318af2baf9b22305185844",
++      "bytes": 8174
++    }
++  ],
++  "reference": {
++    "blob": "9940b9c7fa15b14f61f76eff2fdc8dda53a2d5ce",
++    "path": "reference_exp64.py",
++    "bytes": 998,
++    "sha256": "234e1cbd9c82c4b673df5663adf0ca68e55acee410c480e6a7875c0ad00ccf70",
++    "executed_by_preparation": false
++  },
++  "shared_helpers_source": {
++    "packet": "f4a4d79a9faa2ed5ec63d4e5c243cc42740f49a1",
++    "published_commit": "e53ea83617528d1641c59ed4a9a05eb4bdb0c3a8",
++    "files": [
++      {
++        "path": "n4_fraction.py",
++        "bytes": 1613,
++        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++      },
++      {
++        "path": "n4_return_pack.py",
++        "bytes": 17404,
++        "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++      },
++      {
++        "path": "n4_retention.py",
++        "bytes": 12140,
++        "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++      },
++      {
++        "path": "n4_return_reader.py",
++        "bytes": 9391,
++        "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
++      },
++      {
++        "path": "checked_io.py",
++        "bytes": 1306,
++        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++      },
++      {
++        "path": "outer_support.py",
++        "bytes": 4986,
++        "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
++      },
++      {
++        "path": "natural400_identity.py",
++        "bytes": 2837,
++        "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
++      },
++      {
++        "path": "natural400_runtime.py",
++        "bytes": 7450,
++        "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
++      },
++      {
++        "path": "ENVIRONMENT_LOCK.json",
++        "bytes": 1655,
++        "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
++      }
++    ]
++  },
++  "actual_result_read_only_locators": {
++    "constant": "6d0b292901e39ba1fd2811c0b0804249650b1e41",
++    "online": "c9de7241fe050963581ea1a815f0445521191165",
++    "transfer": "5f6825d35a7e60e528fb17f8061dccf4691c5416",
++    "new_results_used_to_choose_synthetic_matrix": false
++  },
++  "preparation": {
++    "AST": false,
++    "imports": false,
++    "qualification": false,
++    "new_h_jobs": false,
++    "bank_reads": false,
++    "models": false,
++    "refs_mutated": false
++  },
++  "scope": "Source-only candidate. New runtime envelope is pure18 qualification only, not multi-coordinate natural8 adoption or HIA machine proof."
++}
+--- a/science/THEORY_ZH.md
++++ b/science/THEORY_ZH.md
+@@ -61,8 +61,14 @@
+ 
+ 覆盖从第33项起的整个正余尾。正指数区间为[L,U+R]/S，余项符号为非负。若x<0，取倒数并向外：
+ [floor(S²/(U+R)), ceil(S²/L)]/S。
+-L≥S保证分母正。x=0原算法给精确[1,1]。所有内部整数显式512bit门，当前范围下最大输入缩放位长384，递推乘积低于512；不依赖平台浮点舍入模式。
++L≥S保证分母正。x=0原算法给精确[1,1]。divide的分子和分母在每次除法前显式检查512bit；累加和最终矩门乘积依赖下面固定域的静态位宽界，不声称这些表达式也逐一调用了动态位宽guard。不依赖平台浮点舍入模式。
+ 
++### 位宽的静态界
++
++这里的degree32指常数项1加32个正阶项，共33项多项式，实际递推32轮。由tU_k≤(4/k)tU_(k−1)+1和S≥1，归纳tU_k≤S·5^k。用5<8，k≤33时tU_k<2^227。输入缩放分子最多384bit；递推乘积分子<2^357，尾项分子<2^361，倒数分子S²为257bit。分母均更小，因此所有divide输入落在512bit门内。
++
++粗略有前33项和<2^230、余尾<2^229，所以正指数上界整数<2^231；负指数界也满足该界。八行和<2^234。最终两个界整数的乘积<2^465，其余矩门乘积更小。以上是固定x域/S/32轮下的静态上界，不能推广到任意更大次数、输入域或缩放。
++
+ ### 累计舍入误差的完整范围
+ 
+ 设E0=0，并用精确实数的分析式
+@@ -102,3 +108,13 @@
+ 本静态凸性不能直接迁到递归C0。一个独立充分条件是：旧/新生成器使用完全相同的可见历史策略、转移law、偏好参数、每路径费用；每个可达叶对每个目标状态的净收益逐点非降；每个固定C0在所用域对各child值单调。则叶端的条件均值不降、指数矩不增，外部CE不降；C0的逐层单调归纳给递归NDU不降。
+ 
+ 只改善根static8的平均CE允许某些行变差，更没有验证所有动态叶，因此不足以应用此条件。共享head修改虽可不改actor/state，也会改变多个叶的硬输出；仍须逐叶证据。本文不运行动态树、C0或新控制器，不主张查询优势或全模型收敛。
++
++## 8. 运行器接线与两级回退
++
++原constant-v2的preflight/baseline_report只接受原C；新selected-owner不能冒充C传入。后续运行闭包必须先独立验证原C的真实8行law与原B字，再消费常数v2实际成功终态中selected owner的原17参数块；其当前static8是第三份独立实际结果。
++
++原materialize/change_report/candidate_report固定792，只能复用数学组件，须用预固定J的显式参数替换其坐标专属合同。每步从当前owner构造新合法owner，核全部非选中参数、原kernel、input tape、所有full state、readout和其他hard输出原字。不得用手改Tree/seal绕过真实工厂与生成器。
++
++普通已知未改善或区间重叠，是已完成合法测量后的非采用：保留当前incumbent，可产生明确的成功“无改变”终态。任何身份不符、算术越界、读取/计算/保全失败、未知操作或最终归档失败都是执行失败：本次新产生的owner均不得部署，回到运行前已授权owner，原部分结果保留。两级回退不能混为“所有异常都成功无改变”。
++
++新增纯资格只认证这些纯整数函数及规定的失败传播；它不认证原C/selected参数恢复、实际codec可达、完整自然候选运行器或新的raw-byte容量。HIA风险门的supplied fee multiplier仍由后续独立ABI/缩放合同接入；此处Python整数源不冒称HIA多精度执行。
+--- /dev/null
++++ b/science/checked_io.py
+@@ -0,0 +1,42 @@
++"""Complete create-only metadata/original writes; no numerical imports."""
++import json
++import os
++from pathlib import Path
++
++
++def write_all(fd, raw):
++    if type(raw) is not bytes:
++        raise TypeError("The complete immutable byte payload is required")
++    position = 0
++    while position < len(raw):
++        count = os.write(fd, memoryview(raw)[position:])
++        if type(count) is not int or not 0 < count <= len(raw)-position:
++            raise OSError("Invalid or zero-progress write return")
++        position += count
++
++
++def write_bytes(path, raw):
++    path = Path(path)
++    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++    try:
++        write_all(fd, raw)
++        os.fsync(fd)
++    finally:
++        os.close(fd)
++    if path.read_bytes() != raw:
++        raise OSError("The complete written bytes differ on readback")
++
++
++def write_json(path, value):
++    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+"\n").encode("utf-8")
++    write_bytes(path, raw)
++
++
++def report_error(errors, stage, error):
++    record = {"stage": stage, "type": type(error).__name__, "message": str(error)}
++    errors.append(record)
++    try:
++        write_all(2, (json.dumps({"finalization_error": record}, sort_keys=True)+"\n").encode())
++    except BaseException:
++        pass
++    return record
+--- /dev/null
++++ b/science/interval_success.py
+@@ -0,0 +1,105 @@
++"""Stdlib-only complete-result gate; does not recompute interval functions."""
++import json
++from pathlib import Path
++import zipfile
++from outer_support import record,checked_manifest,stream_record
++
++def _json(path):
++    info=record(path)
++    if info["bytes"]>16<<20: raise ValueError("Bounded retained metadata")
++    return json.loads(Path(path).read_bytes())
++
++def archive_matches(path,manifest,expected):
++    if record(path)!=expected: raise ValueError("Complete child archive bytes differ")
++    with zipfile.ZipFile(path) as z:
++        names=z.namelist()
++        if len(names)!=len(set(names)) or set(names)!=set(manifest["files"])|{"FILE_MANIFEST.json"}:
++            raise ValueError("Complete archived prefix membership")
++        for name,wanted in manifest["files"].items():
++            with z.open(name) as stream: actual=stream_record(stream)
++            if actual!=wanted: raise ValueError("Archived original differs: "+name)
++        with z.open("FILE_MANIFEST.json") as stream:
++            if stream_record(stream)!=record(Path(path).parent/"science"/"FILE_MANIFEST.json"):
++                raise ValueError("Archived manifest differs")
++
++
++def verify(root,plan,commit):
++    root=Path(root);science=root/"science";policy=plan["resources"]
++    mf=record(science/"FILE_MANIFEST.json")
++    members=checked_manifest(science,"FILE_MANIFEST.json",mf["sha256"])
++    manifest=_json(science/"FILE_MANIFEST.json")
++    result=_json(science/"RESULT.json");process=_json(science/"PROCESS.json")
++    admission=_json(science/"ADMISSION.json");receipt=_json(root/"science.RECEIPT.json")
++    before=_json(science/"ENVIRONMENT_BEFORE.json");after=_json(science/"ENVIRONMENT_AFTER.json")
++    if ({str(p.relative_to(science)) for p in science.rglob("*") if p.is_file()}
++         !=set(members)|{"FILE_MANIFEST.json"} or manifest.get("inventory_errors")!=[]):
++        raise ValueError("Complete actual science membership required")
++    if any((science/n).exists() for n in ("FAILURE.json","records/STORAGE_FAILURE.json")):
++        raise ValueError("Known failure prefix cannot pass")
++    if (result.get("schema")!=plan["result_schema"] or result.get("passed") is not True
++         or result.get("source_manifest")!=plan["source_manifest"] or result.get("published_commit")!=commit):
++        raise ValueError("Exact fixed result/source binding")
++    if (process.get("status")!="PASSED" or process.get("science_returned_passed") is not True
++         or process.get("error","missing") is not None or process.get("finalization_errors")!=[]
++         or receipt.get("passed") is not True or receipt.get("process")!=process
++         or receipt.get("finalization_errors")!=[]
++         or receipt.get("archive",{}).get("preservation_passed") is not True
++         or receipt["archive"].get("within_fixed_cap") is not True
++         or receipt["archive"].get("full_member_sha_and_eof_crc_checked") is not True):
++        raise ValueError("Independent finalization/archive failure cannot be called passed")
++    archive_matches(root/"science.original.zip",manifest,receipt["archive"]["archive_record"])
++    if (record(root/"science.original.zip")["bytes"]>policy["archive_cap"]
++         or admission.get("profile")!="pure_exact_interval18"
++         or admission.get("source_manifest")!=plan["source_manifest"]
++         or admission.get("published_commit")!=commit
++         or admission.get("limits",{}).get("actual_limits")!=policy["child_limits"]
++         or admission["limits"].get("requested_limits")!=policy["child_limits"]
++         or len(admission["limits"].get("affinity_after",[]))!=1):
++        raise ValueError("Actual fixed pure source/resource admission differs")
++    if (before.get("runtime_job_id")!=admission.get("runtime_job_id")
++         or after.get("runtime_job_id")!=before.get("runtime_job_id")
++         or after.get("all_before_files_unchanged") is not True
++         or len(before.get("process",{}).get("affinity",[]))!=1
++         or before["process"]["affinity"]!=after.get("process",{}).get("affinity")
++         or before["process"].get("nice")!=15 or after["process"].get("nice")!=15
++         or result.get("environment_lock")!=plan["environment_lock"]):
++        raise ValueError("Same actual process/environment continuity")
++    if result.get("setup_actual")!=plan["expected_setup"] or process.get("setup_actual")!=plan["expected_setup"]:
++        raise ValueError("Unique actual qualification setup")
++    rows=result.get("cases")
++    if (type(rows) is not list or [r.get("case") for r in rows]!=plan["case_names"]
++         or any(r.get("passed") is not True or r.get("matched_error") is not True
++                or not r.get("checks") or not all(v is True for v in r["checks"].values()) for r in rows)):
++        raise ValueError("All fixed18 cases and preserved expected failures required")
++    expected=plan["expected_counts"];actual=result.get("actual",{})
++    if (result.get("expected")!=expected
++         or set(actual)!=set(expected)-{"keep_calls_after_final_assertion"}
++         or any(type(actual[k]) is not int or actual[k]!=v for k,v in expected.items()
++                if k!="keep_calls_after_final_assertion")
++         or result.get("final_keep_requested")!=201 or result.get("final_keep_returned")!=201):
++        raise ValueError("Actual whole-prefix operation counts differ")
++    if result.get("expected_admission_errors")!=5 or result.get("expected_injected_callback_errors")!=4:
++        raise ValueError("Expected rejection and injection scopes differ")
++    for field in ("math_exp_calls","math_log_calls","model_calls","bank_reads","head_or_codec_calls"):
++        if type(result.get(field)) is not int or result[field]!=0:
++            raise ValueError("Forbidden pure qualification work: "+field)
++    if result.get("adoption") is not False:
++        raise ValueError("No owner adoption in pure qualification")
++    observed=result.get("observed_state",{})
++    if (process.get("actual_counts")!=observed or observed.get("qualified_passed") is not True
++         or observed.get("keep_requested")!=201 or observed.get("keep_returned")!=201
++         or observed.get("completed_case_invocations")!=18
++         or observed.get("returned_case_invocations")!=9
++         or observed.get("failed_case_invocations")!=9
++         or observed.get("retained_prefixes")!=144
++         or observed.get("complete_actual_counts")!=actual):
++        raise ValueError("Complete actual state/cost continuity")
++    readbacks=result.get("complete_typed_readbacks")
++    if (type(readbacks) is not list or len(readbacks)!=202
++         or len({v.get("name") for v in readbacks})!=202
++         or "complete_qualification_return" not in {v["name"] for v in readbacks}
++         or any(v.get("arrays")!=0 or v.get("byte_values")!=0 for v in readbacks)):
++        raise ValueError("Every original typed pure return must be read back")
++    return {"result":result,"process":process,"admission":admission,"receipt":receipt,
++            "science_file_manifest":mf,"archive_sha_and_eof_crc_rechecked":True,
++            "scope":"Stored counts/identities and complete original archive, no arithmetic or model replay"}
+--- /dev/null
++++ b/science/n4_fraction.py
+@@ -0,0 +1,37 @@
++"""Canonical exact Fraction words for the independent aggregate profile."""
++from fractions import Fraction
++import math
++import re
++
++BITS = 4096
++NUM = re.compile(r"(?:0|-?[1-9][0-9]*)\Z")
++DEN = re.compile(r"[1-9][0-9]*\Z")
++FIELDS = {"fraction_numerator_decimal", "fraction_denominator_decimal"}
++
++
++def encode(value):
++    if type(value) is not Fraction:
++        raise TypeError("Only exact Fraction values, not subclasses")
++    n, d = value.numerator, value.denominator
++    if (d <= 0 or abs(n).bit_length() > BITS or d.bit_length() > BITS
++            or math.gcd(n, d) != 1 or (n == 0 and d != 1)):
++        raise ValueError("Fraction domain, bit bound or canonical form differs")
++    return {"fraction_numerator_decimal": str(n),
++            "fraction_denominator_decimal": str(d)}
++
++
++def decode(words):
++    if type(words) is not dict or set(words) != FIELDS:
++        raise ValueError("Complete exact Fraction words required")
++    ns, ds = words["fraction_numerator_decimal"], words["fraction_denominator_decimal"]
++    if (type(ns) is not str or type(ds) is not str or len(ns) > 1235 or len(ds) > 1234
++            or NUM.fullmatch(ns) is None or DEN.fullmatch(ds) is None):
++        raise ValueError("Canonical bounded decimal integers required")
++    n, d = int(ns), int(ds)
++    if (abs(n).bit_length() > BITS or d.bit_length() > BITS
++            or math.gcd(n, d) != 1 or (n == 0 and d != 1)):
++        raise ValueError("Fraction canonical or 4096-bit bound differs")
++    result = Fraction(n, d)
++    if encode(result) != words:
++        raise ValueError("Fraction words changed during reconstruction")
++    return result
+--- /dev/null
++++ b/science/n4_retention.py
+@@ -0,0 +1,251 @@
++"""Aggregate append retention: complete original words before caller assertions."""
++from dataclasses import fields, is_dataclass
++from fractions import Fraction
++import hashlib
++import io
++import os
++from pathlib import Path
++import struct
++import time
++from types import ModuleType
++import numpy as np
++import n4_fraction
++from n4_return_pack import (
++    CAPTURE, EVENT, FILE, MAX_CAPTURES, MAX_RECORDS, MAX_TOTAL_RECORDS,
++    FrameLog, admit_name, compact, content_key)
++
++TAIL_EVENT_RESERVE = 1 << 20
++
++
++def write_complete(path, raw):
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++    failure = None
++    try:
++        view = memoryview(raw)
++        while view:
++            n = os.write(fd, view)
++            if type(n) is not int or not 0 < n <= len(view):
++                raise OSError("Non-progressing or invalid metadata write")
++            view = view[n:]
++        os.fsync(fd)
++    except BaseException as error:
++        failure = error
++    finally:
++        try: os.close(fd)
++        except BaseException as error:
++            if failure is None: failure = error
++    if failure is not None:
++        raise failure
++    if path.read_bytes() != raw:
++        raise OSError("Metadata bytes failed readback")
++
++
++def encoded(value):
++    return compact(value)
++
++
++class Store:
++    def __init__(self, root, *, seconds=90.0, raw_cap=256 << 20):
++        if type(raw_cap) is not int or not 1 <= raw_cap <= 3 << 30:
++            raise ValueError("Declared raw cap must be between one byte and 3 GiB")
++        if type(seconds) not in (int, float) or not 0 < seconds <= 3600:
++            raise ValueError("Positive bounded cooperative seconds required")
++        self.root = Path(root)
++        self.root.mkdir(parents=True, exist_ok=False)
++        self.deadline = time.monotonic() + seconds
++        self.cap = raw_cap
++        self.sequence = self.capture_sequence = self.captures_retained = 0
++        self.records = {}
++        self.names = set()
++        self.last_return_sha256 = None
++        self.failed = False
++        self.failure_retention_errors = []
++        self.writer = FrameLog(self.root / FILE)
++        self.bytes = self.writer.written
++        self.tail_event_bytes = 0
++
++    def _refresh(self):
++        self.bytes = max(self.writer.written, (self.root / FILE).stat().st_size)
++
++    def gate(self):
++        if (self.failed or self.writer.poisoned or self.writer.closed
++                or time.monotonic() >= self.deadline or self.bytes >= self.cap):
++            raise RuntimeError("Cooperative or failed-storage boundary before next operation")
++
++    def _failure(self, stage, name, completed_call, error):
++        self.failed = True
++        try: self._refresh()
++        except BaseException as secondary:
++            self.failure_retention_errors.append({"stage": "size", "error": repr(secondary)})
++        row = {"schema": "hepta.natural400.aggregate-storage-failure.v2",
++               "stage": stage, "name": name, "capture_sequence": self.capture_sequence,
++               "computation_returned": completed_call,
++               "capture_retained_acknowledged": self.captures_retained,
++               "error": {"type": type(error).__name__, "message": str(error)},
++               "frame_poisoned": self.writer.poisoned, "physical_bytes_observed": self.bytes,
++               "last_return_sha256": self.last_return_sha256,
++               "frame_fsync_attempted": self.writer.sync_attempts,
++               "frame_fsync_returned": self.writer.sync_returned,
++               "acknowledged_frames": self.writer.frames_acknowledged}
++        try:
++            path = self.root / "STORAGE_FAILURE.json"
++            if not path.exists():
++                write_complete(path, compact(row))
++        except BaseException as secondary:
++            self.failure_retention_errors.append({"stage": "failure_marker", "error": repr(secondary)})
++
++    def event(self, tag, data):
++        if type(tag) is not str or not tag or len(tag) > 256:
++            raise ValueError("Bounded event tag required")
++        self.sequence += 1
++        begin = {"event_sequence": self.sequence, "tag": tag, "data": data}
++        estimate = len(compact(begin)) + 4096
++        if self.bytes >= self.cap and self.tail_event_bytes + estimate > TAIL_EVENT_RESERVE:
++            raise RuntimeError("Post-cap event reserve exhausted")
++        before = self.writer.written
++        try:
++            self.writer.begin(EVENT, begin)
++            self.writer.finish({"schema": "hepta.natural400.event-commit.v2",
++                                "status": "complete", "event_sequence": self.sequence})
++        except BaseException as error:
++            self._failure("event", tag, None, error)
++            raise
++        finally:
++            self._refresh()
++        if self.bytes > self.cap:
++            self.tail_event_bytes += self.bytes - max(before, self.cap)
++            if before < self.cap:
++                self.failed = True
++                raise RuntimeError("Event retained but raw cap crossed before the next operation")
++
++    def capture(self, name, value, *, completed_call=None):
++        admit_name(name)
++        if self.failed or name in self.names or self.capture_sequence >= MAX_CAPTURES:
++            raise RuntimeError("Failed store, duplicate name or capture-count bound")
++        wall, cpu = time.monotonic(), time.process_time()
++        self.capture_sequence += 1
++        self.names.add(name)
++        begin = {"capture_sequence": self.capture_sequence, "name": name,
++                 "computation_returned": completed_call,
++                 "role": "actual_capture_begin_not_a_success_ack"}
++        pending, seen, nodes = {}, {}, []
++        array_count = reused = 0
++        array_keys = set()
++
++        def intern(kind, raw):
++            nonlocal reused
++            key = content_key(kind, raw)
++            prior = pending.get(key, self.records.get(key))
++            if prior is not None:
++                if prior != len(raw):
++                    raise OSError("Content identity has inconsistent length")
++                reused += 1
++            else:
++                if len(self.records) + len(pending) >= MAX_TOTAL_RECORDS:
++                    raise ValueError("Total content-index bound exceeded")
++                self.writer.append(kind, raw)
++                pending[key] = len(raw)
++            return key
++
++        def walk(x, depth=0):
++            nonlocal array_count
++            if depth > 256:
++                raise ValueError("Typed graph recursion bound")
++            if type(x) is Fraction:
++                return n4_fraction.encode(x)
++            if isinstance(x, Fraction):
++                raise TypeError("Fraction subclasses cannot be retained")
++            if x is None or type(x) in (str, bool, int):
++                return x
++            if type(x) is bytes:
++                return {"python_bytes": intern("bytes", x), "length": len(x)}
++            if type(x) is float:
++                return {"python_float_hex": x.hex(),
++                        "ieee754_le_hex": struct.pack("<d", x).hex()}
++            if isinstance(x, ModuleType):
++                filename = getattr(x, "__file__", None)
++                return {"module": x.__name__, "source_file": filename,
++                        "sha256": None if filename is None else
++                        hashlib.sha256(Path(filename).read_bytes()).hexdigest()}
++            if isinstance(x, np.generic):
++                if x.dtype.hasobject or x.dtype.fields is not None:
++                    raise TypeError("Object/structured NumPy scalar outside this profile")
++                return {"numpy_scalar_dtype": x.dtype.str, "raw_hex": x.tobytes().hex()}
++            if isinstance(x, (np.ndarray, dict, tuple, list)) or is_dataclass(x) or hasattr(x, "__dict__"):
++                identity = id(x)
++                if identity in seen:
++                    return {"object_ref": seen[identity]}
++                if len(nodes) >= MAX_RECORDS:
++                    raise ValueError("Typed object graph bound exceeded")
++                token = len(nodes)
++                seen[identity] = token
++                nodes.append(None)
++                if type(x) is np.ndarray:
++                    if x.dtype.hasobject:
++                        raise TypeError("Object array cannot be retained")
++                    stream = io.BytesIO()
++                    np.save(stream, x, allow_pickle=False)
++                    raw = stream.getvalue()
++                    key = intern("npy", raw)
++                    array_count += 1
++                    array_keys.add(key)
++                    row = {"kind": "array", "content": key, "bytes": len(raw),
++                           "dtype": x.dtype.str, "shape": list(x.shape)}
++                elif type(x) is dict:
++                    row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)]
++                                                    for k, v in x.items()]}
++                elif type(x) in (tuple, list):
++                    row = {"kind": type(x).__name__, "items": [walk(v, depth + 1) for v in x]}
++                else:
++                    values = ({field.name: getattr(x, field.name) for field in fields(x)}
++                              if is_dataclass(x) else vars(x))
++                    row = {"kind": "class",
++                           "class": type(x).__module__ + "." + type(x).__qualname__,
++                           "fields": [[k, walk(v, depth + 1)] for k, v in values.items()]}
++                nodes[token] = intern("node", compact(row))
++                return {"object_ref": token}
++            raise TypeError("Unsupported returned value type: " + str(type(x)))
++
++        try:
++            self.writer.begin(CAPTURE, begin)
++            root = walk(value)
++            graph = intern("graph", compact({"root": root, "nodes": nodes}))
++            manifest, receipt = self.writer.finish({
++                "schema": "hepta.natural400.return.v2", "status": "complete",
++                "name": name, "capture_sequence": self.capture_sequence, "graph": graph,
++                "reused_content_records": reused, "array_objects": array_count,
++                "unique_array_contents": len(array_keys),
++                "previous_return_sha256": self.last_return_sha256,
++                "capture_before_commit_wall_seconds": time.monotonic() - wall,
++                "capture_before_commit_process_cpu_seconds": time.process_time() - cpu})
++        except BaseException as error:
++            # On logical failure retain already written content in a failed frame.
++            # On I/O failure preserve the actual unfinished tail without appending.
++            if self.writer.open_frame and not self.writer.poisoned:
++                try:
++                    self.writer.finish({"schema": "hepta.natural400.return.v2",
++                        "status": "failed", "name": name, "capture_sequence": self.capture_sequence,
++                        "previous_return_sha256": self.last_return_sha256,
++                        "error": {"type": type(error).__name__, "message": str(error)},
++                        "partial_nodes_seen": len(nodes), "array_objects_seen": array_count,
++                        "partial_raw_contents": len(pending), "complete_graph_available": False})
++                except BaseException as secondary:
++                    self.failure_retention_errors.append({"stage": "failed_frame",
++                                                         "error": repr(secondary)})
++            self._failure("capture", name, completed_call, error)
++            raise
++        self.records.update(pending)
++        self.last_return_sha256 = receipt["manifest_sha256"]
++        self.captures_retained += 1
++        self._refresh()
++        # completed_call is already in this synchronized frame; no extra event.
++        if self.bytes > self.cap:
++            self.event("cap_crossed_after_retention", {"name": name, "cap": self.cap,
++                "complete_return_retained": True, "capture_sequence": self.capture_sequence})
++            self.failed = True
++            raise RuntimeError("Completed return retained; next computation prohibited")
++
++    def close(self):
++        self.writer.close()
+--- /dev/null
++++ b/science/n4_return_pack.py
+@@ -0,0 +1,368 @@
++"""Append-only typed frames. A successful frame has one fsync and exact readback."""
++import hashlib
++import json
++import math
++import os
++from pathlib import Path
++import re
++import struct
++from fractions import Fraction
++import n4_fraction
++
++MAGIC = b"HN4AF02\n"
++FRAME_MAGIC = b"N4FRAME2"
++FRAME = struct.Struct("<8sBQQ32s32s")
++RECORD = struct.Struct("<BQ32s")
++KINDS = {"npy": 1, "node": 2, "graph": 3, "bytes": 4}
++NAMES = {value: key for key, value in KINDS.items()}
++COMMIT = 255
++EVENT, CAPTURE = 1, 2
++MAX_PACK = (64 << 20) - 1
++MAX_RECORDS = 250000
++MAX_TOTAL_RECORDS = 2000000
++MAX_CAPTURES = 32768
++MAX_FRAMES = 200000
++MAX_META = 8 << 20
++MAX_CAPTURE_META = 1 << 20
++MAX_LOG = (3 << 30) + (64 << 20) + (1 << 20)
++FILE = "RETURNS.frames"
++NAME = re.compile(r"[A-Za-z0-9_]+\Z")
++HEX = re.compile(r"[0-9a-f]{64}\Z")
++
++
++def _plain(value, depth=0):
++    if depth > 256:
++        raise ValueError("Metadata recursion bound")
++    if type(value) is Fraction:
++        return n4_fraction.encode(value)
++    if isinstance(value, Fraction):
++        raise TypeError("Fraction subclasses are outside the profile")
++    if value is None or type(value) in (str, bool, int, float):
++        return value
++    if type(value) in (tuple, list):
++        return [_plain(x, depth + 1) for x in value]
++    if type(value) is dict and all(type(k) is str for k in value):
++        return {k: _plain(v, depth + 1) for k, v in value.items()}
++    raise TypeError("Unsupported frame metadata type")
++
++
++def compact(value):
++    return (json.dumps(_plain(value), ensure_ascii=False, sort_keys=True,
++                       separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
++
++
++def parse_json(raw):
++    def reject(value):
++        raise ValueError("Nonstandard JSON number: " + value)
++    def pairs(items):
++        out = {}
++        for key, value in items:
++            if key in out:
++                raise ValueError("Duplicate JSON field")
++            out[key] = value
++        return out
++    result = json.loads(raw, parse_constant=reject, object_pairs_hook=pairs)
++    def validate(value, depth=0):
++        if depth > 256:
++            raise ValueError("Decoded metadata recursion bound")
++        if type(value) is float and not math.isfinite(value):
++            raise ValueError("Nonfinite decoded JSON number")
++        if type(value) is dict:
++            if set(value) == n4_fraction.FIELDS:
++                n4_fraction.decode(value)
++            for item in value.values(): validate(item, depth + 1)
++        elif type(value) is list:
++            for item in value: validate(item, depth + 1)
++    validate(result)
++    return result
++
++
++def content_key(kind, raw):
++    if kind not in KINDS or type(raw) is not bytes:
++        raise TypeError("Exact immutable typed record bytes required")
++    return kind + ":" + hashlib.sha256(raw).hexdigest()
++
++
++def admit_name(name):
++    if type(name) is not str or len(name) > 160 or NAME.fullmatch(name) is None:
++        raise ValueError("One bounded safe capture name is required")
++    return name
++
++
++def _read_exact(fd, size, offset):
++    out = bytearray()
++    while len(out) < size:
++        piece = os.pread(fd, min(1 << 20, size - len(out)), offset + len(out))
++        if not piece:
++            raise ValueError("Truncated retained bytes")
++        out.extend(piece)
++    return bytes(out)
++
++
++class FrameLog:
++    def __init__(self, path):
++        self.path = Path(path)
++        self.fd = os.open(self.path, os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_EXCL, 0o600)
++        self._write, self._sync = os.write, os.fsync
++        self.written = 0
++        self.sequence = 0
++        self.previous = bytes(32)
++        self.open_frame = False
++        self.poisoned = False
++        self.closed = False
++        self.sync_attempts = self.sync_returned = self.frames_acknowledged = 0
++        try:
++            self._write_all(MAGIC)
++            self._sync(self.fd)
++            if _read_exact(self.fd, len(MAGIC), 0) != MAGIC:
++                raise OSError("Aggregate header readback differs")
++        except BaseException:
++            self.poisoned = True
++            try: os.close(self.fd)
++            finally: self.closed = True
++            raise
++
++    def _write_all(self, raw):
++        at = 0
++        while at < len(raw):
++            stop = min(len(raw), at + 65536)
++            count = self._write(self.fd, memoryview(raw)[at:stop])
++            if type(count) is not int or not 0 < count <= stop - at:
++                raise OSError("Invalid or non-progressing aggregate write")
++            at += count
++            self.written += count
++
++    def _push(self, raw):
++        if self.written - self.start + len(raw) > MAX_PACK:
++            raise ValueError("One aggregate frame exceeded its fixed bound")
++        try:
++            self._write_all(raw)
++        except BaseException:
++            self.poisoned = True
++            raise
++        self.digest.update(raw)
++
++    def begin(self, kind, metadata):
++        if self.closed or self.poisoned or self.open_frame:
++            raise RuntimeError("Closed, failed or unfinished aggregate log")
++        if kind not in (EVENT, CAPTURE) or self.sequence >= MAX_FRAMES:
++            raise ValueError("Aggregate kind/count bound")
++        if os.fstat(self.fd).st_size != self.written:
++            raise OSError("Aggregate log extent changed")
++        raw = compact(metadata)
++        if len(raw) > (MAX_CAPTURE_META if kind == CAPTURE else MAX_META):
++            raise ValueError("Begin metadata exceeds its bound")
++        self.sequence += 1
++        self.start = self.written
++        self.digest = hashlib.sha256()
++        self.new_records = 0
++        self.open_frame = True
++        self.kind = kind
++        self.begin_sha = hashlib.sha256(raw).hexdigest()
++        self._push(FRAME.pack(FRAME_MAGIC, kind, self.sequence, len(raw),
++                              bytes.fromhex(self.begin_sha), self.previous))
++        self._push(raw)
++        return self.sequence
++
++    def append(self, kind, raw):
++        if self.closed or self.poisoned or not self.open_frame or self.kind != CAPTURE:
++            raise RuntimeError("An active capture frame is required")
++        key = content_key(kind, raw)
++        if (self.new_records >= MAX_RECORDS
++                or self.written - self.start + RECORD.size + len(raw) > MAX_PACK - MAX_CAPTURE_META):
++            raise ValueError("Content count/bytes exceed the fixed commit reserve")
++        self._push(RECORD.pack(KINDS[kind], len(raw), bytes.fromhex(key.split(":")[1])))
++        self._push(raw)
++        self.new_records += 1
++        return key
++
++    def finish(self, metadata):
++        if self.closed or self.poisoned or not self.open_frame:
++            raise RuntimeError("Only a complete active frame may be finalized")
++        manifest = dict(metadata)
++        manifest.update(frame_sequence=self.sequence, begin_sha256=self.begin_sha,
++                        frame_prefix_bytes=self.written - self.start,
++                        frame_prefix_sha256=self.digest.hexdigest(),
++                        new_content_records=self.new_records)
++        raw = compact(manifest)
++        if len(raw) > MAX_CAPTURE_META:
++            raise ValueError("Commit metadata exceeds its bound")
++        try:
++            self._push(RECORD.pack(COMMIT, len(raw), hashlib.sha256(raw).digest()))
++            self._push(raw)
++            self.sync_attempts += 1
++            self._sync(self.fd)
++            self.sync_returned += 1
++            length = self.written - self.start
++            actual = hashlib.sha256()
++            at = 0
++            while at < length:
++                piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
++                actual.update(piece)
++                at += len(piece)
++            if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
++                raise OSError("Current aggregate frame readback or extent differs")
++        except BaseException:
++            self.poisoned = True
++            raise
++        self.previous = self.digest.digest()
++        self.open_frame = False
++        self.frames_acknowledged += 1
++        return manifest, {"path": FILE, "offset": self.start, "bytes": length,
++            "sha256": self.previous.hex(), "manifest_sha256": hashlib.sha256(raw).hexdigest()}
++
++    def close(self):
++        if self.closed:
++            return
++        bad = self.open_frame or self.poisoned
++        try: os.close(self.fd)
++        finally: self.closed = True
++        if bad:
++            raise OSError("Aggregate close retains an unfinished or failed frame")
++
++
++def scan_log(path, *, allow_failed=False):
++    """Validate one complete observed file snapshot; partial tails always reject."""
++    path = Path(path)
++    if path.is_symlink() or not path.is_file():
++        raise ValueError("Aggregate must be a regular retained file")
++    size = path.stat().st_size
++    if not len(MAGIC) <= size <= MAX_LOG:
++        raise ValueError("Aggregate total size bound")
++    fd = os.open(path, os.O_RDONLY)
++    records, captures, events = {}, {}, []
++    previous, offset, sequence, capseq, evseq = bytes(32), len(MAGIC), 0, 0, 0
++    previous_return = None
++    try:
++        before = os.fstat(fd)
++        if before.st_size != size:
++            raise ValueError("Aggregate extent changed before opening snapshot")
++        if _read_exact(fd, len(MAGIC), 0) != MAGIC:
++            raise ValueError("Wrong aggregate magic")
++        while offset < size:
++            start = offset
++            if sequence >= MAX_FRAMES or size - offset < FRAME.size:
++                raise ValueError("Partial or excessive frame header")
++            header = _read_exact(fd, FRAME.size, offset); offset += FRAME.size
++            magic, kind, number, begin_len, begin_hash, prior = FRAME.unpack(header)
++            if (magic != FRAME_MAGIC or kind not in (EVENT, CAPTURE) or number != sequence + 1
++                    or begin_len > (MAX_CAPTURE_META if kind == CAPTURE else MAX_META)
++                    or prior != previous or begin_len > size - offset):
++                raise ValueError("Frame header/kind/sequence/chain differs")
++            begin_offset = offset
++            raw = _read_exact(fd, begin_len, offset); offset += begin_len
++            if hashlib.sha256(raw).digest() != begin_hash:
++                raise ValueError("Begin metadata hash differs")
++            begin = parse_json(raw)
++            if type(begin) is not dict:
++                raise ValueError("Begin metadata must be an object")
++            digest = hashlib.sha256(header); digest.update(raw)
++            pending, count = {}, 0
++            while True:
++                if offset - start > MAX_PACK or size - offset < RECORD.size:
++                    raise ValueError("Partial or oversized frame content")
++                rh = _read_exact(fd, RECORD.size, offset); offset += RECORD.size
++                code, length, expected = RECORD.unpack(rh)
++                if (code not in NAMES and code != COMMIT) or (kind == EVENT and code != COMMIT):
++                    raise ValueError("Unknown record kind before payload read")
++                if (length > MAX_PACK or length > size - offset
++                        or offset - start + length > MAX_PACK or (code == COMMIT and length > MAX_CAPTURE_META)):
++                    raise ValueError("Record length exceeds frame/file bounds")
++                record_offset = offset
++                value = _read_exact(fd, length, offset); offset += length
++                if hashlib.sha256(value).digest() != expected:
++                    raise ValueError("Content record hash differs")
++                if code == COMMIT:
++                    if length > MAX_CAPTURE_META:
++                        raise ValueError("Commit metadata bound")
++                    end = parse_json(value)
++                    if (type(end) is not dict or type(end.get("frame_sequence")) is not int
++                            or end.get("frame_sequence") != number
++                            or end.get("begin_sha256") != begin_hash.hex()
++                            or type(end.get("frame_prefix_bytes")) is not int
++                            or end["frame_prefix_bytes"] != record_offset - RECORD.size - start
++                            or end.get("frame_prefix_sha256") != digest.hexdigest()
++                            or type(end.get("new_content_records")) is not int
++                            or end["new_content_records"] != count):
++                        raise ValueError("Commit prefix/record identity differs")
++                    digest.update(rh); digest.update(value)
++                    break
++                if code not in NAMES or kind != CAPTURE or count >= MAX_RECORDS:
++                    raise ValueError("Unknown content kind or content in an event")
++                key = content_key(NAMES[code], value)
++                if key in records or key in pending:
++                    raise ValueError("Duplicate supposedly new immutable content")
++                pending[key] = {"path": path, "offset": record_offset, "bytes": length,
++                                "frame_sequence": number}
++                count += 1
++                if len(records) + count > MAX_TOTAL_RECORDS:
++                    raise ValueError("Global immutable-record bound")
++                digest.update(rh); digest.update(value)
++            if end.get("status") not in ("complete", "failed"):
++                raise ValueError("Unknown commit status")
++            if end.get("status") != "complete" and not allow_failed:
++                raise ValueError("Failed capture frame cannot be successful input")
++            frame = {"path": FILE, "offset": start, "bytes": offset - start, "sha256": digest.hexdigest(),
++                     "manifest_sha256": hashlib.sha256(value).hexdigest()}
++            if kind == EVENT:
++                evseq += 1
++                if (count != 0 or set(begin) != {"event_sequence", "tag", "data"}
++                        or type(begin.get("event_sequence")) is not int
++                        or type(begin.get("tag")) is not str or not begin["tag"]
++                        or begin.get("event_sequence") != evseq
++                        or end.get("schema") != "hepta.natural400.event-commit.v2"
++                        or type(end.get("event_sequence")) is not int
++                        or end.get("event_sequence") != evseq or end.get("status") != "complete"):
++                    raise ValueError("Event commit/sequence differs")
++                events.append({"offset": begin_offset, "bytes": begin_len,
++                               "sha256": begin_hash.hex(), "frame": frame})
++            else:
++                capseq += 1
++                name = admit_name(begin.get("name"))
++                if (capseq > MAX_CAPTURES or name in captures
++                        or set(begin) != {"capture_sequence", "name", "computation_returned", "role"}
++                        or begin.get("role") != "actual_capture_begin_not_a_success_ack"
++                        or type(begin.get("capture_sequence")) is not int
++                        or begin["capture_sequence"] != capseq
++                        or type(end.get("capture_sequence")) is not int
++                        or end.get("capture_sequence") != capseq or end.get("name") != name
++                        or end.get("schema") != "hepta.natural400.return.v2"):
++                    raise ValueError("Capture name/sequence/schema differs")
++                if end.get("previous_return_sha256") != previous_return:
++                    raise ValueError("Returned-capture chain differs")
++                if end.get("status") == "complete":
++                    graph = end.get("graph")
++                    if (type(graph) is not str or not graph.startswith("graph:")
++                            or graph not in records and graph not in pending
++                            or any(type(end.get(k)) is not int or end[k] < 0 for k in
++                                   ("reused_content_records", "array_objects", "unique_array_contents"))
++                            or end["unique_array_contents"] > end["array_objects"]):
++                        raise ValueError("Complete graph/count declaration differs")
++                    previous_return = frame["manifest_sha256"]
++                captures[name] = {**end, "frame": frame,
++                    "begin_locator": {"offset": begin_offset, "bytes": begin_len,
++                                      "sha256": begin_hash.hex()}}
++            records.update(pending)
++            sequence += 1; previous = digest.digest()
++        after = os.fstat(fd)
++        if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
++                after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
++            raise ValueError("Aggregate changed during complete snapshot scan")
++        return {"path": path, "records": records, "captures": captures, "events": events,
++                "bytes": size, "frame_count": sequence, "last_frame_sha256": previous.hex()}
++    finally:
++        os.close(fd)
++
++
++class RecordReader:
++    def __init__(self, path):
++        self.fd = os.open(path, os.O_RDONLY)
++    def raw(self, locator, digest):
++        value = _read_exact(self.fd, locator["bytes"], locator["offset"])
++        if hashlib.sha256(value).hexdigest() != digest:
++            raise ValueError("Retained content changed after index validation")
++        return value
++    def content(self, locator, key):
++        return self.raw(locator, key.split(":")[1])
++    def close(self):
++        os.close(self.fd)
+--- /dev/null
++++ b/science/n4_return_reader.py
+@@ -0,0 +1,198 @@
++"""Bounded aggregate snapshot reader; no class import, pickle or model replay."""
++import ast
++import hashlib
++from pathlib import Path
++import re
++import struct
++import numpy as np
++import n4_fraction
++from n4_return_pack import (
++    FILE, HEX, MAX_CAPTURES, MAX_RECORDS, RecordReader, admit_name, parse_json, scan_log)
++
++KEY = re.compile(r"(npy|node|graph|bytes):[0-9a-f]{64}\Z")
++
++def check_npy(raw, row):
++    if (type(row.get("bytes")) is not int or row["bytes"] < 0
++            or type(row.get("dtype")) is not str or type(row.get("shape")) is not list
++            or any(type(n) is not int or n < 0 for n in row["shape"])):
++        raise ValueError("Invalid declared NPY type/shape/length")
++    if len(raw) < 10 or raw[:6] != b"\x93NUMPY":
++        raise ValueError("Array record is not NPY")
++    version = tuple(raw[6:8])
++    if version == (1, 0):
++        width, header_length = 2, struct.unpack_from("<H", raw, 8)[0]
++    elif version in ((2, 0), (3, 0)) and len(raw) >= 12:
++        width, header_length = 4, struct.unpack_from("<I", raw, 8)[0]
++    else:
++        raise ValueError("Unsupported bounded NPY version")
++    start, stop = 8 + width, 8 + width + header_length
++    if not 0 < header_length <= 65536 or stop > len(raw):
++        raise ValueError("Invalid NPY header length")
++    header = ast.literal_eval(raw[start:stop].decode("utf-8" if version == (3, 0) else "latin1"))
++    if (type(header) is not dict or set(header) != {"descr", "fortran_order", "shape"}
++            or type(header["fortran_order"]) is not bool or type(header["shape"]) is not tuple
++            or len(header["shape"]) > 64
++            or any(type(n) is not int or n < 0 for n in header["shape"])):
++        raise ValueError("Invalid NPY header fields")
++    dtype = np.dtype(header["descr"])
++    count = 1
++    for size in header["shape"]:
++        count *= size
++    if (dtype.hasobject or list(header["shape"]) != row["shape"]
++            or dtype.str != row["dtype"] or count * dtype.itemsize != len(raw) - stop
++            or len(raw) != row["bytes"]):
++        raise ValueError("NPY shape/type/body differs from retained declaration")
++
++
++def _index(root):
++    root = Path(root)
++    if root.is_symlink() or not root.is_dir():
++        raise ValueError("A retained regular store directory is required")
++    root = root.resolve(strict=True)
++    if (root / "STORAGE_FAILURE.json").exists():
++        raise ValueError("Storage failure marker forbids a successful readback claim")
++    return scan_log(root / FILE)
++
++
++def _scalar(value):
++    if set(value) == n4_fraction.FIELDS:
++        n4_fraction.decode(value)
++        return value
++    if set(value) == {"python_float_hex", "ieee754_le_hex"}:
++        raw = value["ieee754_le_hex"]
++        if type(raw) is not str or len(raw) != 16 or re.fullmatch("[0-9a-f]{16}", raw) is None:
++            raise ValueError("Wrong F64 scalar words")
++        if struct.unpack("<d", bytes.fromhex(raw))[0].hex() != value["python_float_hex"]:
++            raise ValueError("F64 scalar display and original words differ")
++        return value
++    if set(value) == {"numpy_scalar_dtype", "raw_hex"}:
++        if type(value["numpy_scalar_dtype"]) is not str or type(value["raw_hex"]) is not str:
++            raise ValueError("Wrong NumPy scalar metadata")
++        dtype = np.dtype(value["numpy_scalar_dtype"])
++        raw = value["raw_hex"]
++        if (dtype.hasobject or dtype.fields is not None or len(raw) != 2 * dtype.itemsize
++                or re.fullmatch("[0-9a-f]*", raw) is None):
++            raise ValueError("Unsafe scalar dtype or length")
++        return value
++    if set(value) == {"module", "source_file", "sha256"}:
++        if type(value["module"]) is not str:
++            raise ValueError("Wrong retained module name")
++        filename, digest = value["source_file"], value["sha256"]
++        if not ((filename is None and digest is None) or
++                (type(filename) is str and type(digest) is str and HEX.fullmatch(digest))):
++            raise ValueError("Retained module source identity differs")
++        return value
++    raise ValueError("Unknown scalar encoding")
++
++
++def _expand_capture(target, index, reader):
++    records = index["records"]
++    def content(key, kind):
++        if (type(key) is not str or KEY.fullmatch(key) is None
++                or not key.startswith(kind + ":") or key not in records
++                or records[key]["frame_sequence"] > target["frame_sequence"]):
++            raise ValueError("Wrong or missing typed content reference")
++        return reader.content(records[key], key)
++
++    graph = parse_json(content(target["graph"], "graph"))
++    if (type(graph) is not dict or set(graph) != {"root", "nodes"}
++            or type(graph["nodes"]) is not list or len(graph["nodes"]) > MAX_RECORDS):
++        raise ValueError("Malformed or overlarge object graph")
++    seen, arrays, byte_values = set(), {}, {}
++    def expand(value, depth=0):
++        if depth > 256:
++            raise ValueError("Typed graph recursion bound")
++        if value is None or type(value) in (str, bool, int):
++            return value
++        if type(value) is not dict:
++            raise ValueError("Malformed typed value")
++        if set(value) == {"python_bytes", "length"}:
++            length = value["length"]
++            if type(length) is not int or length < 0:
++                raise ValueError("Invalid immutable byte length")
++            raw = content(value["python_bytes"], "bytes")
++            if len(raw) != length:
++                raise ValueError("Immutable bytes length differs")
++            byte_values[value["python_bytes"]] = raw
++            return value
++        if set(value) != {"object_ref"}:
++            return _scalar(value)
++        token = value["object_ref"]
++        if type(token) is not int or not 0 <= token < len(graph["nodes"]):
++            raise ValueError("Object reference outside graph")
++        if token in seen:
++            return {"object_ref": token}
++        seen.add(token)
++        node = parse_json(content(graph["nodes"][token], "node"))
++        if type(node) is not dict:
++            raise ValueError("Object node must be a mapping")
++        kind = node.get("kind")
++        if kind == "array":
++            if set(node) != {"kind", "content", "bytes", "dtype", "shape"}:
++                raise ValueError("Wrong array node")
++            raw = content(node["content"], "npy")
++            check_npy(raw, node)
++            arrays[node["content"]] = raw
++            return {"object_id": token, "array": {k: v for k, v in node.items() if k != "kind"}}
++        if kind in ("tuple", "list", "dict"):
++            if set(node) != {"kind", "items"} or type(node["items"]) is not list:
++                raise ValueError("Wrong container node")
++            if kind == "dict":
++                if any(type(pair) is not list or len(pair) != 2 for pair in node["items"]):
++                    raise ValueError("Malformed dictionary pair")
++                return {"object_id": token, "dict_items":
++                    [[expand(k, depth + 1), expand(v, depth + 1)] for k, v in node["items"]]}
++            return {"object_id": token, kind: [expand(v, depth + 1) for v in node["items"]]}
++        if kind == "class":
++            if (set(node) != {"kind", "class", "fields"} or type(node["class"]) is not str
++                    or type(node["fields"]) is not list
++                    or any(type(pair) is not list or len(pair) != 2 or type(pair[0]) is not str
++                           for pair in node["fields"])):
++                raise ValueError("Malformed class snapshot")
++            return {"object_id": token, "class": node["class"],
++                    "fields": [[key, expand(value, depth + 1)] for key, value in node["fields"]]}
++        raise ValueError("Unknown typed node kind")
++    value = expand(graph["root"])
++    if len(seen) != len(graph["nodes"]):
++        raise ValueError("Unreachable object nodes in snapshot")
++    begin = parse_json(reader.raw(target["begin_locator"], target["begin_locator"]["sha256"]))
++    manifest = {**target, "computation_returned": begin["computation_returned"]}
++    return {"manifest": manifest, "value": value, "array_bytes": arrays, "byte_values": byte_values}
++
++
++def read_captures(root, names):
++    """One whole-file snapshot scan; exact referenced words are reread per expansion."""
++    if type(names) not in (tuple, list) or not 1 <= len(names) <= MAX_CAPTURES:
++        raise ValueError("Bounded explicit capture names required")
++    for name in names:
++        admit_name(name)
++    if len(set(names)) != len(names):
++        raise ValueError("Duplicate requested capture")
++    index = _index(root)
++    if any(name not in index["captures"] for name in names):
++        raise ValueError("Requested complete capture is absent")
++    reader = RecordReader(index["path"])
++    try:
++        for name in names:
++            yield name, _expand_capture(index["captures"][name], index, reader)
++    finally:
++        reader.close()
++
++
++def read_capture(root, name):
++    iterator = read_captures(root, (name,))
++    try:
++        return next(iterator)[1]
++    finally:
++        iterator.close()
++
++
++def read_events(root):
++    """Whole-snapshot integrity first; later legitimate appends are outside this snapshot."""
++    index = _index(root)
++    reader = RecordReader(index["path"])
++    try:
++        for locator in index["events"]:
++            yield parse_json(reader.raw(locator, locator["sha256"]))
++    finally:
++        reader.close()
+--- /dev/null
++++ b/science/natural400_identity.py
+@@ -0,0 +1,56 @@
++"""Only complete, bounded published sources; no numerical import."""
++from hashlib import sha256
++import json
++from pathlib import Path
++import re
++from outer_support import checked_manifest,record
++
++REPOSITORY="TrillionniumFoundation/hepta-private-ci"
++
++def hex_id(value,n):
++    if type(value) is not str or re.fullmatch("[0-9a-f]{"+str(n)+"}",value) is None:
++        raise ValueError("Complete immutable identity required")
++
++def sources(root,filename,expected,*,allow_execution=False):
++    root=Path(root).resolve(strict=True);hex_id(expected,64)
++    raw=(root/filename).read_bytes()
++    if len(raw)>65536 or sha256(raw).hexdigest()!=expected:
++        raise ValueError("Frozen manifest bytes differ")
++    declaration=json.loads(raw)
++    files=declaration.get("files")
++    if type(files) is not dict or not 1<=len(files)<=64:
++        raise ValueError("Bounded exact source member map")
++    for name,row in files.items():
++        if (type(name) is not str or re.fullmatch("[A-Za-z0-9_]+[.][A-Za-z0-9_]+",name) is None
++                or name==filename or type(row) is not dict or set(row)!={"bytes","sha256"}
++                or type(row["bytes"]) is not int or not 0<=row["bytes"]<=262144):
++            raise ValueError("Frozen flat source row invalid")
++        hex_id(row["sha256"],64)
++    if sum(row["bytes"] for row in files.values())>1048576:
++        raise ValueError("Fixed one MiB complete source cap")
++    actual=set()
++    for path in root.iterdir():
++        if allow_execution and path.name=="execution" and path.is_dir() and not path.is_symlink():
++            continue
++        if path.is_symlink() or not path.is_file():
++            raise ValueError("Unexpected source directory/link")
++        actual.add(path.name)
++    if actual!=set(files)|{filename}:
++        raise ValueError("Actual complete source membership differs")
++    if checked_manifest(root,filename,expected)!=files:
++        raise ValueError("Member identity differs")
++    return files
++
++def publication(path,commit,source_sha,executor_sha,source,executor,sf,ef):
++    hex_id(commit,40);hex_id(source_sha,64);hex_id(executor_sha,64)
++    raw=Path(path).read_bytes()
++    if len(raw)>262144:raise ValueError("Bounded actual publication receipt")
++    value=json.loads(raw)
++    wanted_source={**sf,"SOURCE_MANIFEST.json":record(source/"SOURCE_MANIFEST.json")}
++    wanted_executor={**ef,"EXECUTOR_MANIFEST.json":record(executor/"EXECUTOR_MANIFEST.json")}
++    if (value.get("repository")!=REPOSITORY or value.get("commit")!=commit
++            or value.get("publication_verified") is not True
++            or value.get("science")!={"manifest_sha256":source_sha,"files":wanted_source}
++            or value.get("executor")!={"manifest_sha256":executor_sha,"files":wanted_executor}):
++        raise ValueError("Actual full immutable publication binding differs")
++    return record(path)
+--- /dev/null
++++ b/science/natural400_runtime.py
+@@ -0,0 +1,146 @@
++"""Frozen existing CPU environment and actual bounded-process observations."""
++from hashlib import sha256
++import json
++import os
++from pathlib import Path
++import platform
++import re
++import resource
++import sys
++
++THREADS=("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS")
++LIMITS={"RLIMIT_CPU":[1470,1500],"RLIMIT_AS":[3221225472,3221225472],
++        "RLIMIT_FSIZE":[4294967296,4294967296],"RLIMIT_CORE":[0,0]}
++MAX_FILE=64<<20
++MAX_ENVIRONMENT=256<<20
++
++def file_record(path):
++    path=Path(path).resolve(strict=True)
++    before=path.stat()
++    if not path.is_file() or before.st_size>MAX_FILE:
++        raise ValueError("Bounded regular dependency file required")
++    h=sha256();count=0
++    with path.open("rb") as stream:
++        while block:=stream.read(1<<20):h.update(block);count+=len(block)
++    after=path.stat()
++    if (count!=before.st_size or (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)
++            !=(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)):
++        raise ValueError("Dependency changed during observation")
++    return {"path":str(path),"bytes":count,"sha256":h.hexdigest()}
++
++def record_paths(paths):
++    result={};total=0
++    for path in sorted({str(Path(p).resolve(strict=True)) for p in paths}):
++        row=file_record(path);total+=row["bytes"]
++        if total>MAX_ENVIRONMENT:raise ValueError("Fixed environment observation byte cap")
++        result[path]=row
++    return result
++
++def mapped_libraries():
++    paths=[]
++    for line in Path("/proc/self/maps").read_text().splitlines():
++        parts=line.split(maxsplit=5)
++        if len(parts)==6 and parts[5].startswith("/") and ".so" in parts[5]:
++            if parts[5].endswith(" (deleted)"):
++                raise ValueError("A loaded native library was deleted")
++            paths.append(parts[5])
++    return record_paths(paths)
++
++def numpy_modules():
++    paths=[]
++    for name,module in sorted(sys.modules.copy().items()):
++        if name=="numpy" or name.startswith("numpy."):
++            path=getattr(module,"__file__",None)
++            if path is not None:paths.append(path)
++    return record_paths(paths)
++
++def process_observation():
++    status={}
++    for line in Path("/proc/self/status").read_text().splitlines():
++        key,_,value=line.partition(":")
++        if key in ("Threads","VmRSS","VmPeak"):status[key]=value.strip()
++    model=None
++    for line in Path("/proc/cpuinfo").read_text().splitlines():
++        if line.startswith("model name"):
++            model=line.partition(":")[2].strip();break
++    return {"pid":os.getpid(),"cpu_count":os.cpu_count(),
++        "affinity":sorted(os.sched_getaffinity(0)),
++        "nice":os.getpriority(os.PRIO_PROCESS,0),"cpu_model":model,
++        "process_status":status,"thread_environment":{k:os.environ.get(k) for k in THREADS}}
++
++def bind_job():
++    value=os.environ.get("HEPTA_RUNTIME_JOB_ID")
++    if type(value) is not str or re.fullmatch("[0-9a-f]{1,32}-[0-9a-f]{1,8}-[0-9a-f]{1,16}",value) is None:
++        raise ValueError("Original normal runtime job identity required")
++    return value
++
++def apply_limits():
++    available=sorted(os.sched_getaffinity(0))
++    if not available:raise ValueError("No allowed CPU")
++    os.sched_setaffinity(0,{available[0]})
++    for name,value in LIMITS.items():resource.setrlimit(getattr(resource,name),tuple(value))
++    actual={name:list(resource.getrlimit(getattr(resource,name))) for name in LIMITS}
++    if actual!=LIMITS or len(os.sched_getaffinity(0))!=1:
++        raise ValueError("Actual fixed limits/affinity differ")
++    return {"affinity_before":available,"affinity_after":sorted(os.sched_getaffinity(0)),
++            "requested_limits":LIMITS,"actual_limits":actual}
++
++def locked_files(lock):
++    if (platform.python_version()!=lock["version"]
++            or platform.python_implementation()!=lock["implementation"]
++            or platform.system()!=lock["system"] or platform.machine()!=lock["machine"]
++            or sys.byteorder!=lock["byteorder"] or file_record(sys.executable)!=lock["python"]):
++        raise ValueError("Actual Python/platform identity differs")
++    for row in lock["dependency_files"].values():
++        if file_record(row["path"])!=row:raise ValueError("Frozen NumPy dependency differs")
++    if any(os.environ.get(k)!="1" for k in THREADS):
++        raise ValueError("All four thread environment values must be one")
++    if os.environ.get("PYTHONDONTWRITEBYTECODE")!="1" or not sys.dont_write_bytecode:
++        raise ValueError("No bytecode-write mode is required")
++    if not sys.flags.isolated or sys.flags.no_site:
++        raise ValueError("Scientific child requires -I -B and normal site, without -S")
++    if os.getpriority(os.PRIO_PROCESS,0)!=15:raise ValueError("Actual nice must be 15")
++
++def before(lock,np):
++    locked_files(lock)
++    if sys.modules.get("numpy") is not np:
++        raise ValueError("The actual imported NumPy object is required")
++    if np.__version__!=lock["numpy_version"] or str(Path(np.__file__).resolve())!=str(Path(lock["numpy_origin"]).resolve()):
++        raise ValueError("Imported NumPy version/origin differs")
++    loader=type(np.__spec__.loader).__module__+"."+type(np.__spec__.loader).__name__
++    if loader!=lock["numpy_loader"]:raise ValueError("Imported NumPy loader differs")
++    modules=numpy_modules()
++    core={v["path"] for k,v in lock["dependency_files"].items() if "_multiarray_umath." in k}
++    if not core or not core.issubset(modules):raise ValueError("Locked core is not actually loaded")
++    return {"runtime_job_id":bind_job(),"python":file_record(sys.executable),
++        "numpy_version":np.__version__,"numpy_origin":str(Path(np.__file__).resolve()),
++        "numpy_module_files":modules,"mapped_native_libraries":mapped_libraries(),
++        "process":process_observation()}
++
++def after(lock,prior):
++    locked_files(lock)
++    if bind_job()!=prior["runtime_job_id"]:raise ValueError("Runtime job identity changed")
++    for group in ("numpy_module_files","mapped_native_libraries"):
++        for row in prior[group].values():
++            if file_record(row["path"])!=row:
++                raise ValueError("Previously loaded environment file changed")
++    import numpy as np
++    if np.__version__!=lock["numpy_version"]:raise ValueError("NumPy version changed")
++    return {"runtime_job_id":bind_job(),"python":file_record(sys.executable),
++        "numpy_version":np.__version__,"numpy_module_files":numpy_modules(),
++        "mapped_native_libraries":mapped_libraries(),"process":process_observation(),
++        "all_before_files_unchanged":True,
++        "additional_late_imports_are_recorded_not_relabelled_as_initial":True}
++
++def preflight(lock):
++    """Raw observations before the corresponding admission comparisons."""
++    return {"python":file_record(sys.executable),
++        "version":platform.python_version(),"implementation":platform.python_implementation(),
++        "system":platform.system(),"machine":platform.machine(),"byteorder":sys.byteorder,
++        "dependency_files":{k:file_record(v["path"]) for k,v in lock["dependency_files"].items()},
++        "runtime_job_id":os.environ.get("HEPTA_RUNTIME_JOB_ID"),
++        "isolated":sys.flags.isolated,"no_site":sys.flags.no_site,
++        "dont_write_bytecode":sys.dont_write_bytecode,
++        "bytecode_environment":os.environ.get("PYTHONDONTWRITEBYTECODE"),
++        "numpy_preloaded":any(n=="numpy" or n.startswith("numpy.") for n in sys.modules),
++        "process":process_observation()}
+--- /dev/null
++++ b/science/outer_support.py
+@@ -0,0 +1,111 @@
++"""Streaming complete-prefix preservation for this independent GiB-sized profile."""
++import hashlib
++import json
++from pathlib import Path
++import zipfile
++from checked_io import report_error, write_bytes, write_json as write
++
++
++def stream_record(stream):
++    h=hashlib.sha256();size=0
++    while block:=stream.read(1<<20):
++        h.update(block);size+=len(block)
++    return {"bytes":size,"sha256":h.hexdigest()}
++
++def record(path):
++    path=Path(path)
++    before=path.stat()
++    if path.is_symlink() or not path.is_file() or before.st_nlink!=1:
++        raise ValueError("Only ordinary single-link retained files")
++    with path.open("rb") as stream:result=stream_record(stream)
++    after=path.stat()
++    if (result["bytes"]!=before.st_size or
++            (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=
++            (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns)):
++        raise ValueError("Retained file changed while streaming")
++    return result
++
++
++def checked_manifest(root, filename, expected):
++    root = Path(root).resolve()
++    raw = (root/filename).read_bytes()
++    if hashlib.sha256(raw).hexdigest() != expected:
++        raise ValueError("The approved manifest identity differs")
++    files = json.loads(raw)["files"]
++    for name, wanted in files.items():
++        path = root/name
++        if path.is_symlink() or not path.resolve().is_relative_to(root) or record(path) != wanted:
++            raise ValueError("A frozen source/original member differs: "+name)
++    return files
++
++
++def copy_members(root, target, files, manifest_name):
++    target.mkdir(parents=True, exist_ok=False)
++    for name in [*files, manifest_name]:
++        source, destination = root/name, target/name
++        destination.parent.mkdir(parents=True, exist_ok=True)
++        write_bytes(destination, source.read_bytes())
++    return target
++
++
++def preserve(root, archive, cap):
++    root, archive, errors = Path(root), Path(archive), []
++    paths, files, archive_info, member_count = [], {}, None, None
++    try:
++        paths = [p for p in sorted(root.rglob("*")) if p.is_file()]
++    except BaseException as error:
++        report_error(errors, "prefix_inventory", error)
++    for path in paths:
++        name = str(path.relative_to(root))
++        try:
++            files[name] = record(path)
++        except BaseException as error:
++            report_error(errors, "prefix_hash:"+name, error)
++    try:
++        write(root/"FILE_MANIFEST.json", {"files": files, "inventory_errors": list(errors)})
++    except BaseException as error:
++        report_error(errors, "prefix_manifest_write", error)
++    # A failed manifest write never suppresses an independent ZIP attempt.
++    manifest_path = root/"FILE_MANIFEST.json"
++    try:
++        if manifest_path.exists() and manifest_path not in paths:
++            paths.append(manifest_path)
++    except BaseException as error:
++        report_error(errors, "prefix_manifest_stat", error)
++    try:
++        with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_STORED, allowZip64=True) as output:
++            for path in paths:
++                try:
++                    output.write(path, str(path.relative_to(root)))
++                except BaseException as error:
++                    report_error(errors, "archive_member:"+str(path.relative_to(root)), error)
++    except BaseException as error:
++        report_error(errors, "archive_open_or_close", error)
++    try:
++        archive_info = record(archive)
++        with zipfile.ZipFile(archive) as check:
++            names=check.namelist()
++            member_count=len(names)
++            if len(names)!=len(set(names)):
++                raise OSError("Duplicate archive names")
++            if set(names) != set(files) | {"FILE_MANIFEST.json"}:
++                raise OSError("The output-prefix archive membership is incomplete")
++            for name, expected in files.items():
++                # ZipExtFile checks CRC at EOF; the same streaming pass checks SHA.
++                with check.open(name) as stream:observed=stream_record(stream)
++                if observed!=expected:
++                    raise OSError("The archived original differs: "+name)
++            with check.open("FILE_MANIFEST.json") as stream:
++                manifest_observed=stream_record(stream)
++            if manifest_observed!=record(manifest_path):
++                raise OSError("The archived prefix manifest differs")
++    except BaseException as error:
++        report_error(errors, "archive_verification", error)
++    return {"archive": str(archive), "archive_record": archive_info,
++        "payload_files": len(files), "manifest_members": member_count,
++        "within_fixed_cap": archive_info is not None and archive_info["bytes"] <= cap,
++        "preservation_passed": not errors, "errors": errors,
++        "partial_files_are_retained": True,
++        "archive_compression":"ZIP_STORED",
++        "full_member_sha_and_eof_crc_checked":not errors,
++        "archive_verification_does_not_read_entire_large_members_into_memory":True}
+--- /dev/null
++++ b/science/qualification_exp_cases.py
+@@ -0,0 +1,72 @@
++"""Five exact-reference checks and five fixed admission refusals."""
++from fractions import Fraction as Q
++import image_coordinate_exact_gate as gate
++from reference_exp64 import reference_exp64
++from qualification_support import dyadic_prefixes, aggregates, verify_divisions, vector
++
++EXP_CASES = (
++    ("E01_zero",Q(0)), ("E02_plus_four",Q(4)), ("E03_minus_four",Q(-4)),
++    ("E04_plus_third",Q(1,3)), ("E05_minus_third",Q(-1,3)),
++)
++
++def run_reference_cases(rec):
++    rows = []
++    for name, x in EXP_CASES:
++        def run(x=x):
++            actual = gate.exp_enclosure(x, check=rec.check, retain=rec.prefix)
++            rec.reference_calls += 1
++            reference = reference_exp64(x)
++            rec.reference_returns += 1
++            return {"actual": actual, "reference": reference}
++        record, error, _ = rec.invoke(name,"direct_exp",{"x":x},run)
++        value = record["answer"]
++        p = dyadic_prefixes(rec.case_prefixes(record))
++        checks = {"one_complete_prefix":len(p)==1 and p[0]["answer"] is not None}
++        if value is not None and len(p)==1:
++            a, ref = value["actual"], value["reference"]
++            checks.update({
++              "reference_is_contained":a["lower"] <= ref[0] <= ref[1] <= a["upper"],
++              "complete_32_stage_prefix":len(p[0]["stages"])==32,
++              "directed_integer_identities":verify_divisions(p[0]),
++              "fixed_divisions":len(p[0]["divisions"])==(70 if x<0 else 68),
++              "exact_zero":x!=0 or a["lower"]==a["upper"]==1,
++              "original_argument":a["x"]==x,
++              "zero_float_exp_log":a["floating_operations"]==a["math_exp_calls"]==a["math_log_calls"]==0})
++        else:
++            checks["complete_return"]=False
++        rows.append(rec.verify(record,error,checks=checks))
++    return rows
++
++def run_refusal_cases(rec):
++    rows = []
++    fixed = (
++      ("R01_non_fraction",0.0),
++      ("R02_above_plus_four",Q(4)+Q(1,1<<128)),
++      ("R03_below_minus_four",Q(-4)-Q(1,1<<128)),
++      ("R04_original_denominator_257_bits",Q(1,1<<256)),
++    )
++    for name, x in fixed:
++        record,error,_=rec.invoke(name,"direct_exp",{"x":x},
++            lambda x=x:gate.exp_enclosure(x,check=rec.check,retain=rec.prefix))
++        checks={"refused_before_series":not rec.case_prefixes(record),
++                "no_answer":record["answer"] is None}
++        rows.append(rec.verify(record,error,expected_error=ValueError,checks=checks))
++    # Original reward fits256 bits, but multiplying by4 produces a258-bit numerator.
++    value=Q((1<<255)+1,(1<<255)+3)
++    name="R05_formed_argument_overflow"
++    request={"old":vector(value),"new":vector(Q(1,4)),"historical":vector(Q(0)),
++             "baseline":Q(0),"delta":Q(1,32)}
++    record,error,_=rec.invoke(name,"gate",request,
++        lambda:gate.certify_actual_net_rewards(request["old"],request["new"],
++          request["historical"],request["baseline"],request["delta"],
++          check=rec.check,retain=rec.prefix))
++    p=rec.case_prefixes(record); a=aggregates(p)
++    checks={"original_reward_fits":max(value.numerator.bit_length(),value.denominator.bit_length())<=256,
++            "formed_numerator_exceeds":abs((-4*value).numerator).bit_length()>256,
++            "no_dyadic_series":len(dyadic_prefixes(p))==0,
++            "one_failed_aggregate":len(a)==1 and a[0]["result"] is None,
++            "one_request_zero_complete":len(a)==1 and a[0]["requested"]==1 and len(a[0]["completed"])==0,
++            "active_original_argument_retained":len(a)==1 and a[0]["active_request"]==
++                {"label":"old_0","exact_x":-4*value}}
++    rows.append(rec.verify(record,error,expected_error=ValueError,checks=checks))
++    return rows
+--- /dev/null
++++ b/science/qualification_failure_cases.py
+@@ -0,0 +1,71 @@
++"""Fixed injected callback failures; no real file mutation or model execution."""
++from contextlib import redirect_stderr
++from fractions import Fraction as Q
++from io import StringIO
++import image_coordinate_exact_gate as gate
++from qualification_support import (RetainerInjected, DeadlineInjected,
++    SecondaryRetentionInjected, GateFinalRetentionInjected, dyadic_prefixes,
++    aggregates, verify_divisions, vector)
++
++def run_failure_cases(rec):
++    rows=[]
++    def retain_then_refuse(value):
++        rec.prefix(value)
++        raise RetainerInjected("fixed-retainer-after-complete-prefix")
++    record,error,_=rec.invoke("F01_complete_prefix_unacknowledged","direct_exp",
++        {"x":Q(1,3),"injection":"retainer_after_68_divisions"},
++        lambda:gate.exp_enclosure(Q(1,3),check=rec.check,retain=retain_then_refuse))
++    p=dyadic_prefixes(rec.case_prefixes(record))
++    rows.append(rec.verify(record,error,expected_error=RetainerInjected,checks={
++        "complete_actual_math_before_refusal":len(p)==1 and p[0]["answer"] is not None,
++        "68_divisions_retained":len(p)==1 and len(p[0]["divisions"])==68 and verify_divisions(p[0]),
++        "not_a_returned_enclosure":record["returned"] is False and record["answer"] is None}))
++
++    for double in (False,True):
++        name="F03_primary_survives_secondary_retainer" if double else "F02_deadline_partial_prefix"
++        calls=[0]
++        def checking():
++            rec.check()
++            calls[0]+=1
++            if calls[0]==7:
++                raise DeadlineInjected("fixed-check-after-five-divisions")
++        def retaining(value):
++            rec.prefix(value)
++            if double:
++                raise SecondaryRetentionInjected("fixed-secondary-retainer")
++        stream=StringIO()
++        def run():
++            with redirect_stderr(stream):
++                return gate.exp_enclosure(Q(1,3),check=checking,retain=retaining)
++        record,error,_=rec.invoke(name,"direct_exp",
++            {"x":Q(1,3),"check_refusal":7,"secondary_retainer":double},run,
++            extra=lambda:{"check_calls":calls[0],"secondary_stderr":stream.getvalue()})
++        p=dyadic_prefixes(rec.case_prefixes(record))
++        checks={"five_completed_divisions":len(p)==1 and len(p[0]["divisions"])==5,
++                "one_complete_series_stage":len(p)==1 and len(p[0]["stages"])==1,
++                "partial_integer_identities":len(p)==1 and verify_divisions(p[0]),
++                "original_deadline_retained":len(p)==1 and p[0]["primary_error"]["type"]=="DeadlineInjected",
++                "check_stopped_at_seven":calls[0]==7,
++                "no_answer":record["answer"] is None,
++                "secondary_scope":("SecondaryRetentionInjected" in stream.getvalue()) if double
++                                  else stream.getvalue()==""}
++        rows.append(rec.verify(record,error,expected_error=DeadlineInjected,checks=checks))
++
++    request={"old":vector(Q(0)),"new":vector(Q(1,4)),
++             "historical":vector(Q(1,8)),"baseline":Q(1,16),"delta":Q(1,32)}
++    def fail_final(value):
++        rec.prefix(value)
++        if value.get("operation")=="complete_or_partial_real_CE_gate":
++            raise GateFinalRetentionInjected("fixed-final-gate-acknowledgement")
++    record,error,_=rec.invoke("F04_final_gate_not_acknowledged","gate",request,
++        lambda:gate.certify_actual_net_rewards(request["old"],request["new"],
++          request["historical"],request["baseline"],request["delta"],
++          check=rec.check,retain=fail_final))
++    p=rec.case_prefixes(record); dy=dyadic_prefixes(p); ag=aggregates(p)
++    checks={"all26_actual_enclosures_retained":len(dy)==26,
++            "all_integer_identities":all(verify_divisions(v) for v in dy),
++            "computed_but_not_acknowledged":len(ag)==1 and ag[0]["result"]["certified"] is True,
++            "actual_divisions_preserved":sum(len(v["divisions"]) for v in dy)==1802,
++            "no_return_or_adoption":record["returned"] is False and record["answer"] is None}
++    rows.append(rec.verify(record,error,expected_error=GateFinalRetentionInjected,checks=checks))
++    return rows
+--- /dev/null
++++ b/science/qualification_gate_cases.py
+@@ -0,0 +1,59 @@
++"""Four complete real-CE gates; all fixtures are independent exact rationals."""
++from fractions import Fraction as Q
++import image_coordinate_exact_gate as gate
++from qualification_support import dyadic_prefixes, aggregates, verify_divisions, vector
++
++GATE_CASES = (
++  {"name":"G01_three_bounds_certified","old":Q(0),"new":Q(1,4),
++   "historical":Q(1,8),"baseline":Q(1,16),"delta":Q(1,32),
++   "expected":(True,True,True,True),"expected_divisions":1802},
++  {"name":"G02_intervals_overlap_keep_incumbent","old":Q(1,4),
++   "new":Q(1,4)+Q(1,1<<200),"historical":Q(0),"baseline":Q(0),
++   "delta":Q(1,1<<202),"expected":(False,False,True,True),"expected_divisions":1800},
++  {"name":"G03_original_real_law_is_stronger","old":Q(0),"new":Q(1,8),
++   "historical":Q(1,4),"baseline":Q(0),"delta":Q(1,64),
++   "expected":(False,True,False,True),"expected_divisions":1800},
++  {"name":"G04_original_word_threshold_is_stronger","old":Q(0),"new":Q(1,8),
++   "historical":Q(1,16),"baseline":Q(1,4),"delta":Q(1,64),
++   "expected":(False,True,True,False),"expected_divisions":1802},
++)
++
++def run_gate_cases(rec):
++    rows=[]
++    for fixture in GATE_CASES:
++        name=fixture["name"]
++        request={k:vector(fixture[k]) for k in ("old","new","historical")}
++        request.update({k:fixture[k] for k in ("baseline","delta")})
++        record,error,_=rec.invoke(name,"gate",request,
++            lambda request=request:gate.certify_actual_net_rewards(request["old"],
++                request["new"],request["historical"],request["baseline"],request["delta"],
++                check=rec.check,retain=rec.prefix))
++        answer=record["answer"]; p=rec.case_prefixes(record)
++        dy=dyadic_prefixes(p); ag=aggregates(p)
++        checks={"complete_26_enclosures":len(dy)==26,
++                "complete_gate_record":len(ag)==1 and ag[0]["result"]==answer,
++                "all_integer_identities":all(verify_divisions(v) for v in dy)}
++        if answer is None:
++            checks["complete_return"]=False
++        else:
++            flags=tuple(answer[k] for k in (
++              "certified","true_CE_improves_by_at_least_delta",
++              "true_CE_at_least_original_historical_real_CE",
++              "true_CE_at_least_fixed_word_baseline"))
++            checks.update({
++              "separate_bound_results":flags==fixture["expected"],
++              "original_exact_word_threshold":answer["baseline_exact_word_value"]==fixture["baseline"],
++              "fixed_enclosure_counts":answer["enclosures_requested"]==answer["enclosures_returned"]==26,
++              "fixed_series_count":answer["series_steps_returned"]==832,
++              "fixed_division_count":answer["directed_divisions_returned"]==fixture["expected_divisions"],
++              "hard_gate_still_required":answer["reported_F64_and_owner_gate_still_required"] is True,
++              "noncertification_is_not_worse":answer["inconclusive_means_keep_incumbent_not_candidate_worse"] is True})
++            if name=="G02_intervals_overlap_keep_incumbent":
++                by_label={v["label"]:v["answer"] for v in ag[0]["completed"]}
++                old,new=by_label["old_0"],by_label["candidate_0"]
++                checks.update({
++                  "true_identical_row_gain_exceeds_delta":fixture["new"]-fixture["old"]>fixture["delta"],
++                  "outward_intervals_overlap":max(old["lower"],new["lower"])<=min(old["upper"],new["upper"]),
++                  "finite_precision_refuses_change":answer["certified"] is False})
++        rows.append(rec.verify(record,error,checks=checks))
++    return rows
+--- /dev/null
++++ b/science/qualification_support.py
+@@ -0,0 +1,107 @@
++"""Observed-call/prefix ledger for fixed pure qualification; no execution on import."""
++from fractions import Fraction as Q
++import sys
++import image_coordinate_exact_gate as gate
++
++class RetainerInjected(RuntimeError):
++    pass
++
++class DeadlineInjected(RuntimeError):
++    pass
++
++class SecondaryRetentionInjected(RuntimeError):
++    pass
++
++class GateFinalRetentionInjected(RuntimeError):
++    pass
++
++class Recorder:
++    def __init__(self, keep, check):
++        if not callable(keep) or not callable(check):
++            raise TypeError("Durable retention and deadline callbacks required")
++        self.keep, self.check = keep, check
++        self.current = None
++        self.prefixes = []
++        self.calls = []
++        self.reference_calls = 0
++        self.reference_returns = 0
++
++    def prefix(self, value):
++        name = self.current
++        if name is None:
++            raise RuntimeError("No fixed qualification case is open")
++        # The outer callback must durably preserve typed original values.
++        self.keep(name+"_prefix_%04d" % len(self.prefixes), value)
++        self.prefixes.append({"case": name, "value": value})
++
++    def invoke(self, name, kind, request, call, *, extra=None):
++        self.check()
++        if self.current is not None:
++            raise RuntimeError("Only one pure case may be active")
++        self.keep(name+"_request", {"case": name, "kind": kind, "request": request})
++        self.current = name
++        start = len(self.prefixes)
++        answer = primary = trace = None
++        try:
++            answer = call()
++        except BaseException as error:
++            primary, trace = error, sys.exc_info()[2]
++        finally:
++            self.current = None
++        value = {"case": name, "kind": kind, "request": request,
++                 "returned": primary is None, "answer": answer,
++                 "error": None if primary is None else
++                   {"type": type(primary).__name__, "message": str(primary)},
++                 "prefix_start": start, "prefix_end": len(self.prefixes),
++                 "extra": None if extra is None else extra()}
++        self.keep(name+"_RETURN_BEFORE_ASSERT", value)
++        self.calls.append(value)
++        return value, primary, trace
++
++    def verify(self, record, error, *, expected_error=None, checks):
++        matched_error = (error is None if expected_error is None
++                         else type(error) is expected_error)
++        row = {"case": record["case"], "expected_error":
++               None if expected_error is None else expected_error.__name__,
++               "matched_error": matched_error,
++               "checks": checks, "passed": matched_error and all(checks.values())}
++        self.keep(record["case"]+"_assertion", row)
++        if not row["passed"]:
++            if error is not None and not matched_error:
++                raise error
++            raise AssertionError("Fixed pure qualification failed: "+record["case"])
++        return row
++
++    def case_prefixes(self, record):
++        return tuple(v["value"] for v in self.prefixes[
++            record["prefix_start"]:record["prefix_end"]])
++
++def dyadic_prefixes(prefixes):
++    result = []
++    for value in prefixes:
++        if value.get("operation") == "dyadic_exp":
++            result.append(value)
++        elif type(value.get("prefix")) is dict and value["prefix"].get("operation") == "dyadic_exp":
++            result.append(value["prefix"])
++    return tuple(result)
++
++def aggregates(prefixes):
++    return tuple(v for v in prefixes
++                 if v.get("operation") == "complete_or_partial_real_CE_gate")
++
++def verify_divisions(prefix):
++    divisions = prefix["divisions"]
++    return (prefix["divisions_attempted"] == len(divisions)
++            and prefix["divisions_returned"] == len(divisions)
++            and all(type(v["numerator"]) is int and type(v["denominator"]) is int
++                    and 0 <= v["numerator"] and 0 < v["denominator"]
++                    and max(v["numerator"].bit_length(),v["denominator"].bit_length()) <= 512
++                    and v["numerator"] == v["quotient"]*v["denominator"]+v["remainder"]
++                    and 0 <= v["remainder"] < v["denominator"]
++                    and v["returned"] == v["quotient"]+int(v["upward"] and v["remainder"] != 0)
++                    for v in divisions))
++
++def vector(value):
++    if type(value) is not Q:
++        raise TypeError("Exact scalar fixture")
++    return (value,)*8
+--- /dev/null
++++ b/science/qualify_image_intervals.py
+@@ -0,0 +1,96 @@
++"""Fixed18-case pure integer qualification. Source-only until publication/admission.
++
++Entry: run_fixed_cases(keep=durable_typed_callback, check=deadline, state=fresh_dict).
++The caller must preserve the returned result and independent process/exit/archive.
++"""
++from qualification_support import Recorder, dyadic_prefixes, aggregates
++from qualification_exp_cases import run_reference_cases, run_refusal_cases
++from qualification_gate_cases import run_gate_cases
++from qualification_failure_cases import run_failure_cases
++
++EXPECTED = {
++ "cases":18, "direct_exp_invocations":12, "direct_exp_returns":5,
++ "gate_invocations":6, "gate_returns":4, "expected_error_cases":9,
++ "reference_calls":5, "reference_returns":5,
++ "dyadic_prefixes":138, "complete_math_answers_in_prefixes":136,
++ "partial_math_prefixes":2, "aggregate_prefixes":6,
++ "directed_divisions_attempted":9428, "directed_divisions_returned":9428,
++ "series_stages_returned":4354,
++ "nested_enclosures_requested":131, "nested_enclosures_returned":130,
++ "all_enclosure_entries_derived":143, "all_enclosure_returns_derived":135,
++ "keep_calls_before_summary":199, "keep_calls_after_final_assertion":201,
++}
++
++def run_fixed_cases(*, keep, check, state):
++    if type(state) is not dict or state:
++        raise ValueError("Fresh caller-owned state is required")
++    if not callable(keep) or not callable(check):
++        raise TypeError("Explicit bounded deadline and durable typed retention required")
++    state.update({"schema":"natural400.image-interval.qualification-state.v1",
++                  "keep_requested":0,"keep_returned":0,"passed":False})
++    def saved(name,value):
++        state["keep_requested"]+=1
++        answer=keep(name,value)
++        state["keep_returned"]+=1
++        return answer
++    saved("QUALIFICATION_FIXED_PLAN",{"expected":EXPECTED,
++       "scope":"Exact integer/Fraction functions only; no bank/model/codec, no floating exp/log",
++       "original_constant_v2_seven_cases_replayed":False,
++       "outer_failure_never_authorizes_adoption":True})
++    rec=Recorder(saved,check)
++    state["case_calls"]=rec.calls
++    state["retained_prefixes"]=rec.prefixes
++    rows=[]
++    rows.extend(run_reference_cases(rec))
++    rows.extend(run_gate_cases(rec))
++    rows.extend(run_refusal_cases(rec))
++    rows.extend(run_failure_cases(rec))
++    prefixes=tuple(v["value"] for v in rec.prefixes)
++    dy,ag=dyadic_prefixes(prefixes),aggregates(prefixes)
++    def count(kind,returned=None):
++        return sum(v["kind"]==kind and (returned is None or v["returned"] is returned)
++                   for v in rec.calls)
++    actual={
++      "cases":len(rows),
++      "direct_exp_invocations":count("direct_exp"),"direct_exp_returns":count("direct_exp",True),
++      "gate_invocations":count("gate"),"gate_returns":count("gate",True),
++      "expected_error_cases":sum(not v["returned"] for v in rec.calls),
++      "reference_calls":rec.reference_calls,"reference_returns":rec.reference_returns,
++      "dyadic_prefixes":len(dy),
++      "complete_math_answers_in_prefixes":sum(v["answer"] is not None for v in dy),
++      "partial_math_prefixes":sum(v["answer"] is None for v in dy),
++      "aggregate_prefixes":len(ag),
++      "directed_divisions_attempted":sum(v["divisions_attempted"] for v in dy),
++      "directed_divisions_returned":sum(v["divisions_returned"] for v in dy),
++      "series_stages_returned":sum(len(v["stages"]) for v in dy),
++      "nested_enclosures_requested":sum(v["requested"] for v in ag),
++      "nested_enclosures_returned":sum(len(v["completed"]) for v in ag),
++      "keep_calls_before_summary":state["keep_returned"],
++    }
++    actual["all_enclosure_entries_derived"]=actual["direct_exp_invocations"]+actual["nested_enclosures_requested"]
++    actual["all_enclosure_returns_derived"]=actual["direct_exp_returns"]+actual["nested_enclosures_returned"]
++    state["actual_counts"]=actual
++    result={"schema":"natural400.image-interval.qualification-result.v1",
++            "cases":rows,"actual":actual,"expected":EXPECTED,
++            "expected_admission_errors":5,"expected_injected_callback_errors":4,
++            "math_exp_calls":0,"math_log_calls":0,
++            "model_calls":0,"bank_reads":0,"head_or_codec_calls":0,
++            "adoption":False,
++            "scope":"Runtime tests of frozen pure functions, not full natural runtime or real CE certification of a saved model",
++            "reference64_calls_are_counted_but_not_all_Fraction_primitive_operations":True,
++            "enclosure_entries_derived_from_direct_calls_and_retained_gate_requested_fields":True,
++            "computed_math_prefix_does_not_imply_acknowledged_function_return":True}
++    saved("QUALIFICATION_RESULT_BEFORE_ASSERT",result)
++    checks={k:actual[k]==value for k,value in EXPECTED.items()
++            if k!="keep_calls_after_final_assertion"}
++    checks.update({"all18_case_assertions":len(rows)==18 and all(v["passed"] for v in rows),
++                   "all_actual_keep_returns_before_final":state["keep_requested"]==state["keep_returned"]==200})
++    saved("QUALIFICATION_FINAL_ASSERTION",{"checks":checks,"passed":all(checks.values())})
++    if not all(checks.values()):
++        raise AssertionError("Fixed pure qualification counts or case failed")
++    if state["keep_requested"]!=EXPECTED["keep_calls_after_final_assertion"] or state["keep_returned"]!=201:
++        raise AssertionError("Final qualification retention acknowledgement mismatch")
++    state["passed"]=True
++    return {**result, "passed":True,
++            "final_keep_requested":state["keep_requested"],
++            "final_keep_returned":state["keep_returned"]}
+--- /dev/null
++++ b/science/reference_exp64.py
+@@ -0,0 +1,26 @@
++"""Independent exact positive-series enclosure, source-only and unexecuted."""
++from fractions import Fraction
++
++def reference_exp64(x):
++    """Return exact lower/upper bounds for exp(x), for Fraction x in [-4,4].
++
++    No dyadic projection, directed recurrence, exp/log or F64 operation.
++    This is an independent numerical reference, not a machine-codec bound.
++    """
++    if type(x) is not Fraction:
++        raise TypeError("An exact Fraction input is required")
++    if abs(x) > 4:
++        raise ValueError("The fixed reference domain is [-4,4]")
++    if max(x.numerator.bit_length(),x.denominator.bit_length()) > 512:
++        raise ValueError("The bounded reference input exceeds 512 bits")
++    a = abs(x)
++    term = Fraction(1)
++    lower = term
++    for k in range(1,65):
++        term = term*a/Fraction(k)
++        lower += term
++    term65 = term*a/Fraction(65)
++    upper = lower + term65/(1-a/Fraction(66))
++    if x < 0:
++        return Fraction(1)/upper, Fraction(1)/lower
++    return lower, upper
+--- /dev/null
++++ b/science/run_interval_qualification.py
+@@ -0,0 +1,175 @@
++"""Unique fixed pure qualification child. No bank/model/codec functions."""
++import time
++ENTERED=time.monotonic()
++import argparse
++import importlib
++import json
++import os
++from pathlib import Path
++import resource
++import shutil
++import sys
++import traceback
++sys.dont_write_bytecode=True
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from checked_io import report_error,write_all,write_json
++from outer_support import preserve,record
++from natural400_identity import hex_id,sources
++
++def observed(state):
++    calls=state.get("case_calls",[])
++    return {"keep_requested":state.get("keep_requested",0),"keep_returned":state.get("keep_returned",0),
++       "completed_case_invocations":len(calls),
++       "returned_case_invocations":sum(v["returned"] for v in calls),
++       "failed_case_invocations":sum(not v["returned"] for v in calls),
++       "retained_prefixes":len(state.get("retained_prefixes",[])),
++       "complete_actual_counts":state.get("actual_counts"),
++       "qualified_passed":state.get("passed",False),
++       "null_means_not_observed":True}
++
++def limits(policy):
++    available=sorted(os.sched_getaffinity(0))
++    if not available: raise ValueError("One admitted CPU required")
++    os.sched_setaffinity(0,{available[0]})
++    for name,value in policy["child_limits"].items():
++        resource.setrlimit(getattr(resource,name),tuple(value))
++    return {"affinity_before":available,"affinity_after":sorted(os.sched_getaffinity(0)),
++        "requested_limits":policy["child_limits"],
++        "actual_limits":{k:list(resource.getrlimit(getattr(resource,k))) for k in policy["child_limits"]}}
++
++def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument("--source-manifest",required=True)
++    parser.add_argument("--published-commit",required=True)
++    parser.add_argument("--output",type=Path,required=True)
++    args=parser.parse_args()
++    source=Path(__file__).resolve().parent;out=args.output.resolve()
++    if out.parent!=source.parent or out==source:
++        raise ValueError("Fresh outer-owned sibling output required")
++    os.umask(0o077);out.mkdir(parents=True,exist_ok=False)
++    store=runtime=before=lock=policy=None
++    success=False;error=None;errors=[];state={};kept=[]
++    setup={"numpy_import_attempted":False,"numpy_import_returned":False,
++           "source_import_attempted":False,"source_import_returned":False,
++           "qualification_attempted":0,"qualification_returned":0}
++    try:
++        hex_id(args.published_commit,40)
++        sf=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
++        protocol=json.loads((source/"QUALIFICATION_PROTOCOL.json").read_bytes())
++        if protocol["schema"]!="natural400.image-interval.actual-protocol.v1":
++            raise ValueError("Fixed interval qualification protocol")
++        policy=protocol["resources"]
++        disk=shutil.disk_usage(out)
++        write_json(out/"DISK_RETURN_BEFORE_ASSERT.json",
++                   {"free":disk.free,"total":disk.total,"minimum":policy["min_new_free_disk"]})
++        if disk.free<policy["min_new_free_disk"]:
++            raise ValueError("Complete-prefix reserve unavailable")
++        lock=json.loads((source/"ENVIRONMENT_LOCK.json").read_bytes())
++        runtime=importlib.import_module("natural400_runtime")
++        actual_limits=limits(policy)
++        write_json(out/"PREFLIGHT_RETURN_BEFORE_ASSERT.json",runtime.preflight(lock))
++        admission={"source_manifest":args.source_manifest,"published_commit":args.published_commit,
++          "source_files":sf,"limits":actual_limits,
++          "environment_lock":record(source/"ENVIRONMENT_LOCK.json"),
++          "runtime_job_id":runtime.bind_job(),"entry_monotonic":ENTERED,
++          "work_deadline_monotonic":ENTERED+policy["work_seconds"],
++          "profile":"pure_exact_interval18","automatic_retry":False}
++        write_json(out/"ADMISSION.json",admission)
++        if actual_limits["actual_limits"]!=policy["child_limits"] or len(actual_limits["affinity_after"])!=1:
++            raise ValueError("Actual limits or affinity differ")
++        runtime.locked_files(lock)
++        if any(n=="numpy" or n.startswith("numpy.") for n in sys.modules):
++            raise ValueError("NumPy imported before source/environment admission")
++        setup["numpy_import_attempted"]=True
++        write_json(out/"NUMPY_IMPORT_INTENT.json",dict(setup))
++        np=importlib.import_module("numpy");setup["numpy_import_returned"]=True
++        write_json(out/"NUMPY_IMPORT_RETURNED.json",
++                   {"version":np.__version__,"origin":str(Path(np.__file__).resolve()),"setup":dict(setup)})
++        before=runtime.before(lock,np);write_json(out/"ENVIRONMENT_BEFORE.json",before)
++        setup["source_import_attempted"]=True
++        write_json(out/"SOURCE_IMPORT_INTENT.json",dict(setup))
++        modules={name:importlib.import_module(name) for name in protocol["qualified_imports"]}
++        setup["source_import_returned"]=True
++        imported={name:{"path":str(Path(mod.__file__).resolve()),**record(mod.__file__)}
++                  for name,mod in modules.items()}
++        write_json(out/"IMPORTED_MODULES_BEFORE_ASSERT.json",imported)
++        if any(Path(row["path"])!=source/(name+".py")
++            or {k:row[k] for k in ("bytes","sha256")}!=sf[name+".py"] for name,row in imported.items()):
++            raise ValueError("Actual imported module identity differs")
++        remaining=ENTERED+policy["work_seconds"]-time.monotonic()
++        if remaining<=0: raise TimeoutError("Original work admission deadline")
++        store=modules["n4_retention"].Store(out/"records",seconds=remaining,raw_cap=policy["raw_cap"])
++        def keep(name,value):
++            returned=store.capture(name,value)
++            kept.append(name)
++            return returned
++        setup["qualification_attempted"]+=1
++        write_json(out/"QUALIFICATION_INTENT.json",dict(setup))
++        answer=modules["qualify_image_intervals"].run_fixed_cases(keep=keep,check=store.gate,state=state)
++        setup["qualification_returned"]+=1
++        keep("complete_qualification_return",answer)
++        readbacks=[]
++        for name,value in modules["n4_return_reader"].read_captures(store.root,list(kept)):
++            readbacks.append({"name":name,"manifest":value["manifest"],
++                              "arrays":len(value["array_bytes"]),"byte_values":len(value["byte_values"])})
++        store.event("all_complete_qualification_returns_readback",{"readbacks":readbacks})
++        result={**answer,"source_manifest":args.source_manifest,"published_commit":args.published_commit,
++          "environment_lock":record(source/"ENVIRONMENT_LOCK.json"),"setup_actual":dict(setup),
++          "complete_typed_readbacks":readbacks,"observed_state":observed(state),
++          "work_wall_seconds":time.monotonic()-ENTERED}
++        write_json(out/"RESULT.json",result)
++        if (result["passed"] is not True or len(kept)!=202 or len(readbacks)!=202
++            or len(set(kept))!=202 or set(kept)!={v["name"] for v in readbacks}):
++            raise ValueError("Complete fixed qualification/return-readback gate failed")
++        success=True
++    except BaseException as caught:
++        error={"type":type(caught).__name__,"message":str(caught),
++               "traceback":traceback.format_exc(),"setup_actual":dict(setup),
++               "actual_counts":observed(state)}
++        if store is not None:
++            try: error["retained_failure_state"]=store.capture("failure_state",state)
++            except BaseException as e: report_error(errors,"failure_state_capture",e)
++        try: write_json(out/"FAILURE.json",error)
++        except BaseException as e: report_error(errors,"primary_failure",e)
++        try: write_all(2,(error["traceback"]+"\n").encode())
++        except BaseException as e: report_error(errors,"primary_failure_stderr",e)
++    finally:
++        if runtime is not None and before is not None:
++            try: write_json(out/"ENVIRONMENT_AFTER.json",runtime.after(lock,before))
++            except BaseException as e: report_error(errors,"environment_after",e)
++        try: write_json(out/"SOURCE_AFTER.json",
++                        {"files":sources(source,"SOURCE_MANIFEST.json",args.source_manifest),"unchanged":True})
++        except BaseException as e: report_error(errors,"source_after",e)
++        if store is not None:
++            try: store.close()
++            except BaseException as e: report_error(errors,"store_close",e)
++        counts=observed(state)
++        try: write_json(out/"ACTUAL_COUNTS.json",{"setup":dict(setup),"counts":counts,
++                                                 "planned_counts_are_not_actual":True})
++        except BaseException as e: report_error(errors,"count_retention",e)
++        usage=resource.getrusage(resource.RUSAGE_SELF)
++        process={"status":"PASSED" if success and error is None and not errors else "FAILED",
++           "science_returned_passed":success,"error":error,"finalization_errors":list(errors),
++           "actual_counts":counts,"setup_actual":dict(setup),
++           "wall_before_archive_seconds":time.monotonic()-ENTERED,
++           "self_cpu_user_seconds":usage.ru_utime,"self_cpu_system_seconds":usage.ru_stime,
++           "max_rss_kib":usage.ru_maxrss,"automatic_retry":False}
++        try: write_json(out/"PROCESS.json",process)
++        except BaseException as e: report_error(errors,"process_retention",e)
++        try:
++            archive=preserve(out,out.parent/(out.name+".original.zip"),policy["archive_cap"] if policy else 128<<20)
++            errors.extend({"stage":"archive/"+v["stage"],"type":v["type"],"message":v["message"]}
++                          for v in archive["errors"])
++        except BaseException as e:
++            report_error(errors,"prefix_archive",e)
++            archive={"preservation_passed":False,"within_fixed_cap":False}
++        passed=success and error is None and not errors and archive["preservation_passed"] and archive["within_fixed_cap"]
++        receipt={"passed":passed,"process":process,"archive":archive,"finalization_errors":list(errors),
++                 "total_wall_seconds":time.monotonic()-ENTERED,"actual_exit_is_authoritative":True}
++        try: write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
++        except BaseException as e: report_error(errors,"receipt",e);passed=False
++        try: write_all(1,(json.dumps({"passed":passed,"archive":archive,"errors":errors},sort_keys=True)+"\n").encode())
++        except BaseException as e: report_error(errors,"completion_stdout",e);passed=False
++    return 0 if passed and not errors else 1
++
++if __name__=="__main__": sys.exit(main())
+--- a/constant_v2/execution/supervise.py
++++ b/execution/supervise.py
+@@ -1,4 +1,4 @@
+-"""One fixed natural8 pilot child; complete first prefix, never retry."""
++"""One fixed pure18 interval child; complete first prefix, never retry."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -14,7 +14,7 @@
+ from checked_io import report_error,write_all,write_bytes,write_json
+ from outer_support import copy_members,preserve,record
+ from natural400_identity import hex_id,sources,publication
+-from nhp_success import verify
++from interval_success import verify
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+@@ -22,7 +22,6 @@
+     parser.add_argument("--executor-manifest",required=True)
+     parser.add_argument("--publication",type=Path,required=True)
+     parser.add_argument("--output",type=Path,required=True)
+-    parser.add_argument("--bank-root",required=True)
+     args=parser.parse_args()
+     os.umask(0o077);root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
+     child=None;plan=None;failure=None;errors=[];passed=False;archive=None
+@@ -30,13 +29,11 @@
+         "timed_out":False,"actual_counts_if_returned":None,"automatic_retry":False}
+     try:
+         hex_id(args.commit,40);hex_id(args.executor_manifest,64)
+-        if (not Path(args.bank_root).is_absolute() or ".." in Path(args.bank_root).parts
+-                or str(Path(args.bank_root))!=args.bank_root):
+-            raise ValueError("Canonical original bank path")
+         here=Path(__file__).resolve().parent;source=here.parent
+         ef=sources(here,"EXECUTOR_MANIFEST.json",args.executor_manifest)
+         plan=json.loads((here/"PLAN_FIXED.json").read_bytes());policy=plan["resources"]
+-        if args.bank_root!=plan["bank_root"]: raise ValueError("Fixed original bank root required")
++        if plan["schema"]!="natural400.image-interval.execution-plan.v1":
++            raise ValueError("Fixed pure interval execution schema")
+         if (root.name!=plan["output_name"] or str(root.parent)!=plan["owned_work_root"]
+                 or plan["automatic_retry"] is not False):
+             raise ValueError("Unique fixed output and no-retry plan")
+@@ -46,9 +43,9 @@
+         write_bytes(root/"PUBLICATION.original.json",args.publication.read_bytes())
+         snapshot=copy_members(source,root/"source",sf,"SOURCE_MANIFEST.json")
+         copy_members(here,root/"executor",ef,"EXECUTOR_MANIFEST.json")
+-        command=[plan["python"],"-I","-B",str(snapshot/"run_pilot.py"),
++        command=[plan["python"],"-I","-B",str(snapshot/"run_interval_qualification.py"),
+             "--source-manifest",plan["source_manifest"],"--published-commit",args.commit,
+-            "--output",str(root/"science"),"--bank-root",args.bank_root]
++            "--output",str(root/"science")]
+         env=dict(os.environ)
+         for key in plan["thread_variables"]: env[key]="1"
+         env["PYTHONDONTWRITEBYTECODE"]="1"
+@@ -59,8 +56,7 @@
+             "command":command,"policy":policy,"source_snapshot_preimport_verified":True,
+             "entry_monotonic":ENTERED,"deadline_monotonic":deadline,
+             "runtime_job_id":os.environ.get("HEPTA_RUNTIME_JOB_ID"),
+-            "bank_root":args.bank_root,"bank_manifest_sha256":plan["bank_manifest_sha256"],
+-            "C_binding":plan["binding_file"],"automatic_retry":False,
++            "profile":"pure_exact_interval18","automatic_retry":False,
+             "execution_profile":"normal authorized CPU; no cloud allocation or training claim"})
+         with (root/"stdout.raw").open("xb",buffering=0) as out,(root/"stderr.raw").open("xb",buffering=0) as err:
+             remaining=deadline-time.monotonic()
+@@ -79,12 +75,12 @@
+                              child_wait_seconds=time.monotonic()-launched)
+             out.flush();os.fsync(out.fileno());err.flush();os.fsync(err.fileno())
+         if child.returncode!=0 or execution["timed_out"]:
+-            raise RuntimeError("First pilot child failed/timed out; retained without retry")
+-        returned=verify(root,plan,args.commit,args.bank_root)
++            raise RuntimeError("First pure qualification child failed/timed out; retained without retry")
++        returned=verify(root,plan,args.commit)
+         write_json(root/"CHILD_READBACK_BEFORE_ASSERT.json",returned)
+         execution.update(science_file_manifest=returned["science_file_manifest"],
+-            actual_counts_if_returned=returned["result"]["actual_counts"],
+-            accepted=returned["accepted"],selected_owner_identity=returned["selected_owner_identity"])
++            actual_counts_if_returned=returned["result"]["actual"],
++            model_execution_or_adoption=False)
+         passed=True
+     except BaseException as caught:
+         passed=False
+@@ -110,7 +106,7 @@
+         try: write_json(root/"EXECUTION.json",execution)
+         except BaseException as e: report_error(errors,"execution_record",e)
+         try:
+-            cap=plan["resources"]["outer_archive_cap"] if plan else 2<<30
++            cap=plan["resources"]["outer_archive_cap"] if plan else 256<<20
+             archive=preserve(root,root.parent/(root.name+".original.zip"),cap)
+             errors.extend({"stage":"archive/"+x["stage"],"type":x["type"],"message":x["message"]}
+                           for x in archive["errors"])
+@@ -122,7 +118,7 @@
+         receipt={"passed":passed,"execution":execution,"archive":archive,
+             "finalization_errors":list(errors),"total_wall_seconds":time.monotonic()-ENTERED,
+             "normal_operator_terminal_and_complete_logs_still_required":True,
+-            "rejected_candidate_is_not_process_failure":True}
++            "pure_qualification_is_not_owner_admission":True}
+         try: write_json(root.parent/(root.name+".RECEIPT.json"),receipt)
+         except BaseException as e: report_error(errors,"receipt",e);passed=False
+         try: write_all(1,(json.dumps({"passed":passed,"archive":archive,"errors":errors},sort_keys=True)+"\n").encode())
