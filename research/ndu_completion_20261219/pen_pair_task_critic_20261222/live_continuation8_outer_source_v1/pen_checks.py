@@ -231,3 +231,40 @@ def run(plan, workspace, output, env, compiler, deadline, meter):
     OBSERVED["compile"] = "started"
     streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
         "compile_real_pen_portfolio", deadline, 420, 16 * 1024 ** 2, meter)
+    artifact = select(streams["stdout"], workspace, target, deadline)
+    OBSERVED.update(compile="completed", artifact=artifact)
+    OBSERVED["listing"] = "started"
+    streams, _ = checks.command([artifact["path"], "--list"], workspace / "codex-rs", env,
+        output, "pen_portfolio_list", deadline, 10, 1024 ** 2, meter)
+    text = streams["stdout"].decode("utf-8")
+    names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+    OBSERVED["actual_list_names"] = names
+    bio.require(len(names) == 3 and set(names) == set(NAMES) and
+        re.search(r"(?m)^3 tests, 0 benchmarks$", text) is not None,
+        "exact_three_PEN_names_no_empty_filter")
+    OBSERVED["listing"] = "completed"
+    for index, row in enumerate(OBSERVED["cases"]):
+        row["status"] = "started"
+        try:
+            streams, item = checks.command([artifact["path"], row["name"], "--exact",
+                "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+                "pen_portfolio_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
+            text = capture_record(streams["stdout"], index, row["name"], row, deadline)
+            actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+            row["actual_names"] = actual
+            row["summary_present"] = re.search(
+                r"(?m)^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out;", text) is not None
+            bio.require(actual == [row["name"]] and row["summary_present"] and
+                "running 1 test" in text, "exact_nonempty_test_count_no_skips")
+            row.update(status="completed", passed=True,
+                       command=item["name"], stdout_pin=item["stdout_pin"])
+        except BaseException as exc:
+            row["status"] = "incomplete"
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+    bio.require(len(checks.OBSERVED) == 5 and all(c["complete"] is True for c in checks.OBSERVED),
+                "exact_five_original_owner_commands")
+    bio.require(len(OBSERVED["records"]) == 3 and all(r["accepted"] for r in OBSERVED["records"]),
+                "three_original_full_records_retained")
+    OBSERVED["portfolio_assertions_complete"] = True
+    return artifact
