@@ -131,3 +131,34 @@
       "bytes": 74347,
       "sha256": "f09b86c5bb9860e64a0da44023495d819b3b772957c2d1dedaefd8d5e9e62b61"
     },
+    {
+      "role": "byte_inputs",
+      "path": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+    }
+  ],
+  "immutable_source_evidence": [
+    {
+      "name": "REPAIR_SCOPE.json",
+      "normal_ref": "d9d3a5d2916af97e8dfa84b175738b2fb8b5dde2",
+      "path": "research/ndu_completion_20261219/native35_qualification_20261222/cache_isolation_inventory_v1/actual/REPAIR_SCOPE.json",
+      "blob": "5436ed38132711a7bd336a8626fd546d9b04e377"
+    },
+    {
+      "name": "ROOT_REVIEW.json",
+      "normal_ref": "d9d3a5d2916af97e8dfa84b175738b2fb8b5dde2",
+      "path": "research/ndu_completion_20261219/native35_qualification_20261222/cache_isolation_inventory_v1/actual/ROOT_REVIEW.json",
+      "blob": "9ed888013cbeb0044e40db709c62345578429ae2"
+    }
+  ],
+  "prohibited_preparation": [
+    "Do not create run_v1/temp_v1.",
+    "Do not change any cache file, old source, failure JSON, archive or unknown hardlink.",
+    "Do not copy/patch old worker guard or run a qualification/model/Cargo subprocess.",
+    "Do not fill actual repair H/result or CLI7-success fields from source review."
+  ],
+  "future_runtime_input_count": 13,
+  "complete_old_cache_guard": "not bypassed or weakened; after this repair Root still needs CLI7's original whole-cache checks",
+  "source_revision": 2
+}

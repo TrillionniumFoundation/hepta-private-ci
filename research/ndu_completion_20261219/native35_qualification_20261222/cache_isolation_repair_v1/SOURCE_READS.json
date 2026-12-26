@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.native35.cache-isolation-repair.source-reads.v1",
+  "source_revision": 2,
+  "author_scope": "this delivery: read-only Git plus immutable blob creation; no candidate execution",
+  "original_sources": [
+    {
+      "name": "parent:isolate_cache.py",
+      "blob": "a277a941a766cb851db3efc025aaf03d9120388c",
+      "bytes": 26214,
+      "sha256": "cda62d8c45fc6d835643795794f11cbd90182003aed9efd660c8ac0e900267b1",
+      "lines": 499,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    },
+    {
+      "name": "parent:PLAN.json",
+      "blob": "7cbfbe65f79b06af134a1d810bbfdcd8f27b79c6",
+      "bytes": 3935,
+      "sha256": "df8c44acec4b9802f4a5c87f820fd0cd1f0b3706f17f8917463fabbb48f7cd12",
+      "lines": 105,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    },
+    {
+      "name": "parent:AUTH_SCHEMA.json",
+      "blob": "cc62369ed8e3eb6735e5512a233fc94020bf9fc5",
+      "bytes": 2875,
+      "sha256": "ec721e8b3bb5c68a90d1ccc06e387879cf7ca311382a9aa10d7d6f1f73545ee9",
+      "lines": 122,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    },
+    {
+      "name": "parent:PROTOCOL_ZH.md",
+      "blob": "b4f3fe1d0e347157a441eb03a43e5ed853bacfa0",
+      "bytes": 9798,
+      "sha256": "aa4e9badc075de9ab80e7d49a98732d95080196158f91cac0da2520f3017bd8f",
+      "lines": 92,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    },
+    {
+      "name": "fixed inventory source",
+      "blob": "14a84056979ffb039270f92d8e8e6b1918657e9c",
+      "bytes": 18632,
+      "sha256": "dfb9f331fa8f63dba8bfe952b0036064b068bd3bc9ef3dce35ea6eaf7b87599d",
+      "lines": 358,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    },
+    {
+      "name": "REPAIR_SCOPE.json",
+      "blob": "5436ed38132711a7bd336a8626fd546d9b04e377",
+      "bytes": 5118,
+      "sha256": "d4de0574c74c1f72ca5d6b7d9ba8a9720242e800da1b805542289c9c81986ac5",
+      "lines": 178,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    },
+    {
+      "name": "ROOT_REVIEW.json",
+      "blob": "9ed888013cbeb0044e40db709c62345578429ae2",
+      "bytes": 1698,
+      "sha256": "e1f12052954db36bd8d7f3549d32625cb34d3d042484309df7a16ce773e8da1f",
+      "lines": 53,
+      "first_last_full_content_equal": true,
+      "access": "Git read-only"
+    }
+  ],
+  "candidate_sources": [
+    {
+      "name": "isolate_cache.py",
+      "blob": "1e8fde0df0737a003d9853037909b93d713be9d9",
+      "bytes": 41727,
+      "sha256": "4069b65a160b0f1dcdacf3af9304208aac503b18e956e545ad1efb8509ababf0",
+      "lines": 766,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "c4b393a2a04a5ebd0b9d926ed95e34d25055b1b3",
+      "bytes": 9681,
+      "sha256": "048cd46c59e66f11178a559b7bbff6ee4d39bd3ea30ecfc18ed59ec67e57df91",
+      "lines": 279,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "REPAIR_SCOPE.json",
+      "blob": "5436ed38132711a7bd336a8626fd546d9b04e377",
+      "bytes": 5118,
+      "sha256": "d4de0574c74c1f72ca5d6b7d9ba8a9720242e800da1b805542289c9c81986ac5",
+      "lines": 178,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "ROOT_REVIEW.json",
+      "blob": "9ed888013cbeb0044e40db709c62345578429ae2",
+      "bytes": 1698,
+      "sha256": "e1f12052954db36bd8d7f3549d32625cb34d3d042484309df7a16ce773e8da1f",
+      "lines": 53,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "REVISION_01.patch",
+      "blob": "4c5ae4d4e286131d97d7465a46b1aab36a85a400",
+      "bytes": 67643,
+      "sha256": "406b390132cbb71af6f41f8e65e282f2ae4dda44ac904b0ef245827b5fb755fe",
+      "lines": 1192,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "ERROR_ORDER_FIX.patch",
+      "blob": "9f908975692d57a9b8e9788ead4a5a437c8ea647",
+      "bytes": 1729,
+      "sha256": "325ab4696ddede8a206339c8838eeedfd1b7d46740ec2da11ea39ccdca4cf3ff",
+      "lines": 52,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "CORE_INDEX.json",
+      "blob": "9cf5faac3b4c1ebc104ccc60df7c71ca7f4bffb2",
+      "bytes": 3390,
+      "sha256": "9f90d87dcc816d07efec3350568daa1226e9ef78f794ca86a4714496883f2478",
+      "lines": 108,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "blob": "37192ce1d6c16c6e2bec44c28dda505e6b041d15",
+      "bytes": 633,
+      "sha256": "dcf11d123bea9d02a8f72069c6f47cf920821db09c2ed586bf823e694f1a6fe9",
+      "lines": 21,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "AUTH.template.json",
+      "blob": "7a102aa4c0671b09765af93ce661bdef5adaedab",
+      "bytes": 1129,
+      "sha256": "73fa21022afc2ffdd20679f3b4b7a2407e0aa3db648878cae86b0586546a5ba5",
+      "lines": 37,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "AUTH_SCHEMA.json",
+      "blob": "adf1fb09421bfc3f9a239a9a59720d80d3cc99bc",
+      "bytes": 3759,
+      "sha256": "501c681dc150cda41b6162d64004a726e97219cc14fe2dfcffe15d77646cff85",
+      "lines": 146,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "H_REQUEST.json",
+      "blob": "1df4571981a7a27c6b81bdd6585c8327588f5238",
+      "bytes": 2316,
+      "sha256": "98f7aa36d36529c1278834ca497f01e2a7400a005080edb4e2071fd5e1bf5ed4",
+      "lines": 42,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "BUDGET.json",
+      "blob": "77d940e48f1777d2fca78ace5e76e5293a0fae55",
+      "bytes": 8688,
+      "sha256": "3337b1ad4acabe474b8df1f5dabf1b17fa9b89730c8c759e97c62fde64dd05ed",
+      "lines": 214,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "blob": "881f34551141b8b6945580b7598e1b9b676294fa",
+      "bytes": 9749,
+      "sha256": "67bc4fdf77b445da75422c69b88037cccccade1b13425809d9b7a344b1a1b1e5",
+      "lines": 139,
+      "first_last_full_content_equal": true
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "blob": "8710cad8db5f8dbc99da9fa774744be42a6522f7",
+      "bytes": 7254,
+      "sha256": "8f6dda516ca6e4ba2dee3483c794cbb77bb568735112960c4b71127924949031",
+      "lines": 164,
+      "first_last_full_content_equal": true
+    }
+  ],
+  "patches": {
+    "parent_to_final": {
+      "hunks": 2,
+      "added": 691,
+      "removed": 424,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "reviewed_predecessor_to_final": {
+      "hunks": 5,
+      "added": 13,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  },
+  "predecessor": {
+    "source": {
+      "name": "isolate_cache.py",
+      "blob": "e19f4e67cd7e36a434c7d29508caa06ae79a052b",
+      "bytes": 41358,
+      "sha256": "ecd6ef70071cded89b4320df576bc3701093a477a2b6e0fb8acc0123a3685dd7",
+      "lines": 755
+    },
+    "core_index": "bf71239e3c50fe3082001e65ea87ac833db8777a",
+    "never_authorized_materialized_or_executed_per_Root": true,
+    "change": "Explicitly record primary exceptions before directory/file cleanup can record a second close failure."
+  },
+  "actual_inventory_access": {
+    "author_retransported_2346863B": false,
+    "Root_complete_normal_ref": "d9d3a5d2916af97e8dfa84b175738b2fb8b5dde2",
+    "scope_and_root_review_author_full_read": true,
+    "future_H_whole_inventory_pin_and_all2278_row_join": true,
+    "original_V16_full_result_not_reread_by_author": true
+  },
+  "author_actions": {
+    "candidate_execution": 0,
+    "Python_import": 0,
+    "AST_parse": 0,
+    "H_calls": 0,
+    "host_reads": 0,
+    "host_writes": 0,
+    "Git_ref_changes": 0
+  },
+  "independent_peer": "requested on source; pending, not counted as complete",
+  "Root_review": "Root completed old755-line core/PLAN and exact parent patch, approved the scope of the necessary five cleanup-before-first-error catches; final source and metadata acceptance remains Root's decision.",
+  "runtime_unknowns": {
+    "new_H": null,
+    "repair_result": null,
+    "actual_RSS": null,
+    "current_filesystem_stamps": null,
+    "whole_current_cache_guard": null
+  }
+}
