@@ -1,0 +1,194 @@
+hia-asm.v1 hepta.hia.program.v8 cell_terminal_rectangle_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,work:mutbuf)
+  n:usize = buffer.len(input)
+  head:usize = const() {"value":2}
+  ok:bool = compare.ge(n,head)
+  branch ok layout(input,output,n,head) invalid()
+block layout(si:readbuf,so:mutbuf,sn:usize,sh:usize)
+  zero:usize = const() {"value":0}
+  width:usize = const() {"value":9}
+  count:usize = call(si,zero) {"function":"word"}
+  bytes:usize = int.mul.wrap(count,width)
+  span:usize = int.add.wrap(sh,bytes)
+  room:usize = buffer.len(so)
+  space:bool = compare.ge(room,count)
+  nonempty:bool = compare.gt(count,zero)
+  exact:bool = compare.eq(span,sn)
+  ready:bool = bool.and(space,nonempty)
+  enough:bool = bool.and(ready,exact)
+  branch enough validate(si,so,sn,sh) invalid()
+block validate(vi:readbuf,vo:mutbuf,vn:usize,at:usize)
+  delta:usize = const() {"value":2}
+  stride:usize = const() {"value":9}
+  grid:usize = const() {"value":8192}
+  maximum:usize = const() {"value":49152}
+  maxmask:u8 = const() {"value":3}
+  vb:usize = int.add.wrap(at,delta)
+  vl:usize = int.add.wrap(vb,delta)
+  vh:usize = int.add.wrap(vl,delta)
+  vm:usize = int.add.wrap(vh,delta)
+  a:usize = call(vi,at) {"function":"word"}
+  b:usize = call(vi,vb) {"function":"word"}
+  l:usize = call(vi,vl) {"function":"word"}
+  h:usize = call(vi,vh) {"function":"word"}
+  mask:u8 = buffer.load(vi,vm)
+  ab:bool = compare.le(a,b)
+  bg:bool = compare.le(b,grid)
+  lh:bool = compare.le(l,h)
+  hm:bool = compare.le(h,maximum)
+  mm:bool = compare.le(mask,maxmask)
+  pok:bool = bool.and(ab,bg)
+  xok:bool = bool.and(lh,hm)
+  legal:bool = bool.and(pok,xok)
+  all:bool = bool.and(legal,mm)
+  after:usize = int.add.wrap(at,stride)
+  branch all advance(vi,vo,vn,after) invalid()
+block advance(ai:readbuf,ao:mutbuf,an:usize,ap:usize)
+  done:bool = compare.eq(ap,an)
+  first:usize = const() {"value":2}
+  index:usize = const() {"value":0}
+  branch done score(ai,ao,an,first,index) validate(ai,ao,an,ap)
+block score(ri:readbuf,ro:mutbuf,rn:usize,ra:usize,index0:usize)
+  step:usize = const() {"value":2}
+  hop:usize = const() {"value":9}
+  inc:usize = const() {"value":1}
+  rb:usize = int.add.wrap(ra,step)
+  rl:usize = int.add.wrap(rb,step)
+  rh:usize = int.add.wrap(rl,step)
+  rm:usize = int.add.wrap(rh,step)
+  x0:usize = call(ri,ra) {"function":"word"}
+  x1:usize = call(ri,rb) {"function":"word"}
+  y0:usize = call(ri,rl) {"function":"word"}
+  y1:usize = call(ri,rh) {"function":"word"}
+  flag:u8 = buffer.load(ri,rm)
+  bits:usize = int.cast(flag) {"mode":"wrap"}
+  value:usize = call(x0,x1,y0,y1,bits) {"function":"decide"}
+  action:u8 = int.cast(value) {"mode":"wrap"}
+  _ = buffer.store(ro,index0,action)
+  next:usize = int.add.wrap(ra,hop)
+  following:usize = int.add.wrap(index0,inc)
+  last:bool = compare.eq(next,rn)
+  branch last success() score(ri,ro,rn,next,following)
+block invalid()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block success()
+  good:u32 = const() {"value":0}
+  ret(good)
+end
+
+fn word(data:readbuf,pos:usize) -> (usize) effects(read,trap) entry(start)
+block start(data:readbuf,pos:usize)
+  one:usize = const() {"value":1}
+  factor:usize = const() {"value":256}
+  next:usize = int.add.wrap(pos,one)
+  low:u8 = buffer.load(data,pos)
+  high:u8 = buffer.load(data,next)
+  a:usize = int.cast(low) {"mode":"wrap"}
+  b:usize = int.cast(high) {"mode":"wrap"}
+  part:usize = int.mul.wrap(b,factor)
+  result:usize = int.add.wrap(part,a)
+  ret(result)
+end
+
+fn decide(a:usize,b:usize,l:usize,h:usize,mask:usize) -> (usize) effects(trap) entry(start)
+block start(a:usize,b:usize,l:usize,h:usize,mask:usize)
+  middle:usize = const() {"value":24576}
+  above:bool = compare.gt(l,middle)
+  branch above check(a,b,l,h,mask,l) rest(a,b,l,h,mask,middle)
+block rest(ra:usize,rb:usize,rl:usize,rh:usize,rm:usize,mid:usize)
+  below:bool = compare.lt(rh,mid)
+  branch below check(ra,rb,rl,rh,rm,rh) check(ra,rb,rl,rh,rm,mid)
+block check(ca:usize,cb:usize,cl:usize,ch:usize,cm:usize,near:usize)
+  s:usize = const() {"value":8192}
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  three:usize = const() {"value":3}
+  left_lo:usize = int.sub.wrap(s,cb)
+  left_hi:usize = int.sub.wrap(s,ca)
+  left_only:bool = compare.eq(cm,one)
+  both:bool = compare.eq(cm,three)
+  left:bool = bool.or(left_only,both)
+  right:bool = compare.ge(cm,two)
+  min_l:usize = call(left_lo,near) {"function":"wins"}
+  min_r:usize = call(ca,near) {"function":"wins"}
+  ll:usize = call(left_hi,cl) {"function":"wins"}
+  lh:usize = call(left_hi,ch) {"function":"wins"}
+  rl0:usize = call(cb,cl) {"function":"wins"}
+  rh0:usize = call(cb,ch) {"function":"wins"}
+  sure_l:bool = compare.eq(min_l,one)
+  sure_r:bool = compare.eq(min_r,one)
+  ls:bool = bool.and(left,sure_l)
+  rs:bool = bool.and(right,sure_r)
+  lsum:usize = int.add.wrap(ll,lh)
+  rsum:usize = int.add.wrap(rl0,rh0)
+  maybe_l:bool = compare.ge(lsum,one)
+  maybe_r:bool = compare.ge(rsum,one)
+  ml:bool = bool.and(left,maybe_l)
+  mr:bool = bool.and(right,maybe_r)
+  maybe:bool = bool.or(ml,mr)
+  branch ls first() next(rs,maybe)
+block next(sure:bool,possible:bool)
+  branch sure second() uncertain(possible)
+block uncertain(depends:bool)
+  branch depends unknown() stop()
+block first()
+  a4:usize = const() {"value":4}
+  ret(a4)
+block second()
+  a5:usize = const() {"value":5}
+  ret(a5)
+block unknown()
+  a6:usize = const() {"value":6}
+  ret(a6)
+block stop()
+  a0:usize = const() {"value":0}
+  ret(a0)
+end
+
+fn wins(p:usize,x:usize) -> (usize) effects(trap) entry(start)
+block start(p:usize,x:usize)
+  low:usize = const() {"value":16384}
+  high:usize = const() {"value":32768}
+  under:bool = compare.le(x,low)
+  over:bool = compare.ge(x,high)
+  outside:bool = bool.or(under,over)
+  branch outside half(p) slope(p,x,low)
+block half(a:usize)
+  center:usize = const() {"value":4096}
+  jump test(a,center)
+block slope(b:usize,u:usize,offset:usize)
+  pivot:usize = const() {"value":24576}
+  early:bool = compare.le(u,pivot)
+  branch early rising(b,u,offset) falling(b,u,pivot)
+block rising(c:usize,y:usize,anchor:usize)
+  scale:usize = const() {"value":8192}
+  twice:usize = const() {"value":16384}
+  five:usize = const() {"value":5}
+  t:usize = int.sub.wrap(y,anchor)
+  d:usize = int.mul.wrap(t,five)
+  den:usize = int.add.wrap(twice,d)
+  num:usize = int.add.wrap(scale,d)
+  lhs:usize = int.mul.wrap(c,den)
+  rhs:usize = int.mul.wrap(scale,num)
+  jump test(lhs,rhs)
+block falling(e:usize,z:usize,origin:usize)
+  seven:usize = const() {"value":57344}
+  rate:usize = const() {"value":5}
+  target:usize = const() {"value":402653184}
+  v:usize = int.sub.wrap(z,origin)
+  g:usize = int.mul.wrap(v,rate)
+  denominator:usize = int.add.wrap(seven,g)
+  product:usize = int.mul.wrap(e,denominator)
+  jump test(product,target)
+block test(first:usize,second:usize)
+  result:bool = compare.gt(first,second)
+  branch result pass() fail()
+block pass()
+  yes:usize = const() {"value":1}
+  ret(yes)
+block fail()
+  no:usize = const() {"value":0}
+  ret(no)
+end
