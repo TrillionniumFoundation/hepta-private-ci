@@ -25,6 +25,12 @@ use crate::client::RequestLogging;
 use crate::custom_ca::build_reqwest_client_with_custom_ca;
 use crate::with_chatgpt_cloudflare_cookie_store;
 
+#[path = "restricted_tunnel.rs"]
+mod restricted_tunnel;
+pub(crate) use restricted_tunnel::RestrictedClient;
+use restricted_tunnel::RestrictedRoute;
+use restricted_tunnel::RestrictedTunnel;
+
 /// Configures an [`HttpClient`] without exposing the underlying HTTP implementation.
 ///
 /// Product traffic should prefer [`HttpClientFactory::build_client`] or finish this builder with
@@ -175,17 +181,29 @@ impl HttpClientBuilder {
         destination: &reqwest::Url,
         route_class: ClientRouteClass,
         resolver: RestrictedResolver,
-    ) -> Result<(HttpClient, OutboundProxyRoute), RouteAwareRequestError> {
+    ) -> Result<(RestrictedClient, RestrictedRoute), RouteAwareRequestError> {
         self.chatgpt_cookie_store = http_client_factory.chatgpt_cookie_store();
+        let route = http_client_factory.resolve_proxy_route_async(destination.to_string())
+            .await.map_err(crate::RouteAwareClientPoolError::Resolve)?;
+        if let Some(proxy) = crate::restricted_proxy::select_restricted_proxy(
+            &route, destination, route_class,
+        )? {
+            let selected = RestrictedRoute::HttpProxy {
+                uri: proxy.uri().clone(),
+                authorization: proxy.basic_auth().cloned(),
+            };
+            return Ok((RestrictedClient::Tunnel(Box::new(RestrictedTunnel {
+                builder: self, proxy, resolver,
+            })), selected));
+        }
         let (builder, request_logging) = self.into_reqwest_parts();
-        let (inner, route) = http_client_factory
-            .build_restricted_reqwest_client(
-                builder.dns_resolver(Arc::new(resolver)),
-                destination,
-                route_class,
-            )
-            .await?;
-        Ok((HttpClient::from_parts(inner, request_logging), route))
+        let inner = http_client_factory.build_reqwest_client_for_resolved_route(
+            builder.dns_resolver(Arc::new(resolver)),
+            route_class,
+            &OutboundProxyRoute::Direct,
+        ).map_err(crate::RouteAwareClientPoolError::from)?;
+        Ok((RestrictedClient::Direct(HttpClient::from_parts(inner, request_logging)),
+            RestrictedRoute::Direct))
     }
 
     /// Builds a client using the transport's default proxy behavior.

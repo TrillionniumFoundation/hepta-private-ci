@@ -5,6 +5,7 @@ use http::header::PROXY_AUTHORIZATION;
 use super::RouteAwareClientPool;
 use super::RouteAwareRequestError;
 use crate::HttpAddressPolicy;
+use crate::client_builder::RestrictedClient;
 use crate::route_aware_redirect::MAX_REDIRECTS;
 use crate::route_aware_redirect::insert_referer;
 use crate::route_aware_redirect::is_redirect;
@@ -66,7 +67,13 @@ impl RouteAwareClientPool {
             let version = request.version();
             let timeout = request.timeout().copied();
             let replay = request.try_clone();
-            let sending = client.execute_without_request_logging(request);
+            let sending = async {
+                match client {
+                    RestrictedClient::Direct(client) => client
+                        .execute_without_request_logging(request).await.map_err(RouteAwareRequestError::from),
+                    RestrictedClient::Tunnel(tunnel) => (*tunnel).send(request, deadline).await,
+                }
+            };
             let response = match deadline {
                 Some(deadline) => tokio::time::timeout_at(deadline, sending)
                     .await

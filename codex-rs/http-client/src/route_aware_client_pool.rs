@@ -107,6 +107,10 @@ pub enum RouteAwareRequestError {
     Timeout,
     #[error(transparent)]
     AddressPolicy(#[from] HttpAddressPolicyError),
+    #[error("restricted HTTP tunnel transport failed")]
+    RestrictedTransport(#[source] io::Error),
+    #[error("HTTP proxy refused the restricted CONNECT request with status {0}")]
+    ProxyConnect(StatusCode),
 }
 
 impl RouteAwareRequestError {
@@ -141,6 +145,8 @@ impl RouteAwareRequestError {
                 Some(RouteFailureClass::ProxyResolutionUnavailable)
             }
             Self::Request(_)
+            | Self::RestrictedTransport(_)
+            | Self::ProxyConnect(_)
             | Self::Build(_)
             | Self::UnsupportedRedirectScheme(_)
             | Self::TooManyRedirects
@@ -152,6 +158,8 @@ impl RouteAwareRequestError {
     pub fn status(&self) -> Option<StatusCode> {
         match self {
             Self::Request(error) => error.status(),
+            Self::ProxyConnect(status) => Some(*status),
+            Self::RestrictedTransport(_) => None,
             Self::Route(_)
             | Self::Build(_)
             | Self::UnsupportedRedirectScheme(_)
@@ -162,7 +170,9 @@ impl RouteAwareRequestError {
     }
 
     pub fn is_timeout(&self) -> bool {
-        matches!(self, Self::Timeout) || matches!(self, Self::Request(error) if error.is_timeout())
+        matches!(self, Self::Timeout)
+            || matches!(self, Self::Request(error) if error.is_timeout())
+            || matches!(self, Self::RestrictedTransport(error) if error.kind() == io::ErrorKind::TimedOut)
     }
 
     pub fn is_connect(&self) -> bool {
@@ -175,6 +185,7 @@ impl RouteAwareRequestError {
 
     pub fn is_request(&self) -> bool {
         matches!(self, Self::Request(error) if error.is_request())
+            || matches!(self, Self::RestrictedTransport(_) | Self::ProxyConnect(_))
     }
 
     /// Removes a request URL from the underlying transport error before it is logged or returned.

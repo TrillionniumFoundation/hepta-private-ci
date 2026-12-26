@@ -93,7 +93,7 @@ async fn configured_proxy_refusal_never_falls_back_to_direct_http() {
     cache_system_proxy_decision(
         &url,
         SystemProxyDecision::Proxy {
-            url: format!("http://{}", proxy.local_addr().unwrap()),
+            url: format!("https://{}", proxy.local_addr().unwrap()),
         },
     );
     let pool = RouteAwareClientPool::new(

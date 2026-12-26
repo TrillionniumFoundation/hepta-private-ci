@@ -9,7 +9,9 @@ bytes = { workspace = true }
 codex-utils-rustls-provider = { workspace = true }
 futures = { workspace = true }
 http = { workspace = true }
-hyper-util = { version = "0.1.21", features = ["client-proxy", "client-proxy-system"] }
+http-body-util = "0.1.3"
+hyper = { version = "1.11.1", features = ["client", "http1"] }
+hyper-util = { version = "0.1.21", features = ["client-proxy", "client-proxy-system", "tokio"] }
 native-tls = "0.2"
 opentelemetry = { workspace = true }
 reqwest = { workspace = true, features = ["json", "rustls-tls-native-roots", "stream"] }
@@ -43,6 +45,7 @@ opentelemetry_sdk = { workspace = true }
 pretty_assertions = { workspace = true }
 rcgen = { workspace = true }
 tempfile = { workspace = true }
+tokio = { workspace = true, features = ["io-util"] }
 tracing-subscriber = { workspace = true }
 
 [lib]

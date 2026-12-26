@@ -1,46 +1,21 @@
 //! Freeze the same factory's proxy decision before constructing a guarded client.
 
+use hyper_util::client::proxy::matcher::Intercept;
 use hyper_util::client::proxy::matcher::Matcher;
 use reqwest::Url;
 
 use crate::BuildRouteAwareHttpClientError;
 use crate::ClientRouteClass;
 use crate::HttpAddressPolicyError;
-use crate::HttpClientFactory;
 use crate::OutboundProxyRoute;
 use crate::RouteAwareClientPoolError;
 use crate::RouteAwareRequestError;
 
-impl HttpClientFactory {
-    pub(crate) async fn build_restricted_reqwest_client(
-        &self,
-        builder: reqwest::ClientBuilder,
-        destination: &Url,
-        route_class: ClientRouteClass,
-    ) -> Result<(reqwest::Client, OutboundProxyRoute), RouteAwareRequestError> {
-        let route = self
-            .resolve_proxy_route_async(destination.to_string())
-            .await
-            .map_err(RouteAwareClientPoolError::Resolve)?;
-        require_direct_route(&route, destination, route_class)?;
-        // Only a proved direct decision reaches no_proxy. It freezes that exact
-        // decision instead of letting a new client rediscover ambient proxies.
-        let client = self
-            .build_reqwest_client_for_resolved_route(
-                builder,
-                route_class,
-                &OutboundProxyRoute::Direct,
-            )
-            .map_err(RouteAwareClientPoolError::from)?;
-        Ok((client, route))
-    }
-}
-
-fn require_direct_route(
+pub(crate) fn select_restricted_proxy(
     route: &OutboundProxyRoute,
     destination: &Url,
     route_class: ClientRouteClass,
-) -> Result<(), RouteAwareRequestError> {
+) -> Result<Option<Intercept>, RouteAwareRequestError> {
     if !matches!(destination.scheme(), "http" | "https") || destination.host().is_none() {
         return Err(HttpAddressPolicyError::InvalidDestination.into());
     }
@@ -49,7 +24,7 @@ fn require_direct_route(
         .parse::<http::Uri>()
         .map_err(|_| HttpAddressPolicyError::InvalidDestination)?;
     let matcher = match route {
-        OutboundProxyRoute::Direct => return Ok(()),
+        OutboundProxyRoute::Direct => return Ok(None),
         // This is the very matcher used by reqwest 0.12.28, with the same
         // system-proxy feature. It includes CGI and NO_PROXY behavior.
         OutboundProxyRoute::TransportDefault => Matcher::from_system(),
@@ -81,10 +56,13 @@ fn require_direct_route(
                 .build()
         }
     };
-    if matcher.intercept(&uri).is_some() {
+    let proxy = matcher.intercept(&uri);
+    if proxy.as_ref().is_some_and(|proxy| {
+        destination.scheme() != "http" || proxy.uri().scheme_str() != Some("http")
+    }) {
         return Err(HttpAddressPolicyError::ProxyUnsupported.into());
     }
-    Ok(())
+    Ok(proxy)
 }
 
 #[cfg(test)]

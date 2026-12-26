@@ -13,16 +13,16 @@ fn canonical_proxy_matching_never_turns_a_parse_failure_into_direct_egress() {
             url: proxy.to_string(),
             no_proxy: None,
         };
-        assert!(require_direct_route(&route, &destination, ClientRouteClass::Other).is_err());
+        assert!(select_restricted_proxy(&route, &destination, ClientRouteClass::Other).is_err());
     }
     let bypass = OutboundProxyRoute::Proxy {
         url: "http://bücher.example:8080".to_string(),
         no_proxy: Some("login.example.com".to_string()),
     };
-    assert!(require_direct_route(&bypass, &destination, ClientRouteClass::Other).is_ok());
+    assert!(select_restricted_proxy(&bypass, &destination, ClientRouteClass::Other).is_ok());
     let different_destination = Url::parse("https://other.example.com/token").unwrap();
     assert!(
-        require_direct_route(&bypass, &different_destination, ClientRouteClass::Other).is_err()
+        select_restricted_proxy(&bypass, &different_destination, ClientRouteClass::Other).is_err()
     );
 }
 
@@ -38,10 +38,10 @@ fn unsupported_proxy_normalization_and_invalid_destinations_stay_refusals() {
             url: proxy.to_string(),
             no_proxy: Some("*".to_string()),
         };
-        assert!(require_direct_route(&route, &destination, ClientRouteClass::Other).is_err());
+        assert!(select_restricted_proxy(&route, &destination, ClientRouteClass::Other).is_err());
     }
     assert!(
-        require_direct_route(
+        select_restricted_proxy(
             &OutboundProxyRoute::Direct,
             &Url::parse("file:///etc/passwd").unwrap(),
             ClientRouteClass::Other
