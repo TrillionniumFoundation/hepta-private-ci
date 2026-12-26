@@ -1,0 +1,364 @@
+{
+  "schema": "hepta.q52-connect.fixed-cases.v1",
+  "selection": "All and only the 24 already returned typed Rust cases, unchanged order; no new candidate search or regenerated projection.",
+  "saved_stdout": {
+    "blob_sha": "89283f3f00a65eecc5d9627f77445ea53d43155d",
+    "bytes": 102607,
+    "sha256": "c96f115863c12c724ba0d1e51ecb657835c3e48a6841a4e89b941220763cc32b"
+  },
+  "wire_only_excluded": [
+    "C24_shape",
+    "C25_word_format"
+  ],
+  "cases": [
+    {
+      "position": 0,
+      "id": "C01_zero_uniform",
+      "source_case": 1,
+      "original_return_line": 3,
+      "original_return_line_including_LF": {
+        "bytes": 4888,
+        "sha256": "5f6cbfe91035398083f66cdda4a174a285a2b8446d19fb0c1dd046695d853700"
+      },
+      "original_input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 1,
+      "id": "C02_signed_zeros",
+      "source_case": 2,
+      "original_return_line": 5,
+      "original_return_line_including_LF": {
+        "bytes": 4888,
+        "sha256": "f4a653ecbbd4aea9b0c46e7ac34737269e9a03fcfb9ff4fd6c99858a8865eee7"
+      },
+      "original_input_words": [
+        "8000000000000000",
+        "0000000000000000",
+        "8000000000000000",
+        "0000000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 2,
+      "id": "C03_equal_one",
+      "source_case": 3,
+      "original_return_line": 7,
+      "original_return_line_including_LF": {
+        "bytes": 4885,
+        "sha256": "2ed9c48ded300e44ff53b6c16677cf680f7f1fd958214a3832f08bd582a5f473"
+      },
+      "original_input_words": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 3,
+      "id": "C04_equal_positive_bound",
+      "source_case": 4,
+      "original_return_line": 9,
+      "original_return_line_including_LF": {
+        "bytes": 4896,
+        "sha256": "2a4c3fdb32e944b94d4f7e9384e15d40e8070da079c489005ff00aff651e0472"
+      },
+      "original_input_words": [
+        "43f0000000000000",
+        "43f0000000000000",
+        "43f0000000000000",
+        "43f0000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 4,
+      "id": "C05_equal_negative_bound",
+      "source_case": 5,
+      "original_return_line": 11,
+      "original_return_line_including_LF": {
+        "bytes": 4896,
+        "sha256": "50e9fc37ade01d6d7ca9fc7dcc079847dbbe352501d9d10563ec3c19aa847676"
+      },
+      "original_input_words": [
+        "c3f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624",
+        "1125899906842624"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 5,
+      "id": "C06_extreme_single_vertex",
+      "source_case": 6,
+      "original_return_line": 13,
+      "original_return_line_including_LF": {
+        "bytes": 4809,
+        "sha256": "bccc7394fbb2a67c8d749e10b0000ce8b54ea2a537a9747d7099160175b47c78"
+      },
+      "original_input_words": [
+        "43f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000",
+        "c3f0000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 6,
+      "id": "C07_extreme_three_tie",
+      "source_case": 7,
+      "original_return_line": 15,
+      "original_return_line_including_LF": {
+        "bytes": 4863,
+        "sha256": "53b7a1e1e2a0ad32beb6388c518af017f0079a8f3f698291d7c42908961365a1"
+      },
+      "original_input_words": [
+        "43f0000000000000",
+        "43f0000000000000",
+        "43f0000000000000",
+        "c3f0000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "1501199875790166",
+        "1501199875790165",
+        "1501199875790165",
+        "0"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 7,
+      "id": "C08_vertex_active_boundary",
+      "source_case": 8,
+      "original_return_line": 17,
+      "original_return_line_including_LF": {
+        "bytes": 4810,
+        "sha256": "ba5ad429a68237340fd0835e92f3827a1a9dd520fad3416762cba958f68157e6"
+      },
+      "original_input_words": [
+        "3ff0000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 8,
+      "id": "C09_last_cell_vertex",
+      "source_case": 9,
+      "original_return_line": 19,
+      "original_return_line_including_LF": {
+        "bytes": 4804,
+        "sha256": "cb667018dcdde59fff54c5f617707bf2915b9bd251b083d82c3517060a541968"
+      },
+      "original_input_words": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "3ff0000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "0",
+        "0",
+        "0",
+        "4503599627370496"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 9,
+      "id": "C10_two_equal_active",
+      "source_case": 10,
+      "original_return_line": 21,
+      "original_return_line_including_LF": {
+        "bytes": 4834,
+        "sha256": "cd4bb1e82b850c4c44ff2d23bdbe5df7fc6450120956ac0a29d57b03ae2e1a47"
+      },
+      "original_input_words": [
+        "3fe0000000000000",
+        "3fe0000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "2251799813685248",
+        "2251799813685248",
+        "0",
+        "0"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 10,
+      "id": "C11_below_one_active_change",
+      "source_case": 11,
+      "original_return_line": 23,
+      "original_return_line_including_LF": {
+        "bytes": 4810,
+        "sha256": "c160cb1ebcc3067d9525d72efc320f3ccd991980e4a56e1b6b9480da532ac649"
+      },
+      "original_input_words": [
+        "3fefffffffffffff",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 11,
+      "id": "C12_above_one",
+      "source_case": 12,
+      "original_return_line": 25,
+      "original_return_line_including_LF": {
+        "bytes": 4798,
+        "sha256": "c2aa3f8c6ce44fc36210ce03a41d7aaef6cf476cd57a22ada6250dd5ae982aae"
+      },
+      "original_input_words": [
+        "3ff0000000000001",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "original_complete": true,
+      "original_phase": "Complete",
+      "original_first_error": null,
+      "expected_adapter_result": "accepted",
+      "expected_FFI_calls": 1,
+      "expected_native_status": "1",
+      "expected_counts": [
+        "4503599627370496",
+        "0",
+        "0",
+        "0"
+      ],
+      "original_receipt_all_fields_preserved": true
+    },
+    {
+      "position": 12,
+      "id": "C13_known_two_cell",
