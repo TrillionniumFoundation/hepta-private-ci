@@ -213,7 +213,7 @@ def run(prior,blocks,panels,seed):
                 if k=="four":
                     return weighted_step(models[k],blocks[i],seed,i,4)
                 return fresh(models[k],blocks[i],seed,i,epochs=1 if k=="once" else 8)
-            models[k],cost[k][i] = measured(fit)
+            models[k],cost[k][str(i)] = measured(fit)
         errors[i] = {k:audit(base,prior,[blocks[j] for j in range(8,i+1)],k,editors[k],models[k])
                      for k in EDITS}
     pooled = {k:score(np.vstack(a)) for k,a in online.items()}

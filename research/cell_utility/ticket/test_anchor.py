@@ -31,3 +31,17 @@ class TestAnchor(unittest.TestCase):
                     s.update(i,xy)
         for a,b in zip(weighted_step(p,data[0],41,8,1),fresh(p,data[0],41,8,epochs=1),strict=True):
             np.testing.assert_array_equal(a,b)
+
+    def test_roundtrip(self):
+        import json
+        from .anchor import run
+        rng = np.random.default_rng(2)
+        x = rng.normal(size=(40,257))
+        y = np.arange(40)%10
+        prior = [(x[y<7],y[y<7])]
+        blocks = {i:(x,y) for i in range(8,16)}
+        panels = {i:[((x,y,np.arange(41)),np.ones(40,bool))] for i in range(8,17)}
+        record,cost = run(prior,blocks,panels,41)
+        for part in (record,cost):
+            json.loads(json.dumps(part,sort_keys=True))
+        self.assertEqual(len(cost["parts"]["soft"]),9)
