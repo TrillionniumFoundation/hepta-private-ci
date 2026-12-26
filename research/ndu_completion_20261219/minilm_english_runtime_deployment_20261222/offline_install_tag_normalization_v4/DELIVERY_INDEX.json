@@ -478,3 +478,69 @@
       "original_Owner",
       "limits",
       "resolution",
+      "ort_acquisition",
+      "bootstrap_actual_reference",
+      "previous_failed_acquisition",
+      "redirect_observation",
+      "continuation_acquisition"
+    ],
+    "pending_review_fields": [
+      "ort_acquisition.Root_review",
+      "continuation_acquisition.Root_review"
+    ],
+    "instruction": "Populate inherited fields exactly from retained original AUTH, not guessed metadata; approve only new currentsource/freeze. New authsha requestslot and currentactuals remain null.",
+    "materializer": "Root create-only20 exactsources+new AUTH and fullreadback. Oldv3 authority writer is not selected unchanged. Do not precreate install_v4/venv_v1."
+  },
+  "acceptance": "ActualH0+complete/durable/terminal+dualEOF+successfulterminalsummary/no lateoutputerror+wholeMF/fullrawOwnerclosure+sameallinputs. Written RESULT.passed alone insufficient.",
+  "observer_and_science": "Root deferred observer consumer revision until actualv4success; oldobserver not declared compatible and original13science not replayed.",
+  "verification": {
+    "independent_static_assertions": 30,
+    "actual_raw_header_comparisons": 20,
+    "atomic_actual_tags": 27,
+    "old_representation_mismatches": [
+      "tokenizers",
+      "hf-xet"
+    ],
+    "synthetic_set_gate_cases": 10,
+    "candidate_python_executions": 0,
+    "H": 0,
+    "host": 0,
+    "compile": 0,
+    "install": 0,
+    "model": 0,
+    "download": 0,
+    "normal_ref": 0
+  },
+  "readbacks": {
+    "name": "READBACKS.json",
+    "blob": "e201b1a057f426b0e6b3e3438514b6f070810cd2",
+    "bytes": 9924,
+    "sha256": "6c1d00d17fba84287965bfabe5193793e0747cf6c1d440c2b305815be59affd2"
+  },
+  "static_review": {
+    "name": "STATIC_REVIEW.json",
+    "blob": "208ca4d54a627ac689db601502224b0bc6091155",
+    "bytes": 9218,
+    "sha256": "106fbf473d3748e0d4e2f19bb808cebc12f3a4ab710b973750dad6113ee1536b"
+  },
+  "source_bindings": {
+    "name": "SOURCE_BINDINGS.json",
+    "blob": "d6c235e37f10067b4a6bb4d3e4e222d6986592d9",
+    "bytes": 17635,
+    "sha256": "d76289f9ac0600afaa76ab50a8077e56c09fd5a7cace3a4d3c491cdc174ad524"
+  },
+  "independent_peer": {
+    "requested": true,
+    "result": null
+  },
+  "future_actuals": {
+    "source_publication": null,
+    "approved_AUTH": null,
+    "materialization_H": null,
+    "install_H": null,
+    "RESULT": null,
+    "OUTPUT_MANIFEST": null,
+    "observer": null,
+    "scientific13": null
+  }
+}
