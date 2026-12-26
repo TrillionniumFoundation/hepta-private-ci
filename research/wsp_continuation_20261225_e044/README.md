@@ -1,0 +1,64 @@
+# WSP: actual E6 checkpoint, matched direct editing and Adam, and native transactions
+
+This continuation starts from `hepta-private-ci@5bb826a44b29a15edfb3edafcae25be5f0c24461`. It preserves the distinction between the live Pocket4 Laya adapter, the smaller E6 Hepta Neuron checkpoint, controlled finite-world experiments, and native runtime qualification.
+
+## Results completed in this continuation
+
+1. The actual E6 checkpoint was verified by complete identity, with 4,324 finite parameters. A fixed encoder and three 53-parameter continuation residual heads were evaluated on 32 new training worlds, 16 selection worlds, and 64 newly drawn test worlds generated after the candidate seal. The independent CTMC parameters were absent from the training model.
+2. Direct spectral solution and 4,096 Adam steps used the same frozen quadratic, ridge, shared 159-dimensional radius and selection rules. The direct solution's rigorous objective-gap upper bound was `5.7481271943119684e-15`; Adam's gap to the same lower bound was `0.001861749135784307`. The solver CPU times were approximately 0.00317 and 0.12911 seconds. These are solver costs, not total training or system speedups.
+3. Better quadratic fitting did not improve the independent-law result. Raw direct, Adam and E6 had J values −0.2941589003, −0.2680833389 and −0.2570733315. Both methods failed their predeclared selection constraints and fell back to E6. All raw arms and ablations remain in the results. A pointwise paired interval for direct-minus-Adam J includes zero; no population superiority claim is made.
+4. Exact Bellman attribution on the same 32 training worlds identifies both a teacher-budget mismatch and an action-approximation mismatch. The teacher itself exceeds the E6 call budget. Direct least squares also leaves a substantial occupancy-weighted action gap, dominated in aggregate by READ and WAIT. This diagnostic is not a new test set.
+5. Official Sparks car-policy edit instructions were reproduced at the parameter level. All 14 resulting tensors equal the released edited parameters numerically; 6,073 of 171,664 parameters change. A separate byte check fails because 3,145 zero coordinates have different IEEE signed-zero bits, which the published prompt does not specify. The reconstruction does not copy those signs from the expected output. Physics rollouts were not repeated, so this establishes numerical parameter reconstruction, not a fresh success-rate result. ALTER's official algebraic example was also independently qualified and is explicitly identified as a repeated qualification of previously studied code.
+6. Runtime commit [`fbc389f`](https://github.com/TrillionniumFoundation/hepta-runtime/commit/fbc389f659327aaa8bcc04b0be554a7fa1b19bae) integrates native patch, quality rejection, actual inverse and restored-quality verification in one explicit owned transaction. The official HIA kernels execute 218 owned calls, plus four native admission calls. Scientific inputs in that qualification are synthetic; it is not an actual-market or full Rust MCP/socket qualification.
+7. The previously developed two-class action-probability shape correction was integrated into `heptatrader/main` at [`d12a960`](https://github.com/TrillionniumFoundation/heptatrader/commit/d12a9602d64ca9297283a71e0a8a4d88faeddc6f). Five test methods containing 44 cases pass. This fixes an interface contract and does not establish a model gain or deployment on Pocket4.
+
+## Scientific interpretation
+
+The direct method is a data-dependent algebraic fit with zero optimization-gradient calls. It is not strict CoreTab-style manual weight programming, whose protocol excludes closed-form fitting as well as gradient optimizers. The Adam comparison optimizes the identical compiled readout quadratic; it is not a comparison against every possible whole-network training recipe.
+
+For each continuation head, the frozen problem is a positive-definite quadratic. All three heads share one norm constraint. A shared multiplier solves `(G_a + mu I) x_a = b_a`; an exact-rational residual argument bounds the gap for the actual stored F64 coordinates. This statement concerns the surrogate only. The deployable policy's mean, pooled tail risk and inclusive call count are evaluated separately.
+
+In the finite-world benchmark,
+
+`J = mean − pooled CVaR95(loss)/4 − inclusive_calls/100`.
+
+Whole-world conditional payoff distributions are mixed before computing CVaR. Averaging per-world CVaR would answer a different question. The 4,000-replicate paired bootstrap resamples complete worlds, preserves pairing and recomputes pooled CVaR; its intervals are approximate and pointwise, conditional on the fixed fitted candidates. The independent CTMC is a second model law, not observed market truth.
+
+![Prespecified independent-law comparisons](figures/Hepta_WSP_LS159_Paired_Comparisons_20261225.svg)
+
+## Files
+
+| Path | Purpose |
+| --- | --- |
+| `NEURON_AUDIT.zh.md` | Six-component audit, mathematical scope, results and actual costs |
+| `ls159/` | Frozen numerical implementation and pinned upstream definitions |
+| `ls159/results/PROTOCOL.json` | Predeclared sampling, objective, radius, selection and statistics |
+| `ls159/results/CANDIDATES_SEALED.json` | Candidate identities and selection decisions made before test sampling |
+| `ls159/results/RESULT.public.json` | Readable full numerical summary and provenance |
+| `ls159/results/STATISTICS.json` | Prespecified paired comparisons and distribution-free mean/call bounds |
+| `bellman/` | Independent exact attribution, verification fixtures and 32-world diagnostics |
+| `literature/` | Primary-source survey and bounded official-code reproduction |
+
+The private evidence bundle retains checkpoint-derived inputs, exact PMFs, actual parameter edits, complete fit details and execution logs. Those files are not required to read the findings, but they are required to independently replay the identical private checkpoint run. Their identities are retained in the protocol and evidence manifests.
+
+## Run a new declared experiment
+
+Use Python with NumPy and SciPy. The completed local run used Python 3.12.16 and NumPy 2.3.5, with one BLAS thread. Supply the authorized E6 gzip JSON checkpoint whose complete SHA-256 is `da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d` and size is 172,222 bytes.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+python ls159/run.py freeze --root new_run --checkpoint /absolute/path/e6.json.gz
+python ls159/run.py train --root new_run
+python -c 'import hashlib; print(hashlib.sha256(open("new_run/CANDIDATES_SEALED.json", "rb").read()).hexdigest())'
+python ls159/run.py evaluate --root new_run --seal-sha256 SHA256_PRINTED_ABOVE
+```
+
+Use a new root for a new experiment. The implementation deliberately refuses to overwrite the frozen protocol or completed records. New seeds constitute a new experiment and must not be described as replaying the exact published sampled worlds. Preserve every arm and the original selection decisions.
+
+## Remaining work
+
+The next investigation is to include a predeclared call shadow-price menu in the teacher's Bellman objective and compare the same direct and Adam readout methods on new train/select/test worlds. This does not presume that pricing alone removes representation and ranking errors. Any follow-up must keep the already exposed v1 test worlds out of tuning and must report its own cumulative cost.
+
+Live Pocket4 observations still show a held training controller, unavailable fresh capture, and no active training/prediction jobs in the observed snapshots. A scientific simulator result cannot close the missing live-data and execution-reconciliation requirements. No automatic trading was enabled and no production model was adopted in this continuation.
