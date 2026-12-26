@@ -1,0 +1,249 @@
+{
+  "schema": "hepta.approximate-ndu.fixed-check-plan.v1",
+  "state": "frozen_source_only_not_executed",
+  "entry": "runApproxNduFixedChecksV1(makeNduRationalV1, makeFiniteNduControlV1, makeApproxNduBoundsV1)",
+  "load_order": [
+    {
+      "name": "ndu_exact_arithmetic_v1.js",
+      "blob_sha": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f"
+    },
+    {
+      "name": "finite_ndu_control_v1.js",
+      "blob_sha": "f38cc5c357a99052ebf306d0df23a4a2c4f87f9e",
+      "bytes": 12904,
+      "sha256": "711ae205a0624bfc2cef2e88dd074e99c2b71d36f1a28d35c7b3af77c6f266aa"
+    },
+    {
+      "name": "approximate_ndu_bounds_v1.js",
+      "blob_sha": "e63c073c5dc941475501e6c9ea6d2492564b92f5",
+      "bytes": 3870,
+      "sha256": "763a22e4a8f81c2e6dddc195cd4f9917557368dd54cc27a30280493cdd2f196f",
+      "lines": 70,
+      "readback_equal": true
+    },
+    {
+      "name": "approximate_ndu_fixed_checks_v1.js",
+      "blob_sha": "6878a603c6c5ee8895d069017154a45e764d0ddc",
+      "bytes": 11917,
+      "sha256": "55d0b673707cb30b9083d53045ca68904f62f604887c7df2192455715ed6bcb9",
+      "lines": 160,
+      "readback_equal": true
+    }
+  ],
+  "parent_normal_ref": "9cedb2a584a0144911efed109effbd9bbe5bfb57",
+  "parent_source_directory": "research/ndu_completion_20261219/general_recursive_ndu_finite_control_20261222/source_v2",
+  "loaded_source_bytes": 33954,
+  "proof": {
+    "name": "APPROXIMATE_POLICY_IMPROVEMENT_ZH.md",
+    "blob_sha": "1feb5b41d093161c56342078df817dc962b15a2b",
+    "bytes": 23559,
+    "sha256": "720d53fdd286112ce45723237dab52ca56be6fa904e9b58d58745e4a2f40f0e8",
+    "lines": 289,
+    "readback_equal": true
+  },
+  "expected": {
+    "fixtures": 4,
+    "assertions": 74,
+    "api_calls_started": 14,
+    "api_calls_returned": 14,
+    "api_complete": 14,
+    "api_rejected": 0,
+    "actions": 14,
+    "atoms": 21,
+    "states": 0,
+    "policies": 0,
+    "neural_units": 0,
+    "q32_products": 0,
+    "model_evaluations": 0,
+    "training_updates": 0,
+    "old20_case_replays": 0,
+    "old42_assertion_replays": 0,
+    "note": "These are source-counted/hand-derived expectations, not an actual result."
+  },
+  "caps": {
+    "step_calls": 14,
+    "cases": 4,
+    "assertions": 128,
+    "step_per_call": {
+      "integer_ops": 40000,
+      "gcd_steps": 20000,
+      "rational_ops": 5000,
+      "comparisons": 5000,
+      "input_rationals": 64,
+      "states": 0,
+      "actions": 1,
+      "atoms": 2,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "reduction": {
+      "integer_ops": 100000,
+      "gcd_steps": 100000,
+      "rational_ops": 10000,
+      "comparisons": 10000,
+      "input_rationals": 1024,
+      "states": 0,
+      "actions": 0,
+      "atoms": 0,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "aggregate_reservation": {
+      "integer_ops": 660000,
+      "gcd_steps": 380000,
+      "rational_ops": 80000,
+      "comparisons": 80000,
+      "input_rationals": 1920,
+      "states": 0,
+      "actions": 14,
+      "atoms": 28,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "integer_bits": 4096,
+    "input_rational_integer_bits": 256,
+    "bounds_helper_action_rows": 3,
+    "bounds_helper_resource_coordinates": 4,
+    "result_transport_bytes": 2097152,
+    "supervisor_wall_seconds": 20,
+    "enforcement": "Arithmetic and call/assertion caps are in the frozen functions. The 20-second wall and result transport limits are Root-side bounds, not a new in-function clock/Owner."
+  },
+  "fixture_oracles": [
+    {
+      "id": "F1_certified_policy_improvement",
+      "step_calls": 7,
+      "atoms": 10,
+      "assertions": 26,
+      "old": "3/8",
+      "new": "7/8",
+      "true_gain": "1/2",
+      "critic_childs": [
+        "1/3",
+        "5/12"
+      ],
+      "incumbent_errors": [
+        "1/12",
+        "1/12",
+        "1/12"
+      ],
+      "child_advantage_lower": [
+        "1/3",
+        "1/2"
+      ],
+      "generic_root_advantage_lower": "-1/6",
+      "unchanged_root_operator_advantage": "0",
+      "root_gain_lower": "5/12",
+      "condition": "The identity shortcut is justified by exact root operator equality with continuation y removed; all resource/path costs are zero in this fixture."
+    },
+    {
+      "id": "F2_noise_model_is_part_of_backup",
+      "step_calls": 2,
+      "atoms": 4,
+      "assertions": 17,
+      "probability_coefficient_tv": "0",
+      "noise_atom_sup_difference": "1/2",
+      "values": [
+        "5/8",
+        "3/4"
+      ],
+      "covariance": [
+        "1",
+        "1/4"
+      ],
+      "z": [
+        "1/2",
+        "1"
+      ],
+      "comparison_brackets": [
+        [
+          "3/4",
+          "5/4"
+        ],
+        [
+          "1/2",
+          "3/2"
+        ]
+      ],
+      "whole_box_backup_difference": "(y_plus-y_minus)/8",
+      "tight_backup_defect": "1/8",
+      "inverse_bound_from_certified_covariance_difference": "4",
+      "condition": "The probability coefficients match, but the designated noise law does not. The driver is f=z/4. The 4 bound is conservative; the exact two-point formula proves the sharper 1/2 z bound."
+    },
+    {
+      "id": "F3_zero_utility_error_does_not_certify_budget",
+      "step_calls": 3,
+      "atoms": 5,
+      "assertions": 14,
+      "fixed_terminal_values": {
+        "safe": [
+          "0"
+        ],
+        "risky": [
+          "1",
+          "1"
+        ]
+      },
+      "utility_residual": "0",
+      "argmax_error": "0",
+      "compared_utility_backup_defect": "0",
+      "estimated_cost": "1/2",
+      "true_cost": "51/100",
+      "tv": "1/100",
+      "original_budget": "1/2",
+      "upper_defect": "1/100",
+      "original_margin": "-1/100",
+      "original_menu": [
+        "safe"
+      ],
+      "distinct_higher_budget": "51/100",
+      "higher_margin": "0",
+      "path_budget": "1",
+      "condition": "The zero utility error is exact on the fixed terminal vectors. The unsafe action is not in the original feasible catalogue. The higher-budget row is a different task, not a relaxed result for the original threshold."
+    },
+    {
+      "id": "F4_argmax_gap_is_necessary_and_tight",
+      "step_calls": 2,
+      "atoms": 2,
+      "assertions": 9,
+      "critic": "1/4",
+      "residual": "0",
+      "model_defect": "0",
+      "actor_selected_value": "0",
+      "optimal_value": "1/4",
+      "measured_alpha": "1/4",
+      "optimal_error": "0",
+      "actor_error": "1/4",
+      "root_gap": "1/4",
+      "condition": "A claimed alpha=0 is numerically inconsistent with the complete two-action menu."
+    }
+  ],
+  "final_vector_assertions": 8,
+  "static_assertion_count": {
+    "literal_eq": 44,
+    "literal_check": 16,
+    "dynamic_step_complete": 14,
+    "total": 74
+  },
+  "additional_paper_only_counterexample": {
+    "description": "Two globally coupled positive laws have root expectation 1/2; independent per-history inf gives 1/4 outside their convex hull.",
+    "executed_in_fixture": false
+  },
+  "failure_contract": [
+    "Record each original request before its sole step call; record the complete returned response and its work before checking expected status.",
+    "Unexpected rejection/assertion returns status failed with completed/active case, all prior checks, requests/responses and reduction/step work.",
+    "Stop at the first failure; no retry, no continuation into a claimed successful actual, no empty pass.",
+    "Actual results must be saved separately without editing this source plan."
+  ],
+  "mathematical_boundary": [
+    "The new bounds module reduces supplied exact rational bounds; it does not establish their provenance, monotonicity, full support, Markov sufficiency or physical feasibility.",
+    "Only fixed synthetic finite rational data are used. No probability network, decoder, exp/log, floating model or existing actual law is rerun.",
+    "No guarantee is asserted for P1078/C512, the two observed contexts, arbitrary root uncertainty, or a new neural parameter epoch.",
+    "Unknown production cost/machine/model bounds stay unknown. Exact-rational evaluation error equals zero only in this definition-bound fixture."
+  ],
+  "actual": null
+}
