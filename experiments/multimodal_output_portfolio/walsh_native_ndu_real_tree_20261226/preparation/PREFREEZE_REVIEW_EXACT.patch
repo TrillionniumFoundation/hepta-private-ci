@@ -1,0 +1,156 @@
+--- preserved_draft/native_walsh_entry.py
++++ source/research/native_walsh_entry.py
+@@ -1,7 +1,7 @@
+-"""Opt-in entry for existing retained natural400 trees and proposal generation.
++"""Opt-in native C0 entry for the declared continuous Walsh-tree fixture.
+ 
+-No RunStart, bank reader, training commit, deployment selector or default switch.
+-The caller supplies the original live Patch/Meter and approved tree/targets.
++No RunStart, bank reader, training commit, deployment selector or hard-score entry.
++The caller supplies the original live Patch/Meter and the bounded saved-word inputs.
+ """
+ import qvi_batch as q
+ import ndu_weighted_driver as driver
+--- preserved_draft/walsh_tree_math.py
++++ source/research/walsh_tree_math.py
+@@ -52,17 +52,89 @@
+     return {"passed":all(x["word_equal"] for x in rows.values()),"rows":rows,
+             "meaning":"Exactly one saved input-bridge return plus one direct Walsh return"}
+ 
+-def fee_check(obj,tree):
+-    fee=tree.qualification_initial_fee
+-    # This is an independent root-only check using saved row values, no C0 call.
+-    from natural400_objective_walsh_native import _context
+-    raw_context=obj.context_values+fee
+-    raw_value,raw_tilt=_context(raw_context)
+-    net=obj.recursive_ndu
+-    low=raw_value-float(fee.max());high=raw_value-float(fee.min())
+-    tol=2e-12
+-    return {"declared_extra_fee":tuple(map(float,fee)),
+-            "raw_root_before_extra":raw_value,"net_root_after_extra":net,
+-            "baseline_tilt":tuple(map(float,raw_tilt)),"minmax_bound":(low,high),
+-            "passed":low-tol<=net<=high+tol,
+-            "calibrated_hardware_cost":False}
++def fee_check(obj,tree,bars):
++    """Independently rebuild the root deductions from pre-fee saved values.
++
++    No native C0, physical forward or hard scoring is called. The checks do
++    not infer the uncharged value by adding a fee back to an already net value.
++    """
++    import natural400_terminal as terminal
++    eta=4.;tol=2e-12;n=len(tree.packets)
++    fee=tuple(float(x) for x in tree.qualification_initial_fee)
++    mode="static" if tree.static else "dynamic"
++    base_units=6 if tree.static else 7
++    details=tuple(terminal.fees(packet,mode=mode) for packet in tree.packets)
++    old_fixed=tuple(float(base_units*terminal.UNIT_PRICE+d["setup_fee"]+d["copy_fee"])
++                    for d in details)
++    raw_context=tuple(float(obj.values[()][i])-old_fixed[i] for i in range(n))
++    net_context=tuple(raw_context[i]-fee[i] for i in range(n))
++    def context(values):
++        arguments=tuple(-eta*x for x in values);offset=max(arguments)
++        terms=tuple(math.exp(x-offset) for x in arguments)
++        den=math.fsum(terms)
++        return -(offset+math.log(den/n))/eta,tuple(x/den for x in terms)
++    raw_root,raw_tilt=context(raw_context)
++    expected_root,expected_tilt=context(net_context)
++    rows=[];checks=[]
++    def compare(label,actual,expected):
++        delta=abs(float(actual)-float(expected))
++        row={"label":label,"actual":float(actual),"expected":float(expected),
++             "absolute_error":delta,"tolerance":tol,
++             "passed":math.isfinite(delta) and delta<=tol}
++        checks.append(row)
++    for i in range(n):
++        rows.append({"row":i,"saved_pre_base_root":float(obj.values[()][i]),
++             "base_setup_copy":old_fixed[i],"extra_initial":fee[i],
++             "expected_net_context":net_context[i],
++             "actual_net_context":float(obj.context_values[i])})
++        compare("fixed_fee_row_%d"%i,obj.row_fixed_fees[i],old_fixed[i]+fee[i])
++        compare("net_context_row_%d"%i,obj.context_values[i],net_context[i])
++        compare("recursive_root_tilt_%d"%i,obj.context_posterior[i],expected_tilt[i])
++    compare("recursive_root",obj.recursive_ndu,expected_root)
++    # Saved M already includes its original path-specific base/emit/refine fees.
++    # Rebuild its complete physical mixture from original logs and M; only the
++    # newly declared extra root fee is deducted here, exactly once.
++    moment_rows=[];physical_context=[]
++    for i in range(n):
++        terms=[]
++        for path in obj.paths:
++            node=tree.nodes[path]
++            log_mass=float(node.log_reach[i])+float(node.log_policy[i,0])
++            terms.append(math.exp(log_mass)*float(obj.moments[path][i]))
++        total=math.fsum(terms)
++        if not math.isfinite(total) or total<=0:
++            raise ValueError("Positive finite independent physical moment")
++        before=-math.log(total)/eta
++        physical_context.append(before-fee[i])
++        moment_rows.append({"row":i,"saved_path_moment_terms":tuple(terms),
++            "summed_moment":total,"pre_extra_context":before,
++            "extra_initial":fee[i],"expected_net_context":before-fee[i]})
++    expected_external,external_tilt=context(tuple(physical_context))
++    compare("independent_external_root",obj.external_ce,expected_external)
++    for i in range(n):
++        actual_tilt=math.fsum(float(x) for x in obj.external_path_posterior[i])
++        if actual_tilt<=0 or not math.isfinite(actual_tilt):
++            raise ValueError("Positive saved external context tilt")
++        recovered=float(obj.external_ce)-math.log(n*actual_tilt)/eta
++        moment_rows[i]["actual_net_from_saved_root_and_tilt"]=recovered
++        compare("independent_external_context_%d"%i,recovered,physical_context[i])
++        compare("independent_external_tilt_%d"%i,actual_tilt,external_tilt[i])
++    actual_bar=bars["fee_bars"]["extra_initial"]
++    expected_bar=-obj.context_posterior
++    bar_equal=(actual_bar.dtype==expected_bar.dtype and actual_bar.shape==expected_bar.shape
++               and actual_bar.tobytes()==expected_bar.tobytes())
++    low=raw_root-max(fee);high=raw_root-min(fee)
++    bound_pass=low-tol<=float(obj.recursive_ndu)<=high+tol
++    return {"declared_extra_fee":fee,"pre_fee_root_rows":tuple(rows),
++            "raw_root_before_extra":raw_root,"net_root_after_extra":float(obj.recursive_ndu),
++            "independent_net_root":expected_root,"baseline_tilt":raw_tilt,
++            "actual_root_tilt":tuple(map(float,obj.context_posterior)),
++            "independent_root_tilt":expected_tilt,
++            "minmax_bound":(low,high),"minmax_bound_passed":bound_pass,
++            "physical_moment_rows":tuple(moment_rows),
++            "independent_external_root":expected_external,
++            "extra_initial_fee_bar":tuple(map(float,actual_bar)),
++            "extra_initial_fee_bar_word_equal_to_negative_actual_root_tilt":bar_equal,
++            "checks":tuple(checks),
++            "passed":bar_equal and bound_pass and all(c["passed"] for c in checks),
++            "no_extra_C0_or_tree_calls":True,"calibrated_hardware_cost":False}
+--- preserved_draft/walsh_tree_study.py
++++ source/research/walsh_tree_study.py
+@@ -83,8 +83,15 @@
+       "c0_reverse":10,"tree_pullback":1,"head_pullback":21,"readout_pullback":21,
+       "kernel_pullback":10,"q_pullback":20,"walsh_initial_pullback":1,
+       "walsh_project_pullback":1,"input_pullback":1,"walsh_core_owner":4,
+-      "walsh_initial_owner":4,"input_owner":4,"head_owner":4}
++      "walsh_initial_owner":4,"input_owner":4,"head_owner":4,
++      "restore_compact_input":1,"fixed_joint_direction":1,"fixed_continuous_extension":1,
++      "attach_continuous_leaf_bars":1,"flatten_twenty_block_gradient":1,
++      "full_direction_pairing":1,"new_saved_word_native_reference":1,"single_root_chain":1,
++      "declared_root_cost_check":1,"shifted_twenty_block_owner":4,
++      "continuous_leaf_extension":4,"new_full_NDU_central_difference":2}
+     bad=[]
++    if set(totals)!=set(expected):
++        bad.append({"actual_role_membership":sorted(totals),"expected_role_membership":sorted(expected)})
+     for name,n in expected.items():
+         row=totals.get(name,{})
+         if any(row.get(k)!=n for k in ("requested","attempted","returned")) or any(
+@@ -118,7 +125,7 @@
+     if (len(ends)!=1 or ends[0].get("exit_code")!=0 or ends[0].get("failed")
+         or ends[0].get("stdout_tail_hex") or ends[0].get("stderr_hex")):
+         bad.append({"native_terminal":ends})
+-    return {"passed":not bad,"mismatch":bad,"expected_selected_calls":expected,
++    return {"passed":not bad,"mismatch":bad,"expected_all_calls":expected,"expected_total_actual_named_calls":2267,
+        "actual_calls":totals,"all_actual_named_calls":sum(r["returned"] for r in totals.values()),
+        "last_call_id_is_not_a_call_count":meter.serial,
+        "measured":dict(meter.measured),"native_commands":command_counts,
+@@ -159,7 +166,7 @@
+                 or reverse_counts["input_bridge_reverse_sweeps"]!=1
+                 or reverse_counts["legacy_initial_reverse_sweeps"]!=0):
+                 raise ValueError("Twenty edges, one Walsh initial and one input bridge")
+-            cost=meter.call("declared_root_cost_check",fee_check,obj,base)
++            cost=meter.call("declared_root_cost_check",fee_check,obj,base,bars)
+             check(meter,"extra_cost_once",cost)
+             trials=[]
+             for h in (H,H/2):

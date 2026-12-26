@@ -1,0 +1,223 @@
+"""One new real-N2 Walsh/native-NDU qualification; no compile or old qualification replay."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import traceback
+import zipfile
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from integration_io import save,write,record,read_bound,source_manifest,inventory,sha
+from prior_success import admit_and_copy
+
+PYTHON="/usr/bin/python3.14"
+SOURCE_COMMIT="7fe55e7b930a38ed7f6db42b777b478fa428fa31"
+NATIVE_COMMIT="b066437990dae3b4950ac2711bcf3f7ac8f54d08"
+THREADS=("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS")
+
+def actual_limits():
+    available=sorted(os.sched_getaffinity(0))
+    if not available:raise ValueError("No CPU available")
+    os.sched_setaffinity(0,{available[0]})
+    rows={"RLIMIT_CPU":(200,210),"RLIMIT_AS":(1610612736,1610612736),
+          "RLIMIT_FSIZE":(1288490188,1288490188),"RLIMIT_CORE":(0,0)}
+    for name,value in rows.items():resource.setrlimit(getattr(resource,name),value)
+    actual={name:list(resource.getrlimit(getattr(resource,name))) for name in rows}
+    if actual!={k:list(v) for k,v in rows.items()}:raise ValueError("Outer limit mismatch")
+    return {"limits":actual,"affinity":sorted(os.sched_getaffinity(0)),
+            "nice":os.getpriority(os.PRIO_PROCESS,0)}
+
+def copy_manifest(source,dest,rows):
+    dest.mkdir()
+    for name in sorted(set(rows)|{"SOURCE_MANIFEST.json"}):
+        raw=(source/name).read_bytes()
+        write(dest/name,raw)
+
+def run_process(output,name,argv,cwd,timeout,env):
+    save(output/(name+"_REQUEST.json"),{"argv":argv,"cwd":str(cwd),"timeout_seconds":timeout,
+        "environment":{k:env.get(k) for k in (*THREADS,"PYTHONDONTWRITEBYTECODE")},
+        "automatic_retry":False})
+    started=time.monotonic();p=None;timed=False;failure=None
+    stdout=output/(name+".stdout");stderr=output/(name+".stderr")
+    try:
+        with stdout.open("xb",buffering=0) as out,stderr.open("xb",buffering=0) as err:
+            p=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,
+                stdout=out,stderr=err,start_new_session=True,close_fds=True)
+            save(output/(name+"_START.json"),{"pid":p.pid,"argv":argv})
+            try:p.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                timed=True;os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=5)
+            finally:os.fsync(out.fileno());os.fsync(err.fileno())
+    except BaseException as e:
+        failure={"type":type(e).__name__,"message":str(e)}
+        if p is not None and p.poll() is None:
+            try:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=5)
+            except BaseException:pass
+    row={"argv":argv,"pid":None if p is None else p.pid,
+         "actual_exit_code":None if p is None else p.returncode,
+         "timed_out":timed,"error":failure,"wall_seconds":time.monotonic()-started,
+         "stdout":record(stdout.resolve(),cap=8<<20) if stdout.exists() else None,
+         "stderr":record(stderr.resolve(),cap=8<<20) if stderr.exists() else None}
+    save(output/(name+"_RETURN.json"),row)
+    if failure or timed or row["actual_exit_code"]!=0:
+        raise RuntimeError(name+" did not return actual exit zero")
+    return row
+
+def validate_executor(expected):
+    raw=(HERE/"EXECUTOR_MANIFEST.json").read_bytes()
+    if sha(raw)!=expected:raise ValueError("Executor manifest differs")
+    rows=json.loads(raw)["files"]
+    actual={p.name for p in HERE.iterdir() if p.is_file()}
+    if actual!=set(rows)|{"EXECUTOR_MANIFEST.json"}:raise ValueError("Complete executor membership")
+    for name,r in rows.items():
+        if Path(name).name!=name or record((HERE/name).resolve(),cap=1<<20)!=r:
+            raise ValueError("Executor original differs: "+name)
+    return rows
+
+def package(output):
+    manifest={"files":inventory(output),"archive_scope":"All new source/input/native-protocol/returned scientific originals; prior experiments remain immutable"}
+    save(output/"FILE_MANIFEST.json",manifest)
+    files=inventory(output)
+    if sum(x["bytes"] for x in files.values())>1200<<20:raise ValueError("Archive input cap")
+    path=output.with_name(output.name+".original.zip")
+    with zipfile.ZipFile(path,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as z:
+        for name in files:z.write(output/name,name)
+    rec=record(path.resolve(),cap=1<<30)
+    with zipfile.ZipFile(path) as z:
+        if len(z.infolist())!=len(files) or len(set(z.namelist()))!=len(files):
+            raise ValueError("Archive membership mismatch")
+        for name,r in files.items():
+            h=hashlib.sha256();count=0
+            with z.open(name) as stream:
+                while b:=stream.read(1<<20):h.update(b);count+=len(b)
+            if {"bytes":count,"sha256":h.hexdigest()}!=r:raise ValueError("Archive member mismatch")
+    return {"path":str(path),"members":len(files),**rec,"all_member_sha_and_CRC_readback":True}
+
+def main():
+    ap=argparse.ArgumentParser()
+    for flag in ("source","output","commit","source-manifest","executor-manifest","publication"):
+        ap.add_argument("--"+flag,required=True)
+    args=ap.parse_args()
+    root=Path(args.source).resolve(strict=True)
+    output=Path(args.output)
+    if (not output.is_absolute() or output.name!="first_qualification_q1"
+            or output.parent.resolve()!=root.parent or root.name!="source"):
+        raise ValueError("One fixed independent first output directory")
+    if re.fullmatch("[0-9a-f]{40}",args.commit) is None:raise ValueError("Actual published candidate commit")
+    output.mkdir(exist_ok=False)
+    error=None;final_errors=[];status=1;archive=None;returns={}
+    start=time.monotonic();source_rows=None;exec_rows=None
+    try:
+        source_rows=source_manifest(root,args.source_manifest)
+        exec_rows=validate_executor(args.executor_manifest)
+        plan=json.loads((HERE/"PLAN.json").read_bytes())
+        if (plan["schema"]!="ndu.walsh-native-tree.plan.v1"
+                or plan["source_manifest_sha256"]!=args.source_manifest
+                or plan["source_commit_base"]!=SOURCE_COMMIT or plan["test_commands"]!=0
+                or plan["new_compile_runs"]!=0 or plan["dynamic_trees"]!=5
+                or plan["whole_NDU_pullbacks"]!=1
+                or plan["prior_successful_C0_commit"]!="6499e7e47052e0f1b1ea3f1eebc6dce7395df592"
+                or plan["prior_Walsh_commit"]!="210fa06a542cf999cd12ea9327898397c383599a"):
+            raise ValueError("Plan identity mismatch")
+        rawpub=Path(args.publication).read_bytes();pub=json.loads(rawpub)
+        if (pub.get("schema")!="ndu.walsh-native-tree.publication.v1"
+            or pub.get("commit")!=args.commit
+            or pub.get("source_manifest_sha256")!=args.source_manifest
+            or pub.get("executor_manifest_sha256")!=args.executor_manifest
+            or pub.get("authorize_once")!="first_qualification_q1"
+            or pub.get("source_full_readback_passed") is not True
+            or pub.get("original_C0_compact_success_verified") is not True
+            or pub.get("original_Walsh_operator_success_verified") is not True
+            or pub.get("native_single_link_binary_verified") is not True
+            or pub.get("new_compile_runs")!=0):
+            raise ValueError("Root source/input publication and once authorization required")
+        write(output/"PUBLICATION.original.json",rawpub)
+        write(output/"PLAN.original.json",(HERE/"PLAN.json").read_bytes())
+        copy_manifest(root,output/"source",source_rows)
+        (output/"execution_source").mkdir()
+        for name in set(exec_rows)|{"EXECUTOR_MANIFEST.json"}:
+            write(output/"execution_source"/name,(HERE/name).read_bytes())
+        limits=actual_limits()
+        if limits["nice"]!=15 or any(os.environ.get(k)!="1" for k in THREADS):
+            raise ValueError("Normal fixed nice15/thread1 required")
+        if not sys.flags.isolated or not sys.flags.no_site or not sys.dont_write_bytecode:
+            raise ValueError("Outer requires -I -S -B")
+        runtime_id=os.environ.get("HEPTA_RUNTIME_JOB_ID")
+        if not runtime_id:raise ValueError("Normal durable runtime job required")
+        save(output/"OUTER_ADMISSION.json",{"runtime_job_id":runtime_id,
+            "source_manifest_sha256":args.source_manifest,"executor_manifest_sha256":args.executor_manifest,
+            "commit":args.commit,"argv":sys.argv,"limits":limits,"free_disk":shutil.disk_usage(output).free,
+            "normal_host":"rog","old25_and10_test_runs":0})
+        if shutil.disk_usage(output).free<3<<30:raise ValueError("At least 3 GiB output/archive headroom")
+        lock=json.loads((root/"bindings/ENVIRONMENT_LOCK.json").read_bytes())
+        python=lock["python"]
+        if record(Path(PYTHON),cap=64<<20)!={k:python[k] for k in ("bytes","sha256")}:
+            raise ValueError("Frozen interpreter differs")
+        env=dict(os.environ);env.update({k:"1" for k in THREADS})
+        env.update(PYTHONDONTWRITEBYTECODE="1")
+        binding,prior=admit_and_copy(output,root,source_rows,args.source_manifest)
+        returns["PRIOR_SUCCESS"]=prior
+        child=[PYTHON,"-I","-B",str(output/"source/research/run_walsh_tree.py"),
+            "--source-manifest",args.source_manifest,"--build-binding",str(output/"BUILD_BINDING.json"),
+            "--output",str(output/"science")]
+        returns["SCIENCE"]=run_process(output,"SCIENCE",child,output,128,env)
+        process=json.loads((output/"science/PROCESS.json").read_bytes())
+        result=json.loads((output/"science/RESULT.json").read_bytes())
+        counts=json.loads((output/"science/ACTUAL_COUNTS.json").read_bytes())
+        save(output/"CHILD_PRODUCTS_RETURN_BEFORE_ASSERT.json",{"process":process,"result":result,"counts":counts})
+        sys.path.insert(0,str(output/"source/research"))
+        from walsh_tree_success import validate
+        success=validate(process,result,counts,args.source_manifest)
+        save(output/"SUCCESS_RETURN_BEFORE_ASSERT.json",success)
+        if success.get("passed") is not True:raise ValueError("Complete science success required")
+        sm=json.loads((output/"science/FILE_MANIFEST.json").read_bytes())
+        if sm["finalization_errors"]:raise ValueError("Science manifest errors")
+        for name,r in sm["files"].items():
+            if record((output/"science"/name).resolve(),cap=1<<30)!=r:raise ValueError("Science saved member differs")
+        from_source=source_manifest(output/"source",args.source_manifest)
+        if from_source!=source_rows:raise ValueError("Executed snapshot changed")
+        status=0
+    except BaseException as e:
+        status=1;error={"type":type(e).__name__,"message":str(e),"traceback":traceback.format_exc()}
+        try:save(output/"OUTER_FAILURE.json",error)
+        except BaseException as x:final_errors.append({"stage":"failure_save","error":repr(x)})
+    finally:
+        try:
+            rows=source_manifest(root,args.source_manifest)
+            if source_rows is not None and rows!=source_rows:raise ValueError("Source changed")
+            save(output/"SOURCE_AFTER.json",{"files":rows,"unchanged":True})
+        except BaseException as e:final_errors.append({"stage":"source_after","error":repr(e)})
+        try:
+            rows=validate_executor(args.executor_manifest)
+            if exec_rows is not None and rows!=exec_rows:raise ValueError("Executor changed")
+            save(output/"EXECUTOR_AFTER.json",{"files":rows,"unchanged":True})
+        except BaseException as e:final_errors.append({"stage":"executor_after","error":repr(e)})
+        if final_errors:status=1
+        execution={"status":"PASSED" if status==0 else "FAILED","error":error,
+            "finalization_errors":final_errors,"returns":returns,"elapsed":time.monotonic()-start,
+            "no_retry":True,"old_test_execution":0}
+        try:save(output/"EXECUTION.json",execution)
+        except BaseException as e:
+            status=1;final_errors.append({"stage":"execution","error":repr(e)})
+        try:archive=package(output)
+        except BaseException as e:
+            status=1;final_errors.append({"stage":"archive","error":repr(e)})
+        receipt={"status":"PASSED" if status==0 else "FAILED","error":error,
+            "finalization_errors":final_errors,"archive":archive,"returns":returns,
+            "elapsed":time.monotonic()-start,"source_manifest_sha256":args.source_manifest,
+            "executor_manifest_sha256":args.executor_manifest,"commit":args.commit}
+        try:save(output.with_name(output.name+".RECEIPT.json"),receipt)
+        except BaseException:status=1
+    try:print(json.dumps({"status":"PASSED" if status==0 else "FAILED",
+        "output":str(output),"archive":archive},sort_keys=True),flush=True)
+    except BaseException:status=1
+    return status
+if __name__=="__main__":raise SystemExit(main())

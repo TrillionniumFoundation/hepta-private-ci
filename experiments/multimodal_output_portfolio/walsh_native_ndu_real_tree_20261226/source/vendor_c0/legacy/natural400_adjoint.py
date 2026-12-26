@@ -1,0 +1,77 @@
+"""Physical/input/head VJP for explicitly supplied proposal cotangents.
+
+This is not a derivative of argmax, round, serialized bytes or hard quality.
+"""
+import numpy as np
+import qvi_batch as q
+import natural400_core as core
+import natural400_heads as heads
+import natural400_input as inp
+import natural400_readout as readout
+from natural400_common import checked,stable_tanh_derivative,finite_all
+NAMES=("boundary","active","age","escape")
+
+def proposal_pullback(tree,head_bars,actor_logit_bars,signal_probability_bars,state_bars):
+    tree.validate();owner=tree.owner;n=len(tree.packets);paths=set(tree.nodes)
+    if any(type(x) is not dict or set(x)!=paths for x in
+           (head_bars,actor_logit_bars,signal_probability_bars,state_bars)):
+        raise ValueError("Explicit complete cotangent maps for every retained node")
+    result={name:np.zeros_like(getattr(owner,name)) for name in core.SHAPES}
+    result["head_weights"]=tuple(np.zeros_like(a) for a in owner.head_owner.weights)
+    result["head_biases"]=tuple(np.zeros_like(a) for a in owner.head_owner.biases)
+    carry={};xbar=np.zeros((n,5),dtype="<f8")
+    for path,node in tree.nodes.items():
+        incoming=state_bars[path]
+        if type(incoming) is not dict or set(incoming)!=set(NAMES):
+            raise ValueError("All four explicit state cotangent arrays")
+        arrays=[]
+        for name,template in zip(NAMES,node.state.arrays()):
+            arrays.append(checked(incoming[name],template.shape,name+" cotangent").copy())
+        carry[path]=q.State(*arrays)
+        rawbar=checked(actor_logit_bars[path],(n,3),"actor-logit cotangent")
+        if (tree.static or len(path)==2) and np.any(rawbar!=0):
+            raise ValueError("Forced emit has zero actor-logit derivative")
+        hp=heads.pullback(owner.head_owner,node.head_tape,head_bars[path])
+        for total,bar in zip(result["head_weights"],hp["weights"]):total+=bar
+        for total,bar in zip(result["head_biases"],hp["biases"]):total+=bar
+        result["actor_w"]+=node.actor_features.T@rawbar
+        result["actor_b"]+=rawbar.sum(axis=0)
+        visible_bar=rawbar@owner.actor_w.T
+        expected=set() if tree.static or len(path)==2 else {1,2}
+        probs=signal_probability_bars[path]
+        if type(probs) is not dict or set(probs)!=expected:
+            raise ValueError("Exact internal-innovation branch cotangents")
+        for action in sorted(expected):
+            bar=checked(probs[action],(n,),"innovation-probability cotangent")
+            visible_bar+=tree.kernel.pullback(node.signals[action],bar)
+        feature_bar=hp["features"].copy()
+        feature_bar[:,:8]+=visible_bar[:,:8]
+        xbar+=visible_bar[:,8:13]
+        rb=readout.pullback(node.readout_tape,feature_bar)
+        for name,a in zip(NAMES,carry[path].arrays()):a+=rb[name]
+    edges=0
+    for path in sorted(tree.nodes,key=len,reverse=True):
+        if not path:continue
+        parent,(action,sign)=path[:-1],path[-1]
+        trace=tree.nodes[parent].segments[action,sign]
+        body,held,previous=q.pullback(trace,np.zeros((core.TICKS+1,n,8),dtype="<f8"),
+                                     terminal=carry[path])
+        result["body"]+=body;held_bar=held.sum(axis=0);xbar+=held_bar
+        slope=core.OFFSET*stable_tanh_derivative(owner.driver_raw[action-1]+sign*core.DELTA)
+        result["driver_raw"][action-1]+=held_bar.sum(axis=0)*slope
+        for dest,bar in zip(carry[parent].arrays(),previous.arrays()):dest+=bar
+        edges+=1
+    initial_body,initial_input,adapter=q.initial_pullback(
+        owner.body,tree.input_tape.output,owner.adapter,tree.nodes[()].state,carry[()])
+    result["body"]+=initial_body;result["adapter"]+=adapter
+    upstream=inp.pullback(tree.input_tape,xbar+initial_input)
+    result["input_weights"]={k:upstream[k] for k in inp.SHAPES}
+    finite_all(tuple(result[k] for k in core.SHAPES)+
+               result["head_weights"]+result["head_biases"]+
+               tuple(result["input_weights"].values())+
+               (upstream["embedding"],upstream["missing"]))
+    return result,{"embedding":upstream["embedding"],"missing":upstream["missing"]},{
+        "complete_edge_reverse_sweeps":edges,"initial_reverse_sweeps":1,
+        "full_state_carry":True,"foundation_encoder_updated":False,
+        "hard_codec_derivative_claimed":False,
+        "scope":"Explicit retained-tree VJP; objective semantics belong to supplied cotangents"}
