@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.q52-connect.materialization-requests-template.v1",
+  "dispatch_allowed": false,
+  "script": {
+    "name": "materialize_q52_connection.py",
+    "blob_sha": "89c43c01ffd5dd68fc06b119b2f7320251fdca6f",
+    "bytes": 34348,
+    "sha256": "287eb27a13d90466d0eddf43c89abfb9e561483cc5c65e41d0c3a91dce46c2ec"
+  },
+  "source_phase": {
+    "tool": "h.process_start",
+    "fixed_request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/dev/null",
+        "-c",
+        "<EXACT_SCRIPT_RAW_UTF8>",
+        "source",
+        "4",
+        "<EXACT_SOURCE_STDIN_SHA256>"
+      ],
+      "cwd": "/home/qian-qi",
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "stdin": "<EXACT_SOURCE_STDIN_FROM_INPUT_LAYOUT>",
+      "timeout_seconds": 120,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 0,
+      "idempotency_key": "ndu-q52-connection-source-materialize-282018167c22-v1"
+    },
+    "before_dispatch": "Root has published/reviewed bridge source and this script; fill only preparation authority flags and actual source publication, assemble and pin exact stdin, retain exact request."
+  },
+  "authority_phase": {
+    "tool": "h.process_start",
+    "fixed_request": {
+      "host": "rog",
+      "executable": "/usr/bin/python3.14",
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "-X",
+        "pycache_prefix=/dev/null",
+        "-c",
+        "<EXACT_SCRIPT_RAW_UTF8>",
+        "authority",
+        "<ACTUAL_AUTH_UTF8_BYTE_LENGTH>",
+        "<EXACT_AUTHORITY_STDIN_SHA256>"
+      ],
+      "cwd": "/home/qian-qi",
+      "env": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8"
+      },
+      "stdin": "<EXACT_AUTHORITY_STDIN_FROM_INPUT_LAYOUT>",
+      "timeout_seconds": 120,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "nice": 0,
+      "idempotency_key": "ndu-q52-connection-authority-materialize-282018167c22-v1"
+    },
+    "before_dispatch": "Only after Root accepts original source-phase H0, final summary, receipt and all source pins; fill qualification AUTH five declared fields and exact accepted_source; retain new request before one logical H."
+  },
+  "no_repeat_rule": "Each phase has one logical stable key. Unknown or completed attempts are not reissued under a new key. This source package starts neither phase.",
+  "qualification_dispatch_rule": "The science request remains separate and may start only after B H0/summary/receipt and actual AUTH full pin are accepted. A success does not authorize the science run by itself.",
+  "actual": {
+    "source_H": null,
+    "source_receipt": null,
+    "authority_H": null,
+    "authority_receipt": null,
+    "qualification_AUTH": null
+  }
+}

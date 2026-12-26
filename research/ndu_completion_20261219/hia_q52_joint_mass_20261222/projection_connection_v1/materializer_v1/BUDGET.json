@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.q52-connect.materializer-budget.v1",
+  "scope": "Two separate support phases using one fixed script. Per-phase limits, no candidate/native/Owner/ELF execution.",
+  "H_seconds_each": 120,
+  "work_seconds_each": 90,
+  "final_seconds_each": 110,
+  "memory_max_bytes_each": 268435456,
+  "cpu_quota_percent_each": 100,
+  "stdin_cap_each": 1048576,
+  "read_requested_bytes_cap_each": 4194304,
+  "write_bytes_cap_each": 1048576,
+  "read_call_cap_each": 2048,
+  "write_call_cap_each": 256,
+  "open_cap_each": 512,
+  "fsync_cap_each": 128,
+  "path_stat_cap_each": 4096,
+  "list_cap_each": 128,
+  "live_owned_FD_cap_each": 16,
+  "file_write_and_source_member_cap": 524288,
+  "receipt_bytes_cap_each": 65536,
+  "source": {
+    "files": 31,
+    "bytes": 936872,
+    "Python_compile_only_each_phase": 8,
+    "binary_ELF_files": 1,
+    "binary_ELF_bytes": 13728
+  },
+  "normal_bounds": {
+    "source_block_writes": 38,
+    "source_block_reads_one_pass": 69,
+    "phase_source_read_calls_max": 157,
+    "phase_authority_read_calls_max": 169,
+    "phase_source_requested_bytes_bound": 3053519,
+    "phase_authority_requested_bytes_bound": 3446747,
+    "phase_source_write_max": 1002408,
+    "phase_authority_write_max": 131072,
+    "phase_source_opens": 102,
+    "phase_authority_opens": 78,
+    "phase_source_fsyncs": 67,
+    "phase_authority_fsyncs": 4,
+    "peak_owned_fds": 5
+  },
+  "normal_bound_conditions": "File reads/writes make full regular-file progress. Short reads/writes are still governed by hard requested-byte/call/deadline caps; no automatic enlargement. Path stats counted here are explicit stated() calls, not every implicit metadata or physical I/O operation.",
+  "parent_delta": {
+    "parent_blob": "a49453f785ca8738d37200779a500a957bbcbf29",
+    "old_source_files": 23,
+    "old_source_bytes": 222792,
+    "new_source_files": 31,
+    "new_source_bytes": 936872,
+    "old_write_cap": 524288,
+    "new_write_cap": 1048576,
+    "justification": "A writes exactly936872B source plus<=65536B receipt:1002408B<1048576B. B writes<=65536B AUTH plus<=65536B receipt. All other main per-phase caps retained."
+  },
+  "normal_read_formula": {
+    "stdin_conservative_requests": 1114113,
+    "source_first_last": 1873744,
+    "source_EOF_overhead_upper": 124,
+    "each_bounded_receipt_or_AUTH_read_upper": 65538,
+    "phase_A": "1114113+1873744+124+65538=3053519",
+    "phase_B": "1114113+1873744+124+3*65538+3*65538+65538=3446747"
+  },
+  "unmeasured": [
+    "Actual phase wall time/capacity",
+    "Physical I/O and interpreter implicit library reads",
+    "Filesystem durability under hardware failure"
+  ],
+  "actual": {
+    "source": null,
+    "authority": null
+  }
+}
