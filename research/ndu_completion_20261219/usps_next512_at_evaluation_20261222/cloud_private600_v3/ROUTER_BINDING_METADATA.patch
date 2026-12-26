@@ -94,3 +94,483 @@
 -      "sha256": "c2cf0d12f29a04eb49208c38f8bc435c8f05eb20c97c46fa3c6438720e78ef83",
 -      "lines": 243
      },
+     {
+       "name": "cloud_admission.py",
++      "blob": "b08737e5a813b2856d17033499ddbce64bb32852",
++      "bytes": 10812,
++      "sha256": "5d6a25cd1eac6d75e7692275e607e88340c2dfff1fabbfec4acb9ce28b72632f",
++      "lines": 180
+-      "blob": "1e8a8c313a94b99f398ffc5b1734170a74a1379a",
+-      "bytes": 10151,
+-      "sha256": "9def0fde06fd2e55d37066b4ee258c5ba49fd5efbae493e4c4b86b336cc33534",
+-      "lines": 169
+     },
+     {
+       "name": "cloud_epoch.py",
+@@ -401,23 +407,23 @@
+     },
+     {
+       "name": "cloud_work.py",
++      "blob": "51773f24e41a9ca94f38d3343c3bde3a2301a791",
++      "bytes": 14597,
++      "sha256": "0cc5a8567c80e27f140f63947fa90b5042cbde32ac7e8d32a90cfbf0bb5421ad",
++      "lines": 243
+-      "blob": "deb3f2f2decc8d1cf2667590948daf5dd0fc4a71",
+-      "bytes": 14276,
+-      "sha256": "68e039b05b86dba7d66357c7b44e7aad82de02f23fc1ebd8dabeb4f30336ba00",
+-      "lines": 239
+     },
+     {
+       "name": "cloud_receive.py",
++      "blob": "64d96d24813e725ffb8eb021413f3a1847a20270",
++      "bytes": 14995,
++      "sha256": "44c2c3aed3ca5ebba970edef0e139b5c014c5acd05bc0865b036318bbb057a67",
++      "lines": 230
+-      "blob": "854b516587ddef528409ab78601fcac97efa9eb9",
+-      "bytes": 14491,
+-      "sha256": "9efed454a73501404b94e645566855c87d39ef0f768fffa2681da93f56e3c4e1",
+-      "lines": 224
+     },
+     {
+       "name": "run_cloud.py",
++      "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
++      "bytes": 80517,
++      "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+-      "blob": "5aa2d848b85677d56a6d836cc666c460b36b9c92",
+-      "bytes": 76082,
+-      "sha256": "01f648932efd7f15cb070d4ee8021b68e63a1e21af0830f168bcad010a8978e8",
+       "lines": 64
+     },
+     {
+@@ -433,6 +439,31 @@
+     "profile": "private-ml-cpu600-as16g-art96m-v1",
+     "runner_blob": "f4ebc60200a783d33832bcfda1840b44554db640"
+   },
++  "local_preparation_path_proposal": "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v3",
++  "not_created_by_agent": true,
++  "original_router": {
++    "wrapper": {
++      "name": "hepta-compute",
++      "bytes": 464,
++      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
++      "manifest_bound": false,
++      "blob": "d0a463b8990256fc2776a5f5a76855fba3afda63"
++    },
++    "bootstrap": {
++      "name": "bootstrap_fixed.py",
++      "bytes": 4517,
++      "sha256": "5035bd700e3517a0aade4b3045640e8e232074de0c387051cfdd5f570d8d8d9f",
++      "manifest_bound": false,
++      "blob": "1640cb33da54851adc5329787018d729f8c4340e"
++    },
++    "installed_reads": {
++      "name": "INSTALLED_ROUTER_READS.json",
++      "blob": "920565c062a3f7e2709a8afa80b968ff0e4567ab",
++      "bytes": 20426,
++      "sha256": "ae065ad26f6d0510933414b949e2c8cfff8e74125beda627df7bd99bd24a5053",
++      "lines": 524
++    },
++    "provider_effect_owner": "unchanged Router.execute; no direct submit/run path",
++    "context_writer": "unchanged original Router.execute"
++  }
+-  "local_preparation_path_proposal": "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v2",
+-  "not_created_by_agent": true
+ }
+--- a/QUALIFICATION_PLAN.json
++++ b/QUALIFICATION_PLAN.json
+@@ -3,14 +3,14 @@
+   "state": "SOURCE_ONLY",
+   "entry": {
+     "name": "run_cloud.py",
++    "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
++    "bytes": 80517,
++    "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+-    "blob": "5aa2d848b85677d56a6d836cc666c460b36b9c92",
+-    "bytes": 76082,
+-    "sha256": "01f648932efd7f15cb070d4ee8021b68e63a1e21af0830f168bcad010a8978e8",
+     "lines": 64
+   },
+   "source_freeze": {
+     "bytes": 4585,
++    "sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef"
+-    "sha256": "cfc37b32f7218ec5ded727b99ade2c4dc403f849972250aa59defef18ce88a53"
+   },
+   "fixed_order": [
+     "outer_bytes",
+@@ -134,7 +134,7 @@
+     "old_ROG_pass_reused": false
+   },
+   "receiver_requires": [
++    "fixed scientific stage and exact original provider key; actual router/account/input binding and one original claim",
+-    "original key and one original claim",
+     "original terminal succeeded/0/stopped/group absent",
+     "all 30 fetched streams/artifacts and original manifest hash",
+     "all 40 exact frozen cases",
+--- a/AUTH.qualification.template.json
++++ b/AUTH.qualification.template.json
+@@ -1,12 +1,12 @@
+ {
++  "schema": "hepta.usps-cloud.authorization.v2",
+-  "schema": "hepta.usps-cloud.authorization.v1",
+   "approved": false,
+   "series": "ndu-usps-next512-at-cloud-282018167c22-v1",
+   "stage": "qualification",
+   "group": null,
++  "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
+-  "owning_task": null,
+   "account_identity_sha256": null,
++  "submit_key": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0",
+-  "submit_key": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
+   "input_pins": {
+     "SCIENCE_SOURCES.json": {
+       "bytes": 316832,
+@@ -71,10 +71,12 @@
+       "sha256": "3146c313943dfc775374695a1c74560b6716a196a4b96d489f52ba300d2f6f7f"
+     }
+   },
++  "source_freeze_sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef",
+-  "source_freeze_sha256": "cfc37b32f7218ec5ded727b99ade2c4dc403f849972250aa59defef18ce88a53",
+   "numeric_acceptance_pin": null,
+   "prefix": null,
+   "prior_groups": [],
+   "fresh_stage_claim_verified": false,
++  "no_unresolved_prior_attempts": false,
++  "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++  "provider_request_id": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0"
+-  "no_unresolved_prior_attempts": false
+ }
+--- a/AUTH.group.template.json
++++ b/AUTH.group.template.json
+@@ -1,5 +1,5 @@
+ {
++  "schema": "hepta.usps-cloud.authorization.v2",
+-  "schema": "hepta.usps-cloud.authorization.v1",
+   "approved": false,
+   "series": "ndu-usps-next512-at-cloud-282018167c22-v1",
+   "stage": "group",
+@@ -73,10 +73,12 @@
+       "sha256": "3146c313943dfc775374695a1c74560b6716a196a4b96d489f52ba300d2f6f7f"
+     }
+   },
++  "source_freeze_sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef",
+-  "source_freeze_sha256": "cfc37b32f7218ec5ded727b99ade2c4dc403f849972250aa59defef18ce88a53",
+   "numeric_acceptance_pin": null,
+   "prefix": null,
+   "prior_groups": [],
+   "fresh_stage_claim_verified": false,
++  "no_unresolved_prior_attempts": false,
++  "stage_key": null,
++  "provider_request_id": null
+-  "no_unresolved_prior_attempts": false
+ }
+--- a/AUTH.fold.template.json
++++ b/AUTH.fold.template.json
+@@ -1,12 +1,12 @@
+ {
++  "schema": "hepta.usps-cloud.authorization.v2",
+-  "schema": "hepta.usps-cloud.authorization.v1",
+   "approved": false,
+   "series": "ndu-usps-next512-at-cloud-282018167c22-v1",
+   "stage": "fold",
+   "group": 64,
++  "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
+-  "owning_task": null,
+   "account_identity_sha256": null,
++  "submit_key": "hc-3d90e24ab03ba789a88145c355af13aeef4bf79b",
+-  "submit_key": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
+   "input_pins": {
+     "SCIENCE_SOURCES.json": {
+       "bytes": 316832,
+@@ -73,10 +73,12 @@
+       "sha256": "3146c313943dfc775374695a1c74560b6716a196a4b96d489f52ba300d2f6f7f"
+     }
+   },
++  "source_freeze_sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef",
+-  "source_freeze_sha256": "cfc37b32f7218ec5ded727b99ade2c4dc403f849972250aa59defef18ce88a53",
+   "numeric_acceptance_pin": null,
+   "prefix": null,
+   "prior_groups": [],
+   "fresh_stage_claim_verified": false,
++  "no_unresolved_prior_attempts": false,
++  "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
++  "provider_request_id": "hc-3d90e24ab03ba789a88145c355af13aeef4bf79b"
+-  "no_unresolved_prior_attempts": false
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -238,7 +238,7 @@
+     "numeric_runtime_files": 2048,
+     "individual_runtime_file_bytes": 1073741824,
+     "snapshot_bytes_each": 3145728,
++    "source_bytes_per_job": 372109,
+-    "source_bytes_per_job": 367908,
+     "caps_independent_and_any_may_reject": true
+   },
+   "transport": {
+@@ -250,13 +250,15 @@
+     "source_bundle_bytes": 316832,
+     "DATA_INPUTS_exact_bytes": 1880780,
+     "DATA_INPUTS_SHA_pending": false,
++    "entry_bytes": 80517,
+-    "entry_bytes": 76082,
+     "prefix_plain_bytes_cap": 67108864,
+     "prefix_physical_piece_bytes": 4190208,
+     "prefix_piece_max": 2,
+     "actual_complete_input_capacity_checked_before_submit": true,
+     "no_compression_ratio_assumed": true,
++    "DATA_INPUTS_sha256": "c29ad25be8a8148d15105b302a66519884355b5420990ad0f7ff53606e33f499",
++    "router_plan_requested_artifacts": 26,
++    "router_added_reserved_attestations": 2
+-    "DATA_INPUTS_sha256": "c29ad25be8a8148d15105b302a66519884355b5420990ad0f7ff53606e33f499"
+   },
+   "output": {
+     "logical_bytes_per_job_cap": 97714176,
+@@ -293,12 +295,12 @@
+     "phase_receipts_observational_only": true
+   },
+   "proposed_Root_support_H_caps": {
++    "plan": {
+-    "submit": {
+       "seconds": 120,
+       "memory_bytes": 1073741824,
+       "cpu_percent": 100
+     },
++    "execute": {
+-    "run": {
+       "seconds": 900,
+       "memory_bytes": 2147483648,
+       "cpu_percent": 100
+@@ -314,7 +316,7 @@
+       "cpu_percent": 100
+     },
+     "dispatchable": false,
++    "meaning": "Unchanged numeric proposals mapped to the original router calls. Root approves each concrete request. A support timeout may leave the original keyed request unresolved; it never authorizes a second submission."
+-    "meaning": "Finite proposals for existing local helper invocations only, subject to Root's concrete approved request. Timeout is unknown original job state, never automatic new-key replay."
+   },
+   "no_claims": [
+     "current cloud library identity",
+@@ -324,5 +326,28 @@
+     "population holdout",
+     "HIA at decision execution"
+   ],
++  "actual": null,
++  "original_router_client_timeouts": {
++    "allocate": 150,
++    "bind": 150,
++    "submit_local": 90,
++    "private600_run": 1020,
++    "source": "actual installed hepta_compute_base.Router.execute",
++    "source_blob": "c50f50e4a540fb0a4a5abba6bb216827e0cfb1a0",
++    "scientific_child_wall_seconds": 600,
++    "total_client_elapsed_bound_proved": false,
++    "proposed_execute_H900_guarantees_completion": false,
++    "policy": "No changes to original Owner timeouts. Root approves a concrete support envelope; unknown results are reconciled under the original identity, without a new key."
++  },
++  "source_revision_delta": {
++    "parent_index": "eb570377fca0ab54859e6e8c37223e58b5a09289",
++    "embedded_outer_bytes_before": 69247,
++    "embedded_outer_bytes_after": 73448,
++    "embedded_source_bytes_added": 4201,
++    "entry_bytes_before": 76082,
++    "entry_bytes_after": 80517,
++    "read_or_write_open_count_changed": false,
++    "numeric_caps_changed": false,
++    "scope": "More source/JSON bytes consume the existing IO caps. Original science, model calls, qualification, prefix and output caps are unchanged."
++  }
+-  "actual": null
+ }
+--- a/REQUESTS.template.json
++++ b/REQUESTS.template.json
+@@ -1,90 +1,375 @@
+ {
++  "schema": "hepta.usps-cloud.original-router-request-template.v3",
+-  "schema": "hepta.usps-cloud.original-interface-request-template.v1",
+   "dispatchable": false,
+   "source_freeze": {
+     "name": "SOURCE_FREEZE.json",
++    "blob": "d0dae18851d5b87c50b733ba7bf6b7eabacfa383",
+-    "blob": "fba4322690a278a86c3092a0c1b50834c3218cd2",
+     "bytes": 4585,
++    "sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef",
+-    "sha256": "cfc37b32f7218ec5ded727b99ade2c4dc403f849972250aa59defef18ce88a53",
+     "lines": 1
+   },
+   "entry": {
+     "name": "run_cloud.py",
++    "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
++    "bytes": 80517,
++    "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+-    "blob": "5aa2d848b85677d56a6d836cc666c460b36b9c92",
+-    "bytes": 76082,
+-    "sha256": "01f648932efd7f15cb070d4ee8021b68e63a1e21af0830f168bcad010a8978e8",
+     "lines": 64
+   },
++  "local_source_root_proposal": "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v3/source_v3",
++  "local_qualification_input_root_proposal": "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v3/qualification_v1",
++  "original_router": {
++    "executable": "/home/qian-qi/.local/bin/hepta-compute",
++    "wrapper": {
++      "name": "hepta-compute",
++      "bytes": 464,
++      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
++      "manifest_bound": false,
++      "blob": "d0a463b8990256fc2776a5f5a76855fba3afda63"
++    },
++    "actual_source_index": {
++      "name": "CORE_INDEX.json",
++      "blob": "a1b59625e54adcd5b664e87da958b849bf5f9d02",
++      "bytes": 8758,
++      "sha256": "b846a91ef19e7c525ae83dad3376710332ca6e36fc42c5e0f7b5102104f2f882"
++    },
++    "installed_reads": {
++      "name": "INSTALLED_ROUTER_READS.json",
++      "blob": "920565c062a3f7e2709a8afa80b968ff0e4567ab",
++      "bytes": 20426,
++      "sha256": "ae065ad26f6d0510933414b949e2c8cfff8e74125beda627df7bd99bd24a5053",
++      "lines": 524
++    },
++    "effect_owner": "unchanged original Router.execute",
++    "no_separate_provision_subcommand": true,
++    "no_parallel_direct_submit_or_run": true
++  },
++  "functions": {
++    "input_packet": "cloud_packet.pack_data; exact DATA_INPUTS.zip already assembled and retained",
++    "prefix": "cloud_packet.pack_prefix with exact complete original history",
++    "manifest": "cloud_packet.private_manifest(exact_file_bytes, exact_absolute_Root_paths, scientific_stage_key, actual_license_name)",
++    "plan": "cloud_packet.original_plan_command(approved_auth_raw, actual_account, {code,manifest}, exact_source_freeze_raw)",
++    "after_actual_plan": "cloud_packet.original_commands(actual_original_record, approved_auth_raw, actual_account, exact_source_freeze_raw, exact_manifest_raw, actual_original_job_id_or_None)",
++    "context": "Original Router.execute creates context. cloud_packet.context_from_router only verifies its exact no-LF bytes.",
++    "receive": "cloud_receive.from_key_observation(full_original_inspect_key_raw, all30_original_bytes, expected_source_freeze, expected_entry, approved_auth_raw)"
++  },
++  "qualification_plan_argv_template": [
++    "plan",
++    "--request-id",
++    "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++    "--provider",
++    "colab",
++    "--account",
++    "<original-selected-account>",
++    "--accelerator",
++    "cpu",
++    "--timeout",
++    "600",
++    "--source",
++    "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v3/source_v3/run_cloud.py",
++    "--private-input-manifest",
++    "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v3/qualification_v1/private-input-manifest.json",
++    "--colab-resource-profile",
++    "private-ml-cpu600-as16g-art96m-v1",
++    "--colab-private-inputs-cpu600-v1",
++    "--artifact",
++    "STREAM_00.bin",
++    "--artifact",
++    "STREAM_01.bin",
++    "--artifact",
++    "STREAM_02.bin",
++    "--artifact",
++    "STREAM_03.bin",
++    "--artifact",
++    "STREAM_04.bin",
++    "--artifact",
++    "STREAM_05.bin",
++    "--artifact",
++    "STREAM_06.bin",
++    "--artifact",
++    "STREAM_07.bin",
++    "--artifact",
++    "STREAM_08.bin",
++    "--artifact",
++    "STREAM_09.bin",
++    "--artifact",
++    "STREAM_10.bin",
++    "--artifact",
++    "STREAM_11.bin",
++    "--artifact",
++    "STREAM_12.bin",
++    "--artifact",
++    "STREAM_13.bin",
++    "--artifact",
++    "STREAM_14.bin",
++    "--artifact",
++    "STREAM_15.bin",
++    "--artifact",
++    "STREAM_16.bin",
++    "--artifact",
++    "STREAM_17.bin",
++    "--artifact",
++    "STREAM_18.bin",
++    "--artifact",
++    "STREAM_19.bin",
++    "--artifact",
++    "STREAM_20.bin",
++    "--artifact",
++    "STREAM_21.bin",
++    "--artifact",
++    "STREAM_22.bin",
++    "--artifact",
++    "STREAM_23.bin",
++    "--artifact",
++    "STORAGE_JOURNAL.jsonl",
++    "--artifact",
++    "STORAGE_MANIFEST.json"
++  ],
++  "qualification_execute_argv_template": [
++    "execute",
++    "--request-id",
++    "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1"
++  ],
++  "qualification_inspect_argv_template": [
++    "inspect",
++    "--request-id",
++    "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1"
++  ],
++  "qualification_collect_argv_template": [
++    "collect",
++    "--request-id",
++    "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++    "--max-bytes",
++    "100663296"
++  ],
++  "expected_qualification_identity": {
++    "stage": "qualification",
++    "group": null,
++    "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++    "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++    "provider_request_id": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0",
++    "submit_key": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0",
++    "actual": null
++  },
+-  "local_source_root_proposal": "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v2/source_v2",
+-  "input_packet_function": "cloud_packet.pack_data(original_eight_raw, COHORT_raw, COHORT_RECEIPT_raw, PREP_RESULT_raw, PREP_MANIFEST_raw, INPUT_PLAN_raw, finite_deadline)",
+-  "prefix_function": "cloud_packet.pack_prefix(exact_original_factor_and_complete_commits_and_fold_scores, group, fold)",
+-  "manifest_function": "cloud_packet.private_manifest(exact_file_bytes, exact_absolute_Root_paths, actual_owning_task, actual_license_name)",
+-  "router_context_function": "cloud_packet.context_from_router(actual_original_router_record)",
+-  "exact_command_function": "cloud_packet.original_commands(actual_router_record, actual_account, {code,manifest,context}, fixed_stage_key, ARTIFACTS, actual_original_job_id_or_None)",
+-  "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+-  "original_provision_key": "hc- + sha256(actual original request_id UTF8)[:40]; no new derivation",
+-  "source_profile": "private-ml-cpu600-as16g-art96m-v1",
+-  "private_protocol_schema": "hepta-colab-private-inputs-cpu600-v1",
+   "phases": [
+     {
++      "stage": "qualification",
++      "groups": 1,
+-      "name": "qualification",
+-      "key": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
+       "AUTH": "AUTH.qualification.template.json",
++      "identity": {
++        "stage": "qualification",
++        "group": null,
++        "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++        "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
++        "provider_request_id": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0",
++        "submit_key": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0",
++        "actual": null
++      },
+-      "prerequisite": "Root approved actual route/input pins, absent unresolved same stage attempt; new numeric profile measured here",
+       "actual": null
+     },
+     {
++      "stage": "group",
+-      "name": "group",
+       "groups_half_open": [
+         0,
