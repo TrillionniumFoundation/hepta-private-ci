@@ -958,3 +958,178 @@ def main():
                 need(current_tree[row["path"]] == {"mode": "100644",
                      **{k: row["candidate"][k] for k in ("bytes", "sha256")}},
                      "same_one_fixed_candidate_source_row")
+            result["unit29_parent"] = authorization
+            result["artifacts"] = unit["artifacts"]
+            result["retained_cli6_v5"] = retained_cli6_failure(before_raw, unit, authorization)
+            result["retained_cli6_v7"] = retained_cli7_failure(before_raw, unit, expected_profile, authorization)
+            need(authority["cache_recovery"] ==
+                 json.loads(before_raw[str(ARTIFACT_FAILURE_OUTPUT / "RESULT.json")])["cache_recovery"]["binding"],
+                 "same_retained_cli7_actual_cache_repair_binding")
+            result["artifact_recovery"] = {"admitted": False, "binding": authority["artifact_recovery"],
+                                           "files_read": []}
+            artifact_recovery_binding(authority["artifact_recovery"], result["artifact_recovery"], unit,
+                authorization, expected_profile, result["retained_cli6_v7"], evidence,
+                authority["cache_recovery"], cache_manifest, before_raw)
+            proc.UNITS += ("hepta-runtime-job-" + authority["artifact_recovery"]["H"]["job_id"] + ".service",)
+            proc.UNITS += ("hepta-runtime-job-" + authorization["H"]["job_id"] + ".service",)
+        else:
+            need(authority["unit29"] is None, "unit_stage_has_no_assumed_success")
+        result["phases"][phase], phase = "completed", None
+        proc.observe("before_warm", WORK)
+        meter.sample(meter.assets, WORK, strict=True)
+        result["headroom_admission"] = meter.admit_headroom(WORK)
+        env = environment(expected_profile)
+
+        if STAGE == "unit29":
+            phase = "install"
+            result["phases"][phase] = "started"
+            expected_tree = json.loads(before_raw[str(FAILED_OUTPUT / "SOURCE_TREE.json")])
+            current_tree = install.apply(TREE, OUTPUT, expected_tree, mapping, bundle, old_artifacts, WORK)
+            result["source_tree_manifest"] = put("SOURCE_TREE.json", current_tree)
+            result["phases"][phase], phase = "completed", "compile"
+            result["phases"][phase] = "started"
+            proc.observe("before_compile", WORK)
+            toolchain = Path(expected_profile["toolchain"])
+            argv = [str(toolchain / "bin/cargo"), "test", "--locked", "--offline",
+                    "-p", "codex-hepta-infer-core", "-p", "codex-hepta-infer-worker-host",
+                    "-p", "codex-hepta-ndu", "--lib", "--no-run", "--profile", "ci-test",
+                    "--target", "x86_64-unknown-linux-gnu", "-j", "1", "--message-format=json"]
+            need(argv[1:] == plan["compile"]["one_command"][1:], "exact_single_native_Cargo_command")
+            result["Cargo_calls"] = 1
+            streams, _ = checks.command(argv, TREE / "codex-rs", env, OUTPUT / "commands",
+                "compile_native35_three_lib_tests", WORK, 1500, 16 * 1024 ** 2, meter)
+            result["artifacts"] = tests.select_three_lib_tests(streams["stdout"], TREE, TARGET, WORK)
+            result["phases"][phase], phase = "completed", None
+        else:
+            bio.tree_identities(TREE, current_tree, WORK)
+            result["source_tree_manifest"] = authority["unit29"]["tree"]
+            proc.observe("before_compile", WORK)
+        phase = "tests"
+        result["phases"][phase] = "started"
+        cli.run(result["artifacts"], TREE, TARGET, OUTPUT, env, WORK, meter)
+        expected_names = cli.expected_commands()
+        need([c["name"] for c in checks.OBSERVED] == expected_names and
+             len(expected_names) == result["expected_commands"] and
+             all(c["complete"] is True for c in checks.OBSERVED), "only_fixed_stage_commands")
+        result["phases"][phase], phase = "completed", None
+        result["passed"] = True
+        if STAGE == "cli6":
+            result["CLI_AppServer_fixed_tests_passed"] = True
+    except BaseException as exc:
+        result["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        if phase is not None:
+            result["phases"][phase] = "incomplete"
+
+    def close_check(name, fn):
+        try:
+            fn()
+        except BaseException as exc:
+            error = {"phase": name, "type": type(exc).__name__, "message": str(exc)}
+            result["cleanup_errors"].append(error)
+            result["first_error"] = result["first_error"] or error
+            result["passed"] = False
+    if bio is not None:
+        if cli is not None and cli.TMP_STATE["created"]:
+            close_check("short_owned_tmp_empty_after", lambda: cli.observe_tmp("final_empty", FINAL))
+        if install is not None and install.STATE["artifact_backups"]:
+            close_check("retained_four_old_artifact_backups_after", lambda: install.backups_after(FINAL))
+        if current_tree is not None:
+            def tree_after():
+                bio.tree_identities(TREE, current_tree, FINAL)
+                result["tree_after_complete"] = True
+            close_check("complete_installed_tree_after", tree_after)
+        if cache_manifest is not None and inputs.CACHE_PASSES:
+            close_check("owned_cache_after", lambda: inputs.cache_snapshot(cache_manifest, FINAL))
+        if expected_profile is not None:
+            def compiler_after():
+                current = build_profile.snapshot(FINAL)
+                result["compiler_snapshots"]["after"] = put("COMPILER_AFTER.json", current)
+                need(current == expected_profile, "complete_current_compiler_profile_after")
+            close_check("compiler_after", compiler_after)
+        for path, before in result["inputs_before"].items():
+            def input_after(path=path, before=before):
+                raw, metadata = pinned(Path(path), expected_inputs[path], FINAL)
+                result["inputs_after"][path] = {"pin": digest(raw), "metadata": metadata}
+                need(raw == before_raw[path] and result["inputs_after"][path] == before,
+                     "same_complete_static_input_after")
+            close_check("input:" + path, input_after)
+        for path, before in result["source_before"].items():
+            def source_after(path=path, before=before):
+                raw, metadata = pinned(Path(path), before["pin"], FINAL)
+                result["source_after"][path] = {"pin": digest(raw), "metadata": metadata}
+                need(result["source_after"][path] == before, "same_source_and_authority_after")
+            close_check("source:" + path, source_after)
+        if meter is not None:
+            close_check("complete_disk_after", lambda: meter.sample(meter.assets, FINAL, strict=True))
+        close_check("python_cleanup", lambda: need(not bio.CLEANUP, "no_python_cleanup_error"))
+    result["commands"] = [] if checks is None else checks.OBSERVED
+    result["owned_stdout_read_reservations"] = [] if checks is None else checks.RESERVATIONS
+    result["cache_snapshots"] = [] if inputs is None else inputs.CACHE_PASSES
+    result["install"] = None if install is None else install.STATE
+    result["original_overlay_replayed"] = False
+    result["retained_native29_v3_passed"] = False
+    result["tests"] = None if tests is None else tests.STATE
+    result["process_observations"] = [] if proc is None else proc.OBSERVATIONS
+    result["disk"] = None if meter is None else meter.report()
+    result["passed_cases"] = (0 if tests is None else
+        sum(len(g["passed_names"]) for g in tests.STATE["groups"].values()))
+    result["passed"] = (result["passed"] and result["first_error"] is None and
+        result["passed_cases"] == result["expected_cases"] and result["tree_after_complete"] is True)
+    if STAGE == "cli6" and not result["passed"]:
+        result["CLI_AppServer_fixed_tests_passed"] = None
+    result["actual_owner_attempts"] = len(result["commands"])
+    result["actual_started_count"] = (None if any(c["receipt"] is None for c in result["commands"])
+        else sum(c["receipt"]["started"] is True for c in result["commands"]))
+    result["python_cleanup"] = [] if bio is None else list(bio.CLEANUP)
+    result["IO_before_result"] = None if bio is None else dict(bio.IO)
+    result["bootstrap_IO"] = dict(BOOT)
+    result["wall_ns_before_result"] = int((time.monotonic() - START) * 1000000000)
+    serialized = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+    snapshot = json.loads(serialized)
+    LAST_RESULT = snapshot
+    pin = put("RESULT.json", snapshot)
+    if bio is not None:
+        returned = bio.raw_file(OUTPUT / "RESULT.json", FINAL, 8 * 1024 ** 2)
+        need(returned == serialized and json.loads(returned) == snapshot and digest(returned) == pin,
+             "complete_result_bytes_and_JSON_snapshot")
+        rows, metadata_bytes, payload_bytes = {}, 0, 0
+        def walk_error(exc):
+            raise exc
+        for directory, dirs, files in os.walk(OUTPUT, followlinks=False, onerror=walk_error):
+            need(not any((Path(directory) / n).is_symlink() for n in dirs), "no_output_directory_link")
+            for name in sorted(files):
+                path = Path(directory) / name
+                item = bio.file_identity(path, FINAL, 512 * 1024 ** 2)
+                rows[path.relative_to(OUTPUT).as_posix()] = item
+                payload_bytes += item["bytes"]
+                metadata_bytes += item["bytes"] if name.endswith(".json") else 0
+                need(len(rows) <= 256 and payload_bytes <= 1024 ** 3 and
+                     metadata_bytes <= 8 * 1024 ** 2, "complete_output_inventory_bounds")
+        manifest = put("OUTPUT_MANIFEST.json", {"files": rows, "IO_before_manifest": dict(bio.IO),
+            "metadata_bytes_before_manifest": metadata_bytes,
+            "output_bytes_before_manifest": payload_bytes})
+        need(bio.file_identity(OUTPUT / "OUTPUT_MANIFEST.json", FINAL, 8 * 1024 ** 2) == manifest and
+             metadata_bytes + manifest["bytes"] <= 8 * 1024 ** 2 and
+             payload_bytes + manifest["bytes"] <= 1024 ** 3, "manifest_readback_and_total_limits")
+        if meter is not None:
+            meter.sample(meter.assets, FINAL, strict=True)
+    print(json.dumps({"passed": snapshot["passed"], "stage": STAGE,
+        "passed_cases": snapshot["passed_cases"], "result": pin,
+        "first_error": snapshot["first_error"]}, sort_keys=True), flush=True)
+    return 0 if snapshot["passed"] else 1
+
+if __name__ == "__main__":
+    try:
+        code = main()
+    except BaseException as exc:
+        late = {"type": type(exc).__name__, "message": str(exc)}
+        failure = {"passed": False, "output_root_preserved": OUTPUT_CREATED,
+            "first_error": (LAST_RESULT or {}).get("first_error") or late, "late_error": late}
+        if OUTPUT_CREATED:
+            try:
+                put("FINALIZATION_FAILED.json", failure)
+            except BaseException:
+                pass
+        print(json.dumps(failure, sort_keys=True), flush=True)
+        code = 1
+    raise SystemExit(code)
