@@ -1,0 +1,104 @@
+hia-asm.v1 hepta.hia.program.v9 paired_transition_v1
+fn paired(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  actual:usize = buffer.len(frame)
+  want:usize = const() {"value":20}
+  actualout:usize = buffer.len(result)
+  wantout:usize = const() {"value":8}
+  length:bool = compare.eq(actual,want)
+  outlength:bool = compare.eq(actualout,wantout)
+  shape:bool = bool.and(length,outlength)
+  branch shape decode(frame,result) badshape()
+block decode(data:readbuf,out:mutbuf)
+  h0:usize = const() {"value":0}
+  h8:usize = const() {"value":8}
+  h12:usize = const() {"value":12}
+  lo:u64 = buffer.load.u64.le(data,h0)
+  mid:u64 = buffer.load.u64.le(data,h8)
+  hi:u64 = buffer.load.u64.le(data,h12)
+  mask:u64 = const() {"value":4294967295}
+  width:u64 = const() {"value":32}
+  a:u64 = bit.and(lo,mask)
+  b:u64 = int.shr.checked(lo,width)
+  c:u64 = bit.and(mid,mask)
+  prev:u64 = int.shr.checked(mid,width)
+  back:u64 = int.shr.checked(hi,width)
+  partial:u64 = int.add.wrap(a,b)
+  count:u64 = int.add.wrap(partial,c)
+  maxcount:u64 = const() {"value":229035}
+  first:u64 = const() {"value":1}
+  last:u64 = const() {"value":2}
+  enough:bool = compare.ge(count,first)
+  fits:bool = compare.le(count,maxcount)
+  valid:bool = bool.and(enough,fits)
+  pv:bool = compare.le(prev,last)
+  bv:bool = compare.le(back,last)
+  states:bool = bool.and(pv,bv)
+  legal:bool = bool.and(valid,states)
+  branch legal score(out,a,b,c,prev,back,count) badvalue()
+block score(dest:mutbuf,x:u64,y:u64,z:u64,old:u64,inv:u64,n:u64)
+  cut:u64 = const() {"value":10373491182}
+  bump:u64 = const() {"value":810000000}
+  adj:u64 = int.mul.wrap(n,bump)
+  threshold:u64 = int.add.wrap(adj,cut)
+  w00:u64 = const() {"value":782633892}
+  v00:u64 = int.mul.wrap(w00,x)
+  w01:u64 = const() {"value":813299502}
+  v01:u64 = int.mul.wrap(w01,y)
+  w02:u64 = const() {"value":843052644}
+  v02:u64 = int.mul.wrap(w02,z)
+  subtotal0:u64 = int.add.wrap(v00,v01)
+  amount0:u64 = int.add.wrap(subtotal0,v02)
+  hit0:bool = compare.ge(amount0,threshold)
+  w10:u64 = const() {"value":1180659281}
+  v10:u64 = int.mul.wrap(w10,x)
+  w11:u64 = const() {"value":757326167}
+  v11:u64 = int.mul.wrap(w11,y)
+  w12:u64 = const() {"value":8575596}
+  v12:u64 = int.mul.wrap(w12,z)
+  subtotal1:u64 = int.add.wrap(v10,v11)
+  amount1:u64 = int.add.wrap(subtotal1,v12)
+  hit1:bool = compare.ge(amount1,threshold)
+  w20:u64 = const() {"value":813337449}
+  v20:u64 = int.mul.wrap(w20,x)
+  w21:u64 = const() {"value":787184724}
+  v21:u64 = int.mul.wrap(w21,y)
+  w22:u64 = const() {"value":760329624}
+  v22:u64 = int.mul.wrap(w22,z)
+  subtotal2:u64 = int.add.wrap(v20,v21)
+  amount2:u64 = int.add.wrap(subtotal2,v22)
+  hit2:bool = compare.ge(amount2,threshold)
+  w30:u64 = const() {"value":746729361}
+  v30:u64 = int.mul.wrap(w30,x)
+  w31:u64 = const() {"value":1173732556}
+  v31:u64 = int.mul.wrap(w31,y)
+  w32:u64 = const() {"value":1472012174}
+  v32:u64 = int.mul.wrap(w32,z)
+  subtotal3:u64 = int.add.wrap(v30,v31)
+  amount3:u64 = int.add.wrap(subtotal3,v32)
+  hit3:bool = compare.ge(amount3,threshold)
+  reject:u64 = const() {"value":0}
+  wait:u64 = const() {"value":1}
+  accept:u64 = const() {"value":2}
+  isopen:bool = compare.eq(old,wait)
+  isfree:bool = compare.eq(inv,wait)
+  alt1:u64 = select(hit1,reject,wait)
+  alt2:u64 = select(hit3,reject,wait)
+  next1:u64 = select(hit0,accept,alt1)
+  next2:u64 = select(hit2,accept,alt2)
+  left:u64 = select(isopen,next1,old)
+  right:u64 = select(isfree,next2,inv)
+  word:u64 = const() {"value":4294967296}
+  top:u64 = int.mul.wrap(right,word)
+  value:u64 = int.add.wrap(top,left)
+  start:usize = const() {"value":0}
+  _ = buffer.store.u64.le(dest,start,value)
+  good:u32 = const() {"value":0}
+  ret(good)
+block badshape()
+  shapeerror:u32 = const() {"value":100}
+  ret(shapeerror)
+block badvalue()
+  wrong:u32 = const() {"value":101}
+  ret(wrong)
+end
