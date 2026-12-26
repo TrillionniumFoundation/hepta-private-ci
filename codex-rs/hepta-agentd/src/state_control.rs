@@ -671,27 +671,6 @@ impl AgentdState {
                         runtime.fenced,
                     )?;
                 }
-                // The exact-response ACK has passed both owner and serving
-                // generation fences. Its durable exposure is historical fact;
-                // final use still needs fresh fences after the Ledger I/O.
-                // Physical model use is proved by the inference journal.
-                let result = match result {
-                    Ok(prepared) => prepared.acknowledge_with_selector().await,
-                    Err(error) => Err(error),
-                };
-                self.refresh_generation()?;
-                {
-                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
-                    require_cognitive_control_ready(
-                        runtime.lifecycle,
-                        runtime.app_server_ready,
-                        runtime.critical_stores_ready,
-                        runtime.revocation_ready,
-                        runtime.required_ports_ready,
-                        runtime.admission_open,
-                        runtime.fenced,
-                    )?;
-                }
                 match result {
                     Ok(acknowledgment) => {
                         if wants_retrieval_selector {
