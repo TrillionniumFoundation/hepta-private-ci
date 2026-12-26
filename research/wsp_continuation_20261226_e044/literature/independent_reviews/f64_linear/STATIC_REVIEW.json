@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-finite-binary64-linear-independent-static-review-v1",
+  "status": "PASS_WITH_SCOPE",
+  "sources": [
+    {
+      "name": "build_source.py",
+      "bytes": 10486,
+      "sha256": "f64f44b0ac08450b3a190fbc4d6cd372dc5d258da8c595c7f756dcf77105f7c0"
+    },
+    {
+      "name": "integer_model.py",
+      "bytes": 3506,
+      "sha256": "a35eb0fdcf8ffd19851c13231912d1f204b3c40009e15c8ed4955efb1dc44764"
+    },
+    {
+      "name": "rational_oracle.py",
+      "bytes": 2029,
+      "sha256": "26482f5b9657b3baecd636da32b51bfc20c9ba3fb3991e028ee25d58c92306b8"
+    },
+    {
+      "name": "CONTRACT_DRAFT.md",
+      "bytes": 5681,
+      "sha256": "79fbecca50b262c0417dc1bbc87091cd2aba2583f20a2659fbd5bcb83167a007"
+    }
+  ],
+  "checks": [
+    "GRS alignment and cancellation",
+    "53x53 limb bounds",
+    "single rounding gradual underflow",
+    "overflow after rounding",
+    "signed zero",
+    "generator-to-integer-model correspondence",
+    "independent rational oracle",
+    "error paths before output store"
+  ],
+  "execution": {
+    "generator_runs": 0,
+    "python_math_qualifications": 0,
+    "Core_calls": 0,
+    "native_calls": 0,
+    "Actor_calls": 0,
+    "checkpoint_reads": 0,
+    "scientific_source_changes": 0
+  },
+  "limitations": [
+    "No HIA schema or actual generated image validation",
+    "No guarantee of full Actor arithmetic equivalence",
+    "Buffer ownership is external"
+  ]
+}
