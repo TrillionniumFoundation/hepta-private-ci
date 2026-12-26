@@ -35,6 +35,7 @@ use crate::oauth_client_registration::McpOAuthClientRegistration;
 use crate::oauth_client_registration::PreparedOAuthLogin;
 use crate::oauth_client_registration::start_authorization as start_client_registration;
 use crate::oauth_client_registration::start_authorization_with_metadata as start_client_registration_with_metadata;
+use crate::oauth_discovery_error_context::with_safe_discovery_context;
 use crate::oauth_http_client::OAuthHttpClientAdapter;
 use crate::oauth_reactive_discovery::resolve_metadata_with_mcp_challenge;
 use crate::protocol_mode::McpProtocolMode;
@@ -206,7 +207,8 @@ async fn perform_oauth_login_with_browser_output(
         callback_url,
         /*timeout_secs*/ None,
     )
-    .await?
+    .await
+    .map_err(with_safe_discovery_context)?
     .finish(emit_browser_url)
     .await
 }
@@ -251,7 +253,8 @@ pub async fn perform_oauth_login_return_url(
         callback_url,
         timeout_secs,
     )
-    .await?;
+    .await
+    .map_err(with_safe_discovery_context)?;
 
     let authorization_url = flow.authorization_url();
     let completion = flow.spawn();

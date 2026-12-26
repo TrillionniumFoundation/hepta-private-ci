@@ -6,12 +6,15 @@ mod http_client_adapter;
 mod http_client_redirect;
 mod http_headers;
 mod in_process_transport;
+mod list_tools_request;
+mod local_response_diagnostic;
 mod local_stdio_transport;
 mod logging_client_handler;
 mod mrtr;
 mod oauth;
 mod oauth_authorization_http_client;
 mod oauth_client_registration;
+mod oauth_discovery_error_context;
 #[cfg(test)]
 #[path = "../tests/oauth_fixture_capability/mod.rs"]
 mod oauth_fixture_capability;
