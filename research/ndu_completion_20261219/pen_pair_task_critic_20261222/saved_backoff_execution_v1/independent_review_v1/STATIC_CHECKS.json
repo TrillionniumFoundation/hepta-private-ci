@@ -1,0 +1,255 @@
+{
+  "schema": "hepta.ndu-peer.backoff-outer-static.v1",
+  "subject": {
+    "blob": "91c0b46fad25d2227c669784015a9bd735cbef16",
+    "bytes": 13519,
+    "sha256": "bfeb34c94085f42f295cf035a3d62ac04b8959d3e99adb817062914ecf685368",
+    "lines": 385
+  },
+  "patch": {
+    "forward_exact": true,
+    "reverse_exact": true,
+    "hunks": 2,
+    "adds": 322,
+    "dels": 207,
+    "original_eof": true,
+    "new_eof": true
+  },
+  "identity_checks": [
+    {
+      "name": "index MF identical files",
+      "passed": true
+    },
+    {
+      "name": "27 payloads 255138 bytes",
+      "passed": true
+    },
+    {
+      "name": "18 native 171598",
+      "passed": true
+    },
+    {
+      "name": "map source backoff_cases.py",
+      "passed": true
+    },
+    {
+      "name": "map source bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "map source byte_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "map source EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "map source INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "map source pen_backoff_saved_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_backoff_saved.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_constrained_backoff.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_numpy_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_pair_critic.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_pair_data.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_pair_transport.py",
+      "passed": true
+    },
+    {
+      "name": "map source pen_pair_verify.py",
+      "passed": true
+    },
+    {
+      "name": "map source RECONCILIATION_ACCEPTED.json",
+      "passed": true
+    },
+    {
+      "name": "map source recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "map source run_saved_backoff.py",
+      "passed": true
+    },
+    {
+      "name": "map source RUNTIME_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "map source SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "name": "freeze backoff_cases.py",
+      "passed": true
+    },
+    {
+      "name": "freeze bootstrap.py",
+      "passed": true
+    },
+    {
+      "name": "freeze byte_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "freeze EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "freeze INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_backoff_saved_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_backoff_saved.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_constrained_backoff.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_numpy_epoch.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_pair_critic.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_pair_data.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_pair_transport.py",
+      "passed": true
+    },
+    {
+      "name": "freeze pen_pair_verify.py",
+      "passed": true
+    },
+    {
+      "name": "freeze RECONCILIATION_ACCEPTED.json",
+      "passed": true
+    },
+    {
+      "name": "freeze recovered_runtime.py",
+      "passed": true
+    },
+    {
+      "name": "freeze run_saved_backoff.py",
+      "passed": true
+    },
+    {
+      "name": "freeze RUNTIME_BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "exact17 source freeze",
+      "passed": true
+    },
+    {
+      "name": "AUTH false/null",
+      "passed": true
+    },
+    {
+      "name": "AUTH freeze",
+      "passed": true
+    },
+    {
+      "name": "AUTH runtime exact",
+      "passed": true
+    },
+    {
+      "name": "AUTH recon exact",
+      "passed": true
+    },
+    {
+      "name": "plan13py",
+      "passed": true
+    },
+    {
+      "name": "saved37 bytes",
+      "passed": true
+    },
+    {
+      "name": "normal budget",
+      "passed": true,
+      "details": {
+        "reads": 119,
+        "requested_bytes": 46375659,
+        "readcalls": 243
+      }
+    },
+    {
+      "name": "no test opens",
+      "passed": true
+    },
+    {
+      "name": "outputs write caps",
+      "passed": true
+    }
+  ],
+  "runtime_join": {
+    "count": 11,
+    "all": true,
+    "profile_files": 32,
+    "scientific_calls": 0,
+    "scope": "previous profile acceptance prerequisite; this new H must independently pass preflight/settings/full file closure"
+  },
+  "budget": {
+    "normal_reads": 119,
+    "normal_requested_bytes": 46375659,
+    "normal_read_calls": 243,
+    "no_pass_reads": 103,
+    "output_bytes": 6455296,
+    "source_plus_outputs": 6626894,
+    "bootstrap_requested": 196611,
+    "ordinary_short_read_request_bound": 4294967296,
+    "epoch_bytes": 2147483648
+  },
+  "finding": {
+    "definite_normal_path_blocker": false,
+    "qualification_or_consumer_executed": false,
+    "source_change_required": false
+  },
+  "limits": [
+    "Runtime currentness requires actual new H",
+    "Prior H1 and QUALITY=false preserved",
+    "No-cal fallback reads zero test shards, not zero historical test metadata",
+    "Final H0/dualEOF/MF/summary required; RESULT alone insufficient",
+    "No independent holdout or physical price guarantee"
+  ],
+  "executed": {
+    "H": 0,
+    "host": 0,
+    "model": 0,
+    "candidate": 0,
+    "qualification": 0,
+    "ref_updates": 0
+  }
+}
