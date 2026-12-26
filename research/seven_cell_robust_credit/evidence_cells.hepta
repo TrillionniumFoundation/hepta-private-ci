@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 delay_evidence
+exports(evidence_select)
+fn evidence_select(credit:u64,debit:u64,square:u64,base:u64,belief:u64,order:u64) -> (u64) effects(trap) entry(entry)
+block entry(credit:u64,debit:u64,square:u64,base:u64,belief:u64,order:u64)
+  cap:u64 = const() {"value":33554432}
+  moment:u64 = const() {"value":68719476736}
+  bit:u64 = const() {"value":1}
+  maxorder:u64 = const() {"value":4}
+  a:bool = compare.le(credit,cap)
+  b:bool = compare.le(debit,cap)
+  c:bool = compare.le(square,moment)
+  d:bool = compare.le(base,bit)
+  e:bool = compare.le(belief,bit)
+  f:bool = compare.le(order,maxorder)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  both:bool = bool.and(ab,cd)
+  valid:bool = bool.and(both,ef)
+  branch valid gate(credit,debit,square,base,belief,order) invalid()
+block gate(pos:u64,neg:u64,v:u64,old:u64,choice:u64,k:u64)
+  zero:u64 = const() {"value":0}
+  up:bool = compare.gt(pos,neg)
+  has:bool = compare.gt(v,zero)
+  good:bool = bool.and(up,has)
+  larger:u64 = select(up,pos,neg)
+  margin:u64 = int.sub.checked(larger,neg)
+  lhs:u64 = int.mul.checked(margin,margin)
+  factor:u64 = int.mul.checked(k,k)
+  rhs:u64 = int.mul.checked(factor,v)
+  stable:bool = compare.ge(lhs,rhs)
+  take:bool = bool.and(good,stable)
+  out:u64 = select(take,choice,old)
+  ret(out)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
