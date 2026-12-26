@@ -34,6 +34,10 @@ const MAX_CONTROL_INTENT_BYTES: usize = 8_192;
 mod bounded_io;
 
 #[cfg(test)]
+#[path = "control_intent_clock_tests.rs"]
+pub(crate) mod clock_tests;
+
+#[cfg(test)]
 #[path = "control_completion_tests.rs"]
 mod completion_tests;
 #[cfg(test)]
@@ -474,6 +478,10 @@ fn write_control_intent(
 }
 
 fn unix_ms_now() -> Result<u64, DurableControlIntentError> {
+    #[cfg(test)]
+    if let Some(now) = clock_tests::now() {
+        return Ok(now);
+    }
     let millis = SystemTime::now()
         .duration_since(SystemTime::UNIX_EPOCH)
         .map_err(|_| DurableControlIntentError::Invalid("system clock before epoch".to_string()))?

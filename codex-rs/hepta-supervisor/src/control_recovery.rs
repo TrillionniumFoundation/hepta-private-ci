@@ -167,6 +167,11 @@ impl<D: ProcessDriver> Supervisor<D> {
         if slot.pending_control.is_none() {
             return Ok(ControlProgress::Unchanged);
         }
+        let companion = if urgent {
+            self.kill_matrix_now(agent_id, slot)
+        } else {
+            Ok(())
+        };
         let main = pending::apply(
             agent_id,
             runtime,
@@ -181,11 +186,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         });
         let acknowledgement = if main.is_ok() {
             acknowledge_durable_request(record.layout.run_root(), durable)
-        } else {
-            Ok(())
-        };
-        let companion = if urgent {
-            self.kill_matrix_now(agent_id, slot)
         } else {
             Ok(())
         };

@@ -138,6 +138,13 @@ impl Fixture {
     }
 
     fn with_lifecycle(lifecycle: AgentLifecycle) -> Result<Self> {
+        Self::with_lifecycle_and_release(lifecycle, ReleaseId::parse("unversioned")?)
+    }
+
+    fn with_lifecycle_and_release(
+        lifecycle: AgentLifecycle,
+        release_id: ReleaseId,
+    ) -> Result<Self> {
         let temp = tempfile::tempdir()?;
         let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
@@ -172,7 +179,7 @@ impl Fixture {
             schema_version: PROCESS_LEASE_SCHEMA_VERSION,
             agent_id: agent.clone(),
             spawn_generation: starting.generation,
-            release_id: ReleaseId::parse("unversioned")?,
+            release_id,
             identity: ProcessIdentity::new(42, "lifetime-proven-fixture")?,
         };
         write_lease(registry.load_agent(&agent)?.layout.run_root(), &lease)?;
@@ -366,9 +373,10 @@ fn repeated_containment_never_downgrades_an_acknowledged_kill() -> Result<()> {
 
 #[test]
 fn later_valid_catalog_cannot_replace_or_unfence_a_rejected_owner() -> Result<()> {
-    let mut fixture = Fixture::new()?;
-    fixture.lease.release_id = ReleaseId::parse("later-admitted-release")?;
-    write_lease(fixture.record()?.layout.run_root(), &fixture.lease)?;
+    let mut fixture = Fixture::with_lifecycle_and_release(
+        AgentLifecycle::Running,
+        ReleaseId::parse("later-admitted-release")?,
+    )?;
     let record = fixture.record()?;
     assert!(fixture.supervisor.recover_slot(
         &fixture.agent, &mut fixture.slot, &record, fixture.now,

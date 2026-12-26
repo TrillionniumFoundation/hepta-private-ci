@@ -1757,6 +1757,8 @@ fn ready_paired_supervisor(
 
 #[test]
 fn stop_supersedes_inflight_paired_restart_after_matrix_exits() -> Result<(), SupervisorError> {
+    // Keep the durable wall clock aligned with this fixture's fixed Instant.
+    let _wall_clock = crate::control_intent::clock_tests::freeze_at(/*unix_ms*/ 1_000);
     let (fleet, control, mut supervisor, now) =
         ready_paired_supervisor("paired-stop-supersedes-restart")?;
     let peer_before = supervisor.snapshot(&fleet.second).expect("peer snapshot");
@@ -1870,6 +1872,26 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
             .expect("pending restart")
             .restart_pending
     );
+    let stale_action = supervisor
+        .slots
+        .get(&fleet.first)
+        .expect("original slot")
+        .deferred_agent_action
+        .expect("original deferred Drain");
+    assert_eq!(stale_action.spawn_generation, original_spawn_generation);
+    assert!(matches!(
+        supervisor.start(&fleet.first, command()?, now),
+        Err(SupervisorError::UnresolvedLease(_))
+    ));
+    // A Kill request does not release the old companion. Observe its actual
+    // exit and let the ordinary tick remove its exact lease before replacing.
+    control.set_matrix_exit(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert!(!supervisor.snapshot(&fleet.first).expect("settled Matrix").matrix.active);
+    assert!(crate::lease::read_matrix_lease(
+        fleet.registry.load_agent(&fleet.first)?.layout.matrixd_process_lease(),
+    )?.is_none());
+
     let now = now + config().restart_backoff_base;
     assert_eq!(supervisor.tick(now), TickReport::default());
     let replacement = supervisor
@@ -1881,7 +1903,13 @@ fn stale_deferred_drain_is_generation_fenced_from_replacement_starting()
     assert!(!replacement.restart_pending);
     assert_eq!(control.spawn_count(&fleet.first), 2);
 
-    control.set_matrix_exit(&fleet.first);
+    // Deliver the original generation's delayed continuation to the real
+    // replacement. It must not drain or stop this new incarnation.
+    supervisor
+        .slots
+        .get_mut(&fleet.first)
+        .expect("replacement slot")
+        .deferred_agent_action = Some(stale_action);
     assert_eq!(supervisor.tick(now), TickReport::default());
     let still_starting = supervisor
         .snapshot(&fleet.first)

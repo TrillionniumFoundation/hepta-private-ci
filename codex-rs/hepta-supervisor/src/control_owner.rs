@@ -93,15 +93,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
         slot.deferred_agent_action = None;
         self.prepare_termination(agent_id, slot)?;
+        let companion = if urgent {
+            self.kill_matrix_now(agent_id, slot)
+        } else {
+            Ok(())
+        };
         let main = pending::stage(agent_id, slot, control)
             .and_then(|()| pending::apply_to_slot(agent_id, slot, now, self.config.stop_grace));
         let acknowledgement = if main.is_ok() {
             acknowledge_durable_request(record.layout.run_root(), durable)
-        } else {
-            Ok(())
-        };
-        let companion = if urgent {
-            self.kill_matrix_now(agent_id, slot)
         } else {
             Ok(())
         };
@@ -208,6 +208,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             Ok(())
         })();
+        // Attempt companion containment first, but retain its error so it
+        // cannot suppress the exact owned main process's emergency signal.
+        let companion = self.kill_matrix_now(agent_id, slot);
         let main = if intent.is_err()
             || cancellation.is_err()
             || preparation.is_err()
@@ -233,7 +236,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         } else {
             Ok(())
         };
-        let companion = self.kill_matrix_now(agent_id, slot);
         for fault in [
             intent.as_ref().err(),
             cancellation.as_ref().err(),

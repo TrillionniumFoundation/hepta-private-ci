@@ -425,6 +425,11 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     #[cfg(unix)]
     pub(crate) fn preflight_restart(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
+        let slot = self
+            .slots
+            .get(agent_id)
+            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         let record = self.record(agent_id)?;
         if crate::control_intent::has_unresolved(record.layout.run_root())
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?
@@ -443,11 +448,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         if !available {
             return Err(SupervisorError::RestartBudgetExhausted(agent_id.clone()));
         }
-        let slot = self
-            .slots
-            .get(agent_id)
-            .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
-        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         if slot.release_change.is_some() || slot.restart_pending {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
