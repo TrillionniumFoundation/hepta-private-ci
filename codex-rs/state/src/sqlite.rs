@@ -602,3 +602,7 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "sqlite_pool_tests.rs"]
+mod pool_tests;
