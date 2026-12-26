@@ -88,6 +88,16 @@ impl LearningArtifactOwnerHost {
     ) -> Result<(), ArtifactOwnerHostError> {
         let bytes = encode_checkpoint(checkpoint);
         #[cfg(test)]
+        if checkpoint.phase == ArtifactPublicationPhaseV1::WitnessDurable
+            && self
+                .witness_checkpoint_obstruction
+                .swap(/*val*/ false, std::sync::atomic::Ordering::Relaxed)
+        {
+            // Place the real filesystem obstruction only at the checkpoint
+            // write, after witness publication and exact CURRENT readback.
+            fs::create_dir(self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase))?;
+        }
+        #[cfg(test)]
         if checkpoint.revocation.is_some() {
             let mut fault = self
                 .revocation_checkpoint_sync_fault

@@ -440,6 +440,8 @@ pub struct LearningArtifactOwnerHost {
     #[cfg(test)]
     pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
     #[cfg(test)]
+    pub(crate) witness_checkpoint_obstruction: std::sync::atomic::AtomicBool,
+    #[cfg(test)]
     pub(crate) revocation_checkpoint_sync_fault:
         std::sync::Mutex<Option<ArtifactPublicationPhaseV1>>,
 }
@@ -543,6 +545,8 @@ impl LearningArtifactOwnerHost {
             required_current_head,
             #[cfg(test)]
             acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
+            #[cfg(test)]
+            witness_checkpoint_obstruction: std::sync::atomic::AtomicBool::new(/*v*/ false),
             #[cfg(test)]
             revocation_checkpoint_sync_fault: std::sync::Mutex::new(/*t*/ None),
         })

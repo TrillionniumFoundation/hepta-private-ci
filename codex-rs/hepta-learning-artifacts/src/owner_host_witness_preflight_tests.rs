@@ -230,7 +230,10 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
     let blocked = fixture
         .owner
         .checkpoint_path(&id("operation"), ArtifactPublicationPhaseV1::WitnessDurable);
-    fs::create_dir(&blocked).fixture("block the next checkpoint file");
+    fixture
+        .owner
+        .witness_checkpoint_obstruction
+        .store(/*val*/ true, std::sync::atomic::Ordering::Relaxed);
     fixture
         .owner
         .ensure_witness_durable(
@@ -294,4 +297,35 @@ fn owner_witness_current_before_checkpoint_failure_reconciles_exactly() {
     assert_eq!(resumed.phase(), ArtifactPublicationPhaseV1::Acknowledged);
     assert_eq!(stored_files(&fixture.directory.path().join("heads")), heads);
     drop(reopened);
+}
+
+#[test]
+fn owner_witness_preexisting_checkpoint_obstruction_rejects_before_current() {
+    let mut fixture = registry_ready();
+    let before = fixture.transaction.snapshot();
+    let blocked = fixture
+        .owner
+        .checkpoint_path(&id("operation"), ArtifactPublicationPhaseV1::WitnessDurable);
+    fs::create_dir(&blocked).fixture("place the obstruction before journal preflight");
+    let files = stored_files(fixture.directory.path());
+    let error = fixture
+        .owner
+        .ensure_witness_durable(
+            &mut fixture.transaction,
+            &fixture.signed,
+            &fixture.withdrawals,
+            /*now*/ 20,
+        )
+        .fixture_error("an existing invalid checkpoint must reject before publication");
+    assert!(matches!(error, ArtifactOwnerHostError::CheckpointMismatch));
+    assert_eq!(fixture.transaction.snapshot(), before);
+    assert_eq!(stored_files(fixture.directory.path()), files);
+    assert!(blocked.is_dir());
+    assert!(
+        fixture
+            .owner
+            .discover_current_head(/*now*/ 20)
+            .fixture("current")
+            .is_none()
+    );
 }
