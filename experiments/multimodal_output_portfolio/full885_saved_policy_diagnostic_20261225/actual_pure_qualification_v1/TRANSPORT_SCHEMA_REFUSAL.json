@@ -1,0 +1,47 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/source/execution/execute_once.py",
+      "--role",
+      "qualify",
+      "--commit",
+      "583cc0513d056c0b458353d2b57ea76ad93dd140",
+      "--executor-manifest",
+      {
+        "bytes": 485,
+        "sha256": "4ad032584ac44fc8985d0ecd0ba30f971994d51266088b8e6d67e284d8277fdc"
+      },
+      "--output",
+      "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1/first_qualification_v1"
+    ],
+    "cwd": "/home/qian-qi/work/ndu-saved-generator-policy-29c21622-20261225-v1",
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "idempotency_key": "saved-generator-policy-29c21622-20261225-v1-pure-q1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1610612736,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "failed to deserialize parameters: invalid type: map, expected a string"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  }
+}
