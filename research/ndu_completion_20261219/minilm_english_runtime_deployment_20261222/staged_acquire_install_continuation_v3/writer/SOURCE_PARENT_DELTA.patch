@@ -1,0 +1,133 @@
+--- a/write_install_authority.py
++++ b/write_install_authority.py
+@@ -2,14 +2,14 @@
+ import sys, os, stat, time, json, hashlib
+ 
+ ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+-SOURCE_NAME, TRANSPORT_NAME = "source_v2", "transport_v2"
++SOURCE_NAME, TRANSPORT_NAME = "source_v3", "transport_v3"
+ AUTH_NAME, ACQUIRE_NAME = "AUTH.install.json", "AUTH.acquire.json"
+-SOURCE_COMMIT = "d53c5c004ca264c8bfbb430912f2db272bf0f404"
+-FREEZE_PIN = {"bytes": 2290, "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"}
+-INSTALL_TEMPLATE_PIN = {"bytes": 6425, "sha256": "c0bcc05adbe8114b2429c229e6f63a741a4d96d958ac0044bb4549f55775a232"}
+-ACQUIRE_TEMPLATE_PIN = {"bytes": 6292, "sha256": "457d51886b8d0ed04b11308dc49437748406fc940d88208f1f217b543f66dece"}
+-RECEIPT = "MATERIALIZATION_INSTALL_AUTH_v1.json"
+-OUTPUTS = {"install_v2", "venv_v1"}
++PARENT_SOURCE_PUBLICATION = "d53c5c004ca264c8bfbb430912f2db272bf0f404"
++FREEZE_PIN = {"bytes":2594,"sha256":"0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"}
++INSTALL_TEMPLATE_PIN = {"bytes":9763,"sha256":"0775da5617b7760f94ce033adafe41392467a149a847cfa2f351c2b0352d80f3"}
++ACQUIRE_TEMPLATE_PIN = {"bytes":9625,"sha256":"909ae3c615f93879dd8c799b702b7b92593eeb225eff26fa4c754984470fed92"}
++RECEIPT = "MATERIALIZATION_INSTALL_AUTH_v2.json"
++OUTPUTS = {"install_v3", "venv_v1"}
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+@@ -198,9 +198,9 @@
+          and type(value["bytes"]) is int and 0 < value["bytes"] <= cap
+          and hexword(value["sha256"], 64), "bounded_pin:" + label)
+ 
+-def prior_binding(binding, remaining=False):
++def prior_binding(binding, continuation=False):
+     required = {"accepted_by_Root", "H", "manifest_pin", "result_pin", "publication", "Root_review"}
+-    if remaining:
++    if continuation:
+         required.add("acquired_inputs_pin")
+     need(type(binding) is dict and set(binding) == required
+          and binding["accepted_by_Root"] is True and hexword(binding["publication"], 40)
+@@ -215,8 +215,8 @@
+          and H.get("timed_out", False) is False and H.get("cancelled", False) is False,
+          "closed_prior_H0_with_dual_EOF")
+     bounded_pin(binding["manifest_pin"], 65536, "acquisition_manifest")
+-    bounded_pin(binding["result_pin"], 32 * 1024**2 if remaining else 4 * 1024**2, "acquisition_result")
+-    if remaining:
++    bounded_pin(binding["result_pin"], 32 * 1024**2 if continuation else 4 * 1024**2, "acquisition_result")
++    if continuation:
+         bounded_pin(binding["acquired_inputs_pin"], 2 * 1024**2, "acquired_inputs")
+ 
+ def preflight():
+@@ -239,9 +239,10 @@
+     need(set(CFG) == {"schema", "writer_approved", "root",
+          "source_publication", "approval_publication", "source_freeze_content",
+          "install_template", "acquire_template", "acquire_authority_pin", "install_authority"}
+-         and CFG["schema"] == "hepta.minilm.install-authority-config.v1"
++         and CFG["schema"] == "hepta.minilm.install-authority-config.v2"
+          and CFG["writer_approved"] is True and CFG["root"] == ROOT
+-         and CFG["source_publication"] == SOURCE_COMMIT
++         and hexword(CFG["source_publication"], 40)
++          and CFG["source_publication"] != PARENT_SOURCE_PUBLICATION
+          and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
+     documents = {}
+     for key, expected in (("source_freeze_content", FREEZE_PIN),
+@@ -252,15 +253,15 @@
+         need(pin(raw) == expected, "exact_original_document:" + key)
+         documents[key] = parse(raw)
+     freeze = documents["source_freeze_content"]
+-    need(freeze["schema"] == "hepta.minilm.staged-deployment-source-freeze.v3"
+-         and freeze["source"] == ROOT + "/" + SOURCE_NAME and len(freeze["files"]) == 15,
++    need(freeze["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
++         and freeze["source"] == ROOT + "/" + SOURCE_NAME and len(freeze["files"]) == 17,
+          "fixed_original_source_freeze")
+     source_pins = dict(freeze["files"]) | {"SOURCE_FREEZE.json": FREEZE_PIN}
+-    need(sum(p["bytes"] for p in source_pins.values()) == 148370, "fixed_sixteen_source_bytes")
++    need(sum(p["bytes"] for p in source_pins.values()) == 180333, "fixed_eighteen_source_bytes")
+     for name, expected in source_pins.items():
+         need(type(name) is str and name not in ("", ".", "..") and "/" not in name
+              and "\\" not in name and "\x00" not in name, "flat_fixed_source_name")
+-        bounded_pin(expected, 65536, name)
++        bounded_pin(expected, 131072, name)
+     bounded_pin(CFG["acquire_authority_pin"], 65536, "existing_acquire_authority")
+     selected = CFG["install_authority"]
+     need(type(selected) is dict and set(selected) == {"content", "pin"}
+@@ -270,12 +271,16 @@
+     need(pin(auth_raw) == selected["pin"], "whole_approved_authority_pin")
+     auth = parse(auth_raw)
+     template = documents["install_template"]
+-    mutable = {"approved", "ort_acquisition", "remaining_acquisition"}
++    mutable = {"approved", "ort_acquisition", "continuation_acquisition"}
+     need(type(auth) is dict and set(auth) == set(template) and auth["approved"] is True
+          and all(auth[k] == value for k, value in template.items() if k not in mutable),
+          "exact_original_install_template_and_limits")
+     prior_binding(auth["ort_acquisition"])
+-    prior_binding(auth["remaining_acquisition"], remaining=True)
++    need(set(auth["ort_acquisition"]) == set(template["ort_acquisition"])
++         and all(auth["ort_acquisition"][key] == value
++                 for key, value in template["ort_acquisition"].items() if key != "Root_review"),
++         "same_fixed_ORT_identity_only_Root_review_completion")
++    prior_binding(auth["continuation_acquisition"], continuation=True)
+     return source_pins, documents["acquire_template"], auth, auth_raw
+ 
+ def source_and_acquire_snapshot(source_pins, after=False):
+@@ -319,7 +324,8 @@
+     need(len(TRANSPORT_BEFORE) <= 63 and ACQUIRE_NAME in TRANSPORT_BEFORE
+          and AUTH_NAME not in TRANSPORT_BEFORE, "existing_acquire_and_absent_install_authority")
+     acquire = source_and_acquire_snapshot(source_pins)
+-    need(type(acquire) is dict and acquire.get("approved") is True
++    need(type(acquire) is dict and set(acquire) == set(acquire_template)
++         and acquire.get("approved") is True
+          and all(acquire.get(k) == value for k, value in acquire_template.items()
+                  if k not in {"approved", "ort_acquisition"}),
+          "original_approved_acquire_authority")
+@@ -353,11 +359,11 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("authority_writer_cleanup_errors"))
+ 
+-result = {"schema": "hepta.minilm.install-authority-materialization.v1",
++result = {"schema": "hepta.minilm.install-authority-materialization.v2",
+           "complete": FIRST is None and len(WRITES) == 1 and FINAL == WRITES
+-                      and len(INPUTS_BEFORE) == 17 and INPUTS_AFTER == INPUTS_BEFORE and not CLEANUP,
++                      and len(INPUTS_BEFORE) == 19 and INPUTS_AFTER == INPUTS_BEFORE and not CLEANUP,
+           "root": ROOT, "authority": ROOT + "/" + TRANSPORT_NAME + "/" + AUTH_NAME,
+-          "config_pin": CONFIG_PIN, "source_publication": SOURCE_COMMIT,
++          "config_pin": CONFIG_PIN, "source_publication": CFG.get("source_publication"),
+           "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+           "old_root_before": INITIAL, "old_root_after": AFTER,
+           "old_transport_before": TRANSPORT_BEFORE, "old_transport_after": TRANSPORT_AFTER,
+@@ -389,7 +395,7 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("late_authority_writer_close_error"))
+ ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+-summary = {"schema": "hepta.minilm.install-authority-summary.v1", "complete": ok,
++summary = {"schema": "hepta.minilm.install-authority-summary.v2", "complete": ok,
+            "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+            "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+            "final_inventory_complete": final_inventory_complete, "IO": IO,

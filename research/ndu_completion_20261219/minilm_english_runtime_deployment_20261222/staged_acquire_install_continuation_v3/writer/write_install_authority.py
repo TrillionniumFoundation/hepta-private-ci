@@ -110,3 +110,297 @@ def request_read(count):
          and IO["read_calls"] < 4096, "materialization_read_budget")
     IO["read_requested"] += count
     IO["read_calls"] += 1
+
+def read_file(directory, name, wanted, expected_meta=None):
+    before_cleanup = len(CLEANUP)
+    fd = open_fd("member", name, os.O_RDONLY, directory=directory)
+    try:
+        s = metadata(fd=fd)
+        meta = stamp(s)
+        need(stat.S_ISREG(s.st_mode) and s.st_nlink == 1 and s.st_uid == os.geteuid()
+             and stat.S_IMODE(s.st_mode) == 0o600 and s.st_size == wanted["bytes"],
+             "ordinary_owned_0600_member:" + name)
+        need(expected_meta is None or meta == expected_meta, "previous_metadata:" + name)
+        need(stamp(metadata(directory=directory, name=name)) == meta, "initial_path_identity:" + name)
+        chunks, count = [], 0
+        while count < wanted["bytes"]:
+            size = min(65536, wanted["bytes"] - count)
+            request_read(size)
+            raw = os.read(fd, size)
+            IO["read_bytes"] += len(raw)
+            need(bool(raw), "short_member:" + name)
+            chunks.append(raw)
+            count += len(raw)
+        request_read(1)
+        extra = os.read(fd, 1)
+        IO["read_bytes"] += len(extra)
+        need(not extra, "extra_member:" + name)
+        raw = b"".join(chunks)
+        need(pin(raw) == wanted, "full_member_pin:" + name)
+        need(stamp(metadata(fd=fd)) == meta == stamp(metadata(directory=directory, name=name)),
+             "stable_member:" + name)
+    finally:
+        close("member")
+    need(len(CLEANUP) == before_cleanup, "read_close_error:" + name)
+    return raw, meta
+
+def write_new(directory, name, raw, key):
+    tick()
+    need(IO["write_bytes"] + len(raw) <= 262144, "materialization_write_budget")
+    row = {"path": key, "expected": pin(raw), "opened": False,
+           "written_bytes": 0, "synced": False, "complete": False}
+    WRITE_PREFIX.append(row)
+    before_cleanup = len(CLEANUP)
+    fd = open_fd("new_member", name, os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                 directory=directory)
+    row["opened"] = True
+    try:
+        at = 0
+        view = memoryview(raw)
+        while at < len(view):
+            tick()
+            need(IO["write_calls"] < 4096, "write_call_budget")
+            IO["write_calls"] += 1
+            count = os.write(fd, view[at:])
+            need(count > 0, "zero_length_write")
+            IO["write_bytes"] += count
+            row["written_bytes"] += count
+            at += count
+        sync(fd)
+        row["synced"] = True
+    finally:
+        close("new_member")
+    need(len(CLEANUP) == before_cleanup, "write_close_error:" + name)
+    row["complete"] = True
+
+def verify_existing(include_receipt=False):
+    global AFTER, TRANSPORT_AFTER
+    additions = {RECEIPT} if include_receipt else set()
+    need(names(FD["root"]) == set(INITIAL) | additions, "only_receipt_added_to_root")
+    need(names(FD[TRANSPORT_NAME]) == set(TRANSPORT_BEFORE) | {AUTH_NAME},
+         "only_install_authority_added_to_transport")
+    AFTER = {name: stamp(metadata(directory=FD["root"], name=name)) for name in sorted(INITIAL)}
+    for name, original in INITIAL.items():
+        observed = AFTER[name]
+        need((observed[:6] == original[:6] if name == TRANSPORT_NAME else observed == original),
+             "old_root_member_unchanged:" + name)
+    TRANSPORT_AFTER = {name: stamp(metadata(directory=FD[TRANSPORT_NAME], name=name))
+                       for name in sorted(TRANSPORT_BEFORE)}
+    need(TRANSPORT_AFTER == TRANSPORT_BEFORE, "old_transport_members_unchanged")
+    for key, parent, name in (("root", "parent", os.path.basename(ROOT)),
+                              (SOURCE_NAME, "root", SOURCE_NAME),
+                              (TRANSPORT_NAME, "root", TRANSPORT_NAME)):
+        need(stamp(metadata(fd=FD[key])) == stamp(metadata(directory=FD[parent], name=name)),
+             "held_directory_path_identity:" + key)
+
+def bounded_pin(value, cap, label):
+    need(type(value) is dict and set(value) == {"bytes", "sha256"}
+         and type(value["bytes"]) is int and 0 < value["bytes"] <= cap
+         and hexword(value["sha256"], 64), "bounded_pin:" + label)
+
+def prior_binding(binding, continuation=False):
+    required = {"accepted_by_Root", "H", "manifest_pin", "result_pin", "publication", "Root_review"}
+    if continuation:
+        required.add("acquired_inputs_pin")
+    need(type(binding) is dict and set(binding) == required
+         and binding["accepted_by_Root"] is True and hexword(binding["publication"], 40)
+         and type(binding["Root_review"]) is dict and bool(binding["Root_review"]),
+         "Root_accepted_original_acquisition_binding")
+    H = binding["H"]
+    need(type(H) is dict and type(H.get("job_id")) is str and 1 <= len(H["job_id"]) <= 128
+         and hexword(H.get("request_digest"), 64)
+         and type(H.get("exit_code")) is int and H["exit_code"] == 0
+         and all(H.get(k) is True for k in
+                 ("complete", "durable", "terminal", "stdout_eof", "stderr_eof"))
+         and H.get("timed_out", False) is False and H.get("cancelled", False) is False,
+         "closed_prior_H0_with_dual_EOF")
+    bounded_pin(binding["manifest_pin"], 65536, "acquisition_manifest")
+    bounded_pin(binding["result_pin"], 32 * 1024**2 if continuation else 4 * 1024**2, "acquisition_result")
+    if continuation:
+        bounded_pin(binding["acquired_inputs_pin"], 2 * 1024**2, "acquired_inputs")
+
+def preflight():
+    global CFG, CONFIG_PIN
+    need(sys.executable == "/usr/bin/python3.14" and __debug__ and
+         sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1,
+         "isolated_fixed_authority_writer")
+    need(len(sys.argv) == 3 and sys.argv[1].isdigit() and hexword(sys.argv[2], 64),
+         "exact_configuration_arguments")
+    size = int(sys.argv[1])
+    need(1 <= size <= 262144, "bounded_configuration")
+    request_read(size + 1)
+    raw_cfg = sys.stdin.buffer.read(size + 1)
+    IO["read_bytes"] += len(raw_cfg)
+    CONFIG_PIN = pin(raw_cfg)
+    need(len(raw_cfg) == size and sha(raw_cfg) == sys.argv[2], "full_configuration_identity")
+    parsed = parse(raw_cfg)
+    need(type(parsed) is dict, "configuration_object")
+    CFG = parsed
+    need(set(CFG) == {"schema", "writer_approved", "root",
+         "source_publication", "approval_publication", "source_freeze_content",
+         "install_template", "acquire_template", "acquire_authority_pin", "install_authority"}
+         and CFG["schema"] == "hepta.minilm.install-authority-config.v2"
+         and CFG["writer_approved"] is True and CFG["root"] == ROOT
+         and hexword(CFG["source_publication"], 40)
+          and CFG["source_publication"] != PARENT_SOURCE_PUBLICATION
+         and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
+    documents = {}
+    for key, expected in (("source_freeze_content", FREEZE_PIN),
+                           ("install_template", INSTALL_TEMPLATE_PIN),
+                           ("acquire_template", ACQUIRE_TEMPLATE_PIN)):
+        need(type(CFG[key]) is str, "fixed_embedded_document:" + key)
+        raw = CFG[key].encode("utf-8", errors="strict")
+        need(pin(raw) == expected, "exact_original_document:" + key)
+        documents[key] = parse(raw)
+    freeze = documents["source_freeze_content"]
+    need(freeze["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
+         and freeze["source"] == ROOT + "/" + SOURCE_NAME and len(freeze["files"]) == 17,
+         "fixed_original_source_freeze")
+    source_pins = dict(freeze["files"]) | {"SOURCE_FREEZE.json": FREEZE_PIN}
+    need(sum(p["bytes"] for p in source_pins.values()) == 180333, "fixed_eighteen_source_bytes")
+    for name, expected in source_pins.items():
+        need(type(name) is str and name not in ("", ".", "..") and "/" not in name
+             and "\\" not in name and "\x00" not in name, "flat_fixed_source_name")
+        bounded_pin(expected, 131072, name)
+    bounded_pin(CFG["acquire_authority_pin"], 65536, "existing_acquire_authority")
+    selected = CFG["install_authority"]
+    need(type(selected) is dict and set(selected) == {"content", "pin"}
+         and type(selected["content"]) is str, "approved_install_authority")
+    auth_raw = selected["content"].encode("utf-8", errors="strict")
+    bounded_pin(selected["pin"], 65536, "new_install_authority")
+    need(pin(auth_raw) == selected["pin"], "whole_approved_authority_pin")
+    auth = parse(auth_raw)
+    template = documents["install_template"]
+    mutable = {"approved", "ort_acquisition", "continuation_acquisition"}
+    need(type(auth) is dict and set(auth) == set(template) and auth["approved"] is True
+         and all(auth[k] == value for k, value in template.items() if k not in mutable),
+         "exact_original_install_template_and_limits")
+    prior_binding(auth["ort_acquisition"])
+    need(set(auth["ort_acquisition"]) == set(template["ort_acquisition"])
+         and all(auth["ort_acquisition"][key] == value
+                 for key, value in template["ort_acquisition"].items() if key != "Root_review"),
+         "same_fixed_ORT_identity_only_Root_review_completion")
+    prior_binding(auth["continuation_acquisition"], continuation=True)
+    return source_pins, documents["acquire_template"], auth, auth_raw
+
+def source_and_acquire_snapshot(source_pins, after=False):
+    target = INPUTS_AFTER if after else INPUTS_BEFORE
+    need(names(FD[SOURCE_NAME]) == set(source_pins), "exact_source_directory_names")
+    for name, expected in sorted(source_pins.items()):
+        key = SOURCE_NAME + "/" + name
+        raw, meta = read_file(FD[SOURCE_NAME], name, expected,
+                             INPUTS_BEFORE[key]["metadata"] if after else None)
+        target[key] = {"pin": expected, "metadata": meta}
+    key = TRANSPORT_NAME + "/" + ACQUIRE_NAME
+    raw, meta = read_file(FD[TRANSPORT_NAME], ACQUIRE_NAME, CFG["acquire_authority_pin"],
+                         INPUTS_BEFORE[key]["metadata"] if after else None)
+    target[key] = {"pin": CFG["acquire_authority_pin"], "metadata": meta}
+    if after:
+        need(INPUTS_AFTER == INPUTS_BEFORE, "whole_read_only_inputs_unchanged")
+    return parse(raw)
+
+def main():
+    global INITIAL, TRANSPORT_BEFORE
+    source_pins, acquire_template, install_auth, auth_raw = preflight()
+    os.umask(0o077)
+    parent = open_fd("ancestor0", "/", os.O_RDONLY | os.O_DIRECTORY)
+    for number, part in enumerate(os.path.dirname(ROOT).strip("/").split("/"), 1):
+        key = "parent" if number == 3 else "ancestor" + str(number)
+        parent = open_fd(key, part, os.O_RDONLY | os.O_DIRECTORY, directory=parent)
+    s = metadata(directory=parent, name=os.path.basename(ROOT))
+    need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid(), "existing_owned_root")
+    root = open_fd("root", os.path.basename(ROOT), os.O_RDONLY | os.O_DIRECTORY, directory=parent)
+    need(stamp(metadata(fd=root)) == stamp(s), "opened_root_identity")
+    INITIAL = top_inventory(root)
+    need(len(INITIAL) <= 61 and not set(INITIAL) & (OUTPUTS | {RECEIPT}),
+         "absent_install_output_environment_and_receipt")
+    for name in (SOURCE_NAME, TRANSPORT_NAME):
+        need(name in INITIAL, "existing_fixed_directory:" + name)
+        fd = open_fd(name, name, os.O_RDONLY | os.O_DIRECTORY, directory=root)
+        s = metadata(fd=fd)
+        need(s.st_uid == os.geteuid() and stat.S_IMODE(s.st_mode) == 0o700
+             and stamp(s) == INITIAL[name], "owned_existing_directory:" + name)
+    TRANSPORT_BEFORE = top_inventory(FD[TRANSPORT_NAME])
+    need(len(TRANSPORT_BEFORE) <= 63 and ACQUIRE_NAME in TRANSPORT_BEFORE
+         and AUTH_NAME not in TRANSPORT_BEFORE, "existing_acquire_and_absent_install_authority")
+    acquire = source_and_acquire_snapshot(source_pins)
+    need(type(acquire) is dict and set(acquire) == set(acquire_template)
+         and acquire.get("approved") is True
+         and all(acquire.get(k) == value for k, value in acquire_template.items()
+                 if k not in {"approved", "ort_acquisition"}),
+         "original_approved_acquire_authority")
+    prior_binding(acquire["ort_acquisition"])
+    need(install_auth["ort_acquisition"] == acquire["ort_acquisition"],
+         "same_actual_ORT_binding_as_original_acquire")
+    key = TRANSPORT_NAME + "/" + AUTH_NAME
+    wanted = CFG["install_authority"]["pin"]
+    write_new(FD[TRANSPORT_NAME], AUTH_NAME, auth_raw, key)
+    raw, meta = read_file(FD[TRANSPORT_NAME], AUTH_NAME, wanted)
+    need(raw == auth_raw, "first_complete_install_authority_readback")
+    WRITES[key] = {"pin": wanted, "metadata": meta, "complete": True}
+    source_and_acquire_snapshot(source_pins, after=True)
+    raw, meta = read_file(FD[TRANSPORT_NAME], AUTH_NAME, wanted, WRITES[key]["metadata"])
+    FINAL[key] = {"pin": wanted, "metadata": meta, "complete": True}
+    need(raw == auth_raw and FINAL == WRITES, "second_complete_install_authority_readback")
+    verify_existing()
+    sync(FD[TRANSPORT_NAME])
+    sync(root)
+    need(not CLEANUP, "authority_writer_close_errors")
+
+try:
+    main()
+except BaseException as error:
+    remember(error)
+finally:
+    DEADLINE = START + 50
+    for key in list(FD):
+        if key not in ("root", "parent", SOURCE_NAME, TRANSPORT_NAME):
+            close(key)
+    if CLEANUP and FIRST is None:
+        remember(RuntimeError("authority_writer_cleanup_errors"))
+
+result = {"schema": "hepta.minilm.install-authority-materialization.v2",
+          "complete": FIRST is None and len(WRITES) == 1 and FINAL == WRITES
+                      and len(INPUTS_BEFORE) == 19 and INPUTS_AFTER == INPUTS_BEFORE and not CLEANUP,
+          "root": ROOT, "authority": ROOT + "/" + TRANSPORT_NAME + "/" + AUTH_NAME,
+          "config_pin": CONFIG_PIN, "source_publication": CFG.get("source_publication"),
+          "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+          "old_root_before": INITIAL, "old_root_after": AFTER,
+          "old_transport_before": TRANSPORT_BEFORE, "old_transport_after": TRANSPORT_AFTER,
+          "inputs_before": INPUTS_BEFORE, "inputs_after": INPUTS_AFTER,
+          "new_files": WRITES, "final_readback": FINAL, "written_prefix": list(WRITE_PREFIX),
+          "first_error": FIRST, "cleanup_errors": list(CLEANUP), "IO_before_receipt": dict(IO),
+          "old_files_opened_for_write": 0, "source_writes": 0, "environment_writes": 0,
+          "directories_created": 0, "network_calls": 0, "subprocesses": 0,
+          "installer_calls": 0, "model_calls": 0}
+receipt_pin, receipt_error, final_inventory_complete = None, None, False
+try:
+    need("root" in FD, "root_descriptor_for_receipt")
+    raw = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+    need(len(raw) <= 65536, "bounded_authority_receipt")
+    write_new(FD["root"], RECEIPT, raw, RECEIPT)
+    returned, _ = read_file(FD["root"], RECEIPT, pin(raw))
+    need(returned == raw, "whole_receipt_readback")
+    receipt_pin = pin(raw)
+    sync(FD["root"])
+    if result["complete"]:
+        verify_existing(include_receipt=True)
+        final_inventory_complete = True
+except BaseException as error:
+    receipt_error = {"type": type(error).__name__, "message": str(error)[:2000]}
+    remember(error)
+finally:
+    for key in list(FD):
+        close(key)
+    if CLEANUP and FIRST is None:
+        remember(RuntimeError("late_authority_writer_close_error"))
+ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+summary = {"schema": "hepta.minilm.install-authority-summary.v2", "complete": ok,
+           "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+           "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+           "final_inventory_complete": final_inventory_complete, "IO": IO,
+           "written_prefix": WRITE_PREFIX, "elapsed_seconds": time.monotonic() - START}
+summary_raw = json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False)
+need(len(summary_raw.encode("utf-8")) <= 65536, "bounded_final_summary")
+print(summary_raw, flush=True)
+sys.exit(0 if ok else 1)
