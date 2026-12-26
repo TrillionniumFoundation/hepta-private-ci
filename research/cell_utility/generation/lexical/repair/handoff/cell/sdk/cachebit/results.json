@@ -1,0 +1,558 @@
+{
+  "calls": {
+    "C": 80,
+    "R": 80,
+    "deny": 0,
+    "exact": 80,
+    "expired": 120,
+    "full": 80,
+    "joint": 80,
+    "limited": 80,
+    "mismatch": 120,
+    "no_store": 120,
+    "none": 0,
+    "two": 120
+  },
+  "checks": {
+    "correct_projection": 80,
+    "deny_fallback": 40,
+    "expired_same_prediction": 40,
+    "expired_same_read": 40,
+    "full_same_prediction": 40,
+    "full_same_read": 40,
+    "limited_fallback": 40,
+    "mismatch_same_prediction": 40,
+    "mismatch_same_read": 40,
+    "no_store_same_prediction": 40,
+    "no_store_same_read": 40
+  },
+  "limits": {
+    "any_bit": {
+      "exact": {
+        "hits": 29,
+        "utility": 426624
+      },
+      "joint": {
+        "hits": 28,
+        "utility": 433290
+      }
+    },
+    "exact": {
+      "ambiguous": 3,
+      "conflicting_pairs": 102,
+      "groups": 6,
+      "hits": 26,
+      "utility": 366630
+    },
+    "full": {
+      "ambiguous": 1,
+      "conflicting_pairs": 27,
+      "groups": 10,
+      "hits": 37,
+      "utility": 493284
+    },
+    "joint": {
+      "ambiguous": 3,
+      "conflicting_pairs": 102,
+      "groups": 6,
+      "hits": 26,
+      "utility": 366630
+    },
+    "none": {
+      "ambiguous": 3,
+      "conflicting_pairs": 153,
+      "groups": 3,
+      "hits": 22,
+      "utility": 313302
+    }
+  },
+  "operations": {
+    "C": {
+      "approved": 80,
+      "entered": 80,
+      "identify": 40,
+      "interruptions": 80,
+      "line": 31,
+      "model_calls": 120,
+      "permissions": 40,
+      "reply_bits": 40,
+      "tasks": 40,
+      "usage": 9
+    },
+    "R": {
+      "approved": 80,
+      "entered": 80,
+      "identify": 40,
+      "interruptions": 80,
+      "line": 40,
+      "model_calls": 120,
+      "permissions": 40,
+      "reply_bits": 40,
+      "tasks": 40
+    },
+    "deny": {
+      "denied": 40,
+      "fallback": 40,
+      "interruptions": 40,
+      "model_calls": 80,
+      "permissions": 40,
+      "tasks": 40
+    },
+    "exact": {
+      "approved": 80,
+      "entered": 80,
+      "identify": 40,
+      "interruptions": 80,
+      "line": 40,
+      "model_calls": 120,
+      "permissions": 40,
+      "reply_bits": 40,
+      "tasks": 40
+    },
+    "expired": {
+      "approved": 120,
+      "entered": 120,
+      "identify": 40,
+      "interruptions": 120,
+      "line": 40,
+      "miss": 40,
+      "model_calls": 160,
+      "permissions": 40,
+      "reply_bits": 120,
+      "tasks": 40,
+      "usage": 40
+    },
+    "full": {
+      "approved": 80,
+      "entered": 80,
+      "identify": 40,
+      "interruptions": 80,
+      "line": 40,
+      "model_calls": 120,
+      "permissions": 40,
+      "reply_bits": 120,
+      "tasks": 40
+    },
+    "joint": {
+      "approved": 80,
+      "entered": 80,
+      "identify": 40,
+      "interruptions": 80,
+      "line": 40,
+      "model_calls": 120,
+      "permissions": 40,
+      "reply_bits": 40,
+      "tasks": 40
+    },
+    "limited": {
+      "approved": 80,
+      "entered": 80,
+      "fallback": 40,
+      "identify": 40,
+      "interruptions": 80,
+      "line": 40,
+      "miss": 40,
+      "model_calls": 120,
+      "permissions": 40,
+      "tasks": 40
+    },
+    "mismatch": {
+      "approved": 120,
+      "entered": 120,
+      "identify": 40,
+      "interruptions": 120,
+      "line": 40,
+      "miss": 40,
+      "model_calls": 160,
+      "permissions": 40,
+      "reply_bits": 120,
+      "tasks": 40,
+      "usage": 40
+    },
+    "no_store": {
+      "approved": 120,
+      "entered": 120,
+      "identify": 40,
+      "interruptions": 120,
+      "line": 40,
+      "miss": 40,
+      "model_calls": 160,
+      "permissions": 40,
+      "reply_bits": 120,
+      "tasks": 40,
+      "usage": 40
+    },
+    "none": {
+      "tasks": 40
+    },
+    "two": {
+      "approved": 120,
+      "entered": 120,
+      "identify": 40,
+      "interruptions": 120,
+      "line": 40,
+      "model_calls": 160,
+      "permissions": 40,
+      "reply_bits": 120,
+      "tasks": 40,
+      "usage": 40
+    }
+  },
+  "paired": {
+    "C": {
+      "R": {
+        "both": 20,
+        "gained": 0,
+        "lost": 3,
+        "neither": 17
+      },
+      "full": {
+        "both": 20,
+        "gained": 0,
+        "lost": 14,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 4,
+        "lost": 3,
+        "neither": 17
+      }
+    },
+    "R": {
+      "R": {
+        "both": 23,
+        "gained": 0,
+        "lost": 0,
+        "neither": 17
+      },
+      "full": {
+        "both": 20,
+        "gained": 3,
+        "lost": 14,
+        "neither": 3
+      },
+      "none": {
+        "both": 19,
+        "gained": 4,
+        "lost": 0,
+        "neither": 17
+      }
+    },
+    "deny": {
+      "R": {
+        "both": 19,
+        "gained": 0,
+        "lost": 4,
+        "neither": 17
+      },
+      "full": {
+        "both": 16,
+        "gained": 3,
+        "lost": 18,
+        "neither": 3
+      },
+      "none": {
+        "both": 19,
+        "gained": 0,
+        "lost": 0,
+        "neither": 21
+      }
+    },
+    "exact": {
+      "R": {
+        "both": 20,
+        "gained": 0,
+        "lost": 3,
+        "neither": 17
+      },
+      "full": {
+        "both": 20,
+        "gained": 0,
+        "lost": 14,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 4,
+        "lost": 3,
+        "neither": 17
+      }
+    },
+    "expired": {
+      "R": {
+        "both": 20,
+        "gained": 14,
+        "lost": 3,
+        "neither": 3
+      },
+      "full": {
+        "both": 34,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 18,
+        "lost": 3,
+        "neither": 3
+      }
+    },
+    "full": {
+      "R": {
+        "both": 20,
+        "gained": 14,
+        "lost": 3,
+        "neither": 3
+      },
+      "full": {
+        "both": 34,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 18,
+        "lost": 3,
+        "neither": 3
+      }
+    },
+    "joint": {
+      "R": {
+        "both": 20,
+        "gained": 0,
+        "lost": 3,
+        "neither": 17
+      },
+      "full": {
+        "both": 20,
+        "gained": 0,
+        "lost": 14,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 4,
+        "lost": 3,
+        "neither": 17
+      }
+    },
+    "limited": {
+      "R": {
+        "both": 19,
+        "gained": 0,
+        "lost": 4,
+        "neither": 17
+      },
+      "full": {
+        "both": 16,
+        "gained": 3,
+        "lost": 18,
+        "neither": 3
+      },
+      "none": {
+        "both": 19,
+        "gained": 0,
+        "lost": 0,
+        "neither": 21
+      }
+    },
+    "mismatch": {
+      "R": {
+        "both": 20,
+        "gained": 14,
+        "lost": 3,
+        "neither": 3
+      },
+      "full": {
+        "both": 34,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 18,
+        "lost": 3,
+        "neither": 3
+      }
+    },
+    "no_store": {
+      "R": {
+        "both": 20,
+        "gained": 14,
+        "lost": 3,
+        "neither": 3
+      },
+      "full": {
+        "both": 34,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 18,
+        "lost": 3,
+        "neither": 3
+      }
+    },
+    "none": {
+      "R": {
+        "both": 19,
+        "gained": 0,
+        "lost": 4,
+        "neither": 17
+      },
+      "full": {
+        "both": 16,
+        "gained": 3,
+        "lost": 18,
+        "neither": 3
+      },
+      "none": {
+        "both": 19,
+        "gained": 0,
+        "lost": 0,
+        "neither": 21
+      }
+    },
+    "two": {
+      "R": {
+        "both": 20,
+        "gained": 14,
+        "lost": 3,
+        "neither": 3
+      },
+      "full": {
+        "both": 34,
+        "gained": 0,
+        "lost": 0,
+        "neither": 6
+      },
+      "none": {
+        "both": 16,
+        "gained": 18,
+        "lost": 3,
+        "neither": 3
+      }
+    }
+  },
+  "received": 1481,
+  "sent": 2921,
+  "totals": {
+    "C": {
+      "hits": 20,
+      "sum_f": 233330,
+      "utility": 299970
+    },
+    "R": {
+      "hits": 23,
+      "sum_f": 256664,
+      "utility": 333300
+    },
+    "deny": {
+      "hits": 19,
+      "sum_f": 249994,
+      "utility": 313302
+    },
+    "exact": {
+      "hits": 20,
+      "sum_f": 246662,
+      "utility": 313302
+    },
+    "expired": {
+      "hits": 34,
+      "sum_f": 340000,
+      "utility": 453288
+    },
+    "full": {
+      "hits": 34,
+      "sum_f": 340000,
+      "utility": 453288
+    },
+    "joint": {
+      "hits": 20,
+      "sum_f": 246662,
+      "utility": 313302
+    },
+    "limited": {
+      "hits": 19,
+      "sum_f": 249994,
+      "utility": 313302
+    },
+    "mismatch": {
+      "hits": 34,
+      "sum_f": 340000,
+      "utility": 453288
+    },
+    "no_store": {
+      "hits": 34,
+      "sum_f": 340000,
+      "utility": 453288
+    },
+    "none": {
+      "hits": 19,
+      "sum_f": 249994,
+      "utility": 313302
+    },
+    "two": {
+      "hits": 34,
+      "sum_f": 340000,
+      "utility": 453288
+    }
+  },
+  "unchanged": 480,
+  "wire": {
+    "C": {
+      "received": 120,
+      "sent": 280
+    },
+    "R": {
+      "received": 120,
+      "sent": 240
+    },
+    "deny": {
+      "received": 40,
+      "sent": 160
+    },
+    "exact": {
+      "received": 120,
+      "sent": 240
+    },
+    "expired": {
+      "received": 160,
+      "sent": 280
+    },
+    "full": {
+      "received": 120,
+      "sent": 240
+    },
+    "joint": {
+      "received": 120,
+      "sent": 240
+    },
+    "limited": {
+      "received": 120,
+      "sent": 240
+    },
+    "mismatch": {
+      "received": 160,
+      "sent": 280
+    },
+    "no_store": {
+      "received": 160,
+      "sent": 280
+    },
+    "none": {
+      "received": 40,
+      "sent": 160
+    },
+    "two": {
+      "received": 160,
+      "sent": 280
+    }
+  }
+}
