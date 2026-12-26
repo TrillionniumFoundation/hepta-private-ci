@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.root.risk-policy-portfolio.actual-review.v1",
+  "user_date": "2026-12-22",
+  "source_publication": "1caff025e89cb1c3143c97d6b52cd7845002a8fb",
+  "accepted": true,
+  "actual": {
+    "entry": 1,
+    "oracle_started": 8,
+    "oracle_returned": 8,
+    "verifier_started": 3,
+    "verifier_returned": 3,
+    "checks": 98,
+    "completed": 4,
+    "rejected": 4,
+    "work": {
+      "integer": 155812,
+      "rational": 23541,
+      "gcd_iterations": 32546,
+      "comparisons": 7393,
+      "guards": 243611,
+      "atoms": 70,
+      "policies": 11,
+      "backups": 134,
+      "forward_steps": 136,
+      "capital_nodes": 250,
+      "lp_bases": 243,
+      "gauss_pivots": 814,
+      "max_bits": 21
+    },
+    "verifier_work": {
+      "normalizations": 513,
+      "gcd_iterations": 731,
+      "comparisons": 93,
+      "integer_products": 1090,
+      "checks": 5397,
+      "max_bits": 21
+    }
+  },
+  "result_pin": {
+    "bytes": 51337,
+    "sha256": "28c38a782326828858d6c602c125d72b4b768930b5b5339cef98c5f001b4a960"
+  },
+  "same_law_comparison": [
+    {
+      "case": "F1_capital_cross_funding",
+      "baseline_values": [
+        "3/8"
+      ],
+      "portfolio_values": [
+        "7/16"
+      ],
+      "gains": [
+        "1/16"
+      ],
+      "weights": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "risk_residuals": [
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "case": "F2_positive_mixture_cannot_repair_right",
+      "baseline_values": [
+        "1/2"
+      ],
+      "portfolio_values": [
+        "1/2"
+      ],
+      "gains": [
+        "0"
+      ],
+      "weights": [
+        "1",
+        "0"
+      ],
+      "risk_residuals": [
+        [
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "case": "F3_one_shared_weight_vector_for_two_mu",
+      "baseline_values": [
+        "0",
+        "0"
+      ],
+      "portfolio_values": [
+        "1/2",
+        "1/2"
+      ],
+      "gains": [
+        "1/2",
+        "1/2"
+      ],
+      "weights": [
+        "0",
+        "1/2",
+        "1/2"
+      ],
+      "risk_residuals": [
+        [
+          "-1/2",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "-1/2"
+        ]
+      ]
+    }
+  ],
+  "scope": {
+    "preference": "frozen_no_update",
+    "finite_laws_only": true,
+    "F1": "recursive utility improvement; same one-half output risks; no accuracy gain",
+    "failure_mapping": "externally supplied outcome errors; no automatic all-output success guarantee",
+    "adoption": "compare each law against its same-law baseline separately",
+    "physical_cost": null,
+    "continuous_global_optimum": false
+  },
+  "actual_old_oracle_calls": 0,
+  "actual_H_model_PEN_UJI_calls": 0,
+  "replayed": false
+}
