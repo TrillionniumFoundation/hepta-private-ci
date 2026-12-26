@@ -1,0 +1,7582 @@
+{
+  "audit": {
+    "claude": {
+      "empty": 0,
+      "errors": 46,
+      "outside": 45,
+      "parallel": 0,
+      "replies": 1172,
+      "requests": 1173,
+      "trials": 160,
+      "unfinished": 1
+    },
+    "gpt": {
+      "empty": 0,
+      "errors": 1,
+      "outside": 0,
+      "parallel": 5,
+      "replies": 1214,
+      "requests": 1216,
+      "trials": 160,
+      "unfinished": 2
+    },
+    "gpt-direct-no-user": {
+      "empty": 0,
+      "errors": 1,
+      "outside": 1505,
+      "parallel": 132,
+      "replies": 2483,
+      "requests": 2483,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "gpt-direct-no-user-op": {
+      "empty": 0,
+      "errors": 0,
+      "outside": 1327,
+      "parallel": 110,
+      "replies": 2183,
+      "requests": 2183,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "gpt-direct-op": {
+      "empty": 4,
+      "errors": 2,
+      "outside": 0,
+      "parallel": 1,
+      "replies": 709,
+      "requests": 709,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "gpt-workflow-default": {
+      "empty": 1,
+      "errors": 8,
+      "outside": 0,
+      "parallel": 6,
+      "replies": 982,
+      "requests": 982,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "gpt-workflow-no-user": {
+      "empty": 0,
+      "errors": 0,
+      "outside": 1961,
+      "parallel": 85,
+      "replies": 2845,
+      "requests": 2845,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "gpt-workflow-no-user-op": {
+      "empty": 0,
+      "errors": 0,
+      "outside": 1650,
+      "parallel": 68,
+      "replies": 2417,
+      "requests": 2417,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "gpt-workflow-op": {
+      "empty": 27,
+      "errors": 41,
+      "outside": 0,
+      "parallel": 1,
+      "replies": 583,
+      "requests": 583,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "mini": {
+      "empty": 0,
+      "errors": 5,
+      "outside": 0,
+      "parallel": 197,
+      "replies": 2675,
+      "requests": 2684,
+      "trials": 160,
+      "unfinished": 9
+    },
+    "o4": {
+      "empty": 0,
+      "errors": 97,
+      "outside": 0,
+      "parallel": 0,
+      "replies": 1282,
+      "requests": 1282,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-direct-no-user": {
+      "empty": 0,
+      "errors": 0,
+      "outside": 1459,
+      "parallel": 0,
+      "replies": 2194,
+      "requests": 2194,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-direct-no-user-op": {
+      "empty": 0,
+      "errors": 1,
+      "outside": 745,
+      "parallel": 0,
+      "replies": 1316,
+      "requests": 1316,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-direct-op": {
+      "empty": 14,
+      "errors": 24,
+      "outside": 0,
+      "parallel": 0,
+      "replies": 344,
+      "requests": 344,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-workflow-default": {
+      "empty": 0,
+      "errors": 1,
+      "outside": 0,
+      "parallel": 0,
+      "replies": 652,
+      "requests": 652,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-workflow-no-user": {
+      "empty": 0,
+      "errors": 1,
+      "outside": 1618,
+      "parallel": 0,
+      "replies": 2255,
+      "requests": 2255,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-workflow-no-user-op": {
+      "empty": 0,
+      "errors": 2,
+      "outside": 863,
+      "parallel": 0,
+      "replies": 1287,
+      "requests": 1287,
+      "trials": 160,
+      "unfinished": 0
+    },
+    "o4-workflow-op": {
+      "empty": 26,
+      "errors": 7,
+      "outside": 0,
+      "parallel": 0,
+      "replies": 261,
+      "requests": 261,
+      "trials": 160,
+      "unfinished": 0
+    }
+  },
+  "sensitivity": {
+    "archive": {
+      "removed": {
+        "score": 1536,
+        "score_primary": 310,
+        "train": 2182,
+        "train_primary": 392
+      },
+      "result": {
+        "claude": {
+          "LAB": {
+            "alerts": 37,
+            "bits": 222.609392,
+            "brier": 0.0034565812,
+            "errors": 37,
+            "events": 494,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 28,
+            "misses": 11,
+            "task_bits": 0.444245519,
+            "task_brier": 0.0044973024,
+            "tasks": 30,
+            "training": 2367,
+            "trials": 51
+          },
+          "LBA": {
+            "alerts": 37,
+            "bits": 222.5442718,
+            "brier": 0.0034901453,
+            "errors": 37,
+            "events": 494,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 28,
+            "misses": 11,
+            "task_bits": 0.444340915,
+            "task_brier": 0.0045327702,
+            "tasks": 30,
+            "training": 2441,
+            "trials": 51
+          },
+          "LL": {
+            "alerts": 31,
+            "bits": 222.3960569,
+            "brier": 0.0029898939,
+            "errors": 37,
+            "events": 494,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 28,
+            "misses": 11,
+            "task_bits": 0.444771117,
+            "task_brier": 0.0038128456,
+            "tasks": 30,
+            "training": 1075,
+            "trials": 51
+          },
+          "online": {
+            "alerts": 34,
+            "bits": 271.0406535,
+            "brier": 0.0068108656,
+            "errors": 37,
+            "events": 494,
+            "first_hits": 8,
+            "hits": 23,
+            "length": 34,
+            "misses": 14,
+            "task_bits": 0.548052498,
+            "task_brier": 0.0079557207,
+            "tasks": 30,
+            "training": 0,
+            "trials": 51
+          }
+        },
+        "gpt": {
+          "LAB": {
+            "alerts": 13,
+            "bits": 410.5453014,
+            "brier": 0.0027434328,
+            "errors": 1,
+            "events": 487,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 52,
+            "misses": 1,
+            "task_bits": 0.983901548,
+            "task_brier": 0.0021074199,
+            "tasks": 20,
+            "training": 1370,
+            "trials": 30
+          },
+          "LBA": {
+            "alerts": 13,
+            "bits": 409.9800968,
+            "brier": 0.0026169532,
+            "errors": 1,
+            "events": 487,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 52,
+            "misses": 1,
+            "task_bits": 0.982578222,
+            "task_brier": 0.0019764348,
+            "tasks": 20,
+            "training": 1358,
+            "trials": 30
+          },
+          "LL": {
+            "alerts": 12,
+            "bits": 408.6086373,
+            "brier": 0.0022310563,
+            "errors": 1,
+            "events": 487,
+            "first_hits": 0,
+            "hits": 1,
+            "length": 52,
+            "misses": 0,
+            "task_bits": 0.980062661,
+            "task_brier": 0.0015454605,
+            "tasks": 20,
+            "training": 864,
+            "trials": 30
+          },
+          "online": {
+            "alerts": 12,
+            "bits": 450.7496761,
+            "brier": 0.0028511088,
+            "errors": 1,
+            "events": 487,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 57,
+            "misses": 1,
+            "task_bits": 1.12305876,
+            "task_brier": 0.0025618277,
+            "tasks": 20,
+            "training": 0,
+            "trials": 30
+          }
+        },
+        "mini": {
+          "LAB": {
+            "alerts": 40,
+            "bits": 1282.7003812,
+            "brier": 0.0019423976,
+            "errors": 5,
+            "events": 2543,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 161,
+            "misses": 2,
+            "task_bits": 0.504422848,
+            "task_brier": 0.0028182749,
+            "tasks": 38,
+            "training": 3690,
+            "trials": 134
+          },
+          "LBA": {
+            "alerts": 43,
+            "bits": 1282.9111172,
+            "brier": 0.0019550693,
+            "errors": 5,
+            "events": 2543,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 161,
+            "misses": 1,
+            "task_bits": 0.504865974,
+            "task_brier": 0.0028818322,
+            "tasks": 38,
+            "training": 3641,
+            "trials": 134
+          },
+          "LL": {
+            "alerts": 42,
+            "bits": 1280.2288852,
+            "brier": 0.0019565658,
+            "errors": 5,
+            "events": 2543,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 161,
+            "misses": 1,
+            "task_bits": 0.502974841,
+            "task_brier": 0.0028946296,
+            "tasks": 38,
+            "training": 5526,
+            "trials": 134
+          },
+          "online": {
+            "alerts": 44,
+            "bits": 1340.3809823,
+            "brier": 0.0021108111,
+            "errors": 5,
+            "events": 2543,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 168,
+            "misses": 2,
+            "task_bits": 0.540464624,
+            "task_brier": 0.0030333632,
+            "tasks": 38,
+            "training": 0,
+            "trials": 134
+          }
+        },
+        "o4": {
+          "LAB": {
+            "alerts": 98,
+            "bits": 674.4712063,
+            "brier": 0.0478953102,
+            "errors": 97,
+            "events": 1091,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 85,
+            "misses": 88,
+            "task_bits": 0.652904459,
+            "task_brier": 0.0442739259,
+            "tasks": 37,
+            "training": 2694,
+            "trials": 115
+          },
+          "LBA": {
+            "alerts": 98,
+            "bits": 674.3324577,
+            "brier": 0.0478830017,
+            "errors": 97,
+            "events": 1091,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 85,
+            "misses": 88,
+            "task_bits": 0.653041173,
+            "task_brier": 0.0442746483,
+            "tasks": 37,
+            "training": 2681,
+            "trials": 115
+          },
+          "LL": {
+            "alerts": 101,
+            "bits": 667.1023942,
+            "brier": 0.0478630614,
+            "errors": 97,
+            "events": 1091,
+            "first_hits": 2,
+            "hits": 8,
+            "length": 84,
+            "misses": 89,
+            "task_bits": 0.645605825,
+            "task_brier": 0.044231122,
+            "tasks": 37,
+            "training": 2656,
+            "trials": 115
+          },
+          "online": {
+            "alerts": 101,
+            "bits": 730.0059815,
+            "brier": 0.0489061236,
+            "errors": 97,
+            "events": 1091,
+            "first_hits": 2,
+            "hits": 7,
+            "length": 92,
+            "misses": 90,
+            "task_bits": 0.695120706,
+            "task_brier": 0.0451021141,
+            "tasks": 37,
+            "training": 0,
+            "trials": 115
+          }
+        }
+      }
+    },
+    "cross": {
+      "removed": {
+        "score": 1685,
+        "score_primary": 335,
+        "train": 2505,
+        "train_primary": 435
+      },
+      "result": {
+        "claude": {
+          "LAB": {
+            "alerts": 36,
+            "bits": 209.794025,
+            "brier": 0.0038102124,
+            "errors": 37,
+            "events": 453,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 27,
+            "misses": 11,
+            "task_bits": 0.485062749,
+            "task_brier": 0.0078685324,
+            "tasks": 26,
+            "training": 2220,
+            "trials": 45
+          },
+          "LBA": {
+            "alerts": 36,
+            "bits": 209.6800186,
+            "brier": 0.0038457668,
+            "errors": 37,
+            "events": 453,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 27,
+            "misses": 11,
+            "task_bits": 0.485403419,
+            "task_brier": 0.0079516959,
+            "tasks": 26,
+            "training": 2309,
+            "trials": 45
+          },
+          "LL": {
+            "alerts": 31,
+            "bits": 209.7701611,
+            "brier": 0.0032637047,
+            "errors": 37,
+            "events": 453,
+            "first_hits": 8,
+            "hits": 25,
+            "length": 27,
+            "misses": 12,
+            "task_bits": 0.491908645,
+            "task_brier": 0.0074306455,
+            "tasks": 26,
+            "training": 946,
+            "trials": 45
+          },
+          "online": {
+            "alerts": 34,
+            "bits": 257.5533781,
+            "brier": 0.0074240351,
+            "errors": 37,
+            "events": 453,
+            "first_hits": 8,
+            "hits": 23,
+            "length": 33,
+            "misses": 14,
+            "task_bits": 0.607556067,
+            "task_brier": 0.012189849,
+            "tasks": 26,
+            "training": 0,
+            "trials": 45
+          }
+        },
+        "gpt": {
+          "LAB": {
+            "alerts": 11,
+            "bits": 388.9583842,
+            "brier": 0.0028960975,
+            "errors": 1,
+            "events": 448,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 49,
+            "misses": 1,
+            "task_bits": 1.076951398,
+            "task_brier": 0.0023929126,
+            "tasks": 18,
+            "training": 1324,
+            "trials": 24
+          },
+          "LBA": {
+            "alerts": 11,
+            "bits": 388.2329853,
+            "brier": 0.0027277305,
+            "errors": 1,
+            "events": 448,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 49,
+            "misses": 1,
+            "task_bits": 1.074937134,
+            "task_brier": 0.0021880359,
+            "tasks": 18,
+            "training": 1330,
+            "trials": 24
+          },
+          "LL": {
+            "alerts": 10,
+            "bits": 386.653133,
+            "brier": 0.002339422,
+            "errors": 1,
+            "events": 448,
+            "first_hits": 0,
+            "hits": 1,
+            "length": 49,
+            "misses": 0,
+            "task_bits": 1.070793457,
+            "task_brier": 0.0017014311,
+            "tasks": 18,
+            "training": 864,
+            "trials": 24
+          },
+          "online": {
+            "alerts": 12,
+            "bits": 427.7776363,
+            "brier": 0.0030514552,
+            "errors": 1,
+            "events": 448,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 54,
+            "misses": 1,
+            "task_bits": 1.231182592,
+            "task_brier": 0.0028751213,
+            "tasks": 18,
+            "training": 0,
+            "trials": 24
+          }
+        },
+        "mini": {
+          "LAB": {
+            "alerts": 39,
+            "bits": 1269.4018243,
+            "brier": 0.0019538258,
+            "errors": 5,
+            "events": 2521,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 159,
+            "misses": 2,
+            "task_bits": 0.503055132,
+            "task_brier": 0.0032054679,
+            "tasks": 38,
+            "training": 3675,
+            "trials": 130
+          },
+          "LBA": {
+            "alerts": 42,
+            "bits": 1269.6034149,
+            "brier": 0.0019661988,
+            "errors": 5,
+            "events": 2521,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 159,
+            "misses": 1,
+            "task_bits": 0.503408029,
+            "task_brier": 0.0032606827,
+            "tasks": 38,
+            "training": 3615,
+            "trials": 130
+          },
+          "LL": {
+            "alerts": 41,
+            "bits": 1267.0131832,
+            "brier": 0.0019713424,
+            "errors": 5,
+            "events": 2521,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 159,
+            "misses": 1,
+            "task_bits": 0.501622157,
+            "task_brier": 0.0032873308,
+            "tasks": 38,
+            "training": 5496,
+            "trials": 130
+          },
+          "online": {
+            "alerts": 43,
+            "bits": 1327.05629,
+            "brier": 0.0021238749,
+            "errors": 5,
+            "events": 2521,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 166,
+            "misses": 2,
+            "task_bits": 0.539311533,
+            "task_brier": 0.0034312864,
+            "tasks": 38,
+            "training": 0,
+            "trials": 130
+          }
+        },
+        "o4": {
+          "LAB": {
+            "alerts": 95,
+            "bits": 661.721169,
+            "brier": 0.0494957572,
+            "errors": 97,
+            "events": 1055,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 83,
+            "misses": 88,
+            "task_bits": 0.666255158,
+            "task_brier": 0.0470228666,
+            "tasks": 36,
+            "training": 2665,
+            "trials": 106
+          },
+          "LBA": {
+            "alerts": 95,
+            "bits": 661.5808798,
+            "brier": 0.0494624271,
+            "errors": 97,
+            "events": 1055,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 83,
+            "misses": 88,
+            "task_bits": 0.666327327,
+            "task_brier": 0.046999645,
+            "tasks": 36,
+            "training": 2630,
+            "trials": 106
+          },
+          "LL": {
+            "alerts": 98,
+            "bits": 654.2348952,
+            "brier": 0.0494479516,
+            "errors": 97,
+            "events": 1055,
+            "first_hits": 2,
+            "hits": 8,
+            "length": 82,
+            "misses": 89,
+            "task_bits": 0.65820318,
+            "task_brier": 0.0469560671,
+            "tasks": 36,
+            "training": 2578,
+            "trials": 106
+          },
+          "online": {
+            "alerts": 98,
+            "bits": 717.2827103,
+            "brier": 0.050540549,
+            "errors": 97,
+            "events": 1055,
+            "first_hits": 2,
+            "hits": 7,
+            "length": 90,
+            "misses": 90,
+            "task_bits": 0.710233854,
+            "task_brier": 0.0478962997,
+            "tasks": 36,
+            "training": 0,
+            "trials": 106
+          }
+        }
+      }
+    },
+    "cross_reverse": {
+      "removed": {
+        "score": 1685,
+        "score_primary": 336,
+        "train": 2505,
+        "train_primary": 482
+      },
+      "result": {
+        "claude": {
+          "LAB": {
+            "alerts": 37,
+            "bits": 213.8412449,
+            "brier": 0.0037517441,
+            "errors": 37,
+            "events": 461,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 27,
+            "misses": 11,
+            "task_bits": 0.485135602,
+            "task_brier": 0.0078717851,
+            "tasks": 26,
+            "training": 2181,
+            "trials": 46
+          },
+          "LBA": {
+            "alerts": 37,
+            "bits": 213.8099093,
+            "brier": 0.0038088727,
+            "errors": 37,
+            "events": 461,
+            "first_hits": 8,
+            "hits": 26,
+            "length": 27,
+            "misses": 11,
+            "task_bits": 0.48562615,
+            "task_brier": 0.0079777446,
+            "tasks": 26,
+            "training": 2256,
+            "trials": 46
+          },
+          "LL": {
+            "alerts": 31,
+            "bits": 214.3429883,
+            "brier": 0.0032148836,
+            "errors": 37,
+            "events": 461,
+            "first_hits": 8,
+            "hits": 25,
+            "length": 27,
+            "misses": 12,
+            "task_bits": 0.493294476,
+            "task_brier": 0.0074253881,
+            "tasks": 26,
+            "training": 859,
+            "trials": 46
+          },
+          "online": {
+            "alerts": 34,
+            "bits": 261.5033941,
+            "brier": 0.0072955633,
+            "errors": 37,
+            "events": 461,
+            "first_hits": 8,
+            "hits": 23,
+            "length": 33,
+            "misses": 14,
+            "task_bits": 0.606672841,
+            "task_brier": 0.0121744425,
+            "tasks": 26,
+            "training": 0,
+            "trials": 46
+          }
+        },
+        "gpt": {
+          "LAB": {
+            "alerts": 12,
+            "bits": 381.340167,
+            "brier": 0.0030619891,
+            "errors": 1,
+            "events": 440,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 48,
+            "misses": 1,
+            "task_bits": 1.129173048,
+            "task_brier": 0.0025562962,
+            "tasks": 18,
+            "training": 1170,
+            "trials": 23
+          },
+          "LBA": {
+            "alerts": 12,
+            "bits": 380.5797739,
+            "brier": 0.002856288,
+            "errors": 1,
+            "events": 440,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 48,
+            "misses": 1,
+            "task_bits": 1.128314003,
+            "task_brier": 0.0023117246,
+            "tasks": 18,
+            "training": 1192,
+            "trials": 23
+          },
+          "LL": {
+            "alerts": 10,
+            "bits": 379.8713146,
+            "brier": 0.0024580068,
+            "errors": 1,
+            "events": 440,
+            "first_hits": 0,
+            "hits": 1,
+            "length": 48,
+            "misses": 0,
+            "task_bits": 1.12143341,
+            "task_brier": 0.0018483381,
+            "tasks": 18,
+            "training": 687,
+            "trials": 23
+          },
+          "online": {
+            "alerts": 11,
+            "bits": 418.939045,
+            "brier": 0.0030945482,
+            "errors": 1,
+            "events": 440,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 53,
+            "misses": 1,
+            "task_bits": 1.285264787,
+            "task_brier": 0.0028803443,
+            "tasks": 18,
+            "training": 0,
+            "trials": 23
+          }
+        },
+        "mini": {
+          "LAB": {
+            "alerts": 40,
+            "bits": 1274.5997797,
+            "brier": 0.001951034,
+            "errors": 5,
+            "events": 2528,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 160,
+            "misses": 2,
+            "task_bits": 0.503130471,
+            "task_brier": 0.002841913,
+            "tasks": 38,
+            "training": 3640,
+            "trials": 131
+          },
+          "LBA": {
+            "alerts": 42,
+            "bits": 1274.5467668,
+            "brier": 0.001960907,
+            "errors": 5,
+            "events": 2528,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 160,
+            "misses": 1,
+            "task_bits": 0.503251267,
+            "task_brier": 0.0028918049,
+            "tasks": 38,
+            "training": 3566,
+            "trials": 131
+          },
+          "LL": {
+            "alerts": 41,
+            "bits": 1271.8371519,
+            "brier": 0.0019640091,
+            "errors": 5,
+            "events": 2528,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 160,
+            "misses": 1,
+            "task_bits": 0.501375244,
+            "task_brier": 0.0029126029,
+            "tasks": 38,
+            "training": 5504,
+            "trials": 131
+          },
+          "online": {
+            "alerts": 43,
+            "bits": 1331.9350308,
+            "brier": 0.0021179942,
+            "errors": 5,
+            "events": 2528,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 167,
+            "misses": 2,
+            "task_bits": 0.538797097,
+            "task_brier": 0.0030430941,
+            "tasks": 38,
+            "training": 0,
+            "trials": 131
+          }
+        },
+        "o4": {
+          "LAB": {
+            "alerts": 93,
+            "bits": 656.2398751,
+            "brier": 0.0501098983,
+            "errors": 97,
+            "events": 1041,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 83,
+            "misses": 88,
+            "task_bits": 0.665289323,
+            "task_brier": 0.047063026,
+            "tasks": 36,
+            "training": 2635,
+            "trials": 104
+          },
+          "LBA": {
+            "alerts": 93,
+            "bits": 656.1153471,
+            "brier": 0.0500665688,
+            "errors": 97,
+            "events": 1041,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 83,
+            "misses": 88,
+            "task_bits": 0.665404139,
+            "task_brier": 0.0470284311,
+            "tasks": 36,
+            "training": 2612,
+            "trials": 104
+          },
+          "LL": {
+            "alerts": 96,
+            "bits": 648.7127454,
+            "brier": 0.0500593038,
+            "errors": 97,
+            "events": 1041,
+            "first_hits": 2,
+            "hits": 8,
+            "length": 82,
+            "misses": 89,
+            "task_bits": 0.65726186,
+            "task_brier": 0.0469965067,
+            "tasks": 36,
+            "training": 2576,
+            "trials": 104
+          },
+          "online": {
+            "alerts": 96,
+            "bits": 711.7441303,
+            "brier": 0.0511789831,
+            "errors": 97,
+            "events": 1041,
+            "first_hits": 2,
+            "hits": 7,
+            "length": 90,
+            "misses": 90,
+            "task_bits": 0.709180162,
+            "task_brier": 0.0479414551,
+            "tasks": 36,
+            "training": 0,
+            "trials": 104
+          }
+        }
+      }
+    },
+    "matched": {
+      "removed": {},
+      "result": {
+        "claude": {
+          "LAB": {
+            "alerts": 43,
+            "bits": 414.8530041,
+            "brier": 0.0013927641,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 34,
+            "length": 52,
+            "misses": 12,
+            "task_bits": 0.357101873,
+            "task_brier": 0.0016910251,
+            "tasks": 40,
+            "training": 1744,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 44,
+            "bits": 414.9391199,
+            "brier": 0.0013942205,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 34,
+            "length": 52,
+            "misses": 12,
+            "task_bits": 0.357341391,
+            "task_brier": 0.001695097,
+            "tasks": 40,
+            "training": 1744,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 37,
+            "bits": 412.8259517,
+            "brier": 0.0012783677,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 34,
+            "length": 52,
+            "misses": 12,
+            "task_bits": 0.355958455,
+            "task_brier": 0.0015935117,
+            "tasks": 40,
+            "training": 1744,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 43,
+            "bits": 464.8977029,
+            "brier": 0.002903151,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 33,
+            "length": 59,
+            "misses": 13,
+            "task_bits": 0.397347727,
+            "task_brier": 0.003174986,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        },
+        "gpt": {
+          "LAB": {
+            "alerts": 8,
+            "bits": 729.5818332,
+            "brier": 0.0009878376,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 92,
+            "misses": 1,
+            "task_bits": 0.563631137,
+            "task_brier": 0.0006565953,
+            "tasks": 40,
+            "training": 1412,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 9,
+            "bits": 728.4771756,
+            "brier": 0.0009578919,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 92,
+            "misses": 1,
+            "task_bits": 0.562901379,
+            "task_brier": 0.0006293037,
+            "tasks": 40,
+            "training": 1412,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 4,
+            "bits": 729.3564414,
+            "brier": 0.0009193474,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 92,
+            "misses": 1,
+            "task_bits": 0.563010164,
+            "task_brier": 0.0006010366,
+            "tasks": 40,
+            "training": 1412,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 17,
+            "bits": 774.5098347,
+            "brier": 0.001198472,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 97,
+            "misses": 1,
+            "task_bits": 0.601739136,
+            "task_brier": 0.0008856644,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        },
+        "mini": {
+          "LAB": {
+            "alerts": 36,
+            "bits": 1334.6059825,
+            "brier": 0.001855876,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 167,
+            "misses": 2,
+            "task_bits": 0.487655504,
+            "task_brier": 0.0026134724,
+            "tasks": 40,
+            "training": 1478,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 35,
+            "bits": 1334.4660946,
+            "brier": 0.0018556993,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 167,
+            "misses": 2,
+            "task_bits": 0.487580512,
+            "task_brier": 0.0026130169,
+            "tasks": 40,
+            "training": 1478,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 38,
+            "bits": 1335.7884048,
+            "brier": 0.0018548841,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 168,
+            "misses": 2,
+            "task_bits": 0.488322513,
+            "task_brier": 0.002613145,
+            "tasks": 40,
+            "training": 1478,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 45,
+            "bits": 1388.8713833,
+            "brier": 0.0020113448,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 174,
+            "misses": 2,
+            "task_bits": 0.512255822,
+            "task_brier": 0.0027866059,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        },
+        "o4": {
+          "LAB": {
+            "alerts": 111,
+            "bits": 716.726848,
+            "brier": 0.0417599517,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 90,
+            "misses": 87,
+            "task_bits": 0.533015278,
+            "task_brier": 0.0374255631,
+            "tasks": 40,
+            "training": 1524,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 110,
+            "bits": 717.3951806,
+            "brier": 0.0417747753,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 90,
+            "misses": 87,
+            "task_bits": 0.533427485,
+            "task_brier": 0.0374449666,
+            "tasks": 40,
+            "training": 1524,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 113,
+            "bits": 707.7778937,
+            "brier": 0.0417295226,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 89,
+            "misses": 88,
+            "task_bits": 0.525928594,
+            "task_brier": 0.0373924199,
+            "tasks": 40,
+            "training": 1524,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 115,
+            "bits": 764.1775462,
+            "brier": 0.0419691686,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 96,
+            "misses": 87,
+            "task_bits": 0.563710544,
+            "task_brier": 0.0375736279,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        }
+      }
+    },
+    "reversed": {
+      "removed": {},
+      "result": {
+        "claude": {
+          "LAB": {
+            "alerts": 49,
+            "bits": 413.347314,
+            "brier": 0.0014721625,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 35,
+            "length": 52,
+            "misses": 11,
+            "task_bits": 0.380155422,
+            "task_brier": 0.0018938022,
+            "tasks": 40,
+            "training": 2770,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 50,
+            "bits": 413.3817149,
+            "brier": 0.0014848735,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 35,
+            "length": 52,
+            "misses": 11,
+            "task_bits": 0.380225312,
+            "task_brier": 0.0019087194,
+            "tasks": 40,
+            "training": 2858,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 36,
+            "bits": 410.5094805,
+            "brier": 0.0012442841,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 35,
+            "length": 52,
+            "misses": 11,
+            "task_bits": 0.378343859,
+            "task_brier": 0.0016656163,
+            "tasks": 40,
+            "training": 1948,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 49,
+            "bits": 462.8805551,
+            "brier": 0.0028030374,
+            "errors": 46,
+            "events": 1172,
+            "first_hits": 10,
+            "hits": 34,
+            "length": 58,
+            "misses": 12,
+            "task_bits": 0.42929461,
+            "task_brier": 0.0035698835,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        },
+        "gpt": {
+          "LAB": {
+            "alerts": 23,
+            "bits": 730.4425805,
+            "brier": 0.001124221,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 92,
+            "misses": 1,
+            "task_bits": 0.571582779,
+            "task_brier": 0.0008542934,
+            "tasks": 40,
+            "training": 2078,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 20,
+            "bits": 730.0123891,
+            "brier": 0.001073942,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 92,
+            "misses": 1,
+            "task_bits": 0.571330352,
+            "task_brier": 0.0008044657,
+            "tasks": 40,
+            "training": 2065,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 13,
+            "bits": 728.066992,
+            "brier": 0.0009395588,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 92,
+            "misses": 1,
+            "task_bits": 0.569688504,
+            "task_brier": 0.0006563191,
+            "tasks": 40,
+            "training": 1824,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 24,
+            "bits": 776.6393644,
+            "brier": 0.0012152081,
+            "errors": 1,
+            "events": 1214,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 98,
+            "misses": 1,
+            "task_bits": 0.629393962,
+            "task_brier": 0.0010942431,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        },
+        "mini": {
+          "LAB": {
+            "alerts": 35,
+            "bits": 1331.4472317,
+            "brier": 0.0018359073,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 167,
+            "misses": 2,
+            "task_bits": 0.490320357,
+            "task_brier": 0.0026469206,
+            "tasks": 40,
+            "training": 4269,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 37,
+            "bits": 1331.3976107,
+            "brier": 0.0018381619,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 167,
+            "misses": 2,
+            "task_bits": 0.490268557,
+            "task_brier": 0.0026511615,
+            "tasks": 40,
+            "training": 4204,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 41,
+            "bits": 1330.3686312,
+            "brier": 0.0018590738,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 167,
+            "misses": 2,
+            "task_bits": 0.489927372,
+            "task_brier": 0.0026913991,
+            "tasks": 40,
+            "training": 5616,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 47,
+            "bits": 1389.8009948,
+            "brier": 0.0019961468,
+            "errors": 5,
+            "events": 2675,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 174,
+            "misses": 2,
+            "task_bits": 0.511959177,
+            "task_brier": 0.0027988852,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        },
+        "o4": {
+          "LAB": {
+            "alerts": 122,
+            "bits": 709.3457998,
+            "brier": 0.0417903161,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 89,
+            "misses": 87,
+            "task_bits": 0.525001474,
+            "task_brier": 0.0384405845,
+            "tasks": 40,
+            "training": 3041,
+            "trials": 160
+          },
+          "LBA": {
+            "alerts": 122,
+            "bits": 709.2134483,
+            "brier": 0.041801651,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 89,
+            "misses": 87,
+            "task_bits": 0.524889952,
+            "task_brier": 0.0384637924,
+            "tasks": 40,
+            "training": 3031,
+            "trials": 160
+          },
+          "LL": {
+            "alerts": 124,
+            "bits": 703.4267434,
+            "brier": 0.0417715676,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 88,
+            "misses": 87,
+            "task_bits": 0.519151063,
+            "task_brier": 0.0384026682,
+            "tasks": 40,
+            "training": 2770,
+            "trials": 160
+          },
+          "online": {
+            "alerts": 124,
+            "bits": 766.2016874,
+            "brier": 0.0423130071,
+            "errors": 97,
+            "events": 1282,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 96,
+            "misses": 88,
+            "task_bits": 0.565700162,
+            "task_brier": 0.0387764419,
+            "tasks": 40,
+            "training": 0,
+            "trials": 160
+          }
+        }
+      }
+    },
+    "task": {
+      "removed": {
+        "score": 626,
+        "score_primary": 90,
+        "train": 1064,
+        "train_primary": 112
+      },
+      "result": {
+        "claude": {
+          "LAB": {
+            "alerts": 50,
+            "bits": 376.8134365,
+            "brier": 0.001811049,
+            "errors": 45,
+            "events": 981,
+            "first_hits": 10,
+            "hits": 31,
+            "length": 48,
+            "misses": 14,
+            "task_bits": 0.365476843,
+            "task_brier": 0.0018947465,
+            "tasks": 40,
+            "training": 2634,
+            "trials": 131
+          },
+          "LBA": {
+            "alerts": 50,
+            "bits": 376.7507126,
+            "brier": 0.0018200326,
+            "errors": 45,
+            "events": 981,
+            "first_hits": 10,
+            "hits": 31,
+            "length": 48,
+            "misses": 14,
+            "task_bits": 0.365398769,
+            "task_brier": 0.0019041711,
+            "tasks": 40,
+            "training": 2739,
+            "trials": 131
+          },
+          "LL": {
+            "alerts": 36,
+            "bits": 374.42988,
+            "brier": 0.0015197979,
+            "errors": 45,
+            "events": 981,
+            "first_hits": 10,
+            "hits": 32,
+            "length": 47,
+            "misses": 13,
+            "task_bits": 0.363612977,
+            "task_brier": 0.0016379678,
+            "tasks": 40,
+            "training": 1700,
+            "trials": 131
+          },
+          "online": {
+            "alerts": 42,
+            "bits": 426.3098225,
+            "brier": 0.0034664738,
+            "errors": 45,
+            "events": 981,
+            "first_hits": 10,
+            "hits": 29,
+            "length": 54,
+            "misses": 16,
+            "task_bits": 0.4127228,
+            "task_brier": 0.0034683863,
+            "tasks": 40,
+            "training": 0,
+            "trials": 131
+          }
+        },
+        "gpt": {
+          "LAB": {
+            "alerts": 20,
+            "bits": 649.8864226,
+            "brier": 0.001429573,
+            "errors": 1,
+            "events": 989,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 82,
+            "misses": 1,
+            "task_bits": 0.594116302,
+            "task_brier": 0.0008456611,
+            "tasks": 40,
+            "training": 1878,
+            "trials": 119
+          },
+          "LBA": {
+            "alerts": 18,
+            "bits": 649.1438593,
+            "brier": 0.0013540743,
+            "errors": 1,
+            "events": 989,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 82,
+            "misses": 1,
+            "task_bits": 0.593627481,
+            "task_brier": 0.0007954756,
+            "tasks": 40,
+            "training": 1850,
+            "trials": 119
+          },
+          "LL": {
+            "alerts": 11,
+            "bits": 646.8898479,
+            "brier": 0.00115188,
+            "errors": 1,
+            "events": 989,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 81,
+            "misses": 1,
+            "task_bits": 0.591011101,
+            "task_brier": 0.0006626387,
+            "tasks": 40,
+            "training": 1531,
+            "trials": 119
+          },
+          "online": {
+            "alerts": 17,
+            "bits": 694.4557825,
+            "brier": 0.0014707625,
+            "errors": 1,
+            "events": 989,
+            "first_hits": 0,
+            "hits": 0,
+            "length": 87,
+            "misses": 1,
+            "task_bits": 0.633218731,
+            "task_brier": 0.0009391187,
+            "tasks": 40,
+            "training": 0,
+            "trials": 119
+          }
+        },
+        "mini": {
+          "LAB": {
+            "alerts": 39,
+            "bits": 1319.5901454,
+            "brier": 0.001863908,
+            "errors": 5,
+            "events": 2649,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 166,
+            "misses": 2,
+            "task_bits": 0.489257227,
+            "task_brier": 0.0026131438,
+            "tasks": 40,
+            "training": 4126,
+            "trials": 154
+          },
+          "LBA": {
+            "alerts": 40,
+            "bits": 1319.417868,
+            "brier": 0.0018662726,
+            "errors": 5,
+            "events": 2649,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 166,
+            "misses": 2,
+            "task_bits": 0.48917862,
+            "task_brier": 0.0026211261,
+            "tasks": 40,
+            "training": 4048,
+            "trials": 154
+          },
+          "LL": {
+            "alerts": 43,
+            "bits": 1318.0724322,
+            "brier": 0.0018819748,
+            "errors": 5,
+            "events": 2649,
+            "first_hits": 0,
+            "hits": 4,
+            "length": 165,
+            "misses": 1,
+            "task_bits": 0.488658251,
+            "task_brier": 0.0026681566,
+            "tasks": 40,
+            "training": 5599,
+            "trials": 154
+          },
+          "online": {
+            "alerts": 45,
+            "bits": 1378.2967817,
+            "brier": 0.0020310844,
+            "errors": 5,
+            "events": 2649,
+            "first_hits": 0,
+            "hits": 3,
+            "length": 173,
+            "misses": 2,
+            "task_bits": 0.517570111,
+            "task_brier": 0.0028089407,
+            "tasks": 40,
+            "training": 0,
+            "trials": 154
+          }
+        },
+        "o4": {
+          "LAB": {
+            "alerts": 111,
+            "bits": 701.1102686,
+            "brier": 0.0430846572,
+            "errors": 97,
+            "events": 1223,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 88,
+            "misses": 87,
+            "task_bits": 0.551868472,
+            "task_brier": 0.0377037041,
+            "tasks": 40,
+            "training": 2942,
+            "trials": 146
+          },
+          "LBA": {
+            "alerts": 110,
+            "bits": 700.9178623,
+            "brier": 0.0430553772,
+            "errors": 97,
+            "events": 1223,
+            "first_hits": 2,
+            "hits": 10,
+            "length": 88,
+            "misses": 87,
+            "task_bits": 0.551776187,
+            "task_brier": 0.0376813767,
+            "tasks": 40,
+            "training": 2943,
+            "trials": 146
+          },
+          "LL": {
+            "alerts": 113,
+            "bits": 693.4862009,
+            "brier": 0.0430146965,
+            "errors": 97,
+            "events": 1223,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 87,
+            "misses": 88,
+            "task_bits": 0.545433581,
+            "task_brier": 0.0376410257,
+            "tasks": 40,
+            "training": 2750,
+            "trials": 146
+          },
+          "online": {
+            "alerts": 114,
+            "bits": 756.6889409,
+            "brier": 0.0439052108,
+            "errors": 97,
+            "events": 1223,
+            "first_hits": 2,
+            "hits": 9,
+            "length": 95,
+            "misses": 88,
+            "task_bits": 0.588130497,
+            "task_brier": 0.0383550131,
+            "tasks": 40,
+            "training": 0,
+            "trials": 146
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "claude": {
+      "directory": 333,
+      "entropy": {
+        "all": {
+          "bits": 2502.3989534,
+          "brier": 0.0377086512
+        },
+        "history": {
+          "bits": 350.3503292,
+          "brier": 0.0008354664
+        },
+        "method": {
+          "bits": 398.0462815,
+          "brier": 0.0008354664
+        }
+      },
+      "errors": 46,
+      "events": 1172,
+      "fixed": {
+        "cold": 465,
+        "log": 465
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 55,
+          "bits": 432.4215247,
+          "brier": 0.0046872183,
+          "bytes": {
+            "cold": 258,
+            "log": 80,
+            "seed": 89,
+            "uplink": 89
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 31,
+          "misses": 15,
+          "task_bits": 0.370770959,
+          "task_brier": 0.0048116724,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 54,
+          "bits": 431.9830131,
+          "brier": 0.0045427312,
+          "bytes": {
+            "cold": 313,
+            "log": 80,
+            "seed": 83,
+            "uplink": 150
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 33,
+          "misses": 13,
+          "task_bits": 0.370547482,
+          "task_brier": 0.0046860375,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 38,
+          "bits": 416.0134565,
+          "brier": 0.0013170888,
+          "bytes": {
+            "cold": 128,
+            "log": 78,
+            "seed": 50,
+            "uplink": 0
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.358346128,
+          "task_brier": 0.0016291348,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 50,
+          "bits": 415.9730375,
+          "brier": 0.0016240386,
+          "bytes": {
+            "cold": 240,
+            "log": 78,
+            "seed": 82,
+            "uplink": 80
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.357509444,
+          "task_brier": 0.0018797167,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 47,
+          "bits": 414.9542175,
+          "brier": 0.0015005561,
+          "bytes": {
+            "cold": 295,
+            "log": 77,
+            "seed": 81,
+            "uplink": 137
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.356826647,
+          "task_brier": 0.0017745636,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 48,
+          "bits": 414.9917997,
+          "brier": 0.0015132553,
+          "bytes": {
+            "cold": 291,
+            "log": 77,
+            "seed": 81,
+            "uplink": 133
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.356826918,
+          "task_brier": 0.0017868047,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 35,
+          "bits": 412.0896405,
+          "brier": 0.0012697355,
+          "bytes": {
+            "cold": 133,
+            "log": 77,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.355497426,
+          "task_brier": 0.0015857925,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 81,
+          "bits": 2529.665941,
+          "brier": 0.0379670994,
+          "bytes": {
+            "cold": 342,
+            "log": 342
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 8,
+          "misses": 38,
+          "task_bits": 2.213783291,
+          "task_brier": 0.040449818,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 50,
+          "bits": 572.1582592,
+          "brier": 0.0038309841,
+          "bytes": {
+            "cold": 97,
+            "log": 97
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 31,
+          "misses": 15,
+          "task_bits": 0.501285642,
+          "task_brier": 0.0040668846,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 43,
+          "bits": 466.9409546,
+          "brier": 0.0029157815,
+          "bytes": {
+            "cold": 84,
+            "log": 84
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 33,
+          "misses": 13,
+          "task_bits": 0.39908623,
+          "task_brier": 0.0031875636,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 47,
+          "bits": 417.0534198,
+          "brier": 0.0015152348,
+          "bytes": {
+            "cold": 296,
+            "log": 78,
+            "seed": 81,
+            "uplink": 137
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.358609878,
+          "task_brier": 0.0017891312,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 36,
+          "bits": 414.161078,
+          "brier": 0.0012826966,
+          "bytes": {
+            "cold": 133,
+            "log": 77,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 34,
+          "misses": 12,
+          "task_bits": 0.357250215,
+          "task_brier": 0.0015986451,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 43,
+          "bits": 464.8977029,
+          "brier": 0.002903151,
+          "bytes": {
+            "cold": 84,
+            "log": 84
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 33,
+          "misses": 13,
+          "task_bits": 0.397347727,
+          "task_brier": 0.003174986,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 2632.3390605,
+          "brier": 0.0362558497,
+          "bytes": {
+            "cold": 355,
+            "log": 355
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 10,
+          "misses": 36,
+          "task_bits": 2.373450157,
+          "task_brier": 0.0383098802,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 35,
+          "bits": 443.7792356,
+          "brier": 0.0008933054,
+          "bytes": {
+            "cold": 137,
+            "log": 81,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 46,
+          "events": 1172,
+          "first_hits": 10,
+          "hits": 35,
+          "misses": 11,
+          "task_bits": 0.391008774,
+          "task_brier": 0.0012228715,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 278,
+        "log": 278
+      }
+    },
+    "gpt": {
+      "directory": 312,
+      "entropy": {
+        "all": {
+          "bits": 2545.7671466,
+          "brier": 0.0008230447
+        },
+        "history": {
+          "bits": 632.9587837,
+          "brier": 0.0008069126
+        },
+        "method": {
+          "bits": 942.0211853,
+          "brier": 0.0008069126
+        }
+      },
+      "errors": 1,
+      "events": 1214,
+      "fixed": {
+        "cold": 481,
+        "log": 481
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 3,
+          "bits": 729.2465076,
+          "brier": 0.0009129241,
+          "bytes": {
+            "cold": 229,
+            "log": 117,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.563882203,
+          "task_brier": 0.0005949993,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 16,
+          "bits": 731.4787298,
+          "brier": 0.0012223603,
+          "bytes": {
+            "cold": 329,
+            "log": 117,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.565965676,
+          "task_brier": 0.000821885,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 11,
+          "bits": 730.4382878,
+          "brier": 0.0009678713,
+          "bytes": {
+            "cold": 174,
+            "log": 117,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.564411476,
+          "task_brier": 0.0006361655,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 6,
+          "bits": 726.5069022,
+          "brier": 0.0009154866,
+          "bytes": {
+            "cold": 237,
+            "log": 116,
+            "seed": 66,
+            "uplink": 55
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.561701092,
+          "task_brier": 0.0005957559,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 14,
+          "bits": 728.8823647,
+          "brier": 0.0011145446,
+          "bytes": {
+            "cold": 319,
+            "log": 117,
+            "seed": 79,
+            "uplink": 123
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.5632823,
+          "task_brier": 0.0007406962,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 12,
+          "bits": 728.3611419,
+          "brier": 0.0010633504,
+          "bytes": {
+            "cold": 322,
+            "log": 117,
+            "seed": 79,
+            "uplink": 126
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.563157342,
+          "task_brier": 0.0007039426,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 8,
+          "bits": 725.9992547,
+          "brier": 0.0009254572,
+          "bytes": {
+            "cold": 175,
+            "log": 116,
+            "seed": 59,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.561039737,
+          "task_brier": 0.0006034486,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 2573.1234174,
+          "brier": 0.0008912459,
+          "bytes": {
+            "cold": 347,
+            "log": 347
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 2.179498367,
+          "task_brier": 0.0005910359,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 24,
+          "bits": 1097.5528991,
+          "brier": 0.0014020362,
+          "bytes": {
+            "cold": 163,
+            "log": 163
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.809789507,
+          "task_brier": 0.0010935088,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 17,
+          "bits": 776.3481378,
+          "brier": 0.0012097968,
+          "bytes": {
+            "cold": 123,
+            "log": 123
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.603404851,
+          "task_brier": 0.0008993369,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 14,
+          "bits": 730.760881,
+          "brier": 0.0011242109,
+          "bytes": {
+            "cold": 319,
+            "log": 117,
+            "seed": 79,
+            "uplink": 123
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.564959883,
+          "task_brier": 0.0007523036,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 9,
+          "bits": 727.8825655,
+          "brier": 0.0009333381,
+          "bytes": {
+            "cold": 176,
+            "log": 117,
+            "seed": 59,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.562726589,
+          "task_brier": 0.000612922,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 17,
+          "bits": 774.5098347,
+          "brier": 0.001198472,
+          "bytes": {
+            "cold": 122,
+            "log": 122
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.601739136,
+          "task_brier": 0.0008856644,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 2795.4117652,
+          "brier": 0.0122846481,
+          "bytes": {
+            "cold": 375,
+            "log": 375
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 2.511080916,
+          "task_brier": 0.0138392039,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 49,
+          "bits": 1033.0975851,
+          "brier": 0.000991677,
+          "bytes": {
+            "cold": 214,
+            "log": 155,
+            "seed": 59,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1214,
+          "first_hits": 0,
+          "hits": 1,
+          "misses": 0,
+          "task_bits": 0.683097217,
+          "task_brier": 0.000696557,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 278,
+        "log": 278
+      }
+    },
+    "gpt-direct-no-user": {
+      "directory": 477,
+      "entropy": {
+        "all": {
+          "bits": 4113.5590519,
+          "brier": 0.0004025764
+        },
+        "history": {
+          "bits": 1105.4220948,
+          "brier": 0.0003945195
+        },
+        "method": {
+          "bits": 1237.2916595,
+          "brier": 0.0003945195
+        }
+      },
+      "errors": 1,
+      "events": 2483,
+      "fixed": {
+        "cold": 957,
+        "log": 957
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 10,
+          "bits": 1217.5356241,
+          "brier": 0.0015209948,
+          "bytes": {
+            "cold": 290,
+            "log": 178,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.456843365,
+          "task_brier": 0.0012018952,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 29,
+          "bits": 1220.9167142,
+          "brier": 0.0016348539,
+          "bytes": {
+            "cold": 390,
+            "log": 178,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.458628581,
+          "task_brier": 0.0013644207,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 12,
+          "bits": 1196.9448772,
+          "brier": 0.0004633997,
+          "bytes": {
+            "cold": 230,
+            "log": 175,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.451674029,
+          "task_brier": 0.0005313801,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 7,
+          "bits": 1194.6534045,
+          "brier": 0.0004548456,
+          "bytes": {
+            "cold": 291,
+            "log": 175,
+            "seed": 61,
+            "uplink": 55
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.45053663,
+          "task_brier": 0.0005187208,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 20,
+          "bits": 1197.2113939,
+          "brier": 0.0005361442,
+          "bytes": {
+            "cold": 379,
+            "log": 175,
+            "seed": 81,
+            "uplink": 123
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.451890729,
+          "task_brier": 0.0006206598,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 19,
+          "bits": 1196.7343878,
+          "brier": 0.0005198479,
+          "bytes": {
+            "cold": 380,
+            "log": 175,
+            "seed": 79,
+            "uplink": 126
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.45161951,
+          "task_brier": 0.0005994094,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 10,
+          "bits": 1193.6097273,
+          "brier": 0.0004577981,
+          "bytes": {
+            "cold": 232,
+            "log": 175,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.450115021,
+          "task_brier": 0.0005251677,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 4145.5286277,
+          "brier": 0.0004362465,
+          "bytes": {
+            "cold": 544,
+            "log": 544
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 1.790477418,
+          "task_brier": 0.0004846845,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 30,
+          "bits": 1424.1699133,
+          "brier": 0.0007240549,
+          "bytes": {
+            "cold": 204,
+            "log": 204
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.545274203,
+          "task_brier": 0.00076103,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 16,
+          "bits": 1249.9538905,
+          "brier": 0.0006065303,
+          "bytes": {
+            "cold": 182,
+            "log": 182
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.469133687,
+          "task_brier": 0.0006437516,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 20,
+          "bits": 1199.5787192,
+          "brier": 0.0005408654,
+          "bytes": {
+            "cold": 380,
+            "log": 176,
+            "seed": 81,
+            "uplink": 123
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.452601493,
+          "task_brier": 0.0006237865,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 11,
+          "bits": 1196.0328752,
+          "brier": 0.000461887,
+          "bytes": {
+            "cold": 232,
+            "log": 175,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.450852757,
+          "task_brier": 0.0005278711,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 16,
+          "bits": 1247.6895729,
+          "brier": 0.0006082863,
+          "bytes": {
+            "cold": 182,
+            "log": 182
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.468474748,
+          "task_brier": 0.0006447772,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 4783.555193,
+          "brier": 0.0094504583,
+          "bytes": {
+            "cold": 623,
+            "log": 623
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 1.993517773,
+          "task_brier": 0.0104538852,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 49,
+          "bits": 1279.7731934,
+          "brier": 0.0004757332,
+          "bytes": {
+            "cold": 243,
+            "log": 186,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2483,
+          "first_hits": 0,
+          "hits": 1,
+          "misses": 0,
+          "task_bits": 0.495994006,
+          "task_brier": 0.000591064,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 386,
+        "log": 386
+      }
+    },
+    "gpt-direct-no-user-op": {
+      "directory": 479,
+      "entropy": {
+        "all": {
+          "bits": 3511.2606018,
+          "brier": 0.0
+        },
+        "history": {
+          "bits": 829.7384124,
+          "brier": 0.0
+        },
+        "method": {
+          "bits": 956.9035323,
+          "brier": 0.0
+        }
+      },
+      "errors": 0,
+      "events": 2183,
+      "fixed": {
+        "cold": 844,
+        "log": 844
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 7,
+          "bits": 944.4529284,
+          "brier": 0.001311853,
+          "bytes": {
+            "cold": 256,
+            "log": 144,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.401045546,
+          "task_brier": 0.0008448647,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 18,
+          "bits": 950.1953202,
+          "brier": 0.0014497042,
+          "bytes": {
+            "cold": 356,
+            "log": 144,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.403941814,
+          "task_brier": 0.0010184823,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 6,
+          "bits": 924.8629757,
+          "brier": 6.10161e-05,
+          "bytes": {
+            "cold": 196,
+            "log": 141,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.395522976,
+          "task_brier": 5.71989e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 3,
+          "bits": 921.9367091,
+          "brier": 4.96681e-05,
+          "bytes": {
+            "cold": 257,
+            "log": 141,
+            "seed": 61,
+            "uplink": 55
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.394116328,
+          "task_brier": 4.27228e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 12,
+          "bits": 925.717081,
+          "brier": 0.0001493258,
+          "bytes": {
+            "cold": 344,
+            "log": 141,
+            "seed": 80,
+            "uplink": 123
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.396044127,
+          "task_brier": 0.0001548951,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 11,
+          "bits": 925.1124214,
+          "brier": 0.0001295377,
+          "bytes": {
+            "cold": 345,
+            "log": 141,
+            "seed": 78,
+            "uplink": 126
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.395712418,
+          "task_brier": 0.0001317564,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 2,
+          "bits": 920.7578438,
+          "brier": 4.45484e-05,
+          "bytes": {
+            "cold": 197,
+            "log": 141,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.393550034,
+          "task_brier": 3.93336e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 3542.5933851,
+          "brier": 3.80524e-05,
+          "bytes": {
+            "cold": 468,
+            "log": 468
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.702221094,
+          "task_brier": 2.44779e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 20,
+          "bits": 1142.6603301,
+          "brier": 0.0003611581,
+          "bytes": {
+            "cold": 168,
+            "log": 168
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.491717209,
+          "task_brier": 0.0003136473,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 13,
+          "bits": 975.9442713,
+          "brier": 0.0002237309,
+          "bytes": {
+            "cold": 147,
+            "log": 147
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414605288,
+          "task_brier": 0.0001830324,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 12,
+          "bits": 928.0469122,
+          "brier": 0.000154059,
+          "bytes": {
+            "cold": 345,
+            "log": 142,
+            "seed": 80,
+            "uplink": 123
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.396842169,
+          "task_brier": 0.0001579981,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 3,
+          "bits": 923.1466537,
+          "brier": 4.86711e-05,
+          "bytes": {
+            "cold": 197,
+            "log": 141,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.394377904,
+          "task_brier": 4.20262e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 13,
+          "bits": 973.6599323,
+          "brier": 0.0002210436,
+          "bytes": {
+            "cold": 147,
+            "log": 147
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.413832191,
+          "task_brier": 0.0001812389,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 4048.4814519,
+          "brier": 0.0095116569,
+          "bytes": {
+            "cold": 532,
+            "log": 532
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.912524993,
+          "task_brier": 0.0103519368,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 0,
+          "bits": 996.4136416,
+          "brier": 3.69167e-05,
+          "bytes": {
+            "cold": 206,
+            "log": 150,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2183,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.434284683,
+          "task_brier": 4.28283e-05,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 361,
+        "log": 361
+      }
+    },
+    "gpt-direct-op": {
+      "directory": 241,
+      "entropy": {
+        "all": {
+          "bits": 1551.6349893,
+          "brier": 0.0028129171
+        },
+        "history": {
+          "bits": 238.106423,
+          "brier": 0.0027782514
+        },
+        "method": {
+          "bits": 324.0871434,
+          "brier": 0.002778309
+        }
+      },
+      "errors": 2,
+      "events": 709,
+      "fixed": {
+        "cold": 291,
+        "log": 291
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 4,
+          "bits": 309.5122911,
+          "brier": 0.003020137,
+          "bytes": {
+            "cold": 176,
+            "log": 64,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.303452383,
+          "task_brier": 0.002169266,
+          "tasks": 40,
+          "trials": 156
+        },
+        "AB": {
+          "alerts": 23,
+          "bits": 309.2918301,
+          "brier": 0.0035243904,
+          "bytes": {
+            "cold": 276,
+            "log": 64,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.304134466,
+          "task_brier": 0.0024282013,
+          "tasks": 40,
+          "trials": 156
+        },
+        "L": {
+          "alerts": 7,
+          "bits": 313.2389718,
+          "brier": 0.0030410998,
+          "bytes": {
+            "cold": 118,
+            "log": 65,
+            "seed": 53,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.306881466,
+          "task_brier": 0.0021878192,
+          "tasks": 40,
+          "trials": 156
+        },
+        "LA": {
+          "alerts": 4,
+          "bits": 308.1375722,
+          "brier": 0.0030042771,
+          "bytes": {
+            "cold": 181,
+            "log": 64,
+            "seed": 62,
+            "uplink": 55
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.302335064,
+          "task_brier": 0.0021625415,
+          "tasks": 40,
+          "trials": 156
+        },
+        "LAB": {
+          "alerts": 19,
+          "bits": 308.8412701,
+          "brier": 0.0033562982,
+          "bytes": {
+            "cold": 265,
+            "log": 64,
+            "seed": 78,
+            "uplink": 123
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.303402902,
+          "task_brier": 0.0023410314,
+          "tasks": 40,
+          "trials": 156
+        },
+        "LBA": {
+          "alerts": 16,
+          "bits": 307.7853105,
+          "brier": 0.0032362041,
+          "bytes": {
+            "cold": 266,
+            "log": 64,
+            "seed": 76,
+            "uplink": 126
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.302573865,
+          "task_brier": 0.0022847789,
+          "tasks": 40,
+          "trials": 156
+        },
+        "LL": {
+          "alerts": 6,
+          "bits": 306.5329852,
+          "brier": 0.0029977904,
+          "bytes": {
+            "cold": 122,
+            "log": 64,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.300995972,
+          "task_brier": 0.0021624604,
+          "tasks": 40,
+          "trials": 156
+        },
+        "global_KT": {
+          "alerts": 2,
+          "bits": 1576.6915096,
+          "brier": 0.002930775,
+          "bytes": {
+            "cold": 223,
+            "log": 223
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 2.179299263,
+          "task_brier": 0.0021766389,
+          "tasks": 40,
+          "trials": 156
+        },
+        "method": {
+          "alerts": 32,
+          "bits": 476.3120171,
+          "brier": 0.0038463558,
+          "bytes": {
+            "cold": 85,
+            "log": 85
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.525619826,
+          "task_brier": 0.0029455214,
+          "tasks": 40,
+          "trials": 156
+        },
+        "mixed": {
+          "alerts": 17,
+          "bits": 356.4990693,
+          "brier": 0.0035084672,
+          "bytes": {
+            "cold": 70,
+            "log": 70
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.36775802,
+          "task_brier": 0.0026523406,
+          "tasks": 40,
+          "trials": 156
+        },
+        "mixed_LAB": {
+          "alerts": 19,
+          "bits": 310.416251,
+          "brier": 0.0033703454,
+          "bytes": {
+            "cold": 265,
+            "log": 64,
+            "seed": 78,
+            "uplink": 123
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.306167929,
+          "task_brier": 0.0023591678,
+          "tasks": 40,
+          "trials": 156
+        },
+        "mixed_LL": {
+          "alerts": 6,
+          "bits": 308.1000508,
+          "brier": 0.0030110396,
+          "bytes": {
+            "cold": 122,
+            "log": 64,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.3037527,
+          "task_brier": 0.0021799522,
+          "tasks": 40,
+          "trials": 156
+        },
+        "online": {
+          "alerts": 17,
+          "bits": 354.9413438,
+          "brier": 0.0034985902,
+          "bytes": {
+            "cold": 70,
+            "log": 70
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.364665826,
+          "task_brier": 0.002639797,
+          "tasks": 40,
+          "trials": 156
+        },
+        "repeat": {
+          "alerts": 156,
+          "bits": 2007.7139042,
+          "brier": 0.0183177452,
+          "bytes": {
+            "cold": 277,
+            "log": 277
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 1,
+          "misses": 1,
+          "task_bits": 2.826177378,
+          "task_brier": 0.0192670673,
+          "tasks": 40,
+          "trials": 156
+        },
+        "static": {
+          "alerts": 3,
+          "bits": 361.5173802,
+          "brier": 0.0028581956,
+          "bytes": {
+            "cold": 129,
+            "log": 71,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 709,
+          "first_hits": 1,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.379095015,
+          "task_brier": 0.0021043642,
+          "tasks": 40,
+          "trials": 156
+        }
+      },
+      "zlib": {
+        "cold": 201,
+        "log": 201
+      }
+    },
+    "gpt-workflow-default": {
+      "directory": 328,
+      "entropy": {
+        "all": {
+          "bits": 2157.2594553,
+          "brier": 0.0080802718
+        },
+        "history": {
+          "bits": 574.539794,
+          "brier": 0.0076110322
+        },
+        "method": {
+          "bits": 683.1138148,
+          "brier": 0.0076202547
+        }
+      },
+      "errors": 8,
+      "events": 982,
+      "fixed": {
+        "cold": 394,
+        "log": 394
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 33,
+          "bits": 662.5446272,
+          "brier": 0.0080182543,
+          "bytes": {
+            "cold": 220,
+            "log": 108,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.459537169,
+          "task_brier": 0.0064230571,
+          "tasks": 40,
+          "trials": 159
+        },
+        "AB": {
+          "alerts": 43,
+          "bits": 664.8857724,
+          "brier": 0.0083026452,
+          "bytes": {
+            "cold": 321,
+            "log": 109,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.461173431,
+          "task_brier": 0.0066322088,
+          "tasks": 40,
+          "trials": 159
+        },
+        "L": {
+          "alerts": 42,
+          "bits": 668.3336288,
+          "brier": 0.0081254762,
+          "bytes": {
+            "cold": 166,
+            "log": 109,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 4,
+          "misses": 4,
+          "task_bits": 0.464205035,
+          "task_brier": 0.0065359739,
+          "tasks": 40,
+          "trials": 159
+        },
+        "LA": {
+          "alerts": 35,
+          "bits": 661.8297758,
+          "brier": 0.0080139765,
+          "bytes": {
+            "cold": 226,
+            "log": 108,
+            "seed": 63,
+            "uplink": 55
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.459144376,
+          "task_brier": 0.0064323507,
+          "tasks": 40,
+          "trials": 159
+        },
+        "LAB": {
+          "alerts": 41,
+          "bits": 664.3571106,
+          "brier": 0.0082443516,
+          "bytes": {
+            "cold": 312,
+            "log": 109,
+            "seed": 80,
+            "uplink": 123
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.460867175,
+          "task_brier": 0.0065946996,
+          "tasks": 40,
+          "trials": 159
+        },
+        "LBA": {
+          "alerts": 40,
+          "bits": 663.726934,
+          "brier": 0.0081919172,
+          "bytes": {
+            "cold": 313,
+            "log": 109,
+            "seed": 78,
+            "uplink": 126
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.460459762,
+          "task_brier": 0.006560838,
+          "tasks": 40,
+          "trials": 159
+        },
+        "LL": {
+          "alerts": 37,
+          "bits": 661.6805878,
+          "brier": 0.0080257698,
+          "bytes": {
+            "cold": 167,
+            "log": 108,
+            "seed": 59,
+            "uplink": 0
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.459271032,
+          "task_brier": 0.0064539181,
+          "tasks": 40,
+          "trials": 159
+        },
+        "global_KT": {
+          "alerts": 4,
+          "bits": 2183.7462696,
+          "brier": 0.0081849931,
+          "bytes": {
+            "cold": 299,
+            "log": 299
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 0,
+          "misses": 8,
+          "task_bits": 2.245971796,
+          "task_brier": 0.0064805913,
+          "tasks": 40,
+          "trials": 159
+        },
+        "method": {
+          "alerts": 51,
+          "bits": 835.0940259,
+          "brier": 0.0085345253,
+          "bytes": {
+            "cold": 130,
+            "log": 130
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.633570128,
+          "task_brier": 0.0070566754,
+          "tasks": 40,
+          "trials": 159
+        },
+        "mixed": {
+          "alerts": 46,
+          "bits": 709.378359,
+          "brier": 0.0083901971,
+          "bytes": {
+            "cold": 114,
+            "log": 114
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.518847254,
+          "task_brier": 0.0069070732,
+          "tasks": 40,
+          "trials": 159
+        },
+        "mixed_LAB": {
+          "alerts": 43,
+          "bits": 665.4015243,
+          "brier": 0.0082588056,
+          "bytes": {
+            "cold": 312,
+            "log": 109,
+            "seed": 80,
+            "uplink": 123
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.464149554,
+          "task_brier": 0.0066236099,
+          "tasks": 40,
+          "trials": 159
+        },
+        "mixed_LL": {
+          "alerts": 37,
+          "bits": 662.7090093,
+          "brier": 0.0080379694,
+          "bytes": {
+            "cold": 167,
+            "log": 108,
+            "seed": 59,
+            "uplink": 0
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.462555093,
+          "task_brier": 0.0064819548,
+          "tasks": 40,
+          "trials": 159
+        },
+        "online": {
+          "alerts": 45,
+          "bits": 708.3058258,
+          "brier": 0.0083693492,
+          "bytes": {
+            "cold": 114,
+            "log": 114
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 0.514496126,
+          "task_brier": 0.0068632116,
+          "tasks": 40,
+          "trials": 159
+        },
+        "repeat": {
+          "alerts": 159,
+          "bits": 2643.4248653,
+          "brier": 0.0207837878,
+          "bytes": {
+            "cold": 356,
+            "log": 356
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 3,
+          "misses": 5,
+          "task_bits": 2.638537201,
+          "task_brier": 0.0218551273,
+          "tasks": 40,
+          "trials": 159
+        },
+        "static": {
+          "alerts": 35,
+          "bits": 721.6920151,
+          "brier": 0.0076914194,
+          "bytes": {
+            "cold": 175,
+            "log": 116,
+            "seed": 59,
+            "uplink": 0
+          },
+          "errors": 8,
+          "events": 982,
+          "first_hits": 3,
+          "hits": 4,
+          "misses": 4,
+          "task_bits": 0.50758946,
+          "task_brier": 0.0062523441,
+          "tasks": 40,
+          "trials": 159
+        }
+      },
+      "zlib": {
+        "cold": 288,
+        "log": 288
+      }
+    },
+    "gpt-workflow-no-user": {
+      "directory": 505,
+      "entropy": {
+        "all": {
+          "bits": 4033.9902717,
+          "brier": 0.0
+        },
+        "history": {
+          "bits": 1111.1685482,
+          "brier": 0.0
+        },
+        "method": {
+          "bits": 1252.5030293,
+          "brier": 0.0
+        }
+      },
+      "errors": 0,
+      "events": 2845,
+      "fixed": {
+        "cold": 1092,
+        "log": 1092
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 6,
+          "bits": 1216.082433,
+          "brier": 0.000902358,
+          "bytes": {
+            "cold": 290,
+            "log": 178,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.418287846,
+          "task_brier": 0.000579585,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 17,
+          "bits": 1221.8344507,
+          "brier": 0.0010116482,
+          "bytes": {
+            "cold": 390,
+            "log": 178,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.420290587,
+          "task_brier": 0.0006929016,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 3,
+          "bits": 1198.8357481,
+          "brier": 3.89487e-05,
+          "bytes": {
+            "cold": 231,
+            "log": 175,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414639878,
+          "task_brier": 3.21525e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 2,
+          "bits": 1194.993978,
+          "brier": 3.38595e-05,
+          "bytes": {
+            "cold": 291,
+            "log": 175,
+            "seed": 61,
+            "uplink": 55
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.413348587,
+          "task_brier": 2.68403e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 12,
+          "bits": 1198.960401,
+          "brier": 0.0001149386,
+          "bytes": {
+            "cold": 379,
+            "log": 175,
+            "seed": 81,
+            "uplink": 123
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414753019,
+          "task_brier": 0.0001045563,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 12,
+          "bits": 1198.3169079,
+          "brier": 9.84056e-05,
+          "bytes": {
+            "cold": 380,
+            "log": 175,
+            "seed": 79,
+            "uplink": 126
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414506963,
+          "task_brier": 8.83458e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 1,
+          "bits": 1194.2603812,
+          "brier": 3.17158e-05,
+          "bytes": {
+            "cold": 232,
+            "log": 175,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.413093225,
+          "task_brier": 2.54973e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 4066.8385149,
+          "brier": 2.91958e-05,
+          "bytes": {
+            "cold": 534,
+            "log": 534
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.483492067,
+          "task_brier": 1.87325e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 18,
+          "bits": 1441.0871613,
+          "brier": 0.0002776075,
+          "bytes": {
+            "cold": 206,
+            "log": 206
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.494017579,
+          "task_brier": 0.0002253386,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 12,
+          "bits": 1250.1589886,
+          "brier": 0.0001702766,
+          "bytes": {
+            "cold": 182,
+            "log": 182
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.428168606,
+          "task_brier": 0.000129285,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 13,
+          "bits": 1201.5931223,
+          "brier": 0.0001184099,
+          "bytes": {
+            "cold": 380,
+            "log": 176,
+            "seed": 81,
+            "uplink": 123
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.415411031,
+          "task_brier": 0.0001068243,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 2,
+          "bits": 1196.9001883,
+          "brier": 3.48866e-05,
+          "bytes": {
+            "cold": 232,
+            "log": 175,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.413757071,
+          "task_brier": 2.75604e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 12,
+          "bits": 1247.5319453,
+          "brier": 0.0001678248,
+          "bytes": {
+            "cold": 182,
+            "log": 182
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.427518525,
+          "task_brier": 0.0001276709,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 5137.7908621,
+          "brier": 0.0074909365,
+          "bytes": {
+            "cold": 668,
+            "log": 668
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.824475239,
+          "task_brier": 0.0078730712,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 0,
+          "bits": 1298.0107728,
+          "brier": 1.324e-05,
+          "bytes": {
+            "cold": 245,
+            "log": 188,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2845,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.45306819,
+          "task_brier": 1.42231e-05,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 423,
+        "log": 423
+      }
+    },
+    "gpt-workflow-no-user-op": {
+      "directory": 498,
+      "entropy": {
+        "all": {
+          "bits": 3475.0485769,
+          "brier": 0.0
+        },
+        "history": {
+          "bits": 909.9851871,
+          "brier": 0.0
+        },
+        "method": {
+          "bits": 1033.4463347,
+          "brier": 0.0
+        }
+      },
+      "errors": 0,
+      "events": 2417,
+      "fixed": {
+        "cold": 932,
+        "log": 932
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 7,
+          "bits": 1016.6079362,
+          "brier": 0.0011027201,
+          "bytes": {
+            "cold": 265,
+            "log": 153,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.402509901,
+          "task_brier": 0.0008913989,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 19,
+          "bits": 1022.2625619,
+          "brier": 0.0012299578,
+          "bytes": {
+            "cold": 365,
+            "log": 153,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.40473694,
+          "task_brier": 0.0010122382,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 4,
+          "bits": 998.4192625,
+          "brier": 4.62501e-05,
+          "bytes": {
+            "cold": 204,
+            "log": 150,
+            "seed": 54,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.396397031,
+          "task_brier": 4.09068e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 2,
+          "bits": 994.8855443,
+          "brier": 4.06672e-05,
+          "bytes": {
+            "cold": 266,
+            "log": 150,
+            "seed": 61,
+            "uplink": 55
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.395101496,
+          "task_brier": 3.54465e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 12,
+          "bits": 998.9253537,
+          "brier": 0.0001354521,
+          "bytes": {
+            "cold": 353,
+            "log": 150,
+            "seed": 80,
+            "uplink": 123
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.39671685,
+          "task_brier": 0.0001226164,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 12,
+          "bits": 998.2373688,
+          "brier": 0.0001162707,
+          "bytes": {
+            "cold": 354,
+            "log": 150,
+            "seed": 78,
+            "uplink": 126
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.396424736,
+          "task_brier": 0.0001048485,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 2,
+          "bits": 994.405034,
+          "brier": 4.06896e-05,
+          "bytes": {
+            "cold": 207,
+            "log": 150,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.394884939,
+          "task_brier": 3.58769e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 3507.3167856,
+          "brier": 3.437e-05,
+          "bytes": {
+            "cold": 464,
+            "log": 464
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.484969584,
+          "task_brier": 2.77782e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 18,
+          "bits": 1220.0103921,
+          "brier": 0.0003270703,
+          "bytes": {
+            "cold": 178,
+            "log": 178
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.483529861,
+          "task_brier": 0.0002900843,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 12,
+          "bits": 1049.3500283,
+          "brier": 0.0001988031,
+          "bytes": {
+            "cold": 157,
+            "log": 157
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414478591,
+          "task_brier": 0.0001690463,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 13,
+          "bits": 1001.5331743,
+          "brier": 0.0001394032,
+          "bytes": {
+            "cold": 354,
+            "log": 151,
+            "seed": 80,
+            "uplink": 123
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.397658756,
+          "task_brier": 0.0001258341,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 3,
+          "bits": 997.0195421,
+          "brier": 4.425e-05,
+          "bytes": {
+            "cold": 207,
+            "log": 150,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.39582999,
+          "task_brier": 3.87703e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 12,
+          "bits": 1046.7476525,
+          "brier": 0.0001974183,
+          "bytes": {
+            "cold": 156,
+            "log": 156
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.413538338,
+          "task_brier": 0.0001678992,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 4500.1331231,
+          "brier": 0.0082552964,
+          "bytes": {
+            "cold": 588,
+            "log": 588
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.851129761,
+          "task_brier": 0.0085674264,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 0,
+          "bits": 1071.0701195,
+          "brier": 3.63301e-05,
+          "bytes": {
+            "cold": 216,
+            "log": 159,
+            "seed": 57,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2417,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.428686895,
+          "task_brier": 3.98497e-05,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 399,
+        "log": 399
+      }
+    },
+    "gpt-workflow-op": {
+      "directory": 245,
+      "entropy": {
+        "all": {
+          "bits": 1382.3137181,
+          "brier": 0.0653801682
+        },
+        "history": {
+          "bits": 296.0975713,
+          "brier": 0.0375762031
+        },
+        "method": {
+          "bits": 422.827243,
+          "brier": 0.0481154711
+        }
+      },
+      "errors": 41,
+      "events": 583,
+      "fixed": {
+        "cold": 244,
+        "log": 244
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 84,
+          "bits": 386.8334308,
+          "brier": 0.0415613731,
+          "bytes": {
+            "cold": 186,
+            "log": 74,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 39,
+          "misses": 2,
+          "task_bits": 0.471231078,
+          "task_brier": 0.0544413783,
+          "tasks": 38,
+          "trials": 133
+        },
+        "AB": {
+          "alerts": 84,
+          "bits": 387.8213514,
+          "brier": 0.0421044702,
+          "bytes": {
+            "cold": 286,
+            "log": 74,
+            "seed": 82,
+            "uplink": 130
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.473821803,
+          "task_brier": 0.0548029084,
+          "tasks": 38,
+          "trials": 133
+        },
+        "L": {
+          "alerts": 84,
+          "bits": 396.4514922,
+          "brier": 0.0415748775,
+          "bytes": {
+            "cold": 130,
+            "log": 75,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.482848532,
+          "task_brier": 0.0545370617,
+          "tasks": 38,
+          "trials": 133
+        },
+        "LA": {
+          "alerts": 84,
+          "bits": 384.8793621,
+          "brier": 0.0412921006,
+          "bytes": {
+            "cold": 192,
+            "log": 74,
+            "seed": 63,
+            "uplink": 55
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.468846409,
+          "task_brier": 0.0542582059,
+          "tasks": 38,
+          "trials": 133
+        },
+        "LAB": {
+          "alerts": 84,
+          "bits": 387.0992526,
+          "brier": 0.041856527,
+          "bytes": {
+            "cold": 274,
+            "log": 74,
+            "seed": 77,
+            "uplink": 123
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.472006037,
+          "task_brier": 0.054613968,
+          "tasks": 38,
+          "trials": 133
+        },
+        "LBA": {
+          "alerts": 84,
+          "bits": 386.1726519,
+          "brier": 0.0417039193,
+          "bytes": {
+            "cold": 275,
+            "log": 74,
+            "seed": 75,
+            "uplink": 126
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.471065889,
+          "task_brier": 0.0545286482,
+          "tasks": 38,
+          "trials": 133
+        },
+        "LL": {
+          "alerts": 84,
+          "bits": 385.0510086,
+          "brier": 0.0410691382,
+          "bytes": {
+            "cold": 130,
+            "log": 74,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.469620197,
+          "task_brier": 0.0542264023,
+          "tasks": 38,
+          "trials": 133
+        },
+        "global_KT": {
+          "alerts": 133,
+          "bits": 1406.5061184,
+          "brier": 0.0663683121,
+          "bytes": {
+            "cold": 201,
+            "log": 201
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 2.277987813,
+          "task_brier": 0.046929254,
+          "tasks": 38,
+          "trials": 133
+        },
+        "method": {
+          "alerts": 87,
+          "bits": 563.2522536,
+          "brier": 0.0510024031,
+          "bytes": {
+            "cold": 96,
+            "log": 96
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.679668234,
+          "task_brier": 0.0471300866,
+          "tasks": 38,
+          "trials": 133
+        },
+        "mixed": {
+          "alerts": 85,
+          "bits": 433.8216221,
+          "brier": 0.0423506706,
+          "bytes": {
+            "cold": 80,
+            "log": 80
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.558086498,
+          "task_brier": 0.0558263365,
+          "tasks": 38,
+          "trials": 133
+        },
+        "mixed_LAB": {
+          "alerts": 84,
+          "bits": 388.8803514,
+          "brier": 0.042265356,
+          "bytes": {
+            "cold": 274,
+            "log": 74,
+            "seed": 77,
+            "uplink": 123
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.475793371,
+          "task_brier": 0.0550774412,
+          "tasks": 38,
+          "trials": 133
+        },
+        "mixed_LL": {
+          "alerts": 84,
+          "bits": 386.830858,
+          "brier": 0.0414558076,
+          "bytes": {
+            "cold": 130,
+            "log": 74,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.473357352,
+          "task_brier": 0.0546823681,
+          "tasks": 38,
+          "trials": 133
+        },
+        "online": {
+          "alerts": 85,
+          "bits": 432.0526126,
+          "brier": 0.0420931337,
+          "bytes": {
+            "cold": 80,
+            "log": 80
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.553931812,
+          "task_brier": 0.0555164772,
+          "tasks": 38,
+          "trials": 133
+        },
+        "repeat": {
+          "alerts": 133,
+          "bits": 1666.0033581,
+          "brier": 0.0978333135,
+          "bytes": {
+            "cold": 234,
+            "log": 234
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 2.857621009,
+          "task_brier": 0.074329148,
+          "tasks": 38,
+          "trials": 133
+        },
+        "static": {
+          "alerts": 84,
+          "bits": 455.2763721,
+          "brier": 0.0483603006,
+          "bytes": {
+            "cold": 138,
+            "log": 82,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 41,
+          "events": 583,
+          "first_hits": 40,
+          "hits": 40,
+          "misses": 1,
+          "task_bits": 0.484210749,
+          "task_brier": 0.0428481003,
+          "tasks": 38,
+          "trials": 133
+        }
+      },
+      "zlib": {
+        "cold": 203,
+        "log": 203
+      }
+    },
+    "mini": {
+      "directory": 756,
+      "entropy": {
+        "all": {
+          "bits": 5629.2498314,
+          "brier": 0.0018656651
+        },
+        "history": {
+          "bits": 1222.4065692,
+          "brier": 0.0016955941
+        },
+        "method": {
+          "bits": 1611.7851979,
+          "brier": 0.0016955941
+        }
+      },
+      "errors": 5,
+      "events": 2675,
+      "fixed": {
+        "cold": 1029,
+        "log": 1029
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 44,
+          "bits": 1345.1130251,
+          "brier": 0.0018873807,
+          "bytes": {
+            "cold": 312,
+            "log": 194,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.492480498,
+          "task_brier": 0.0026447682,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 42,
+          "bits": 1344.8774646,
+          "brier": 0.001886622,
+          "bytes": {
+            "cold": 372,
+            "log": 194,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.492501262,
+          "task_brier": 0.0026433951,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 45,
+          "bits": 1332.7848142,
+          "brier": 0.0018654036,
+          "bytes": {
+            "cold": 260,
+            "log": 192,
+            "seed": 68,
+            "uplink": 0
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 4,
+          "misses": 1,
+          "task_bits": 0.48776995,
+          "task_brier": 0.0026445986,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 39,
+          "bits": 1329.7789428,
+          "brier": 0.0018458307,
+          "bytes": {
+            "cold": 315,
+            "log": 192,
+            "seed": 67,
+            "uplink": 56
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.485815219,
+          "task_brier": 0.002603584,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 37,
+          "bits": 1329.7688273,
+          "brier": 0.0018446007,
+          "bytes": {
+            "cold": 367,
+            "log": 192,
+            "seed": 72,
+            "uplink": 103
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.48585388,
+          "task_brier": 0.002600833,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 39,
+          "bits": 1329.7195357,
+          "brier": 0.0018458188,
+          "bytes": {
+            "cold": 367,
+            "log": 192,
+            "seed": 70,
+            "uplink": 105
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.485832331,
+          "task_brier": 0.00260372,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 43,
+          "bits": 1328.611143,
+          "brier": 0.001862273,
+          "bytes": {
+            "cold": 258,
+            "log": 192,
+            "seed": 66,
+            "uplink": 0
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 4,
+          "misses": 1,
+          "task_bits": 0.485407885,
+          "task_brier": 0.0026414093,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 5661.2730001,
+          "brier": 0.0018977758,
+          "bytes": {
+            "cold": 733,
+            "log": 733
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 5,
+          "task_bits": 2.165828243,
+          "task_brier": 0.0027099273,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 56,
+          "bits": 1811.7886691,
+          "brier": 0.0020794286,
+          "bytes": {
+            "cold": 252,
+            "log": 252
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.637343598,
+          "task_brier": 0.0028711877,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 45,
+          "bits": 1391.7775324,
+          "brier": 0.0020079196,
+          "bytes": {
+            "cold": 200,
+            "log": 200
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.512989777,
+          "task_brier": 0.0027848849,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 38,
+          "bits": 1332.4818343,
+          "brier": 0.0018476937,
+          "bytes": {
+            "cold": 367,
+            "log": 192,
+            "seed": 72,
+            "uplink": 103
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.486556897,
+          "task_brier": 0.0026024064,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 44,
+          "bits": 1331.3322294,
+          "brier": 0.0018653938,
+          "bytes": {
+            "cold": 258,
+            "log": 192,
+            "seed": 66,
+            "uplink": 0
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 4,
+          "misses": 1,
+          "task_bits": 0.486115379,
+          "task_brier": 0.0026430131,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 45,
+          "bits": 1388.8713833,
+          "brier": 0.0020113448,
+          "bytes": {
+            "cold": 199,
+            "log": 199
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.512255822,
+          "task_brier": 0.0027866059,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 6521.6564766,
+          "brier": 0.0092834305,
+          "bytes": {
+            "cold": 841,
+            "log": 841
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 5,
+          "task_bits": 2.413349216,
+          "task_brier": 0.0122055359,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 28,
+          "bits": 1646.6517047,
+          "brier": 0.001901989,
+          "bytes": {
+            "cold": 297,
+            "log": 231,
+            "seed": 66,
+            "uplink": 0
+          },
+          "errors": 5,
+          "events": 2675,
+          "first_hits": 0,
+          "hits": 3,
+          "misses": 2,
+          "task_bits": 0.56868508,
+          "task_brier": 0.002737193,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 657,
+        "log": 657
+      }
+    },
+    "o4": {
+      "directory": 503,
+      "entropy": {
+        "all": {
+          "bits": 2834.4557673,
+          "brier": 0.0699381329
+        },
+        "history": {
+          "bits": 557.8527118,
+          "brier": 0.0321361622
+        },
+        "method": {
+          "bits": 773.2942592,
+          "brier": 0.0596940758
+        }
+      },
+      "errors": 97,
+      "events": 1282,
+      "fixed": {
+        "cold": 506,
+        "log": 506
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 109,
+          "bits": 727.3137814,
+          "brier": 0.0422142556,
+          "bytes": {
+            "cold": 248,
+            "log": 116,
+            "seed": 66,
+            "uplink": 66
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 11,
+          "misses": 86,
+          "task_bits": 0.540131834,
+          "task_brier": 0.0377750015,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 109,
+          "bits": 728.0076429,
+          "brier": 0.0423752352,
+          "bytes": {
+            "cold": 308,
+            "log": 117,
+            "seed": 67,
+            "uplink": 124
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 12,
+          "misses": 85,
+          "task_bits": 0.540683889,
+          "task_brier": 0.0379289944,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 113,
+          "bits": 704.6013991,
+          "brier": 0.0410254747,
+          "bytes": {
+            "cold": 196,
+            "log": 114,
+            "seed": 82,
+            "uplink": 0
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 10,
+          "misses": 87,
+          "task_bits": 0.523681146,
+          "task_brier": 0.036779497,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 111,
+          "bits": 708.9406628,
+          "brier": 0.0411927296,
+          "bytes": {
+            "cold": 265,
+            "log": 114,
+            "seed": 83,
+            "uplink": 68
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 11,
+          "misses": 86,
+          "task_bits": 0.52781825,
+          "task_brier": 0.0369226964,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 111,
+          "bits": 707.9561142,
+          "brier": 0.0412081243,
+          "bytes": {
+            "cold": 312,
+            "log": 114,
+            "seed": 83,
+            "uplink": 115
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 11,
+          "misses": 86,
+          "task_bits": 0.527159161,
+          "task_brier": 0.0369450713,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 110,
+          "bits": 708.3441223,
+          "brier": 0.04119412,
+          "bytes": {
+            "cold": 313,
+            "log": 114,
+            "seed": 85,
+            "uplink": 114
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 11,
+          "misses": 86,
+          "task_bits": 0.527447694,
+          "task_brier": 0.0369357517,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 113,
+          "bits": 700.9303532,
+          "brier": 0.0411212136,
+          "bytes": {
+            "cold": 202,
+            "log": 113,
+            "seed": 89,
+            "uplink": 0
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 10,
+          "misses": 87,
+          "task_bits": 0.521223469,
+          "task_brier": 0.0368612574,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 159,
+          "bits": 2862.0699049,
+          "brier": 0.0703017784,
+          "bytes": {
+            "cold": 383,
+            "log": 383
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 3,
+          "misses": 94,
+          "task_bits": 2.196096683,
+          "task_brier": 0.0637145933,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 152,
+          "bits": 962.462743,
+          "brier": 0.0619786646,
+          "bytes": {
+            "cold": 146,
+            "log": 146
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 5,
+          "misses": 92,
+          "task_bits": 0.707006087,
+          "task_brier": 0.05660746,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 115,
+          "bits": 764.9402461,
+          "brier": 0.0419853508,
+          "bytes": {
+            "cold": 121,
+            "log": 121
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 9,
+          "misses": 88,
+          "task_bits": 0.563800903,
+          "task_brier": 0.037588132,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 111,
+          "bits": 708.9443765,
+          "brier": 0.0412867606,
+          "bytes": {
+            "cold": 312,
+            "log": 114,
+            "seed": 83,
+            "uplink": 115
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 11,
+          "misses": 86,
+          "task_bits": 0.527391943,
+          "task_brier": 0.0370125772,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 113,
+          "bits": 701.7493387,
+          "brier": 0.0411958719,
+          "bytes": {
+            "cold": 202,
+            "log": 113,
+            "seed": 89,
+            "uplink": 0
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 10,
+          "misses": 87,
+          "task_bits": 0.5213453,
+          "task_brier": 0.036925632,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 115,
+          "bits": 764.1775462,
+          "brier": 0.0419691686,
+          "bytes": {
+            "cold": 121,
+            "log": 121
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 10,
+          "misses": 87,
+          "task_bits": 0.563710544,
+          "task_brier": 0.0375736279,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 2665.5833501,
+          "brier": 0.0531168477,
+          "bytes": {
+            "cold": 359,
+            "log": 359
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 2,
+          "misses": 95,
+          "task_bits": 2.113387313,
+          "task_brier": 0.0498069596,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 152,
+          "bits": 804.368437,
+          "brier": 0.0605318099,
+          "bytes": {
+            "cold": 215,
+            "log": 126,
+            "seed": 89,
+            "uplink": 0
+          },
+          "errors": 97,
+          "events": 1282,
+          "first_hits": 2,
+          "hits": 5,
+          "misses": 92,
+          "task_bits": 0.596152249,
+          "task_brier": 0.0552182365,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 443,
+        "log": 443
+      }
+    },
+    "o4-direct-no-user": {
+      "directory": 473,
+      "entropy": {
+        "all": {
+          "bits": 3497.2428444,
+          "brier": 0.0
+        },
+        "history": {
+          "bits": 934.5592967,
+          "brier": 0.0
+        },
+        "method": {
+          "bits": 1055.3169126,
+          "brier": 0.0
+        }
+      },
+      "errors": 0,
+      "events": 2194,
+      "fixed": {
+        "cold": 848,
+        "log": 848
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 7,
+          "bits": 1017.4152715,
+          "brier": 0.0001015689,
+          "bytes": {
+            "cold": 271,
+            "log": 153,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.418831074,
+          "task_brier": 8.55165e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 9,
+          "bits": 1023.6034476,
+          "brier": 0.0012354205,
+          "bytes": {
+            "cold": 332,
+            "log": 154,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.420485095,
+          "task_brier": 0.0007455249,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 12,
+          "bits": 1004.5510235,
+          "brier": 9.14585e-05,
+          "bytes": {
+            "cold": 207,
+            "log": 151,
+            "seed": 56,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.416226748,
+          "task_brier": 0.0001000362,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 5,
+          "bits": 1001.3536276,
+          "brier": 5.61082e-05,
+          "bytes": {
+            "cold": 269,
+            "log": 151,
+            "seed": 62,
+            "uplink": 56
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414151,
+          "task_brier": 5.96706e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 5,
+          "bits": 1001.1492081,
+          "brier": 5.25134e-05,
+          "bytes": {
+            "cold": 320,
+            "log": 151,
+            "seed": 66,
+            "uplink": 103
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414180136,
+          "task_brier": 5.44189e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 5,
+          "bits": 1000.6869351,
+          "brier": 5.80035e-05,
+          "bytes": {
+            "cold": 317,
+            "log": 151,
+            "seed": 61,
+            "uplink": 105
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.41388916,
+          "task_brier": 6.10277e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 4,
+          "bits": 999.6956515,
+          "brier": 5.25039e-05,
+          "bytes": {
+            "cold": 211,
+            "log": 150,
+            "seed": 61,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.413470593,
+          "task_brier": 5.56643e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 3527.82513,
+          "brier": 3.77801e-05,
+          "bytes": {
+            "cold": 467,
+            "log": 467
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 1.829507778,
+          "task_brier": 2.23997e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 29,
+          "bits": 1233.4224539,
+          "brier": 0.0003533953,
+          "bytes": {
+            "cold": 180,
+            "log": 180
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.519935947,
+          "task_brier": 0.0003743026,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 18,
+          "bits": 1054.568403,
+          "brier": 0.0002204455,
+          "bytes": {
+            "cold": 157,
+            "log": 157
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.438672763,
+          "task_brier": 0.0002219777,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 5,
+          "bits": 1003.4763973,
+          "brier": 5.72778e-05,
+          "bytes": {
+            "cold": 320,
+            "log": 151,
+            "seed": 66,
+            "uplink": 103
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.414919128,
+          "task_brier": 5.73293e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 5,
+          "bits": 1002.0218566,
+          "brier": 5.66646e-05,
+          "bytes": {
+            "cold": 212,
+            "log": 151,
+            "seed": 61,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.41420915,
+          "task_brier": 5.82232e-05,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 18,
+          "bits": 1052.3115118,
+          "brier": 0.0002201463,
+          "bytes": {
+            "cold": 157,
+            "log": 157
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.437972228,
+          "task_brier": 0.0002216594,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 4321.6777286,
+          "brier": 0.0084234337,
+          "bytes": {
+            "cold": 566,
+            "log": 566
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 2.073335205,
+          "task_brier": 0.0099790567,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 24,
+          "bits": 1088.8632853,
+          "brier": 7.07458e-05,
+          "bytes": {
+            "cold": 223,
+            "log": 162,
+            "seed": 61,
+            "uplink": 0
+          },
+          "errors": 0,
+          "events": 2194,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 0,
+          "task_bits": 0.449162018,
+          "task_brier": 7.94845e-05,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 476,
+        "log": 476
+      }
+    },
+    "o4-direct-no-user-op": {
+      "directory": 407,
+      "entropy": {
+        "all": {
+          "bits": 2006.9480055,
+          "brier": 0.000759301
+        },
+        "history": {
+          "bits": 311.6972406,
+          "brier": 0.0007585406
+        },
+        "method": {
+          "bits": 337.8825844,
+          "brier": 0.0007588584
+        }
+      },
+      "errors": 1,
+      "events": 1316,
+      "fixed": {
+        "cold": 519,
+        "log": 519
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 8,
+          "bits": 387.4475,
+          "brier": 0.0009323602,
+          "bytes": {
+            "cold": 192,
+            "log": 74,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.276520553,
+          "task_brier": 0.0009977315,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 16,
+          "bits": 391.9006121,
+          "brier": 0.0028502731,
+          "bytes": {
+            "cold": 253,
+            "log": 75,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.278042105,
+          "task_brier": 0.0022786806,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 11,
+          "bits": 379.3206443,
+          "brier": 0.0009046386,
+          "bytes": {
+            "cold": 128,
+            "log": 73,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.272602758,
+          "task_brier": 0.0009906288,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 5,
+          "bits": 372.8859989,
+          "brier": 0.0008491095,
+          "bytes": {
+            "cold": 191,
+            "log": 72,
+            "seed": 63,
+            "uplink": 56
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.268293312,
+          "task_brier": 0.0009423999,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 5,
+          "bits": 372.9453715,
+          "brier": 0.0008494798,
+          "bytes": {
+            "cold": 237,
+            "log": 72,
+            "seed": 62,
+            "uplink": 103
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.268280567,
+          "task_brier": 0.0009423847,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 6,
+          "bits": 372.3174424,
+          "brier": 0.000854585,
+          "bytes": {
+            "cold": 240,
+            "log": 72,
+            "seed": 63,
+            "uplink": 105
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.26767396,
+          "task_brier": 0.000946018,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 6,
+          "bits": 372.62289,
+          "brier": 0.0008476948,
+          "bytes": {
+            "cold": 127,
+            "log": 72,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.267644291,
+          "task_brier": 0.000943927,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 2034.7245538,
+          "brier": 0.0008226756,
+          "bytes": {
+            "cold": 280,
+            "log": 280
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 1.603281407,
+          "task_brier": 0.0009045934,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 28,
+          "bits": 504.1642945,
+          "brier": 0.0013338478,
+          "bytes": {
+            "cold": 89,
+            "log": 89
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.363877737,
+          "task_brier": 0.0014073503,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 16,
+          "bits": 423.6214485,
+          "brier": 0.001129891,
+          "bytes": {
+            "cold": 78,
+            "log": 78
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.303524949,
+          "task_brier": 0.0012034981,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 5,
+          "bits": 374.4792479,
+          "brier": 0.0008567503,
+          "bytes": {
+            "cold": 237,
+            "log": 72,
+            "seed": 62,
+            "uplink": 103
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.269004378,
+          "task_brier": 0.0009473185,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 7,
+          "bits": 374.1358567,
+          "brier": 0.0008538919,
+          "bytes": {
+            "cold": 127,
+            "log": 72,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.268358819,
+          "task_brier": 0.0009481719,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 16,
+          "bits": 422.1066651,
+          "brier": 0.0011313534,
+          "bytes": {
+            "cold": 78,
+            "log": 78
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.302830503,
+          "task_brier": 0.0012043295,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 2365.3206978,
+          "brier": 0.0119290384,
+          "bytes": {
+            "cold": 321,
+            "log": 321
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 1.854782925,
+          "task_brier": 0.0126901775,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 23,
+          "bits": 381.1756255,
+          "brier": 0.000831466,
+          "bytes": {
+            "cold": 128,
+            "log": 73,
+            "seed": 55,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 1316,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.275892572,
+          "task_brier": 0.000923865,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 322,
+        "log": 322
+      }
+    },
+    "o4-direct-op": {
+      "directory": 220,
+      "entropy": {
+        "all": {
+          "bits": 615.7832374,
+          "brier": 0.0648999459
+        },
+        "history": {
+          "bits": 96.3005099,
+          "brier": 0.0540506751
+        },
+        "method": {
+          "bits": 101.2487584,
+          "brier": 0.0567790331
+        }
+      },
+      "errors": 24,
+      "events": 344,
+      "fixed": {
+        "cold": 154,
+        "log": 154
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 87,
+          "bits": 155.7958919,
+          "brier": 0.0627462625,
+          "bytes": {
+            "cold": 163,
+            "log": 45,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.54587074,
+          "task_brier": 0.0926565161,
+          "tasks": 40,
+          "trials": 146
+        },
+        "AB": {
+          "alerts": 87,
+          "bits": 154.7673788,
+          "brier": 0.0627089192,
+          "bytes": {
+            "cold": 223,
+            "log": 45,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.543495066,
+          "task_brier": 0.0926309635,
+          "tasks": 40,
+          "trials": 146
+        },
+        "L": {
+          "alerts": 88,
+          "bits": 157.095788,
+          "brier": 0.0623941756,
+          "bytes": {
+            "cold": 103,
+            "log": 45,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.532334713,
+          "task_brier": 0.0895146479,
+          "tasks": 40,
+          "trials": 146
+        },
+        "LA": {
+          "alerts": 88,
+          "bits": 151.2335652,
+          "brier": 0.0618744809,
+          "bytes": {
+            "cold": 166,
+            "log": 44,
+            "seed": 66,
+            "uplink": 56
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.530270409,
+          "task_brier": 0.0908447382,
+          "tasks": 40,
+          "trials": 146
+        },
+        "LAB": {
+          "alerts": 88,
+          "bits": 150.5512825,
+          "brier": 0.0617816832,
+          "bytes": {
+            "cold": 217,
+            "log": 44,
+            "seed": 70,
+            "uplink": 103
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.528528582,
+          "task_brier": 0.0907338137,
+          "tasks": 40,
+          "trials": 146
+        },
+        "LBA": {
+          "alerts": 88,
+          "bits": 150.6120761,
+          "brier": 0.0618823599,
+          "bytes": {
+            "cold": 214,
+            "log": 44,
+            "seed": 65,
+            "uplink": 105
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.528991662,
+          "task_brier": 0.0908483804,
+          "tasks": 40,
+          "trials": 146
+        },
+        "LL": {
+          "alerts": 89,
+          "bits": 148.8082068,
+          "brier": 0.0614991277,
+          "bytes": {
+            "cold": 109,
+            "log": 44,
+            "seed": 65,
+            "uplink": 0
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.519143602,
+          "task_brier": 0.0897374047,
+          "tasks": 40,
+          "trials": 146
+        },
+        "global_KT": {
+          "alerts": 132,
+          "bits": 637.7064772,
+          "brier": 0.065569099,
+          "bytes": {
+            "cold": 105,
+            "log": 105
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 14,
+          "misses": 10,
+          "task_bits": 1.870083476,
+          "task_brier": 0.1041687277,
+          "tasks": 40,
+          "trials": 146
+        },
+        "method": {
+          "alerts": 100,
+          "bits": 227.7458466,
+          "brier": 0.0625284399,
+          "bytes": {
+            "cold": 54,
+            "log": 54
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 13,
+          "misses": 11,
+          "task_bits": 0.70832327,
+          "task_brier": 0.0897446389,
+          "tasks": 40,
+          "trials": 146
+        },
+        "mixed": {
+          "alerts": 95,
+          "bits": 193.7898217,
+          "brier": 0.0633301008,
+          "bytes": {
+            "cold": 50,
+            "log": 50
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.62212538,
+          "task_brier": 0.091345205,
+          "tasks": 40,
+          "trials": 146
+        },
+        "mixed_LAB": {
+          "alerts": 89,
+          "bits": 152.2807343,
+          "brier": 0.0617159409,
+          "bytes": {
+            "cold": 218,
+            "log": 45,
+            "seed": 70,
+            "uplink": 103
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.533178653,
+          "task_brier": 0.0907017156,
+          "tasks": 40,
+          "trials": 146
+        },
+        "mixed_LL": {
+          "alerts": 90,
+          "bits": 150.5364594,
+          "brier": 0.0614398389,
+          "bytes": {
+            "cold": 109,
+            "log": 44,
+            "seed": 65,
+            "uplink": 0
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.523782233,
+          "task_brier": 0.0897044977,
+          "tasks": 40,
+          "trials": 146
+        },
+        "online": {
+          "alerts": 95,
+          "bits": 192.0609764,
+          "brier": 0.0632985311,
+          "bytes": {
+            "cold": 50,
+            "log": 50
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 12,
+          "misses": 12,
+          "task_bits": 0.617015114,
+          "task_brier": 0.0913079477,
+          "tasks": 40,
+          "trials": 146
+        },
+        "repeat": {
+          "alerts": 146,
+          "bits": 898.339024,
+          "brier": 0.0735736328,
+          "bytes": {
+            "cold": 138,
+            "log": 138
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 15,
+          "misses": 9,
+          "task_bits": 2.671275964,
+          "task_brier": 0.1042243928,
+          "tasks": 40,
+          "trials": 146
+        },
+        "static": {
+          "alerts": 76,
+          "bits": 137.6864808,
+          "brier": 0.0596299884,
+          "bytes": {
+            "cold": 108,
+            "log": 43,
+            "seed": 65,
+            "uplink": 0
+          },
+          "errors": 24,
+          "events": 344,
+          "first_hits": 15,
+          "hits": 13,
+          "misses": 11,
+          "task_bits": 0.483842614,
+          "task_brier": 0.0857102829,
+          "tasks": 40,
+          "trials": 146
+        }
+      },
+      "zlib": {
+        "cold": 149,
+        "log": 149
+      }
+    },
+    "o4-workflow-default": {
+      "directory": 205,
+      "entropy": {
+        "all": {
+          "bits": 1274.5799021,
+          "brier": 0.00153139
+        },
+        "history": {
+          "bits": 108.0660194,
+          "brier": 0.0015184049
+        },
+        "method": {
+          "bits": 127.7888267,
+          "brier": 0.0015185568
+        }
+      },
+      "errors": 1,
+      "events": 652,
+      "fixed": {
+        "cold": 270,
+        "log": 270
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 6,
+          "bits": 154.2531455,
+          "brier": 0.0017325813,
+          "bytes": {
+            "cold": 163,
+            "log": 45,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.209610349,
+          "task_brier": 0.0018411079,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 4,
+          "bits": 153.2659401,
+          "brier": 0.0017126067,
+          "bytes": {
+            "cold": 223,
+            "log": 45,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.208122287,
+          "task_brier": 0.0018262122,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 5,
+          "bits": 160.3916409,
+          "brier": 0.0017739557,
+          "bytes": {
+            "cold": 92,
+            "log": 46,
+            "seed": 46,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.215374384,
+          "task_brier": 0.001876408,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 4,
+          "bits": 153.1303813,
+          "brier": 0.0017061775,
+          "bytes": {
+            "cold": 157,
+            "log": 45,
+            "seed": 56,
+            "uplink": 56
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.207663432,
+          "task_brier": 0.0018215683,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 1,
+          "bits": 152.7174952,
+          "brier": 0.0016902832,
+          "bytes": {
+            "cold": 206,
+            "log": 45,
+            "seed": 58,
+            "uplink": 103
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.207022443,
+          "task_brier": 0.0018097057,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 3,
+          "bits": 152.6148429,
+          "brier": 0.0017062822,
+          "bytes": {
+            "cold": 209,
+            "log": 45,
+            "seed": 59,
+            "uplink": 105
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.206779428,
+          "task_brier": 0.0018216817,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 1,
+          "bits": 152.9939486,
+          "brier": 0.0017013594,
+          "bytes": {
+            "cold": 93,
+            "log": 45,
+            "seed": 48,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.206565764,
+          "task_brier": 0.0018184465,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 3,
+          "bits": 1299.3281919,
+          "brier": 0.0016653189,
+          "bytes": {
+            "cold": 188,
+            "log": 188
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 1.932783362,
+          "task_brier": 0.001810775,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 27,
+          "bits": 264.4772068,
+          "brier": 0.0025814441,
+          "bytes": {
+            "cold": 59,
+            "log": 59
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.360618869,
+          "task_brier": 0.0025914697,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 15,
+          "bits": 199.9825338,
+          "brier": 0.0022437505,
+          "bytes": {
+            "cold": 51,
+            "log": 51
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.272906296,
+          "task_brier": 0.0023256414,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 2,
+          "bits": 154.6051999,
+          "brier": 0.001705223,
+          "bytes": {
+            "cold": 206,
+            "log": 45,
+            "seed": 58,
+            "uplink": 103
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.209889757,
+          "task_brier": 0.0018251456,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 2,
+          "bits": 154.8798041,
+          "brier": 0.0017167875,
+          "bytes": {
+            "cold": 93,
+            "log": 45,
+            "seed": 48,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.209401487,
+          "task_brier": 0.0018342361,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 15,
+          "bits": 198.098417,
+          "brier": 0.0022214957,
+          "bytes": {
+            "cold": 50,
+            "log": 50
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.269788023,
+          "task_brier": 0.0023013289,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 1570.2472918,
+          "brier": 0.0181377097,
+          "bytes": {
+            "cold": 222,
+            "log": 222
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 2.403947605,
+          "task_brier": 0.0185097141,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 0,
+          "bits": 157.5814365,
+          "brier": 0.0015733467,
+          "bytes": {
+            "cold": 93,
+            "log": 45,
+            "seed": 48,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 652,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.21180184,
+          "task_brier": 0.0016905157,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 163,
+        "log": 163
+      }
+    },
+    "o4-workflow-no-user": {
+      "directory": 513,
+      "entropy": {
+        "all": {
+          "bits": 3259.313808,
+          "brier": 0.0004432623
+        },
+        "history": {
+          "bits": 1032.7112664,
+          "brier": 0.0004394639
+        },
+        "method": {
+          "bits": 1094.7116023,
+          "brier": 0.0004415392
+        }
+      },
+      "errors": 1,
+      "events": 2255,
+      "fixed": {
+        "cold": 871,
+        "log": 871
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 8,
+          "bits": 1116.2854668,
+          "brier": 0.0005490429,
+          "bytes": {
+            "cold": 283,
+            "log": 165,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.4883414,
+          "task_brier": 0.0003616281,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 10,
+          "bits": 1122.7157962,
+          "brier": 0.0015976783,
+          "bytes": {
+            "cold": 344,
+            "log": 166,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.490144245,
+          "task_brier": 0.0009249385,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 5,
+          "bits": 1107.7842293,
+          "brier": 0.0005172824,
+          "bytes": {
+            "cold": 218,
+            "log": 164,
+            "seed": 54,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.488978393,
+          "task_brier": 0.0003560313,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 4,
+          "bits": 1100.0586502,
+          "brier": 0.0004984752,
+          "bytes": {
+            "cold": 280,
+            "log": 163,
+            "seed": 61,
+            "uplink": 56
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.48409553,
+          "task_brier": 0.0003292236,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 3,
+          "bits": 1100.1758794,
+          "brier": 0.0004960821,
+          "bytes": {
+            "cold": 329,
+            "log": 163,
+            "seed": 63,
+            "uplink": 103
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.484310047,
+          "task_brier": 0.0003241977,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 4,
+          "bits": 1100.0125284,
+          "brier": 0.0004998251,
+          "bytes": {
+            "cold": 331,
+            "log": 163,
+            "seed": 63,
+            "uplink": 105
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.484167448,
+          "task_brier": 0.0003300967,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 5,
+          "bits": 1100.5811824,
+          "brier": 0.0005049198,
+          "bytes": {
+            "cold": 223,
+            "log": 163,
+            "seed": 60,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.484819759,
+          "task_brier": 0.0003384499,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 3289.4845782,
+          "brier": 0.0004804543,
+          "bytes": {
+            "cold": 437,
+            "log": 437
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 1.599365853,
+          "task_brier": 0.000292443,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 23,
+          "bits": 1266.6181568,
+          "brier": 0.0007856139,
+          "bytes": {
+            "cold": 184,
+            "log": 184
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.557922073,
+          "task_brier": 0.0006001038,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 13,
+          "bits": 1154.6454185,
+          "brier": 0.0006709027,
+          "bytes": {
+            "cold": 170,
+            "log": 170
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.50628051,
+          "task_brier": 0.0004827788,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 3,
+          "bits": 1102.6272595,
+          "brier": 0.000501082,
+          "bytes": {
+            "cold": 329,
+            "log": 163,
+            "seed": 63,
+            "uplink": 103
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.485018566,
+          "task_brier": 0.0003270412,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 6,
+          "bits": 1103.0124306,
+          "brier": 0.0005093169,
+          "bytes": {
+            "cold": 223,
+            "log": 163,
+            "seed": 60,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.485507933,
+          "task_brier": 0.000340975,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 13,
+          "bits": 1152.2049516,
+          "brier": 0.0006701598,
+          "bytes": {
+            "cold": 170,
+            "log": 170
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.505589492,
+          "task_brier": 0.0004822118,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 4341.8295668,
+          "brier": 0.0082560019,
+          "bytes": {
+            "cold": 568,
+            "log": 568
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 2.054931478,
+          "task_brier": 0.0093468718,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 14,
+          "bits": 1127.4249944,
+          "brier": 0.0004880447,
+          "bytes": {
+            "cold": 226,
+            "log": 166,
+            "seed": 60,
+            "uplink": 0
+          },
+          "errors": 1,
+          "events": 2255,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 1,
+          "task_bits": 0.500932171,
+          "task_brier": 0.000324976,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 507,
+        "log": 507
+      }
+    },
+    "o4-workflow-no-user-op": {
+      "directory": 384,
+      "entropy": {
+        "all": {
+          "bits": 1688.6495413,
+          "brier": 0.0015515866
+        },
+        "history": {
+          "bits": 452.7221838,
+          "brier": 0.0015491224
+        },
+        "method": {
+          "bits": 471.1011567,
+          "brier": 0.0015504002
+        }
+      },
+      "errors": 2,
+      "events": 1287,
+      "fixed": {
+        "cold": 508,
+        "log": 508
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 9,
+          "bits": 522.3328217,
+          "brier": 0.0017106498,
+          "bytes": {
+            "cold": 209,
+            "log": 91,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.413567731,
+          "task_brier": 0.0012024229,
+          "tasks": 40,
+          "trials": 160
+        },
+        "AB": {
+          "alerts": 14,
+          "bits": 526.5429946,
+          "brier": 0.0035122506,
+          "bytes": {
+            "cold": 269,
+            "log": 91,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.416055635,
+          "task_brier": 0.0024995457,
+          "tasks": 40,
+          "trials": 160
+        },
+        "L": {
+          "alerts": 10,
+          "bits": 525.8039689,
+          "brier": 0.0017407956,
+          "bytes": {
+            "cold": 137,
+            "log": 91,
+            "seed": 46,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.414944479,
+          "task_brier": 0.0012230447,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LA": {
+          "alerts": 3,
+          "bits": 507.4869763,
+          "brier": 0.0016272538,
+          "bytes": {
+            "cold": 205,
+            "log": 89,
+            "seed": 60,
+            "uplink": 56
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.404787145,
+          "task_brier": 0.0011424595,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LAB": {
+          "alerts": 2,
+          "bits": 506.0214066,
+          "brier": 0.0016261405,
+          "bytes": {
+            "cold": 254,
+            "log": 89,
+            "seed": 62,
+            "uplink": 103
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.403950667,
+          "task_brier": 0.0011417162,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LBA": {
+          "alerts": 4,
+          "bits": 506.6731352,
+          "brier": 0.001631883,
+          "bytes": {
+            "cold": 256,
+            "log": 89,
+            "seed": 62,
+            "uplink": 105
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.404274061,
+          "task_brier": 0.0011457947,
+          "tasks": 40,
+          "trials": 160
+        },
+        "LL": {
+          "alerts": 4,
+          "bits": 508.921991,
+          "brier": 0.0016418086,
+          "bytes": {
+            "cold": 138,
+            "log": 89,
+            "seed": 49,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.40536011,
+          "task_brier": 0.0011523325,
+          "tasks": 40,
+          "trials": 160
+        },
+        "global_KT": {
+          "alerts": 1,
+          "bits": 1716.2916992,
+          "brier": 0.0016162022,
+          "bytes": {
+            "cold": 240,
+            "log": 240
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 1.350986864,
+          "task_brier": 0.0011324803,
+          "tasks": 40,
+          "trials": 160
+        },
+        "method": {
+          "alerts": 25,
+          "bits": 618.3639927,
+          "brier": 0.002089742,
+          "bytes": {
+            "cold": 103,
+            "log": 103
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.47957145,
+          "task_brier": 0.0015036954,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed": {
+          "alerts": 16,
+          "bits": 556.0235414,
+          "brier": 0.0019148958,
+          "bytes": {
+            "cold": 95,
+            "log": 95
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.432888967,
+          "task_brier": 0.0013534088,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LAB": {
+          "alerts": 2,
+          "bits": 507.5663751,
+          "brier": 0.0016354213,
+          "bytes": {
+            "cold": 254,
+            "log": 89,
+            "seed": 62,
+            "uplink": 103
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.404948728,
+          "task_brier": 0.0011484133,
+          "tasks": 40,
+          "trials": 160
+        },
+        "mixed_LL": {
+          "alerts": 5,
+          "bits": 510.0465853,
+          "brier": 0.0016495723,
+          "bytes": {
+            "cold": 138,
+            "log": 89,
+            "seed": 49,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.406133796,
+          "task_brier": 0.0011579532,
+          "tasks": 40,
+          "trials": 160
+        },
+        "online": {
+          "alerts": 16,
+          "bits": 554.9080165,
+          "brier": 0.0019058677,
+          "bytes": {
+            "cold": 95,
+            "log": 95
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.432126689,
+          "task_brier": 0.0013468849,
+          "tasks": 40,
+          "trials": 160
+        },
+        "repeat": {
+          "alerts": 160,
+          "bits": 2434.9407337,
+          "brier": 0.0121614828,
+          "bytes": {
+            "cold": 330,
+            "log": 330
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 1.967885261,
+          "task_brier": 0.0121723031,
+          "tasks": 40,
+          "trials": 160
+        },
+        "static": {
+          "alerts": 2,
+          "bits": 496.7170813,
+          "brier": 0.0015963445,
+          "bytes": {
+            "cold": 137,
+            "log": 88,
+            "seed": 49,
+            "uplink": 0
+          },
+          "errors": 2,
+          "events": 1287,
+          "first_hits": 0,
+          "hits": 0,
+          "misses": 2,
+          "task_bits": 0.400351465,
+          "task_brier": 0.0011196243,
+          "tasks": 40,
+          "trials": 160
+        }
+      },
+      "zlib": {
+        "cold": 308,
+        "log": 308
+      }
+    },
+    "o4-workflow-op": {
+      "directory": 177,
+      "entropy": {
+        "all": {
+          "bits": 382.6787404,
+          "brier": 0.0261006151
+        },
+        "history": {
+          "bits": 25.5999401,
+          "brier": 0.0190418952
+        },
+        "method": {
+          "bits": 26.5750611,
+          "brier": 0.0191652052
+        }
+      },
+      "errors": 7,
+      "events": 261,
+      "fixed": {
+        "cold": 123,
+        "log": 123
+      },
+      "histogram": 34,
+      "models": {
+        "A": {
+          "alerts": 32,
+          "bits": 69.6790247,
+          "brier": 0.0258135275,
+          "bytes": {
+            "cold": 152,
+            "log": 34,
+            "seed": 59,
+            "uplink": 59
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.314783039,
+          "task_brier": 0.0446838119,
+          "tasks": 36,
+          "trials": 134
+        },
+        "AB": {
+          "alerts": 32,
+          "bits": 68.21278,
+          "brier": 0.0257628371,
+          "bytes": {
+            "cold": 212,
+            "log": 34,
+            "seed": 66,
+            "uplink": 112
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.309975007,
+          "task_brier": 0.0446412642,
+          "tasks": 36,
+          "trials": 134
+        },
+        "L": {
+          "alerts": 38,
+          "bits": 75.9464927,
+          "brier": 0.0250305589,
+          "bytes": {
+            "cold": 87,
+            "log": 35,
+            "seed": 52,
+            "uplink": 0
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.322415372,
+          "task_brier": 0.0411294216,
+          "tasks": 36,
+          "trials": 134
+        },
+        "LA": {
+          "alerts": 33,
+          "bits": 67.9530862,
+          "brier": 0.0254506352,
+          "bytes": {
+            "cold": 153,
+            "log": 34,
+            "seed": 63,
+            "uplink": 56
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.306739856,
+          "task_brier": 0.0438177235,
+          "tasks": 36,
+          "trials": 134
+        },
+        "LAB": {
+          "alerts": 33,
+          "bits": 66.9612836,
+          "brier": 0.0253753861,
+          "bytes": {
+            "cold": 204,
+            "log": 34,
+            "seed": 67,
+            "uplink": 103
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.303457733,
+          "task_brier": 0.0437169387,
+          "tasks": 36,
+          "trials": 134
+        },
+        "LBA": {
+          "alerts": 33,
+          "bits": 66.8655554,
+          "brier": 0.0254506269,
+          "bytes": {
+            "cold": 205,
+            "log": 34,
+            "seed": 66,
+            "uplink": 105
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.303275618,
+          "task_brier": 0.0438174698,
+          "tasks": 36,
+          "trials": 134
+        },
+        "LL": {
+          "alerts": 37,
+          "bits": 63.9131444,
+          "brier": 0.025198204,
+          "bytes": {
+            "cold": 92,
+            "log": 34,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.291412268,
+          "task_brier": 0.0430113722,
+          "tasks": 36,
+          "trials": 134
+        },
+        "global_KT": {
+          "alerts": 32,
+          "bits": 403.4925909,
+          "brier": 0.0267069096,
+          "bytes": {
+            "cold": 76,
+            "log": 76
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 1,
+          "misses": 6,
+          "task_bits": 1.542963221,
+          "task_brier": 0.0585886504,
+          "tasks": 36,
+          "trials": 134
+        },
+        "method": {
+          "alerts": 52,
+          "bits": 136.8300917,
+          "brier": 0.0261937618,
+          "bytes": {
+            "cold": 43,
+            "log": 43
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.540135363,
+          "task_brier": 0.0434741619,
+          "tasks": 36,
+          "trials": 134
+        },
+        "mixed": {
+          "alerts": 42,
+          "bits": 103.9936884,
+          "brier": 0.0270266226,
+          "bytes": {
+            "cold": 39,
+            "log": 39
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.414613186,
+          "task_brier": 0.0425566243,
+          "tasks": 36,
+          "trials": 134
+        },
+        "mixed_LAB": {
+          "alerts": 33,
+          "bits": 68.6600696,
+          "brier": 0.0254471582,
+          "bytes": {
+            "cold": 204,
+            "log": 34,
+            "seed": 67,
+            "uplink": 103
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.309142069,
+          "task_brier": 0.0437921248,
+          "tasks": 36,
+          "trials": 134
+        },
+        "mixed_LL": {
+          "alerts": 38,
+          "bits": 65.6206377,
+          "brier": 0.0252649746,
+          "bytes": {
+            "cold": 92,
+            "log": 34,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.297124417,
+          "task_brier": 0.0430814295,
+          "tasks": 36,
+          "trials": 134
+        },
+        "online": {
+          "alerts": 42,
+          "bits": 102.2977832,
+          "brier": 0.0269779315,
+          "bytes": {
+            "cold": 38,
+            "log": 38
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.40923733,
+          "task_brier": 0.0425141482,
+          "tasks": 36,
+          "trials": 134
+        },
+        "repeat": {
+          "alerts": 134,
+          "bits": 704.3953474,
+          "brier": 0.0404771461,
+          "bytes": {
+            "cold": 114,
+            "log": 114
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 2.725969059,
+          "task_brier": 0.0650070068,
+          "tasks": 36,
+          "trials": 134
+        },
+        "static": {
+          "alerts": 29,
+          "bits": 51.7966829,
+          "brier": 0.0227857362,
+          "bytes": {
+            "cold": 90,
+            "log": 32,
+            "seed": 58,
+            "uplink": 0
+          },
+          "errors": 7,
+          "events": 261,
+          "first_hits": 5,
+          "hits": 5,
+          "misses": 2,
+          "task_bits": 0.27797854,
+          "task_brier": 0.0477990281,
+          "tasks": 36,
+          "trials": 134
+        }
+      },
+      "zlib": {
+        "cold": 110,
+        "log": 110
+      }
+    }
+  }
+}
