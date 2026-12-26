@@ -6,7 +6,7 @@
 
 | 问题 | 证据 | 本轮结论 |
 |---|---|---|
-| GPT 能否直接读写权重 | [文献核查](literature.md)与[公开实验复核](reproduction/README.md) | 已复算 8,000 项公开判分与 130,188 个被修改的 BF16 槽位，未重新生成 Qwen 输出。数据与前向预算至关重要 |
+| GPT 能否直接读写权重 | [文献核查](literature.md)与[公开实验复核](reproduction/README.md) | 已在 Qwen 两个真实 BF16 张量重放并恢复 130,188 次修改，重算 8,000 个公开判分。拟合半数已知列后，对其余列的相对误差中位数约 0.24%、0.31%。未重新生成答案或复跑 Agent 搜索 |
 | 解析结构如何传到动作 | [六接口与同目标训练消融](neuron.md) | 先核对缓存表、后验、合法掩码与动作分数。原始重置参数改变后若不重建表，推理保持不变。对齐的 147 参数直接解在独立环境假设下的 J 低于同目标 Adam 0.03465 |
 | 已知表示损伤可否修复 | [保护性线性更新](reproduction/e6_projection.json) | 在注入的增益故障中恢复了大部分隐层输出，但两个环境给出的全局目标改变方向相反。无法据此认定真实模型存在该故障 |
 | 可否把提前终止写入静态权重 | [公共及单独偏置](native_e6/README.zh.md)与[共享隐藏向量及整数证书](static_e6/README.md) | 不满足保护约束。共享向量在 4,096 个确认世界里产生 73 个实际可达违规。限定拟合样本和编辑族下，同一补丁最多同时触发 805 个合格节点中的 120 个 |
@@ -14,6 +14,22 @@
 | 能否减少重复计算并改善 J | [独立验证](neuron_evidence/fresh_confirmation.md) | 1,024 对同分布和观测压力世界，独立评价律 ΔJ 分别 +0.007350、+0.030683，尾损下降。缓存减少 CPU，提前提交降低任务内费用 |
 
 J 采用本仓 E6 有限任务定义，等于平均净回报减去 0.25 倍混合损失 CVaR95，再减去 0.01 倍平均合同调用数。原始回报已经计入模拟路径收费。全分支守卫会增加前向成本，预算敏感时应计入实际 CPU、延迟和验证时间。这里没有把 J 解释为完整 NDU 全局最优或资产收益率。
+
+## 参数能够解释多少差距
+
+**风险目标有时奖励放弃。** 在[有限状态图与混合 CVaR 证书](risk_e6/README.zh.md)的 64 个压力世界中，全部立即 STOP 即可得到最优 J=−0.01。若应用要求完成，停止不能充当有效提交。只比较 J 会错误奖励这类候选。
+
+在同分布独立模型的 64 个世界上，允许一切合法动作的最优 J 落在 [−0.007854626, −0.007854029]，固定神经终端的上限为 −0.084486242。[强制每条路径都提交](service_e6/README.zh.md)后，最优 J 落在 [−0.063449494, −0.063448551]。原 0.07663 差距约 72.55% 来自弃权选择，27.45% 来自允许重选终端标签。前者属于任务定义，后者给出改进 Belief 及双通道的参考尺度。固定终端的上限已经允许任意合法继续动作，单独编辑 147 个 Q 参数仍受它限制。这些界依赖已知有限模拟环境。它们不说明真实环境能获得相同收益。
+
+[冻结策略](service_e6/agent.py)不读未来事件。在另一批 64 对新世界中，它保证提交，但同分布独立环境的平均调用数增长 1.464。确定性后缀在两组下保留全部提交，逐世界保护条件零违规，独立环境 ΔJ 为 +0.011338 与 +0.039293。它只删去在下一次观测之前已能确定结局的中间动作。
+
+## 如何确认故障和修复
+
+| 问题 | 可以核验的事实 | 对改写决策的限制 |
+|---|---|---|
+| [First-Passage 和 Reset](operator_e6/README.md) | 矩阵指数和泊松均匀化分开核对方向通量、累计重置与终点占用。当前 E6 原表一致。6 种注入故障在受信记录下均恢复原决策 | 多组物理参数可对应同一张表。没有可信原件时拒绝猜测 raw |
+| [跨版本坐标](transfer_e6/README.md) | 7 个存档上，保持函数的隐藏位置与符号变化会令盲复制出现 11.50% 的局部动作错配，完整对齐后为 0 | 只保证等价的符号置换。跨独立训练模型要另行验证 |
+| [HIA 与原生 Runtime](https://github.com/TrillionniumFoundation/hepta-runtime/tree/1a303ddebba6c5b91fdbd8b186a25df36746d5d3/experiments/weight/wsp-3331bda-20261226) | 单一符号错误在 16 条不同输入下 147/147 定位，3,528 例同一行双错全拒绝。正交探针另恢复 126 个 F64 字，512 世界全部回到基线 | 人工注入、参考响应可得。正交设计下的一步全批梯度也能精确复原。无生产激活或通用最优保证 |
 
 ## 新增因果推理接口
 
@@ -50,6 +66,12 @@ settle_at_original_deadline(actions)
 ```sh
 python3 -B -m unittest discover -s reproduction
 python3 -B -m unittest discover -s static_e6
+python3 -B -m unittest discover -s transfer_e6
+python3 -B -m unittest discover -s operator_e6
+python3 -B risk_e6/tests.py
+python3 -B risk_e6/check.py
+python3 -B service_e6/tests.py
+python3 -B service_e6/check.py
 python3 -B neuron_evidence/experiment.py --smoke
 python3 -B neuron_evidence/guard.py --smoke
 python3 -B neuron_evidence/device.py
