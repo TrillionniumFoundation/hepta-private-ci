@@ -219,3 +219,42 @@ def enumerate_law(policies, inputs, policy, *, work, deadline, at_control=None):
             observed = outputs.get(leaf)
             leaves.append(dict(**spec, numerator_hex=hex(numerator),
                 image_hex=None if observed is None else observed["image_hex"],
+                call_index=None if observed is None else observed["call_index"],
+                output_evaluated=observed is not None))
+            total += numerator
+            positive += int(numerator > 0)
+        need(total == MASS_DENOMINATOR and positive == len(outputs)
+             and positive == work["calls_started"] == work["calls_returned"]
+             and work["network_attempted"] == work["network_returned"]
+             and work["aux_attempted"] == work["aux_returned"], "complete_law_account")
+        need(work["network_returned"]["linear_mac"]
+             == sum(ROUTE_MAC[specs[k]["route"]] if at_control is None else
+                    route_mac(at_control, specs[k]["route"], ROUTE_MAC) for k in outputs), "exact_unique_leaf_MAC")
+        work["positive_mass_leaves"], work["zero_mass_leaves"] = positive, 320 - positive
+        need(at_control is None or positive <= 270, "fixed_at_positive_support_cap")
+        result = dict(schema="hepta.canonical-single-path-law.v1", policy=policy,
+            at_mode=at_control, generation_profile=None if at_control is None else PROFILES[at_control],
+            denominator_hex=hex(MASS_DENOMINATOR), leaves=leaves,
+            nodes=[nodes[prefix] for prefix in sorted(nodes)],
+            positive_edges=len(traversed), frontier_items=len(queue),
+            old_full_tree_equivalence=None, original_hard_gates=None,
+            deterministic_frozen_operator_required=True,
+            conditional_ticket_uniformity="external_precondition_not_certified",
+            linear_MAC_units_only=True, total_physical_cost=None,
+            decoder_cost=None, prefix_network_caching=False)
+        aux.run("final_deadline", dict(integer_ops_reserved=1), lambda: None)
+        work["completed"] = True
+        return result
+    except BaseException as error:
+        if type(work) is dict and work.get("schema") == new_law_work()["schema"]:
+            if work.get("first_error") is None:
+                remember_error(work, error)
+            work["partial_law"] = dict(nodes=[nodes[k] for k in sorted(nodes)],
+                evaluated_leaves=[dict(**specs[k], **outputs[k]) for k in sorted(outputs)]
+                    if specs is not None else [],
+                frontier_processed=cursor, frontier_size=len(queue),
+                probability_normalization_proven=False)
+            work["failure_snapshot_work"] = dict(node_records=len(nodes),
+                leaf_records=len(outputs), integer_ops_reserved=4096,
+                new_network_calls=0, new_image_exports=0)
+        raise
