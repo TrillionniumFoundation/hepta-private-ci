@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.english384.saved-transport-budget.v1",
+  "limits": {
+    "H_seconds": 180,
+    "work_seconds": 140,
+    "final_seconds": 170,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "stdin_bytes": 65536,
+    "originals_bytes": 268435456,
+    "original_files": 4096,
+    "member_bytes": 16777216,
+    "original_manifest_bytes": 2097152,
+    "auxiliary_each_bytes": 65536,
+    "tar_part_bytes": 50331648,
+    "gzip_part_bytes": 51380224,
+    "parts": 9,
+    "gzip_total_bytes": 285212672,
+    "read_requested_bytes": 2147483648,
+    "read_calls": 32768,
+    "write_bytes": 301989888,
+    "write_calls": 32768,
+    "opens": 16384,
+    "stats": 100000,
+    "listings": 32,
+    "live_fds": 16,
+    "fsyncs": 64,
+    "gzip_feed_calls": 20000,
+    "inflate_calls": 32768,
+    "inflated_bytes": 285212672,
+    "map_bytes": 8388608,
+    "result_bytes": 4194304,
+    "manifest_bytes": 65536
+  },
+  "observed_scope": {
+    "source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+    "terminal_evidence_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+    "manifest": {
+      "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+      "bytes": 232415,
+      "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+    },
+    "manifest_members": 1979,
+    "run_files_including_manifest": 1980,
+    "run_raw_bytes": 13364883,
+    "largest_member": [
+      "RESULT.json",
+      {
+        "bytes": 1954816,
+        "sha256": "3b69728bdc001b3e2d92b5b421fd39103e886108f5cc8f1087e873250a35ddf5"
+      }
+    ],
+    "auxiliary_files": 2,
+    "auxiliary_actual_pins": {
+      "AUTH.reference.json": {
+        "bytes": 2423,
+        "sha256": "d6fbc9d0e276ed3fcd92bda59aab9cae99d64a86b0e38646a35820699721a113"
+      },
+      "MATERIALIZATION_RECEIPT.json": {
+        "bytes": 21273,
+        "sha256": "bf5b37b1276236989aafde1d112bf8afdc92bc39b56d1df924280f8938fc4a41"
+      }
+    },
+    "auxiliary_bytes_upper": 131072,
+    "logical_transport_members": 1982,
+    "original_total_bytes_upper": 13495955,
+    "one_tar_bytes_upper": 14848000,
+    "one_gzip_bytes_upper": 15896576,
+    "one_tar_under_48MiB": true,
+    "no_raw_member_values_parsed_except_manifest": true,
+    "actual_transport": null,
+    "auxiliary_observation_scope": "Whole-byte/pin observations reported by Root; these two raw members were not separately fetched by this author.",
+    "auxiliary_publications": {
+      "AUTH": "579e6d8a3a014bcd5380f8151bcf7b1e4981aa9d",
+      "materialization_receipt": "c1c116bfc6de7bfdb64705688600adb75a4041aa"
+    },
+    "auxiliary_bytes": 23696,
+    "original_total_bytes": 13388579,
+    "exact_single_tar_bytes": 14735360,
+    "exact_single_gzip_cap": 15783936,
+    "single_tar_under_48MiB": true
+  },
+  "general_static_bounds": {
+    "n": 4096,
+    "S": 268435456,
+    "block": 1048576,
+    "entry_bytes_upper": 272625664,
+    "max_entry_bytes": 16777728,
+    "nonfinal_entry_lower_strict": 33550848,
+    "part_count_max": 9,
+    "tar_total_upper": 272727031,
+    "gzip_total_upper_from_per_part_caps": 282164215,
+    "metadata_write_upper": 12648448,
+    "normal_open_upper": 12322,
+    "normal_read_call_upper": 25673,
+    "normal_requested_read_upper": 1120374638,
+    "normal_fsync_upper": 25,
+    "peak_explicit_owned_fds": 5
+  },
+  "count_scope": "Normal regular-file full-progress path. No transport/candidate/model execution performed by author. Short reads/writes and exceptional cleanup obey hard caps and may fail.",
+  "stages": [
+    "pinned manifest full read before writes",
+    "first full read of all original files including MF and two auxiliaries",
+    "second full read while streaming deterministic USTAR into gzip",
+    "full compressed readback and bounded streaming gunzip CRC/EOF/tar-SHA check",
+    "third full source read and complete original directory metadata/set comparison",
+    "create-only mapping/result/transport manifest full fsync/readback, all final close and H gates"
+  ],
+  "accounting_separation": {
+    "old_science_write_budget_unchanged": 268435456,
