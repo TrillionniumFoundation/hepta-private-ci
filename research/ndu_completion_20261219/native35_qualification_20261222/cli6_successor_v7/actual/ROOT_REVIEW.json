@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.root.cli7.actual-failure-review.v1",
+  "actual_passed": false,
+  "review_complete": true,
+  "H": {
+    "host": "rog",
+    "job_id": "1a2b0602144-d253-2bb46",
+    "request_digest": "ac50ee4ea842247dc63e56bf5988c79b1c178021a563b855fc9a947d2ec4a400",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "first_error": {
+    "message": "[Errno 2] No such file or directory: '/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1/x86_64-unknown-linux-gnu/ci-test/deps/codex_hepta_infer_core-2bf027ef2bfe15a2'",
+    "type": "FileNotFoundError"
+  },
+  "actual_original_cases": 0,
+  "Cargo_calls": 0,
+  "Owner_calls": 0,
+  "full_original_cache_before_after": {
+    "files": 2268,
+    "payload_bytes": 343508292,
+    "complete": true,
+    "full_pin_and_metadata_equal": true,
+    "fixed_alias_pair_guard_completed": true
+  },
+  "source_and_inputs_first_last_equal": true,
+  "compiler_full_before_after_equal": true,
+  "source_tree_after_complete": true,
+  "short_root": {
+    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v2",
+    "identity": [
+      66306,
+      47710550,
+      16832,
+      1000,
+      1000
+    ],
+    "created_empty": true,
+    "final_empty": true,
+    "retained": true
+  },
+  "missing_artifacts": [
+    {
+      "artifact": "codex-hepta-infer-core",
+      "message": "[Errno 2] No such file or directory: '/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1/x86_64-unknown-linux-gnu/ci-test/deps/codex_hepta_infer_core-2bf027ef2bfe15a2'",
+      "type": "FileNotFoundError"
+    },
+    {
+      "artifact": "codex-hepta-infer-worker-host",
+      "message": "[Errno 2] No such file or directory: '/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1/x86_64-unknown-linux-gnu/ci-test/deps/codex_hepta_infer_worker_host-cbbaf184d36f8d3c'",
+      "type": "FileNotFoundError"
+    },
+    {
+      "artifact": "codex-hepta-ndu",
+      "message": "[Errno 2] No such file or directory: '/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1/x86_64-unknown-linux-gnu/ci-test/deps/codex_hepta_ndu-ce0a5eeb1c5ae47f'",
+      "type": "FileNotFoundError"
+    }
+  ],
+  "actual_wall_seconds": 24.354065008,
+  "actual_IO": {
+    "read_bytes": 3658081417,
+    "read_calls": 57907,
+    "write_bytes": 129364,
+    "write_calls": 2
+  },
+  "artifact_recovery": null,
+  "CLI8": null,
+  "scope": "Cache isolation succeeded under the unchanged complete live guard. All three saved native29 artifacts are absent at their exact expected paths; no tests started and no absent artifact is accepted from historical evidence."
+}
