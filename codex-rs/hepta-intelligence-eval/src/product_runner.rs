@@ -1460,3 +1460,12 @@ pub use retained_inputs::ProductInputRetentionPolicyV1;
 pub use retained_inputs::ProductInputRetentionStorageV1;
 pub use retained_inputs::RetainedProductEvaluationInputsV1;
 pub use retained_inputs::RetainedProductTemporalEvaluationV1;
+
+#[path = "product_runner_result_codec.rs"]
+mod result_codec;
+#[path = "product_runner_result_retention.rs"]
+mod result_retention;
+pub use result_retention::ProductEvaluationResultDeliveryV2;
+pub use result_retention::ProductEvaluationRetentionPolicyV2;
+pub use result_retention::RetainedProductEvaluationV2;
+pub use result_retention::RetainedProductTemporalEvaluationV2;

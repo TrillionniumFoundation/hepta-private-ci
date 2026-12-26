@@ -597,3 +597,11 @@ pub use product_runner::ProductInputRetentionPolicyV1;
 pub use product_runner::ProductInputRetentionStorageV1;
 pub use product_runner::RetainedProductEvaluationInputsV1;
 pub use product_runner::RetainedProductTemporalEvaluationV1;
+
+mod product_evaluation_journal_v2;
+mod product_result_codec_io;
+
+pub use product_runner::ProductEvaluationResultDeliveryV2;
+pub use product_runner::ProductEvaluationRetentionPolicyV2;
+pub use product_runner::RetainedProductEvaluationV2;
+pub use product_runner::RetainedProductTemporalEvaluationV2;

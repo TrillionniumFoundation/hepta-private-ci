@@ -1128,3 +1128,6 @@ mod retained_input_codec_tests;
 mod retained_input_tests;
 #[path = "product_runner_strict_support_tests.rs"]
 mod strict_support_tests;
+
+#[path = "product_runner_result_codec_tests.rs"]
+mod result_codec;

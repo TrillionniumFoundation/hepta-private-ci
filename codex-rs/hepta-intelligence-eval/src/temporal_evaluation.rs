@@ -301,3 +301,8 @@ mod tests;
 #[path = "temporal_evaluation_strict_support.rs"]
 mod strict_support;
 pub(crate) use strict_support::evaluate_temporal_holdout_strict_support_v3;
+
+#[path = "temporal_evaluation_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_temporal_receipt;
+pub(crate) use result_codec::write_temporal_receipt;

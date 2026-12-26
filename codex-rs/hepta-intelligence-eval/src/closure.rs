@@ -1192,3 +1192,8 @@ pub(crate) fn original_holdout_commitment_bytes(
     }
     Ok(bytes)
 }
+
+#[path = "holdout_use_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_holdout_use_receipt;
+pub(crate) use result_codec::write_holdout_use_receipt;

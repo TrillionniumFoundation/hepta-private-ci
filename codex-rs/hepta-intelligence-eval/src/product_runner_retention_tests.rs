@@ -743,3 +743,6 @@ fn committed_authority_with_lost_ack_recovers_only_the_original_durable_phase() 
     }
     Ok(())
 }
+
+#[path = "product_runner_result_retention_tests.rs"]
+mod result_retention;

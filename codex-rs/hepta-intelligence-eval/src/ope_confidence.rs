@@ -323,3 +323,8 @@ mod tests;
 #[path = "ope_confidence_strict_support.rs"]
 mod strict_support;
 pub use strict_support::estimate_cluster_intervals_strict_support_v3;
+
+#[path = "ope_confidence_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_cluster_estimate;
+pub(crate) use result_codec::write_cluster_estimate;
