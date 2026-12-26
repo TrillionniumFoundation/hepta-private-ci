@@ -118,3 +118,13 @@ moment 使用 new_lower−old_upper / new_upper−old_lower。其余四项从精
 保存结果的 physical_controller_cost、loading_and_residency_cost、decoder_cost、full_physical_feasibility、optimality_claim，以及 native 的 selector/FFI/loading/external-ticket 定价，全部仍为 null。已有的 source-level comparison slots 和纳秒观察没有被填作这些未知价格。两个训练上下文的完整 law 覆盖也没有被称为 USPS 新块、P1078/C512 全域、部署 encoder 或泛化认证。
 
 原 v1 导入失败历史不改；本审只对上述固定 v2 实际原件出具结论，无新源码修复建议。
+
+## 审计附件与来源
+
+- [A] HIA_V2_SAVED_AUDIT.js：blob **24a347c5eb0e987d7928455ef89f4f5d580b040e**；终版 BigInt 校验器，输入仅四份原 JSON 文本。执行结果 HIA_V2_SAVED_AUDIT_RESULT.json：blob **23cdc6759b9a7f0895b3a45d84a7e9697f8c3840**。57,662 是审计断言数，不能写作 57,662 个模型/资格案例。
+- [R] HIA_V2_ACTUAL_READS.json：blob **c6fceb9c200972d34412b7a8cc2a4c7fd4849f3e**；三个实际文件首末 version/SHA、42 块、九个基线原片、九源首末读回与语义范围。
+- [N] at_hia_native.py **7b34e3fad6e0c6964f05c5d80e49f2e2ea1a5a0c**；at_hia_checks.py **261283320e66f8bdd295e570a921efe48cde7672**。
+- [F] at_profile_reward.py **a947f4f7e3ccd6955021f4164a966967d728e59d**；single_law_graph.py **36890c634adc6a8cb73dee40aae7ec5a1a620b31**；原 frozen source commit **a38532bdf31e1b756cf5bb02ad761929d08f1cb1**。
+- [C] canonical_reward_compare.py **3ecfb0a4782fa83c36b89698743d69d63706de7f**，完整原字 9228 B / f73961eea5684cf6fe8894d757860209d0d90b8e9be08ffcc74e600395938260。
+
+审计动作：只读原件、静态源阅读、保存整数 BigInt 复算与 immutable blob 留档；0 H / 0 model / 0 FFI / 0 exp / 0 log / 0 training / 0 host write / 0 ref mutation。
