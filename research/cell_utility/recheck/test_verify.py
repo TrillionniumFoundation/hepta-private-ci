@@ -23,3 +23,13 @@ a[b](bad)
         self.assertEqual(resolve_links("dir/x.md",text,{"test.md","dir/sub/a b"}),2)
         with self.assertRaises(ValueError):
             resolve_links("dir/x.md",text,{"dir/sub/a b"})
+
+    def test_indented_code(self):
+        doc = ("[real](ok.md)\n\n    x = 1\n    h[t-1](i)\n\n"
+               "[b](ok.md)\n\n\ta[b](c)")
+        self.assertEqual(resolve_links("a.md",doc,{"ok.md"}),2)
+        for doc in ("    a[b](c)\n\n[real](missing.md)",
+                    "ordinary line\n    [real](missing.md)",
+                    "- list\n    [real](missing.md)"):
+            with self.assertRaises(ValueError):
+                resolve_links("a.md",doc,set())

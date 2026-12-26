@@ -30,6 +30,10 @@ def resolve_links(filename,md,available):
     found = 0
     without_code = re.sub(r'(?ms)^```.*?^```[^\n]*','',md)
     without_code = re.sub(r'(?ms)^\$\$\s*$.*?^\$\$\s*$','',without_code)
+    # Standalone Markdown code paragraphs can contain array indexing followed by
+    # a function call. Retain indented continuations of ordinary prose and lists.
+    without_code = re.sub(r'(?m)(?:\A|(?<=\n\n))(?:(?: {4}|\t)[^\n]*(?:\n|\Z))+(?=\n|\Z)',
+                          '',without_code)
     for ref in re.findall(r'\]\(([^)\s]+)\)',without_code):
         u = urlsplit(ref)
         if u.scheme or u.netloc or not u.path:
