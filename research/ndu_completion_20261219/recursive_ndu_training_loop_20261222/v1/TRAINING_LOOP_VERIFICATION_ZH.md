@@ -255,3 +255,55 @@ argmax H = argmin_(w in K) (w-A^-1g)^T A(w-A^-1g)。             (T23)
 
 ## 9. 下一最小可运行 profile 与独立手算
 
+### 9.1 固定真问题
+
+一个Episode、两个隐藏世界w0/w1，root laws mu0=(1/2,1/2)、mu1=(3/4,1/4)。同一个actor在两law下执行。root先选L或R：耗1 point、逻辑时长1，把P从0改到+1/4或-1/4，保留确切游标、预算和paid/completion。之后只有固定Emit0→Emit1，分别耗1 head、逻辑时长1/4；成功paid=done=3，总used=(1,2)、held=(0,0)、remaining=(0,0)。本合成profile在两head之间只公开进度marker，完整world/outcome在terminal统一揭示；不是PEN逐side返回logits的真实filtration。
+
+point/head只是本profile的明确子账；critic、actor、特征、训练和验证的算术在独立work中记录，不把它们当免费物理计算，也不据此声称全成本不高于baseline。逻辑时长不是实测秒数，物理价格仍未知。
+
+另有root abstain：无操作，固定errors=(1,1)。它物理合法，但其右风险大于baseline，所以不在两个风险可行动作中。完整物理目录[L,R,abstain]被检查，训练菜单[L,R]是对此固定完整程序的精确风险筛选，不从预测risk做伪上界。
+
+固定外部terminal utility为g=1-(eL+eR)/2，P不改变该正确性标尺：
+L的两个world错误为(1,1),(1,0)；
+R为(0,1),(0,0)。
+baseline=L，因此两个law下R的左风险差=-1、右风险差=0。
+
+root及paid-pair option采用注册的离散递归：
+child_a(mu)=E_mu[Phi_(P_a)(g_a(world))]，
+V_a(mu)=Phi_0(child_a(mu))，
+Phi_P(y)=y+(1+P)(y²-y)/4。                                    (T24)
+[0,1]是不变盒；P in[-1,1]时导数在[1/2,3/2]，故单调且Lipschitz<=3/2。paid-pair的内部动作/费用明确，其B是本profile定义的整段离散算子；不能由逻辑时长推定成同一连续driver的精确流。没有Brownian、额外随机采样或真实模型。原始world表仅由离线目标/验证器使用，在线actor只读已允许的state及固定scores。
+
+在uniform参考law下density为2mu(world)。两个候选的资本根承诺都取baseline b=(1,mu(w0))；terminal承诺取(2mu(world),2mu(world)*1{world=w0})。其uniform条件均值恰b，且分别支配L/R的density-weighted错误。P、paid等执行字段不因资本重分配改变。这个已知两world的exact tower不等于真实任务风险已校准。
+
+真值手算：
+| law | child L | child R | V_L | V_R | V_R-V_L |
+|---|---:|---:|---:|---:|---:|
+| mu0 |27/128|93/128|11097/65536|44361/65536|2079/4096|
+| mu1 |27/256|151/256|21465/262144|138769/262144|14663/32768|
+
+### 9.2 零policy-evaluation残差并非最优
+
+对每个law，给critic(root,Lchild,Rchild)其精确值(V_L,childL,childR)。baseline L的全部评估残差严格0；actor仍选L。但完整可行root菜单的optimality residual分别为2079/4096、14663/32768，R严格更好。甚至连续最小例f=0、两个即时终端动作G0=0/G1=1也有同样现象：精确解action0的BSDE只给0，不给最优动作。缺的是policy improvement/最优性验证，不是再降低该policy的BSDE残差。
+
+### 9.3 非平凡 bootstrap 的一次critic与actor更新
+
+仅以mu0拟合，critic tuple顺序固定(root,Lchild,Rchild)，初值为(1/4,1/4,1/2)。baseline L的冻结Jacobi targets为
+(13/64,27/128,93/128)。
+half-squared training loss为451/16384；一步lr=1的tabular梯度更新到targets，旧target上的loss变0。但是在新critic上重算root Bellman evaluation residual为2215/65536，并非0。
+
+冻结新critic，Q=(11097/65536,44361/65536)。actor旧logits=(0,0)，tie顺序L。centered-Q targets=(-2079/8192,2079/8192)，half-squared loss=4322241/67108864；一步lr=1达到targets、选R，完整菜单selector gap从2079/4096降为0。这里是有界Q蒸馏，不声称直接优化了非线性神经参数目标。
+
+重新为每个law计算，不以真实oracle gain直接充当接受证据：
+E_A=|u_A-childL_mu|，E_B=|u_B-childR_mu|，
+rho0=2215/65536，
+F_baseline=rho0+(3/2)E_A，
+F_candidate=(3/2)E_selected。
+以Q_selected为candidate root预测、u_root为baseline预测，(T17)的lower gain为
+mu0:14417/32768，
+mu1:2513/32768，
+都严格正，均不大于上表真实gain。风险差为[-1,0]且全部物理门通过，才允许该新toy actor提交。
+
+控制组保持同一critic更新而跳过actor步：训练loss仍0，但选L、真实gain0；lower gain分别为-2215/32768、-12583/32768，严格门拒绝。另外两个固定输入在拟合前拒绝：删除P/精确执行状态的接口、以及把utility_scale改成2。它们不会被“模型误差默认0”救回。
+
+上述动态P和费用只是公开固定合成profile；实际实现/外部质量、神经生成器训练效果、全模态推广、运行性能和物理价格均未声称。真正可交付的是五个新固定输入、纯有理JS、完整失败前缀/工作帽以及Root审阅后唯一一次执行入口；旧7/81和8/98不调用。

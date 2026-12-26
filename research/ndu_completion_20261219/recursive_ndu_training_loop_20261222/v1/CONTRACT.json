@@ -1,0 +1,295 @@
+{
+  "schema": "hepta.recursive-training.contract.v1",
+  "status": "source_only_preexecution",
+  "subject": "Episode",
+  "comparison": {
+    "objective_id": "fixed-correctness-mean-v1",
+    "same_mu_required": true,
+    "baseline": "L",
+    "finite_laws": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "3/4",
+        "1/4"
+      ]
+    ],
+    "full_convex_U_solved": false,
+    "candidate_policy_shared_across_laws": true,
+    "independent_worst_value_difference_is_not_gain": true,
+    "unchanged_groups": [
+      "encoder",
+      "forward",
+      "decoder",
+      "P_coefficients",
+      "utility_driver",
+      "external_terminal"
+    ],
+    "physics": "Finite mathematical program; no physical pricing or real-task claim."
+  },
+  "variable_roles": {
+    "q": "Complete conditional joint law, including observation timing, outcome, failure and duration; simplex feasibility is not calibration or optimal control.",
+    "w": "Declared root policy mixture or instantaneous compute allocation; reveal timing and cost bound separately.",
+    "P": "Endogenous Episode preference state; immutable selected update coefficients during the run.",
+    "C": "Conditional density-weighted risk capital; not a learned risk score and not silently substituted for R_obs."
+  },
+  "state": {
+    "exact": [
+      "history_identity",
+      "per-output_cursor",
+      "P_in_this_profile",
+      "budget_used",
+      "budget_held",
+      "budget_remaining",
+      "paid_mask",
+      "completed_mask",
+      "global_clock",
+      "objective_revision",
+      "coefficient_revision",
+      "conditional_law_identity"
+    ],
+    "compressed": "Encoder/critic features only under policy-level lift and uniform complete-backup defect; otherwise full history or necessary belief.",
+    "observation": "Two hidden worlds; only declared progress/P/resource markers before terminal. No label or future outcome is an actor input.",
+    "domain_reject": "drop-P-state-alias is rejected before arithmetic/model-program enumeration."
+  },
+  "continuous_verification": {
+    "status": "Conditional analytic result only; no continuous solver execution.",
+    "assumptions": [
+      "same executable physical/risk feasible policy class",
+      "fixed or explicitly conditioned initial information",
+      "usual cadlag filtration and bounded stopping",
+      "full joint Markov state or justified history formulation",
+      "unique controlled forward law and scalar BSDE",
+      "complete martingale representation or explicit accounted orthogonal term",
+      "bounded linearization b/gamma and gamma>=-1; a<=L, L>=0",
+      "true stochastic exponential and required stopped integral uniform integrability",
+      "smooth critic for Ito and complete common domain",
+      "every terminal/failure boundary covered",
+      "policy-level two-way lift for full optimum; single-way bounds only covered class"
+    ],
+    "terminal_error": "epsilon_T",
+    "hamiltonian_error": "|H_true[v]-H_hat[v]|<=eta(t) for every action on the same domain",
+    "residual": "rho(t) bounds |v_t+sup H_hat[v]|; not a fitting loss",
+    "selector": "alpha(t) bounds sup H_hat-H_hat_selected on the same complete feasible menu",
+    "regret": "2 exp(LT) epsilon_T + integral exp(Lt) [2 rho + alpha + 2 eta] dt",
+    "impulse": {
+      "max_count": "N",
+      "monotone_lipschitz": "L_J",
+      "factor": "K_J=max(1,L_J)^N",
+      "all_action_upper": "M_hat v-v<=beta",
+      "selected_lower": "v-M_hat_selected v<=beta+alpha_J",
+      "true_approx_boundary": "|J-Jhat|<=eta_J",
+      "extra_regret": "K_J N exp(LT)(2 beta+alpha_J+2 eta_J)",
+      "continuous_and_terminal_terms_also_multiplied_by_K_J": true,
+      "global_clock_and_same_positive_transport": true,
+      "positive_duration_paid_head_end_J_counted": true,
+      "generic_QVI_residual_without_wait_stop_selector_is_insufficient": true
+    }
+  },
+  "finite_verification": {
+    "graph": "Nodewise finite DAG; max over complete structural child support including zero observed frequency.",
+    "model_error": "Delta_terminal=epsilon_model; Delta_s=d_s+L_s max_child Delta_child",
+    "critic_optimality": "rho_s=|u_s-max_a Bhat_s^a(u)|",
+    "selector": "alpha_s=max_a Bhat_s^a(u)-Bhat_s^sigma(u)",
+    "critic_errors": "E*_s=rho_s+L_s max E*child; Esigma_s=rho_s+alpha_s+L_s max Esigmachild; actual terminal errors initialize both.",
+    "regret": "Vtrue*-Vtrue_sigma<=2Delta+E*+Esigma",
+    "baseline_evaluation_error": "Epi_s=rho_pi_s+d_s+L_s max Epi_child when evaluated through an approximate backup.",
+    "adoption_gain": "vhat_sigma_mu-vhat_pi_mu-F_sigma_mu-F_pi_mu",
+    "signed_gain": "a_s+sum_i [m_i max(g_i,0)+M_i min(g_i,0)]",
+    "monotonicity_not_replaced_by_lipschitz": true,
+    "physical_and_risk_feasibility_not_relaxed_by_value_error": true
+  },
+  "risk": {
+    "terminal_errors_domain": "[0,1]",
+    "standalone_capital_tower": true,
+    "common_reference": "Uniform two-world reference; L_terminal=2*mu(world)",
+    "budget_by_law": [
+      [
+        "1",
+        "1/2"
+      ],
+      [
+        "1",
+        "3/4"
+      ]
+    ],
+    "terminal_capital_by_law": [
+      [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      [
+        [
+          "3/2",
+          "3/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ]
+    ],
+    "prediction_is_not_upper_bound": true,
+    "generic_model_buffer": "span(child risk)*TV plus terminal/representation/child errors; unknown error remains unknown.",
+    "acceptance": "Each same-mu per-output risk difference upper bound<=0; exact in this defined toy law."
+  },
+  "training": {
+    "input": "Frozen JSON ASCII string, <=4096 characters",
+    "critic_tuple_order": [
+      "root",
+      "Lchild",
+      "Rchild"
+    ],
+    "initial_critic": [
+      "1/4",
+      "1/4",
+      "1/2"
+    ],
+    "critic_training_law": "mu0",
+    "baseline_policy": "L",
+    "critic_rate": "1",
+    "critic_steps": 1,
+    "critic_targets": [
+      "13/64",
+      "27/128",
+      "93/128"
+    ],
+    "critic_loss": "Half squared error to frozen baseline-evaluation Jacobi targets; stop-gradient targets",
+    "recompute_after_update": true,
+    "actor_initial_logits": [
+      "0",
+      "0"
+    ],
+    "actor_target": "Centered Q from frozen updated critic on complete feasible menu [L,R]",
+    "actor_rate": "1 or fixed zero-step control",
+    "actor_steps_max": 1,
+    "tie_order": [
+      "L",
+      "R"
+    ],
+    "objective_scale": "1",
+    "changed_scale_rejected": true,
+    "candidate_submit": "All same-mu certified gains strictly positive, independent risk gates and exact resource state; otherwise retain baseline.",
+    "no_actual_training_yet": true
+  },
+  "finite_operator": {
+    "root_P": "0",
+    "P_after_L": "1/4",
+    "P_after_R": "-1/4",
+    "Phi": "y+(1+P)*(y*y-y)/4",
+    "method": "Explicit continuation-value backward recursion; not implicit backward Euler or an exact continuous flow.",
+    "terminal_G": "1-(errorL+errorR)/2",
+    "errors": {
+      "L": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "R": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "abstain": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "root_backup": "Phi_0(child_value)",
+    "child_backup": "sum_world mu_world*Phi_P(G_world)",
+    "common_value_box": [
+      "0",
+      "1"
+    ],
+    "global_lipschitz": "3/2",
+    "monotone": true,
+    "physical_menu": [
+      "L",
+      "R",
+      "abstain"
+    ],
+    "exact_risk_feasible_menu": [
+      "L",
+      "R"
+    ],
+    "logical_caps": {
+      "point": 1,
+      "head": 2
+    },
+    "event_sequence": "Refine selected output -> paid Emit0 -> paid Emit1 -> terminal reveal",
+    "final_success": {
+      "used": [
+        1,
+        2
+      ],
+      "held": [
+        0,
+        0
+      ],
+      "remaining": [
+        0,
+        0
+      ],
+      "paid": 3,
+      "done": 3,
+      "clock": "3/2"
+    },
+    "operation_cost_scope": "Point/head subledger only; mathematical fit/verification work separate. Unknown physical cost is not zero."
+  },
+  "executable_scope": {
+    "file": "recursive_training.js",
+    "api": "recursiveTrainingProfile(inputText)",
+    "return": "Bounded JSON-compatible result with rational strings",
+    "imports": false,
+    "io": false,
+    "clock": false,
+    "model": false,
+    "external_data": false,
+    "random": false,
+    "driver": "runFixedRecursiveTraining(api, fixturesText)",
+    "calls": 5,
+    "checks": 43,
+    "expected": {
+      "complete": 3,
+      "specified_rejects": 2,
+      "accepted_updates": 1
+    },
+    "malformed_or_cap_failure": "complete=false, accepted=false, earliest error and returned in-memory prefix retained; no automatic retry.",
+    "error_durability": "No process-kill persistence promise; Root preserves returned result bytes.",
+    "source_only": true,
+    "actual": null
+  },
+  "Merton_subclass": {
+    "condition": "Full instantaneous Hamiltonian exactly h0+g^T w-0.5 w^T A w with A PSD, constrained compact convex K.",
+    "generic_solution": "Concave QP/KKT; A-metric projection when A positive definite.",
+    "Euclidean_simplex": "Direct center g/kappa requires the explicit sufficient subclass A=kappa*I or A=kappa*I+c*11^T, kappa>0, and absent/inactive extra resource constraints. Scalar curvature only on the simplex tangent space is insufficient without the corresponding linear-center adjustment; for A=kappa*I+1*u^T+u*1^T use (g-u)/kappa.",
+    "q_projection_is_not_w_optimization": true,
+    "neural_parameter_global_optimum_claim": false
+  },
+  "old_packages_modified": false,
+  "actual": null
+}
