@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "source_sha256": "1530eb00598cf88587dd4af9f21386d5251d57ea2756b4a1c87c6ba56f90bb0f",
+  "cause": "Pinned hearing.py computes its scalar calibration with autograd at module import; imports inside a no_grad body disabled this existing initialization.",
+  "resolution": "Restore original ordering semantics: enable gradients for pinned module imports only, then retain no_grad for the preparation body. This calibration is baseline preprocessing, not weight-update BP."
+}

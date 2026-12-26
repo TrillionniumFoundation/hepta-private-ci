@@ -1,0 +1,29 @@
+{"stage": "start", "seconds": 4.644799992092885e-05, "peak_rss_kib": 215204, "grad_enabled": false}
+Traceback (most recent call last):
+  File "/workspace/scratch/eff61133a936/repo/tools/hcsn/strict_output_20261225/proper_logit_edit/matrix_free/prepare_scale.py", line 164, in <module>
+    result=prepare(args.source_root,args.mass,args.cache,args.out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4ee13ef21c5c/py/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/eff61133a936/repo/tools/hcsn/strict_output_20261225/proper_logit_edit/matrix_free/prepare_scale.py", line 45, in prepare
+    from price_targets import direct, equal, physical
+  File "/tmp/hcsn-strict-eff61133a936/pinned/paired/active/price_targets.py", line 13, in <module>
+    from acoustic_cv import encode
+  File "/tmp/hcsn-strict-eff61133a936/pinned/paired/active/acoustic_cv.py", line 8, in <module>
+    from hear_search import load, change
+  File "/tmp/hcsn-strict-eff61133a936/pinned/paired/active/hear_search.py", line 13, in <module>
+    from hearing import Hear, projection, all_features
+  File "/tmp/hcsn-strict-eff61133a936/pinned/paired/hearing.py", line 35, in <module>
+    CENTER, SLOPE = calibrate()
+                    ^^^^^^^^^^^
+  File "/tmp/hcsn-strict-eff61133a936/pinned/paired/trajectory.py", line 34, in calibrate
+    (slope,) = torch.autograd.grad(speed(u, TABLE), u)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4ee13ef21c5c/py/lib/python3.12/site-packages/torch/autograd/__init__.py", line 515, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4ee13ef21c5c/py/lib/python3.12/site-packages/torch/autograd/graph.py", line 865, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn

@@ -1,0 +1,8 @@
+{
+  "exit_code": 137,
+  "observed": "shell reported Killed; output directory remained empty",
+  "source_sha256": "9de139f7e6aebf6f6ea0ac41aefeeeb66aa064cd16bb5893a4963bbab6f55c5f",
+  "identified_implementation_difference": "The pinned price_targets.prepare has @torch.no_grad(); the extension initially omitted it. project returns tensors connected to a model parameter when grad mode is enabled, retaining unnecessary graphs.",
+  "resolution": "Restore pinned no-grad execution and add per-stage progress/RSS checkpoints; retry in a new directory.",
+  "kernel_OOM_event_available": false
+}

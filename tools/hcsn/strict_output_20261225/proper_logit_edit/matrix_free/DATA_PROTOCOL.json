@@ -1,0 +1,16 @@
+{
+  "schema": "hcsn.matrix-free.data.v1",
+  "preprocessing_commit": "59031e4f17081770275c27619b8ca7d8d5ef52ab",
+  "original_cache_sha256": "11d2881fcade00b5e11876a920f1fb42d50bcf9d67d733d549ee20dc8a06f052",
+  "speakers": [11, 4, 5],
+  "seed": 151,
+  "shots": [5, 20],
+  "levels": ["physical12", "direct12"],
+  "selection": "Same classwise torch.Generator(seed151) permutations as pinned speaker_edits.partitions; first5 and first20 members of each class, with complement queries. Each class must contain more than20 examples.",
+  "historical_five_shot": "Reuse exact registered support/query indices and encoded target intervals from the original cache; require nested permutation identity.",
+  "twenty_shot": "New explicitly declared extension; recompute support-centered teacher on raw transformed features with pinned ridge and10xsoftmax, then pinned physical12/direct12 codecs. Never infer raw features from normalized cache.",
+  "required_identity": "Recomputed baseline W0,160prioranchors and all normalized feature matrices must be exactly equal to the original fixed cache before any extended target is admitted.",
+  "label_use": "Labels define the fixed stratified split and support teacher. Query labels enter only post-edit metrics; no query calibration, temperature selection or model selection.",
+  "raw_data_committed": false,
+  "new_feature_training": false
+}

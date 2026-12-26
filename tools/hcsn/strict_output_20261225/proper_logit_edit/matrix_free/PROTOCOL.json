@@ -1,0 +1,29 @@
+{
+  "schema": "hcsn.matrix-free.scale-protocol.v1",
+  "speakers": [11, 4, 5],
+  "seed": 151,
+  "shots": [5, 20],
+  "protected": [false, true],
+  "levels": ["physical12", "direct12"],
+  "five_shot_methods": ["dense", "matrix_free"],
+  "twenty_shot_methods": ["matrix_free"],
+  "fits": 36,
+  "method_order_seed": 2026122590,
+  "ridge": 0.25,
+  "solver_budget": {
+    "max_outer": 512,
+    "max_inner": 24,
+    "max_seconds": 20.0,
+    "tol": 1e-8,
+    "inner_tol": 1e-9
+  },
+  "pcg_maxiter": 256,
+  "pcg_forcing": "min(0.1,sqrt(gradient_l2_norm)); true residual checked at apparent convergence/every8steps/finalstep",
+  "process_wall_guard_seconds": 60,
+  "measurement": "CPU4 single-thread environment; one fresh NumPy/SciPy worker process per method and condition; report complete worker/process wall and process peak RSS including imports/input/factors/evaluation.",
+  "data_protocol": "DATA_PROTOCOL.json; original5shot reused and nested20shot newly registered before target preparation. Exact baseline/prior/features required.",
+  "output_decoder": "fixedT1softmax; originallogitargmax decisions",
+  "quality": ["query_hits", "query_nll", "query_brier", "common20shot_query_metrics", "retention_metrics", "protected_anchor_drift"],
+  "failure_policy": "Preserve all caps, execution failures, partial costs and available candidates. No post-query budget/tolerance adjustment or favorable filtering.",
+  "scope": "Dense/MF are the same fixed-feature objective at5shot. Dense20shot is outside its declared profile and is not run; there is no measured dense20shot speed comparison. New20shot splits are not historical27-group results."
+}
