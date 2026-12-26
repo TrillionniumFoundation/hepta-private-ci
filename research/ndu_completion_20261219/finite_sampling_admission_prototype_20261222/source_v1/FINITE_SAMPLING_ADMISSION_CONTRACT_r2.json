@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.finite-conditional-sampling-ndu.admission-contract.v2",
+  "status": "source_only_mathematical_interface_no_candidate_execution",
+  "parent": {
+    "theorem": {
+      "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+      "blob": "47bacc96428650654610249396819bfd7adc8766",
+      "bytes": 40610,
+      "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f"
+    },
+    "contract": {
+      "name": "STATE_TRAIN_INFER_CONTRACT.json",
+      "blob": "af3c9c9491085580cd19ac255ba9fe90033a3730",
+      "bytes": 16567,
+      "sha256": "95e267b8a2e842d954dccf0b5469242e952909c617dbe9c0e1cf9251e7495e04"
+    },
+    "source_bindings_blob": "2eadc520efad3360225b66e7a98231538625b59d",
+    "unchanged": true
+  },
+  "purpose": "Predeclared finite row conditional samples to uniform recursive utility error and separately admissible risk/resource gates.",
+  "representation": {
+    "rational": {
+      "format": {
+        "numerator": "signed decimal integer string",
+        "denominator": "positive decimal integer string"
+      },
+      "normalization": "canonical reduced rational; exact arithmetic; reject arithmetic caps or denominator zero"
+    },
+    "integer": "decimal integer string; do not pass oversized integer through binary64",
+    "mathematical_intervals": "closed outward bounds for the mathematical profile, not an unbounded-library binary64 point value",
+    "counts_are_not_iid_evidence": true
+  },
+  "freeze_before_current_samples": {
+    "required_identity_fields": [
+      "task_epoch",
+      "source_identity",
+      "external_terminal_utility",
+      "recursive_driver",
+      "generator",
+      "decoder",
+      "encoder",
+      "belief_update",
+      "state_partition",
+      "action_programs",
+      "atomization",
+      "representation_reference",
+      "root_law_contract",
+      "risk_definitions",
+      "numerical_profile"
+    ],
+    "exact_execution_fields": [
+      "remaining_budget_vector",
+      "used_vector",
+      "held_vector",
+      "conditional_risk_capital",
+      "paid_output_mask",
+      "paid_output_identity",
+      "completion_status",
+      "failure_status",
+      "per_output_cursor",
+      "active_output_set",
+      "mode",
+      "clock",
+      "deadline"
+    ],
+    "forbidden_online_inputs": [
+      "labels",
+      "unpaid_decoder_results",
+      "uncomputed_future_state_without_charged_program"
+    ],
+    "catalogue": {
+      "finite_row_id": "(rank, encoded_state_id, action_id, law_affecting_allocation_id)",
+      "rank": "integer 0..T; every continuation successor is exactly rank+1",
+      "action_coverage": "both_directions | sound_lift_only | representation_only | explicit_closed_subcatalogue",
+      "complete_structural_support": "every possibly positive branch including zero observed counts",
+      "pasting_condition": "proved for the exact protected state and conditional budget commitments",
+      "randomized_policy": "only if its full lottery, law, and fees are already represented by the declared operator/catalogue",
+      "skipped_rank": "reject until explicit identity padding is supplied and all layers/row catalogue/L maxima are recomputed",
+      "early_terminal": "inline assessment defect is owned by this step; an e_T-owned terminal child must be identity-absorbed to T. Do not count both.",
+      "padding_scope": "proof-only bookkeeping: no new observation, physical time, paid Emit, driver flow, resource cost, or policy freedom; exact execution state and original paid costs preserved",
+      "padding_policy_consistency": "Copies at different proof depths must retain the original restricted policy class; no new observation or layer-dependent freedom without a valid original lift."
+    },
+    "value_boxes": {
+      "required_for": [
+        "true continuations",
+        "reference continuations",
+        "model continuations",
+        "fitted critic",
+        "all compared interpolation segments"
+      ],
+      "required_checks": [
+        "invariance",
+        "monotonicity",
+        "uniform continuation Lipschitz bound"
+      ],
+      "clipping_alone_proves_invariance": false
+    },
+    "sampling": {
+      "rows_predeclared": true,
+      "fixed_n_per_row": true,
+      "conditionally_iid_within_each_row": "given the frozen epoch information F0; fixed representative complete joint law pbar_r",
+      "independence_across_rows": "not required",
+      "conditioning_F0": "earlier information only; for almost every F0 the row assumptions and confidence budget hold",
+      "record_all_attempts": true,
+      "observable_failure": "explicit joint atom",
+      "unobserved_or_lost_attempt": "reject completeness; no silent deletion, success conditioning, favorable replacement, or optional stopping",
+      "unknown_atom": "reject current alphabet; preserve data and require a separate epoch",
+      "adaptive_online_trajectory": "not automatically admitted by this fixed-row theorem",
+      "duplicated_saved_record": "not a fresh independent task sample",
+      "empirical_sampling_with_replacement": "claim only the declared fixed empirical law unless separate population assumptions hold"
+    },
+    "acceptance": {
+      "utility_scale_frozen": true,
+      "strict_gain_margin": "predeclared nonnegative rational in the fixed utility units",
+      "risk_thresholds_frozen": true,
+      "confidence_allocation_frozen": true,
+      "sample_cost_cap_frozen": true,
+      "original_scientific_gates_unchanged": true
+    }
+  },
+  "row_input": {
+    "row_id": "immutable finite identifier",
+    "atom_ids": "complete ordered unique finite list",
+    "atom_payload_contract": [
+      "next_exact_execution_state",
+      "child_state_or_terminal with exact adjacent child_rank=rank+1",
+      "duration_clock_update",
+      "spent_held_paid_update",
+      "observation",
+      "completion_failure_reset",
+      "terminal_assessment_or_fixed_conditional_assessment_profile"
+    ],
+    "k": "length(atom_ids)",
+    "n": "predeclared attempted draws, at least one for k>=2",
+    "counts": "nonnegative exact integers in atom order; sum equals n",
+    "q": "counts_i/n, formed exactly",
+    "sampler_design_evidence": "protocol identity and justification of fixed row law and within-row independence",
+    "actual_sample_ledger": "each attempted draw and its observable outcome, preparation/readout/failure costs",
+    "max_integer_bits_and_call_caps": "required by the concrete implementation; not assigned fictitious measured values here"
+  },
+  "confidence_profiles": {
+    "exact_dyadic_rational": {
+      "enabled_profile": true,
+      "nontrivial_row": "k>=2",
+      "q_exponent": "predeclared integer q>=1",
+      "row_failure_budget": "2^(-q)",
+      "beta": "a/b with positive integers 0<a<b",
+      "sufficient_integer_gate": "20*n*a*a >= 7*(k+q)*b*b",
+      "minimum_sufficient_n": "ceil(7*(k+q)*b*b/(20*a*a))",
+      "confidence_sum_gate": "sum(nontrivial_row 2^(-q)) <= delta_kernel < 1",
+      "basis": "exp(7/10)>=12013/6000>2; one-sided Hoeffding for all nonempty proper subsets",
+      "logarithm_calls": 0,
+      "exponential_calls": 0,
+      "square_root_calls": 0,
+      "enumerated_subsets": 0,
+      "literal_zero_calls_scope": "the exact confidence arithmetic profile only; no claim about model or driver nonlinearity cost"
+    },
+    "outward_log_profile": {
+      "permitted_if": "all required log/sqrt/ceil error directions are proven",
+      "beta": "min(1, sqrt(log((2^k-2)/delta_row)/(2*n)))",
+      "sample_size": "ceil(log((2^k-2)/delta_row)/(2*beta^2))",
+      "raw_binary64_point_is_bound": false
+    },
+    "singleton": {
+      "requirement": "alphabet structurally known complete and k==1",
+      "beta": "0/1",
+      "q": "[1/1]",
+      "count_inference_of_singleton_forbidden": true
+    },
+    "deterministic_trivial_radius": {
+      "beta": "1/1",
+      "confidence_failure_for_this_radius": "0/1",
+      "implication": "TV bound only; not kernel accuracy"
+    },
+    "row_tail_bound": "(2^k-2)*exp(-2*n*beta^2)",
