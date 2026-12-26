@@ -1,0 +1,377 @@
+{
+  "checks": 60,
+  "commit": "d2e8bfd83d71197a169f9203d7b815606f2bbec1",
+  "computed_from_saved_ratios": true,
+  "counterexample": [
+    "1/2",
+    "0",
+    "1/2",
+    "50"
+  ],
+  "files": {
+    "AV_DUAL_PLAN.md": "50b7361f024b0dbc90d928ccfa60674a8288600b49de5288f39aec1f4b6d623c",
+    "AV_DUAL_ZH.md": "f6ef2abf74de0840669f6fa0c6c22f752641f24b40c2c2cd33720dc987cc8a7f",
+    "av_cohort_raw.json": "004738144b1b242f122923d7371458dcde7afbaa0e608953b495c7407c54a57a",
+    "av_cohort_speed.json": "bebefb203f87d061352321389b820a989fa875721dd189156a8bf51cfee3c264",
+    "av_cohort_warm.json": "4c57320e516b68786355311bf004d44a3ac4d049fe528b3f3f9740a49b054748",
+    "av_dual.py": "7c401bbe0ed405c57f019f85c73ed98e2f544df92fe34cc8dee0a55d7ab76ccd",
+    "av_dual_raw.json": "294bb64f5c770fcd28b421e060bf0cfc366b31b2c32b7a34c7c7de67c6680bef",
+    "av_dual_results.json": "162eb73c997e8eb92f7a642cf0a478d9dfc18b446c2b1c623ad3a0dd1ae0a755",
+    "av_dual_results.py": "aa05a1a0e92a3b3c2e0da607e635933e909d131ea2230456bcb3f50ded48ff1f",
+    "av_dual_speed.json": "7380fd70b771e5c79a4a7eb1c15cc5b074ece566d6ff094cef1af9d9a5eeeedb",
+    "av_dual_warm.json": "398f13d901872538c8708e27cd17c54ca60e297d9d3eb704a21eaa0423e94b95",
+    "av_group.py": "83c361bdef7013cb3c4cf54db1d73e110b63eefae69291e226c56380e6141d13",
+    "av_group_results.json": "02d034d9f09a277358b2ef00e1071035ba3f8f1f60e12896da3684533fb46d98",
+    "av_group_results.py": "fc64f28ed362117739672798ef7b9366fcdc98225bee3b20f8403d34cb9f4aaa",
+    "soft_record.py": "a39e49e549ea52c7d85c58d2f8b3887159c76a8b5c2aa554299934f3f83dcacb"
+  },
+  "max_primal_dual": 7.52002577704242e-10,
+  "max_recorded": 9.900635233349273e-10,
+  "penalties": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "predictions": 13650,
+  "retrained": false,
+  "rows": {
+    "raw": {
+      "cholesky": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          168,
+          50,
+          224,
+          56
+        ],
+        "max_original": 4.073283586754828e-24,
+        "max_primal_dual": 4.0732835867548285e-27,
+        "ratios": {
+          "cpu": [
+            14.250057978347877,
+            7.4540953002335755
+          ],
+          "wall": [
+            14.250724786126685,
+            7.455843815945513
+          ]
+        }
+      },
+      "explicit": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          168,
+          50,
+          224,
+          56
+        ],
+        "max_original": 7.046166073025871e-10,
+        "max_primal_dual": 2.7934283883883097e-10,
+        "ratios": {
+          "cpu": [
+            1.839244787645162,
+            1.734582208342062
+          ],
+          "wall": [
+            1.8361912820785657,
+            1.7320871302252543
+          ]
+        }
+      },
+      "reverse": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          168,
+          50,
+          224,
+          56
+        ],
+        "max_original": 9.23067662858631e-10,
+        "max_primal_dual": 2.593532806001954e-10,
+        "ratios": {
+          "cpu": [
+            1.0,
+            1.0
+          ],
+          "wall": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "shifted": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          168,
+          50,
+          224,
+          56
+        ],
+        "max_original": 9.320266170294532e-10,
+        "max_primal_dual": 2.466280862588003e-10,
+        "ratios": {
+          "cpu": [
+            7.177898854467057,
+            5.083296913372607
+          ],
+          "wall": [
+            7.178120193126726,
+            5.083347672095615
+          ]
+        }
+      },
+      "spectral": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          168,
+          50,
+          224,
+          56
+        ],
+        "max_original": 5.913151103244975e-23,
+        "max_primal_dual": 5.913151103244976e-26,
+        "ratios": {
+          "cpu": [
+            5.368763240045707,
+            4.157354293108575
+          ],
+          "wall": [
+            5.368896011382245,
+            4.1573951787033385
+          ]
+        }
+      }
+    },
+    "speed": {
+      "cholesky": {
+        "changes": 0,
+        "choice": 0.1,
+        "hits": [
+          175,
+          53,
+          234,
+          61
+        ],
+        "max_original": 7.23137557683314e-25,
+        "max_primal_dual": 7.23137557683314e-28,
+        "ratios": {
+          "cpu": [
+            11.567988156621439,
+            2.4919307781469926
+          ],
+          "wall": [
+            11.777938877959294,
+            2.4647326273934334
+          ]
+        }
+      },
+      "explicit": {
+        "changes": 0,
+        "choice": 0.1,
+        "hits": [
+          175,
+          53,
+          234,
+          61
+        ],
+        "max_original": 8.958173000613025e-10,
+        "max_primal_dual": 7.515958889747896e-10,
+        "ratios": {
+          "cpu": [
+            2.260219164773852,
+            1.5711626026649494
+          ],
+          "wall": [
+            2.2885636483389704,
+            1.5764155986235475
+          ]
+        }
+      },
+      "reverse": {
+        "changes": 0,
+        "choice": 0.1,
+        "hits": [
+          175,
+          53,
+          234,
+          61
+        ],
+        "max_original": 9.526405354564061e-10,
+        "max_primal_dual": 7.52002577704242e-10,
+        "ratios": {
+          "cpu": [
+            1.0,
+            1.0
+          ],
+          "wall": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "shifted": {
+        "changes": 0,
+        "choice": 0.1,
+        "hits": [
+          175,
+          53,
+          234,
+          61
+        ],
+        "max_original": 7.949684755579248e-10,
+        "max_primal_dual": 7.515112629457349e-10,
+        "ratios": {
+          "cpu": [
+            8.634425794761093,
+            2.4152755305504017
+          ],
+          "wall": [
+            8.767087611848575,
+            2.40759903711175
+          ]
+        }
+      },
+      "spectral": {
+        "changes": 0,
+        "choice": 0.1,
+        "hits": [
+          175,
+          53,
+          234,
+          61
+        ],
+        "max_original": 3.462064379168128e-24,
+        "max_primal_dual": 3.480082145833412e-27,
+        "ratios": {
+          "cpu": [
+            4.314029840458354,
+            1.9792957777541353
+          ],
+          "wall": [
+            4.173267621966056,
+            1.952531063062336
+          ]
+        }
+      }
+    },
+    "warm": {
+      "cholesky": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          169,
+          52,
+          221,
+          65
+        ],
+        "max_original": 5.068534464114423e-25,
+        "max_primal_dual": 5.068534464114423e-28,
+        "ratios": {
+          "cpu": [
+            11.73557172017257,
+            1.3476250747435818
+          ],
+          "wall": [
+            11.701372723056188,
+            1.3353571260717148
+          ]
+        }
+      },
+      "explicit": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          169,
+          52,
+          221,
+          65
+        ],
+        "max_original": 9.608760931027992e-10,
+        "max_primal_dual": 5.907544019669567e-10,
+        "ratios": {
+          "cpu": [
+            2.0419212044156585,
+            1.1031195562012925
+          ],
+          "wall": [
+            2.021711087784061,
+            1.0958659038808725
+          ]
+        }
+      },
+      "reverse": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          169,
+          52,
+          221,
+          65
+        ],
+        "max_original": 9.900635233349273e-10,
+        "max_primal_dual": 5.907590989311143e-10,
+        "ratios": {
+          "cpu": [
+            1.0,
+            1.0
+          ],
+          "wall": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "shifted": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          169,
+          52,
+          221,
+          65
+        ],
+        "max_original": 9.701453541448118e-10,
+        "max_primal_dual": 5.907519102764405e-10,
+        "ratios": {
+          "cpu": [
+            8.39827036925337,
+            1.3114702694522542
+          ],
+          "wall": [
+            8.921807169482571,
+            1.311039011046577
+          ]
+        }
+      },
+      "spectral": {
+        "changes": 0,
+        "choice": 1.0,
+        "hits": [
+          169,
+          52,
+          221,
+          65
+        ],
+        "max_original": 1.7705124702549642e-24,
+        "max_primal_dual": 2.5000339331454497e-27,
+        "ratios": {
+          "cpu": [
+            3.2704166180755125,
+            1.2467647147939727
+          ],
+          "wall": [
+            3.4489069252448075,
+            1.247533009915886
+          ]
+        }
+      }
+    }
+  },
+  "timing_values": 120
+}
