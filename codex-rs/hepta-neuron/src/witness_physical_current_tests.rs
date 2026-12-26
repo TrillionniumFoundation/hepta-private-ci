@@ -162,14 +162,14 @@ fn witness_current_rechecks_complete_physical_history_beyond_one_read_buffer() {
     let mut corrupt = original.clone();
     let last = corrupt.len() - 1;
     corrupt[last] ^= 1;
-    replace_original(&mut store, &corrupt, 7);
+    replace_original(&mut store, &corrupt, /*cursor*/ 7);
     assert_eq!(store.current(), Err(WitnessStoreError::Corrupt));
     assert_eq!(original_bytes(&mut store), (corrupt, 7));
 
-    replace_original(&mut store, &original, 7);
+    replace_original(&mut store, &original, /*cursor*/ 7);
     assert_eq!(store.current(), Err(WitnessStoreError::Poisoned));
     assert_eq!(
-        store.compare_and_swap(expected, anchor(1025)),
+        store.compare_and_swap(expected, anchor(/*sequence*/ 1025)),
         Err(WitnessStoreError::Poisoned)
     );
     assert_eq!(original_bytes(&mut store), (original.clone(), 7));
