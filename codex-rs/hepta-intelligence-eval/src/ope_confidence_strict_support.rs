@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
+use codex_hepta_types::StableId;
 use crate::push_id;
 use super::ClusterAssignment;
 use super::ClusterConfidenceError;
