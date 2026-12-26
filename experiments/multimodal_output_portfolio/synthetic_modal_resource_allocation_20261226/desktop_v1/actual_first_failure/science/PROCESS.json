@@ -1,0 +1,18 @@
+{
+  "actual_exit_required": true,
+  "complete_scientific_return": false,
+  "elapsed_entry_seconds": 46.04144501700284,
+  "elapsed_process_cpu_seconds": 2.6393654619999998,
+  "errors": [
+    {
+      "message": "Cooperative or failed-storage boundary before next operation",
+      "stage": "study_or_admission",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/run_synthetic.py\", line 86, in main\n    result = meter.call(\"study\", study_call, binding)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/n4_meter.py\", line 58, in call\n    try:value=function(*args,**kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/run_synthetic.py\", line 84, in study_call\n    return run(meter, root)\n           ^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/synthetic_study.py\", line 125, in run\n    readbacks = tuple(meter.call(\n                ^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/synthetic_study.py\", line 125, in <genexpr>\n    readbacks = tuple(meter.call(\n                      ^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/n4_meter.py\", line 58, in call\n    try:value=function(*args,**kwargs)\n              ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/synthetic_study.py\", line 45, in save_payload\n    decoded = codec.decode(mode, recovered)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/synthetic_instrument.py\", line 10, in wrapped\n    return self.meter.call(label, original, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/n4_meter.py\", line 36, in call\n    try:self.store.gate()\n        ^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1/snapshot/source/n4_retention.py\", line 75, in gate\n    raise RuntimeError(\"Cooperative or failed-storage boundary before next operation\")\nRuntimeError: Cooperative or failed-storage boundary before next operation\n",
+      "type": "RuntimeError"
+    }
+  ],
+  "exit_code": 1,
+  "schema": "ndu.synthetic.child-process.v1",
+  "scope": "real normal-h/outer exit0 and full archive are additional success gates",
+  "status": "FAILED"
+}

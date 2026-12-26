@@ -1,0 +1,30 @@
+{
+  "actual_child_returncode": 1,
+  "archive": {
+    "all_members_crc_sha_verified": true,
+    "bytes": 242373,
+    "members": 51,
+    "path": "/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/first_qualification_q1.original.zip",
+    "sha256": "81402ccb30782eb360548a54c84d3df448d82da64ad756f7142c73ed66fe7cec"
+  },
+  "commit": "fc23df5420c6a1a176cc90fe548f9f81bb781ef4",
+  "entry_wall_seconds": 59.512088836003386,
+  "errors": [
+    {
+      "message": "Actual child exit0 is required; no retry",
+      "stage": "admission_child_or_readback",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-modal-allocation-synthetic-29c21622-20261226-desktop-v1/execution/supervise.py\", line 128, in main\n    raise RuntimeError(\"Actual child exit0 is required; no retry\")\nRuntimeError: Actual child exit0 is required; no retry\n",
+      "type": "RuntimeError"
+    }
+  ],
+  "executor_manifest_sha256": "f9c6e79a45687b6e9dacf4422aa0144a5bbff834f4efa229727b8438bcfd0570",
+  "intended_exit_code": 1,
+  "launched": 1,
+  "normal_h_actual_exit0_complete_durable_still_required": true,
+  "receipt_location": "sibling of archive, excluded to avoid a self-hash cycle",
+  "retry_count": 0,
+  "schema": "ndu.synthetic.outer-receipt.v1",
+  "source_manifest_sha256": "1a11870bf05f0fb17653e27c8c2f69fd12c050c96d2eab31b272539896297789",
+  "status": "FAILED",
+  "timeout": false
+}
