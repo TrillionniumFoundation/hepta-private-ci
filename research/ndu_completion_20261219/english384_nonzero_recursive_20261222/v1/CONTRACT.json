@@ -1,0 +1,242 @@
+{
+  "schema": "hepta.english384.nonzero-recursive-successor.contract.v1",
+  "status": "source-only independent successor; original Python384 sources unchanged",
+  "subject": "one Episode/two outputs",
+  "parent_core": "5ee437e8294a95509ce62a5b2cb0add24f0513a7",
+  "objective": {
+    "id": "hepta.english-pair.refine-y-recursive.v1",
+    "terminal_parent": "8cf34e9b59c83703c00c8568462180bcebb2eb43",
+    "G": "-(eL+eR+encoder/32+paid_head/1024+decision/4096+preference/4096)",
+    "abstain_errors": [
+      1,
+      1
+    ],
+    "true_P": "two Q32 integers with absolute value <=4294967296",
+    "a": "(4*4294967296-pL-pR)/(256*4294967296)",
+    "Phi": "y+a*y*(y+4)",
+    "box": [
+      "-4",
+      "0"
+    ],
+    "a_range": [
+      "1/128",
+      "3/128"
+    ],
+    "derivative_range": [
+      "29/32",
+      "35/32"
+    ],
+    "curvature": "convex continuation aggregator; no CRRA/risk-aversion claim",
+    "clock": "exactly dt=1 logical unit per original atomic Refine, not measured wall-time",
+    "P_timing": "true action-start P in backup; original dynamics updates P at the child",
+    "other_segments": "driver zero before prefix reveal and inside sequential paid heads",
+    "segmentation": "no extra cheap subdivisions/identity flow or semigroup assertion",
+    "costs": "original abstract coefficients once in G; recursive preference penalty separately declared, physical prices unknown",
+    "fit_utility_parameters": false,
+    "f0": "separate valuation ablation; no cross-operator gain/adoption"
+  },
+  "information": {
+    "root_mu": "one uniform complete ordered catalogue, same atoms through the full trajectory",
+    "N_max": 64,
+    "fit_N": 64,
+    "calibration_N": 32,
+    "retained": [
+      "both initial prefix text/full384 words",
+      "all subsequent ordered visible text/full384 words",
+      "true P",
+      "exact budgets",
+      "cursor/history/time",
+      "paid/completed/output prefix"
+    ],
+    "actor_forbidden": [
+      "offline label",
+      "future feature/head table",
+      "teacher values",
+      "hidden episode/family ID"
+    ],
+    "grouping": "complete observed history and exact boundary",
+    "encoder_sufficiency_assumed": false,
+    "computational_guard": "group consistency does not prove paid runtime access; future producer must bind actual permitted reads and cost",
+    "P": "reconstructible from ordered history in this parent; no new information or causal gain claim",
+    "actual_P_precondition": "complete table byte-bound to original all_preferences/preference_step and frozen coefficients/fees",
+    "None_P": "only N<=2 closed checks, never actual fit/default P ablation"
+  },
+  "program": {
+    "name": "common-scored-paid",
+    "histories": [
+      [],
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "actions": [
+      "EmitPair",
+      "RefineLeft",
+      "RefineRight",
+      "Abstain"
+    ],
+    "limits": {
+      "encoder": 4,
+      "task_reader": 2,
+      "critic_reader": 24,
+      "control": 12,
+      "preference": 2
+    },
+    "decision": "8 critic readers+4 control, genuinely executed even if fixed program ignores scores",
+    "Refine": "one full-side encoder and one true preference update, each side at most once",
+    "Emit": [
+      "pay/settle0",
+      "head0/output",
+      "pay/settle1",
+      "head1/output"
+    ],
+    "head_mid_action": false,
+    "failure": "stop original prefix; head0 failure does not imply Emit1",
+    "law_scope": "nominal complete success catalogue only; reject unknown production failure law",
+    "primary_fixed_program": "L then R then Emit in common scored/paid protocol",
+    "old_cheap_baseline": "unchanged separate strong comparator, not represented by this common-paid program; no superiority claim over it",
+    "oracle": "full-history physical-menu optimum only, with pasting closure; not risk-constrained/ridge-global",
+    "mask_P": "actor/critic indices1,2 zero only; true P/dynamics/driver/fees unchanged",
+    "forbidden_ablation_reuse": "old rollout keep_P0=True physically changes P and is not the same-target representation ablation"
+  },
+  "api": {
+    "module": "english_pair_recursive.py",
+    "recursive_catalogue": {
+      "inputs": [
+        "rows",
+        "labels",
+        "task_scores",
+        "feature_q24",
+        "P_states",
+        "selected",
+        "mode",
+        "source_scope"
+      ],
+      "shapes": "rows[e].sides[2].prefix/full; labels[e][2]; scores[e][2][2]; features[e][2][2][384]; P[e][str(history)][2]",
+      "selected_null": "fit-only full physical-menu teacher or closed arithmetic check",
+      "selected_table": "one frozen complete nonanticipative policy; same action per observed group",
+      "outputs": [
+        "complete/first_error",
+        "work/partial prefix",
+        "full common-input pin including true P",
+        "group q/value/risk/mean G",
+        "teacher q",
+        "root"
+      ],
+      "rational": "[decimal numerator string, positive denominator string]",
+      "scope": "nominal_complete_catalogue"
+    },
+    "actor_controls": "return original controls with optional masking of only two representation coordinates; no true-P mutation",
+    "critic_targets": "complete64 recursive teacher -> original integer tuple target shape, 320 Ready/896 legal, /64 range[-1/16,0], no fit",
+    "compare_catalogues": "both complete and identical common-input/mode/objective/program/scope; same-mu gain>0 and each risk delta<=0",
+    "independent_outputs": [
+      "mean_terminal_utility_gain",
+      "physical_resource_gate",
+      "production_adopted"
+    ],
+    "production_adopted": false
+  },
+  "training": {
+    "proposal_only": true,
+    "required_saved_inputs": [
+      "actual task model/heads",
+      "actual P model and full true-P table",
+      "actual f0 critic for ablation",
+      "complete fit joint cache/task scores/labels"
+    ],
+    "new_fit": "one original critic_fit on new recursive teacher; task/P unchanged; no parent replay implied",
+    "fit": {
+      "rows": 320,
+      "features": 800,
+      "outputs": 4,
+      "legal_targets": 896,
+      "iterations": 200,
+      "lr": "1/8",
+      "ridge": "1/1024"
+    },
+    "freeze_order": [
+      "joint inputs and fixed objective",
+      "exact recursive teacher full persistence/readback",
+      "one critic fit and new artifact full persistence/readback",
+      "all policies before calibration"
+    ],
+    "minimal_caller_changes": [
+      "add module in separate successor",
+      "new exact teacher and tuple bridge",
+      "retain old P0==learned teacher assertion only in old f0 source",
+      "use true-P representation mask rather than keep_P0",
+      "new recursive fixed-policy comparison plus separate original mean G"
+    ],
+    "policy_list": [
+      "common-paid fixed LR",
+      "recursive critic actor",
+      "old f0 critic actor valued under SAME nonzero driver",
+      "recursive actor with only P input masked"
+    ],
+    "no_post_evaluation_tuning": [
+      "coefficient/scale",
+      "lr",
+      "P dynamics",
+      "candidate list",
+      "split",
+      "risk thresholds"
+    ],
+    "unknown_actuals": {
+      "task": null,
+      "P": null,
+      "f0_critic": null,
+      "cache": null,
+      "recursive_critic": null
+    },
+    "teacher_risk_optimal": false,
+    "risk": "independent root left/right gates can reject any or all candidates"
+  },
+  "data_exposure": {
+    "public_DATA_SPEC_read": true,
+    "actual_test_artifacts_read": false,
+    "actual_test_results_read": false,
+    "old_test_as_new_IID": false,
+    "fit_reuse": "explicit empirical optimization",
+    "calibration": "only frozen candidates, real complete-cache identity required",
+    "test": "old selected paths do not identify unexecuted branches; no new acquisition or inference authorized by this package"
+  },
+  "math": {
+    "backup": "Refine: E_mu[Phi_trueP(child continuation)|full history]; Emit: E_mu[G|history]",
+    "martingale_difference": "Phi(child)-conditional mean",
+    "risk_capital": "each C_j(h)=E_mu[e_j^policy|h], same-kernel conditional tower",
+    "prereveal": "declared driver-zero linear expectation only",
+    "uniform_error": "all relevant child values and critic in same box, exact legal menus/lift; unknown alias/transition/failure defects never0",
+    "nodewise": "E*=rho+d+L max E*child; Epolicy=rho+alpha+d+L max Epolicy_child; terminal e; gap<=E*+Epolicy",
+    "utility_TV": "4*TV",
+    "risk_TV": "1*TV each separately",
+    "P_defect_if_approximate": "(|dPL|+|dPR|)/64 in real units",
+    "q_w_P_C": "joint law vs control/mix weights vs true preference vs risk capital",
+    "mixing": "not implemented; early public complete-policy seed needs declared affine entry, same full continuations and full seed/dispatch fees"
+  },
+  "qualification": {
+    "entry": "test_english_pair_recursive.run_fixed_checks",
+    "cases": 8,
+    "checks": 37,
+    "catalogue_calls": 7,
+    "catalogue_complete": 4,
+    "catalogue_rejected": 3,
+    "comparison_calls": 3,
+    "comparison_complete": 1,
+    "comparison_rejected": 2,
+    "isolated_phi_attempts": 14,
+    "isolated_phi_returns": 12,
+    "isolated_phi_rejected": 2,
+    "actual": null
+  },
+  "actual": {

@@ -329,3 +329,55 @@ def critic_targets(result):
                     continue
                 if (type(value) is not list or len(value) != 2 or
                         any(type(s) is not str or len(s) > 2500 for s in value)):
+                    raise ValueError("bounded public rational")
+                n, d = int(value[0]), int(value[1])
+                if d <= 0 or not -4 * d <= n <= 0:
+                    raise ValueError("unchanged /64 target domain")
+                q.append((n, d))
+                slots += 1
+            if [x is not None for x in q] != legal(history):
+                raise ValueError("unchanged legal target mask")
+            output[episode][str(history)] = {"q": q}
+    if len(output) != 64 or slots != 896:
+        raise ValueError("exact320 Ready and896 targets")
+    return output
+
+
+def compare_catalogues(candidate, baseline):
+    """Same finite root law, TRUE-P table, operator and cost protocol only."""
+    out = {"schema": "hepta.english-pair.recursive-comparison.v1", "complete": False,
+           "first_error": None, "same_mu_gain": None, "risk_delta": None,
+           "arithmetic_quality_gate_passed": False, "production_adopted": False,
+           "physical_resource_gate": None, "generalization_claim": False}
+    try:
+        for result in (candidate, baseline):
+            if result.get("complete") is not True or result.get("first_error") is not None:
+                raise ValueError("two complete catalogues required")
+        for field in ("common_input_pin", "mode", "objective", "program", "source_scope"):
+            if candidate.get(field) != baseline.get(field):
+                raise ValueError("same " + field + " required")
+        if candidate["objective"] != OBJECTIVE:
+            raise ValueError("fixed objective identity")
+        def value(pair):
+            if (type(pair) is not list or len(pair) != 2 or
+                    any(type(s) is not str or len(s) > 2500 for s in pair)):
+                raise ValueError("bounded public rational")
+            n, d = int(pair[0]), int(pair[1])
+            if d <= 0:
+                raise ValueError("positive denominator")
+            return Fraction(n, d)
+        gain = value(candidate["root"]["value"]) - value(baseline["root"]["value"])
+        risk_delta = [value(candidate["root"]["risk"][j]) -
+                      value(baseline["root"]["risk"][j]) for j in (0, 1)]
+        mean_gain = value(candidate["root"]["mean_terminal_utility"]) - value(
+            baseline["root"]["mean_terminal_utility"])
+        out.update(same_mu_gain=public(gain), risk_delta=[public(x) for x in risk_delta],
+                   mean_terminal_utility_gain=public(mean_gain),
+                   arithmetic_quality_gate_passed=gain > 0 and all(x <= 0 for x in risk_delta),
+                   root_law=candidate["root"]["law"], root_atoms=candidate["root"]["atoms"],
+                   mode=candidate["mode"], common_input_pin=candidate["common_input_pin"])
+        out["complete"] = True
+    except Exception as exc:
+        out["complete"] = False
+        out["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+    return out
