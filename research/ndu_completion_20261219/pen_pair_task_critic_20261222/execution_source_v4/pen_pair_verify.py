@@ -121,3 +121,9 @@ def footer(sink,checker,data_sha):
     row=sink.footer
     bio.require(sink.finished and row["data_sha256"]==data_sha and
         row["model_sha256"]==MODEL_SHA256 and row["no_label_fields_in_request"] is True and
+        row["used"]==checker.work["used"] and
+        row["class_comparisons"]==checker.work["native_class_comparisons"] and
+        row["critic_work"]==checker.work.get("critic_work",[0]*6) and
+        row["model_load_calls"]==1 and row["model_load_gain_checks"]==48 and
+        0<=row["model_load_softplus_exp"]==row["model_load_softplus_ln1p"]<=48 and
+        row["physical_price"] is None,"complete_stream_counter_join")
