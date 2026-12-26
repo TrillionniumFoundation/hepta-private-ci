@@ -1,0 +1,3762 @@
+{
+  "adopted": false,
+  "archive": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "boot": [
+    53419987263,
+    2048
+  ],
+  "fit": {
+    "adam": {
+      "gradients": 4096,
+      "objective": 0.04394687201190807,
+      "receipt": {
+        "saved_sha256": "2d82730243db18b4e35a96538f500aa375ff29b51e249a5be61635ffece1f030",
+        "saved_squared": "8307674973640611187455444949618281329/21267647932558653966460912964485513216",
+        "words": 49
+      },
+      "solver_cpu_s": 0.07221684500000003
+    },
+    "before": 0.10120762765758483,
+    "compile_cpu_s": 1.2778947160000003,
+    "direct": {
+      "gradients": 0,
+      "mu": 0.014403449895665247,
+      "objective": 0.04166463350045083,
+      "receipt": {
+        "saved_sha256": "9edb3714da6f4be4a5ff00c91389a3751bd32dcafe58643ac628f50a64b5509a",
+        "saved_squared": "8307674973640612774211454821794474353/21267647932558653966460912964485513216",
+        "words": 49
+      },
+      "solver_cpu_s": 0.0046858460000001045,
+      "stationarity": 4.19449348402503e-16
+    },
+    "rows": 1558
+  },
+  "panels": {
+    "iid": {
+      "counts": {
+        "belief_committed": 510,
+        "belief_requested": 510,
+        "cheaper_pairs": 190,
+        "consensus_flips": 63,
+        "dual_committed": 510,
+        "dual_requested": 510,
+        "earlier": 66,
+        "later": 124,
+        "leaves": 6184,
+        "pair_accepted": 190,
+        "rescheduled_paths": 949,
+        "schedule_patches": 190
+      },
+      "independent": {
+        "adam": {
+          "metrics": {
+            "CVaR95": 1.1826893609261218,
+            "J": -0.2545896192699529,
+            "accuracy": 0.5586229289162032,
+            "calls": 2.9605045606085603,
+            "mean": 0.07068776656766315
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007880866273281583,
+              "J": -0.0026986480193920397,
+              "accuracy": -0.005275720529725107,
+              "calls": -0.2695695942503278,
+              "mean": -0.007364560530215713
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 301,
+              "mean_drop": 273,
+              "mean_gain": 454,
+              "stoploss_fail": 290,
+              "strong_fail": 290
+            },
+            "worst_mean": -0.2730398684479764
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.00020789525031494923,
+              "J": -0.010603414872028951,
+              "accuracy": -0.005275720529725107,
+              "calls": 0.0,
+              "mean": -0.010551441059450214
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 302,
+              "mean_drop": 301,
+              "mean_gain": 27,
+              "stoploss_fail": 302,
+              "strong_fail": 302
+            },
+            "worst_mean": -0.2730398684479764
+          }
+        },
+        "belief": {
+          "metrics": {
+            "CVaR95": 1.1827685158067718,
+            "J": -0.25714392050736073,
+            "accuracy": 0.5573556726575806,
+            "calls": 2.9605045606085603,
+            "mean": 0.06815325405041776
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007801711392631584,
+              "J": -0.005252949256799917,
+              "accuracy": -0.006542976788347796,
+              "calls": -0.2695695942503278,
+              "mean": -0.009899073047461092
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 366,
+              "mean_drop": 335,
+              "mean_gain": 441,
+              "stoploss_fail": 358,
+              "strong_fail": 358
+            },
+            "worst_mean": -0.2540202494282271
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0002870501309649484,
+              "J": -0.01315771610943683,
+              "accuracy": -0.006542976788347796,
+              "calls": 0.0,
+              "mean": -0.013085953576695591
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 366,
+              "mean_drop": 366,
+              "mean_gain": 30,
+              "stoploss_fail": 366,
+              "strong_fail": 366
+            },
+            "worst_mean": -0.2540202494282271
+          }
+        },
+        "combined": {
+          "metrics": {
+            "CVaR95": 1.1676923238417816,
+            "J": -0.23555773369472074,
+            "accuracy": 0.5637145242979622,
+            "calls": 2.9605045606085603,
+            "mean": 0.08597039287181027
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.022877903357621635,
+              "J": 0.016333237555840097,
+              "accuracy": -0.00018412514796619593,
+              "calls": -0.2695695942503278,
+              "mean": 0.007918065773931412
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.3239366655512863,
+              "delta_mean": -0.012752440574317738,
+              "exposure": 0.04554112622358306,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4190158336121784,
+              "world": 55
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 34,
+              "mean_drop": 26,
+              "mean_gain": 612,
+              "stoploss_fail": 28,
+              "strong_fail": 28
+            },
+            "worst_mean": -0.17014646453672988
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.014789141834025105,
+              "J": 0.008428470703203187,
+              "accuracy": -0.00018412514796619593,
+              "calls": 0.0,
+              "mean": 0.004731185244696911
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.22226069206892385,
+              "delta_mean": -0.0010511449676122667,
+              "exposure": 0.004729333638924794,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.44443482698276904,
+              "world": 40
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 34,
+              "mean_drop": 28,
+              "mean_gain": 167,
+              "stoploss_fail": 30,
+              "strong_fail": 30
+            },
+            "worst_mean": -0.17014646453672988
+          }
+        },
+        "consensus": {
+          "boot_J_vs_suffix": [
+            -0.000981869727470394,
+            0.00020572631437258687
+          ],
+          "metrics": {
+            "CVaR95": 1.1825330654499349,
+            "J": -0.24436735463738835,
+            "accuracy": 0.5637145242979622,
+            "calls": 2.9605045606085603,
+            "mean": 0.08087095733118096
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.008037161749468447,
+              "J": 0.007523616613172498,
+              "accuracy": -0.00018412514796619593,
+              "calls": -0.2695695942503278,
+              "mean": 0.002818630233302109
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.3239366655512863,
+              "delta_mean": -0.012752440574317738,
+              "exposure": 0.04554112622358306,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4190158336121784,
+              "world": 55
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 34,
+              "mean_drop": 31,
+              "mean_gain": 529,
+              "stoploss_fail": 32,
+              "strong_fail": 32
+            },
+            "worst_mean": -0.17014646453672988
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 5.159977412808491e-05,
+              "J": -0.0003811502394644131,
+              "accuracy": -0.00018412514796619593,
+              "calls": 0.0,
+              "mean": -0.00036825029593239185
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.22226069206892385,
+              "delta_mean": -0.0010511449676122667,
+              "exposure": 0.004729333638924794,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.44443482698276904,
+              "world": 40
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 34,
+              "mean_drop": 34,
+              "mean_gain": 10,
+              "stoploss_fail": 34,
+              "strong_fail": 34
+            },
+            "worst_mean": -0.17014646453672988
+          }
+        },
+        "counterfactual": {
+          "metrics": {
+            "CVaR95": 1.1824457138728799,
+            "J": -0.242610387737253,
+            "accuracy": 0.564582088800898,
+            "calls": 2.9605045606085603,
+            "mean": 0.08260608633705256
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.008124513326523482,
+              "J": 0.009280583513307851,
+              "accuracy": 0.0006834393549696016,
+              "calls": -0.2695695942503278,
+              "mean": 0.0045537592391737035
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.3239366655512863,
+              "delta_mean": -0.012752440574317738,
+              "exposure": 0.04554112622358306,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4190158336121784,
+              "world": 55
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 48,
+              "mean_drop": 38,
+              "mean_gain": 560,
+              "stoploss_fail": 41,
+              "strong_fail": 41
+            },
+            "worst_mean": -0.17014646453672988
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -3.575180292695003e-05,
+              "J": 0.0013758166606709407,
+              "accuracy": 0.0006834393549696016,
+              "calls": 0.0,
+              "mean": 0.001366878709939203
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.22226069206892385,
+              "delta_mean": -0.0010511449676122667,
+              "exposure": 0.004729333638924794,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.44443482698276904,
+              "world": 40
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 49,
+              "mean_drop": 48,
+              "mean_gain": 94,
+              "stoploss_fail": 48,
+              "strong_fail": 48
+            },
+            "worst_mean": -0.17014646453672988
+          }
+        },
+        "direct": {
+          "boot_J_vs_adam": [
+            -0.0012348952217304033,
+            -0.00029641354257864817
+          ],
+          "metrics": {
+            "CVaR95": 1.182689536357157,
+            "J": -0.2553231643726903,
+            "accuracy": 0.558256178293714,
+            "calls": 2.9605045606085603,
+            "mean": 0.06995426532268452
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007880690842246274,
+              "J": -0.003432193122129492,
+              "accuracy": -0.0056424711522144195,
+              "calls": -0.2695695942503278,
+              "mean": -0.008098061775194338
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 312,
+              "mean_drop": 286,
+              "mean_gain": 451,
+              "stoploss_fail": 303,
+              "strong_fail": 303
+            },
+            "worst_mean": -0.2730398684479764
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.00020807068135025888,
+              "J": -0.011336959974766404,
+              "accuracy": -0.0056424711522144195,
+              "calls": 0.0,
+              "mean": -0.011284942304428839
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 312,
+              "mean_drop": 312,
+              "mean_gain": 25,
+              "stoploss_fail": 312,
+              "strong_fail": 312
+            },
+            "worst_mean": -0.2730398684479764
+          }
+        },
+        "dual": {
+          "metrics": {
+            "CVaR95": 1.1827685158067718,
+            "J": -0.25714392050736073,
+            "accuracy": 0.5573556726575806,
+            "calls": 2.9605045606085603,
+            "mean": 0.06815325405041776
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007801711392631584,
+              "J": -0.005252949256799917,
+              "accuracy": -0.006542976788347796,
+              "calls": -0.2695695942503278,
+              "mean": -0.009899073047461092
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 366,
+              "mean_drop": 335,
+              "mean_gain": 441,
+              "stoploss_fail": 358,
+              "strong_fail": 358
+            },
+            "worst_mean": -0.2540202494282271
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0002870501309649484,
+              "J": -0.01315771610943683,
+              "accuracy": -0.006542976788347796,
+              "calls": 0.0,
+              "mean": -0.013085953576695591
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 366,
+              "mean_drop": 366,
+              "mean_gain": 30,
+              "stoploss_fail": 366,
+              "strong_fail": 366
+            },
+            "worst_mean": -0.2540202494282271
+          }
+        },
+        "e6": {
+          "metrics": {
+            "CVaR95": 1.1905702271994032,
+            "J": -0.2518909712505608,
+            "accuracy": 0.5638986494459284,
+            "calls": 3.230074154858888,
+            "mean": 0.07805232709787886
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "full_subtree": {
+          "metrics": {
+            "CVaR95": 1.1804168514272773,
+            "J": -0.2417670028832577,
+            "accuracy": 0.5638986494459284,
+            "calls": 2.9097729029668895,
+            "mean": 0.0824349390032305
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.010153375772126006,
+              "J": 0.010123968367303128,
+              "accuracy": 0.0,
+              "calls": -0.3203012518919987,
+              "mean": 0.004382611905351639
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 566,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.002064614248529474,
+              "J": 0.002219201514666216,
+              "accuracy": 0.0,
+              "calls": -0.0507316576416709,
+              "mean": 0.0011957313761171385
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 57,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "learned": {
+          "metrics": {
+            "CVaR95": 1.1827685158067718,
+            "J": -0.25714392050736073,
+            "accuracy": 0.5573556726575806,
+            "calls": 2.9605045606085603,
+            "mean": 0.06815325405041776
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007801711392631584,
+              "J": -0.005252949256799917,
+              "accuracy": -0.006542976788347796,
+              "calls": -0.2695695942503278,
+              "mean": -0.009899073047461092
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 366,
+              "mean_drop": 335,
+              "mean_gain": 441,
+              "stoploss_fail": 358,
+              "strong_fail": 358
+            },
+            "worst_mean": -0.2540202494282271
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0002870501309649484,
+              "J": -0.01315771610943683,
+              "accuracy": -0.006542976788347796,
+              "calls": 0.0,
+              "mean": -0.013085953576695591
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 366,
+              "mean_drop": 366,
+              "mean_gain": 30,
+              "stoploss_fail": 366,
+              "strong_fail": 366
+            },
+            "worst_mean": -0.2540202494282271
+          }
+        },
+        "schedule": {
+          "boot_J_vs_suffix": [
+            0.007269025632640064,
+            0.010355747135714584
+          ],
+          "metrics": {
+            "CVaR95": 1.1676607776557975,
+            "J": -0.23518159685229229,
+            "accuracy": 0.5638986494459284,
+            "calls": 2.9605045606085603,
+            "mean": 0.08633864316774266
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.022909449543605846,
+              "J": 0.016709374398268542,
+              "accuracy": 0.0,
+              "calls": -0.2695695942503278,
+              "mean": 0.008286316069863802
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 628,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.014820688020009316,
+              "J": 0.008804607545631631,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.005099435540629303
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 159,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_decode": {
+          "metrics": {
+            "CVaR95": 1.1676607776557975,
+            "J": -0.23518159685229229,
+            "accuracy": 0.5638986494459284,
+            "calls": 2.9605045606085603,
+            "mean": 0.08633864316774266
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.022909449543605846,
+              "J": 0.016709374398268542,
+              "accuracy": 0.0,
+              "calls": -0.2695695942503278,
+              "mean": 0.008286316069863802
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 628,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.014820688020009316,
+              "J": 0.008804607545631631,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.005099435540629303
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 159,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_raw": {
+          "metrics": {
+            "CVaR95": 1.1758032449167306,
+            "J": -0.24309979013926336,
+            "accuracy": 0.5638986494459284,
+            "calls": 3.230074154858888,
+            "mean": 0.08315176263850817
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.014766982282672654,
+              "J": 0.008791181111297466,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.005099435540629303
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 159,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.006678220759076123,
+              "J": 0.0008864142586605546,
+              "accuracy": 0.0,
+              "calls": 0.2695695942503278,
+              "mean": 0.0019125550113948018
+            },
+            "first_loss": {
+              "delta_mean": -0.0034375000000000273,
+              "world": 1
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 546,
+              "cdf_fail": 490,
+              "mean_drop": 474,
+              "mean_gain": 154,
+              "stoploss_fail": 484,
+              "strong_fail": 546
+            },
+            "worst_mean": -0.14
+          }
+        },
+        "suffix": {
+          "metrics": {
+            "CVaR95": 1.1824814656758067,
+            "J": -0.24398620439792393,
+            "accuracy": 0.5638986494459284,
+            "calls": 2.9605045606085603,
+            "mean": 0.08123920762711336
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.008088761523596532,
+              "J": 0.007904766852636911,
+              "accuracy": 0.0,
+              "calls": -0.2695695942503278,
+              "mean": 0.003186880529234501
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 546,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        }
+      },
+      "learned": {
+        "adam": {
+          "metrics": {
+            "CVaR95": 1.1801316154892478,
+            "J": -0.11911551364285536,
+            "accuracy": 0.6260683609654878,
+            "calls": 2.9615198614271323,
+            "mean": 0.2055325888437279
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007725719207059178,
+              "J": 0.01914886208064272,
+              "accuracy": 0.005653943009786287,
+              "calls": -0.27095656890823605,
+              "mean": 0.014507866589795566
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.04447093307180977,
+              "delta_mean": -0.002859780453231768,
+              "exposure": 0.09133658468736862,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -2
+                ]
+              ],
+              "posterior": 0.48575726673204755,
+              "world": 11
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 72,
+              "mean_drop": 55,
+              "mean_gain": 672,
+              "stoploss_fail": 60,
+              "strong_fail": 60
+            },
+            "worst_mean": -0.29132908962393955
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0001356412477302051,
+              "J": 0.011341796331505125,
+              "accuracy": 0.005653943009786287,
+              "calls": 0.0,
+              "mean": 0.011307886019572574
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.05697093307180978,
+              "delta_mean": -0.005203530453231764,
+              "exposure": 0.09133658468736862,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -2
+                ]
+              ],
+              "posterior": 0.48575726673204755,
+              "world": 11
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 72,
+              "mean_drop": 72,
+              "mean_gain": 256,
+              "stoploss_fail": 72,
+              "strong_fail": 72
+            },
+            "worst_mean": -0.29132908962393955
+          }
+        },
+        "belief": {
+          "metrics": {
+            "CVaR95": 1.1800082269713383,
+            "J": -0.1139402358660595,
+            "accuracy": 0.628640576289147,
+            "calls": 2.9615198614271323,
+            "mean": 0.2106770194910464
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007849107724968676,
+              "J": 0.02432413985743858,
+              "accuracy": 0.00822615833344553,
+              "calls": -0.27095656890823605,
+              "mean": 0.01965229723711405
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 776,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.00025902976563970363,
+              "J": 0.016517074108300986,
+              "accuracy": 0.00822615833344553,
+              "calls": 0.0,
+              "mean": 0.01645231666689106
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 396,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "combined": {
+          "metrics": {
+            "CVaR95": 1.1645822247840845,
+            "J": -0.11982022835137136,
+            "accuracy": 0.6212183542340471,
+            "calls": 2.9615198614271323,
+            "mean": 0.20094052645892105
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.02327510991222256,
+              "J": 0.01844414737212672,
+              "accuracy": 0.000803936278345622,
+              "calls": -0.27095656890823605,
+              "mean": 0.009915804204988719
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 638,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.015685031952893586,
+              "J": 0.010637081622989123,
+              "accuracy": 0.000803936278345622,
+              "calls": 0.0,
+              "mean": 0.006715823634765727
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 195,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "consensus": {
+          "boot_J_vs_suffix": [
+            0.0008563138113171102,
+            0.002637203438927747
+          ],
+          "metrics": {
+            "CVaR95": 1.1802133592221666,
+            "J": -0.1288359630389664,
+            "accuracy": 0.6212183542340471,
+            "calls": 2.9615198614271323,
+            "mean": 0.19583257538084659
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.0076439754741403,
+              "J": 0.00942841268453167,
+              "accuracy": 0.000803936278345622,
+              "calls": -0.27095656890823605,
+              "mean": 0.004807853126914235
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 560,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -5.389751481132684e-05,
+              "J": 0.0016213469353940759,
+              "accuracy": 0.000803936278345622,
+              "calls": 0.0,
+              "mean": 0.001607872556691244
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 44,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "counterfactual": {
+          "metrics": {
+            "CVaR95": 1.1804277634420843,
+            "J": -0.1317139252177636,
+            "accuracy": 0.6198061736721383,
+            "calls": 2.9615198614271323,
+            "mean": 0.1930082142570288
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007429571254222658,
+              "J": 0.006550450505734499,
+              "accuracy": -0.0006082442835632583,
+              "calls": -0.27095656890823605,
+              "mean": 0.0019834920030964744
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.11737653228749481,
+              "delta_mean": -0.003642963844214198,
+              "exposure": 0.04518435500230943,
+              "new": 4,
+              "old": 5,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "posterior": 0.5302816330718737,
+              "world": 17
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 99,
+              "mean_drop": 81,
+              "mean_gain": 517,
+              "stoploss_fail": 90,
+              "strong_fail": 90
+            },
+            "worst_mean": -0.42605493316482734
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.00016050670510631504,
+              "J": -0.0012566152434030956,
+              "accuracy": -0.0006082442835632583,
+              "calls": 0.0,
+              "mean": -0.0012164885671265167
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.12112653228749481,
+              "delta_mean": -0.005473024235076862,
+              "exposure": 0.04518435500230943,
+              "new": 4,
+              "old": 5,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "posterior": 0.5302816330718737,
+              "world": 17
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 99,
+              "mean_drop": 99,
+              "mean_gain": 43,
+              "stoploss_fail": 99,
+              "strong_fail": 99
+            },
+            "worst_mean": -0.42605493316482734
+          }
+        },
+        "direct": {
+          "boot_J_vs_adam": [
+            6.289831054416481e-05,
+            0.001274774205102644
+          ],
+          "metrics": {
+            "CVaR95": 1.1801323718262198,
+            "J": -0.11852003895724368,
+            "accuracy": 0.6263661928504152,
+            "calls": 2.9615198614271323,
+            "mean": 0.20612825261358259
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.0077249628700871405,
+              "J": 0.019744336766254405,
+              "accuracy": 0.005951774894713634,
+              "calls": -0.27095656890823605,
+              "mean": 0.01510353035965026
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09559877625130042,
+              "delta_mean": -0.008935813021402022,
+              "exposure": 0.09347204401353902,
+              "new": 4,
+              "old": 5,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.5238996940628251,
+              "world": 3
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 75,
+              "mean_drop": 59,
+              "mean_gain": 678,
+              "stoploss_fail": 64,
+              "strong_fail": 64
+            },
+            "worst_mean": -0.22446590660372712
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0001348849107581675,
+              "J": 0.01193727101711681,
+              "accuracy": 0.005951774894713634,
+              "calls": 0.0,
+              "mean": 0.011903549789427268
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09559877625130042,
+              "delta_mean": -0.008935813021402022,
+              "exposure": 0.09347204401353902,
+              "new": 4,
+              "old": 5,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.5238996940628251,
+              "world": 3
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 75,
+              "mean_drop": 75,
+              "mean_gain": 262,
+              "stoploss_fail": 75,
+              "strong_fail": 75
+            },
+            "worst_mean": -0.22446590660372712
+          }
+        },
+        "dual": {
+          "metrics": {
+            "CVaR95": 1.1800082269713383,
+            "J": -0.1139402358660595,
+            "accuracy": 0.628640576289147,
+            "calls": 2.9615198614271323,
+            "mean": 0.2106770194910464
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007849107724968676,
+              "J": 0.02432413985743858,
+              "accuracy": 0.00822615833344553,
+              "calls": -0.27095656890823605,
+              "mean": 0.01965229723711405
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 776,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.00025902976563970363,
+              "J": 0.016517074108300986,
+              "accuracy": 0.00822615833344553,
+              "calls": 0.0,
+              "mean": 0.01645231666689106
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 396,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "e6": {
+          "metrics": {
+            "CVaR95": 1.187857334696307,
+            "J": -0.1382643757234981,
+            "accuracy": 0.6204144179557015,
+            "calls": 3.2324764303353684,
+            "mean": 0.19102472225393233
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "full_subtree": {
+          "metrics": {
+            "CVaR95": 1.1783016352870017,
+            "J": -0.12825103008667163,
+            "accuracy": 0.6204144179557015,
+            "calls": 2.9104363573052026,
+            "mean": 0.19542874230813082
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.009555699409305255,
+              "J": 0.010013345636826454,
+              "accuracy": 0.0,
+              "calls": -0.32204007303016546,
+              "mean": 0.004404020054198486
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 566,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.001965621449976283,
+              "J": 0.0022062798876888597,
+              "accuracy": 0.0,
+              "calls": -0.05108350412192941,
+              "mean": 0.0012040394839754947
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 57,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "learned": {
+          "metrics": {
+            "CVaR95": 1.1800082269713383,
+            "J": -0.1139402358660595,
+            "accuracy": 0.628640576289147,
+            "calls": 2.9615198614271323,
+            "mean": 0.2106770194910464
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007849107724968676,
+              "J": 0.02432413985743858,
+              "accuracy": 0.00822615833344553,
+              "calls": -0.27095656890823605,
+              "mean": 0.01965229723711405
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 776,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.00025902976563970363,
+              "J": 0.016517074108300986,
+              "accuracy": 0.00822615833344553,
+              "calls": 0.0,
+              "mean": 0.01645231666689106
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 396,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule": {
+          "boot_J_vs_suffix": [
+            0.007435575313874572,
+            0.010551403066570042
+          ],
+          "metrics": {
+            "CVaR95": 1.164630561377421,
+            "J": -0.12144018505639678,
+            "accuracy": 0.6204144179557015,
+            "calls": 2.9615198614271323,
+            "mean": 0.19933265390222982
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.02322677331888585,
+              "J": 0.016824190667101297,
+              "accuracy": 0.0,
+              "calls": -0.27095656890823605,
+              "mean": 0.008307931648297474
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 628,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.015636695359556876,
+              "J": 0.009017124917963703,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.005107951078074483
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 159,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_decode": {
+          "metrics": {
+            "CVaR95": 1.164630561377421,
+            "J": -0.12144018505639678,
+            "accuracy": 0.6204144179557015,
+            "calls": 2.9615198614271323,
+            "mean": 0.19933265390222982
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.02322677331888585,
+              "J": 0.016824190667101297,
+              "accuracy": 0.0,
+              "calls": -0.27095656890823605,
+              "mean": 0.008307931648297474
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 628,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.015636695359556876,
+              "J": 0.009017124917963703,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.005107951078074483
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 159,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_raw": {
+          "metrics": {
+            "CVaR95": 1.1726141665934708,
+            "J": -0.12934563261971457,
+            "accuracy": 0.6204144179557015,
+            "calls": 3.2324764303353684,
+            "mean": 0.19613267333200682
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.015243168102836081,
+              "J": 0.008918743103783504,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.005107951078074483
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 159,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.007653090143507109,
+              "J": 0.0011116773546459091,
+              "accuracy": 0.0,
+              "calls": 0.27095656890823605,
+              "mean": 0.0019079705078514923
+            },
+            "first_loss": {
+              "delta_mean": -0.0034375000000000633,
+              "world": 1
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 546,
+              "cdf_fail": 491,
+              "mean_drop": 474,
+              "mean_gain": 154,
+              "stoploss_fail": 485,
+              "strong_fail": 546
+            },
+            "worst_mean": -0.14
+          }
+        },
+        "suffix": {
+          "metrics": {
+            "CVaR95": 1.180267256736978,
+            "J": -0.13045730997436047,
+            "accuracy": 0.6204144179557015,
+            "calls": 2.9615198614271323,
+            "mean": 0.19422470282415533
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.007590077959328973,
+              "J": 0.007807065749137595,
+              "accuracy": 0.0,
+              "calls": -0.27095656890823605,
+              "mean": 0.003199980570222991
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 546,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        }
+      },
+      "plan_cpu_s": 24.837591586,
+      "plan_sha256": "324d4019a6d64ef13b06e09500e72ce0eb7379c69e7d089d444ebca997af155a"
+    },
+    "stress": {
+      "counts": {
+        "belief_committed": 711,
+        "belief_requested": 711,
+        "consensus_flips": 265,
+        "dual_committed": 711,
+        "dual_requested": 711,
+        "leaves": 3208
+      },
+      "independent": {
+        "adam": {
+          "metrics": {
+            "CVaR95": 1.2333685007262478,
+            "J": -0.32315861404268564,
+            "accuracy": 0.5240157798550729,
+            "calls": 2.1586631761209145,
+            "mean": 0.006770142900085452
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04929914461992254,
+              "J": 0.016653686094228858,
+              "accuracy": -0.007719488007944758,
+              "calls": -0.5107152965725021,
+              "mean": -0.0007782530264767995
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.10850342788114231,
+              "delta_mean": -0.10850342788114231,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.4728741430297144,
+              "world": 15
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 292,
+              "mean_drop": 256,
+              "mean_gain": 428,
+              "stoploss_fail": 287,
+              "strong_fail": 287
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.001056887432391408,
+              "J": -0.015703197873987367,
+              "accuracy": -0.007719488007944758,
+              "calls": 0.0,
+              "mean": -0.015438976015889515
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.10850342788114231,
+              "delta_mean": -0.10850342788114231,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.4728741430297144,
+              "world": 15
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 292,
+              "mean_drop": 292,
+              "mean_gain": 13,
+              "stoploss_fail": 292,
+              "strong_fail": 292
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "belief": {
+          "metrics": {
+            "CVaR95": 1.2346572420366662,
+            "J": -0.3400149099339494,
+            "accuracy": 0.5157487245732433,
+            "calls": 2.1586631761209145,
+            "mean": -0.009763967663573743
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04801040330950432,
+              "J": -0.0002026097970348937,
+              "accuracy": -0.015986543289774356,
+              "calls": -0.5107152965725021,
+              "mean": -0.017312363590135996
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 663,
+              "mean_drop": 561,
+              "mean_gain": 385,
+              "stoploss_fail": 654,
+              "strong_fail": 654
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0023456287428096265,
+              "J": -0.03255949376525112,
+              "accuracy": -0.015986543289774356,
+              "calls": 0.0,
+              "mean": -0.03197308657954871
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 663,
+              "mean_drop": 663,
+              "mean_gain": 22,
+              "stoploss_fail": 663,
+              "strong_fail": 663
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "combined": {
+          "metrics": {
+            "CVaR95": 1.2332474112061365,
+            "J": -0.3193309224596632,
+            "accuracy": 0.5259144894565702,
+            "calls": 2.1586631761209145,
+            "mean": 0.010567562103080077
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.049420234140033915,
+              "J": 0.020481377677251323,
+              "accuracy": -0.005820778406447446,
+              "calls": -0.5107152965725021,
+              "mean": 0.003019166176517824
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09857768070388073,
+              "delta_mean": -0.039431072281552036,
+              "exposure": 0.39999999999999736,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4753555798240298,
+              "world": 14
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 242,
+              "mean_drop": 200,
+              "mean_gain": 434,
+              "stoploss_fail": 238,
+              "strong_fail": 238
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0009357979122800338,
+              "J": -0.0118755062909649,
+              "accuracy": -0.005820778406447446,
+              "calls": 0.0,
+              "mean": -0.011641556812894893
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09857768070388073,
+              "delta_mean": -0.039431072281552036,
+              "exposure": 0.39999999999999736,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4753555798240298,
+              "world": 14
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 242,
+              "mean_drop": 242,
+              "mean_gain": 18,
+              "stoploss_fail": 242,
+              "strong_fail": 242
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "consensus": {
+          "boot_J_vs_suffix": [
+            -0.013583060174016993,
+            -0.01020664179677817
+          ],
+          "metrics": {
+            "CVaR95": 1.2332474112061365,
+            "J": -0.3193309224596632,
+            "accuracy": 0.5259144894565702,
+            "calls": 2.1586631761209145,
+            "mean": 0.010567562103080077
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.049420234140033915,
+              "J": 0.020481377677251323,
+              "accuracy": -0.005820778406447446,
+              "calls": -0.5107152965725021,
+              "mean": 0.003019166176517824
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09857768070388073,
+              "delta_mean": -0.039431072281552036,
+              "exposure": 0.39999999999999736,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4753555798240298,
+              "world": 14
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 242,
+              "mean_drop": 200,
+              "mean_gain": 434,
+              "stoploss_fail": 238,
+              "strong_fail": 238
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0009357979122800338,
+              "J": -0.0118755062909649,
+              "accuracy": -0.005820778406447446,
+              "calls": 0.0,
+              "mean": -0.011641556812894893
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09857768070388073,
+              "delta_mean": -0.039431072281552036,
+              "exposure": 0.39999999999999736,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4753555798240298,
+              "world": 14
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 242,
+              "mean_drop": 242,
+              "mean_gain": 18,
+              "stoploss_fail": 242,
+              "strong_fail": 242
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "counterfactual": {
+          "metrics": {
+            "CVaR95": 1.2333022671957994,
+            "J": -0.31944444659568416,
+            "accuracy": 0.5258645843872676,
+            "calls": 2.1586631761209145,
+            "mean": 0.01046775196447483
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.049365378150371,
+              "J": 0.02036785354123035,
+              "accuracy": -0.005870683475750069,
+              "calls": -0.5107152965725021,
+              "mean": 0.002919356037912578
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09857768070388073,
+              "delta_mean": -0.039431072281552036,
+              "exposure": 0.39999999999999736,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4753555798240298,
+              "world": 14
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 246,
+              "mean_drop": 204,
+              "mean_gain": 432,
+              "stoploss_fail": 242,
+              "strong_fail": 242
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0009906539019429493,
+              "J": -0.011989030426985877,
+              "accuracy": -0.005870683475750069,
+              "calls": 0.0,
+              "mean": -0.011741366951500139
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.09857768070388073,
+              "delta_mean": -0.039431072281552036,
+              "exposure": 0.39999999999999736,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4753555798240298,
+              "world": 14
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 246,
+              "mean_drop": 246,
+              "mean_gain": 20,
+              "stoploss_fail": 246,
+              "strong_fail": 246
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "direct": {
+          "boot_J_vs_adam": [
+            -0.0012130898149214809,
+            -0.00019750249714872692
+          ],
+          "metrics": {
+            "CVaR95": 1.2332923229273112,
+            "J": -0.3238493788364814,
+            "accuracy": 0.523660875233308,
+            "calls": 2.1586631761209145,
+            "mean": 0.006060333656555502
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04937532241885938,
+              "J": 0.015962921300433114,
+              "accuracy": -0.008074392629709734,
+              "calls": -0.5107152965725021,
+              "mean": -0.0014880622700067497
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.10850342788114231,
+              "delta_mean": -0.10850342788114231,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.4728741430297144,
+              "world": 15
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 297,
+              "mean_drop": 267,
+              "mean_gain": 425,
+              "stoploss_fail": 293,
+              "strong_fail": 293
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0009807096334545737,
+              "J": -0.01639396266778311,
+              "accuracy": -0.008074392629709734,
+              "calls": 0.0,
+              "mean": -0.016148785259419467
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.10850342788114231,
+              "delta_mean": -0.10850342788114231,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.4728741430297144,
+              "world": 15
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 297,
+              "mean_drop": 297,
+              "mean_gain": 11,
+              "stoploss_fail": 297,
+              "strong_fail": 297
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "dual": {
+          "metrics": {
+            "CVaR95": 1.2346572420366662,
+            "J": -0.3400149099339494,
+            "accuracy": 0.5157487245732433,
+            "calls": 2.1586631761209145,
+            "mean": -0.009763967663573743
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04801040330950432,
+              "J": -0.0002026097970348937,
+              "accuracy": -0.015986543289774356,
+              "calls": -0.5107152965725021,
+              "mean": -0.017312363590135996
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 663,
+              "mean_drop": 561,
+              "mean_gain": 385,
+              "stoploss_fail": 654,
+              "strong_fail": 654
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0023456287428096265,
+              "J": -0.03255949376525112,
+              "accuracy": -0.015986543289774356,
+              "calls": 0.0,
+              "mean": -0.03197308657954871
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 663,
+              "mean_drop": 663,
+              "mean_gain": 22,
+              "stoploss_fail": 663,
+              "strong_fail": 663
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "e6": {
+          "metrics": {
+            "CVaR95": 1.2826676453461705,
+            "J": -0.33981230013691455,
+            "accuracy": 0.5317352678630176,
+            "calls": 2.669378472693417,
+            "mean": 0.007548395926562252
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "full_subtree": {
+          "metrics": {
+            "CVaR95": 1.2304224167197992,
+            "J": -0.30510890758593784,
+            "accuracy": 0.5317352678630176,
+            "calls": 2.107907633575468,
+            "mean": 0.02357577292976664
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.052245228626371175,
+              "J": 0.034703392550976674,
+              "accuracy": 0.0,
+              "calls": -0.5614708391179489,
+              "mean": 0.01602737700320439
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 508,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0018891965740572261,
+              "J": 0.002346508582760447,
+              "accuracy": 0.0,
+              "calls": -0.05075554254544675,
+              "mean": 0.001366654013791673
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 24,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "learned": {
+          "metrics": {
+            "CVaR95": 1.2346572420366662,
+            "J": -0.3400149099339494,
+            "accuracy": 0.5157487245732433,
+            "calls": 2.1586631761209145,
+            "mean": -0.009763967663573743
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04801040330950432,
+              "J": -0.0002026097970348937,
+              "accuracy": -0.015986543289774356,
+              "calls": -0.5107152965725021,
+              "mean": -0.017312363590135996
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 663,
+              "mean_drop": 561,
+              "mean_gain": 385,
+              "stoploss_fail": 654,
+              "strong_fail": 654
+            },
+            "worst_mean": -0.200867290579001
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0023456287428096265,
+              "J": -0.03255949376525112,
+              "accuracy": -0.015986543289774356,
+              "calls": 0.0,
+              "mean": -0.03197308657954871
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.13606515875479053,
+              "delta_mean": -0.13606515875479053,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.46598371031130237,
+              "world": 0
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 663,
+              "mean_drop": 663,
+              "mean_gain": 22,
+              "stoploss_fail": 663,
+              "strong_fail": 663
+            },
+            "worst_mean": -0.200867290579001
+          }
+        },
+        "schedule": {
+          "boot_J_vs_suffix": [
+            0.0,
+            0.0
+          ],
+          "metrics": {
+            "CVaR95": 1.2323116132938565,
+            "J": -0.3074554161686983,
+            "accuracy": 0.5317352678630176,
+            "calls": 2.1586631761209145,
+            "mean": 0.02220911891597497
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05035603205231395,
+              "J": 0.032356883968216225,
+              "accuracy": 0.0,
+              "calls": -0.5107152965725021,
+              "mean": 0.014660722989412716
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 502,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_decode": {
+          "metrics": {
+            "CVaR95": 1.2323116132938565,
+            "J": -0.3074554161686983,
+            "accuracy": 0.5317352678630176,
+            "calls": 2.1586631761209145,
+            "mean": 0.02220911891597497
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05035603205231395,
+              "J": 0.032356883968216225,
+              "accuracy": 0.0,
+              "calls": -0.5107152965725021,
+              "mean": 0.014660722989412716
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 502,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_raw": {
+          "metrics": {
+            "CVaR95": 1.2826676453461705,
+            "J": -0.33981230013691455,
+            "accuracy": 0.5317352678630176,
+            "calls": 2.669378472693417,
+            "mean": 0.007548395926562252
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.05035603205231395,
+              "J": -0.032356883968216225,
+              "accuracy": 0.0,
+              "calls": 0.5107152965725021,
+              "mean": -0.014660722989412716
+            },
+            "first_loss": {
+              "delta_mean": -0.04750000000000048,
+              "world": 1
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 502,
+              "cdf_fail": 502,
+              "mean_drop": 502,
+              "mean_gain": 0,
+              "stoploss_fail": 502,
+              "strong_fail": 502
+            },
+            "worst_mean": -0.16499999999999998
+          }
+        },
+        "suffix": {
+          "metrics": {
+            "CVaR95": 1.2323116132938565,
+            "J": -0.3074554161686983,
+            "accuracy": 0.5317352678630176,
+            "calls": 2.1586631761209145,
+            "mean": 0.02220911891597497
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05035603205231395,
+              "J": 0.032356883968216225,
+              "accuracy": 0.0,
+              "calls": -0.5107152965725021,
+              "mean": 0.014660722989412716
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 502,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        }
+      },
+      "learned": {
+        "adam": {
+          "metrics": {
+            "CVaR95": 1.2272966055911163,
+            "J": -0.1983356158456899,
+            "accuracy": 0.5856900443807592,
+            "calls": 2.1592868769407985,
+            "mean": 0.13008140432149715
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.051655757150518025,
+              "J": 0.06435499602447556,
+              "accuracy": 0.01582570778327865,
+              "calls": -0.5115371272489395,
+              "mean": 0.046325685464356656
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.040571471284819305,
+              "delta_mean": -0.040571471284819305,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.4898571321787952,
+              "world": 444
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 5,
+              "mean_drop": 4,
+              "mean_gain": 680,
+              "stoploss_fail": 4,
+              "strong_fail": 4
+            },
+            "worst_mean": -0.040571471284819305
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0019304288168493539,
+              "J": 0.03213402277076964,
+              "accuracy": 0.01582570778327865,
+              "calls": 0.0,
+              "mean": 0.0316514155665573
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.0038687262434389247,
+              "delta_mean": -0.0038687262434389247,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "posterior": 0.49903281843914027,
+              "world": 374
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 5,
+              "mean_drop": 5,
+              "mean_gain": 300,
+              "stoploss_fail": 5,
+              "strong_fail": 5
+            },
+            "worst_mean": -0.040571471284819305
+          }
+        },
+        "belief": {
+          "metrics": {
+            "CVaR95": 1.225947914500502,
+            "J": -0.18116856092357822,
+            "accuracy": 0.5941049854554883,
+            "calls": 2.1592868769407985,
+            "mean": 0.14691128647095522
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05300444824113244,
+              "J": 0.08152205094658724,
+              "accuracy": 0.024240648858007693,
+              "calls": -0.5115371272489395,
+              "mean": 0.06315556761381473
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 946,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.003279119907463776,
+              "J": 0.04930107769288133,
+              "accuracy": 0.024240648858007693,
+              "calls": 0.0,
+              "mean": 0.048481297716015385
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 685,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "combined": {
+          "metrics": {
+            "CVaR95": 1.2273764109816618,
+            "J": -0.20525302998666553,
+            "accuracy": 0.5822413129840897,
+            "calls": 2.1592868769407985,
+            "mean": 0.12318394152815793
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05157595175997245,
+              "J": 0.05743758188349995,
+              "accuracy": 0.012376976386609045,
+              "calls": -0.5115371272489395,
+              "mean": 0.03942822267101744
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 634,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0018506234263037794,
+              "J": 0.025216608629794034,
+              "accuracy": 0.012376976386609045,
+              "calls": 0.0,
+              "mean": 0.02475395277321809
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 260,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "consensus": {
+          "boot_J_vs_suffix": [
+            0.021329155350151445,
+            0.029330378190454226
+          ],
+          "metrics": {
+            "CVaR95": 1.2273764109816618,
+            "J": -0.20525302998666553,
+            "accuracy": 0.5822413129840897,
+            "calls": 2.1592868769407985,
+            "mean": 0.12318394152815793
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05157595175997245,
+              "J": 0.05743758188349995,
+              "accuracy": 0.012376976386609045,
+              "calls": -0.5115371272489395,
+              "mean": 0.03942822267101744
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 634,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0018506234263037794,
+              "J": 0.025216608629794034,
+              "accuracy": 0.012376976386609045,
+              "calls": 0.0,
+              "mean": 0.02475395277321809
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 260,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "counterfactual": {
+          "metrics": {
+            "CVaR95": 1.227405067530244,
+            "J": -0.20537020501331865,
+            "accuracy": 0.5821863075393359,
+            "calls": 2.1592868769407985,
+            "mean": 0.12307393063865031
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05154729521139044,
+              "J": 0.05732040685684683,
+              "accuracy": 0.012321970941855236,
+              "calls": -0.5115371272489395,
+              "mean": 0.03931821178150983
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.002650466892917258,
+              "delta_mean": -0.001060186757166904,
+              "exposure": 0.40000000000000024,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  -1
+                ]
+              ],
+              "posterior": 0.4993373832767707,
+              "world": 272
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 6,
+              "mean_drop": 3,
+              "mean_gain": 633,
+              "stoploss_fail": 4,
+              "strong_fail": 4
+            },
+            "worst_mean": -0.08471344236579469
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.001821966877721769,
+              "J": 0.025099433603140913,
+              "accuracy": 0.012321970941855236,
+              "calls": 0.0,
+              "mean": 0.024643941883710472
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.07142278628238907,
+              "delta_mean": -0.020296570171460453,
+              "exposure": 0.28417499831513904,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "posterior": 0.48214430342940273,
+              "world": 236
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 6,
+              "mean_drop": 6,
+              "mean_gain": 260,
+              "stoploss_fail": 6,
+              "strong_fail": 6
+            },
+            "worst_mean": -0.13221344236579674
+          }
+        },
+        "direct": {
+          "boot_J_vs_adam": [
+            0.0002907711541905278,
+            0.002298203449630494
+          ],
+          "metrics": {
+            "CVaR95": 1.227457658012581,
+            "J": -0.1971165007547643,
+            "accuracy": 0.5863197334789052,
+            "calls": 2.1592868769407985,
+            "mean": 0.13134078251778894
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05149470472905317,
+              "J": 0.06557411111540115,
+              "accuracy": 0.016455396881424555,
+              "calls": -0.5115371272489395,
+              "mean": 0.04758506366064846
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.040571471284819305,
+              "delta_mean": -0.040571471284819305,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [],
+              "posterior": 0.4898571321787952,
+              "world": 444
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 6,
+              "mean_drop": 4,
+              "mean_gain": 688,
+              "stoploss_fail": 5,
+              "strong_fail": 5
+            },
+            "worst_mean": -0.040571471284819305
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0017693763953845008,
+              "J": 0.033353137861695234,
+              "accuracy": 0.016455396881424555,
+              "calls": 0.0,
+              "mean": 0.03291079376284911
+            },
+            "first_loss": {
+              "delta_conditional_net": -0.0038687262434389247,
+              "delta_mean": -0.0038687262434389247,
+              "exposure": 1.0,
+              "new": 5,
+              "old": 4,
+              "path": [
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "posterior": 0.49903281843914027,
+              "world": 374
+            },
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 6,
+              "mean_drop": 6,
+              "mean_gain": 302,
+              "stoploss_fail": 6,
+              "strong_fail": 6
+            },
+            "worst_mean": -0.040571471284819305
+          }
+        },
+        "dual": {
+          "metrics": {
+            "CVaR95": 1.225947914500502,
+            "J": -0.18116856092357822,
+            "accuracy": 0.5941049854554883,
+            "calls": 2.1592868769407985,
+            "mean": 0.14691128647095522
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05300444824113244,
+              "J": 0.08152205094658724,
+              "accuracy": 0.024240648858007693,
+              "calls": -0.5115371272489395,
+              "mean": 0.06315556761381473
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 946,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.003279119907463776,
+              "J": 0.04930107769288133,
+              "accuracy": 0.024240648858007693,
+              "calls": 0.0,
+              "mean": 0.048481297716015385
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 685,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "e6": {
+          "metrics": {
+            "CVaR95": 1.2789523627416344,
+            "J": -0.26269061187016546,
+            "accuracy": 0.5698643365974806,
+            "calls": 2.670824004189738,
+            "mean": 0.08375571885714048
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "full_subtree": {
+          "metrics": {
+            "CVaR95": 1.2275623177745039,
+            "J": -0.2281741980059914,
+            "accuracy": 0.5698643365974806,
+            "calls": 2.1084740397471866,
+            "mean": 0.09980112183510642
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05139004496713044,
+              "J": 0.03451641386417406,
+              "accuracy": 0.0,
+              "calls": -0.5623499644425515,
+              "mean": 0.016045402977965934
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 508,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.0016647166334617758,
+              "J": 0.002295440610468148,
+              "accuracy": 0.0,
+              "calls": -0.05081283719361203,
+              "mean": 0.0013711330801665837
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 24,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "learned": {
+          "metrics": {
+            "CVaR95": 1.225947914500502,
+            "J": -0.18116856092357822,
+            "accuracy": 0.5941049854554883,
+            "calls": 2.1592868769407985,
+            "mean": 0.14691128647095522
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.05300444824113244,
+              "J": 0.08152205094658724,
+              "accuracy": 0.024240648858007693,
+              "calls": -0.5115371272489395,
+              "mean": 0.06315556761381473
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 946,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": -0.003279119907463776,
+              "J": 0.04930107769288133,
+              "accuracy": 0.024240648858007693,
+              "calls": 0.0,
+              "mean": 0.048481297716015385
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 685,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule": {
+          "boot_J_vs_suffix": [
+            0.0,
+            0.0
+          ],
+          "metrics": {
+            "CVaR95": 1.2292270344079657,
+            "J": -0.23046963861645955,
+            "accuracy": 0.5698643365974806,
+            "calls": 2.1592868769407985,
+            "mean": 0.09842998875493983
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04972532833366867,
+              "J": 0.03222097325370592,
+              "accuracy": 0.0,
+              "calls": -0.5115371272489395,
+              "mean": 0.014674269897799352
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 502,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_decode": {
+          "metrics": {
+            "CVaR95": 1.2292270344079657,
+            "J": -0.23046963861645955,
+            "accuracy": 0.5698643365974806,
+            "calls": 2.1592868769407985,
+            "mean": 0.09842998875493983
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04972532833366867,
+              "J": 0.03222097325370592,
+              "accuracy": 0.0,
+              "calls": -0.5115371272489395,
+              "mean": 0.014674269897799352
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 502,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        },
+        "schedule_raw": {
+          "metrics": {
+            "CVaR95": 1.2789523627416344,
+            "J": -0.26269061187016546,
+            "accuracy": 0.5698643365974806,
+            "calls": 2.670824004189738,
+            "mean": 0.08375571885714048
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.04972532833366867,
+              "J": -0.03222097325370592,
+              "accuracy": 0.0,
+              "calls": 0.5115371272489395,
+              "mean": -0.014674269897799352
+            },
+            "first_loss": {
+              "delta_mean": -0.04750000000000083,
+              "world": 1
+            },
+            "verdict": "fail",
+            "world_counts": {
+              "calls_up": 502,
+              "cdf_fail": 502,
+              "mean_drop": 502,
+              "mean_gain": 0,
+              "stoploss_fail": 502,
+              "strong_fail": 502
+            },
+            "worst_mean": -0.16499999999999998
+          }
+        },
+        "suffix": {
+          "metrics": {
+            "CVaR95": 1.2292270344079657,
+            "J": -0.23046963861645955,
+            "accuracy": 0.5698643365974806,
+            "calls": 2.1592868769407985,
+            "mean": 0.09842998875493983
+          },
+          "vs_e6": {
+            "delta": {
+              "CVaR95": -0.04972532833366867,
+              "J": 0.03222097325370592,
+              "accuracy": 0.0,
+              "calls": -0.5115371272489395,
+              "mean": 0.014674269897799352
+            },
+            "first_loss": null,
+            "verdict": "pass",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 502,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          },
+          "vs_suffix": {
+            "delta": {
+              "CVaR95": 0.0,
+              "J": 0.0,
+              "accuracy": 0.0,
+              "calls": 0.0,
+              "mean": 0.0
+            },
+            "first_loss": null,
+            "verdict": "tie",
+            "world_counts": {
+              "calls_up": 0,
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "mean_gain": 0,
+              "stoploss_fail": 0,
+              "strong_fail": 0
+            },
+            "worst_mean": 0.0
+          }
+        }
+      },
+      "plan_cpu_s": 17.63662586499992,
+      "plan_sha256": "a24eea9017ed681900a5ca5d95d6a85b758514b328ec27c06c043c0960d67de4"
+    }
+  },
+  "seal": "44cebd97025b3be5b003d756dedcabb9c01c17099936dd4c4d5f08066c3a76f5",
+  "smoke": false,
+  "sources": {
+    "PROTOCOL.md": "5ce5373faa5e28b7c40d2b4deb267be1a546c52b25317582e0f070f636dcbe17",
+    "edits.py": "a93bd83674023619045579efc9b3ad493badcb046b5ab3ccd4bd12be67a56978",
+    "evaluate.py": "02d26b8eaf7c75c3a77e118a93790a8e541d9bba6dd6c756e5326d22ec75182a",
+    "plans.py": "c3884f84fad78055c19e15d560ed6c456a5bba13012b53e3e7eab4e5b5a23dc0"
+  },
+  "test": [
+    53419987262,
+    2048
+  ],
+  "train": [
+    53419987261,
+    512
+  ],
+  "wall_s": 45.356508091999785,
+  "workers": 3
+}
