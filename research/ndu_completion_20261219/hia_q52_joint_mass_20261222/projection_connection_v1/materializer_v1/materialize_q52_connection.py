@@ -478,3 +478,223 @@ def prepare_directories():
             fd = opened(name, os.O_RDONLY | os.O_DIRECTORY, parent=root)
             DIRS[key] = fd
             ordinary_directory(fd, True)
+            need(stamp(stated(name, root)) == stamp(os.fstat(fd)), "accepted_child_directory_fd")
+        need(listed(DIRS["transport"]) == [SOURCE_RECEIPT], "only_accepted_source_receipt")
+        expected = STATE["accepted_source"]["receipt"]
+        observed, raw = read_file(DIRS["transport"], SOURCE_RECEIPT, expected, WORK_END, keep=True)
+        prior = decode(raw)
+        need(prior["schema"] == "hepta.q52-connect.create-only-materialization.v1"
+             and prior["phase"] == "source" and prior["phase_complete"] is True
+             and prior["source_materialization_complete"] is True
+             and prior["authority_materialization_complete"] is False
+             and prior["first_error"] is None and prior["errors"] == []
+             and prior["cleanup_errors_before_receipt"] == []
+             and same(prior["bundle"], BUNDLE_PIN) and same(prior["freeze"], FREEZE_PIN)
+             and prior["source_publication"] == STATE["source_publication"]
+             and prior["source_files"] == SOURCE_COUNT and prior["source_bytes"] == SOURCE_BYTES
+             and len(prior["compile_only"]) == PY_COUNT
+             and len(prior["readbacks"]["first"]) == SOURCE_COUNT
+             and same(prior["readbacks"]["first"], prior["readbacks"]["second"]),
+             "whole_accepted_source_phase_receipt")
+        old = prior["root_before"]["members"]
+        need(type(old) is dict and len(old) <= 60
+             and set(listed(root)) == set(old) | {"source_v1", "transport_v1"},
+             "accepted_source_exact_top_set")
+        for name, saved in old.items():
+            need(stamp(stated(name, root)) == saved, "preserved_prior_root_entry_metadata")
+        current_dirs = {"root": stamp(os.fstat(root)), "source": stamp(os.fstat(DIRS[""])),
+                        "transport": stamp(os.fstat(DIRS["transport"]))}
+        expected_dirs = prior["directory_identities"]["second"]
+        need(current_dirs["root"] == expected_dirs["root"]
+             and current_dirs["source"] == expected_dirs["source"]
+             and current_dirs["transport"][:6] == expected_dirs["transport"][:6],
+             "source_root_full_identity_and_transport_inode_after_prior_receipt")
+        STATE["root_before"] = {"existed": True, "members": old}
+        STATE["source_receipt_observations"]["first"] = observed
+        STATE["accepted_source_files"] = prior["readbacks"]["second"]
+        STATE["source_materialization_complete"] = True
+    STATE["directory_open_identities"] = {
+        "root": stamp(os.fstat(DIRS["root"])),
+        "source": stamp(os.fstat(DIRS[""])),
+        "transport": stamp(os.fstat(DIRS["transport"]))}
+
+
+def scan_sources(files, label, auth_written):
+    clock(FINAL_END)
+    root, source, transport = DIRS["root"], DIRS[""], DIRS["transport"]
+    need(stamp(stated(LEAF, DIRS["parent"])) == stamp(os.fstat(root)),
+         "current_root_path_fd_identity")
+    old = STATE["root_before"]["members"]
+    wanted_root = set(old) | {"source_v1", "transport_v1"}
+    if auth_written:
+        wanted_root.add(AUTH_NAME)
+    need(set(listed(root)) == wanted_root, "preserved_exact_top_set")
+    for name, saved in old.items():
+        need(stamp(stated(name, root)) == saved, "old_root_member_metadata_unchanged")
+    absent("run_v1", root)
+    if not auth_written:
+        absent(AUTH_NAME, root)
+    for name, key in (("source_v1", ""), ("transport_v1", "transport")):
+        need(stamp(stated(name, root)) == stamp(os.fstat(DIRS[key])), "top_directory_path_fd")
+        ordinary_directory(DIRS[key], True)
+    ordinary_directory(root, True)
+    need(set(listed(source)) == set(files), "exact31_flat_source_set")
+    need(listed(transport) == ([] if PHASE == "source" else [SOURCE_RECEIPT]),
+         "no_transport_mutation_before_this_receipt")
+    current = {"root": stamp(os.fstat(root)), "source": stamp(os.fstat(source)),
+               "transport": stamp(os.fstat(transport))}
+    for name, saved in STATE["directory_open_identities"].items():
+        need(current[name][:6] == saved[:6], "owned_directory_inode_mode_owner")
+    STATE["directory_identities"][label] = current
+    result = {}
+    STATE["readbacks"][label] = result
+    for name, raw in sorted(files.items()):
+        result[name] = read_file(source, name, pin(raw), FINAL_END)
+        if PHASE == "authority":
+            need(same(result[name], STATE["accepted_source_files"].get(name)),
+                 "every_source_same_bytes_and_metadata_as_accepted_A")
+    need(len(result) == SOURCE_COUNT, "complete31_source_readback")
+    return result
+
+
+def accepted_receipt_after(label):
+    observed = read_file(DIRS["transport"], SOURCE_RECEIPT,
+                        STATE["accepted_source"]["receipt"], FINAL_END)
+    need(same(observed, STATE["source_receipt_observations"]["first"]),
+         "original_source_receipt_bytes_and_metadata_unchanged")
+    STATE["source_receipt_observations"][label] = observed
+
+
+def close_others(keep):
+    for fd in list(LIVE):
+        if fd not in keep:
+            e = closed(fd)
+            if e is not None:
+                err(e)
+
+
+def main():
+    global ALLOW_RECEIPT
+    success, receipt_pin = False, None
+    previous_umask = None
+    auth_raw = None
+    auth_written = False
+    authority_post_receipt = None
+    try:
+        files, auth_raw, prep = validate()
+        previous_umask = os.umask(0o077)
+        prepare_directories()
+        if PHASE == "source":
+            for name, raw in sorted(files.items()):
+                write_file(DIRS[""], name, raw, SOURCE + "/" + name, WORK_END)
+        scan_sources(files, "first", False)
+        if PHASE == "authority":
+            # No AUTH or failure receipt is written until the entire accepted
+            # source set has passed current full-byte/metadata admission.
+            ALLOW_RECEIPT = True
+            write_file(DIRS["root"], AUTH_NAME, auth_raw, ROOT + "/" + AUTH_NAME, WORK_END)
+            auth_written = True
+            STATE["authority_readbacks"] = {
+                "first": read_file(DIRS["root"], AUTH_NAME, pin(auth_raw), FINAL_END)}
+        scan_sources(files, "second", auth_written)
+        need(same(STATE["readbacks"]["first"], STATE["readbacks"]["second"]),
+             "two_full_stable_source_passes")
+        if PHASE == "source":
+            need(same(STATE["directory_identities"]["first"],
+                      STATE["directory_identities"]["second"]), "source_directory_first_last")
+        else:
+            accepted_receipt_after("second")
+            STATE["authority_readbacks"]["second"] = read_file(
+                DIRS["root"], AUTH_NAME, pin(auth_raw), FINAL_END)
+            need(same(STATE["authority_readbacks"]["first"],
+                      STATE["authority_readbacks"]["second"]), "two_full_stable_AUTH_passes")
+        need(not CLEANUP, "no_source_or_AUTH_close_error")
+        success = True
+    except BaseException as exc:
+        err(exc)
+    finally:
+        keep = {DIRS[k] for k in ("root", "transport") if k in DIRS and DIRS[k] in LIVE}
+        close_others(keep)
+        success = success and STATE["first_error"] is None and not CLEANUP
+        STATE["phase_complete"] = success
+        if PHASE == "source":
+            STATE["source_materialization_complete"] = success
+        elif PHASE == "authority":
+            STATE["authority_materialization_complete"] = success
+        STATE["cleanup_errors_before_receipt"] = list(CLEANUP)
+        STATE["io_before_receipt"] = dict(IO)
+        STATE["elapsed_seconds_before_receipt"] = time.monotonic() - START
+        if ALLOW_RECEIPT and DIRS.get("transport") in LIVE:
+            try:
+                clock(FINAL_END)
+                raw = canonical(STATE)
+                need(len(raw) <= 65536, "bounded_receipt_bytes")
+                receipt_pin = pin(raw)
+                write_file(DIRS["transport"], RECEIPT_NAME, raw,
+                           ROOT + "/transport_v1/" + RECEIPT_NAME, FINAL_END)
+                observed = read_file(DIRS["transport"], RECEIPT_NAME, receipt_pin, FINAL_END)
+                need(observed["pin"] == receipt_pin, "complete_receipt_readback")
+                if success:
+                    expected_transport = {SOURCE_RECEIPT}
+                    if PHASE == "authority":
+                        expected_transport.add(AUTH_RECEIPT)
+                    need(set(listed(DIRS["transport"])) == expected_transport,
+                         "final_exact_transport_set")
+                    expected_root = set(STATE["root_before"]["members"]) | {"source_v1", "transport_v1"}
+                    if PHASE == "authority":
+                        expected_root.add(AUTH_NAME)
+                        accepted_receipt_after("after_authority_receipt")
+                        authority_post_receipt = read_file(
+                            DIRS["root"], AUTH_NAME, pin(auth_raw), FINAL_END)
+                        need(same(authority_post_receipt, STATE["authority_readbacks"]["first"]),
+                             "AUTH_unchanged_after_transport_receipt")
+                    else:
+                        absent(AUTH_NAME, DIRS["root"])
+                    need(set(listed(DIRS["root"])) == expected_root, "final_exact_root_set")
+                    absent("run_v1", DIRS["root"])
+                    for name, saved in STATE["root_before"]["members"].items():
+                        need(stamp(stated(name, DIRS["root"])) == saved,
+                             "preserved_old_root_metadata_after_receipt")
+            except BaseException as exc:
+                err(exc)
+                success = False
+        else:
+            success = False
+        close_others(set())
+        if previous_umask is not None:
+            try:
+                os.umask(previous_umask)
+            except BaseException as exc:
+                CLEANUP.append({"type": type(exc).__name__, "message": str(exc)[:1000]})
+                err(exc)
+        success = (success and STATE["first_error"] is None and not CLEANUP and not LIVE
+                   and IO["opens"] == IO["closes"])
+        try:
+            clock(FINAL_END)
+        except BaseException as exc:
+            err(exc)
+            success = False
+        summary = {"schema": "hepta.q52-connect.materialization-summary.v1",
+            "phase": PHASE, "passed": success, "phase_complete": success,
+            "first_error": STATE["first_error"], "cleanup_errors": CLEANUP,
+            "receipt": receipt_pin,
+            "receipt_path": ROOT + "/transport_v1/" + RECEIPT_NAME if RECEIPT_NAME else None,
+            "qualification_AUTH": STATE["authority"], "source_freeze": FREEZE_PIN,
+            "source_files": SOURCE_COUNT, "source_bytes": SOURCE_BYTES,
+            "compile_only_completed": len(STATE["compile_only"]),
+            "two_source_readback_passes_equal": (len(STATE["readbacks"]) == 2
+                and same(STATE["readbacks"].get("first"), STATE["readbacks"].get("second"))),
+            "source_receipt_observations": STATE["source_receipt_observations"],
+            "authority_post_receipt": authority_post_receipt,
+            "io_after_all_close": dict(IO), "run_v1_created": False,
+            "elapsed_seconds": time.monotonic() - START,
+            "candidate_execution": False, "ELF_loaded": False, "rustc": False,
+            "Owner": False, "projection": False, "model": False}
+        # The durable receipt precedes final descriptor close. H0 + this final
+        # stdout + complete receipt must all agree. A stdout error is uncaught.
+        print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False),
+              flush=True)
+    return 0 if success else 1
+
+
+raise SystemExit(main())

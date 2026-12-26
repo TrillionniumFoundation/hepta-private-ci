@@ -1,0 +1,260 @@
+--- a/materialize_english384.py
++++ b/materialize_q52_connection.py
+@@ -1,7 +1,8 @@
+-"""Create-only English384 reference sources; no candidate execution.
++"""Two-phase create-only Q52 bridge materialization; no candidate execution.
+ Success requires original H0 plus final stdout and the pinned receipt. The receipt
+ precedes its own final close; any later close/error makes stdout/H fail.
+ """
++import base64
+ import hashlib
+ import json
+ import os
+@@ -10,33 +11,40 @@
+ import sys
+ import time
+ 
+-ROOT = "/home/qian-qi/.cache/ndu-english384-reference-282018167c22-v1"
++ROOT = "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1"
+ PARENT = "/home/qian-qi/.cache"
+-LEAF = "ndu-english384-reference-282018167c22-v1"
++LEAF = "ndu-q52-projection-hia-282018167c22-v1"
+ SOURCE = ROOT + "/source_v1"
+-AUTH_NAME = "AUTH.reference.json"
+-RECEIPT_NAME = "MATERIALIZATION_RECEIPT.json"
+-BUNDLE_PIN = {"bytes": 241901, "sha256": "19ab3bc2441b086b73f3c2973ea5765974494bbdcc9cf6713bac87cfbde062d6"}
+-FREEZE_PIN = {"bytes": 3382, "sha256": "535aab32804e521ae760ea35d4c42167e926940014f38ee7aaeb58399fa548a1"}
+-AUTH_TEMPLATE_PIN = {"bytes": 2806, "sha256": "5d23296641aadb3dea6952f182b941a585de26d49cb6aed6f2cf2c4d430b2b1e"}
+-INPUT_CAP, READ_CAP, WRITE_CAP = 1 << 20, 4 << 20, 512 << 10
++AUTH_NAME = "AUTH_v1.json"
++SOURCE_RECEIPT = "SOURCE_RECEIPT.json"
++AUTH_RECEIPT = "AUTH_RECEIPT.json"
++RECEIPT_NAME = None
++PHASE = None
++ALLOW_RECEIPT = False
++BUNDLE_PIN = {"bytes": 1007743, "sha256": "1368c782943ec7f6f5407906de05280d2a37f687c131241039eabc2c8a91e53e"}
++FREEZE_PIN = {"bytes": 4406, "sha256": "b67bc53a0bce9af5764270fce1db15f30d6be1089753ed50540692d36c976caa"}
++AUTH_TEMPLATE_PIN = {"bytes": 1790, "sha256": "edeebe74e7a10b71dbcf0a982ca8305d6abe5276c24f6a57e74834d9aaa05489"}
++AUTH_TEMPLATE_RAW = "{\n  \"schema\": \"hepta.q52-connect.AUTH.v1\",\n  \"approved\": false,\n  \"source_review_complete\": false,\n  \"materialization_complete\": false,\n  \"hia_binding_review_complete\": false,\n  \"source_publication\": null,\n  \"source_root\": \"/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/source_v1\",\n  \"output_root\": \"/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/run_v1\",\n  \"source_freeze\": {\n    \"bytes\": 4406,\n    \"sha256\": \"b67bc53a0bce9af5764270fce1db15f30d6be1089753ed50540692d36c976caa\"\n  },\n  \"limits\": {\n    \"H_seconds\": 300,\n    \"work_seconds\": 240,\n    \"final_seconds\": 285,\n    \"memory_bytes\": 1073741824,\n    \"cpu_percent\": 100,\n    \"rustc_seconds\": 120,\n    \"harness_seconds\": 30,\n    \"Owner_commands\": 2\n  },\n  \"compiler_profile\": {\n    \"bytes\": 64682,\n    \"sha256\": \"76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4\"\n  },\n  \"hia_actual_publication\": \"1aa484805fa95b276aa2a3a3322f6c3b5644676f\",\n  \"purpose\": \"New saved-Receipt -> safe adapter -> exact HIA ABI connection only; no projection rerun, model, Cargo, old workload replay or claimed performance improvement.\",\n  \"accepted_original_projection_actual\": \"fbb9dacfbea6be2fd4c5f16727da9874cc98457a\",\n  \"Owner_source\": \"f63107c6786ada223029e7ea0a572b5ed796f783\",\n  \"binding_scope\": \"Exact published ELF and five actual originals, including explicit caller/loader/SafeCore limitations; this flag does not assert full retention of every HIA proof/cost dependency.\",\n  \"fixed_counts\": {\n    \"adapter\": 24,\n    \"FFI\": 19,\n    \"original_failed_receipts_without_FFI\": 5,\n    \"projection\": 0,\n    \"old_wire_cases\": 0,\n    \"Owner\": 2\n  },\n  \"unknown_start_policy\": \"Keep exact logical idempotency key and original receipt identity; no new-key repeat of an unknown or completed job.\",\n  \"actual\": null\n}\n".encode("utf-8")
++INPUT_CAP, READ_CAP, WRITE_CAP = 1 << 20, 4 << 20, 1 << 20
+ READ_CALL_CAP, WRITE_CALL_CAP, OPEN_CAP = 2048, 256, 512
+ FSYNC_CAP, STAT_CAP, LIST_CAP, LIVE_FD_CAP = 128, 4096, 128, 16
+-SOURCE_BYTES, SOURCE_COUNT, PY_COUNT = 222792, 23, 14
++SOURCE_BYTES, SOURCE_COUNT, PY_COUNT = 936872, 31, 8
+ START = time.monotonic()
+ WORK_END, FINAL_END = START + 90, START + 110
+ IO = {"read_requested_bytes": 0, "read_returned_bytes": 0, "read_calls": 0,
+       "write_bytes": 0, "write_calls": 0, "opens": 0, "close_attempts": 0,
+       "closes": 0, "fsyncs": 0, "stats": 0, "listings": 0, "peak_owned_fds": 0}
+ CLEANUP, LIVE, DIRS = [], {}, {}
+-STATE = {"schema": "hepta.english384.create-only-materialization.v1",
+-    "materialization_complete": False, "first_error": None, "errors": [],
++STATE = {"schema": "hepta.q52-connect.create-only-materialization.v1",
++    "phase": None, "phase_complete": False, "source_materialization_complete": False,
++    "authority_materialization_complete": False, "first_error": None, "errors": [],
+     "bundle": BUNDLE_PIN, "freeze": FREEZE_PIN, "authority": None,
+     "source_publication": None, "compile_only": [], "created": [],
+     "root_before": None, "readbacks": {}, "source_files": SOURCE_COUNT,
+     "source_bytes": SOURCE_BYTES, "candidate_exec": False, "candidate_import": False,
+     "network": False, "subprocesses": 0, "models": 0, "fits": 0,
+-    "old13_replayed": False, "run_v1_created": False,
++    "old_qualifications_replayed": False, "run_v1_created": False,
++    "accepted_source": None, "source_receipt_observations": {}, "directory_identities": {},
+     "receipt_is_not_sufficient_without_final_H_and_stdout": True}
+ 
+ 
+@@ -190,98 +198,141 @@
+ 
+ 
+ def validate():
++    global PHASE, RECEIPT_NAME
+     need(__debug__ and sys.flags.optimize == 0 and sys.flags.isolated == 1
+          and sys.flags.no_site == 1 and sys.flags.dont_write_bytecode == 1
+          and sys.executable == "/usr/bin/python3.14"
+-         and sys.version_info[:3] == (3, 14, 4) and sys.argv == ["-c"],
+-         "fixed_system_python314_isolated_code_entry")
++         and sys.version_info[:3] == (3, 14, 4) and len(sys.argv) == 4
++         and sys.argv[0] == "-c", "fixed_system_python314_isolated_code_entry")
++    PHASE = sys.argv[1]
++    need(PHASE in ("source", "authority") and sys.argv[2].isdigit()
++         and str(int(sys.argv[2])) == sys.argv[2] and hexval(sys.argv[3], 64),
++         "fixed_phase_AUTH_length_and_whole_stdin_SHA")
++    auth_length = int(sys.argv[2])
++    need(0 < auth_length <= 65536, "bounded_actual_AUTH_segment")
++    RECEIPT_NAME = SOURCE_RECEIPT if PHASE == "source" else AUTH_RECEIPT
++    STATE["phase"] = PHASE
+     raw = stdin_bytes()
+     STATE["stdin"] = pin(raw)
+-    item = decode(raw)
+-    need(type(item) is dict and set(item) == {"bundle_utf8", "authority"}
+-         and type(item["bundle_utf8"]) is str, "exact_stdin_fields")
+-    body = item["bundle_utf8"].encode("utf-8", errors="strict")
+-    need(pin(body) == BUNDLE_PIN, "whole_original_bundle_pin")
+-    bundle = decode(body)
+-    need(set(bundle) == {"schema", "source", "files", "freeze", "approved_authority",
+-         "output_must_remain_absent", "compile_only_before_first_write",
+-         "execute_or_import_compiled_code"}
+-         and bundle["schema"] == "hepta.english384.reference-source-bundle.v1"
+-         and bundle["source"] == SOURCE
+-         and bundle["output_must_remain_absent"] == ROOT + "/run_v1"
+-         and bundle["approved_authority"] is None
+-         and bundle["execute_or_import_compiled_code"] is False
+-         and type(bundle["files"]) is list and len(bundle["files"]) == 22,
+-         "fixed_original_bundle_structure")
+-    f = bundle["freeze"]
+-    need(type(f) is dict and set(f) == {"name", "pin", "content"}
+-         and f["name"] == "SOURCE_FREEZE.json" and type(f["content"]) is str
+-         and same(f["pin"], FREEZE_PIN), "fixed_freeze_record")
+-    freeze_raw = f["content"].encode("utf-8", errors="strict")
+-    need(pin(freeze_raw) == FREEZE_PIN, "full_freeze_bytes")
+-    freeze = decode(freeze_raw)
+-    need(set(freeze) == {"schema", "source", "files"}
+-         and freeze["schema"] == "hepta.english384.reference-source-freeze.v1"
+-         and freeze["source"] == SOURCE and type(freeze["files"]) is dict
+-         and len(freeze["files"]) == 22, "exact_freeze_map")
++    need(STATE["stdin"]["sha256"] == sys.argv[3], "whole_exact_request_stdin_SHA")
++    prefix = ('{"schema":"hepta.q52-connect.materializer-input.v1","phase":"' +
++              PHASE + '","bundle":').encode("ascii")
++    delimiter = b',"qualification_AUTH":'
++    after_auth = b',"preparation":'
++    start, end = len(prefix), len(prefix) + BUNDLE_PIN["bytes"]
++    need(raw.startswith(prefix) and raw[end:end+len(delimiter)] == delimiter,
++         "exact_prefix_and_known_bundle_length")
++    body = raw[start:end]
++    need(pin(body) == BUNDLE_PIN, "whole_original_unescaped_bundle_pin")
++    astart = end + len(delimiter)
++    aend = astart + auth_length
++    need(raw[aend:aend+len(after_auth)] == after_auth and raw.endswith(b"}\n"),
++         "exact_AUTH_length_delimiter_and_suffix")
++    auth_raw = raw[astart:aend]
++    prep_raw = raw[aend+len(after_auth):-2]
++    item, bundle, auth, prep = decode(raw), decode(body), decode(auth_raw), decode(prep_raw)
++    need(type(item) is dict and set(item) ==
++         {"schema", "phase", "bundle", "qualification_AUTH", "preparation"}
++         and item["schema"] == "hepta.q52-connect.materializer-input.v1"
++         and item["phase"] == PHASE and same(item["bundle"], bundle)
++         and same(item["qualification_AUTH"], auth) and same(item["preparation"], prep),
++         "whole_duplicate_key_rejecting_JSON_matches_all_raw_segments")
++    need(type(prep) is dict and set(prep) == {"schema", "phase", "approved",
++         "source_review_complete", "source_publication", "source_freeze", "accepted_source"}
++         and prep["schema"] == "hepta.q52-connect.preparation-authority.v1"
++         and prep["phase"] == PHASE and prep["approved"] is prep["source_review_complete"] is True
++         and hexval(prep["source_publication"], 40) and same(prep["source_freeze"], FREEZE_PIN),
++         "Root_source_only_preparation_authority")
++    STATE["source_publication"] = prep["source_publication"]
++    STATE["preparation"] = prep
++    need(type(bundle) is dict and set(bundle) == {"schema", "source_root", "files"}
++         and bundle["schema"] == "hepta.q52-connect.fixed-source-bundle.v1"
++         and bundle["source_root"] == SOURCE and type(bundle["files"]) is list
++         and len(bundle["files"]) == SOURCE_COUNT, "fixed_original_bundle_structure")
+     files = {}
+     for row in bundle["files"]:
+         clock(WORK_END)
+-        need(type(row) is dict and set(row) == {"name", "blob_sha", "bytes", "sha256", "content"},
++        need(type(row) is dict and set(row) ==
++             {"name", "bytes", "sha256", "blob_sha", "encoding", "content"},
+              "exact_bundle_member_fields")
+         name = row["name"]
+-        need(type(name) is str and 1 <= len(name) <= 192 and "\\" not in name
+-             and not name.startswith("/") and all(x not in ("", ".", "..") for x in name.split("/"))
+-             and str(PurePosixPath(name)) == name and name not in files
+-             and hexval(row["blob_sha"], 40) and type(row["bytes"]) is int
+-             and 0 <= row["bytes"] <= 512 << 10 and hexval(row["sha256"], 64)
+-             and type(row["content"]) is str, "safe_unique_frozen_member")
+-        data = row["content"].encode("utf-8", errors="strict")
+-        expected = {"bytes": row["bytes"], "sha256": row["sha256"]}
+-        need(pin(data) == expected and same(freeze["files"].get(name), expected),
+-             "full_member_freeze_pin")
++        need(type(name) is str and 1 <= len(name) <= 192 and name not in ("", ".", "..")
++             and "/" not in name and "\\" not in name and name not in files
++             and str(PurePosixPath(name)) == name and hexval(row["blob_sha"], 40)
++             and type(row["bytes"]) is int and 0 <= row["bytes"] <= 512 << 10
++             and hexval(row["sha256"], 64) and type(row["content"]) is str,
++             "safe_unique_flat_frozen_member")
++        if name == "actual_hia.so":
++            need(row["encoding"] == "base64", "only_ELF_binary_encoding")
++            data = base64.b64decode(row["content"], validate=True)
++            need(base64.b64encode(data).decode("ascii") == row["content"],
++                 "canonical_original_ELF_base64")
++        else:
++            need(row["encoding"] == "utf-8", "all_other_files_exact_UTF8")
++            data = row["content"].encode("utf-8", errors="strict")
++        need(pin(data) == {"bytes": row["bytes"], "sha256": row["sha256"]},
++             "full_member_pin")
+         if name.endswith(".json"):
+             decode(data)
+         files[name] = data
+-    need(set(files) == set(freeze["files"]) and "SOURCE_FREEZE.json" not in files,
+-         "exact_complete_frozen_member_set")
+-    files["SOURCE_FREEZE.json"] = freeze_raw
+-    need(len(files) == SOURCE_COUNT and sum(map(len, files.values())) == SOURCE_BYTES,
+-         "exact23_source_bytes")
+-    template_raw = files["AUTH.template.json"]
+-    need(pin(template_raw) == AUTH_TEMPLATE_PIN, "original_AUTH_template_pin")
+-    template = decode(template_raw)
+-    auth = item["authority"]
+-    need(type(auth) is dict and set(auth) == set(template)
+-         and auth["approved"] is True and hexval(auth["source_publication"], 40)
+-         and same(auth["source_freeze"], FREEZE_PIN)
+-         and type(auth["expires_at_ms"]) is int, "four_Root_authority_fields")
+-    now = time.time_ns() // 1000000
+-    need(now + 600000 < auth["expires_at_ms"] <= now + 86400000,
+-         "bounded_authority_validity")
+-    expected_auth = dict(template)
+-    for key in ("approved", "source_publication", "source_freeze", "expires_at_ms"):
+-        expected_auth[key] = auth[key]
+-    need(same(auth, expected_auth), "only_four_declared_authority_changes")
+-    auth_raw = canonical(auth)
+-    need(len(auth_raw) <= 65536, "authority_byte_cap")
+-    STATE["authority"] = pin(auth_raw)
+-    STATE["source_publication"] = auth["source_publication"]
+-    python_names = bundle["compile_only_before_first_write"]
+-    need(type(python_names) is list and len(python_names) == PY_COUNT
+-         and len(set(python_names)) == PY_COUNT
+-         and set(python_names) == {n for n in files if n.endswith(".py")},
+-         "exact14_compile_only_names")
+-    # All content/authority checks precede compilation, and every compile
+-    # precedes any mkdir/open-for-write. Compilation does not run imports.
++    need(len(files) == SOURCE_COUNT and sum(map(len, files.values())) == SOURCE_BYTES
++         and pin(files["SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact31_source_bytes")
++    freeze = decode(files["SOURCE_FREEZE.json"])
++    need(set(freeze) == {"schema", "source_root", "files"}
++         and freeze["schema"] == "hepta.q52-connect.source-freeze.v1"
++         and freeze["source_root"] == SOURCE and type(freeze["files"]) is dict
++         and set(freeze["files"]) == set(files)-{"SOURCE_FREEZE.json"}
++         and all(same(pin(files[n]), p) for n, p in freeze["files"].items()),
++         "complete_original_freeze_join")
++    need(pin(AUTH_TEMPLATE_RAW) == AUTH_TEMPLATE_PIN, "frozen_qualification_AUTH_template")
++    if PHASE == "source":
++        need(auth is None and auth_raw == b"null" and prep["accepted_source"] is None,
++             "source_phase_cannot_publish_future_qualification_AUTH")
++    else:
++        accepted = prep["accepted_source"]
++        need(type(accepted) is dict and set(accepted) == {"receipt", "H", "Root_review"},
++             "previous_source_acceptance_fields")
++        prior_pin, H, review = accepted["receipt"], accepted["H"], accepted["Root_review"]
++        need(type(prior_pin) is dict and set(prior_pin) == {"bytes", "sha256"}
++             and type(prior_pin["bytes"]) is int and 0 < prior_pin["bytes"] <= 65536
++             and hexval(prior_pin["sha256"], 64), "accepted_source_receipt_full_pin")
++        need(type(H) is dict and set(H) == {"id", "request_digest", "exit_code",
++             "output_complete", "output_durable", "terminal_publication_confirmed",
++             "stdout_eof", "stderr_eof", "cancelled", "timed_out"}
++             and type(H["id"]) is str and 1 <= len(H["id"]) <= 128
++             and set(H["id"]) <= set("0123456789abcdef-") and hexval(H["request_digest"], 64)
++             and type(H["exit_code"]) is int and H["exit_code"] == 0
++             and all(H[k] is True for k in ("output_complete", "output_durable",
++                 "terminal_publication_confirmed", "stdout_eof", "stderr_eof"))
++             and H["cancelled"] is H["timed_out"] is False,
++             "Root_attested_original_source_H0_and_dual_EOF")
++        need(type(review) is dict and set(review) == {"publication", "blob_sha", "bytes", "sha256"}
++             and hexval(review["publication"], 40) and hexval(review["blob_sha"], 40)
++             and type(review["bytes"]) is int and 0 < review["bytes"] <= 65536
++             and hexval(review["sha256"], 64), "Root_accepted_original_source_review_pin")
++        template = decode(AUTH_TEMPLATE_RAW)
++        need(type(auth) is dict and set(auth) == set(template)
++             and all(auth[k] is True for k in ("approved", "source_review_complete",
++                 "materialization_complete", "hia_binding_review_complete"))
++             and auth["source_publication"] == prep["source_publication"],
++             "qualification_AUTH_only_after_Root_accepted_source_stage")
++        for key in ("approved", "source_review_complete", "materialization_complete",
++                    "hia_binding_review_complete", "source_publication"):
