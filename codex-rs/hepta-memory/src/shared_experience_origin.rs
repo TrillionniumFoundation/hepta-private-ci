@@ -23,7 +23,7 @@ use sha2::Sha256;
 use sqlx::Row;
 use std::collections::BTreeSet;
 use std::time::Duration;
-use std::time::Instant;
+use tokio::time::Instant;
 
 /// Descriptive identity only. Decoding this record never creates a live grant.
 /// The separate derived-use issuer must authenticate its original live preview.
@@ -166,10 +166,10 @@ pub async fn with_current_shared_origin_metadata_v1<T>(
     }
     store.commit_gate.require_open()?;
     let deadline = started + Duration::from_micros(budget.maximum_elapsed_micros);
-    let mut tx = tokio::time::timeout_at(deadline.into(), store.begin_checkpoint_barrier())
+    let mut tx = tokio::time::timeout_at(deadline, store.begin_checkpoint_barrier())
         .await
         .map_err(|_| E::Unavailable("derived origin acquisition deadline".into()))??;
-    let prepared = tokio::time::timeout_at(deadline.into(), async {
+    let prepared = tokio::time::timeout_at(deadline, async {
         let mut remaining = budget.maximum_content_bytes;
         read_current_metadata(store, &mut tx, access, origin, &mut remaining, deadline).await
     })

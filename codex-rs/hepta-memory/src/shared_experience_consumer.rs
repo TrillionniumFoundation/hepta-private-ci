@@ -21,7 +21,7 @@ use sqlx::Sqlite;
 use sqlx::Transaction;
 use std::collections::BTreeSet;
 use std::time::Duration;
-use std::time::Instant;
+use tokio::time::Instant;
 
 /// One selected real owner database, with all its grants in one transaction.
 /// References and expected receipts declare an intended use; they grant nothing.
@@ -195,7 +195,7 @@ pub async fn with_shared_replay_sources_v1<T>(
     // Keep acquired transactions outside the timed future so an ordinary
     // pre-entry failure explicitly awaits release of every acquired owner.
     let mut transactions = Vec::with_capacity(ordered.len());
-    let prepared = tokio::time::timeout_at(deadline.into(), async {
+    let prepared = tokio::time::timeout_at(deadline, async {
         let mut sources = Vec::with_capacity(total);
         let mut remaining = budget.maximum_content_bytes;
         for owner in ordered {

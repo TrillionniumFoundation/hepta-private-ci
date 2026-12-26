@@ -73,7 +73,7 @@ pub async fn with_shared_replay_pair_v1<T>(
     let order = if key(0) < key(1) { [0, 1] } else { [1, 0] };
     let deadline = started + Duration::from_micros(budget.maximum_elapsed_micros);
     let mut transactions = Vec::with_capacity(2);
-    let prepared = tokio::time::timeout_at(deadline.into(), async {
+    let prepared = tokio::time::timeout_at(deadline, async {
         let mut sources = [Vec::new(), Vec::new()];
         let mut remaining = budget.maximum_content_bytes;
         for index in order {

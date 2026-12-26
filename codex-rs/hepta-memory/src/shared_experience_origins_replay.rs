@@ -90,7 +90,7 @@ pub async fn with_shared_origins_replay_v1<T>(
     order.sort();
     let deadline = started + Duration::from_micros(budget.maximum_elapsed_micros);
     let mut transactions = Vec::with_capacity(stores.len());
-    let prepared = tokio::time::timeout_at(deadline.into(), async {
+    let prepared = tokio::time::timeout_at(deadline, async {
         let mut remaining = budget.maximum_content_bytes;
         let mut metadata: Vec<_> = (0..origins.len()).map(|_| None).collect();
         let mut sources = Vec::new();
