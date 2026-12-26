@@ -1,0 +1,25 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_rgb_revision
+fn mixbyte(p:u32,q:u32,k:u32) -> (u32) effects(trap) entry(entry)
+block entry(*)
+  zero:u32 = const 0
+  half:u32 = const 4
+  scale:u32 = const 8
+  count:u32 = const 9
+  denied:u32 = const 256
+  p_ok:bool = compare.lt(p,denied)
+  q_ok:bool = compare.lt(q,denied)
+  k_ok:bool = compare.lt(k,count)
+  old:u32 = select(p_ok,p,zero)
+  new:u32 = select(q_ok,q,zero)
+  amount:u32 = select(k_ok,k,zero)
+  keep:u32 = int.sub.checked(scale,amount)
+  left:u32 = int.mul.checked(keep,old)
+  right:u32 = int.mul.checked(amount,new)
+  sum:u32 = int.add.checked(left,right)
+  numerator:u32 = int.add.checked(sum,half)
+  rounded:u32 = int.div.checked(numerator,scale)
+  okp:u32 = select(p_ok,rounded,denied)
+  okq:u32 = select(q_ok,okp,denied)
+  answer:u32 = select(k_ok,okq,denied)
+  ret(answer)
+end

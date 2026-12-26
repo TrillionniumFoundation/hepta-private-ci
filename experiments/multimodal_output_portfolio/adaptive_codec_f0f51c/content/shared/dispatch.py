@@ -11,6 +11,7 @@ from native import from_words, vector, wire
 
 from backward import CAPS, N
 from portfolio import BUDGETS, COST, MASK, MENU, ROUNDING, columns
+from visual import blended_visual
 
 EMIT = 24640
 REFINE = 60672
@@ -107,7 +108,10 @@ def deliver(
     *,
     scripts=SCRIPTS,
     normalize=None,
+    visual=None,
 ):
+    if visual is not None and normalize is not None:
+        raise ValueError("incompatible offers")
     if type(b) is not int or b not in BUDGETS:
         raise ValueError("budget")
     obs = {0: initial}
@@ -130,6 +134,8 @@ def deliver(
         if struct.unpack("<Q", receive(proc, 8))[0] != remaining:
             raise ValueError("account disagreement")
         known_x[channel] = covariates(obs[channel], letter, v)
+        if visual is not None and channel == 2 and visual.needs_message():
+            visual.observe(obs, heads, letter, known_x)
         j, send_value, g, buy_value = policy(b, known_x, tuple(path))
         action = MENU[j]
         if action.mask != sum(path) or action.cost > b:
@@ -186,6 +192,8 @@ def deliver(
         raise ValueError("payment mismatch")
     final = read_words(proc)
     out = physical_outputs(obs, letter, heads, final, action.source)
+    if visual is not None:
+        out = blended_visual(visual, obs, heads, letter, action.source, out)
     payload = encode(out, scripts=scripts)
     version, left, used, digests = packet_digests(proc, payload)
     if (version, left, used) != (

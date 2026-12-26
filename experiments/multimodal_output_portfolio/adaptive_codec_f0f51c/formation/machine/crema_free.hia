@@ -1,0 +1,79 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_formation_decisions
+fn ndu_buy(root:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  c0:u8 = const 0
+  c1:u8 = const 1
+  c2:u8 = const 2
+  c3:u8 = const 3
+  c255:u8 = const 255
+  eq0_0:bool = compare.eq(item,c0)
+  val0_0:u8 = select(eq0_0,c0,c255)
+  match0:bool = compare.eq(root,c0)
+  out0:u8 = select(match0,val0_0,c255)
+  eq1_0:bool = compare.eq(item,c0)
+  val1_0:u8 = select(eq1_0,c0,c255)
+  match1:bool = compare.eq(root,c1)
+  out1:u8 = select(match1,val1_0,out0)
+  eq2_0:bool = compare.eq(item,c0)
+  val2_0:u8 = select(eq2_0,c0,c255)
+  match2:bool = compare.eq(root,c2)
+  out2:u8 = select(match2,val2_0,out1)
+  eq3_0:bool = compare.eq(item,c0)
+  val3_0:u8 = select(eq3_0,c3,c255)
+  match3:bool = compare.eq(root,c3)
+  out3:u8 = select(match3,val3_0,out2)
+  ret(out3)
+end
+fn ndu_encode(root:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  c0:u8 = const 0
+  c1:u8 = const 1
+  c2:u8 = const 2
+  c3:u8 = const 3
+  c4:u8 = const 4
+  c5:u8 = const 5
+  c6:u8 = const 6
+  c7:u8 = const 7
+  c255:u8 = const 255
+  eq3_0:bool = compare.eq(item,c0)
+  val3_0:u8 = select(eq3_0,c0,c255)
+  eq3_1:bool = compare.eq(item,c1)
+  val3_1:u8 = select(eq3_1,c0,val3_0)
+  eq3_2:bool = compare.eq(item,c2)
+  val3_2:u8 = select(eq3_2,c1,val3_1)
+  eq3_3:bool = compare.eq(item,c3)
+  val3_3:u8 = select(eq3_3,c2,val3_2)
+  eq3_4:bool = compare.eq(item,c4)
+  val3_4:u8 = select(eq3_4,c3,val3_3)
+  eq3_5:bool = compare.eq(item,c5)
+  val3_5:u8 = select(eq3_5,c1,val3_4)
+  eq3_6:bool = compare.eq(item,c6)
+  val3_6:u8 = select(eq3_6,c3,val3_5)
+  eq3_7:bool = compare.eq(item,c7)
+  val3_7:u8 = select(eq3_7,c0,val3_6)
+  match3:bool = compare.eq(root,c3)
+  out3:u8 = select(match3,val3_7,c255)
+  ret(out3)
+end
+fn ndu_decode(root:u8,item:u8) -> (u8) effects(trap) entry(entry)
+block entry(*)
+  c0:u8 = const 0
+  c1:u8 = const 1
+  c2:u8 = const 2
+  c3:u8 = const 3
+  c69:u8 = const 69
+  c77:u8 = const 77
+  c81:u8 = const 81
+  c255:u8 = const 255
+  eq3_0:bool = compare.eq(item,c0)
+  val3_0:u8 = select(eq3_0,c77,c255)
+  eq3_1:bool = compare.eq(item,c1)
+  val3_1:u8 = select(eq3_1,c69,val3_0)
+  eq3_2:bool = compare.eq(item,c2)
+  val3_2:u8 = select(eq3_2,c81,val3_1)
+  eq3_3:bool = compare.eq(item,c3)
+  val3_3:u8 = select(eq3_3,c1,val3_2)
+  match3:bool = compare.eq(root,c3)
+  out3:u8 = select(match3,val3_3,c255)
+  ret(out3)
+end
