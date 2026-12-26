@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.minilm.ort-segmented-request.template.v1",
+  "dispatch_ready": false,
+  "source_freeze": {
+    "bytes": 1288,
+    "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
+  },
+  "approved_AUTH_pin": null,
+  "actual_H": null,
+  "typed_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/source_v1/run_ort_acquire.py",
+      "--auth-sha256",
+      "{APPROVED_AUTH_SHA256}"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/source_v1",
+    "timeout_seconds": 1080,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm-ort-segment-acquire-282018167c22-v3"
+  },
+  "launch_rule": "Root only; one new acquisition identity. Unknown launch reconciles only the same original typed request; never replay a terminal result or issue a replacement key automatically."
+}

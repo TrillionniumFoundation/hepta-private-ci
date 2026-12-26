@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.minilm.ort-segmented-budget.v1",
+  "limits": {
+    "host_seconds": 1080,
+    "work_seconds": 1020,
+    "final_seconds": 1060,
+    "owner_seconds": 930,
+    "network_seconds": 900,
+    "socket_seconds": 10,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 268435456,
+    "parent_read_calls": 4096,
+    "parent_write_bytes": 16777216,
+    "child_source_and_prefix_read_bytes": 16777216,
+    "network_body_bytes": 12116819,
+    "child_wheel_write_bytes": 17097531,
+    "new_root_disk_bytes": 67108864,
+    "free_reserve_bytes": 2147483648,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 1048576,
+    "owner_attempts": 1,
+    "HTTP_requests": 24,
+    "redirects": 0,
+    "retries": 0,
+    "installations": 0,
+    "numeric_forwards": 0,
+    "segment_bytes": 524288,
+    "segment_seconds": 60
+  },
+  "actuals": null,
+  "exact_known_inputs": {
+    "old_failure_unique_bytes": 1738609,
+    "new_failed_resume_inventory_bytes": 6600392,
+    "new_failed_source_and_freeze_bytes": 75008,
+    "total_prior_unique_bytes": 8415512,
+    "source_prefix_bytes": 4980736,
+    "remaining_body_bytes": 12116795,
+    "new_source_bytes": 86582,
+    "Owner_runtime_bytes": 18965582
+  },
+  "normal_operation_counts": {
+    "Owner": 1,
+    "HTTP": 24,
+    "automatic_retries": 0,
+    "original_objects_before_after": 39,
+    "Owner_runtime_objects_before_after": 15,
+    "new_source_objects_before_after": 8,
+    "additional_Auth_freeze_before_after": 2,
+    "total_unique_read_roles": 64,
+    "source_files": 8,
+    "source_with_freeze_files": 9,
+    "network_read_calls_upper": 512,
+    "model_calls": 0,
+    "installations": 0,
+    "forwards": 0
+  },
+  "read_accounting": {
+    "parent_byte_inputs_counter_limit": 268435456,
+    "parent_bootstrap_total_cap": 2097152,
+    "child_source_prefix_job_total_upper": 16777216,
+    "original_Owner_unmetered_stdout_re_read_upper": 65536,
+    "network_successful_body_return_upper_including_per_segment_sentinel": 12116819,
+    "aggregate_named_application_read_upper": 299492179,
+    "unique_prior_set_cap": 16777216,
+    "unique_prior_files_cap": 64,
+    "physical_filesystem_pagefault_TLS_wire_and_failed_socket_internal_buffer_bytes": null,
+    "HTTP_headers_and_TLS_handshake": "Not body bytes. Retained five header fields JSON<=512B per segment; underlying stdlib parser and H memory/time bound all other headers, no physical wire cap claimed."
+  },
+  "write_accounting": {
+    "parent_byte_inputs_counter_limit": 16777216,
+    "Owner_two_stream_write_upper": 1114112,
+    "child_wheel_write_upper": 17097531,
+    "aggregate_named_application_write_upper": 34988859,
+    "new_root_disk_limit": 67108864,
+    "output_metadata_inventory_cap": 8388608,
+    "wheel_inventory_cap": 33554432
+  },
+  "timing": {
+    "bootstrap_seconds": 30,
+    "each_segment_seconds": 60,
+    "global_network_seconds": 900,
+    "Owner_seconds": 930,
+    "work_seconds": 1020,
+    "final_seconds": 1060,
+    "H_seconds": 1080,
+    "total_is_not_24_times_60": true,
+    "observed_v2_returned_body_bytes": 3407872,
+    "observed_v2_elapsed_ns": 159146997137,
+    "nominal_remaining_seconds": 565.852103357936,
+    "throughput_guarantee": false,
+    "disk": "Original10s completion cadence and1s-threshold callback unchanged; measured actual gaps, no continuous free guarantee.",
+    "segment_deadline_semantics": "Checked before/after operations; socket call timeout<=10s can cross the60s check deadline. No separate per-segment process kill. Whole child is closed by original930s Owner and1080s H."
+  },
+  "explicit_change_from_v2": {
+    "HTTP_ceiling": [
+      1,
+      24
+    ],
+    "parent_prior_unique_cap": [
+      8388608,
+      16777216
+    ],
+    "child_source_prefix_bound": [
+      8388608,
+      16777216
+    ],
+    "body_sentinel_cap": [
+      17097532,
+      12116819
+    ],
+    "same": "H/Owner/global transfer/CPU/memory/disk/free/output/parent read/write caps unchanged"
+  },
+  "failure_accounting": "Failed socket-read internal bytes remain unknown; only successful read returns count. Failed segment stops all later requests. Exact written prefix and logs retained, not accepted wheel. Missing group absence disables target hashing. RESULT alone is insufficient; H0/final summary/full MF required."
+}
