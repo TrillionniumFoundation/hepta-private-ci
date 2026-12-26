@@ -1,0 +1,774 @@
+{
+  "confirmation_only": {
+    "admitted": {
+      "events": 7,
+      "refused": true
+    },
+    "consumed": {
+      "events": 8,
+      "refused": false
+    },
+    "done": {
+      "events": 8,
+      "refused": false
+    },
+    "unseen": {
+      "events": 7,
+      "refused": true
+    }
+  },
+  "initial_setup_ns": 4195686279,
+  "interrupted": [
+    {
+      "completion": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 1,
+            "transactions": 1
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "full_ns": 37527113,
+        "phase": "unseen",
+        "ready": 0,
+        "reply_ns": 37527113,
+        "shutdown": 0
+      },
+      "fault": "before_host",
+      "final": 8,
+      "initial": 7,
+      "journal_bytes": 1032,
+      "phase": "unseen",
+      "rejected_mismatch": true,
+      "retained_journals": 1,
+      "withdrawal_refused": true
+    },
+    {
+      "completion": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "full_ns": 29693035,
+        "phase": "admitted",
+        "ready": 0,
+        "reply_ns": 29693035,
+        "shutdown": 0
+      },
+      "fault": "after_host",
+      "final": 8,
+      "initial": 7,
+      "journal_bytes": 0,
+      "phase": "admitted",
+      "rejected_mismatch": true,
+      "retained_journals": 0,
+      "withdrawal_refused": true
+    },
+    {
+      "completion": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "full_ns": 32277043,
+        "phase": "admitted",
+        "ready": 0,
+        "reply_ns": 32277043,
+        "shutdown": 0
+      },
+      "fault": "before_reader",
+      "final": 8,
+      "initial": 7,
+      "journal_bytes": 1032,
+      "phase": "admitted",
+      "rejected_mismatch": true,
+      "retained_journals": 1,
+      "withdrawal_refused": true
+    },
+    {
+      "completion": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "full_ns": 29156554,
+        "phase": "consumed",
+        "ready": 0,
+        "reply_ns": 29156554,
+        "shutdown": 0
+      },
+      "fault": "after_reader",
+      "final": 8,
+      "initial": 8,
+      "journal_bytes": 0,
+      "phase": "consumed",
+      "rejected_mismatch": true,
+      "retained_journals": 0,
+      "withdrawal_refused": true
+    },
+    {
+      "completion": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "full_ns": 51688137,
+        "phase": "consumed",
+        "ready": 0,
+        "reply_ns": 51688137,
+        "shutdown": 0
+      },
+      "fault": "before_commit",
+      "final": 8,
+      "initial": 8,
+      "journal_bytes": 2072,
+      "phase": "consumed",
+      "rejected_mismatch": true,
+      "retained_journals": 1,
+      "withdrawal_refused": true
+    },
+    {
+      "completion": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          }
+        },
+        "full_ns": 11569073,
+        "phase": "done",
+        "ready": 0,
+        "reply_ns": 11569073,
+        "shutdown": 0
+      },
+      "fault": "after_commit",
+      "final": 8,
+      "initial": 8,
+      "journal_bytes": 0,
+      "phase": "done",
+      "rejected_mismatch": true,
+      "retained_journals": 0,
+      "withdrawal_refused": true
+    }
+  ],
+  "paired": [
+    {
+      "first": "regular",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 1,
+            "transactions": 1
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 31843203,
+        "initial": 7,
+        "phase": "unseen",
+        "ready": 0,
+        "reply_ns": 31843203,
+        "shutdown": 0
+      },
+      "phase": "unseen",
+      "regular": {
+        "business": 66,
+        "costs": {
+          "host": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 1,
+            "transactions": 1
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 2549608822,
+        "initial": 7,
+        "phase": "unseen",
+        "ready": 78,
+        "reply_ns": 1797805549,
+        "shutdown": 1111
+      },
+      "repeat": 0
+    },
+    {
+      "first": "local",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 1,
+            "transactions": 1
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 75743119,
+        "initial": 7,
+        "phase": "unseen",
+        "ready": 0,
+        "reply_ns": 75743119,
+        "shutdown": 0
+      },
+      "phase": "unseen",
+      "regular": {
+        "business": 66,
+        "costs": {
+          "host": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 1,
+            "transactions": 1
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 1937743574,
+        "initial": 7,
+        "phase": "unseen",
+        "ready": 78,
+        "reply_ns": 1474643520,
+        "shutdown": 1110
+      },
+      "repeat": 1
+    },
+    {
+      "first": "local",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 15685649,
+        "initial": 7,
+        "phase": "admitted",
+        "ready": 0,
+        "reply_ns": 15685649,
+        "shutdown": 0
+      },
+      "phase": "admitted",
+      "regular": {
+        "business": 65,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 1373179144,
+        "initial": 7,
+        "phase": "admitted",
+        "ready": 78,
+        "reply_ns": 673250549,
+        "shutdown": 1098
+      },
+      "repeat": 0
+    },
+    {
+      "first": "regular",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 90740376,
+        "initial": 7,
+        "phase": "admitted",
+        "ready": 0,
+        "reply_ns": 90740376,
+        "shutdown": 0
+      },
+      "phase": "admitted",
+      "regular": {
+        "business": 65,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 10,
+            "db_wchar": 2588,
+            "logical": 71,
+            "transactions": 1
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 1244604545,
+        "initial": 7,
+        "phase": "admitted",
+        "ready": 78,
+        "reply_ns": 893254690,
+        "shutdown": 1099
+      },
+      "repeat": 1
+    },
+    {
+      "first": "regular",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 25708393,
+        "initial": 8,
+        "phase": "consumed",
+        "ready": 0,
+        "reply_ns": 25708393,
+        "shutdown": 0
+      },
+      "phase": "consumed",
+      "regular": {
+        "business": 65,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 1206527649,
+        "initial": 8,
+        "phase": "consumed",
+        "ready": 78,
+        "reply_ns": 888903959,
+        "shutdown": 950
+      },
+      "repeat": 0
+    },
+    {
+      "first": "local",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 19487654,
+        "initial": 8,
+        "phase": "consumed",
+        "ready": 0,
+        "reply_ns": 19487654,
+        "shutdown": 0
+      },
+      "phase": "consumed",
+      "regular": {
+        "business": 65,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 18,
+            "db_wchar": 4652,
+            "logical": 342,
+            "transactions": 1
+          }
+        },
+        "final": 8,
+        "full_ns": 2137493965,
+        "initial": 8,
+        "phase": "consumed",
+        "ready": 78,
+        "reply_ns": 1800211272,
+        "shutdown": 950
+      },
+      "repeat": 1
+    },
+    {
+      "first": "local",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          }
+        },
+        "final": 8,
+        "full_ns": 17383859,
+        "initial": 8,
+        "phase": "done",
+        "ready": 0,
+        "reply_ns": 17383859,
+        "shutdown": 0
+      },
+      "phase": "done",
+      "regular": {
+        "business": 57,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          }
+        },
+        "final": 8,
+        "full_ns": 2141998705,
+        "initial": 8,
+        "phase": "done",
+        "ready": 78,
+        "reply_ns": 1162061740,
+        "shutdown": 818
+      },
+      "repeat": 0
+    },
+    {
+      "first": "regular",
+      "local": {
+        "business": 0,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          }
+        },
+        "final": 8,
+        "full_ns": 19268029,
+        "initial": 8,
+        "phase": "done",
+        "ready": 0,
+        "reply_ns": 19268029,
+        "shutdown": 0
+      },
+      "phase": "done",
+      "regular": {
+        "business": 57,
+        "costs": {
+          "host": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "reader": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          },
+          "sender": {
+            "db_syscw": 0,
+            "db_wchar": 0,
+            "logical": 0,
+            "transactions": 0
+          }
+        },
+        "final": 8,
+        "full_ns": 1858644239,
+        "initial": 8,
+        "phase": "done",
+        "ready": 78,
+        "reply_ns": 1342891367,
+        "shutdown": 816
+      },
+      "repeat": 1
+    }
+  ],
+  "wall_ns": 30363967501
+}
