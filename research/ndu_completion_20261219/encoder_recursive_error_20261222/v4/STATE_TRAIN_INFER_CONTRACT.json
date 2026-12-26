@@ -69,3 +69,321 @@
     {
       "field": "control/admitted_actions",
       "source": "S4; retain any component affecting permission or future law",
+      "compress": false
+    },
+    {
+      "field": "clock/local_clock/deadline/in_flight_commitment",
+      "source": "additional caller profile required; not supplied as a complete stochastic timing model by S4/S5",
+      "compress": false
+    },
+    {
+      "field": "conditional_risk_capital[vertex][metric]",
+      "source": "additional fixed-root-law contract",
+      "compress": false
+    },
+    {
+      "field": "produced/durable_delivery/failed",
+      "source": "distinct execution and delivery states",
+      "compress": false
+    }
+  ],
+  "approximate_state": [
+    {
+      "field": "encoder_initial_context",
+      "allowed": "task-relevant representation",
+      "required": "uniform operator/fibre defect or a proved sufficient reference-state metric"
+    },
+    {
+      "field": "current_hidden_feature",
+      "allowed": "projection of actually computed session words",
+      "required": "authoritative private state unchanged; projection/recording costs accounted"
+    },
+    {
+      "field": "belief",
+      "allowed": "declared finite approximation",
+      "required": "simplex, posterior normalization, observation denominator bounds, projection error, necessary tilted/accumulated state"
+    },
+    {
+      "field": "output_feature",
+      "allowed": "critic projection of already paid output",
+      "required": "no decoder peek; identity/existence exact; valuation defect bounded"
+    },
+    {
+      "field": "continuation_critic",
+      "allowed": "rank-dependent approximation",
+      "required": "common box, complete feasible-menu backup intervals and residual"
+    },
+    {
+      "field": "risk_critics",
+      "allowed": "per-metric predictors",
+      "required": "independent upper-error bounds or empirical-only designation; joint scalar is insufficient"
+    }
+  ],
+  "action_coverage": {
+    "modes": {
+      "same_menu": {
+        "required": "exact corresponding action programs and risk allocations",
+        "conclusions": [
+          "two-sided optimum error <= Delta",
+          "sound selected-policy error <= Delta",
+          "lifted model optimum regret <= 2Delta"
+        ]
+      },
+      "bidirectional_correspondence": {
+        "required": "both coverage directions plus a fixed executable lift for selected actions",
+        "conclusions": [
+          "same conclusions as same_menu on the declared catalogue"
+        ]
+      },
+      "sound_only": {
+        "required": "each model action has a fixed legal real lift with full operator comparison",
+        "conclusions": [
+          "V_true_opt >= V_model_opt-Delta",
+          "V_true_lift(model_opt) >= V_model_opt-Delta"
+        ],
+        "not_concluded": [
+          "upper bound on true full optimum",
+          "full-menu regret bound"
+        ]
+      },
+      "covering_only": {
+        "required": "each true action has a compared model action",
+        "conclusions": [
+          "V_true_opt <= V_model_opt+Delta"
+        ],
+        "not_concluded": [
+          "model argmax executable",
+          "deployable-policy gain"
+        ]
+      }
+    },
+    "omitted_action_gap": "V_full_opt-V_catalogue_opt is independent and may remain unknown",
+    "lift": "predeclared single-valued executable program realization; no hidden labels, free future computation or runtime choice of an unbound implementation"
+  },
+  "operator_contract": {
+    "required": [
+      "complete filtered segment or explicit finite microstep operator",
+      "fixed reference law",
+      "all true positive branches represented",
+      "comparison",
+      "uniform Lipschitz on a common invariant value box",
+      "pasting closure under identical budget/clock/risk promises"
+    ],
+    "box_covers": [
+      "true continuations",
+      "model continuations",
+      "critic values",
+      "compared line segments and boundary arguments"
+    ],
+    "terminal": "e_N bounds true/model terminal assessment; labels inaccessible to online actions",
+    "finite_y_only": {
+      "formula": "B(v)=sum_i p_i[J_i(v(z_i))+h_i*f_i(J_i(v(z_i)))]",
+      "requirements": [
+        "J monotone and Lip<=L_J",
+        "f Lip<=L_f and negative secant slope>=-L_f_minus",
+        "h>=0 and h*L_f_minus<=1",
+        "duration/protected transitions matched",
+        "success/failure/deadline branches disjoint",
+        "model transformed values in [m,M]",
+        "inline failure/deadline assessment difference <= epsilon_term; zero requires equality evidence"
+      ],
+      "L": "L_J*(1+h_max*L_f)",
+      "d": "(1+h_max*L_f)*epsilon_J+h_max*epsilon_f+(M-m)*TV(p,q)+epsilon_term",
+      "limitation": "specified finite stencil, not arbitrary exact stopped BSDE"
+    },
+    "defects": {
+      "d_rep": "sup_h,a,v |B_true_h,a(v o E)-B_bar_Eh,a(v)|",
+      "d_model": "sup_z,a,v |B_bar_z,a(v)-B_model_z,a(v)|",
+      "reference": "B_bar explicitly fixed; otherwise report only direct d",
+      "deterministic_warning": "small state distance need not give small TV",
+      "restricted_family": "must contain every continuation used by the asserted theorem",
+      "terminal_encoder": "epsilon_term<=K_term*epsilon_E+epsilon_term_model only if the domain bound is proved"
+    },
+    "recurrence": {
+      "model": "Delta_N=e_N; Delta_t=d_rep_t+d_model_t+L_t*Delta_(t+1)",
+      "optimal_critic": "E_star_N=e_N+rho_N; E_star_t=rho_t+d_t+L_t*E_star_(t+1)",
+      "selected": "E_policy_N=e_N+rho_N; E_policy_t=rho_t+alpha_t+d_t+L_t*E_policy_(t+1)",
+      "direct_residual": "rho_policy may replace rho+alpha, not be added again",
+      "gain_lower": "u_new-u_old-E_new-E_old",
+      "initial_feature": "alpha_actual<=alpha_at_approx+2*K_Q*epsilon_initial only with all-action Lipschitz and unchanged menu"
+    },
+    "terminal_error_ownership": {
+      "inline_branch": "include failure/deadline G difference in epsilon_term within d_t",
+      "terminal_child": "failure branch reads child value; put its G difference into e_N",
+      "no_double_count": "one terminal discrepancy has exactly one owner"
+    }
+  },
+  "belief_contract": {
+    "kernel": "K_a(x;x_next,o) is joint; o must be an allowed paid observation/computation",
+    "prior": "TV(b,b_hat)<=beta",
+    "kernel_error": "sup_x TV(K_a(x,.),K_hat_a(x,.))<=epsilon_K",
+    "prediction": "delta=min(1,beta+epsilon_K)",
+    "denominator": "P(o),Q(o)>=kappa_o>0",
+    "posterior": "beta_next<=min(1,2*delta/kappa_o+epsilon_projection)",
+    "unsupported": "retain branch and history/expanded state or use valid worst-case bound; no success-conditioning deletion",
+    "nonlinear_filtering": "hidden-driver averaging is not an established separated operator",
+    "accumulation": "retain necessary hidden cumulative or tilted belief"
+  },
+  "interval_computation": {
+    "required": [
+      "state_id",
+      "action_id",
+      "source/epoch ids",
+      "box_id",
+      "lower",
+      "upper",
+      "arithmetic_profile",
+      "validity_scope"
+    ],
+    "invariant": "lower<=exact mathematical backup<=upper",
+    "actual_point_residual": "r_B(z)=abs(u-max_a Bhat_a u_next)",
+    "actual_point_gap": "g_A(z)=max_a Bhat_a u_next-Bhat_selected u_next",
+    "residual_upper": "r_B(z)<=max(abs(u-max_a lower_a),abs(u-max_a upper_a))",
+    "gap_upper": "g_A(z)<=max_a upper_a-lower_selected",
+    "uniform_bounds": "rho_t/alpha_t are chosen valid upper bounds over the full declared domain, not names for arbitrary actual point values",
+    "missing_library_error": "unknown, never zero by default"
+  },
+  "root_risk_contract": {
+    "family": "U=conv{w_nu}, fixed complete root-law family",
+    "reference": "rho(I)>0, W_nu=w_nu/rho",
+    "assessment": "Z_nu_metric=W_nu*(L_candidate-b_baseline(I))",
+    "separate_metrics": [
+      "moment",
+      "negative quality",
+      "pixel",
+      "left error",
+      "right error",
+      "explicitly priced physical cost, where defined"
+    ],
+    "terminal": "C_N >= conditional assessment upper bound, or C_N>=Z at a specified no-control assessment layer",
+    "one_step_gate": "sum_i q_i*c_i+span_i(c_i)*TV(p,q)<=C_parent",
+    "child_gate": "c_i>=risk_hat_child_i+zeta_child_i on every true positive branch",
+    "root_gate": "E_rho[C_0_nu_metric]<=0 at every original vertex; root risk linearity then covers the convex hull",
+    "initial_random_capital": "explicit outer allocation; not automatically pointwise C_0<=0 or averaged conditional CE",
+    "value_worst_law": "for a fixed policy, |inf_(mu in U) V_policy_mu-inf_(mu in U) Vhat_policy_mu|<=sup_(mu in U) Delta_mu, requiring a bound for every mu in U",
+    "value_vertex_warning": "general recursive value cannot be checked only at vertices without an additional proved property",
+    "nonrectangular": "independent per-node worst conditional law is not the original root problem",
+    "same_joint_law": "the same p/atom identity drives value, timing, failure, outputs and risk/resource accounting",
+    "risk_error": "independent from recursive value error"
+  },
+  "resource_contract": {
+    "exact": "all original operation dimensions, held reservations, paid mask, mode, cursor and permissions retained",
+    "admission": "every true positive branch satisfies the real program's preflight and failure-prefix rules",
+    "no_TV_exception": "arbitrarily rare resource violations are still illegal under a pathwise cap",
+    "extra_work": [
+      "encoder",
+      "critic",
+      "belief update",
+      "feature copies",
+      "lookup",
+      "sampling",
+      "loading",
+      "I/O",
+      "additional readout"
+    ],
+    "physical_price": "unmeasured prices remain unknown; operation feasibility is not a proof of complete physical-cost dominance",
+    "contract_failure_before_settle": "delta-vector validation failure retains the reservation in held",
+    "contract_failure_after_settle": "mode/result validation failure keeps the settled used/remaining prefix; held has already been released"
+  },
+  "adapter_calls": [
+    {
+      "name": "capture_authoritative_view",
+      "implementation": "existing S4/S5 view access; no restore API",
+      "returns": "exact protected observation and metered feature access",
+      "requires": "session identity and original modes"
+    },
+    {
+      "name": "encode_paid",
+      "implementation": "proposed caller adapter, not implemented by this document",
+      "inputs": [
+        "actually computed allowed words",
+        "frozen encoder/belief profile",
+        "additional work ledger"
+      ],
+      "returns": [
+        "z",
+        "belief",
+        "bound domain/validity"
+      ]
+    },
+    {
+      "name": "enumerate_legal_lifts",
+      "inputs": [
+        "protected state",
+        "fixed catalogue",
+        "conditional risk promises",
+        "joint law bounds"
+      ],
+      "returns": [
+        "action map",
+        "coverage direction",
+        "preflight facts"
+      ],
+      "requires": "all actual positive branches and same completion/time/resource contract"
+    },
+    {
+      "name": "backup_intervals",
+      "inputs": [
+        "complete feasible menu",
+        "common boxes",
+        "fixed recursive model",
+        "child critic"
+      ],
+      "returns": [
+        "action lower/upper",
+        "r_B upper",
+        "g_A upper",
+        "Delta/E bounds"
+      ],
+      "requires": "all numerical operations enclosed or marked unverified"
+    },
+    {
+      "name": "accept_improvement",
+      "requires": [
+        "task/law/decoder identity equal",
+        "legal sound lift",
+        "positive lower gain",
+        "all independent risk gates",
+        "resource gates"
+      ],
+      "failure": "retain incumbent or return an explicitly uncertified proposal; never claim improvement"
+    },
+    {
+      "name": "execute_one",
+      "implementation": "original HcsnPenPortfolioV1::step only",
+      "requires": "selected fixed lift and actual permission",
+      "after": "derive protected state from actual return; retain failure/held prefix; update belief and capital on the actual joint branch"
+    }
+  ],
+  "training_roles": {
+    "fit": "only declared fit partition; fit encoder/update kernel/continuation critic against the fixed external target",
+    "decoder": "freeze before critic target generation; retraining changes the transition/assessment epoch",
+    "calibration": "control and verify under frozen acceptance rules, no test-guided selection",
+    "test": "declared validation/diagnostic role, exposure retained",
+    "joint_targets": "outputs/timing/failure/cost/observation must refer to one conditional law",
+    "insufficient_data": "finite observed-state evidence only; no asserted uniform domain guarantee",
+    "changing_utility": "new task epoch; not critic improvement"
+  },
+  "continuous_extension": {
+    "allowed": "finite option DAG of valid full stopped operators under the same finite theorem",
+    "extra_required": [
+      "BSDE/jump comparison and uniqueness",
+      "correct filtration and regular risk processes",
+      "full filtered segment error",
+      "common feasible controlled domain",
+      "complete boundary/deadline/failure error",
+      "non-Zeno and clock profile",
+      "consistent monotone stable h-family if claiming a continuous limit"
+    ],
+    "random_duration": "a joint same-Gamma transport bound, including all explicit boundary multipliers; no sum of independent suprema",
+    "PEN_scope": "fixed deterministic computation with eight points; not a proved diffusion discretization family",
+    "deterministic_bound": {
+      "L_nonnegative": true,
+      "Lambda_at_least_one": true,
+      "total_time_at_most_T": true,
+      "total_explicit_boundaries_at_most_K": true,
+      "bound": "exp(L*T)*Lambda^K*(e_N+sum_t d_t)"
+    }
+  },
+  "revision": "04"
+}

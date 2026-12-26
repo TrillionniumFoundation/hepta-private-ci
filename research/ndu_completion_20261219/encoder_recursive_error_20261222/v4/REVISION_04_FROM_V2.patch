@@ -1,0 +1,154 @@
+--- a/ENCODER_RECURSIVE_ERROR_ZH.md
++++ b/ENCODER_RECURSIVE_ERROR_ZH.md
+@@ -1,5 +1,5 @@
+ # Encoder 状态近似到递归 NDU：有限时域误差与可执行准入
+-版本 v2；源码／数学后继。v1 原件 1657141d74a7d9117b67b8d621a4db251dc86dc3 保留。固定父文为 f891f02d4422a70e89d24d646443078cf38844cf 中 CONTINUOUS_NDU_BRIDGE_ZH.md（e6d37b013e1ab35a06231101e5a2eb99ed0a485f）。本稿没有运行模型、候选、H、宿主命令或修改 ref，也不改变当前 PEN、fixed48、UJI、split、decoder、α、菜单或已发表结果。
++版本 v4；源码／数学后继。v3 原件 798be56f7cbf27034042ccd9c331375de3eaeb52 保留。v2 原件 368390d833cb5918bbdf28eee123d8d81a20203e 保留。v1 原件 1657141d74a7d9117b67b8d621a4db251dc86dc3 保留。固定父文为 f891f02d4422a70e89d24d646443078cf38844cf 中 CONTINUOUS_NDU_BRIDGE_ZH.md（e6d37b013e1ab35a06231101e5a2eb99ed0a485f）。本稿没有运行模型、候选、H、宿主命令或修改 ref，也不改变当前 PEN、fixed48、UJI、split、decoder、α、菜单或已发表结果。
+ 
+ ## 1. 要闭合的接口
+ 父文命题 A 要求压缩状态保持完整停止段条件 law；定理 E 已说明给定算子缺陷怎样传播。本稿把“encoder／belief 缺陷”具体化：什么字段不能近似、什么条件核可以用有限表直接比较、belief 更新何时放大误差，以及 representation、transition、critic、action 四种误差如何分别进入根值。结论是固定任务／生成器／合法程序目录内的控制保证，不是神经编码器自动充分或非凸权重全局最优。
+@@ -160,21 +160,22 @@
+ |f_i-\widehat f_i|\le\epsilon_f,\quad
+ TV(p,q)=\tfrac12\sum_i|p_i-q_i|\le\epsilon_p,
+ \]
+-两 driver 的比较点均在声明域，model \widehat\psi_i(v(z_i)) 全落在 [m,M]，则
++两 driver 的比较点均在声明域；对算子内部直接使用的 failure／deadline terminal assessment 另有 |G_i-\widehat G_i|≤\epsilon_{term}。model \widehat\psi_i(v(z_i)) 全落在 [m,M]，则
+ \[
+ d_t\le (1+\bar h L_f)\epsilon_J+\bar h\epsilon_f
+- +(M-m)\epsilon_p.                                          \tag{E11}
++ +(M-m)\epsilon_p+\epsilon_{term}.                                          \tag{E11}
+ \]
+-证明：先在同一 p 下换 J、f，第一项用真实 f 的 Lipschitz；再换 p 为 q。因为 \sum(p_i-q_i)=0，减去区间中点后有
++证明：先在同一 p 下，成功支换 J、f，第一项用真实 f 的 Lipschitz；算子内 failure／deadline 支的差再以 \epsilon_{term} 保守控制；最后换 p 为 q。因为 \sum(p_i-q_i)=0，减去区间中点后有
+ |\sum(p_i-q_i)\widehat\psi_i|\le(M-m)TV(p,q)。
+-没有额外的 2，也不能把未界定的模型输出范围藏进概率误差。
++没有额外的 2，也不能把未界定的模型输出范围藏进概率误差。\epsilon_{term}=0 需要两核失败终值完全相同的依据。若改用外置 terminal-child 约定，失败分支应读取该 child 值、把相应终值误差放入 e_N，而非在算子中再次内置 G；同一误差不同时计入 \epsilon_{term} 和 e_N。
+ 
+ 一个可检查的 encoder 接点是：对同一 exact D、每个 action，已在所声明输入域证明
+ \[
+ \begin{aligned}
+ \epsilon_p&\le\min(1,K_p\epsilon_E+\beta+\epsilon_K),\\
+ \epsilon_J&\le K_J\epsilon_E+\epsilon_{J,model},\\
+-\epsilon_f&\le K_f\epsilon_E+\epsilon_{f,model}.               \tag{E12}
++\epsilon_f&\le K_f\epsilon_E+\epsilon_{f,model},\\
++\epsilon_{term}&\le K_{term}\epsilon_E+\epsilon_{term,model}.               \tag{E12}
+ \end{aligned}
+ \]
+ 其中 \epsilon_E 是 encoder／latent 对所选 reference state 的误差，\beta 是 belief TV 误差，\epsilon_K 是 joint kernel 的 model 误差。将 (E12) 代入 (E11)、再代入 (E6)，才得到表示误差到根递归 NDU 的完整界。有限表上可逐 fiber、逐 action、逐 atom 给这些上界；神经训练 loss 或样本 ULP 不等于上述全域上界。
+@@ -315,7 +316,7 @@
+ 
+ 
+ ## 9. 对现有 PEN 的直接字段／调用接点
+-本节绑定两件固定源码 [S4][S5]，不修改它们。真实权威状态来自 HcsnPenPortfolioSessionV1／HcsnPenPointSessionV1；训练用压缩对象不得重建、复活或覆写 session。
++本节绑定两件固定源码 [S4][S5]，不修改它们。真实权威状态来自 HcsnPenPortfolioV1／HcsnPenPointSessionV1；训练用压缩对象不得重建、复活或覆写 session。
+ 
+ | 接口层 | 已有真实字段／操作 | 本后继需要的约束 |
+ |---|---|---|
+@@ -329,7 +330,7 @@
+ | 尚需增广 | task／encoder／critic epoch、belief、同μ条件资本、实际 clock/deadline／delivery | 原数值 kernel 没有自动提供完整这些条件；新 caller 合同必须真实接入 |
+ | 提案与评估 | critic value、各风险、backup interval、rho／alpha／E、coverage direction | 在线只有已付费 features；离线标签只造固定 assessment／训练目标 |
+ 
+-[S4] 的 step 先 reserve，再调用原 child，核原15维 used 增量后 settle；contract mismatch 保留 held 并失败。Emit 成功关闭 child；两个输出都 paid 才 Complete。[S5] 的 refine 在下一 point 前预留最坏24-hit操作和一次 Emit，操作发生处逐次 debit，失败 prefix 留存。view 返回可观察复制，不是 restore API；其拷贝／记录费用也不因此成为零。position 的计数状态是原有限合成控制目录所用接口，不证明真实任务 quality 仅依赖 point counts。
++[S4] 的 step 先 reserve，再调用原 child，核原15维 used 增量后 settle；delta 向量核验失败发生于 settle 前，保留 held 并失败；settle 后的 mode／result 合同失败则保留已结算 used／remaining 前缀，不声称 held 仍保留。Emit 成功关闭 child；两个输出都 paid 才 Complete。[S5] 的 refine 在下一 point 前预留最坏24-hit操作和一次 Emit，操作发生处逐次 debit，失败 prefix 留存。view 返回可观察复制，不是 restore API；其拷贝／记录费用也不因此成为零。position 的计数状态是原有限合成控制目录所用接口，不证明真实任务 quality 仅依赖 point counts。
+ 
+ ### 9.1 最小训练步骤
+ 固定 task／G／f／J／decoder／generator 和数据角色后：
+@@ -378,7 +379,7 @@
+ 4. 若采用时间离散 family，需给该 family 的一致性、单调性、稳定性与 terminal/boundary 收敛，不只拿固定八点 PEN 当 h→0。每步误差的总传播必须收敛。
+ 5. z-dependent 比较需相同噪声约定／协方差或已证明的 transformed-driver 误差；quadratic entropic driver 不因 Y 有界就自动落入全局 Lipschitz profile。
+ 
+-例如确定分段 h_t≥0、\sum h_t≤T，全部显式 boundary 应用次数≤K，且
++例如取明确的 L≥0、确定分段 h_t≥0、\sum h_t≤T，全部显式 boundary 应用次数≤K，且
+ L_t≤e^{Lh_t}\Lambda^{k_t}，\Lambda≥1，\sum k_t≤K，
+ 则由 (E6) 直接有
+ \[
+--- a/STATE_TRAIN_INFER_CONTRACT.json
++++ b/STATE_TRAIN_INFER_CONTRACT.json
+@@ -4,11 +4,9 @@
+   "purpose": "A finite-horizon encoder/belief/critic interface around existing authoritative sessions; no new runner or execution authorization.",
+   "theorem": {
+     "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+-    "blob": "368390d833cb5918bbdf28eee123d8d81a20203e",
+-    "bytes": 39782,
+-    "sha256": "a57c24bec302776b1fff3ada9afc9c2fb3600f57f56d4830919a039451e127b4",
+-    "lines": 408,
+-    "readback_equal": true
++    "bytes": 40610,
++    "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f",
++    "lines": 409
+   },
+   "scope": {
+     "decision_rank": "finite 0..N; early terminal nodes may be padded mathematically without executing additional actions",
+@@ -186,10 +184,11 @@
+         "h>=0 and h*L_f_minus<=1",
+         "duration/protected transitions matched",
+         "success/failure/deadline branches disjoint",
+-        "model transformed values in [m,M]"
++        "model transformed values in [m,M]",
++        "inline failure/deadline assessment difference <= epsilon_term; zero requires equality evidence"
+       ],
+       "L": "L_J*(1+h_max*L_f)",
+-      "d": "(1+h_max*L_f)*epsilon_J+h_max*epsilon_f+(M-m)*TV(p,q)",
++      "d": "(1+h_max*L_f)*epsilon_J+h_max*epsilon_f+(M-m)*TV(p,q)+epsilon_term",
+       "limitation": "specified finite stencil, not arbitrary exact stopped BSDE"
+     },
+     "defects": {
+@@ -197,7 +196,8 @@
+       "d_model": "sup_z,a,v |B_bar_z,a(v)-B_model_z,a(v)|",
+       "reference": "B_bar explicitly fixed; otherwise report only direct d",
+       "deterministic_warning": "small state distance need not give small TV",
+-      "restricted_family": "must contain every continuation used by the asserted theorem"
++      "restricted_family": "must contain every continuation used by the asserted theorem",
++      "terminal_encoder": "epsilon_term<=K_term*epsilon_E+epsilon_term_model only if the domain bound is proved"
+     },
+     "recurrence": {
+       "model": "Delta_N=e_N; Delta_t=d_rep_t+d_model_t+L_t*Delta_(t+1)",
+@@ -206,6 +206,11 @@
+       "direct_residual": "rho_policy may replace rho+alpha, not be added again",
+       "gain_lower": "u_new-u_old-E_new-E_old",
+       "initial_feature": "alpha_actual<=alpha_at_approx+2*K_Q*epsilon_initial only with all-action Lipschitz and unchanged menu"
++    },
++    "terminal_error_ownership": {
++      "inline_branch": "include failure/deadline G difference in epsilon_term within d_t",
++      "terminal_child": "failure branch reads child value; put its G difference into e_N",
++      "no_double_count": "one terminal discrepancy has exactly one owner"
+     }
+   },
+   "belief_contract": {
+@@ -276,7 +281,9 @@
+       "I/O",
+       "additional readout"
+     ],
+-    "physical_price": "unmeasured prices remain unknown; operation feasibility is not a proof of complete physical-cost dominance"
++    "physical_price": "unmeasured prices remain unknown; operation feasibility is not a proof of complete physical-cost dominance",
++    "contract_failure_before_settle": "delta-vector validation failure retains the reservation in held",
++    "contract_failure_after_settle": "mode/result validation failure keeps the settled used/remaining prefix; held has already been released"
+   },
+   "adapter_calls": [
+     {
+@@ -343,7 +350,7 @@
+     },
+     {
+       "name": "execute_one",
+-      "implementation": "original HcsnPenPortfolioSessionV1::step only",
++      "implementation": "original HcsnPenPortfolioV1::step only",
+       "requires": "selected fixed lift and actual permission",
+       "after": "derive protected state from actual return; retain failure/held prefix; update belief and capital on the actual joint branch"
+     }
+@@ -369,6 +376,14 @@
+       "consistent monotone stable h-family if claiming a continuous limit"
+     ],
+     "random_duration": "a joint same-Gamma transport bound, including all explicit boundary multipliers; no sum of independent suprema",
+-    "PEN_scope": "fixed deterministic computation with eight points; not a proved diffusion discretization family"
+-  }
++    "PEN_scope": "fixed deterministic computation with eight points; not a proved diffusion discretization family",
++    "deterministic_bound": {
++      "L_nonnegative": true,
++      "Lambda_at_least_one": true,
++      "total_time_at_most_T": true,
++      "total_explicit_boundaries_at_most_K": true,
++      "bound": "exp(L*T)*Lambda^K*(e_N+sum_t d_t)"
++    }
++  },
++  "revision": "04"
+ }
