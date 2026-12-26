@@ -1,0 +1,126 @@
+--- a/run_pen_point.py
++++ b/run_pen_portfolio.py
+@@ -1,4 +1,4 @@
+-"""PEN point-state: isolated real three-crate source and three exact tests after trace qualification."""
++"""PEN joint portfolio: isolated original Owner build and three exact tests after point qualification."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -8,12 +8,12 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-pen-portfolio-isolated-282018167c22-v1")
+ SOURCE = ROOT / "source_v1"
+ OUTPUT = ROOT / "run_v1"
+ AUTH_PATH = ROOT / "transport_v1/AUTH.json"
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+-PARENT_TRACE = Path("/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1")
++PARENT_POINT = Path("/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/run_v1")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+ LIMITS = {
+     "H_seconds": 600,
+@@ -37,7 +37,7 @@
+     "archive_member_bytes": 16777216,
+     "archive_files": 10000
+ }
+-SOURCE_NAMES = {"run_pen_point.py", "pen_prepare.py", "pen_checks.py", "PEN_PLAN.json",
++SOURCE_NAMES = {"run_pen_portfolio.py", "pen_prepare.py", "pen_checks.py", "PEN_PLAN.json",
+                 "SOURCE_BUNDLE_01.json", "SOURCE_BUNDLE_02.json",
+                 "SOURCE_BUNDLE_03.json", "SOURCE_BUNDLE_04.json"}
+ OLD_PY = ("byte_inputs.py", "build_profile.py", "worker_checks.py", "owned_command.py")
+@@ -138,11 +138,11 @@
+     return rows
+ 
+ 
+-def trace_parent_inputs(authority, result, plan):
+-    binding = authority["trace_parent"]
+-    need(type(binding) is dict and set(binding) == {"result", "manifest", "H", "publication"},
+-         "complete_Root_actual_trace_parent_binding")
+-    for key in ("result", "manifest"):
++def point_parent_inputs(authority, result, plan):
++    binding = authority["point_parent"]
++    need(type(binding) is dict and set(binding) == {"result", "manifest", "authority", "H", "publication"},
++         "complete_Root_actual_point_parent_binding")
++    for key in ("result", "manifest", "authority"):
+         item = binding[key]
+         need(type(item) is dict and set(item) == {"bytes", "sha256"} and
+              type(item["bytes"]) is int and 0 < item["bytes"] <= 6 * 1024 ** 2 and
+@@ -159,38 +159,38 @@
+          all(h[k] is False for k in ("cancelled", "timed_out")) and
+          type(binding["publication"]) is str and len(binding["publication"]) == 40 and
+          set(binding["publication"]) <= set("0123456789abcdef"),
+-         "Root_observed_original_trace_H_complete_success")
+-    expected = {PARENT_TRACE / "RESULT.json": binding["result"],
+-                PARENT_TRACE / "OUTPUT_MANIFEST.json": binding["manifest"]}
+-    need(plan["trace_parent"]["output_root"] == str(PARENT_TRACE),
+-         "fixed_original_trace_output_root")
+-    result["trace_parent"] = {"admitted": False, "binding": binding, "facts": None}
++         "Root_observed_original_point_H_complete_success")
++    expected = {PARENT_POINT / "RESULT.json": binding["result"],
++                PARENT_POINT / "OUTPUT_MANIFEST.json": binding["manifest"]}
++    need(plan["point_parent"]["output_root"] == str(PARENT_POINT),
++         "fixed_original_point_output_root")
++    result["point_parent"] = {"admitted": False, "binding": binding, "facts": None}
+     return {str(path): value for path, value in expected.items()}
+ 
+ 
+-def admit_trace_parent(raw_inputs, result, plan):
+-    parent = json.loads(raw_inputs[str(PARENT_TRACE / "RESULT.json")])
+-    manifest = json.loads(raw_inputs[str(PARENT_TRACE / "OUTPUT_MANIFEST.json")])
+-    contract, binding = plan["trace_parent"], result["trace_parent"]["binding"]
++def admit_point_parent(raw_inputs, result, plan):
++    parent = json.loads(raw_inputs[str(PARENT_POINT / "RESULT.json")])
++    manifest = json.loads(raw_inputs[str(PARENT_POINT / "OUTPUT_MANIFEST.json")])
++    contract, binding = plan["point_parent"], result["point_parent"]["binding"]
+     need(contract["lock_pin"] == plan["workspace_after"]["codex-rs/Cargo.lock"] and
+          contract["root_cargo_pin"] == plan["workspace_after"]["codex-rs/Cargo.toml"],
+-         "same_frozen_lock_and_profile_workspace_as_actual_trace_parent")
+-    need(parent["schema"] == "hepta.pen-trace.isolated-result.v1" and
++         "same_frozen_lock_and_profile_workspace_as_actual_point_parent")
++    need(parent["schema"] == "hepta.pen-point.isolated-result.v1" and
+          parent["passed"] is True and parent["passed_cases"] == 3 and
+          parent["first_error"] is None and parent["cleanup_errors"] == parent["python_cleanup"] == [] and
+          parent["phases"] == {"admission": "completed", "prepare": "completed", "rust": "completed"} and
+          parent["source_freeze"] == contract["source_freeze"] and
+-         parent["authority"] == contract["authority"] and
++         parent["authority"] == binding["authority"] and
+          manifest["files"]["RESULT.json"] == binding["result"],
+-         "actual_trace_parent_full_success_and_pins")
+-    need(len(parent["inputs_before"]) == 41 and
++         "actual_point_parent_full_success_and_pins")
++    need(len(parent["inputs_before"]) == 43 and
+          parent["inputs_before"] == parent["inputs_after"] and
+          parent["inputs_before"][str(PROFILE)]["pin"] == plan["compiler_epoch"]["current_profile"] and
+          parent["compiler_snapshots"]["before"] == parent["compiler_snapshots"]["after"] and
+          manifest["files"]["COMPILER_BEFORE.json"] == parent["compiler_snapshots"]["before"] and
+          manifest["files"]["COMPILER_AFTER.json"] == parent["compiler_snapshots"]["after"],
+-         "actual_trace_parent_complete_input_compiler_epoch")
+-    need(parent["scope"]["source_files"] == 178 and parent["scope"]["source_bytes"] == 1930018 and
++         "actual_point_parent_complete_input_compiler_epoch")
++    need(parent["scope"]["source_files"] == 180 and parent["scope"]["source_bytes"] == 1954659 and
+          parent["preparation_summary"]["prepared"] is True and
+          parent["tests"]["compile"] == parent["tests"]["listing"] == "completed" and
+          parent["tests"]["actual_list_names"] and
+@@ -199,22 +199,23 @@
+          [r["name"] for r in parent["tests"]["cases"]] == contract["exact_names"] and
+          all(r["passed"] is True and r["status"] == "completed" and r["first_error"] is None
+              for r in parent["tests"]["cases"]) and
+-         len(parent["tests"]["trace_records"]) == 9 and
+-         manifest["files"]["TRACES.json"] == parent["trace_records"],
+-         "actual_trace_parent_inventory_traces_and_source")
+-    command_names = ["compile_real_pen_trace", "pen_trace_list",
+-                     "pen_trace_case1", "pen_trace_case2", "pen_trace_case3"]
++         parent["tests"]["point_counter_assertions_complete"] is True and
++         parent["scope"]["PEN_source_index"] == contract["source_index"] and
++         parent["trace_parent"]["admitted"] is True,
++         "actual_point_parent_complete_cases_and_source")
++    command_names = ["compile_real_pen_point", "pen_point_list",
++                     "pen_point_case1", "pen_point_case2", "pen_point_case3"]
+     need([r["name"] for r in parent["commands"]] == command_names and
+          all(r["complete"] is True for r in parent["commands"]) and
+          all(parent["artifact_before"][k] == parent["artifact_after"][k]
+              for k in ("path", "pin", "metadata")),
+-         "actual_trace_parent_five_closed_Owners_and_artifact")
+-    result["trace_parent"].update(admitted=True, facts={
