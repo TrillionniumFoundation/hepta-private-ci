@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.root.q52-native.preexecution-review.v1",
+  "user_date": "2026-12-22",
+  "index": {
+    "blob": "890923d544b5639f25d3bf8b967ab8c28b4824cf",
+    "bytes": 15854,
+    "sha256": "1a188ffe82f5f113d22ce55ab6e53b821862a1ab6a54e22181419d28ec4231ec"
+  },
+  "full_files": 30,
+  "reviewed": [
+    "native harness input and output serialization",
+    "all 24 exact LE bit-word table joins",
+    "original 18-limb Rust source unchanged",
+    "saved-result comparator and C11/C26 boundaries",
+    "first bootstrap and full native entry",
+    "disk/byte/Owner/compiler identity and failure finalization",
+    "resource and explicit invocation limits"
+  ],
+  "parent_delta": {
+    "rows": [
+      {
+        "name": "byte_inputs.py",
+        "hunks": 3,
+        "additions": 5,
+        "deletions": 5,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "worker_checks.py",
+        "hunks": 2,
+        "additions": 2,
+        "deletions": 2,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "q52_disk.py",
+        "hunks": 9,
+        "additions": 19,
+        "deletions": 63,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "q52_start.py",
+        "hunks": 2,
+        "additions": 27,
+        "deletions": 16,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "native_cases.rs",
+        "hunks": 1,
+        "additions": 28,
+        "deletions": 0,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "q52_harness.rs",
+        "hunks": 1,
+        "additions": 124,
+        "deletions": 0,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "q52_checks.py",
+        "hunks": 1,
+        "additions": 239,
+        "deletions": 0,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "name": "run_q52_native.py",
+        "hunks": 1,
+        "additions": 311,
+        "deletions": 0,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "hunks": 20,
+    "adds": 755,
+    "dels": 86,
+    "finalization": {
+      "hunks": 2,
+      "adds": 3,
+      "dels": 1
+    },
+    "all_exact": true
+  },
+  "input_join": {
+    "native_cases": 24,
+    "outer_only": 2,
+    "exact_little_endian_words": true,
+    "complete_expected": 19,
+    "reject_expected": 5,
+    "reference_candidate_calls": 0
+  },
+  "original_profile_owner_build_profile_unchanged": true,
+  "execution": {
+    "authorized_after_successful_materialization": true,
+    "Owner_commands": 2,
+    "rustc": 1,
+    "harness": 1,
+    "native_calls": 24,
+    "old_JS_calls": 0,
+    "Cargo": 0,
+    "PEN_UJI": 0
+  },
+  "acceptance": "Original H0 complete durable terminal and EOF; terminal passed with no late cleanup; full output manifest and original bytes; two closed Owner7 commands; exact comparison and all first-last identities.",
+  "actual": {
+    "materialization": null,
+    "compile": null,
+    "native": null
+  },
+  "limitations": {
+    "physical_cost_advantage": null,
+    "HIA_native": false,
+    "trained_actor_adoption": false
+  }
+}
