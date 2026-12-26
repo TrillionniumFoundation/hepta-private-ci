@@ -1,0 +1,78 @@
+{
+  "schema": "all-nine.actual-reader.static-final-handoff.v1",
+  "status": "COMPLETE_SOURCE_STATIC_ONLY_AWAIT_ROOT_PUBLICATION_AND_FIRST_EXECUTION",
+  "source_packet": {
+    "bytes": 144083,
+    "sha256": "1d5bf400f7b0a3bb7c5448446d62ad5da451538164ea0cd16174735a3fc0189b",
+    "git_blob_sha": "ae77b4bd9bc17708c11e3f96b29b38f95e838b6e"
+  },
+  "source_manifest": "6a6937968359e8470d6469b93bbb06dae3ca19891bd316291d612dede7d54d8c",
+  "executor_manifest": "4bb4a12084cab8883011749b0ad1b69a6ef7dda2f0467343c00434793b192ddf",
+  "rog_root": "/home/qian-qi/work/ndu-natural400-all-nine-readback-29c21622-20261226-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "destination": "experiments/multimodal_output_portfolio/natural400_all_nine_readback_20261226",
+  "static": {
+    "job": "1a2b1c23909-d253-2e462",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "stdout_bytes": 443,
+    "stderr_bytes": 0,
+    "source_files": 14,
+    "executor_files": 11,
+    "python_ast_compile": 16,
+    "candidate_imports": 0,
+    "qualification_or_selector_calls": 0,
+    "original_npz_reads": 0,
+    "model_calls": 0,
+    "bank_reads": 0,
+    "eval_reads": 0,
+    "report": {
+      "path": "/home/qian-qi/work/ndu-natural400-all-nine-readback-29c21622-20261226-v1/preparation/STATIC_PREPARATION.json",
+      "bytes": 9101,
+      "sha256": "0c91a6e15de01583e13f518ca6f9288f3e7a5fda7b301c04352e5dc7ab943b1d"
+    },
+    "archive": {
+      "path": "/home/qian-qi/work/ndu-natural400-all-nine-readback-29c21622-20261226-v1/preparation/SOURCE_STATIC_ORIGINALS.zip",
+      "bytes": 291691,
+      "sha256": "a4257f8b76d10ece8254fc3789a85d3f07a1873a42c2c7aed006906efbceb0db"
+    }
+  },
+  "fixed_capacity_scope": {
+    "expected_success_events": 204,
+    "event_cap": 512,
+    "synthetic_npz_raw_requests": 4,
+    "conservative_retained_bytes": 49335820,
+    "retained_byte_cap": 50331648,
+    "not_observed_execution_counts": true
+  },
+  "binding": {
+    "source_file": "source/INPUT_BINDING_ROOT.json",
+    "destination": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/ALL_NINE_INPUT_BINDING.root.json",
+    "bytes": 3466,
+    "sha256": "efbe3fd9f913864a16e33cdbcec7c718f402342e9e45e58ed3f21d10b591ab30"
+  },
+  "publication_gate": [
+    "Root creates the exact independent input binding without changing original artifacts",
+    "Root publishes all 25 fixed source/executor files and reviews actual publication receipt",
+    "Root supplies actual commit and publication path in the frozen request template",
+    "Only root starts the one fixed first_readback_q1 request; unknown status recovers same key/job",
+    "Authoritative normal exit 0, complete durable logs, both archive gates, four new parser groups and one real train-only selector must all pass"
+  ],
+  "unchanged_originals": [
+    "Successful joint v2 and all six NPZ",
+    "Failed original v1 status",
+    "Original old deployment and training checkpoint",
+    "Original all-nine selector/hard acceptance",
+    "No RESULT/eval/frames read"
+  ],
+  "limitations": [
+    "Static AST success is not parser or selector qualification",
+    "Capacity proof covers the fixed pinned layout, not an unconditional OS I/O guarantee",
+    "Payload correctness is inherited from the successful original; no model/payload reexecution",
+    "No actual deployment or generalization assertion"
+  ],
+  "future_request": "preparation/ACTUAL_READBACK_REQUEST_TEMPLATE.json",
+  "source_only_h_request": "preparation/H_SOURCE_ONLY_REQUEST.json",
+  "capacity_note": "preparation/CAPACITY_STATIC_ZH.md"
+}

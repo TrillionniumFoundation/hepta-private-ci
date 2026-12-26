@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.joint-v2.success-input-handoff.v1",
+  "source_commit": "dbb8b5f09485f418a54ef21cbf6ee6f6b41898de",
+  "source_manifest": "6f19e6511b235f2c2456422f8c475a6e346afcb8c2c35acac2b25d2a4aad6a39",
+  "execution_manifest": "a854ae11ef50fe11f9ea2a34f5cf3d435cfbdf2980d23a4c0b946276e6a5ed6d",
+  "normal_job": "1a2b1a81fc4-d253-2e1af",
+  "operator_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798277708156,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b1a81fc4-d253-2e1af\",\n  \"launch_nonce\": \"47ee73570623d30b9dcd0ba12266fcd8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 632,\n      \"stored\": 632\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "operator_logs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b1a81fc4-d253-2e1af\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b2261726368697665223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d6e61747572616c3430302d6a6f696e742d6f6e652d7570646174652d32396332313632322d32303236313232362d76322f66697273745f747261696e696e675f76322e6f726967696e616c2e7a6970222c2022617263686976655f636f6d7072657373696f6e223a20225a49505f53544f524544222c2022617263686976655f7265636f7264223a207b226279746573223a20363635353433363831322c2022736861323536223a202237373865393933393064393934363733323038316138643433613732363839626564313033333631366632633239363962326366353661653437383433353432227d2c2022617263686976655f766572696669636174696f6e5f646f65735f6e6f745f726561645f656e746972655f6c617267655f6d656d626572735f696e746f5f6d656d6f7279223a20747275652c20226572726f7273223a205b5d2c202266756c6c5f6d656d6265725f7368615f616e645f656f665f6372635f636865636b6564223a20747275652c20226d616e69666573745f6d656d62657273223a203130342c20227061727469616c5f66696c65735f6172655f72657461696e6564223a20747275652c20227061796c6f61645f66696c6573223a203130332c2022707265736572766174696f6e5f706173736564223a20747275652c202277697468696e5f66697865645f636170223a20747275657d2c20226572726f7273223a205b5d2c2022706173736564223a20747275652c2022746f74616c5f77616c6c5f7365636f6e6473223a203739312e363535373431333532313232337d0a\",\n    \"eof\": true,\n    \"next_offset\": 632,\n    \"offset\": 0,\n    \"size\": 632,\n    \"text\": \"{\\\"archive\\\": {\\\"archive\\\": \\\"/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2.original.zip\\\", \\\"archive_compression\\\": \\\"ZIP_STORED\\\", \\\"archive_record\\\": {\\\"bytes\\\": 6655436812, \\\"sha256\\\": \\\"778e99390d9946732081a8d43a72689bed1033616f2c2969b2cf56ae47843542\\\"}, \\\"archive_verification_does_not_read_entire_large_members_into_memory\\\": true, \\\"errors\\\": [], \\\"full_member_sha_and_eof_crc_checked\\\": true, \\\"manifest_members\\\": 104, \\\"partial_files_are_retained\\\": true, \\\"payload_files\\\": 103, \\\"preservation_passed\\\": true, \\\"within_fixed_cap\\\": true}, \\\"errors\\\": [], \\\"passed\\\": true, \\\"total_wall_seconds\\\": 791.6557413521223}\\n\"\n  }\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "science_root": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/science",
+  "pre_eval_inputs": {
+    "CHOICE_BEFORE_EVAL.json": {
+      "bytes": 17498,
+      "sha256": "4aa2a2824b63614d84da14c6aeaeac59155bf0f1df29d4d90823c30f75d65aa3"
+    },
+    "checkpoints/accepted_training_checkpoint.npz": {
+      "bytes": 6607588,
+      "sha256": "f272ba72eadde53d911fea0f71b4dd4e82b1e5dc349aa04af73b7c5cb2eb0263"
+    },
+    "checkpoints/deployment_checkpoint.npz": {
+      "bytes": 6607588,
+      "sha256": "a2ed4f7497770cc1937eb22ad7adc02a7bb3e17d0be444bb94ae31d8781d99dd"
+    },
+    "checkpoints/initial_checkpoint.npz": {
+      "bytes": 6607588,
+      "sha256": "a2ed4f7497770cc1937eb22ad7adc02a7bb3e17d0be444bb94ae31d8781d99dd"
+    },
+    "checkpoints/trial_checkpoint0.npz": {
+      "bytes": 6607588,
+      "sha256": "f272ba72eadde53d911fea0f71b4dd4e82b1e5dc349aa04af73b7c5cb2eb0263"
+    },
+    "checkpoints/trial_checkpoint1.npz": {
+      "bytes": 6607588,
+      "sha256": "54237479bfb40dca797aa7401a17be7ec25f110480f46d15510ea65d05fecbe6"
+    },
+    "checkpoints/trial_checkpoint2.npz": {
+      "bytes": 6607588,
+      "sha256": "9697f8c33cbe852e509e859adbeb95921ca9f878450e76879c66170a30e6dd1b"
+    }
+  },
+  "execution_record": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2/EXECUTION.json",
+    "sha256": "022fa60927e5d615ec1c411771d82032ae70d7209c6e0d043b9990d03e93c22c",
+    "size": 75247,
+    "version": "66306:35787328:75247:1798277626238052707:1798277626238052707"
+  },
+  "outer_receipt_record": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2.RECEIPT.json",
+    "sha256": "e51c5819c0c8339b9d21e1060416e530be1dffe208ce3841e5226fdc4befb769",
+    "size": 81381,
+    "version": "66306:35787331:81381:1798277708073108861:1798277708073108861"
+  },
+  "outer_archive": {
+    "archive": "/home/qian-qi/work/ndu-natural400-joint-one-update-29c21622-20261226-v2/first_training_v2.original.zip",
+    "archive_compression": "ZIP_STORED",
+    "archive_record": {
+      "bytes": 6655436812,
+      "sha256": "778e99390d9946732081a8d43a72689bed1033616f2c2969b2cf56ae47843542"
+    },
+    "archive_verification_does_not_read_entire_large_members_into_memory": true,
+    "errors": [],
+    "full_member_sha_and_eof_crc_checked": true,
+    "manifest_members": 104,
+    "partial_files_are_retained": true,
+    "payload_files": 103,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "history": "The v1 job remains failed. This distinct v2 job completed; its pre-eval choice file exactly equals v1.",
+  "no_selector_run": true,
+  "no_eval_values_in_handoff": true,
+  "scope": "Authenticity handoff for proposed read-only selector source; final runnable schema and root admission will be reviewed separately."
+}

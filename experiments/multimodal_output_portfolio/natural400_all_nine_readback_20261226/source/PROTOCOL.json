@@ -1,0 +1,100 @@
+{
+  "schema": "natural400.all-nine.actual-train-only-readback.protocol.v1",
+  "status": "source_only_no_fixture_or_readback_execution",
+  "qualification": {
+    "checkpoint_parser_calls": 4,
+    "normal_validator_calls": 1,
+    "checkpoint_parser_returns": 2,
+    "expected_refusals": 3,
+    "groups": 4
+  },
+  "case_names": [
+    "P01_original_NPY_words_and_signed_zero",
+    "R01_wrong_shape",
+    "R02_nonfinite_original_word",
+    "R03_nonzero_original_exit"
+  ],
+  "integration": {
+    "original_job": "1a2b1a81fc4-d253-2e1af",
+    "original_commit": "dbb8b5f09485f418a54ef21cbf6ee6f6b41898de",
+    "selector_calls": 1,
+    "real_checkpoints": 6,
+    "complete_parameter_words_per_checkpoint": 825327,
+    "frozen_kernel_words_per_checkpoint": 32,
+    "mode_gate_rechecks": 6,
+    "bank_reads": 0,
+    "model_calls": 0,
+    "new_metric_evaluations": 0,
+    "eval_metric_or_payload_reads": 0
+  },
+  "read_scope": "Root-admitted successful old training, exact saved F64 comparisons, no original frames/RESULT/eval/model replay; not a deployment.",
+  "resources": {
+    "work_seconds": 60,
+    "child_wait_seconds": 90,
+    "outer_deadline_seconds": 120,
+    "normal_h_timeout_seconds": 150,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        45,
+        50
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        134217728,
+        134217728
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "outer_limits": {
+      "RLIMIT_CPU": [
+        90,
+        100
+      ],
+      "RLIMIT_AS": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_FSIZE": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "child_archive_bytes": 67108864,
+    "outer_archive_bytes": 134217728,
+    "archive_cap_timing": "Post-archive transport gate; actual FSIZE also imposed.",
+    "input_read_bytes": 100663296,
+    "new_evidence_bytes": 50331648,
+    "new_event_cap": 512,
+    "one_npz_bytes": 8388608,
+    "one_metadata_bytes": 2097152,
+    "normal_h_cpu_quota_percent": 100,
+    "normal_h_memory_max_bytes": 1073741824,
+    "nice": 15,
+    "child_affinity_count": 1
+  },
+  "input_binding": "Exact external root-created file; checked against frozen root/source/job and original raw h success handoff.",
+  "source_imports": [
+    "hard_acceptance",
+    "all_nine_selector",
+    "nine_checkpoint_words",
+    "nine_normal_evidence",
+    "nine_input_admission",
+    "nine_authenticated_selection",
+    "read_authenticated_nine",
+    "qualify_nine_reader"
+  ],
+  "selector_original_byte_identity": true,
+  "root_controls_actual_execution_and_refs": true,
+  "selection_rule_pre_result_frozen": true,
+  "no_new_objective_math": true
+}
