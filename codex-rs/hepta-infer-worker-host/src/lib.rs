@@ -68,6 +68,8 @@ pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
 mod sequence_reader_provider_v1;
 pub use sequence_reader_provider_v1::CellSequenceReaderV1;
 pub use sequence_reader_provider_v1::CellSequenceReadoutV1;
+pub use sequence_reader_provider_v1::GenerationCellErrorV1;
+pub use sequence_reader_provider_v1::GenerationCellObservationV1;
 pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
 pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
 pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;

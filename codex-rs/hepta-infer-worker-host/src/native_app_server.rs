@@ -157,6 +157,25 @@ pub use generation::NativeGenerationRunOutputV2;
 pub use generation::NativeGenerationStatusV1;
 pub use generation::NativeGenerationStepV1;
 pub use generation::NativeGenerationStepV2;
+pub use generation::NativeGenerationContinuationV1;
+pub use generation::NativeGenerationActionEntryV1;
+pub use generation::NativeGenerationBindingFutureV1;
+pub use generation::NativeGenerationFinalUseV1;
+pub use generation::NativeGenerationNduPolicyV1;
+pub use generation::NativeGenerationStepInputsV1;
+pub use generation::NativeGenerationStepProviderV1;
+pub use generation::NativeGenerationStepQueryV1;
+pub use generation::NativeGenerationUseV1;
+pub use generation::NativeEncodedQueryV1;
+pub use generation::NativeProjectionContractV1;
+pub use generation::NativeProjectionEncoderV1;
+pub use generation::NativeProjectionWorkV1;
+pub use generation::NativeProjectionConsequenceModelV1;
+pub use generation::NativeProjectionCellPortV1;
+pub use generation::NativeProjectionCellReadbackV1;
+pub use generation::NativeProjectionHostFutureV1;
+pub use generation::NativeProjectionSourceFrameV1;
+pub use generation::NativeProjectionStepProviderV1;
 #[path = "native_run_monitor.rs"]
 mod run_monitor;
 pub use passive_capture::NATIVE_PASSIVE_VISIBLE_PROFILE_V1;
@@ -325,12 +344,13 @@ struct NativeOriginalDeadline {
     wall_ms: u64,
 }
 
-struct NativeRunRequest<'a> {
+struct NativeRunRequest<'a, 'provider> {
     request_id: &'a str,
     prompt: String,
     context: NativeContextRequest,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
     original_deadline: Option<NativeOriginalDeadline>,
+    step_gate: Option<&'a mut generation::binding::NativeGenerationStepGateV1<'provider>>,
 }
 
 #[derive(Clone)]
@@ -612,7 +632,7 @@ impl AppServerModelDriver {
     async fn run_once(
         &self,
         control: &mut NativeRunControl<'_>,
-        request: NativeRunRequest<'_>,
+        request: NativeRunRequest<'_, '_>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
@@ -622,6 +642,7 @@ impl AppServerModelDriver {
             context: context_request,
             intelligence,
             original_deadline,
+            mut step_gate,
         } = request;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
@@ -872,6 +893,34 @@ impl AppServerModelDriver {
         control
             .verify_dispatch(request_id, &expected_dispatch)
             .await?;
+        let checked: Result<()> = if let Some(gate) = step_gate.as_deref_mut() {
+            async {
+                let record = control.native_record(request_id)
+                    .await?.ok_or("native final-use record disappeared")?;
+                let budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?
+                    .min(RPC_TIMEOUT);
+                timeout(budget, gate.before_effect(
+                    authority_binding.clone(), record, unix_time_ms()?,
+                )).await.map_err(|_| "native current NDU evaluation exceeded final-use deadline")??;
+                match control {
+                    NativeRunControl::Direct(durable) => gate.persist_before_enter(durable)?,
+                    NativeRunControl::Authorized { .. } => {
+                        return Err("native per-step evidence requires the original direct journal owner".into());
+                    }
+                }
+                Ok(())
+            }.await
+        } else {
+            Ok(())
+        };
+        if let Err(error) = checked {
+            let reason: String = format!("native per-step final-use binding denied: {error}")
+                .chars().take(1024).collect();
+            let stopped = control.abort_native_before_effect(pre_effect_abort, reason).await;
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            stopped?;
+            return Err(error);
+        }
         self.capture_material_before_send(control, request_id, &turn_payload)?;
         if let Some(capture) = &self.observation_owner {
             capture.capture_lexical_input_before_send(
@@ -1009,6 +1058,28 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
 
+        let checked: Result<()> = match step_gate.as_deref() {
+            Some(gate) => (|| {
+                let NativeRunControl::Direct(durable) = control else {
+                    return Err("native per-step evidence requires the original direct journal owner".into());
+                };
+                let record = durable.native_record(request_id)
+                    .ok_or("native final-use record disappeared before entry")?;
+                gate.require_persisted_before_enter(
+                    &authority_binding, record, unix_time_ms()?,
+                    durable.native_ndu_final_use(request_id)?,
+                )
+            })(),
+            None => Ok(()),
+        };
+        if let Err(error) = checked {
+            let reason: String = format!("native per-step freshness denied at entry: {error}")
+                .chars().take(1024).collect();
+            let stopped = control.abort_native_before_effect(pre_effect_abort, reason).await;
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            stopped?;
+            return Err(error);
+        }
         let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {

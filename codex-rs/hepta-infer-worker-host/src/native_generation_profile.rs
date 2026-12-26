@@ -246,6 +246,36 @@ impl NativeGenerationProfileV1 {
         self.digest
     }
 
+    /// Complete declared actions for this actual Native state. Cell candidate
+    /// labels are never reinterpreted as these stable IDs.
+    pub(super) fn current_action_catalog(
+        &self, before: codex_hepta_ndu::GenerationExecutionSnapshotV1,
+    ) -> Result<Vec<super::binding::NativeGenerationActionEntryV1>> {
+        let state = self.data.states.get(before.state)
+            .ok_or("native action catalog state is outside its fixed profile")?;
+        let mut rows = Vec::new();
+        if let Some(emit) = &state.emission {
+            rows.push(super::binding::NativeGenerationActionEntryV1 {
+                candidate_id: codex_hepta_types::StableId::new(
+                    format!("native:state:{}:emit", before.state))?,
+                action: GenerationActionV1::Emit,
+                modeled_cost_units: emit.cost_units,
+                eligible: emit.cost_units <= before.remaining_units,
+            });
+        }
+        for (index, refine) in state.refinements.iter().enumerate() {
+            rows.push(super::binding::NativeGenerationActionEntryV1 {
+                candidate_id: codex_hepta_types::StableId::new(
+                    format!("native:state:{}:refine:{index}", before.state))?,
+                action: GenerationActionV1::Refine(index),
+                modeled_cost_units: refine.cost_units,
+                eligible: before.remaining_refinements > 0
+                    && refine.cost_units <= before.remaining_units,
+            });
+        }
+        Ok(rows)
+    }
+
     pub(super) fn initial_state(&self) -> usize {
         self.data.initial_state
     }

@@ -20,6 +20,7 @@ use super::NativeRunRequest;
 use super::NativeRunStatus;
 use super::Result;
 use super::context::NativeContextRequest;
+use super::generation::binding::NativeGenerationStepGateV1;
 
 /// Explicit local capacity policy; the first request pins the journal's limit.
 /// This limits admitted runs, not provider tokens, billing or device memory.
@@ -57,10 +58,11 @@ pub struct NativeBoundedIntelligenceRunV1 {
     pub deadline_ms: u64,
 }
 
-struct NativeRunBoundaries<'a> {
+struct NativeRunBoundaries<'a, 'provider> {
     context_delivery: NativeContextDelivery,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
     original_deadline: Option<super::NativeOriginalDeadline>,
+    step_gate: Option<&'a mut NativeGenerationStepGateV1<'provider>>,
 }
 
 impl AppServerModelDriver {
@@ -85,6 +87,7 @@ impl AppServerModelDriver {
                 context_delivery: NativeContextDelivery::Attach,
                 intelligence: None,
                 original_deadline: None,
+                step_gate: None,
             },
             cancellation,
         )
@@ -113,6 +116,7 @@ impl AppServerModelDriver {
                 context_delivery: delivery,
                 intelligence: None,
                 original_deadline: None,
+                step_gate: None,
             },
             cancellation,
         )
@@ -140,6 +144,7 @@ impl AppServerModelDriver {
                 context_delivery: NativeContextDelivery::Attach,
                 intelligence: Some(&intelligence),
                 original_deadline: None,
+                step_gate: None,
             },
             cancellation,
         )
@@ -178,6 +183,7 @@ impl AppServerModelDriver {
                 context_delivery: NativeContextDelivery::Attach,
                 intelligence: Some(&intelligence),
                 original_deadline: Some(original_deadline),
+                step_gate: None,
             },
             cancellation,
         )
@@ -211,6 +217,7 @@ impl AppServerModelDriver {
                 context_delivery: NativeContextDelivery::Attach,
                 intelligence: None,
                 original_deadline: None,
+                step_gate: None,
             },
             cancellation,
         )
@@ -247,6 +254,7 @@ impl AppServerModelDriver {
                 context_delivery: NativeContextDelivery::Attach,
                 intelligence: None,
                 original_deadline: None,
+                step_gate: None,
             },
             cancellation,
         )
@@ -284,6 +292,32 @@ impl AppServerModelDriver {
                 context_delivery: NativeContextDelivery::Attach,
                 intelligence: Some(&intelligence),
                 original_deadline: None,
+                step_gate: None,
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    pub(super) async fn run_generation_native(
+        &self,
+        control: &mut DurableInferenceControl,
+        admission: NativeAdmission,
+        prompt: String,
+        step_gate: Option<&mut NativeGenerationStepGateV1<'_>>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let mut backend = NativeRunControl::Direct(control);
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            None,
+            NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
+                intelligence: None,
+                original_deadline: None,
+                step_gate,
             },
             cancellation,
         )
@@ -296,7 +330,7 @@ impl AppServerModelDriver {
         admission: NativeAdmission,
         prompt: String,
         context_query: Option<String>,
-        boundaries: NativeRunBoundaries<'_>,
+        boundaries: NativeRunBoundaries<'_, '_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let request_id = admission.request_id.clone();
@@ -322,13 +356,14 @@ impl AppServerModelDriver {
         admission: NativeAdmission,
         prompt: String,
         context_query: Option<String>,
-        boundaries: NativeRunBoundaries<'_>,
+        boundaries: NativeRunBoundaries<'_, '_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let NativeRunBoundaries {
             context_delivery,
             intelligence,
             original_deadline,
+            mut step_gate,
         } = boundaries;
         if let Some(original) = original_deadline {
             super::remaining_before(original.wall_ms, original.monotonic)?;
@@ -341,6 +376,12 @@ impl AppServerModelDriver {
             .is_some_and(|query| query.is_empty() || query.len() > 2048)
         {
             return Err("context query must contain 1..2048 bytes".into());
+        }
+        if step_gate.is_some() && (intelligence.is_some() || context_query.is_some()) {
+            return Err("native per-step and Agentd context bindings require a separate joint contract".into());
+        }
+        if step_gate.is_some() && control.is_authorized() {
+            return Err("native per-step evidence requires the original direct journal owner".into());
         }
         if control.is_authorized() && self.observation_owner.is_some() {
             return Err(
@@ -365,13 +406,17 @@ impl AppServerModelDriver {
                 "delivery_off",
             ))?),
         };
-        let payload_digest = match original_deadline {
+        let original_payload_digest = match original_deadline {
             None => source_payload,
             Some(original) => digest(&serde_json::to_vec(&(
                 "hepta.native-intelligence-original-deadline.v1",
                 source_payload,
                 original.wall_ms,
             ))?),
+        };
+        let payload_digest = match step_gate.as_ref() {
+            Some(gate) => gate.source_payload_digest(&original_payload_digest)?,
+            None => original_payload_digest.clone(),
         };
         let request = NativeRequest {
             request_id: admission.request_id,
@@ -380,6 +425,11 @@ impl AppServerModelDriver {
             model: self.config.model.clone(),
             payload_digest,
         };
+        if let Some(gate) = step_gate.as_deref_mut() {
+            gate.bind_native(
+                &request, &prompt, admission.maximum_in_flight, &original_payload_digest,
+            )?;
+        }
         let record = control
             .reserve_native(request, admission.maximum_in_flight)
             .await?;
@@ -459,6 +509,7 @@ impl AppServerModelDriver {
                     },
                     intelligence,
                     original_deadline,
+                    step_gate,
                 },
                 cancellation,
                 &mut pending_capture,
