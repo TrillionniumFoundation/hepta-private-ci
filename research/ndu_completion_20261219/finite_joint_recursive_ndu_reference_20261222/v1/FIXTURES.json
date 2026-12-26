@@ -1957,3 +1957,483 @@
           "deadline": "1",
           "required_paid": 0,
           "nodes": [
+            {
+              "id": 0,
+              "rank": 0,
+              "worlds": [
+                0,
+                1
+              ],
+              "history": [],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "4",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  4,
+                  4
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "66_LR",
+                  "kind": "observe",
+                  "driver": "zero",
+                  "hat_driver": "zero",
+                  "reserve": [
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 1,
+                      "obs": "start",
+                      "worlds": [
+                        0,
+                        1
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": 1,
+                  "name": "66_RL",
+                  "kind": "observe",
+                  "driver": "zero",
+                  "hat_driver": "zero",
+                  "reserve": [
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 2,
+                      "obs": "start",
+                      "worlds": [
+                        0,
+                        1
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "rank": 1,
+              "worlds": [
+                0,
+                1
+              ],
+              "history": [
+                "66_LR:start"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "4",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  4,
+                  4
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "refineL",
+                  "kind": "refine",
+                  "driver": "zero",
+                  "hat_driver": "zero",
+                  "reserve": [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 3,
+                      "obs": "X0",
+                      "worlds": [
+                        0
+                      ],
+                      "debit": [
+                        "2",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        2,
+                        0
+                      ]
+                    },
+                    {
+                      "child": 4,
+                      "obs": "X1",
+                      "worlds": [
+                        1
+                      ],
+                      "debit": [
+                        "2",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        2,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "rank": 1,
+              "worlds": [
+                0,
+                1
+              ],
+              "history": [
+                "66_RL:start"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "4",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  4,
+                  4
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "refineR",
+                  "kind": "refine",
+                  "driver": "quadratic",
+                  "hat_driver": "quadratic",
+                  "reserve": [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 5,
+                      "obs": "elapsed",
+                      "worlds": [
+                        0,
+                        1
+                      ],
+                      "debit": [
+                        "2",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "1",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "rank": 2,
+              "worlds": [
+                0
+              ],
+              "history": [
+                "66_LR:start",
+                "refineL:X0"
+              ],
+              "state": {
+                "used": [
+                  "2",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "2",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  6,
+                  4
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "refineR",
+                  "kind": "refine",
+                  "driver": "quadratic",
+                  "hat_driver": "quadratic",
+                  "reserve": [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 6,
+                      "obs": "elapsed",
+                      "worlds": [
+                        0
+                      ],
+                      "debit": [
+                        "2",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "1",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "rank": 2,
+              "worlds": [
+                1
+              ],
+              "history": [
+                "66_LR:start",
+                "refineL:X1"
+              ],
+              "state": {
+                "used": [
+                  "2",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "2",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  6,
+                  4
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "refineR",
+                  "kind": "refine",
+                  "driver": "quadratic",
+                  "hat_driver": "quadratic",
+                  "reserve": [
+                    "2",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 7,
+                      "obs": "elapsed",
+                      "worlds": [
+                        1
+                      ],
+                      "debit": [
+                        "2",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "1",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "rank": 2,
+              "worlds": [
+                0,
+                1
+              ],
