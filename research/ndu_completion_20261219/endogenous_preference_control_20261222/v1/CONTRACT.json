@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.endogenous-preference.contract.v1",
+  "status": "source_only_mathematical_profile",
+  "subject": {
+    "level": "Episode",
+    "one_shared_recursive_utility": true,
+    "outputs_are_subjects": false,
+    "neuron_or_cell_is_subject": false
+  },
+  "frozen_objective": {
+    "id": "toy_dynamic_P_v1",
+    "selected_theta": "immutable within run",
+    "phi": "fixed y-only nonlinear function",
+    "terminal": "fixed G_J(P,errorL,errorR)",
+    "error_mapping": "Fixed external outcome table; incomplete/abstain/failure/deadline explicitly both_one in these toy cases.",
+    "changing_P_is_not_changing_success_criteria": true
+  },
+  "state_interface": [
+    {
+      "field": "X",
+      "role": "task state / approved encoder context / necessary observable belief",
+      "compression": "Only under a checked sufficient-state or bounded-defect contract.",
+      "profile": "Two hidden worlds; no external observation before terminal."
+    },
+    {
+      "field": "H",
+      "role": "per-output neural or execution state",
+      "compression": "Does not identify P without proof.",
+      "profile": "Two exact point cursors."
+    },
+    {
+      "field": "P",
+      "role": "endogenous preference of this Episode",
+      "compression": "Explicit state; not X/H or parameter gradient.",
+      "profile": "Scalar rational; action drift +/-1/4, initial0, domain[-1,1]."
+    },
+    {
+      "field": "R_obs",
+      "role": "risk observation declared by original physical/preference model",
+      "compression": "Its source and update remain fixed.",
+      "profile": "No direct risk-observation input in toy drift."
+    },
+    {
+      "field": "C,L",
+      "role": "auxiliary density-weighted risk capital / root-law likelihood",
+      "compression": "Analytical annotation; normalization and paid computation required for runtime use.",
+      "profile": "Uniform-reference capital tower over two structural worlds."
+    },
+    {
+      "field": "B_used,B_held,B_rem",
+      "role": "shared physical resources",
+      "compression": "Exact; no averaging or cross-branch subsidy.",
+      "profile": "point and paid Emit; sum equals[2,2]."
+    },
+    {
+      "field": "paid,done",
+      "role": "paid output and completion masks",
+      "compression": "Exact; failure cannot resurrect Ready or erase used work.",
+      "profile": "Two-bit integers."
+    },
+    {
+      "field": "clock,deadline",
+      "role": "global and local duration",
+      "compression": "Units/event order exact.",
+      "profile": "Refine1, paid Emit1/4; deadlines5/2 or2."
+    },
+    {
+      "field": "J,theta,phi,law_id",
+      "role": "objective/coefficient/law identity",
+      "compression": "Immutable run binding.",
+      "profile": "Two fixed root laws, shared program; no per-node choice of law."
+    }
+  ],
+  "continuous_conditions": {
+    "status": "Conditional theorem; not a measured or implemented continuous model.",
+    "Markov": "Complete controlled joint law, including observation/filter, resource, failure and reset semantics.",
+    "filtration": "Usual, cadlag, bounded stopping; no shared marked jumps; complete martingale representation or explicit missing orthogonal term.",
+    "generator": "Fixed scalar Lipschitz/linearizable profile; jump slopes gamma>=-1 and bounded adjoint coefficients.",
+    "covariance": "Full joint Sigma_aug including X/H/P/L/C cross terms.",
+    "boundaries": "Paid positive-duration Emit via busy regime; deterministic impulse J_e monotone Lipschitz; success/failure/deadline mutually exclusive; terminal G is F_tau-measurable.",
+    "risk_capital": "C auxiliary, not secretly substituted for R_obs. Actual controller reads/calculations are not free.",
+    "capital_equivalence": "F0 trivial,L0=1 and 0<=E_mu error<=b<=1; generalized conditional initial allocation separately stated.",
+    "capital_controls": "Admissible representations must include the constructed square-integrable martingale; extra numerical caps can restrict feasible class.",
+    "fixed_single_law_HJB": true,
+    "finite_multiple_laws": "One common policy and coupled terminal targets y_k-baseline_k>=g; no independent maxima or timewise worst-mu replacement.",
+    "infinite_convex_mu_solved": false,
+    "classical_solution_and_attaining_executable_selector": "Explicit theorem hypotheses, not delivered by a neural approximation or HIA."
+  },
+  "finite_input": {
+    "schema": "hepta.endogenous-preference.input.v1",
+    "modes": [
+      "profile",
+      "alias",
+      "same_mu"
+    ],
+    "main_profile": {
+      "programs": [
+        "LL",
+        "LR",
+        "RL",
+        "RR",
+        "abstain"
+      ],
+      "visible_history": "Only deterministic task/progress/preference/paid/completion markers before terminal; no numerical head content, world, result or labels. Complete pair outcome is revealed only at terminal. Not the real PEN per-side return filtration.",
+      "initial_P": "0",
+      "resources": [
+        2,
+        2
+      ],
+      "root_laws": [
+        [
+          "1/2",
+          "1/2"
+        ],
+        [
+          "3/4",
+          "1/4"
+        ]
+      ],
+      "baseline": "LR",
+      "preference": [
+        "dynamic",
+        "frozen_control"
+      ],
+      "failure": [
+        "none",
+        "left_abort"
