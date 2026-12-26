@@ -323,8 +323,8 @@ impl MatrixSdkClient {
     fn enable_event_cache(&self) -> Result<(), MatrixSdkError> {
         self.client
             .event_cache()
-            .subscribe()
-            .map_err(|_| MatrixSdkError::Initialization)
+            .map(|_| ())
+            .ok_or(MatrixSdkError::Initialization)
     }
 
     fn verify_authenticated_identity(&self) -> Result<(), MatrixSdkError> {
