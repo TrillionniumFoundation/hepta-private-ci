@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.encoder-recovery.completed-prefix-binding.v4",
+  "source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
+  "source_manifest_sha256": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3",
+  "roles": {
+    "environment": {
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3",
+      "normal_terminal_file": "ENVIRONMENT_NORMAL_TERMINAL.original.json",
+      "normal_terminal_sha256": "786eae4fb47b07457a6edd09d7237fbc7b7c671bdbe902be08a2ae791397fdcc",
+      "job_id": "1a2b2eb2b6c-d253-30846",
+      "controls": {
+        "FAILURE.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/FAILURE.json",
+          "bytes": 905,
+          "sha256": "e04c10ca8992f2b632b8a452f888e7239cc153133f135eb433859ebf4227a3af"
+        },
+        "PROCESS.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/PROCESS.json",
+          "bytes": 1121,
+          "sha256": "4eb3806d4e7d3d68b18c9fd5a7a4a4c2859cc0ba62e091e7483b210890ff71cd"
+        },
+        "ADMISSION.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/ADMISSION.json",
+          "bytes": 863,
+          "sha256": "ae2a729be144515f701331ebb66e392dd7c882cc3f6c2ea33f40b21634ef4a7d"
+        },
+        "JOURNAL.jsonl": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/JOURNAL.jsonl",
+          "bytes": 174768,
+          "sha256": "445aa044b554addf5e0c6ca3133b263171af848c2f2801e38c13bcca82a3c6ab"
+        },
+        "RECEIPT.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/RECEIPT.json",
+          "bytes": 1192,
+          "sha256": "3b409f61b4dfd29c2d7d85606852b53d480063f450da1538245a261f055d0ac9"
+        },
+        "CONTROL_MANIFEST.json": {
+          "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/CONTROL_MANIFEST.json",
+          "bytes": 19181,
+          "sha256": "13eb5653dab9cfe7e63ea1a5ca72f04913783349573c464f8d4a8164f8c628c5"
+        }
+      },
+      "archive": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/CONTROL_ARCHIVE.original.zip",
+        "bytes": 518070,
+        "sha256": "c47212e1d781724992ead499ac3c33ab9d75793f5ae059462d7bf523ff37a52d"
+      }
+    }
+  },
+  "prefixes": {
+    "environment": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/wheelhouse/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl.partial",
+      "bytes": 148963328,
+      "sha256": "232ed97830e0998bc526785f7cfbdf27c3f075647c3636f323ed6a12cc50003c",
+      "filename": "torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+      "final_full_bytes": 196253677,
+      "final_full_sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
+      "expected_etag": "\"bdd6f76380be8f7d86fdd482e1e68605-3\"",
+      "head_record": {
+        "bytes": 519,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3/range_headers/000018.json",
+        "sha256": "f703d30eb3ed2dc35d04a8633d56ea2447ea91dbb233cc9251ee68810baf362a"
+      }
+    }
+  },
+  "completed_wheel_count": 33,
+  "completed_wheel_bytes": 79038008,
+  "prefix_content_validity_deferred_to_final_full_hash": true,
+  "independent_readback": {
+    "job": "1a2b3038b02-d253-30b9c",
+    "status": "PASSED",
+    "result": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v3/environment_v3_readback_r2/RESULT.json",
+      "bytes": 41121,
+      "sha256": "a5aafa6796841d6d083202e0b6c9e6c0d785c8b6012f16870574e3bf823f9d29"
+    },
+    "first_failed_reader_preserved": true
+  },
+  "scope": "V3 original environment remains FAILED. Its 33 completed wheels and one actual torch prefix are reused only after full pinned control/archive/source/bytes admission. No resolver, install, model or scientific re-execution is claimed or inherited."
+}
