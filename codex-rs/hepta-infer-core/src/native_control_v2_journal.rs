@@ -6,6 +6,9 @@ impl NativeJournal {
     }
 
     fn apply(&mut self, event: Event) -> Result<(), Error> {
+        if let Event::NduFinalUseEvidence { evidence } = event {
+            return self.apply_ndu_final_use(evidence);
+        }
         if let Event::CheckpointReference {
             generation,
             checkpoint_path,
@@ -72,7 +75,9 @@ impl NativeJournal {
             return Ok(());
         }
         let id = match &event {
-            Event::Reserve { .. } | Event::CheckpointReference { .. } => {
+            Event::NduFinalUseEvidence { .. }
+            | Event::Reserve { .. }
+            | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
             }
             Event::BindExecution { request_id, .. }
@@ -91,7 +96,9 @@ impl NativeJournal {
         let was_in_flight = record.state != NativeReservationState::Released;
         let previous_headroom = record_headroom(record);
         match event {
-            Event::Reserve { .. } | Event::CheckpointReference { .. } => {
+            Event::NduFinalUseEvidence { .. }
+            | Event::Reserve { .. }
+            | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
             }
             Event::BindExecution { binding, .. } => {
@@ -323,6 +330,7 @@ impl NativeJournal {
         if generation == 0
             || generation <= self.checkpoint_generation
             || !self.records.is_empty()
+            || !self.ndu_final_use.is_empty()
             || self.maximum_in_flight.is_some()
             || !Path::new(checkpoint_path).is_absolute()
         {
@@ -377,10 +385,41 @@ impl NativeJournal {
         {
             return Err(Error::CorruptJournal("native checkpoint capacity"));
         }
+        if checkpoint.ndu_final_use.len() > checkpoint.records.len() {
+            return Err(Error::CorruptJournal("native NDU checkpoint capacity"));
+        }
+        for (id, saved) in &checkpoint.ndu_final_use {
+            let current = checkpoint
+                .records
+                .get(id)
+                .ok_or(Error::CorruptJournal("native NDU checkpoint owner missing"))?;
+            let owner = &saved.owner_record;
+            if id != &saved.evidence.native_request_id
+                || id != &owner.request.request_id
+                || current.request != owner.request
+                || current.dispatch != owner.dispatch
+                || current.execution_binding != owner.execution_binding
+                || current.revision < owner.revision
+                || owner.protected_output.is_some()
+                || owner.reconciliation.is_some()
+                || owner.retirement.is_some()
+            {
+                return Err(Error::CorruptJournal("native NDU checkpoint owner binding"));
+            }
+            validate_checkpoint_record(owner)?;
+            ndu_evidence::require_dispatch(owner)?;
+            ndu_evidence::validate_body(&saved.evidence)?;
+            if saved.evidence.owner_record_digest != ndu_evidence::native_ndu_record_digest_v1(owner)?.to_string()
+                || saved.evidence.evidence_digest != ndu_evidence::evidence_digest(&saved.evidence).to_string()
+            {
+                return Err(Error::CorruptJournal("native NDU checkpoint evidence"));
+            }
+        }
         self.maximum_in_flight = checkpoint.maximum_in_flight;
         self.in_flight_count = in_flight_count;
         self.pending_headroom_bytes = pending_headroom_bytes;
         self.records = checkpoint.records;
+        self.ndu_final_use = checkpoint.ndu_final_use;
         self.checkpoint_generation = generation;
         self.archive_chain_digest = Some(archive_chain_digest.to_string());
         self.checkpoint_digest = Some(checkpoint_digest.to_string());

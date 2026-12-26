@@ -5,6 +5,12 @@
 //! The implementation is split by concern so checkpoint/reconciliation code can
 //! be reviewed independently while compiling as this single module.
 
+#[path = "native_ndu_evidence.rs"]
+mod ndu_evidence;
+pub use ndu_evidence::MAX_NATIVE_NDU_EVIDENCE_BYTES_V1;
+pub use ndu_evidence::NativeNduFinalUseEvidenceV1;
+pub use ndu_evidence::native_ndu_record_digest_v1;
+
 include!("native_control_v2_types.rs");
 include!("native_liability.rs");
 include!("native_control_v2_control_a.rs");

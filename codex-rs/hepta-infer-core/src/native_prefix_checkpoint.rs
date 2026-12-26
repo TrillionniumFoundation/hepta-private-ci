@@ -92,6 +92,7 @@ impl NativePrefixCheckpoint {
             generation,
             maximum_in_flight: native.maximum_in_flight,
             records: native.records.clone(),
+            ndu_final_use: native.ndu_final_use.clone(),
             archive_segment_digest: archive_segment_digest.clone(),
             archive_chain_digest: archive_chain_digest.clone(),
             created_at_unix_ms: now_unix_ms,

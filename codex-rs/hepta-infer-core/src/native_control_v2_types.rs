@@ -299,6 +299,7 @@ pub(super) struct NativeJournal {
     in_flight_count: usize,
     pending_headroom_bytes: u64,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
+    ndu_final_use: BTreeMap<String, ndu_evidence::CheckpointNduEvidence>,
     checkpoint_generation: u64,
     archive_chain_digest: Option<String>,
     checkpoint_digest: Option<String>,
@@ -311,6 +312,8 @@ struct NativeCheckpoint {
     generation: u64,
     maximum_in_flight: Option<usize>,
     records: BTreeMap<String, NativeRunRecord>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    ndu_final_use: BTreeMap<String, ndu_evidence::CheckpointNduEvidence>,
     archive_segment_digest: String,
     archive_chain_digest: String,
     created_at_unix_ms: u64,
@@ -319,6 +322,9 @@ struct NativeCheckpoint {
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 enum Event {
+    NduFinalUseEvidence {
+        evidence: NativeNduFinalUseEvidenceV1,
+    },
     Reserve {
         request: NativeRequest,
         maximum_in_flight: usize,
