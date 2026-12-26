@@ -165,3 +165,111 @@ def main():
             range_header = "bytes=%d-%d" % (start, end) if large else None
             row = {"index": index, "start": start, "end": end,
                    "response_status": None, "declared_bytes": None, "content_range": None,
+                   "bytes": 0, "received_bytes": 0, "sha256": None, "redirects": [],
+                   "eof_observed": False, "response_closed": False,
+                   "flushed_fsynced": False, "complete": False}
+            record["segments"].append(row)
+            record["request_attempts"] += 1
+            segment_digest, response, segment_error = sha256(), None, None
+            try:
+                response = open_response(row, deadline, range_header)
+                row["response_status"] = response.status
+                need(response.status == (206 if large else 200), "exact_range_or_small_status")
+                checked_url(response.url, kind, job["index"])
+                encodings = response.headers.get_all("Content-Encoding", [])
+                need(not encodings or encodings == ["identity"], "identity_encoding_only")
+                lengths = response.headers.get_all("Content-Length", [])
+                need(len(lengths) <= 1, "one_content_length")
+                if lengths:
+                    need(lengths[0].isdecimal() and int(lengths[0]) == end - start + 1,
+                         "exact_segment_content_length")
+                    row["declared_bytes"] = int(lengths[0])
+                ranges = response.headers.get_all("Content-Range", [])
+                if large:
+                    expected_range = "bytes %d-%d/%d" % (start, end, job["bytes"])
+                    need(ranges == [expected_range], "exact_frozen_total_content_range")
+                    row["content_range"] = ranges[0]
+                else:
+                    need(not ranges, "small_whole_response_has_no_content_range")
+                while True:
+                    need(time.monotonic() < deadline, "segment_or_file_deadline")
+                    need(record["network_read_calls"] < 512, "finite_network_read_calls_per_file")
+                    record["network_read_calls"] += 1
+                    chunk = response.read(min(65536, end - start + 1 - row["bytes"] + 1))
+                    if not chunk:
+                        row["eof_observed"] = True
+                        break
+                    record["received_bytes"] += len(chunk)
+                    row["received_bytes"] += len(chunk)
+                    need(len(chunk) <= end - start + 1 - row["bytes"], "segment_body_cap")
+                    written = out.write(chunk)
+                    need(type(written) is int and 0 <= written <= len(chunk), "write_count")
+                    digest.update(chunk[:written])
+                    segment_digest.update(chunk[:written])
+                    record["bytes"] += written
+                    row["bytes"] += written
+                    need(written == len(chunk), "complete_segment_write")
+                need(row["bytes"] == end - start + 1
+                     and time.monotonic() < deadline, "exact_closed_segment_bytes")
+                out.flush()
+                os.fsync(out.fileno())
+                row["flushed_fsynced"] = True
+            except BaseException as error:
+                segment_error = error
+            finally:
+                if response is not None:
+                    try:
+                        response.close()
+                        row["response_closed"] = True
+                    except BaseException as error:
+                        record["cleanup_errors"].append({"role": "response_close", "type": type(error).__name__[:128]})
+                        if segment_error is None:
+                            segment_error = error
+                    response = None
+                row["sha256"] = segment_digest.hexdigest()
+                row["complete"] = (segment_error is None and row["eof_observed"]
+                                   and row["response_closed"] and row["flushed_fsynced"])
+            if segment_error is not None:
+                raise segment_error
+            need(row["complete"], "complete_segment_before_next_request")
+            record["completed_segments"] += 1
+        record["sha256"] = digest.hexdigest()
+        need(time.monotonic() < job["deadline"], "single_acquisition_deadline")
+        need(record["request_attempts"] == record["completed_segments"] == len(spans)
+             and record["bytes"] == record["received_bytes"] == job["bytes"]
+             and record["sha256"] == job["sha256"], "whole_payload_exact_hash")
+    except BaseException as error:
+        first = error
+        record["error"] = {"type": type(error).__name__[:128],
+                           "rule": str(error)[:256] if type(error) is RuntimeError else None}
+    finally:
+        for stream in (out, response):
+            if stream is not None:
+                try:
+                    stream.close()
+                except BaseException as error:
+                    record["cleanup_errors"].append({"role": "final_close", "type": type(error).__name__[:128]})
+        if out is not None:
+            descriptor = None
+            try:
+                descriptor = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                os.fsync(descriptor)
+            except BaseException as error:
+                record["cleanup_errors"].append({"role": "directory_fsync", "type": type(error).__name__[:128]})
+            finally:
+                if descriptor is not None:
+                    try:
+                        os.close(descriptor)
+                    except BaseException as error:
+                        record["cleanup_errors"].append({"role": "directory_close", "type": type(error).__name__[:128]})
+        record["sha256"] = digest.hexdigest()
+        record["finished_ns"] = time.monotonic_ns()
+        record["complete"] = first is None and not record["cleanup_errors"]
+        encoded = json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n"
+        need(len(encoded.encode()) <= 65536, "bounded_complete_network_record")
+        sys.stdout.write(encoded)
+        sys.stdout.flush()
+    return 0 if record["complete"] else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())
