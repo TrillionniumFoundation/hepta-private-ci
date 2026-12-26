@@ -1,0 +1,169 @@
+fn highword(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  shift:u64 = const() {"value":32}
+  mask:u64 = const() {"value":4294967295}
+  x:u64 = bit.and(a,mask)
+  y:u64 = bit.and(b,mask)
+  p:u64 = int.shr.checked(a,shift)
+  q:u64 = int.shr.checked(b,shift)
+  xy:u64 = int.mul.wrap(x,y)
+  py:u64 = int.mul.wrap(p,y)
+  xq:u64 = int.mul.wrap(x,q)
+  pq:u64 = int.mul.wrap(p,q)
+  head:u64 = int.shr.checked(xy,shift)
+  left:u64 = int.add.wrap(py,head)
+  remainder:u64 = bit.and(left,mask)
+  right:u64 = int.add.wrap(xq,remainder)
+  carry_a:u64 = int.shr.checked(left,shift)
+  carry_b:u64 = int.shr.checked(right,shift)
+  carry:u64 = int.add.wrap(carry_a,carry_b)
+  result:u64 = int.add.wrap(pq,carry)
+  ret(result)
+end
+
+fn carry(original:u64,total:u64) -> (u64) effects(trap) entry(entry)
+block entry(original:u64,total:u64)
+  wrapped:bool = compare.lt(total,original)
+  branch wrapped yes() no()
+block yes()
+  one:u64 = const() {"value":1}
+  ret(one)
+block no()
+  zero:u64 = const() {"value":0}
+  ret(zero)
+end
+
+fn sparse(ends:readbuf,data:readbuf,vec:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(ends:readbuf,data:readbuf,vec:readbuf,out:mutbuf)
+  el:usize = buffer.len(ends)
+  dl:usize = buffer.len(data)
+  vl:usize = buffer.len(vec)
+  ol:usize = buffer.len(out)
+  four:usize = const() {"value":4}
+  ten:usize = const() {"value":10}
+  sixteen:usize = const() {"value":16}
+  minimum:usize = const() {"value":1}
+  maximum:usize = const() {"value":512}
+  entries:usize = const() {"value":66048}
+  rows:usize = int.div.checked(el,four)
+  cols:usize = int.div.checked(vl,sixteen)
+  nz:usize = int.div.checked(dl,ten)
+  required_e:usize = int.mul.wrap(rows,four)
+  required_d:usize = int.mul.wrap(nz,ten)
+  required_v:usize = int.mul.wrap(cols,sixteen)
+  required_o:usize = int.mul.wrap(rows,sixteen)
+  valid_e:bool = compare.eq(el,required_e)
+  valid_d:bool = compare.eq(dl,required_d)
+  valid_v:bool = compare.eq(vl,required_v)
+  valid_o:bool = compare.eq(ol,required_o)
+  positive_r:bool = compare.ge(rows,minimum)
+  positive_c:bool = compare.ge(cols,minimum)
+  bounded_r:bool = compare.le(rows,maximum)
+  bounded_c:bool = compare.le(cols,maximum)
+  bounded_nz:bool = compare.le(nz,entries)
+  shape_ed:bool = bool.and(valid_e,valid_d)
+  shape_vo:bool = bool.and(valid_v,valid_o)
+  shape:bool = bool.and(shape_ed,shape_vo)
+  shape_r:bool = bool.and(positive_r,bounded_r)
+  shape_c:bool = bool.and(positive_c,bounded_c)
+  limits:bool = bool.and(shape_r,shape_c)
+  dims:bool = bool.and(shape,limits)
+  ok:bool = bool.and(dims,bounded_nz)
+  zero:usize = const() {"value":0}
+  branch ok scan(ends,data,vec,out,zero,zero) malformed()
+block scan(se:readbuf,sd:readbuf,sv:readbuf,so:mutbuf,si:usize,sprev:usize)
+  rawend:u64 = call(se,si) {"function":"read4"}
+  bend:usize = int.cast(rawend) {"mode":"wrap"}
+  stride:usize = const() {"value":10}
+  bytes:usize = buffer.len(sd)
+  stop:usize = int.mul.wrap(bend,stride)
+  ordered:bool = compare.ge(stop,sprev)
+  bounded:bool = compare.le(stop,bytes)
+  good:bool = bool.and(ordered,bounded)
+  advance:usize = const() {"value":4}
+  snext:usize = int.add.wrap(si,advance)
+  branch good done_scan(se,sd,sv,so,snext,stop) bad_ends()
+block done_scan(de:readbuf,dd:readbuf,dv:readbuf,dout:mutbuf,di:usize,stop_at:usize)
+  last_offset:usize = buffer.len(de)
+  done:bool = compare.eq(di,last_offset)
+  branch done check_last(de,dd,dv,dout,stop_at) scan(de,dd,dv,dout,di,stop_at)
+block check_last(le:readbuf,ld:readbuf,lv:readbuf,lo:mutbuf,lp:usize)
+  final_size:usize = buffer.len(ld)
+  matched:bool = compare.eq(lp,final_size)
+  first:usize = const() {"value":0}
+  branch matched inspect(le,ld,lv,lo,first) bad_ends()
+block inspect(ie:readbuf,idata:readbuf,iv:readbuf,io:mutbuf,ii:usize)
+  last_pair:usize = buffer.len(idata)
+  all_valid:bool = compare.eq(ii,last_pair)
+  start:usize = const() {"value":0}
+  branch all_valid row(ie,idata,iv,io,start,start) check_index(ie,idata,iv,io,ii)
+block check_index(ce:readbuf,cd:readbuf,cv:readbuf,co:mutbuf,ci:usize)
+  index:u64 = call(cd,ci) {"function":"read2"}
+  col:usize = int.cast(index) {"mode":"wrap"}
+  vs:usize = buffer.len(cv)
+  record:usize = const() {"value":16}
+  vpos:usize = int.mul.wrap(col,record)
+  inside:bool = compare.lt(vpos,vs)
+  pair:usize = const() {"value":10}
+  cnext:usize = int.add.wrap(ci,pair)
+  branch inside inspect(ce,cd,cv,co,cnext) bad_index()
+block row(re:readbuf,rd:readbuf,rv:readbuf,ro:mutbuf,ri:usize,rp:usize)
+  endpoint:u64 = call(re,ri) {"function":"read4"}
+  nnz:usize = int.cast(endpoint) {"mode":"wrap"}
+  slot:usize = const() {"value":10}
+  rend:usize = int.mul.wrap(nnz,slot)
+  nil:u64 = const() {"value":0}
+  jump loop(re,rd,rv,ro,ri,rp,rend,nil,nil)
+block loop(ae:readbuf,ad:readbuf,av:readbuf,ao:mutbuf,ai:usize,ap:usize,an:usize,al:u64,ah:u64)
+  complete:bool = compare.eq(ap,an)
+  branch complete store(ae,ad,av,ao,ai,ap,al,ah) multiply(ae,ad,av,ao,ai,ap,an,al,ah)
+block multiply(me:readbuf,md:readbuf,mv:readbuf,mo:mutbuf,mi:usize,mp:usize,mn:usize,ml:u64,mh:u64)
+  rawcol:u64 = call(md,mp) {"function":"read2"}
+  column:usize = int.cast(rawcol) {"mode":"wrap"}
+  two:usize = const() {"value":2}
+  step:usize = const() {"value":16}
+  half:usize = const() {"value":8}
+  value_at:usize = int.add.wrap(mp,two)
+  low_at:usize = int.mul.wrap(column,step)
+  high_at:usize = int.add.wrap(low_at,half)
+  v:u64 = call(md,value_at) {"function":"read8"}
+  lower:u64 = call(mv,low_at) {"function":"read8"}
+  upper:u64 = call(mv,high_at) {"function":"read8"}
+  top_shift:u64 = const() {"value":63}
+  sign:u64 = int.shr.checked(v,top_shift)
+  extend:u64 = int.mul.wrap(sign,lower)
+  unsigned_top:u64 = call(v,lower) {"function":"highword"}
+  signed_top:u64 = int.sub.wrap(unsigned_top,extend)
+  offset:u64 = int.mul.wrap(v,upper)
+  product_hi:u64 = int.add.wrap(offset,signed_top)
+  product_lo:u64 = int.mul.wrap(v,lower)
+  sum_lo:u64 = int.add.wrap(ml,product_lo)
+  overflow:u64 = call(ml,sum_lo) {"function":"carry"}
+  top:u64 = int.add.wrap(mh,product_hi)
+  sum_hi:u64 = int.add.wrap(top,overflow)
+  mnext:usize = int.add.wrap(value_at,half)
+  jump loop(me,md,mv,mo,mi,mnext,mn,sum_lo,sum_hi)
+block store(te:readbuf,td:readbuf,tv:readbuf,to:mutbuf,ti:usize,tp:usize,tl:u64,th:u64)
+  scale:usize = const() {"value":4}
+  word:usize = const() {"value":8}
+  pos:usize = int.mul.wrap(ti,scale)
+  last:usize = int.add.wrap(pos,word)
+  result1:u32 = call(to,pos,tl) {"function":"write8"}
+  result2:u32 = call(to,last,th) {"function":"write8"}
+  tnext:usize = int.add.wrap(ti,scale)
+  size:usize = buffer.len(te)
+  finished:bool = compare.eq(tnext,size)
+  branch finished success() row(te,td,tv,to,tnext,tp)
+block success()
+  fine:u32 = const() {"value":0}
+  ret(fine)
+block malformed()
+  fail:u32 = const() {"value":100}
+  ret(fail)
+block bad_ends()
+  fail_offset:u32 = const() {"value":101}
+  ret(fail_offset)
+block bad_index()
+  fail_column:u32 = const() {"value":102}
+  ret(fail_column)
+end
