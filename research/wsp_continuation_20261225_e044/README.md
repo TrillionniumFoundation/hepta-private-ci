@@ -1,5 +1,13 @@
 # WSP: actual E6 checkpoint, matched direct editing and Adam, and native transactions
 
+## Current consolidated result
+
+Read [the complete Chinese research and execution report](Hepta_WSP_Research_And_Execution_Report_20261225_ZH.md), [six-module evidence review](six_module_evidence/review.md), and `DELIVERY_INDEX.json` for the latest result and complete retained artifacts. All five scientific rounds completed, with no production-adoptable improvement established. The actual Rust MCP/Worker/HIA F32 transaction completed 218 owned calls and full 9,988-byte restoration. The exact Pocket B-only domain cannot change ACT40 actions under the fixed PRICE32 byte guard; the separate A real-nullspace result has four independent ACT response directions and does not establish F32 feasibility.
+
+Saved Library copies: [Hepta_WSP_Research_And_Execution_Report_20261225_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-58d1228e8f588191900c6e1793af64bb_8da960a3c0b48191a74898256d846263&account_id=personal) and [Hepta_WSP_Delivery_Index_20261225.json](https://chatgpt.com/library?file_id=libfile_fde3_f-ef17be908c108191bbdc3250abed1d67_8da960a3c0b48191a74898256d846263&account_id=personal). The index binds thirteen saved files by complete SHA256 and size, including private reproducible artifacts and the original failure records.
+
+At 22:07:10 America/New_York, the single bounded PAPER API probe completed its handshake and three result groups without order/execution callbacks. Current API reachability is established; the historic E5 terminal lifecycle remains unresolved. Earlier observations and preregistrations below retain their original times and scope. Source publication has not deployed the trader telemetry patch or adopted a failed model.
+
 This continuation starts from `hepta-private-ci@5bb826a44b29a15edfb3edafcae25be5f0c24461`. It preserves the distinction between the live Pocket4 Laya adapter, the smaller E6 Hepta Neuron checkpoint, controlled finite-world experiments, and native runtime qualification.
 
 ## Results completed in this continuation

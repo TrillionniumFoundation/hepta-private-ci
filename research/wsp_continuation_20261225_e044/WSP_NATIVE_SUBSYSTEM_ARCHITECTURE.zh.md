@@ -35,6 +35,12 @@ F64 P641 对二进制 64 位词进行整数编码校验和替换。固定 18 类
 
 Rust MCP/socket 组合资格单独记录。Python 直接调用成功不自动证明 `weight_open`、`weight_call`、`weight_read`、`weight_close` 跨进程路径通过。旧 Rust 二进制与更新后的 worker 包分别记录真实版本。
 
+本轮随后实际完成该组合路径：Rust 二进制对应 `73e12d840c9c9a8c47661c0432483d820b01d010`，9 个 worker 模块逐字对应已发布 `fbc389f659327aaa8bcc04b0be554a7fa1b19bae`，隔离启动入口与输入在协议 `5ed3187cd6ea6c22ae9c871fc399f0380a679849175b2a0b2c5a5e5fbf23c8ff` 中另行冻结。实际 218 次 owned 调用加 4 次 native 准入、4 次 Core 准入完成；71.662945770 秒 wall 后，原 client 与 worker 都有完整持久终态，两个 generation-1 lease 释放、owner 关闭、pending 为零。冷 controller 读取同一原 client；相同 key 改内容被拒绝，新增重放调用为零。
+
+独立只读审计核对 387 个 artifact、459 条生命周期记录、123 次 MCP 调用与 651 个源文件。修改后的实际缓冲区用于 inverse，完整 9,988 字节 adapter 恢复。第一次审计仅因存在零字节 WAL 在 SQL 读取前拒绝；原审计和失败回执保留，另一个审计版本只放行缺失或严格零字节 WAL，使用 immutable 只读连接，并核对主 DB/WAL/SHM 前后字节数与完整 SHA256 一致。它不声称保存了 inode 不变证据，未重跑 native 事务。两次更早组合准备失败也保留：依赖文件缺失与旧二进制路径消失均在 Core/native/owned 调用前终止，随后只恢复了原摘要完全一致的私有副本。
+
+这个完成项限定于真实历史缓存的 F32 事务。它不等于完整模型 forward、新留出收益、F64 Rust authority dispatch 或全栈 HIA 自举完成。F64 P641 和 v3 桥接仍保留上述独立类型和 host 分工。
+
 ## 不确定状态与恢复
 
 副作用前写入 durable intent，终态绑定同一 profile、owner、request 和原始 journal。丢失 ACK 返回 UNKNOWN，保留原身份读取，不改 key 重派。新进程遇到原未完成 intent 不自动重写。historical receipt 不断言当前生产模型状态。
