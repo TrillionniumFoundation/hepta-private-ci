@@ -67,6 +67,7 @@ pub(super) fn verify_tick_frontier<W: AnchorWitnessStore>(
     if witness.current()? != expected_anchor {
         return Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict));
     }
+    witness.check_append_capacity()?;
     Ok(expected_anchor)
 }
 
