@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.endogenous-preference.execution-plan.v1",
+  "run_key": "endogenous_preference_fixed7_v1",
+  "status": "Root_review_and_separate_execution_authorization_required",
+  "entry": "runEndogenousPreferenceFixed(endogenousPreferenceProfile, frozenFixtures, sourceBinding)",
+  "steps": [
+    "Full-read all frozen raw bytes and SHA256, including 7038-byte FIXTURES.json.",
+    "Root reviews proof, code, expected hand values and budget; source-only package does not authorize candidate execution.",
+    "Only after authorization, record unique started marker and exact source/input/manifest bindings before one pure V8 entry call.",
+    "Preserve every returned oracle object, exact values, state/paid/clock prefixes, comparisons and work. Unexpected failure stops; no source change and replay.",
+    "Save full input/binding/result and exact bytes as immutable artifacts; Root alone accepts and publishes normal refs."
+  ],
+  "binding_fields": [
+    "run_key",
+    "core_sha256",
+    "driver_sha256",
+    "fixtures_sha256",
+    "SOURCE_FREEZE_blob",
+    "SOURCE_FREEZE_sha256",
+    "PREEXECUTION_INDEX_blob",
+    "Root_authorization"
+  ],
+  "fixed_expected": {
+    "calls": 7,
+    "complete": 6,
+    "rejected": 1,
+    "case_checks": 69,
+    "global_checks": 12,
+    "total_checks": 81,
+    "work": {
+      "policies": 20,
+      "refines": 32,
+      "preference_steps": 32,
+      "preference_changes": 24,
+      "emits_started": 20,
+      "emits_completed": 16,
+      "backups": 104,
+      "nonlinear_backups": 66,
+      "terminal_worlds": 40,
+      "risk_terms": 160,
+      "capital_joins": 80
+    }
+  },
+  "cases": [
+    {
+      "id": "P1",
+      "expected": "Dynamic P: RL selected, same-mu gains31/1024 and423/16384, risks unchanged."
+    },
+    {
+      "id": "P2",
+      "expected": "Frozen-P control: LR/RL tie, baseline retained; gains0."
+    },
+    {
+      "id": "P3",
+      "expected": "P alias values27/64 and29/64; any shared critic value has worst error>=1/64."
+    },
+    {
+      "id": "P4",
+      "expected": "Paid left failure preserves used[2,1],paid1,done0,clock9/4; no right Emit."
+    },
+    {
+      "id": "P5",
+      "expected": "Deadline2 preserves two Refine, no Emit; all incomplete errors explicitly1."
+    },
+    {
+      "id": "P6",
+      "expected": "Independent minima gap+1/8 but same-mu minimum gain-1/8; reject improvement."
+    },
+    {
+      "id": "P7",
+      "expected": "Full fixed program catalogue unavailable at point budget1; admission reject before enumeration."
+    }
+  ],
+  "actual": null
+}

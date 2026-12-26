@@ -125,3 +125,55 @@
       "failure": [
         "none",
         "left_abort"
+      ],
+      "deadline": [
+        "5/2",
+        "2"
+      ]
+    },
+    "driver": "Phi_P(y)=y+(1+P)*(y*y-y)/4 on Refine; identity on paid Emit.",
+    "terminal": "((1+P)*(1-eL)+(1-P)*(1-eR))/2",
+    "comparator": "Per-law gain and per-output risk difference against the same LR baseline; select max minimum gain among risk-feasible programs; retain baseline on ties.",
+    "physical_price": null,
+    "source_units_are_not_Q32_or_physical_seconds": true,
+    "alias_witness_domain": "Two distinct predecessor preferences with otherwise identical task/neural/resource state. Not asserted to be jointly reachable from main fixed P0=0. In that main toy, P=(H_L-H_R)/4 is an exact reconstructible invariant."
+  },
+  "failure_semantics": {
+    "source_error": "complete=false; first_error, returned prefix, current_program and work retained; no retry.",
+    "explicit_left_abort": "After 2 Refine and charged left Emit: used[2,1],paid1,done0,time9/4; no right Emit.",
+    "deadline": "T=2 after two Refine: used[2,0],paid0,done0; no head started.",
+    "abstain": "Independent permitted zero-operation program, errors fixed both_one; may fail relative baseline risk gate.",
+    "finite_transition_scope": "Only returned, modeled atomic steps; in-memory asynchronous termination has no durability guarantee."
+  },
+  "fixed_case_plan": {
+    "cases": 7,
+    "entry_calls": 1,
+    "oracle_calls": 7,
+    "complete": 6,
+    "specified_rejects": 1,
+    "checks": 81,
+    "expected_work": {
+      "policies": 20,
+      "refines": 32,
+      "preference_steps": 32,
+      "preference_changes": 24,
+      "emits_started": 20,
+      "emits_completed": 16,
+      "backups": 104,
+      "nonlinear_backups": 66,
+      "terminal_worlds": 40,
+      "risk_terms": 160,
+      "capital_joins": 80
+    }
+  },
+  "not_claimed": [
+    "External accuracy gain",
+    "Real learned preference efficacy",
+    "Continuous FBSDE/HJB solver",
+    "Global neural parameter optimum",
+    "Production protocol compatibility",
+    "Stochastic Z implementation",
+    "Infinite convex-mu optimum"
+  ],
+  "actual": null
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.endogenous-preference.work-budget.v1",
+  "per_profile_call": {
+    "integer": 1000000,
+    "rational": 100000,
+    "gcd_iterations": 1000000,
+    "comparisons": 200000,
+    "guards": 500000,
+    "policies": 5,
+    "refines": 8,
+    "preference_steps": 8,
+    "preference_changes": 8,
+    "emits_started": 8,
+    "emits_completed": 8,
+    "backups": 40,
+    "nonlinear_backups": 20,
+    "terminal_worlds": 10,
+    "risk_terms": 40,
+    "capital_joins": 20,
+    "accepted_integer_bits": 128,
+    "rational_input_chars": 78
+  },
+  "calls": {
+    "fixed_entry": 1,
+    "profile": 7,
+    "models": 0,
+    "random": 0,
+    "exp_log": 0,
+    "H_host_Rust_HIA": 0,
+    "old_frozen_P_risk_8": 0,
+    "old_finite_19": 0,
+    "old_Q52_26": 0
+  },
+  "aggregate_expected": {
+    "calls": 7,
+    "complete": 6,
+    "rejected": 1,
+    "case_checks": 69,
+    "global_checks": 12,
+    "total_checks": 81,
+    "work": {
+      "policies": 20,
+      "refines": 32,
+      "preference_steps": 32,
+      "preference_changes": 24,
+      "emits_started": 20,
+      "emits_completed": 16,
+      "backups": 104,
+      "nonlinear_backups": 66,
+      "terminal_worlds": 40,
+      "risk_terms": 160,
+      "capital_joins": 80
+    }
+  },
+  "scope": {
+    "counter_caps": "Logical operation caps checked in source, not measured physical resource bounds.",
+    "bit_cap": "Raw bounded arithmetic result checked before reduction; a rejected attempt may report a larger max_bits.",
+    "emits": "Declared point/Emit units and clock separate from offline rational work.",
+    "partial": "No implied durability of an unreturned in-memory invocation.",
+    "physical_price": null,
+    "wall_time": null,
+    "RSS": null
+  },
+  "syntax_only": {
+    "core": true,
+    "driver": true,
+    "oracle_invoked": false,
+    "driver_invoked": false
+  },
+  "actual": null
+}
