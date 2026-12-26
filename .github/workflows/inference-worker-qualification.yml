@@ -63,7 +63,6 @@ env:
   CARGO_PROFILE_TEST_DEBUG: "0"
   CARGO_PROFILE_DEV_DEBUG: "0"
   PYTHONDONTWRITEBYTECODE: "1"
-  CARGO_TARGET_DIR: ${{ runner.temp }}/inference-target
   TMPDIR: /tmp
 
 jobs:
@@ -114,6 +113,7 @@ jobs:
           fi
           git diff --check
           printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Verify workspace manifest graph
         run: python3 scripts/hepta_workspace.py
       - name: Prepare current Linux native prerequisites
@@ -240,6 +240,7 @@ jobs:
           fi
           git diff --check
           printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Verify workspace manifest graph
         run: python3 scripts/hepta_workspace.py
       - name: Prepare current Linux native prerequisites
@@ -359,6 +360,7 @@ jobs:
             test "$(git rev-parse HEAD)" = "$MERGE_SHA"
           fi
           printf 'TESTED_SHA=%s\nHEPTA_CI_LANE=%s\n' "$(git rev-parse HEAD)" "$LANE" >> "$GITHUB_ENV"
+          printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Prepare current Linux native prerequisites
         if: runner.os == 'Linux'
         shell: bash

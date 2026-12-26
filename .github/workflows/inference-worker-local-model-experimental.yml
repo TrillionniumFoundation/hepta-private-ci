@@ -67,9 +67,13 @@ jobs:
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       PYTHONDONTWRITEBYTECODE: "1"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/inference-target
       TMPDIR: /tmp
     steps:
+      - name: Set runner-local Cargo target directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'CARGO_TARGET_DIR=%s/inference-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Check out exact source head
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
