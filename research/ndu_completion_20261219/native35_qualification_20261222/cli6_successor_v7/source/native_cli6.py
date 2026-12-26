@@ -127,3 +127,121 @@ def run(artifacts, tree, target, output, env, deadline, meter):
     require(env.get("TMPDIR") == str(SHORT_TMP) and
             env.get("HEPTA_COGNITIVE_TEST_CODEX_EXE") == original.CLI["path"],
             "fixed_short_tmp_and_original_cli_environment")
+    state.update(stage="cli6", mode="two-inventories-six-independent-exact-processes",
+                 expected_commands=expected_commands(), passed_cases=0)
+    original_commands, caught, active = len(checks.OBSERVED), None, None
+    require(original_commands == 0, "CLI_successor_has_no_Cargo_or_other_Owner_command")
+    for group in groups:
+        state["groups"][group["id"]] = {"passed": False, "list_status": "not_run",
+            "run_status": "not_run", "listed_names": [], "actual_names": [], "passed_names": [],
+            "cases": {n: "not_run" for n in group["names"]}, "run_commands": [],
+            "group_deadline": None}
+    try:
+        for package, artifact in artifacts.items():
+            state["artifact_before"][package] = original._artifact(
+                artifact, package, tree, target, deadline)
+        state["CLI_before"] = bio.file_identity(Path(original.CLI["path"]), deadline)
+        require(state["CLI_before"] == {k: original.CLI[k] for k in ("bytes", "sha256")},
+                "same_actual_cli_complete_bytes")
+        for group in groups:
+            record, name = state["groups"][group["id"]], group["id"]
+            active = {"group": name, "kind": "list", "command": name + "_list", "case": None}
+            record["list_status"] = "started"
+            argv = [artifacts[group["package"]]["path"], group["prefix"], "--list", "--color", "never"]
+            streams, item = checks.command(argv, tree / "codex-rs" / original.PACKAGES[group["package"]],
+                env, output / "commands", active["command"], deadline, 10, 1024 ** 2, meter)
+            record["list_command"] = item
+            text = streams["stdout"].decode("utf-8", "strict")
+            listed = re.findall(r"^(\S+): test$", text, flags=re.MULTILINE)
+            lines = [line for line in text.splitlines() if line]
+            record["listed_names"] = listed
+            require(len(listed) == 3 and sorted(listed) == sorted(group["names"]) and
+                    lines.count("3 tests, 0 benchmarks") == 1 and len(lines) == 4 and
+                    all(line == "3 tests, 0 benchmarks" or line.endswith(": test") for line in lines) and
+                    streams["stderr"] == b"", "complete_exact_original_three_name_inventory")
+            record["list_status"] = "completed"
+        active = None
+        for group in groups:
+            name, record = group["id"], state["groups"][group["id"]]
+            group_deadline = min(deadline, time.monotonic() + group["seconds"])
+            record["group_deadline"], record["run_status"] = group_deadline, "started"
+            for index, test_name in enumerate(group["names"], 1):
+                check_time(group_deadline)
+                command = name + "_exact_" + str(index)
+                active = {"group": name, "kind": "run", "command": command, "case": test_name}
+                observe_tmp(command + "_before", group_deadline)
+                record["cases"][test_name] = "unobserved"
+                argv = [artifacts[group["package"]]["path"], test_name, "--exact",
+                        "--test-threads=1", "--color", "never", "--format", "pretty"]
+                streams, item = checks.command(argv,
+                    tree / "codex-rs" / original.PACKAGES[group["package"]], env,
+                    output / "commands", command, group_deadline, group["seconds"], 1024 ** 2, meter)
+                record["run_commands"].append(item)
+                one = {"actual_names": [], "passed_names": [], "cases": {test_name: "unobserved"}}
+                text = original._observe(streams["stdout"], [test_name], one)
+                record["actual_names"].extend(one["actual_names"])
+                record["cases"].update(one["cases"])
+                record["passed_names"] = [n for n in group["names"] if record["cases"][n] == "passed"]
+                state["passed_cases"] = sum(len(g["passed_names"]) for g in state["groups"].values())
+                require(one["actual_names"] == [test_name] and one["passed_names"] == [test_name] and
+                        len(re.findall(r"^running 1 test$", text, flags=re.MULTILINE)) == 1 and
+                        len(re.findall(r"^test result: ok\. 1 passed; 0 failed; 0 ignored; "
+                            r"0 measured; [0-9]+ filtered out; finished in [0-9.]+s$",
+                            text, flags=re.MULTILINE)) == 1,
+                        "one_exact_original_test_really_passed")
+                observe_tmp(command + "_after", group_deadline)
+                active = None
+            record["passed"], record["run_status"] = True, "completed"
+        require([c["name"] for c in checks.OBSERVED] == expected_commands() and
+                len(checks.OBSERVED) == 8 and all(c["complete"] is True for c in checks.OBSERVED),
+                "two_inventory_six_exact_original_Owner_closures")
+        state["passed_cases"] = sum(len(g["passed_names"]) for g in state["groups"].values())
+        require(state["passed_cases"] == 6, "six_original_CLI_cases_complete")
+    except BaseException as exc:
+        caught = exc
+        state["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        if active is not None:
+            record = state["groups"][active["group"]]
+            record[active["kind"] + "_status"] = "incomplete"
+            if checks.OBSERVED and checks.OBSERVED[-1]["name"] == active["command"]:
+                item = checks.OBSERVED[-1]
+                record["failed_command"] = item
+                if active["kind"] == "run" and item["stdout_pin"] is not None:
+                    try:
+                        raw = bio.raw_file(output / "commands" / (active["command"] + ".stdout.bin"),
+                                           deadline, 1024 ** 2)
+                        require({"bytes": len(raw), "sha256": sha256(raw).hexdigest()} ==
+                                item["stdout_pin"], "failed_exact_stdout_original_bytes")
+                        one = {"actual_names": [], "passed_names": [],
+                               "cases": {active["case"]: "unobserved"}}
+                        original._observe(raw, [active["case"]], one)
+                        if active["case"] not in record["actual_names"]:
+                            record["actual_names"].extend(one["actual_names"])
+                        record["cases"].update(one["cases"])
+                        record["passed_names"] = [n for n in original.GROUPS[active["group"]]["names"]
+                                                 if record["cases"][n] == "passed"]
+                        state["passed_cases"] = sum(len(g["passed_names"]) for g in state["groups"].values())
+                    except BaseException as secondary:
+                        record["failed_stdout_observation_error"] = {
+                            "type": type(secondary).__name__, "message": str(secondary)}
+    finally:
+        state["after_errors"] = []
+        for package, artifact in artifacts.items():
+            try:
+                state["artifact_after"][package] = original._artifact(
+                    artifact, package, tree, target, deadline)
+            except BaseException as exc:
+                state["after_errors"].append({"artifact": package, "type": type(exc).__name__,
+                                              "message": str(exc)})
+        if state["CLI_before"] is not None:
+            try:
+                state["CLI_after"] = bio.file_identity(Path(original.CLI["path"]), deadline)
+                require(state["CLI_after"] == state["CLI_before"], "same_cli_after_stage")
+            except BaseException as exc:
+                state["after_errors"].append({"artifact": "CLI", "type": type(exc).__name__,
+                                              "message": str(exc)})
+    if caught is not None:
+        raise caught
+    require(not state["after_errors"], "native_stage_final_artifact_identity")
+    state["passed"] = True
+    return state
