@@ -386,3 +386,45 @@
 --- a/usps_next512_cases.py
 +++ b/usps_next512_cases.py
 @@ -31,9 +31,17 @@
+     return data, deny, old, receipt
+ 
+ 
+-def run_cases():
++def run_cases(*, observe=None, checkpoint=lambda: None):
++    assert observe is None or callable(observe)
++    assert callable(checkpoint)
+     results, baseline = [], None
+     for name in NAMES:
++        checkpoint()
++        item = dict(name=name, expected_error=None, returned=False, error=None,
++                    work=None, verified=False, fixture_started=True)
++        results.append(item)
++        if observe is not None:
++            observe(item)
+         data, deny, old, receipt = fixture()
+         expected = None
+         if name == "old_prefix_mismatch":
+@@ -57,10 +65,12 @@
+             data["x"] = data["x"].astype(">f8")
+             expected = "exact_next512_array_layout:x"
+         work, returned, error = new_work(), None, None
++        item.update(expected_error=expected, work=work)
+         try:
+-            returned = fixed_next_512(data, deny, old, receipt, work=work, checkpoint=lambda: None)
++            returned = fixed_next_512(data, deny, old, receipt, work=work, checkpoint=checkpoint)
+         except BaseException as caught:
+             error = dict(type=type(caught).__name__, message=str(caught))
++        item.update(returned=returned is not None, error=error)
+         if expected is not None:
+             assert error == dict(type="ValueError", message=expected)
+             assert returned is None and not work["complete"] and work["first_error"] == error
+@@ -79,8 +89,7 @@
+                 for key in ("input_order_sha256", "x_sha256", "target_sha256"):
+                     assert observed[key] == baseline[key]
+                 assert observed["label_sha256"] != baseline["label_sha256"]
+-        results.append(dict(name=name, expected_error=expected, returned=returned is not None,
+-                            error=error, work=work))
++        item["verified"] = True
+     assert tuple(row["name"] for row in results) == NAMES
+     return dict(schema="hepta.usps-next512.selection-cases.v1", cases=results,
+                 passed=True, model_calls=0, original_archive_reads=0,
