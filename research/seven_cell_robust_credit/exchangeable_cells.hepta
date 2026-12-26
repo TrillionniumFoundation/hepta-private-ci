@@ -1,0 +1,22 @@
+hia-asm.v1 hepta.hia.program.v8 exchangeable
+exports(exchangeable_weight)
+fn exchangeable_weight(reads:u64,level:u64) -> (u64) effects(trap) entry(entry)
+block entry(reads:u64,level:u64)
+  width:u64 = const() {"value":28}
+  cap:u64 = const() {"value":16}
+  count_ok:bool = compare.le(reads,width)
+  scale_ok:bool = compare.le(level,cap)
+  ok:bool = bool.and(count_ok,scale_ok)
+  branch ok compute(reads,level,width) invalid()
+block compute(q:u64,k:u64,n:u64)
+  kept:u64 = int.sub.checked(n,q)
+  bottom:bool = compare.le(q,kept)
+  distance:u64 = select(bottom,q,kept)
+  add:u64 = int.mul.checked(distance,k)
+  one:u64 = const() {"value":1}
+  total:u64 = int.add.checked(one,add)
+  ret(total)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
