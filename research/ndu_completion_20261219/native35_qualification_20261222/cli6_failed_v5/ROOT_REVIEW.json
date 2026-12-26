@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.native35.cli6.failed-actual.v1",
+  "host": "rog",
+  "job_id": "1a2afd8a2ca-d253-2ad64",
+  "request_digest": "a4600a2b7421116e87fc3b43aaeb8e06e2e4b8012a530802aaf87e4d4562b07c",
+  "exit_code": 1,
+  "H_complete": true,
+  "H_durable": true,
+  "terminal_confirmed": true,
+  "stdout_eof": true,
+  "stderr_eof": true,
+  "result_pin": {
+    "bytes": 1383931,
+    "sha256": "c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"
+  },
+  "first_error": {
+    "message": "actual_expected_exit",
+    "type": "RuntimeError"
+  },
+  "passed": false,
+  "passed_cases": 0,
+  "failed_cases": 3,
+  "unattempted_cases": 3,
+  "commands": 2,
+  "Cargo_calls": 0,
+  "overlay_writes": 0,
+  "phase": {
+    "admission": "completed",
+    "compile": "not_run",
+    "install": "not_run",
+    "tests": "incomplete"
+  },
+  "unit29_original_success_retained": true,
+  "source_inputs_unchanged": true,
+  "CLI_before_after_equal": true,
+  "artifacts_before_after_equal": true,
+  "cleanup_errors": [],
+  "python_cleanup": [],
+  "observed_failure": "All three worker_original_cli3 test stdout records failed in wiremock verification: expected request counts 1/2/1, observed 0/0/0. No request reached the mock. This observation does not identify the earlier request-chain error.",
+  "root_cause": null,
+  "all_output_files": 13,
+  "all_output_bytes": 1571047,
+  "whole_output_pins_verified": true,
+  "Native26_allowed": false,
+  "automatic_replay": false
+}
