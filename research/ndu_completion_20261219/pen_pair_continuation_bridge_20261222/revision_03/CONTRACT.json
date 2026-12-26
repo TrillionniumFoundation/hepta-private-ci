@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.pen-nonlinear-continuation.contract.r3",
+  "epoch": "NONLINEAR_FIXED_R3",
+  "purpose": "Finite nonlinear comparison and signed policy-improvement mechanism only",
+  "unchanged": {
+    "r2_source_index": "3dc9a08115461f3cc608b76941c17c2810ba6d8b",
+    "r2_actual_commit": "9065b033e8e54ecb2a7f87fe479f1088517e1191",
+    "live8_outer_index": "82ede2535ae81e67b5a048c9b85a59d6f8e6cef1",
+    "PEN_science": true,
+    "split": true,
+    "lambda": true,
+    "alpha": true,
+    "menus": true
+  },
+  "full_operator_assumptions": [
+    "One fixed anchored terminal/driver/reset/decoder/numerical epoch and complete conditional option law, including information timing.",
+    "Finite strictly ranked DAG; full public history or separately proved sufficient visible state.",
+    "Same nonempty pasteable feasible menu for incumbent, candidate, and comparison optimum.",
+    "Terminal, critic, both policies, and all comparator values lie in the common compact invariant boxes.",
+    "Every coordinate line is absolutely continuous; nonnegative interval Jacobian bounds hold on the entire box.",
+    "The model discrepancy bound is uniform on the same box; an unknown discrepancy is not zero.",
+    "All positive physical branches separately satisfy declared resource promises, paid Emit reserves, and the joint clock.",
+    "Root same-mu constraints remain root constraints; local Jacobian weights are not physical probabilities."
+  ],
+  "equations": {
+    "critic_residual": "rho_s = abs(q_s - Fhat_pi(q_child))",
+    "actor_gap": "alpha_s = max_{a in the same feasible C(s)} Fhat_a(q_child) - Fhat_sigma(q_child)",
+    "E_terminal": "abs(q-G)",
+    "L_terminal": "0 (same anchored G)",
+    "E": "rho + eta_pi + sum(M_pi * E_child)",
+    "A": "Fhat_sigma(q_child) - q - eta_sigma - E_s - sum(M_sigma * E_child)",
+    "L": "A + sum(m_sigma*max(L_child,0) + M_sigma*min(L_child,0))",
+    "acceptance": "All domain/resource/clock gates, then L_root > 0; L <= 0 is not by itself a harm proof."
+  },
+  "implementation": {
+    "function": "penNonlinearContinuationR3",
+    "profiles": [
+      "constant",
+      "quadratic",
+      "mean_square"
+    ],
+    "rational_arithmetic": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+    "model_approximation": "fixed rational additive shift; eta is its exact absolute value",
+    "box_gate": "nonnegative analytic derivative bounds followed by both monotone corner images",
+    "support": "1 or 2 explicitly positive physical atoms; p=1 or p=(1/2,1/2)",
+    "repeated_children": "Allowed. Coordinate interval transport may be conservative; no tightness claim.",
+    "comparator": "Exact finite DP is used only as the mechanism oracle under the same admitted menu.",
+    "clock": "fixture_tick, not measured machine time",
+    "resources": [
+      "tick_units",
+      "paid_emit_units"
+    ],
+    "failure": "Return complete=false, first_error, completed records/menu prefix and counters; no retries."
+  },
+  "unimplemented_or_unknown": {
+    "actual_PEN": null,
+    "physical_price": null,
+    "learned_global_eta": null,
+    "general_neural_F": null,
+    "random_completion_calibration": null,
+    "all_P_C_or_test_gain": null,
+    "NN_global_optimum": null
+  },
+  "actual": null
+}
