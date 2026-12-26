@@ -258,3 +258,112 @@ def compare(raw, rows, report, ELF_path, retained_executable):
              "whole_file_mapping_first_loaded_last")
         symbol = int(ledger["symbol_address"], 16)
         gate(report, any(x["path"] == ELF_path and x["perms"][2] == "x"
+             and int(x["start"], 16) <= symbol < int(x["end"], 16) for x in loaded),
+             "resolved_symbol_in_bound_ELF")
+        gate(report, cursor+2 == len(all_rows) and all_rows[-1] ==
+            {"schema": "hepta.q52-connect.terminal.v1", "complete": True, "first_error": None,
+             "adapter_started": 24, "adapter_returned": 24, "accepted": 19, "expected_rejected": 5,
+             "FFI_started": 19, "FFI_returned": 19, "projection_reruns": 0,
+             "mock_callbacks": 0, "qualification_verified_by_outer": False},
+             "new_harness_complete_no_old_replay")
+        report["complete"] = True
+    except BaseException as exc:
+        report["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        raise
+
+
+def hia_admission(build, verify, evaluation, measurements, binding, raw_files, report):
+    """Consume the five exact published originals; never invoke an HIA service."""
+    report.update(schema="hepta.q52-connect.HIA-input-review.v1", complete=False,
+        first_error=None, checks_attempted=0, checks_passed=0,
+        original_native_calls=32, original_VM_calls=32,
+        new_native_calls=0, new_VM_calls=0,
+        full_all_proof_artifacts_retention_claimed=False)
+    try:
+        gate(report, binding["schema"] == "hepta.ndu.q52-hia-native-output.v1"
+             and binding["actual_new_HIA_chain"] is binding["whole_native_bytes_verified"] is True
+             and binding["native_bytes"] == ELF_PIN["bytes"]
+             and binding["native_sha256"] == ELF_PIN["sha256"]
+             and binding["adapter_executed"] is False, "original_new_HIA_output_binding")
+        artifact = binding["native"]
+        gate(report, artifact["sha256"] == ELF_PIN["sha256"]
+             and build["native_artifact"] == verify["subject"]["native_artifact"] ==
+                 evaluation["candidate_artifact"] == evaluation["baseline_artifact"] == artifact,
+             "one_exact_HIA_native_artifact")
+        for name, descriptor in (
+                ("HIA_BUILD_RECEIPT.json", binding["build_receipt"]),
+                ("HIA_NATIVE_VERIFICATION.json", binding["native_verification"]),
+                ("HIA_EVALUATION.json", binding["evaluation"]),
+                ("HIA_MEASUREMENTS.json", evaluation["measurements"])):
+            raw = raw_files[name]
+            gate(report, raw.endswith(b"\n") and sha256(raw[:-1]).hexdigest() ==
+                 descriptor["sha256"], "published_one_LF_vs_original_artifact:" + name)
+        target = "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+        backend = "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+        native = build["native_build"]
+        gate(report, build["schema"] == "hepta.hia.agent.build.v1"
+             and build["target_profile"]["sha256"] == target
+             and build["backend_profile"]["sha256"] == backend
+             and build["core_sha256"] == "3492e651f95f6f6d16003ae617db24571aa342a45707026fefcaef0f9302ba8f"
+             and build["signatures"] == {"q52_four_mass_admit_v1":
+                 {"params": ["u64"]*4, "returns": ["u64"]}}
+             and native["ok"] is True and native["artifact_bytes"] == ELF_PIN["bytes"]
+             and native["artifact_sha256"] == ELF_PIN["sha256"]
+             and native["target"] == "x86_64-unknown-linux-gnu"
+             and native["foreign_buffer_exports"] == []
+             and native["machine_text_bytes"] == 858
+             and native["function_frames"] == {"q52_four_mass_admit_v1": 288},
+             "actual_build_ABI_and_target")
+        inv = native["binary_inventory"]
+        gate(report, inv["format"] == "ELF64" and inv["kind"] == "ET_DYN" and inv["machine"] == 62
+             and inv["dynamic_exports"] == ["q52_four_mass_admit_v1"]
+             and inv["unresolved_imports"] == ["abort"]
+             and inv["source_exports_rechecked"] is True, "actual_native_inventory")
+        gate(report, verify["schema"] == "hepta.hia.agent.verification.v1"
+             and len(verify["checks"]) == 2 and
+             [x["claim"] for x in verify["checks"]] == ["encoding_check", "lowering_refinement"],
+             "two_distinct_proof_claims")
+        for row in verify["checks"]:
+            gate(report, row["status"] == "proved"
+                 and row["execution_authority_granted"] is row["global_safety_proved"] is False
+                 and row["subject"]["native_artifact"] == artifact
+                 and row["subject"]["target_profile"]["sha256"] == target
+                 and row["subject"]["backend_profile"]["sha256"] == backend
+                 and row["subject"]["candidate_core_sha256"] == build["core_sha256"],
+                 "proof_subject_and_limited_claim")
+        refinement = verify["checks"][1]
+        gate(report, refinement["checker"]["method"] == "independent_safe_core_machine_validation"
+             and refinement["checker"]["name"] == "hepta.hia_safe_core.validate_safe_core_artifact"
+             and refinement["domain"].startswith("hia.agent.safe-core.scalar-supplied-elf.x86_64.v1:")
+             and {x["id"] for x in refinement["assumptions"]} >= {
+                 "safe_core_assumption_0", "safe_core_assumption_2", "agent_scalar_projection"},
+             "independent_SafeCore_with_caller_loader_assumptions")
+        report["assumptions"] = refinement["assumptions"]
+        report["unproved_obligations"] = refinement["unproved_obligations"]
+        gate(report, evaluation["schema"] == "hepta.hia.agent.evaluation.v1"
+             and evaluation["outcome"] == measurements["outcome"] == "unchanged"
+             and evaluation["adopted"] is evaluation["net_optimization_benefit_proved"] is False
+             and all(evaluation[k] is True for k in
+                 ("planned_workload_complete", "report_complete", "termination_confirmed"))
+             and measurements["planned_cases"] == len(measurements["observations"]) == 16,
+             "original_finite_workload_no_optimization_claim")
+        for arm in ("baseline", "candidate"):
+            native_run = measurements["native_runs"][arm]["normal"]
+            VM_run = measurements["reference_runs"][arm]
+            for run in (native_run, VM_run):
+                gate(report, run["started"] is run["termination_confirmed"] is True
+                     and run["status"] == "returned" and run["returncode"] == 0
+                     and run["report"]["complete"] is True
+                     and run["report"]["planned_cases"] == run["report"]["completed_cases"] == 16,
+                     "original_completed_workload:" + arm)
+            values = [x["values"] for x in native_run["report"]["observations"]]
+            gate(report, native_run["report"]["measured_calls"] == 16
+                 and values == [x["values"] for x in VM_run["report"]["observations"]]
+                 and values.count([1]) == values.count([0]) == 8
+                 and all(x["mismatch"] is False and x["status"] == "returned"
+                     for x in native_run["report"]["observations"]),
+                 "original_16_native_VM_values:" + arm)
+        report["complete"] = True
+    except BaseException as exc:
+        report["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+        raise
