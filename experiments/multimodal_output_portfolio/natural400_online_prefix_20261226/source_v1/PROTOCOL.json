@@ -1,0 +1,779 @@
+{
+  "schema": "hepta.natural400.online-prefix.protocol.v1",
+  "status": "SOURCE_ONLY; no new qualifier/model/codec has been executed.",
+  "profile": "hepta.natural400.actual-prefix.n1.cap52.v1",
+  "input": {
+    "binding_file": {
+      "bytes": 2637,
+      "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+    },
+    "binding_canonical_sha256": "aa9e618cf3a99197f3f0fa1771f17d7bb45ee4f0dea4c827a02a74349fbb479a",
+    "C_source_manifest": "700b399fcf9d99fb59ea0511bba01151e2c8014869a3c1c7495e08627997caec",
+    "retained_train_indices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "selected_row": 0,
+    "bank_index": 8,
+    "N": 1,
+    "parameter_words": 825327,
+    "weight_changes": 0,
+    "new_bank_reads": 0,
+    "new_targets": 0,
+    "new_confirmation_reads": 0,
+    "semantics": "Restorer may hash opaque eval bytes and restores the existing five train capture records, including old score metadata. Only owner/kernel and the observed row enter infer. No old N8 head output is used as a numerical reference. Admission also parses the already published original successful summary, including existing eval scalars; no new eval model or bank read."
+  },
+  "online": {
+    "entry": "nop_online.infer(owner, embedding, observed_packet, kernel, uniforms, static=..., meter=...)",
+    "no_tree_or_path_or_reference_argument": true,
+    "maximum_depth": 2,
+    "maximum_draws": 4,
+    "minimum_initializations_per_request": 1,
+    "full_tree_calls_per_request": 0,
+    "nonterminal": "Original affine boundary8, encoded5 and two fixed clock coordinates; original learned actor only where the original actor is not forced.",
+    "terminal": "Original composed.forward from the actual full400 carried state, then one compose with all four complete head rows.",
+    "innovation": "Internal model innovation with actual FrozenInnovationKernel; it is not a hidden-target observation.",
+    "strict_target_free_decision": true,
+    "unused_supplied_draws": "May remain after early stop, and are retained with used_uniforms. All fixed qualification streams are fully consumed.",
+    "original_actor_function_at_every_visited_node": true,
+    "forced_actor_branch": "Static and depth2 still execute and retain original core.actor metadata; no learned logits/softmax there. Actual call counts do not claim that this branch is free."
+  },
+  "sampling": {
+    "weights": "Original F64 actor row or (1-p,p); finite nonnegative, length2/3, positive finite math.fsum.",
+    "normalization": "Each F64 weight divided by F64 math.fsum; each prefix summed by math.fsum; last cut exactly1.",
+    "selection": "First bucket with u<cdf, u is an explicit Python F64 in [0,1). Equal cuts skip zero-width buckets.",
+    "boundary_scope": "A finite implemented CDF rule, not a claim of an exact continuous RNG or machine-bit equality to unrounded real categorical probabilities.",
+    "coverage_streams": "Paid new reference probabilities give deterministic midpoints. All21 streams are retained before any positive online execution; expected paths stay only in the qualifier."
+  },
+  "qualification": {
+    "reference": {
+      "new_static_trees": 1,
+      "new_dynamic_trees": 1,
+      "N": 1,
+      "full_dynamic_nodes": 21,
+      "complete_emissions": 22,
+      "no_target_opening": true
+    },
+    "online_requests": [
+      {
+        "case": "static15",
+        "path": [],
+        "static": true,
+        "draws": 0
+      },
+      {
+        "case": "dynamic_00",
+        "path": [],
+        "static": false,
+        "draws": 1
+      },
+      {
+        "case": "dynamic_01",
+        "path": [
+          [
+            1,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 3
+      },
+      {
+        "case": "dynamic_02",
+        "path": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_03",
+        "path": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_04",
+        "path": [
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_05",
+        "path": [
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_06",
+        "path": [
+          [
+            1,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 3
+      },
+      {
+        "case": "dynamic_07",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_08",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_09",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_10",
+        "path": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_11",
+        "path": [
+          [
+            2,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 3
+      },
+      {
+        "case": "dynamic_12",
+        "path": [
+          [
+            2,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_13",
+        "path": [
+          [
+            2,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_14",
+        "path": [
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_15",
+        "path": [
+          [
+            2,
+            -1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_16",
+        "path": [
+          [
+            2,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 3
+      },
+      {
+        "case": "dynamic_17",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_18",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_19",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      },
+      {
+        "case": "dynamic_20",
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "static": false,
+        "draws": 4
+      }
+    ],
+    "exact_word_parity": true,
+    "numerical_tolerance_not_used_for_acceptance": true,
+    "comparison": "Same N=1 physical arrays, all16 tick states/observations/drive/target/velocity/events, actor arrays, kernel arrays, terminal readout/head, decoded integers and four hard payloads.",
+    "controls": {
+      "groups": [
+        "cdf_boundaries",
+        "unnormalized_weights",
+        "zero_buckets",
+        "invalid_uniforms",
+        "invalid_weights",
+        "entry_before_physics"
+      ],
+      "cases": [
+        4,
+        3,
+        2,
+        4,
+        7,
+        4
+      ],
+      "rejections": [
+        0,
+        0,
+        0,
+        4,
+        7,
+        4
+      ]
+    },
+    "fresh_reference_not_production_prerequisite": true
+  },
+  "expected_calls": {
+    "reference:tree_forward": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:input_forward": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:q_initial": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:composed_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:readout_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:actor": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:kernel_forward": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:q_rollout": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 20,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:q_step": {
+      "requested": 320,
+      "attempted": 320,
+      "returned": 320,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:emit_all": {
+      "requested": 2,
+      "attempted": 2,
+      "returned": 2,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:compose": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:serialize": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "reference:decode": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "schedule:build_schedule": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:online_inference": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:online_admit": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:input_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:q_initial": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:actor_boundary_features": {
+      "requested": 58,
+      "attempted": 58,
+      "returned": 58,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:actor": {
+      "requested": 58,
+      "attempted": 58,
+      "returned": 58,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:action_draw": {
+      "requested": 41,
+      "attempted": 41,
+      "returned": 41,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:kernel_forward": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:innovation_draw": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:selected_driver_input": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:q_rollout": {
+      "requested": 36,
+      "attempted": 36,
+      "returned": 36,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:q_step": {
+      "requested": 576,
+      "attempted": 576,
+      "returned": 576,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:composed_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:readout_forward": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:compose": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:serialize": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "online:decode": {
+      "requested": 88,
+      "attempted": 88,
+      "returned": 88,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "comparison:compare_retained": {
+      "requested": 22,
+      "attempted": 22,
+      "returned": 22,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "pure:cdf_control": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 9,
+      "failed": 11,
+      "refused_before_call": 0
+    },
+    "prephysics:online_inference": {
+      "requested": 4,
+      "attempted": 4,
+      "returned": 0,
+      "failed": 4,
+      "refused_before_call": 0
+    },
+    "prephysics:online_admit": {
+      "requested": 4,
+      "attempted": 4,
+      "returned": 0,
+      "failed": 4,
+      "refused_before_call": 0
+    }
+  },
+  "expected_totals": {
+    "input_forward": 24,
+    "q_initial": 24,
+    "composed_forward": 44,
+    "readout_forward": 44,
+    "actor": 80,
+    "kernel_forward": 46,
+    "q_rollout": 56,
+    "q_step": 896,
+    "compose": 44,
+    "serialize": 176,
+    "decode": 176
+  },
+  "expected_actor_modes": {
+    "nontrivial": 46,
+    "forced_metadata": 34
+  },
+  "expected_setup": {
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true,
+    "source_import_attempted": true,
+    "source_import_returned": true,
+    "original_C_recovery_attempted": 1,
+    "original_C_recovery_returned": 1,
+    "qualification_attempted": 1,
+    "qualification_returned": 1
+  },
+  "resources": {
+    "work_seconds": 300,
+    "child_wait_seconds": 360,
+    "outer_deadline_seconds": 420,
+    "normal_operator_seconds": 450,
+    "cpu_percent": 100,
+    "memory_bytes": 4294967296,
+    "nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        330,
+        345
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        1073741824,
+        1073741824
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "raw_cap": 805306368,
+    "one_frame_cap": 67108863,
+    "archive_cap": 1073741824,
+    "outer_archive_cap": 2147483648,
+    "min_new_free_disk": 4294967296,
+    "four_thread_vars_one": true,
+    "parent_io_deadline_scope": "Admission and child-wait deadline accounting, not hard realtime interruption of synchronous parent I/O or OS scheduling.",
+    "restoration_scope": "Same complete original C integrity scan and five train snapshots inside the work budget; no initializer/model/codec replay.",
+    "budget_basis": "896 actual QVI ticks plus 44 N=1 terminal heads/compose and bounded full-word retention. Original 42-tree fullchain has larger numerical coverage; this profile counts all new reference and selected-prefix work separately."
+  },
+  "numerical_imports": [
+    "natural400_common",
+    "natural400_input",
+    "natural400_readout",
+    "natural400_heads",
+    "natural400_media",
+    "memory_codec",
+    "neural_media_codecs",
+    "natural400_kernel",
+    "natural400_composed",
+    "natural400_core",
+    "qvi_batch",
+    "natural400_bank",
+    "natural400_frozen_c",
+    "natural400_retained_words",
+    "ntrain_baseline_gate",
+    "ntrain_parameters",
+    "n4_meter",
+    "n4_fraction",
+    "n4_return_pack",
+    "n4_retention",
+    "n4_return_reader",
+    "natural400_adjoint",
+    "nop_sampling",
+    "nop_online",
+    "nop_meter",
+    "nop_schedule",
+    "nop_compare",
+    "nop_inputs",
+    "nop_controls",
+    "nop_counts",
+    "nop_qualification",
+    "nop_result"
+  ],
+  "cost": {
+    "declared_static_units": 15,
+    "declared_dynamic_units": "16+18*depth",
+    "operation_price": "1/2000",
+    "setup_fee": "1/1024",
+    "visible_copy_price": "1/2^24",
+    "online_request_declared_units_sum": 999,
+    "reference_is_additional_paid_work": true,
+    "reference_counts": {
+      "tree_forward": 2,
+      "input_forward": 2,
+      "q_initial": 2,
+      "composed_forward": 22,
+      "readout_forward": 22,
+      "actor": 22,
+      "kernel_forward": 10,
+      "q_rollout": 20,
+      "q_step": 320,
+      "emit_all": 2,
+      "compose": 22,
+      "serialize": 88,
+      "decode": 88
+    },
+    "actual_cost": "Every actual function request/attempt/return and complete capture acknowledged separately; process wall/CPU/bytes and nested call timing retained. Nested elapsed values are not additive independent timings.",
+    "no_free_reference_or_training_claim": true
+  },
+  "retention": {
+    "source": "Original qualified aggregate append-frame modules, unchanged.",
+    "failure": "No automatic retry. Completed operator return is fully captured/fsynced before any caller assertion. Returned counts and acknowledged retention remain separate. Logical/IO failure preserves original prefixes and forbids success.",
+    "full_major_return_readback": true,
+    "original_successful_C_archive_identity_is_root_verified_prerequisite": true,
+    "reference_capture_gate": "Both newly computed N=1 trees and both complete emission returns must be explicitly named and fully decoded in complete_major_readbacks."
+  },
+  "scope": {
+    "new_training": false,
+    "new_C0_or_reverse": false,
+    "new_foundation": false,
+    "new_HIA_or_native": false,
+    "new_sample": false,
+    "generalization": false,
+    "uses_previously_exposed_train8": true,
+    "does_not_close_native_service_or_randomness_certification": true
+  }
+}
