@@ -8,6 +8,10 @@
 
 [原生 HIA](continuation/memory/hybrid/native/RESULTS_ZH.md)负责计分、选择和写包。10,392 条请求由独立进程交付，首轮 41,568 个文件全部与重排重启后的文件一致。接收端仍使用 PyTorch、共享变换表和媒体编解码库。生成范围为四种短句、固定相位的短时声音、32×32 静图和四帧视频。低分辨率预测与全模态大模型还有明确的能力差距。
 
+[每次付款都允许失败](continuation/dynamic/RESULTS_ZH.md)后，17 至 65 字节的条件预约额度优先用于首次发图，即使让采购免费，也无法补偿预留字节的机会成本。超过 65 字节时，[低价下的动态采购](continuation/dynamic/frontier/RESULTS_ZH.md)使两组 J 相对立即交付分别提高 0.000605 和 0.000900。按原价结算同一策略则两组都亏损。[临界点](continuation/dynamic/barrier/RESULTS_ZH.md)区分重新求解和固定部署。以上结论有明确的生成器和计费范围。
+
+[第二个 HIA 程序](continuation/dynamic/native/RESULTS_ZH.md)在每次到货或失败后分派下一动作。新进程重放 41,660 条路径，四种文件共 166,640 份。实际重放找到了延后发图且购买失败时的训练均图不一致，修复后四个分数逐项相等。可运行 [verify_dynamic.py](continuation/dynamic/verify_dynamic.py) 由聚合表重算控制证书和核对回执。
+
 ## 先读哪些结果
 
 |想回答的问题|主要证据|适用边界|
@@ -50,4 +54,4 @@
 
 - [确定性修复](DOMINANCE_ZH.md)、[RAVDESS](speech/RESULTS_ZH.md)、[共享生成器](content/shared/RESULTS_ZH.md)、[两句 CREMA-D](external/RESULTS_ZH.md)和[端到端更新](envelope/RESULTS_ZH.md)说明哪些改进未能迁移。
 - [合成动态控制](allocation_tree/GUARDED_ZH.md)、[T4 上的组合试验](allocation_tree/COLAB_ZH.md)、[信息分区](formation/RESULTS_ZH.md)和[有限混合](recourse/mixture/PRIVATE_ZH.md)用于分离信息时机、费用与随机化。
-- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)和[WSP 23](recourse/MAIN23_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
+- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)和[WSP 24](recourse/MAIN24_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
