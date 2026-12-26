@@ -1,0 +1,436 @@
+{
+  "schema": "hepta.pen-joint-portfolio.plan.v1",
+  "status": "source_only_unexecuted",
+  "ancestor_commit": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+  "direct_parent_index": "1477295478a6829dcff3fc0633903ab320160ea8",
+  "code_scope": "two paused mandatory PEN outputs, shared operation budget, declared exact affine count-table policy",
+  "actual": {
+    "trace_parent": null,
+    "point_parent": null,
+    "compile": null,
+    "Rust_three_tests": null,
+    "JS_oracle": null,
+    "cross_language_rows": null,
+    "root_review": null
+  },
+  "inputs": {
+    "model": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "rows": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    },
+    "ids": [
+      0,
+      1
+    ],
+    "selection": "first two original rows; fixed before new execution, no labels or output quality used",
+    "projection_error_model": {
+      "bytes": 10664,
+      "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b",
+      "edits": "original F32 mean[0]=0 and sd[0]=MIN_POSITIVE; retained independent model identity"
+    }
+  },
+  "profile": {
+    "outputs": 2,
+    "max_points_each": [
+      0,
+      8
+    ],
+    "max_total_points": 16,
+    "mandatory_paid_emit": true,
+    "pause_unselected": true,
+    "clock": "serial computational local clocks; not unselected physical ODE evolution",
+    "features": "sum / 8 and last, including k=0 zero prefix",
+    "real_task_utility": null,
+    "physical_price": null,
+    "unknown_overhead": [
+      "model_load",
+      "controller",
+      "lookup",
+      "snapshots",
+      "serialization",
+      "encoder_outside_selected_point",
+      "decoder_outside_paid_head",
+      "IO",
+      "physical_time"
+    ],
+    "new_dependencies": [],
+    "default_behavior_changed": false,
+    "affine_embedding": "The exact discount defines a declared virtual-time profile: f(y)=-gamma*y, gamma=0 for d=1 or log(2)/delta for d=1/2, with declared upfront boundary fees. No native gamma rounding, physical time, measured prices or original eta=5 objective are inferred."
+  },
+  "operation_vector": {
+    "labels": [
+      "normalized_coordinates",
+      "decay_f64_exp",
+      "projection_fma",
+      "table_fma",
+      "sigmoid_exp",
+      "shape_exp",
+      "hit_ln",
+      "hit_exp",
+      "hit_expm1",
+      "readout_fma",
+      "feature_divisions",
+      "cells_started",
+      "cells_completed",
+      "points_completed",
+      "boundary_state_finite_words"
+    ],
+    "begin": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "point_worst": [
+      2,
+      0,
+      24,
+      48,
+      48,
+      24,
+      24,
+      24,
+      24,
+      0,
+      0,
+      24,
+      24,
+      1,
+      96
+    ],
+    "emit": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      480,
+      24,
+      0,
+      0,
+      0,
+      0
+    ],
+    "global_limit": "2*BEGIN+B*POINT+2*EMIT",
+    "start_preflight": "all inputs valid and >=2BEGIN+2EMIT",
+    "refine_preflight": "POINT+unpaid*EMIT",
+    "emit_preflight": "EMIT+(unpaid-1)*EMIT",
+    "failure": "retain actual prefix or unverified held reservation; close all actions; unknown failed utility remains null"
+  },
+  "controller_limits": {
+    "recorded_attempts_per_portfolio": 40,
+    "position_reads_per_portfolio": 40,
+    "admitted_action_log": 18,
+    "children": 2,
+    "state_words_per_child_at_boundary": 96,
+    "source_views": "bounded copies; external view invocation count and cost belong to caller",
+    "post_cap": "constant rejection; external caller must still cap total invocations"
+  },
+  "dp": {
+    "terminal_and_fee_unit": "1/64",
+    "integer_input_magnitude_max": 1073741824,
+    "fees_nonnegative": true,
+    "refine_discount": [
+      1,
+      "1/2"
+    ],
+    "emit_discount": 1,
+    "shared_denominator": "64*2^B",
+    "arithmetic": "checked i128; exact division by two required; no F64 or truncation",
+    "value_bound": "abs numerator <2^51",
+    "slots_max": 324,
+    "backups_max": 1296,
+    "tie_order": [
+      "R0",
+      "R1",
+      "E0",
+      "E1"
+    ],
+    "terminal_table_binding": "synthetic declared fixtures only; actual task table must be supplied with full provenance and utility/error conditions",
+    "future_heads_computed_in_policy": 0
+  },
+  "fixed_cases": [
+    {
+      "id": 1,
+      "K": 1,
+      "B": 2,
+      "discount": 1,
+      "refine_fee": "1/64",
+      "emit_fee": "1/64",
+      "terminal": "4+a+b-4ab, a=1{k0>0}, b=1{k1>0}",
+      "root": "317/64",
+      "selected": [
+        "R0",
+        "E0",
+        "E1"
+      ],
+      "stops": [
+        1,
+        0
+      ],
+      "states": 16,
+      "backups": 24,
+      "all_state_action_words": 42,
+      "root_action_words": 14
+    },
+    {
+      "id": 2,
+      "K": 1,
+      "B": 1,
+      "discount": 1,
+      "refine_fee": 0,
+      "emit_fee": 0,
+      "terminal": "4+a+2b",
+      "root": 6,
+      "first_action": "R1",
+      "states": 12,
+      "backups": 16,
+      "all_state_action_words": 23,
+      "root_action_words": 8
+    },
+    {
+      "id": 3,
+      "K": 1,
+      "B": 1,
+      "discount": "1/2",
+      "refine_fee": 0,
+      "emit_fee": 1,
+      "terminal": "8 if a+b>0 else 0",
+      "root": 3,
+      "selected": [
+        "R0",
+        "E0",
+        "E1"
+      ],
+      "emit_before_refine_value": "5/2",
+      "states": 12,
+      "backups": 16,
+      "all_state_action_words": 23,
+      "root_action_words": 8
+    }
+  ],
+  "rust": {
+    "crate": "codex-hepta-neuron",
+    "target": "hcsn_pen_portfolio",
+    "path": "codex-rs/hepta-neuron/tests/hcsn_pen_portfolio.rs",
+    "exact_names": [
+      "joint_integer_dp_matches_all_action_orders",
+      "joint_policy_runs_real_points_and_pays_both_heads",
+      "joint_global_budget_closed_output_and_partial_failure"
+    ],
+    "compile_argv_template": [
+      "<fixed-cargo>",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "<isolated-workspace>/codex-rs/Cargo.toml",
+      "-p",
+      "codex-hepta-neuron",
+      "--test",
+      "hcsn_pen_portfolio",
+      "--no-run",
+      "--profile",
+      "ci-test",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-j",
+      "1",
+      "--message-format=json"
+    ],
+    "list_argv_template": [
+      "<unique-hashed-test-artifact>",
+      "--list"
+    ],
+    "run_each_argv_template": [
+      "<same-artifact>",
+      "<one-fixed-exact-name>",
+      "--exact",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "acceptance": "unique artifact; exact three-name list; three separate original Owner calls, each 1 pass/0 fail/2 filtered; retain original stdout/first error/partial; all source/compiler/runtime before-after pins; no empty filter",
+    "isolated_workspace": null,
+    "actual_request": null,
+    "Owner_budget": null,
+    "staged_source": "do not modify active Native35; Root fixes isolated source/target and original Owner IO request before execution",
+    "checks_parser": "new target and JSON schemas; reuse original Owner/IO only, not the trace-specific nine-record parser"
+  },
+  "rust_planned_work": {
+    "dp_solves": 5,
+    "dp_profiles": [
+      1,
+      2,
+      3,
+      1,
+      1
+    ],
+    "dp_input_words": 430,
+    "dp_slots": 80,
+    "dp_states": 72,
+    "dp_terminals": 18,
+    "dp_backups": 104,
+    "dp_products": 28,
+    "dp_subtractions": 104,
+    "dp_halvings": 4,
+    "dp_value_comparisons": 50,
+    "original_model_loads": 2,
+    "projection_mutant_loads": 1,
+    "softplus_entries": 144,
+    "softplus_exp_upper": 144,
+    "softplus_ln1p_upper": 144,
+    "portfolio_start_calls": 5,
+    "portfolio_start_success": 3,
+    "portfolio_start_rejected": 2,
+    "portfolio_step_invocations": 46,
+    "portfolio_recorded_attempts": 45,
+    "portfolio_admitted": 7,
+    "portfolio_settled": 7,
+    "portfolio_internal_child_views": 20,
+    "portfolio_point_completed": 2,
+    "portfolio_partial_projection_points": 1,
+    "portfolio_heads": 4,
+    "paid_reference_begins": 4,
+    "paid_reference_completed_points": 2,
+    "paid_reference_heads": 4,
+    "total_child_begins": 10,
+    "total_completed_points": 4,
+    "total_partial_points": 1,
+    "total_heads": 8,
+    "exact_operation_counts_except_hit": [
+      10,
+      10,
+      97,
+      192,
+      192,
+      96,
+      null,
+      null,
+      null,
+      3840,
+      192,
+      97,
+      96,
+      4,
+      384
+    ],
+    "hit_ln_exp_expm1_upper_each": 96,
+    "old_predict_calls": 0,
+    "full_trace_calls": 0,
+    "label_reads_by_policy": 0,
+    "heads_in_DP": 0,
+    "source_only_not_measured": true,
+    "scope": "named numerical operations; control/IO/validation/load/hash and wall time are additional"
+  },
+  "js": {
+    "source": "pen_portfolio_exact_oracle.js",
+    "parent_arithmetic_blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+    "entry": "runPenPortfolioExactOracleV1(makeNduRationalV1)",
+    "fixed_input": "none; three closed profiles in source",
+    "new_model_calls": 0,
+    "Rust_execution": 0,
+    "expected": {
+      "state_roots": 40,
+      "visits": 186,
+      "terminal_words": 88,
+      "backward_actions": 172,
+      "probe_backward_actions": 12,
+      "assertions": 15
+    },
+    "caps": {
+      "state_roots": 40,
+      "visits": 4096,
+      "terminal_words": 88,
+      "backward_actions": 352,
+      "probe_backward_actions": 12,
+      "assertions": 15,
+      "integer_ops": 200000,
+      "gcd_steps": 100000,
+      "rational_ops": 10000,
+      "comparisons": 2000,
+      "input_rationals": 128,
+      "states": 64,
+      "actions": 512,
+      "atoms": 512,
+      "policies": 128,
+      "integer_bits": 4096
+    },
+    "comparison": "after actual Rust, compare all 40 rows case/points/paid/action/complete_action_words and numerator/denominator strings against standalone JS; no float tolerance",
+    "runtime_time_cap": null,
+    "observation_time_only": true
+  },
+  "stop_conditions": [
+    "changed source/model/fixture/runtime",
+    "missing actual prerequisite or isolation authorization",
+    "nonempty name inventory mismatch",
+    "unexpected API rejection or value/word mismatch",
+    "exceeded any original Owner or declared work limit",
+    "unknown resource/physical quantity required for a claimed gate"
+  ],
+  "publication_groups": [
+    {
+      "name": "joint_execution_and_dp",
+      "actual_added_lines": 423,
+      "details": "254 core +154 DP +15 hooks"
+    },
+    {
+      "name": "new_fixed_checks",
+      "actual_added_lines": 310,
+      "details": "218 Rust test +92 JS"
+    },
+    {
+      "name": "proof_and_source_bindings",
+      "actual_added_lines": 355
+    },
+    {
+      "name": "fixed_plan",
+      "actual_added_lines": 436
+    },
+    {
+      "name": "support_manifest_indices",
+      "actual_added_lines": null
+    }
+  ],
+  "author_execution": {
+    "host": 0,
+    "H": 0,
+    "model": 0,
+    "Cargo": 0,
+    "JS_candidate": 0,
+    "ref_writes": 0
+  },
+  "failure_prefix_revision": {
+    "precursor_index": "2f3907d097f57acbbb44e253ef09c7b60cb1406f",
+    "precursor_was_executed": false,
+    "patch_blob": "1961e250835a238480b1dcb32c932758a7e24e15",
+    "change": "preserve the first fatal manager error after subsequent Closed/CallCap requests",
+    "normal_path_work_changed": false
+  }
+}
