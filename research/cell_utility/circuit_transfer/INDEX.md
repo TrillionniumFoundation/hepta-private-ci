@@ -38,6 +38,7 @@
 | 能否在另一类任务复现 | [电信双外留](TELE.md)分离用户工具和助手动作，12 折中互选合成仅 4 折同时超过重排和合并 |
 | 只共享首选动作可否改进学生 | [四端 40,084 个回答](PROBE.md)复算一致。双教师相对纯参考全动作提高 1.36 个百分点，工具目标下降 0.68 个百分点 |
 | 能否避免丢掉旧工具命中 | [互补分支](GUARD.md)逐项保留，但把回复判为工具的次数增加。独立[同伴记账](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b287c61e8b2fb05627219d47964ce26fe83e90b0/qualification/trajectory-useful-learning/circuit_transfer/DISTILL.md)发现整体贡献正数仍有 26 项最后加入时有害 |
+| 不同工具词表能共享什么 | [二分类共享头](BRIDGE.md)128 条时高于同特征本地 3.40 个百分点，旧任务下降 0.50 个百分点。[同目标计时](BRIDGE_CLOCK.md)表明小头直接解有优势 |
 
 ## 阻碍真实部署的证据缺口
 
