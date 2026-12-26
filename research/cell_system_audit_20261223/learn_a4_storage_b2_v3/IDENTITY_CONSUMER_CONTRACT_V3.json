@@ -1,0 +1,62 @@
+{
+  "actual_failed_job": "1a2a65d7544-d253-183b0",
+  "actual_failure": "profile_artifacts exact source still V9",
+  "additional_verification_overhead": "charged inside existing actual phase and original unit budget",
+  "artificial_profile_not_relabelled": true,
+  "calls": [
+    {
+      "caller": "UnitSession.a2",
+      "context": "self.config",
+      "path": "source/session_runtime.py"
+    },
+    {
+      "caller": "_parent_from_costed_original",
+      "context": "session.config",
+      "path": "source/generation_optimizer.py"
+    },
+    {
+      "caller": "training_batch",
+      "context": "required capacity_config passed from generation_optimizer._actual_training(session.config)",
+      "path": "source/native_inputs.py"
+    },
+    {
+      "caller": "parent_from_original",
+      "context": "required capacity_config passed from generation_optimizer._box_step(session.config)",
+      "path": "source/feature_native.py"
+    }
+  ],
+  "checks_before_projection": [
+    "complete current qualification FilePin equals capacity_config.a2_qualification",
+    "invocation executable SHA equals capacity_config.a2_binary.sha256",
+    "invocation frozen source SHA equals capacity_config.a2_source_manifest.sha256",
+    "storage_contract.qualified_a2 re-reads all original parent/current/H-W-R-T-O evidence"
+  ],
+  "current_a2_source_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+  "current_binary_sha256": "616fe5a91a02414d93540da1113477342f711ef411d4862b9f2cfd6779dde8ac",
+  "current_capacity_6_17_retained": true,
+  "current_qualification_sha256": "209a37ed854ced8104afdd9b0ad2a549c7fe825d98efe05c9d7f105ea6f9b5ce",
+  "generation_terminals_before_E": 112,
+  "lease_refresh": false,
+  "memory_bytes": 2147483648,
+  "methods_seeds_candidates_and_thresholds_unchanged": true,
+  "no_boolean_or_global_cache": true,
+  "old_parent_30_133_retained": true,
+  "parent_manifest": {
+    "bytes": 21055,
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v2/SOURCE_MANIFEST_B2_V2.json",
+    "sha256": "439f768a54c896725949f8ae176aa1fe21d2e1826d6977facf9b14193a004959"
+  },
+  "required_context": "capacity_config is a mandatory keyword; passed from the original session.config at every direct/wrapped caller",
+  "schema": "hepta.learn.har.a4-identity-consumer-contract.b2-v3",
+  "state": "STATIC_ONLY_NO_EXECUTION",
+  "static_additional_blocker": "raw_projection incorrectly reads parent 30/133 fields from current capacity result; never reached in failed study",
+  "unchanged_gate_modules": [
+    "source/storage_contract.py",
+    "source/science_gate.py",
+    "source/capacity_admission.py"
+  ],
+  "unchanged_rust_or_binary": true,
+  "unit_active_ns": 1200000000000,
+  "unit_count": 56,
+  "unit_output_bytes": 536870912
+}

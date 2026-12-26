@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.version_trace_q24.abi.static_draft.v1",
+  "endianness": "little",
+  "entry": "f0",
+  "signature": "(readbuf,mutbuf,mutbuf)->u32",
+  "c_return": "uint32_t",
+  "input_bytes": 832,
+  "output_prefix_bytes": 832,
+  "workspace_bytes": 0,
+  "constants": {
+    "Q": 16777216,
+    "contraction_numerator": 3,
+    "contraction_denominator": 4,
+    "slots": 8,
+    "state_dimension": 1,
+    "parameter_dimension_per_version": 1,
+    "max_active_ticks": 16,
+    "max_total_ticks": 128,
+    "max_mutation_revision": 136,
+    "E_min": -16777218,
+    "E_max": 16777218,
+    "b_min": -4194304,
+    "b_max": 4194304,
+    "g_min": -16777216,
+    "g_max": 16777216
+  },
+  "header_words": {
+    "input_magic": "HPLVTI01",
+    "output_magic": "HPLVTO01",
+    "exact_words_1_through_7": [
+      1,
+      1,
+      8,
+      1,
+      1,
+      24,
+      1
+    ],
+    "input_binding": [
+      8,
+      11
+    ],
+    "context_id": [
+      12,
+      15
+    ],
+    "predecessor_state_id": [
+      16,
+      19
+    ],
+    "command_source_id": [
+      20,
+      23
+    ],
+    "unused_header_bits": "none; four 32-byte IDs arbitrary nonzero"
+  },
+  "input_control_words": {
+    "opcode": 24,
+    "expected_revision": 25,
+    "target_version": 26,
+    "reserved_zero": [
+      27,
+      30,
+      31
+    ],
+    "b_i64": 28,
+    "g_i64": 29
+  },
+  "state_layout": {
+    "input_word_offset": 32,
+    "output_word_offset": 24,
+    "bytes": 576,
+    "header_words": [
+      "magic_HPLVTS01",
+      "version_1",
+      "profile_1",
+      "tick",
+      "revision",
+      "current_version",
+      "retained_retired",
+      "total_retired"
+    ],
+    "slot_count": 8,
+    "slot_stride_words": 8,
+    "slot_fields": [
+      "version",
+      "birth_tick",
+      "retire_tick",
+      "retirement_age",
+      "injection_count",
+      "E_i64",
+      "kind",
+      "reserved_zero"
+    ],
+    "active_retire_sentinel": "18446744073709551615",
+    "unused_slots": "all 64 bytes zero",
+    "order": "active followed by all retired from newest to oldest"
+  },
+  "output_credit": {
+    "word_offset": 96,
+    "count": 8,
+    "type": "i64",
+    "non_read": "all zero",
+    "empty_slots": "zero"
+  },
+  "operations": {
+    "birth": 1,
+    "advance": 2,
+    "read": 3
+  },
+  "statuses": {
+    "success": 832,
+    "invalid_frame": "0xffffffff",
+    "output_too_small": "0xfffffffe",
+    "capacity_full": "0xfffffffd",
+    "invalid_transition": "0xfffffffc",
+    "counter_limit": "0xfffffffb"
+  },
+  "checks": "all rejection before first output store; staged scalar range then dependent structural checks; no eager boolean guard substitution",
+  "overlap": "checked host rejects overlapping nonempty pointer ranges and address overflow before f0; bare kernel requires valid disjoint buffers",
+  "continuation": "Output is not an input frame; extract 576-byte actual next-state then construct the next header/control and actual bindings.",
+  "atomicity": "normal return only; no crash/signal/invalid-pointer durability guarantee",
+  "zero_birth_chain_required_for_reference_bounds": true,
+  "capacity_policy": "reject; no truncation or overwrite"
+}

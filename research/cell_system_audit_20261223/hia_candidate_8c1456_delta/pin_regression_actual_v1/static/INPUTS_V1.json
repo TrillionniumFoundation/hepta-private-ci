@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.tokenizer-pin-nine-regression-inputs.v1",
+  "base": "8c1456bad6b6169c68591fece26f2da111d82b06",
+  "before_and_after_shared_exact_files": [
+    {
+      "relative": "scripts/generation_tokenizer_artifact.py",
+      "bytes": 18594,
+      "sha256": "05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677"
+    },
+    {
+      "relative": "scripts/exact_tokenizer_artifact.py",
+      "bytes": 10276,
+      "sha256": "ee765db159a6b3f0d1ee8ad3cd291681963911e295fd3e1a77c04315422e11a7"
+    },
+    {
+      "relative": "scripts/exact_tokenizer_pins.json",
+      "bytes": 4684,
+      "sha256": "edf1736e10d94e9718f0533aab6082fbedf266fb1684af16bde066342f3a683c"
+    },
+    {
+      "relative": "scripts/test_generation_tokenizer_manifest.py",
+      "bytes": 8712,
+      "sha256": "c46171055a3f30d05304a9519d282b8cd090964d2781f682d4a549bf610b4a29"
+    }
+  ],
+  "sole_before_after_difference": {
+    "relative": "codex-rs/hepta-context-compiler/src/generation_tokenizer.rs",
+    "before": {
+      "bytes": 24095,
+      "sha256": "c363dff66c99dfc2ecde061a0cafa368b41ba3b5c8fe1005de22d554aff937bc"
+    },
+    "after": {
+      "bytes": 24095,
+      "sha256": "311d32284e1418157cc592267baeeb55f4072353806f0bef1a49254a74d67bfa"
+    },
+    "delta": "One independent hardcoded producer SHA only"
+  },
+  "python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "runtime_engine_used": false,
+  "dependency_statement": "The test module imports only stdlib and the same-directory producer using importlib. Admission cases use synthetic JSON or deliberately missing assets; no successful tokenizer owner or tokenizers package import. The producer's exact helper and pins are retained as the complete fixed sidecar closure even though these nine cases do not reach an engine.",
+  "actual_source_roots": {
+    "after": "/home/alex/work/cell-fcf2-hia-tokenizer-repair-8c14-20261224-v1",
+    "before": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/regression-once-v1/before-fixture"
+  },
+  "no_mutation_of_prepared_checkout": true
+}

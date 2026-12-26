@@ -1,0 +1,63 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.3
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.229
+   Compiling serde_derive v1.0.229
+   Compiling memchr v2.8.1
+   Compiling codex-hepta-types v0.0.0 (/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1/codex-rs/hepta-neuron)
+warning: unused import: `Decoder`
+  --> hepta-neuron/src/cell_mem_credit_state.rs:11:35
+   |
+11 | use crate::cell_mem_credit_wire::{Decoder, Encoder};
+   |                                   ^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `at` is never read
+  --> hepta-neuron/src/cell_mem_credit_state.rs:29:16
+   |
+27 | pub(super) struct Call {
+   |                   ---- field in this struct
+28 |     pub(super) kind: NativeKind,
+29 |     pub(super) at: u64,
+   |                ^^
+   |
+   = note: `Call` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `invalidate` is never used
+   --> hepta-neuron/src/cell_mem_credit_log.rs:125:19
+    |
+ 27 | impl<W: AnchorWitnessStore> Log<W> {
+    | ---------------------------------- method in this implementation
+...
+125 |     pub(crate) fn invalidate(&mut self) { self.healthy = false; }
+    |                   ^^^^^^^^^^
+
+warning: `codex-hepta-neuron` (lib) generated 3 warnings (run `cargo fix --lib -p codex-hepta-neuron` to apply 1 suggestion)
+error[E0433]: cannot find module or crate `tempfile` in this scope
+  --> hepta-neuron/src/cell_mem_credit_test_support.rs:38:27
+   |
+38 |         let dir = checked(tempfile::tempdir());
+   |                           ^^^^^^^^ use of unresolved module or unlinked crate `tempfile`
+   |
+   = help: if you wanted to use a crate named `tempfile`, use `cargo add tempfile` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `tempfile` in this scope
+  --> hepta-neuron/src/cell_mem_credit_test_support.rs:31:21
+   |
+31 |     pub(super) dir: tempfile::TempDir,
+   |                     ^^^^^^^^ use of unresolved module or unlinked crate `tempfile`
+   |
+   = help: if you wanted to use a crate named `tempfile`, use `cargo add tempfile` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0433`.
+warning: `codex-hepta-neuron` (lib test) generated 1 warning (1 duplicate)
+error: could not compile `codex-hepta-neuron` (lib test) due to 2 previous errors; 1 warning emitted
+error: command `/home/alex/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=never' test '--manifest-path=/home/alex/work/cell-fcf2-mem-credit-owner-on-a-20261224-v1/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-neuron' --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

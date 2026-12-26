@@ -1,0 +1,85 @@
+{
+  "source_commit": "020701128df50632221f2c81f5c5ea9ece806256",
+  "toolchain": "1.96.0",
+  "scope": "exact two changed sources and pinned repository rustfmt configuration; no native compilation or stub workspace",
+  "commands": [
+    {
+      "label": "before-check",
+      "command": [
+        "rustfmt",
+        "+1.96.0",
+        "--edition",
+        "2024",
+        "--config-path",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/rustfmt.toml",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--check",
+        "--",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+      ],
+      "exit_code": 1,
+      "stdout_bytes": 6047,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "label": "format",
+      "command": [
+        "rustfmt",
+        "+1.96.0",
+        "--edition",
+        "2024",
+        "--config-path",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/rustfmt.toml",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    },
+    {
+      "label": "after-check",
+      "command": [
+        "rustfmt",
+        "+1.96.0",
+        "--edition",
+        "2024",
+        "--config-path",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/rustfmt.toml",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--check",
+        "--",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/hepta-plasticity/src/topology_canary.rs",
+        "/home/alex/hepta-cell-audit-aaa23-canary-v1/format-exact-0207011/codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs"
+      ],
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr": "Warning: can't set `imports_granularity = Item`, unstable features are only available in nightly channel.\n"
+    }
+  ],
+  "started_unix": 1797902435.005391,
+  "patch_sha256": "4df0ad34be25de261bdda8b96ef27b9ab5669af4e0235366d43d9e3fbc15f177",
+  "patch_bytes": 5164,
+  "files": [
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_canary.rs",
+      "before_sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3",
+      "after_sha256": "11576c189b98ab2ff0b4de3555d53990d49665c95bb96c78bad9d813344a90a3",
+      "changed": false
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs",
+      "before_sha256": "f00ee22b7c5b4f7a05acc40f958cf6d7b4f2212afb48faaa5938f3b6f58476ef",
+      "after_sha256": "b09f464158de74ecb86820de7596ce624f931afed4e700659afbcac7dc73c171",
+      "changed": true
+    }
+  ],
+  "completed_unix": 1797902435.139743,
+  "status": "FORMATTED_AND_CHECKED"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.v8-current-ci.artifact-pack.execution.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "/home/qian-qi/hepta-cell-fcf2-v8-ci-d4-review-20261223-v1/pack_recorded_v1.py"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-v8-ci-d4-review-20261223-v1",
+    "idempotency_key": "fcf2-v8-d4-current-ci-artifact-pack-v1-20261223",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/hepta-cell-fcf2-v8-ci-d4-review-20261223-v1/pack_recorded_v1.py\"\n    ],\n    \"created_unix_ms\": 1798070515518,\n    \"cwd\": \"/home/qian-qi/hepta-cell-fcf2-v8-ci-d4-review-20261223-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a55ab73e-d253-16c7a\",\n    \"idempotency_key\": \"fcf2-v8-d4-current-ci-artifact-pack-v1-20261223\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55ab73e-d253-16c7a\",\n    \"request_digest\": \"2e821bd11e0c7af43f273c4513bb542d84ab9b17366365c80ef51fa3118da9bc\",\n    \"request_fingerprint\": 3351271657683319540,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a55ab73e-d253-16c7a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a55ab73e-d253-16c7a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798070516028,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a55ab73e-d253-16c7a\",\n  \"launch_nonce\": \"0a9475b425b6e77e02d0b4902faa4810\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 531,\n      \"stored\": 531\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "streams": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a55ab73e-d253-16c7a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2261726368697665223a207b226279746573223a203136363037372c20226769745f626c6f62223a202239386531616539313333616563316630393133353862656232356233396336656432316234623732222c202270617468223a20222f686f6d652f7169616e2d71692f68657074612d63656c6c2d666366322d76382d63692d64342d7265766965772d32303236313232332d76312f43555252454e545f44345f56385f43495f4f524947494e414c535f56312e7461722e677a222c2022736861323536223a202234323536636566373038386562646262313932316632623566353865643033376338623539316163333636353133303662316531646635383733623934376635227d2c20226d616e6966657374223a207b226279746573223a20333430342c20226769745f626c6f62223a202233393836343136323135303635373234386465376666373438306461333436663963373733353231222c2022736861323536223a202230323937363464613832353530356566346661323239646339633036386462663364646333313434366533393462383732653035643233353233643165396531227d2c20226d656d62657273223a2031342c20226e65775f6275696c6473223a20302c20226e65775f6e6174697665223a20302c20226e65775f7465737473223a20302c2022737461747573223a2022504153535f41525449464143545f4f4e4c59227d0a\",\n    \"eof\": true,\n    \"next_offset\": 531,\n    \"offset\": 0,\n    \"size\": 531,\n    \"text\": \"{\\\"archive\\\": {\\\"bytes\\\": 166077, \\\"git_blob\\\": \\\"98e1ae9133aec1f091358beb25b39c6ed21b4b72\\\", \\\"path\\\": \\\"/home/qian-qi/hepta-cell-fcf2-v8-ci-d4-review-20261223-v1/CURRENT_D4_V8_CI_ORIGINALS_V1.tar.gz\\\", \\\"sha256\\\": \\\"4256cef7088ebdbb1921f2b5f58ed037c8b591ac36651306b1e1df5873b947f5\\\"}, \\\"manifest\\\": {\\\"bytes\\\": 3404, \\\"git_blob\\\": \\\"39864162150657248de7ff7480da346f9c773521\\\", \\\"sha256\\\": \\\"029764da825505ef4fa229dc9c068dbf3ddc31446e394b872e05d23523d1e9e1\\\"}, \\\"members\\\": 14, \\\"new_builds\\\": 0, \\\"new_native\\\": 0, \\\"new_tests\\\": 0, \\\"status\\\": \\\"PASS_ARTIFACT_ONLY\\\"}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "result": {
+    "archive": {
+      "bytes": 166077,
+      "git_blob": "98e1ae9133aec1f091358beb25b39c6ed21b4b72",
+      "path": "/home/qian-qi/hepta-cell-fcf2-v8-ci-d4-review-20261223-v1/CURRENT_D4_V8_CI_ORIGINALS_V1.tar.gz",
+      "sha256": "4256cef7088ebdbb1921f2b5f58ed037c8b591ac36651306b1e1df5873b947f5"
+    },
+    "manifest": {
+      "bytes": 3404,
+      "git_blob": "39864162150657248de7ff7480da346f9c773521",
+      "sha256": "029764da825505ef4fa229dc9c068dbf3ddc31446e394b872e05d23523d1e9e1"
+    },
+    "members": 14,
+    "new_builds": 0,
+    "new_native": 0,
+    "new_tests": 0,
+    "status": "PASS_ARTIFACT_ONLY"
+  },
+  "scope": "Artifact-only read/hash/archive; no new CI/workflow/Cargo/Bazel/native execution."
+}

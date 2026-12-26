@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.composite.publication-recovery.v1",
+  "observed_utc": "2026-12-23 17:32:56 UTC",
+  "status": "ESSENTIAL_ORIGINAL_EVIDENCE_RECOVERED_OPTIONAL_LOCAL_DETAILS_UNATTACHED",
+  "code_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "published_originals": {
+    "raw_archive": {
+      "bytes": 4049049,
+      "members": 810,
+      "sha256": "4967953c069036158ce7d82fb38280208da5f88b19bcb0184a4d6883767c6cef"
+    },
+    "ordered_literal_parts": [
+      "ORIGINAL_EVIDENCE_V7.part000.bin",
+      "ORIGINAL_EVIDENCE_V7.part001.bin",
+      "ORIGINAL_EVIDENCE_V7.part002.bin",
+      "ORIGINAL_EVIDENCE_V7.part003.bin",
+      "ORIGINAL_EVIDENCE_V7.part004.bin",
+      "ORIGINAL_EVIDENCE_V7.part005.bin",
+      "ORIGINAL_EVIDENCE_V7.part006.bin",
+      "ORIGINAL_EVIDENCE_V7.part007.bin"
+    ],
+    "final_source_archive": {
+      "bytes": 171375,
+      "sha256": "cd3fe2d0de01b7d874b38e908e8024f08afa95771c28452c97627b21893c8348"
+    },
+    "final_source_manifest": {
+      "bytes": 37918,
+      "sha256": "4723bffc7dcf53d636839de9d384b5e6ff7e107d52cd98399ca7ec4873295359"
+    },
+    "retained_review_summary": "ROOT_ARTIFACT_REVIEW_V7.json",
+    "retained_human_format_review": "FORMAT_REVIEW_ZH.md"
+  },
+  "unattached_optional_local_archive": {
+    "bytes": 35599,
+    "sha256": "2ed090fdd90ad7d0159a416033bc964f704744955a88ec3d764b63c64564b5c0",
+    "path": "ROOT_REVIEW_DETAILS_V1.tar.gz",
+    "availability": "NOT_ATTACHED_LOCAL_ENVIRONMENT_OFFLINE",
+    "required_for_original_execution_reproduction": false
+  },
+  "unattached_known_detail_files": [
+    {
+      "path": "FINAL_FORMAT_REVIEW_V7.json",
+      "bytes": 93050,
+      "sha256": "d075db7113a689ac1be1f9e201dd2462143f3864ea4e940dac6de4c21ed7da19"
+    },
+    {
+      "path": "FINAL_FORMAT_CLASSIFICATION_V7.json",
+      "bytes": 57936,
+      "sha256": "b94afad079c8346eb3875fc40205c4cb672aafd93657d3f5b884c58a853f96b9"
+    }
+  ],
+  "reason": "The local exec environment disconnected during bounded upload and remains offline. Original remote evidence was recovered with pinned versions and each expected Git blob verified. The optional archive existed locally and was reviewed before disconnection, but its full bytes are not in the available tool cache or remote copy; it is not attached, recreated, or represented as downloadable.",
+  "format_review_scope": "The complete FINAL_VS_TESTED.diff remains in the original final-source archive. FORMAT_REVIEW_ZH.md and ROOT_ARTIFACT_REVIEW_V7.json retain the completed review conclusions and limits. References in the original review to local JSON paths identify original review records; their availability is qualified by this notice.",
+  "new_Rust_native_scientific_executions": 0,
+  "reran_original_tests": false,
+  "modified_original_archives": false
+}

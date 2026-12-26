@@ -1,0 +1,24 @@
+--- a/source/runtime_measure.py
++++ b/source/runtime_measure.py
+@@ -1,6 +1,7 @@
+ """Actual Linux process-tree observations; no workload is started at import."""
+ import os
+ import pathlib
++import stat
+ import time
+ from bindings import require, checked_path
+ import runtime_owner
+@@ -36,10 +37,10 @@
+             require(not (pathlib.Path(directory)/name).is_symlink(),"no output directory alias")
+         for name in files:
+             path=pathlib.Path(directory)/name
+-            stat=path.lstat()
+-            require(path.is_file() and not path.is_symlink() and stat.st_nlink==1,
++            info=path.lstat()
++            require(stat.S_ISREG(info.st_mode) and info.st_nlink==1,
+                     "independent retained regular files")
+-            total+=stat.st_size
++            total+=info.st_size
+     return total
+ 
+ def snapshot(root, *, exclusive):

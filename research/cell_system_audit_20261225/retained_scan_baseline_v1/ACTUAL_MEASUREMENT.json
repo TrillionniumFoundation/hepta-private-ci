@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.retained-walk.actual-colab-measurement.v1",
+  "observed_date": "2026-12-25",
+  "provider": "colab",
+  "accelerator": "NONE",
+  "request_id": "cell-fcf2-retained-walk-20261225-v2",
+  "provider_run_id": "b15cdfe3-4a12-4f5b-8d4f-e16a01f91d94",
+  "status": "COLLECTED_AND_ORIGINALS_VERIFIED",
+  "owned_runtime_released": true,
+  "source_script_sha256": "1009bcd2ee9e13c379a979a13cf0742c30b51f68ad4c3d8fa8c6993aedff8cfc",
+  "task_result_sha256": "dcdf2d9649508a6f6a256bd72e36cc02b1586a770daa5fae0bb65286c7e1f999",
+  "original_result_sha256": "dd85bba58ee00a8f3cf9c762ff4da4d69e4aa1458c3a5ad25f63e5a4f74d103e",
+  "evidence_archive": {
+    "bytes": 4567040,
+    "sha256": "3f96e02fd07411a5a99dc51ef07e88a7cbbbd0d41ee6d3959cf53a266d6f2a59"
+  },
+  "measurement": {
+    "actual_runtime_owner_qualified": false,
+    "automatic_retries": 0,
+    "cached_replacement_implemented": false,
+    "checkpoints": [
+      {
+        "actual_scan_wall_ns": 638954,
+        "cumulative_scan_wall_ns": 9062044,
+        "derived_minimum_cumulative_file_visits": 136,
+        "files": 16,
+        "retained_bytes": 512,
+        "visit_count_basis": "source-level derivation; not kernel syscall telemetry"
+      },
+      {
+        "actual_scan_wall_ns": 2407937,
+        "cumulative_scan_wall_ns": 78069242,
+        "derived_minimum_cumulative_file_visits": 2080,
+        "files": 64,
+        "retained_bytes": 2048,
+        "visit_count_basis": "source-level derivation; not kernel syscall telemetry"
+      },
+      {
+        "actual_scan_wall_ns": 10828819,
+        "cumulative_scan_wall_ns": 1035022218,
+        "derived_minimum_cumulative_file_visits": 32896,
+        "files": 256,
+        "retained_bytes": 8192,
+        "visit_count_basis": "source-level derivation; not kernel syscall telemetry"
+      },
+      {
+        "actual_scan_wall_ns": 22879143,
+        "cumulative_scan_wall_ns": 14601588414,
+        "derived_minimum_cumulative_file_visits": 524800,
+        "files": 1024,
+        "retained_bytes": 32768,
+        "visit_count_basis": "source-level derivation; not kernel syscall telemetry"
+      }
+    ],
+    "controller_process_cpu_ns": 15024949224,
+    "files": 1024,
+    "final_result_write_and_exit_require_external_receipt": true,
+    "fixed_new_payload_bytes": 32768,
+    "formal_1200s_budget_qualification_established": false,
+    "formal_payload_reads": 0,
+    "original_new_files_archive": {
+      "bytes": 2099200,
+      "path": "/content/hepta_jobs/b15cdfe3-4a12-4f5b-8d4f-e16a01f91d94/work/retained_walk/ORIGINAL_NEW_FILES.tar",
+      "sha256": "934f47e1747f0ed6ce749e34fcfa6fa52293ed7d26e0bc1decf4d17cb395d515"
+    },
+    "physical_write_bytes": null,
+    "reader_native_model_calls": 0,
+    "schema": "hepta.cost-prefix.retained-walk-scaling.v1",
+    "snapshot_or_runtime_owner_configure_calls": 0,
+    "source_imports": [
+      {
+        "module": "bindings.py",
+        "sha256": "ce14baab3dcb30962123ee8001324ea17b4808ac9c7c66ce72f2a9beb62f5210"
+      },
+      {
+        "module": "runtime_owner.py",
+        "sha256": "37b197a22ba6f144278e8826fd4ee6f626bd7a64f38c300d71b45a2c21c81b58"
+      },
+      {
+        "module": "runtime_measure.py",
+        "sha256": "f00e473e5e0a7d3d536f8dc6171e94a3acd571370365753c5e3225e92d1cb399"
+      }
+    ],
+    "source_revision": "7f306261003a8daa5fb63c5041c59c1d090b150f",
+    "status": "PORTABLE_FILESYSTEM_MEASUREMENT_ONLY",
+    "whole_cgroup_cpu_ns": null,
+    "whole_observed_wall_ns": 20751835921
+  },
+  "independent_verification": {
+    "members": 1037,
+    "trace_rows": 1024,
+    "verified_new_files": 1024,
+    "verified_nested_originals": 1024,
+    "status": "ALL_RETAINED_ORIGINALS_VERIFIED",
+    "rerun_model_or_science": false
+  },
+  "selection_of_best_trials": false,
+  "independent_performance_trials": 1,
+  "full_study_performance_established": false,
+  "production_change_applied": false
+}
+

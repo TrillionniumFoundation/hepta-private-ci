@@ -1,0 +1,7 @@
+# 原220+6应用资格：实际计划审阅
+
+root已完整读取本次唯一普通计划、精确两输入、原scopeGO、实际资源、ready和起停模板，并确认原源/实际build/lib/frame及独立peer绑定。source为af7a2491…；两输入121,792 B、private ZIP123,024 B；13产物包括两项平台attestation。当前qid计划state PLANNED、effects/receipts为空；qiqian CPU ready且active0只是2026-12-24T05:03:39Z时点观测，不保证allocation。普通计划原job1a2a66ebf61-d253-1858b实际exit0。
+
+实际digest 1bd267a4d5daa3100271d40de5008447fedfc2cd4d48e4718206838cba822b07；原lease_until1798089519.9327173，不续期。root独立writer实核52个固定输入，在原lease内create-only生成ROOT_EXECUTE_GO_V1.json，原h1a2a6713aa8-d253-185d2权威exit0。GO绑定实际计划、原scope、execute/collect模板，新增编译器0、应用220、宿主6、科学子120s/父150s/包装末样本300s/provider600s和科学目录16MiB全部不改。
+
+本提交在真正application execute前发布。派发权只属于这一正常request；失败保留partial与UNKNOWN，收集同一request并释放，不能重跑数值名册或以代码scope模板替代实际启动授权。4/8MiB私有输入界是本任务更严上限；FSIZE4MiB是独立继承资源限额。

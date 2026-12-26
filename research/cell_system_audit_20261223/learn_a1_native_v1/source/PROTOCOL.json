@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.learn.a1.protocol.v1",
+  "status": "PRE_EXECUTION_SOURCE_FREEZE",
+  "task": "Fixed 16x12 / 25-plastic-parameter HIA eligibility and update, actual original Reader numerical qualification",
+  "scientific_data": {
+    "public_reads": 0,
+    "training_runs": 0,
+    "validation_runs": 0,
+    "test_runs": 0,
+    "all_inputs": "fixed artificial cases",
+    "case_selection_after_numerical_execution": false
+  },
+  "scope": {
+    "r1_current_load": false,
+    "owner_commit": false,
+    "ordinary_reader": true,
+    "head_parameter_count": 49,
+    "plastic_parameter_count": 25,
+    "seven_cell_system_proven": false,
+    "rsi_verified": false
+  },
+  "phases_in_order": [
+    {
+      "phase": "text_generate_and_freeze",
+      "executes": "AST parsing and deterministic HIA text/metadata generation only; no assembler/compiler/native/oracle/case value function"
+    },
+    {
+      "phase": "root_static_review_and_explicit_go",
+      "requires": [
+        "complete 23-source manifest",
+        "ABI and bounds",
+        "fixed case plan",
+        "both build scripts and qualification/checker review"
+      ]
+    },
+    {
+      "phase": "build_hia",
+      "compiler": "byte-pinned recovered B3 and complete 254-file export; two independent modules",
+      "application_f0_calls": 0
+    },
+    {
+      "phase": "build_reader",
+      "base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+      "entry": "original public evaluate_sequence_heads_v3 via new research example",
+      "reader_forwards": 0
+    },
+    {
+      "phase": "qualify",
+      "expected_native_calls": 106,
+      "expected_successes": 38,
+      "expected_zero_write_rejections": 68,
+      "expected_reader_forwards": 52,
+      "expected_reader_processes": 2,
+      "expected_host_refusals": 6
+    },
+    {
+      "phase": "independent_retained_check",
+      "new_native_calls": 0,
+      "new_reader_forwards": 0
+    },
+    {
+      "phase": "scoped_format_and_final_review_if_published",
+      "rule": "retain tested source identity and all formatting diffs; do not silently replace the tested manifest"
+    }
+  ],
+  "native_order": "CASE_PLAN.json exact 106 ordered records",
+  "actual_chain": {
+    "eligibility_case": "mixed_positive_odd",
+    "batch": "16 identical artificial records; not independent samples",
+    "score_source": "actual original Reader returned score",
+    "credit_source": "actual new eligibility frame",
+    "update_source": "actual new update frame",
+    "candidate_use": "actual original Reader receives all 25 returned parameters",
+    "utility": "both label1 improvement and opposing label0 deterioration are retained; an arithmetic qualification, not generalization evidence"
+  },
+  "other_update_cases": {
+    "count": 14,
+    "meaning": "synthetic valid ABI gradient records, not claimed to be actual task gradients",
+    "rounding_stage_additions": [
+      "product_ties",
+      "batch_ties",
+      "regularizer_ties"
+    ]
+  },
+  "failure_policy": {
+    "automatic_retry": false,
+    "first_failure": "stop and retain original evidence before any proposed source change",
+    "new_seed_or_case_on_failure": false,
+    "native_intent": "fsynced before ctypes f0",
+    "confirmed": "complete durable F0_RETURN record",
+    "unknown": "entry intent without complete valid return; never counted as zero",
+    "reader_partial_failure": "bounded unknown forward count unless complete result exists; not silently counted as zero"
+  },
+  "limits": {
+    "source_input_maximum_bytes": 8192,
+    "native_output_maximum_bytes": 8192,
+    "workspace_maximum_bytes_for_refusal_cases": 1,
+    "child_cpu_seconds": 5,
+    "child_address_space_bytes": 268435456,
+    "child_file_bytes": 1048576,
+    "native_transport_wall_seconds": 15,
+    "reader_phase_wall_seconds": 30,
+    "reader_stdin_bytes": 1048576,
+    "reader_stdout_bytes": 1048576,
+    "reader_build_wall_seconds": 1200,
+    "rust_build_jobs": 1
+  },
+  "costs": {
+    "record": [
+      "build wall/CPU/RSS and exact source/lock/image identities",
+      "per f0 ctypes-boundary wall/CPU",
+      "per native child RSS",
+      "transport wall and raw input/output byte sizes",
+      "per ordinary Reader forward elapsed time and full phase wall",
+      "coordinator CPU and child CPU",
+      "retained evidence bytes"
+    ],
+    "not_claimed": [
+      "equal CPU with any baseline",
+      "zero total scratch from workspace=0",
+      "pure kernel cycles from ctypes timing",
+      "whole live-system throughput",
+      "public-data improvement"
+    ]
+  },
+  "execution_go_schema": {
+    "schema": "hepta.learn.a1.execution-go.v1",
+    "status": "GO",
+    "source_manifest_sha256": "must equal actual frozen manifest SHA256",
+    "permitted_phases": "explicit subset of build_hia, build_reader, qualify",
+    "reader_base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+    "public_data_reads": 0,
+    "training_runs": 0
+  }
+}

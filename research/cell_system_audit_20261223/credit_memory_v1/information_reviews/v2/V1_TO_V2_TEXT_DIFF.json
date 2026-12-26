@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.credit_information.text_comparison.v2",
+  "scope": "text-only comparison; no scientific execution",
+  "old_commit": "7f617690e84425d009b4a94e48f6f72b06d4c267",
+  "old_blob": "7240750392b65cbf4b7e927885183fe8d60ac995",
+  "new_commit": "280f4dd6df02a0c08fa868b8b2ce30cd23b71ec6",
+  "new_blob": "07542405829f29227d1ceec2fdbaf37a6287a884",
+  "changed_groups": [
+    {
+      "old_start_line": 3,
+      "new_start_line": 3,
+      "old_lines": [
+        "日期：2026-12-23（America/New_York）。根代理解析草稿，待独立静态审阅。本文不改变正在运行的HAR/B1协议，不运行新实验。"
+      ],
+      "new_lines": [
+        "日期：2026-12-23（America/New_York）。根代理解析稿V2；已依据独立静态审阅精确化假设和标量正例。本文不改变正在运行的HAR/B1协议，不运行新实验。"
+      ]
+    },
+    {
+      "old_start_line": 31,
+      "new_start_line": 31,
+      "old_lines": [
+        "令Z为全部前置信息，R为与(S,Z)独立的随机数，估计向量由(M,Z,R)决定。若I(S;Z)≤I₀、H(M|Z,R)≤B，平均坐标错误ε≤1/2，则"
+      ],
+      "new_lines": [
+        "本节仍令S在{−1,+1}^n均匀分布，估计向量Ŝ也取该集合。令Z为全部前置信息，R为与(S,Z)独立的随机数，Ŝ由(M,Z,R)决定。若I(S;Z)≤I₀、H(M|Z,R)≤B，平均坐标错误ε≤1/2，则"
+      ]
+    },
+    {
+      "old_start_line": 50,
+      "new_start_line": 50,
+      "old_lines": [
+        "考虑已知局部输入x_i的线性读出z=Σ_iθ_i x_i，以及全局效用"
+      ],
+      "new_lines": [
+        "考虑已知局部输入x_i的线性读出z=Σ_iθ_i x_i；对θ求导时x和y固定。全局效用为"
+      ]
+    },
+    {
+      "old_start_line": 54,
+      "new_start_line": 54,
+      "old_lines": [
+        "令δ=y−z，则每个cell的精确梯度为δx_i。广播一个标量δ，加上各cell已有的x_i，就足以计算整个梯度。这里广播的是带方向的误差信号δ，不是丢失符号的效用值−δ²/2。"
+      ],
+      "new_lines": [
+        "令e=y−z，则每个cell的精确梯度为e x_i。广播一个标量e，加上各cell已有的x_i，就足以计算整个梯度。这里的e是带方向的误差信号，和第2节的错误概率δ不是同一量；效用值−e²/2本身丢失其符号。"
+      ]
+    },
+    {
+      "old_start_line": 56,
+      "new_start_line": 56,
+      "old_lines": [
+        "这与前面的下界没有冲突：各cell的局部信息已经携带坐标间的相对方向，实例不满足“前置信息完全不含方向”的假设。因此，不能仅凭“全局标量”断言三因子局部学习无效，也不能仅凭有局部迹就断言任何全局目标都能精确分解。"
+      ],
+      "new_lines": [
+        "这与前面的下界没有冲突：固定x限制了可行梯度符号族，通常只有由同一e符号决定的两种方向，而不是第2、3节独立均匀的2^n种方向。若x本身随机且与方向相关，它也可能提供先验信息；但常量结构不一定对应正的I(S;Z)，不能只用很大的I₀解释这个正例。因此，不能仅凭“全局标量”断言三因子局部学习无效，也不能仅凭有局部迹就断言任何全局目标都能精确分解。"
+      ]
+    },
+    {
+      "old_start_line": 62,
+      "new_start_line": 62,
+      "old_lines": [
+        "且cell拥有真实所需的E_i，那么反馈g的维数是该分解中的读出维数，可以远小于cell数和参数数。rank1是上述标量例；多模态、多目标或耦合未来状态可能需要更高秩反馈。实际有效秩、近似误差与传输费用须分别证实，不能由“七类细胞”推断必须发七维信号。"
+      ],
+      "new_lines": [
+        "且cell在收到当前g之前，已根据允许的信息实际得到所需E_i，那么反馈g的维数是该分解中的读出维数，可以远小于cell数和参数数。具体可取E_i=∂z/∂θ_i、g=∇_zU，其中z是已声明的r维读出。E_i的取得与维护本身要计费；不能把尚未知的完整梯度先藏进E_i，再称标量反馈免费解决了方向恢复。rank1是上述标量例；多模态、多目标或耦合未来状态可能需要更高秩反馈。实际有效秩、近似误差与传输费用须分别证实，不能由“七类细胞”推断必须发七维信号。"
+      ]
+    },
+    {
+      "old_start_line": 72,
+      "new_start_line": 72,
+      "old_lines": [
+        "若任务相关新信息从距离d跳的事件源传播，每个同步步骤至多推进r跳，且前置状态不含此信息、没有共享内存或外部读入捷径，则至少需ceil(d/r)步到达。动态图或异步系统须使用实际有向事件图及可用时刻；不能用静态距离代替实际因果先后。"
+      ],
+      "new_lines": [
+        "若任务相关新信息从有向距离d≥0跳的事件源传播，采用同轮快照的同步更新规则，每轮至多推进整数r≥1跳，且前置状态不含此信息、没有共享内存或外部读入捷径，则至少需ceil(d/r)轮到达。距离和每轮允许的边均须按该同一通信合同定义。动态图或异步系统须使用实际有向事件图及可用时刻；不能用静态距离代替实际因果先后。"
+      ]
+    },
+    {
+      "old_start_line": 92,
+      "new_start_line": 92,
+      "old_lines": [],
+      "new_lines": [
+        "原V1完整保留于提交 [7f617690](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7f617690e84425d009b4a94e48f6f72b06d4c267/research/cell_system_audit_20261223/credit_memory_v1/CREDIT_INFORMATION_AND_FACTORIZATION_ZH.md)。V2仅精确化假设和解释，未增加实验。",
+        ""
+      ]
+    }
+  ],
+  "reconstruction_matches": true
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.research.b1-archive-read-transport-observation.v1",
+  "scope": "read-only byte transfer; no Git writes in failed batch",
+  "parts_completed_and_cached": [
+    138
+  ],
+  "parts_not_completed": [
+    139,
+    140,
+    141
+  ],
+  "error_code": "INVALID_ARGUMENT",
+  "message": "remote helper on rog-ts failed with 255; mux_client_request_session: session request failed: Session open refused by peer; Connection closed by 10.77.0.1 port 22",
+  "mitigation": "Reduce independent remote-read concurrency to at most two; reread only incomplete byte parts. Original files unchanged; no scientific workload.",
+  "resolution": "Only incomplete reads 0139-0141 were repeated with at most two remote calls; complete byte versions and frozen OIDs then matched. No scientific execution or repeated blob upload arose from this read transport failure."
+}

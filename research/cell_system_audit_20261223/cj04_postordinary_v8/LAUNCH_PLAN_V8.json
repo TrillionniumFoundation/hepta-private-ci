@@ -1,0 +1,76 @@
+{
+  "full_v7_not_repeated": true,
+  "jobs": [
+    {
+      "args": [
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/run_native_after_phased_v8.py",
+        "--request",
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_POSTORDINARY_V8.json",
+        "--request-sha256",
+        "fbb8bb3c1d7fdd8d9c94244ba01287a5f2e26249b6f724266285f2dc29ede113",
+        "--go",
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ROOT_NATIVE_GO_V8.json",
+        "--go-sha256",
+        "ROOT_WRITES_AND_PINS_THIS_GO_BEFORE_LAUNCH"
+      ],
+      "automatic_retry": false,
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+      "executable": "/usr/bin/python3",
+      "host": "rog",
+      "idempotency_key": "fcf2-cj04-postordinary-native-v8-20261223",
+      "memory_max_bytes": 4294967296,
+      "nice": 5,
+      "stage": "native",
+      "timeout_seconds": 600
+    },
+    {
+      "args": [
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/run_finalize_after_phased_v8.py",
+        "--request",
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_POSTORDINARY_V8.json",
+        "--request-sha256",
+        "fbb8bb3c1d7fdd8d9c94244ba01287a5f2e26249b6f724266285f2dc29ede113",
+        "--go",
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ROOT_FINALIZE_GO_V8.json",
+        "--go-sha256",
+        "ROOT_WRITES_AND_PINS_THIS_GO_BEFORE_LAUNCH"
+      ],
+      "automatic_retry": false,
+      "cpu_quota_percent": 200,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+      "executable": "/usr/bin/python3",
+      "host": "rog",
+      "idempotency_key": "fcf2-cj04-postordinary-finalize-v8-20261223",
+      "memory_max_bytes": 8589934592,
+      "nice": 5,
+      "stage": "finalize",
+      "timeout_seconds": 7200
+    },
+    {
+      "args": [
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/collect_evidence_after_phased_v8.py",
+        "--request",
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_POSTORDINARY_V8.json",
+        "--request-sha256",
+        "fbb8bb3c1d7fdd8d9c94244ba01287a5f2e26249b6f724266285f2dc29ede113",
+        "--go",
+        "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ROOT_COLLECT_GO_V8.json",
+        "--go-sha256",
+        "ROOT_WRITES_AND_PINS_THIS_GO_BEFORE_LAUNCH"
+      ],
+      "automatic_retry": false,
+      "cpu_quota_percent": 100,
+      "cwd": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1",
+      "executable": "/usr/bin/python3",
+      "host": "rog",
+      "idempotency_key": "fcf2-cj04-postordinary-collect-v8-20261223",
+      "memory_max_bytes": 2147483648,
+      "nice": 5,
+      "stage": "collect",
+      "timeout_seconds": 600
+    }
+  ],
+  "status": "PENDING_ROOT_GO_NO_EXECUTION",
+  "tests_after_fmt": 0
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.joint-sequential.protocol.v1",
+  "status_at_freeze": "NOT_EXECUTED",
+  "module": "cell_joint_sequential_q24",
+  "target": "Linux x86_64 recovered B3 CPU three-buffer ABI",
+  "source_freeze_before_build_and_qualification": true,
+  "wire": {
+    "word": "little-endian u64",
+    "input_bytes": 64,
+    "output_bytes": 32,
+    "workspace_bytes": 0,
+    "input_fields": ["schema", "n", "wealth_q24", "k", "threshold_plus_Q", "observation_plus_Q", "reserved0", "reserved1"],
+    "output_fields": ["schema", "n_next", "wealth_q24_next", "reached"],
+    "success_return": 32,
+    "reject_return": 4294967295,
+    "reject": "no writes in valid disjoint guarded buffers"
+  },
+  "arithmetic": {
+    "Q": 16777216,
+    "betting_rate": "1/4, fixed before each stream",
+    "threshold_multiplier_range": [2, 4096],
+    "max_observations_per_stream": 4096,
+    "observation_rounding": "floor(Q*X)",
+    "continuous_requirement_rounding": "ceil(Q*minimum_required_effect)",
+    "factor_rounding": "floor(Q*(1+(y-m_q)/(4Q)))",
+    "wealth_rounding": "floor(w*factor_q/Q)",
+    "stop": "first crossing clamped to KQ; no later native update admitted"
+  },
+  "finite_native_cases": {
+    "boundary": 975,
+    "random": 384,
+    "trajectory": 384,
+    "trajectories": 12,
+    "trajectory_steps": 32,
+    "signals": 5,
+    "maximum_steps_each_signal": 64,
+    "zero_write_rejections": 33,
+    "maximum_planned_calls": 2096,
+    "physical_native_call_cap": 2096,
+    "seed": 2026122317,
+    "signal_stop": "actual reached bit; all paths and counts retained"
+  },
+  "exact_probability_trees": [
+    {"policy": "fair", "horizon": 16, "k": 2, "nodes": 131071},
+    {"policy": "fair", "horizon": 16, "k": 16, "nodes": 131071},
+    {"policy": "predictable", "horizon": 10, "k": 2, "nodes": 2047},
+    {"policy": "predictable-half", "horizon": 10, "k": 2, "nodes": 2047}
+  ],
+  "mathematical_checks": [
+    "complete probability one at each depth",
+    "nonpositive conditional wealth drift at each internal node",
+    "expected stopped wealth at most one at every depth",
+    "first crossing probability at most 1/K",
+    "unbudgeted restart family counterexample",
+    "upward rounding counterexample",
+    "individual child means versus actual joint router counterexample",
+    "eight candidates with K256 allocate total alpha 1/32"
+  ],
+  "scope": {
+    "new_model_or_T_C_S_D_E_reads": 0,
+    "new_training": 0,
+    "production_owner_or_selection_calls": 0,
+    "joint_Hepta_benefit_measured": false,
+    "RSI_measured": false,
+    "compiler_build_is_native_but_not_in_f0_case_count": true,
+    "pure_Fraction_tree_nodes_are_not_native_calls": true
+  },
+  "failure": "retain first failure and exact executed call trace; no automatic retry",
+  "resource_preference": ["HeptaRuntime Colab CPU qualification", "HeptaRuntime Kaggle CPU qualification", "explicitly recorded local CPU fallback if no admissible cloud slot"],
+  "artifacts": ["BUILD_INPUT.json", "BUILD_RESULT.json", "original B3 object and shared library", "NATIVE_TRACE.jsonl", "EXACT_PROBABILITY_TREES.json", "each completed TREE JSON", "QUALIFICATION.json", "source snapshot and process receipts"]
+}

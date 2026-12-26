@@ -1,0 +1,118 @@
+{
+  "completed_ordinary_request": {
+    "after": {
+      "bytes": 101918,
+      "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_FULL_V9.json",
+      "sha256": "6f706716df9649d86f0f4e9434ad00b612ba951095a4682ac687d14d2962e6a5"
+    },
+    "before": {
+      "bytes": 90984,
+      "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_V7.json",
+      "sha256": "97a14617b79faca085fdc977b9b8f3ae8e5adb4ed510858631ece57ab2de14fd"
+    }
+  },
+  "ordinary_origin_request": {
+    "after": {
+      "bytes": 90984,
+      "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_V7.json",
+      "sha256": "97a14617b79faca085fdc977b9b8f3ae8e5adb4ed510858631ece57ab2de14fd"
+    },
+    "before": null
+  },
+  "ordinary_stage": {
+    "after": "ordinary-v9-full",
+    "before": "ordinary-v7-full"
+  },
+  "postordinary_request_path": {
+    "after": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_POSTORDINARY_V10.json",
+    "before": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_POSTORDINARY_V8.json"
+  },
+  "reporting_only_change": {
+    "after": "V10 binds a successful V9 combined full to the immutable V7 session and retains the third cancellation. No changed native cases, product sources, limits, format behavior or extra tests.",
+    "before": "V8 postordinary adapters only: confirm actual V7 full terminal without inventing V6 RESULT; preserve old source/commands/limits; explicitly retain two cancellations and five new stage runtimes."
+  },
+  "request_revision": {
+    "after": 10,
+    "before": 8
+  },
+  "retained_full_cancelled_archive": {
+    "after": {
+      "bytes": 5664872,
+      "git_blob": "4cd3a447bb81a24abb858be4131c0e704e13dae5",
+      "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/FULL_CONTINUATION_V9/CJ04_V7_FULL_CANCELLED_AND_V9_PROPOSAL.tar.gz",
+      "scope": "artifact-only V7 originals/V9 proposal; retained in place, raw per-file members collected separately; no publication claim",
+      "sha256": "7ae0e35f0414806b7fb00fc914bd90c16ead1176bcd5cc035805f2f75e905ba9"
+    },
+    "before": null
+  },
+  "retained_static_inputs": {
+    "added": [
+      {
+        "bytes": 101918,
+        "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_FULL_V9.json",
+        "sha256": "6f706716df9649d86f0f4e9434ad00b612ba951095a4682ac687d14d2962e6a5"
+      },
+      {
+        "bytes": 92679,
+        "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/EXECUTION_REQUEST_POSTORDINARY_V8.json",
+        "sha256": "fbb8bb3c1d7fdd8d9c94244ba01287a5f2e26249b6f724266285f2dc29ede113"
+      },
+      {
+        "bytes": 11502,
+        "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_FULL_CANCEL_DIAGNOSIS_V7/RESULT.json",
+        "sha256": "25e7850608cbb2ffffaa59e9eada44c497e9421aa0919c3f133ec92d2a4fc020"
+      },
+      {
+        "bytes": 2402,
+        "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/FULL_CONTINUATION_V9/SOURCE_MANIFEST_V9.json",
+        "sha256": "2d16517a6a9f2c0671c1c2db0f67fa24b820253e67ecbb938b4ca011232af379"
+      },
+      {
+        "bytes": 5087,
+        "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/POSTORDINARY_V8/ROOT_REQUEST_DIFF_ORIGINALS_V8.json",
+        "sha256": "9d00d0490eb941e9541d9c9e73ae07eea6ce4ca6d710228b35d0250176272f1c"
+      },
+      {
+        "bytes": 106104,
+        "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/POSTORDINARY_V8/ROOT_REQUEST_DIFF_STDOUT_V8.raw",
+        "sha256": "96a51f62608937f0b245d40409359967a41c6944b07ca2e28ed7a5ca04338112"
+      }
+    ],
+    "old_count": 254,
+    "old_prefix_unchanged": true
+  },
+  "runners": {
+    "added": {
+      "collect_evidence_after_continued_v10.py": {
+        "bytes": 19628,
+        "sha256": "516afb24b0fa9c22a3219667642c5f5ccdfe70f243a29b942ba6585bbd5f77a1"
+      },
+      "confirmed_continued_ordinary_v10.py": {
+        "bytes": 6539,
+        "sha256": "c4fbc9e92f64a57535e14cfa80ab0941a0b77760a8adb8f5a632e05ae626e956"
+      },
+      "full_continuation_origin_v9.py": {
+        "bytes": 7500,
+        "sha256": "1e8813875cdabb572405d89e10c11bfd2ab8b544d2833a4a7fccb6d7db86379a"
+      },
+      "run_finalize_after_continued_v10.py": {
+        "bytes": 5344,
+        "sha256": "92180b6cb70cf2a669869ec67d2f948c2de6619d7949c1e402116dbfd982a0ab"
+      },
+      "run_native_after_continued_v10.py": {
+        "bytes": 3566,
+        "sha256": "f8edf94f936f9911a5c09fdea100890a423c02307ffe0a4f1d7724f174b75e46"
+      },
+      "run_ordinary_full_continuation_v9.py": {
+        "bytes": 4640,
+        "sha256": "651dff39debd054ec65d13b87d952a99e3aba9aa5c2c541162a0e4012da5e749"
+      }
+    },
+    "old_count": 20,
+    "old_values_unchanged": true
+  },
+  "status": {
+    "after": "FROZEN_POSTORDINARY_V10_PENDING_STATIC_REVIEW_AND_ACTUAL_V9_SUCCESS",
+    "before": "FROZEN_POSTORDINARY_ADAPTERS_PENDING_ROOT_STATIC_REVIEW_AND_SEPARATE_STAGE_GO"
+  }
+}

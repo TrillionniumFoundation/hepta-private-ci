@@ -1,0 +1,666 @@
+--- old_v2/PROTOCOL.json
++++ reader555b/PROTOCOL.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.learn.a1.protocol.v1",
+   "status": "PRE_EXECUTION_SOURCE_FREEZE",
+-  "task": "Fixed 16x12 / 25-plastic-parameter HIA eligibility and update, actual original Reader numerical qualification",
++  "task": "Unchanged fixed artificial A1 106/52 qualification using original V2 HIA binaries and separately authorized published-555b Reader",
+   "scientific_data": {
+     "public_reads": 0,
+     "training_runs": 0,
+@@ -21,28 +21,38 @@
+   },
+   "phases_in_order": [
+     {
+-      "phase": "text_generate_and_freeze",
+-      "executes": "AST parsing and deterministic HIA text/metadata generation only; no assembler/compiler/native/oracle/case value function"
++      "phase": "prepare_static_source_and_lineage",
++      "executes": "copy and byte-check original 23-source history, freeze new 24-source candidate and exact six-file control/document delta; no source import, numerical oracle, assembler, compiler, native or Reader"
+     },
+     {
+-      "phase": "root_static_review_and_explicit_go",
++      "phase": "root_static_review_and_explicit_new_go",
+       "requires": [
+-        "complete 23-source manifest",
+-        "ABI and bounds",
+-        "fixed case plan",
+-        "both build scripts and qualification/checker review"
++        "complete 24-source and ancillary manifests",
++        "independent qualifier/checker cross-version lineage checks",
++        "published 555b tree and all materialized baseline files",
++        "original numerical example and fixed 106/52 roster",
++        "architecture has formally released shared target"
+       ]
+     },
+     {
+-      "phase": "build_hia",
+-      "compiler": "byte-pinned recovered B3 and complete 254-file export; two independent modules",
+-      "application_f0_calls": 0
++      "phase": "admit_original_hia_binaries",
++      "original_source_manifest_sha256": "f19bed0e34845abab8e6d5d49ad6dfe23226b63174f5d2c2839a1d53143b4d47",
++      "original_build_result_sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172",
++      "new_hia_builds": 0,
++      "original_receipt_rewritten": false
+     },
+     {
+       "phase": "build_reader",
+-      "base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+-      "entry": "original public evaluate_sequence_heads_v3 via new research example",
+-      "reader_forwards": 0
++      "base_commit": "555b6055d7ff17abf1e503821dd95f9839213511",
++      "base_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
++      "entry": "unchanged original public evaluate_sequence_heads_v3 numeric example",
++      "reader_forwards": 0,
++      "profile": {
++        "CARGO_INCREMENTAL": "0",
++        "CARGO_PROFILE_DEV_DEBUG": "0",
++        "CARGO_PROFILE_TEST_DEBUG": "0"
++      },
++      "cache_claim": "same existing target; actual Cargo fresh/artifact messages retained, no guaranteed speedup"
+     },
+     {
+       "phase": "qualify",
+@@ -57,10 +67,6 @@
+       "phase": "independent_retained_check",
+       "new_native_calls": 0,
+       "new_reader_forwards": 0
+-    },
+-    {
+-      "phase": "scoped_format_and_final_review_if_published",
+-      "rule": "retain tested source identity and all formatting diffs; do not silently replace the tested manifest"
+     }
+   ],
+   "native_order": "CASE_PLAN.json exact 106 ordered records",
+@@ -103,7 +109,11 @@
+     "reader_stdin_bytes": 1048576,
+     "reader_stdout_bytes": 1048576,
+     "reader_build_wall_seconds": 1200,
+-    "rust_build_jobs": 1
++    "rust_build_jobs": 1,
++    "outer_reader_build_wall_seconds": 1260,
++    "reader_build_memory_bytes": 4294967296,
++    "outer_qualification_wall_seconds": 600,
++    "qualification_memory_bytes": 1073741824
+   },
+   "costs": {
+     "record": [
+@@ -126,10 +136,39 @@
+   "execution_go_schema": {
+     "schema": "hepta.learn.a1.execution-go.v1",
+     "status": "GO",
+-    "source_manifest_sha256": "must equal actual frozen manifest SHA256",
+-    "permitted_phases": "explicit subset of build_hia, build_reader, qualify",
+-    "reader_base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
++    "source_manifest_sha256": "actual new 24-source manifest",
++    "lineage_manifest_sha256": "actual LINEAGE_MANIFEST_V1.json",
++    "ancillary_manifest_sha256": "actual frozen runner/input inventory",
++    "permitted_phases": [
++      "build_reader",
++      "qualify"
++    ],
++    "reader_base_commit": "555b6055d7ff17abf1e503821dd95f9839213511",
++    "reader_base_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
++    "materialized_baseline_sha256": "6452fc4b22189840e71dc60149e90bb611b7bcf2fa6570ed95057d726d3966b2",
++    "prior_source_manifest_sha256": "f19bed0e34845abab8e6d5d49ad6dfe23226b63174f5d2c2839a1d53143b4d47",
++    "old_hia_build_result_sha256": "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172",
++    "reader_profile": {
++      "CARGO_INCREMENTAL": "0",
++      "CARGO_PROFILE_DEV_DEBUG": "0",
++      "CARGO_PROFILE_TEST_DEBUG": "0"
++    },
++    "shared_target_released": "root-confirmed record required before either runner",
+     "public_data_reads": 0,
+     "training_runs": 0
++  },
++  "distinct_attempt": {
++    "old_reader_attempts": [
++      "1a2a48aa925-d253-1586a",
++      "1a2a4a61ff2-d253-15b98"
++    ],
++    "old_reader_status": "cancelled/-15; cause and actor unknown; no completed inner receipt",
++    "old_collection_fenced": "1a2a4984b59-d253-15a16 retains historical unknown",
++    "new_attempt": "different published tree, host, explicit profile and warm target; not reinterpretation of old attempts",
++    "current_a1_qualification_executed": false
++  },
++  "legacy_helpers": {
++    "build_hia_py": "retained unchanged as original source history; this execution GO excludes build_hia",
++    "freeze_source_py": "retained original 23-file helper; not used for this new 24-file freeze"
+   }
+ }
+--- old_v2/README_ZH.md
++++ reader555b/README_ZH.md
+@@ -1,3 +1,19 @@
++# A1 Reader 555b：独立执行候选（未执行）
++
++本目录是原 A1 V2 的独立静态后继，不能用旧 Reader GO 启动。原两次 ROG Reader 任务的 cancelled/-15、无内层完整结果和未知取消来源保持原件；未知 collection 的官方 fence 也不将历史 unknown 改称零执行。本方案改用已发布 555b 的独立 Pocket 工作树、已观察的共享 target，以及显式 debug=0/incremental=0 profile，须获得新 GO 并等待 architecture 正式释放 target。已有缓存不能保证这次能复用全部依赖或在预算内完成。
++
++24 个源码成员中，17 个与原 V2 逐字相同。六个有变化的旧成员仅为来源/准入/构建控制与文档；新成员为 lineage_admission.py。原 n=16、d=12、25 可塑参数、两生成 HIA 文本、ABI、两个数值 oracle、所有 cases、106 个原生调用计划和 52 次 Reader 前向计划均不变；Rust 例子仍为原 7,082 字节。
++
++旧 V2 的两次 B3 编译已成功。本次仅传输并核对原库：eligibility 62,248 B / be34e0c89ed0d670de1922dc5969e2339743aa47c6c4367e7a34bbe5f8ca10c8，update 45,864 B / c6c4ed10821f92f5ded74ae07bc4d6840a66457d26c314b004dd51f8c7448300。原 HIA BUILD_RESULT.json 的 eaa110ec…身份和 f19bed0e…源码清单原样保留。新 Reader 回执只能绑定本目录新清单与实际 555b 树，不得伪装成旧 f19 构建。资格器与独立原件检查器分别验证完整新旧源集合、唯一允许差异、旧构建回执、原库与生成文本、新 Reader 的 tree/直接 pins/profile/例子及同一个新 GO。
++
++工作树完整 Git tree 固定 ca426884ddc476d3f5e091b69c0751b9f1121537，全部已物化 10,702 个 baseline 文件逐字守卫；未物化树成员由精确 Git tree 身份绑定。这不是对任意动态依赖或攻击者并发修改的形式化完备证明。12 个直接旧 pins 中 11 个不变，worker-host lib.rs 为已发布 R1 re-export 增量；完整树还有 CJ05/R1 其他变化，不能只用 11/12 比例声称全部传递依赖相同。
++
++冻结两条外层入口：一次 build（单 Cargo、内层 1,200 秒、外层 1,260 秒、4 GiB、CPU100%、nice15），成功后一次 qualification + retained check（600 秒、1 GiB、CPU100%、nice15）。源码/工具/环境覆盖键/目录配置/唯一 dirty 例子在前后核对。所有失败先保留，没有自动重试或换 case。build 保存 Cargo compiler-artifact 的 fresh 字段；它不预先宣称发生了多少重新编译。例子产物只有在本次 Cargo 成功、精确 manifest/src/executable 路径消息吻合后才准入。
++
++原 build_hia.py 与 freeze_source.py 作为原始源码历史仍保留，新的执行合同不调用它们。新冻结器按实际 24 成员生成清单。原数值资格仍只使用人工数据与固定 artificial context；即使 555b 产品包含 R1，A1 例子并不加载 CURRENT，也不提交 parameter owner。UCI、训练、验证/独立测试与 RSI 收益均为零。以下保留旧 README 的历史正文；与新树/新阶段冲突处以本节和当前 PROTOCOL.json/LINEAGE_MANIFEST 为准。
++
++---
++
+ # A1：真实固定 head 的 HIA 局部可塑性算术切片
+ 
+ 这是执行前源码包。内容包括新的 eligibility/update HIA 生成器、独立 signed/Fraction 参考、原 Rust Reader 数值入口、固定人工案例、构建与原件核查脚本。源码冻结只生成HIA文本并盘点语法/静态容量；不构建、不运行native、不执行数值参考、不读取公开T/V/E。任何后续结果均保存为新的外部回执，不改写本包使旧预测变成实测。
+--- old_v2/REFERENCE_PINS.json
++++ reader555b/REFERENCE_PINS.json
+@@ -21,14 +21,14 @@
+     "known_recovery_receipt": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json"
+   },
+   "reader": {
+-    "base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+-    "base_tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
++    "base_commit": "555b6055d7ff17abf1e503821dd95f9839213511",
++    "base_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+     "source_files": {
+       "AGENTS.md": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+       "codex-rs/hepta-infer-worker-host/Cargo.toml": "8ceea9df8767b001802e7d6dcc16a22677d7bbf60b656e5a830cf7a1066cb5db",
+       "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b",
+       "codex-rs/hepta-infer-worker-host/src/model_worker.rs": "2c0a5ee926a320d5a6336def10bc521f6763bd7a2f45e03ab0d6715736bb8cf3",
+-      "codex-rs/hepta-infer-worker-host/src/lib.rs": "5485223c7094beb9c9c3f1d41572630b14b6b5b2ecd581084c244a37e3cf6be1",
++      "codex-rs/hepta-infer-worker-host/src/lib.rs": "79560de4aa4d6edd55d308723a739df9ace21143c6c6c53c57c447ebc136921c",
+       "codex-rs/hepta-infer-core/src/lib.rs": "b0aa5f0af9f73b7ab4cca27b4dad17be9082fa09ed4ba469407dbd02a314a40b",
+       "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs": "47f4b4a7306da26721ab9746eff3c3c8d19dcb47f5b98667e3cc3a592698b1b7",
+       "codex-rs/hepta-infer-core/src/shared_feature_v2.rs": "2fcf3fd29e62d105222df0d2711a4f9750a813bf1572b4dd7ff2e05beacf7cc6",
+@@ -37,15 +37,18 @@
+       "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+       "MODULE.bazel.lock": "9f1c1cdb21c7961e290c63ef17a4297eb17925583f824878a86b38cc46a1947a"
+     },
+-    "observed_source_root": "/home/alex/work/cell-fcf2-composite-readset-20261223",
++    "observed_source_root": "/home/alex/work/cell-fcf2-a1-reader555b-20261223-v1/checkout",
+     "required_build_support": [
+       "codex-rs",
+       "docs/modules",
+       "bazel"
+     ],
+-    "r1_artifact_owner_included": false,
++    "r1_artifact_owner_included": true,
+     "numeric_entry": "hepta-infer-worker-host/examples/learn_a1_reader_numeric.rs",
+-    "rustup_toolchain": "1.96.0"
++    "rustup_toolchain": "1.96.0",
++    "a1_r1_current_use": false,
++    "original_a1_numeric_example_sha256": "dda95c9787cea86aaa0e7388c4e0cde19e38ae87579c0f4962b02117af43e7c7",
++    "materialized_baseline_sha256": "6452fc4b22189840e71dc60149e90bb611b7bcf2fa6570ed95057d726d3966b2"
+   },
+   "legacy_eligibility_abi_reused": false
+ }
+--- old_v2/build_reader.py
++++ reader555b/build_reader.py
+@@ -1,5 +1,5 @@
+-"""Build the original public Reader numeric entry in an explicit clean worktree.
+-Requires root's separate build_reader GO; never executes the Reader."""
++"""Build the unchanged A1 numeric entry on explicitly frozen published 555b.
++The enclosing reviewed runner guards the full materialized tree; no Reader execution."""
+ import sys
+ sys.dont_write_bytecode = True
+ import argparse
+@@ -26,6 +26,7 @@
+     parser.add_argument("--cargo", required=True, type=Path)
+     parser.add_argument("--source-manifest", required=True, type=Path)
+     parser.add_argument("--execution-go", required=True, type=Path)
++    parser.add_argument("--baseline-manifest", required=True, type=Path)
+     parser.add_argument("--output", required=True, type=Path)
+     arguments = parser.parse_args()
+     source = Path(__file__).resolve().parent
+@@ -36,7 +37,15 @@
+     require(workspace != source and source not in workspace.parents, "dedicated Reader worktree")
+     require(git(workspace, "rev-parse", "HEAD") == pins["base_commit"] == go["reader_base_commit"],
+             "exact Reader baseline commit")
+-    require(git(workspace, "status", "--porcelain", "--untracked-files=all") == "", "clean worktree")
++    require(git(workspace, "rev-parse", "HEAD^{tree}") == pins["base_tree"] == go["reader_base_tree"],
++            "exact published Reader baseline tree")
++    expected_dirty = "?? codex-rs/hepta-infer-worker-host/examples/learn_a1_reader_numeric.rs"
++    require(git(workspace, "status", "--porcelain", "--untracked-files=all") == expected_dirty,
++            "only preinstalled original A1 example may differ from published tree")
++    baseline_sha = sha(arguments.baseline_manifest)
++    require(baseline_sha == go["materialized_baseline_sha256"], "full materialized tree inventory binding")
++    profile = {"CARGO_INCREMENTAL": "0", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}
++    require(go["reader_profile"] == profile, "explicit newly authorized build profile")
+     require(all(sha(workspace / path) == pin for path, pin in pins["source_files"].items()),
+             "original Reader semantic source pins")
+     output = arguments.output.resolve()
+@@ -44,27 +53,48 @@
+             "external create-only Reader build evidence")
+     output.mkdir(parents=True, exist_ok=False)
+     destination = workspace / "codex-rs/hepta-infer-worker-host/examples/learn_a1_reader_numeric.rs"
+-    destination.parent.mkdir(parents=True, exist_ok=True)
+-    write_bytes(destination, (source / "learn_a1_reader_numeric.rs").read_bytes())
++    require(destination.is_file() and not destination.is_symlink()
++            and destination.read_bytes() == (source / "learn_a1_reader_numeric.rs").read_bytes(),
++            "preinstalled original numeric example bytes")
+     source_before = sha(destination)
+     cargo_lock = sha(workspace / "codex-rs/Cargo.lock")
+     report = {"schema": "hepta.learn.a1.reader-build.v1", "status": "FAIL",
+               "source_manifest_sha256": sha(arguments.source_manifest),
+-              "base_commit": pins["base_commit"], "cargo_lock_sha256": cargo_lock,
++              "base_commit": pins["base_commit"], "base_tree": pins["base_tree"],
++              "execution_go_sha256": sha(arguments.execution_go),
++              "reader_source_pins": pins["source_files"], "execution_profile": profile,
++              "materialized_baseline_sha256": baseline_sha, "cargo_lock_sha256": cargo_lock,
+               "example_sha256": source_before, "native_application_calls": 0, "reader_calls": 0}
+     try:
+         environment = dict(os.environ)
+         environment.update(CARGO_BUILD_JOBS="1", RUSTUP_TOOLCHAIN="1.96.0",
+                            CARGO_TARGET_DIR=str(target), RUST_MIN_STACK="8388608")
++        environment.update(profile)
+         command = [str(arguments.cargo), "build", "--locked", "-p", "codex-hepta-infer-worker-host",
+-                   "--example", "learn_a1_reader_numeric"]
++                   "--example", "learn_a1_reader_numeric", "--message-format=json-render-diagnostics"]
+         run_recorded(command, workspace / "codex-rs", output, "BUILD_READER", 1200, env=environment)
+         executable = target / "debug/examples/learn_a1_reader_numeric"
+         require(executable.is_file(), "actual new Reader executable")
++        messages_path = output / "BUILD_READER.stdout"
++        require(messages_path.stat().st_size <= 67108864, "bounded retained Cargo artifact stream")
++        messages = [json.loads(line) for line in messages_path.read_text().splitlines() if line]
++        artifacts = [m for m in messages if m.get("reason") == "compiler-artifact"
++                     and m["target"]["name"] == "learn_a1_reader_numeric"
++                     and m["target"]["kind"] == ["example"]]
++        require(len(artifacts) == 1, "one actual Cargo numeric-example artifact")
++        artifact = artifacts[0]
++        require(artifact["manifest_path"] == str(workspace / "codex-rs/hepta-infer-worker-host/Cargo.toml")
++                and Path(artifact["target"]["src_path"]).resolve() == destination.resolve()
++                and Path(artifact["executable"]).resolve() == executable.resolve(),
++                "Cargo artifact belongs to this exact checkout and numeric entry")
++        require(any(m.get("reason") == "build-finished" and m.get("success") is True for m in messages),
++                "actual Cargo successful completion message")
++        report["cargo_example_artifact"] = artifact
++        report["cargo_artifact_fresh"] = artifact["fresh"]
+         require(sha(destination) == source_before, "Reader entry drift during build")
+-        require(git(workspace, "rev-parse", "HEAD") == pins["base_commit"], "baseline drift")
++        require(git(workspace, "rev-parse", "HEAD") == pins["base_commit"]
++                and git(workspace, "rev-parse", "HEAD^{tree}") == pins["base_tree"], "baseline drift")
+         require(sha(workspace / "codex-rs/Cargo.lock") == cargo_lock, "locked dependency drift")
+-        expected_dirty = "?? codex-rs/hepta-infer-worker-host/examples/learn_a1_reader_numeric.rs"
+         require(git(workspace, "status", "--porcelain", "--untracked-files=all") == expected_dirty,
+                 "unexpected worktree modification")
+         require(all(sha(workspace / path) == pin for path, pin in pins["source_files"].items()),
+--- old_v2/check_retained.py
++++ reader555b/check_retained.py
+@@ -196,10 +196,135 @@
+         data[first:first + count] = [value] * count
+     return pack(data)
+ 
++def inspect_lineage(source, root, manifest_raw, external_go, external_lineage):
++    """Independent byte-level admission; does not import the execution admission module."""
++    import stat
++
++    def bounded(path):
++        info = path.lstat()
++        check(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= 131072,
++              "bounded regular lineage evidence")
++        raw = path.read_bytes()
++        check(len(raw) == info.st_size, "complete lineage input")
++        return raw
++
++    def inventory(directory, encoded, count):
++        value = json.loads(encoded)
++        check(value["schema"] == "hepta.learn.a1.source-manifest.v1"
++              and value["file_count"] == len(value["files"]) == count, "lineage inventory count")
++        rows = {}
++        for item in value["files"]:
++            name = item["path"]
++            check(isinstance(name, str) and Path(name).name == name
++                  and name not in (".", "..") and name not in rows, "lineage flat unique name")
++            raw = bounded(directory / name)
++            row = {"bytes": len(raw), "sha256": digest(raw)}
++            check(row == {"bytes": item["bytes"], "sha256": item["sha256"]}, "lineage member identity")
++            rows[name] = row
++        check(set(rows) == {path.name for path in directory.iterdir()}, "lineage exact source members")
++        return rows
++
++    prior_sha = "f19bed0e34845abab8e6d5d49ad6dfe23226b63174f5d2c2839a1d53143b4d47"
++    hia_sha = "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
++    head = "555b6055d7ff17abf1e503821dd95f9839213511"
++    tree = "ca426884ddc476d3f5e091b69c0751b9f1121537"
++    example_sha = "dda95c9787cea86aaa0e7388c4e0cde19e38ae87579c0f4962b02117af43e7c7"
++    profile = {"CARGO_INCREMENTAL": "0", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}
++    changes = {"REFERENCE_PINS.json", "build_reader.py", "qualify.py", "check_retained.py",
++               "PROTOCOL.json", "README_ZH.md"}
++    additions = {"lineage_admission.py"}
++    libraries = {
++        "eligibility": {"bytes": 62248, "sha256": "be34e0c89ed0d670de1922dc5969e2339743aa47c6c4367e7a34bbe5f8ca10c8"},
++        "update": {"bytes": 45864, "sha256": "c6c4ed10821f92f5ded74ae07bc4d6840a66457d26c314b004dd51f8c7448300"},
++    }
++    go_raw, lineage_raw = bounded(external_go), bounded(external_lineage)
++    check(bounded(root / "EXECUTION_GO.json") == go_raw
++          and bounded(root / "LINEAGE_MANIFEST.json") == lineage_raw, "external GO and lineage byte equality")
++    go, lineage = json.loads(go_raw), json.loads(lineage_raw)
++    check(go["schema"] == "hepta.learn.a1.execution-go.v1" and go["status"] == "GO"
++          and set(go["permitted_phases"]) == {"build_reader", "qualify"}
++          and go["public_data_reads"] == go["training_runs"] == 0, "exact artificial-only phase authorization")
++    check(go["source_manifest_sha256"] == digest(manifest_raw)
++          and go["lineage_manifest_sha256"] == digest(lineage_raw)
++          and go["prior_source_manifest_sha256"] == prior_sha
++          and go["old_hia_build_result_sha256"] == hia_sha
++          and go["reader_base_commit"] == head and go["reader_base_tree"] == tree, "external GO full lineage pins")
++    prior_raw = bounded(root / "PRIOR_SOURCE_MANIFEST.json")
++    check(digest(prior_raw) == prior_sha, "unmodified original V2 manifest")
++    previous = inventory(root / "prior-source", prior_raw, 23)
++    current = inventory(source, manifest_raw, 24)
++    check(set(current) - set(previous) == additions and set(previous) <= set(current),
++          "only reviewed source addition")
++    actual_changes = {name for name in previous if current[name] != previous[name]}
++    check(actual_changes == changes, "exact reviewed six-file control/document delta")
++    delta = [{"path": name, "before": previous[name], "after": current[name]} for name in sorted(changes)]
++    added = [{"path": name, "after": current[name]} for name in sorted(additions)]
++    unchanged = sorted(set(previous) - changes)
++    check(lineage["schema"] == "hepta.learn.a1.reader555b-lineage.v1"
++          and lineage["prior_source_manifest_sha256"] == prior_sha
++          and lineage["current_source_manifest_sha256"] == digest(manifest_raw)
++          and lineage["old_hia_build_result_sha256"] == hia_sha
++          and lineage["new_hia_builds"] == 0 and lineage["changed_files"] == delta
++          and lineage["added_files"] == added and lineage["unchanged_files"] == unchanged
++          and len(unchanged) == 17, "complete independent bidirectional source proof")
++    check(current["learn_a1_reader_numeric.rs"] == {"bytes": 7082, "sha256": example_sha}
++          and lineage["case_plan_sha256"] == current["CASE_PLAN.json"]["sha256"]
++          and lineage["abi_sha256"] == current["ABI_V1.json"]["sha256"]
++          and lineage["expected_native_calls"] == 106 and lineage["expected_reader_forwards"] == 52,
++          "same numeric entry, case roster and ABI")
++    pins = json.loads(bounded(source / "REFERENCE_PINS.json"))["reader"]
++    old_pins = json.loads(bounded(root / "prior-source/REFERENCE_PINS.json"))["reader"]
++    key = "codex-rs/hepta-infer-worker-host/src/lib.rs"
++    check(set(pins["source_files"]) == set(old_pins["source_files"])
++          and {name for name in pins["source_files"]
++               if pins["source_files"][name] != old_pins["source_files"][name]} == {key}
++          and pins["source_files"][key] == "79560de4aa4d6edd55d308723a739df9ace21143c6c6c53c57c447ebc136921c",
++          "eleven unchanged direct pins and exact published re-export")
++    check(pins["base_commit"] == head and pins["base_tree"] == tree
++          and lineage["reader_source_files"] == pins["source_files"]
++          and lineage["reader_profile"] == go["reader_profile"] == profile, "new tree and explicit build profile")
++    hia_raw, reader_raw = bounded(root / "HIA_BUILD_RESULT.json"), bounded(root / "READER_BUILD_RESULT.json")
++    check(digest(hia_raw) == hia_sha, "old build receipt kept byte-for-byte")
++    hia, reader = json.loads(hia_raw), json.loads(reader_raw)
++    check(hia["schema"] == "hepta.learn.a1.hia-build.v1" and hia["status"] == "PASS"
++          and hia["source_manifest_sha256"] == prior_sha, "actual old HIA build source")
++    check(reader["schema"] == "hepta.learn.a1.reader-build.v1" and reader["status"] == "PASS"
++          and reader["source_manifest_sha256"] == digest(manifest_raw)
++          and reader["execution_go_sha256"] == digest(go_raw)
++          and reader["base_commit"] == head and reader["base_tree"] == tree
++          and reader["example_sha256"] == example_sha
++          and reader["reader_source_pins"] == pins["source_files"]
++          and reader["cargo_lock_sha256"] == pins["source_files"]["codex-rs/Cargo.lock"]
++          and reader["execution_profile"] == profile
++          and reader["materialized_baseline_sha256"] == lineage["materialized_baseline_sha256"],
++          "actual distinct Reader source receipt")
++    check(lineage["libraries"] == libraries, "explicit original two library identities")
++    for role, expected in libraries.items():
++        entry = hia["libraries"][role]
++        check({"bytes": entry["bytes"], "sha256": entry["sha256"]} == expected
++              and entry["generated_sha256"] == current[role + ".hepta"]["sha256"],
++              "unmodified generated HIA and actual old native image")
++    proof = {
++        "schema": "hepta.learn.a1.reader555b-admitted-lineage.v1",
++        "prior_source_manifest_sha256": prior_sha,
++        "current_source_manifest_sha256": digest(manifest_raw),
++        "lineage_manifest_sha256": digest(lineage_raw), "execution_go_sha256": digest(go_raw),
++        "hia_build_result_sha256": digest(hia_raw), "reader_build_result_sha256": digest(reader_raw),
++        "reader_base_commit": head, "reader_base_tree": tree,
++        "reader_executable_sha256": reader["executable_sha256"],
++        "unchanged_files": unchanged, "changed_files": delta, "added_files": added,
++        "libraries": libraries, "expected_native_calls": 106, "expected_reader_forwards": 52,
++        "new_hia_builds": 0, "old_receipt_rewritten": False,
++    }
++    check(load(root / "BUILD_LINEAGE.json") == proof, "independently reconstructed admitted lineage")
++    return proof
++
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--artifacts", required=True, type=Path)
+     parser.add_argument("--source-manifest", required=True, type=Path)
++    parser.add_argument("--execution-go", required=True, type=Path)
++    parser.add_argument("--lineage-manifest", required=True, type=Path)
+     parser.add_argument("--output", required=True, type=Path)
+     arguments = parser.parse_args()
+     check(sys.flags.optimize == 0, "no optimized Python")
+@@ -215,7 +340,7 @@
+         manifest = json.loads(manifest_raw)
+         check(manifest["schema"] == "hepta.learn.a1.source-manifest.v1", "source manifest")
+         paths = [item["path"] for item in manifest["files"]]
+-        check(manifest["file_count"] == len(paths) == len(set(paths)) == 23, "complete source inventory")
++        check(manifest["file_count"] == len(paths) == len(set(paths)) == 24, "complete source inventory")
+         check(all(Path(path).name == path and path not in (".", "..") for path in paths), "flat source paths")
+         check(set(paths) == {p.name for p in source.iterdir()}, "exact source directory")
+         for item in manifest["files"]:
+@@ -225,6 +350,9 @@
+         result = load(root / "QUALIFICATION_RESULT.json")
+         check(result["status"] == "PASS" and result["source_manifest_sha256"] == digest(manifest_raw),
+               "original qualification successful/status/source")
++        lineage = inspect_lineage(source, root, manifest_raw, arguments.execution_go,
++                                  arguments.lineage_manifest)
++        check(result["build_lineage"] == lineage, "qualification summary carries exact admitted lineage")
+         plan = load(source / "CASE_PLAN.json")
+         first_cases, first_reader = reader_phase(root / "reader/ELIGIBILITY_22")
+         update_reader_cases, update_reader = reader_phase(root / "reader/UPDATE_30")
+@@ -322,9 +450,9 @@
+         check(host == {"cases": plan["host_refusal_ids"], "new_native_calls": 0}, "host rejection inventory")
+         custody = load(root / "CUSTODY.json")
+         hia_build, reader_build = load(root / "HIA_BUILD_RESULT.json"), load(root / "READER_BUILD_RESULT.json")
+-        check(hia_build["status"] == reader_build["status"] == "PASS"
+-              and hia_build["source_manifest_sha256"] == reader_build["source_manifest_sha256"]
+-              == digest(manifest_raw), "both actual builds tied to this source")
++        check(lineage["hia_build_result_sha256"] == digest((root / "HIA_BUILD_RESULT.json").read_bytes())
++              and lineage["reader_build_result_sha256"] == digest((root / "READER_BUILD_RESULT.json").read_bytes()),
++              "build receipts unchanged after numerical replay")
+         native_wall = native_cpu = 0
+         raw_outcomes = []
+         for name, spec in zip(expected_directories, plan["ordered_native_calls"], strict=True):
+@@ -347,7 +475,7 @@
+             raw_outcomes.append(load(directory / "CALL_OUTCOME.json"))
+         check(raw_outcomes == result["native_outcomes"], "exact raw outcomes vs summary")
+         report.update(
+-            status="PASS", source_manifest_sha256=digest(manifest_raw),
++            status="PASS", source_manifest_sha256=digest(manifest_raw), build_lineage=lineage,
+             original_native_calls=106, original_native_accepted=38, original_native_refused=68,
+             original_reader_forwards=52, original_native_f0_wall_ns=native_wall,
+             original_native_f0_cpu_ns=native_cpu, numerical_effects=numeric_changes,
+--- old_v2/lineage_admission.py
++++ reader555b/lineage_admission.py
+@@ -0,0 +1,138 @@
++"""Explicit admission of original V2 HIA builds with the new frozen 555b Reader."""
++from pathlib import Path
++import hashlib
++import json
++import stat
++
++PRIOR_SHA = "f19bed0e34845abab8e6d5d49ad6dfe23226b63174f5d2c2839a1d53143b4d47"
++HIA_SHA = "eaa110ec546ba160f834c830e1133d4312ee0c9a2f8560386698b597ff83b172"
++HEAD = "555b6055d7ff17abf1e503821dd95f9839213511"
++TREE = "ca426884ddc476d3f5e091b69c0751b9f1121537"
++EXAMPLE_SHA = "dda95c9787cea86aaa0e7388c4e0cde19e38ae87579c0f4962b02117af43e7c7"
++CHANGED = frozenset(("REFERENCE_PINS.json", "build_reader.py", "qualify.py",
++                     "check_retained.py", "PROTOCOL.json", "README_ZH.md"))
++ADDED = frozenset(("lineage_admission.py",))
++PROFILE = {"CARGO_INCREMENTAL": "0", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}
++LIBRARIES = {
++    "eligibility": {"bytes": 62248, "sha256": "be34e0c89ed0d670de1922dc5969e2339743aa47c6c4367e7a34bbe5f8ca10c8"},
++    "update": {"bytes": 45864, "sha256": "c6c4ed10821f92f5ded74ae07bc4d6840a66457d26c314b004dd51f8c7448300"},
++}
++
++def need(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++def read(path, maximum=131072):
++    path = Path(path)
++    info = path.lstat()
++    need(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= maximum,
++         "bounded ordinary lineage input: " + str(path))
++    raw = path.read_bytes()
++    need(len(raw) == info.st_size, "lineage input size")
++    return raw
++
++def digest(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++def record(raw):
++    return {"bytes": len(raw), "sha256": digest(raw)}
++
++def source_map(root, raw_manifest, count):
++    manifest = json.loads(raw_manifest)
++    need(manifest["schema"] == "hepta.learn.a1.source-manifest.v1"
++         and manifest["file_count"] == len(manifest["files"]) == count, "complete lineage source inventory")
++    result = {}
++    for row in manifest["files"]:
++        name = row["path"]
++        need(isinstance(name, str) and Path(name).name == name and name not in (".", "..")
++             and name not in result, "unique flat lineage source")
++        raw = read(Path(root) / name)
++        need(record(raw) == {"bytes": row["bytes"], "sha256": row["sha256"]}, "lineage source bytes: " + name)
++        result[name] = record(raw)
++    need(set(result) == {p.name for p in Path(root).iterdir()}, "exact lineage directory members")
++    return result
++
++def admit(source, manifest_path, prior_source, prior_manifest_path, lineage_path,
++          hia_result_path, reader_result_path, go_path):
++    current_raw, prior_raw = read(manifest_path), read(prior_manifest_path)
++    lineage_raw, go_raw = read(lineage_path), read(go_path)
++    need(digest(prior_raw) == PRIOR_SHA, "original V2 source manifest")
++    go, lineage = json.loads(go_raw), json.loads(lineage_raw)
++    need(go["schema"] == "hepta.learn.a1.execution-go.v1" and go["status"] == "GO"
++         and set(go["permitted_phases"]) == {"build_reader", "qualify"}
++         and go["public_data_reads"] == go["training_runs"] == 0,
++         "new Reader-only execution authorization")
++    need(go["source_manifest_sha256"] == digest(current_raw)
++         and go["lineage_manifest_sha256"] == digest(lineage_raw), "GO pins current source and explicit lineage")
++    need(go["prior_source_manifest_sha256"] == PRIOR_SHA
++         and go["old_hia_build_result_sha256"] == HIA_SHA
++         and go["reader_base_commit"] == HEAD and go["reader_base_tree"] == TREE,
++         "GO pins distinct original build and new Reader tree")
++    need(lineage["schema"] == "hepta.learn.a1.reader555b-lineage.v1"
++         and lineage["prior_source_manifest_sha256"] == PRIOR_SHA
++         and lineage["current_source_manifest_sha256"] == digest(current_raw)
++         and lineage["old_hia_build_result_sha256"] == HIA_SHA
++         and lineage["new_hia_builds"] == 0, "exact cross-version lineage")
++    old = source_map(prior_source, prior_raw, 23)
++    new = source_map(source, current_raw, 24)
++    need(set(new) == set(old) | ADDED and not (set(old) & ADDED), "only declared source addition")
++    differences = {name for name in old if old[name] != new[name]}
++    need(differences == CHANGED, "exact reviewed control/document delta; numerical files unchanged")
++    delta = [{"path": name, "before": old[name], "after": new[name]} for name in sorted(CHANGED)]
++    added = [{"path": name, "after": new[name]} for name in sorted(ADDED)]
++    unchanged = sorted(set(old) - CHANGED)
++    need(lineage["changed_files"] == delta and lineage["added_files"] == added
++         and lineage["unchanged_files"] == unchanged and len(unchanged) == 17, "complete bidirectional source delta")
++    need(new["learn_a1_reader_numeric.rs"]["sha256"] == EXAMPLE_SHA
++         and new["learn_a1_reader_numeric.rs"]["bytes"] == 7082, "unchanged original numeric entry")
++    need(lineage["case_plan_sha256"] == new["CASE_PLAN.json"]["sha256"]
++         and lineage["abi_sha256"] == new["ABI_V1.json"]["sha256"]
++         and lineage["expected_native_calls"] == 106 and lineage["expected_reader_forwards"] == 52,
++         "unchanged original numerical roster and ABI")
++    pins = json.loads(read(Path(source) / "REFERENCE_PINS.json"))["reader"]
++    need(pins["base_commit"] == HEAD and pins["base_tree"] == TREE
++         and lineage["reader_source_files"] == pins["source_files"], "new exact Reader dependency pins")
++    old_pins = json.loads(read(Path(prior_source) / "REFERENCE_PINS.json"))["reader"]
++    changed_pin = "codex-rs/hepta-infer-worker-host/src/lib.rs"
++    need(set(old_pins["source_files"]) == set(pins["source_files"])
++         and {name for name in old_pins["source_files"]
++              if old_pins["source_files"][name] != pins["source_files"][name]} == {changed_pin},
++         "exact eleven unchanged direct dependencies and one declared lib re-export change")
++    need(pins["source_files"][changed_pin] == "79560de4aa4d6edd55d308723a739df9ace21143c6c6c53c57c447ebc136921c",
++         "published 555b worker-host re-export bytes")
++    need(lineage["reader_profile"] == go["reader_profile"] == PROFILE, "explicit new warm build profile")
++    hia_raw, reader_raw = read(hia_result_path), read(reader_result_path)
++    need(digest(hia_raw) == HIA_SHA, "unmodified actual old HIA build receipt")
++    hia, reader = json.loads(hia_raw), json.loads(reader_raw)
++    need(hia["schema"] == "hepta.learn.a1.hia-build.v1" and hia["status"] == "PASS"
++         and hia["source_manifest_sha256"] == PRIOR_SHA, "actual original HIA build")
++    need(reader["schema"] == "hepta.learn.a1.reader-build.v1" and reader["status"] == "PASS"
++         and reader["source_manifest_sha256"] == digest(current_raw)
++         and reader["execution_go_sha256"] == digest(go_raw), "actual new Reader build under same explicit GO")
++    need(reader["base_commit"] == HEAD and reader["base_tree"] == TREE
++         and reader["example_sha256"] == EXAMPLE_SHA
++         and reader["reader_source_pins"] == pins["source_files"]
++         and reader["execution_profile"] == PROFILE
++         and reader["cargo_lock_sha256"] == pins["source_files"]["codex-rs/Cargo.lock"]
++         and reader["materialized_baseline_sha256"] == lineage["materialized_baseline_sha256"],
++         "new Reader receipt full tree, entry, dependency and profile binding")
++    need(lineage["libraries"] == LIBRARIES, "frozen original native binaries")
++    for role, expected in LIBRARIES.items():
++        built = hia["libraries"][role]
++        need({"bytes": built["bytes"], "sha256": built["sha256"]} == expected
++             and built["generated_sha256"] == new[role + ".hepta"]["sha256"],
++             "actual original HIA library and unchanged generated text: " + role)
++    return {
++        "schema": "hepta.learn.a1.reader555b-admitted-lineage.v1",
++        "prior_source_manifest_sha256": PRIOR_SHA,
++        "current_source_manifest_sha256": digest(current_raw),
++        "lineage_manifest_sha256": digest(lineage_raw),
++        "execution_go_sha256": digest(go_raw),
++        "hia_build_result_sha256": digest(hia_raw),
++        "reader_build_result_sha256": digest(reader_raw),
++        "reader_base_commit": HEAD, "reader_base_tree": TREE,
++        "reader_executable_sha256": reader["executable_sha256"],
++        "unchanged_files": unchanged, "changed_files": delta, "added_files": added,
++        "libraries": LIBRARIES, "expected_native_calls": 106, "expected_reader_forwards": 52,
++        "new_hia_builds": 0, "old_receipt_rewritten": False,
++    }
+--- old_v2/qualify.py
++++ reader555b/qualify.py
+@@ -13,6 +13,7 @@
+ import fraction_oracle
+ import signed_oracle
+ import wire
++from lineage_admission import admit as admit_lineage
+ from custody import admit_go, admit_source, require, run_recorded, sha, write_bytes, write_json
+ 
+ class Session:
+@@ -177,6 +178,9 @@
+     parser.add_argument("--reader", required=True, type=Path)
+     parser.add_argument("--source-manifest", required=True, type=Path)
+     parser.add_argument("--execution-go", required=True, type=Path)
++    parser.add_argument("--prior-source-root", required=True, type=Path)
++    parser.add_argument("--prior-source-manifest", required=True, type=Path)
++    parser.add_argument("--lineage-manifest", required=True, type=Path)
+     parser.add_argument("--output", required=True, type=Path)
+     arguments = parser.parse_args()
+     source = Path(__file__).resolve().parent
+@@ -196,8 +200,12 @@
+         require(hia["status"] == reader["status"] == "PASS", "both independent builds must pass")
+         require(hia["schema"] == "hepta.learn.a1.hia-build.v1"
+                 and reader["schema"] == "hepta.learn.a1.reader-build.v1", "build schemas")
+-        require(hia["source_manifest_sha256"] == reader["source_manifest_sha256"]
+-                == sha(arguments.source_manifest), "both builds use frozen qualification source")
++        lineage = admit_lineage(
++            source, arguments.source_manifest, arguments.prior_source_root,
++            arguments.prior_source_manifest, arguments.lineage_manifest,
++            arguments.hia_build_result, arguments.reader_build_result, arguments.execution_go,
++        )
++        report["build_lineage"] = lineage
+         pins = json.loads((source / "REFERENCE_PINS.json").read_bytes())
+         require(reader["base_commit"] == pins["reader"]["base_commit"], "original Reader base")
+         require(sha(arguments.reader) == reader["executable_sha256"], "actual new Reader binary")
+@@ -216,6 +224,14 @@
+         write_bytes(output / "EXECUTION_GO.json", arguments.execution_go.read_bytes())
+         write_bytes(output / "HIA_BUILD_RESULT.json", arguments.hia_build_result.read_bytes())
+         write_bytes(output / "READER_BUILD_RESULT.json", arguments.reader_build_result.read_bytes())
++        write_bytes(output / "PRIOR_SOURCE_MANIFEST.json", arguments.prior_source_manifest.read_bytes())
++        write_bytes(output / "LINEAGE_MANIFEST.json", arguments.lineage_manifest.read_bytes())
++        (output / "prior-source").mkdir()
++        prior_manifest = json.loads(arguments.prior_source_manifest.read_bytes())
++        for item in prior_manifest["files"]:
++            write_bytes(output / "prior-source" / item["path"],
++                        (arguments.prior_source_root / item["path"]).read_bytes())
++        write_json(output / "BUILD_LINEAGE.json", lineage)
+         write_json(output / "CUSTODY.json", {"source_files": frozen, "libraries": libraries, "reader": reader})
+         session = Session(arguments, output, source, libraries, reader)
+         eligible = cases.eligibility_cases()
+@@ -305,6 +321,11 @@
+         require(all(c["status"] == "PASS" and c["confirmed_returns"] == 1
+                     and c["unknown_entry_attempts"] == 0 for c in session.calls), "all native evidence admitted")
+         require(admit_source(source, arguments.source_manifest) == frozen, "source drift")
++        require(admit_lineage(
++            source, arguments.source_manifest, arguments.prior_source_root,
++            arguments.prior_source_manifest, arguments.lineage_manifest,
++            arguments.hia_build_result, arguments.reader_build_result, arguments.execution_go,
++        ) == lineage, "build lineage changed during qualification")
+         report.update(status="PASS", native_accepted=38, native_rejected_zero_write=68,
+                       host_refusals=6, artificial_parameter_effects=changes,
+                       inference="numeric qualification only; no public-data learning, R1 adoption or RSI")

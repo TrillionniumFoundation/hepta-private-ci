@@ -1,0 +1,760 @@
+--- B1/PARENT_SOURCE_MANIFEST_B1.json
++++ B2/PARENT_SOURCE_MANIFEST_B1.json
+@@ -0,0 +1,377 @@
++{
++  "accounting_mode": "fixed_assets_prospective_B1",
++  "files": [
++    {
++      "bytes": 11956,
++      "path": "source/baseline_bridge.py",
++      "sha256": "f0e682f5d9908cc4e7655a7e8ad93bfa11c503c2b6184914f3c52022e5e58b0e"
++    },
++    {
++      "bytes": 4144,
++      "path": "source/bindings.py",
++      "sha256": "ce14baab3dcb30962123ee8001324ea17b4808ac9c7c66ce72f2a9beb62f5210"
++    },
++    {
++      "bytes": 3754,
++      "path": "source/catalog_setup.py",
++      "sha256": "599d1a9febc150e96713683bc0618757af66386527b0d168d5c0b1af74d4dee7"
++    },
++    {
++      "bytes": 6580,
++      "path": "source/chain_bridge.py",
++      "sha256": "36a55c211e0c1855305fcacc60635434f36b4308ba298594ced8e9a4fd8c6fb0"
++    },
++    {
++      "bytes": 5153,
++      "path": "source/cost_projection.py",
++      "sha256": "d4741add4bcd34952ac3bd49a59f4d77dbf34152b2c9d221ffc30ebad128c3a4"
++    },
++    {
++      "bytes": 4680,
++      "path": "source/curator_catalog.py",
++      "sha256": "3c77ea4085eb91c4ea3d06ac5e3f0bb4641ba36f877c2dc9640fc29b4822a216"
++    },
++    {
++      "bytes": 3982,
++      "path": "source/curator_catalog_child.py",
++      "sha256": "b69f43fc0a9879f9b548d85edbda3f9909bca04a3d1a0dcfec88bb94bacf5cba"
++    },
++    {
++      "bytes": 4259,
++      "path": "source/curator_catalog_entry.py",
++      "sha256": "ee01acfa89e29053a9f8027db86081d27e7142134d493d5dac51c8e60cfb6e53"
++    },
++    {
++      "bytes": 8599,
++      "path": "source/curator_inputs.py",
++      "sha256": "b2cf129fdccba0ac903cbeb870a256bc692c9ac63926b02debbf34b656d6092e"
++    },
++    {
++      "bytes": 5684,
++      "path": "source/failure_bridge.py",
++      "sha256": "171492684a091a063fd00187484bec5d0c9ac44b6f02c18c246beebcecfbacfe"
++    },
++    {
++      "bytes": 7313,
++      "path": "source/feature_native.py",
++      "sha256": "18918d3425138e80de14b8df668cf9697732b8fc04bb9105c2c9e7c9c3472459"
++    },
++    {
++      "bytes": 15039,
++      "path": "source/generation_optimizer.py",
++      "sha256": "6aeeda059fa352135254686b9660f640bd5c1f149f9a19cf5122c08da2b507a3"
++    },
++    {
++      "bytes": 5809,
++      "path": "source/head_artifacts.py",
++      "sha256": "2ce39a3460c87f9d597d9c65fc321d7922cc3e3024f043318fb7f8c339869141"
++    },
++    {
++      "bytes": 11958,
++      "path": "source/immutable_heads.py",
++      "sha256": "961d0e2cb8c93e369998f23eb8ad431b74f79eda01d6c4462b6aa11121244403"
++    },
++    {
++      "bytes": 8567,
++      "path": "source/invocations.py",
++      "sha256": "d3363bca7408f581cbb34c934b01db8ed7d2d3026c8281e41354c07011c3b42b"
++    },
++    {
++      "bytes": 14276,
++      "path": "source/native_inputs.py",
++      "sha256": "fe8457175bad38bf1e4ab3905a07784ebcd34dc816d8682ba94c7b7c930bfdf8"
++    },
++    {
++      "bytes": 5594,
++      "path": "source/native_retained.py",
++      "sha256": "555cfd34ab1d26c1e1ffca17cd0e55cc51a7f4a511fa26aa1928ba24a3dc7a49"
++    },
++    {
++      "bytes": 4539,
++      "path": "source/native_science_child.py",
++      "sha256": "a42b80f5adf156d1a0a340832de8b781dfbeb7d35fd2ca057aa918d191bdae77"
++    },
++    {
++      "bytes": 3210,
++      "path": "source/native_update_result.py",
++      "sha256": "d6d44f0b26d291b1cb80d15efd6de9191e2019feb45288f816294643863ff5b3"
++    },
++    {
++      "bytes": 6653,
++      "path": "source/partial_projection.py",
++      "sha256": "9adf85c9b9042d528cf040c1dc44cccc942f48de950c798f166c5f26960914b2"
++    },
++    {
++      "bytes": 4780,
++      "path": "source/phase.py",
++      "sha256": "bd98958cc6f25e3be1cb6f5d92fe2929e92ad826fb2df7fd33911326502efca5"
++    },
++    {
++      "bytes": 10953,
++      "path": "source/phase_finalize.py",
++      "sha256": "9e90d27431d927640e588d7e15d6eacbb5d049bcede7bb63071c6f97ba274f0b"
++    },
++    {
++      "bytes": 4123,
++      "path": "source/process_once.py",
++      "sha256": "d3939a74140ddf0beddea553ece02b6a44466ab1f24d4ab6bb43f794acadbf84"
++    },
++    {
++      "bytes": 3989,
++      "path": "source/profile_artifacts.py",
++      "sha256": "e0e0e5ad1433685463ee5f03454c3329390bf357ce17c90103a96d5a9998539e"
++    },
++    {
++      "bytes": 9536,
++      "path": "source/prospective_accounting.py",
++      "sha256": "b1a20519fa6f42f75a79d81d87c73f1face963c4384a412f4f808efcbb924d72"
++    },
++    {
++      "bytes": 2833,
++      "path": "source/prospective_start.py",
++      "sha256": "1e30baaee811df64b4fcefeddad08eb2311c69929ba5ea88aa306c8edce22035"
++    },
++    {
++      "bytes": 9430,
++      "path": "source/raw_projection.py",
++      "sha256": "f6d9d20d9152c25ab4c331819db0dfd6206f18d9835dd99074eea250be61cbec"
++    },
++    {
++      "bytes": 2481,
++      "path": "source/reference_loader.py",
++      "sha256": "c3df3c34417c38a21646f91e9d2916d54dfb4158c71a1b63d8c6f042efb9df20"
++    },
++    {
++      "bytes": 4089,
++      "path": "source/runtime_measure.py",
++      "sha256": "c2e432b4a7b8b6405520854809018bef3cd855c357296190863a4835af7c50bf"
++    },
++    {
++      "bytes": 6670,
++      "path": "source/runtime_owner.py",
++      "sha256": "37b197a22ba6f144278e8826fd4ee6f626bd7a64f38c300d71b45a2c21c81b58"
++    },
++    {
++      "bytes": 748,
++      "path": "source/schedule_bridge.py",
++      "sha256": "c9aa47c943fe07bf200d4bc8af0e28d7f238202bf5ae2928f6f7a48faabd7c22"
++    },
++    {
++      "bytes": 5279,
++      "path": "source/science_gate.py",
++      "sha256": "f3a3d86105289eb5689a0cd04f682b6d8ee20c0ae38fd40ed0b686bee12bac89"
++    },
++    {
++      "bytes": 8087,
++      "path": "source/selection_coordinator.py",
++      "sha256": "f947577e1f4942feeca2a759bb645d5bef86bc0bfbd2480b232d1a3e9177fb7f"
++    },
++    {
++      "bytes": 1972,
++      "path": "source/selection_facts.py",
++      "sha256": "421bcb6de7727002efb5abf131ea4dfe6eabfcba3c1179f75aa47d094c71ede0"
++    },
++    {
++      "bytes": 6745,
++      "path": "source/session_runtime.py",
++      "sha256": "b91abdec80f28b4a99bd8b056c7a7e44009aa9be173cfe68b84de4fe80fffb11"
++    },
++    {
++      "bytes": 2421,
++      "path": "source/shared_costs.py",
++      "sha256": "4b569da0fdb8d9632d70f76b7e4ab11aff9f036aa256daf354ef015ec9e154fd"
++    },
++    {
++      "bytes": 12682,
++      "path": "source/study_driver.py",
++      "sha256": "51b98fb995645d091597ece4eb585ed44ab5b4f511d56891552550ac0733b35d"
++    },
++    {
++      "bytes": 3636,
++      "path": "source/study_entry.py",
++      "sha256": "67cf3931113a9c52bc30ca58f551f0ac01476cd7614df674d9074bac2a73260a"
++    },
++    {
++      "bytes": 3436,
++      "path": "source/study_setup.py",
++      "sha256": "b8fefb64af54172d7064e17d5653fd41e0a42faed3ce2421483bfb221dd06bc4"
++    },
++    {
++      "bytes": 4565,
++      "path": "source/study_terminal.py",
++      "sha256": "f916216f1d02529b3d52e351c849219f868e48b46f637334c4419c86aabeeae7"
++    },
++    {
++      "bytes": 6490,
++      "path": "source/training_binding.py",
++      "sha256": "d037dfd18ef94fcbf55d1d12f1a93afc19985ba149adfc9a935798bf076270f3"
++    },
++    {
++      "bytes": 9088,
++      "path": "source/unit_envelope.py",
++      "sha256": "0db32eda7491d0ed0ac6e91fe690904bf9a2520d952572406d38d76bbba59b0e"
++    },
++    {
++      "bytes": 5992,
++      "path": "references/a1/wire.py",
++      "sha256": "379f97ae0756a80f2addc1e6144e332e0466b06089826e272c8321e9389b6ebd"
++    },
++    {
++      "bytes": 24138,
++      "path": "references/a2/verify.py",
++      "sha256": "ea09018164fb2427ffa2aae1f75d33bc12ba457c2d8e672a48c9cd724f565912"
++    },
++    {
++      "bytes": 3179,
++      "path": "references/baseline/DEPENDENCY_LOCK.json",
++      "sha256": "878fb1721785cc0417ccbaac78d70396dcb2e02eca50f933a63b441d1bdda1c7"
++    },
++    {
++      "bytes": 3976,
++      "path": "references/baseline/baseline_common.py",
++      "sha256": "2a9830f9020b0bac9f9fcacc25eaa239a607a860742ff2feb9b343994e708914"
++    },
++    {
++      "bytes": 7018,
++      "path": "references/baseline/box_lsq.py",
++      "sha256": "5a59b0f29dd233d9e9ff2b9c40601841427937fcd7cdc7a04946621828f9ed66"
++    },
++    {
++      "bytes": 8060,
++      "path": "references/baseline/dependency_guard.py",
++      "sha256": "c9ec97b0aaf223b41e68d5d9f474c0a5ab4ce275397a8c3e66dbc0269e40c824"
++    },
++    {
++      "bytes": 3608,
++      "path": "references/baseline/reverse_mode.py",
++      "sha256": "84cb386fd6163193937dcce29e66a3484482d3191d71c3c2f0e0775d37797405"
++    },
++    {
++      "bytes": 13028,
++      "path": "references/chain/chain_ledger.py",
++      "sha256": "6c7f94cb2c3f922899ede3c73e6afb5e3a534506c5ddb2c926ece693e47d8d94"
++    },
++    {
++      "bytes": 6840,
++      "path": "references/chain/chain_records.py",
++      "sha256": "19963ef259f69c923ed4c6cc4527092b624e0d31b7e64eedfb1dd7bf4ed6c9c8"
++    },
++    {
++      "bytes": 8094,
++      "path": "references/chain/exact_metrics.py",
++      "sha256": "9fc9329c5ea93da762056f4449731c2516bfb1ec041bd40a7715bdc099354441"
++    },
++    {
++      "bytes": 5915,
++      "path": "references/core/exact_learning.py",
++      "sha256": "f0d43b5f8f5b0da7859a6cfdb1bb1b704f3c549b1661b34e5807f3f5c7376011"
++    },
++    {
++      "bytes": 2386,
++      "path": "references/core/fixed_schedule.py",
++      "sha256": "077641050f2b1ac69f8d686302b2f62aa2544cbd30445699f8560db77087c2e0"
++    },
++    {
++      "bytes": 9428,
++      "path": "references/cost/cost_ledger.py",
++      "sha256": "50a11e01b34483f9d042b75f184c4a72fd991d59e786dbc0aa99ddb17c962b9b"
++    },
++    {
++      "bytes": 6502,
++      "path": "references/cost/ledger_schema.py",
++      "sha256": "a0b963d8def47bcc63c1f30f8797b0fec779787d262092d9e9c1b6552b72f5ed"
++    },
++    {
++      "bytes": 28539,
++      "path": "qualification/qualification_boundaries.py",
++      "sha256": "8a2761608638d1f2baaa376036c7ec7b2a7078fa4bcda774d7f0f7c88cf3256a"
++    },
++    {
++      "bytes": 18126,
++      "path": "qualification/qualification_boundary_cases.py",
++      "sha256": "bae93b41a8e823980888e78fa07ef0049c006a9a3ee493b2f8340cff942f11ea"
++    },
++    {
++      "bytes": 18285,
++      "path": "qualification/qualification_gross_boundaries.py",
++      "sha256": "b7c9d947a857a76f553badfd3fdb5f425528cb67655634c345b71466f936f034"
++    },
++    {
++      "bytes": 9390,
++      "path": "qualification/qualification_gross_cases.py",
++      "sha256": "c7675652b4bab57c35252db07aa0bbf287f3c38de8629b3a34bc209bbb6f5e0f"
++    },
++    {
++      "bytes": 4627,
++      "path": "qualification/qualify_boundaries.py",
++      "sha256": "64cbde0045c91eac936488592edde4db35ec4d0b5fe8d0e990393f615cd0d535"
++    },
++    {
++      "bytes": 4202,
++      "path": "protocol/ACCOUNTING_B1.json",
++      "sha256": "1f868313858517a9da221cc2442ff7be367107a3fe83ec547579119f7736d168"
++    },
++    {
++      "bytes": 7464,
++      "path": "protocol/ARM_CONTRACTS_V1.md",
++      "sha256": "077faac03db8108f7076c4f75a0111612bd556bb6f3b87cfb219ab5a0bf559d6"
++    },
++    {
++      "bytes": 9605,
++      "path": "protocol/PROTOCOL.json",
++      "sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b"
++    },
++    {
++      "bytes": 5959,
++      "path": "README_B1_ZH.md",
++      "sha256": "aaf5cb56b64e0ac1577035307c0e37d7993261dd63b4d43113dd8c77f71e2b12"
++    },
++    {
++      "bytes": 1930,
++      "path": "FINITE_ADMISSION_PLAN_B1.json",
++      "sha256": "fae700a492f3c5529d7ff250390a18521e29c3dfb4ad585ea2e888fc10462b22"
++    },
++    {
++      "bytes": 11430,
++      "path": "PREVIOUS_SOURCE_MANIFEST_V3.json",
++      "sha256": "e970659619b748c6df872a92f669003f9bcd8f11ec9d799e48b6106957f14091"
++    },
++    {
++      "bytes": 338,
++      "path": "BASE_COPY_RECEIPT_B1.json",
++      "sha256": "4b8f9076a6ee600756518797d2cec168f69142eaa3291fe7aa0aa7994cac4148"
++    },
++    {
++      "bytes": 1684,
++      "path": "QUALIFICATION_LINEAGE_V3.json",
++      "sha256": "410d8cfcde46d3ac72edd58d52f4ac6a9522d88caa0ea5b6c4194cc793a4f937"
++    },
++    {
++      "bytes": 630,
++      "path": "QUALIFICATION_LAYOUT_ONLY_V3.json",
++      "sha256": "629d21fd7d420b85615111325b8405bac6698de2c669a918e054d677f1b2f198"
++    },
++    {
++      "bytes": 3123,
++      "path": "QUALIFICATION_LAYOUT_ONLY_V3.diff",
++      "sha256": "6d421844b06b526f9a53762fe465ded4039e613c85af4e2f87b1df5cfbf96d03"
++    },
++    {
++      "bytes": 7313,
++      "path": "REFERENCE_COPIES_V3.json",
++      "sha256": "445d70b076df98ad59e0b166ab1d6d74d6351024f451c9e2aa855a16f7b4827b"
++    },
++    {
++      "bytes": 8072,
++      "path": "ASSEMBLY_INPUTS_V3.json",
++      "sha256": "5112e8a1a5cf0282db4637497ade45f08e4beaf484ca046256be0e43941428df"
++    }
++  ],
++  "historical_raw_to_result_cost_condition": "UNRESOLVED_RETAINED",
++  "numeric_algorithm_changes": 0,
++  "old_qualifications_repeated": 0,
++  "schema": "hepta.learn.har.a4-sources.v2",
++  "scientific_protocol_sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b",
++  "state": "STATIC_FROZEN_NO_FORMAL_EXECUTION",
++  "version": "accounting_B1"
++}
+--- B1/protocol/ACCOUNTING_B2.json
++++ B2/protocol/ACCOUNTING_B2.json
+@@ -0,0 +1,96 @@
++{
++  "accounting_mode": "fixed_assets_prospective_B1",
++  "allocation": {
++    "admission": "known shared allocation uses upward-rounded nanoseconds",
++    "denominator": 56,
++    "old_methods_seeds_thresholds_and_failure_rules_unchanged": true,
++    "rule": "56*unit_gross_ns+all_current_shared_science_ns<=56*1200000000000",
++    "same_rule_before_E_and_at_final": true
++  },
++  "base_B1_accounting_sha256": "1f868313858517a9da221cc2442ff7be367107a3fe83ec547579119f7736d168",
++  "base_protocol_sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b",
++  "claims": {
++    "equal_total_historical_cost": false,
++    "original_raw_to_result_cost_condition_closed": false,
++    "production_adoption_or_RSI": false,
++    "this_conditional_run_may_complete": true
++  },
++  "decision_timing": {
++    "A1_and_A2_artificial_qualifications_observed": true,
++    "capacity_revision_based_on_retained_size_failure_only": true,
++    "curator_prepared": true,
++    "no_method_or_threshold_changes": true,
++    "prior_B1_E_released": false,
++    "prior_B1_training_and_V1_V2_executed": true
++  },
++  "execution_authorized_by_this_document": false,
++  "final_measurement": {
++    "external_original_h_terminal_required": true,
++    "measurement_tail_limit_ns": 60000000000,
++    "original_final_terminal_limit_bytes": 8192,
++    "physical_write_unknown_not_zero": true,
++    "recursive_self_measurement_not_claimed": true,
++    "scientific_retention_before_last_shared_sample": true
++  },
++  "fixed_asset_frontier": {
++    "cross_host_acquisition": "Not silently included or charged as zero; original acquisition/creation/transfer history remains separate and potentially unknown.",
++    "local_original_files": "Exact pinned preexisting assets on the selected host are a condition, not free historical work.",
++    "new_local_materialization": "Any required copy into this run occurs after its new origin, with actual original and destination bytes retained.",
++    "prepared_data": "Original single T1 normalizer and prepared role bytes; copying is never called preprocessing or refitting."
++  },
++  "historical_raw_to_result_complete": false,
++  "historical_total_active_ns": null,
++  "history": {
++    "UNKNOWN_not_zero": true,
++    "Unix_spans_not_active_ns": true,
++    "inventory_exhaustiveness_not_claimed": true,
++    "nested_timers_not_added": true,
++    "not_projected_into_current_COMPLETE_rows": true,
++    "old_complete_monotonic_interval_not_invented": true,
++    "old_failures_retained": true,
++    "schema": "hepta.learn.har.a4-historical-costs.b1"
++  },
++  "included_after_origin": [
++    "argument/source/input verification",
++    "runtime owner admission",
++    "fixed asset checking and new local materialization",
++    "dependency activation and actual source loading",
++    "one independent curator label-identity child and its retention",
++    "global profile and fixed schedules",
++    "all56 units, both generations, all methods and original failures",
++    "unique E release and three distinct actual slots per unit",
++    "actual process waits, scientific validation and retention",
++    "final scientific cost/chain/result checks and serialization"
++  ],
++  "independent_curator": {
++    "charged_as": "prospective_shared_science",
++    "labels": [
++      "V1",
++      "V2",
++      "E"
++    ],
++    "learner_E_rule_unchanged": true,
++    "maximum_active_ns": 60000000000,
++    "model_Reader_native_calls": 0,
++    "returned_content": "IDs and hashes only, never labels or feature values",
++    "separate_explicit_GO_required": true,
++    "separate_process": true
++  },
++  "new_study_not_B1_resume": true,
++  "old_qualifications_to_repeat": 0,
++  "original_protocol_replaced": false,
++  "prospective_origin": {
++    "bootstrap_limit": "Only fixed standard-library measurement bootstrap precedes the origin; interpreter/h-supervisor startup is retained as measurement/history, not claimed inside the interval.",
++    "clock": "CLOCK_MONOTONIC",
++    "identity": "same original h supervisor/controller boot,startticks,time namespace,cgroup; initially raw sample later binds to actual owner",
++    "implementation": "prospective_start.capture; before argument parsing or input/source verification",
++    "no_cross_domain_timestamp_substitution": true
++  },
++  "retries": 0,
++  "schema": "hepta.learn.har.a4-accounting-contract.b2",
++  "scope_changed": "Same B1 fixed-asset prospective cost estimand; only the explicit uniform retained-output ceiling is revised for a new study.",
++  "storage_contract_sha256": "4d49d3bbad580508e3d09588780ef6dba7bc07ecc771a4d219e844def5d48e7a",
++  "unit_active_limit_ns": 1200000000000,
++  "unit_count": 56,
++  "unit_output_limit_bytes": 536870912
++}
+--- B1/protocol/STORAGE_B2.json
++++ B2/protocol/STORAGE_B2.json
+@@ -0,0 +1,54 @@
++{
++  "A2_directory_entry_limit": 131072,
++  "B1_resume_or_success_reclassification": false,
++  "base_scientific_protocol_sha256": "8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b",
++  "capacity_projection_is_not_worst_case_proof": true,
++  "counter": "Current recursive regular-file st_size within the original unit directory; not physical writes or continuous peak.",
++  "decision_timing": {
++    "prior_B1_E_model_calls": 0,
++    "prior_B1_E_released": false,
++    "prior_B1_training_and_V1_V2_executed": true,
++    "reason": "Observed retained-output failure; capacity revision only, no efficacy-driven parameter or method changes."
++  },
++  "historical_total_active_ns": null,
++  "host_admission": {
++    "consistency": "same prospective host before formal admission; observation is not reservation",
++    "minimum_available_bytes": 38654705664,
++    "shared_and_operational_reserve_bytes": 8589934592
++  },
++  "memory_limit_bytes": 2147483648,
++  "new_A2_binary_required": true,
++  "new_execution_authorized_by_this_contract": false,
++  "old_30_133_qualification_is_parent_only": true,
++  "old_cost_and_failures_preserved": true,
++  "online_compression_or_original_deletion": false,
++  "overrides": [
++    {
++      "from": 134217728,
++      "path": "resource_design_ceiling.output_bytes",
++      "to": 536870912
++    }
++  ],
++  "prior_B1_failure_sha256": "9550d9b4a7289bfa37875ca5a2692ca3b7bc1e59d0459d22d999bf1dbb1f9aea",
++  "schema": "hepta.learn.har.a4-storage-contract.b2",
++  "status": "STATIC_CANDIDATE_NOT_EXECUTION_AUTHORIZED",
++  "unchanged": [
++    "algorithms",
++    "seeds",
++    "normalizer",
++    "Q/K",
++    "25 plastic parameter domain",
++    "candidate count",
++    "thresholds",
++    "E release",
++    "1200s shared-allocation rule",
++    "2GiB",
++    "single-file caps",
++    "160MiB asset materialization total",
++    "no retries",
++    "original lease horizon"
++  ],
++  "uniform_for_all_arms_and_seeds": true,
++  "unit_active_limit_ns": 1200000000000,
++  "unit_count": 56
++}
+--- B1/references/cost/ledger_schema.py
++++ B2/references/cost/ledger_schema.py
+@@ -5,7 +5,7 @@
+         "last_row", "shuffled_credit")
+ SEEDS = tuple(range(20261223101, 20261223109))
+ UNITS = tuple(f"{arm}:{seed}" for arm in ARMS for seed in SEEDS)
+-ACTIVE_LIMIT_NS, RSS_LIMIT_BYTES, OUTPUT_LIMIT_BYTES = 1200 * 10**9, 2 * 1024**3, 128 * 1024**2
++ACTIVE_LIMIT_NS, RSS_LIMIT_BYTES, OUTPUT_LIMIT_BYTES = 1200 * 10**9, 2 * 1024**3, 512 * 1024**2
+ READER_TRAIN_LIMIT, MAX_RECORDS, MAX_INTEGER = 1024, 20000, (1 << 63) - 1
+ UNIT_STAGES = ("initial_load", "train", "validation_parent", "validation_candidate",
+                "publication", "next_use", "E_theta0", "E_adopted1", "E_adopted2", "retention")
+--- B1/source/prospective_accounting.py
++++ B2/source/prospective_accounting.py
+@@ -1,7 +1,8 @@
+-"""B1: prospective costs conditional on fixed assets; history stays unknown."""
++"""B2 retains the B1 prospective cost estimand; only aggregate storage changes."""
+ import os
+ import pathlib
+ from bindings import require, pinned, pin, decode, put, put_json
++from storage_contract import LIMIT_BYTES
+ 
+ MODE = "fixed_assets_prospective_B1"
+ HISTORY_SCHEMA = "hepta.learn.har.a4-historical-costs.b1"
+@@ -15,14 +16,16 @@
+ 
+ def contract(config, source_root):
+     require(config["accounting_mode"] == MODE, "explicit new prospective estimand")
+-    expected = pin(pathlib.Path(source_root) / "protocol/ACCOUNTING_B1.json", 65536)
+-    require(config["accounting_contract"] == expected, "original reviewed B1 extension")
++    expected = pin(pathlib.Path(source_root) / "protocol/ACCOUNTING_B2.json", 65536)
++    require(config["accounting_contract"] == expected, "original reviewed B2 storage extension under the B1 cost estimand")
+     value = decode(pinned(expected, 65536))
+     require(value["accounting_mode"] == MODE
+             and value["historical_raw_to_result_complete"] is False
+             and value["original_protocol_replaced"] is False
+-            and value["unit_count"] == 56 and value["unit_active_limit_ns"] == 1_200_000_000_000,
+-            "B1 changes the cost estimand, never methods or original limits")
++            and value["unit_count"] == 56 and value["unit_active_limit_ns"] == 1_200_000_000_000
++            and value["unit_output_limit_bytes"] == LIMIT_BYTES
++            and value["storage_contract_sha256"] == config["storage_contract"]["sha256"],
++            "B2 changes aggregate output capacity only; the B1 cost estimand and other limits remain")
+     return value
+ 
+ 
+@@ -115,9 +118,12 @@
+             "exact root-bound source and complete non-payload asset frontier")
+     require(value["decision_basis"]["curator_result"] == config["curator_result"]
+             and value["decision_basis"]["A2_qualification"] == config["a2_qualification"]
+-            and value["decision_basis"]["formal_training_or_V_E_utility_observed"] is False
++            and value["decision_basis"]["formal_training_or_V_E_utility_observed"] is True
++            and value["decision_basis"]["prior_B1_E_released"] is False
++            and value["decision_basis"]["capacity_only_revision"] is True
++            and value["decision_basis"]["prior_study_failure"] == config["prior_study_failure"]
+             and value["original_asset_creation_costs_complete"] is False,
+-            "prospective boundary declared after preparation/qualification, before utility")
++            "new capacity-only study declares the prior failed training prefix and unopened E")
+     copies = value["materializations"]
+     require(type(copies) is list and len(copies) <= len(MATERIALIZABLE),
+             "fixed bounded local materialization list")
+--- B1/source/reference_loader.py
++++ B2/source/reference_loader.py
+@@ -15,7 +15,7 @@
+     "exact_metrics": ("chain/exact_metrics.py", "9fc9329c5ea93da762056f4449731c2516bfb1ec041bd40a7715bdc099354441"),
+     "chain_records": ("chain/chain_records.py", "19963ef259f69c923ed4c6cc4527092b624e0d31b7e64eedfb1dd7bf4ed6c9c8"),
+     "chain_ledger": ("chain/chain_ledger.py", "6c7f94cb2c3f922899ede3c73e6afb5e3a534506c5ddb2c926ece693e47d8d94"),
+-    "ledger_schema": ("cost/ledger_schema.py", "a0b963d8def47bcc63c1f30f8797b0fec779787d262092d9e9c1b6552b72f5ed"),
++    "ledger_schema": ("cost/ledger_schema.py", "0bb4a45779632453e0ababf28f458ce3e97ece3f8f4fd95d032396b0cce0d89e"),
+     "cost_ledger": ("cost/cost_ledger.py", "50a11e01b34483f9d042b75f184c4a72fd991d59e786dbc0aa99ddb17c962b9b"),
+ }
+ LOADED = {}
+--- B1/source/runtime_measure.py
++++ B2/source/runtime_measure.py
+@@ -5,7 +5,7 @@
+ from bindings import require, checked_path
+ import runtime_owner
+ 
+-LIMIT_OUTPUT = 128*1024*1024
++LIMIT_OUTPUT = 512*1024*1024
+ LIMIT_MEMORY = 2*1024*1024*1024
+ 
+ def clock():
+--- B1/source/science_gate.py
++++ B2/source/science_gate.py
+@@ -2,6 +2,7 @@
+ import pathlib
+ from bindings import require, pinned, decode, read, sha, ARMS, SEEDS, PROTOCOL
+ from prospective_accounting import MODE
++from storage_contract import LIMIT_BYTES, admit as admit_storage, qualified_a2
+ 
+ def admit_sources(root, manifest_pin):
+     root = pathlib.Path(root)
+@@ -27,8 +28,9 @@
+     go = decode(pinned(go_pin,65536))
+     manifest_pin = config["source_manifest"]
+     admit_sources(source_root,manifest_pin)
++    admit_storage(config, source_root)
+     units = [f"{arm}:{seed}" for arm in ARMS for seed in SEEDS]
+-    require(config["schema"] == "hepta.learn.har.a4-execution-inputs.b1"
++    require(config["schema"] == "hepta.learn.har.a4-execution-inputs.b2"
+             and config["protocol_sha256"] == PROTOCOL and config["unit_order"] == units
+             and config["learning_generations"] == [1,2]
+             and config["normalizer_shared_across_all_units"] is True
+@@ -37,19 +39,21 @@
+                                                "prior_shared_science_receipts",
+                                                "prior_engineering_receipts")),
+             "original entire study denominator and shared preprocessing")
+-    require(go["schema"] == "hepta.learn.har.a4-execution-go.b1"
++    require(go["schema"] == "hepta.learn.har.a4-execution-go.b2"
+             and go["status"] == "GO" and go["stage"] == "fixed_har_study"
+             and go["source_manifest_sha256"] == manifest_pin["sha256"]
+             and go["execution_inputs_sha256"] == config_pin["sha256"]
+             and go["protocol_sha256"] == PROTOCOL and go["unit_order"] == units
+             and go["unit_active_limit_ns"] == 1_200_000_000_000
+-            and go["unit_output_limit_bytes"] == 128*1024*1024
++            and go["unit_output_limit_bytes"] == LIMIT_BYTES
+             and go["memory_limit_bytes"] == 2*1024*1024*1024
+             and go["training_reader_limit_per_generation"] == 1024
+             and go["automatic_retries"] == 0
+             and go["E_release_requires_all112_original_terminals"] is True
+             and go["accounting_mode"] == MODE
+             and go["accounting_contract"] == config["accounting_contract"]
++            and go["storage_contract"] == config["storage_contract"]
++            and go["prior_study_failure"] == config["prior_study_failure"]
+             and go["frozen_asset_manifest"] == config["frozen_asset_manifest"]
+             and go["historical_cost_inventory"] == config["historical_cost_inventory"]
+             and go["historical_raw_to_result_cost_complete"] is False
+@@ -59,14 +63,7 @@
+ 
+ def admit_study(config_pin, go_pin, source_root):
+     config = admit_study_header(config_pin, go_pin, source_root)
+-    q = decode(pinned(config["a2_qualification"],1048576))
+-    require(q["status"] == "PASS" and q["original_child"]["returncode"] == 0
+-            and q["original_result"]["confirmed_reader_calls_from_original_checked_artifacts"] == 133
+-            and q["original_result"]["phase_checks_completed"] == 30
+-            and q["original_terminal_deadline_gate"]["status"] == "PASS"
+-            and q["source_manifest_sha256"] == config["a2_source_manifest"]["sha256"]
+-            and q["binary_sha256"] == config["a2_binary"]["sha256"],
+-            "actual complete qualified A2 source/binary, never inherit V7/V8 failure")
++    qualified_a2(config)
+     return config
+ 
+ def admit_native(dispatch_pin, source_root):
+--- B1/source/storage_contract.py
++++ B2/source/storage_contract.py
+@@ -0,0 +1,79 @@
++"""Explicit B2 aggregate-retention extension; no model work or run authority."""
++import pathlib
++from bindings import require, pin, pinned, decode, PROTOCOL
++
++LIMIT_BYTES = 512 * 1024 * 1024
++OLD_LIMIT_BYTES = 128 * 1024 * 1024
++OLD_SOURCE = "460ca447d95612183d20856a9cc3cdbf535243f692a26c6ceb354ac149b6925d"
++OLD_BINARY = "f447a5078ee05e42913efdf10d8a500a5528b035a84e3c5ab8953106eb34bf3e"
++OLD_QUALIFICATION = "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad"
++OLD_FAILURE = "9550d9b4a7289bfa37875ca5a2692ca3b7bc1e59d0459d22d999bf1dbb1f9aea"
++
++
++def admit(config, source_root):
++    original = pin(pathlib.Path(source_root) / "protocol/STORAGE_B2.json", 65536)
++    require(config["storage_contract"] == original, "exact separately reviewed B2 capacity extension")
++    value = decode(pinned(original, 65536))
++    require(value["schema"] == "hepta.learn.har.a4-storage-contract.b2"
++            and value["base_scientific_protocol_sha256"] == PROTOCOL
++            and value["overrides"] == [{"path": "resource_design_ceiling.output_bytes",
++                                       "from": OLD_LIMIT_BYTES, "to": LIMIT_BYTES}]
++            and value["unit_count"] == 56
++            and value["uniform_for_all_arms_and_seeds"] is True
++            and value["unit_active_limit_ns"] == 1_200_000_000_000
++            and value["memory_limit_bytes"] == 2 * 1024**3
++            and value["A2_directory_entry_limit"] == 131072
++            and value["online_compression_or_original_deletion"] is False
++            and value["B1_resume_or_success_reclassification"] is False,
++            "only declared uniform aggregate capacity changes")
++    failure = config["prior_study_failure"]
++    require(failure["sha256"] == OLD_FAILURE, "original B1 failed controller remains in lineage")
++    pinned(failure, 65536)
++    return value
++
++
++def qualified_a2(config):
++    q = decode(pinned(config["a2_qualification"], 1048576))
++    require(q["schema"] == "hepta.research.har.a2-capacity-wrapper.b2"
++            and q["status"] == "PASS"
++            and q["source_manifest_sha256"] == config["a2_source_manifest"]["sha256"]
++            and q["binary_sha256"] == config["a2_binary"]["sha256"]
++            and q["original_child"]["returncode"] == 0
++            and q["original_terminal_deadline_gate"]["status"] == "PASS",
++            "new actual B2 source/binary and its own finite qualification")
++    parent_pin = q["parent_qualification"]
++    require(parent_pin["sha256"] == OLD_QUALIFICATION, "unaltered original V9 qualification")
++    parent = decode(pinned(parent_pin, 1048576))
++    require(parent["status"] == "PASS" and parent["original_child"]["returncode"] == 0
++            and parent["original_result"]["confirmed_reader_calls_from_original_checked_artifacts"] == 133
++            and parent["original_result"]["phase_checks_completed"] == 30
++            and parent["source_manifest_sha256"] == OLD_SOURCE
++            and parent["binary_sha256"] == OLD_BINARY
++            and parent["original_terminal_deadline_gate"]["status"] == "PASS",
++            "the old 30/133 remains a parent result, never renamed as a new execution")
++    lineage = q["source_lineage"]
++    require(lineage["status"] == "PASS"
++            and lineage["parent_source_manifest_sha256"] == OLD_SOURCE
++            and lineage["parent_binary_sha256"] == OLD_BINARY
++            and lineage["candidate_source_manifest_sha256"] == config["a2_source_manifest"]["sha256"]
++            and lineage["candidate_binary_sha256"] == config["a2_binary"]["sha256"]
++            and lineage["changed_rust_paths"] == [
++                "source/codex-rs/hepta-agentd/examples/learn_r1_a2/contract.rs"]
++            and lineage["unchanged_rust_files"] == 17
++            and lineage["unchanged_product_reference_files"] == 58
++            and lineage["literal_replacement"] == {
++                "from": "pub const MAX_OUTPUT: u64 = 128 * 1024 * 1024;",
++                "to": "pub const MAX_OUTPUT: u64 = 512 * 1024 * 1024;"},
++            "full source delta is the declared capacity constant only")
++    result = q["original_result"]
++    require(result["status"] == "PASS" and result["actual_a2_child_attempts"] == 6
++            and result["actual_successful_invocations"] == 2
++            and result["actual_expected_refusals"] == 4
++            and result["actual_reader_calls"] == 17
++            and result["actual_native_calls"] == 0
++            and result["unknown_reader_upper"] == 0
++            and result["original_v9_qualification_reexecuted"] is False
++            and result["official_data_rows"] == 0
++            and result["python_capacity_status"] == "PASS",
++            "fixed new capacity roster, actual retained results and no hidden retry")
++    return q

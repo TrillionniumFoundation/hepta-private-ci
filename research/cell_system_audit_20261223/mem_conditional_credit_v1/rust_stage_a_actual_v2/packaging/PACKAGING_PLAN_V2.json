@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.research.mem-direct-success-final-packaging-plan.v2",
+  "state": "FROZEN_NOT_EXECUTED_ROOT_DISPATCH_ONLY",
+  "request": {
+    "host": "pocket4",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/success-package-v2/package_stage_a_final_v2.py",
+      "--binding",
+      "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/success-package-v2/PACKAGE_BINDING_V2.json",
+      "--binding-sha256",
+      "e4526883a720f983cf1588227c0d9a9195dcecd587a9bb5f85f6dd68f551cae8"
+    ],
+    "cwd": "/home/alex/work",
+    "idempotency_key": "cell-fcf2-mem-direct-stage-a-success-final-package-20261224-v2",
+    "timeout_seconds": 240,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "script": {
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/success-package-v2/package_stage_a_final_v2.py",
+    "bytes": 19712,
+    "sha256": "872c606e91566f58284b2f4955ce6e2b0ba2d7749a48f2b7d22938512bd19116"
+  },
+  "binding": {
+    "path": "/home/alex/work/cell-fcf2-mem-direct-adapter-tests-20261224-v1/success-package-v2/PACKAGE_BINDING_V2.json",
+    "bytes": 5904,
+    "sha256": "e4526883a720f983cf1588227c0d9a9195dcecd587a9bb5f85f6dd68f551cae8"
+  },
+  "read_scope": "Only retained test evidence, failed metadata-collector partial evidence, finalization snapshots/receipts/diffs, frozen related source plans and the eight specifically bound terminal job directories. No current worktree, target, JUnit, Git objects/refs, formal study or E files.",
+  "payload_limits": {
+    "total_members": 4096,
+    "one_file_bytes": 67108864,
+    "total_original_bytes": 268435456,
+    "part_bytes": 524288,
+    "internal_seconds": 180
+  },
+  "disk_requirement": "Before publication, require free bytes >= 3 * actual original input file bytes +128MiB. Archive/parts and generated indices are new files; never delete/compact originals.",
+  "archive_output": "/home/alex/work/cell-fcf2-mem-direct-stage-a-success-delivery-20261224-v2/STAGE_A_SUCCESS_AND_FINAL_V2.tar.gz",
+  "small_transfer_index": "/home/alex/work/cell-fcf2-mem-direct-stage-a-success-delivery-20261224-v2/TRANSFER_INDEX_V2.json",
+  "first_failure_reference_only": {
+    "path": "/home/alex/work/cell-fcf2-mem-direct-stage-a-failure-delivery-20261224-v1/STAGE_A_COMPILE_FAILURE_V1.tar.gz",
+    "bytes": 4476006,
+    "sha256": "f97b7f6e4f3a1df603e401927f46d40a3bd37d436ba457cbaf649fb15555254a"
+  },
+  "preserved_stage_facts": {
+    "unique_original_tests": 583,
+    "six_new_tests_are_a_subset": true,
+    "whole_original_suite_contains_numerical_regressions": true,
+    "failed_metadata_collector_exit": 1,
+    "post_fix_scope_observer_exit": 1,
+    "original_fix_exit": 0,
+    "restoration_and_fmt_exit": 0,
+    "no_after_fmt_tests": true,
+    "final_bytes_not_claimed_recompiled": true
+  },
+  "scope_history_note": "Any Stage B composition plan present in the retained finalization metadata is historical planning text. The archive is not evidence for any later Stage B test/preparation run.",
+  "validation": [
+    "All eight bound authoritative h terminal records agree with original request/nonce/exit and complete durable output.",
+    "Final observation clean and actual retained final12 match bound final manifest; original583 source revision remains separate from request digest.",
+    "All included files are regular single-link and all directory frontiers are bounded; hash before, full archive readback and hash after.",
+    "Every tar member has an exact original/generated pin; no missing/duplicate/extra member. Every original directory frontier must remain unchanged during packaging.",
+    "Parts <=512KiB concatenate exactly to whole archive hash; output is create-only; root requires authoritative packaging exit0 and no PACKAGE_FAILURE."
+  ],
+  "cost_rule": "Engineering packaging observed monotonic interval is separate. Original supervisor/Nextest/phase durations are nested and never added. Missing CPU/whole monotonic measurements remain null. Final index/transfer write overhead remains explicitly unmeasured.",
+  "source_mutations_or_build_test_native_science_calls": 0,
+  "git_operations": 0,
+  "one_attempt_no_automatic_retry": true
+}

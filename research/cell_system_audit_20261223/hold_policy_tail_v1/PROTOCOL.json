@@ -1,0 +1,273 @@
+{
+  "schema": "hepta.hold-policy-tail.protocol.v1",
+  "status": "prepared before first qualification; root source review required",
+  "scope": "Fixed legal HOLD policy after root action under declared passive model; at most eight tags, not general infinite planning",
+  "constants": {
+    "discounts": [
+      "0",
+      "1/2",
+      "9/10",
+      "99/100"
+    ],
+    "costs": [
+      "0",
+      "41943/4194304",
+      "1"
+    ],
+    "masses": [
+      "1",
+      "1/17",
+      "1/1152921504606846976"
+    ],
+    "near_discounts": [
+      "1/1048576",
+      "1048575/1048576"
+    ],
+    "expansions": [
+      0,
+      1,
+      4,
+      13
+    ],
+    "epsilons": [
+      "1/100",
+      "1"
+    ],
+    "total_work_budgets": [
+      128,
+      256,
+      512,
+      2048,
+      1000000
+    ]
+  },
+  "hold_cases": [
+    "write_reset",
+    "hidden_same_observation",
+    "initially_absent_reachable_tags",
+    "eight_signed_cycle_tags",
+    "max_scale_reset",
+    "unreachable_declared_classes"
+  ],
+  "optimum_fixtures": [
+    "aligned_zero",
+    "opposite_pair",
+    "empty_actual",
+    "hidden_pair_mixture"
+  ],
+  "groups": {
+    "hold_grid": {
+      "calls": 288,
+      "axes": "6 mechanisms x 4 discounts x 3 costs x (3 positive masses + zero)"
+    },
+    "hold_near": {
+      "calls": 12,
+      "axes": "6 mechanisms x 2 near-endpoint discounts",
+      "cost": "41943/4194304",
+      "mass": "1"
+    },
+    "hold_variant": {
+      "pairs": 6,
+      "calls": 12,
+      "discount": "9/10",
+      "cost": "41943/4194304",
+      "mass": "1",
+      "change": "observation=(observation+7)%16 and edge order reversed"
+    },
+    "hold_reference": {
+      "calls": 90,
+      "grid": 72,
+      "near": 12,
+      "variant": 6,
+      "max_full_states": 48,
+      "method": "Literal ideal Memory triples; forward elimination/back substitution; no production transition/loss or moment equations"
+    },
+    "optimum_reference": {
+      "calls": 48,
+      "states": [
+        2,
+        3,
+        2,
+        4
+      ],
+      "policies": [
+        9,
+        27,
+        9,
+        81
+      ],
+      "total_stationary_policies": 1512,
+      "scope": "Pinned four static-belief/fixed-visible-input fixtures only"
+    },
+    "adapter_prefix": {
+      "calls": 1728,
+      "axes": "48 optimum cases x h0/1/2 x 3 positive masses x expansions0/1/4/13",
+      "epsilon": "0"
+    },
+    "adapter_epsilon": {
+      "calls": 864,
+      "axes": "48 optimum cases x h0/1/2 x 3 positive masses x epsilon1/100,1",
+      "expansions": 13
+    },
+    "adapter_zero": {
+      "calls": 144,
+      "axes": "48 optimum cases x h0/1/2",
+      "mass": "0",
+      "expansions": 13
+    },
+    "adapter_storage": {
+      "calls": 12,
+      "fixture": 3,
+      "discount": "1/2",
+      "cost": "1",
+      "horizon": 2,
+      "masses": "all 3 positive",
+      "nodes": [
+        1,
+        2,
+        4,
+        12
+      ],
+      "expansions": 13,
+      "expected_stop": "storage_limit"
+    },
+    "equal_total_budget": {
+      "pairs": 20,
+      "attempts": 40,
+      "axes": "4 optimum fixtures x 5 total work budgets; generic and HOLD each",
+      "discount": "99/100",
+      "cost": "41943/4194304",
+      "horizon": 2,
+      "mass": "1",
+      "epsilon": "0",
+      "expansions": 13,
+      "max_nodes": 100000,
+      "retain": "full result or BudgetExceeded; no dominance/speedup assertion"
+    },
+    "rejections": {
+      "cases": 37,
+      "hold": 24,
+      "adapter": 13,
+      "expected": "exact ValueError or BudgetExceeded per named frozen source"
+    }
+  },
+  "expected_completed_counts": {
+    "hold_oracle_cases": 90,
+    "hold_calls": 312,
+    "hold_grid_calls": 288,
+    "hold_near_calls": 12,
+    "hold_variant_calls": 12,
+    "hold_variant_pairs": 6,
+    "hold_mass_comparisons": 216,
+    "optimum_oracle_cases": 48,
+    "stationary_policies": 1512,
+    "adapter_calls": 2748,
+    "adapter_prefix_calls": 1728,
+    "adapter_epsilon_calls": 864,
+    "adapter_zero_calls": 144,
+    "adapter_storage_calls": 12,
+    "prefix_comparisons": 1296,
+    "mass_comparisons": 1152,
+    "horizon_comparisons": 288,
+    "equal_budget_pairs": 20,
+    "equal_budget_attempts": 40,
+    "rejection_cases": 37,
+    "record_rows": 3261
+  },
+  "rejection_names": [
+    "hold.gamma_one",
+    "hold.gamma_one_zero_cost",
+    "hold.gamma_one_zero_mass",
+    "hold.gamma_float",
+    "hold.gamma_negative",
+    "hold.gamma_above_one",
+    "hold.cost_float",
+    "hold.cost_negative",
+    "hold.cost_above_one",
+    "hold.mass_negative",
+    "hold.mass_above_one",
+    "hold.mass_float",
+    "hold.payload_boolean",
+    "hold.payload_outside_scale",
+    "hold.memory_outside_scale",
+    "hold.belief_scale_mismatch",
+    "hold.belief_tag_absent",
+    "hold.work_zero",
+    "hold.work_boolean",
+    "hold.work_one",
+    "hold.work_above_limit",
+    "hold.input_bits",
+    "hold.derived_coefficient_bits",
+    "hold.near_one_derived_bits",
+    "adapter.gamma_one_zero_mass",
+    "adapter.horizon_boolean",
+    "adapter.horizon_above_two",
+    "adapter.epsilon_float",
+    "adapter.epsilon_negative",
+    "adapter.epsilon_above_one",
+    "adapter.expansions_boolean",
+    "adapter.expansions_negative",
+    "adapter.nodes_zero",
+    "adapter.nodes_boolean",
+    "adapter.work_reserve_only",
+    "adapter.work_one_after_reserve",
+    "adapter.derived_bits"
+  ],
+  "budgets": {
+    "default_max_work": 1000000,
+    "max_nodes": 100000,
+    "checked_bits": 4096,
+    "new_post_reserve": 64,
+    "static_post_work_expectation": {
+      "exact": 18,
+      "nonexact": 21,
+      "formal_zero": 0
+    },
+    "observations": "Runtime post_work_0/18/21 counters remain distinct from these static expectations",
+    "shared": "actual HOLD work + retained generic work + actual post work <= one max_work",
+    "limits": "Explicit logical counters/checkpoints only, not all Python operations, Fraction temporaries, CPU, wall time or RAM"
+  },
+  "mathematical_contract": {
+    "time_zero": "Current ideal belief is used before next external edge; root action changes only actual Memory",
+    "policy": "Actual state stays fixed after root; ideal external dynamics continue",
+    "kernel": "Passive conditional on tag; paired validity; separable quadratic/validity loss",
+    "orientation": "target rows/source columns; all declared tags; signed W1",
+    "systems": "T:1 RHS, H:3 RHS, H+W0:2 RHS",
+    "root_cost": "queryloss(Z)+2c/5*sum(Zw)+root_mass*c*(calls-2)/5; no gamma on root correction",
+    "interval": "same generic lower, min(generic upper,HOLD cost), recompute decision",
+    "tie": "strict against earlier candidate, non-strict against later",
+    "zero": "formal zero only, no real action authorization",
+    "gamma_one": "reject even when mass/cost zero",
+    "unresolved": "action=None; recurring diagnostic conditional on same correct model and uniform certificate at every actual chosen step"
+  },
+  "source_files": [
+    "hold_policy.py",
+    "hold_discounted.py",
+    "qualification_cases.py",
+    "qualify.py",
+    "PROTOCOL.json",
+    "THEORY_ZH.md",
+    "REFERENCE_PINS.json"
+  ],
+  "outputs": [
+    "START.json",
+    "PROTOCOL_AT_START.json",
+    "SOURCE_MANIFEST_AT_START.json",
+    "SOURCE_AT_START.json",
+    "REFERENCES_AT_START.json",
+    "SOURCE_AT_END.json",
+    "REFERENCES_AT_END.json",
+    "CASE_RECORDS.jsonl.gz",
+    "PROGRESS.json",
+    "RESULT.json"
+  ],
+  "failure_policy": "Fresh output only, no -O. Preserve ordinary failure traceback, active params, last returned result, flushed raw rows and source checks; no retry/tuning/budget increase/approximation/overwrite. External termination can leave incomplete evidence and is not PASS.",
+  "run_command": "python3 -B qualify.py --output NEW_DIRECTORY",
+  "qualification_executions_before_freeze": 0,
+  "new_D_E_reads": 0,
+  "new_training": 0,
+  "native_calls": 0,
+  "owner_calls": 0,
+  "speedup_claim": false,
+  "pre_execution_revision": "V2 corrects only three aggregate arithmetic counts; original loop, cases, reference and implementation unchanged; zero executions before revision"
+}

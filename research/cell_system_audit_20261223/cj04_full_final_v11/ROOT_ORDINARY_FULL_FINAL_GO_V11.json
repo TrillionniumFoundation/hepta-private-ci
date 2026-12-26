@@ -1,0 +1,75 @@
+{
+  "aggregate_wall_budget_ms": 7200000,
+  "allowed_stages": [
+    "ordinary-v11-full"
+  ],
+  "automatic_retry": false,
+  "cancelled_full_diagnosis": {
+    "bytes": 11502,
+    "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_FULL_CANCEL_DIAGNOSIS_V7/RESULT.json",
+    "sha256": "25e7850608cbb2ffffaa59e9eada44c497e9421aa0919c3f133ec92d2a4fc020"
+  },
+  "composition_manifest_sha256": "44214d280d7fe6037d2acf4e53d2d341733d6d44ce02b90ac21b7b3ede6b357d",
+  "contract_sha256": "d0419a05b9044afb503459bf316275fb7b1c1e03032b0bba2f80821fc9bec925",
+  "interphase_wait_charged": true,
+  "last_attempt_for_original_session": true,
+  "last_cancelled_full_diagnosis": {
+    "bytes": 14782,
+    "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_FULL_CANCEL_DIAGNOSIS_V9_R2/RESULT.json",
+    "sha256": "5250281efcbd22c8985aa751dd8d5e298ab41be3f5d05474ff4eddce31399477"
+  },
+  "original_cancelled_charge_ms": 1034014,
+  "original_deadline_monotonic_ns": 1606249480746203,
+  "original_session": {
+    "bytes": 709,
+    "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_PHASED_V7/SESSION.json",
+    "sha256": "f9e83e89b9f21d5daf0b48c8bc7aa95c3046e16490800c5964f180430edd44b4"
+  },
+  "original_session_initial_remaining_wall_budget_ms": 6165986,
+  "predecessor": {
+    "job_id": "1a2a593764d-d253-17153",
+    "result": {
+      "bytes": 4579,
+      "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-v7-agentd/RESULT.json",
+      "sha256": "917570b52c8aa427ef2425485fe1ec057fe731cca9ddc7eb93213c84b02693cb"
+    },
+    "runtime": {
+      "exit.json": {
+        "bytes": 497,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a593764d-d253-17153/exit.json",
+        "sha256": "45edec5ed459171c6c9fe0975bf85478be82321ca2fad0b48c974e41a80bb491"
+      },
+      "exit.witness.json": {
+        "bytes": 208,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a593764d-d253-17153/exit.witness.json",
+        "sha256": "96d22092365e1c9d4405c6d66f2d2fae62e8efea573a9eed2d11d01a2d6f9587"
+      },
+      "request.json": {
+        "bytes": 1267,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a593764d-d253-17153/request.json",
+        "sha256": "8ec4d63167b069415020dc65a0e7961d9dce78dfcd0e3f27e1c4dfdc925d27fa"
+      },
+      "started.json": {
+        "bytes": 333,
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a593764d-d253-17153/started.json",
+        "sha256": "bc4acf9a1654742c933410a263a77c2637fc8a1bfda57172a26d05e60b221186"
+      }
+    },
+    "runtime_request_digest": "c2e8c050ef7b2687f342354c5fc8364c511853a3b1b3e59e559a623214df5939"
+  },
+  "prepared_entries_sha256": "e1b4166b4cadcf665b43c5f61303c02f493ed1582419c4c65e491cd02cd51a51",
+  "process_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 8589934592,
+    "nice": 5,
+    "timeout_seconds": 6166
+  },
+  "request_sha256": "ce8844c6839e6448265c887c9b75c5e5fde999fa0930903ac91adee136781c00",
+  "revision": 11,
+  "root_review": "Root read the complete 11212-byte V11 driver and its full V9 diff, contract, manifest, required GO and launch plan. Root original read-only job 1a2a5cbd1ae-d253-1757b exited 0; its 8051-byte output independently confirms the unchanged 18 helpers and 261 static-input prefix, with only one new driver, six appended original records, revision/stage and last-interruption binding. Root separately read the fourth cancellation runtime records and complete R2 diagnosis; original zero full tests, source identity, no residual and diagnostic FAIL remain. Original V9 SharedDeadline/body remain unchanged. The earlier deadline always wins; no new deadline may be established.",
+  "schema": "hepta.cj04.root-stage-go.v3",
+  "scope": "One final exact combined full invocation within the unchanged original SESSION; four original cancelled attempts remain failed. No individual targeted, native, fix, fmt, fresh session or automatic retry.",
+  "source_manifest_sha256": "20e05120ab613718f9ea70c9c8bb65b402f616cbb82b0615ea518f2a3691a07d",
+  "status": "GO",
+  "tests_after_fix_fmt": 0
+}

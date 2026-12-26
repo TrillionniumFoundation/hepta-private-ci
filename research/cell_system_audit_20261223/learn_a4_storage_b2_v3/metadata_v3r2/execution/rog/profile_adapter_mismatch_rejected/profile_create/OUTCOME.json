@@ -1,0 +1,7 @@
+{
+  "ended_ns": 1616773078140875,
+  "kind": "EXCEPTION",
+  "message": "actual frozen FeatureBatch constructor source",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3r2-20261223/metadata_runtime.py\", line 134, in call\n    value = operation()\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-b2-identity-metadata-v3r2-20261223/identity_cases.py\", line 42, in <lambda>\n    lambda: profile_artifacts.create(destination, **parameters), expected)\n            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v3/source/profile_artifacts.py\", line 46, in create\n    require(features in candidates and\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            encoding_files[\"adapter\"][\"sha256\"] == candidates[features][\"sha256\"],\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            \"actual frozen FeatureBatch constructor source\")\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/hepta-cell-fcf2-learn-a4-storage-b2-static-20261223-v3/source/bindings.py\", line 24, in require\n    raise ValueError(message)\nValueError: actual frozen FeatureBatch constructor source\n",
+  "type": "ValueError"
+}

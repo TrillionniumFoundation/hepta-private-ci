@@ -1,0 +1,33 @@
+{
+  "V8_original_counts": {
+    "checked_train_reader": 32,
+    "dataset": 0,
+    "native": 0,
+    "owned_complete_rows": 0,
+    "owned_original_begins": 1,
+    "owned_reader_exact": null,
+    "owned_reader_unknown_upper": 1,
+    "owned_unattempted": 63,
+    "training_updates": 0
+  },
+  "actual_canonical_rejection_label": "Cell managed worker context",
+  "actual_digest": "ecbdbb0abf229a64265c6d82e8357a40a1e834a2d7abe7de6e3fe332defa944a",
+  "do_not_infer_zero_from_source_branch": true,
+  "explanation": "The real managed execution token requires RuntimeFlavor::MultiThread; the research caller constructed CurrentThread. This is a research integration error, not a requested relaxation of production checks.",
+  "new_model_or_native_calls": 0,
+  "old_source_or_results_modified": false,
+  "original_production": {
+    "bytes": 2960,
+    "path": "/home/alex/work/cell-fcf2-learn-a2-owner-v8-20261223/codex-rs/hepta-agentd/src/intelligence_cell_execution.rs",
+    "sha256": "e9463408a7182a294bca8f94c1bd891d0879007f85ac36c1ebf8be4bc0e02d56"
+  },
+  "original_research_caller": {
+    "bytes": 5624,
+    "path": "/home/alex/work/cell-fcf2-learn-a2-static-v8-20261223/source/codex-rs/hepta-agentd/examples/learn_r1_a2/driver.rs",
+    "sha256": "2139e5f3156db3ccc8584ec924329c8d34ae52776c406decd0a854e96c6283fe"
+  },
+  "proposed_minimal_new_source": "Research driver only: new_multi_thread plus worker_threads(1), retaining max_blocking_threads(1), original deadlines, original future/permit lifetime and all old admission checks.",
+  "schema": "hepta.research.har.a2-failure-diagnosis.v8",
+  "secondary_failure": "The wrapper's missing terminal gate follows child failure; it is not the canonical root cause.",
+  "status": "SOURCE_AND_ORIGINAL_EVIDENCE_ONLY_NO_NEW_EXECUTION"
+}

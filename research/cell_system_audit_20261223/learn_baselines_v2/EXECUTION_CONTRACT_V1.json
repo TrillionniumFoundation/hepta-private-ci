@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.learn.baselines.synthetic-execution-contract.v1",
+  "status": "FROZEN_PROPOSAL_REQUIRES_ROOT_EXECUTION_GO",
+  "source_root": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2",
+  "source_manifest": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/QUALIFICATION_SOURCE_MANIFEST_V2.json",
+  "execution_go": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/ROOT_QUALIFICATION_GO_V2.json",
+  "output": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/qualification-v2",
+  "source_version": "BASELINES_QUALIFICATION_V2",
+  "host": "rog",
+  "command": {
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/run_qualification_v1.py",
+      "--source-manifest",
+      "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/QUALIFICATION_SOURCE_MANIFEST_V2.json",
+      "--execution-go",
+      "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/ROOT_QUALIFICATION_GO_V2.json",
+      "--output",
+      "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/qualification-v2"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1"
+  },
+  "idempotency_key": "cell-fcf2-baselines34-qualification-v2",
+  "outer_limits": {
+    "timeout_seconds": 180,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "process_limits": {
+    "cpu_soft_seconds": 120,
+    "cpu_hard_seconds": 125,
+    "file_bytes": 8388608,
+    "core_bytes": 0,
+    "address_space_limit_installed": false
+  },
+  "environment": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "expected_counts": {
+    "named_cases": 34,
+    "autograd_grad_returns": 8,
+    "bvls_returns": 5,
+    "pure_gates": 9,
+    "input_refusals": 12,
+    "call_journal_events": 42
+  },
+  "old_eight_source_manifest_sha256": "8bf6d6b18bddea9bf53b56d9dcb9020209d67e2b47b9549c771071d33b6b58ec",
+  "case_plan_sha256": "5d7f9a0c4b4e144708b5e63b7720d4798e6bf1ff31b1d18b76ce08e1da81b53f",
+  "dependency_lock_sha256": "878fb1721785cc0417ccbaac78d70396dcb2e02eca50f933a63b441d1bdda1c7",
+  "actual_counts_before_execution": {
+    "package_imports": 0,
+    "numerical_package_calls": 0,
+    "reader": 0,
+    "hia_f0": 0,
+    "uci_records": 0,
+    "task_training": 0
+  },
+  "permitted_scope": "Only the fixed 34 artificial cases and independent reference work; no A1 continuation, HAR access, Reader execution, training or parameter adoption.",
+  "failure_policy": "First unexpected failure stops; retain raw input/intent/return and partial output. No retry, seed change, solver fallback or new case.",
+  "runtime_native_scope": "Record actual mapped shared objects after import and at end. Original package/wheel bytes must remain equal. Freeze resulting OS/BLAS identities separately before any HAR job.",
+  "go_required_fields": {
+    "schema": "hepta.learn.baselines.synthetic-execution-go.v1",
+    "status": "GO",
+    "source_version": "BASELINES_QUALIFICATION_V2",
+    "source_manifest_sha256": "actual new manifest SHA to be written by root",
+    "execution_contract_sha256": "actual this file SHA to be written by root",
+    "expected_counts": "must equal this contract",
+    "output": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/qualification-v2",
+    "automatic_retry": false,
+    "public_data_reads": 0,
+    "task_training_runs": 0,
+    "reader_calls": 0,
+    "hia_f0_calls": 0,
+    "a1_third_reader_build": false
+  },
+  "prior_frozen_15_source_manifest_sha256": "73030877cec2c4226cddc4c837810084173b8f7ea638bfdb20b12314afe09216"
+}

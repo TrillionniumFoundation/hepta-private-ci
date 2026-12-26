@@ -1,0 +1,392 @@
+{
+  "argv": [
+    "/home/qian-qi/hepta-cell-fcf2-joint-mixture-20261223-v1/local-qualification-v1/payload/source/verify_native.py",
+    "--build",
+    "/home/qian-qi/hepta-cell-fcf2-joint-mixture-20261223-v1/local-qualification-v1/payload/build",
+    "--baseline",
+    "/home/qian-qi/hepta-cell-fcf2-joint-mixture-20261223-v1/local-qualification-v1/payload/baseline",
+    "--output",
+    "/home/qian-qi/hepta-cell-fcf2-joint-mixture-20261223-v1/local-qualification-v1/capture/qualification"
+  ],
+  "calls_by_library": {
+    "mixture": 3930,
+    "single": 1905
+  },
+  "case_counts": {
+    "mixture:boundary": 2025,
+    "mixture:path": 1583,
+    "mixture:random": 256,
+    "mixture:reject": 66,
+    "single:path": 1905
+  },
+  "ctypes_call_wall_ns": 4044023,
+  "ctypes_wall_ns_by_library": {
+    "mixture": 2920763,
+    "single": 1123260
+  },
+  "declared_abi_bytes": {
+    "mixture": {
+      "input": 128,
+      "output": 96,
+      "workspace": 0
+    },
+    "single": {
+      "input": 64,
+      "output": 32,
+      "workspace": 0
+    }
+  },
+  "library_sha256": {
+    "mixture": "cdebb722cb80280672b564a079bf1d89e1ef823eb20c527f09db7e975c90448a",
+    "single": "0836437e8232a774be2215215ea2d65f058c8044f580372d24f6edc41f74e611"
+  },
+  "memory_scope": "logical ABI only; stack/registers/loader/Python not inferred",
+  "model_or_T_C_S_D_E_reads": 0,
+  "native_calls": 5835,
+  "path_scope": "fixed constructive mathematics, not Hepta benefit or independent E",
+  "paths": [
+    {
+      "horizon": 1280,
+      "label": "positive-volatile",
+      "original_period": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            881,
+            2269959813,
+            1,
+            56196,
+            1171870965,
+            785015121,
+            176228543,
+            60532962,
+            32734957,
+            23592671,
+            19928398
+          ],
+          "reached": 1,
+          "steps": 881
+        },
+        "single": {
+          "final_state": [
+            1,
+            1280,
+            2987,
+            0
+          ],
+          "reached": 0,
+          "steps": 1280
+        }
+      }
+    },
+    {
+      "horizon": 256,
+      "label": "negative-volatile",
+      "original_period": [
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            256,
+            65587741,
+            0,
+            0,
+            109505,
+            2263835,
+            6991568,
+            11175550,
+            13800395,
+            15245895,
+            16000993
+          ],
+          "reached": 0,
+          "steps": 256
+        },
+        "single": {
+          "final_state": [
+            1,
+            256,
+            0,
+            0
+          ],
+          "reached": 0,
+          "steps": 256
+        }
+      }
+    },
+    {
+      "horizon": 256,
+      "label": "zero-alternating",
+      "original_period": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            256,
+            93630671,
+            0,
+            4325,
+            2234932,
+            10165850,
+            14804822,
+            16260854,
+            16646540,
+            16744448,
+            16768900
+          ],
+          "reached": 0,
+          "steps": 256
+        },
+        "single": {
+          "final_state": [
+            1,
+            256,
+            4325,
+            0
+          ],
+          "reached": 0,
+          "steps": 256
+        }
+      }
+    },
+    {
+      "horizon": 256,
+      "label": "positive-constant",
+      "original_period": [
+        [
+          1,
+          10
+        ]
+      ],
+      "results": {
+        "mixture": {
+          "final_state": [
+            1,
+            190,
+            2169566236,
+            1,
+            1829160926,
+            177735432,
+            54806904,
+            30351091,
+            22570772,
+            19460636,
+            18069288,
+            17411187
+          ],
+          "reached": 1,
+          "steps": 190
+        },
+        "single": {
+          "final_state": [
+            1,
+            113,
+            268435456,
+            1
+          ],
+          "reached": 1,
+          "steps": 113
+        }
+      }
+    }
+  ],
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "probability_reference_vector_transitions": 69328,
+  "probability_tree_nodes": 69628,
+  "probability_tree_wall_ns": 1613901712,
+  "process_cpu_ns": 1825767069,
+  "production_selection_or_owner_calls": 0,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.joint-mixture.qualification.v1",
+  "scope": "fixed integer mixture and constructive paths; no Hepta gain, E or RSI result",
+  "source_files": {
+    "CONTRACT_ZH.md": "092fa9b20ecb58bf98943b4a7434cb52cdfaddaa100639423a9550eb96489456",
+    "PROTOCOL.json": "206128854aa302e02b02e34fe0093735946dbd28d1f16cb62fa4596398dfeecc",
+    "SOURCE_PINS.json": "3d888aecc2b87726c2ada7fa637d1a8e8353ae2bd7d0fe2dadae87e29279e424",
+    "build.py": "8edd0c8866f9dca76613e8e83911f5758221774d1c371320471ec9862b1498e8",
+    "cell_joint_mixture_q24.hepta": "2fb6801f14445e06eec485c76ba00ee5b2f2b5053b6df253a6224d1365d73e95",
+    "emitter.py": "a7db48980e851cfce1c913dfd73c500b3536cfb056e36e7673429bb88749d478",
+    "generate_source.py": "8ec6dc6e8c43f1f7da616170ff4fa9133d8907eb334f10e0f28f98cef948f384",
+    "probability_tree.py": "450d4f5574d034b6008428b9fc28c97b2f60cdfb1ffb0e882c34140d41193304",
+    "reference.py": "5b70e31315ada64d6893ad31cc3c076dda942e7c269b786fb82ca079923df332",
+    "verify_cases.py": "b870e17f8e074e277e07cd574561f64e89f3b738755275605fe9fadc3ff50c8e",
+    "verify_native.py": "40c353c623b01fc91800e995c8481dd6ec50d7704edf6aa5dc97cb3067fd3624"
+  },
+  "status": "PASS",
+  "timing_scope": "recorded qualification costs; fixed-order calls are not an unbiased performance benchmark",
+  "training_updates": 0,
+  "wall_ns": 1828463115,
+  "zero_write_rejections": 66
+}

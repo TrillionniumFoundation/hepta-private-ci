@@ -1,0 +1,57 @@
+{
+  "actual_native_calls": 106,
+  "actual_reader_forwards": 52,
+  "additional_check_native_calls": 0,
+  "additional_check_reader_forwards": 0,
+  "application_effects": "complete original 106 native returns and 52 Reader forwards",
+  "automatic_retry": false,
+  "costs": {
+    "child_cpu_seconds_inclusive": 5.76151,
+    "do_not_sum_nested_inclusive_costs": true,
+    "largest_child_peak_rss_bytes": 83185664,
+    "own_cpu_ns": 1263330509,
+    "rss_not_simultaneous_total": true,
+    "self_peak_rss_bytes": 38338560,
+    "wall_ns_through_receipt_preparation": 9673525458
+  },
+  "execution_go_sha256": "8cd0a7192009afafb3e17d39d6ffbdc3dec32e4aeee284ae94707d91ea3d6850",
+  "lineage_manifest_sha256": "3f2bb0f921bd6562c1896e074a7b2247ca75e38fab24cdee4fb60da2c350aac5",
+  "original_reader_transport_bindings": [
+    {
+      "original_begin": {
+        "bytes": 389,
+        "git_blob": "744af058d9cd6b1a66b59a17b8cae83d4262aa86",
+        "sha256": "63391ce6108c879437d1254c0f42b9f53fd4c1f22839544aec0503feb18ff8d4"
+      },
+      "phase": "ELIGIBILITY_22",
+      "stdin_sha256": "bae22b65f626a5b325885a6272f2359b1fd00564ba845ca265e76880e0917243"
+    },
+    {
+      "original_begin": {
+        "bytes": 384,
+        "git_blob": "ccaba0a47ab07a9401eec3f1b55e4afa39c5cb70",
+        "sha256": "1d40ada9e4e49f5959dcd8112841c6bf5ad06d4b89bf96fceb37153d532ddc95"
+      },
+      "phase": "UPDATE_30",
+      "stdin_sha256": "b77187b266f6ef4109107d27792447c60a0842621fe68c63eabefa7f812997c4"
+    }
+  ],
+  "public_data_reads": 0,
+  "qualification_command_started": true,
+  "qualification_result": {
+    "bytes": 57828,
+    "git_blob": "1aeffd49b153d0a3e7aed29603b1528e8482b4eb",
+    "sha256": "63dcc5ab7e8265f742f7fad1bdbae794353fd2f3bbd2219b37e78c3af72ca6b9"
+  },
+  "retained_check": {
+    "bytes": 21262,
+    "git_blob": "f1d35a2beaf9ca444a59ebd1d0fd940b3c84409a",
+    "sha256": "b0e9b8c05712c7f755da43c02ae626612519ffaccce72e50cf97c74f33c1fddb"
+  },
+  "retained_check_started": true,
+  "schema": "hepta.learn.a1.reader555b-qualification-wrapper.v1",
+  "scope": "fixed artificial ABI/numeric qualification, no HAR or R1 CURRENT adoption",
+  "source_manifest_sha256": "60acde03922a243c2de2e20f374fc217e99c49b955f9609709bcf7a986beaad4",
+  "status": "PASS",
+  "training_runs": 0
+}

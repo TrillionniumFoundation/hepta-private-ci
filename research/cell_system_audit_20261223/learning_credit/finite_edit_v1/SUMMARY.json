@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.cell-credit.finite-edit.qualification.v1",
+  "status": "PASS",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "training_updates": 0,
+  "T_D_E_reads": 0,
+  "production_commits": 0,
+  "new_hia_builds": 0,
+  "loss": "exact integer squared residual divided by 2*Q^2; Q=2^24",
+  "scope": "Restricted local parameter selections; Python proposals and acceptance, real pinned B3 native forward; not general training or RSI",
+  "candidate_evaluations": 60,
+  "finite_edit_bound_checks": 61,
+  "invalid_binding_rejections": 3,
+  "candidate_reason_counts": {
+    "STRICT_DECREASE": 25,
+    "ZERO_PROPOSAL": 21,
+    "LOSS_INCREASE": 2,
+    "LOSS_EQUAL": 2,
+    "PARAMETER_ROUNDING_NOOP": 4,
+    "BOUND_CLIP_NOOP": 6
+  },
+  "proposal_cost": {
+    "wall_ns": 527568,
+    "process_cpu_ns": 529020,
+    "native_calls": 0
+  },
+  "selection_cost": {
+    "wall_ns": 212238,
+    "process_cpu_ns": 214571,
+    "native_calls": 0
+  },
+  "replay_cost_by_phase": {
+    "baseline": {
+      "wall_ns": 1467957,
+      "cpu_ns": 1466925,
+      "native_calls": 23
+    },
+    "candidate": {
+      "wall_ns": 8226188,
+      "cpu_ns": 8226094,
+      "native_calls": 138
+    },
+    "witness": {
+      "wall_ns": 135964,
+      "cpu_ns": 136074,
+      "native_calls": 2
+    }
+  },
+  "policy_selections": {
+    "full": {
+      "accepted": 5,
+      "total": 10
+    },
+    "diagonal": {
+      "accepted": 4,
+      "total": 10
+    }
+  },
+  "kernel_library_sha256": "78fd826f6950773e375338c9b9a6fb685f0704695e93dbddb9ef26075954650f",
+  "original_compiler_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+  "native_calls": 163,
+  "native_calls_by_phase": {
+    "baseline": 23,
+    "candidate": 138,
+    "witness": 2
+  },
+  "ctypes_call_wall_ns_by_phase": {
+    "baseline": 32613,
+    "candidate": 144202,
+    "witness": 2143
+  },
+  "kernel_identity_checks": 75,
+  "kernel_identity_wall_ns": 9785441,
+  "wall_ns": 25971156,
+  "process_cpu_ns": 21145929
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.mem.direct-quarter.cloud-observation.v1",
+  "observation_only": true,
+  "cloud_plan": 0,
+  "cloud_allocate": 0,
+  "cloud_execute": 0,
+  "compiler_f0": 0,
+  "application_f0": 0,
+  "account": "qiqian",
+  "provider": "colab",
+  "original_readiness": {
+    "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a6e3739c-d253-194a9/stdout.log",
+    "bytes": 692,
+    "sha256": "6040c743c324705b282a993db276dfad7661294f67645cbd5410e8126b659f3e",
+    "local_copy": "READINESS.stdout.json",
+    "job_id": "1a2a6e3739c-d253-194a9",
+    "authoritative_exit": 0
+  },
+  "observed_provider_fields": {
+    "ready": true,
+    "authenticated": true,
+    "profile_binding_ready": true,
+    "active_runtime_count": 0,
+    "allocation_blockers": [],
+    "eligible_cpu": true,
+    "quota_is_allocation_guarantee": false
+  },
+  "installed_resource_source": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/resource_profiles.py",
+    "bytes": 14926,
+    "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+    "local_copy": "RESOURCE_PROFILES_ORIGINAL.py"
+  },
+  "installed_private_protocol": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/colab_private_cpu600.py",
+    "bytes": 16064,
+    "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "local_copy": "CPU600_PROTOCOL_ORIGINAL.py"
+  },
+  "selected_profile": {
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "wall_seconds": 600,
+    "artifact_bytes": 100663296,
+    "stdout_bytes": 8388608,
+    "max_work_file_bytes": 4194304,
+    "private_max_files": 16,
+    "private_max_file_bytes": 4194304,
+    "private_total_bytes": 8388608,
+    "private_bundle_bytes": 9437184
+  },
+  "scientific_child_process_profile": {
+    "CPU_soft_seconds": 550,
+    "CPU_hard_seconds": 560,
+    "AS_bytes": 17179869184,
+    "FSIZE_bytes": 4194304,
+    "NOFILE": 64,
+    "CORE_bytes": 0,
+    "nice": 15,
+    "affinity_count": 1,
+    "cgroup_enforced": false,
+    "aggregate_memory_or_CPU_quota_claimed": false
+  },
+  "inference": "Installed CPU600 process contract can retain the B3 child's fixed1MiB output without raising inheritedFSIZE. Actual runtime values must still be observed and admitted before B3 dispatch.",
+  "no_resource_claim": "Readiness is one original observation, not a runtime allocation or guarantee. No account rotation, provider fallback or compute dispatch occurred."
+}

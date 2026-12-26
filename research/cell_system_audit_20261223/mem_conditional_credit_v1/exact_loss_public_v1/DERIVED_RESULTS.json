@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.mem.exact-loss.public-derived.v1",
+  "kind": "DERIVED_SUMMARY_NOT_RAW_EXECUTION_RECORD",
+  "scope": "ABI synthetic numerical domain only; actual retained-owner-prefix consumption remains pending",
+  "source_manifest": {
+    "bytes": 4345,
+    "sha256": "b3dc75de0a16c46e72d771ea6b85bdb2404d22df5ba57a954bf38b899360222e"
+  },
+  "source_hia": {
+    "bytes": 15627,
+    "sha256": "cc82d4e3252532e6663205d1845c3de77fc3d93d08725c3ee87a1cfc404e783f"
+  },
+  "compiler": {
+    "revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+    "source_files": 254,
+    "bootstrap_bytes": 679927,
+    "bootstrap_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+    "actual_compiler_calls": 1
+  },
+  "build": {
+    "status": "PASS",
+    "job_id": "1a2a83d5e7c-d253-1cbd2",
+    "h_elapsed_ms": 1811,
+    "object_bytes": 12424,
+    "object_sha256": "c187b618520e1a9dc3540fdda742c1be8ffe0b7a14fa241206db8e4cb8172d5c",
+    "library_bytes": 21288,
+    "library_sha256": "b8dd14e5190c007c8235befba933ff9f8c1b161a9b960765700751b4eaffdd83",
+    "original_result_sha256": "a534684ac38997dfbfb89bd972344e885ca5586485833b55826690e47e5d6055",
+    "controlled_archive_bytes": 2764858,
+    "controlled_archive_sha256": "0a116c2efa5701278ab60a2d8ae84ae371c9cd09f957911bc3b93b5e341f288a"
+  },
+  "static_review": {
+    "object_and_linked_text_identical": true,
+    "text_bytes": 11841,
+    "instructions": 2336,
+    "branches_and_calls": 251,
+    "core_frame_bytes": 6704,
+    "max_native_stack_bytes_including_external_return": 6800,
+    "frame_report_sha256": "7740f2d2f82eff259e8348ee7e234dc20cf436053a71979dc3f6906a4305019f",
+    "dt_needed": [],
+    "normal_refusal_zero_writes": true
+  },
+  "numerical": {
+    "status": "PASS",
+    "job_id": "1a2a84c2e87-d253-1ce03",
+    "native_begin": 14,
+    "native_return": 14,
+    "success": 8,
+    "refusal": 6,
+    "unknown": 0,
+    "qualification_files": 154,
+    "qualification_bytes": 81334,
+    "source_intact": true,
+    "qualification_sha256": "bdd6a1b7f059bc20b8d37b8744910171debbd5a3fc6603d556ca930c6acea9aa",
+    "checker_sha256": "6a7333f5acbc34ac687317c78febb8c014869bccba129b20f2f8a94208d94fad",
+    "execution_result_sha256": "ba53278d8245304a7b69b1cbc66698fa6490fdac8af2fdc686ed5f8fbda34cec",
+    "local_result_sha256": "17efd17518149d5350b5b4cffa83bd6590d6196d20e8ecac935a933f986cf57a",
+    "retained_index_sha256": "4272b8800013b48838c37a0b4e6fd6f8b64dd3704a0dd0ee44d12b6cd77a6cd9",
+    "cases": [
+      {
+        "case_id": "l1-sixty-four-loss-increase",
+        "status": 192,
+        "delta_q48": "211106232532992"
+      },
+      {
+        "case_id": "l2-sixty-four-decrease",
+        "status": 192,
+        "delta_q48": "-4398046511104"
+      },
+      {
+        "case_id": "l3-sixty-four-equal",
+        "status": 192,
+        "delta_q48": "0"
+      },
+      {
+        "case_id": "l4-eight-grid-small-increase",
+        "status": 192,
+        "delta_q48": "2"
+      },
+      {
+        "case_id": "l5-eight-same-credit-decrease",
+        "status": 192,
+        "delta_q48": "-12"
+      },
+      {
+        "case_id": "l6-n256-positive-bound",
+        "status": 192,
+        "delta_q48": "18014398509481984"
+      },
+      {
+        "case_id": "l7-n256-negative-bound",
+        "status": 192,
+        "delta_q48": "-18014398509481984"
+      },
+      {
+        "case_id": "l8-identical-head-equal",
+        "status": 192,
+        "delta_q48": "0"
+      },
+      {
+        "case_id": "r1-zero-count",
+        "status": 0,
+        "delta_q48": null
+      },
+      {
+        "case_id": "r2-count257",
+        "status": 0,
+        "delta_q48": null
+      },
+      {
+        "case_id": "r3-old-off-grid",
+        "status": 0,
+        "delta_q48": null
+      },
+      {
+        "case_id": "r4-new-above-domain",
+        "status": 0,
+        "delta_q48": null
+      },
+      {
+        "case_id": "r5-target-sum-above-domain",
+        "status": 0,
+        "delta_q48": null
+      },
+      {
+        "case_id": "r6-target-sum-i64-min",
+        "status": 0,
+        "delta_q48": null
+      }
+    ]
+  },
+  "timing": {
+    "around_f0_wall_ns_sum": 453273,
+    "around_f0_wall_ns_min": 21931,
+    "around_f0_wall_ns_max": 66856,
+    "original_runner_wall_ns": 495270094,
+    "local_wrapper_wall_ns_before_report": 907236652,
+    "h_elapsed_ms": 1261,
+    "scope": "Nested observed intervals; not additive. Around-f0 intervals include host FFI/timer overhead and are not isolated machine-code benchmarks."
+  },
+  "new_old_kernel_calls": 0,
+  "new_reader_calls": 0,
+  "new_training": 0,
+  "new_formal_data": 0,
+  "new_owner_prefix_calls": 0,
+  "adoption": false,
+  "cloud_preference": {
+    "first_plan_job_id": "1a2a835f19f-d253-1ca88",
+    "status": "NO_READY_ACCOUNT_ACCOUNT_OR_REQUEST_BUSY",
+    "allocations": 0,
+    "compiler_calls": 0,
+    "application_calls": 0,
+    "followup_route": "Existing authorized local HeptaRuntime route; no alternate account or retry"
+  },
+  "not_covered": [
+    "actual owner-prefix consumption",
+    "same-process or cross-process adoption",
+    "future task benefit",
+    "NDU gain",
+    "recursive improvement",
+    "all malformed ABI cases"
+  ]
+}

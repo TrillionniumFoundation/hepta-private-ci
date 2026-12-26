@@ -1,0 +1,12 @@
+{
+  "no_atomic_snapshot_claim": true,
+  "scope": [
+    "All source paths outside the sixteen named roots, five static packer files, and thirteen explicit runtime job directories.",
+    "Original worktree and Cargo target/compiled binaries; only retained source snapshots and full frontier metadata are collected.",
+    "Official datasets, formal HAR study directories and E payloads, unrelated jobs/worktrees.",
+    "Runtime launch.lock and owner.lock coordination files; their names/exclusion are recorded, not read.",
+    "New packer execution's own runtime controls are available only after its terminal and must be retained separately by root.",
+    "Original preparation/front jobs not among the thirteen explicit IDs are not claimed to be independently reconstructed; their existing retained records remain included."
+  ],
+  "whole_parent_repository_bytes_included": false
+}

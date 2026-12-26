@@ -1,0 +1,194 @@
+--- application-cloud-v1/CLOUD_QUALIFICATION_V1.py
++++ application-cloud-v2-draft/CLOUD_QUALIFICATION_V2.py
+@@ -1,5 +1,46 @@
++"""V2 isolated entry and explicit one-key child environment handoff; root GO required."""
+-"""Unbound static draft for the fixed direct-quarter application roster; no execution GO."""
+ import sys
++if not {"posix", "time"} <= set(sys.builtin_module_names): raise RuntimeError("Linux builtin entry modules required")
++import posix as _entry_os
++import time as _entry_time
++if any(m.__spec__.origin != "built-in" for m in (_entry_os, _entry_time)): raise RuntimeError("entry imports must be builtin")
++_ENTRY_FLAG_NAMES = ("isolated", "ignore_environment", "no_user_site", "no_site",
++                     "dont_write_bytecode", "optimize", "safe_path")
++_ENTRY_FLAGS = tuple(int(getattr(sys.flags, k)) for k in _ENTRY_FLAG_NAMES)
++if len(sys.argv) == 1:
++    _start, _cpu = _entry_time.perf_counter_ns(), _entry_time.process_time_ns()
++    _env = dict(_entry_os.environ)
++    _overrides = sorted(k for k in _env if k.startswith((b"RUST", b"CARGO_", b"LD_", b"DYLD_"))
++                        or (k in (b"PYTHONHOME", b"PYTHONPATH", b"PYTHONSTARTUP",
++                                  b"PYTHONINSPECT", b"PYTHONOPTIMIZE") and _env[k]))
++    _capsule = ",".join(map(str, (_start, _cpu, _entry_os.getpid(), _entry_os.getpgrp(), *_ENTRY_FLAGS)))
++    _begin = repr({"schema": "hepta.mem.direct-quarter.isolation-begin.v2",
++                   "capsule": _capsule, "entry_flags": dict(zip(_ENTRY_FLAG_NAMES, _ENTRY_FLAGS)),
++                   "override_environment_keys_only": _overrides,
++                   "pythonpath_present": b"PYTHONPATH" in _env, "pythonpath_bytes": len(_env.get(b"PYTHONPATH", b"")),
++                   "same_pid_exec_environment_unchanged": True}) + "\n"
++    print(_begin, end="", file=sys.stderr, flush=True)
++    with open("MEM_DIRECT_QUARTER_ISOLATION_BEGIN.txt", "x", encoding="ascii") as _f:
++        _f.write(_begin); _f.flush(); _entry_os.fsync(_f.fileno())
++    _fd = _entry_os.open(".", _entry_os.O_RDONLY | _entry_os.O_DIRECTORY)
++    _entry_os.fsync(_fd); _entry_os.close(_fd)
++    if any(k != b"PYTHONPATH" for k in _overrides):
++        raise RuntimeError("unapproved original loader/Python/Rust environment")
++    if not sys.executable.startswith("/") or sys.argv[0] != __file__ or not __file__.startswith("/"):
++        raise RuntimeError("exact absolute SDK wrapper entry required")
++    _entry_os.execve(sys.executable,
++        [sys.executable, "-I", "-S", "-B", "-u", "-X", "pycache_prefix=/dev/null", __file__,
++         "--hepta-direct-quarter-isolated-v2", _capsule], _env)
++    raise RuntimeError("isolation exec unexpectedly returned")
++if (len(sys.argv) != 3 or sys.argv[1] != "--hepta-direct-quarter-isolated-v2"
++        or _ENTRY_FLAGS != (1, 1, 1, 1, 1, 0, 1) or sys.pycache_prefix != "/dev/null"):
++    raise RuntimeError("one isolated I/S/B wrapper handoff required")
++_HANDOFF = tuple(int(x) for x in sys.argv[2].split(","))
++if (len(_HANDOFF) != 11 or sys.argv[2] != ",".join(map(str, _HANDOFF))
++        or _HANDOFF[2:4] != (_entry_os.getpid(), _entry_os.getpgrp())
++        or not 0 <= _entry_time.perf_counter_ns() - _HANDOFF[0] < 300000000000
++        or not 0 <= _HANDOFF[1] <= _entry_time.process_time_ns()):
++    raise RuntimeError("original handoff clock/PID/group differs")
+ sys.dont_write_bytecode = True
+ import gzip
+ import hashlib
+@@ -112,7 +153,28 @@
+     return rows
+ 
+ 
++def qualification_environment(evidence):
++    parent = dict(os.environ)
++    child = {k: v for k, v in parent.items() if k != "PYTHONPATH"}
++    removed = sorted(set(parent) - set(child))
++    require(removed == (["PYTHONPATH"] if "PYTHONPATH" in parent else [])
++            and not set(child) - set(parent) and all(parent[k] == v for k, v in child.items()),
++            "only the explicitly approved child PYTHONPATH omission is permitted")
++    raw = os.fsencode(parent["PYTHONPATH"]) if "PYTHONPATH" in parent else None
++    encoded = lambda env: json.dumps(sorted(env.items()), ensure_ascii=True, separators=(",", ":")).encode()
++    document(evidence / "CHILD_ENVIRONMENT_HANDOFF.json",
++             {"schema": "hepta.mem.direct-quarter.child-environment.v2",
++              "parent_environment_unchanged": True, "removed_keys": removed, "added_keys": [], "changed_surviving_keys": [],
++              "parent_keys": sorted(parent), "child_keys": sorted(child), "omitted_value_bytes": len(raw) if raw is not None else None,
++              "omitted_value_sha256": digest(raw) if raw is not None else None,
++              "parent_environment_sha256": digest(encoded(parent)),
++              "child_environment_sha256": digest(encoded(child)),
++              "value_encoding": "os.fsencode; whole-map hashes use ASCII JSON of sorted items",
++              "scope": "Parent remains unchanged; only the fixed qualification process receives this copy."})
++    return parent, child
++
++
++def command(argv, evidence, label, cap, deadline, child_env):
+-def command(argv, evidence, label, cap, deadline):
+     require(time.perf_counter_ns() + (cap + 30) * 1000000000 < deadline,
+             "original wrapper has insufficient budget; no shortened or renewed child")
+     begin = time.perf_counter_ns()
+@@ -122,7 +184,8 @@
+     result = {"exit_code": None, "timed_out": False, "started_monotonic_ns": begin}
+     with (evidence / (label + ".stdout")).open("xb") as stdout, (evidence / (label + ".stderr")).open("xb") as stderr:
+         try:
++            done = subprocess.run(argv, cwd=evidence, stdout=stdout, stderr=stderr,
++                                  timeout=cap, check=False, env=child_env)
+-            done = subprocess.run(argv, cwd=evidence, stdout=stdout, stderr=stderr, timeout=cap, check=False)
+             result["exit_code"] = done.returncode
+         except subprocess.TimeoutExpired:
+             result["timed_out"] = True
+@@ -207,16 +270,23 @@
+ 
+ 
+ def main():
++    started, own_cpu = _HANDOFF[:2]
+-    started, own_cpu = time.perf_counter_ns(), time.process_time_ns()
+     deadline = started + WALL_SECONDS * 1000000000
+     children0 = resource.getrusage(resource.RUSAGE_CHILDREN)
+     os.umask(0o077)
+     work = Path.cwd().resolve()
+     evidence = work / "mem_direct_quarter_qualification_evidence"
+     evidence.mkdir(mode=0o700)
++    put(evidence / "ISOLATION_BEGIN.txt", read(work / "MEM_DIRECT_QUARTER_ISOLATION_BEGIN.txt", 16384))
++    document(evidence / "ISOLATION_AFTER.json",
++             {"original_flags": dict(zip(_ENTRY_FLAG_NAMES, _HANDOFF[4:])),
++              "actual_flags": dict(zip(_ENTRY_FLAG_NAMES, _ENTRY_FLAGS)),
++              "original_clock_ns": started, "original_cpu_ns": own_cpu, "pid": os.getpid(),
++              "process_group": os.getpgrp(), "same_pid_exec_count": 1, "actual_pycache_prefix": sys.pycache_prefix,
++              "provider_bootstrap_is_a_trusted_pre_entry_stage": True})
+     attempt, original_checker_pass, sources_after = False, False, False
+     qualification, candidate, protocol = evidence / "qualification", None, None
++    report = {"schema": "hepta.mem.direct-quarter.cloud-qualification.v2", "status": "FAIL",
+-    report = {"schema": "hepta.mem.direct-quarter.cloud-qualification.v1", "status": "FAIL",
+               "source_manifest_sha256": SOURCE_SHA, "build_result_sha256": BUILD_SHA,
+               "library_sha256": LIBRARY_SHA, "object_sha256": OBJECT_SHA, "frame_review_sha256": FRAME_SHA,
+               "original_application_runner_wall_seconds": 120,
+@@ -236,7 +306,7 @@
+                 "unoptimized Linux x86_64 required")
+         python = Path(sys.executable).resolve()
+         python_identity = {"path": str(python), "bytes": python.stat().st_size, "sha256": digest(read(python, 33554432))}
++        overrides = sorted(k for k in os.environ if k.startswith(("RUST", "CARGO_", "LD_", "DYLD_")) or
+-        overrides = sorted(k for k in os.environ if k.startswith(("RUST", "CARGO_")) or
+                            (k in ("LD_PRELOAD", "LD_LIBRARY_PATH", "PYTHONHOME", "PYTHONPATH",
+                                   "PYTHONSTARTUP", "PYTHONINSPECT", "PYTHONOPTIMIZE") and os.environ.get(k)))
+         limits = {name: list(resource.getrlimit(getattr(resource, "RLIMIT_" + name)))
+@@ -244,10 +314,12 @@
+         observation = {"python_executable": python_identity, "python": sys.version, "platform": platform.platform(),
+                        "limits": limits, "affinity": sorted(os.sched_getaffinity(0)),
+                        "nice": os.getpriority(os.PRIO_PROCESS, 0), "override_environment_keys_only": overrides,
++                       "actual_wrapper_flags": dict(zip(_ENTRY_FLAG_NAMES, _ENTRY_FLAGS)),
+                        "child_python_isolated_flag": True,
+                        "limits_modified_by_wrapper": False, "aggregate_cgroup_claim": False}
+         document(evidence / "TOOL_OBSERVATION.json", observation)
++        require(set(overrides) <= {"PYTHONPATH"} and _ENTRY_FLAGS == (1, 1, 1, 1, 1, 0, 1)
++                and limits["FSIZE"] == [4194304, 4194304] and limits["CORE"] == [0, 0],
+-        require(not overrides and limits["FSIZE"] == [4194304, 4194304] and limits["CORE"] == [0, 0],
+                 "loader overrides or CPU600 file/core profile differs")
+         require(all(0 < x <= (16 << 30) for x in limits["AS"])
+                 and 0 < limits["CPU"][0] <= 550 and 0 < limits["CPU"][1] <= 560
+@@ -256,18 +328,20 @@
+                 and len(observation["affinity"]) == 1 and observation["nice"] >= 15,
+                 "inherited CPU600 resource profile differs")
+         inputs = Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"]).resolve()
++        require({p.name for p in inputs.iterdir()} == {INPUT_NAME, "ROOT_APPLICATION_SCOPE_GO_V2.json"},
+-        require({p.name for p in inputs.iterdir()} == {INPUT_NAME, "ROOT_APPLICATION_SCOPE_GO_V1.json"},
+                 "exact two private originals")
+         raw = read(inputs / INPUT_NAME)
+         require(len(raw) == INPUT_BYTES and digest(raw) == INPUT_SHA, "private exact-byte input differs")
+         original = evidence / "original_inputs"
+         original.mkdir()
+         put(original / INPUT_NAME, raw)
++        go = read(inputs / "ROOT_APPLICATION_SCOPE_GO_V2.json", 16384)
+-        go = read(inputs / "ROOT_APPLICATION_SCOPE_GO_V1.json", 16384)
+         approval = json.loads(go)
++        required = {"decision": "GO", "request_id": "cell-fcf2-mem-direct-quarter-qualification-v2",
+-        required = {"decision": "GO", "request_id": "cell-fcf2-mem-direct-quarter-qualification-v1",
+                     "wrapper_sha256": digest(read(Path(__file__).resolve())),
+                     "derive_child_go_from_actual_cloud_python_and_output": True,
++                    "wrapper_same_pid_isolation_exec_count": 1, "qualification_child_only_omitted_environment_keys": ["PYTHONPATH"],
++                    "parent_environment_unchanged": True,
+                     "stage": "application_qualification", "source_manifest_sha256": SOURCE_SHA,
+                     "build_result_sha256": BUILD_SHA, "library_sha256": LIBRARY_SHA,
+                     "object_sha256": OBJECT_SHA, "frame_review_sha256": FRAME_SHA,
+@@ -280,7 +354,7 @@
+                             "retained_qualification_logical_bytes_max": 8388608,
+                             "maximum_native_call_stack_bytes": NATIVE_STACK_UPPER}.items():
+             require(type(approval.get(name)) is int and approval[name] == value, "root review scope differs")
++        put(original / "ROOT_APPLICATION_SCOPE_GO_V2.json", go)
+-        put(original / "ROOT_APPLICATION_SCOPE_GO_V1.json", go)
+         report["root_scope_go_sha256"] = digest(go)
+         bundle = evidence / "input"
+         input_inventory = extract_input(raw, bundle)
+@@ -334,8 +408,11 @@
+                 "--build-result-sha256", BUILD_SHA, "--artifact-admission", str(admission),
+                 "--artifact-admission-sha256", ADMISSION_SHA, "--execution-go", str(child_go_path),
+                 "--execution-go-sha256", digest(read(child_go_path)), "--output", str(qualification)]
++        parent_env, child_env = qualification_environment(evidence)
++        require(dict(os.environ) == parent_env, "parent environment changed before launch")
+         attempt = True
++        command(argv, evidence, "QUALIFICATION", COMMAND_SECONDS, deadline, child_env)
++        require(dict(os.environ) == parent_env, "parent environment changed after child")
+-        command(argv, evidence, "QUALIFICATION", COMMAND_SECONDS, deadline)
+         completed = load(qualification / "EXECUTION_RESULT.json")
+         require(completed["status"] == "PASS" and completed["source_intact"] is True
+                 and completed["call_count"] == {"begin": 33, "confirmed_return": 33,
+@@ -354,7 +431,7 @@
+             require(digest(read(bundle / row["path"])) == row["sha256"], "copied input changed")
+         require(digest(read(python, 33554432)) == python_identity["sha256"]
+                 and read(inputs / INPUT_NAME) == raw
++                and read(inputs / "ROOT_APPLICATION_SCOPE_GO_V2.json", 16384) == go, "tool/private input changed")
+-                and read(inputs / "ROOT_APPLICATION_SCOPE_GO_V1.json", 16384) == go, "tool/private input changed")
+         report.update(status="PASS", original_artifact_check_sha256=digest(read(qualification / "ARTIFACT_CHECK.json")),
+                       qualification_files=len(science_inventory),
+                       qualification_logical_bytes=sum(x["bytes"] for x in science_inventory))

@@ -1,0 +1,352 @@
+{
+  "status": "SEMANTIC_COMPARISON_PASS",
+  "modified_top_level_fields": [
+    "ordinary_stage",
+    "phased_ordinary",
+    "request_revision",
+    "runners"
+  ],
+  "all_other_fields_equal": true,
+  "old_runners_unchanged": 14,
+  "added_runners": {
+    "ordinary_phase_budget_v7.py": {
+      "bytes": 10832,
+      "sha256": "4696b84bb212b14e043effa5e05cbba25a5c98fd6b3504b249e4d37710bbf5b9"
+    },
+    "run_ordinary_phase_v7.py": {
+      "bytes": 8564,
+      "sha256": "4c9db519a9e95f9f7ae8d3dd35cbe81c785ecddfc2324cfac2512c13f2f730cf"
+    }
+  },
+  "old_ordinary_stage": "ordinary-resume-v6",
+  "new_ordinary_stage": "ordinary-v7-full",
+  "phased_ordinary": {
+    "automatic_retry": false,
+    "cancelled_attempts": [
+      {
+        "cancellation_actor": "unknown",
+        "charged_wall_ms": 569610,
+        "created_unix_ms": 1798069338733,
+        "diagnosis": {
+          "bytes": 6208,
+          "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_CANCEL_DIAGNOSIS_V5/RESULT.json",
+          "sha256": "250db57f0104f408757c441c5b1e096f3a3cee11202eb788e487ce0d1b02bcca"
+        },
+        "evidence": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary",
+        "files": {
+          "BEFORE.SOURCE.json": {
+            "bytes": 3121881,
+            "sha256": "cffd7e25c6113ee1d2fdf53e1a9e06e72f52404199a51f03bf5908e063b13f6d"
+          },
+          "CLI_PREREQUISITE.json": {
+            "bytes": 639,
+            "sha256": "4523b0dc2ecdc408367c5a35b7db559e8885cc8fa4706fcb7cf1e4d3c4c21b20"
+          },
+          "EXECUTION_REQUEST.json": {
+            "bytes": 62574,
+            "sha256": "8b4b29e11355d346f0a5a210a5cfa66ac6b059b3b81a3018fe2bc22f95e62e2f"
+          },
+          "ROOT_GO.json": {
+            "bytes": 1398,
+            "sha256": "c365770475dab0b72bafd655565b45e6b2ce13bd34126730191a4f32f71b842c"
+          },
+          "STAGE_INTENT.json": {
+            "bytes": 513,
+            "sha256": "194b895ce78571e32320d363a276e7cb5c6081f0d9e7381878f902d0e8ccd088"
+          },
+          "targeted-neuron.COMMAND.json": {
+            "bytes": 1994,
+            "sha256": "a639851658b305d80c0ef11ab5c1ca9c89998a7f2b28ef4281a614f043b4d19b"
+          },
+          "targeted-neuron.INTENT.json": {
+            "bytes": 1631,
+            "sha256": "38c4005e65928c30e82b5b5af7e750d965b036cb0ac48d5113ecee489077363d"
+          },
+          "targeted-neuron.NEXTEST_GATE.json": {
+            "bytes": 631,
+            "sha256": "be5efede3966cfb27878267fcc3aa739d1f310f10913486f1ee7fc51a7e46185"
+          },
+          "targeted-neuron.NEXTEST_OBSERVED.json": {
+            "bytes": 3198,
+            "sha256": "52a5288c216aaafa46aea2acbd44689a02c3f7accb55e26e835e55d640599165"
+          },
+          "targeted-neuron.junit.xml": {
+            "bytes": 1433,
+            "sha256": "aa80b8b2c38b7bea099e85f117af162ab2521df914bf64a84edb53bc320c0c4b"
+          },
+          "targeted-neuron.stderr": {
+            "bytes": 3062,
+            "sha256": "0cc362b10f0a0b8dd6164296f6e22444b199ddcdbd19c5fbb66eb76a68613f7b"
+          },
+          "targeted-neuron.stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "targeted-worker.INTENT.json": {
+            "bytes": 1414,
+            "sha256": "c7b3ae3dfa5ef2ab0e2a3a8bb5d8f5d0c941da00d3d2d16eb5710bd6c1380515"
+          },
+          "targeted-worker.PRIOR.junit.xml": {
+            "bytes": 1433,
+            "sha256": "aa80b8b2c38b7bea099e85f117af162ab2521df914bf64a84edb53bc320c0c4b"
+          },
+          "targeted-worker.stderr": {
+            "bytes": 89433,
+            "sha256": "0ccabaaf25eff4880b99e9e852da60a60c7e474aaa436a664d7098f85ecaeb1a"
+          },
+          "targeted-worker.stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "job_id": "1a2a548c26d-d253-16ab3",
+        "job_records": {
+          "cancel-request.json": {
+            "bytes": 118,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/cancel-request.json",
+            "sha256": "9cee2d8ccbdd38bb0f2ef14df6c4b08bd28ed21f598c27007d33d49f3c0c9891"
+          },
+          "child.json": {
+            "bytes": 118,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/child.json",
+            "sha256": "993dbe3e061d5ea8c8a004a719e838a383dbe6f46397c842ccfd18ea85d95bdb"
+          },
+          "exit.json": {
+            "bytes": 496,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/exit.json",
+            "sha256": "39ebe846e0ddce878539c9e523f64ea4151e3790596ea8fbc45d9ae8231d183f"
+          },
+          "exit.witness.json": {
+            "bytes": 208,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/exit.witness.json",
+            "sha256": "d75f4908daf868d7dd8fbcec06e6e9fb3653bb0befffb03f74fb9560ec2d3278"
+          },
+          "launch.json": {
+            "bytes": 97,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/launch.json",
+            "sha256": "9aa72d195c1010a4d3ce9e5faa27961a8097f1eb7e92bc3166ff7f895652a8e0"
+          },
+          "owner-intent.json": {
+            "bytes": 333,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/owner-intent.json",
+            "sha256": "c391a8d04d56a6b9deab006fdaac04e5620ded097cb9adb130448a8d04e247ba"
+          },
+          "request.json": {
+            "bytes": 1244,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/request.json",
+            "sha256": "d96771997834101e38dbc00ebaa07538a9423d77e61444c6d63f46674b9b098b"
+          },
+          "started.json": {
+            "bytes": 333,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a548c26d-d253-16ab3/started.json",
+            "sha256": "c391a8d04d56a6b9deab006fdaac04e5620ded097cb9adb130448a8d04e247ba"
+          }
+        },
+        "launch_source": {
+          "bytes": 5007,
+          "container": "observation",
+          "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_V5_CANCELLED_OBSERVATION.json",
+          "sha256": "4653cab358b35b45aa705b54609dd2b9016dfd3c1bba770f068d1cc31506a97f"
+        },
+        "terminal_unix_ms": 1798069908343
+      },
+      {
+        "cancellation_actor": "unknown",
+        "charged_wall_ms": 464404,
+        "created_unix_ms": 1798070762739,
+        "diagnosis": {
+          "bytes": 10034,
+          "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_CANCEL_DIAGNOSIS_V6/RESULT.json",
+          "sha256": "fe118ead13e2c2c4302d9370e69a2163f1cf7fd163872b2b9ab9404e40b75356"
+        },
+        "evidence": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/evidence-v5/ordinary-resume-v6",
+        "files": {
+          "BEFORE.SOURCE.json": {
+            "bytes": 3121881,
+            "sha256": "cffd7e25c6113ee1d2fdf53e1a9e06e72f52404199a51f03bf5908e063b13f6d"
+          },
+          "CLI_PREREQUISITE.json": {
+            "bytes": 639,
+            "sha256": "4523b0dc2ecdc408367c5a35b7db559e8885cc8fa4706fcb7cf1e4d3c4c21b20"
+          },
+          "EXECUTION_REQUEST.json": {
+            "bytes": 76436,
+            "sha256": "f4ca656c1c8d6e845c30cc4ab97831f97da847b7e3c3a975cbdfa8f8308222bc"
+          },
+          "PREFIX_INHERITANCE.json": {
+            "bytes": 2773,
+            "sha256": "fdc403d8c532de0a53691d6c6da699b9aa083a54bb5f41eefc355df57391f835"
+          },
+          "ROOT_GO.json": {
+            "bytes": 1487,
+            "sha256": "5e680726ba2f8b964acf0e4f707534e9ec89db724924c0ab9ca7a528fba9d60e"
+          },
+          "STAGE_INTENT.json": {
+            "bytes": 530,
+            "sha256": "c7392518771097c1d710a6e1cf6f4da17c922098db3a0547d71ae16154390978"
+          },
+          "targeted-worker.INTENT.json": {
+            "bytes": 1414,
+            "sha256": "2bed8ad3318f76505059c5fa8b5e9b2a44dca610b52d1602f4ce5682f0d4f482"
+          },
+          "targeted-worker.stderr": {
+            "bytes": 61949,
+            "sha256": "cd9649e30c57c68abbfaeb89a6c64a93f04d78ca6fbc31fba0454abbd76a5d93"
+          },
+          "targeted-worker.stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "job_id": "1a2a55e7cf3-d253-16cd3",
+        "job_records": {
+          "cancel-request.json": {
+            "bytes": 118,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/cancel-request.json",
+            "sha256": "72cc25c17a456737ff126f8e4bcb025450737bc98ada4e883f4c7462db0c99c2"
+          },
+          "child.json": {
+            "bytes": 118,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/child.json",
+            "sha256": "2d08cf47f9660733e675ae0b16391e3ebf8e80b730eba465d374d770bee44572"
+          },
+          "exit.json": {
+            "bytes": 496,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/exit.json",
+            "sha256": "a07bf6e1d65c119da64a5110603d88f838116697f6027af336f0279172af70c3"
+          },
+          "exit.witness.json": {
+            "bytes": 208,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/exit.witness.json",
+            "sha256": "15d7e209a062ab723dd98eeb86c2cda54afa47a5ddabde164215bd09aac985e6"
+          },
+          "launch.json": {
+            "bytes": 97,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/launch.json",
+            "sha256": "0f18d769fe276f410c1383560334e5eba8522699565956e6a562d1fa40f46e73"
+          },
+          "owner-intent.json": {
+            "bytes": 333,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/owner-intent.json",
+            "sha256": "c87458afde3788b0f89de2ee25a470517a0c829214d8dc35b02ba5737c8a5acb"
+          },
+          "request.json": {
+            "bytes": 1258,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/request.json",
+            "sha256": "ca3491239c6df5b652b4b1d16d150f36a345d70a7c343c19bfa697e3418344cb"
+          },
+          "runner.py": {
+            "bytes": 40463,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/runner.py",
+            "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+          },
+          "started.json": {
+            "bytes": 333,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/started.json",
+            "sha256": "c87458afde3788b0f89de2ee25a470517a0c829214d8dc35b02ba5737c8a5acb"
+          },
+          "stderr.log": {
+            "bytes": 0,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.log": {
+            "bytes": 0,
+            "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a55e7cf3-d253-16cd3/stdout.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "launch_source": {
+          "bytes": 1763,
+          "container": "raw",
+          "path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_RESUME_V6_LAUNCH.json",
+          "sha256": "0148a171a7c8d7aa82086f4229becaece65c79c3a7342ea06cc25044f8543248"
+        },
+        "terminal_unix_ms": 1798071227143
+      }
+    ],
+    "clock": "CLOCK_MONOTONIC/boot-id/time-namespace",
+    "includes_interstage_waiting": true,
+    "lock_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_PHASED_V7/EXECUTION.lock",
+    "outer_limits": {
+      "cpu_quota_percent": 200,
+      "memory_max_bytes": 8589934592,
+      "nice": 5,
+      "timeout_seconds": 6166
+    },
+    "phases": [
+      {
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "--lib",
+          "--locked",
+          "--retries",
+          "0",
+          "--test-threads",
+          "1",
+          "-E",
+          "test(original_local_deadline_cannot_be_renewed_by_a_stalled_external_clock) | test(shared_clock_epoch_and_regression_fail_before_consumer_use)"
+        ],
+        "idempotency_key": "fcf2-cj04-ordinary-worker-v7-20261223",
+        "label": "targeted-worker",
+        "phase": "worker",
+        "stage": "ordinary-v7-worker"
+      },
+      {
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "sequence_shared",
+          "--locked",
+          "--retries",
+          "0",
+          "--test-threads",
+          "1",
+          "-E",
+          "test(shared_actual_cas_reader_drives_mem_then_changes_consumed_selection) | test(shared_current_withdrawal_precedes_admission_and_attempt_consumption) | test(shared_interrupted_mem_macro_stays_pending_on_same_and_cold_recovery) | test(shared_late_mem_commit_retains_state_result_and_cost_but_no_handoff) | test(shared_parameter_withdrawal_after_handoff_refuses_scoring_without_more_production)"
+        ],
+        "idempotency_key": "fcf2-cj04-ordinary-agentd-v7-20261223",
+        "label": "targeted-agentd",
+        "phase": "agentd",
+        "stage": "ordinary-v7-agentd"
+      },
+      {
+        "command": [
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-neuron",
+          "-p",
+          "codex-hepta-infer-worker-host",
+          "-p",
+          "codex-hepta-agentd",
+          "--locked",
+          "--retries",
+          "0",
+          "--test-threads",
+          "1",
+          "--status-level",
+          "skip",
+          "--final-status-level",
+          "none"
+        ],
+        "idempotency_key": "fcf2-cj04-ordinary-full-v7-20261223",
+        "label": "full-three-crates",
+        "phase": "full",
+        "stage": "ordinary-v7-full"
+      }
+    ],
+    "prior_charged_wall_ms": 1034014,
+    "remaining_wall_budget_ms": 6165986,
+    "session_path": "/home/qian-qi/hepta-cell-fcf2-cj04-sequence-20261223-v1/ORDINARY_PHASED_V7/SESSION.json",
+    "total_wall_budget_ms": 7200000,
+    "version": 7
+  },
+  "byte_diff_note": "Full 160727-byte diff includes JSON key sorting; this sidecar compares parsed values."
+}

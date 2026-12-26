@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "base_commit": "e55140041978c97454b0ba0d66f7b6b833e97850",
+  "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "private_fault_injection": true,
+  "original_behavior_cases": 8,
+  "original_behavior_results": {
+    "checkpoint_after": "acknowledged_then_cold_JournalCorrupt",
+    "checkpoint_before": "acknowledged_then_cold_JournalCorrupt",
+    "checkpoint_substitution": "acknowledged_live_and_cold_checkpoints_differ",
+    "checkpoint_bytes": "acknowledged_then_cold_JournalCorrupt",
+    "tick_scope": "acknowledged_then_cold_JournalCorrupt",
+    "receipt_scope": "acknowledged_then_scope_reconstructed_on_cold_replay",
+    "confidence_ppm": "acknowledged_then_cold_JournalCorrupt",
+    "ood_ppm": "acknowledged_then_cold_JournalCorrupt"
+  },
+  "jobs": [
+    {
+      "id": "1a2a17ac176-d253-106e8",
+      "purpose": "test macro import compile failure; not a behavior result",
+      "exit_code": 101
+    },
+    {
+      "id": "1a2a17be198-d253-1070c",
+      "purpose": "original implementation: 5 behavior regressions",
+      "exit_code": 100
+    },
+    {
+      "id": "1a2a17d61e0-d253-10741",
+      "purpose": "original implementation: 3 metadata regressions",
+      "exit_code": 100
+    },
+    {
+      "id": "1a2a17dc7bd-d253-10753",
+      "purpose": "fixed full neuron crate: 330 tests passed, 0 skipped",
+      "exit_code": 0
+    },
+    {
+      "id": "1a2a17ef11e-d253-1077d",
+      "purpose": "just fix, just fmt, git diff --check, all exit 0",
+      "exit_code": 0
+    }
+  ],
+  "host": "pocket4",
+  "worktree": "/home/alex/work/cell-fcf2-journal-20261223",
+  "fixed_tests": {
+    "passed": 330,
+    "failed": 0,
+    "skipped": 0
+  },
+  "formatting_changed_tested_bytes": false,
+  "rust_tests_rerun_after_fix_fmt": false,
+  "final_source_sha256": {
+    "codex-rs/hepta-neuron/src/cell_journal.rs": "bcd5f3503e2c458d88451ddd4868f7165aa797a6073983a704ead00170363522",
+    "codex-rs/hepta-neuron/src/cell_journal_codec.rs": "4f6c24982a3ea907eda7a76815d08093c954300f0e4af5bf4079e6d1a572152f",
+    "codex-rs/hepta-neuron/src/cell_journal_transition.rs": "c54c39a647b206f0e569a40e377dca863745cc572c8a10e0663dc201a342a4e2",
+    "codex-rs/hepta-neuron/src/cell_journal_tests.rs": "6075796d1a1bc232c06b7d52023a47a3ec68df752d843b46c03cb2fa61088dd8",
+    "codex-rs/hepta-neuron/src/cell_journal_transition_tests.rs": "1452b42371cfaf92da800923cb2e0ec1291dee25f6b584394f1b8b957c5b083d"
+  },
+  "wire_format_unchanged": "HPTACJ03",
+  "independent_review": "no blocking finding; see INDEPENDENT_REVIEW.md",
+  "extra_live_cost": "one bounded pure Sparse transition and full checkpoint comparison; no latency benchmark",
+  "not_claimed": [
+    "production heterogeneous HIA owner integration",
+    "Agentd CellPopulation activation",
+    "autonomous RSI",
+    "closure of all project blockers"
+  ]
+}

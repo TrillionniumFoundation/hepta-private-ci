@@ -1,0 +1,1233 @@
+{
+  "schema": "hepta.mem-credit.owner-format-manual-review.v1",
+  "status": "GO_STATIC_WITH_LIMITS",
+  "reviewer": "neuroscience",
+  "review_boundary": "Independent classification of retained source contexts; reviewer authored original lexical comparer, root separately reviews both.",
+  "direction": "POST_FIX_TO_FINAL",
+  "original_result": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/RESULT.json",
+    "bytes": 46522,
+    "sha256": "4268e241d39dc5ed8f1f07f8d615c46a288707fe11d8e84394905fd66ebab8ae"
+  },
+  "original_metadata_job": {
+    "at_unix_ms": 1798108421041,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a79d16ac-d253-1af2a",
+    "launch_nonce": "d43dd92adefa0c920b2543940976c174",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 154,
+        "stored": 154
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_sources": {
+    "postfix_manifest": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/SOURCE_SNAPSHOT_MANIFEST_V1.json",
+      "bytes": 62352,
+      "sha256": "512a03432e05ec7b13a624a08b41351fa8d4d41a030ba3808aa0ab1cbeb51cf9"
+    },
+    "final_manifest": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/SOURCE_SNAPSHOT_MANIFEST_V1.json",
+      "bytes": 62352,
+      "sha256": "2a7916e1aab264bd6189ea218a94e0cebbe15f52a057c5bd6d5b0c70b5aa2e9b"
+    },
+    "postfix_result": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/OBSERVATION_RESULT.json",
+      "bytes": 51001,
+      "sha256": "dd8a9ec5f69c45bccace0f3b7c8c56c9d5bffc8969feea58b9c0c84ce51adf0a"
+    },
+    "final_result": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/OBSERVATION_RESULT.json",
+      "bytes": 70771,
+      "sha256": "3b4657b74856f4f944a50f1ffead87ea3b71f5c7fca96e3b9cd22f33079cc775"
+    },
+    "tested_manifest": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/terminal/TESTED_SOURCE_MANIFEST.json",
+      "bytes": 37349,
+      "sha256": "a111684c0e2a5440cfc4b94943a12772d7201e1abcbb71b04462d081dae55959"
+    },
+    "tested_inputs": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observers-v5-20261224-v1/TEST_INPUTS_V5.json",
+      "bytes": 41481,
+      "sha256": "c79f71e630054aa4ef0dad4118c1748a74b0ac85046fee4a7d55a525a985fa56"
+    },
+    "tested_collection": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/terminal/COLLECTION_RESULT.json",
+      "bytes": 9468,
+      "sha256": "50449d0f18acaa9c972605df2ba913b39643e91e4bc2e71a54de8c74acaecce5"
+    },
+    "manual_source_diff": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-validation-v1-20261224/STATIC_NONUNIX_TEST_FIX_V1/V4_TO_NONUNIX_TEST_FIX_V1.diff",
+      "bytes": 1361,
+      "sha256": "0b5eabf2e68af32a882cb476fcbf9cfb7e033badd5ac230d4766a3a1c990f71c"
+    },
+    "tested_to_postfix_diff": {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/TESTED_TO_AFTER.diff",
+      "bytes": 1811,
+      "sha256": "e2ae37b7267b70e3ebd65b23ea58222a29b56420bd4a93074a4c24adfe8d907f"
+    }
+  },
+  "postfix_to_final_diff": {
+    "bytes": 283889,
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/POST_FIX_TO_FINAL.diff",
+    "sha256": "673f01b167f2ed59c8c5a307924b40fb87bbfa62fc3bd2ad849fa89a547b9f9d"
+  },
+  "summary": {
+    "files": 26,
+    "inherited_equal": 11,
+    "residual_hunks": 72,
+    "residual_categories": {
+      "import_split_sort": 25,
+      "where_trailing_comma": 6,
+      "match_arm_block": 6,
+      "single_expression_closure_block": 14,
+      "module_declaration_reorder": 19,
+      "public_reexport_reorder": 2
+    },
+    "trailing_comma_hunks": 213,
+    "macro_comma_hunks": 2,
+    "changed_literal_order_files": [
+      "codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs",
+      "codex-rs/hepta-neuron/src/cell_mem_credit_state.rs",
+      "codex-rs/hepta-neuron/src/cell_mem_credit_tests.rs"
+    ],
+    "changed_comments": 0
+  },
+  "residual_originals": [
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_causal_tests.rs.RESIDUAL.json",
+      "bytes": 1295,
+      "sha256": "5d390c8fb50094a579867ea2edcd9f30910ce9a2e7ac7d57bfdab758ed2ed1a1"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_consume.rs.RESIDUAL.json",
+      "bytes": 1050,
+      "sha256": "55ed21a0cbf146ee83ba97ac82b15d02d9cc883f587402358c13733729adeb05"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_deadline_tests.rs.RESIDUAL.json",
+      "bytes": 1488,
+      "sha256": "8351ed07fac0e784fd2ed6e35eb41e1726d43e47a9cddeb3e3055ce251559ca5"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_execute.rs.RESIDUAL.json",
+      "bytes": 8082,
+      "sha256": "7207dca433fb187fafc51d5fcfbceff9c568fca3e6bd6bc8493b3c9cd13ec0c5"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_log.rs.RESIDUAL.json",
+      "bytes": 3922,
+      "sha256": "81b2bbbdaa12bec48c67e7826616bd304a30f58db248b38baed31823f03609ef"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_materials.rs.RESIDUAL.json",
+      "bytes": 3063,
+      "sha256": "1e92694217116b770196fdf87c1f34f1af1cbaa9955f79ee38150c8d25db29f9"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_mem_state.rs.RESIDUAL.json",
+      "bytes": 7071,
+      "sha256": "3d7417199ddcebc219b9e9bdc2a119194254118280e14cd500939208e6b6b251"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_native_state.rs.RESIDUAL.json",
+      "bytes": 3794,
+      "sha256": "9b237380d82d92a8c62d1542120ca519ebda8cd9e91c57e06844d3e2835ad909"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_owner.rs.RESIDUAL.json",
+      "bytes": 8814,
+      "sha256": "aa322902ca4449c836706c96165d836fd961990139f3fb54a84117c84db01725"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_receipts.rs.RESIDUAL.json",
+      "bytes": 3836,
+      "sha256": "c1b3d88404c3ed237acff67f8c92058d1cfa66dda4bae88e6ee8f0585b4f4306"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_records.rs.RESIDUAL.json",
+      "bytes": 4090,
+      "sha256": "7306f715b574615e4fdc10cbb4656c2bd0cb4f49b3c0e4abaf5d4da44a70ed0c"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_recovery_tests.rs.RESIDUAL.json",
+      "bytes": 1403,
+      "sha256": "d9e8e58386bea6e8e538e75346a8a77b2bf5ca6db3d18e93bcd1ecf3584e8811"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_settlement_state.rs.RESIDUAL.json",
+      "bytes": 10443,
+      "sha256": "1271b34ac954bf951c3937925c31fbc58317f4303fb5bd3189a139da10b2019e"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_state.rs.RESIDUAL.json",
+      "bytes": 11761,
+      "sha256": "b638c40b17ec9493a4ba78523d03cd3025b6694c515b7bda0be861d747ff228a"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_test_ports.rs.RESIDUAL.json",
+      "bytes": 4018,
+      "sha256": "8f44ffd8c61ee48c6ee5bd07e5479922accf6f2e2ea86f859cd1e929281ad3b2"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_test_support.rs.RESIDUAL.json",
+      "bytes": 5937,
+      "sha256": "ce91141c266cc249f92f2dac4150a631b66cd7b93e60a43f2255626da6c0fb26"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_tests.rs.RESIDUAL.json",
+      "bytes": 7318,
+      "sha256": "75145aa1213b7758780a3f85ce534056e309fa2204fd5ce10a74ae5d3d1d96e3"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_types.rs.RESIDUAL.json",
+      "bytes": 1856,
+      "sha256": "d8c43b35eea3370a1eb055ca8dc481faf465aa13f2d04f785f2bb0fdb569b395"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_wire.rs.RESIDUAL.json",
+      "bytes": 2458,
+      "sha256": "b8614023a3cb5d635e96b9ceed5ff7638620780afa4150c922e1c2df2048f52d"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_version_trace_state.rs.RESIDUAL.json",
+      "bytes": 2371,
+      "sha256": "e67dca3e6d208a2744e1b176484169c8b0bf4f2e541052fbaa56f092ffc70095"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__lib.rs.RESIDUAL.json",
+      "bytes": 16536,
+      "sha256": "8c1719ca78517ce81cbea98f1edb995dc910106185c107d31ae602d335e627ee"
+    }
+  ],
+  "files": [
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_direct_quarter.rs",
+      "postfix": {
+        "bytes": 9427,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_direct_quarter.rs",
+        "sha256": "3e3f97037a930afa9ede362db1a0b0d736751ff08e01fc6cda4eb11157480827"
+      },
+      "final": {
+        "bytes": 9534,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_direct_quarter.rs",
+        "sha256": "0c9012347c9d3d6039ed92566a2a4ed62ed9d88e8e282f3c911652d686e1128b"
+      },
+      "diagnostic": {
+        "bytes": 4500,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_direct_quarter.rs.json",
+        "sha256": "988f11b1b79ea3ed515643ce31431553e9f01b10459606ec4129e801d7b4deec"
+      },
+      "source_diff": {
+        "bytes": 3141,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_direct_quarter.rs.diff",
+        "sha256": "66a4557d08f55ee937768c102f12bb5d47f8e7ceabf49c37a6f8a4c7e4e48688"
+      },
+      "residual_hunks": 0,
+      "manual_residual_categories": [],
+      "trailing_comma_hunks": 2,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "postfix": {
+        "bytes": 22078,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_journal.rs",
+        "sha256": "9a98f688f833ab22247d91aadce253d1576f8604df4bcba7f7a377846d578272"
+      },
+      "final": {
+        "bytes": 22078,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_journal.rs",
+        "sha256": "9a98f688f833ab22247d91aadce253d1576f8604df4bcba7f7a377846d578272"
+      },
+      "diagnostic": {
+        "bytes": 18170,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_journal.rs.json",
+        "sha256": "46e1de0c80f2f5d2c3b26f6661b150fc4382057c6230c1a3641293d2e599dee5"
+      },
+      "source_diff": {
+        "bytes": 0,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_journal.rs.diff",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "residual_hunks": 0,
+      "manual_residual_categories": [],
+      "trailing_comma_hunks": 0,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_bounds_tests.rs",
+      "postfix": {
+        "bytes": 3153,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_bounds_tests.rs",
+        "sha256": "8db34e998c8344152bd2be9192111a0030f8d94ead3bba15a3cb2374c283e8fe"
+      },
+      "final": {
+        "bytes": 3448,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_bounds_tests.rs",
+        "sha256": "ebb8456e959c1c8246c9109c8e7b80146b569937923576c027e1b12b9eb5bd3a"
+      },
+      "diagnostic": {
+        "bytes": 5343,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_bounds_tests.rs.json",
+        "sha256": "28f7578697a05b48b1156e44f34c6cff3259371b3c04284bbc48a503fb517af0"
+      },
+      "source_diff": {
+        "bytes": 5749,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_bounds_tests.rs.diff",
+        "sha256": "3b74ea54cfdd44976a80af5195594c4cdb686d7b5a1386b349aec274ef59d779"
+      },
+      "residual_hunks": 0,
+      "manual_residual_categories": [],
+      "trailing_comma_hunks": 2,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_causal_tests.rs",
+      "postfix": {
+        "bytes": 5026,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_causal_tests.rs",
+        "sha256": "9b6688748e7fcf9ec43ce881d3e6ed38903ea3d07cc466252f21f2d3c7ae18c9"
+      },
+      "final": {
+        "bytes": 5495,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_causal_tests.rs",
+        "sha256": "c2a4365301099f6245e5ccac4dc1936ca36618d326b083497d1da108251205ae"
+      },
+      "diagnostic": {
+        "bytes": 5921,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_causal_tests.rs.json",
+        "sha256": "f58d89a035161e61b6eca13a13d0c469b2af2643ce3ca17e1d2de411e05b113e"
+      },
+      "source_diff": {
+        "bytes": 8673,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_causal_tests.rs.diff",
+        "sha256": "4f15b15b137948b06436ce5437bd2617447aa53d8e2e9bb8a2d07eceae911530"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 1,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_consume.rs",
+      "postfix": {
+        "bytes": 3961,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_consume.rs",
+        "sha256": "e0d4c9af83644734902856b50ef3503618e5d4bfb6d10f964607441bf1b8c9ec"
+      },
+      "final": {
+        "bytes": 4612,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_consume.rs",
+        "sha256": "b14c9484fc99b52b0ffdd4342b9e52947c6fa49b963b8f8d517d1bf943e8af47"
+      },
+      "diagnostic": {
+        "bytes": 10018,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_consume.rs.json",
+        "sha256": "c596527e735896591ca1da391c40ef7ebd28009f74507e2a2ed252865cb4788c"
+      },
+      "source_diff": {
+        "bytes": 6936,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_consume.rs.diff",
+        "sha256": "46ff0ed09ce8fe9c96460f1db9352958ea0f24aa779e3340be61a11d06fd8ac1"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "where_trailing_comma"
+      ],
+      "trailing_comma_hunks": 6,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_deadline_tests.rs",
+      "postfix": {
+        "bytes": 5927,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_deadline_tests.rs",
+        "sha256": "6ba295047a47f319802f499c70962caa0359ffdd8773f7b3be532ebe56c33d63"
+      },
+      "final": {
+        "bytes": 6551,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_deadline_tests.rs",
+        "sha256": "898ffa1147d1c23a8ffaf9e29a1b8fdd1115b69809a8a61bda1ed92597b5197a"
+      },
+      "diagnostic": {
+        "bytes": 7626,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_deadline_tests.rs.json",
+        "sha256": "8634c7f20aeea01386d1fca628d8648231e02c043fe48ffa71e6b6401904e668"
+      },
+      "source_diff": {
+        "bytes": 9905,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_deadline_tests.rs.diff",
+        "sha256": "47c798493d47099787e3f0797557b02c14271866b236ee27d903904673d921fe"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 2,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+      "postfix": {
+        "bytes": 11005,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+        "sha256": "d108c308aaf20454556960642d7ef1e252c318d9f015f8f73f240b505a2bb328"
+      },
+      "final": {
+        "bytes": 12688,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_execute.rs",
+        "sha256": "59515b5e95d3c9c1c6628ccff882c8d8e82d7e5a1006bd69544ba1e6bcc0601a"
+      },
+      "diagnostic": {
+        "bytes": 34619,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_execute.rs.json",
+        "sha256": "e0a4e7bdf32009321908bb6fc0f3d1852180a002ce350911ae2851b2f85d176f"
+      },
+      "source_diff": {
+        "bytes": 19276,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_execute.rs.diff",
+        "sha256": "9acbe47106562fe72b8cd1dee197b7c3c26b6d90cfc4d2355dc5a95f2a6da884"
+      },
+      "residual_hunks": 6,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "where_trailing_comma",
+        "match_arm_block",
+        "match_arm_block",
+        "where_trailing_comma",
+        "where_trailing_comma"
+      ],
+      "trailing_comma_hunks": 18,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_intents.rs",
+      "postfix": {
+        "bytes": 5279,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_intents.rs",
+        "sha256": "9cde2d76cebaa7fe6045baa64679581a0d85d15da679f5bf8d95fc431466fe8e"
+      },
+      "final": {
+        "bytes": 6141,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_intents.rs",
+        "sha256": "45deaabcbee207f53a7095deec24b276b7e859769491e6af01d4f3a0c0d4e592"
+      },
+      "diagnostic": {
+        "bytes": 7362,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_intents.rs.json",
+        "sha256": "dee914c18dbc470155c7a73520da61c8842d21817ec092826a5ac05596cb35e0"
+      },
+      "source_diff": {
+        "bytes": 7672,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_intents.rs.diff",
+        "sha256": "9c0675a361720ccd9a540e6ecbbab8d8dc226ea22a637f061cf8c6b45cf185dc"
+      },
+      "residual_hunks": 0,
+      "manual_residual_categories": [],
+      "trailing_comma_hunks": 5,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_log.rs",
+      "postfix": {
+        "bytes": 8560,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_log.rs",
+        "sha256": "6fe46a28d50449eaf85a4bdf1338d97fac2ad0ef8dbf29237204199e16207c29"
+      },
+      "final": {
+        "bytes": 10608,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_log.rs",
+        "sha256": "8bb90c53086aea6849bc65d36bd319fb814b82d34a5ebe4948928610810666e5"
+      },
+      "diagnostic": {
+        "bytes": 25475,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_log.rs.json",
+        "sha256": "d6369f70d122d3b9ba570de039a746d715cacaf30705d78d9cf8d762db6a9d36"
+      },
+      "source_diff": {
+        "bytes": 16537,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_log.rs.diff",
+        "sha256": "a4815d498bfb4d58d141fffdea679074d3cde308b8168f908ab3f5593406f774"
+      },
+      "residual_hunks": 2,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 14,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_materials.rs",
+      "postfix": {
+        "bytes": 11958,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_materials.rs",
+        "sha256": "b25bda9dbc0acfe095a578744c0c9a099cb9a61219994e3e2ddf451907dd0ab8"
+      },
+      "final": {
+        "bytes": 13427,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_materials.rs",
+        "sha256": "cef4e77c7dab2715943c1106c3b8057ada15ff99366fb16cfdd445762897221a"
+      },
+      "diagnostic": {
+        "bytes": 18454,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_materials.rs.json",
+        "sha256": "038f5ca1daac88dcab99ce7e7196b6260d5ccf40528486261cc954bc866bd682"
+      },
+      "source_diff": {
+        "bytes": 16838,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_materials.rs.diff",
+        "sha256": "0657fb7658adbd0879b2bd773cbabd8fd09978ac5c96423bcc37f46c9270bc76"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 7,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_mem_state.rs",
+      "postfix": {
+        "bytes": 10263,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_mem_state.rs",
+        "sha256": "1fe037a1858958ec5ee28831b7267177edc8005e5b548cd334f15d977eb53058"
+      },
+      "final": {
+        "bytes": 12628,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_mem_state.rs",
+        "sha256": "ee498a741d460807ab3108fd6a7441d48d6a2a9cf47e645146f7fd67c239009d"
+      },
+      "diagnostic": {
+        "bytes": 28361,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_mem_state.rs.json",
+        "sha256": "ce2776aa2190257a0c04a0fcdb84424940cd5e1917e7d82c23248b60c172e0d4"
+      },
+      "source_diff": {
+        "bytes": 19473,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_mem_state.rs.diff",
+        "sha256": "ee99013eef20f977fc86bc7f0f18d6d85accec66c1583a10c83ae26805695126"
+      },
+      "residual_hunks": 6,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block"
+      ],
+      "trailing_comma_hunks": 15,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_native_state.rs",
+      "postfix": {
+        "bytes": 9436,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_native_state.rs",
+        "sha256": "13399d3f2b3bba27012293fd461154435f070c3194ac18fc121d685843d56754"
+      },
+      "final": {
+        "bytes": 11682,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_native_state.rs",
+        "sha256": "e8c4f421de71215021f62adf8de20188f7e993ce303959ac54c0c02783c1f388"
+      },
+      "diagnostic": {
+        "bytes": 26401,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_native_state.rs.json",
+        "sha256": "de90b8aa9d71c766973356d17bed18f7a0ea1165315894a9ed715e374a775faf"
+      },
+      "source_diff": {
+        "bytes": 18938,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_native_state.rs.diff",
+        "sha256": "f0332d77aef302ddadc823cb3397eda95e61f904379037a3f6376b09ff6cf4a4"
+      },
+      "residual_hunks": 3,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "match_arm_block",
+        "match_arm_block"
+      ],
+      "trailing_comma_hunks": 17,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs",
+      "postfix": {
+        "bytes": 10260,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs",
+        "sha256": "84435d06b08f44af592afad8b3a0a687ddaa59d2f04ffc27767931b452d75f9a"
+      },
+      "final": {
+        "bytes": 11937,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs",
+        "sha256": "d56087881d1e45e4128999878a9a3dbef24d586959e6aed9b2d7a7b3c214b48c"
+      },
+      "diagnostic": {
+        "bytes": 30061,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_owner.rs.json",
+        "sha256": "f7ea0e0d22c7244adfa34114799809825855b61176579822d47ef2349df87cc8"
+      },
+      "source_diff": {
+        "bytes": 17576,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_owner.rs.diff",
+        "sha256": "f3d9251dd5225a586688c2bc8fa7184188d382ea0919780155ef2e66e775c794"
+      },
+      "residual_hunks": 7,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "where_trailing_comma",
+        "where_trailing_comma"
+      ],
+      "trailing_comma_hunks": 12,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_receipts.rs",
+      "postfix": {
+        "bytes": 7599,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_receipts.rs",
+        "sha256": "3ad000cf323a3a17516f34f2a4e52676d6f7b30d4c6194c2fdc2d89e8b43106f"
+      },
+      "final": {
+        "bytes": 8284,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_receipts.rs",
+        "sha256": "974308dc33318d803593668c17a74fe5ca3a739ea2412e6dffe160215fcb42af"
+      },
+      "diagnostic": {
+        "bytes": 9551,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_receipts.rs.json",
+        "sha256": "91d9eb8a69c4b25ee35eece9f6f3737abe28f1f515ad2c21b251e848994b6e29"
+      },
+      "source_diff": {
+        "bytes": 10467,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_receipts.rs.diff",
+        "sha256": "2ee6442bcbc749016523cabcb8d38c4d91c2f78d5cecb98391c9bd094b4c8093"
+      },
+      "residual_hunks": 2,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 0,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_records.rs",
+      "postfix": {
+        "bytes": 8160,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_records.rs",
+        "sha256": "b578cde4cf7610df3d59e96772c48a3c5ef18bc5e754586d4325cf54c73bc654"
+      },
+      "final": {
+        "bytes": 10457,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_records.rs",
+        "sha256": "c0e8d8f62ab63274bd18c6d66ab13ca3918181f3803452e62066cceceed7c149"
+      },
+      "diagnostic": {
+        "bytes": 39305,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_records.rs.json",
+        "sha256": "c88c2ba139d4847516dcd1aa85a1db74c566144f4984113d0f8e1e56781992ae"
+      },
+      "source_diff": {
+        "bytes": 15087,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_records.rs.diff",
+        "sha256": "ad72fd73221c2f184432eb23adfe1a0993f2d92f8f357cc23ff99686c83d95f3"
+      },
+      "residual_hunks": 2,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 26,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_recovery_tests.rs",
+      "postfix": {
+        "bytes": 7518,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_recovery_tests.rs",
+        "sha256": "a78b679c36192169570b3eedfe74ae5d94fed2154782b80458dcf952391196ac"
+      },
+      "final": {
+        "bytes": 8895,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_recovery_tests.rs",
+        "sha256": "8dbc8ac4c3bc9ba540291926637f272ee4a112d1193af39d9f4391639abb3866"
+      },
+      "diagnostic": {
+        "bytes": 9177,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_recovery_tests.rs.json",
+        "sha256": "0c55509f7e8e6a19012646c39b8daa431ec9c0fc0c6cac8e6f49e2a2685121eb"
+      },
+      "source_diff": {
+        "bytes": 14181,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_recovery_tests.rs.diff",
+        "sha256": "a4082158470cbc0a34b8e93af47ea590b50cfce80ea5ca31eb64c08ecdd3630d"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 3,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_settlement_state.rs",
+      "postfix": {
+        "bytes": 5752,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_settlement_state.rs",
+        "sha256": "d6496f8ace8b43b441f9b5c091b03ef45970ab51ae3aa0543e4de3605ac43ee0"
+      },
+      "final": {
+        "bytes": 6961,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_settlement_state.rs",
+        "sha256": "98eee66edac71017f75c33112ec974f36c15aa9dee2e93b0e2a1bddd088705a4"
+      },
+      "diagnostic": {
+        "bytes": 16499,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_settlement_state.rs.json",
+        "sha256": "5a0c97d5f2f239055bc21e65b3a2cddd83ffda74a2529083cea82df9f23b80bb"
+      },
+      "source_diff": {
+        "bytes": 9838,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_settlement_state.rs.diff",
+        "sha256": "fd086f49da4daec51ebf26b95d8bb3f09815b6e0ac66955d7c0db7f9483b53fb"
+      },
+      "residual_hunks": 10,
+      "manual_residual_categories": [
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block",
+        "single_expression_closure_block"
+      ],
+      "trailing_comma_hunks": 3,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_state.rs",
+      "postfix": {
+        "bytes": 8573,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_state.rs",
+        "sha256": "97bb68870580cc5036f94f5fca8a36b25d5d97bbaf171e3c9bdf03bb4b1acd13"
+      },
+      "final": {
+        "bytes": 10087,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_state.rs",
+        "sha256": "01c517624cc7e556950fcd5d2d7be0cec2c17318be8f344c1cf7fcefea79892d"
+      },
+      "diagnostic": {
+        "bytes": 27821,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_state.rs.json",
+        "sha256": "32774e1e406047ebece183ed1ad08b33c6cf5d4af18d0df607592b386553bf2d"
+      },
+      "source_diff": {
+        "bytes": 12209,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_state.rs.diff",
+        "sha256": "732c99578e9e50cf38833b474790869d9297ebf52d18e59ac4f843631d9be43c"
+      },
+      "residual_hunks": 8,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "match_arm_block",
+        "match_arm_block"
+      ],
+      "trailing_comma_hunks": 6,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_test_ports.rs",
+      "postfix": {
+        "bytes": 5877,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_test_ports.rs",
+        "sha256": "e81ca1614c797685bedc151e08c7eed28ad458982b4d88b7eb6529c742fbba22"
+      },
+      "final": {
+        "bytes": 7215,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_test_ports.rs",
+        "sha256": "3f34087184c0ecc409fbd9be0dc95cd9082ca029c69ebda82678663db2b2ea8b"
+      },
+      "diagnostic": {
+        "bytes": 30057,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_test_ports.rs.json",
+        "sha256": "4625c92678f9f8b6eaf99bf409e190453ae5c704c700c1c5f3e46b818a57fc08"
+      },
+      "source_diff": {
+        "bytes": 12004,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_test_ports.rs.diff",
+        "sha256": "c3a3fdbeb4cffa366a96d4ff7551977d1016d4a2e0f25b1b160a2666b70f73a6"
+      },
+      "residual_hunks": 2,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 18,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_test_support.rs",
+      "postfix": {
+        "bytes": 8458,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_test_support.rs",
+        "sha256": "44fc93123e8b28ce0b5a461e7168f3fde2de6c33bdf3c8f14826d63d068562f4"
+      },
+      "final": {
+        "bytes": 10481,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_test_support.rs",
+        "sha256": "e03e67acad1a1ad1bacad150db3de622ef7367da2d572399bafb10e536ea0c50"
+      },
+      "diagnostic": {
+        "bytes": 45752,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_test_support.rs.json",
+        "sha256": "603c262a6be86572e4a7ba4e7c28edba5b9e8fc1349dede9a7d3fb84f671d0af"
+      },
+      "source_diff": {
+        "bytes": 15794,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_test_support.rs.diff",
+        "sha256": "09447e68fdf4d57f1467d0e0461a1e27f73cbd44105dc3c13dc33874afc6f61c"
+      },
+      "residual_hunks": 3,
+      "manual_residual_categories": [
+        "import_split_sort",
+        "import_split_sort",
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 28,
+      "macro_comma_hunks": 2
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_tests.rs",
+      "postfix": {
+        "bytes": 383,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_tests.rs",
+        "sha256": "0bdbe178753ae3ab62bb6aaa6d62353251f54a0ed03cb852fb7ddbe78d27c1db"
+      },
+      "final": {
+        "bytes": 383,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_tests.rs",
+        "sha256": "d215a7773e273f38f12229b6638bc3711c90335f35fc90142951d0142a13fbf3"
+      },
+      "diagnostic": {
+        "bytes": 10058,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_tests.rs.json",
+        "sha256": "12e9b6235f589d9a80c199c9bce72debf009efb95b922e2250063e4911310e5e"
+      },
+      "source_diff": {
+        "bytes": 836,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_tests.rs.diff",
+        "sha256": "4ba96f278de20f5173e003dcf8df7958fd4e79d00b74e92a326f3bf802d5a281"
+      },
+      "residual_hunks": 6,
+      "manual_residual_categories": [
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder"
+      ],
+      "trailing_comma_hunks": 0,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_types.rs",
+      "postfix": {
+        "bytes": 8649,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_types.rs",
+        "sha256": "17f1b4e113b12b7f97ef83da17fd42723760c8ffdcdd9d736d385b28569efa33"
+      },
+      "final": {
+        "bytes": 9822,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_types.rs",
+        "sha256": "11b7083e886761d3dfca39788375cd628f9ec922eb8b8ce10ff8a8db90acb5d8"
+      },
+      "diagnostic": {
+        "bytes": 19972,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_types.rs.json",
+        "sha256": "ffdfa6c7cda4e2121afcbefaeae507f63be4e9296b9d75b13bedab3464b7bcdc"
+      },
+      "source_diff": {
+        "bytes": 12546,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_types.rs.diff",
+        "sha256": "165e7b31feb8dee68ca91d3fb9d03acef65c054745a3de93377c1e0b977fffde"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 13,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_mem_credit_wire.rs",
+      "postfix": {
+        "bytes": 8572,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_mem_credit_wire.rs",
+        "sha256": "a46ac5ebf1446080b7f07ea2504a7b0cefe86d6c7c723d2abacfd5d90bf9ba62"
+      },
+      "final": {
+        "bytes": 9777,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_mem_credit_wire.rs",
+        "sha256": "03c7058e03ee830a4dcc6e06bd330409c7f8bccd7048f323b21d423a91f859fa"
+      },
+      "diagnostic": {
+        "bytes": 21105,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_wire.rs.json",
+        "sha256": "8c0dbedc757948e9aa10b1b28c821ed986d214a4cc99588eeb683ea3cb0dc0f0"
+      },
+      "source_diff": {
+        "bytes": 14670,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_mem_credit_wire.rs.diff",
+        "sha256": "c410710e27e1f092fb95aa40ef4056c435fa9186ffb72200975a7ac6a863be81"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 12,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_version_trace.rs",
+      "postfix": {
+        "bytes": 13510,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_version_trace.rs",
+        "sha256": "4bc039797664787c102309339bb17cb5b263e122e8fa18e014e8aee49df82c02"
+      },
+      "final": {
+        "bytes": 14119,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_version_trace.rs",
+        "sha256": "255a1cc5580cc6da53a6dfc2706048291d1e2a627c46d58b9910d054dbcd02c1"
+      },
+      "diagnostic": {
+        "bytes": 6030,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_version_trace.rs.json",
+        "sha256": "020ad9afcffff409d7086498699a99768921afa547b0727b553dba87ea3b0eaf"
+      },
+      "source_diff": {
+        "bytes": 8797,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_version_trace.rs.diff",
+        "sha256": "62da45f8fb11e6a3c35bb368167fc24e0c541a0e1b4e8df4d0ddd613d6cb8516"
+      },
+      "residual_hunks": 0,
+      "manual_residual_categories": [],
+      "trailing_comma_hunks": 3,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/cell_version_trace_state.rs",
+      "postfix": {
+        "bytes": 4342,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/cell_version_trace_state.rs",
+        "sha256": "b3c9c9f4719de41db97ac3e7fa4e8c141256aa7de0a1d08067f92defb6f9eb86"
+      },
+      "final": {
+        "bytes": 4624,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/cell_version_trace_state.rs",
+        "sha256": "43558c73c5043e0100487b79b7b3e62f9df817769562b4d3ff5ed6984ffff500"
+      },
+      "diagnostic": {
+        "bytes": 6660,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_version_trace_state.rs.json",
+        "sha256": "3bf26a485ff0db3a295eaacc605fd92d81b50f3316e448f560f35f92e09f92a6"
+      },
+      "source_diff": {
+        "bytes": 2875,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__cell_version_trace_state.rs.diff",
+        "sha256": "317fd62b63c0d2e0b17da2398bcaef7e7136d2860058106e1e887a9b08f9e3e5"
+      },
+      "residual_hunks": 1,
+      "manual_residual_categories": [
+        "import_split_sort"
+      ],
+      "trailing_comma_hunks": 0,
+      "macro_comma_hunks": 0
+    },
+    {
+      "repo_path": "codex-rs/hepta-neuron/src/lib.rs",
+      "postfix": {
+        "bytes": 21293,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/post-fix/POST_FIX/codex-rs/hepta-neuron/src/lib.rs",
+        "sha256": "475ba10fc179da073fbbe342e2d13d4b8e88b1cbf2836077547e49be2a1b1c7f"
+      },
+      "final": {
+        "bytes": 21293,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/FINAL_SOURCE/codex-rs/hepta-neuron/src/lib.rs",
+        "sha256": "4f1cacb9e21aabe62a6f98ea70de50935752e961624a85b1b45bc4f8e1351730"
+      },
+      "diagnostic": {
+        "bytes": 148770,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__lib.rs.json",
+        "sha256": "193f20ef5c4f18ec8b5799f2ab244ce4efd78081237c500aca16349845f74b28"
+      },
+      "source_diff": {
+        "bytes": 3871,
+        "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/result/per-file/codex-rs__hepta-neuron__src__lib.rs.diff",
+        "sha256": "1ad17f05b731183b4712d0ce65f71c6b6760fbc9cbe01be7e5e04187d3848436"
+      },
+      "residual_hunks": 7,
+      "manual_residual_categories": [
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "module_declaration_reorder",
+        "public_reexport_reorder",
+        "public_reexport_reorder"
+      ],
+      "trailing_comma_hunks": 0,
+      "macro_comma_hunks": 0
+    }
+  ],
+  "macro_full_original_contexts": [
+    {
+      "file": "cell_mem_credit_test_support.rs.json",
+      "index": 10,
+      "after_context": {
+        "line": 130,
+        "text": "nV1 {\n                    scope: scope(\"credit-run\"),\n                    definition,\n                    source_frontier: d(\"credit-frontier\"),\n                    writer_epoch: 7,\n                },\n            )],\n            4096,\n        ))\n    }\n    pub(super) fn profile(&self) -> CellMemCreditProfileV1 {\n        checked(CellMemCreditProfileV1::new(\n   "
+      },
+      "after_tokens": [
+        [
+          "punct",
+          ","
+        ]
+      ],
+      "before_context": {
+        "line": 76,
+        "text": "![CellJournalPartitionV2::MemPair(crate::CellMemJournalPartitionV1 {\n                scope: scope(\"credit-run\"), definition, source_frontier: d(\"credit-frontier\"), writer_epoch: 7 })], 4096))\n    }\n    pub(super) fn profile(&self) -> CellMemCreditProfileV1 {\n        checked(CellMemCreditProfileV1::new(scope(\"credit-run\"), self.clock.epoch(),\n            check"
+      },
+      "before_tokens": [],
+      "kind": "TRAILING_COMMA_ONLY_REQUIRES_CONTEXT_REVIEW",
+      "macro_context": true,
+      "tag": "insert"
+    },
+    {
+      "file": "cell_mem_credit_test_support.rs.json",
+      "index": 11,
+      "after_context": {
+        "line": 131,
+        "text": "       scope: scope(\"credit-run\"),\n                    definition,\n                    source_frontier: d(\"credit-frontier\"),\n                    writer_epoch: 7,\n                },\n            )],\n            4096,\n        ))\n    }\n    pub(super) fn profile(&self) -> CellMemCreditProfileV1 {\n        checked(CellMemCreditProfileV1::new(\n            scope(\"cre"
+      },
+      "after_tokens": [
+        [
+          "punct",
+          ","
+        ]
+      ],
+      "before_context": {
+        "line": 76,
+        "text": "[CellJournalPartitionV2::MemPair(crate::CellMemJournalPartitionV1 {\n                scope: scope(\"credit-run\"), definition, source_frontier: d(\"credit-frontier\"), writer_epoch: 7 })], 4096))\n    }\n    pub(super) fn profile(&self) -> CellMemCreditProfileV1 {\n        checked(CellMemCreditProfileV1::new(scope(\"credit-run\"), self.clock.epoch(),\n            checke"
+      },
+      "before_tokens": [],
+      "kind": "TRAILING_COMMA_ONLY_REQUIRES_CONTEXT_REVIEW",
+      "macro_context": true,
+      "tag": "insert"
+    }
+  ],
+  "module_pairs": [
+    {
+      "file": "cell_mem_credit_owner.rs",
+      "before": [
+        "state",
+        "execute",
+        "consume"
+      ],
+      "after": [
+        "state",
+        "consume",
+        "execute"
+      ]
+    },
+    {
+      "file": "cell_mem_credit_state.rs",
+      "before": [
+        "intents",
+        "native",
+        "memory",
+        "settlement"
+      ],
+      "after": [
+        "intents",
+        "memory",
+        "native",
+        "settlement"
+      ]
+    },
+    {
+      "file": "cell_mem_credit_tests.rs",
+      "before": [
+        "support",
+        "ports",
+        "causal",
+        "recovery",
+        "deadline",
+        "bounds"
+      ],
+      "after": [
+        "bounds",
+        "causal",
+        "deadline",
+        "ports",
+        "recovery",
+        "support"
+      ]
+    }
+  ],
+  "ordinary_import_binding_inventory": [
+    {
+      "file": "cell_mem_credit_causal_tests.rs.RESIDUAL.json",
+      "old": 2,
+      "new": 2,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_deadline_tests.rs.RESIDUAL.json",
+      "old": 3,
+      "new": 3,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_execute.rs.RESIDUAL.json",
+      "old": 9,
+      "new": 9,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_log.rs.RESIDUAL.json",
+      "old": 9,
+      "new": 9,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_materials.rs.RESIDUAL.json",
+      "old": 11,
+      "new": 11,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_mem_state.rs.RESIDUAL.json",
+      "old": 5,
+      "new": 5,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_native_state.rs.RESIDUAL.json",
+      "old": 4,
+      "new": 4,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_owner.rs.RESIDUAL.json",
+      "old": 4,
+      "new": 4,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_receipts.rs.RESIDUAL.json",
+      "old": 8,
+      "new": 8,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_records.rs.RESIDUAL.json",
+      "old": 9,
+      "new": 9,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_recovery_tests.rs.RESIDUAL.json",
+      "old": 2,
+      "new": 2,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_state.rs.RESIDUAL.json",
+      "old": 13,
+      "new": 13,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_test_ports.rs.RESIDUAL.json",
+      "old": 10,
+      "new": 10,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_test_support.rs.RESIDUAL.json",
+      "old": 14,
+      "new": 14,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_types.rs.RESIDUAL.json",
+      "old": 4,
+      "new": 4,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_mem_credit_wire.rs.RESIDUAL.json",
+      "old": 7,
+      "new": 7,
+      "flat_binding_multiset_equal": true
+    },
+    {
+      "file": "cell_version_trace_state.rs.RESIDUAL.json",
+      "old": 7,
+      "new": 7,
+      "flat_binding_multiset_equal": true
+    }
+  ],
+  "limits": [
+    "Original comparer, RESULT and residuals unchanged; no widened normalization.",
+    "V5 403 tests bind original TESTED bytes; no post-fmt compilation/test.",
+    "TESTED->POST_FIX includes manual non-Unix fixture change and unused Decoder import removal.",
+    "Linux does not qualify cfg(not(unix)); no Windows/native21 qualification inferred.",
+    "No compiler semantic proof or machine-code equivalence claim.",
+    "No candidate import/Cargo/native/model/formal-data execution."
+  ]
+}

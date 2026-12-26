@@ -1,0 +1,21 @@
+# Windows writer-handle 修复：Linux 实际验证与完整原件
+
+产品修复已推送为 b86253c338c667d1af2eb07abaa58a70be4b9da7，父为555b6055d7ff17abf1e503821dd95f9839213511。仅10个测试文件改为从已有writer文件句柄读取原journal，并保存/恢复游标；未解除生产锁或改生产权限。原Windows CI 的47个首个panic来自OS error33。此包提供Linux实际资格，新的Windows结果应另读对应CI，不能把Linux通过改称Windows通过。
+
+## 原始执行事实
+
+目标组实际47/47通过，Nextest run e4485b94-8a72-45e6-a723-5b7ec1f8131d、5.465秒，0重试。原外层job1a2a4d08b5d-d253-15fe1为exit1：测试命令实际0，但观察器误按Cargo target寻找JUnit。原失败未改写；之后仅从真实checkout的codex-rs/target/nextest/local/junit.xml恢复原47项完整原件，并核原stdout/UUID/时间，没有重跑目标组。
+
+完整范围唯一后继job1a2a4e8673c-d253-161dd实际exit0：792 passed、3 skipped、0重试；Nextest run2fc8710d-2915-4d21-ad12-54b391e778ac，内部68.941秒、命令70.672309122秒。47项目标是这一范围的子集，不把它们相加称839个不同测试。完整原XML162758字节SHA6c0ae00dea8bcce647ae0544fa07e2245072bd7b73f0fe6105fcd684db1a6ed9。
+
+scoped just fix的原命令实际exit0、329.580秒，外层job1a2a4f07425-d253-162a0因发现两项已有baseline自动改动而exit1。两文件原字节及完整差异保留。root逐项审阅后，仅恢复这两项为555b精确baseline，后继job1a2a4fbbeb9-d253-163b8执行fmt/diff-check并exit0。10份最终测试源码中8份与测试时逐字一致，2份只含已独立审阅的rustfmt换行/尾逗号；FINAL_VS_TESTED.diff1014字节SHAa886ef28a24246bffbbb5c6c44cba75f40145f3860c40c476bb2349b63bc497e。遵循仓库规则，fix/fmt后0新测试。
+
+最初nextest PATH准备失败、原目标观察器失败、原fix范围失败都保留，不以最终通过覆盖。全部11124份已物化源码在相应阶段检查，最终inventory为4b73cf0858b6bd1a0e7d3c3a5e9800b6012619b447dd15772f0438fb99094228。最终产品源码已经逐份与远端Git blob核对。
+
+## 归档和范围
+
+原artifact-only collector job1a2a5010528-d253-1642a实际exit0，0新Cargo/native/CLI。RAW四片按part-000至part-003连接得到WINDOWS_FIXTURE_LINUX_V7_EVIDENCE.tar.gz，1810352字节，SHAce02c48118f797b005cca41c003a7068aa06d70d31ce60e17c221467b2be0807，共243成员（242原件加MEMBERS.json）。MEMBERS.json是归档原字节提取，55583字节SHAe7063fb16908eafac5c989c81c3ee6c966ff9319ca8053ca49eb464212027651。每片Git blob与原件一致。
+
+归档中执行前/待审标签保留其原文；本说明记录后续root审阅和产品推送，不篡改旧状态。COLLECTION_COMPLETION_V7.json属于归档完成后的外层原回执，单独保留。TARGET_RELEASE_V7.json已正式释放Pocket共享Cargo target给后续任务。
+
+本片只闭合测试句柄使用与所述Linux资格。没有新增HIA调用、CLI构建、HAR数据、任务训练、参数采用、预测能力或RSI证据。

@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.version_trace_q24.application_cloud_launch.v1",
+  "status": "PENDING_ROOT_ACTUAL_EXECUTE_GO",
+  "execute_authorized": false,
+  "request_id": "fcf2-version-trace-cloud-qualification-v1-20261223",
+  "actual_plan_digest": "1bd267a4d5daa3100271d40de5008447fedfc2cd4d48e4718206838cba822b07",
+  "actual_plan_job": "1a2a66ebf61-d253-1858b",
+  "source_sha256": "af7a24915627e82420bfe9f241b81624b17b44ee3b28b995fbe9f67cb0d20ebf",
+  "private_input_manifest_sha256": "4b56d7a61556a20f4345ebe927df0e8c31d5faf8fc3e4ce21696a18aa737cfa1",
+  "private_input_total_bytes": 121792,
+  "private_archive": {
+    "bytes": 123024,
+    "sha256": "5a4f278d34aad4ba7435b7a6f30b0c1a9d060b7cdfc90914611fd3f9c3f93f5a"
+  },
+  "scope_go_sha256": "c0f90f93ab234341f90bcd8eec990ff334e8820a149f2b14585b5450e1fe384d",
+  "lease_until": 1798089519.9327173,
+  "ready_observation": {
+    "automatic_account_rotation": false,
+    "candidates": [
+      {
+        "account": "qiqian",
+        "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "authenticated": true,
+        "blockers": [],
+        "completed_at": "2026-12-24T05:03:39.913495+00:00",
+        "observed_at": "2026-12-24T05:03:26.299785+00:00",
+        "profile_binding_ready": true,
+        "provider": "colab",
+        "ready": true,
+        "resource": {
+          "accelerator": "cpu",
+          "eligibility_evidence": "public_runtime_specs_eligible_true",
+          "eligible": true
+        }
+      }
+    ],
+    "elapsed_seconds": 13.615,
+    "observed_at": "2026-12-24T05:03:39.913759+00:00",
+    "quota_is_allocation_guarantee": false,
+    "schema": "hepta-compute-evaluation-v1"
+  },
+  "profile": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "process_profile": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_memory_or_CPU_quota_claimed": false,
+    "cgroup_enforced": false,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "name": "private-cpu-process-600-as16g-v1",
+    "nice": 15,
+    "nofile": 64,
+    "scope": "scientific-child-process",
+    "wall_seconds": 600
+  },
+  "execute_request_file": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/EXECUTE_LAUNCH_REQUEST_V1.json",
+  "collect_request_file": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/application-cloud-v1/COLLECT_LAUNCH_REQUEST_V1.json",
+  "execute_owner": "root; do not dispatch until root exact actual-plan GO",
+  "collect_after": "Only after the original execute terminates, and root explicitly authorizes this fixed collect. No re-execute or new ID.",
+  "failure_policy": "Preserve all failures and partial returns. Unknown launch may only reconcile the identical key/request; never substitute a new attempt.",
+  "expected_application_f0": 220,
+  "expected_host_only": 6,
+  "new_compiler_f0": 0
+}

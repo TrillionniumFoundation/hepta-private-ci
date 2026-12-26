@@ -1,0 +1,34 @@
+# 全成本账本与调用区间：离线核对合同 V1
+
+本实现核对 caller 提供的原始阶段记录，不发起进程、Reader、HIA、参数发布或重试。它不是记录真实性的授权边界；实际 A2/监督进程必须给出调用与计量证据，输入中声称的计量覆盖不能由离线算术变成真实测量。
+
+## 固定分母与时间
+
+单位为冻结 PROTOCOL 的七臂 × 八种子，共56。所有缺失单位始终列出。每单位 active 总时间覆盖初始读取、两代训练、V、发布、next-use、E 与原件写出；每个阶段不能重新获得1200秒。阶段之间等待不计active；各单调时钟域的calendar span单列，不跨clock_id相减。终态失败与取消的耗时照计；未决阶段只有已观察下界，精确值为null，且该单位不能开始后续阶段掩盖未决进程。终态失败但调用结果未知可以被记为终止失败，仍保留调用区间，不能冒充完成。调用调度与下一代合法性另由实际owner和chain检查。
+
+## 调用区间
+
+Reader/native分别记录reserved、lower、upper、exact。未知批次可为[0,16]且exact=null；不能改写成0次。Reader训练预算按每代累计reserved扣除，最多1024。returned/completed独立记录，不能超过已知进入次数下界。COMPLETE阶段要求精确进入次数及对应返回/Reader记录。FAILED/CANCELLED可以保留未知调用区间。单次审计每phase只给一个最新状态，所有旧BEGIN、部分观察与终态原件仍由retention保存；不能重复计入同一phase或复用同一原receipt。
+
+## CPU、内存与输出
+
+CPU完整进程树与仅工作进程分开；部分CPU只能进入已知下界，完整CPU总量为null。RSS按basis分别取最大值，绝不相加不同阶段峰值；cgroup memory peak单列，不能冒充RSS。只有每阶段都实际测得simultaneous tree peak，才能报告已记录阶段内满足RSS上限；单进程峰值或采样值只支持下界。物理输出预算依据单位create-only目录累计保留字节，不能下降。bytes_written是I/O成本，不能替代空间占用。
+
+## 共享成本和缺口
+
+共享科学build、数据准备、固定随机表准备只计一次；另以精确Fraction除以全部56个预定单位，失败和缺失不缩小分母。分摊视图不再次加入原始科学总成本。资格、工程构建与证据发布单列工程成本；train不能以engineering类别隐藏。标签本身不能证明真实工作内容，需对照A2原调用与阶段日志。
+
+即使所有成本字段完整，scientific_completion_established始终false。两代真实采纳、独立E、三个实际E slot、完整预测和原owner权利需要chain与实际消费记录。WITHIN_RECORDED_*只描述给定记录，不意味着整项研究阶段已经完备或资源监控可信。缺失单位和未知字段不能支持收益、同CPU优势或RSI。
+
+冻结来源：PROTOCOL.json 8859070a3894b0fd78a80fe44a82280f35550120a46fbc2cad06a2c2eeea868b；
+ARM_CONTRACTS_V1.md 077faac03db8108f7076c4f75a0111612bd556bb6f3b87cfb219ab5a0bf559d6；
+DESIGN_FREEZE_V2.json 54cfc72d3147ff3532396f8dbdaba47f00dc0e34684e3490c967fcf7032d20bd。
+当前只写入源码；资格执行、任务数据、Reader、HIA、训练调用均0。
+
+## 执行前静审修订 V2
+
+原V1三个草案与29案例源保留在drafts/v1/，它们没有资格执行。未终结阶段即使覆盖完整进程树，其CPU和bytes_written仍只是截至观察时的下界；V2要求终结才返回精确总量，并在所有阶段终结后才给RSS/输出预算的已记录通过状态。观察下界超限仍立即标违规。未知CPU来源必须配null，不能把来源未明的数字计为已知下界。汇总字段明确命名all_recorded_scientific_costs_complete，工程成本与缺口单列。
+
+增加TREE_PEAK_UPPER_BOUND：必须有实际完整进程树及并发关系证据。例如明确至多一个同时活动子进程时，父进程峰值加各子进程峰值的最大值为保守同时RSS上界。上界不超过2GiB可证明已记录阶段满足预算；上界超过2GiB本身只标INCOMPLETE，不能证明违规。不同阶段峰值仍取max；精确成本完整性不把上界冒充精确峰值。保留输出字节是实际产物的逻辑字节，不是文件系统已分配块或元数据的测量。
+
+资格源补齐31个预定人工案例，仍未执行，不包含官方HAR输入或任何真实学习器调用。

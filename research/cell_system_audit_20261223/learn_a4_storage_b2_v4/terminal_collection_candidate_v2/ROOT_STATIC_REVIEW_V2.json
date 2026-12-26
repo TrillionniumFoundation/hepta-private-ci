@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.research.b2-v4-streaming-collector-root-review.v2",
+  "decision": "STATIC_SOURCE_ACCEPTED_TERMINAL_REQUEST_NOT_BOUND",
+  "original_job": "1a2a6aec3fa-d253-18d85",
+  "original_source_manifest_sha256": "bd02fc7f6d35c0682084cd510229203647a80009599542f649aa245be4db08e7",
+  "reviewed_complete_modules": [
+    {
+      "name": "collect_originals_v4.py",
+      "bytes": 10029,
+      "sha256": "1e7cc7d3a91299c094c79a7381e9d2fd3ae0378196265bc83d3b1437ed9f4f7c"
+    },
+    {
+      "name": "collection_index_v2.py",
+      "bytes": 14301,
+      "sha256": "f92a66aa4fa70dbc8b886cd31aa5b01b014ed6e6f919b73404b31a8f983fc6bf"
+    },
+    {
+      "name": "collection_archive_v2.py",
+      "bytes": 8275,
+      "sha256": "a69a945fbb2a099b3440dc31c169384f8d471929985454d8fce9a88f61c02f90"
+    },
+    {
+      "name": "summarize_originals_v4.py",
+      "bytes": 16873,
+      "sha256": "d36b23a9515d6567e1736b61df90f93eeddb34a6ec88d951dcbaa9e03a54906f"
+    },
+    {
+      "name": "phase_observations_v2.py",
+      "bytes": 7170,
+      "sha256": "8c125f2c9211e6324877fc9940528c3d06a855b9afb7fb448a68f19b5479eb9a"
+    }
+  ],
+  "findings": [
+    "Original 1M-entry guard cannot cover fixed complete roster: ordinary-file lower bound 1349800; V2 conservative legitimate complete entry bound 7486824 within 8500000.",
+    "SQLite index, 128-row commits, one baseline JSONL plus 2 streamed comparisons remove whole-tree lists; tar write member cache cleared and read cache disabled.",
+    "Original stat-before/open/after, final two frontiers, all-member SHA readback and source88 pins retained.",
+    "Space reservation uses actual ended-tree census and actual free; includes archive, SQLite, sidecars/journal/temp and 1GiB safety. 96GiB is engineering cap, not actual reservation/science budget.",
+    "All-science imports/calls disallowed; fixed 56/112/168/281/120 accounting checks preserve partial/UNKNOWN and nested costs without rescoring.",
+    "Original h terminal required before census; E content still barred without original structural release. Collection success never relabels scientific failure."
+  ],
+  "actual_collector_imports_or_executions": 0,
+  "formal_data_payload_reads": 0,
+  "go_for_running_study": false,
+  "remaining": [
+    "authoritative terminal exact raw filepin",
+    "actual one-shot request SHA and all5 module pins",
+    "execution source/cached-bytecode closure reviewed before launch",
+    "actual capacity/disk census inside finite3300s engineering run",
+    "external terminal and full retained original review after collection"
+  ]
+}

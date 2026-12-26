@@ -1,0 +1,100 @@
+{
+  "actual_application_f0_calls": 0,
+  "actual_numerical_oracle_executions": 0,
+  "actual_reader_forwards": 0,
+  "client_design_date": "2026-12-23",
+  "cloud": [
+    {
+      "archive_sha256": "b44873d2d7c5e21044b16514ba84c7b005e4ecbe02fb9adfe115e750c1c1ee2b",
+      "collection_state": "RELEASE_PENDING",
+      "nested_archive_check": {
+        "all_member_bytes_match_retained_index": true,
+        "logical_bytes": 7751904,
+        "member_count": 338
+      },
+      "provider_terminal_state": "failed",
+      "release": {
+        "at": "2026-12-23T19:24:18.803797+00:00",
+        "error_code": "FIXED_RUNTIME_NOT_FOUND",
+        "status": "unknown"
+      },
+      "request_id": "cell-fcf2-learn-a1-hia-v1",
+      "version": "v1"
+    },
+    {
+      "archive_sha256": "8dafff9a1544a0db4f6f2e3c2d1b774e76fb9dbc5fbe489f47c4cbfe9d15c368",
+      "collection_state": "COLLECTED",
+      "nested_archive_check": {
+        "all_member_bytes_match_retained_index": true,
+        "logical_bytes": 7673362,
+        "member_count": 324
+      },
+      "provider_terminal_state": "failed",
+      "release": {
+        "at": "2026-12-23T19:57:34.339673+00:00",
+        "status": "confirmed"
+      },
+      "request_id": "cell-fcf2-learn-a1-hia-v2",
+      "version": "v2"
+    }
+  ],
+  "cloud_v1_host_core_admission": "failed before compiler child, B3 entry or application f0",
+  "cloud_v2_host_core_admission": "passed; one compiler child attempted; RLIMIT_FSIZE failed before image read/B3 entry",
+  "new_reader_build_authorized": false,
+  "new_scientific_executions_by_this_collector": 0,
+  "partial_target_not_removed_or_included": "/home/qian-qi/hepta-cell-fcf2-learn-a1-20261223-v2/reader_target",
+  "planned_qualification_not_executed": {
+    "f0_calls": 106,
+    "reader_forwards": 52
+  },
+  "public_data_reads": 0,
+  "reader_attempt_elapsed_ms_sum": 1388390,
+  "reader_base_commit": "79744739890e7f8c48455d95602b6e18e09a2fe1",
+  "reader_base_tree": "ebd80d1ddd2f0b4f5bc0548101ce7910c81252bf",
+  "reader_build_attempts": [
+    {
+      "cancel_actor_identified": false,
+      "elapsed_ms": 647678,
+      "exit_code": -15,
+      "final_reader_executable_exists": false,
+      "job_id": "1a2a48aa925-d253-1586a",
+      "status": "cancelled",
+      "timed_out": false
+    },
+    {
+      "cancel_actor_identified": false,
+      "elapsed_ms": 740712,
+      "exit_code": -15,
+      "final_reader_executable_exists": false,
+      "job_id": "1a2a4a61ff2-d253-15b98",
+      "status": "cancelled",
+      "timed_out": false
+    }
+  ],
+  "reader_elapsed_sum_is_not_cpu_time": true,
+  "rog_hia_build": {
+    "actual_b3_compilation_entries": 2,
+    "child_cpu_seconds": 0.313337,
+    "exit_code": 0,
+    "job_id": "1a2a485e936-d253-157d6",
+    "library_sha256": {
+      "eligibility": "be34e0c89ed0d670de1922dc5969e2339743aa47c6c4367e7a34bbe5f8ca10c8",
+      "update": "c6c4ed10821f92f5ded74ae07bc4d6840a66457d26c314b004dd51f8c7448300"
+    },
+    "observed_cgroup_peak_bytes": 75743232,
+    "wall_ns": 481017850
+  },
+  "schema": "hepta.learn.a1.final-phase-ledger.v1",
+  "scope": "Artifact provenance and build outcome only; no numerical, task utility, plasticity, or RSI result.",
+  "source_files": 23,
+  "source_manifest_sha256": "f19bed0e34845abab8e6d5d49ad6dfe23226b63174f5d2c2839a1d53143b4d47",
+  "status": "HIA_BUILD_PASS_READER_BLOCKED_QUALIFICATION_NOT_STARTED",
+  "training_runs": 0,
+  "unknown_preservation_job": {
+    "business_effects_reverted": false,
+    "fence_sha256": "f81d8f38dec1479691ccf43e1bb9290f38abe64ab51b6a53e29676b2369d698e",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_id": "1a2a4984b59-d253-15a16"
+  }
+}

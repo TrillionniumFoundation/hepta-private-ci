@@ -1,0 +1,390 @@
+--- tested/codex-rs/hepta-neuron/src/cell_mem_exact_loss_math.rs
++++ final/codex-rs/hepta-neuron/src/cell_mem_exact_loss_math.rs
+@@ -24,7 +24,8 @@
+     let change = new.checked_sub(old).ok_or(Error::Overflow)?;
+     let total = new.checked_add(old).ok_or(Error::Overflow)?;
+     let targets = sum.checked_mul(2).ok_or(Error::Overflow)?;
+-    let factor = n.checked_mul(total)
++    let factor = n
++        .checked_mul(total)
+         .and_then(|value| value.checked_sub(targets))
+         .ok_or(Error::Overflow)?;
+     let value = change.checked_mul(factor).ok_or(Error::Overflow)?;
+--- tested/codex-rs/hepta-neuron/src/cell_mem_exact_loss.rs
++++ final/codex-rs/hepta-neuron/src/cell_mem_exact_loss.rs
+@@ -101,8 +101,10 @@
+             return Err(CellMemExactLossErrorV1::InvalidFrame);
+         }
+         arithmetic::delta(
+-            word(&input, 2), word(&input, 3) as i64,
+-            word(&input, 4) as i64, i128::from(word(&input, 5) as i64),
++            word(&input, 2),
++            word(&input, 3) as i64,
++            word(&input, 4) as i64,
++            i128::from(word(&input, 5) as i64),
+         )?;
+         if input[48..80].iter().all(|byte| *byte == 0) {
+             return Err(CellMemExactLossErrorV1::InvalidContext);
+@@ -150,8 +152,10 @@
+             return Err(CellMemExactLossErrorV1::NativeStatus(raw.status));
+         }
+         let delta = arithmetic::delta(
+-            word(&self.input, 2), word(&self.input, 3) as i64,
+-            word(&self.input, 4) as i64, i128::from(word(&self.input, 5) as i64),
++            word(&self.input, 2),
++            word(&self.input, 3) as i64,
++            word(&self.input, 4) as i64,
++            i128::from(word(&self.input, 5) as i64),
+         )?;
+         let mut expected = self.input;
+         expected[..8].copy_from_slice(b"HPMCLO01");
+@@ -198,15 +202,21 @@
+     raw: &'a CellMemExactLossNativeReturnV1,
+ ) -> Result<&'a [u8], CellMemExactLossErrorV1> {
+     let full = CELL_MEM_EXACT_LOSS_BYTES_V1 + 32;
+-    if raw.input_before.len() != full || raw.input_after.len() != full
+-        || raw.output_before.len() != full || raw.output_after.len() != full
+-        || raw.workspace_before.len() != 32 || raw.workspace_after.len() != 32
++    if raw.input_before.len() != full
++        || raw.input_after.len() != full
++        || raw.output_before.len() != full
++        || raw.output_after.len() != full
++        || raw.workspace_before.len() != 32
++        || raw.workspace_after.len() != 32
+     {
+         return Err(CellMemExactLossErrorV1::NativeBuffers);
+     }
+     let end = 16 + CELL_MEM_EXACT_LOSS_BYTES_V1;
+     if &raw.input_before[16..end] != input.as_slice()
+-        || raw.input_before[..16].iter().chain(&raw.input_before[end..]).any(|b| *b != 0xd3)
++        || raw.input_before[..16]
++            .iter()
++            .chain(&raw.input_before[end..])
++            .any(|b| *b != 0xd3)
+         || raw.input_after != raw.input_before
+         || raw.output_before.iter().any(|b| *b != 0xa5)
+         || raw.output_after[..16] != raw.output_before[..16]
+--- tested/codex-rs/hepta-neuron/src/cell_mem_credit_evaluation_owner.rs
++++ final/codex-rs/hepta-neuron/src/cell_mem_credit_evaluation_owner.rs
+@@ -23,7 +23,10 @@
+         }
+         let credit_anchor = self.log.current_anchor()?;
+         let mem_anchor = self.state.anchor;
+-        let index = self.state.credits.iter()
++        let index = self
++            .state
++            .credits
++            .iter()
+             .position(|row| row.outcome().use_id() == candidate_use_id)
+             .ok_or(CellExecutionError::OperationConflict)?;
+         let candidate = self.state.credits[index].clone();
+@@ -37,13 +40,20 @@
+         if keys.is_empty() || keys.len() > state::MAX_HISTORY {
+             return Err(CellExecutionError::CapacityExceeded);
+         }
+-        let rows = self.state.credits[..=index].iter()
+-            .filter(|row| row.parameters().identity() == parent.identity()
+-                && row.captured_within_settlement_window())
+-            .cloned().collect::<Vec<_>>();
++        let rows = self.state.credits[..=index]
++            .iter()
++            .filter(|row| {
++                row.parameters().identity() == parent.identity()
++                    && row.captured_within_settlement_window()
++            })
++            .cloned()
++            .collect::<Vec<_>>();
+         if rows.len() != keys.len()
+             || keys.last() != Some(&candidate.consumption_key())
+-            || rows.iter().zip(keys).any(|(row, key)| row.consumption_key() != *key)
++            || rows
++                .iter()
++                .zip(keys)
++                .any(|(row, key)| row.consumption_key() != *key)
+         {
+             return Err(CellExecutionError::OperationConflict);
+         }
+@@ -66,23 +76,35 @@
+             let y = i128::from(outcome.target_q24());
+             let c = i128::from(row.credit_q24());
+             let bound = i128::from(CREDIT_Q24 / 4);
+-            if row.parameters() != parent || !used.captured_within_original_window()
++            if row.parameters() != parent
++                || !used.captured_within_original_window()
+                 || outcome.use_id() != used.use_id()
+                 || outcome.loss_id() != used.request().loss_id()
+                 || outcome.source_digest() != used.request().outcome_source()
+                 || outcome.observed_at_micros() < used.observed_at_micros()
+                 || used.value_q24() != parent.bias_q24() / 4
+-                || !(-bound..=bound).contains(&y) || !(-bound..=bound).contains(&c)
+-                || row.trace_receipt().credits_q24()[1..].iter().any(|value| *value != 0)
++                || !(-bound..=bound).contains(&y)
++                || !(-bound..=bound).contains(&c)
++                || row.trace_receipt().credits_q24()[1..]
++                    .iter()
++                    .any(|value| *value != 0)
+                 || keys[..i].contains(&keys[i])
+-                || rows[..i].iter().any(|prior| prior.outcome().use_id() == outcome.use_id())
++                || rows[..i]
++                    .iter()
++                    .any(|prior| prior.outcome().use_id() == outcome.use_id())
+             {
+                 return Err(CellExecutionError::ModelBindingMismatch);
+             }
+-            sum = sum.checked_add(y).ok_or(CellExecutionError::CapacityExceeded)?;
+-            squares = y.checked_mul(y).and_then(|value| squares.checked_add(value))
++            sum = sum
++                .checked_add(y)
+                 .ok_or(CellExecutionError::CapacityExceeded)?;
+-            credit = credit.checked_add(c).ok_or(CellExecutionError::CapacityExceeded)?;
++            squares = y
++                .checked_mul(y)
++                .and_then(|value| squares.checked_add(value))
++                .ok_or(CellExecutionError::CapacityExceeded)?;
++            credit = credit
++                .checked_add(c)
++                .ok_or(CellExecutionError::CapacityExceeded)?;
+             descriptor.digest(keys[i])?;
+             descriptor.digest(row_identity(row)?)?;
+         }
+@@ -128,7 +150,11 @@
+             || prefix.scope != self.state.profile.scope
+             || prefix.observed_mem_anchor != self.state.anchor
+             || prefix.observed_credit_anchor != self.log.current_anchor()?
+-            || !self.state.credits.iter().any(|row| row.as_ref() == prefix.candidate())
++            || !self
++                .state
++                .credits
++                .iter()
++                .any(|row| row.as_ref() == prefix.candidate())
+         {
+             return Err(CellExecutionError::CommitConflict);
+         }
+@@ -144,9 +170,13 @@
+     wire.put(b"hepta.cell.mem-credit.accepted-loss-row.v1\0")?;
+     wire.digest(used.origin().identity())?;
+     wire.raw(&Record::Read(used.request().clone()).encode()?)?;
+-    wire.raw(&Record::Credit {
+-        outcome: row.outcome().clone(), window: row.settlement_window(),
+-    }.encode()?)?;
++    wire.raw(
++        &Record::Credit {
++            outcome: row.outcome().clone(),
++            window: row.settlement_window(),
++        }
++        .encode()?,
++    )?;
+     wire.u64(used.observed_at_micros())?;
+     wire.u64(row.observed_at_micros())?;
+     wire.put(&used.value_q24().to_be_bytes())?;
+@@ -155,8 +185,12 @@
+     wire.digest(Digest32::of_bytes(trace.request().input()))?;
+     wire.u64(u64::from(returned.status))?;
+     for bytes in [
+-        &returned.input_before, &returned.input_after, &returned.output_before,
+-        &returned.output_after, &returned.workspace_before, &returned.workspace_after,
++        &returned.input_before,
++        &returned.input_after,
++        &returned.output_before,
++        &returned.output_after,
++        &returned.workspace_before,
++        &returned.workspace_after,
+     ] {
+         wire.digest(Digest32::of_bytes(bytes))?;
+     }
+--- tested/codex-rs/hepta-infer-worker-host/src/mem_direct_loss_v1.rs
++++ final/codex-rs/hepta-infer-worker-host/src/mem_direct_loss_v1.rs
+@@ -1,5 +1,9 @@
+ //! Actual full-head decoder for an owner-selected accepted consumption prefix.
+ //! This is a historical numerical evaluation, not a new CURRENT selection.
++use crate::LoadedSequenceHeadV1;
++use crate::MemDirectCandidateEncoderV1;
++use crate::MemDirectParameterErrorV1;
++use crate::SequenceArtifactErrorV1;
+ use codex_hepta_neuron::CellMemCreditAcceptedPrefixV1;
+ use codex_hepta_neuron::CellMemExactLossErrorV1;
+ use codex_hepta_neuron::CellMemExactLossNativeReturnV1;
+@@ -7,10 +11,6 @@
+ use codex_hepta_neuron::CellMemExactLossRequestV1;
+ use codex_hepta_types::AuthorityPosture;
+ use codex_hepta_types::Digest32;
+-use crate::LoadedSequenceHeadV1;
+-use crate::MemDirectCandidateEncoderV1;
+-use crate::MemDirectParameterErrorV1;
+-use crate::SequenceArtifactErrorV1;
+ 
+ #[derive(Debug)]
+ pub enum MemDirectLossErrorV1 {
+@@ -43,37 +43,53 @@
+     ) -> Result<Self, MemDirectLossErrorV1> {
+         let candidate = prefix.candidate();
+         let parent = candidate.parameters();
+-        let before = LoadedSequenceHeadV1::decode(parent.head_bytes(), parent.head_content_digest())
+-            .map_err(MemDirectLossErrorV1::Artifact)?;
+-        let expected = MemDirectCandidateEncoderV1.encode_checked(
+-            parent, prefix.cumulative_credit_q24(), prefix.eta_q24(),
+-        ).map_err(MemDirectLossErrorV1::Candidate)?;
++        let before =
++            LoadedSequenceHeadV1::decode(parent.head_bytes(), parent.head_content_digest())
++                .map_err(MemDirectLossErrorV1::Artifact)?;
++        let expected = MemDirectCandidateEncoderV1
++            .encode_checked(parent, prefix.cumulative_credit_q24(), prefix.eta_q24())
++            .map_err(MemDirectLossErrorV1::Candidate)?;
+         // Exact encoder Eq preserves every non-bias field and its real recipe;
+         // equal bias or semantic digest alone is insufficient.
+         if expected.as_slice() != candidate.candidate_head_bytes() {
+             return Err(MemDirectLossErrorV1::Binding);
+         }
+         let candidate_digest = Digest32::of_bytes(candidate.candidate_head_bytes());
+-        let after = LoadedSequenceHeadV1::decode(candidate.candidate_head_bytes(), candidate_digest)
+-            .map_err(MemDirectLossErrorV1::Artifact)?;
++        let after =
++            LoadedSequenceHeadV1::decode(candidate.candidate_head_bytes(), candidate_digest)
++                .map_err(MemDirectLossErrorV1::Artifact)?;
+         let mut context = b"hepta.mem.direct-quarter.accepted-prefix-loss.v1\0".to_vec();
+         for digest in [
+-            prefix.identity(), parent.identity(), parent.head_content_digest(), candidate_digest, library,
++            prefix.identity(),
++            parent.identity(),
++            parent.head_content_digest(),
++            candidate_digest,
++            library,
+         ] {
+             context.extend_from_slice(digest.as_array());
+         }
+         let n = u64::try_from(prefix.use_count()).map_err(|_| MemDirectLossErrorV1::Overflow)?;
+         let request = CellMemExactLossRequestV1::new(
+-            library, Digest32::of_bytes(&context), n, before.head().bias_q24(),
+-            after.head().bias_q24(), prefix.target_sum_q24(),
+-        ).map_err(MemDirectLossErrorV1::Numerical)?;
++            library,
++            Digest32::of_bytes(&context),
++            n,
++            before.head().bias_q24(),
++            after.head().bias_q24(),
++            prefix.target_sum_q24(),
++        )
++        .map_err(MemDirectLossErrorV1::Numerical)?;
+         let loss = |bias: i64| -> Result<i128, MemDirectLossErrorV1> {
+             let m = i128::from(bias / 4);
+-            let square_term = m.checked_mul(m).and_then(|value| value.checked_mul(i128::from(n)))
++            let square_term = m
++                .checked_mul(m)
++                .and_then(|value| value.checked_mul(i128::from(n)))
+                 .ok_or(MemDirectLossErrorV1::Overflow)?;
+-            let cross = m.checked_mul(2).and_then(|value| value.checked_mul(prefix.target_sum_q24()))
++            let cross = m
++                .checked_mul(2)
++                .and_then(|value| value.checked_mul(prefix.target_sum_q24()))
+                 .ok_or(MemDirectLossErrorV1::Overflow)?;
+-            let numerator = square_term.checked_sub(cross)
++            let numerator = square_term
++                .checked_sub(cross)
+                 .and_then(|value| value.checked_add(prefix.target_square_sum_q48()))
+                 .ok_or(MemDirectLossErrorV1::Overflow)?;
+             if !(0..=(1_i128 << 54)).contains(&numerator) {
+@@ -83,7 +99,12 @@
+         };
+         let before_loss_q48 = loss(before.head().bias_q24())?;
+         let after_loss_q48 = loss(after.head().bias_q24())?;
+-        Ok(Self { prefix, request, before_loss_q48, after_loss_q48 })
++        Ok(Self {
++            prefix,
++            request,
++            before_loss_q48,
++            after_loss_q48,
++        })
+     }
+     pub fn prefix(&self) -> &CellMemCreditAcceptedPrefixV1 {
+         &self.prefix
+@@ -103,14 +124,21 @@
+         &self,
+         raw: &CellMemExactLossNativeReturnV1,
+     ) -> Result<MemDirectLossReceiptV1, MemDirectLossErrorV1> {
+-        let numerical = self.request.validate_return(raw)
++        let numerical = self
++            .request
++            .validate_return(raw)
+             .map_err(MemDirectLossErrorV1::Numerical)?;
+-        let difference = self.after_loss_q48.checked_sub(self.before_loss_q48)
++        let difference = self
++            .after_loss_q48
++            .checked_sub(self.before_loss_q48)
+             .ok_or(MemDirectLossErrorV1::Overflow)?;
+         if difference != i128::from(numerical.numerator_q48()) {
+             return Err(MemDirectLossErrorV1::Binding);
+         }
+-        Ok(MemDirectLossReceiptV1 { input: self.clone(), numerical })
++        Ok(MemDirectLossReceiptV1 {
++            input: self.clone(),
++            numerical,
++        })
+     }
+ }
+ 
+--- tested/codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs
++++ final/codex-rs/hepta-neuron/src/cell_mem_credit_owner.rs
+@@ -21,10 +21,10 @@
+ use state::State;
+ #[path = "cell_mem_credit_consume.rs"]
+ mod consume;
++#[path = "cell_mem_credit_evaluation_owner.rs"]
++mod evaluation;
+ #[path = "cell_mem_credit_execute.rs"]
+ mod execute;
+-#[path = "cell_mem_credit_evaluation_owner.rs"]
+-mod evaluation;
+ 
+ /// Owns the original journal and never exports a mutable bypass or a new owner.
+ /// The parameter/outcome/native/codec implementations remain trusted host ports.
+--- tested/codex-rs/hepta-neuron/src/lib.rs
++++ final/codex-rs/hepta-neuron/src/lib.rs
+@@ -19,7 +19,6 @@
+ mod cell_batch;
+ mod cell_binding;
+ mod cell_direct_quarter;
+-mod cell_mem_exact_loss;
+ mod cell_evidence;
+ mod cell_head;
+ mod cell_inference;
+@@ -35,6 +34,7 @@
+ mod cell_mem_credit_records;
+ mod cell_mem_credit_types;
+ mod cell_mem_credit_wire;
++mod cell_mem_exact_loss;
+ mod cell_mem_native;
+ mod cell_mem_owner;
+ mod cell_mem_result;
+@@ -81,16 +81,8 @@
+ pub use cell_direct_quarter::CellDirectQuarterPortV1;
+ pub use cell_direct_quarter::CellDirectQuarterReceiptV1;
+ pub use cell_direct_quarter::CellDirectQuarterRequestV1;
+-pub use cell_mem_exact_loss::CELL_MEM_EXACT_LOSS_ABI_V1;
+-pub use cell_mem_exact_loss::CELL_MEM_EXACT_LOSS_BYTES_V1;
+-pub use cell_mem_exact_loss::CELL_MEM_EXACT_LOSS_SUCCESS_V1;
+-pub use cell_mem_exact_loss::CellMemExactLossErrorV1;
+-pub use cell_mem_exact_loss::CellMemExactLossNativeReturnV1;
+-pub use cell_mem_exact_loss::CellMemExactLossPortV1;
+-pub use cell_mem_exact_loss::CellMemExactLossReceiptV1;
+-pub use cell_mem_exact_loss::CellMemExactLossRequestV1;
++pub use cell_journal::CellMemCreditOwnerV1;
+ pub use cell_mem_credit_evaluation::CellMemCreditAcceptedPrefixV1;
+-pub use cell_journal::CellMemCreditOwnerV1;
+ pub use cell_mem_credit_materials::CellMemCreditMaterialsV1;
+ pub use cell_mem_credit_receipts::CellMemCreditCandidateV1;
+ pub use cell_mem_credit_receipts::CellMemCreditConsumptionCountsV1;
+@@ -108,6 +100,14 @@
+ pub use cell_mem_credit_types::CellMemCreditProfileV1;
+ pub use cell_mem_credit_types::CellMemCreditReadRequestV1;
+ pub use cell_mem_credit_types::CellMemCreditWindowV1;
++pub use cell_mem_exact_loss::CELL_MEM_EXACT_LOSS_ABI_V1;
++pub use cell_mem_exact_loss::CELL_MEM_EXACT_LOSS_BYTES_V1;
++pub use cell_mem_exact_loss::CELL_MEM_EXACT_LOSS_SUCCESS_V1;
++pub use cell_mem_exact_loss::CellMemExactLossErrorV1;
++pub use cell_mem_exact_loss::CellMemExactLossNativeReturnV1;
++pub use cell_mem_exact_loss::CellMemExactLossPortV1;
++pub use cell_mem_exact_loss::CellMemExactLossReceiptV1;
++pub use cell_mem_exact_loss::CellMemExactLossRequestV1;
+ pub use cell_version_trace::CELL_VERSION_TRACE_BYTES_V1;
+ pub use cell_version_trace::CELL_VERSION_TRACE_STATE_BYTES_V1;
+ pub use cell_version_trace::CELL_VERSION_TRACE_SUCCESS_V1;

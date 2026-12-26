@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.bvls.integration-increment.v2",
+  "base_overlay_manifest_sha256": "952a6137811abfb14c35b40190211d83aed7bfd3499e49d5c1dae53a846a1aba",
+  "base_entry_sha256": "fd69fecb1b3d72f3b309929d534c0a7d978aab4dd76fee3fa3631ff922edbf12",
+  "status": "STATIC_INCREMENT_NOT_IMPORTED_OR_EXECUTED",
+  "changes": [
+    {
+      "path": "source/bounded_bvls_entry.py",
+      "bytes": 13279,
+      "sha256": "de497be739dc21bd558d536ffb0d65058067f895ec0f36012ddb7b8c9c3c687c",
+      "reason": "192 is an adapter ceiling; preserve actual whole-role count and fixed 16 parent windows"
+    }
+  ],
+  "scope_unchanged": true,
+  "parent_Reader_calls": 16,
+  "eligibility_calls": 256,
+  "solver_attempts": 1,
+  "actual_execution_performed": false,
+  "E_reads": 0,
+  "frozen_V1_modified": false,
+  "complete_runtime_manifest_must_be_rebound": true,
+  "verification": "source transformation and AST syntax only"
+}

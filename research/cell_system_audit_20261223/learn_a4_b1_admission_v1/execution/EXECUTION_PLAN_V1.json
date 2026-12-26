@@ -1,0 +1,74 @@
+{
+  "automatic_retries": 0,
+  "command": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1/qualify_admission_v1.py",
+      "--inputs",
+      "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1/EXECUTION_INPUTS_V1.json",
+      "--inputs-sha256",
+      "875443f5a346b2d1257744837fead79761132d9260714e29aa27ff6adb8a5e92",
+      "--go",
+      "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1/ROOT_EXECUTION_GO_V1.json",
+      "--go-sha256",
+      "ROOT_ACTUAL_GO_SHA256"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1",
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "pocket4",
+    "idempotency_key": "cell-fcf2-a4-b1-two-admission-groups-20261223-v1",
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 90
+  },
+  "complete_success_requires": [
+    "original h terminal exit 0 without cancellation/timeout",
+    "groups RESULT PASS",
+    "WRAPPER_RESULT PASS",
+    "TERMINAL_GATE PASS"
+  ],
+  "coverage_limit": "legacy_mode exercises contract via initial_shared; the three legacy prior keys are static science_gate coverage only",
+  "failure": "retain all original prefixes; stop this version",
+  "formal_study_authorized": false,
+  "inputs": {
+    "bytes": 2134,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1/EXECUTION_INPUTS_V1.json",
+    "sha256": "875443f5a346b2d1257744837fead79761132d9260714e29aa27ff6adb8a5e92"
+  },
+  "limits": {
+    "cpu_quota_percent": 100,
+    "internal_seconds": 60,
+    "logical_output_bytes": 4194304,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "outer_seconds": 90
+  },
+  "original20_gross2_reruns": 0,
+  "qualification_timer": "original capture timestamp plus 60 seconds; no renewal; final source, retention and terminal gate checked",
+  "root_go_required_fields": {
+    "bytes": 1770,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1/ROOT_GO_REQUIRED_FIELDS_V1.json",
+    "sha256": "efd5322df654fec1d3c22b8452cd2db047f89aadf64b04e8d4bbcd837707498f"
+  },
+  "schema": "hepta.learn.har.a4-b1-admission-execution-plan.v1",
+  "source_manifest": {
+    "bytes": 18036,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-b1-admission-exec-20261223-v1/SOURCE_MANIFEST_V1.json",
+    "sha256": "8d84297066786a493012d17c783cecc9ff2a79c314c406442bd486f0e08e8238"
+  },
+  "status": "AWAITING_ROOT_EXACT_GO",
+  "successful_expected": {
+    "Reader_native_training_calls": 0,
+    "asset_calls": 3,
+    "expected_rejections": 11,
+    "groups": 2,
+    "initial_shared_calls": 10,
+    "official_payload_reads": 0
+  }
+}

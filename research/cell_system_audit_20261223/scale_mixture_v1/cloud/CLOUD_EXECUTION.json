@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-scale-mixture-cloud-v1",
+  "payload_sha256": "d648cb26d8de85ee8577fe063267767f681ccc9307a7b92033b8daab49a1d07a",
+  "request_id": "cell-fcf2-scale-mixture-20261223-v1",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "requested_device": "cpu",
+  "steps": [
+    {
+      "index": 0,
+      "entry": "research/cell_system_audit_20261223/scale_mixture_v1/run_scale.py",
+      "args": [
+        "--fitted",
+        "frozen_fit",
+        "--output",
+        "science_results/development"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 82.330636422
+    }
+  ],
+  "missing_science_artifacts": [],
+  "compute_succeeded": true,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "child_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "elapsed_seconds": 82.39175566900008,
+  "child_cpu_seconds": 81.55081200000001,
+  "child_maxrss_kib_linux": 67504
+}

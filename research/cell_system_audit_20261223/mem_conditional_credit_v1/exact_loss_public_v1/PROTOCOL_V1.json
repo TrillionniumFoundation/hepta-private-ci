@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.mem.exact-loss.finite-protocol.v1",
+  "status": "FROZEN_STATIC_NO_EXECUTION_GO",
+  "denominators": {
+    "new_numerical_application_cases": 14,
+    "legal": 8,
+    "zero_write_rejections": 6,
+    "additional_host_refusal_cases": 0,
+    "old_forward_native": 0,
+    "old_trace_native": 0,
+    "old_MEM_native": 0,
+    "new_reader": 0,
+    "new_models": 0,
+    "official_payload_reads": 0
+  },
+  "stages": [
+    {
+      "id": "render",
+      "purpose": "generate text with fixed old emitter, compare byte-for-byte to frozen .hepta, actual original assembler verifies Core",
+      "compiler_native": 0,
+      "application_native": 0,
+      "deadline_enforcement": "original external h 120s; no additional internal render deadline is claimed",
+      "outer_seconds": 120,
+      "memory_bytes": 1073741824,
+      "cpu_percent": 100
+    },
+    {
+      "id": "build",
+      "purpose": "one actual pinned B3 compiler f0 plus linker; no application f0",
+      "compiler_native_upper": 1,
+      "application_native": 0,
+      "per_subcommand_seconds": {"linker_version": 10, "compiler": 20, "linker": 30},
+      "deadline_enforcement": "original external h 120s plus individual command timeouts; no aggregate inner gate is claimed",
+      "outer_seconds": 120,
+      "memory_bytes": 1073741824,
+      "cpu_percent": 100
+    },
+    {
+      "id": "artifact_admission",
+      "purpose": "root inspects actual ELF/object/frame/DT_NEEDED/library pin, then issues distinct application GO",
+      "application_native": 0,
+      "root_owned": true
+    },
+    {
+      "id": "numerical14",
+      "purpose": "one disposable native child 14 fixed cases then independent byte checker",
+      "compiler_native": 0,
+      "application_native_upper": 14,
+      "internal_wrapper_seconds": 120,
+      "native_child_seconds": 30,
+      "checker_child_seconds": 30,
+      "outer_seconds": 180,
+      "memory_bytes": 536870912,
+      "cpu_percent": 100,
+      "nice": 15,
+      "retained_logical_bytes": 8388608,
+      "retained_regular_files": 256
+    },
+    {
+      "id": "actual_prefix_future",
+      "purpose": "after original native21 succeeds, root freezes one actual held prefix and admits at most one new exact-loss call; no replay of old kernels",
+      "status": "NOT_BOUND_NOT_AUTHORIZED",
+      "application_native_upper": 1
+    }
+  ],
+  "roster_names": [
+    "l1-sixty-four-loss-increase",
+    "l2-sixty-four-decrease",
+    "l3-sixty-four-equal",
+    "l4-eight-grid-small-increase",
+    "l5-eight-same-credit-decrease",
+    "l6-n256-positive-bound",
+    "l7-n256-negative-bound",
+    "l8-identical-head-equal",
+    "r1-zero-count",
+    "r2-count257",
+    "r3-old-off-grid",
+    "r4-new-above-domain",
+    "r5-target-sum-above-domain",
+    "r6-target-sum-i64-min"
+  ],
+  "untested_native_rejection_conditions": [
+    "input length",
+    "output capacity",
+    "workspace length",
+    "magic",
+    "version",
+    "zero context",
+    "zero frame binding",
+    "nonzero reserved",
+    "aliasing"
+  ],
+  "custody": {
+    "before_f0": "fsync original input frame, three guarded before buffers, BEGIN and parent directory before one call",
+    "after_f0": "save all three guarded after buffers and RETURN before judging original status/guards",
+    "no_return": "keep BEGIN and unknown [0,1] for unresolved call, no retry; wrapper failure total upper14 remains conservative",
+    "failure": "first failure stops; preserve full streams, traces, buffers, partial original files and source checks; never rewrite PASS over FAIL"
+  },
+  "completion": {
+    "required": [
+      "actual root-selected h terminal exit0 complete/durable without timeout/cancel",
+      "EXECUTION_RESULT status PASS",
+      "EXECUTION_OBSERVED status PASS with same result SHA and original 120s deadline",
+      "QUALIFICATION_RESULT 14/8/6/unknown0",
+      "ARTIFACT_CHECK PASS exact fourteen originals"
+    ],
+    "no_after_final_replay": true
+  },
+  "cost": {
+    "native_intervals": "f0 wall and CPU are nested within child/wrapper intervals, not additive to them",
+    "compiler_separate": true,
+    "wrapper_cpu": "self and children resource usage recorded separately",
+    "unknown_is_not_zero": true,
+    "tail": "last observation write/print/process exit requires actual outer h terminal; no invented monotonic elapsed for missing tail"
+  },
+  "authority": {
+    "posture": "DENY_ALL",
+    "selection_modified": false,
+    "old_journal_tags_modified": false,
+    "old_native_kinds_modified": false,
+    "negative_delta_claim": "conditional exact same accepted set squared proxy only, not future utility/NDU/RSI"
+  }
+}

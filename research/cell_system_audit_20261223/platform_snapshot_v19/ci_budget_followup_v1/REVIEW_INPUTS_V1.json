@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ci-budget-readonly-review.v1",
+  "run_id": 51529838132,
+  "source_ref": "0344d651",
+  "source_read": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "git_blob_oid": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+      "scope": "complete full text",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0344d651/.github/workflows/blocking-ci.yml"
+    },
+    {
+      "path": "scripts/hepta_ci_dependencies.py",
+      "git_blob_oid": "f1a5bcd6fcce0f2087faf0210b66ba9dc8a68400",
+      "scope": "downloaded entire text; reviewed source lines 595-880, specifically execution_shard/execution_command/main",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0344d651/scripts/hepta_ci_dependencies.py"
+    }
+  ],
+  "root_provided_original_timeline": [
+    {
+      "job_id": 159275636910,
+      "shard": 3,
+      "start_utc": "10:40:08",
+      "cancelled_log_utc": "11:20:21",
+      "completed_utc": "11:20:27",
+      "elapsed_cancelled_seconds": 2413,
+      "elapsed_completed_seconds": 2419,
+      "stage": "Starting 5334 tests across 413 binaries"
+    },
+    {
+      "job_id": 159275637244,
+      "shard": 1,
+      "start_utc": "10:41:41",
+      "cancelled_log_utc": "11:21:54",
+      "completed_utc": "11:22:00",
+      "elapsed_cancelled_seconds": 2413,
+      "elapsed_completed_seconds": 2419,
+      "stage": "Cargo compilation; no completed test suite"
+    }
+  ],
+  "log_independent_fetch": false,
+  "log_complete_owner": "root; 32 original Git blob fragments retained",
+  "cancellation_actor": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+  "worktree_mutation": false,
+  "new_runs": 0,
+  "scope": "source and supplied timing review only; no CI action",
+  "citations": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes",
+      "ref": "turn396369204view0"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategyfail-fast",
+      "ref": "turn396369204view1"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+      "ref": "turn429551955view2"
+    }
+  ],
+  "not_inferred": [
+    "actual plan.full_workspace without original plan/command",
+    "all tests passed",
+    "all cancelled work failed assertions",
+    "CPU or RSS from job wall",
+    "cache state",
+    "current status of other jobs"
+  ],
+  "recommendation": "retain running jobs and forbid new pushes; after exact actual plans/log attribution and root policy, consider coherent bounded cold-build budgets without changing feature unification or per-test limits"
+}

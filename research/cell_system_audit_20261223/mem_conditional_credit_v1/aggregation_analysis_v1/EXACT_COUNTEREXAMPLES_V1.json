@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.mem.credit-aggregation.exact-arithmetic.v1",
+  "status": "FOUR_EXACT_ARITHMETIC_CASES_VERIFIED",
+  "arithmetic": "JavaScript BigInt only; rational losses represented by exact integer numerator and denominator",
+  "profile_q": "16777216",
+  "data_source": "Four declared synthetic algebraic inputs, no study data",
+  "actual_execution": {
+    "arithmetic_cases": 4,
+    "reader_calls": 0,
+    "hia_native_calls": 0,
+    "model_training": 0,
+    "rust_tests": 0
+  },
+  "results": [
+    {
+      "name": "64 uses: unnormalised eta=1 increases loss 49-fold",
+      "n": "64",
+      "theta_q24": "0",
+      "eta_q24": "16777216",
+      "targets_q24_histogram": {
+        "262144": 64
+      },
+      "credits_q24_histogram": {
+        "-131072": 64
+      },
+      "cumulative_credit_q24": "-8388608",
+      "rounded_step_q24": "-8388608",
+      "candidate_theta_q24": "8388608",
+      "exact_loss_before_numerator": "4398046511104",
+      "exact_loss_after_numerator": "215504279044096",
+      "exact_loss_denominator": "281474976710656",
+      "exact_loss_gap_numerator": "211106232532992",
+      "exact_gradient_twice_q24": "-16777216",
+      "continuous_step_meets_eta_le_16_over_n": false,
+      "continuous_step_meets_eta_le_8_over_n": false
+    },
+    {
+      "name": "same inputs: eta=1/8 reaches exact optimum",
+      "n": "64",
+      "theta_q24": "0",
+      "eta_q24": "2097152",
+      "targets_q24_histogram": {
+        "262144": 64
+      },
+      "credits_q24_histogram": {
+        "-131072": 64
+      },
+      "cumulative_credit_q24": "-8388608",
+      "rounded_step_q24": "-1048576",
+      "candidate_theta_q24": "1048576",
+      "exact_loss_before_numerator": "4398046511104",
+      "exact_loss_after_numerator": "0",
+      "exact_loss_denominator": "281474976710656",
+      "exact_loss_gap_numerator": "-4398046511104",
+      "exact_gradient_twice_q24": "-16777216",
+      "continuous_step_meets_eta_le_16_over_n": true,
+      "continuous_step_meets_eta_le_8_over_n": true
+    },
+    {
+      "name": "same inputs: eta=1/4 has equal loss",
+      "n": "64",
+      "theta_q24": "0",
+      "eta_q24": "4194304",
+      "targets_q24_histogram": {
+        "262144": 64
+      },
+      "credits_q24_histogram": {
+        "-131072": 64
+      },
+      "cumulative_credit_q24": "-8388608",
+      "rounded_step_q24": "-2097152",
+      "candidate_theta_q24": "2097152",
+      "exact_loss_before_numerator": "4398046511104",
+      "exact_loss_after_numerator": "4398046511104",
+      "exact_loss_denominator": "281474976710656",
+      "exact_loss_gap_numerator": "0",
+      "exact_gradient_twice_q24": "-16777216",
+      "continuous_step_meets_eta_le_16_over_n": true,
+      "continuous_step_meets_eta_le_8_over_n": false
+    },
+    {
+      "name": "8 uses: Q24 credit and grid ties raise numerator from 11 to 13",
+      "n": "8",
+      "theta_q24": "4",
+      "eta_q24": "16777216",
+      "targets_q24_histogram": {
+        "0": 1,
+        "1": 3,
+        "2": 2,
+        "-1": 2
+      },
+      "credits_q24_histogram": {
+        "0": 6,
+        "1": 2
+      },
+      "cumulative_credit_q24": "2",
+      "rounded_step_q24": "2",
+      "candidate_theta_q24": "0",
+      "exact_loss_before_numerator": "11",
+      "exact_loss_after_numerator": "13",
+      "exact_loss_denominator": "281474976710656",
+      "exact_loss_gap_numerator": "2",
+      "exact_gradient_twice_q24": "3",
+      "continuous_step_meets_eta_le_16_over_n": true,
+      "continuous_step_meets_eta_le_8_over_n": true
+    }
+  ]
+}

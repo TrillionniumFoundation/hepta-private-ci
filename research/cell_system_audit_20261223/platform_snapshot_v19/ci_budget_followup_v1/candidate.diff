@@ -1,0 +1,15 @@
+--- a/.github/workflows/blocking-ci.yml
++++ b/.github/workflows/blocking-ci.yml
+@@ -140,9 +140,9 @@
+       matrix:
+         shard: [0, 1, 2, 3]
+     runs-on: ubuntu-24.04
+-    # The full-workspace fallback retains one feature-unified test run on shard 0.
+-    # Allow its cold helper and test compilation without changing per-test limits.
+-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
++    # Every full-workspace hash shard compiles the same feature-unified workspace.
++    # Keep one bounded cold-build budget; per-test timeouts remain unchanged.
++    timeout-minutes: 120
+     env:
+       CARGO_BUILD_JOBS: "2"
+       CARGO_INCREMENTAL: "0"

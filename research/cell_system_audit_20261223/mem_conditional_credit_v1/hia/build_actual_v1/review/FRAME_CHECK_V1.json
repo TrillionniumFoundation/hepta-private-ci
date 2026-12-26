@@ -1,0 +1,102 @@
+{
+  "ABI_entry_bytes": 78,
+  "DT_NEEDED": [],
+  "actual_text_sha256": "441bc3a012848adbd69c89768e2756c6446155df14452844650b35ead74ffd48",
+  "callee_saved": "RBP balanced; RBX/R12-R15 absent from actual disassembly",
+  "decoded_instructions": 1449,
+  "functions": [
+    {
+      "address": 0,
+      "branches": 0,
+      "calls": [
+        {
+          "address": 64,
+          "target": 78
+        }
+      ],
+      "end": 78,
+      "frame_bytes": 64,
+      "incoming_return_bytes": 8,
+      "name": "ABI entry",
+      "probe_steps": [
+        64
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -64
+    },
+    {
+      "address": 78,
+      "branches": 152,
+      "calls": [],
+      "end": 7438,
+      "frame_bytes": 4400,
+      "incoming_return_bytes": 8,
+      "name": "f0",
+      "probe_steps": [
+        4096,
+        304
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -4400
+    }
+  ],
+  "input_manifest_sha256": "7bd2aa43b6f0cc5d9b8a621f7d129f5810c8d3d76d3bf0dfd62a0d63afd28c00",
+  "library_sha256": "aeeeaf8824a93a13626c59d3bc26d91c7485c9111919a6049e0f19c052830571",
+  "maximum_call_path": [
+    "ABI entry",
+    "f0"
+  ],
+  "maximum_native_call_stack_bytes": 4496,
+  "new_application_f0": 0,
+  "new_compiler_f0": 0,
+  "no_application_execution": true,
+  "object_library_text_equal": true,
+  "object_sha256": "d4d54fbfc7dffae146e0f5f375c52260ea0044fe58b27c8141e81f4223fb1b11",
+  "original_pins": {
+    "build_result": {
+      "bytes": 3625,
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-retained-v1/raw/build/BUILD_RESULT.json",
+      "sha256": "6d648b23bfa7a50c6e126fac4265ae47a066501a1d26fe8e9380934694f79509"
+    },
+    "disassembly": {
+      "bytes": 76420,
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-retained-v1/raw/OBJECT_DISASSEMBLY.stdout",
+      "sha256": "464be67d5b05817cf1c4bc0c74efe57d5f55dc85b8a534671a54c955790680bd"
+    },
+    "library": {
+      "bytes": 17256,
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-retained-v1/raw/build/libmem_direct_quarter.so",
+      "sha256": "aeeeaf8824a93a13626c59d3bc26d91c7485c9111919a6049e0f19c052830571"
+    },
+    "object": {
+      "bytes": 8016,
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-retained-v1/raw/build/direct_quarter.o",
+      "sha256": "d4d54fbfc7dffae146e0f5f375c52260ea0044fe58b27c8141e81f4223fb1b11"
+    },
+    "program": {
+      "bytes": 79758,
+      "path": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-retained-v1/raw/rendered/program.json",
+      "sha256": "63a91f2c3ccc03de14f008190b11100180b68ac2acfa5d762cb0b97cb5e405ec"
+    }
+  },
+  "pointer_boundary": "Caller supplies mapped nonoverlapping borrowed buffers and actual lengths; stack review is not proof of Core buffer dominance or numeric/zero-write correctness.",
+  "root_application_go_still_required": true,
+  "schema": "hepta.mem.direct-quarter.machine-stack-review.v1",
+  "scope": "Retained ELF/text/static call graph only.",
+  "scope_limit": "Incremental generated-library stack, not whole Python/ctypes process stack or numeric correctness.",
+  "stack_alignment": "Each entry is 8 mod16; push RBP and 16-aligned frame leaves each call site aligned16.",
+  "stack_includes": "Each live fixed frame plus saved RBP and incoming return address; includes external entry return.",
+  "status": "PASS_READ_ONLY",
+  "symbols": [
+    {
+      "info": 18,
+      "name": "f0",
+      "section": 5,
+      "size": 78,
+      "value": 4096
+    }
+  ],
+  "whole_text_bytes": 7438
+}

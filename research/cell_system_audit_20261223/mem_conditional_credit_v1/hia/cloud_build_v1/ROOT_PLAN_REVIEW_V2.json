@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.mem.direct-quarter.root-plan-review.v2",
+  "status": "PLAN_IDENTITY_VERIFIED_GO_ONE_EXECUTE",
+  "rejected_plan": {
+    "job": "1a2a6f6711b-d253-19737",
+    "exit_code": 2,
+    "error": "PRIVATE_INPUT_MANIFEST_INVALID",
+    "cause": "owning_task must equal request_id; original descriptive task label did not match",
+    "allocation_or_compiler": 0
+  },
+  "correction": {
+    "only_manifest_field": "owning_task",
+    "new_value": "cell-fcf2-mem-direct-quarter-build-v1",
+    "new_manifest_sha256": "db668bebd535459e7c07157e2e23f96fd90278d9347e8578a701850ba09237d8",
+    "source_and_four_private_inputs_unchanged": true,
+    "sdk_and_limits_unchanged": true
+  },
+  "normal_plan": {
+    "job": "1a2a6fb8807-d253-197d1",
+    "exit_code": 0,
+    "request_id": "cell-fcf2-mem-direct-quarter-build-v1",
+    "digest": "eb69b8b4dd26cf26e08abd8b1e289c79f09587e4df6bd420bf46afddfe52bb90",
+    "source_manifest_and_four_inputs_compared": true,
+    "private_total_bytes": 1362069,
+    "provider": "colab",
+    "account": "qiqian",
+    "profile": "private-ml-cpu600-as16g-art96m-v1"
+  },
+  "execute_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "execute",
+      "--request-id",
+      "cell-fcf2-mem-direct-quarter-build-v1"
+    ],
+    "cwd": "/home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1",
+    "env": {},
+    "idempotency_key": "cell-fcf2-mem-direct-quarter-actual-build-execute-v1",
+    "timeout_seconds": 900,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "application_f0_authorized": 0,
+  "unknown_policy": "Reconcile the original request and h job; no replacement build or account rotation."
+}

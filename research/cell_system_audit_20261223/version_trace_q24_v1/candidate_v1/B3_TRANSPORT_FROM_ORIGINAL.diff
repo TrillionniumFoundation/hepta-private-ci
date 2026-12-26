@@ -1,0 +1,107 @@
+--- retained/ef784/tools/hia_selfhost_child.py
++++ source/b3_transport.py
+@@ -1,12 +1,10 @@
+-"""Disposable loader for the fixed HIA bootstrap byte ABI.
++"""Task-owned compiler transport derived from the pinned original B3 loader.
+ 
+ This file intentionally imports no HIA parser, verifier, authoring aid, emitter,
+ or object writer. It copies bytes, maps a supplied native image, and calls its
+ three-buffer entrypoint. It is a qualification helper, not a security sandbox
+ or a public service for running arbitrary submitted executable files.
+ """
+-from __future__ import annotations
+-
+ import ctypes
+ import fcntl
+ from hashlib import sha256
+@@ -22,7 +20,18 @@
+ 
+ 
+ def main():
++    if not __debug__:
++        raise RuntimeError("optimized transport is not admitted")
+     request = json.loads(Path(sys.argv[1]).read_text())
++    if (request.get("format") != "flat-x86-64"
++            or request.get("image_sha256") != "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a"
++            or request.get("capacity") != MAX_BYTES or request.get("workspace_size") != MAX_BYTES
++            or request.get("observe_trap_writes", False) is not False
++            or request.get("workspace_fill", 0) != 0 or "output_initial_hex" in request):
++        raise RuntimeError("request is outside the retained B3 compiler profile")
++    if Path(request["output"]).exists() or Path(request["before_call_marker"]).exists():
++        raise RuntimeError("compiler output or call marker already exists")
++    core_before = list(resource.getrlimit(resource.RLIMIT_CORE))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+     # Linux may still invoke a piped system crash handler with RLIMIT_CORE=0.
+     # Deliberate UD2 witnesses must remain real SIGILL failures without spawning
+@@ -32,16 +41,30 @@
+     process_libc.prctl.restype = ctypes.c_int
+     if process_libc.prctl(4, 0, 0, 0, 0) or process_libc.prctl(3, 0, 0, 0, 0) != 0:
+         raise OSError(ctypes.get_errno(), "disable disposable native child core dumps")
+-    resource.setrlimit(resource.RLIMIT_CPU, (10, 10))
+-    resource.setrlimit(resource.RLIMIT_AS, (256 << 20, 256 << 20))
+-    resource.setrlimit(resource.RLIMIT_STACK, (8 << 20, 8 << 20))
+-    resource.setrlimit(resource.RLIMIT_FSIZE, (16 << 20, 16 << 20))
+-    resource.setrlimit(resource.RLIMIT_NOFILE, (32, 32))
++    requested = {
++        "CPU": (resource.RLIMIT_CPU, 10), "AS": (resource.RLIMIT_AS, 256 << 20),
++        "STACK": (resource.RLIMIT_STACK, 8 << 20), "FSIZE": (resource.RLIMIT_FSIZE, MAX_BYTES),
++        "NOFILE": (resource.RLIMIT_NOFILE, 32),
++    }
++    actual_limits = {"CORE": {"before": core_before, "after": list(resource.getrlimit(resource.RLIMIT_CORE))}}
++    for name, (kind, ceiling) in requested.items():
++        old = resource.getrlimit(kind)
++        actual_limits[name] = {"before": list(old)}
++        if name == "FSIZE" and any(x != resource.RLIM_INFINITY and x < MAX_BYTES for x in old):
++            raise RuntimeError("inherited FSIZE cannot retain the fixed 1-MiB compiler output")
++    for name, (kind, ceiling) in requested.items():
++        old = tuple(actual_limits[name]["before"])
++        hard = ceiling if old[1] == resource.RLIM_INFINITY else min(old[1], ceiling)
++        soft = min(hard, ceiling if old[0] == resource.RLIM_INFINITY else old[0])
++        resource.setrlimit(kind, (soft, hard))
++        actual_limits[name]["after"] = list(resource.getrlimit(kind))
++        if tuple(actual_limits[name]["after"]) != (soft, hard):
++            raise RuntimeError("resource limit readback differs")
+     image = Path(request["image"]).read_bytes()
+     source = Path(request["source"]).read_bytes()
+     assert sha256(image).hexdigest() == request["image_sha256"]
+     assert sha256(source).hexdigest() == request["source_sha256"]
+-    assert 0 < len(image) <= 4 * MAX_BYTES and len(source) <= MAX_BYTES
++    assert len(image) == 679927 and len(source) <= MAX_BYTES
+     capacity, workspace_size = request["capacity"], request["workspace_size"]
+     assert type(capacity) is int and 0 <= capacity <= MAX_BYTES
+     assert type(workspace_size) is int and 0 <= workspace_size <= MAX_BYTES
+@@ -94,6 +117,10 @@
+     workspace = ctypes.create_string_buffer(workspace_initial, max(1, workspace_size))
+     forbidden = [name for name in sys.modules if name.startswith("hepta.") or name.startswith("generate_hia_")]
+     assert not forbidden, forbidden
++    with Path(request["before_call_marker"]).open("xb") as stream:
++        stream.write(b"ORIGINAL_B3_CALL_MAY_BEGIN\n")
++        stream.flush()
++        os.fsync(stream.fileno())
+     started = time.monotonic_ns()
+     returned = entry(source_array, len(source), output, capacity, workspace, workspace_size)
+     elapsed = time.monotonic_ns() - started
+@@ -101,7 +128,10 @@
+     if request.get("observe_trap_writes", False):
+         shared_output.flush()
+     else:
+-        Path(request["output"]).write_bytes(output_bytes)
++        with Path(request["output"]).open("xb") as stream:
++            stream.write(output_bytes)
++            stream.flush()
++            os.fsync(stream.fileno())
+     fields = {str(i): int.from_bytes(workspace_bytes[i:i + 8], "little")
+               for i in (0, 8, 16, 24, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 224, 248, 1024)
+               if workspace_size >= i + 8}
+@@ -118,9 +148,8 @@
+         "workspace_header": fields, "native_elapsed_ns": elapsed,
+         "forbidden_compiler_modules_loaded": forbidden,
+         "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+-        "limits": {"cpu_seconds": 10, "address_bytes": 256 << 20, "core_dumpable": False,
+-                   "stack_bytes": 8 << 20, "output_capacity": capacity,
+-                   "workspace_bytes": workspace_size},
++        "limits": actual_limits, "core_dumpable": False,
++        "output_capacity": capacity, "workspace_bytes": workspace_size,
+     }, sort_keys=True))
+ 
+ 
