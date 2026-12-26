@@ -1,0 +1,3675 @@
+{
+  "hardened_solver_real_edit": {
+    "best_completed_feasible": {
+      "constraint": -1.059565635230797e-08,
+      "parameters": [
+        0.3011285710142646,
+        0.3431605215757198,
+        0.7878282652515126
+      ],
+      "quadratic": 0.030457617562950522
+    },
+    "cpu_seconds": 0.1264359479999999,
+    "dual_interval": {
+      "constraint": [
+        1.4635071664866445e-08,
+        1.4635071664866448e-08
+      ],
+      "feasible": false,
+      "gradient": [
+        [
+          2.972037521879504,
+          2.9720375218795048
+        ],
+        [
+          -1.2900262790574517,
+          -1.2900262790574513
+        ],
+        [
+          -1.4035013294870744,
+          -1.403501329487074
+        ]
+      ],
+      "interval_decimal_precision": 60,
+      "lagrangian": [
+        0.030457616853950903,
+        0.03045761685395091
+      ],
+      "multiplier": 0.06691417098045349,
+      "normal_cone_residual": [
+        [
+          -3.9517155200595204e-10,
+          -3.9517155200595193e-10
+        ],
+        [
+          -1.598960780555474e-10,
+          -1.5989607805554736e-10
+        ],
+        [
+          -1.5154214232187968e-09,
+          -1.5154214232187964e-09
+        ]
+      ],
+      "psi": [
+        0.11649447203760249,
+        0.11649447203760252
+      ],
+      "quadratic": [
+        0.030457615874657215,
+        0.030457615874657222
+      ],
+      "residual_adjusted_lower": 0.0304576168539509,
+      "residual_squared_upper": 2.478229401242822e-18,
+      "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+      "strictly_infeasible": true,
+      "strong_convexity": 0.5
+    },
+    "evaluation_attempts": 261,
+    "evaluation_completed": 261,
+    "gap": 7.089996263698329e-10,
+    "history": [
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.0006165230000000355,
+        "call_seconds": 0.0006142829997770605,
+        "constraint": -1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "maximum_rate_corner",
+        "quadratic": 0.655,
+        "status": "completed"
+      },
+      {
+        "attempt": 2,
+        "call_cpu_seconds": 0.00013422900000004123,
+        "call_seconds": 0.0001339270002063131,
+        "constraint": 1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": -1.2681358091967079,
+        "purpose": "initial_state",
+        "quadratic": 0.0,
+        "status": "completed"
+      },
+      {
+        "attempt": 3,
+        "call_cpu_seconds": 0.00019417700000001759,
+        "call_seconds": 0.00019504699957906269,
+        "constraint": 1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": -1.2681358091967079,
+        "purpose": "dual_inner",
+        "quadratic": 0.0,
+        "status": "completed"
+      },
+      {
+        "attempt": 4,
+        "call_cpu_seconds": 0.00013454899999998382,
+        "call_seconds": 0.0001344479996987502,
+        "constraint": -1.151641351794177,
+        "kind": "quadrature",
+        "log_rate": 1.0351468943916462,
+        "purpose": "dual_inner",
+        "quadratic": 0.655,
+        "status": "completed"
+      },
+      {
+        "attempt": 5,
+        "call_cpu_seconds": 0.00011643199999999965,
+        "call_seconds": 0.00011634099973889533,
+        "constraint": -1.0826374176676636,
+        "kind": "quadrature",
+        "log_rate": 0.9661429602651328,
+        "purpose": "dual_inner",
+        "quadratic": 0.3956970386126696,
+        "status": "completed"
+      },
+      {
+        "attempt": 6,
+        "call_cpu_seconds": 0.0002057149999999952,
+        "call_seconds": 0.00014535300033458043,
+        "constraint": -0.9748701438480532,
+        "kind": "quadrature",
+        "log_rate": 0.8583756864455223,
+        "purpose": "dual_inner",
+        "quadratic": 0.20719832773214714,
+        "status": "completed"
+      },
+      {
+        "attempt": 7,
+        "call_cpu_seconds": 0.00014376299999996345,
+        "call_seconds": 0.0001440920004824875,
+        "constraint": -0.9823798006614566,
+        "kind": "quadrature",
+        "log_rate": 0.8658853432589257,
+        "purpose": "dual_inner",
+        "quadratic": 0.21438629295841338,
+        "status": "completed"
+      },
+      {
+        "attempt": 8,
+        "call_cpu_seconds": 0.00019955599999998963,
+        "call_seconds": 0.00019865299964294536,
+        "constraint": -0.9820443666696463,
+        "kind": "quadrature",
+        "log_rate": 0.8655499092671155,
+        "purpose": "dual_inner",
+        "quadratic": 0.21405013710490808,
+        "status": "completed"
+      },
+      {
+        "attempt": 9,
+        "call_cpu_seconds": 0.00013534000000003932,
+        "call_seconds": 0.00013580999984696973,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 10,
+        "call_cpu_seconds": 0.0002474660000000295,
+        "call_seconds": 0.000246632999733265,
+        "constraint": -0.9820431944264922,
+        "kind": "quadrature",
+        "log_rate": 0.8655487370239614,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896485300534,
+        "status": "completed"
+      },
+      {
+        "attempt": 11,
+        "call_cpu_seconds": 0.00010951300000006103,
+        "call_seconds": 0.00010937099978036713,
+        "constraint": -0.982043194235326,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327952,
+        "purpose": "dual_inner",
+        "quadratic": 0.2140489646618389,
+        "status": "completed"
+      },
+      {
+        "attempt": 12,
+        "call_cpu_seconds": 9.250700000007495e-05,
+        "call_seconds": 9.232599950337317e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 13,
+        "call_cpu_seconds": 8.730899999997987e-05,
+        "call_seconds": 8.717800028534839e-05,
+        "constraint": -0.9820431942353038,
+        "kind": "quadrature",
+        "log_rate": 0.865548736832773,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466181667,
+        "status": "completed"
+      },
+      {
+        "attempt": 14,
+        "call_cpu_seconds": 0.00019072300000000375,
+        "call_seconds": 0.0001897490001283586,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 15,
+        "call_cpu_seconds": 9.818499999991737e-05,
+        "call_seconds": 9.791400043468457e-05,
+        "constraint": -0.9820431942352923,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327615,
+        "purpose": "dual_inner",
+        "quadratic": 0.2140489646618055,
+        "status": "completed"
+      },
+      {
+        "attempt": 16,
+        "call_cpu_seconds": 0.0001709529999999182,
+        "call_seconds": 0.00017019000006257556,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 17,
+        "call_cpu_seconds": 0.00018696699999998234,
+        "call_seconds": 0.00018599299983179662,
+        "constraint": -0.982043194235287,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327561,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179993,
+        "status": "completed"
+      },
+      {
+        "attempt": 18,
+        "call_cpu_seconds": 0.00010299300000005118,
+        "call_seconds": 0.00010285200005455408,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 19,
+        "call_cpu_seconds": 8.626800000000046e-05,
+        "call_seconds": 8.613599948148476e-05,
+        "constraint": -0.9820431942352843,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327535,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179718,
+        "status": "completed"
+      },
+      {
+        "attempt": 20,
+        "call_cpu_seconds": 8.32429999999551e-05,
+        "call_seconds": 8.31220004329225e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 21,
+        "call_cpu_seconds": 0.00032225699999999247,
+        "call_seconds": 0.00032143200041900855,
+        "constraint": -0.9820431942352825,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327517,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179577,
+        "status": "completed"
+      },
+      {
+        "attempt": 22,
+        "call_cpu_seconds": 9.300800000000553e-05,
+        "call_seconds": 9.287600005336571e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 23,
+        "call_cpu_seconds": 8.636799999994782e-05,
+        "call_seconds": 8.613699992565671e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179507,
+        "status": "completed"
+      },
+      {
+        "attempt": 24,
+        "call_cpu_seconds": 8.771000000007412e-05,
+        "call_seconds": 8.758900003158487e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 25,
+        "call_cpu_seconds": 8.164099999996566e-05,
+        "call_seconds": 8.150000030582305e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.2140489646617947,
+        "status": "completed"
+      },
+      {
+        "attempt": 26,
+        "call_cpu_seconds": 7.983799999999874e-05,
+        "call_seconds": 7.970699971338036e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 27,
+        "call_cpu_seconds": 8.09600000000188e-05,
+        "call_seconds": 8.080899988271995e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179457,
+        "status": "completed"
+      },
+      {
+        "attempt": 28,
+        "call_cpu_seconds": 7.699400000005241e-05,
+        "call_seconds": 7.683300009375671e-05,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 29,
+        "call_cpu_seconds": 0.00024127799999995592,
+        "call_seconds": 0.0002403029993729433,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.2140489646617945,
+        "status": "completed"
+      },
+      {
+        "attempt": 30,
+        "call_cpu_seconds": 0.00010732899999998935,
+        "call_seconds": 0.00010714800009736791,
+        "constraint": -0.9820431942352816,
+        "kind": "quadrature",
+        "log_rate": 0.8655487368327508,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896466179438,
+        "status": "completed"
+      },
+      {
+        "attempt": 31,
+        "call_cpu_seconds": 0.00038868599999997144,
+        "call_seconds": 0.0003871590006383485,
+        "constraint": -0.9820431947129467,
+        "kind": "quadrature",
+        "log_rate": 0.8655487373104158,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896513945934,
+        "status": "completed"
+      },
+      {
+        "attempt": 32,
+        "call_cpu_seconds": 0.0002930839999999435,
+        "call_seconds": 0.0002930609998657019,
+        "constraint": -0.9820431944264922,
+        "kind": "quadrature",
+        "log_rate": 0.8655487370239614,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896485300526,
+        "status": "completed"
+      },
+      {
+        "attempt": 33,
+        "call_cpu_seconds": 0.00010887100000001038,
+        "call_seconds": 0.00010869000016100472,
+        "constraint": -0.9820431947127966,
+        "kind": "quadrature",
+        "log_rate": 0.8655487373102657,
+        "purpose": "dual_inner",
+        "quadratic": 0.2140489651393098,
+        "status": "completed"
+      },
+      {
+        "attempt": 34,
+        "call_cpu_seconds": 9.085399999997357e-05,
+        "call_seconds": 9.062300068762852e-05,
+        "constraint": -0.9820431947129467,
+        "kind": "quadrature",
+        "log_rate": 0.8655487373104158,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896513945934,
+        "status": "completed"
+      },
+      {
+        "attempt": 35,
+        "call_cpu_seconds": 0.0002913820000000067,
+        "call_seconds": 0.0002909479999289033,
+        "constraint": -0.9820431947129467,
+        "kind": "quadrature",
+        "log_rate": 0.8655487373104158,
+        "purpose": "dual_inner",
+        "quadratic": 0.21404896513945934,
+        "status": "completed"
+      },
+      {
+        "attempt": 36,
+        "call_cpu_seconds": 0.00013954699999996212,
+        "call_seconds": 0.00013999600014358293,
+        "constraint": -0.8694597480333859,
+        "kind": "quadrature",
+        "log_rate": 0.752965290630855,
+        "purpose": "dual_inner",
+        "quadratic": 0.165,
+        "status": "completed"
+      },
+      {
+        "attempt": 37,
+        "call_cpu_seconds": 9.811500000000972e-05,
+        "call_seconds": 9.78540001597139e-05,
+        "constraint": -0.9366217260261958,
+        "kind": "quadrature",
+        "log_rate": 0.8201272686236649,
+        "purpose": "dual_inner",
+        "quadratic": 0.18052358888450173,
+        "status": "completed"
+      },
+      {
+        "attempt": 38,
+        "call_cpu_seconds": 9.455000000002656e-05,
+        "call_seconds": 9.433800005353987e-05,
+        "constraint": -0.9364385832319715,
+        "kind": "quadrature",
+        "log_rate": 0.8199441258294407,
+        "purpose": "dual_inner",
+        "quadratic": 0.18043186485232168,
+        "status": "completed"
+      },
+      {
+        "attempt": 39,
+        "call_cpu_seconds": 9.040399999993287e-05,
+        "call_seconds": 9.028300064528594e-05,
+        "constraint": -0.9364410512074843,
+        "kind": "quadrature",
+        "log_rate": 0.8199465938049535,
+        "purpose": "dual_inner",
+        "quadratic": 0.18043309881160802,
+        "status": "completed"
+      },
+      {
+        "attempt": 40,
+        "call_cpu_seconds": 0.00013249599999998196,
+        "call_seconds": 0.00013189400033297716,
+        "constraint": -0.9364410510720469,
+        "kind": "quadrature",
+        "log_rate": 0.819946593669516,
+        "purpose": "dual_inner",
+        "quadratic": 0.1804330987438894,
+        "status": "completed"
+      },
+      {
+        "attempt": 41,
+        "call_cpu_seconds": 9.521099999998395e-05,
+        "call_seconds": 9.509000028629089e-05,
+        "constraint": -0.9364410512074497,
+        "kind": "quadrature",
+        "log_rate": 0.8199465938049189,
+        "purpose": "dual_inner",
+        "quadratic": 0.1804330988115906,
+        "status": "completed"
+      },
+      {
+        "attempt": 42,
+        "call_cpu_seconds": 8.442499999994357e-05,
+        "call_seconds": 8.430399975623004e-05,
+        "constraint": -0.9364410511397483,
+        "kind": "quadrature",
+        "log_rate": 0.8199465937372175,
+        "purpose": "dual_inner",
+        "quadratic": 0.18043309877774,
+        "status": "completed"
+      },
+      {
+        "attempt": 43,
+        "call_cpu_seconds": 0.00011914700000004164,
+        "call_seconds": 0.0001195759996335255,
+        "constraint": -0.9364410511397483,
+        "kind": "quadrature",
+        "log_rate": 0.8199465937372175,
+        "purpose": "dual_inner",
+        "quadratic": 0.18043309877774,
+        "status": "completed"
+      },
+      {
+        "attempt": 44,
+        "call_cpu_seconds": 0.00010506499999995977,
+        "call_seconds": 0.00010482400011824211,
+        "constraint": -0.6454160662838073,
+        "kind": "quadrature",
+        "log_rate": 0.5289216088812765,
+        "purpose": "dual_inner",
+        "quadratic": 0.11098587840618901,
+        "status": "completed"
+      },
+      {
+        "attempt": 45,
+        "call_cpu_seconds": 9.240700000001656e-05,
+        "call_seconds": 9.214600049745059e-05,
+        "constraint": -0.8155229988706529,
+        "kind": "quadrature",
+        "log_rate": 0.6990285414681221,
+        "purpose": "dual_inner",
+        "quadratic": 0.1430732127014957,
+        "status": "completed"
+      },
+      {
+        "attempt": 46,
+        "call_cpu_seconds": 0.0001027419999999335,
+        "call_seconds": 0.00010277100045641419,
+        "constraint": -0.8033866852719762,
+        "kind": "quadrature",
+        "log_rate": 0.6868922278694454,
+        "purpose": "dual_inner",
+        "quadratic": 0.13987060891171282,
+        "status": "completed"
+      },
+      {
+        "attempt": 47,
+        "call_cpu_seconds": 8.916199999997598e-05,
+        "call_seconds": 8.900099965103436e-05,
+        "constraint": -0.7990279795157087,
+        "kind": "quadrature",
+        "log_rate": 0.6825335221131779,
+        "purpose": "dual_inner",
+        "quadratic": 0.13876372243888563,
+        "status": "completed"
+      },
+      {
+        "attempt": 48,
+        "call_cpu_seconds": 8.67289999999521e-05,
+        "call_seconds": 8.656699992570793e-05,
+        "constraint": -0.7990037391358995,
+        "kind": "quadrature",
+        "log_rate": 0.6825092817333687,
+        "purpose": "dual_inner",
+        "quadratic": 0.13875766196944064,
+        "status": "completed"
+      },
+      {
+        "attempt": 49,
+        "call_cpu_seconds": 8.466500000003929e-05,
+        "call_seconds": 8.451499979855726e-05,
+        "constraint": -0.7990049441693396,
+        "kind": "quadrature",
+        "log_rate": 0.6825104867668088,
+        "purpose": "dual_inner",
+        "quadratic": 0.13875796322723963,
+        "status": "completed"
+      },
+      {
+        "attempt": 50,
+        "call_cpu_seconds": 8.45560000000134e-05,
+        "call_seconds": 8.43739999254467e-05,
+        "constraint": -0.7990049428400297,
+        "kind": "quadrature",
+        "log_rate": 0.6825104854374988,
+        "purpose": "dual_inner",
+        "quadratic": 0.138757962894912,
+        "status": "completed"
+      },
+      {
+        "attempt": 51,
+        "call_cpu_seconds": 0.0001721649999999464,
+        "call_seconds": 0.00017296499936492182,
+        "constraint": -0.7990049428400297,
+        "kind": "quadrature",
+        "log_rate": 0.6825104854374988,
+        "purpose": "dual_inner",
+        "quadratic": 0.138757962894912,
+        "status": "completed"
+      },
+      {
+        "attempt": 52,
+        "call_cpu_seconds": 0.00010930200000003332,
+        "call_seconds": 0.00010918099997070385,
+        "constraint": -0.16155124856165548,
+        "kind": "quadrature",
+        "log_rate": 0.04505679115912464,
+        "purpose": "dual_inner",
+        "quadratic": 0.047473003092466104,
+        "status": "completed"
+      },
+      {
+        "attempt": 53,
+        "call_cpu_seconds": 9.32979999999084e-05,
+        "call_seconds": 9.315700026490958e-05,
+        "constraint": -0.43052509451966836,
+        "kind": "quadrature",
+        "log_rate": 0.3140306371171375,
+        "purpose": "dual_inner",
+        "quadratic": 0.07213072035319906,
+        "status": "completed"
+      },
+      {
+        "attempt": 54,
+        "call_cpu_seconds": 9.150499999999173e-05,
+        "call_seconds": 9.132400009548292e-05,
+        "constraint": -0.4118553738338231,
+        "kind": "quadrature",
+        "log_rate": 0.29536091643129225,
+        "purpose": "dual_inner",
+        "quadratic": 0.06958929180210845,
+        "status": "completed"
+      },
+      {
+        "attempt": 55,
+        "call_cpu_seconds": 9.242700000000603e-05,
+        "call_seconds": 9.231500007444993e-05,
+        "constraint": -0.3918042747589081,
+        "kind": "quadrature",
+        "log_rate": 0.2753098173563773,
+        "purpose": "dual_inner",
+        "quadratic": 0.06686221566421215,
+        "status": "completed"
+      },
+      {
+        "attempt": 56,
+        "call_cpu_seconds": 8.907199999996784e-05,
+        "call_seconds": 8.89409993760637e-05,
+        "constraint": -0.39138276790929405,
+        "kind": "quadrature",
+        "log_rate": 0.2748883105067632,
+        "purpose": "dual_inner",
+        "quadratic": 0.06680681981318914,
+        "status": "completed"
+      },
+      {
+        "attempt": 57,
+        "call_cpu_seconds": 8.829100000007362e-05,
+        "call_seconds": 8.814900047582341e-05,
+        "constraint": -0.39327642317655576,
+        "kind": "quadrature",
+        "log_rate": 0.2767819657740249,
+        "purpose": "dual_inner",
+        "quadratic": 0.06704107791024651,
+        "status": "completed"
+      },
+      {
+        "attempt": 58,
+        "call_cpu_seconds": 0.0004275639999999914,
+        "call_seconds": 0.0004261859994585393,
+        "constraint": -0.39368526313571595,
+        "kind": "quadrature",
+        "log_rate": 0.2771908057331851,
+        "purpose": "dual_inner",
+        "quadratic": 0.0670921613028753,
+        "status": "completed"
+      },
+      {
+        "attempt": 59,
+        "call_cpu_seconds": 0.00013045300000003035,
+        "call_seconds": 0.00013026099986745976,
+        "constraint": -0.39372492196100195,
+        "kind": "quadrature",
+        "log_rate": 0.2772304645584711,
+        "purpose": "dual_inner",
+        "quadratic": 0.06709711845844371,
+        "status": "completed"
+      },
+      {
+        "attempt": 60,
+        "call_cpu_seconds": 9.844500000000256e-05,
+        "call_seconds": 9.821399999054847e-05,
+        "constraint": -0.3937250643567425,
+        "kind": "quadrature",
+        "log_rate": 0.27723060695421164,
+        "purpose": "dual_inner",
+        "quadratic": 0.0670971362578619,
+        "status": "completed"
+      },
+      {
+        "attempt": 61,
+        "call_cpu_seconds": 0.00021950599999998044,
+        "call_seconds": 0.00021778999962407397,
+        "constraint": -0.3937250572384161,
+        "kind": "quadrature",
+        "log_rate": 0.27723059983588527,
+        "purpose": "dual_inner",
+        "quadratic": 0.06709713536807117,
+        "status": "completed"
+      },
+      {
+        "attempt": 62,
+        "call_cpu_seconds": 0.00031106100000000136,
+        "call_seconds": 0.0003105669993601623,
+        "constraint": -0.3937250636533691,
+        "kind": "quadrature",
+        "log_rate": 0.2772306062508383,
+        "purpose": "dual_inner",
+        "quadratic": 0.0670971361699402,
+        "status": "completed"
+      },
+      {
+        "attempt": 63,
+        "call_cpu_seconds": 0.00010699899999999651,
+        "call_seconds": 0.00010695699984353269,
+        "constraint": -0.3937250636269751,
+        "kind": "quadrature",
+        "log_rate": 0.2772306062244443,
+        "purpose": "dual_inner",
+        "quadratic": 0.06709713616664101,
+        "status": "completed"
+      },
+      {
+        "attempt": 64,
+        "call_cpu_seconds": 9.023399999996684e-05,
+        "call_seconds": 9.006199979921803e-05,
+        "constraint": -0.3937250636533691,
+        "kind": "quadrature",
+        "log_rate": 0.2772306062508383,
+        "purpose": "dual_inner",
+        "quadratic": 0.0670971361699402,
+        "status": "completed"
+      },
+      {
+        "attempt": 65,
+        "call_cpu_seconds": 0.00015270600000005796,
+        "call_seconds": 0.00015233400063152658,
+        "constraint": -0.3937250636533691,
+        "kind": "quadrature",
+        "log_rate": 0.2772306062508383,
+        "purpose": "dual_inner",
+        "quadratic": 0.0670971361699402,
+        "status": "completed"
+      },
+      {
+        "attempt": 66,
+        "call_cpu_seconds": 0.00011572100000001306,
+        "call_seconds": 0.00011550900035217637,
+        "constraint": 0.18414567058363351,
+        "kind": "quadrature",
+        "log_rate": -0.30064012798616435,
+        "purpose": "dual_inner",
+        "quadratic": 0.022374563483374656,
+        "status": "completed"
+      },
+      {
+        "attempt": 67,
+        "call_cpu_seconds": 9.740400000002314e-05,
+        "call_seconds": 9.722300001158146e-05,
+        "constraint": 0.01782636725190878,
+        "kind": "quadrature",
+        "log_rate": -0.13432082465443962,
+        "purpose": "dual_inner",
+        "quadratic": 0.029622970982282705,
+        "status": "completed"
+      },
+      {
+        "attempt": 68,
+        "call_cpu_seconds": 8.846100000003965e-05,
+        "call_seconds": 8.825999975670129e-05,
+        "constraint": 0.021134707357704396,
+        "kind": "quadrature",
+        "log_rate": -0.13762916476023523,
+        "purpose": "dual_inner",
+        "quadratic": 0.02922983717611902,
+        "status": "completed"
+      },
+      {
+        "attempt": 69,
+        "call_cpu_seconds": 8.494599999997465e-05,
+        "call_seconds": 8.475400045426795e-05,
+        "constraint": 0.05147094215909709,
+        "kind": "quadrature",
+        "log_rate": -0.16796539956162793,
+        "purpose": "dual_inner",
+        "quadratic": 0.02715873382548939,
+        "status": "completed"
+      },
+      {
+        "attempt": 70,
+        "call_cpu_seconds": 0.00011532100000000156,
+        "call_seconds": 0.00011481799992907327,
+        "constraint": 0.032598720748842513,
+        "kind": "quadrature",
+        "log_rate": -0.14909317815137335,
+        "purpose": "dual_inner",
+        "quadratic": 0.028342866928090064,
+        "status": "completed"
+      },
+      {
+        "attempt": 71,
+        "call_cpu_seconds": 0.00011969800000000141,
+        "call_seconds": 0.00012020699978165794,
+        "constraint": 0.04297057891775724,
+        "kind": "quadrature",
+        "log_rate": -0.15946503632028808,
+        "purpose": "dual_inner",
+        "quadratic": 0.027680779617527428,
+        "status": "completed"
+      },
+      {
+        "attempt": 72,
+        "call_cpu_seconds": 0.0002605860000000071,
+        "call_seconds": 0.00025926200032699853,
+        "constraint": 0.04191807786810786,
+        "kind": "quadrature",
+        "log_rate": -0.1584125352706387,
+        "purpose": "dual_inner",
+        "quadratic": 0.027746099451270503,
+        "status": "completed"
+      },
+      {
+        "attempt": 73,
+        "call_cpu_seconds": 0.00011120500000005862,
+        "call_seconds": 0.00011105300018243724,
+        "constraint": 0.041930601575211224,
+        "kind": "quadrature",
+        "log_rate": -0.15842505897774206,
+        "purpose": "dual_inner",
+        "quadratic": 0.027745316702809754,
+        "status": "completed"
+      },
+      {
+        "attempt": 74,
+        "call_cpu_seconds": 9.210699999995242e-05,
+        "call_seconds": 9.191500066663139e-05,
+        "constraint": 0.041930681942872194,
+        "kind": "quadrature",
+        "log_rate": -0.15842513934540303,
+        "purpose": "dual_inner",
+        "quadratic": 0.02774531167983025,
+        "status": "completed"
+      },
+      {
+        "attempt": 75,
+        "call_cpu_seconds": 0.00011186600000001601,
+        "call_seconds": 0.00011208500018256018,
+        "constraint": 0.041930681942872194,
+        "kind": "quadrature",
+        "log_rate": -0.15842513934540303,
+        "purpose": "dual_inner",
+        "quadratic": 0.02774531167983025,
+        "status": "completed"
+      },
+      {
+        "attempt": 76,
+        "call_cpu_seconds": 0.00038256700000005583,
+        "call_seconds": 0.0003821619993686909,
+        "constraint": -0.32203761538797826,
+        "kind": "quadrature",
+        "log_rate": 0.20554315798544742,
+        "purpose": "dual_inner",
+        "quadratic": 0.059951390388826464,
+        "status": "completed"
+      },
+      {
+        "attempt": 77,
+        "call_cpu_seconds": 0.0001326069999999513,
+        "call_seconds": 0.0001323649994446896,
+        "constraint": -0.20395450256401082,
+        "kind": "quadrature",
+        "log_rate": 0.08746004516147998,
+        "purpose": "dual_inner",
+        "quadratic": 0.046722512206656054,
+        "status": "completed"
+      },
+      {
+        "attempt": 78,
+        "call_cpu_seconds": 9.858699999998333e-05,
+        "call_seconds": 9.841400060395245e-05,
+        "constraint": -0.20110089332383874,
+        "kind": "quadrature",
+        "log_rate": 0.0846064359213079,
+        "purpose": "dual_inner",
+        "quadratic": 0.04639010725232313,
+        "status": "completed"
+      },
+      {
+        "attempt": 79,
+        "call_cpu_seconds": 0.0014347060000000633,
+        "call_seconds": 0.001431956000487844,
+        "constraint": -0.2086468092617051,
+        "kind": "quadrature",
+        "log_rate": 0.09215235185917425,
+        "purpose": "dual_inner",
+        "quadratic": 0.04703513726357859,
+        "status": "completed"
+      },
+      {
+        "attempt": 80,
+        "call_cpu_seconds": 0.00015144400000000058,
+        "call_seconds": 0.00015133299984881887,
+        "constraint": -0.21163436633361554,
+        "kind": "quadrature",
+        "log_rate": 0.0951399089310847,
+        "purpose": "dual_inner",
+        "quadratic": 0.04731444780241851,
+        "status": "completed"
+      },
+      {
+        "attempt": 81,
+        "call_cpu_seconds": 0.00010501499999993058,
+        "call_seconds": 0.00010488499992789002,
+        "constraint": -0.211376190138727,
+        "kind": "quadrature",
+        "log_rate": 0.09488173273619616,
+        "purpose": "dual_inner",
+        "quadratic": 0.04729023345630612,
+        "status": "completed"
+      },
+      {
+        "attempt": 82,
+        "call_cpu_seconds": 9.47209999999643e-05,
+        "call_seconds": 9.455899999011308e-05,
+        "constraint": -0.21140629848006354,
+        "kind": "quadrature",
+        "log_rate": 0.0949118410775327,
+        "purpose": "dual_inner",
+        "quadratic": 0.04729305569225857,
+        "status": "completed"
+      },
+      {
+        "attempt": 83,
+        "call_cpu_seconds": 9.078499999992662e-05,
+        "call_seconds": 9.062299977813382e-05,
+        "constraint": -0.21140638031216996,
+        "kind": "quadrature",
+        "log_rate": 0.09491192290963912,
+        "purpose": "dual_inner",
+        "quadratic": 0.04729306336401776,
+        "status": "completed"
+      },
+      {
+        "attempt": 84,
+        "call_cpu_seconds": 0.0002881369999999661,
+        "call_seconds": 0.00028699199992843205,
+        "constraint": -0.21140638031216996,
+        "kind": "quadrature",
+        "log_rate": 0.09491192290963912,
+        "purpose": "dual_inner",
+        "quadratic": 0.04729306336401776,
+        "status": "completed"
+      },
+      {
+        "attempt": 85,
+        "call_cpu_seconds": 0.00011758400000005942,
+        "call_seconds": 0.00011753299986594357,
+        "constraint": -0.05106607257342555,
+        "kind": "quadrature",
+        "log_rate": -0.06542838482910529,
+        "purpose": "dual_inner",
+        "quadratic": 0.03424090657598212,
+        "status": "completed"
+      },
+      {
+        "attempt": 86,
+        "call_cpu_seconds": 0.00020546399999998854,
+        "call_seconds": 0.00020399999993969686,
+        "constraint": -0.10203334048113932,
+        "kind": "quadrature",
+        "log_rate": -0.014461116921391515,
+        "purpose": "dual_inner",
+        "quadratic": 0.03790248569765927,
+        "status": "completed"
+      },
+      {
+        "attempt": 87,
+        "call_cpu_seconds": 0.00010912199999990602,
+        "call_seconds": 0.00010895000013988465,
+        "constraint": -0.10157418836950738,
+        "kind": "quadrature",
+        "log_rate": -0.014920269033023459,
+        "purpose": "dual_inner",
+        "quadratic": 0.037853560912499515,
+        "status": "completed"
+      },
+      {
+        "attempt": 88,
+        "call_cpu_seconds": 9.437000000001028e-05,
+        "call_seconds": 9.412899999006186e-05,
+        "constraint": -0.09599491976678154,
+        "kind": "quadrature",
+        "log_rate": -0.0204995376357493,
+        "purpose": "dual_inner",
+        "quadratic": 0.03740419992653488,
+        "status": "completed"
+      },
+      {
+        "attempt": 89,
+        "call_cpu_seconds": 0.00016300099999999595,
+        "call_seconds": 0.00016233899987128098,
+        "constraint": -0.0973176005385965,
+        "kind": "quadrature",
+        "log_rate": -0.019176856863934333,
+        "purpose": "dual_inner",
+        "quadratic": 0.03750764909858397,
+        "status": "completed"
+      },
+      {
+        "attempt": 90,
+        "call_cpu_seconds": 9.600199999992842e-05,
+        "call_seconds": 9.589100045559462e-05,
+        "constraint": -0.09646021886767153,
+        "kind": "quadrature",
+        "log_rate": -0.020034238534859306,
+        "purpose": "dual_inner",
+        "quadratic": 0.037440503558015745,
+        "status": "completed"
+      },
+      {
+        "attempt": 91,
+        "call_cpu_seconds": 8.837100000003151e-05,
+        "call_seconds": 8.815900037006941e-05,
+        "constraint": -0.09643471459391018,
+        "kind": "quadrature",
+        "log_rate": -0.020059742808620662,
+        "purpose": "dual_inner",
+        "quadratic": 0.03743851074093024,
+        "status": "completed"
+      },
+      {
+        "attempt": 92,
+        "call_cpu_seconds": 8.476500000009768e-05,
+        "call_seconds": 8.463399990432663e-05,
+        "constraint": -0.09643221966939075,
+        "kind": "quadrature",
+        "log_rate": -0.020062237733140087,
+        "purpose": "dual_inner",
+        "quadratic": 0.03743831582427234,
+        "status": "completed"
+      },
+      {
+        "attempt": 93,
+        "call_cpu_seconds": 8.623799999996073e-05,
+        "call_seconds": 8.611700013716472e-05,
+        "constraint": -0.09643218787384589,
+        "kind": "quadrature",
+        "log_rate": -0.02006226952868495,
+        "purpose": "dual_inner",
+        "quadratic": 0.037438313340245256,
+        "status": "completed"
+      },
+      {
+        "attempt": 94,
+        "call_cpu_seconds": 0.00011128399999993377,
+        "call_seconds": 0.00011155399988638237,
+        "constraint": -0.09643218787384589,
+        "kind": "quadrature",
+        "log_rate": -0.02006226952868495,
+        "purpose": "dual_inner",
+        "quadratic": 0.037438313340245256,
+        "status": "completed"
+      },
+      {
+        "attempt": 95,
+        "call_cpu_seconds": 0.00014650699999996242,
+        "call_seconds": 0.00014574400029232493,
+        "constraint": -0.0066334888252046476,
+        "kind": "quadrature",
+        "log_rate": -0.10986096857732619,
+        "purpose": "dual_inner",
+        "quadratic": 0.03096712301571928,
+        "status": "completed"
+      },
+      {
+        "attempt": 96,
+        "call_cpu_seconds": 9.648300000009158e-05,
+        "call_seconds": 9.63120000960771e-05,
+        "constraint": -0.03358958968644066,
+        "kind": "quadrature",
+        "log_rate": -0.08290486771609018,
+        "purpose": "dual_inner",
+        "quadratic": 0.03277443207937961,
+        "status": "completed"
+      },
+      {
+        "attempt": 97,
+        "call_cpu_seconds": 8.732000000000184e-05,
+        "call_seconds": 8.71679994816077e-05,
+        "constraint": -0.033529205797069306,
+        "kind": "quadrature",
+        "log_rate": -0.08296525160546153,
+        "purpose": "dual_inner",
+        "quadratic": 0.032766448748495026,
+        "status": "completed"
+      },
+      {
+        "attempt": 98,
+        "call_cpu_seconds": 8.483599999997704e-05,
+        "call_seconds": 8.460400022158865e-05,
+        "constraint": -0.030244855192052444,
+        "kind": "quadrature",
+        "log_rate": -0.0862496022104784,
+        "purpose": "dual_inner",
+        "quadratic": 0.03253175404281723,
+        "status": "completed"
+      },
+      {
+        "attempt": 99,
+        "call_cpu_seconds": 8.337400000002493e-05,
+        "call_seconds": 8.32129999253084e-05,
+        "constraint": -0.03143036475239347,
+        "kind": "quadrature",
+        "log_rate": -0.08506409265013737,
+        "purpose": "dual_inner",
+        "quadratic": 0.0326151851532133,
+        "status": "completed"
+      },
+      {
+        "attempt": 100,
+        "call_cpu_seconds": 8.026900000002168e-05,
+        "call_seconds": 8.009800058061955e-05,
+        "constraint": -0.030678521709935236,
+        "kind": "quadrature",
+        "log_rate": -0.0858159356925956,
+        "purpose": "dual_inner",
+        "quadratic": 0.03256220886932601,
+        "status": "completed"
+      },
+      {
+        "attempt": 101,
+        "call_cpu_seconds": 8.159099999993646e-05,
+        "call_seconds": 8.141000034811441e-05,
+        "constraint": -0.030672333537301366,
+        "kind": "quadrature",
+        "log_rate": -0.08582212386522947,
+        "purpose": "dual_inner",
+        "quadratic": 0.03256177330724886,
+        "status": "completed"
+      },
+      {
+        "attempt": 102,
+        "call_cpu_seconds": 8.175099999996327e-05,
+        "call_seconds": 8.1579999459791e-05,
+        "constraint": -0.030669789505914924,
+        "kind": "quadrature",
+        "log_rate": -0.08582466789661591,
+        "purpose": "dual_inner",
+        "quadratic": 0.03256159442937247,
+        "status": "completed"
+      },
+      {
+        "attempt": 103,
+        "call_cpu_seconds": 0.00013754399999998945,
+        "call_seconds": 0.00013674099955096608,
+        "constraint": -0.03066971373867622,
+        "kind": "quadrature",
+        "log_rate": -0.08582474366385462,
+        "purpose": "dual_inner",
+        "quadratic": 0.0325615891019881,
+        "status": "completed"
+      },
+      {
+        "attempt": 104,
+        "call_cpu_seconds": 0.00013502099999995743,
+        "call_seconds": 0.00013558000046032248,
+        "constraint": -0.03066971373867622,
+        "kind": "quadrature",
+        "log_rate": -0.08582474366385462,
+        "purpose": "dual_inner",
+        "quadratic": 0.0325615891019881,
+        "status": "completed"
+      },
+      {
+        "attempt": 105,
+        "call_cpu_seconds": 0.00010307199999992633,
+        "call_seconds": 0.00010292099977959879,
+        "constraint": 0.01707305457502306,
+        "kind": "quadrature",
+        "log_rate": -0.1335675119775539,
+        "purpose": "dual_inner",
+        "quadratic": 0.029347856359679472,
+        "status": "completed"
+      },
+      {
+        "attempt": 106,
+        "call_cpu_seconds": 9.379899999995e-05,
+        "call_seconds": 9.36780006668414e-05,
+        "constraint": 0.0032041686817962933,
+        "kind": "quadrature",
+        "log_rate": -0.11969862608432713,
+        "purpose": "dual_inner",
+        "quadratic": 0.03024566776023153,
+        "status": "completed"
+      },
+      {
+        "attempt": 107,
+        "call_cpu_seconds": 8.751900000003587e-05,
+        "call_seconds": 8.733800041227369e-05,
+        "constraint": 0.00318670402885024,
+        "kind": "quadrature",
+        "log_rate": -0.11968116143138108,
+        "purpose": "dual_inner",
+        "quadratic": 0.030245821132739745,
+        "status": "completed"
+      },
+      {
+        "attempt": 108,
+        "call_cpu_seconds": 0.00012974199999993274,
+        "call_seconds": 0.00012839900045946706,
+        "constraint": 0.004961866572898099,
+        "kind": "quadrature",
+        "log_rate": -0.12145632397542894,
+        "purpose": "dual_inner",
+        "quadratic": 0.030126938761800403,
+        "status": "completed"
+      },
+      {
+        "attempt": 109,
+        "call_cpu_seconds": 0.00011936700000003686,
+        "call_seconds": 0.00012050700024701655,
+        "constraint": 0.004258009470683444,
+        "kind": "quadrature",
+        "log_rate": -0.12075246687321428,
+        "purpose": "dual_inner",
+        "quadratic": 0.03017370250178673,
+        "status": "completed"
+      },
+      {
+        "attempt": 110,
+        "call_cpu_seconds": 0.0002011379999999896,
+        "call_seconds": 0.00020016499911434948,
+        "constraint": 0.004697506509149019,
+        "kind": "quadrature",
+        "log_rate": -0.12119196391167986,
+        "purpose": "dual_inner",
+        "quadratic": 0.030144480758932723,
+        "status": "completed"
+      },
+      {
+        "attempt": 111,
+        "call_cpu_seconds": 9.678400000001641e-05,
+        "call_seconds": 9.668199982115766e-05,
+        "constraint": 0.004699053334007441,
+        "kind": "quadrature",
+        "log_rate": -0.12119351073653828,
+        "purpose": "dual_inner",
+        "quadratic": 0.03014437782820635,
+        "status": "completed"
+      },
+      {
+        "attempt": 112,
+        "call_cpu_seconds": 8.722900000002198e-05,
+        "call_seconds": 8.705799973540707e-05,
+        "constraint": 0.004700813636939305,
+        "kind": "quadrature",
+        "log_rate": -0.12119527103947014,
+        "purpose": "dual_inner",
+        "quadratic": 0.030144260932785008,
+        "status": "completed"
+      },
+      {
+        "attempt": 113,
+        "call_cpu_seconds": 8.549699999993443e-05,
+        "call_seconds": 8.524500026396709e-05,
+        "constraint": 0.004700866010055815,
+        "kind": "quadrature",
+        "log_rate": -0.12119532341258665,
+        "purpose": "dual_inner",
+        "quadratic": 0.03014425745488255,
+        "status": "completed"
+      },
+      {
+        "attempt": 114,
+        "call_cpu_seconds": 0.00011912700000005216,
+        "call_seconds": 0.00011971599997195881,
+        "constraint": 0.004700866010055815,
+        "kind": "quadrature",
+        "log_rate": -0.12119532341258665,
+        "purpose": "dual_inner",
+        "quadratic": 0.03014425745488255,
+        "status": "completed"
+      },
+      {
+        "attempt": 115,
+        "call_cpu_seconds": 0.00010059000000006701,
+        "call_seconds": 0.00010046800070995232,
+        "constraint": -0.01960142240528695,
+        "kind": "quadrature",
+        "log_rate": -0.09689303499724389,
+        "purpose": "dual_inner",
+        "quadratic": 0.03179473200709748,
+        "status": "completed"
+      },
+      {
+        "attempt": 116,
+        "call_cpu_seconds": 0.00020708699999993918,
+        "call_seconds": 0.00020630400013033068,
+        "constraint": -0.01247728304090634,
+        "kind": "quadrature",
+        "log_rate": -0.1040171743616245,
+        "purpose": "dual_inner",
+        "quadratic": 0.03130150044536407,
+        "status": "completed"
+      },
+      {
+        "attempt": 117,
+        "call_cpu_seconds": 0.000116152000000036,
+        "call_seconds": 0.00011641099990811199,
+        "constraint": -0.012449034581693663,
+        "kind": "quadrature",
+        "log_rate": -0.10404542282083717,
+        "purpose": "dual_inner",
+        "quadratic": 0.031299311652290183,
+        "status": "completed"
+      },
+      {
+        "attempt": 118,
+        "call_cpu_seconds": 0.00014189099999994959,
+        "call_seconds": 0.00014131799980532378,
+        "constraint": -0.013291378279951527,
+        "kind": "quadrature",
+        "log_rate": -0.10320307912257931,
+        "purpose": "dual_inner",
+        "quadratic": 0.03135663621828892,
+        "status": "completed"
+      },
+      {
+        "attempt": 119,
+        "call_cpu_seconds": 9.52009999999337e-05,
+        "call_seconds": 9.509000028629089e-05,
+        "constraint": -0.01302738032764994,
+        "kind": "quadrature",
+        "log_rate": -0.1034670770748809,
+        "purpose": "dual_inner",
+        "quadratic": 0.03133859350899582,
+        "status": "completed"
+      },
+      {
+        "attempt": 120,
+        "call_cpu_seconds": 8.553699999991338e-05,
+        "call_seconds": 8.532500032742973e-05,
+        "constraint": -0.013194385847287382,
+        "kind": "quadrature",
+        "log_rate": -0.10330007155524346,
+        "purpose": "dual_inner",
+        "quadratic": 0.03135000382687763,
+        "status": "completed"
+      },
+      {
+        "attempt": 121,
+        "call_cpu_seconds": 0.00031473599999998214,
+        "call_seconds": 0.00031342100010078866,
+        "constraint": -0.01320531993493157,
+        "kind": "quadrature",
+        "log_rate": -0.10328913746759927,
+        "purpose": "dual_inner",
+        "quadratic": 0.031350751241577546,
+        "status": "completed"
+      },
+      {
+        "attempt": 122,
+        "call_cpu_seconds": 0.00011981799999993825,
+        "call_seconds": 0.00011961600012000417,
+        "constraint": -0.013206764365851331,
+        "kind": "quadrature",
+        "log_rate": -0.1032876930366795,
+        "purpose": "dual_inner",
+        "quadratic": 0.03135084998177939,
+        "status": "completed"
+      },
+      {
+        "attempt": 123,
+        "call_cpu_seconds": 9.183600000006731e-05,
+        "call_seconds": 9.168499946099473e-05,
+        "constraint": -0.013206780338299584,
+        "kind": "quadrature",
+        "log_rate": -0.10328767706423125,
+        "purpose": "dual_inner",
+        "quadratic": 0.031350851073645936,
+        "status": "completed"
+      },
+      {
+        "attempt": 124,
+        "call_cpu_seconds": 0.00012549600000000272,
+        "call_seconds": 0.00012635500024771318,
+        "constraint": -0.013206780338299584,
+        "kind": "quadrature",
+        "log_rate": -0.10328767706423125,
+        "purpose": "dual_inner",
+        "quadratic": 0.031350851073645936,
+        "status": "completed"
+      },
+      {
+        "attempt": 125,
+        "call_cpu_seconds": 0.0002050239999999981,
+        "call_seconds": 0.00020399000004545087,
+        "constraint": -0.0011646148761754738,
+        "kind": "quadrature",
+        "log_rate": -0.11532984252635536,
+        "purpose": "dual_inner",
+        "quadratic": 0.030536710389984394,
+        "status": "completed"
+      },
+      {
+        "attempt": 126,
+        "call_cpu_seconds": 0.00010767999999994338,
+        "call_seconds": 0.00010753900005511241,
+        "constraint": -0.004679462179513205,
+        "kind": "quadrature",
+        "log_rate": -0.11181499522301763,
+        "purpose": "dual_inner",
+        "quadratic": 0.03077204906215765,
+        "status": "completed"
+      },
+      {
+        "attempt": 127,
+        "call_cpu_seconds": 9.154499999997068e-05,
+        "call_seconds": 9.132499963016016e-05,
+        "constraint": -0.004688450665776944,
+        "kind": "quadrature",
+        "log_rate": -0.1118060067367539,
+        "purpose": "dual_inner",
+        "quadratic": 0.03077259108511528,
+        "status": "completed"
+      },
+      {
+        "attempt": 128,
+        "call_cpu_seconds": 0.00014254099999999603,
+        "call_seconds": 0.00014163800005917437,
+        "constraint": -0.0042560207285071705,
+        "kind": "quadrature",
+        "log_rate": -0.11223843667402367,
+        "purpose": "dual_inner",
+        "quadratic": 0.030743389276621097,
+        "status": "completed"
+      },
+      {
+        "attempt": 129,
+        "call_cpu_seconds": 0.00010106999999992539,
+        "call_seconds": 0.00010099799965246348,
+        "constraint": -0.004410145303926694,
+        "kind": "quadrature",
+        "log_rate": -0.11208431209860414,
+        "purpose": "dual_inner",
+        "quadratic": 0.030753775855513428,
+        "status": "completed"
+      },
+      {
+        "attempt": 130,
+        "call_cpu_seconds": 8.571700000004068e-05,
+        "call_seconds": 8.56160004332196e-05,
+        "constraint": -0.00431317933554487,
+        "kind": "quadrature",
+        "log_rate": -0.11218127806698597,
+        "purpose": "dual_inner",
+        "quadratic": 0.030747240128586418,
+        "status": "completed"
+      },
+      {
+        "attempt": 131,
+        "call_cpu_seconds": 8.320299999997616e-05,
+        "call_seconds": 8.322199937538244e-05,
+        "constraint": -0.004310325778666968,
+        "kind": "quadrature",
+        "log_rate": -0.11218413162386387,
+        "purpose": "dual_inner",
+        "quadratic": 0.030747047838376475,
+        "status": "completed"
+      },
+      {
+        "attempt": 132,
+        "call_cpu_seconds": 8.434499999998568e-05,
+        "call_seconds": 8.427400007349206e-05,
+        "constraint": -0.004309772733623429,
+        "kind": "quadrature",
+        "log_rate": -0.11218468466890741,
+        "purpose": "dual_inner",
+        "quadratic": 0.030747010572616137,
+        "status": "completed"
+      },
+      {
+        "attempt": 133,
+        "call_cpu_seconds": 8.32630000000556e-05,
+        "call_seconds": 8.315199920616578e-05,
+        "constraint": -0.004309756000086207,
+        "kind": "quadrature",
+        "log_rate": -0.11218470140244463,
+        "purpose": "dual_inner",
+        "quadratic": 0.030747009445063297,
+        "status": "completed"
+      },
+      {
+        "attempt": 134,
+        "call_cpu_seconds": 0.0001118959999999447,
+        "call_seconds": 0.00011208399973838823,
+        "constraint": -0.004309756000086207,
+        "kind": "quadrature",
+        "log_rate": -0.11218470140244463,
+        "purpose": "dual_inner",
+        "quadratic": 0.030747009445063297,
+        "status": "completed"
+      },
+      {
+        "attempt": 135,
+        "call_cpu_seconds": 0.00011343799999996573,
+        "call_seconds": 0.00011330699999234639,
+        "constraint": 0.0017597339589578986,
+        "kind": "quadrature",
+        "log_rate": -0.11825419136148874,
+        "purpose": "dual_inner",
+        "quadratic": 0.030340308715757932,
+        "status": "completed"
+      },
+      {
+        "attempt": 136,
+        "call_cpu_seconds": 9.155599999999264e-05,
+        "call_seconds": 9.137399956671288e-05,
+        "constraint": -4.275623605831669e-06,
+        "kind": "quadrature",
+        "log_rate": -0.116490181778925,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457933326435427,
+        "status": "completed"
+      },
+      {
+        "attempt": 137,
+        "call_cpu_seconds": 8.573700000003015e-05,
+        "call_seconds": 8.556600005249493e-05,
+        "constraint": -9.560782702866533e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11648489661982797,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045827080783708,
+        "status": "completed"
+      },
+      {
+        "attempt": 138,
+        "call_cpu_seconds": 8.544599999993352e-05,
+        "call_seconds": 8.531500043318374e-05,
+        "constraint": 0.00020871727057736322,
+        "kind": "quadrature",
+        "log_rate": -0.1167031746731082,
+        "purpose": "dual_inner",
+        "quadratic": 0.030443653203744085,
+        "status": "completed"
+      },
+      {
+        "attempt": 139,
+        "call_cpu_seconds": 8.48549999999948e-05,
+        "call_seconds": 8.472400077152997e-05,
+        "constraint": 0.00013009674308728236,
+        "kind": "quadrature",
+        "log_rate": -0.11662455414561812,
+        "purpose": "dual_inner",
+        "quadratic": 0.030448912802552575,
+        "status": "completed"
+      },
+      {
+        "attempt": 140,
+        "call_cpu_seconds": 0.00020393199999990674,
+        "call_seconds": 0.0002032590000453638,
+        "constraint": 0.000179466938933448,
+        "kind": "quadrature",
+        "log_rate": -0.11667392434146429,
+        "purpose": "dual_inner",
+        "quadratic": 0.030445609720342673,
+        "status": "completed"
+      },
+      {
+        "attempt": 141,
+        "call_cpu_seconds": 0.00013130399999994324,
+        "call_seconds": 0.0001305920004597283,
+        "constraint": 0.0001809046828609162,
+        "kind": "quadrature",
+        "log_rate": -0.11667536208539175,
+        "purpose": "dual_inner",
+        "quadratic": 0.03044551354059029,
+        "status": "completed"
+      },
+      {
+        "attempt": 142,
+        "call_cpu_seconds": 0.0014915599999999474,
+        "call_seconds": 0.0014897809996909928,
+        "constraint": 0.00018119143596306841,
+        "kind": "quadrature",
+        "log_rate": -0.1166756488384939,
+        "purpose": "dual_inner",
+        "quadratic": 0.030445494358367953,
+        "status": "completed"
+      },
+      {
+        "attempt": 143,
+        "call_cpu_seconds": 0.0001539379999999646,
+        "call_seconds": 0.00015371599965874339,
+        "constraint": 0.0001812002828800452,
+        "kind": "quadrature",
+        "log_rate": -0.11667565768541088,
+        "purpose": "dual_inner",
+        "quadratic": 0.030445493766557558,
+        "status": "completed"
+      },
+      {
+        "attempt": 144,
+        "call_cpu_seconds": 0.0001285100000000261,
+        "call_seconds": 0.00012937100018461933,
+        "constraint": 0.0001812002828800452,
+        "kind": "quadrature",
+        "log_rate": -0.11667565768541088,
+        "purpose": "dual_inner",
+        "quadratic": 0.030445493766557558,
+        "status": "completed"
+      },
+      {
+        "attempt": 145,
+        "call_cpu_seconds": 0.00010655799999992333,
+        "call_seconds": 0.00010635600028763292,
+        "constraint": -0.0028604171349253527,
+        "kind": "quadrature",
+        "log_rate": -0.11363404026760549,
+        "purpose": "dual_inner",
+        "quadratic": 0.030649532682368964,
+        "status": "completed"
+      },
+      {
+        "attempt": 146,
+        "call_cpu_seconds": 0.031514462000000076,
+        "call_seconds": 0.031537097999716934,
+        "constraint": -0.001975407811220631,
+        "kind": "quadrature",
+        "log_rate": -0.1145190495913102,
+        "purpose": "dual_inner",
+        "quadratic": 0.030590018965784435,
+        "status": "completed"
+      },
+      {
+        "attempt": 147,
+        "call_cpu_seconds": 0.000317741000000038,
+        "call_seconds": 0.0003175370002281852,
+        "constraint": -0.001972454434116866,
+        "kind": "quadrature",
+        "log_rate": -0.11452200296841397,
+        "purpose": "dual_inner",
+        "quadratic": 0.03058981665095382,
+        "status": "completed"
+      },
+      {
+        "attempt": 148,
+        "call_cpu_seconds": 0.0001177940000000044,
+        "call_seconds": 0.00011766399984480813,
+        "constraint": -0.002080875924410197,
+        "kind": "quadrature",
+        "log_rate": -0.11441358147812064,
+        "purpose": "dual_inner",
+        "quadratic": 0.030597091912095392,
+        "status": "completed"
+      },
+      {
+        "attempt": 149,
+        "call_cpu_seconds": 0.00010167100000002538,
+        "call_seconds": 0.00010162900071009062,
+        "constraint": -0.0020429564299733194,
+        "kind": "quadrature",
+        "log_rate": -0.11445150097255752,
+        "purpose": "dual_inner",
+        "quadratic": 0.030594546122957127,
+        "status": "completed"
+      },
+      {
+        "attempt": 150,
+        "call_cpu_seconds": 0.00016350300000000928,
+        "call_seconds": 0.00016281899934256217,
+        "constraint": -0.002066807443481533,
+        "kind": "quadrature",
+        "log_rate": -0.1144276499590493,
+        "purpose": "dual_inner",
+        "quadratic": 0.030596147332762672,
+        "status": "completed"
+      },
+      {
+        "attempt": 151,
+        "call_cpu_seconds": 0.00011507999999993412,
+        "call_seconds": 0.00011440799971751403,
+        "constraint": -0.002067689876343426,
+        "kind": "quadrature",
+        "log_rate": -0.11442676752618741,
+        "purpose": "dual_inner",
+        "quadratic": 0.030596206577534226,
+        "status": "completed"
+      },
+      {
+        "attempt": 152,
+        "call_cpu_seconds": 0.00012065900000002294,
+        "call_seconds": 0.00012101799984520767,
+        "constraint": -0.002067842686359622,
+        "kind": "quadrature",
+        "log_rate": -0.11442661471617122,
+        "purpose": "dual_inner",
+        "quadratic": 0.030596216836993515,
+        "status": "completed"
+      },
+      {
+        "attempt": 153,
+        "call_cpu_seconds": 0.00011699399999998139,
+        "call_seconds": 0.00011653100045805331,
+        "constraint": -0.002067846860496214,
+        "kind": "quadrature",
+        "log_rate": -0.11442661054203462,
+        "purpose": "dual_inner",
+        "quadratic": 0.030596217117239526,
+        "status": "completed"
+      },
+      {
+        "attempt": 154,
+        "call_cpu_seconds": 8.656900000003631e-05,
+        "call_seconds": 8.648799939692253e-05,
+        "constraint": -0.0020678427647751185,
+        "kind": "quadrature",
+        "log_rate": -0.11442661463775572,
+        "purpose": "dual_inner",
+        "quadratic": 0.03059621684225825,
+        "status": "completed"
+      },
+      {
+        "attempt": 155,
+        "call_cpu_seconds": 8.436499999997515e-05,
+        "call_seconds": 8.423399958701339e-05,
+        "constraint": -0.002067842686388932,
+        "kind": "quadrature",
+        "log_rate": -0.1144266147161419,
+        "purpose": "dual_inner",
+        "quadratic": 0.03059621683699548,
+        "status": "completed"
+      },
+      {
+        "attempt": 156,
+        "call_cpu_seconds": 0.00015679199999996118,
+        "call_seconds": 0.00015596999946865253,
+        "constraint": -0.0020678427255815812,
+        "kind": "quadrature",
+        "log_rate": -0.11442661467694926,
+        "purpose": "dual_inner",
+        "quadratic": 0.030596216839626864,
+        "status": "completed"
+      },
+      {
+        "attempt": 157,
+        "call_cpu_seconds": 0.00010158999999998475,
+        "call_seconds": 0.00010143899999093264,
+        "constraint": -0.002067842686393373,
+        "kind": "quadrature",
+        "log_rate": -0.11442661471613746,
+        "purpose": "dual_inner",
+        "quadratic": 0.03059621683699578,
+        "status": "completed"
+      },
+      {
+        "attempt": 158,
+        "call_cpu_seconds": 8.610799999997365e-05,
+        "call_seconds": 8.584599981986685e-05,
+        "constraint": -0.002067842686388932,
+        "kind": "quadrature",
+        "log_rate": -0.1144266147161419,
+        "purpose": "dual_inner",
+        "quadratic": 0.03059621683699548,
+        "status": "completed"
+      },
+      {
+        "attempt": 159,
+        "call_cpu_seconds": 8.497600000001437e-05,
+        "call_seconds": 8.483500005240785e-05,
+        "constraint": -0.0020678426863907085,
+        "kind": "quadrature",
+        "log_rate": -0.11442661471614013,
+        "purpose": "dual_inner",
+        "quadratic": 0.030596216836995625,
+        "status": "completed"
+      },
+      {
+        "attempt": 160,
+        "call_cpu_seconds": 8.299300000003118e-05,
+        "call_seconds": 8.287200034828857e-05,
+        "constraint": -0.002067842686388932,
+        "kind": "quadrature",
+        "log_rate": -0.1144266147161419,
+        "purpose": "dual_inner",
+        "quadratic": 0.03059621683699548,
+        "status": "completed"
+      },
+      {
+        "attempt": 161,
+        "call_cpu_seconds": 0.00012362300000001714,
+        "call_seconds": 0.00012372200035315473,
+        "constraint": -0.002067842686388932,
+        "kind": "quadrature",
+        "log_rate": -0.1144266147161419,
+        "purpose": "dual_inner",
+        "quadratic": 0.03059621683699548,
+        "status": "completed"
+      },
+      {
+        "attempt": 162,
+        "call_cpu_seconds": 0.00012397399999997116,
+        "call_seconds": 0.0001242930002263165,
+        "constraint": -0.000548760330904674,
+        "kind": "quadrature",
+        "log_rate": -0.11594569707162616,
+        "purpose": "dual_inner",
+        "quadratic": 0.030494370287805266,
+        "status": "completed"
+      },
+      {
+        "attempt": 163,
+        "call_cpu_seconds": 0.00024127800000006694,
+        "call_seconds": 0.0002402440004516393,
+        "constraint": -0.0009905123236291224,
+        "kind": "quadrature",
+        "log_rate": -0.11550394507890172,
+        "purpose": "dual_inner",
+        "quadratic": 0.030523951272928288,
+        "status": "completed"
+      },
+      {
+        "attempt": 164,
+        "call_cpu_seconds": 0.0012211699999999936,
+        "call_seconds": 0.0012191030000394676,
+        "constraint": -0.000991910871803281,
+        "kind": "quadrature",
+        "log_rate": -0.11550254653072756,
+        "purpose": "dual_inner",
+        "quadratic": 0.030524043993181295,
+        "status": "completed"
+      },
+      {
+        "attempt": 165,
+        "call_cpu_seconds": 0.00015932600000001518,
+        "call_seconds": 0.00015916400025162147,
+        "constraint": -0.0009375202544874561,
+        "kind": "quadrature",
+        "log_rate": -0.11555693714804338,
+        "purpose": "dual_inner",
+        "quadratic": 0.030520397917277724,
+        "status": "completed"
+      },
+      {
+        "attempt": 166,
+        "call_cpu_seconds": 0.0001245939999999779,
+        "call_seconds": 0.0001247729996975977,
+        "constraint": -0.00095682986048784,
+        "kind": "quadrature",
+        "log_rate": -0.115537627542043,
+        "purpose": "dual_inner",
+        "quadratic": 0.030521692000731366,
+        "status": "completed"
+      },
+      {
+        "attempt": 167,
+        "call_cpu_seconds": 9.66740000000188e-05,
+        "call_seconds": 9.644200054026442e-05,
+        "constraint": -0.0009446941394153363,
+        "kind": "quadrature",
+        "log_rate": -0.1155497632631155,
+        "purpose": "dual_inner",
+        "quadratic": 0.030520878676308455,
+        "status": "completed"
+      },
+      {
+        "attempt": 168,
+        "call_cpu_seconds": 8.981299999999415e-05,
+        "call_seconds": 8.967200028564548e-05,
+        "constraint": -0.000944294153588654,
+        "kind": "quadrature",
+        "log_rate": -0.11555016324894218,
+        "purpose": "dual_inner",
+        "quadratic": 0.030520851870463536,
+        "status": "completed"
+      },
+      {
+        "attempt": 169,
+        "call_cpu_seconds": 8.647799999994543e-05,
+        "call_seconds": 8.637700011604466e-05,
+        "constraint": -0.0009442201744387368,
+        "kind": "quadrature",
+        "log_rate": -0.1155502372280921,
+        "purpose": "dual_inner",
+        "quadratic": 0.03052084691263179,
+        "status": "completed"
+      },
+      {
+        "attempt": 170,
+        "call_cpu_seconds": 0.00011932700000005791,
+        "call_seconds": 0.00011951600026804954,
+        "constraint": -0.0009442201744387368,
+        "kind": "quadrature",
+        "log_rate": -0.1155502372280921,
+        "purpose": "dual_inner",
+        "quadratic": 0.03052084691263179,
+        "status": "completed"
+      },
+      {
+        "attempt": 171,
+        "call_cpu_seconds": 0.00013238600000009537,
+        "call_seconds": 0.00013264600056572817,
+        "constraint": -0.0001839083280725795,
+        "kind": "quadrature",
+        "log_rate": -0.11631054907445826,
+        "purpose": "dual_inner",
+        "quadratic": 0.03046992908211536,
+        "status": "completed"
+      },
+      {
+        "attempt": 172,
+        "call_cpu_seconds": 9.959700000006233e-05,
+        "call_seconds": 9.939699975802796e-05,
+        "constraint": -0.00040489023932943624,
+        "kind": "quadrature",
+        "log_rate": -0.1160895671632014,
+        "purpose": "dual_inner",
+        "quadratic": 0.03048471911284488,
+        "status": "completed"
+      },
+      {
+        "attempt": 173,
+        "call_cpu_seconds": 9.121499999997784e-05,
+        "call_seconds": 9.107400001084898e-05,
+        "constraint": -0.00040560188772031935,
+        "kind": "quadrature",
+        "log_rate": -0.11608885551481052,
+        "purpose": "dual_inner",
+        "quadratic": 0.03048476650992708,
+        "status": "completed"
+      },
+      {
+        "attempt": 174,
+        "call_cpu_seconds": 8.814099999998604e-05,
+        "call_seconds": 8.797999998932937e-05,
+        "constraint": -0.0003783749636965261,
+        "kind": "quadrature",
+        "log_rate": -0.11611608243883431,
+        "purpose": "dual_inner",
+        "quadratic": 0.0304829432651465,
+        "status": "completed"
+      },
+      {
+        "attempt": 175,
+        "call_cpu_seconds": 0.0006037649999999228,
+        "call_seconds": 0.0006022150000717374,
+        "constraint": -0.0003880518548009526,
+        "kind": "quadrature",
+        "log_rate": -0.11610640554772989,
+        "purpose": "dual_inner",
+        "quadratic": 0.030483591191704875,
+        "status": "completed"
+      },
+      {
+        "attempt": 176,
+        "call_cpu_seconds": 0.00019924500000001455,
+        "call_seconds": 0.0001983620004466502,
+        "constraint": -0.00038197148887375576,
+        "kind": "quadrature",
+        "log_rate": -0.11611248591365708,
+        "purpose": "dual_inner",
+        "quadratic": 0.030483184069925687,
+        "status": "completed"
+      },
+      {
+        "attempt": 177,
+        "call_cpu_seconds": 0.00010872100000003382,
+        "call_seconds": 0.00010852000013983343,
+        "constraint": -0.00038177106718118026,
+        "kind": "quadrature",
+        "log_rate": -0.11611268633534966,
+        "purpose": "dual_inner",
+        "quadratic": 0.030483170650538932,
+        "status": "completed"
+      },
+      {
+        "attempt": 178,
+        "call_cpu_seconds": 9.193600000001467e-05,
+        "call_seconds": 9.176499952445738e-05,
+        "constraint": -0.0003817339055998126,
+        "kind": "quadrature",
+        "log_rate": -0.11611272349693103,
+        "purpose": "dual_inner",
+        "quadratic": 0.030483168162364033,
+        "status": "completed"
+      },
+      {
+        "attempt": 179,
+        "call_cpu_seconds": 0.00013408800000003218,
+        "call_seconds": 0.00013494899940269534,
+        "constraint": -0.0003817339055998126,
+        "kind": "quadrature",
+        "log_rate": -0.11611272349693103,
+        "purpose": "dual_inner",
+        "quadratic": 0.030483168162364033,
+        "status": "completed"
+      },
+      {
+        "attempt": 180,
+        "call_cpu_seconds": 0.0001096130000000084,
+        "call_seconds": 0.0001094210001610918,
+        "constraint": -1.3864976895483494e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649307090484129,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457710711334556,
+        "status": "completed"
+      },
+      {
+        "attempt": 181,
+        "call_cpu_seconds": 9.509100000004711e-05,
+        "call_seconds": 9.500000032858225e-05,
+        "constraint": -0.00011190344476785796,
+        "kind": "quadrature",
+        "log_rate": -0.11638255395776298,
+        "purpose": "dual_inner",
+        "quadratic": 0.030465105578197243,
+        "status": "completed"
+      },
+      {
+        "attempt": 182,
+        "call_cpu_seconds": 9.00429999999286e-05,
+        "call_seconds": 8.992200037027942e-05,
+        "constraint": -0.00011226238438899472,
+        "kind": "quadrature",
+        "log_rate": -0.11638219501814184,
+        "purpose": "dual_inner",
+        "quadratic": 0.030465129537275756,
+        "status": "completed"
+      },
+      {
+        "attempt": 183,
+        "call_cpu_seconds": 8.756900000006507e-05,
+        "call_seconds": 8.741900001041358e-05,
+        "constraint": -9.86408634102709e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11639581653912057,
+        "purpose": "dual_inner",
+        "quadratic": 0.030464217853621554,
+        "status": "completed"
+      },
+      {
+        "attempt": 184,
+        "call_cpu_seconds": 8.976299999996495e-05,
+        "call_seconds": 8.957200043369085e-05,
+        "constraint": -0.00010348529959136599,
+        "kind": "quadrature",
+        "log_rate": -0.11639097210293947,
+        "purpose": "dual_inner",
+        "quadratic": 0.030464542068959696,
+        "status": "completed"
+      },
+      {
+        "attempt": 185,
+        "call_cpu_seconds": 8.652800000008565e-05,
+        "call_seconds": 8.637700011604466e-05,
+        "constraint": -0.00010044170271905628,
+        "kind": "quadrature",
+        "log_rate": -0.11639401569981178,
+        "purpose": "dual_inner",
+        "quadratic": 0.03046433837422834,
+        "status": "completed"
+      },
+      {
+        "attempt": 186,
+        "call_cpu_seconds": 0.00011980799999999903,
+        "call_seconds": 0.00011990600069111679,
+        "constraint": -0.00010034143781156857,
+        "kind": "quadrature",
+        "log_rate": -0.11639411596471927,
+        "purpose": "dual_inner",
+        "quadratic": 0.030464331663984764,
+        "status": "completed"
+      },
+      {
+        "attempt": 187,
+        "call_cpu_seconds": 9.258800000000456e-05,
+        "call_seconds": 9.249599952454446e-05,
+        "constraint": -0.0001003228154536906,
+        "kind": "quadrature",
+        "log_rate": -0.11639413458707715,
+        "purpose": "dual_inner",
+        "quadratic": 0.030464330417682532,
+        "status": "completed"
+      },
+      {
+        "attempt": 188,
+        "call_cpu_seconds": 0.0001098529999999931,
+        "call_seconds": 0.00011001199982274557,
+        "constraint": -0.0001003228154536906,
+        "kind": "quadrature",
+        "log_rate": -0.11639413458707715,
+        "purpose": "dual_inner",
+        "quadratic": 0.030464330417682532,
+        "status": "completed"
+      },
+      {
+        "attempt": 189,
+        "call_cpu_seconds": 0.00010010800000004316,
+        "call_seconds": 0.00010018700049840845,
+        "constraint": 8.989879440557402e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11658435619693641,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045160205889304,
+        "status": "completed"
+      },
+      {
+        "attempt": 190,
+        "call_cpu_seconds": 9.103499999996156e-05,
+        "call_seconds": 9.084399971470702e-05,
+        "constraint": 3.46338212611208e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11652909122379196,
+        "purpose": "dual_inner",
+        "quadratic": 0.030455299455258305,
+        "status": "completed"
+      },
+      {
+        "attempt": 191,
+        "call_cpu_seconds": 0.00013244599999995277,
+        "call_seconds": 0.0001317329997618799,
+        "constraint": 3.445357228093471e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11652891097481177,
+        "purpose": "dual_inner",
+        "quadratic": 0.030455311499931605,
+        "status": "completed"
+      },
+      {
+        "attempt": 192,
+        "call_cpu_seconds": 0.00011182600000003706,
+        "call_seconds": 0.00011156399978062836,
+        "constraint": 4.12663482989295e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653572375082977,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045485564284025,
+        "status": "completed"
+      },
+      {
+        "attempt": 193,
+        "call_cpu_seconds": 9.133599999999742e-05,
+        "call_seconds": 9.130499984166818e-05,
+        "constraint": 3.884263347186945e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653330003600271,
+        "purpose": "dual_inner",
+        "quadratic": 0.030455017813393194,
+        "status": "completed"
+      },
+      {
+        "attempt": 194,
+        "call_cpu_seconds": 8.473600000002968e-05,
+        "call_seconds": 8.455399984086398e-05,
+        "constraint": 4.036526028672327e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653482266281756,
+        "purpose": "dual_inner",
+        "quadratic": 0.030454915934286793,
+        "status": "completed"
+      },
+      {
+        "attempt": 195,
+        "call_cpu_seconds": 8.328300000004507e-05,
+        "call_seconds": 8.31320003271685e-05,
+        "constraint": 4.041543057065056e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653487283310149,
+        "purpose": "dual_inner",
+        "quadratic": 0.030454912577401166,
+        "status": "completed"
+      },
+      {
+        "attempt": 196,
+        "call_cpu_seconds": 0.00013065299999992508,
+        "call_seconds": 0.00013110199961374747,
+        "constraint": 4.0424752208334525e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653488215473917,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045491195369235,
+        "status": "completed"
+      },
+      {
+        "attempt": 197,
+        "call_cpu_seconds": 9.291700000002567e-05,
+        "call_seconds": 9.27460005186731e-05,
+        "constraint": 4.04175998753864e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653487500240622,
+        "purpose": "dual_inner",
+        "quadratic": 0.030454912432253407,
+        "status": "completed"
+      },
+      {
+        "attempt": 198,
+        "call_cpu_seconds": 0.00011742400000003261,
+        "call_seconds": 0.00011800300035247346,
+        "constraint": 4.04175998753864e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11653487500240622,
+        "purpose": "dual_inner",
+        "quadratic": 0.030454912432253407,
+        "status": "completed"
+      },
+      {
+        "attempt": 199,
+        "call_cpu_seconds": 9.923699999991875e-05,
+        "call_seconds": 9.920600041368743e-05,
+        "constraint": -5.468654030371667e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11643977086222712,
+        "purpose": "dual_inner",
+        "quadratic": 0.030461276388203486,
+        "status": "completed"
+      },
+      {
+        "attempt": 200,
+        "call_cpu_seconds": 0.00019155399999992717,
+        "call_seconds": 0.00019065000014961697,
+        "constraint": -2.7057604627511722e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646739979790333,
+        "purpose": "dual_inner",
+        "quadratic": 0.030459427438297177,
+        "status": "completed"
+      },
+      {
+        "attempt": 201,
+        "call_cpu_seconds": 0.00010401399999993011,
+        "call_seconds": 0.00010376299997005844,
+        "constraint": -2.6966642428849497e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646749076010199,
+        "purpose": "dual_inner",
+        "quadratic": 0.030459421347404394,
+        "status": "completed"
+      },
+      {
+        "attempt": 202,
+        "call_cpu_seconds": 9.177599999998787e-05,
+        "call_seconds": 9.167499956674874e-05,
+        "constraint": -3.037376067505093e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646408364185579,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045964933904595,
+        "status": "completed"
+      },
+      {
+        "attempt": 203,
+        "call_cpu_seconds": 0.00012611599999989842,
+        "call_seconds": 0.00012550500014185673,
+        "constraint": -2.9159775691400824e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646529762683944,
+        "purpose": "dual_inner",
+        "quadratic": 0.030459568102379583,
+        "status": "completed"
+      },
+      {
+        "attempt": 204,
+        "call_cpu_seconds": 0.000251533000000026,
+        "call_seconds": 0.00025040799937414704,
+        "constraint": -2.9922405783811e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646453499674703,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045961913550042,
+        "status": "completed"
+      },
+      {
+        "attempt": 205,
+        "call_cpu_seconds": 0.00010831999999993958,
+        "call_seconds": 0.00010821900013979757,
+        "constraint": -2.9947316240619415e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646451008629022,
+        "purpose": "dual_inner",
+        "quadratic": 0.0304596208024433,
+        "status": "completed"
+      },
+      {
+        "attempt": 206,
+        "call_cpu_seconds": 0.00011276700000006912,
+        "call_seconds": 0.00011292599992884789,
+        "constraint": -2.9947316240619415e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11646451008629022,
+        "purpose": "dual_inner",
+        "quadratic": 0.0304596208024433,
+        "status": "completed"
+      },
+      {
+        "attempt": 207,
+        "call_cpu_seconds": 9.980799999997902e-05,
+        "call_seconds": 9.962600051949266e-05,
+        "constraint": 1.7601142922263335e-05,
+        "kind": "quadrature",
+        "log_rate": -0.1165120585454531,
+        "purpose": "dual_inner",
+        "quadratic": 0.030456439121719876,
+        "status": "completed"
+      },
+      {
+        "attempt": 208,
+        "call_cpu_seconds": 0.0002116429999999836,
+        "call_seconds": 0.0002109300003212411,
+        "constraint": 3.7883599026677928e-06,
+        "kind": "quadrature",
+        "log_rate": -0.1164982457624335,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045736336162233,
+        "status": "completed"
+      },
+      {
+        "attempt": 209,
+        "call_cpu_seconds": 9.622300000000639e-05,
+        "call_seconds": 9.604099977877922e-05,
+        "constraint": 3.7428751880064226e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649820027771884,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045736640418434,
+        "status": "completed"
+      },
+      {
+        "attempt": 210,
+        "call_cpu_seconds": 9.079499999997687e-05,
+        "call_seconds": 9.060299998964183e-05,
+        "constraint": 5.446816445431324e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649990421897627,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457252386352843,
+        "status": "completed"
+      },
+      {
+        "attempt": 211,
+        "call_cpu_seconds": 8.53560000000364e-05,
+        "call_seconds": 8.513499960827176e-05,
+        "constraint": 4.838990974587176e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649929639350542,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457293058165153,
+        "status": "completed"
+      },
+      {
+        "attempt": 212,
+        "call_cpu_seconds": 8.377400000003643e-05,
+        "call_seconds": 8.361300024262164e-05,
+        "constraint": 5.2206808498489465e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649967808338069,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457267517890442,
+        "status": "completed"
+      },
+      {
+        "attempt": 213,
+        "call_cpu_seconds": 8.299300000003118e-05,
+        "call_seconds": 8.283199986180989e-05,
+        "constraint": 5.233178719254994e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649969058125009,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457266681612787,
+        "status": "completed"
+      },
+      {
+        "attempt": 214,
+        "call_cpu_seconds": 0.00017107299999996606,
+        "call_seconds": 0.0001706709999780287,
+        "constraint": 5.233178719254994e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649969058125009,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457266681612787,
+        "status": "completed"
+      },
+      {
+        "attempt": 215,
+        "call_cpu_seconds": 0.00010189099999990958,
+        "call_seconds": 0.00010182000005443115,
+        "constraint": -1.8541476664690748e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11647591592586615,
+        "purpose": "dual_inner",
+        "quadratic": 0.030458857564372173,
+        "status": "completed"
+      },
+      {
+        "attempt": 216,
+        "call_cpu_seconds": 8.969299999994629e-05,
+        "call_seconds": 8.955100020102691e-05,
+        "constraint": -1.1634898977153085e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648282250355368,
+        "purpose": "dual_inner",
+        "quadratic": 0.030458395401388796,
+        "status": "completed"
+      },
+      {
+        "attempt": 217,
+        "call_cpu_seconds": 8.628800000010095e-05,
+        "call_seconds": 8.618699939688668e-05,
+        "constraint": -1.161213779754533e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648284526473329,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045839387806674,
+        "status": "completed"
+      },
+      {
+        "attempt": 218,
+        "call_cpu_seconds": 8.308300000003932e-05,
+        "call_seconds": 8.294199960801052e-05,
+        "constraint": -1.2464064023998134e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648199333850684,
+        "purpose": "dual_inner",
+        "quadratic": 0.030458450884901535,
+        "status": "completed"
+      },
+      {
+        "attempt": 219,
+        "call_cpu_seconds": 8.376500000006892e-05,
+        "call_seconds": 8.361300024262164e-05,
+        "constraint": -1.2160237354397196e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648229716517644,
+        "purpose": "dual_inner",
+        "quadratic": 0.030458430554189116,
+        "status": "completed"
+      },
+      {
+        "attempt": 220,
+        "call_cpu_seconds": 7.988800000002794e-05,
+        "call_seconds": 7.975800053827697e-05,
+        "constraint": -1.2351134664800867e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648210626786604,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045844332817306,
+        "status": "completed"
+      },
+      {
+        "attempt": 221,
+        "call_cpu_seconds": 8.241200000003168e-05,
+        "call_seconds": 8.22709998828941e-05,
+        "constraint": -1.2357289830955409e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648210011269988,
+        "purpose": "dual_inner",
+        "quadratic": 0.030458443740049145,
+        "status": "completed"
+      },
+      {
+        "attempt": 222,
+        "call_cpu_seconds": 0.00022175899999998805,
+        "call_seconds": 0.0002207649995398242,
+        "constraint": -1.2357289830955409e-05,
+        "kind": "quadrature",
+        "log_rate": -0.11648210011269988,
+        "purpose": "dual_inner",
+        "quadratic": 0.030458443740049145,
+        "status": "completed"
+      },
+      {
+        "attempt": 223,
+        "call_cpu_seconds": 0.00010926099999997163,
+        "call_seconds": 0.00010920100066869054,
+        "constraint": -4.700683988723142e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649398733413197,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045764830925619,
+        "status": "completed"
+      },
+      {
+        "attempt": 224,
+        "call_cpu_seconds": 9.303800000004525e-05,
+        "call_seconds": 9.290700018027565e-05,
+        "constraint": -3.9233107913538845e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649053409173948,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457879379995844,
+        "status": "completed"
+      },
+      {
+        "attempt": 225,
+        "call_cpu_seconds": 0.0004896560000000605,
+        "call_seconds": 0.0004884780000793398,
+        "constraint": -3.934686667594889e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649052271586324,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457880141146094,
+        "status": "completed"
+      },
+      {
+        "attempt": 226,
+        "call_cpu_seconds": 0.00024880800000004477,
+        "call_seconds": 0.0002480749999449472,
+        "constraint": -3.508712473898612e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649094869005694,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457851637209793,
+        "status": "completed"
+      },
+      {
+        "attempt": 227,
+        "call_cpu_seconds": 0.00010113999999994405,
+        "call_seconds": 0.00010109899994859006,
+        "constraint": -3.660647276415574e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649079675525442,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457861803861192,
+        "status": "completed"
+      },
+      {
+        "attempt": 228,
+        "call_cpu_seconds": 8.983299999998362e-05,
+        "call_seconds": 8.970199996838346e-05,
+        "constraint": -3.5653178565020482e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649089208467434,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045785542493337,
+        "status": "completed"
+      },
+      {
+        "attempt": 229,
+        "call_cpu_seconds": 0.00013256699999997235,
+        "call_seconds": 0.00013315600062924204,
+        "constraint": -3.5653178565020482e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649089208467434,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045785542493337,
+        "status": "completed"
+      },
+      {
+        "attempt": 230,
+        "call_cpu_seconds": 0.0001061270000000114,
+        "call_seconds": 0.00010597599975881167,
+        "constraint": 2.390343612379553e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649684774614322,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457456906661174,
+        "status": "completed"
+      },
+      {
+        "attempt": 231,
+        "call_cpu_seconds": 9.455000000002656e-05,
+        "call_seconds": 9.434899948246311e-05,
+        "constraint": 6.556627512033231e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649511306528204,
+        "purpose": "dual_inner",
+        "quadratic": 0.0304575729808727,
+        "status": "completed"
+      },
+      {
+        "attempt": 232,
+        "call_cpu_seconds": 8.689899999991813e-05,
+        "call_seconds": 8.668699956615455e-05,
+        "constraint": 6.508677290462117e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649510827025988,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457573301712008,
+        "status": "completed"
+      },
+      {
+        "attempt": 233,
+        "call_cpu_seconds": 8.663900000005498e-05,
+        "call_seconds": 8.64569992700126e-05,
+        "constraint": 8.625480556467835e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649531995058648,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457559137302154,
+        "status": "completed"
+      },
+      {
+        "attempt": 234,
+        "call_cpu_seconds": 8.549699999993443e-05,
+        "call_seconds": 8.531500043318374e-05,
+        "constraint": 7.885246930960932e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649524592722393,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045756409050776,
+        "status": "completed"
+      },
+      {
+        "attempt": 235,
+        "call_cpu_seconds": 0.0002207170000000369,
+        "call_seconds": 0.00021954200019536074,
+        "constraint": 8.352886147200422e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649529269114556,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457560961342427,
+        "status": "completed"
+      },
+      {
+        "attempt": 236,
+        "call_cpu_seconds": 0.00013385800000009773,
+        "call_seconds": 0.00013456800024869153,
+        "constraint": 8.352886147200422e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649529269114556,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457560961342427,
+        "status": "completed"
+      },
+      {
+        "attempt": 237,
+        "call_cpu_seconds": 0.00010407499999998127,
+        "call_seconds": 0.00010393299999122974,
+        "constraint": -2.131855564524443e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649232554696631,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045775950561358,
+        "status": "completed"
+      },
+      {
+        "attempt": 238,
+        "call_cpu_seconds": 9.179599999997734e-05,
+        "call_seconds": 9.169500026473543e-05,
+        "constraint": -1.2720051576486924e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649318539737319,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045770196921824,
+        "status": "completed"
+      },
+      {
+        "attempt": 239,
+        "call_cpu_seconds": 0.00012923100000006293,
+        "call_seconds": 0.00012840899944421835,
+        "constraint": -1.268744569404845e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649318865796143,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457701751034346,
+        "status": "completed"
+      },
+      {
+        "attempt": 240,
+        "call_cpu_seconds": 0.00012264200000000613,
+        "call_seconds": 0.00012310100009926828,
+        "constraint": -1.3758943731012607e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649308150815774,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457708920886707,
+        "status": "completed"
+      },
+      {
+        "attempt": 241,
+        "call_cpu_seconds": 0.00030817599999999334,
+        "call_seconds": 0.00030729200079804286,
+        "constraint": -1.336938831197898e-06,
+        "kind": "quadrature",
+        "log_rate": -0.11649312046369964,
+        "purpose": "dual_inner",
+        "quadratic": 0.0304577063142032,
+        "status": "completed"
+      },
+      {
+        "attempt": 242,
+        "call_cpu_seconds": 0.00022135800000000483,
+        "call_seconds": 0.00022118499964562943,
+        "constraint": -1.36215759694025e-06,
+        "kind": "quadrature",
+        "log_rate": -0.1164930952449339,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457708001699627,
+        "status": "completed"
+      },
+      {
+        "attempt": 243,
+        "call_cpu_seconds": 0.0001298820000000811,
+        "call_seconds": 0.000130452000121295,
+        "constraint": -1.36215759694025e-06,
+        "kind": "quadrature",
+        "log_rate": -0.1164930952449339,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457708001699627,
+        "status": "completed"
+      },
+      {
+        "attempt": 244,
+        "call_cpu_seconds": 0.00020170900000004988,
+        "call_seconds": 0.00020097499964322196,
+        "constraint": 1.2199180732253012e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649457939433816,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457608690987334,
+        "status": "completed"
+      },
+      {
+        "attempt": 245,
+        "call_cpu_seconds": 0.00046469800000004113,
+        "call_seconds": 0.00046381199990719324,
+        "constraint": -3.0765703185053894e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649414974549899,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457637440573525,
+        "status": "completed"
+      },
+      {
+        "attempt": 246,
+        "call_cpu_seconds": 0.00010920199999997493,
+        "call_seconds": 0.00010908999956882326,
+        "constraint": -3.0938384787404516e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649414801868296,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457637556121055,
+        "status": "completed"
+      },
+      {
+        "attempt": 247,
+        "call_cpu_seconds": 0.00011670299999999578,
+        "call_seconds": 0.00011691199961205712,
+        "constraint": -3.0938384787404516e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649414801868296,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457637556121055,
+        "status": "completed"
+      },
+      {
+        "attempt": 248,
+        "call_cpu_seconds": 0.0002827290000000371,
+        "call_seconds": 0.0002823349996106117,
+        "constraint": 4.577562040530836e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649491515873489,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457586223590603,
+        "status": "completed"
+      },
+      {
+        "attempt": 249,
+        "call_cpu_seconds": 0.00011097400000004143,
+        "call_seconds": 0.0001108129999920493,
+        "constraint": 2.648966046514545e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649472229913549,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457599128618736,
+        "status": "completed"
+      },
+      {
+        "attempt": 250,
+        "call_cpu_seconds": 9.497999999996676e-05,
+        "call_seconds": 9.480900007474702e-05,
+        "constraint": 2.581441891358338e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649471554671997,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457599580450214,
+        "status": "completed"
+      },
+      {
+        "attempt": 251,
+        "call_cpu_seconds": 0.00011114499999997918,
+        "call_seconds": 0.00011130399980174843,
+        "constraint": 2.581441891358338e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649471554671997,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457599580450214,
+        "status": "completed"
+      },
+      {
+        "attempt": 252,
+        "call_cpu_seconds": 0.00020024699999998674,
+        "call_seconds": 0.0001994340000237571,
+        "constraint": -9.842773573964791e-08,
+        "kind": "quadrature",
+        "log_rate": -0.1164943589747951,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457623440162427,
+        "status": "completed"
+      },
+      {
+        "attempt": 253,
+        "call_cpu_seconds": 0.00027563799999996696,
+        "call_seconds": 0.0002744940002230578,
+        "constraint": 1.4503440670665668e-08,
+        "kind": "quadrature",
+        "log_rate": -0.11649447190597151,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457615883465218,
+        "status": "completed"
+      },
+      {
+        "attempt": 254,
+        "call_cpu_seconds": 0.0001915630000000057,
+        "call_seconds": 0.0001906809993670322,
+        "constraint": 1.4635071377000486e-08,
+        "kind": "quadrature",
+        "log_rate": -0.11649447203760221,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045761587465722,
+        "status": "completed"
+      },
+      {
+        "attempt": 255,
+        "call_cpu_seconds": 0.0008350879999999838,
+        "call_seconds": 0.0009162970000033965,
+        "constraint": 1.4635071377000486e-08,
+        "kind": "quadrature",
+        "log_rate": -0.11649447203760221,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045761587465722,
+        "status": "completed"
+      },
+      {
+        "attempt": 256,
+        "call_cpu_seconds": 0.0001352009999999737,
+        "call_seconds": 0.00013508900065062335,
+        "constraint": -1.7229625948189664e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649428510627136,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457628383014405,
+        "status": "completed"
+      },
+      {
+        "attempt": 257,
+        "call_cpu_seconds": 0.0001286409999999849,
+        "call_seconds": 0.0001291899998250301,
+        "constraint": -1.7229625948189664e-07,
+        "kind": "quadrature",
+        "log_rate": -0.11649428510627136,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457628383014405,
+        "status": "completed"
+      },
+      {
+        "attempt": 258,
+        "call_cpu_seconds": 0.00010618699999997983,
+        "call_seconds": 0.00010603600003378233,
+        "constraint": 2.003560561902873e-08,
+        "kind": "quadrature",
+        "log_rate": -0.11649447743813646,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457615513285522,
+        "status": "completed"
+      },
+      {
+        "attempt": 259,
+        "call_cpu_seconds": 0.00019897499999999013,
+        "call_seconds": 0.00019794099989667302,
+        "constraint": -7.236923194042788e-08,
+        "kind": "quadrature",
+        "log_rate": -0.1164943850332989,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045762169647851,
+        "status": "completed"
+      },
+      {
+        "attempt": 260,
+        "call_cpu_seconds": 0.0001305440000000102,
+        "call_seconds": 0.0001312829999733367,
+        "constraint": -7.236923194042788e-08,
+        "kind": "quadrature",
+        "log_rate": -0.1164943850332989,
+        "purpose": "dual_inner",
+        "quadratic": 0.03045762169647851,
+        "status": "completed"
+      },
+      {
+        "attempt": 261,
+        "call_cpu_seconds": 0.00010825000000003193,
+        "call_seconds": 0.00010811900028784294,
+        "constraint": -1.059565635230797e-08,
+        "kind": "quadrature",
+        "log_rate": -0.11649444680687449,
+        "purpose": "dual_inner",
+        "quadratic": 0.030457617562950522,
+        "status": "completed"
+      },
+      {
+        "attempt": 1,
+        "call_cpu_seconds": 0.01759912000000008,
+        "call_seconds": 0.017592121999769006,
+        "kind": "interval",
+        "status": "completed"
+      },
+      {
+        "attempt": 2,
+        "call_cpu_seconds": 0.01907702,
+        "call_seconds": 0.0191130980001617,
+        "kind": "interval",
+        "status": "completed"
+      }
+    ],
+    "inner": [
+      {
+        "constraint": -0.9820431947129467,
+        "multiplier": 1.0,
+        "parameters": [
+          0.0,
+          0.5214700095711817,
+          1.0
+        ],
+        "provisional_residual_lower": -0.7679942295734873,
+        "quadratic": 0.21404896513945934,
+        "residual_adjustment": 2.610007629619676e-18,
+        "solver_iterations": 7,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.9364410511397483,
+        "multiplier": 0.5,
+        "parameters": [
+          0.0,
+          0.42423002365668283,
+          1.0
+        ],
+        "provisional_residual_lower": -0.28778742679213415,
+        "quadratic": 0.18043309877774,
+        "residual_adjustment": 9.893391324623362e-20,
+        "solver_iterations": 4,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.7990049428400297,
+        "multiplier": 0.25,
+        "parameters": [
+          0.06896988659615849,
+          0.37657991619509484,
+          1.0
+        ],
+        "provisional_residual_lower": -0.06099327281509542,
+        "quadratic": 0.138757962894912,
+        "residual_adjustment": 2.7225937089408e-23,
+        "solver_iterations": 6,
+        "solver_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.3937250636533691,
+        "multiplier": 0.125,
+        "parameters": [
+          0.2068458840390288,
+          0.3587204908135167,
+          0.8876064830710924
+        ],
+        "provisional_residual_lower": 0.017881503213268986,
+        "quadratic": 0.0670971361699402,
+        "residual_adjustment": 7.723283448942258e-17,
+        "solver_iterations": 10,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 0.041930681942872194,
+        "multiplier": 0.0625,
+        "parameters": [
+          0.3100818772634997,
+          0.3415132179225894,
+          0.7787458278748195
+        ],
+        "provisional_residual_lower": 0.03036597930125976,
+        "quadratic": 0.02774531167983025,
+        "residual_adjustment": 1.4501342708693098e-19,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.21140638031216996,
+        "multiplier": 0.09375,
+        "parameters": [
+          0.2530076569917211,
+          0.3515063180111917,
+          0.8378028916273988
+        ],
+        "provisional_residual_lower": 0.027473715209751823,
+        "quadratic": 0.04729306336401776,
+        "residual_adjustment": 5.523570426377806e-19,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.09643218787384589,
+        "multiplier": 0.078125,
+        "parameters": [
+          0.27982509161379043,
+          0.3469607319548863,
+          0.8097093975297119
+        ],
+        "provisional_residual_lower": 0.029904548662601046,
+        "quadratic": 0.037438313340245256,
+        "residual_adjustment": 1.9832475099049324e-20,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.03066971373867622,
+        "multiplier": 0.0703125,
+        "parameters": [
+          0.29446353152572347,
+          0.344367529865684,
+          0.7946329001907653
+        ],
+        "provisional_residual_lower": 0.03040512485473743,
+        "quadratic": 0.0325615891019881,
+        "residual_adjustment": 3.492627730100509e-20,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 0.004700866010055815,
+        "multiplier": 0.06640625,
+        "parameters": [
+          0.30214135655825386,
+          0.34297566833415444,
+          0.7867975159771808
+        ],
+        "provisional_residual_lower": 0.03045642433836282,
+        "quadratic": 0.03014425745488255,
+        "residual_adjustment": 1.1255917860673486e-20,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.013206780338299584,
+        "multiplier": 0.068359375,
+        "parameters": [
+          0.29827078501076043,
+          0.3436800682596468,
+          0.7907413392046004
+        ],
+        "provisional_residual_lower": 0.030448043823957487,
+        "quadratic": 0.031350851073645936,
+        "residual_adjustment": 8.488121898519023e-21,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.004309756000086207,
+        "multiplier": 0.0673828125,
+        "parameters": [
+          0.3001980135394081,
+          0.34333002838962395,
+          0.7887760703904857
+        ],
+        "provisional_residual_lower": 0.03045660596458874,
+        "quadratic": 0.030747009445063297,
+        "residual_adjustment": 6.163831021728807e-21,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "solver_success": true
+      },
+      {
+        "constraint": 0.0001812002828800452,
+        "multiplier": 0.06689453125,
+        "parameters": [
+          0.3011676524955687,
+          0.3431533938601445,
+          0.7877884677806104
+        ],
+        "provisional_residual_lower": 0.030457615074543185,
+        "quadratic": 0.030445493766557558,
+        "residual_adjustment": 1.6873285106152862e-21,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.002067842686388932,
+        "multiplier": 0.067138671875,
+        "parameters": [
+          0.30068232750671386,
+          0.3432418461970226,
+          0.7882826841788494
+        ],
+        "provisional_residual_lower": 0.03045738462538489,
+        "quadratic": 0.03059621683699548,
+        "residual_adjustment": 3.8893675013303615e-18,
+        "solver_iterations": 8,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.0009442201744387368,
+        "multiplier": 0.0670166015625,
+        "parameters": [
+          0.30092486287896175,
+          0.34319765466357127,
+          0.7880356820852737
+        ],
+        "provisional_residual_lower": 0.030457568485414154,
+        "quadratic": 0.03052084691263179,
+        "residual_adjustment": 1.0645942553009325e-18,
+        "solver_iterations": 7,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.0003817339055998126,
+        "multiplier": 0.06695556640625,
+        "parameters": [
+          0.30104622595725716,
+          0.34317553277462565,
+          0.7879121010373293
+        ],
+        "provisional_residual_lower": 0.03045760895249813,
+        "quadratic": 0.030483168162364033,
+        "residual_adjustment": 2.696114022591382e-19,
+        "solver_iterations": 7,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -0.0001003228154536906,
+        "multiplier": 0.066925048828125,
+        "parameters": [
+          0.3011069312841034,
+          0.34316446544628687,
+          0.7878502909106679
+        ],
+        "provisional_residual_lower": 0.03045761630835972,
+        "quadratic": 0.030464330417682532,
+        "residual_adjustment": 6.787727494222892e-20,
+        "solver_iterations": 7,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 4.04175998753864e-05,
+        "multiplier": 0.0669097900390625,
+        "parameters": [
+          0.30113728821151065,
+          0.34315893165823286,
+          0.787819381113212
+        ],
+        "provisional_residual_lower": 0.03045761676537493,
+        "quadratic": 0.030454912432253407,
+        "residual_adjustment": 1.9862186822021952e-17,
+        "solver_iterations": 7,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -2.9947316240619415e-05,
+        "multiplier": 0.06691741943359375,
+        "parameters": [
+          0.3011221112455112,
+          0.34316169690582327,
+          0.7878348360121916
+        ],
+        "provisional_residual_lower": 0.030457616805321507,
+        "quadratic": 0.0304596208024433,
+        "residual_adjustment": 8.348437011197751e-18,
+        "solver_iterations": 6,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 5.233178719254994e-06,
+        "multiplier": 0.06691360473632812,
+        "parameters": [
+          0.30112969934796846,
+          0.3431603145391707,
+          0.7878271086907098
+        ],
+        "provisional_residual_lower": 0.03045761685246512,
+        "quadratic": 0.030457266681612787,
+        "residual_adjustment": 2.0825826084143684e-18,
+        "solver_iterations": 6,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -1.2357289830955409e-05,
+        "multiplier": 0.06691551208496094,
+        "parameters": [
+          0.30112590526522554,
+          0.3431610057312123,
+          0.7878309723770963
+        ],
+        "provisional_residual_lower": 0.030457616845672126,
+        "quadratic": 0.030458443740049145,
+        "residual_adjustment": 5.2111756450467685e-19,
+        "solver_iterations": 6,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -3.5653178565020482e-06,
+        "multiplier": 0.06691455841064453,
+        "parameters": [
+          0.3011277998961205,
+          0.34316066138565343,
+          0.7878290365902736
+        ],
+        "provisional_residual_lower": 0.030457616853263383,
+        "quadratic": 0.03045785542493337,
+        "residual_adjustment": 2.3150925395206283e-17,
+        "solver_iterations": 5,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 8.352886147200422e-07,
+        "multiplier": 0.06691408157348633,
+        "parameters": [
+          0.3011287500387932,
+          0.3431604877800078,
+          0.7878280727193656
+        ],
+        "provisional_residual_lower": 0.030457616853912923,
+        "quadratic": 0.030457560961342427,
+        "residual_adjustment": 5.5922406513972055e-18,
+        "solver_iterations": 5,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -1.36215759694025e-06,
+        "multiplier": 0.06691431999206543,
+        "parameters": [
+          0.30112827712512186,
+          0.34316057291734975,
+          0.7878285587181523
+        ],
+        "provisional_residual_lower": 0.030457616853850303,
+        "quadratic": 0.030457708001699627,
+        "residual_adjustment": 2.138070413548157e-18,
+        "solver_iterations": 5,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -3.0938384787404516e-07,
+        "multiplier": 0.06691420078277588,
+        "parameters": [
+          0.30112852685122043,
+          0.3431605325892993,
+          0.7878283744969988
+        ],
+        "provisional_residual_lower": 0.030457616853947052,
+        "quadratic": 0.030457637556121055,
+        "residual_adjustment": 1.0865397711304264e-15,
+        "solver_iterations": 3,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 2.581441891358338e-07,
+        "multiplier": 0.0669141411781311,
+        "parameters": [
+          0.30112864313549237,
+          0.3431605120737322,
+          0.7878282352301512
+        ],
+        "provisional_residual_lower": 0.030457616853946354,
+        "quadratic": 0.030457599580450214,
+        "residual_adjustment": 5.742115420191203e-16,
+        "solver_iterations": 3,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": 1.4635071377000486e-08,
+        "multiplier": 0.06691417098045349,
+        "parameters": [
+          0.30112857270546,
+          0.3431605194231162,
+          0.7878282528343409
+        ],
+        "provisional_residual_lower": 0.030457616853950882,
+        "quadratic": 0.03045761587465722,
+        "residual_adjustment": 2.478229529712238e-18,
+        "solver_iterations": 3,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -1.7229625948189664e-07,
+        "multiplier": 0.06691418588161469,
+        "parameters": [
+          0.3011285288138213,
+          0.3431605388059018,
+          0.7878282752635619
+        ],
+        "provisional_residual_lower": 0.030457616853948995,
+        "quadratic": 0.030457628383014405,
+        "residual_adjustment": 1.4767805930536417e-15,
+        "solver_iterations": 1,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -7.236923194042788e-08,
+        "multiplier": 0.06691417843103409,
+        "parameters": [
+          0.30112855126084187,
+          0.34316051719196233,
+          0.7878282714651341
+        ],
+        "provisional_residual_lower": 0.030457616853950653,
+        "quadratic": 0.03045762169647851,
+        "residual_adjustment": 1.6078937192831145e-16,
+        "solver_iterations": 1,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      },
+      {
+        "constraint": -1.059565635230797e-08,
+        "multiplier": 0.06691417470574379,
+        "parameters": [
+          0.3011285710142646,
+          0.3431605215757198,
+          0.7878282652515126
+        ],
+        "provisional_residual_lower": 0.030457616853950882,
+        "quadratic": 0.030457617562950522,
+        "residual_adjustment": 4.2199053344460843e-17,
+        "solver_iterations": 1,
+        "solver_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "solver_success": true
+      }
+    ],
+    "interval_attempts": 2,
+    "interval_completed": 2,
+    "lower_bound": 0.0304576168539509,
+    "parameters": [
+      0.3011285710142646,
+      0.3431605215757198,
+      0.7878282652515126
+    ],
+    "primal_interval": {
+      "constraint": [
+        -1.059565663099716e-08,
+        -1.0595656630997157e-08
+      ],
+      "feasible": true,
+      "gradient": [
+        [
+          2.972037483726511,
+          2.972037483726512
+        ],
+        [
+          -1.290026258072314,
+          -1.2900262580723136
+        ],
+        [
+          -1.4035013137137915,
+          -1.403501313713791
+        ]
+      ],
+      "interval_decimal_precision": 60,
+      "psi": [
+        0.1164944468068742,
+        0.11649444680687422
+      ],
+      "quadratic": [
+        0.03045761756295052,
+        0.030457617562950526
+      ],
+      "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+      "strictly_infeasible": false
+    },
+    "quadratic": 0.030457617562950522,
+    "qualified": true,
+    "seconds": 0.1265907730003164,
+    "status": "qualified",
+    "upper_bound": 0.030457617562950526
+  },
+  "interpretation": "A raw approximate Lagrangian can exceed the primal optimum; the residual correction is essential. Near-boundary interior points are not treated as exact bound-active coordinates.",
+  "near_boundary_interior_point": {
+    "constraint": [
+      -0.484593985053267,
+      -0.4845939850532669
+    ],
+    "feasible": true,
+    "gradient": [
+      [
+        2.1330147967931,
+        2.133014796793101
+      ],
+      [
+        -0.7970021361408318,
+        -0.7970021361408316
+      ],
+      [
+        -1.0822358991370888,
+        -1.0822358991370884
+      ]
+    ],
+    "interval_decimal_precision": 60,
+    "lagrangian": [
+      -0.359593985053272,
+      -0.3595939850532719
+    ],
+    "multiplier": 1.0,
+    "normal_cone_residual": [
+      [
+        1.6330147967931106,
+        1.633014796793111
+      ],
+      [
+        -0.7970021361408318,
+        -0.7970021361408316
+      ],
+      [
+        -1.0822358991370888,
+        -1.0822358991370884
+      ]
+    ],
+    "psi": [
+      -0.36809952765073617,
+      -0.36809952765073606
+    ],
+    "quadratic": [
+      0.12499999999999499,
+      0.12499999999999502
+    ],
+    "residual_adjusted_lower": -4.832778257992629,
+    "residual_squared_upper": 4.473184272939357,
+    "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+    "strictly_infeasible": false,
+    "strong_convexity": 0.5
+  },
+  "oracle_objective": 0.03045761685395091,
+  "original_gaps": [
+    {
+      "case": "nominal_fraction_0.1",
+      "original_gap": 1.1834786541606648e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.183478654160665e-09
+    },
+    {
+      "case": "nominal_fraction_0.4",
+      "original_gap": 1.7973090064848929e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.797309006484893e-09
+    },
+    {
+      "case": "nominal_fraction_0.7",
+      "original_gap": 4.119281984960033e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 4.1192819849600334e-09
+    },
+    {
+      "case": "nominal_fraction_0.95",
+      "original_gap": 5.90394094723834e-10,
+      "original_subtraction_exact": true,
+      "outward_gap": 5.903940947238341e-10
+    },
+    {
+      "case": "weak_force_fraction_0.1",
+      "original_gap": 2.4751295570404896e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 2.47512955704049e-09
+    },
+    {
+      "case": "weak_force_fraction_0.4",
+      "original_gap": 1.2064842735970416e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.2064842735970418e-09
+    },
+    {
+      "case": "weak_force_fraction_0.7",
+      "original_gap": 3.523190628129669e-10,
+      "original_subtraction_exact": true,
+      "outward_gap": 3.5231906281296693e-10
+    },
+    {
+      "case": "weak_force_fraction_0.95",
+      "original_gap": 1.166068464009129e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.1660684640091292e-09
+    },
+    {
+      "case": "unequal_force_fraction_0.1",
+      "original_gap": 1.3449528193628171e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.3449528193628173e-09
+    },
+    {
+      "case": "unequal_force_fraction_0.4",
+      "original_gap": 6.910936736076456e-10,
+      "original_subtraction_exact": true,
+      "outward_gap": 6.910936736076457e-10
+    },
+    {
+      "case": "unequal_force_fraction_0.7",
+      "original_gap": 2.1785734605206386e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 2.178573460520639e-09
+    },
+    {
+      "case": "unequal_force_fraction_0.95",
+      "original_gap": 5.180163520357439e-10,
+      "original_subtraction_exact": true,
+      "outward_gap": 5.18016352035744e-10
+    },
+    {
+      "case": "near_trigger_fraction_0.1",
+      "original_gap": 6.845952493588457e-10,
+      "original_subtraction_exact": true,
+      "outward_gap": 6.845952493588458e-10
+    },
+    {
+      "case": "near_trigger_fraction_0.4",
+      "original_gap": 1.7303737392601604e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.7303737392601606e-09
+    },
+    {
+      "case": "near_trigger_fraction_0.7",
+      "original_gap": 1.3350981847848331e-09,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.3350981847848333e-09
+    },
+    {
+      "case": "near_trigger_fraction_0.95",
+      "original_gap": 9.47414036112093e-10,
+      "original_subtraction_exact": true,
+      "outward_gap": 9.474140361120933e-10
+    },
+    {
+      "case": "nominal_already_feasible",
+      "original_gap": 0.0,
+      "original_subtraction_exact": true,
+      "outward_gap": 0.0
+    },
+    {
+      "case": "weak_force_maximum_corner",
+      "original_gap": 1.1102230246251565e-16,
+      "original_subtraction_exact": true,
+      "outward_gap": 1.1102230246251568e-16
+    },
+    {
+      "case": "near_trigger_maximum_corner",
+      "original_gap": 5.551115123125783e-17,
+      "original_subtraction_exact": true,
+      "outward_gap": 5.551115123125784e-17
+    }
+  ],
+  "original_panel_unchanged": true,
+  "poor_inner_point": {
+    "constraint": [
+      1.1516413517941768,
+      1.1516413517941773
+    ],
+    "feasible": false,
+    "gradient": [
+      [
+        4.645457797207921,
+        4.645457797207923
+      ],
+      [
+        -2.3033499137200013,
+        -2.3033499137200004
+      ],
+      [
+        -2.051861693081456,
+        -2.051861693081455
+      ]
+    ],
+    "interval_decimal_precision": 60,
+    "lagrangian": [
+      1.1516413517941768,
+      1.1516413517941773
+    ],
+    "multiplier": 1.0,
+    "normal_cone_residual": [
+      [
+        4.645457797207921,
+        4.645457797207923
+      ],
+      [
+        -2.3033499137200013,
+        -2.3033499137200004
+      ],
+      [
+        -2.051861693081456,
+        -2.051861693081455
+      ]
+    ],
+    "psi": [
+      1.2681358091967077,
+      1.268135809196708
+    ],
+    "quadratic": [
+      0.0,
+      0.0
+    ],
+    "residual_adjusted_lower": -29.94419402641474,
+    "residual_squared_upper": 31.095835378208918,
+    "scope": "Exact surrogate with stored binary64 basis and logweights; continuum quadrature error is separate.",
+    "strictly_infeasible": true,
+    "strong_convexity": 0.5
+  },
+  "random_rounding_pairs": 100,
+  "source_sha256": {
+    "RESULTS_CPU3.json": "31c27e4c15467e9b6a68e68461374058dcdcbb474b10f48231c7ef8a75bcf75b",
+    "check_bounds.py": "293678155869e21b137032cd164a8f90bb364568c15fb5d94e8ec3caa5aca87f",
+    "dual.py": "98ed4e09e2966290caccba2ec5a372eb56f55ca44abf2345ca834114875cc2ce",
+    "interval_bound.py": "97e669a917d61aeec9e916c7eb4db00e7db953b6f1010b9d84f978712dda35f5"
+  },
+  "status": "passed"
+}

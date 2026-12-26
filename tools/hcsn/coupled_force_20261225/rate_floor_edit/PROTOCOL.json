@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.hcsn.local-rate-floor-edit.frozen-protocol.v1",
+  "frozen_before_formal_edits": true,
+  "operator": {"top": 0.8, "reset": 0.3, "sigma": 0.4, "order": 48},
+  "validation_orders": [96, 192],
+  "lower": [0, 0, 0],
+  "upper": [0.8, 1, 1],
+  "starts": [
+    {"name": "nominal", "parameters": [0.52, 0.4, 0.7], "cost_diagonal": [1, 1, 1]},
+    {"name": "weak_force", "parameters": [0.2, 0.2, 0.2], "cost_diagonal": [4, 1, 0.25]},
+    {"name": "unequal_force", "parameters": [0.7, 0.8, 0.1], "cost_diagonal": [0.25, 4, 1]},
+    {"name": "near_trigger", "parameters": [0.1, 0.1, 0.8], "cost_diagonal": [1, 0.25, 4]}
+  ],
+  "ordinary_target_fractions": [0.1, 0.4, 0.7, 0.95],
+  "target_rule": "log target rate=(1-fraction)*log rate(initial)+fraction*log rate(maximum-rate box corner); geometry-only local edits, no task labels.",
+  "edge_cases": [
+    {"start": "nominal", "kind": "already_feasible", "rate_factor": 0.9},
+    {"start": "weak_force", "kind": "maximum_corner"},
+    {"start": "unequal_force", "kind": "infeasible", "maximum_rate_factor": 1.01},
+    {"start": "near_trigger", "kind": "maximum_corner"}
+  ],
+  "cases": 20,
+  "dual": {"tolerance": 1e-8, "max_calls": 1000, "max_seconds": 30, "max_outer": 64},
+  "inner": {"method": "L-BFGS-B", "maxiter": 80, "ftol": 1e-15, "gtol": 1e-10, "maxls": 30},
+  "oracle": {"method": "SLSQP", "initialization": "maximum-rate corner", "maxiter": 200, "ftol": 1e-12},
+  "bounds": "Final primal constraint and selected residual-corrected Lagrangian bound are recomputed with60-digit outward intervals for exact stored binary64 basis/logweights. The inner objective alone is never labeled a dual lower bound.",
+  "feasible_margin": 1e-10,
+  "timing": "CPU3 single thread. Report solver, outward-interval qualification, setup and independent continuum validation separately. No equal-cost or general speed claim.",
+  "preflight": "Actual-work filter failure retention, call and wall caps, corner/identity/infeasibility handling, interval feasibility and bound checks against independent optimizer.",
+  "claims": "Minimum quadratic edit of one fixed three-parameter stationary-rate operator. Does not solve exact rate preservation, rate upper bounds, multilayer credit assignment or task training. Retain all cases, costs, caps and failures."
+}
