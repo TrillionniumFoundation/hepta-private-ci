@@ -143,6 +143,16 @@ pub(super) fn holdout(member: &Member, bundle: &Bundle) -> Result<Digest32, Erro
     }
     let candidate_plan = plan.digest()?;
     let baseline_plan = plan.digest()?;
+    // SharedBehavior also commits the final fold's six marginal lineage sets.
+    // The original Product runner compared them with the released inputs
+    // before sealing its temporal receipt. Member verification authenticates
+    // this entire plan through the original signed execution before this parse.
+    // Consume that sixth digest before any metric identifier, without changing
+    // the original count bounds or reconstructing a cohort from public values.
+    let final_cohort_digest = plan.digest()?;
+    if final_cohort_digest.is_zero() {
+        return Err(Error::Binding("original final holdout cohort commitment"));
+    }
     // The complete plan bytes are authenticated by the original signed raw
     // execution. Parse each original section to reject alternate encodings.
     for _ in 0..member.metrics {

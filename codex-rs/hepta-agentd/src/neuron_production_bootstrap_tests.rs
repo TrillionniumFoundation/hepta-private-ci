@@ -97,9 +97,12 @@ fn evidence_descriptor_handoff_does_not_reopen_a_replaced_path()
     use codex_hepta_types::PhaseMetricEventV1;
     use codex_hepta_types::PhaseMetricKindV1;
     use codex_hepta_types::PhaseMetricSinkV1;
+    use std::os::unix::fs::PermissionsExt as _;
     use std::os::unix::fs::symlink;
 
-    let root = tempfile::tempdir()?;
+    let root = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let metrics = root.path().join("metrics.wal");
     let original = root.path().join("original-metrics.wal");
     let target = root.path().join("unrelated");

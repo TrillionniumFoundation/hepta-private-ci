@@ -758,6 +758,23 @@ where
 mod lifetime_tests;
 
 #[cfg(test)]
+pub(crate) fn retained_proposal_queues_for_test()
+-> (PlasticityRuntimeHandleV1, impl Send, impl Send) {
+    let (parameter_sender, parameter_receiver) = mpsc::channel(/*buffer*/ 1);
+    let (topology_sender, topology_receiver) = mpsc::channel(/*buffer*/ 1);
+    let limits = PlasticityRuntimeLimitsV1::default();
+    let handle = PlasticityRuntimeHandleV1 {
+        parameter_sender,
+        topology_sender,
+        byte_budget: Arc::new(Semaphore::new(limits.maximum_inflight_accounted_bytes)),
+        work_budget: Arc::new(Semaphore::new(limits.maximum_inflight_work_units)),
+        limits,
+        metrics: Arc::new(PlasticityRuntimeMetricsInnerV1::default()),
+    };
+    (handle, parameter_receiver, topology_receiver)
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -765,17 +782,8 @@ mod tests {
     fn closed_plasticity_owner_channel_never_reports_ready() {
         // Either closed queue makes the one retained proposal owner unavailable.
         for close_parameter in [true, false] {
-            let (parameter_sender, parameter_receiver) = mpsc::channel(/*buffer*/ 1);
-            let (topology_sender, topology_receiver) = mpsc::channel(/*buffer*/ 1);
-            let limits = PlasticityRuntimeLimitsV1::default();
-            let handle = PlasticityRuntimeHandleV1 {
-                parameter_sender,
-                topology_sender,
-                byte_budget: Arc::new(Semaphore::new(limits.maximum_inflight_accounted_bytes)),
-                work_budget: Arc::new(Semaphore::new(limits.maximum_inflight_work_units)),
-                limits,
-                metrics: Arc::new(PlasticityRuntimeMetricsInnerV1::default()),
-            };
+            let (handle, parameter_receiver, topology_receiver) =
+                retained_proposal_queues_for_test();
             assert!(handle.is_open());
             if close_parameter {
                 drop(parameter_receiver);

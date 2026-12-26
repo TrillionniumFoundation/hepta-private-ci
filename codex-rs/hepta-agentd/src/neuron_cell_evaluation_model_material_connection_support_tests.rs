@@ -16,6 +16,7 @@ use pretty_assertions::assert_eq;
 use pretty_assertions::assert_ne;
 
 use super::super::codec::Body;
+use super::super::codec::Reader;
 use super::*;
 use crate::OriginalCellEvaluationHostV1;
 
@@ -297,6 +298,49 @@ impl OriginalCellEvaluationModelMaterialV1 {
                 original.qualification,
             )?
         );
+        // These are actual SharedBehavior Product plans from both original
+        // panel members, not reconstructed receipts. Their sixth digest comes
+        // before the metric IDs and remains part of the signed execution key.
+        for (member_index, member) in body.members.iter().enumerate() {
+            let mut plan = Reader::new(&member.plan);
+            plan.literal(b"hepta.intelligence-eval.product-frozen-plan.v1")?;
+            for _ in 0..5 {
+                let _preceding_digest = plan.digest()?;
+            }
+            let cohort_start = plan.offset;
+            let cohort = plan.digest()?;
+            let cohort_end = plan.offset;
+            assert!(
+                !cohort.is_zero(),
+                "actual final cohort for member {member_index}"
+            );
+            for mutation in ["changed", "zero", "missing"] {
+                let mut changed = Body::decode(&self.bytes)?;
+                let plan = &mut changed.members[member_index].plan;
+                match mutation {
+                    "changed" => plan[cohort_start] ^= 1,
+                    "zero" => plan[cohort_start..cohort_end].fill(0),
+                    "missing" => {
+                        plan.drain(cohort_start..cohort_end);
+                    }
+                    _ => unreachable!(),
+                }
+                assert!(
+                    matches!(
+                        verify::material(
+                            &self.context,
+                            &self.evaluation,
+                            &changed.encode()?,
+                            current,
+                        ),
+                        Err(Error::Binding(
+                            "same original execution namespace, plan and body"
+                        ))
+                    ),
+                    "changed original member {member_index} final cohort: {mutation}"
+                );
+            }
+        }
         // Alter a byte in each authenticated preimage independently; keeping
         // claimed digests and the original signatures cannot make it valid.
         for member_index in 0..body.members.len() {

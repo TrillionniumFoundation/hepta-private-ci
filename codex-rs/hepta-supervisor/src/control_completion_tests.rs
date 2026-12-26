@@ -546,6 +546,58 @@ fn expired_stop_kills_main_before_a_failing_companion_without_more_grace() -> Re
 }
 
 #[test]
+fn operator_kill_signals_companion_first_even_when_the_companion_signal_fails() -> Result<()> {
+    for companion_fails in [false, true] {
+        let mut fixture = Fixture::new(/*active*/ true)?;
+        let generation = fixture
+            .slot
+            .runtime
+            .as_ref()
+            .expect("owner")
+            .spawn_generation;
+        fixture.slot.matrix.runtime = Some(MatrixRuntime {
+            process: Process {
+                label: "matrix.kill",
+                fail: companion_fails,
+                calls: Arc::clone(&fixture.calls),
+            },
+            identity: ProcessIdentity::new(/*system_id*/ 42, "matrix-lifetime")?,
+            attached_agent_generation: generation,
+            release_id: ReleaseId::parse("unversioned")?,
+            binding_revision: 1,
+            binding_digest: Sha256Digest::for_bytes(b"binding"),
+            process_incarnation: "matrix-fixture".to_string(),
+            plane_epoch: 1,
+            phase: MatrixRuntimePhase::Running,
+            healthy: true,
+            fenced: false,
+        });
+        let result = fixture.supervisor.kill_slot(&agent()?, &mut fixture.slot);
+        assert_eq!(result.is_err(), companion_fails);
+        assert_eq!(
+            *fixture.calls.lock().expect("calls"),
+            vec!["matrix.kill", "main.kill"]
+        );
+        assert!(matches!(
+            fixture.slot.runtime.as_ref().expect("main owner").phase,
+            RuntimePhase::Killing
+        ));
+        let companion = fixture
+            .slot
+            .matrix
+            .runtime
+            .as_ref()
+            .expect("retained companion owner");
+        assert!(companion.fenced);
+        assert_eq!(
+            matches!(companion.phase, MatrixRuntimePhase::Killing),
+            !companion_fails
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn pending_termination_blocks_a_new_restart_claim() -> Result<()> {
     let mut fixture = Fixture::new(/*active*/ true)?;
     fixture.stop_intent(/*expired*/ false)?;

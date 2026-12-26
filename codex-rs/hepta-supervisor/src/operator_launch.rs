@@ -242,6 +242,11 @@ fn prepare(options: Options) -> Result<Prepared> {
     sync_directory(parent)?;
     let workspace = options.task_root.join("workspace");
     std::fs::DirBuilder::new().mode(0o700).create(&workspace)?;
+    // Recovery retains this root as a private directory. Create it exclusively
+    // inside the fresh task root before the general registry initializer.
+    std::fs::DirBuilder::new()
+        .mode(/*mode*/ 0o700)
+        .create(root.as_path())?;
     sync_directory(&options.task_root)?;
     let registry = FleetRegistry::initialize(root.clone())?;
     let instance = SingleInstanceLock::acquire(registry.layout().supervisor_lock())?;

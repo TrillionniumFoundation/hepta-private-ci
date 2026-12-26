@@ -77,6 +77,16 @@ async fn successor_effect_gate_rechecks_actual_draining_and_full_identity() -> a
     let mut f = fixture(/*lose_ack*/ false, /*expire*/ false).await?;
     let state = &f.runtime.state;
     let identity = &f.runtime.identity;
+    assert!(!state.plasticity_admission_ready()?);
+    assert!(
+        crate::cell_q24_publication_driver::require_successor_admission(state, identity).is_err()
+    );
+    // Exercise the admission predicate with both real proposal queues retained.
+    // This fixture submits no plasticity proposal or publication effect.
+    let (plasticity, parameter_receiver, topology_receiver) =
+        crate::plasticity_runtime::retained_proposal_queues_for_test();
+    state.attach_plasticity_runtime(plasticity)?;
+    assert!(state.plasticity_admission_ready()?);
     crate::cell_q24_publication_driver::require_successor_admission(state, identity)?;
     let mut other = identity.clone();
     other.spawn_generation += 2;
@@ -99,6 +109,7 @@ async fn successor_effect_gate_rechecks_actual_draining_and_full_identity() -> a
         crate::cell_q24_publication_driver::require_successor_admission(state, identity).is_err()
     );
     assert_eq!(f.calls.load(Ordering::SeqCst), 0);
+    drop((parameter_receiver, topology_receiver));
     f.stop().await?;
     f.store.close().await;
     Ok(())

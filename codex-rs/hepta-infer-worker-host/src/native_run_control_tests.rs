@@ -478,6 +478,8 @@ async fn canonical_deadline_refuses_before_any_native_reservation() {
 
 #[tokio::test]
 async fn canonical_deadline_is_bound_to_the_original_no_retry_record() {
+    use pretty_assertions::assert_eq;
+
     let (driver, path) = fixture("canonical-cutoff-binding");
     let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     let wall = super::super::unix_time_ms().unwrap() + 5_000;
@@ -500,8 +502,9 @@ async fn canonical_deadline_is_bound_to_the_original_no_retry_record() {
         ))
         .unwrap(),
     );
-    // The original fixture has no Agentd socket. The admitted attempt is
-    // durably Released by the existing pre-dispatch failure path.
+    // The missing Agentd socket prevents an authenticated owner handoff.
+    // Keep the admitted slot: there is no owner binding or negative ACK that
+    // could justify releasing this intelligence request.
     assert!(
         driver
             .run_intelligence_until(&mut control, binding, &CancellationToken::new(),)
@@ -510,8 +513,12 @@ async fn canonical_deadline_is_bound_to_the_original_no_retry_record() {
     );
     let recorded = control.native_record("r1").unwrap().clone();
     assert_eq!(recorded.request.payload_digest, expected_digest);
-    assert_eq!(recorded.state, NativeReservationState::Released);
-    assert!(recorded.pre_dispatch_stop.is_some());
+    assert_eq!(recorded.state, NativeReservationState::Reserved);
+    assert!(recorded.pre_dispatch_stop.is_none());
+    assert!(recorded.owner_binding.is_none());
+    assert!(recorded.owner_abort.is_none());
+    assert!(recorded.dispatch.is_none());
+    assert!(recorded.turn_id.is_none());
     assert!(recorded.observation.is_none());
     assert!(
         driver
@@ -535,7 +542,43 @@ async fn canonical_deadline_is_bound_to_the_original_no_retry_record() {
             .is_err()
     );
     assert_eq!(control.native_record("r1"), Some(&recorded));
+
+    // A same-identity preparation may fail again before dispatch. That does
+    // not release its capacity or authorize a second request.
+    let capacity_request = NativeRequest {
+        request_id: "r2".to_string(),
+        ..recorded.request.clone()
+    };
+    assert_eq!(
+        control.reserve_native(capacity_request.clone(), /*maximum_in_flight*/ 1),
+        Err(codex_hepta_infer_core::durable_control::Error::CapacityExceeded)
+    );
+    assert!(control.native_record("r2").is_none());
     drop(control);
+    let retained_bytes = std::fs::read(&path).unwrap();
+
+    // Rebuild both owners from the original configuration and durable journal.
+    // The recovery-only entrypoint must refuse a never-dispatched reservation,
+    // without fabricating a provider observation or an owner-abort ACK.
+    let driver = AppServerModelDriver::new(driver.config).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    assert_eq!(
+        control.reserve_native(capacity_request, /*maximum_in_flight*/ 1),
+        Err(codex_hepta_infer_core::durable_control::Error::CapacityExceeded)
+    );
+    assert!(control.native_record("r2").is_none());
+    assert_eq!(
+        driver
+            .resolve_indeterminate(&mut control, "r1", "prompt")
+            .await
+            .unwrap_err()
+            .to_string(),
+        "native request has no reconcile-only provider dispatch"
+    );
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    drop(control);
+    assert_eq!(std::fs::read(&path).unwrap(), retained_bytes);
     std::fs::remove_file(path).unwrap();
 }
 

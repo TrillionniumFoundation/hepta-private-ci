@@ -117,6 +117,10 @@ fn isolated_launcher_registers_real_fleet_and_keeps_provider_store_separate() ->
         std::fs::metadata(&prepared.options.task_root)?.mode() & 0o777,
         0o700
     );
+    assert_eq!(
+        std::fs::metadata(prepared.registry.layout().fleet_root().as_path())?.mode() & 0o777,
+        0o700
+    );
     assert_ne!(
         record.layout.agentd_control_socket(),
         record.layout.app_server_socket()

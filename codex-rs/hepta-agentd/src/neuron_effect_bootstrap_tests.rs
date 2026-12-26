@@ -1,6 +1,8 @@
 use super::*;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt as _;
 
 #[cfg(unix)]
 fn test_scope() -> JournalScope {
@@ -23,7 +25,9 @@ fn test_generation() -> Generation {
 #[cfg(unix)]
 #[test]
 fn secure_bootstrap_fsyncs_and_replays_duplicate_tick() -> Result<(), Box<dyn std::error::Error>> {
-    let directory = tempfile::tempdir()?;
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let path = directory.path().join("subject.intent");
     let tick = Digest32::of_bytes(b"business-tick");
     {
@@ -47,7 +51,9 @@ fn secure_bootstrap_fsyncs_and_replays_duplicate_tick() -> Result<(), Box<dyn st
 #[cfg(unix)]
 #[test]
 fn unresolved_crash_intent_stays_quarantined() -> Result<(), Box<dyn std::error::Error>> {
-    let directory = tempfile::tempdir()?;
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let path = directory.path().join("subject.intent");
     let tick = Digest32::of_bytes(b"effect-may-have-entered");
     {
@@ -75,7 +81,9 @@ fn symlink_hardlink_and_group_writable_directory_deny() -> Result<(), Box<dyn st
     use std::os::unix::fs::PermissionsExt;
     use std::os::unix::fs::symlink;
 
-    let directory = tempfile::tempdir()?;
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let protected_path = directory.path().join("protected.intent");
     let owner = bootstrap_durable_neuron_effect_intent_v1(
         &protected_path,
@@ -180,7 +188,9 @@ fn mismatched_sparse_runtime_scope_is_denied_before_effect_intent_creation() {
 fn rejects_replaced_journal_inode() -> Result<(), Box<dyn std::error::Error>> {
     use std::os::unix::fs::PermissionsExt as _;
 
-    let directory = tempfile::tempdir()?;
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let path = directory.path().join("subject.intent");
     let moved = directory.path().join("original.intent");
     let mut owner =
@@ -217,7 +227,9 @@ fn rejects_replaced_journal_inode() -> Result<(), Box<dyn std::error::Error>> {
 fn pending_recovery_rejects_path_swap() -> Result<(), Box<dyn std::error::Error>> {
     use std::os::unix::fs::PermissionsExt as _;
 
-    let directory = tempfile::tempdir()?;
+    let directory = tempfile::Builder::new()
+        .permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700))
+        .tempdir()?;
     let path = directory.path().join("subject.intent");
     let moved = directory.path().join("original.intent");
     let mut owner =

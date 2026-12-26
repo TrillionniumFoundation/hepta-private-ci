@@ -183,7 +183,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         });
         let cancellation = self.cancel_pending_restart(agent_id, slot);
         slot.deferred_agent_action = None;
-        // Do not let a companion-driver failure suppress the main emergency signal.
         let preparation = (|| {
             let lifecycle = self.record(agent_id)?.lifecycle;
             let generation = active_runtime(agent_id, slot)?.generation;
@@ -208,6 +207,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             Ok(())
         })();
+        // Preserve companion-first cancellation, but retain its result so a
+        // companion-driver failure never suppresses the main emergency signal.
+        let companion = self.kill_matrix_now(agent_id, slot);
         let main = if intent.is_err()
             || cancellation.is_err()
             || preparation.is_err()
@@ -233,7 +235,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         } else {
             Ok(())
         };
-        let companion = self.kill_matrix_now(agent_id, slot);
         for fault in [
             intent.as_ref().err(),
             cancellation.as_ref().err(),
