@@ -25,7 +25,7 @@ rustdoc-args = ["--cfg", "docsrs"]
 [dependencies]
 arbitrary = { version = "1.4", features = ["derive"], optional = true }
 aes = { version = "0.9", optional = true, features = ["zeroize"] }
-bzip2 = { version = "0.6", default-features = false, optional = true }
+bzip2 = { version = "0.6", default-features = false, features = ["bzip2-sys"], optional = true }
 chrono = { version = "^0.4.27", optional = true, default-features = false, features = ["std"] }
 constant_time_eq = { version = "^0.6.1", optional = true }
 crc32fast = "1.5"
@@ -142,7 +142,7 @@ _miri_compatible_features = [
 ]
 
 # The following features are not supported on wasm
-bzip2-rs = ["dep:bzip2", "bzip2?/bzip2-sys", "_bzip2_any"]
+bzip2-rs = ["dep:bzip2", "_bzip2_any"]
 # Pull in flate2 and the zlib backend; only use this if you need a dynamically linked system zlib
 deflate-flate2-zlib = ["deflate-flate2", "flate2/zlib"]
 # Pull in flate2 and the zlib-ng backend; a modern fork of zlib

@@ -12,13 +12,24 @@ its rendered policy. The exact original text is available from the
 checksummed registry archive above (file SHA-256
 `ac1630e1d2329e74e6d3e690bae60d05190febdd639c6b930091246c99849f40`).
 
-The only dependency behavior changes are one character in each of `Cargo.toml` and
-`Cargo.toml.orig`: the `bzip2-rs` feature forwards `bzip2?/bzip2-sys` instead of
-`bzip2/bzip2-sys`. The feature already explicitly activates `dep:bzip2`.
-The strong forwarding form additionally enables the same-named local `bzip2`
-feature, which enables the dependency's default Rust backend. The weak form
-selects the intended existing C backend without that unintended local feature.
-A real offline Cargo resolution of the minimal reproducer confirmed both paths.
+The two Cargo manifests retain the original ZIP feature-isolation repair:
+the optional, default-disabled `bzip2` dependency directly declares
+`features = ["bzip2-sys"]`, and `bzip2-rs` activates `dep:bzip2` and
+`_bzip2_any` without a dependency-feature forwarding edge. The strong
+`bzip2/bzip2-sys` edge also activates ZIP's same-named `bzip2` feature and the
+dependency's default Rust backend. Weak forwarding avoids that activation, but
+the original cargo-deny 0.19.0 negative control omitted the active C backend
+from its package listing. The direct declaration is the original branch's
+adopted repair, now composed with the retained 9.1.3 source.
+
+This explicitly chooses the existing C backend whenever this vendored package
+uses bzip2. An independent Rust-only backend profile is not claimed equivalent.
+All nine workspace archive features and the current resolved package versions
+are retained; no archive or cryptographic implementation is changed. Original
+9.0.0 observations remain in `qualification/zip-feature-isolation/` and establish
+only their recorded source/tool identities. The combined 9.1.3 candidate still
+requires its real locked Cargo and cargo-deny graph check:
+`python3 scripts/check-zip-feature-isolation.py --offline --check-deny`.
 See <https://doc.rust-lang.org/cargo/reference/features.html#dependency-features>.
 
 The repository-required `just fmt` also mechanically formatted 37 upstream Rust

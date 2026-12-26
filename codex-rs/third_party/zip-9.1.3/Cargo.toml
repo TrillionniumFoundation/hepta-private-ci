@@ -92,7 +92,6 @@ bzip2 = [
 ]
 bzip2-rs = [
     "dep:bzip2",
-    "bzip2?/bzip2-sys",
     "_bzip2_any",
 ]
 chrono = ["dep:chrono"]
@@ -166,6 +165,7 @@ optional = true
 
 [dependencies.bzip2]
 version = "0.6"
+features = ["bzip2-sys"]
 optional = true
 default-features = false
 
