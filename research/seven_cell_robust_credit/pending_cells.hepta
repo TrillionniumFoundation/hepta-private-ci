@@ -1,0 +1,50 @@
+hia-asm.v1 hepta.hia.program.v8 pending_cost
+exports(pending_span)
+fn pending_span(distance:u64,scale:u64) -> (u64) effects(trap) entry(entry)
+block entry(distance:u64,scale:u64)
+  cap:u64 = const() {"value":2251799813685248}
+  first:u64 = const() {"value":64}
+  zero:u64 = const() {"value":0}
+  a:bool = compare.le(distance,cap)
+  b:bool = compare.le(scale,cap)
+  c:bool = compare.gt(scale,zero)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid scan(distance,scale,first,zero) invalid()
+block scan(r:u64,s:u64,j:u64,best:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  n:u64 = const() {"value":16}
+  bias:u64 = const() {"value":31}
+  den:u64 = const() {"value":32}
+  twice:u64 = int.add.checked(j,j)
+  odd:u64 = int.sub.checked(twice,one)
+  tick:u64 = int.mul.checked(odd,s)
+  offset:u64 = int.add.checked(tick,bias)
+  start:u64 = int.div.checked(offset,den)
+  reaches:bool = compare.le(start,r)
+  upper:u64 = select(reaches,r,start)
+  gap:u64 = int.sub.checked(upper,r)
+  half:u64 = int.div.checked(s,two)
+  scaled:u64 = int.mul.checked(n,gap)
+  rounded:u64 = int.add.checked(scaled,half)
+  other:u64 = int.div.checked(rounded,s)
+  nearer:bool = compare.lt(other,j)
+  lower:u64 = select(nearer,other,j)
+  high2:u64 = int.mul.checked(j,j)
+  low2:u64 = int.mul.checked(lower,lower)
+  highloss:u64 = int.div.checked(high2,four)
+  lowloss:u64 = int.div.checked(low2,four)
+  diff:u64 = int.sub.checked(highloss,lowloss)
+  grow:bool = compare.gt(diff,best)
+  answer:u64 = select(grow,diff,best)
+  prev:u64 = int.sub.checked(j,one)
+  more:bool = compare.gt(prev,one)
+  branch more scan(r,s,prev,answer) done(answer)
+block done(out:u64)
+  ret(out)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
