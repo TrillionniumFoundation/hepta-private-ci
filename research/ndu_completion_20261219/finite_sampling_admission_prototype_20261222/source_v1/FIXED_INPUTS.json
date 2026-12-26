@@ -460,3 +460,483 @@
                 "1"
               ]
             },
+            "risk": {
+              "mean": [
+                "-1",
+                "16"
+              ],
+              "span": [
+                "1",
+                "2"
+              ],
+              "radius": [
+                "1",
+                "16"
+              ],
+              "buffer": [
+                "1",
+                "32"
+              ],
+              "upper": [
+                "-1",
+                "32"
+              ],
+              "parent": [
+                "0",
+                "1"
+              ],
+              "slack": [
+                "1",
+                "32"
+              ]
+            },
+            "defect": [
+              "1",
+              "16"
+            ],
+            "lipschitz": [
+              "3",
+              "2"
+            ]
+          }
+        ],
+        "current_row": null,
+        "confidence": {
+          "sum": [
+            "1",
+            "64"
+          ],
+          "budget": [
+            "1",
+            "64"
+          ]
+        },
+        "composition": {
+          "d": [
+            [
+              "1",
+              "16"
+            ],
+            [
+              "1",
+              "16"
+            ]
+          ],
+          "L": [
+            [
+              "3",
+              "2"
+            ],
+            [
+              "3",
+              "2"
+            ]
+          ],
+          "Delta": [
+            [
+              "5",
+              "32"
+            ],
+            [
+              "1",
+              "16"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "candidate_E": [
+            [
+              "95",
+              "512"
+            ],
+            [
+              "19",
+              "256"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "incumbent_E": [
+            [
+              "45",
+              "256"
+            ],
+            [
+              "9",
+              "128"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "gain_lower": [
+            "7",
+            "512"
+          ],
+          "gain_margin": [
+            "0",
+            "1"
+          ]
+        },
+        "refused_reservation": null
+      },
+      "expected_structural_work": {
+        "parses": 1,
+        "rows_entered": 4,
+        "rows_completed": 4,
+        "counts_checked": 12,
+        "atoms_checked": 12,
+        "rank_steps": 2
+      }
+    },
+    {
+      "id": "C02",
+      "title": "n985 is below the sufficient integer threshold",
+      "input_raw": "{\"schema\":\"hepta.finite-sampling.admission.input.v1\",\"coverage\":\"bidirectional\",\"horizon\":2,\"required_actions\":[[\"L\",\"R\"],[\"L\",\"R\"]],\"rows\":[{\"id\":\"r0L\",\"rank\":0,\"action\":\"L\",\"n\":\"985\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"985\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r0R\",\"rank\":0,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1L\",\"rank\":1,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1R\",\"rank\":1,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]}],\"delta_budget\":[\"1\",\"64\"],\"terminal_error\":[\"0\",\"1\"],\"candidate\":{\"terminal_residual\":[\"0\",\"1\"],\"rho\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"alpha\":[[\"1\",\"256\"],[\"1\",\"256\"]],\"estimate\":[\"3\",\"8\"]},\"incumbent\":{\"terminal_residual\":[\"0\",\"1\"],\"residual\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"estimate\":[\"0\",\"1\"]},\"gain_margin\":[\"0\",\"1\"]}",
+      "input_identity": {
+        "bytes": 2792,
+        "sha256": "7196a9a13ad6db137fe00e343c0abc17ed6e204355dd00fa6dc982592a1e03ec",
+        "lines": 1
+      },
+      "expected_semantic": {
+        "complete": false,
+        "accepted": false,
+        "first_error": {
+          "code": "ConfidenceSampleSize",
+          "stage": "row_confidence",
+          "row": "r0L",
+          "atom": null
+        },
+        "scope": "conditional_exact_arithmetic_only",
+        "sampling_hypotheses_verified": false,
+        "protected_runtime_identity_verified": false,
+        "rows": [],
+        "current_row": {
+          "id": "r0L",
+          "rank": 0,
+          "action": "L",
+          "n": "985",
+          "atom_ids": [
+            "a0",
+            "a1",
+            "a2"
+          ],
+          "probabilities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "zero_frequency_atoms": [
+            "a1",
+            "a2"
+          ],
+          "confidence": {
+            "beta": [
+              "1",
+              "16"
+            ],
+            "delta": [
+              "1",
+              "256"
+            ],
+            "lhs": "19700",
+            "rhs": "19712"
+          }
+        },
+        "confidence": null,
+        "composition": null,
+        "refused_reservation": null
+      },
+      "expected_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 0,
+        "rank_steps": 0
+      }
+    },
+    {
+      "id": "C03",
+      "title": "zero-frequency possible branch still violates a hard path budget",
+      "input_raw": "{\"schema\":\"hepta.finite-sampling.admission.input.v1\",\"coverage\":\"bidirectional\",\"horizon\":2,\"required_actions\":[[\"L\",\"R\"],[\"L\",\"R\"]],\"rows\":[{\"id\":\"r0L\",\"rank\":0,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"4\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r0R\",\"rank\":0,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1L\",\"rank\":1,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1R\",\"rank\":1,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]}],\"delta_budget\":[\"1\",\"64\"],\"terminal_error\":[\"0\",\"1\"],\"candidate\":{\"terminal_residual\":[\"0\",\"1\"],\"rho\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"alpha\":[[\"1\",\"256\"],[\"1\",\"256\"]],\"estimate\":[\"3\",\"8\"]},\"incumbent\":{\"terminal_residual\":[\"0\",\"1\"],\"residual\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"estimate\":[\"0\",\"1\"]},\"gain_margin\":[\"0\",\"1\"]}",
+      "input_identity": {
+        "bytes": 2792,
+        "sha256": "9ac86e65991f016976d407ccd045e2ab487f7fa4b5d6a3925c47d608e6519f25",
+        "lines": 1
+      },
+      "expected_semantic": {
+        "complete": false,
+        "accepted": false,
+        "first_error": {
+          "code": "PathBudget",
+          "stage": "structural_budget",
+          "row": "r0L",
+          "atom": "a1"
+        },
+        "scope": "conditional_exact_arithmetic_only",
+        "sampling_hypotheses_verified": false,
+        "protected_runtime_identity_verified": false,
+        "rows": [],
+        "current_row": {
+          "id": "r0L",
+          "rank": 0,
+          "action": "L",
+          "n": "986",
+          "atom_ids": [
+            "a0",
+            "a1",
+            "a2"
+          ],
+          "probabilities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "zero_frequency_atoms": [
+            "a1",
+            "a2"
+          ],
+          "confidence": {
+            "beta": [
+              "1",
+              "16"
+            ],
+            "delta": [
+              "1",
+              "256"
+            ],
+            "lhs": "19720",
+            "rhs": "19712"
+          },
+          "atom_budgets": [
+            {
+              "id": "a0",
+              "child_rank": 1,
+              "count": "986",
+              "remaining": "4",
+              "needed": "2"
+            },
+            {
+              "id": "a1",
+              "child_rank": 1,
+              "count": "0",
+              "remaining": "4",
+              "needed": "5"
+            }
+          ]
+        },
+        "confidence": null,
+        "composition": null,
+        "refused_reservation": null
+      },
+      "expected_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 2,
+        "rank_steps": 0
+      }
+    },
+    {
+      "id": "C04",
+      "title": "empirical risk slack1/64 cannot cover span-TV buffer1/32",
+      "input_raw": "{\"schema\":\"hepta.finite-sampling.admission.input.v1\",\"coverage\":\"bidirectional\",\"horizon\":2,\"required_actions\":[[\"L\",\"R\"],[\"L\",\"R\"]],\"rows\":[{\"id\":\"r0L\",\"rank\":0,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"64\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"31\",\"64\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r0R\",\"rank\":0,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1L\",\"rank\":1,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1R\",\"rank\":1,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]}],\"delta_budget\":[\"1\",\"64\"],\"terminal_error\":[\"0\",\"1\"],\"candidate\":{\"terminal_residual\":[\"0\",\"1\"],\"rho\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"alpha\":[[\"1\",\"256\"],[\"1\",\"256\"]],\"estimate\":[\"3\",\"8\"]},\"incumbent\":{\"terminal_residual\":[\"0\",\"1\"],\"residual\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"estimate\":[\"0\",\"1\"]},\"gain_margin\":[\"0\",\"1\"]}",
+      "input_identity": {
+        "bytes": 2793,
+        "sha256": "184ab747b17a72b8268785db1cc38d80238b3d8ea22d94bde00fa49db826d12f",
+        "lines": 1
+      },
+      "expected_semantic": {
+        "complete": false,
+        "accepted": false,
+        "first_error": {
+          "code": "ConditionalRisk",
+          "stage": "conditional_risk",
+          "row": "r0L",
+          "atom": null
+        },
+        "scope": "conditional_exact_arithmetic_only",
+        "sampling_hypotheses_verified": false,
+        "protected_runtime_identity_verified": false,
+        "rows": [],
+        "current_row": {
+          "id": "r0L",
+          "rank": 0,
+          "action": "L",
+          "n": "986",
+          "atom_ids": [
+            "a0",
+            "a1",
+            "a2"
+          ],
+          "probabilities": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "zero_frequency_atoms": [
+            "a1",
+            "a2"
+          ],
+          "confidence": {
+            "beta": [
+              "1",
+              "16"
+            ],
+            "delta": [
+              "1",
+              "256"
+            ],
+            "lhs": "19720",
+            "rhs": "19712"
+          },
+          "atom_budgets": [
+            {
+              "id": "a0",
+              "child_rank": 1,
+              "count": "986",
+              "remaining": "4",
+              "needed": "2"
+            },
+            {
+              "id": "a1",
+              "child_rank": 1,
+              "count": "0",
+              "remaining": "4",
+              "needed": "2"
+            },
+            {
+              "id": "a2",
+              "child_rank": 1,
+              "count": "0",
+              "remaining": "4",
+              "needed": "2"
+            }
+          ],
+          "representation": {
+            "d_rep": [
+              "0",
+              "1"
+            ],
+            "known_alias_separation": [
+              "0",
+              "1"
+            ]
+          },
+          "risk": {
+            "mean": [
+              "-1",
+              "64"
+            ],
+            "span": [
+              "1",
+              "2"
+            ],
+            "radius": [
+              "1",
+              "16"
+            ],
+            "buffer": [
+              "1",
+              "32"
+            ],
+            "upper": [
+              "1",
+              "64"
+            ],
+            "parent": [
+              "0",
+              "1"
+            ],
+            "slack": [
+              "-1",
+              "64"
+            ]
+          }
+        },
+        "confidence": null,
+        "composition": null,
+        "refused_reservation": null
+      },
+      "expected_structural_work": {
+        "parses": 1,
+        "rows_entered": 1,
+        "rows_completed": 0,
+        "counts_checked": 3,
+        "atoms_checked": 3,
+        "rank_steps": 0
+      }
+    },
+    {
+      "id": "C05",
+      "title": "non-strict risk boundary at zero remains admissible",
+      "input_raw": "{\"schema\":\"hepta.finite-sampling.admission.input.v1\",\"coverage\":\"bidirectional\",\"horizon\":2,\"required_actions\":[[\"L\",\"R\"],[\"L\",\"R\"]],\"rows\":[{\"id\":\"r0L\",\"rank\":0,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"32\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"15\",\"32\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r0R\",\"rank\":0,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":1,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1L\",\"rank\":1,\"action\":\"L\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]},{\"id\":\"r1R\",\"rank\":1,\"action\":\"R\",\"n\":\"986\",\"q\":8,\"beta\":[\"1\",\"16\"],\"atoms\":[{\"id\":\"a0\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"-1\",\"16\"]},{\"id\":\"a1\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"7\",\"16\"]},{\"id\":\"a2\",\"child_rank\":2,\"remaining\":\"4\",\"cost\":\"1\",\"reserve\":\"1\",\"capital\":[\"0\",\"1\"]}],\"counts\":[{\"id\":\"a0\",\"count\":\"986\"},{\"id\":\"a1\",\"count\":\"0\"},{\"id\":\"a2\",\"count\":\"0\"}],\"d_rep\":[\"0\",\"1\"],\"alias_separation\":[\"0\",\"1\"],\"branch_defect\":[\"0\",\"1\"],\"span\":[\"1\",\"1\"],\"lip\":[\"3\",\"2\"],\"risk_rep_tv\":[\"0\",\"1\"],\"risk_parent\":[\"0\",\"1\"]}],\"delta_budget\":[\"1\",\"64\"],\"terminal_error\":[\"0\",\"1\"],\"candidate\":{\"terminal_residual\":[\"0\",\"1\"],\"rho\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"alpha\":[[\"1\",\"256\"],[\"1\",\"256\"]],\"estimate\":[\"3\",\"8\"]},\"incumbent\":{\"terminal_residual\":[\"0\",\"1\"],\"residual\":[[\"1\",\"128\"],[\"1\",\"128\"]],\"estimate\":[\"0\",\"1\"]},\"gain_margin\":[\"0\",\"1\"]}",
+      "input_identity": {
+        "bytes": 2793,
+        "sha256": "57d798347c143e7af0306219e7d623017de46ad65bb10d8dff869da60b5594a2",
+        "lines": 1
+      },
+      "expected_semantic": {
+        "complete": true,
+        "accepted": true,
+        "first_error": null,
+        "scope": "conditional_exact_arithmetic_only",
+        "sampling_hypotheses_verified": false,
+        "protected_runtime_identity_verified": false,
+        "rows": [
+          {
+            "id": "r0L",
+            "rank": 0,
+            "action": "L",
+            "n": "986",
+            "atom_ids": [
+              "a0",
+              "a1",
+              "a2"
+            ],
+            "probabilities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
