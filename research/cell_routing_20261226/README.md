@@ -77,3 +77,5 @@
 [逐段撤回](PROPAGATE.md) · [撤回与编辑顺序](EDIT_MEMORY.md) · [三包定向复测](NATIVE_WORKSPACE.md#全部包的定向复测)在单独延长一项观察上限后通过 527/527。[Chain 复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/251372722f04c186dfa60707a779b1df952bae07/qualification/cell-routing-20261226/EDIT_GAME.md)证明对任一组统一非负错误价格，均有已有方案超过硬编辑，要求价格不全为零。
 
 [接力中的收益归属](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/490806e47d22d4f0afb586943cbe6ab67600d2f2/qualification/cell-routing-20261226/PATH_VALUE.md)独立核对了 24 条有序路径。按平衡分计，到达贡献与撤回损失在 72 个位置里有 14 个严格异号。
+
+[按需历史边](EDGE.md)在 65,536 个掩码上精确枚举整段成败。主方案少完整答对 43 段，按开发集限制流量无法保证测试时仍合规。
