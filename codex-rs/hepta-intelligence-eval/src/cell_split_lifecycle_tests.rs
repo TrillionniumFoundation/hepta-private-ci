@@ -49,3 +49,37 @@ fn canary_rejects_failed_count_above_observed() {
         Err(CellSplitLifecycleErrorV1::InvalidEvidence)
     );
 }
+
+#[test]
+fn zero_observation_canary_cannot_qualify_retention() {
+    assert_eq!(
+        CellSplitCanaryReceiptV1::new(crate::CellSplitCanaryReceiptInputsV1 {
+            split_id: id("split.zero"),
+            candidate_generation: codex_hepta_types::Generation::new(8).expect("generation"),
+            dispatch_receipt_digest: digest(1),
+            old_route_fence_digest: digest(2),
+            child_route_digest: digest(3),
+            observed_requests: 0,
+            failed_requests: 0,
+            rollback_verified: true,
+        }),
+        Err(CellSplitLifecycleErrorV1::InvalidEvidence)
+    );
+
+    // Defense in depth: a pre-existing, digest-consistent legacy record
+    // with zero observed requests cannot silently pass retention.
+    let mut legacy = CellSplitCanaryReceiptV1::new(crate::CellSplitCanaryReceiptInputsV1 {
+        split_id: id("split.legacy"),
+        candidate_generation: codex_hepta_types::Generation::new(8).expect("generation"),
+        dispatch_receipt_digest: digest(1),
+        old_route_fence_digest: digest(2),
+        child_route_digest: digest(3),
+        observed_requests: 1,
+        failed_requests: 0,
+        rollback_verified: true,
+    })
+    .expect("valid starting receipt");
+    legacy.observed_requests = 0;
+    legacy.receipt_digest = legacy.digest();
+    assert!(!legacy.passes());
+}
