@@ -3550,7 +3550,7 @@ impl CognitiveStore {
         let lease_id = lease_id.into();
         validate_text(&lease_id, "lease id", /*max_bytes*/ 512)?;
         let mut transaction = self
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -3583,7 +3583,7 @@ impl CognitiveStore {
             },
         };
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(LocalLeaseHeadInspection {

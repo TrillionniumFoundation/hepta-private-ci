@@ -10,6 +10,8 @@ use crate::cognitive_checkpoint_wire::CognitiveCheckpointReceipt;
 use codex_state::SqliteConfig;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 impl CognitiveStore {
@@ -99,6 +101,11 @@ impl CognitiveStore {
         let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf()).map_err(unavailable)?;
         let connection_gate = self.commit_gate.clone();
         let checkout_coordinator = Arc::clone(&coordinator);
+        // The consumed sole owner cannot escape while its exact cut is being
+        // checked. Its commit gate stays closed throughout this private bind.
+        // Enable ordinary checkout coordination once, only after all checks.
+        let binding_complete = Arc::new(AtomicBool::new(false));
+        let checkout_binding_complete = Arc::clone(&binding_complete);
         let config = SqliteConfig::from_sqlite_home(sqlite_home);
         self.pool = config
             .open_coordinated_durable_evidence_pool(
@@ -106,7 +113,12 @@ impl CognitiveStore {
                 move || connection_gate.commit_allowed(),
                 move || {
                     let coordinator = Arc::clone(&checkout_coordinator);
-                    async move { coordinator.before_checkout().await }
+                    let binding_complete = Arc::clone(&checkout_binding_complete);
+                    async move {
+                        if binding_complete.load(Ordering::Acquire) {
+                            coordinator.before_checkout().await;
+                        }
+                    }
                 },
             )
             .await
@@ -143,6 +155,7 @@ impl CognitiveStore {
                 .map_err(unavailable)?,
         );
         self.bound_publication = Some(coordinator.clone());
+        binding_complete.store(true, Ordering::Release);
         attempt.acknowledge();
         Ok((self, coordinator))
     }

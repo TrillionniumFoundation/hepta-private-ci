@@ -589,7 +589,7 @@ impl Fixture {
     }
 
     async fn assert_completed(&self, store: &CognitiveStore) {
-        let after = ledger(&store.pool).await;
+        let after = ledger(store.observation_pool()).await;
         assert_eq!(
             &after[..self.original_ledger.len()],
             self.original_ledger.as_slice()
@@ -598,8 +598,8 @@ impl Fixture {
         if let Some((path, bytes)) = &self.original_retained_image {
             assert_eq!(&std::fs::read(path).unwrap(), bytes);
         }
-        assert_eq!(business(&store.pool).await, self.original_business);
-        assert_eq!(local_rows(&store.pool).await, self.original_local_rows);
+        assert_eq!(business(store.observation_pool()).await, self.original_business);
+        assert_eq!(local_rows(store.observation_pool()).await, self.original_local_rows);
         assert_eq!(
             store.recovery_anchor().await.unwrap(),
             self.peer.receipt().head.last_current
@@ -1247,7 +1247,7 @@ async fn completed_canonical24_retained_artifact_upgrades_and_resumes_exact_curr
     );
     let (store, coordinator) = fixture.admit(fixture.original.clone(), 7).await.unwrap();
     fixture.assert_completed(&store).await;
-    let mut transaction = store.pool.begin().await.unwrap();
+    let mut transaction = store.observation_pool().begin().await.unwrap();
     assert_eq!(
         legacy_lineage::recognize(&mut transaction).await.unwrap(),
         Some(legacy_lineage::LegacyPrefix::Canonical25)
