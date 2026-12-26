@@ -4551,3 +4551,147 @@
             0
           ],
           "restricted_best_serial": 0,
+          "restricted_best_value": "1/2",
+          "restricted_gap": "0",
+          "independent_node_mu_value_NOT_original_problem": "1/2",
+          "attainable_value_vectors": [
+            {
+              "serial": 0,
+              "policy": [
+                0,
+                null,
+                null
+              ],
+              "values": [
+                "1/2"
+              ],
+              "worst": "1/2",
+              "risk": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "paths": [
+                {
+                  "world": 0,
+                  "terminal": 1,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "risk_reveal",
+                      "obs": "plus",
+                      "next": 1
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "0",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "world": 1,
+                  "terminal": 2,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "risk_reveal",
+                      "obs": "minus",
+                      "next": 2
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "0",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          ],
+          "improvement": null,
+          "J22_conditional": null,
+          "mu_scope": "only explicitly listed finite root laws; shared policy across them",
+          "infinite_convex_U_solved": false,
+          "ridge_parameters_optimized": false,
+          "reference_family": "all admitted observable-history tables"
+        }
+      }
+    }
+  ],
+  "work": {
+    "integer": 74581,
+    "rational": 11839,
+    "gcd": 11839,
+    "comparisons": 4380,
+    "guards": 24270,
+    "atoms": 76,
+    "policy_tables": 30,
+    "node_backups": 244,
+    "forward_steps": 117,
+    "error_nodes": 32,
+    "max_bits": 32
+  },
+  "scope": {
+    "models": 0,
+    "host_jobs": 0,
+    "data_access": 0,
+    "random_draws": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "fixed_PEN_or_UJI_experiments": false,
+    "infinite_convex_U_solution": false,
+    "neural_global_optimum": false,
+    "physical_cost": null,
+    "reference": "19 fixed synthetic exact finite mathematical inputs"
+  }
+}
