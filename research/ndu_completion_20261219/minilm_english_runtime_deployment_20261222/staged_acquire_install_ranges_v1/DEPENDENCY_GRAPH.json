@@ -1,0 +1,319 @@
+{
+  "schema": "hepta.minilm.cpython314.source-dependency-proposal.v1",
+  "status": "source_metadata_and_PyPI_published_hashes_only",
+  "target": {
+    "implementation": "CPython",
+    "python_major_minor": "3.14",
+    "free_threaded": false,
+    "sys_platform": "linux",
+    "platform_system": "Linux",
+    "platform_machine": "x86_64",
+    "minimum_glibc": "2.27",
+    "extras": []
+  },
+  "roots": [
+    "numpy",
+    "onnxruntime",
+    "tokenizers"
+  ],
+  "selected": [
+    {
+      "name": "onnxruntime",
+      "version": "1.24.1"
+    },
+    {
+      "name": "numpy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.22.1"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.9.23"
+    },
+    {
+      "name": "packaging",
+      "version": "25.0"
+    },
+    {
+      "name": "protobuf",
+      "version": "6.33.1"
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "name": "huggingface-hub",
+      "version": "0.36.0"
+    },
+    {
+      "name": "filelock",
+      "version": "3.20.0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2025.10.0"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.5"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.67.1"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.2.0"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.4"
+    },
+    {
+      "name": "idna",
+      "version": "3.11"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.5.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2025.11.12"
+    }
+  ],
+  "edges": [
+    {
+      "from": "onnxruntime",
+      "to": "flatbuffers",
+      "spec": "",
+      "source": "ort_requirements",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "25.9.23",
+      "selected_satisfies": true
+    },
+    {
+      "from": "onnxruntime",
+      "to": "numpy",
+      "spec": ">=1.21.6",
+      "source": "ort_requirements",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "2.3.5",
+      "selected_satisfies": true
+    },
+    {
+      "from": "onnxruntime",
+      "to": "packaging",
+      "spec": "",
+      "source": "ort_requirements",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "25.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "onnxruntime",
+      "to": "protobuf",
+      "spec": "",
+      "source": "ort_requirements",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "6.33.1",
+      "selected_satisfies": true
+    },
+    {
+      "from": "onnxruntime",
+      "to": "sympy",
+      "spec": "",
+      "source": "ort_requirements",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "1.14.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "tokenizers",
+      "to": "huggingface-hub",
+      "spec": ">=0.16.4,<2.0",
+      "source": "tokenizers_pyproject",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "0.36.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "filelock",
+      "spec": "",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "3.20.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "fsspec",
+      "spec": ">=2023.5.0",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "2025.10.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "hf-xet",
+      "spec": ">=1.1.3,<2.0.0",
+      "source": "hub",
+      "marker": "platform_machine=='x86_64' or platform_machine=='amd64' or platform_machine=='arm64' or platform_machine=='aarch64'",
+      "marker_value": true,
+      "selected_version": "1.2.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "packaging",
+      "spec": ">=20.9",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "25.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "pyyaml",
+      "spec": ">=5.1",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "6.0.3",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "requests",
+      "spec": "",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "2.32.5",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "tqdm",
+      "spec": ">=4.42.1",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "4.67.1",
+      "selected_satisfies": true
+    },
+    {
+      "from": "huggingface-hub",
+      "to": "typing-extensions",
+      "spec": ">=3.7.4.3",
+      "source": "hub",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "4.15.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "sympy",
+      "to": "mpmath",
+      "spec": ">=1.1.0,<1.4",
+      "source": "sympy",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "1.3.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "requests",
+      "to": "charset-normalizer",
+      "spec": ">=2,<4",
+      "source": "requests",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "3.4.4",
+      "selected_satisfies": true
+    },
+    {
+      "from": "requests",
+      "to": "idna",
+      "spec": ">=2.5,<4",
+      "source": "requests",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "3.11",
+      "selected_satisfies": true
+    },
+    {
+      "from": "requests",
+      "to": "urllib3",
+      "spec": ">=1.21.1,<3",
+      "source": "requests",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "2.5.0",
+      "selected_satisfies": true
+    },
+    {
+      "from": "requests",
+      "to": "certifi",
+      "spec": ">=2017.4.17",
+      "source": "requests",
+      "marker": null,
+      "marker_value": true,
+      "selected_version": "2025.11.12",
+      "selected_satisfies": true
+    }
+  ],
+  "excluded_marker_edges": [
+    {
+      "from": "tqdm",
+      "to": "colorama",
+      "spec": "",
+      "marker": "platform_system == 'Windows'",
+      "marker_value": false,
+      "source": "tqdm"
+    }
+  ],
+  "source_default_runtime_closure": {
+    "nodes": 20,
+    "edges": 19,
+    "all_reachable": true,
+    "all_selected_versions_satisfy": true,
+    "missing_nodes": []
+  },
+  "excluded_categories": [
+    "No optional extras",
+    "No source-distribution build systems or compilation",
+    "No CUDA/TensorRT wheel",
+    "No torch, transformers, scipy or sentence-transformers Python package required by this frozen local ONNX/tokenizer consumer"
+  ],
+  "actual_wheel_metadata_validation": null,
+  "actual_host_tag_validation": null,
+  "actual_imported_and_mapped_ELF_closure": null
+}
