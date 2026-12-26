@@ -1,0 +1,109 @@
+hia-asm.v1 hepta.hia.program.v8 leave_source_rank_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(input:readbuf,output:mutbuf,work:mutbuf)
+  size:usize = buffer.len(input)
+  cap:usize = buffer.len(output)
+  need:usize = const() {"value":260}
+  out:usize = const() {"value":20}
+  sz:bool = compare.eq(size,need)
+  room:bool = compare.ge(cap,out)
+  layout:bool = bool.and(sz,room)
+  branch layout header(input,output) invalid()
+block header(hi:readbuf,ho:mutbuf)
+  zero:usize = const() {"value":0}
+  two:usize = const() {"value":2}
+  startp:usize = const() {"value":4}
+  total:u64 = call(hi,zero) {"function":"word"}
+  omit:u64 = call(hi,two) {"function":"word"}
+  has:bool = compare.gt(total,omit)
+  kept:u64 = int.sub.wrap(total,omit)
+  branch has validate(hi,ho,kept,omit,startp) invalid()
+block validate(vi:readbuf,vo:mutbuf,vn:u64,vd:u64,vp:usize)
+  delta:usize = const() {"value":2}
+  second:usize = int.add.wrap(vp,delta)
+  count:u64 = call(vi,vp) {"function":"word"}
+  minus:u64 = call(vi,second) {"function":"word"}
+  diff:u64 = int.sub.wrap(count,minus)
+  can:bool = compare.ge(count,minus)
+  enough:bool = compare.ge(vd,minus)
+  within:bool = compare.ge(vn,diff)
+  fits:bool = bool.and(can,enough)
+  good:bool = bool.and(fits,within)
+  next:usize = int.add.wrap(second,delta)
+  branch good advance(vi,vo,vn,vd,next) invalid()
+block advance(ai:readbuf,ao:mutbuf,an:u64,ad:u64,ap:usize)
+  limit:usize = const() {"value":260}
+  last:bool = compare.eq(ap,limit)
+  sentinel:u64 = const() {"value":281474976710656}
+  first:usize = const() {"value":0}
+  branch last rank(ai,ao,an,sentinel,first) validate(ai,ao,an,ad,ap)
+block rank(ri:readbuf,ro:mutbuf,rn:u64,ceiling:u64,rankno:usize)
+  best:u64 = call(ri,rn,ceiling) {"function":"select"}
+  mask:u64 = const() {"value":255}
+  one:u64 = const() {"value":1}
+  less:u64 = int.sub.wrap(best,one)
+  suffix:u64 = bit.and(less,mask)
+  bits:u64 = const() {"value":2}
+  reverse:u64 = int.shr.checked(suffix,bits)
+  high:u64 = const() {"value":108}
+  raw:u64 = int.sub.wrap(high,reverse)
+  choice:u8 = int.cast(raw) {"mode":"wrap"}
+  _ = buffer.store(ro,rankno,choice)
+  inc:usize = const() {"value":1}
+  index:usize = int.add.wrap(rankno,inc)
+  stop:usize = const() {"value":20}
+  done:bool = compare.eq(index,stop)
+  branch done success() rank(ri,ro,rn,best,index)
+block invalid()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+
+fn select(input:readbuf,n:u64,limit:u64) -> (u64) effects(read,trap) entry(init)
+block init(input:readbuf,n:u64,limit:u64)
+  begin:usize = const() {"value":4}
+  zero:u64 = const() {"value":0}
+  jump look(input,n,limit,begin,zero)
+block look(li:readbuf,rows:u64,ceiling:u64,p:usize,best:u64)
+  step:usize = const() {"value":2}
+  q:usize = int.add.wrap(p,step)
+  total:u64 = call(li,p) {"function":"word"}
+  omit:u64 = call(li,q) {"function":"word"}
+  ones:u64 = int.sub.wrap(total,omit)
+  zeros:u64 = int.sub.wrap(rows,ones)
+  variance:u64 = int.mul.wrap(ones,zeros)
+  shift:u64 = const() {"value":8}
+  big:u64 = int.shl.checked(variance,shift)
+  last:usize = const() {"value":260}
+  left:usize = int.sub.wrap(last,p)
+  tie:u64 = int.cast(left) {"mode":"wrap"}
+  score:u64 = int.add.wrap(big,tie)
+  better:bool = compare.gt(score,best)
+  allowed:bool = compare.lt(score,ceiling)
+  take:bool = bool.and(better,allowed)
+  next:usize = int.add.wrap(q,step)
+  branch take move(li,rows,ceiling,next,score) move(li,rows,ceiling,next,best)
+block move(mi:readbuf,mn:u64,mc:u64,mp:usize,winner:u64)
+  bound:usize = const() {"value":260}
+  done:bool = compare.eq(mp,bound)
+  branch done endrank(winner) look(mi,mn,mc,mp,winner)
+block endrank(answer:u64)
+  ret(answer)
+end
+
+fn word(input:readbuf,p:usize) -> (u64) effects(read,trap) entry(begin)
+block begin(input:readbuf,p:usize)
+  step:usize = const() {"value":1}
+  q:usize = int.add.wrap(p,step)
+  l:u8 = buffer.load(input,p)
+  h:u8 = buffer.load(input,q)
+  lo:u64 = int.cast(l) {"mode":"wrap"}
+  hi:u64 = int.cast(h) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  up:u64 = int.shl.checked(hi,bits)
+  w:u64 = bit.or(lo,up)
+  ret(w)
+end
