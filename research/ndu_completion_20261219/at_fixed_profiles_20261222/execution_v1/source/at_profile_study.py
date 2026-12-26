@@ -208,3 +208,137 @@ def run(policies, publics, old_groups, old_scores, *, record, deadline):
                 if old["actor"] is not None and not (at and mode == "omit_at"):
                     check(feature.get(old["actor"]) == tuple(old["actor_feature_hex"]),
                           "original_actor_feature_words", 96)
+                stable = dict(prefix=prefix, name=row["name"], counts=tuple(row["counts"]),
+                    probability_hex=row["probability_hex"], compiler_work=row["compiler_work"],
+                    provenance=row.get("provenance"), network_observation=row.get("network_observation"))
+                if prefix in observed:
+                    check(stable == observed[prefix], "repeat_prefix_stable", 32)
+                else:
+                    observed[prefix] = stable
+                prefix += (row["selected"],)
+            check(prefix == spec["choices"], "complete_actual_choice_path", 4)
+            original_call = old_groups[position]["work"]["calls"][old_leaf["call_index"]]
+            expected = dict(original_call["returned"])
+            if mode is not None:
+                expected["predicates"] += ADMISSION_SLOTS
+                if spec["route"] in ("T", "TI"):
+                    expected["predicates"] += DECISION_SLOTS
+                    expected["copy"] += 3
+                    if mode == "omit_at":
+                        for metric, value in REMOVED.items():
+                            expected[metric] -= value
+            check(work["attempted"] == work["returned"] == expected,
+                  "complete_observed_network_vector", 2 * len(CAPS))
+            check(work["internal_tickets_consumed"] == ROUTE_TICKETS[spec["route"]],
+                  "unchanged_ticket_count")
+
+        specs = leaf_specs()
+        tape = measured_tickets((0, 1, 0, 2), expected_nodes[0])
+        for mode, cap, returned in (("keep_at", 14495, 12448), ("omit_at", 14207, 12160)):
+            _, work, _, _, call_index = call(0, mode, tape, "carried_budget",
+                cap=cap, expected_error="single_path_forward_budget")
+            check(work["returned"]["linear_mac"] == returned and not work["completed"]
+                  and work["rejected_operation"]["name"] == "image_refiner.2",
+                  "exact_partial_budget_prefix", 3)
+            record["negative_cases"].append(dict(name=mode + "_budget", call_index=call_index))
+        for mode, counts, extension, code in (
+            ("bad", ROOT_COUNTS, None, "fixed_at_mode"),
+            ("omit_at", (Q32, 0, 0), None, "fixed_at_mean_root"),
+            ("omit_at", ROOT_COUNTS, object(), "fixed_at_no_refiner_switch")):
+            _, work, _, _, call_index = call(0, mode, tape, "profile_rejection",
+                counts=counts, extension=extension, expected_error=code)
+            check(work["returned"]["linear_mac"] == 0, "rejection_before_forward")
+            record["negative_cases"].append(dict(name=code, call_index=call_index))
+        for position, (index, identity) in enumerate(CONTEXTS):
+            for token, ticket, action in ((0, 4500126212962604, 0),
+                                         (0, 4500126212962605, 2),
+                                         (5, 0, 0), (5, Q52 - 1, 0)):
+                choices = (0, 1, token, action)
+                spec = specs[(10 if action == 0 else 110) + token]
+                tape = measured_tickets(choices, expected_nodes[position])
+                tape = tape[:3] + (ticket,)
+                paired = []
+                for mode in MODES:
+                    out, work, image, context, call_index = call(position, mode, tape, "ticket_boundary")
+                    inspect(position, mode, out, work, image, context, spec, {})
+                    paired.append((image, context, work["internal_tickets_consumed"]))
+                    record["boundaries"].append(dict(context=position, mode=mode,
+                        token=token, ticket=ticket, action=action, image_hex=image,
+                        context_hex=context, call_index=call_index))
+                check(paired[0] == paired[1] and paired[0][2] == 4, "paired_boundary_words", 155)
+
+            for leaf_index in (0, 210, 220):
+                spec = specs[leaf_index]
+                tape = measured_tickets(spec["choices"], expected_nodes[position])
+                out, work, image, context, call_index = call(position, None, tape, "legacy_non_T")
+                inspect(position, None, out, work, image, context, spec, {})
+                record["defaults"].append(dict(context=position, leaf_index=leaf_index,
+                                               image_hex=image, call_index=call_index))
+
+        record["qualification"] = dict(completed=True, calls=record["calls_started"],
+            returned=record["calls_returned"], expected_rejections=record["expected_rejections"],
+            strict_equal=record["mismatch_count"] == 0,
+            linear_mac=record["network_returned"]["linear_mac"])
+        need(record["qualification"] == dict(completed=True, calls=27, returned=22,
+             expected_rejections=5, strict_equal=True, linear_mac=258848),
+             "fixed_at_qualification_gate")
+        for position, (index, identity) in enumerate(CONTEXTS):
+            for mode in MODES:
+                observed, leaves = {}, []
+                mismatch_before = record["mismatch_count"]
+                group = dict(index=index, identity=identity, mode=mode, profile=PROFILES[mode],
+                    leaves=leaves, nodes=None, complete=False, law_verified=False,
+                    forced_count_source="original prefix counts plus fixed at table; actual words checked",
+                    total_numerator_hex=None)
+                record["groups"].append(group)
+                for spec in specs:
+                    numerator = measured_mass(spec, expected_nodes[position])
+                    leaf = dict(spec, numerator_hex=hex(numerator), output_evaluated=False,
+                                image_hex=None, call_index=None, observed_linear_mac=None)
+                    leaves.append(leaf)
+                    if numerator == 0:
+                        continue
+                    tape = measured_tickets(spec["choices"], expected_nodes[position])
+                    out, work, image, context, call_index = call(position, mode, tape, "complete_law")
+                    inspect(position, mode, out, work, image, context, spec, observed)
+                    leaf.update(output_evaluated=True, image_hex=image, call_index=call_index,
+                                observed_linear_mac=work["returned"]["linear_mac"])
+                for spec, leaf in zip(specs, leaves):
+                    actual_mass = measured_mass(spec, observed)
+                    check(hex(actual_mass) == leaf["numerator_hex"], "actual_observed_law_mass")
+                    leaf["observed_mass_numerator_hex"] = hex(actual_mass)
+                total = sum(int(row["observed_mass_numerator_hex"], 16) for row in leaves)
+                check(total == MASS_DENOMINATOR and len(observed) == 141
+                      and sum(row["output_evaluated"] for row in leaves) == 270,
+                      "complete_normalized_270_positive_50_zero_law", 3)
+                group.update(nodes=list(observed.values()), complete=True,
+                             law_verified=record["mismatch_count"] == mismatch_before,
+                             total_numerator_hex=hex(total))
+            a, b = record["groups"][-2:]
+            for before, after in zip(a["leaves"], b["leaves"]):
+                check(before["numerator_hex"] == after["numerator_hex"]
+                      and before["image_hex"] == after["image_hex"], "coupled_complete_leaf", 65)
+
+        check((record["calls_started"], record["calls_returned"], record["expected_rejections"])
+              == (MAX_CALLS, EXPECTED_RETURNED, 5), "all_fixed_calls_complete", 3)
+        check((record["mass_rows_reserved"], record["mass_factors_reserved"],
+               record["ticket_rows_reserved"], record["ticket_prefix_steps_reserved"])
+              == (2560, 10000, 1095, 4254), "complete_mass_and_ticket_reservations", 4)
+        check(record["network_attempted"]["linear_mac"] == record["network_returned"]["linear_mac"]
+              == EXPECTED_MAC, "all_fixed_linear_MAC_accounted", 2)
+        for position, (index, identity) in enumerate(CONTEXTS):
+            final_words = words(publics[position], 128)
+            raw = struct.pack("<128d", *(float.fromhex(v) for v in final_words))
+            record["hash_bytes"] += len(raw)
+            observed = dict(index=index, identity=identity, sha256=hashlib.sha256(raw).hexdigest())
+            record["final_input_pins"].append(observed)
+            check(observed == record["initial_input_pins"][position], "public_input_unchanged")
+        need(record["exports_reserved"] == record["exports_returned"], "complete_observer_exports")
+        record["completed"] = True
+    except BaseException as error:
+        if record["first_error"] is None:
+            record["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        else:
+            record["operation_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+    record["passed"] = record["completed"] and record["first_error"] is None
+    return record
