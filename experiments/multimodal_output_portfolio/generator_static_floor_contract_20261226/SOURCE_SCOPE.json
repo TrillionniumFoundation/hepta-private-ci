@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.generator-floor.source-scope.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "Proof and source-only decision contract; BigInt readback of previously retained words only.",
+  "original_floor_review_packet": "49b0c7607fe75dc8b02f7ee982d26ed6b52ad50d",
+  "inputs": [
+    {
+      "role": "initial_21_paths_two_contexts",
+      "git_blob": "6e5b6e2aae421c73e9a9cc185df2b501337ea799",
+      "bytes": 879205,
+      "sha256": "e52188dcf3bf29dc5a80491a2b267f6055290d299871520996534d675613348b"
+    },
+    {
+      "role": "final_21_paths_two_contexts",
+      "git_blob": "a62432da49b6290844686a8bb169c50a9fc9ea68",
+      "bytes": 879145,
+      "sha256": "2e2689b3c40c242bec944960730a7bd3dc33f91c1cd557be34f96302372bad18"
+    },
+    {
+      "role": "historical_baseline",
+      "git_blob": "3c42766adc625a9ef7511cb39731bba2c1699d97",
+      "bytes": 1075,
+      "sha256": "7ec8d29730476d2736e4468a5862c7078a52d423caa791c096dee744e521528e"
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "full_graph885_bridge_20261225/fg_engine.py",
+      "packet": "9969bc4921a759fd0850123a2002f5a97c8c985b",
+      "bytes": 8036,
+      "sha256": "599f57198e5fb101bab0c97d666ad23760b713b3c781e6b71f861230f6ec3467",
+      "review": "Entire file read; static_ce has no actor, visible kernel or rollout; initialization evaluates baseline_parameters only."
+    },
+    {
+      "path": "weighted_root_control_20261225/weighted_control_core.py",
+      "git_ref": "7a4855fda5dbbcac2c9019c47ff605f8e46afb7f",
+      "git_blob": "a78706833a65a63560d5a4f7dffdb537f041a3c9",
+      "bytes": 5494,
+      "sha256": "4de9c8180cd84c11ac1509e5f70ec6e316f8c357e745aa5444702c7c632efeaf",
+      "review": "Entire file read; root uses identical prepare, initial_state, readout and head expressions."
+    },
+    {
+      "path": "weighted_root_control_20261225/weighted_control_objective.py",
+      "git_blob": "fe2858e7834bccdca8fff6a1f4bff2f792c48400",
+      "review": "All leaves use terminal.terminal(node.outputs, tree.observed, same law); fees and complete 21 path mass kept."
+    },
+    {
+      "role": "natural_heads",
+      "packet": "d2769c55c84f8e894bbb2e45e9188d8932271b5b"
+    },
+    {
+      "role": "natural_core3",
+      "packet": "f7f2a0ffc2200f95d6ef98be2c5118af09bf9b99"
+    },
+    {
+      "role": "natural_terminal_objective",
+      "packet": "a4884beac9f1c74cf251cdc6086d9de1e2fed267",
+      "commit": "7a4855fda5dbbcac2c9019c47ff605f8e46afb7f"
+    }
+  ],
+  "actual_work": {
+    "bigint_saved_word_inequalities": true,
+    "python_ast_compile_only": true,
+    "new_forward": 0,
+    "new_C0": 0,
+    "new_exp_log": 0,
+    "new_static_evaluation": 0,
+    "qualification": 0,
+    "training": 0,
+    "holdout_reads": 0,
+    "git_ref_mutations": 0
+  },
+  "price_semantics": "Proof uses exact rational 1/2000. Original source PRICE is a binary64 literal. No whole-IEEE outward theorem is claimed.",
+  "new_contracts_not_executed": [
+    "same-final-generator static candidate",
+    "deployment without original floor",
+    "direct-head hard-objective acceptance"
+  ],
+  "not_a_global_feasibility_proof": true,
+  "provenance_note": "Scalar report mappings require external identity admission; helper is not a security boundary."
+}
