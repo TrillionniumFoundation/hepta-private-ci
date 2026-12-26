@@ -1,0 +1,142 @@
+name: Matrix registry upgrade diagnostic
+
+on:
+  pull_request:
+    branches:
+      - fix/rust-codespell-context-20261225-dot
+    paths:
+      - .github/workflows/matrix-registry-upgrade-diagnostic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  matrix-registry:
+    name: Verify isolated Matrix registry upgrade
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.sha == '79c46f7af6936df8dcfa4f862e100486e5db877c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact reviewed scope and unchanged policy
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD^)" = 79c46f7af6936df8dcfa4f862e100486e5db877c
+          test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\t.github/workflows/matrix-registry-upgrade-diagnostic.yml\nM\tcodex-rs/Cargo.toml')"
+          test "$(git rev-parse HEAD^:codex-rs/Cargo.toml)" = 7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8
+          test "$(git rev-parse HEAD:codex-rs/Cargo.toml)" = 0e8e708f5e70f456b490508b44823c6e6883af6a
+          test "$(git rev-parse HEAD:codex-rs/Cargo.lock)" = f6e76802cbc4c30923a7324a28086d9860588155
+          test "$(git rev-parse HEAD:MODULE.bazel.lock)" = f936f3864e540dd8e6b80fe80274bfd77b31a08a
+          test "$(git rev-parse HEAD:codex-rs/deny.toml)" = 77c98c1343d14e2963de9278c31d2e1b5f183f26
+          test "$(git rev-parse HEAD:.github/workflows/cargo-deny.yml)" = 3b7a31910653acafaefd73a1ad3d6733e9578474
+          test "$(git rev-parse HEAD:scripts/check_hepta_rustsec_advisories.py)" = 2a3769b97d348fcf11b3f474ac2746de183b14d4
+          test "$(git rev-parse HEAD:scripts/tests/test_hepta_rustsec_guard.py)" = cc3d47493dd5bf25595d8a65b49bf38cdaad9741
+          test -z "$(git status --porcelain)"
+      - uses: ./.github/actions/setup-ci-build
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+      - name: Resolve and verify only the reviewed registry candidate
+        id: resolved
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo update --manifest-path codex-rs/Cargo.toml -p matrix-sdk --precise 0.20.1
+          cargo metadata --manifest-path codex-rs/Cargo.toml --locked --format-version 1 --no-deps >/dev/null
+          python3 - <<'PY'
+          import pathlib
+          import subprocess
+          import tomllib
+
+          old = tomllib.loads(subprocess.check_output(
+              ["git", "show", "HEAD^:codex-rs/Cargo.lock"], text=True))
+          new = tomllib.loads(pathlib.Path("codex-rs/Cargo.lock").read_text())
+
+          def one(lock, name):
+              records = [p for p in lock["package"] if p["name"] == name]
+              assert len(records) == 1, name
+              return records[0]
+
+          registry = "registry+https://github.com/rust-lang/crates.io-index"
+          for name in ("matrix-sdk", "matrix-sdk-base", "matrix-sdk-crypto", "matrix-sdk-sqlite"):
+              package = one(new, name)
+              assert package["version"] == "0.20.1", name
+              assert package["source"] == registry, name
+          sqlite = one(new, "matrix-sdk-sqlite")
+          assert sqlite["checksum"] == "2e32264bbf75d12a27f0011356c4704ee20d532d49723ccd0ff0d5cb64c667e8"
+          for name, version in (("rusqlite", "0.41.1"), ("libsqlite3-sys", "0.39.1")):
+              a, b = one(old, name), one(new, name)
+              assert a["version"] == b["version"] == version, name
+              assert a["source"] == b["source"] and a["checksum"] == b["checksum"], name
+          a, b = one(old, "sqlx-sqlite"), one(new, "sqlx-sqlite")
+          assert a == b and b["version"] == "0.9.0" and "source" not in b
+          print("Verified registry Matrix family and unchanged SQLite/SQLx constraints")
+          PY
+          test "$(git status --porcelain=v1 --untracked-files=normal)" = " M codex-rs/Cargo.lock"
+          output="${RUNNER_TEMP}/matrix-registry-cargo"
+          mkdir -p "$output"
+          cp codex-rs/Cargo.lock "$output/Cargo.lock"
+          (cd "$output" && sha256sum Cargo.lock > receipt.txt)
+      - name: Upload resolution-only candidate lock
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: matrix-registry-generated-cargo-lock
+          path: ${{ runner.temp }}/matrix-registry-cargo/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Check tracked RustSec advisory policy
+        id: tracked
+        if: ${{ !cancelled() && steps.resolved.outcome == 'success' }}
+        run: |
+          python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
+          python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
+      - name: Run existing cargo-deny policy
+        if: ${{ !cancelled() && steps.resolved.outcome == 'success' && steps.tracked.outcome == 'success' }}
+        uses: EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246
+        with:
+          rust-version: 1.96.0
+          manifest-path: ./codex-rs/Cargo.toml
+          command: check
+          arguments: --all-features
+          log-level: warn
+      - name: Test unchanged Matrix consumers
+        if: ${{ !cancelled() && steps.resolved.outcome == 'success' }}
+        working-directory: codex-rs
+        run: cargo test --locked -p codex-hepta-matrix-sdk -p codex-hepta-matrix-store -p codex-hepta-matrixd --lib
+      - name: Prepare Bazel CI
+        id: bazel_setup
+        if: ${{ !cancelled() && steps.resolved.outcome == 'success' }}
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: bazel-matrix-registry-diagnostic
+      - name: Regenerate and verify the module lock
+        id: bazel_lock
+        if: ${{ !cancelled() && steps.resolved.outcome == 'success' && steps.bazel_setup.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmp codex-rs/Cargo.lock "${RUNNER_TEMP}/matrix-registry-cargo/Cargo.lock"
+          just bazel-lock-update
+          ./scripts/check-module-bazel-lock.sh
+          cmp codex-rs/Cargo.lock "${RUNNER_TEMP}/matrix-registry-cargo/Cargo.lock"
+          test "$(git status --porcelain=v1 --untracked-files=normal)" = "$(printf ' M MODULE.bazel.lock\n M codex-rs/Cargo.lock')"
+          output="${RUNNER_TEMP}/matrix-registry-bazel"
+          mkdir -p "$output"
+          cp MODULE.bazel.lock "$output/MODULE.bazel.lock"
+          (cd "$output" && sha256sum MODULE.bazel.lock > receipt.txt)
+      - name: Upload only generated module lock
+        if: ${{ !cancelled() && steps.bazel_lock.outcome == 'success' }}
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: matrix-registry-generated-module-lock
+          path: ${{ runner.temp }}/matrix-registry-bazel/
+          if-no-files-found: error
+          retention-days: 7
