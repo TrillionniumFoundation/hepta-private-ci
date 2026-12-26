@@ -1,0 +1,123 @@
+hia-asm.v1 hepta.hia.program.v9 marker_keyprice
+fn keyprice(e_x:readbuf,e_m:readbuf,e_y:mutbuf) -> (u32) effects(read,write,trap) entry(e)
+block e(e_x:readbuf,e_m:readbuf,e_y:mutbuf)
+  e_v0:usize = buffer.len(e_x)
+  e_v1:i64 = int.cast(e_v0) {"mode":"wrap"}
+  e_v2:usize = buffer.len(e_m)
+  e_v3:i64 = int.cast(e_v2) {"mode":"wrap"}
+  e_v4:i64 = const() {"value":1024}
+  e_v5:i64 = int.div.checked(e_v1,e_v4)
+  e_v6:i64 = int.div.checked(e_v3,e_v4)
+  e_v7:i64 = const() {"value":1}
+  e_v8:bool = compare.ge(e_v5,e_v7)
+  e_v9:i64 = const() {"value":128}
+  e_v10:bool = compare.ge(e_v9,e_v5)
+  e_v11:i64 = int.mul.checked(e_v5,e_v4)
+  e_v12:bool = compare.eq(e_v1,e_v11)
+  e_v13:bool = compare.ge(e_v6,e_v7)
+  e_v14:i64 = const() {"value":64}
+  e_v15:bool = compare.ge(e_v14,e_v6)
+  e_v16:i64 = int.mul.checked(e_v6,e_v4)
+  e_v17:i64 = const() {"value":16}
+  e_v18:i64 = int.add.checked(e_v16,e_v17)
+  e_v19:bool = compare.eq(e_v3,e_v18)
+  e_v20:usize = buffer.len(e_y)
+  e_v21:i64 = int.cast(e_v20) {"mode":"wrap"}
+  e_v22:i64 = const() {"value":8}
+  e_v23:i64 = int.mul.checked(e_v5,e_v22)
+  e_v24:bool = compare.eq(e_v21,e_v23)
+  e_v25:bool = bool.and(e_v8,e_v10)
+  e_v26:bool = bool.and(e_v25,e_v12)
+  e_v27:bool = bool.and(e_v26,e_v13)
+  e_v28:bool = bool.and(e_v27,e_v15)
+  e_v29:bool = bool.and(e_v28,e_v19)
+  e_v30:bool = bool.and(e_v29,e_v24)
+  branch e_v30 begin(e_x,e_m,e_y,e_v5,e_v6) reject(e_x,e_m,e_y)
+block reject(reject_x:readbuf,reject_m:readbuf,reject_y:mutbuf)
+  reject_v0:u32 = const() {"value":255}
+  ret(reject_v0)
+block begin(begin_x:readbuf,begin_m:readbuf,begin_y:mutbuf,begin_n:i64,begin_k:i64)
+  begin_v0:i64 = const() {"value":0}
+  begin_v1:i64 = const() {"value":8}
+  begin_v2:i64 = int.mul.checked(begin_v0,begin_v1)
+  begin_v3:usize = int.cast(begin_v2) {"mode":"wrap"}
+  begin_v4:u64 = buffer.load.u64.le(begin_m,begin_v3)
+  begin_v5:i64 = int.cast(begin_v4) {"mode":"wrap"}
+  begin_v6:i64 = const() {"value":1}
+  begin_v7:i64 = int.mul.checked(begin_v6,begin_v1)
+  begin_v8:usize = int.cast(begin_v7) {"mode":"wrap"}
+  begin_v9:u64 = buffer.load.u64.le(begin_m,begin_v8)
+  begin_v10:i64 = int.cast(begin_v9) {"mode":"wrap"}
+  begin_v11:i64 = const() {"value":1073741824}
+  begin_v12:bool = compare.ge(begin_v5,begin_v11)
+  begin_v13:i64 = int.add.checked(begin_v5,begin_v6)
+  begin_v14:bool = compare.ge(begin_v10,begin_v13)
+  begin_v15:i64 = const() {"value":2147483648}
+  begin_v16:bool = compare.ge(begin_v15,begin_v10)
+  begin_v17:bool = bool.and(begin_v12,begin_v14)
+  begin_v18:bool = bool.and(begin_v17,begin_v16)
+  branch begin_v18 frame(begin_x,begin_m,begin_y,begin_v0,begin_n,begin_k,begin_v5,begin_v10,begin_v5) reject(begin_x,begin_m,begin_y)
+block frame(frame_x:readbuf,frame_m:readbuf,frame_y:mutbuf,frame_t:i64,frame_n:i64,frame_k:i64,frame_lo:i64,frame_hi:i64,frame_current:i64)
+  frame_v0:i64 = const() {"value":1}
+  frame_v1:i64 = int.add.checked(frame_t,frame_v0)
+  frame_v2:i64 = int.sub.checked(frame_v1,frame_k)
+  frame_v3:i64 = const() {"value":128}
+  frame_v4:i64 = int.mul.checked(frame_v2,frame_v3)
+  frame_v5:bool = compare.ge(frame_v1,frame_k)
+  frame_v6:i64 = const() {"value":0}
+  branch frame_v5 distance(frame_x,frame_m,frame_y,frame_t,frame_n,frame_k,frame_lo,frame_hi,frame_current,frame_v4,frame_v6,frame_v6) commit(frame_x,frame_m,frame_y,frame_t,frame_n,frame_k,frame_lo,frame_hi,frame_current)
+block distance(distance_x:readbuf,distance_m:readbuf,distance_y:mutbuf,distance_t:i64,distance_n:i64,distance_k:i64,distance_lo:i64,distance_hi:i64,distance_current:i64,distance_pos:i64,distance_i:i64,distance_sum:i64)
+  distance_v0:i64 = int.add.checked(distance_pos,distance_i)
+  distance_v1:i64 = const() {"value":8}
+  distance_v2:i64 = int.mul.checked(distance_v0,distance_v1)
+  distance_v3:usize = int.cast(distance_v2) {"mode":"wrap"}
+  distance_v4:u64 = buffer.load.u64.le(distance_x,distance_v3)
+  distance_v5:i64 = int.cast(distance_v4) {"mode":"wrap"}
+  distance_v6:i64 = const() {"value":2}
+  distance_v7:i64 = int.add.checked(distance_v6,distance_i)
+  distance_v8:i64 = int.mul.checked(distance_v7,distance_v1)
+  distance_v9:usize = int.cast(distance_v8) {"mode":"wrap"}
+  distance_v10:u64 = buffer.load.u64.le(distance_m,distance_v9)
+  distance_v11:i64 = int.cast(distance_v10) {"mode":"wrap"}
+  distance_v12:i64 = const() {"value":16384}
+  distance_v13:bool = compare.ge(distance_v12,distance_v5)
+  distance_v14:i64 = const() {"value":-16384}
+  distance_v15:bool = compare.ge(distance_v5,distance_v14)
+  distance_v16:bool = compare.ge(distance_v12,distance_v11)
+  distance_v17:bool = compare.ge(distance_v11,distance_v14)
+  distance_v18:bool = bool.and(distance_v13,distance_v15)
+  distance_v19:bool = bool.and(distance_v18,distance_v16)
+  distance_v20:bool = bool.and(distance_v19,distance_v17)
+  branch distance_v20 acc(distance_x,distance_m,distance_y,distance_t,distance_n,distance_k,distance_lo,distance_hi,distance_current,distance_pos,distance_i,distance_sum,distance_v5,distance_v11) reject(distance_x,distance_m,distance_y)
+block acc(acc_x:readbuf,acc_m:readbuf,acc_y:mutbuf,acc_t:i64,acc_n:i64,acc_k:i64,acc_lo:i64,acc_hi:i64,acc_current:i64,acc_pos:i64,acc_i:i64,acc_sum:i64,acc_p:i64,acc_point:i64)
+  acc_v0:i64 = int.sub.checked(acc_p,acc_point)
+  acc_v1:i64 = int.mul.checked(acc_v0,acc_v0)
+  acc_v2:i64 = int.add.checked(acc_sum,acc_v1)
+  acc_v3:i64 = const() {"value":1}
+  acc_v4:i64 = int.add.checked(acc_i,acc_v3)
+  acc_v5:i64 = const() {"value":128}
+  acc_v6:i64 = int.mul.checked(acc_k,acc_v5)
+  acc_v7:bool = compare.ge(acc_v4,acc_v6)
+  branch acc_v7 test(acc_x,acc_m,acc_y,acc_t,acc_n,acc_k,acc_lo,acc_hi,acc_current,acc_v2) distance(acc_x,acc_m,acc_y,acc_t,acc_n,acc_k,acc_lo,acc_hi,acc_current,acc_pos,acc_v4,acc_v2)
+block test(test_x:readbuf,test_m:readbuf,test_y:mutbuf,test_t:i64,test_n:i64,test_k:i64,test_lo:i64,test_hi:i64,test_current:i64,test_energy:i64)
+  test_v0:i64 = const() {"value":0}
+  test_v1:bool = compare.eq(test_energy,test_v0)
+  test_v2:i64 = const() {"value":26843545}
+  test_v3:bool = compare.ge(test_energy,test_v2)
+  test_v4:bool = bool.or(test_v1,test_v3)
+  test_v5:i64 = select(test_v1,test_hi,test_current)
+  branch test_v4 commit(test_x,test_m,test_y,test_t,test_n,test_k,test_lo,test_hi,test_v5) reject(test_x,test_m,test_y)
+block commit(commit_x:readbuf,commit_m:readbuf,commit_y:mutbuf,commit_t:i64,commit_n:i64,commit_k:i64,commit_lo:i64,commit_hi:i64,commit_price:i64)
+  commit_v0:i64 = const() {"value":8}
+  commit_v1:i64 = int.mul.checked(commit_t,commit_v0)
+  commit_v2:usize = int.cast(commit_v1) {"mode":"wrap"}
+  commit_v3:u64 = int.cast(commit_price) {"mode":"wrap"}
+  _ = buffer.store.u64.le(commit_y,commit_v2,commit_v3)
+  commit_v4:i64 = const() {"value":1}
+  commit_v5:i64 = int.add.checked(commit_t,commit_v4)
+  commit_v6:bool = compare.ge(commit_v5,commit_n)
+  branch commit_v6 done(commit_x,commit_m,commit_y) frame(commit_x,commit_m,commit_y,commit_v5,commit_n,commit_k,commit_lo,commit_hi,commit_price)
+block done(done_x:readbuf,done_m:readbuf,done_y:mutbuf)
+  done_v0:u32 = const() {"value":0}
+  ret(done_v0)
+end
