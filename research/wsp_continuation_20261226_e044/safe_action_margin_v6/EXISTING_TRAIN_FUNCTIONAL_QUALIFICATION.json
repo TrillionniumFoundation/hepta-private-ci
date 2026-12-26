@@ -1,0 +1,90 @@
+{
+  "schema": "hepta-safe-envelope-existing-train-functional-v1",
+  "world": {
+    "bytes": 250305,
+    "sha256": "47da84d74aa9297f910170787ccc6254ed4f90d53db8cd4612677cafdd9f2bd6"
+  },
+  "physical_states": 711,
+  "augmented_states": 780,
+  "baseline_metrics": {
+    "mean": "320203049495953/1125899906842624",
+    "cvar": "1",
+    "calls": "1",
+    "J": "686726842921769/28147497671065600",
+    "eta": "1",
+    "optimal_eta": "1",
+    "support": "686726842921769/28147497671065600",
+    "eta_gap": "0"
+  },
+  "pooled_eta": "1",
+  "representation_classes": 436,
+  "alias_classes": 263,
+  "classes_with_safe_alternatives": 38,
+  "safe_alternative_action_counts": {
+    "5": 35,
+    "1": 21
+  },
+  "positive_baseline_occupancy_safe_alternative_action_counts": {},
+  "safety_constraint_rows": 288,
+  "zero_affine_edit_all_safety_rows_feasible": true,
+  "first_argmax_baseline_classes_verified": true,
+  "all_class_safe_sets_contain_baseline": true,
+  "baseline_identity_certificate": {
+    "eta": "1",
+    "baseline": {
+      "mean": "320203049495953/1125899906842624",
+      "cvar": "1",
+      "calls": "1",
+      "J": "686726842921769/28147497671065600",
+      "eta": "1",
+      "optimal_eta": "1",
+      "support": "686726842921769/28147497671065600",
+      "eta_gap": "0"
+    },
+    "candidate": {
+      "mean": "320203049495953/1125899906842624",
+      "cvar": "1",
+      "calls": "1",
+      "J": "686726842921769/28147497671065600",
+      "eta": "1",
+      "optimal_eta": "1",
+      "support": "686726842921769/28147497671065600",
+      "eta_gap": "0"
+    },
+    "support_gain": "0",
+    "actual_J_gain": "0",
+    "candidate_eta_gap": "0",
+    "unsafe_all": [],
+    "unsafe_reachable": [],
+    "safe": true,
+    "strict_support_improvement": false,
+    "certificate_scope": "fixed finite mixed worlds, fixed law, supplied actual actions"
+  },
+  "original_PMF_crosscheck_exact": true,
+  "sources": {
+    "baseline_certificate.py": {
+      "bytes": 8412,
+      "sha256": "3a386de1dd05b30f1b2f39ef13ded795af12754b3c4e6bcb7d06c5ecb4ec7883"
+    },
+    "safety_envelope.py": {
+      "bytes": 4651,
+      "sha256": "dadcb98836db4b968d4440572a52bb59d9e7f738c897b1cd16e87f17b73fa72c"
+    },
+    "qualify_existing_train.py": {
+      "bytes": 5148,
+      "sha256": "66c88aa336c6f2cf1a1a620788499e36bc40c98c9d9221c3df760753baaa9829"
+    }
+  },
+  "original_PMF_source": {
+    "bytes": 6475,
+    "sha256": "8373b737b47aa2bfd89abfe04c20db7aeb30b8209b9e564a9a124238c7e65c4f"
+  },
+  "new_worlds": 0,
+  "new_model_candidates": 0,
+  "Actor_calls": 0,
+  "fit_calls": 0,
+  "optimizer_calls": 0,
+  "selection_or_test_read": false,
+  "scope": "one already frozen TRAIN fixture; not a capability or quality experiment",
+  "CPU_seconds": 0.189333832
+}
