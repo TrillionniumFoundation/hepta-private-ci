@@ -210,6 +210,7 @@ async fn shell_zsh_fork_skill_scripts_ignore_declared_permissions() -> Result<()
         "expected skill script execution to skip the removed skill approval path"
     );
 
+    eprintln!("skill_approval_phase: turn completed without an approval request");
     // None already consumed TurnComplete and awaited its exact finish owner.
     // There is no second turn whose completion could be observed here.
     let call_output = mocks
