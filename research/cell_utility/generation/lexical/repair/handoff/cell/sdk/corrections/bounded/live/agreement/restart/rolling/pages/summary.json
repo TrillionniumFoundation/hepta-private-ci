@@ -1,0 +1,615 @@
+{
+  "delta": {
+    "bytes_per_call": {
+      "both": {
+        "1024": {
+          "high": "75189936/91",
+          "low": "74747424/2143"
+        },
+        "4096": {
+          "high": null,
+          "low": "75189936/91"
+        },
+        "512": {
+          "high": "74747424/2143",
+          "low": "0"
+        }
+      },
+      "reader": {
+        "1024": null,
+        "4096": null,
+        "512": {
+          "high": null,
+          "low": "0"
+        }
+      },
+      "sender": {
+        "1024": {
+          "high": "61537968/91",
+          "low": "61095456/2143"
+        },
+        "4096": {
+          "high": null,
+          "low": "61537968/91"
+        },
+        "512": {
+          "high": "61095456/2143",
+          "low": "0"
+        }
+      }
+    },
+    "cpu_ns_per_call": {
+      "both": {
+        "1024": null,
+        "4096": {
+          "high": null,
+          "low": "4822296953/2689"
+        },
+        "512": {
+          "high": "4822296953/2689",
+          "low": "0"
+        }
+      },
+      "reader": {
+        "1024": null,
+        "4096": null,
+        "512": {
+          "high": null,
+          "low": "0"
+        }
+      },
+      "sender": {
+        "1024": null,
+        "4096": {
+          "high": null,
+          "low": "3186670733/2689"
+        },
+        "512": {
+          "high": "3186670733/2689",
+          "low": "0"
+        }
+      }
+    },
+    "data": {
+      "1024": {
+        "both": {
+          "cancelled_write_bytes": 0,
+          "cpu": 19037837078,
+          "db_syscw": 367631,
+          "db_wchar": 170547992,
+          "extra_bytes": 926024,
+          "extra_calls": 1751,
+          "files": 50176,
+          "logical": 371948,
+          "overflow": 0,
+          "transactions": 36588,
+          "write_bytes": 0
+        },
+        "events": 5475,
+        "files": 50176,
+        "first_ns": 1262430639,
+        "inputs": 11628,
+        "reader": {
+          "ack": 20578,
+          "cancelled_write_bytes": 0,
+          "columns": 3834,
+          "commits": 6666,
+          "cpu": 6252967507,
+          "db_syscw": 66660,
+          "db_wchar": 30903576,
+          "extra_bytes": 0,
+          "extra_calls": 0,
+          "files": 16384,
+          "fitted_new": "0",
+          "fitted_old": "0",
+          "free": 0,
+          "head": 109876,
+          "logical": 245351,
+          "methods": 39913,
+          "overflow": 0,
+          "pages": 16,
+          "reports": 74984,
+          "syscw": 73326,
+          "transactions": 6666,
+          "wchar": 30943810,
+          "write_bytes": 0
+        },
+        "restart_ns": {
+          "count": 12,
+          "maximum": 1198832256,
+          "median": 405607967.0,
+          "minimum": 210912635,
+          "total": 5786434679
+        },
+        "sender": {
+          "acks": 20578,
+          "cancelled_write_bytes": 0,
+          "cpu": 12784869571,
+          "db_syscw": 300971,
+          "db_wchar": 139644416,
+          "extra_bytes": 926024,
+          "extra_calls": 1751,
+          "files": 33792,
+          "fitted_new": "476",
+          "fitted_old": "425",
+          "free": 13,
+          "intents": 34489,
+          "logical": 126597,
+          "overflow": 0,
+          "pages": 33,
+          "snapshot_size": 71530,
+          "snapshots": 148,
+          "syscw": 319309,
+          "transactions": 29922,
+          "wall": 27550405185,
+          "wchar": 140049581,
+          "write_bytes": 0
+        },
+        "trials": 592,
+        "windows": 1442,
+        "wrong": 809
+      },
+      "4096": {
+        "both": {
+          "cancelled_write_bytes": 0,
+          "cpu": 18070127089,
+          "db_syscw": 367085,
+          "db_wchar": 621687608,
+          "extra_bytes": 2472296,
+          "extra_calls": 1205,
+          "files": 155648,
+          "logical": 371948,
+          "overflow": 0,
+          "transactions": 36588,
+          "write_bytes": 0
+        },
+        "events": 5475,
+        "files": 155648,
+        "first_ns": 1947033511,
+        "inputs": 11628,
+        "reader": {
+          "ack": 20578,
+          "cancelled_write_bytes": 0,
+          "columns": 3834,
+          "commits": 6666,
+          "cpu": 6207272552,
+          "db_syscw": 66660,
+          "db_wchar": 112815384,
+          "extra_bytes": 0,
+          "extra_calls": 0,
+          "files": 65536,
+          "fitted_new": "0",
+          "fitted_old": "0",
+          "free": 0,
+          "head": 109876,
+          "logical": 245351,
+          "methods": 39913,
+          "overflow": 0,
+          "pages": 16,
+          "reports": 74984,
+          "syscw": 73326,
+          "transactions": 6666,
+          "wchar": 112855618,
+          "write_bytes": 0
+        },
+        "restart_ns": {
+          "count": 12,
+          "maximum": 1604817294,
+          "median": 398897316.0,
+          "minimum": 174863307,
+          "total": 6676458189
+        },
+        "sender": {
+          "acks": 20578,
+          "cancelled_write_bytes": 0,
+          "cpu": 11862854537,
+          "db_syscw": 300425,
+          "db_wchar": 508872224,
+          "extra_bytes": 2472296,
+          "extra_calls": 1205,
+          "files": 90112,
+          "fitted_new": "302",
+          "fitted_old": "301",
+          "free": 2,
+          "intents": 34489,
+          "logical": 126597,
+          "overflow": 0,
+          "pages": 22,
+          "snapshot_size": 71530,
+          "snapshots": 148,
+          "syscw": 318763,
+          "transactions": 29922,
+          "wall": 23272463593,
+          "wchar": 509277389,
+          "write_bytes": 0
+        },
+        "trials": 592,
+        "windows": 1442,
+        "wrong": 809
+      },
+      "512": {
+        "both": {
+          "cancelled_write_bytes": 0,
+          "cpu": 13247830136,
+          "db_syscw": 369774,
+          "db_wchar": 95800568,
+          "extra_bytes": 1110824,
+          "extra_calls": 3894,
+          "files": 43008,
+          "logical": 371948,
+          "overflow": 4,
+          "transactions": 36588,
+          "write_bytes": 0
+        },
+        "events": 5475,
+        "files": 43008,
+        "first_ns": 1402668757,
+        "inputs": 11628,
+        "reader": {
+          "ack": 20578,
+          "cancelled_write_bytes": 0,
+          "columns": 3834,
+          "commits": 6666,
+          "cpu": 4571646332,
+          "db_syscw": 66660,
+          "db_wchar": 17251608,
+          "extra_bytes": 0,
+          "extra_calls": 0,
+          "files": 10240,
+          "fitted_new": "0",
+          "fitted_old": "0",
+          "free": 0,
+          "head": 109876,
+          "logical": 245351,
+          "methods": 39913,
+          "overflow": 0,
+          "pages": 20,
+          "reports": 74984,
+          "syscw": 73326,
+          "transactions": 6666,
+          "wchar": 17291842,
+          "write_bytes": 0
+        },
+        "restart_ns": {
+          "count": 12,
+          "maximum": 1187774344,
+          "median": 316102936.5,
+          "minimum": 189024740,
+          "total": 4772164846
+        },
+        "sender": {
+          "acks": 20578,
+          "cancelled_write_bytes": 0,
+          "cpu": 8676183804,
+          "db_syscw": 303114,
+          "db_wchar": 78548960,
+          "extra_bytes": 1110824,
+          "extra_calls": 3894,
+          "files": 32768,
+          "fitted_new": "1287",
+          "fitted_old": "869",
+          "free": 36,
+          "intents": 34489,
+          "logical": 126597,
+          "overflow": 4,
+          "pages": 64,
+          "snapshot_size": 71530,
+          "snapshots": 148,
+          "syscw": 321452,
+          "transactions": 29922,
+          "wall": 18710789638,
+          "wchar": 78954125,
+          "write_bytes": 0
+        },
+        "trials": 592,
+        "windows": 1442,
+        "wrong": 809
+      }
+    }
+  },
+  "existing": {
+    "bytes_per_call": {
+      "both": {
+        "1024": {
+          "high": "112783364/139",
+          "low": "17461588/5261"
+        },
+        "4096": {
+          "high": null,
+          "low": "112783364/139"
+        },
+        "512": {
+          "high": "17461588/5261",
+          "low": "0"
+        }
+      },
+      "reader": {
+        "1024": {
+          "high": null,
+          "low": "8745728/18917"
+        },
+        "4096": null,
+        "512": {
+          "high": "8745728/18917",
+          "low": "0"
+        }
+      },
+      "sender": {
+        "1024": {
+          "high": "92305412/139",
+          "low": "61100624/2127"
+        },
+        "4096": {
+          "high": null,
+          "low": "92305412/139"
+        },
+        "512": {
+          "high": "61100624/2127",
+          "low": "0"
+        }
+      }
+    },
+    "cpu_ns_per_call": {
+      "both": {
+        "1024": {
+          "high": "4929125903/556",
+          "low": "0"
+        },
+        "4096": {
+          "high": null,
+          "low": "4929125903/556"
+        },
+        "512": null
+      },
+      "reader": {
+        "1024": {
+          "high": null,
+          "low": "0"
+        },
+        "4096": null,
+        "512": null
+      },
+      "sender": {
+        "1024": {
+          "high": "697777340/139",
+          "low": "0"
+        },
+        "4096": {
+          "high": null,
+          "low": "697777340/139"
+        },
+        "512": null
+      }
+    },
+    "data": {
+      "1024": {
+        "both": {
+          "cancelled_write_bytes": 0,
+          "cpu": 13410438940,
+          "db_syscw": 367641,
+          "db_wchar": 170554152,
+          "extra_bytes": 932184,
+          "extra_calls": 1761,
+          "files": 52224,
+          "logical": 3073167,
+          "overflow": 0,
+          "transactions": 36588,
+          "write_bytes": 0
+        },
+        "events": 5475,
+        "files": 52224,
+        "first_ns": 1320324384,
+        "inputs": 11628,
+        "reader": {
+          "ack": 20578,
+          "cancelled_write_bytes": 0,
+          "commits": 6666,
+          "cpu": 4722610051,
+          "db_syscw": 66660,
+          "db_wchar": 30903576,
+          "extra_bytes": 0,
+          "extra_calls": 0,
+          "files": 16384,
+          "fitted_new": "0",
+          "fitted_old": "0",
+          "free": 0,
+          "head": 2886040,
+          "logical": 2906618,
+          "overflow": 0,
+          "pages": 16,
+          "reports": 0,
+          "syscw": 73326,
+          "transactions": 6666,
+          "wchar": 30943810,
+          "write_bytes": 0
+        },
+        "restart_ns": {
+          "count": 12,
+          "maximum": 1035680299,
+          "median": 276416391.5,
+          "minimum": 175111548,
+          "total": 4459790588
+        },
+        "sender": {
+          "acks": 20578,
+          "cancelled_write_bytes": 0,
+          "cpu": 8687828889,
+          "db_syscw": 300981,
+          "db_wchar": 139650576,
+          "extra_bytes": 932184,
+          "extra_calls": 1761,
+          "files": 35840,
+          "fitted_new": "480",
+          "fitted_old": "427",
+          "free": 15,
+          "intents": 34489,
+          "logical": 166549,
+          "overflow": 0,
+          "pages": 35,
+          "snapshot_size": 111482,
+          "snapshots": 148,
+          "syscw": 319319,
+          "transactions": 29922,
+          "wall": 14463520634,
+          "wchar": 140055741,
+          "write_bytes": 0
+        },
+        "trials": 592,
+        "windows": 1442,
+        "wrong": 809
+      },
+      "4096": {
+        "both": {
+          "cancelled_write_bytes": 0,
+          "cpu": 18339564843,
+          "db_syscw": 367085,
+          "db_wchar": 621687608,
+          "extra_bytes": 2472296,
+          "extra_calls": 1205,
+          "files": 155648,
+          "logical": 3073167,
+          "overflow": 0,
+          "transactions": 36588,
+          "write_bytes": 0
+        },
+        "events": 5475,
+        "files": 155648,
+        "first_ns": 1513483497,
+        "inputs": 11628,
+        "reader": {
+          "ack": 20578,
+          "cancelled_write_bytes": 0,
+          "commits": 6666,
+          "cpu": 6860626594,
+          "db_syscw": 66660,
+          "db_wchar": 112815384,
+          "extra_bytes": 0,
+          "extra_calls": 0,
+          "files": 65536,
+          "fitted_new": "0",
+          "fitted_old": "0",
+          "free": 0,
+          "head": 2886040,
+          "logical": 2906618,
+          "overflow": 0,
+          "pages": 16,
+          "reports": 0,
+          "syscw": 73326,
+          "transactions": 6666,
+          "wchar": 112855618,
+          "write_bytes": 0
+        },
+        "restart_ns": {
+          "count": 12,
+          "maximum": 1029326736,
+          "median": 334029401.0,
+          "minimum": 183619695,
+          "total": 5260080140
+        },
+        "sender": {
+          "acks": 20578,
+          "cancelled_write_bytes": 0,
+          "cpu": 11478938249,
+          "db_syscw": 300425,
+          "db_wchar": 508872224,
+          "extra_bytes": 2472296,
+          "extra_calls": 1205,
+          "files": 90112,
+          "fitted_new": "302",
+          "fitted_old": "301",
+          "free": 2,
+          "intents": 34489,
+          "logical": 166549,
+          "overflow": 0,
+          "pages": 22,
+          "snapshot_size": 111482,
+          "snapshots": 148,
+          "syscw": 318763,
+          "transactions": 29922,
+          "wall": 22424645643,
+          "wchar": 509277389,
+          "write_bytes": 0
+        },
+        "trials": 592,
+        "windows": 1442,
+        "wrong": 809
+      },
+      "512": {
+        "both": {
+          "cancelled_write_bytes": 0,
+          "cpu": 16724282053,
+          "db_syscw": 388685,
+          "db_wchar": 100707800,
+          "extra_bytes": 6018056,
+          "extra_calls": 22805,
+          "files": 44032,
+          "logical": 3073167,
+          "overflow": 6,
+          "transactions": 36588,
+          "write_bytes": 0
+        },
+        "events": 5475,
+        "files": 44032,
+        "first_ns": 1236232345,
+        "inputs": 11628,
+        "reader": {
+          "ack": 20578,
+          "cancelled_write_bytes": 0,
+          "commits": 6666,
+          "cpu": 5945856968,
+          "db_syscw": 85577,
+          "db_wchar": 22157848,
+          "extra_bytes": 4906240,
+          "extra_calls": 18917,
+          "files": 10240,
+          "fitted_new": "4805",
+          "fitted_old": "4704",
+          "free": 2,
+          "head": 2886040,
+          "logical": 2906618,
+          "overflow": 2,
+          "pages": 20,
+          "reports": 0,
+          "syscw": 92243,
+          "transactions": 6666,
+          "wchar": 22198082,
+          "write_bytes": 0
+        },
+        "restart_ns": {
+          "count": 12,
+          "maximum": 788352747,
+          "median": 359857351.0,
+          "minimum": 196725160,
+          "total": 4719410225
+        },
+        "sender": {
+          "acks": 20578,
+          "cancelled_write_bytes": 0,
+          "cpu": 10778425085,
+          "db_syscw": 303108,
+          "db_wchar": 78549952,
+          "extra_bytes": 1111816,
+          "extra_calls": 3888,
+          "files": 33792,
+          "fitted_new": "1293",
+          "fitted_old": "865",
+          "free": 38,
+          "intents": 34489,
+          "logical": 166549,
+          "overflow": 4,
+          "pages": 66,
+          "snapshot_size": 111482,
+          "snapshots": 148,
+          "syscw": 321446,
+          "transactions": 29922,
+          "wall": 18346430837,
+          "wchar": 78955117,
+          "write_bytes": 0
+        },
+        "trials": 592,
+        "windows": 1442,
+        "wrong": 809
+      }
+    }
+  }
+}
