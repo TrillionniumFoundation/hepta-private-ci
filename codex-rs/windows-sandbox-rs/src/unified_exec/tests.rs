@@ -414,34 +414,26 @@ fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
     runtime.block_on(async move {
         let cwd = sandbox_cwd();
         let codex_home = sandbox_home("elevated-non-tty-cmd");
-        let permission_profile = PermissionProfile::workspace_write();
         let env_map = HashMap::from([(
             "CODEX_ELEVATED_TEST".to_string(),
             "ELEVATED-ENV-OK".to_string(),
         )]);
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
+        let spawned = super::backends::elevated::lifecycle_fixture::spawn(
+            crate::runner_client::lifecycle_fixture::Command {
+                command: vec![
                 "C:\\Windows\\System32\\cmd.exe".to_string(),
                 "/d".to_string(),
                 "/c".to_string(),
                 "echo %CODEX_ELEVATED_TEST% & exit /b 23".to_string(),
-            ],
-            cwd.as_path(),
-            env_map,
-            /*proxy_enforced*/ false,
-            /*network_proxy_restricting_sid*/ None,
-            Some(5_000),
-            /*read_roots_override*/ None,
-            /*read_roots_include_platform_defaults*/ true,
-            /*write_roots_override*/ None,
-            &[],
-            &[],
-            /*tty*/ false,
-            /*stdin_open*/ false,
-            /*use_private_desktop*/ true,
+                ],
+                cwd: cwd.as_path().to_path_buf(),
+                env: env_map,
+                log_dir: codex_home.path().to_path_buf(),
+                timeout_ms: Some(5_000),
+                tty: false,
+                stdin_open: false,
+                use_private_desktop: true,
+            },
         )
         .await
         .expect("spawn elevated non-tty cmd session");
@@ -699,7 +691,7 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
     );
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
-    let result = run_windows_sandbox_capture_for_permission_profile_elevated(
+    let result = crate::runner_client::lifecycle_fixture::capture(
         ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
             workspace_roots: &workspace_roots_for(workspace.path()),
@@ -848,7 +840,7 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
     let started_at = Instant::now();
     let permission_profile = PermissionProfile::workspace_write();
     // The test command writes only its own lifecycle markers.
-    let result = run_windows_sandbox_capture_for_permission_profile_elevated(
+    let result = crate::runner_client::lifecycle_fixture::capture(
         ElevatedSandboxProfileCaptureRequest {
             permission_profile: &permission_profile,
             workspace_roots: &workspace_roots_for(workspace.path()),
@@ -964,30 +956,22 @@ async fn assert_elevated_tty_descendant_lifecycle(
     };
     let parent_command =
         start_powershell_child(pwsh, workspace.path(), &child_command, &parent_tail);
-    let permission_profile = PermissionProfile::workspace_write();
-    let mut spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
-        &permission_profile,
-        workspace_roots_for(workspace.path()).as_slice(),
-        codex_home.path(),
-        vec![
+    let mut spawned = super::backends::elevated::lifecycle_fixture::spawn(
+        crate::runner_client::lifecycle_fixture::Command {
+            command: vec![
             pwsh.display().to_string(),
             "-NoProfile".to_string(),
             "-Command".to_string(),
             parent_command,
-        ],
-        workspace.path(),
-        powershell_test_environment(),
-        /*proxy_enforced*/ false,
-        /*network_proxy_restricting_sid*/ None,
-        Some(30_000),
-        /*read_roots_override*/ None,
-        /*read_roots_include_platform_defaults*/ true,
-        /*write_roots_override*/ Some(&[workspace.path().to_path_buf()]),
-        &[],
-        &[],
-        /*tty*/ true,
-        /*stdin_open*/ false,
-        /*use_private_desktop*/ true,
+            ],
+            cwd: workspace.path().to_path_buf(),
+            env: powershell_test_environment(),
+            log_dir: codex_home.path().to_path_buf(),
+            timeout_ms: Some(30_000),
+            tty: true,
+            stdin_open: false,
+            use_private_desktop: true,
+        },
     )
     .await
     .expect("spawn elevated sandbox ConPTY lifecycle test");
@@ -1930,34 +1914,26 @@ fn elevated_non_tty_cmd_retains_cleanup_and_forwards_env_output_and_exit() {
     runtime.block_on(async move {
         let cwd = sandbox_cwd();
         let codex_home = sandbox_home("elevated-non-tty-cmd");
-        let permission_profile = PermissionProfile::workspace_write();
         let env_map = HashMap::from([(
             "CODEX_ELEVATED_TEST".to_string(),
             "ELEVATED-ENV-OK".to_string(),
         )]);
-        let spawned = spawn_windows_sandbox_session_elevated_for_permission_profile(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
+        let spawned = super::backends::elevated::lifecycle_fixture::spawn(
+            crate::runner_client::lifecycle_fixture::Command {
+                command: vec![
                 "C:\\Windows\\System32\\cmd.exe".to_string(),
                 "/d".to_string(),
                 "/c".to_string(),
                 "echo %CODEX_ELEVATED_TEST% & exit /b 23".to_string(),
-            ],
-            cwd.as_path(),
-            env_map,
-            /*proxy_enforced*/ false,
-            /*network_proxy_restricting_sid*/ None,
-            Some(5_000),
-            /*read_roots_override*/ None,
-            /*read_roots_include_platform_defaults*/ true,
-            /*write_roots_override*/ None,
-            &[],
-            &[],
-            /*tty*/ false,
-            /*stdin_open*/ false,
-            /*use_private_desktop*/ true,
+                ],
+                cwd: cwd.as_path().to_path_buf(),
+                env: env_map,
+                log_dir: codex_home.path().to_path_buf(),
+                timeout_ms: Some(5_000),
+                tty: false,
+                stdin_open: false,
+                use_private_desktop: true,
+            },
         )
         .await
         .expect("spawn elevated non-tty cmd session");

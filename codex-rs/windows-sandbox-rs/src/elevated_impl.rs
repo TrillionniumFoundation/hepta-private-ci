@@ -33,10 +33,7 @@ mod windows_impl {
     use crate::env::normalize_null_device_env;
     use crate::identity::refresh_logon_sandbox_creds;
     use crate::identity::require_logon_sandbox_creds;
-    use crate::ipc_framed::Message;
-    use crate::ipc_framed::OutputStream;
     use crate::ipc_framed::SpawnRequest;
-    use crate::ipc_framed::decode_bytes;
     use crate::logging::log_failure;
     use crate::logging::log_start;
     use crate::logging::log_success;
@@ -207,67 +204,19 @@ mod windows_impl {
                     )
                 },
             )?;
-            let (pipe_write, mut pipe_read, mut runner_process) = transport.into_parts()?;
-            runner_process.retain_capture_control(pipe_write)?;
-            // Cancellation sends the original Terminate frame once. Output and
-            // native exit remain separate observations of the same broker.
-            let mut stdout = Vec::new();
-            let mut stderr = Vec::new();
-            let result = loop {
-                let msg = match runner_process.read_capture_frame(&mut pipe_read, || {
-                    cancellation
-                        .as_ref()
-                        .is_some_and(super::super::WindowsSandboxCancellationToken::is_cancelled)
-                }) {
-                    Ok(Some(msg)) => msg,
-                    Ok(None) => break Err(anyhow::anyhow!("runner pipe closed before exit")),
-                    Err(err) => break Err(err),
-                };
-                match msg.message {
-                    Message::SpawnReady { .. } => {}
-                    Message::Output { payload } => match decode_bytes(&payload.data_b64) {
-                        Ok(bytes) => match payload.stream {
-                            OutputStream::Stdout => stdout.extend_from_slice(&bytes),
-                            OutputStream::Stderr => stderr.extend_from_slice(&bytes),
-                        },
-                        Err(err) => {
-                            break Err(err);
-                        }
-                    },
-                    Message::Exit { payload } => break Ok((payload.exit_code, payload.timed_out)),
-                    Message::Error { payload } => {
-                        break Err(anyhow::anyhow!("runner error: {}", payload.message));
-                    }
-                    other => {
-                        break Err(anyhow::anyhow!(
-                            "unexpected runner message during capture: {other:?}"
-                        ));
-                    }
-                }
-            };
-            let result = result
-                .and_then(|(exit_code, timed_out)| {
-                    // An Exit frame ends control requests, but is not itself
-                    // native completion. Keep the original deadline, including
-                    // any earlier cancellation deadline, until this HANDLE exits.
-                    runner_process.wait_for_exit(exit_code, || false)?;
-                    Ok((exit_code, timed_out))
-                })
-                .map_err(|error| runner_process.reconcile_failure(error));
-            let (exit_code, timed_out) = result?;
+            let result = transport.capture(cancellation)?;
 
-            if exit_code == 0 {
+            if result.exit_code == 0 {
                 log_success(&command, logs_base_dir);
             } else {
-                log_failure(&command, &format!("exit code {exit_code}"), logs_base_dir);
+                log_failure(
+                    &command,
+                    &format!("exit code {}", result.exit_code),
+                    logs_base_dir,
+                );
             }
 
-            Ok(CaptureResult {
-                exit_code,
-                stdout,
-                stderr,
-                timed_out,
-            })
+            Ok(result)
         })()
     }
 }

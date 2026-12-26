@@ -70,6 +70,9 @@ const WAIT_OBJECT_0: u32 = 0;
 
 #[path = "runner_process.rs"]
 mod process;
+
+#[path = "runner_capture.rs"]
+mod capture;
 pub use process::RunnerCleanupReconciliation;
 pub(crate) use process::RunnerProcessOwner;
 pub use process::reconcile_runner_cleanup;
@@ -767,3 +770,7 @@ mod pipe_ownership_tests;
 #[cfg(all(test, target_os = "windows"))]
 #[path = "runner_capture_owner_probe_tests.rs"]
 pub(crate) mod capture_runner_exit_probe;
+
+#[cfg(all(test, target_os = "windows"))]
+#[path = "runner_lifecycle_fixture_tests.rs"]
+pub(crate) mod lifecycle_fixture;

@@ -197,7 +197,15 @@ pub(crate) async fn spawn_windows_sandbox_session_elevated_for_permission_profil
         proxy_settings_mode,
     };
     let transport = spawn_runner_transport_task(sandbox_creds, request).await?;
-    let (pipe_write, pipe_read, runner_process) = transport.into_parts()?;
+    finish_runner_session_parts(transport.into_parts()?, tty, stdin_open)
+}
+
+fn finish_runner_session_parts(
+    parts: (std::fs::File, std::fs::File, crate::runner_client::RunnerProcessOwner),
+    tty: bool,
+    stdin_open: bool,
+) -> Result<SpawnedProcess> {
+    let (pipe_write, pipe_read, runner_process) = parts;
     let cleanup_custody = runner_process.cleanup_custody()?;
 
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>(128);
@@ -255,6 +263,10 @@ pub(crate) async fn spawn_windows_sandbox_session_elevated_for_permission_profil
     spawned.session.retain_cleanup_custody(cleanup_custody)?;
     Ok(spawned)
 }
+
+#[cfg(test)]
+#[path = "elevated_lifecycle_fixture_tests.rs"]
+pub(crate) mod lifecycle_fixture;
 
 #[cfg(test)]
 #[path = "elevated_tests.rs"]
