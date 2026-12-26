@@ -1,0 +1,81 @@
+--- a/at_hia_native.py
++++ b/at_hia_native.py
+@@ -14,7 +14,7 @@
+ import time
+ from at_q52_control import Q52, select_existing_at_ticket
+ 
+-ELF_NAME = "at_q52_control.so"
++ELF_NAME = "libat_q52_control.so"
+ ELF_PIN = dict(bytes=13720, sha256="4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5")
+ SYMBOL = "at_q52_control"
+ MAX_BINDINGS, MAX_CALLS, MAX_READS = 1098, 618, 3
+--- a/run_at_hia.py
++++ b/run_at_hia.py
+@@ -12,7 +12,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1")
+-SOURCE = ROOT / "at_hia_binding_source_v1"
++SOURCE = ROOT / "at_hia_binding_source_v2"
+ OUTPUT, STAGE, OUTPUT_CAP = None, None, None
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ READBACK = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+@@ -139,9 +139,9 @@
+     parser.add_argument("--authorization", type=Path, required=True)
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+-    STAGE, OUTPUT, OUTPUT_CAP = args.stage, ROOT / "at_hia_binding_run_v1", 32 << 20
++    STAGE, OUTPUT, OUTPUT_CAP = args.stage, ROOT / "at_hia_binding_run_v2", 32 << 20
+     need(Path(__file__).resolve() == SOURCE / "run_at_hia.py", "fixed_source_root")
+-    need(args.authorization == ROOT / "AUTH_at_hia_binding_v1.json"
++    need(args.authorization == ROOT / "AUTH_at_hia_binding_v2.json"
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin, cap=65536))
+@@ -156,7 +156,7 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_stage_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
+-    record = dict(schema="hepta.at-hia-generator.owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.at-hia-generator.owner-result.v1", source_revision=2,
+         stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[],
+         outputs={}, source_before={}, source_after={}, input_before={}, input_after={},
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+@@ -206,7 +206,7 @@
+              and build["native_build"]["binary_inventory"]["unresolved_imports"] == ["abort"]
+              and machine["outcome"] == "proved"
+              and machine["artifact_binding"]["final_image_sha256"] == plan["elf"]["sha256"]
+-             and sources["at_q52_control.so"] == plan["elf"], "same_retained_HIA_image_and_ABI")
++             and sources["libat_q52_control.so"] == plan["elf"], "same_retained_HIA_image_and_ABI")
+         science_inputs = dict(inputs["weight_inputs"])
+         for row in inputs["original_laws"] + [inputs["old_reward"]]:
+             science_inputs[row["name"]] = {k: row[k] for k in ("path", "bytes", "sha256")}
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -1,8 +1,8 @@
+ {
+   "schema": "hepta.at-hia-generator.execution-plan.v1",
+   "profile": "hepta.mean600.fixed-at-keep-omit.HIA-scalar-two-context.v1",
+-  "source_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v1",
+-  "output": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v1",
++  "source_root": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v2",
++  "output": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v2",
+   "stage": "at_hia_profiles",
+   "core_index": {
+     "blob_sha": "5f52bb27c5841909d1038d847deabc4303c8adc0",
+@@ -28,7 +28,6 @@
+     "at_profile_reward.py",
+     "at_profile_study.py",
+     "at_q52_control.py",
+-    "at_q52_control.so",
+     "bootstrap.py",
+     "canonical_reward_compare.py",
+     "canonical_reward_fold.py",
+@@ -38,6 +37,7 @@
+     "exact_law.py",
+     "interval_math.py",
+     "law_full_metrics.py",
++    "libat_q52_control.so",
+     "model.py",
+     "path_comparison_reference.py",
+     "path_comparison_study.py",
