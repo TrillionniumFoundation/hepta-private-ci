@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.usps-cloud.original-operator-interface.v3",
+  "state": "SOURCE_ONLY_NOT_DISPATCHED",
+  "installed_entry": "/home/qian-qi/.local/bin/hepta-compute",
+  "source_evidence": {
+    "name": "INSTALLED_ROUTER_READS.json",
+    "blob": "920565c062a3f7e2709a8afa80b968ff0e4567ab",
+    "bytes": 20426,
+    "sha256": "ae065ad26f6d0510933414b949e2c8cfff8e74125beda627df7bd99bd24a5053",
+    "lines": 524
+  },
+  "source_locations": {
+    "adoption_parser_main": {
+      "blob": "bb0cc36645653b13ab08c97f8e29eadfb7468f25",
+      "lines": [
+        333,
+        407
+      ]
+    },
+    "base_account_identity": {
+      "blob": "c50f50e4a540fb0a4a5abba6bb216827e0cfb1a0",
+      "lines": [
+        143,
+        153
+      ]
+    },
+    "base_probe_and_evaluate": {
+      "blob": "c50f50e4a540fb0a4a5abba6bb216827e0cfb1a0",
+      "lines": [
+        1114,
+        1173,
+        1220,
+        1236
+      ]
+    },
+    "base_store": {
+      "blob": "c50f50e4a540fb0a4a5abba6bb216827e0cfb1a0",
+      "lines": [
+        999,
+        1083
+      ]
+    },
+    "base_execute_inspect": {
+      "blob": "c50f50e4a540fb0a4a5abba6bb216827e0cfb1a0",
+      "lines": [
+        1659,
+        1808
+      ]
+    }
+  },
+  "account_identity_observation": {
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--json"
+    ],
+    "selected_account": "Root must explicitly retain or replace qiqian with the same original account used in AUTH and plan; this file supplies no actual identity.",
+    "provider_effects": "Only original manage inventory and manage readiness; no allocate/bind/submit/run.",
+    "local_effects": "Original Store construction and account-lock bookkeeping may touch original local state. This is provider-read-only, not a zero-filesystem-write claim.",
+    "stdout": {
+      "whole_json": true,
+      "envelope_ok": true,
+      "result_schema": "hepta-compute-evaluation-v1",
+      "candidate_selection": "exactly the candidate with provider=colab and account equal to Root's fixed selected account",
+      "required_fields": {
+        "provider": "colab",
+        "account": "<same selected alias>",
+        "authenticated": true,
+        "ready": true,
+        "blockers": [],
+        "account_identity_sha256": "64 lowercase hex"
+      },
+      "additional_fields": [
+        "observed_at",
+        "completed_at",
+        "resource",
+        "active_runtime_count",
+        "profile_binding_ready",
+        "allocation_blockers"
+      ],
+      "do_not_substitute_email_or_alias_for_digest": true
+    },
+    "digest_rule": "Original account_identity requires authorized account and a nonempty string email, then SHA256(UTF8('colab:' + email.strip().casefold())). Retain the original emitted digest and raw observation; do not read credentials or manufacture a digest.",
+    "underlying_original_account_argv": {
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "args": [
+        "qiqian",
+        "manage",
+        "account"
+      ],
+      "origin": "Router.execute invokes this original interface again immediately before effects; its top-level status must be authorized and account_email nonempty.",
+      "parser_scope": "The wrapper account/action/manage dispatch and original Router consumer are read. The full manage_colab.py implementation is not newly qualified by this document.",
+      "credentials_files_not_requested": true
+    },
+    "actual": null
+  },
+  "actual_plan_record": {
+    "plan_argv_source": "REQUESTS.template.json:qualification_plan_argv_template",
+    "plan_is_effectful_locally": true,
+    "cloud_allocation_by_plan": false,
+    "success_stdout_envelope": {
+      "ok": true,
+      "result": "complete original hepta-compute-job-v1 record"
+    },
+    "preserve_entire_stdout_stderr": true,
+    "consume": "cloud_packet.original_commands takes stdout.result, never the whole envelope, an expected object, or the safe subset of a provider receipt.",
+    "expected_initial_state": "PLANNED (a repeated existing request may return its retained state; do not treat that as a fresh plan)",
+    "record_persistence": {
+      "database": "/home/qian-qi/.local/state/hepta-compute/router.sqlite3",
+      "table": "jobs",
+      "key_column": "request_id",
+      "record_column": "data",
+      "direct_SQL_access_required": false,
+      "no_record_json_path_assumed": true
+    },
+    "reacquire": {
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "inspect",
+        "--request-id",
+        "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1"
+      ],
+      "stdout_result_is_complete_record": true,
+      "caveat": "For PLANNED/PREPARING with no effects the original inspect returns the stored record. Later states can reconcile/persist observations and follow original cleanup logic; this is not a promise of read-only files or no original cleanup."
+    },
+    "frozen_job_directory": "/home/qian-qi/.local/state/hepta-compute/jobs/bee47793690c57d6c1194f568a64d7cd7c7dceb0bcff92a207b23903f3e664de",
+    "source_name": "source.py",
+    "manifest_name": "private-input-manifest.json",
+    "context_name": "colab-private-context.json",
+    "context_created_only_by_original_execute": true,
+    "actual": null
+  },
+  "time_envelopes": {
+    "scientific_child": {
+      "wall_seconds": 600,
+      "cpu_soft_seconds": 550,
+      "cpu_hard_seconds": 560,
+      "address_space_bytes": 17179869184
+    },
+    "original_execute_calls": [
+      {
+        "call": "pre-effect manage account",
+        "seconds": 90
+      },
+      {
+        "call": "allocate",
+        "seconds": 150
+      },
+      {
+        "call": "bind",
+        "seconds": 150
+      },
+      {
+        "call": "submit_local",
+        "seconds": 90
+      },
+      {
+        "call": "private600 run",
+        "seconds": 1020
+      },
+      {
+        "call": "ordinary final status observation",
+        "seconds": 90
+      }
+    ],
+    "sum_of_listed_call_timeouts_seconds": 1590,
+    "locks": {
+      "request_seconds": 1,
+      "account_seconds": 120
+    },
+    "other_elapsed": "Source/private/archive validation, database operations, filesystem work, branch-dependent recovery and initial process setup remain additional. The 1590 sum is not a proved whole-command bound.",
+    "current_outer_H_proposal": {
+      "seconds": 900,
+      "memory_bytes": 2147483648,
+      "cpu_percent": 100,
+      "dispatchable": false,
+      "guarantees_original_execute_completion": false
+    },
+    "decision": "Root must authorize the concrete external H separately. This v3 does not silently increase any frozen numeric cap, shorten original waits, or equate the scientific600 profile with controller completion. An external timeout preserves the original request/key and unknown state; no replacement submission is authorized."
+  },
+  "receive_order": [
+    "Read the full original same-key inspect-key result, preserving identity and terminal fields.",
+    "Use original collect; it has original artifact-fetch and resource-release effects, under Root authorization.",
+    "Retain complete30 original outputs and the complete original key observation; pass them to cloud_receive.from_key_observation.",
+    "Keep router resource release disposition separate from scientific success."
+  ],
+  "actual": {
+    "account_observation": null,
+    "plan": null,
+    "execute": null,
+    "receive": null
+  },
+  "candidate_execution": false
+}
