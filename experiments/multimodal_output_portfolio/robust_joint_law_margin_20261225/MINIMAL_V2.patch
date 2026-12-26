@@ -1,0 +1,69 @@
+--- candidate_v1/diagnose.py
++++ candidate_v2/diagnose.py
+@@ -126,9 +126,10 @@
+             elif moment.hi <= t.lo:
+                 radius,reason = min(F(1),F(t.lo-moment.hi,span.hi)),"directed_sufficient_margin"
+             else:
+-                radius,reason = F(0),"no_nonnegative_margin_proved"
++                radius,reason = None,"no_nonnegative_margin_proved"
+             law["sufficient_radius_by_score_error"].append({
+-                "score_error":fraction_record(d),"epsilon_sufficient":fraction_record(radius),
++                "score_error":fraction_record(d),"epsilon_sufficient":None if radius is None else fraction_record(radius),
++                "certified":radius is not None,
+                 "reason":reason,"not_claimed_exact_maximum_radius":True,
+                 "threshold":t.record()})
+         for epsilon in EPSILONS:
+--- candidate_v1/run_phase.py
++++ candidate_v2/run_phase.py
+@@ -21,8 +21,8 @@
+     parser.add_argument("--output",type=Path,required=True)
+     parser.add_argument("--source-manifest",required=True)
+     parser.add_argument("--source-commit",required=True)
+-    parser.add_argument("--qualification-result",type=Path)
+-    parser.add_argument("--qualification-sha256")
++    parser.add_argument("--qualification-root",type=Path)
++    parser.add_argument("--qualification-manifest-sha256")
+     args = parser.parse_args()
+     root = args.output.resolve()
+     root.mkdir(parents=True,exist_ok=False)
+@@ -65,23 +65,17 @@
+         from recorder import Recorder
+         rec = Recorder(data)
+         if args.role=="qualify":
+-            if args.qualification_result is not None or args.qualification_sha256 is not None:
++            if args.qualification_root is not None or args.qualification_manifest_sha256 is not None:
+                 raise ValueError("qualification has no retained-law or qualification inputs")
+             from qualify import qualify
+             result = qualify(rec)
+         else:
+-            if args.qualification_result is None or args.qualification_sha256 is None:
++            if args.qualification_root is None or args.qualification_manifest_sha256 is None:
+                 raise ValueError("completed matching qualification required")
+-            raw = args.qualification_result.read_bytes()
+-            if len(raw)>1<<20 or hashlib.sha256(raw).hexdigest()!=args.qualification_sha256:
+-                raise ValueError("actual qualification identity")
+-            prior = json.loads(raw)
+-            if (prior.get("passed") is not True or prior.get("role")!="qualify"
+-                    or prior.get("source_manifest")!=args.source_manifest
+-                    or prior.get("source_commit")!=args.source_commit
+-                    or len(prior.get("cases",[]))!=47):
+-                raise ValueError("matching completed 47-case qualification")
+-            rec.event("qualification_admitted",{"bytes":len(raw),"sha256":args.qualification_sha256})
++            from qualification_admission import admit_qualification
++            qualification = admit_qualification(args.qualification_root,
++                args.qualification_manifest_sha256,args.source_commit,args.source_manifest)
++            rec.event("qualification_admitted",qualification["manifest"])
+             from diagnose import diagnose
+             result = diagnose(rec,protocol,data)
+         result.update(role=args.role,source_commit=args.source_commit,source_manifest=args.source_manifest,
+--- candidate_v1/THEORY_ZH.md
++++ candidate_v2/THEORY_ZH.md
+@@ -210,7 +210,7 @@
+ 
+ 下一步只读取恢复后的五份COMPLETE_ATOMS，不加载模型、不调用forward/reverse、不再训练、不访问517：
+ 
+-1. 将已保存F64概率和净效用视为精确dyadic数。每个context的概率按其精确保存总质量归一，再以1/2混合两个context。保存原质量、归一因子与相对旧浮点CE的差。该定义是新的明确实数法则诊断，不冒充原NumPy整图IEEE证明。
++1. 将已保存F64概率和净效用视为精确dyadic数。每个context的概率按其精确保存总质量归一，再以1/2混合两个context。保存原质量、归一因子，并分别给出原保存F64系数的未归一实数log-transform和归一化实数CE；由两者区间可约束归一化影响。本诊断没有读取原IEEE CE标量，因而不声称报告相对原浮点图CE的差。该定义是新的明确实数法则诊断，不冒充原NumPy整图IEEE证明。
+ 2. 固定η=4、原B19的F64精确值；费用按既有19/37及原PRICE定义。两个候选类别采用自己的已声明净效用范围，逐原子核对包含关系。
+ 3. 使用预先固定、可审的有向整数区间exp/log计算M区间、CE区间和(7)的余量。不从观察值调精度、门槛或网格。
+ 4. 固定TV敏感性ε∈{0,10^−5,10^−4,10^−3,10^−2}与评分误差d∈{0,10^−4,10^−3,10^−2}。五候选共100条界；额外报告(4)/(7)产生的充分半径界。

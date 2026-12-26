@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.robust-margin.protocol.v1",
+  "status": "source_preparation_no_scientific_execution",
+  "python": {
+    "implementation": "cpython",
+    "python_version": "3.14.4",
+    "resolved_executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "prior_result_commit": "99cbcc1219f90aea4a2cfc452483291685f869ae",
+  "inputs": [
+    {
+      "name": "bare",
+      "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_finalize_q1/science/data/bare_COMPLETE_ATOMS.json",
+      "git_path": "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/results/first_finalize_q1/public/data/bare_COMPLETE_ATOMS.json",
+      "bytes": 7701,
+      "sha256": "47e2c8105cc600595a7e3eafde290d0b1ba811a2e502509dc24e03399de7682e",
+      "rows": 60,
+      "work": 19,
+      "events": 1
+    },
+    {
+      "name": "query_initial",
+      "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_finalize_q1/science/data/query_initial_COMPLETE_ATOMS.json",
+      "git_path": "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/results/first_finalize_q1/public/data/query_initial_COMPLETE_ATOMS.json",
+      "bytes": 15864,
+      "sha256": "3c24c3cd2e93f4857ff4eae1e40de3d417ff21ad6d0418cc697aaf6e4a1e0381",
+      "rows": 120,
+      "work": 37,
+      "events": 2
+    },
+    {
+      "name": "query_trained",
+      "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_finalize_q1/science/data/query_trained_COMPLETE_ATOMS.json",
+      "git_path": "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/results/first_finalize_q1/public/data/query_trained_COMPLETE_ATOMS.json",
+      "bytes": 15916,
+      "sha256": "ea7a101a164de1c1c4e2386dfd1847b253a0517bfc0f6765e3ebc6b2c28f1511",
+      "rows": 120,
+      "work": 37,
+      "events": 2
+    },
+    {
+      "name": "static_initial",
+      "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_finalize_q1/science/data/static_initial_COMPLETE_ATOMS.json",
+      "git_path": "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/results/first_finalize_q1/public/data/static_initial_COMPLETE_ATOMS.json",
+      "bytes": 7688,
+      "sha256": "24a1d81be856e762cd90c0b2e0b3f986d9cb1c5e5f0a762f7066c1317a26f41f",
+      "rows": 60,
+      "work": 19,
+      "events": 1
+    },
+    {
+      "name": "static_trained",
+      "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_finalize_q1/science/data/static_trained_COMPLETE_ATOMS.json",
+      "git_path": "experiments/multimodal_output_portfolio/query_head_branch_training_20261225/failed_run_recovery_v1/results/first_finalize_q1/public/data/static_trained_COMPLETE_ATOMS.json",
+      "bytes": 7723,
+      "sha256": "a6c14ac40e05dc3ea002ed54a470c280fca741aadaddf7d63bffff3a1e1ef073",
+      "rows": 60,
+      "work": 19,
+      "events": 1
+    }
+  ],
+  "qualifications": {
+    "exp": 15,
+    "log": 10,
+    "arithmetic": 10,
+    "refusal": 12,
+    "total": 47,
+    "exp_reference_terms": 128,
+    "log_reference_terms": 256
+  },
+  "diagnostic": {
+    "laws": 5,
+    "complete_atoms": 420,
+    "sensitivity_rows": 100,
+    "epsilon_grid": [
+      "0",
+      "1/100000",
+      "1/10000",
+      "1/1000",
+      "1/100"
+    ],
+    "score_error_grid": [
+      "0",
+      "1/10000",
+      "1/1000",
+      "1/100"
+    ],
+    "eta": 4,
+    "fixed_B_f64": 0.5069809708285984,
+    "original_work_unit_price_f64": 0.0005,
+    "per_context_mass_renormalization": true
+  },
+  "resources": {
+    "qualify": {
+      "cpu": [
+        45,
+        50
+      ],
+      "wall_alarm": 55,
+      "child_wait": 60,
+      "outer_deadline": 65,
+      "h_timeout": 90
+    },
+    "diagnose": {
+      "cpu": [
+        30,
+        35
+      ],
+      "wall_alarm": 40,
+      "child_wait": 45,
+      "outer_deadline": 50,
+      "h_timeout": 75
+    },
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 4194304,
+    "descriptor_limit": 64,
+    "nice": 15,
+    "cpu_affinity_count": 1,
+    "h_memory_max_bytes": 1073741824,
+    "h_cpu_quota_percent": 100,
+    "archive_limit_bytes": 33554432
+  },
+  "retry_count": 0,
+  "scientific_cost": {
+    "model_calls": 0,
+    "decoder_calls": 0,
+    "reverse_calls": 0,
+    "optimizer_steps": 0,
+    "old_517_reads": 0
+  },
+  "interpretation": {
+    "new_exact_law_not_full_IEEE_pipeline": true,
+    "empirical_error_radius_not_estimated": true,
+    "conservative_bound_failure_not_infeasibility": true,
+    "original_B_unchanged": true
+  },
+  "storage": "Existing authorized Git project exception; ROG complete originals; no Library upload claimed"
+}

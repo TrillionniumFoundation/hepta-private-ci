@@ -1,0 +1,31 @@
+{
+  "actual_publication_and_root_authoritative_qualification_acceptance_required": true,
+  "archive_limit_bytes": 33554432,
+  "automatic_retry": false,
+  "python": "/usr/bin/python3",
+  "roles": {
+    "diagnose": {
+      "child_seconds": 45,
+      "h": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "nice": 15,
+        "timeout_seconds": 75
+      },
+      "outer_deadline_seconds": 50
+    },
+    "qualify": {
+      "child_seconds": 60,
+      "h": {
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 1073741824,
+        "nice": 15,
+        "timeout_seconds": 90
+      },
+      "outer_deadline_seconds": 65
+    }
+  },
+  "schema": "hepta.robust-margin.fixed-execution.v2",
+  "source_manifest": "db64134ed89dece1eda53f333fba23ebc555ad60533b94302b8c62569a647f22",
+  "source_root": "/home/qian-qi/work/ndu-frozen-gate-bound-29c21622-20261225/robust_margin_candidate_v2"
+}
