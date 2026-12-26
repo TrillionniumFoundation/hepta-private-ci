@@ -1,0 +1,33 @@
+# 两次增量审计与训练结果复算
+
+2026 年 12 月 25 日美东时间 21:01 左右再次核对两仓主线。[上一批](REFRESH.md)的 Hepta 签出为 5bb826a4，Chain 仍为 [660e56dd](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/660e56ddb933c9a30740599d86ea932d07dc6f5e)。每次按相同的 15 种后缀重读主线常规文件，并另验所有增量内容对象，包括范围外二进制文件。路径遍历、文件身份、声明检索和端到端执行是不同层次的证据。全路径计数不能推导每行语义都审过。
+
+| Hepta 版本 | 路径 | 范围内文件 | 范围内字节 | 相对前一行新增和修改 |
+|---|---:|---:|---:|---|
+| [5bb826a4](fresh.json) | 18,918 | 11,518 | 129,226,030 | 见前轮 |
+| [11384a64](latest.json) | 19,017 | 11,571 | 129,652,506 | 99 新增、2 修改，1,478,476 字节 |
+| [a7c1c3e0](v2_snapshot.json) | 19,055 | 11,592 | 129,775,369 | 38 新增、2 修改，498,184 字节 |
+
+三次 Hepta 更新都在研究目录，codex-rs 根树仍为 0cf15ef38da5904b6c2c99cb7488fc75324a4201。[实际宿主检查](../host/import_owner/README.md)的适用版本因此可以精确定位。不能据此认定主线已默认获得观察授权。Chain 此时仍有 41,872 条路径，按相同扫描规则复核 5,123 个文件共 75,525,027 字节。[311 个可见头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/98848e7ee978975a19d89abf49b29cb04f538065/qualification/trajectory-useful-learning/public_fit_heads.md)中，按旧基准去重最多 31 条异路径异内容，按 293 个头全量排除则真正新增至多 2 条。两种口径都凑不出新三组各 20 条合格样本。
+
+## 主线算法复算
+
+[首版](../budget159/README.md)匹配 96 项测试指标，两个选型都退回旧 E6。[主线 v2](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a7c1c3e01c1ed54afd3af60600190e291b610d8c/research/wsp_continuation_20261225_e044/ls159_v2)更换训练、选型、测试世界并在教师目标里给每次调用加价。本机从同一 E6 原归档重建，核对 17 份 Python 源码、训练和选型输入、二次型、10 份候选参数、选择与环境。拟合结束后才交付独立律文件。原始模型归档含两条律，进程内拆分不能证明组织上的独立保管。
+
+[复算器](../budget159/replay_v2.py)只在本机拟合完成且非计时字段通过后注入公开的原测试抽样。新回执按实际用时重新生成，校验原抽样对原锁的绑定与新评测对新锁的绑定。[结果](../budget159/reproduced_v2.json)匹配 168 个测试指标及 4,000 次配对重采样非计时字段。两种选中方案在 64 个世界都只调用一次并立即提交，每世界两个方案的收益分布完全一致，但完整状态图上的动作串仅 48 组相同。独立律的 J 从 −.26213 降到 −.29269。不能按调用减少直接记功。
+
+[本分支价格与访问加权](../budget159/pricing/README.md)使用首版 32 和 16 个世界，另抽 64 例。与主线 v2 的探索菜单、加权、世界和约束对照不同，不能合并分母。建议在汇报中分别保留两个失败结论和[结构压缩的正结果](../budget159/README.md)。
+
+## 宿主与算力
+
+[主线 Pocket4 汇总](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7c1c3e01c1ed54afd3af60600190e291b610d8c/research/wsp_continuation_20261225_e044/pocket4/pocket4_current_summary.json)记录美东 20:11 的状态，已完成 114 项，失败 2 项，在跑 0 项，暂停新训练。记录提到宿主内存压力和前向与训练所需窗口不匹配。当前段 43 次采集失败、报价为零，未刷新训练数据。该快照只反映记录时的特定适配器。本文实验来自当前独立 CPU 工作区，没有把历史设备或云任务认证为本轮运行。
+
+在研究根目录以包含指定提交的独立工作树核验。运行与原协议一致的 Python 3.12.16、NumPy 2.3.5、OpenBLAS 0.3.30，第二组输入是 v2 根目录和原 E6 归档，输出为新文件。
+
+```sh
+python -B -m recheck.latest "$MAIN_TREE" | cmp - recheck/latest.json
+python -B -m recheck.v2_snapshot "$MAIN_TREE" | cmp - recheck/v2_snapshot.json
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+python -B -m budget159.replay_v2 "$V2_PATH" "$E6_CHECKPOINT" "$NEW_RECEIPT"
+cmp budget159/reproduced_v2.json "$NEW_RECEIPT"
+```
