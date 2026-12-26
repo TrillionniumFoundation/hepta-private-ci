@@ -1,0 +1,78 @@
+{
+  "schema": "independent-static-review-v1",
+  "review_id": "paired_ndu_new_review_after_source_recovery_r2",
+  "decision": "PASS_WITH_SCOPE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "9401953172233b11358783d826fc36e927664786",
+  "source_pins": [
+    {
+      "name": "paired_ndu_bounds.py",
+      "path": "research/wsp_continuation_20261226_e044/root_theory/paired_ndu_bounds.py",
+      "blob": "174b64e04acbc2059432a5aa4a318651b808e41f",
+      "sha256": "82003bf018ff7f642ade536f0bf6cc1991bf528842dfcb244b96f3a1aa85bae4",
+      "bytes": 6848,
+      "exact_match_prior_snapshot": true
+    },
+    {
+      "name": "qualify_paired_ndu_bounds.py",
+      "path": "research/wsp_continuation_20261226_e044/root_theory/qualify_paired_ndu_bounds.py",
+      "blob": "fbe2338aa600e5fb09aba41f100a8464eb8fa206",
+      "sha256": "3aa49610b400a5b43551f3b845e5ddf0ed57952a5e0af4eb2146ac0a7dae31e2",
+      "bytes": 6453,
+      "exact_match_prior_snapshot": true
+    },
+    {
+      "name": "PAIRED_NDU_FINITE_SAMPLE.zh.md",
+      "path": "research/wsp_continuation_20261226_e044/root_theory/PAIRED_NDU_FINITE_SAMPLE.zh.md",
+      "blob": "92dc67a680ab07e6c250c5645d4b74d7885ad2e2",
+      "sha256": "97f863929391115c33b3913d2b5e24ed10479870dc73e6255ce0124e049ec342",
+      "bytes": 10053,
+      "exact_match_prior_snapshot": true
+    },
+    {
+      "name": "PAIRED_NDU_BOUNDS_PROTOCOL.json",
+      "path": "research/wsp_continuation_20261226_e044/root_theory/PAIRED_NDU_BOUNDS_PROTOCOL.json",
+      "blob": "f039e7cf3bac559b1b038446441e796dd663f56b",
+      "sha256": "84408459dca6d9be9852f1f471a3fd615304a0c48db80e2c9086395d3f2eeaea",
+      "bytes": 790,
+      "exact_match_prior_snapshot": true
+    },
+    {
+      "name": "PAIRED_NDU_BOUNDS_QUALIFICATION.json",
+      "path": "research/wsp_continuation_20261226_e044/root_theory/PAIRED_NDU_BOUNDS_QUALIFICATION.json",
+      "blob": "c2a4cd5181d28b8689ead8882c7a06eb198c7439",
+      "sha256": "c6fd9259ee4052d12f5bd2a46c6298dd8f85bf9d792df9f3b4895b599eb47504",
+      "bytes": 2717,
+      "exact_match_prior_snapshot": true
+    }
+  ],
+  "review_kind": "new read-only review of published immutable sources",
+  "lost_artifacts": {
+    "description": "Three previous paired-NDU review files were lost with the old temporary filesystem. This is a new receipt, not a recreation with their former identities.",
+    "old_hashes_reused": false
+  },
+  "review_execution": {
+    "qualification_runs": 0,
+    "checkpoint_reads": 0,
+    "actor_calls": 0,
+    "world_generations": 0,
+    "fit_calls": 0,
+    "native_calls": 0
+  },
+  "blockers": [],
+  "mathematical_checks": [
+    "sharp grid error beta*(1-alpha)*h and difference allowance +/-e",
+    "two-sided finite-family empirical Bernstein union factor log(4K/delta)",
+    "separable true D_ij=A_i-B_j and monotone minmax lower/maxmin upper",
+    "all-policy common-prefix coupling bound 24.06*q",
+    "rare-event example attains bound for p<=alpha"
+  ],
+  "boundaries": [
+    "Exact normalized finite Fraction PMFs; no treatment of outward endpoint mean/variance errors",
+    "Independent complete worlds are sampling units",
+    "Family, candidates, grid and contrasts must be fixed before held-out evaluation",
+    "Caller must include all grid pairs, laws and contrasts in K",
+    "Finite toy qualification does not establish coverage on E6 or policy improvement"
+  ],
+  "original_qualification_is_not_new_execution": true
+}

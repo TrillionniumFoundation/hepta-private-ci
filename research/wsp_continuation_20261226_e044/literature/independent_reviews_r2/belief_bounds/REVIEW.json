@@ -1,0 +1,60 @@
+{
+  "schema": "independent-static-review-v1",
+  "review_id": "belief_bounds_r2",
+  "decision": "PASS_WITH_SCOPE",
+  "review_kind": "source-only mathematical and functional audit",
+  "source_commit": "3f5116a5208b63a2a667ed5c6d0dd9f3820d0ab7",
+  "source_pins": [
+    {
+      "name": "BELIEF_PROTECTED_REPRESENTATION.zh.md",
+      "bytes": 6952,
+      "sha256": "41c969c0844780189ad20e26f10b2727ea82d2c4be88ab288d6744152679f6f7"
+    },
+    {
+      "name": "belief_edit_bounds.py",
+      "bytes": 2877,
+      "sha256": "fe036fc2b19b10ecf17725975ea2f9db584047c92a5e468dcfe002773581d3bc"
+    },
+    {
+      "name": "qualify_belief_edit_bounds.py",
+      "bytes": 7349,
+      "sha256": "615d3e04b0545e7a208ee6f75b8eb14382b7cf449cfc0351b665c036dd5a0cc2"
+    },
+    {
+      "name": "BELIEF_EDIT_BOUNDS_PROTOCOL.json",
+      "bytes": 1344,
+      "sha256": "751c1e49b4fd610424c29d54582aad9044e01e6e4fa0b4dd4b9eb4b47e39aa48"
+    }
+  ],
+  "blockers": [],
+  "verified_by_reading": [
+    "Taylor remainder coefficient 2/5 from global tanh second derivative bound",
+    "joint readout/representation cross term",
+    "sigmoid forward bound and clipping boundary",
+    "nonzero exact tangent counterexample",
+    "positive-series exp enclosure and reciprocal negative-input enclosure",
+    "72-case construction and declared negative controls"
+  ],
+  "review_execution": {
+    "qualification_runs": 0,
+    "checkpoint_reads": 0,
+    "actor_calls": 0,
+    "world_generations": 0,
+    "fit_calls": 0,
+    "native_calls": 0
+  },
+  "parent_first_qualification": {
+    "status": "reported separately by parent; not executed by this reviewer",
+    "path": "root_theory/belief_bounds_q1/RESULT.json",
+    "reported_exit_code": 0,
+    "reported_cpu_seconds": 0.040875815,
+    "reported_wall_seconds": 0.042461425,
+    "reported_rss_kib": 12032
+  },
+  "boundaries": [
+    "real-valued tanh/logit theorem, not a finite-state or F64 network irreducibility proof",
+    "oracle validates rational enclosures, not libm/BLAS/tanh/sigmoid implementation accuracy",
+    "finite anchor protection and first-order nullspace do not imply global exact protection",
+    "equal_or_opposite_pairs returns representative duplicate witnesses rather than all combinatorial pairs"
+  ]
+}
