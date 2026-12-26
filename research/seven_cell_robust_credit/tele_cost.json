@@ -1,0 +1,215 @@
+{
+  "code": {
+    "tele_B.json": "3d015fb156c646c4d0fbe92c2bb2a0948650d6610bfed83e6aac418c217ca761",
+    "tele_C.json": "048aaf3cf0160c96ad7afdd9d88a73f277646589fb666bbdd2a7aa4b08665033",
+    "tele_checks.json": "28fa83543220f9faf41c7db3bbcd9e5c3cb2c605caedf43b7a9ef292fef2bf11",
+    "tele_cost.py": "c9c924e217ad0cbbc1588a382f0eda253c463d2a49c578c8cf847c722725fd16",
+    "tele_dev.json": "5b55c319d099d0c59aaddf48315980b568a44a41ce5d007039705dfdd009b7ae",
+    "tele_driver.py": "ff1921072fc0e48df9664eb6a91d9143b6a1f5e6e97735a58b21b4fc972117b7",
+    "tele_fit.py": "a5142313facf9147818af1bb745505e8ed3b05355f45f7fdc375f2e6ebd075ed",
+    "tele_score.py": "c8eb1a096e30a87be687cde8b54b73e7e8d2f433829fdbce961bb3c558827395"
+  },
+  "groups": {
+    "B": {
+      "costs": {
+        "all": {
+          "cost": 255680,
+          "hit": 543,
+          "net": 5174320,
+          "read": 2971,
+          "write": 256
+        },
+        "device": {
+          "cost": 139392,
+          "hit": 543,
+          "net": 5290608,
+          "read": 2170,
+          "write": 2
+        },
+        "line": {
+          "cost": 139200,
+          "hit": 543,
+          "net": 5290800,
+          "read": 2171,
+          "write": 1
+        },
+        "mixed": {
+          "cost": 139328,
+          "hit": 543,
+          "net": 5290672,
+          "read": 2173,
+          "write": 1
+        },
+        "passive": {
+          "cost": 139008,
+          "hit": 542,
+          "net": 5280992,
+          "read": 2172,
+          "write": 0
+        },
+        "table": {
+          "cost": 255680,
+          "hit": 470,
+          "net": 4444320,
+          "read": 2971,
+          "write": 256
+        }
+      },
+      "counters": {
+        "clairvoyant_cost": 139072,
+        "expired": 2,
+        "hidden_lock": 2,
+        "service": 6
+      },
+      "limits": {
+        "after": {
+          "collisions": 0,
+          "maximum": 543,
+          "states": 23
+        },
+        "before": {
+          "collisions": 0,
+          "maximum": 543,
+          "states": 23
+        }
+      },
+      "n": 543,
+      "service_inputs": "ae8cc28c74abe3801f182aea177ff7e3b7d2dbf81814a0ac38b9e4a47fce63cd",
+      "stream": "1aa6da0fe59aa6c633c46e462e345da6c8aa8158757281dbadcf113bcb9b95e4"
+    },
+    "C": {
+      "costs": {
+        "all": {
+          "cost": 751360,
+          "hit": 1628,
+          "net": 15528640,
+          "read": 8860,
+          "write": 720
+        },
+        "device": {
+          "cost": 418176,
+          "hit": 1628,
+          "net": 15861824,
+          "read": 6510,
+          "write": 6
+        },
+        "line": {
+          "cost": 417664,
+          "hit": 1628,
+          "net": 15862336,
+          "read": 6510,
+          "write": 4
+        },
+        "mixed": {
+          "cost": 417792,
+          "hit": 1628,
+          "net": 15862208,
+          "read": 6512,
+          "write": 4
+        },
+        "passive": {
+          "cost": 416768,
+          "hit": 1626,
+          "net": 15843232,
+          "read": 6512,
+          "write": 0
+        },
+        "table": {
+          "cost": 751360,
+          "hit": 1455,
+          "net": 13798640,
+          "read": 8860,
+          "write": 720
+        }
+      },
+      "counters": {
+        "clairvoyant_cost": 417216,
+        "expired": 6,
+        "hidden_lock": 2,
+        "service": 12
+      },
+      "limits": {
+        "after": {
+          "collisions": 0,
+          "maximum": 1628,
+          "states": 26
+        },
+        "before": {
+          "collisions": 1,
+          "maximum": 1627,
+          "states": 25
+        }
+      },
+      "n": 1628,
+      "service_inputs": "369429de22760e98d5102b7b38d7f8e40708fac5f47b55f14a7e8ac0da1b2357",
+      "stream": "175734cd9cff36402665d507240529a015574c52979bdd3ec9d2c0455c78fdf1"
+    },
+    "dev": {
+      "costs": {
+        "all": {
+          "cost": 16640,
+          "hit": 40,
+          "net": 383360,
+          "read": 212,
+          "write": 12
+        },
+        "device": {
+          "cost": 10752,
+          "hit": 40,
+          "net": 389248,
+          "read": 144,
+          "write": 6
+        },
+        "line": {
+          "cost": 10496,
+          "hit": 40,
+          "net": 389504,
+          "read": 156,
+          "write": 2
+        },
+        "mixed": {
+          "cost": 9984,
+          "hit": 40,
+          "net": 390016,
+          "read": 148,
+          "write": 2
+        },
+        "passive": {
+          "cost": 10240,
+          "hit": 39,
+          "net": 379760,
+          "read": 160,
+          "write": 0
+        },
+        "table": {
+          "cost": 16640,
+          "hit": 35,
+          "net": 333360,
+          "read": 212,
+          "write": 12
+        }
+      },
+      "counters": {
+        "clairvoyant_cost": 9600,
+        "expired": 6,
+        "hidden_lock": 4,
+        "service": 15
+      },
+      "limits": {
+        "after": {
+          "collisions": 0,
+          "maximum": 40,
+          "states": 20
+        },
+        "before": {
+          "collisions": 0,
+          "maximum": 40,
+          "states": 19
+        }
+      },
+      "n": 40,
+      "service_inputs": "6e1ececad45f86ec75bbc6489d6517d261154ce35ce951f20f5a605f6abfcf3b",
+      "stream": "03018a05aa389a2e14460f329733d10b6c570f87b1666b862533ed8f59c8c1af"
+    }
+  }
+}
