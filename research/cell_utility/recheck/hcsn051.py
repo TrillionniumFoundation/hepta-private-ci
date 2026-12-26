@@ -14,14 +14,14 @@ HERE = Path(__file__).parent
 PARTS = ["codex-rs/"+k for k in ("Cargo.toml","hepta-neuron","hepta-types","hepta-infer-core")]
 
 
-def inventory(repo):
+def inventory(repo,rev=REV,targets="trace|point"):
     git = ["git","--no-lazy-fetch","-C",str(repo)]
-    files = subprocess.check_output([*git,"ls-tree","-rz",REV,"--",*PARTS])
+    files = subprocess.check_output([*git,"ls-tree","-rz",rev,"--",*PARTS])
     for row in files.split(b"\0")[:-1]:
         obj,path = row.decode().split("\t",1)
         mode,kind,oid = obj.split()
         if ((path.endswith(".rs") and "/src/" in path) or path.endswith("Cargo.toml") or
-                re.fullmatch(r"codex-rs/hepta-neuron/(?:fixtures/hcsn-pen-phase.*bin|tests/hcsn_pen_(?:trace|point)\.rs)",path)):
+                re.fullmatch(rf"codex-rs/hepta-neuron/(?:fixtures/hcsn-pen-phase.*bin|tests/hcsn_pen_(?:{targets})\.rs)",path)):
             require(kind=="blob" and mode in {"100644","100755"} and ".." not in Path(path).parts,"ordinary file")
             yield path,subprocess.check_output([*git,"cat-file","blob",oid])
 
