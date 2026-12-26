@@ -388,3 +388,181 @@
         "0",
         "0",
         "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 23,
+      "note": "zero arithmetic coordinate; no authority to call a free real decoder"
+    },
+    {
+      "id": "B06",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "0",
+        "0",
+        "4294967295",
+        "4294967295",
+        "0"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 23,
+      "note": "maximum bounded exact resource boundary"
+    },
+    {
+      "id": "B07",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "0",
+        "0",
+        "4294967295",
+        "4294967295",
+        "1"
+      ],
+      "expected_return_u64_decimal": "3",
+      "expected_reference_vm_ticks": 23,
+      "note": "checked sum exceeds remaining without overflowing u64"
+    },
+    {
+      "id": "B08",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "4294967295",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 23,
+      "note": "fully spent coordinate with zero declared new need"
+    },
+    {
+      "id": "B09",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "4294967295",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "2",
+      "expected_reference_vm_ticks": 20,
+      "note": "held unit violates conservation"
+    },
+    {
+      "id": "B10",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "4294967295",
+        "4294967295",
+        "4294967295",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "2",
+      "expected_reference_vm_ticks": 20,
+      "note": "three bounded words still fail conservation"
+    },
+    {
+      "id": "B11",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967296",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 16,
+      "note": "limit outside profile"
+    },
+    {
+      "id": "B12",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 16,
+      "note": "used outside profile"
+    },
+    {
+      "id": "B13",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 16,
+      "note": "held outside profile"
+    },
+    {
+      "id": "B14",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 16,
+      "note": "remaining outside profile"
+    },
+    {
+      "id": "B15",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "0",
+        "0",
+        "4294967295",
+        "18446744073709551615",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 16,
+      "note": "cost outside profile"
+    },
+    {
+      "id": "B16",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "4294967295",
+        "0",
+        "0",
+        "4294967295",
+        "0",
+        "18446744073709551615"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 16,
+      "note": "reserve outside profile"
+    }
+  ],
+  "expected_call_count": 40,
+  "expected_native_calls": 40,
+  "expected_reference_calls": 40,
+  "actual": null
+}

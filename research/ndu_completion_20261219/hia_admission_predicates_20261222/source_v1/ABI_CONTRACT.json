@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.ndu.hia-bounded-admission-abi.v1",
+  "status": "source_only",
+  "task": "finite-sampling arithmetic projection",
+  "language": {
+    "text": "hia-asm.v1",
+    "core": "hepta.hia.program.v6"
+  },
+  "native_target": {
+    "triple": "x86_64-linux-gnu",
+    "abi": "SysV AMD64",
+    "actual_installation": null,
+    "selected_producer": null,
+    "compiler_profile": null,
+    "target_profile": null,
+    "validation_profile": null
+  },
+  "strict_encoding": {
+    "argument_words": "canonical unsigned decimal strings in the frozen case plan; exact u64 parse at the existing boundary",
+    "forbidden": [
+      "Number round-trip for arbitrary u64",
+      "negative-to-u64 wrapping",
+      "float coercion",
+      "argument truncation",
+      "missing or extra arguments"
+    ],
+    "return": "one exact u64; statuses are ordinary values, not traps"
+  },
+  "components": [
+    {
+      "source": {
+        "file": "ndu_s7_risk_row.hiaasm",
+        "bytes": 2002,
+        "sha256": "c79d52a73ac1853bd5262ceaae871637d2a63d3116ee183bbe7e4c6483d50069",
+        "lines": 51
+      },
+      "module": "ndu_s7_risk_row_v1",
+      "export": "ndu_s7_risk_row",
+      "parameters": [
+        "n:u64",
+        "n0:u64",
+        "n1:u64",
+        "n2:u64"
+      ],
+      "return_type": "u64",
+      "effects": [
+        "trap"
+      ],
+      "fixed_profile": {
+        "atoms": [
+          "a0",
+          "a1",
+          "a2"
+        ],
+        "alphabet_complete_required": true,
+        "zeros_retained": true,
+        "k": 3,
+        "q": 8,
+        "beta": {
+          "num": "1",
+          "den": "16"
+        },
+        "delta_per_row": {
+          "num": "1",
+          "den": "256"
+        },
+        "conditional_capital": [
+          {
+            "num": "-1",
+            "den": "16"
+          },
+          {
+            "num": "7",
+            "den": "16"
+          },
+          {
+            "num": "0",
+            "den": "1"
+          }
+        ],
+        "parent_capital": {
+          "num": "0",
+          "den": "1"
+        },
+        "span": {
+          "num": "1",
+          "den": "2"
+        },
+        "total_tv_radius": {
+          "num": "1",
+          "den": "16"
+        },
+        "risk_buffer": {
+          "num": "1",
+          "den": "32"
+        },
+        "confidence_check": "20*n >= 19712 iff n >= 986",
+        "risk_check": "2*n0 >= 14*n1+n"
+      },
+      "domain_upper_u64_decimal": "4294967295",
+      "return_status_priority": [
+        {
+          "code": "1",
+          "meaning": "n is zero/out of domain or any count exceeds n"
+        },
+        {
+          "code": "2",
+          "meaning": "counts do not sum to n"
+        },
+        {
+          "code": "3",
+          "meaning": "conservative S7 fails"
+        },
+        {
+          "code": "4",
+          "meaning": "fixed conditional-risk upper bound exceeds zero"
+        },
+        {
+          "code": "0",
+          "meaning": "this row's supplied arithmetic passes"
+        }
+      ],
+      "guarantee": "For typed u64 arguments the source guards precede all adds and every path returns the specified status without mathematical overflow.",
+      "does_not_verify": [
+        "iid conditional sampling",
+        "true structural support or tuple provenance",
+        "risk capital semantics",
+        "absence of extra representation TV",
+        "other conditional risk columns",
+        "confidence allocation across a changing catalog"
+      ]
+    },
+    {
+      "source": {
+        "file": "ndu_budget_coordinate.hiaasm",
+        "bytes": 1708,
+        "sha256": "f6f2afb603ff194758c6bfd553bc03b6986b51a44ba5eb5a7dbd3276507d28ed",
+        "lines": 39
+      },
+      "module": "ndu_budget_coordinate_v1",
+      "export": "ndu_budget_coordinate",
+      "parameters": [
+        "limit:u64",
+        "used:u64",
+        "held:u64",
