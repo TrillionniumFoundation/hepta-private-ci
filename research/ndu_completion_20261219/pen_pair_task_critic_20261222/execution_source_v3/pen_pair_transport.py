@@ -121,3 +121,50 @@ class Shards:
         bio.require(not self.closed and type(chunk) is bytes and
                     len(chunk)<=65536 and self.raw_bytes+len(chunk)<=self.limit,"bounded_owner_chunk")
         self.raw_bytes+=len(chunk); self.raw_sha.update(chunk); self.pending.extend(chunk)
+        try:
+            while b"\n" in self.pending:
+                k=self.pending.index(10)+1
+                bio.require(k<=ROW_CAP,"bounded_native_line")
+                raw=bytes(self.pending[:k])
+                row=json.loads(raw)
+                bio.require(self.footer is None,"nothing_after_native_footer")
+                if row.get("schema")=="hepta.pen-pair.native-complete.v1":
+                    bio.require(self.count==self.expected and row["records"]==self.expected and
+                        row["phase"]==self.phase and row["request_sha256"]==self.request_sha,
+                        "complete_fixed_stream_footer")
+                    self.footer,self.footer_raw=row,raw
+                    del self.pending[:k]
+                    continue
+                bio.require(row.get("schema")=="hepta.pen-pair.native-row.v1" and
+                    row["phase"]==self.phase and self.count<self.expected,"fixed_native_row")
+                bio.require(row["index"]==(self.count if self.phase=="teacher" else self.count//4)
+                    and (self.phase=="teacher" or row["arm"]==self.count%4),"fixed_dataset_row_order")
+                # Keep raw bytes even if semantic acceptance rejects this actual row.
+                self.callback(row)
+                self.shard.extend(raw); del self.pending[:k]; self.count+=1
+                if self.count%self.per_shard==0:
+                    name=f"{self.phase}_{len(self.files):02}.jsonl"
+                    p=save(SCIENCE_ROOT,name,bytes(self.shard),self.per_shard*ROW_CAP,
+                           self.deadline,self.work)
+                    self.files.append(dict(name=name,pin=p)); self.shard.clear()
+            bio.require(len(self.pending)<ROW_CAP,"unfinished_native_line_bound")
+        except BaseException as exc:
+            self.failure=self.failure or dict(type=type(exc).__name__,message=str(exc))
+            raise
+    def finish(self):
+        bio.require(self.footer is not None and not self.pending and not self.shard and
+            self.count==self.expected and len(self.files)==self.expected//self.per_shard,
+            "whole_native_stream_complete")
+        self.finished=True
+    def close(self):
+        if self.closed: return
+        self.closed=True
+        if not self.finished and (self.shard or self.pending):
+            raw=bytes(self.shard)+bytes(self.pending)
+            save(SCIENCE_ROOT,"FAILED_STREAM.bin",raw,3*1024**2,self.final_deadline,self.work)
+    def record(self):
+        return dict(phase=self.phase,records=self.count,files=self.files,
+            footer=self.footer,footer_raw_hex=None if self.footer_raw is None else self.footer_raw.hex(),
+            delivered_stdout_pin=dict(bytes=self.raw_bytes,sha256=self.raw_sha.hexdigest()),
+            complete=self.finished,first_error=self.failure,
+            post_failure_owner_drain_may_not_be_delivered=True)
