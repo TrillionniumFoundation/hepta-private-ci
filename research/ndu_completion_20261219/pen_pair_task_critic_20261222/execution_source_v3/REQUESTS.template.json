@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.pen-pair.requests.v1",
+  "actual": null,
+  "source_freeze": {
+    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/SOURCE_FREEZE.json",
+    "blob_sha": "d0dc3b1d68791c7db93c9ef832eb80ecf56d10d3",
+    "bytes": 4511,
+    "sha256": "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
+    "lines": 130,
+    "full_readback": true
+  },
+  "requests": {
+    "build": {
+      "dispatch_ready": false,
+      "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+      "template": {
+        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/AUTH_build.template.json",
+        "blob_sha": "98764d188c37c85ba4e76664541d05b3da7a3525",
+        "bytes": 994,
+        "sha256": "d7fd5b7af45ab11f7b47998440e44b02d938108f2be0f648c706ea04a2f92abc",
+        "lines": 34,
+        "full_readback": true
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/run_pen_pair.py",
+          "--phase",
+          "build",
+          "--source-freeze-sha256",
+          "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
+          "--authority-sha256",
+          "ROOT_APPROVED_AUTH_SHA256"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+        "env": {
+          "LANG": "C.UTF-8",
+          "LC_ALL": "C.UTF-8"
+        },
+        "idempotency_key": "ndu-pen-pair-compile-282018167c22-v3",

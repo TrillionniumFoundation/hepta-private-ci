@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.pen-pair.stage-authority.v1",
+  "approved": false,
+  "phase": "science",
+  "source_freeze": {
+    "bytes": 4511,
+    "sha256": "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb"
+  },
+  "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2",
+  "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2",
+  "limits": {
+    "H_seconds": 600,
+    "work_seconds": 480,
+    "final_seconds": 540,
+    "memory_bytes": 2147483648,
+    "cpu_percent": 100
+  },
+  "source_publication": null,
+  "prerequisites": {
+    "data_H": {
+      "job_id": "1a2b13457a7-d253-2d53f",
+      "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "compile_H": {
+      "job_id": null,
+      "request_digest": null,
+      "exit_code": null,
+      "complete": null,
+      "durable": null,
+      "terminal_confirmed": null,
+      "stdout_eof": null,
+      "stderr_eof": null,
+      "cancelled": null,
+      "timed_out": null
+    }
+  },
+  "inputs": {
+    "compile_result": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/RESULT.json",
+      "pin": null
+    },
+    "compile_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/MANIFEST.json",
+      "pin": null
+    },
+    "data_manifest": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+      "pin": {
+        "bytes": 678,
+        "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75"
+      }
+    },
+    "model": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/workspace/codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "pin": {
+        "bytes": 10664,
+        "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+      }
+    },
+    "binary": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/inference",
+      "pin": null
+    }
+  }
+}
