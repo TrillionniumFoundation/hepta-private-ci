@@ -293,3 +293,300 @@ pub async fn run(
         tasks.spawn_required(
             "authbus-relay",
             crate::authbus_dispatch::run(Arc::clone(&state), cancellation.clone()),
+        )?;
+        if let Some(owner) = plasticity_runtime {
+            tasks.spawn_required(
+                "plasticity-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        spawn_neuron_runtime(
+            &mut tasks, neuron_runtime, Arc::clone(&state), cancellation.clone(),
+        )?;
+        if let Some(owner) = shared_terminal_runtime {
+            tasks.spawn_required(
+                "shared-terminal-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        spawn_automation_service(
+            &mut tasks,
+            automation_store,
+            Arc::clone(&state),
+            identity,
+            cancellation.clone(),
+        )
+        .await?;
+        Ok(())
+    }
+    .await;
+    if let Err(error) = startup {
+        tasks.shutdown().await;
+        return Err(error);
+    }
+    tasks
+        .run_until(async move {
+            shutdown_signal().await?;
+            // Keep control and owner reconciliation alive throughout drain.
+            drain_runtime(state).await
+        })
+        .await
+}
+
+/// The production startup and its behavior tests use this same task insertion.
+pub(crate) fn spawn_neuron_runtime(
+    tasks: &mut RuntimeTasks,
+    bootstrap: Option<crate::AgentdNeuronRuntimeBootstrapV1>,
+    state: Arc<AgentdState>,
+    cancellation: CancellationToken,
+) -> Result<(), AgentdError> {
+    if let Some(bootstrap) = bootstrap {
+        bootstrap.require_identity(state.identity())?;
+        tasks.spawn_required("neuron-owner", bootstrap.run(state, cancellation))?;
+    }
+    Ok(())
+}
+
+fn require_cognitive_retrieval_context_for_mode(
+    mode: CognitiveRetrievalMode,
+    configured: bool,
+) -> Result<(), AgentdError> {
+    match (mode, configured) {
+        (CognitiveRetrievalMode::Compatibility, false)
+        | (CognitiveRetrievalMode::HnmfRequired, true) => Ok(()),
+        (CognitiveRetrievalMode::Compatibility, true) => Err(AgentdError::Invalid(
+            "compatibility retrieval profile forbids an HNMF current context; select HnmfRequired explicitly"
+                .to_string(),
+        )),
+        (CognitiveRetrievalMode::HnmfRequired, false) => Err(AgentdError::Invalid(
+            "HNMF-required retrieval profile requires a current authenticated retrieval context"
+                .to_string(),
+        )),
+    }
+}
+
+#[cfg(feature = "production-cognitive-write")]
+fn require_cognitive_runtime_for_profile(
+    runtime: CognitiveRuntime,
+) -> Result<CognitiveRuntime, AgentdError> {
+    if runtime.available_store().is_some() {
+        Ok(runtime)
+    } else {
+        Err(AgentdError::CognitiveWriteRuntimeUnavailable)
+    }
+}
+
+#[cfg(not(feature = "production-cognitive-write"))]
+fn require_cognitive_runtime_for_profile(
+    runtime: CognitiveRuntime,
+) -> Result<CognitiveRuntime, AgentdError> {
+    if runtime.available_store().is_some() {
+        Ok(runtime)
+    } else {
+        Err(AgentdError::Protocol(
+            "critical cognitive owner unavailable".to_string(),
+        ))
+    }
+}
+
+async fn open_automation_store_after_generation_fence<Open, OpenFuture>(
+    state: &AgentdState,
+    open: Open,
+) -> Result<Option<AutomationStore>, AgentdError>
+where
+    Open: FnOnce() -> OpenFuture,
+    OpenFuture: Future<Output = Result<AutomationStore, codex_hepta_automation::AutomationError>>,
+{
+    state.refresh_generation()?;
+    let opened = open().await;
+    state.refresh_generation()?;
+    match opened {
+        Ok(store) => Ok(Some(store)),
+        Err(AutomationError::Unavailable | AutomationError::Corrupt) => Ok(None),
+        Err(error) => Err(error.into()),
+    }
+}
+
+async fn attach_federation_after_generation_fence(
+    state: &AgentdState,
+    runtime: CognitiveRuntime,
+    owner_layouts: Vec<codex_hepta_paths::HeptaAgentLayout>,
+) -> Result<CognitiveRuntime, AgentdError> {
+    if runtime.available_store().is_none() || owner_layouts.is_empty() {
+        return Ok(runtime);
+    }
+    state.refresh_generation()?;
+    let runtime = runtime.with_federation_sources(state.identity().agent_id.clone(), owner_layouts);
+    // Physical federation reads rediscover current grants. Fence the fleet
+    // generation on both sides of composition without freezing a reader set.
+    state.refresh_generation()?;
+    Ok(runtime)
+}
+
+async fn open_cognitive_runtime_after_generation_fence<Open, OpenFuture>(
+    state: &AgentdState,
+    open: Open,
+) -> Result<CognitiveRuntime, AgentdError>
+where
+    Open: FnOnce() -> OpenFuture,
+    OpenFuture: Future<Output = Result<CognitiveStore, codex_hepta_memory::CognitiveStoreError>>,
+{
+    state.refresh_generation()?;
+    let cognitive_runtime = CognitiveRuntime::from_open_result(open().await);
+    // Opening and migrating the store is bounded durable work. Fence again
+    // before binding control or starting App Server so a generation change
+    // concurrent with that work cannot reach a serving runtime.
+    state.refresh_generation()?;
+    Ok(cognitive_runtime)
+}
+
+async fn run_production_operation_reconciler(
+    host: Arc<crate::AgentdProductionWriterHost>,
+    interval: Duration,
+    cancellation: CancellationToken,
+) -> Result<(), AgentdError> {
+    loop {
+        // Reconcile immediately after startup/restart, then at a bounded
+        // cadence. Agentd never dispatches from this recovery loop.
+        host.reconcile(256).await?;
+        tokio::select! {
+            _ = cancellation.cancelled() => return Ok(()),
+            _ = tokio::time::sleep(interval) => {}
+        }
+    }
+}
+
+async fn monitor_runtime(
+    state: Arc<AgentdState>,
+    cancellation: CancellationToken,
+) -> Result<(), AgentdError> {
+    let mut app_server_ready = false;
+    loop {
+        if state.is_fenced()? {
+            return Err(AgentdError::GenerationFenced(
+                "agentd runtime was fenced by an owner or generation violation".to_string(),
+            ));
+        }
+        if let Err(error) = state.refresh_generation() {
+            state.mark_fenced();
+            return Err(error);
+        }
+        state.expire_run_deadlines()?;
+        if !app_server_ready {
+            let observation = tokio::select! {
+                () = cancellation.cancelled() => return Ok(()),
+                observation = probe_app_server(state.identity()) => observation,
+            };
+            match observation {
+                Ok(()) => {
+                    state.mark_app_server_ready()?;
+                    if let Some(host) = state.objective_runtime.get() {
+                        host.reconcile(
+                            &state,
+                            state.current_generation()?,
+                            crate::authbus_ingress::now_ms()?,
+                        )?;
+                    }
+                    app_server_ready = true;
+                }
+                Err(error @ AgentdError::GenerationFenced(_)) => {
+                    state.mark_fenced();
+                    return Err(error);
+                }
+                Err(_not_ready) => {}
+            }
+        }
+        tokio::select! {
+            () = cancellation.cancelled() => return Ok(()),
+            () = tokio::time::sleep(GENERATION_POLL_INTERVAL) => {}
+        }
+    }
+}
+
+async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> {
+    let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;
+    let client = timeout(
+        APP_SERVER_PROBE_TIMEOUT,
+        RemoteAppServerClient::connect(RemoteAppServerConnectArgs {
+            endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
+            client_name: "hepta-agentd-readiness".to_string(),
+            client_version: env!("CARGO_PKG_VERSION").to_string(),
+            experimental_api: false,
+            mcp_server_openai_form_elicitation: false,
+            opt_out_notification_methods: Vec::new(),
+            channel_capacity: 8,
+        }),
+    )
+    .await
+    .map_err(|_| AgentdError::Protocol("App Server readiness probe timed out".to_string()))??;
+    let expected_home = identity.home_root.to_string_lossy();
+    if client.codex_home() != Some(expected_home.as_ref()) {
+        let actual = client.codex_home().unwrap_or("<missing>").to_string();
+        let _ = client.shutdown().await;
+        return Err(AgentdError::GenerationFenced(format!(
+            "App Server home {actual} does not match agent home {expected_home}"
+        )));
+    }
+    client.shutdown().await?;
+    Ok(())
+}
+
+async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
+    state.mark_draining()?;
+    let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
+    loop {
+        state.expire_run_deadlines()?;
+        if state.active_run_count()? == 0 {
+            return Ok(());
+        }
+        if Instant::now() >= drain_deadline {
+            break;
+        }
+        sleep(RUN_DRAIN_POLL_INTERVAL).await;
+    }
+
+    state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
+    let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
+    loop {
+        if state.unresolved_run_count()? == 0 {
+            return Ok(());
+        }
+        if Instant::now() >= reconcile_deadline {
+            break;
+        }
+        sleep(RUN_DRAIN_POLL_INTERVAL).await;
+    }
+
+    let unresolved = state.unresolved_run_count()?;
+    if unresolved == 0 {
+        Ok(())
+    } else {
+        Err(AgentdError::Protocol(format!(
+            "agentd shutdown left {unresolved} indeterminate run(s); owner recovery is required"
+        )))
+    }
+}
+
+#[cfg(unix)]
+async fn shutdown_signal() -> Result<(), AgentdError> {
+    let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
+    let mut interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
+    tokio::select! {
+        signal = terminate.recv() => signal.ok_or_else(|| {
+            AgentdError::Protocol("SIGTERM listener closed before receiving a signal".to_string())
+        })?,
+        signal = interrupt.recv() => signal.ok_or_else(|| {
+            AgentdError::Protocol("SIGINT listener closed before receiving a signal".to_string())
+        })?,
+    }
+    Ok(())
+}
+
+#[cfg(not(unix))]
+async fn shutdown_signal() -> Result<(), AgentdError> {
+    tokio::signal::ctrl_c().await.map_err(Into::into)
+}
+
+#[cfg(test)]
+#[path = "runtime_tests.rs"]
+mod tests;
