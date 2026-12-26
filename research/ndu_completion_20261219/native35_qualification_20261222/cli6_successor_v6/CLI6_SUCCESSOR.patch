@@ -1,0 +1,215 @@
+--- a/run_native35.py
++++ b/run_native35.py
+@@ -1,4 +1,4 @@
+-"""Native35 resume with measured growth headroom; original unit29 and separate CLI6."""
++"""CLI6-only successor: retained unit29, short owned TMPDIR, six exact Owner processes."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -9,14 +9,17 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5")
++SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+ UNIT_OUTPUT = ROOT / "unit29_v5"
+-CLI_OUTPUT = ROOT / "cli6_v5"
++CLI_OUTPUT = ROOT / "cli6_v6"
++FAILED_CLI_OUTPUT = ROOT / "cli6_v5"
++V5_FREEZE_SHA256 = "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
++SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
+ FAILED_OUTPUT = ROOT / "unit29_v3"
+ V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
+ C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
+@@ -94,25 +97,29 @@
+     "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v3/SOURCE_TREE.json": {
+         "bytes": 1788354,
+         "sha256": "37d0a16d92bdd721b94019d41443c37407d188c51b548f34c37c5320493a951f"
+-    }
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/RESULT.json": {"bytes":1383931,"sha256":"c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.stdout.bin": {"bytes":3984,"sha256":"ddd259e50ee05968d9ac83143d26800d28418f03a489a371ccf5b06b56fcd271"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.receipt.json": {"bytes":25966,"sha256":"480ff6ca2813331b4f81f9ad7f7e5fa2ba041b669bb7f96ba2a82395af153e46"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.argv.json": {"bytes":654,"sha256":"caf3d210be724dfe6156692ac7bb372ae6cf8bb35a22cc83d0f16e4d5a523681"}
+ }
+ RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
+                  "native35_proc.py", "owned_command.py", "SOURCE_TARGET_MAP.json",
+-                 "SOURCE_CANDIDATES.json", "TEST_PLAN.json"}
++                 "SOURCE_CANDIDATES.json", "TEST_PLAN.json", "native_cli6.py"}
+ OLD_MODULES = ("byte_inputs", "build_profile", "worker_checks", "worker_inputs", "cargo_disk")
+-NEW_MODULES = ("owned_command", "native35_install", "native35_tests", "native35_disk", "native35_proc")
++NEW_MODULES = ("owned_command", "native35_install", "native35_tests", "native35_disk", "native35_proc", "native_cli6")
+ START = time.monotonic()
+ STAGE = sys.argv[2] if len(sys.argv) == 7 and sys.argv[1] == "--stage" else ""
+ WORK = START + (1680 if STAGE == "unit29" else 540)
+ FINAL = START + (1760 if STAGE == "unit29" else 580)
+ OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
+-AUTH_PATH = ROOT / "transport_v5" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_cli6_v6" / ("AUTH." + STAGE + ".json")
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ BOOT_SEEN = {}
+ META_WRITTEN = 0
+ OUTPUT_CREATED = False
+ LAST_RESULT = None
+-bio = checks = build_profile = inputs = install = tests = disk = proc = None
++bio = checks = build_profile = inputs = install = tests = disk = proc = cli = None
+ def need(ok, rule):
+     if not ok:
+         raise RuntimeError(rule)
+@@ -324,10 +331,77 @@
+         "complete_current_tree_and_backup_rechecks_required": True}
+ 
+ 
++def retained_cli6_failure(raw, unit, authorization):
++    failed = json.loads(raw[str(FAILED_CLI_OUTPUT / "RESULT.json")])
++    need(failed["schema"] == "hepta.native35.stage.v1" and failed["stage"] == "cli6" and
++         failed["passed"] is False and failed["passed_cases"] == 0 and
++         failed["first_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"} and
++         failed["source_freeze_sha256"] == V5_FREEZE_SHA256 and
++         failed["inputs_before"] == failed["inputs_after"] and
++         failed["source_before"] == failed["source_after"] and
++         failed["cleanup_errors"] == failed["python_cleanup"] == [] and
++         failed["phases"] == {"admission": "completed", "install": "not_run",
++                              "compile": "not_run", "tests": "incomplete"} and
++         failed["Cargo_calls"] == 0 and failed["actual_owner_attempts"] == 2 and
++         failed["unit29_parent"] == authorization and failed["artifacts"] == unit["artifacts"] and
++         failed["source_tree_manifest"] == authorization["tree"] and failed["tree_after_complete"] is True and
++         failed["CLI_AppServer_fixed_tests_passed"] is None,
++         "retained_actual_cli6_v5_failure_without_source_or_compiler_mutation")
++    seen = failed["tests"]
++    expected = tests.GROUPS["worker_original_cli3"]["names"]
++    need(seen["stage"] == "cli6" and seen["passed"] is False and seen["after_errors"] == [] and
++         set(seen["groups"]) == {"worker_original_cli3"} and
++         seen["artifact_before"] == seen["artifact_after"] == unit["tests"]["artifact_after"] and
++         seen["CLI_before"] == seen["CLI_after"] ==
++             {k: tests.CLI[k] for k in ("bytes", "sha256")},
++         "same_failed_cli6_artifacts_and_exact_cli")
++    group = seen["groups"]["worker_original_cli3"]
++    need(group["list_status"] == "completed" and group["run_status"] == "incomplete" and
++         sorted(group["listed_names"]) == sorted(expected) and
++         sorted(group["actual_names"]) == sorted(expected) and not group["passed_names"] and
++         group["cases"] == {n: "failed" for n in expected} and
++         [c["name"] for c in failed["commands"]] ==
++             ["worker_original_cli3_list", "worker_original_cli3_run"],
++         "original_three_failed_and_other_three_unattempted")
++    closed_command(failed["commands"][0])
++    command = failed["commands"][1]
++    receipt = json.loads(raw[str(FAILED_CLI_OUTPUT / "commands/worker_original_cli3_run.receipt.json")])
++    argv = json.loads(raw[str(FAILED_CLI_OUTPUT / "commands/worker_original_cli3_run.argv.json")])
++    need(command["complete"] is False and command["expected_exit"] == 0 and
++         command["validation_error"] == {"type": "RuntimeError", "message": "actual_expected_exit"} and
++         receipt == command["receipt"] and receipt["returncode"] == 101 and receipt["passed"] is False and
++         receipt["first_error"] == {"type": "RuntimeError", "message": "child_exit_nonzero"} and
++         receipt["cleanup_error"] is None and
++         all(receipt[k] is True for k in
++             ("started", "wait_returned", "waitpid_ECHILD", "process_group_absent")) and
++         receipt["eof"] == {"stdout": True, "stderr": True} and
++         command["receipt_pin"] == EXTERNAL[str(FAILED_CLI_OUTPUT /
++             "commands/worker_original_cli3_run.receipt.json")] and
++         command["stdout_pin"] == EXTERNAL[str(FAILED_CLI_OUTPUT /
++             "commands/worker_original_cli3_run.stdout.bin")] and
++         argv["argv"] == command["argv"] == receipt["argv"] and
++         argv["cwd"] == str(TREE / "codex-rs/hepta-infer-worker-host"),
++         "retained_cli6_101_full_stream_pins_and_original_owner_closure")
++    need(all(failed["compiler_snapshots"][side] == EXTERNAL[str(PROFILE)]
++             for side in ("before", "after")), "retained_cli6_full_compiler_epoch")
++    return {"result": EXTERNAL[str(FAILED_CLI_OUTPUT / "RESULT.json")], "passed": False,
++        "passed_cases": 0, "failed_cases": 3, "unattempted_cases": 3,
++        "source_freeze_sha256": V5_FREEZE_SHA256, "first_error": failed["first_error"],
++        "phases": failed["phases"], "source_and_input_before_after_equal": True,
++        "Cargo_calls": 0, "actual_owner_attempts": 2, "run_returncode": 101,
++        "run_receipt": command["receipt_pin"], "run_stdout": command["stdout_pin"],
++        "run_argv": EXTERNAL[str(FAILED_CLI_OUTPUT / "commands/worker_original_cli3_run.argv.json")],
++        "full_three_artifact_and_CLI_pins_unchanged": True,
++        "startup_error_before_wiremock_Drop_observed": None,
++        "original_H": {"job_id": "1a2afd8a2ca-d253-2ad64",
++            "request_digest": "a4600a2b7421116e87fc3b43aaeb8e06e2e4b8012a530802aaf87e4d4562b07c",
++            "exit_code": 1, "historical_failure_preserved": True}}
++
++
+ def environment(profile):
+     toolchain = Path(profile["toolchain"])
+     env = {"PATH": str(toolchain / "bin") + ":/usr/bin:/bin", "LANG": "C.UTF-8",
+-        "LC_ALL": "C.UTF-8", "TMPDIR": str(OUTPUT / "tmp"), "CARGO_HOME": str(CACHE),
++        "LC_ALL": "C.UTF-8", "TMPDIR": str(SHORT_TMP), "CARGO_HOME": str(CACHE),
+         "CARGO_TARGET_DIR": str(TARGET), "CARGO_NET_OFFLINE": "true", "CARGO_TERM_COLOR": "never",
+         "CARGO_INCREMENTAL": "0", "RUST_BACKTRACE": "0", "RUSTC": str(toolchain / "bin/rustc"),
+         "RUSTDOC": str(toolchain / "bin/rustdoc"), "CC": "/usr/bin/x86_64-linux-gnu-gcc-13",
+@@ -355,8 +429,8 @@
+         "bootstrap_reads": 32}
+ 
+ def main():
+-    global bio, checks, build_profile, inputs, install, tests, disk, proc, OUTPUT_CREATED, LAST_RESULT
+-    need(STAGE in ("unit29", "cli6"), "explicit_native_stage")
++    global bio, checks, build_profile, inputs, install, tests, disk, proc, cli, OUTPUT_CREATED, LAST_RESULT
++    need(STAGE == "cli6", "CLI6_only_no_Cargo_no_overlay_stage")
+     OUTPUT.mkdir(mode=0o700)
+     OUTPUT_CREATED = True
+     result = {"schema": "hepta.native35.stage.v1", "stage": STAGE, "passed": False,
+@@ -364,12 +438,14 @@
+         "phases": {k: "not_run" for k in ("admission", "install", "compile", "tests")},
+         "old_v16_passed": False, "old40_single_run_passed": False, "Cargo_calls": 0,
+         "original40_rerun": False, "expected_cases": 29 if STAGE == "unit29" else 6,
+-        "expected_commands": 9 if STAGE == "unit29" else 4, "inputs_before": {},
++        "expected_commands": 8, "inputs_before": {},
+         "inputs_after": {}, "source_before": {}, "source_after": {},
+         "compiler_snapshots": {}, "commands": [], "artifacts": None,
+         "source_tree_manifest": None, "tree_after_complete": False,
+         "CLI_AppServer_fixed_tests_passed": None, "headroom_admission": None,
+-        "disk_policy": "hepta.native35.remaining-growth-free-reserve.v1", "Owner_successor_pin": None}
++        "disk_policy": "hepta.native35.remaining-growth-free-reserve.v1", "Owner_successor_pin": None,
++        "CLI_successor": "hepta.native35.cli6-short-tmp-exact.v1", "retained_cli6_v5": None,
++        "short_tmp": None}
+     LAST_RESULT = result
+     expected_inputs, before_raw = dict(EXTERNAL), {}
+     expected_profile = freeze = authority = cache_manifest = current_tree = meter = None
+@@ -396,7 +472,7 @@
+              sha256(auth_raw).hexdigest() == sys.argv[6], "Root_fixed_freeze_authority")
+         freeze, authority = json.loads(freeze_raw), json.loads(auth_raw)
+         roots = {"root": str(ROOT), "source_root": str(SOURCE), "tree": str(TREE),
+-                 "target": str(TARGET), "cache": str(CACHE)}
++                 "target": str(TARGET), "cache": str(CACHE), "short_tmp": str(SHORT_TMP)}
+         paths = {**roots, "output_root": str(OUTPUT), "authority": str(AUTH_PATH)}
+         parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
+                    (("v16", V16_OUTPUT), ("C01", C01_OUTPUT), ("remaining33", REMAINING_OUTPUT),
+@@ -406,7 +482,7 @@
+              set(freeze["files"]) == RUNTIME_NAMES, "complete_fixed_native_source_closure")
+         need(set(authority) == {"schema", "approved", "source_freeze_sha256", "stage", "paths",
+              "parents", "unit29", "Cargo_allowed", "source_overlay_allowed", "limits"} and
+-             authority["schema"] == "hepta.native35.authority.v1" and authority["approved"] is True and
++             authority["schema"] == "hepta.native35.cli6-single-process-authority.v1" and authority["approved"] is True and
+              authority["source_freeze_sha256"] == sys.argv[4] and authority["stage"] == STAGE and
+              authority["paths"] == paths and authority["parents"] == parents and
+              authority["Cargo_allowed"] is (STAGE == "unit29") and
+@@ -425,10 +501,13 @@
+                  "fixed_runtime_import:" + name)
+         bio, checks, build_profile = loaded["byte_inputs"], loaded["worker_checks"], loaded["build_profile"]
+         inputs, install, tests = loaded["worker_inputs"], loaded["native35_install"], loaded["native35_tests"]
+-        disk, proc = loaded["native35_disk"], loaded["native35_proc"]
++        disk, proc, cli = loaded["native35_disk"], loaded["native35_proc"], loaded["native_cli6"]
+         need(checks.run is loaded["owned_command"].run and
+              disk.FREE_RESERVE == 2 * 1024 ** 3 and disk.FREE_INTERVAL_NS == 1000000000 and
+-             disk.FREE_SAMPLE_CAP == 4096, "fixed_optional_free_monitor_wiring")
++             disk.FREE_SAMPLE_CAP == 4096 and disk.SHORT_TMP_ROOT == SHORT_TMP == cli.SHORT_TMP and
++              disk.ACTIVE_ROOTS == {"warm_v6": TREE.parent, "new_native35": ROOT,
++                                    "cli_short_tmp": SHORT_TMP},
++              "fixed_optional_free_monitor_and_short_tmp_wiring")
+         result["Owner_successor_pin"] = freeze["files"]["owned_command.py"]
+         need(bio.SOURCE == OLD_SOURCE and inputs.TREE == TREE and inputs.CACHE == CACHE and
+              disk.RUN_ROOT == ROOT and install.FAILED_OUTPUT == FAILED_OUTPUT and
+@@ -448,12 +527,15 @@
+         result["retained_native29_v3"] = failed_summary(failed)
+         install.bind_backups(failed, old_artifacts, WORK)
+         proc.UNITS += ("hepta-runtime-job-1a2af8d6cf7-d253-2a541.service",)
+-        proc.ROOTS += (FAILED_OUTPUT,)
++        proc.ROOTS += (FAILED_OUTPUT, FAILED_CLI_OUTPUT, SHORT_TMP)
++        proc.UNITS += ("hepta-runtime-job-1a2afd8a2ca-d253-2ad64.service",)
+         prior = json.loads(before_raw[str(PRIOR)])
+         need(prior["passed"] is True and prior["first_error"] is None and
+              prior["source_tree_before"] == prior["source_tree_after"], "fixed_original_disk_link_source")
+         link = json.loads(json.loads(before_raw[str(OLD_SOURCE / "ORIGINAL_BUILD_AUTH.json")])[
