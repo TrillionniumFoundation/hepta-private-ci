@@ -904,3 +904,146 @@
       "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/CORE_INDEX.json",
       "blob_sha": "07eb3cb5631690297c76ea7cc930afd0078befb9",
       "bytes": 8684,
+      "sha256": "fa7fd344c15013c9495e9e1a671e7dcb21e2cc5d348c7c34bb53e9fbf28c9376",
+      "lines": 197,
+      "full_readback": true
+    },
+    "source_revision": 4,
+    "native_directory_revision": 3,
+    "failed_actual_publication": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+    "failed_evidence": [
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/ROOT_REVIEW.json",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "6a9855de7019fa9a49ebe688128e136fffaf0bc0",
+        "bytes": 3634,
+        "sha256": "8d55a2a9d41d5e8315d2a5f6e00aaba001973d1052c1a07d3876b169c2feeb99",
+        "read_full": true
+      },
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/MANIFEST.json",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "f4f9f00fe5a19ef7b395ef561dcda057c88def78",
+        "bytes": 782,
+        "sha256": "91409a4ad9e45cda8e055610215a7f278e7b251147cf0c4a3d93cb2a79bcf173",
+        "read_full": true
+      },
+      {
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/build_failed_v3/compile_pair_binary.stdout.bin",
+        "ref": "cd92ece2f1fa83d928751f674a9d30569bcdae9a",
+        "blob_sha": "c33ce42be40d574c2d9e93eae5384edba2798de8",
+        "bytes": 32012,
+        "sha256": "6c8a9486ac10def3958a89f18335257dc59904a8d6e034db593c6678f3eeebb2",
+        "read_full": true
+      }
+    ],
+    "failed_H": {
+      "job_id": "1a2b14d6f3c-d253-2d85f",
+      "request_digest": "49a36eb824d1c258c42fec1bfa1042941f66d8bab179b6baccfa9339563889de",
+      "status": {
+        "at_unix_ms": 1798270994759,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2b14d6f3c-d253-2d85f",
+        "launch_nonce": "66ef7784ad4e0d014aa502fafe764471",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 21620,
+            "stored": 21620
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout_bytes": 21620,
+      "stderr_bytes": 0,
+      "double_EOF": true
+    },
+    "failed_RESULT": {
+      "bytes": 884270,
+      "sha256": "cfd514214fa3c34ac559b9369abeca74f52b181afe2872124c05a5de78493d77"
+    },
+    "original_retention_attempt": {
+      "complete": false,
+      "first_error": {
+        "message": "ordinary_file_link_contract",
+        "type": "RuntimeError"
+      },
+      "metadata": null,
+      "name": "inference",
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/inference",
+      "pin": null,
+      "reserved_bytes": 1620192,
+      "source_metadata": null,
+      "source_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/target/x86_64-unknown-linux-gnu/ci-test/hepta-pen-pair-experiment",
+      "source_pin": null
+    },
+    "distinct_post_run_observation": [
+      {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 2,
+          "metadata_platform": "linux",
+          "mode": 448,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/target/x86_64-unknown-linux-gnu/ci-test/hepta-pen-pair-experiment",
+        "sha256": "d7cd2999ab3d34891c0f98376724d5895afaccf9733be8f13535ddd221c0d949",
+        "size": 1620192,
+        "version": "66306:51567594:1620192:1798270993649168464:1798270993667168446"
+      }
+    ],
+    "first_Cargo_compilation_succeeded": true,
+    "first_Cargo_elapsed_ns_before_receipt": 13531520471,
+    "second_Cargo_or_wire_tests_ran": false,
+    "model_calls": 0,
+    "evidence_scope": "Post-run nlink2 and its SHA are later observations. The failed retention attempt stored no source_pin/source_metadata, and the original Cargo JSON names only the main executable. No historical second alias has been proved here.",
+    "runtime_changes": [
+      "pen_pair_build.py",
+      "run_pen_pair.py",
+      "pen_pair_transport.py"
+    ],
+    "scientific_change": null,
+    "original_byte_inputs_changed": false,
+    "Owner_changed": false,
+    "patch": {
+      "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/CARGO_LINKS_AND_PATHS.patch",
+      "blob_sha": "9ea790f3ceb245a34e97e410595a65e08be9aaad",
+      "bytes": 13697,
+      "sha256": "26cec67e66fa2d4c00c1612155b2e154830a3acae0e72154fcd7170278e4d4e2",
+      "lines": 213,
+      "full_readback": true
+    },
+    "old_data_replay": false,
+    "cold_independent_build": true,
+    "all_previous_caps_unchanged": true,
+    "actual_new_build": null,
+    "actual_new_science": null
+  }
+}
