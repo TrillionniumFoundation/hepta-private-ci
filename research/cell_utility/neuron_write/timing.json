@@ -1,0 +1,609 @@
+{
+  "faster": true,
+  "initialize": {
+    "cpu_ms": 8635.897712,
+    "wall_ms": 13124.278987
+  },
+  "summary": {
+    "cpu_ms": {
+      "cached_bp": {
+        "median": 9787.86494,
+        "rounds": [
+          8411.706228,
+          9787.86494,
+          12150.361424
+        ],
+        "solve_only": [
+          7780.684838,
+          8141.270852,
+          10010.140156
+        ]
+      },
+      "direct": {
+        "median": 2318.425515,
+        "rounds": [
+          2318.425515,
+          1559.282485,
+          2520.435599
+        ],
+        "solve_only": [
+          501.75948,
+          634.993337,
+          557.226147
+        ]
+      },
+      "full_bp_once": 63864.122218
+    },
+    "wall_ms": {
+      "cached_bp": {
+        "median": 12012.011007,
+        "rounds": [
+          9810.034604,
+          12012.011007,
+          14572.689918
+        ],
+        "solve_only": [
+          9128.754023,
+          10054.592432,
+          12151.015248
+        ]
+      },
+      "direct": {
+        "median": 2944.3088549999998,
+        "rounds": [
+          3137.1430250000003,
+          2033.309916,
+          2944.3088549999998
+        ],
+        "solve_only": [
+          935.494711,
+          744.5225290000001,
+          631.084529
+        ]
+      },
+      "full_bp_once": 92064.557193
+    }
+  },
+  "tasks": [
+    {
+      "cached_bp_first": {
+        "cpu_ms": 728.640574,
+        "wall_ms": 902.148422
+      },
+      "capture": {
+        "cpu_ms": 453.089352,
+        "wall_ms": 958.985684
+      },
+      "direct_first": {
+        "cpu_ms": 155.328721,
+        "wall_ms": 303.936972
+      },
+      "full_bp": {
+        "cpu_ms": 5967.50372,
+        "wall_ms": 8279.827421
+      },
+      "pairs": [
+        {
+          "cached_bp": {
+            "cpu_ms": 1317.54478,
+            "wall_ms": 1428.776033
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 84.839912,
+            "wall_ms": 94.094064
+          },
+          "direct": {
+            "cpu_ms": 105.182015,
+            "wall_ms": 480.238608
+          },
+          "direct_capture": {
+            "cpu_ms": 84.699223,
+            "wall_ms": 112.54079
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1257.522471,
+            "wall_ms": 1333.610464
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 941.263715,
+            "wall_ms": 1165.142129
+          },
+          "direct": {
+            "cpu_ms": 118.804425,
+            "wall_ms": 131.235928
+          },
+          "direct_capture": {
+            "cpu_ms": 104.541305,
+            "wall_ms": 113.644067
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 2130.162167,
+            "wall_ms": 2368.43081
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 1243.058491,
+            "wall_ms": 1351.644569
+          },
+          "direct": {
+            "cpu_ms": 172.409848,
+            "wall_ms": 194.746323
+          },
+          "direct_capture": {
+            "cpu_ms": 126.055143,
+            "wall_ms": 135.203454
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        }
+      ],
+      "random": {
+        "cpu_ms": 59.468256,
+        "wall_ms": 59.478825
+      }
+    },
+    {
+      "cached_bp_first": {
+        "cpu_ms": 1183.448742,
+        "wall_ms": 1282.611204
+      },
+      "capture": {
+        "cpu_ms": 67.414041,
+        "wall_ms": 69.111122
+      },
+      "direct_first": {
+        "cpu_ms": 58.583591,
+        "wall_ms": 60.711623
+      },
+      "full_bp": {
+        "cpu_ms": 6698.381063,
+        "wall_ms": 7384.516145
+      },
+      "pairs": [
+        {
+          "cached_bp": {
+            "cpu_ms": 934.236721,
+            "wall_ms": 1055.669407
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 91.733966,
+            "wall_ms": 92.916975
+          },
+          "direct": {
+            "cpu_ms": 69.520051,
+            "wall_ms": 78.638234
+          },
+          "direct_capture": {
+            "cpu_ms": 141.866253,
+            "wall_ms": 159.064702
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 871.798078,
+            "wall_ms": 1012.753927
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 73.009334,
+            "wall_ms": 78.090416
+          },
+          "direct": {
+            "cpu_ms": 63.668026,
+            "wall_ms": 63.676245
+          },
+          "direct_capture": {
+            "cpu_ms": 158.157467,
+            "wall_ms": 182.004148
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1400.362746,
+            "wall_ms": 1590.843493
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 242.908752,
+            "wall_ms": 284.223171
+          },
+          "direct": {
+            "cpu_ms": 65.264068,
+            "wall_ms": 68.03205
+          },
+          "direct_capture": {
+            "cpu_ms": 168.858091,
+            "wall_ms": 198.214925
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        }
+      ],
+      "random": {
+        "cpu_ms": 71.027141,
+        "wall_ms": 84.084242
+      }
+    },
+    {
+      "cached_bp_first": {
+        "cpu_ms": 942.391012,
+        "wall_ms": 1161.037609
+      },
+      "capture": {
+        "cpu_ms": 67.680056,
+        "wall_ms": 81.694826
+      },
+      "direct_first": {
+        "cpu_ms": 136.133706,
+        "wall_ms": 201.576266
+      },
+      "full_bp": {
+        "cpu_ms": 9863.471332,
+        "wall_ms": 14241.803228
+      },
+      "pairs": [
+        {
+          "cached_bp": {
+            "cpu_ms": 1684.111196,
+            "wall_ms": 1943.011132
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 121.017704,
+            "wall_ms": 126.860074
+          },
+          "direct": {
+            "cpu_ms": 88.335416,
+            "wall_ms": 101.125891
+          },
+          "direct_capture": {
+            "cpu_ms": 152.031257,
+            "wall_ms": 178.548412
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1498.736712,
+            "wall_ms": 2134.751706
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 167.599962,
+            "wall_ms": 185.818218
+          },
+          "direct": {
+            "cpu_ms": 65.426659,
+            "wall_ms": 74.773359
+          },
+          "direct_capture": {
+            "cpu_ms": 100.10309,
+            "wall_ms": 113.036264
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 934.203833,
+            "wall_ms": 1188.608417
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 126.473206,
+            "wall_ms": 128.609592
+          },
+          "direct": {
+            "cpu_ms": 78.571258,
+            "wall_ms": 89.071074
+          },
+          "direct_capture": {
+            "cpu_ms": 123.10835,
+            "wall_ms": 132.865591
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        }
+      ],
+      "random": {
+        "cpu_ms": 77.468885,
+        "wall_ms": 90.66419
+      }
+    },
+    {
+      "cached_bp_first": {
+        "cpu_ms": 2077.464343,
+        "wall_ms": 2405.520315
+      },
+      "capture": {
+        "cpu_ms": 139.262873,
+        "wall_ms": 166.354535
+      },
+      "direct_first": {
+        "cpu_ms": 75.903465,
+        "wall_ms": 100.295685
+      },
+      "full_bp": {
+        "cpu_ms": 13383.731865,
+        "wall_ms": 16067.252761
+      },
+      "pairs": [
+        {
+          "cached_bp": {
+            "cpu_ms": 944.588663,
+            "wall_ms": 1062.855117
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 95.675783,
+            "wall_ms": 101.021161
+          },
+          "direct": {
+            "cpu_ms": 85.617629,
+            "wall_ms": 95.950366
+          },
+          "direct_capture": {
+            "cpu_ms": 1100.390659,
+            "wall_ms": 1311.175058
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1586.163304,
+            "wall_ms": 2086.166175
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 95.968878,
+            "wall_ms": 109.160587
+          },
+          "direct": {
+            "cpu_ms": 121.473912,
+            "wall_ms": 140.737195
+          },
+          "direct_capture": {
+            "cpu_ms": 113.454758,
+            "wall_ms": 126.91663
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1938.128514,
+            "wall_ms": 2242.247155
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 315.194225,
+            "wall_ms": 417.432452
+          },
+          "direct": {
+            "cpu_ms": 73.841762,
+            "wall_ms": 85.193329
+          },
+          "direct_capture": {
+            "cpu_ms": 1150.223498,
+            "wall_ms": 1372.076762
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        }
+      ],
+      "random": {
+        "cpu_ms": 53.307392,
+        "wall_ms": 53.346258
+      }
+    },
+    {
+      "cached_bp_first": {
+        "cpu_ms": 1997.952411,
+        "wall_ms": 4737.038184
+      },
+      "capture": {
+        "cpu_ms": 61.137787,
+        "wall_ms": 61.494366
+      },
+      "direct_first": {
+        "cpu_ms": 48.336467,
+        "wall_ms": 58.446848
+      },
+      "full_bp": {
+        "cpu_ms": 14890.055679,
+        "wall_ms": 21452.48656
+      },
+      "pairs": [
+        {
+          "cached_bp": {
+            "cpu_ms": 869.163893,
+            "wall_ms": 988.225873
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 117.595239,
+            "wall_ms": 119.178161
+          },
+          "direct": {
+            "cpu_ms": 67.115921,
+            "wall_ms": 76.372458
+          },
+          "direct_capture": {
+            "cpu_ms": 159.367444,
+            "wall_ms": 168.74867
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1183.211484,
+            "wall_ms": 1404.693016
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 127.467776,
+            "wall_ms": 148.309215
+          },
+          "direct": {
+            "cpu_ms": 72.541089,
+            "wall_ms": 81.657388
+          },
+          "direct_capture": {
+            "cpu_ms": 120.108784,
+            "wall_ms": 132.986045
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1212.596386,
+            "wall_ms": 1341.896507
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 95.653999,
+            "wall_ms": 108.949567
+          },
+          "direct": {
+            "cpu_ms": 65.051182,
+            "wall_ms": 74.163147
+          },
+          "direct_capture": {
+            "cpu_ms": 102.672998,
+            "wall_ms": 113.55548
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        }
+      ],
+      "random": {
+        "cpu_ms": 59.372564,
+        "wall_ms": 69.335648
+      }
+    },
+    {
+      "cached_bp_first": {
+        "cpu_ms": 3147.04287,
+        "wall_ms": 6907.266357
+      },
+      "capture": {
+        "cpu_ms": 172.404292,
+        "wall_ms": 204.781831
+      },
+      "direct_first": {
+        "cpu_ms": 137.174734,
+        "wall_ms": 303.009826
+      },
+      "full_bp": {
+        "cpu_ms": 13060.978559,
+        "wall_ms": 24638.671078
+      },
+      "pairs": [
+        {
+          "cached_bp": {
+            "cpu_ms": 2031.039585,
+            "wall_ms": 2650.216461
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 120.158786,
+            "wall_ms": 147.210146
+          },
+          "direct": {
+            "cpu_ms": 85.988448,
+            "wall_ms": 103.169154
+          },
+          "direct_capture": {
+            "cpu_ms": 178.311199,
+            "wall_ms": 271.570682
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 1743.838803,
+            "wall_ms": 2082.617144
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 241.284423,
+            "wall_ms": 270.89801
+          },
+          "direct": {
+            "cpu_ms": 193.079226,
+            "wall_ms": 252.442414
+          },
+          "direct_capture": {
+            "cpu_ms": 327.923744,
+            "wall_ms": 620.200233
+          },
+          "order": [
+            "direct",
+            "cached_bp"
+          ]
+        },
+        {
+          "cached_bp": {
+            "cpu_ms": 2394.68651,
+            "wall_ms": 3418.988866
+          },
+          "cached_bp_capture": {
+            "cpu_ms": 116.932595,
+            "wall_ms": 130.815319
+          },
+          "direct": {
+            "cpu_ms": 102.088029,
+            "wall_ms": 119.878606
+          },
+          "direct_capture": {
+            "cpu_ms": 292.291372,
+            "wall_ms": 361.308114
+          },
+          "order": [
+            "cached_bp",
+            "direct"
+          ]
+        }
+      ],
+      "random": {
+        "cpu_ms": 113.279579,
+        "wall_ms": 181.499861
+      }
+    }
+  ]
+}
