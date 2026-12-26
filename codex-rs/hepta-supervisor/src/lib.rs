@@ -25,6 +25,7 @@ mod driver;
 mod durability;
 mod durable_publish;
 mod error;
+mod global_control;
 mod lease;
 #[cfg(unix)]
 mod lock_metrics;
@@ -127,6 +128,11 @@ pub use driver::SpawnSpec;
 pub use driver::SpawnedProcess;
 pub use error::ProcessDriverError;
 pub use error::SupervisorError;
+pub use global_control::GlobalControlHostError;
+pub use global_control::GlobalControlHostRequestV1;
+pub use global_control::GlobalControlHostV1;
+pub use global_control::GlobalOwnerTrustV1;
+pub use global_control::SignedGlobalOwnerSummaryV1;
 #[cfg(unix)]
 pub use lock_metrics::SupervisorLockClassSnapshot;
 #[cfg(unix)]

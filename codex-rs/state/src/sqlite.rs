@@ -334,6 +334,19 @@ impl SqliteConfig {
         Ok(pool)
     }
 
+    /// Open a single-connection transient reference database.
+    ///
+    /// This is for schema/reference construction only. It carries no authority
+    /// or durable product state and remains inside the centralized connection
+    /// shim so individual owners cannot grow ambient SQLite policies.
+    pub async fn open_transient_reference_pool() -> Result<SqlitePool, Error> {
+        const TRANSIENT_REFERENCE_POOL_CAPACITY: u32 = 1;
+        SqlitePoolOptions::new()
+            .max_connections(TRANSIENT_REFERENCE_POOL_CAPACITY)
+            .connect("sqlite::memory:")
+            .await
+    }
+
     /// Open a writable Codex SQLite database, creating it if necessary.
     pub async fn open_read_write_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
         let options = SqliteConnectOptions::new()

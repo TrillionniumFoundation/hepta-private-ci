@@ -102,8 +102,10 @@ workspace = true
 anyhow = { workspace = true }
 base64 = { workspace = true }
 codex-hepta-agent-protocol = { workspace = true }
+codex-hepta-authbus = { path = "../hepta-authbus" }
 codex-hepta-contracts = { workspace = true }
 codex-hepta-control-plane = { path = "../hepta-control-plane" }
+codex-hepta-evidence = { workspace = true }
 codex-hepta-fleet = { workspace = true }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-memory = { workspace = true }
@@ -134,6 +136,7 @@ uuid = { workspace = true, features = ["v4"] }
 zeroize = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-agentd = { workspace = true }
 codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host" }
 codex-state = { workspace = true }

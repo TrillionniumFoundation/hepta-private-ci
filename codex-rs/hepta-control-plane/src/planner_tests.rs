@@ -502,3 +502,54 @@ fn resource_profile_and_snapshot_policy_are_mandatory_and_digest_bound() {
         PlannerError::PreparedPlanMismatch
     );
 }
+
+#[test]
+fn exact_resource_reservations_change_prepared_identity_even_when_feasibility_is_equal() {
+    let snapshot = must(collect_snapshot(
+        snapshot_request(),
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
+    ));
+    let first = must(prepare_plan(
+        &snapshot,
+        planning_request(/*work_resource*/ 1),
+    ));
+
+    let mut changed_request = planning_request(/*work_resource*/ 1);
+    changed_request.resource_reservations[0].endowment = q32(/*value*/ 100);
+    changed_request.resource_reservations[0].essential_floor = q32(/*value*/ 20);
+    let changed = must(prepare_plan(&snapshot, changed_request));
+
+    assert_eq!(first.candidate_set_digest(), changed.candidate_set_digest());
+    assert_eq!(
+        first.resource_rejected_candidate_ids(),
+        changed.resource_rejected_candidate_ids()
+    );
+    assert_ne!(
+        first.resource_reservation_digest(),
+        changed.resource_reservation_digest()
+    );
+    assert_ne!(first.prepared_digest(), changed.prepared_digest());
+}
+
+#[test]
+fn time_before_snapshot_collection_is_rejected() {
+    let snapshot = must(collect_snapshot(
+        snapshot_request(),
+        vec![summary(
+            OwnerReadinessV1::Ready,
+            /*observed*/ 950,
+            /*expires*/ 1_800,
+        )],
+    ));
+    let mut request = planning_request(/*work_resource*/ 1);
+    request.now_micros = 999;
+
+    assert_eq!(
+        must_err(prepare_plan(&snapshot, request)),
+        PlannerError::InvalidTime("clock precedes snapshot collection")
+    );
+}

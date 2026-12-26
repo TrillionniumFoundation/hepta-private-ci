@@ -3816,7 +3816,9 @@ dependencies = [
 name = "codex-hepta-control-plane"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-authbus",
  "codex-hepta-contracts",
+ "codex-hepta-fleet",
  "codex-hepta-ndu",
  "codex-hepta-operations",
  "codex-hepta-types",
@@ -4428,13 +4430,16 @@ dependencies = [
  "base64 0.22.1",
  "codex-hepta-agent-protocol",
  "codex-hepta-agentd",
+ "codex-hepta-authbus",
  "codex-hepta-contracts",
  "codex-hepta-control-plane",
+ "codex-hepta-evidence",
  "codex-hepta-fleet",
  "codex-hepta-infer-worker-host",
  "codex-hepta-intelligence-eval",
  "codex-hepta-matrix-protocol",
  "codex-hepta-memory",
+ "codex-hepta-ndu",
  "codex-hepta-operator-acceptance",
  "codex-hepta-paths",
  "codex-hepta-types",

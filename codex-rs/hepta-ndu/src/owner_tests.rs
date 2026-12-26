@@ -214,7 +214,9 @@ fn fixture() -> Fixture {
 impl Fixture {
     fn sign(&mut self, mutation: &NduOwnerMutationV1, grant_id: &str) -> SignedFinalUseGrant {
         let binding = must(self.owner.final_use_binding(mutation));
-        let now = must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis() as u64;
+        let now = must(u64::try_from(
+            must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis(),
+        ));
         let mut nonce = [0_u8; 32];
         nonce[0] = self.next_nonce;
         let Some(next_nonce) = self.next_nonce.checked_add(1) else {

@@ -36,7 +36,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+      "sourceBlob": "878e3d33479c65b94625c1a651e0cd94245d6346"
     },
     {
       "operation": "prepare_plan",
@@ -65,7 +65,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+      "sourceBlob": "878e3d33479c65b94625c1a651e0cd94245d6346"
     },
     {
       "operation": "bind_ndu_plan_evaluation_v1",
@@ -90,7 +90,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+      "sourceBlob": "878e3d33479c65b94625c1a651e0cd94245d6346"
     },
     {
       "operation": "finalize_plan",
@@ -125,7 +125,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+      "sourceBlob": "878e3d33479c65b94625c1a651e0cd94245d6346"
     },
     {
       "operation": "request_execution_grants",
@@ -165,14 +165,14 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "a3f48f0a12978e0a735ac2075658dbd41ae88dd8"
+      "sourceBlob": "878e3d33479c65b94625c1a651e0cd94245d6346"
     },
     {
       "operation": "PlannerJournalV1",
       "nativeSymbol": "codex_hepta_control_plane::PlannerJournalV1",
       "sourcePath": "codex-rs/hepta-control-plane/src/planner_journal.rs",
       "inputs": [
-        "snapshot, decision, selection and revocation records"
+        "snapshot, decision, operation-result, selection and revocation records"
       ],
       "outputs": [
         "bounded hash-chain bytes",
@@ -193,13 +193,261 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
           "symbol": "revocation_clears_selection_and_prevents_reselection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+          "symbol": "isolated_selection_cannot_be_appended"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+          "symbol": "operation_result_requires_a_recorded_decision"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+          "symbol": "hash_valid_isolated_selection_cannot_be_reopened"
         }
       ],
       "designOperation": "PlannerJournalV1",
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "0f9e15ae12bb1bbe186946dcfa355d94dfe5be21"
+      "sourceBlob": "8d5314f7d7ea56c98c72b6a7ec1447aaef926f62"
+    },
+    {
+      "operation": "canonical_resource_reservation_digest",
+      "nativeSymbol": "codex_hepta_control_plane::canonical_resource_reservation_digest",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner_resource.rs",
+      "inputs": [
+        "exact canonical resource endowments and essential floors"
+      ],
+      "outputs": [
+        "reservation digest bound into prepared and finalized identities"
+      ],
+      "state": "source_implemented_exact_budget_binding",
+      "authority": "deny_all",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+          "symbol": "exact_resource_reservations_change_prepared_identity_even_when_feasibility_is_equal"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_tests.rs",
+          "symbol": "time_before_snapshot_collection_is_rejected"
+        }
+      ],
+      "designOperation": "canonical_resource_reservation_digest",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [],
+      "sourcePathExists": true,
+      "sourceBlob": "77770074cae89a858004ada5aed80b1721298014"
+    },
+    {
+      "operation": "authenticated_owner_summary_admission",
+      "nativeSymbol": "codex_hepta_control_plane::admit_durable_owner_summary_v1",
+      "sourcePath": "codex-rs/hepta-control-plane/src/global_plane.rs",
+      "inputs": [
+        "OwnerSummaryV1",
+        "SignedMessage",
+        "IssuerRegistration",
+        "actual durable VerificationReceipt",
+        "current wall-clock time"
+      ],
+      "outputs": [
+        "AdmittedOwnerSummaryV1"
+      ],
+      "state": "source_implemented_durable_authbus_admission",
+      "authority": "deny_all",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/global_plane_tests.rs",
+          "symbol": "replayed_owner_summary_is_rejected_before_planning"
+        }
+      ],
+      "designOperation": "authenticated_owner_summary_admission",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-authbus/src/lib.rs",
+          "symbol": "SignedMessage::authenticate"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "c3ca0d0989ec14faa28e5fe9b71b2412e4c6c25d"
+    },
+    {
+      "operation": "fleet_resource_admission",
+      "nativeSymbol": "codex_hepta_control_plane::admit_fleet_allocation_owner_v1",
+      "sourcePath": "codex-rs/hepta-control-plane/src/global_plane.rs",
+      "inputs": [
+        "actual LeaseLedger allocation",
+        "principal/generation identity",
+        "independent wall-clock/monotonic bounds",
+        "essential floors"
+      ],
+      "outputs": [
+        "FleetOwnerAdmissionV1"
+      ],
+      "state": "source_implemented_current_fleet_projection",
+      "authority": "deny_all",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/global_plane_tests.rs",
+          "symbol": "authenticated_global_plan_uses_real_fleet_budget_and_ndu"
+        }
+      ],
+      "designOperation": "fleet_resource_admission",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-fleet/src/lease_ledger.rs",
+          "symbol": "LeaseLedger::get"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "c3ca0d0989ec14faa28e5fe9b71b2412e4c6c25d"
+    },
+    {
+      "operation": "compose_global_plan_with_fleet_v1",
+      "nativeSymbol": "codex_hepta_control_plane::compose_global_plan_with_fleet_v1",
+      "sourcePath": "codex-rs/hepta-control-plane/src/global_plane.rs",
+      "inputs": [
+        "admitted fleet resources",
+        "complete admitted owner set",
+        "PlanningRequestV1",
+        "NduPlanningInputV1",
+        "current monotonic time"
+      ],
+      "outputs": [
+        "GlobalControlPlanV1 with deny-all requests"
+      ],
+      "state": "source_implemented_named_host_composition_kernel",
+      "authority": "deny_all",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/global_plane_tests.rs",
+          "symbol": "different_real_fleet_budget_changes_the_sealed_plan_identity"
+        }
+      ],
+      "designOperation": "compose_global_plan_with_fleet_v1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+          "symbol": "evaluate_prepared_plan_with_ndu"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "c3ca0d0989ec14faa28e5fe9b71b2412e4c6c25d"
+    },
+    {
+      "operation": "PlannerStoreV1",
+      "nativeSymbol": "codex_hepta_control_plane::PlannerStoreV1",
+      "sourcePath": "codex-rs/hepta-control-plane/src/planner_store.rs",
+      "inputs": [
+        "host-provisioned signed checkpoint trust/store identity",
+        "sealed decision envelopes",
+        "operation and selection identities"
+      ],
+      "outputs": [
+        "signed checkpoint",
+        "durable query result"
+      ],
+      "state": "current_signed_owner_store_with_explicit_legacy_import_not_product_activated",
+      "authority": "none",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+          "symbol": "lost_ack_after_anchor_recovers_idempotently"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+          "symbol": "partial_and_unanchored_complete_frames_are_not_published"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
+          "symbol": "old_backup_cannot_resurrect_revoked_selection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_plan_tests.rs",
+          "symbol": "complete_operation_survives_lost_ack_and_retries_without_appending"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_plan_tests.rs",
+          "symbol": "unanchored_operation_cannot_partially_replace_the_committed_selection"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_legacy_tests.rs",
+          "symbol": "both_legacy_versions_import_real_decisions_and_preserve_source_and_retry_identity"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_legacy_tests.rs",
+          "symbol": "legacy_recovery_floor_rejects_regression_before_any_destination_commit"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_legacy_tests.rs",
+          "symbol": "legacy_lock_spans_signed_commit_and_uncertain_ack_requires_reopen"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/global_control_tests.rs",
+          "symbol": "committed_plan_survives_ack_loss_and_replay_is_rejected_after_restart"
+        }
+      ],
+      "designOperation": "PlannerJournalStoreV1",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_plan.rs",
+          "symbol": "PlannerStoreV1::commit_plan_operation"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_store_legacy.rs",
+          "symbol": "PlannerStoreV1::migrate_legacy_state"
+        }
+      ],
+      "sourcePathExists": true,
+      "nonClaim": "Adapts legacy read/import to the existing signed store; no independent path writer or ControlRuntimeOwner publication recovery is established.",
+      "sourceBlob": "fa2f2a7cd3df5ae1b2f877debd8e537bcdeb4e1f"
+    },
+    {
+      "operation": "final_use_grant_request_bridge",
+      "nativeSymbol": "codex_hepta_control_plane::with_authorized_grant_request_v1",
+      "sourcePath": "codex-rs/hepta-control-plane/src/authority_bridge.rs",
+      "inputs": [
+        "deny-all GrantRequestV1",
+        "independently signed FinalUse grant",
+        "host subject/destination/scope",
+        "current monotonic time",
+        "short local dispatch closure"
+      ],
+      "outputs": [
+        "result after nonce claim and second live dispatch fence"
+      ],
+      "state": "source_implemented_independent_final_use_bridge",
+      "authority": "external_signed_grant_required",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-control-plane/src/authority_bridge_tests.rs",
+          "symbol": "final_use_binding_changes_for_every_grant_request_dimension"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/global_control_tests.rs",
+          "symbol": "planner_expiry_and_current_final_use_revocation_block_local_dispatch_boundary"
+        }
+      ],
+      "designOperation": "final_use_grant_request_bridge",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use.rs",
+          "symbol": "claim_final_use"
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use.rs",
+          "symbol": "dispatch_final_use"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "c40eb9a9763c66f5bd0a13fd6c57ad28541cd498"
     }
   ],
   "canonicalDomainContracts": [
@@ -224,7 +472,9 @@
     "exactHeadQualification": "required",
     "independentAcceptanceState": "not_established",
     "activationState": "not_established",
-    "releaseState": "not_established"
+    "releaseState": "not_established",
+    "typedQualificationComposition": "source_implemented_original_native_and_target_host_qualification_required",
+    "legacySignedStoreImport": "source_implemented_explicit_and_read_only_for_legacy_source"
   },
   "laneId": "LANE-D-OBJECTIVE-VALUE",
   "declaredRoots": [
@@ -267,11 +517,71 @@
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
     "codex-rs/Cargo.toml",
+    "codex-rs/hepta-authbus/src/lib.rs",
+    "codex-rs/hepta-contracts/src/final_use.rs",
     "codex-rs/hepta-control-plane",
+    "codex-rs/hepta-control-plane/src/authority_bridge.rs",
+    "codex-rs/hepta-control-plane/src/authority_bridge_tests.rs",
+    "codex-rs/hepta-control-plane/src/global_plane.rs",
+    "codex-rs/hepta-control-plane/src/global_plane_tests.rs",
     "codex-rs/hepta-control-plane/src/planner.rs",
     "codex-rs/hepta-control-plane/src/planner_journal.rs",
     "codex-rs/hepta-control-plane/src/planner_journal_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_legacy_state.rs",
+    "codex-rs/hepta-control-plane/src/planner_ndu.rs",
+    "codex-rs/hepta-control-plane/src/planner_resource.rs",
+    "codex-rs/hepta-control-plane/src/planner_store.rs",
+    "codex-rs/hepta-control-plane/src/planner_store_legacy.rs",
+    "codex-rs/hepta-control-plane/src/planner_store_legacy_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_store_plan.rs",
+    "codex-rs/hepta-control-plane/src/planner_store_plan_tests.rs",
+    "codex-rs/hepta-control-plane/src/planner_store_tests.rs",
     "codex-rs/hepta-control-plane/src/planner_tests.rs",
+    "codex-rs/hepta-fleet/src/lease_ledger.rs",
+    "codex-rs/hepta-supervisor/src/global_control.rs",
+    "codex-rs/hepta-supervisor/src/global_control_tests.rs",
     "docs/modules/control.runtime/TECHNICAL.md"
+  ],
+  "qualificationComposition": {
+    "state": "typed_qualification_host_source_implemented_not_product_composed",
+    "hostPath": "codex-rs/hepta-supervisor/src/global_control.rs",
+    "hostSymbol": "GlobalControlHostV1",
+    "constructor": "open(evidence, already_open_signed_planner_store, authority, owner_trust)",
+    "storeType": "PlannerStoreV1",
+    "storePath": "codex-rs/hepta-control-plane/src/planner_store.rs",
+    "commitPath": "codex-rs/hepta-control-plane/src/planner_store_plan.rs",
+    "commitSymbol": "PlannerStoreV1::commit_plan_operation",
+    "recordSet": [
+      "sealed_decision_envelope",
+      "operation_result",
+      "optional_selected_plan"
+    ],
+    "durablePublication": "one signed checkpoint over the complete record batch",
+    "daemonConstructors": [],
+    "productionActivated": false,
+    "controlRuntimeOwnerPublicationRecoveryProved": false,
+    "targetHostQualificationProved": false,
+    "authorityGranted": false,
+    "queryInterfaces": {
+      "committed_plan_receipt": "&mut self -> Result<Option<Digest32>, GlobalControlHostError>",
+      "selected_plan_digest": "&mut self -> Result<Option<Digest32>, GlobalControlHostError>",
+      "previousJournalAccessor": "not restored; complete snapshots remain in sealed decision envelopes"
+    },
+    "legacyImport": {
+      "entrypoint": "PlannerStoreV1::migrate_legacy_state",
+      "path": "codex-rs/hepta-control-plane/src/planner_store_legacy.rs",
+      "readerPath": "codex-rs/hepta-control-plane/src/planner_legacy_state.rs",
+      "source": "existing planner.state HCPSTR01/HCPSTR02 and existing planner.lock",
+      "sourceWrites": false,
+      "legacyLockHeldThroughSignedCommit": true,
+      "sameHeaderDoesNotImplySameFormat": "signed active.hcp HCPSTR01 is distinct from legacy planner.state"
+    }
+  },
+  "hostIntegrationRequirements": [
+    "Provision existing PlannerStoreV1 with current external signing trust, store identity and checkpoint anchor before passing it to GlobalControlHostV1::open.",
+    "Supply HeptaEvidenceStore, exact AuthBus issuer trust, current Fleet LeaseLedger and independent wall-clock/monotonic time domains.",
+    "Hold existing legacy planner.lock throughout explicit read-only import and signed commit; do not infer an initializer or production key.",
+    "Keep the global qualification host outside default-daemon constructors and ControlRuntimeOwner publication until separately implemented and qualified.",
+    "Require independently signed FinalUse grants and current revocations at the short local dispatch boundary; planner requests remain deny-all."
   ]
 }

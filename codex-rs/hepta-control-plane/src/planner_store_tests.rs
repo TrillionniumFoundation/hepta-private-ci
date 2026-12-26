@@ -5,6 +5,8 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::Mutex;
 
+use pretty_assertions::assert_eq;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
@@ -491,3 +493,146 @@ fn every_partial_frame_position_stops_at_last_complete_boundary() -> Result<(), 
     }
     Ok(())
 }
+
+#[test]
+fn operation_result_is_durable_idempotent_and_requires_a_recorded_decision()
+-> Result<(), Box<dyn Error>> {
+    let fixture = Fixture::new()?;
+    let (body, _) = decision(b"operation-first")?;
+    let (other, _) = decision(b"operation-other")?;
+    let operation = digest(b"operation-identity");
+    let mut store = fixture.open()?;
+    assert!(matches!(
+        store.record_operation_result(operation, body.receipt_digest()),
+        Err(PlannerStoreError::InvalidTransition)
+    ));
+    assert!(store.records().is_empty());
+    store.record_decision(digest(b"first-record"), &body)?;
+    store.record_decision(digest(b"other-record"), &other)?;
+    assert!(
+        !store
+            .record_operation_result(operation, body.receipt_digest())?
+            .idempotent
+    );
+    assert!(
+        store
+            .record_operation_result(operation, body.receipt_digest())?
+            .idempotent
+    );
+    assert!(matches!(
+        store.record_operation_result(operation, other.receipt_digest()),
+        Err(PlannerStoreError::IdentityConflict)
+    ));
+    assert_eq!(store.selected_plan_digest()?, None);
+    drop(store);
+    let mut reopened = fixture.open()?;
+    assert_eq!(
+        reopened.operation_result_digest(operation)?,
+        Some(body.receipt_digest())
+    );
+    assert_eq!(reopened.selected_plan_digest()?, None);
+    Ok(())
+}
+
+#[test]
+fn reference_operation_result_survives_signed_store_migration() -> Result<(), Box<dyn Error>> {
+    let fixture = Fixture::new()?;
+    let (body, receipt) = decision(b"migration-operation")?;
+    let operation = digest(b"migration-operation-id");
+    let mut reference = PlannerJournalV1::new();
+    reference.record_decision(&receipt)?;
+    reference.record_operation_result(operation, &receipt)?;
+    reference.select_plan(digest(b"migration-selection"), &receipt)?;
+    let source_bytes = reference.export_bytes();
+    let mut store = fixture.open()?;
+    store
+        .migrate_reference_journal(&reference, &BTreeMap::from([(body.receipt_digest(), body)]))?;
+    assert_eq!(store.records()[0].body(), source_bytes);
+    assert_eq!(
+        store.operation_result_digest(operation)?,
+        reference.operation_result_digest(operation)
+    );
+    drop(store);
+    let mut reopened = fixture.open()?;
+    assert_eq!(
+        reopened.operation_result_digest(operation)?,
+        Some(receipt.receipt_digest())
+    );
+    assert_eq!(
+        reopened.selected_plan_digest()?,
+        reference.selected_plan_digest()
+    );
+    Ok(())
+}
+
+#[test]
+fn exact_resource_digest_is_retained_in_v2_archive_sections() -> Result<(), Box<dyn Error>> {
+    let (body, receipt) = decision(b"resource-archive")?;
+    let bytes = body.canonical_bytes();
+    assert_eq!(&bytes[..8], b"HCPENV02");
+    let mut offset = 48_usize;
+    let mut sections = Vec::new();
+    for _ in 0..4 {
+        let length = u32::from_be_bytes(
+            bytes
+                .get(offset..offset + 4)
+                .ok_or("missing section length")?
+                .try_into()?,
+        ) as usize;
+        offset += 4;
+        let end = offset
+            .checked_add(length)
+            .ok_or("section length overflow")?;
+        sections.push(
+            bytes
+                .get(offset..end)
+                .ok_or("missing section bytes")?
+                .to_vec(),
+        );
+        offset = end;
+    }
+    assert_eq!(offset, bytes.len());
+    let reservation = receipt.resource_reservation_digest();
+    let mut resource_offsets = Vec::new();
+    for (index, preceding_digests) in [(1_usize, 5_usize), (3_usize, 7_usize)] {
+        let section = &sections[index];
+        let identity_bytes = u32::from_be_bytes(
+            section
+                .get(..4)
+                .ok_or("missing identity length")?
+                .try_into()?,
+        ) as usize;
+        let start = 4 + identity_bytes + 32 + 8 + preceding_digests * 32;
+        assert_eq!(
+            section.get(start..start + 32),
+            Some(reservation.as_array().as_slice())
+        );
+        resource_offsets.push((index, start));
+    }
+    // Exercise only the documented framing validator for the predecessor
+    // layout. Reopening archived bytes never recreates an executable grant.
+    let mut predecessor = bytes[..48].to_vec();
+    predecessor[..8].copy_from_slice(b"HCPENV01");
+    for (index, start) in resource_offsets {
+        sections[index].drain(start..start + 32);
+    }
+    for section in sections {
+        predecessor.extend_from_slice(&u32::try_from(section.len())?.to_be_bytes());
+        predecessor.extend_from_slice(&section);
+    }
+    assert!(PlannerDecisionEnvelopeV1::validate_archive(
+        &predecessor,
+        receipt.receipt_digest()
+    ));
+    assert!(!PlannerDecisionEnvelopeV1::validate_archive(
+        &predecessor,
+        digest(b"wrong-receipt")
+    ));
+    Ok(())
+}
+
+#[path = "planner_store_plan_tests.rs"]
+mod plan;
+
+#[path = "planner_store_legacy_tests.rs"]
+mod legacy;

@@ -10,6 +10,10 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
 
+#[path = "planner_resource.rs"]
+mod resource;
+pub use resource::canonical_resource_reservation_digest;
+
 const MAX_OWNERS: usize = 32;
 const MAX_CANDIDATES: usize = 128;
 const MAX_REQUIRED_OWNERS_PER_CANDIDATE: usize = 32;
@@ -182,6 +186,7 @@ pub struct PreparedPlanInputV1 {
     snapshot_digest: Digest32,
     evaluation_policy_digest: Digest32,
     resource_profile_digest: Digest32,
+    resource_reservation_digest: Digest32,
     source_candidate_set_digest: Digest32,
     candidate_set_digest: Digest32,
     feasible_candidates: Vec<PlanCandidateV1>,
@@ -223,6 +228,10 @@ impl PreparedPlanInputV1 {
     #[must_use]
     pub const fn resource_profile_digest(&self) -> Digest32 {
         self.resource_profile_digest
+    }
+    #[must_use]
+    pub const fn resource_reservation_digest(&self) -> Digest32 {
+        self.resource_reservation_digest
     }
     #[must_use]
     pub const fn source_candidate_set_digest(&self) -> Digest32 {
@@ -390,6 +399,7 @@ pub struct FeasiblePlanReceiptV1 {
     candidate_set_digest: Digest32,
     prepared_digest: Digest32,
     resource_profile_digest: Digest32,
+    resource_reservation_digest: Digest32,
     resource_rejected_candidate_ids: Vec<StableId>,
     evaluation_policy_digest: Digest32,
     ndu_evaluation_digest: Digest32,
@@ -444,6 +454,10 @@ impl FeasiblePlanReceiptV1 {
     #[must_use]
     pub const fn resource_profile_digest(&self) -> Digest32 {
         self.resource_profile_digest
+    }
+    #[must_use]
+    pub const fn resource_reservation_digest(&self) -> Digest32 {
+        self.resource_reservation_digest
     }
     #[must_use]
     pub fn resource_rejected_candidate_ids(&self) -> &[StableId] {
@@ -769,6 +783,8 @@ pub fn prepare_plan(
         .resource_reservations
         .sort_by(|left, right| left.axis.cmp(&right.axis));
     validate_reservations(&request.resource_reservations)?;
+    let resource_reservation_digest =
+        canonical_resource_reservation_digest(&request.resource_reservations)?;
 
     let source_candidate_set_digest = digest_candidates(&request.candidates);
     let reservation_map: BTreeMap<_, _> = request
@@ -810,6 +826,7 @@ pub fn prepare_plan(
         snapshot_digest: snapshot.snapshot_digest,
         evaluation_policy_digest: request.evaluation_policy_digest,
         resource_profile_digest: request.resource_profile_digest,
+        resource_reservation_digest,
         source_candidate_set_digest,
         candidate_set_digest,
         feasible_candidates,
@@ -965,6 +982,7 @@ pub fn finalize_plan(
         candidate_set_digest: prepared.candidate_set_digest,
         prepared_digest: prepared.prepared_digest,
         resource_profile_digest: prepared.resource_profile_digest,
+        resource_reservation_digest: prepared.resource_reservation_digest,
         resource_rejected_candidate_ids: prepared.resource_rejected_candidate_ids.clone(),
         evaluation_policy_digest: evaluation.evaluation_policy_digest,
         ndu_evaluation_digest: evaluation.evaluation_digest,
@@ -999,6 +1017,7 @@ pub fn request_execution_grants(
         || receipt.candidate_set_digest != prepared.candidate_set_digest
         || receipt.prepared_digest != prepared.prepared_digest
         || receipt.resource_profile_digest != prepared.resource_profile_digest
+        || receipt.resource_reservation_digest != prepared.resource_reservation_digest
         || receipt.evaluation_policy_digest != prepared.evaluation_policy_digest
         || receipt.objective_digest != snapshot.objective_digest
         || receipt.body_generation != snapshot.body_generation
@@ -1361,6 +1380,7 @@ fn digest_prepared_plan(prepared: &PreparedPlanInputV1) -> Digest32 {
     push_digest(&mut bytes, prepared.snapshot_digest);
     push_digest(&mut bytes, prepared.evaluation_policy_digest);
     push_digest(&mut bytes, prepared.resource_profile_digest);
+    push_digest(&mut bytes, prepared.resource_reservation_digest);
     push_digest(&mut bytes, prepared.source_candidate_set_digest);
     push_digest(&mut bytes, prepared.candidate_set_digest);
     push_ids(&mut bytes, &prepared.resource_rejected_candidate_ids);
@@ -1397,6 +1417,7 @@ fn digest_plan_receipt(receipt: &FeasiblePlanReceiptV1) -> Digest32 {
     push_digest(&mut bytes, receipt.candidate_set_digest);
     push_digest(&mut bytes, receipt.prepared_digest);
     push_digest(&mut bytes, receipt.resource_profile_digest);
+    push_digest(&mut bytes, receipt.resource_reservation_digest);
     push_ids(&mut bytes, &receipt.resource_rejected_candidate_ids);
     push_digest(&mut bytes, receipt.evaluation_policy_digest);
     push_digest(&mut bytes, receipt.ndu_evaluation_digest);

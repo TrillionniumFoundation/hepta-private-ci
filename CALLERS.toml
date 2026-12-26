@@ -97,7 +97,39 @@ required_boundary_ids = [
   "cell_q24_original_source_receipt_readback_experience",
   "cell_q24_original_source_receipt_attest_dataset",
   "cell_q24_original_source_receipt_readback_dataset",
+  "control_runtime_global_plan_composition",
+  "control_runtime_global_host_open",
+  "control_runtime_planner_store_commit",
 ]
+
+# Exact lexical source call sets; this qualification host has no default
+# daemon constructor and does not activate a production writer.
+[[boundary]]
+id = "control_runtime_global_plan_composition"
+symbol = "compose_global_plan_with_fleet_v1"
+call_pattern = 'compose_global_plan_with_fleet_v1\s*\('
+definition_path = "codex-rs/hepta-control-plane/src/global_plane.rs"
+definition_markers = ["pub fn compose_global_plan_with_fleet_v1", "admit_fleet_allocation_owner_v1", "evaluate_prepared_plan_with_ndu", "request_execution_grants"]
+product_callers = ["codex-rs/hepta-supervisor/src/global_control.rs"]
+caller_markers = ["GlobalControlHostV1", "compose_global_plan_with_fleet_v1", "PlannerStoreV1"]
+
+[[boundary]]
+id = "control_runtime_global_host_open"
+symbol = "GlobalControlHostV1::open"
+call_pattern = 'GlobalControlHostV1\s*::\s*open\s*\('
+definition_path = "codex-rs/hepta-supervisor/src/global_control.rs"
+definition_markers = ["pub struct GlobalControlHostV1", "pub fn open(", "planner_store: PlannerStoreV1", "authority: FinalUseAuthority"]
+product_callers = []
+caller_markers = []
+
+[[boundary]]
+id = "control_runtime_planner_store_commit"
+symbol = "PlannerStoreV1::commit_plan_operation"
+call_pattern = 'planner_store\s*\.\s*commit_plan_operation\s*\('
+definition_path = "codex-rs/hepta-control-plane/src/planner_store_plan.rs"
+definition_markers = ["impl PlannerStoreV1", "pub fn commit_plan_operation(", "self.ensure_current()?", "self.commit_record_batch(pending)"]
+product_callers = ["codex-rs/hepta-supervisor/src/global_control.rs"]
+caller_markers = ["GlobalControlHostV1", "self.planner_store.commit_plan_operation(", "decision_envelope("]
 
 [[boundary]]
 id = "supervisor_authorized_boot"
@@ -225,7 +257,14 @@ id = "final_use_claim"
 symbol = "claim_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn claim_final_use(", "authority.claim(signed, expected)"]
-product_callers = ["codex-rs/hepta-bao-adapter/src/https_consumer.rs", "codex-rs/hepta-agentd/src/browser_servo.rs", "codex-rs/hepta-agentd/src/neuron_generation_current.rs", "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs"]
+product_callers = [
+  "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+  "codex-rs/hepta-agentd/src/browser_servo.rs",
+  "codex-rs/hepta-agentd/src/neuron_generation_current.rs",
+  "codex-rs/hepta-agentd/src/neuron_generation_current_initial.rs",
+  "codex-rs/hepta-memory/src/cognitive_store_publication.rs",
+  "codex-rs/hepta-control-plane/src/authority_bridge.rs"
+]
 caller_markers = ["claim_final_use"]
 
 [[boundary]]
@@ -294,8 +333,11 @@ id = "final_use_dispatch"
 symbol = "dispatch_final_use"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn dispatch_final_use", "HEPTA_PRIVILEGED_BOUNDARY_FINAL_USE_DISPATCH", "with_dispatch_boundary"]
-product_callers = ["codex-rs/hepta-agentd/src/browser_servo.rs"]
-caller_markers = ["dispatch_final_use", "authority_enter", "dispatch_boundary"]
+product_callers = [
+  "codex-rs/hepta-agentd/src/browser_servo.rs",
+  "codex-rs/hepta-control-plane/src/authority_bridge.rs"
+]
+caller_markers = ["dispatch_final_use", "dispatch_boundary"]
 
 [[boundary]]
 id = "final_use_dispatch_witness"
@@ -320,7 +362,14 @@ symbol = "FinalUseAuthority::update_revocations"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn update_revocations", "StaleRevocationHead", "store.persist"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/root_authority_session_feed.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-contracts/src/final_use_control_pq.rs"]
+product_callers = [
+  "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+  "codex-rs/hepta-agentd/src/root_authority_session_feed.rs",
+  "codex-rs/hepta-contracts/src/final_use_control.rs",
+  "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+  "codex-rs/hepta-contracts/src/final_use_control_pq.rs",
+  "codex-rs/hepta-supervisor/src/global_control.rs"
+]
 caller_markers = ["update_revocations"]
 
 [[boundary]]
@@ -691,6 +740,28 @@ forbidden = ["permit_all", "AllowVerifier"]
 path = "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs"
 required = ["without_owner_waiting", "current.lease != *lease", ".verify_use(", ".with_dispatch_boundary(", "hold_original_resident_intent_v3", "require_time(", "self.root_pid != std::process::id()"]
 forbidden = ["permit_all", "AllowVerifier"]
+
+# Preserve the browser-specific guard after registering the separate bridge.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/browser_servo.rs"
+required = ["dispatch_final_use", "authority_enter", "dispatch_boundary"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-control-plane/src/authority_bridge.rs"
+required = ["current_final_use_binding", "PlannerRequestExpired", "claim_final_use", "dispatch_final_use"]
+required_order = [
+  ["fn with_authorized_grant_request_v1<T>(", "current_final_use_binding(", "claim_final_use(authority, signed_grant, &binding)?", "dispatch_final_use(authority, token, &binding, dispatch_boundary)", "fn current_final_use_binding("]
+]
+forbidden = ["FinalUseGrant::new", "SigningKey"]
+
+[[protected_file]]
+path = "codex-rs/hepta-supervisor/src/global_control.rs"
+required = ["planner_store: PlannerStoreV1", "operation_result_digest(operation_identity)?", "admit_authbus_message", "self.planner_store.commit_plan_operation(", "self.authority.update_revocations(head)?"]
+required_function_order = [
+  { function = "fn plan(", sequence = ["operation_result_digest(operation_identity)?", "admit_authbus_message(", "compose_global_plan_with_fleet_v1(", "decision_envelope(", "self.planner_store.commit_plan_operation(", "Ok(plan)"] }
+]
+forbidden = ["PlannerJournalStoreV1", "SigningKey"]
 
 [authority]
 runtime_authority = false

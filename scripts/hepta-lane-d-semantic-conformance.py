@@ -241,6 +241,66 @@ def verify_objective_product_operations(objective_map: dict) -> None:
     )
 
 
+def verify_control_qualification_composition(mapping: dict[str, Any]) -> None:
+    """Check the qualification profile without promoting product claims."""
+    profile = mapping.get("qualificationComposition")
+    need(isinstance(profile, dict), "control qualification composition missing")
+    need(
+        profile.get("state")
+        == "typed_qualification_host_source_implemented_not_product_composed",
+        "control qualification composition state",
+    )
+    for key in (
+        "productionActivated",
+        "controlRuntimeOwnerPublicationRecoveryProved",
+        "targetHostQualificationProved",
+        "authorityGranted",
+    ):
+        need(profile.get(key) is False, "control qualification claim " + key)
+    need(profile.get("daemonConstructors") == [], "control daemon constructor claim")
+    need(
+        mapping.get("productCallerState") == "not_composed"
+        and mapping.get("productionWriterState") == "not_composed",
+        "control product composition requires separate implementation evidence",
+    )
+    need(profile.get("storeType") == "PlannerStoreV1", "control signed store owner")
+    paths = {
+        "hostPath": "codex-rs/hepta-supervisor/src/global_control.rs",
+        "storePath": "codex-rs/hepta-control-plane/src/planner_store.rs",
+        "commitPath": "codex-rs/hepta-control-plane/src/planner_store_plan.rs",
+    }
+    for key, source_path in paths.items():
+        need(profile.get(key) == source_path, "control qualification path " + key)
+    host = (ROOT / paths["hostPath"]).read_text(encoding="utf-8")
+    for token in (
+        "planner_store: PlannerStoreV1",
+        "operation_result_digest(operation_identity)?",
+        "self.planner_store.commit_plan_operation(",
+        "with_authorized_grant_request_v1(",
+    ):
+        need(token in host, "control qualification host " + token)
+    need(
+        profile.get("recordSet")
+        == ["sealed_decision_envelope", "operation_result", "optional_selected_plan"],
+        "control checkpoint record set",
+    )
+    commit = (ROOT / paths["commitPath"]).read_text(encoding="utf-8")
+    for token in (
+        "RecordKind::Decision",
+        "RecordKind::OperationResult",
+        "RecordKind::SelectedPlan",
+        "self.commit_record_batch(pending)",
+    ):
+        need(token in commit, "control checkpoint source " + token)
+    legacy = profile.get("legacyImport")
+    need(isinstance(legacy, dict), "control explicit legacy import")
+    need(legacy.get("sourceWrites") is False, "control legacy source is read-only")
+    need(
+        legacy.get("legacyLockHeldThroughSignedCommit") is True,
+        "control legacy writer exclusion",
+    )
+
+
 def verify() -> int:
     for path in REQUIRED_DOCS:
         need((ROOT / path).is_file(), f"missing document {path}")
@@ -338,6 +398,11 @@ def verify() -> int:
         "candidate_set_digest != digest_candidates(&prepared.feasible_candidates)",
         "validate_snapshot_for_planning(snapshot, now_micros)?;",
         "receipt.prepared_digest != prepared.prepared_digest",
+        "resource_reservation_digest",
+        "canonical_resource_reservation_digest(&request.resource_reservations)?",
+        "receipt.resource_reservation_digest != prepared.resource_reservation_digest",
+        "push_digest(&mut bytes, prepared.resource_reservation_digest)",
+        "push_digest(&mut bytes, receipt.resource_reservation_digest)",
     ]:
         need(token in planner, "control hardening " + token)
     for struct_name in [
@@ -418,6 +483,7 @@ def verify() -> int:
     )
     for row in maturity["modules"]:
         verify_truth_boundary(row, load(MAPS[row["module"]]))
+    verify_control_qualification_composition(load(MAPS["control.runtime"]))
 
     print(
         json.dumps(

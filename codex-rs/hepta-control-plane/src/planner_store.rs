@@ -15,7 +15,6 @@ use ed25519_dalek::VerifyingKey;
 use crate::PlannerCheckpointAnchorV1;
 use crate::PlannerCheckpointV1;
 use crate::PlannerDecisionEnvelopeV1;
-use crate::PlannerJournalKindV1;
 use crate::PlannerJournalV1;
 use crate::SignedPlannerCheckpointV1;
 
@@ -23,6 +22,11 @@ use crate::SignedPlannerCheckpointV1;
 mod codec;
 #[path = "planner_store_fs.rs"]
 mod disk;
+#[path = "planner_store_legacy.rs"]
+mod legacy;
+#[path = "planner_store_plan.rs"]
+mod plan;
+pub use legacy::PlannerLegacyImportReceiptV1;
 
 #[derive(Clone, Debug)]
 pub struct PlannerStoreOptionsV1 {
@@ -99,6 +103,7 @@ pub enum PlannerStoredRecordKindV1 {
     Revocation,
     OwnerObservation,
     LegacySourceArchive,
+    OperationResult,
 }
 
 type RecordKind = PlannerStoredRecordKindV1;
@@ -111,6 +116,7 @@ impl RecordKind {
             Self::Revocation => 2,
             Self::OwnerObservation => 3,
             Self::LegacySourceArchive => 4,
+            Self::OperationResult => 5,
         }
     }
 
@@ -121,6 +127,7 @@ impl RecordKind {
             2 => Ok(Self::Revocation),
             3 => Ok(Self::OwnerObservation),
             4 => Ok(Self::LegacySourceArchive),
+            5 => Ok(Self::OperationResult),
             _ => Err(PlannerStoreError::UnsupportedSchema),
         }
     }
@@ -339,6 +346,27 @@ impl PlannerStoreV1 {
         )
     }
 
+    /// Bind an operation identity to its already durable decision without
+    /// changing the selected plan. An identical retry returns the same record.
+    pub fn record_operation_result(
+        &mut self,
+        identity: Digest32,
+        decision: Digest32,
+    ) -> Result<PlannerAppendReceiptV1, PlannerStoreError> {
+        self.append(RecordKind::OperationResult, identity, decision, Vec::new())
+    }
+
+    pub fn operation_result_digest(
+        &mut self,
+        identity: Digest32,
+    ) -> Result<Option<Digest32>, PlannerStoreError> {
+        self.ensure_current()?;
+        Ok(self.entries.iter().find_map(|entry| {
+            (entry.kind == RecordKind::OperationResult && entry.identity == identity)
+                .then_some(entry.target)
+        }))
+    }
+
     pub fn select_plan(
         &mut self,
         identity: Digest32,
@@ -396,64 +424,10 @@ impl PlannerStoreV1 {
                 Err(PlannerStoreError::IdentityConflict)
             };
         }
-        if self.entries.len() >= self.options.maximum_records {
-            return Err(PlannerStoreError::LimitExceeded);
-        }
-        let sequence = self
-            .checkpoint
-            .checkpoint
-            .sequence
-            .checked_add(1)
-            .ok_or(PlannerStoreError::LimitExceeded)?;
-        let entry = codec::make_entry(
-            self.checkpoint.checkpoint.store_id,
-            sequence,
-            kind,
-            identity,
-            target,
-            self.checkpoint.checkpoint.head_digest,
-            body,
-        )?;
-        let mut prospective = self.entries.clone();
-        prospective.push(entry.clone());
-        replay(&prospective)?;
-        let frame = codec::encode_entry(self.checkpoint.checkpoint.store_id, &entry)?;
-        if self.files.active_len()? + frame.len() as u64 > self.options.rotate_after_bytes {
-            self.compact()?;
-        }
-        self.files
-            .check_capacity(&self.options, frame.len(), /*new_segment*/ false)?;
-        #[cfg(test)]
-        if self.fault == Some(TestFault::PartialAppend) {
-            self.files.append_and_sync(&frame[..frame.len() / 2])?;
-            self.poisoned = true;
-            return Err(PlannerStoreError::InjectedFailure);
-        }
-        if let Err(error) = self.files.append_and_sync(&frame) {
-            self.poisoned = true;
-            return Err(error);
-        }
-        #[cfg(test)]
-        if self.fault == Some(TestFault::AfterFileSync) {
-            self.poisoned = true;
-            return Err(PlannerStoreError::InjectedFailure);
-        }
-        let next = PlannerCheckpointV1 {
-            store_id: self.checkpoint.checkpoint.store_id,
-            sequence,
-            head_digest: entry.digest,
-            retired: false,
-        };
-        let signed = self.publish_checkpoint(next)?;
-        #[cfg(test)]
-        if self.fault == Some(TestFault::AfterAnchor) {
-            self.poisoned = true;
-            return Err(PlannerStoreError::InjectedFailure);
-        }
-        self.entries = prospective;
-        self.checkpoint = signed.clone();
+        let signed = self.commit_record_batch(vec![(kind, identity, target, body)])?;
+        let entry = self.entries.last().ok_or(PlannerStoreError::Corrupt)?;
         Ok(PlannerAppendReceiptV1 {
-            record_sequence: sequence,
+            record_sequence: entry.sequence,
             record_digest: entry.digest,
             checkpoint: signed,
             idempotent: false,
@@ -599,99 +573,6 @@ impl PlannerStoreV1 {
         Self::open(root, store_id, pinned_key, anchor, options)
     }
 
-    /// Import the old digest-only reference without fabricating missing bodies.
-    /// Its original bytes are retained verbatim; every decision requires a
-    /// supplied, previously validated complete envelope. Publication is one CAS.
-    pub fn migrate_reference_journal(
-        &mut self,
-        journal: &PlannerJournalV1,
-        bodies: &BTreeMap<Digest32, PlannerDecisionEnvelopeV1>,
-    ) -> Result<SignedPlannerCheckpointV1, PlannerStoreError> {
-        self.ensure_current()?;
-        if !self.entries.is_empty() {
-            return Err(PlannerStoreError::InvalidTransition);
-        }
-        let source = journal.export_bytes();
-        PlannerJournalV1::reopen(&source).map_err(|_| PlannerStoreError::Corrupt)?;
-        let source_digest = Digest32::of_bytes(&source);
-        let mut records = vec![(
-            RecordKind::LegacySourceArchive,
-            source_digest,
-            source_digest,
-            source,
-        )];
-        for record in journal.entries() {
-            match record.kind {
-                PlannerJournalKindV1::Snapshot => (), // Retained inside the complete source archive.
-                PlannerJournalKindV1::Decision => {
-                    let body = bodies
-                        .get(&record.payload_digest)
-                        .ok_or(PlannerStoreError::MissingDecisionBody)?;
-                    if body.receipt_digest() != record.payload_digest {
-                        return Err(PlannerStoreError::IdentityConflict);
-                    }
-                    records.push((
-                        RecordKind::Decision,
-                        record.identity_digest,
-                        record.payload_digest,
-                        body.canonical_bytes().to_vec(),
-                    ));
-                }
-                PlannerJournalKindV1::SelectedPlan => records.push((
-                    RecordKind::SelectedPlan,
-                    record.identity_digest,
-                    record.payload_digest,
-                    Vec::new(),
-                )),
-                PlannerJournalKindV1::Revocation => records.push((
-                    RecordKind::Revocation,
-                    record.identity_digest,
-                    record.payload_digest,
-                    Vec::new(),
-                )),
-            }
-        }
-        if records.len() > self.options.maximum_records {
-            return Err(PlannerStoreError::LimitExceeded);
-        }
-        let mut entries = Vec::new();
-        let mut predecessor = self.checkpoint.checkpoint.head_digest;
-        for (kind, identity, target, body) in records {
-            let sequence = entries.len() as u64 + 1;
-            let entry = codec::make_entry(
-                self.checkpoint.checkpoint.store_id,
-                sequence,
-                kind,
-                identity,
-                target,
-                predecessor,
-                body,
-            )?;
-            predecessor = entry.digest;
-            entries.push(entry);
-        }
-        if replay(&entries)?.selected != journal.selected_plan_digest() {
-            return Err(PlannerStoreError::InvalidTransition);
-        }
-        let bytes = self.flat_bytes(&entries)?;
-        self.files
-            .check_capacity(&self.options, bytes.len(), /*new_segment*/ false)?;
-        if let Err(error) = self.files.replace_active(&bytes) {
-            self.poisoned = true;
-            return Err(error);
-        }
-        let next = PlannerCheckpointV1 {
-            store_id: self.checkpoint.checkpoint.store_id,
-            sequence: entries.len() as u64,
-            head_digest: predecessor,
-            retired: false,
-        };
-        let signed = self.publish_checkpoint(next)?;
-        self.entries = entries;
-        self.checkpoint = signed.clone();
-        Ok(signed)
-    }
-
     fn flat_bytes(&self, entries: &[Entry]) -> Result<Vec<u8>, PlannerStoreError> {
         let store_id = self.checkpoint.checkpoint.store_id;
         let mut bytes = codec::Header::genesis(store_id).encode();
@@ -756,6 +637,11 @@ fn replay(entries: &[Entry]) -> Result<Projection, PlannerStoreError> {
                 revoked.insert(entry.target);
                 if selected == Some(entry.target) {
                     selected = None;
+                }
+            }
+            RecordKind::OperationResult => {
+                if !entry.body.is_empty() || !decisions.contains(&entry.target) {
+                    return Err(PlannerStoreError::InvalidTransition);
                 }
             }
             RecordKind::OwnerObservation => {
