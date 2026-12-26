@@ -1,0 +1,26 @@
+--- a/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs
++++ b/codex-rs/hepta-neuron/src/hcsn_pen_phase.rs
+@@ -467,3 +467,6 @@
+         })
+     }
+ }
++
++#[path = "hcsn_pen_point.rs"]
++pub(crate) mod point;
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -137,6 +137,14 @@
+ pub use hcsn_pen_phase::HcsnPenTraceStageV1;
+ pub use hcsn_pen_phase::HcsnPenTraceV1;
+ pub use hcsn_pen_phase::HcsnPenTraceWorkV1;
++pub use hcsn_pen_phase::point::HCSN_PEN_POINT_WORK_LABELS_V1;
++pub use hcsn_pen_phase::point::HcsnPenPointErrorV1;
++pub use hcsn_pen_phase::point::HcsnPenPointEventV1;
++pub use hcsn_pen_phase::point::HcsnPenPointModeV1;
++pub use hcsn_pen_phase::point::HcsnPenPointSessionV1;
++pub use hcsn_pen_phase::point::HcsnPenPointStageV1;
++pub use hcsn_pen_phase::point::HcsnPenPointViewV1;
++pub use hcsn_pen_phase::point::HcsnPenPointWorkV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+ pub use hcsn_pen_phase::HcsnPenPhaseV1;
+ pub use hcsn_pen_phase::HcsnPenPredictionV1;
