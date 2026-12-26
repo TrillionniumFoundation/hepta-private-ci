@@ -271,6 +271,7 @@ impl RuntimeOperationV1 for SelfIterationParameterSubmissionV1 {
                         error,
                     ))
                 })?;
+        let commit_started = Instant::now();
         let journal = stores.iteration_journal.as_mut().ok_or_else(|| {
             iteration_error(SelfIterationRuntimeErrorV1::JournalOwnerLostAfterProduct)
         })?;
@@ -279,6 +280,9 @@ impl RuntimeOperationV1 for SelfIterationParameterSubmissionV1 {
             .map_err(|error| {
                 iteration_error(SelfIterationRuntimeErrorV1::JournalOutcomeUnknown(error))
             })?;
+        recheck
+            .metrics
+            .observe_terminal_commit(commit_started.elapsed());
         Ok(terminal)
     }
 }
@@ -324,6 +328,7 @@ impl RuntimeOperationV1 for SelfIterationTopologySubmissionV1 {
                     error,
                 ))
             })?;
+        let commit_started = Instant::now();
         let journal = stores.iteration_journal.as_mut().ok_or_else(|| {
             iteration_error(SelfIterationRuntimeErrorV1::JournalOwnerLostAfterProduct)
         })?;
@@ -332,6 +337,9 @@ impl RuntimeOperationV1 for SelfIterationTopologySubmissionV1 {
             .map_err(|error| {
                 iteration_error(SelfIterationRuntimeErrorV1::JournalOutcomeUnknown(error))
             })?;
+        recheck
+            .metrics
+            .observe_terminal_commit(commit_started.elapsed());
         Ok(terminal)
     }
 }

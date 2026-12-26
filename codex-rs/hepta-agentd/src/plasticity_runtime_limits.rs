@@ -63,6 +63,9 @@ pub struct PlasticityRuntimeMetricsV1 {
     pub queue_wait_micros_max: u64,
     pub service_micros_total: u64,
     pub service_micros_max: u64,
+    /// Cumulative duration of successful terminal-journal append/sync calls.
+    /// Includes idempotent append returns; failed calls do not advance it.
+    pub terminal_commit_micros: u64,
 }
 
 #[derive(Default)]
@@ -80,6 +83,7 @@ pub(super) struct PlasticityRuntimeMetricsInnerV1 {
     pub(super) queue_wait_micros_max: AtomicU64,
     pub(super) service_micros_total: AtomicU64,
     pub(super) service_micros_max: AtomicU64,
+    pub(super) terminal_commit_micros: AtomicU64,
 }
 impl PlasticityRuntimeMetricsInnerV1 {
     pub(super) fn snapshot(&self) -> PlasticityRuntimeMetricsV1 {
@@ -98,6 +102,7 @@ impl PlasticityRuntimeMetricsInnerV1 {
             queue_wait_micros_max: load(&self.queue_wait_micros_max),
             service_micros_total: load(&self.service_micros_total),
             service_micros_max: load(&self.service_micros_max),
+            terminal_commit_micros: load(&self.terminal_commit_micros),
         }
     }
     pub(super) fn observe_queue_wait(&self, elapsed: Duration) {
@@ -106,6 +111,11 @@ impl PlasticityRuntimeMetricsInnerV1 {
             &self.queue_wait_micros_max,
             elapsed,
         );
+    }
+    pub(super) fn observe_terminal_commit(&self, elapsed: Duration) {
+        let micros = u64::try_from(elapsed.as_micros()).unwrap_or(u64::MAX);
+        self.terminal_commit_micros
+            .fetch_add(micros, Ordering::Relaxed);
     }
     pub(super) fn observe_service(&self, elapsed: Duration) {
         observe_duration(
