@@ -375,6 +375,7 @@ fn sdk_bundled_thread_events_are_retained_only_within_raw_byte_bounds() {
         .bundled_latest_thread_event()
         .expect("bundled thread event");
     assert!(bundled.raw().json().get().len() > MAX_BYTES);
+    assert!(oversized.chunk[0].raw().json().get().len() > MAX_BYTES);
     let mut accumulator = GapFillAccumulator::new(plan()).expect("plan");
     let before = snapshot(&accumulator);
     assert_eq!(
