@@ -344,9 +344,7 @@ async fn network_denial_bounds_remote_ack_and_read_without_releasing_owner() -> 
         );
         process.record_failure("NETWORK_DENIED".to_string());
         let observed = Arc::clone(&process);
-        let confirmation = tokio::spawn(async move {
-            observed.terminate_and_observe().await
-        });
+        let confirmation = tokio::spawn(async move { observed.terminate_and_observe().await });
         timeout(Duration::from_secs(/*secs*/ 5), blocked_rx).await??;
         assert!(
             timeout(Duration::from_secs(/*secs*/ 5), confirmation)
@@ -355,7 +353,10 @@ async fn network_denial_bounds_remote_ack_and_read_without_releasing_owner() -> 
         );
         assert!(!process.has_exited());
         assert_eq!(process.exit_code(), None);
-        assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+        assert_eq!(
+            process.failure_message(),
+            Some("NETWORK_DENIED".to_string())
+        );
         assert!(matches!(
             process.write(b"must remain rejected").await,
             Err(UnifiedExecError::ProcessFailed { .. })

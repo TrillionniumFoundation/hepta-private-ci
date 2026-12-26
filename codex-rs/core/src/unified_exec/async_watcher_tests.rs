@@ -644,12 +644,17 @@ async fn network_denial_waits_for_observed_exit_and_pending_output_capture() -> 
         assert!(futures::poll!(confirmation.as_mut()).is_pending());
         confirmation_armed_tx.send(()).expect("confirmation armed");
         confirmation.await.expect("retained exit must be observed");
-        confirmation_done_tx.send(()).expect("confirmation complete");
+        confirmation_done_tx
+            .send(())
+            .expect("confirmation complete");
     });
     confirmation_armed_rx.await?;
     assert!(!process.has_exited());
     assert_eq!(process.exit_code(), None);
-    assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+    assert_eq!(
+        process.failure_message(),
+        Some("NETWORK_DENIED".to_string())
+    );
     assert!(process.write(b"must remain rejected").await.is_err());
 
     let cwd = codex_utils_path_uri::PathUri::parse("file:///denied-retained-exit")?;
@@ -692,7 +697,11 @@ async fn network_denial_waits_for_observed_exit_and_pending_output_capture() -> 
     };
     assert_eq!(streamed, pending_output);
     assert_eq!(
-        (item.status, item.exit_code, item.aggregated_output.as_deref()),
+        (
+            item.status,
+            item.exit_code,
+            item.aggregated_output.as_deref()
+        ),
         (
             CommandExecutionStatus::Failed,
             Some(23),
@@ -701,7 +710,10 @@ async fn network_denial_waits_for_observed_exit_and_pending_output_capture() -> 
     );
     assert!(process.has_exited());
     assert_eq!(process.exit_code(), Some(23));
-    assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+    assert_eq!(
+        process.failure_message(),
+        Some("NETWORK_DENIED".to_string())
+    );
     Ok(())
 }
 
@@ -742,10 +754,7 @@ async fn network_denial_keeps_a_lost_exit_observer_unknown() -> anyhow::Result<(
     drop(exit_tx);
     drop(stdout_tx);
     watcher.await?;
-    assert_eq!(
-        started_at.elapsed(),
-        Duration::from_millis(/*millis*/ 150)
-    );
+    assert_eq!(started_at.elapsed(), Duration::from_millis(/*millis*/ 150));
     let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg else {
         panic!("expected command completion");
     };
@@ -753,13 +762,23 @@ async fn network_denial_keeps_a_lost_exit_observer_unknown() -> anyhow::Result<(
         panic!("expected command execution");
     };
     assert_eq!(
-        (item.status, item.exit_code, item.aggregated_output.as_deref()),
+        (
+            item.status,
+            item.exit_code,
+            item.aggregated_output.as_deref()
+        ),
         (CommandExecutionStatus::Failed, None, Some("NETWORK_DENIED"))
     );
     assert!(!process.has_exited());
     assert_eq!(process.exit_code(), None);
-    assert_eq!(process.failure_message(), Some("NETWORK_DENIED".to_string()));
+    assert_eq!(
+        process.failure_message(),
+        Some("NETWORK_DENIED".to_string())
+    );
     assert!(process.write(b"must remain rejected").await.is_err());
-    assert!(rx_event.try_recv().is_err(), "no legacy end without exit evidence");
+    assert!(
+        rx_event.try_recv().is_err(),
+        "no legacy end without exit evidence"
+    );
     Ok(())
 }

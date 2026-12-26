@@ -343,10 +343,7 @@ impl Session {
             tracing::error!("session is shutting down; idle context injection was not recorded");
             return None;
         }
-        let items = match self
-            .inject_into_running_turn(active.as_mut(), items)
-            .await
-        {
+        let items = match self.inject_into_running_turn(active.as_mut(), items).await {
             Ok(()) => return None,
             Err(InjectIfRunningError::NoActiveTurn(items)) => items,
             Err(InjectIfRunningError::RecoveryRevocation(err)) => {
