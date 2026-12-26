@@ -1,0 +1,90 @@
+hia-asm.v1 hepta.hia.program.v8 paid_outcome_schedule
+fn dispatch(src:readbuf,root:u32,ticket:u64,slot:u32) -> (u32) effects(read,trap) entry(entry)
+block entry(src:readbuf,root:u32,ticket:u64,slot:u32)
+  n:usize = buffer.len(src)
+  needed:usize = const() {"value":208}
+  groups:u32 = const() {"value":4}
+  history:u32 = const() {"value":21}
+  last:u64 = const() {"value":4294967297}
+  length:bool = compare.eq(n,needed)
+  rvalid:bool = compare.lt(root,groups)
+  svalid:bool = compare.lt(slot,history)
+  tvalid:bool = compare.le(ticket,last)
+  p:bool = bool.and(length,rvalid)
+  q:bool = bool.and(svalid,tvalid)
+  accepted:bool = bool.and(p,q)
+  branch accepted address(src,root,ticket,slot) invalid()
+block invalid()
+  failure:u32 = const() {"value":65535}
+  ret(failure)
+block address(data:readbuf,row:u32,draw:u64,cursor:u32)
+  factor:usize = const() {"value":52}
+  which:usize = int.cast(row) {"mode":"wrap"}
+  offset:usize = int.mul.checked(which,factor)
+  init:usize = const() {"value":0}
+  blank:u64 = const() {"value":0}
+  jump threshold(data,offset,draw,cursor,init,blank)
+block threshold(buf:readbuf,base:usize,word:u64,node:u32,index:usize,acc:u64)
+  eight:usize = const() {"value":8}
+  again:bool = compare.lt(index,eight)
+  branch again decode(buf,base,word,node,index,acc) choose(buf,base,word,node,acc)
+block decode(arr:readbuf,start:usize,bits:u64,phase:u32,i:usize,sofar:u64)
+  one:usize = const() {"value":1}
+  ix:usize = int.add.checked(start,i)
+  code:u8 = buffer.load(arr,ix)
+  x:u64 = int.cast(code) {"mode":"wrap"}
+  bytewidth:u64 = const() {"value":8}
+  ui:u64 = int.cast(i) {"mode":"wrap"}
+  shift:u64 = int.mul.checked(ui,bytewidth)
+  placed:u64 = int.shl.checked(x,shift)
+  next:u64 = bit.or(sofar,placed)
+  inc:usize = int.add.checked(i,one)
+  jump threshold(arr,start,bits,phase,inc,next)
+block choose(input:readbuf,origin:usize,rank:u64,at:u32,bound:u64)
+  limit:u64 = const() {"value":4294967296}
+  zero:u64 = const() {"value":0}
+  positive:bool = compare.lt(zero,bound)
+  reasonable:bool = compare.le(bound,limit)
+  left:bool = compare.lt(rank,bound)
+  override:bool = compare.eq(rank,limit)
+  primary:bool = bool.or(left,override)
+  secondary:bool = compare.lt(bound,limit)
+  available:bool = bool.or(primary,secondary)
+  proper:bool = bool.and(positive,reasonable)
+  ok:bool = bool.and(available,proper)
+  branch ok command(input,origin,at,primary) invalid()
+block command(source:readbuf,place:usize,slotid:u32,first:bool)
+  first_entry:usize = const() {"value":8}
+  other_entry:usize = const() {"value":30}
+  step:usize = select(first,first_entry,other_entry)
+  item:usize = int.add.checked(place,step)
+  tag:u8 = buffer.load(source,item)
+  body:usize = const() {"value":1}
+  ix2:usize = int.add.checked(item,body)
+  stage:usize = int.cast(slotid) {"mode":"wrap"}
+  location:usize = int.add.checked(ix2,stage)
+  raw:u8 = buffer.load(source,location)
+  four:u8 = const() {"value":4}
+  terminal:u8 = const() {"value":99}
+  query:u8 = const() {"value":200}
+  upper:u8 = const() {"value":204}
+  known:bool = compare.lt(tag,four)
+  stop:bool = compare.lt(raw,terminal)
+  high:bool = compare.ge(raw,query)
+  inrange:bool = compare.lt(raw,upper)
+  buy:bool = bool.and(high,inrange)
+  legal:bool = bool.or(buy,stop)
+  grant:bool = bool.and(known,legal)
+  mode:u32 = int.cast(tag) {"mode":"wrap"}
+  value:u32 = int.cast(raw) {"mode":"wrap"}
+  sh:u32 = const() {"value":8}
+  scaled:u32 = int.shl.checked(mode,sh)
+  yes:u32 = const() {"value":0}
+  no:u32 = const() {"value":1024}
+  flag:u32 = select(first,yes,no)
+  low:u32 = bit.or(value,scaled)
+  complete:u32 = bit.or(flag,low)
+  reject:u32 = const() {"value":65535}
+  result:u32 = select(grant,complete,reject)
+  ret(result)
+end
