@@ -1,0 +1,67 @@
+diff --git a/worker_checks.py b/worker_checks.py
+--- a/worker_checks.py
++++ b/worker_checks.py
+@@ -1,4 +1,4 @@
++"""Fixed UJI200 command cap; the original Owner and command verification are unchanged."""
+-"""Ten existing-owner commands: unchanged original17 plus audio23 in the same real lib."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -46,7 +46,7 @@
+     require(type(stdin) is bytes and len(stdin) <= 262144, "bounded_optional_native_stdin")
+     require(stderr_cap is None or type(stderr_cap) is int and 0 <= stderr_cap <= cap,
+             "optional_stderr_within_original_cap")
++    require(len(RESERVATIONS) < 200, "two_hundred_fixed_UJI_commands")
+-    require(len(RESERVATIONS) < 10, "ten_target_commands")
+     require(IO["read_bytes"] + cap <= bio.READ_CAP, "owner_read_reservation")
+     bio.READ_CAP -= cap
+     reservation = {"command": name, "unmetered_owner_stdout_read_upper_bytes": cap,
+diff --git a/pen_checks.py b/pen_checks.py
+--- a/pen_checks.py
++++ b/pen_checks.py
+@@ -1,4 +1,4 @@
++"""Original PEN Meter, bounded for fixed UJI200; unused qualification helpers retained."""
+-"""Original Owner: one independent joint portfolio integration build and three exact tests."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -33,7 +33,7 @@
+     def sample(self, root, deadline, strict=False):
+         bio.require(Path(root) == self.assets and self.assets.resolve(strict=True) ==
+                     self.assets, "single_new_golden_disk_root")
++        bio.require(len(self.samples) < 512, "finite_complete_disk_samples")
+-        bio.require(len(self.samples) < 96, "finite_complete_disk_samples")
+         row = {"root": str(self.assets), "started_ns": time.monotonic_ns(),
+             "completed_ns": None, "complete": False, "bytes": 0, "files": 0,
+             "directories": 0, "transient_absent": 0, "first_error": None}
+@@ -48,7 +48,7 @@
+             for directory, dirs, files in os.walk(self.assets, followlinks=False, onerror=onerror):
+                 bio.check_time(deadline)
+                 row["directories"] += 1
++                bio.require(row["directories"] <= 4096, "owned_directory_sample_bound")
+-                bio.require(row["directories"] <= 20000, "owned_directory_sample_bound")
+                 for name in dirs:
+                     p = Path(directory) / name
+                     try:
+@@ -73,7 +73,7 @@
+                                 "owned_regular_file")
+                     row["bytes"] += st.st_size
+                     row["files"] += 1
++                    bio.require(row["files"] <= 4096 and
+-                    bio.require(row["files"] <= 60000 and
+                         row["bytes"] <= self.aggregate_limit, "golden_owned_disk_cap")
+             row["complete"] = True
+             row["completed_ns"] = time.monotonic_ns()
+@@ -85,10 +85,10 @@
+             raise
+ 
+     def report(self):
++        return {"scope": "new fixed UJI200 comparison output only",
+-        return {"scope": "new independent PEN joint portfolio output, workspace, local vendor and target only",
+             "old_workspace_target_cache_writes_requested": False,
+             "logical_path_bytes_count_hardlinks_each_time": True,
++            "aggregate_limit": self.aggregate_limit, "samples": json.loads(json.dumps(self.samples, allow_nan=False))}
+-            "aggregate_limit": self.aggregate_limit, "samples": self.samples}
+ 
+ 
+ def select(stdout, workspace, target, deadline):

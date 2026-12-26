@@ -1,0 +1,40 @@
+diff --git a/run_uji200.py b/run_uji200.py
+--- a/run_uji200.py
++++ b/run_uji200.py
+@@ -1,332 +1,409 @@
++"""Fixed UJI200: original Owner, all outputs before labels, saved exact same-mu assessment."""
+-"""One corrected saved pair256 parity on the already retained original ELF; no compile or test replay."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+ import json
+ import os
++import re
+ import stat
+ import sys
+ import time
+ 
++ROOT=Path("/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1")
++SOURCE=ROOT/"fixed48_source_v1"
++OUTPUT=ROOT/"fixed48_run_v1"
++AUTH=ROOT/"AUTH_fixed48_v1.json"
+-ROOT=Path("/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1")
+-SOURCE=ROOT/"parity_source_v2"
+-PARENT=ROOT/"qualification_v1"
+ START=time.monotonic()
++LIMITS=dict(H_seconds=600,work_seconds=540,final_seconds=580,
++    memory_bytes=8589934592,cpu_percent=200)
+-PROFILE={"parity":dict(H_seconds=300,work_seconds=240,final_seconds=280,
+-    memory_bytes=2147483648,cpu_percent=200)}
+-BOOT=dict(reads=0,returned_bytes=0)
+-LAST_RESULT={}
+ BYTE_PIN=dict(bytes=9535,sha256="f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757")
+ OWNER_PIN=dict(bytes=10535,sha256="3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e")
++GLOBAL_CAPS={"RESULT.json":16777216,"COMPARISON.json":4194304,"WRITERS.json":65536,
++    "MANIFEST.json":1048576,"PREDICTIONS.json":1048576,"OUTPUTS_COMPLETE.json":262144,
++    "RUNTIME.json":2097152}
++TAIL_CAPS={"argv.json":8192,"stdin.bin":262144,"stdout.bin":262144,
++    "stderr.bin":65536,"receipt.json":1048576}
++EVIDENCE_CAP=536870912
++BOOT=dict(reads=0,returned_bytes=0)
++LAST={}
