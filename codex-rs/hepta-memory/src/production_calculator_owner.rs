@@ -100,9 +100,23 @@ impl ProductionDurableWriter {
                 "Calculator disposition differs from terminal evidence".to_string(),
             ));
         }
+        let observation = match expected {
+            LocalReconcileOutcome::Committed => TerminalObservation::Committed {
+                receipt: receipt.as_str(),
+            },
+            LocalReconcileOutcome::Rejected => TerminalObservation::NotApplied {
+                reason: receipt.as_str(),
+            },
+            LocalReconcileOutcome::StillIndeterminate => {
+                return Err(ProductionWriterError::Invalid(
+                    "Calculator terminal evidence is not an unknown observation".to_string(),
+                ));
+            }
+        };
+        let (_, payload) = terminal_journal::encode_terminal_observation(request, observation)?;
         Ok(self
             .lease
-            .reconcile_calculator_terminal(&request.occurrence_key, &receipt)
+            .reconcile_calculator_terminal(&request.occurrence_key, &receipt, &payload)
             .await?
             .into())
     }

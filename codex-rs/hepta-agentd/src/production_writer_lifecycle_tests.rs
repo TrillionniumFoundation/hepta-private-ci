@@ -2,6 +2,51 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+// A new local lease is recovered by the same original Agentd process.
+// This fixture independently binds the complete recovered authority, lease id,
+// local CAS generation and retained process generation; it does not change the
+// production verifier's default equal-generation profile.
+struct RecoveryProcessVerifier {
+    inner: Arc<dyn ProductionAuthorityVerifier>,
+    authority: ProductionAuthorityLease,
+    lease_id: String,
+    local_generation: u64,
+    spawn_generation: u64,
+}
+
+impl ProductionAuthorityVerifier for RecoveryProcessVerifier {
+    fn verify(
+        &self,
+        authority: &ProductionAuthorityLease,
+        expected_agent: &AgentId,
+    ) -> Result<(), String> {
+        self.inner.verify(authority, expected_agent)?;
+        if authority != &self.authority || expected_agent != &self.authority.agent_id {
+            return Err("fixture recovered authority differs".into());
+        }
+        Ok(())
+    }
+
+    fn verify_sender_process_binding(
+        &self,
+        authority: &ProductionAuthorityLease,
+        expected_agent: &AgentId,
+        local_lease_id: &str,
+        local_generation: u64,
+        spawn_generation: u64,
+    ) -> Result<(), String> {
+        self.verify(authority, expected_agent)?;
+        if local_lease_id != self.lease_id.as_str()
+            || local_generation != self.local_generation
+            || spawn_generation != self.spawn_generation
+            || spawn_generation == 0
+        {
+            return Err("fixture recovered process registration differs".into());
+        }
+        Ok(())
+    }
+}
+
 struct RejectRecoveredBinding {
     inner: Arc<dyn ProductionAuthorityVerifier>,
     bindings: AtomicUsize,
@@ -108,12 +153,20 @@ async fn guarded_host_recovery_rejects_invalid_publication_then_uses_the_origina
         )?,
     )?;
 
+    let registered: Arc<dyn ProductionAuthorityVerifier> = Arc::new(RecoveryProcessVerifier {
+        inner: operations.verifier.clone(),
+        authority: authority.clone(),
+        lease_id: operations.lease_id.clone(),
+        local_generation: 2,
+        spawn_generation: config.identity().spawn_generation,
+    });
+
     issuer.invalid_first_signature.store(true, Ordering::SeqCst);
     let refused = AgentdProductionWriterHost::open_with_recovery_guarded(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&cut),
         authority.clone(),
-        operations.verifier.clone(),
+        registered.clone(),
         operations.lease_id.clone(),
         /*lease_generation*/ 2,
         &final_use,
@@ -131,7 +184,7 @@ async fn guarded_host_recovery_rejects_invalid_publication_then_uses_the_origina
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&cut),
         authority.clone(),
-        operations.verifier.clone(),
+        registered.clone(),
         operations.lease_id.clone(),
         /*lease_generation*/ 2,
         &final_use,
@@ -206,8 +259,15 @@ async fn rejected_recovered_host_binding_closes_the_published_pool_before_return
             b"notes-host-recovered-fixture-token".to_vec(),
         )?,
     )?;
-    let verifier = Arc::new(RejectRecoveredBinding {
+    let registered: Arc<dyn ProductionAuthorityVerifier> = Arc::new(RecoveryProcessVerifier {
         inner: operations.verifier.clone(),
+        authority: authority.clone(),
+        lease_id: operations.lease_id.clone(),
+        local_generation: 2,
+        spawn_generation: config.identity().spawn_generation,
+    });
+    let verifier = Arc::new(RejectRecoveredBinding {
+        inner: registered,
         bindings: AtomicUsize::new(/*v*/ 0),
     });
     let result = AgentdProductionWriterHost::open_with_recovery(

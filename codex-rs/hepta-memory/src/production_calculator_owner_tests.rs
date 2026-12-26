@@ -202,6 +202,10 @@ async fn failed_terminal_persistence_never_acks_and_reopened_writer_retries_exac
     assert_eq!(target.retirements.load(Ordering::SeqCst), 1);
     let persisted: String = sqlx::query_scalar("SELECT payload_json FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_committed'")
         .bind(LEASE).bind(&operation).fetch_one(&store.pool).await?;
+    let request = writer
+        .reconciliation_request(&operation, &identity.destination_id())
+        .await?;
+    let persisted = terminal_journal::committed_terminal_observation(&request, &persisted)?.receipt;
     assert_eq!(persisted, target.receipt);
     let anchor_before_observation = writer.recovery_anchor().await?;
     assert_eq!(
@@ -316,7 +320,11 @@ async fn inherited_calculator_settlement_preserves_complete_receipt_under_succes
         )
         .await?;
     let (persisted, generation): (String, i64) = sqlx::query_as("SELECT payload_json, generation FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND event_kind = 'reconcile_committed'")
-        .bind(LEASE).bind(operation).fetch_one(&store.pool).await?;
+        .bind(LEASE).bind(&operation).fetch_one(&store.pool).await?;
+    let request = successor
+        .reconciliation_request(&operation, &identity.destination_id())
+        .await?;
+    let persisted = terminal_journal::committed_terminal_observation(&request, &persisted)?.receipt;
     assert_eq!(persisted, target.receipt);
     assert_eq!(generation, 2);
     Ok(())
@@ -355,6 +363,23 @@ async fn generic_terminal_outcomes_cannot_replace_calculator_application_evidenc
         writer
             .reconcile(&operation, LocalReconcileOutcome::StillIndeterminate)
             .await?;
+        for outcome in [
+            LocalReconcileOutcome::Committed,
+            LocalReconcileOutcome::Rejected,
+        ] {
+            let structured = writer
+                .lease
+                .reconcile_with_payload(
+                    operation.clone(),
+                    outcome,
+                    "unverified structured terminal observation".to_string(),
+                )
+                .await;
+            assert!(matches!(
+                structured,
+                Err(LocalLeaseOutboxError::AccessDenied(_))
+            ));
+        }
         let result = match route {
             "reconcile_committed" => {
                 writer
@@ -394,6 +419,15 @@ async fn generic_terminal_outcomes_cannot_replace_calculator_application_evidenc
         .bind(&operation)
         .fetch_optional(&store.pool)
         .await?;
+        let request = writer
+            .reconciliation_request(&operation, &identity.destination_id())
+            .await?;
+        let persisted = persisted
+            .map(|payload| {
+                terminal_journal::committed_terminal_observation(&request, &payload)
+                    .map(|observation| observation.receipt)
+            })
+            .transpose()?;
         observed.push((
             route,
             denied,
@@ -661,3 +695,6 @@ async fn calculator_queued_cancellation_remains_available_before_effect_boundary
 
 #[path = "production_calculator_previous_tests.rs"]
 mod previous_recovery_tests;
+
+#[path = "production_calculator_terminal_compatibility_tests.rs"]
+mod terminal_compatibility;

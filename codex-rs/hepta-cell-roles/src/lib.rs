@@ -1,10 +1,11 @@
-//! Thin, typed adapters for the semantic cell roles.
+//! Semantic cell-role adapters and repository qualification owners.
 //!
-//! This crate deliberately owns no runtime, store, route, authority, artifact,
-//! or promotion lifecycle.  It converts receipts from existing owners into the
-//! shared [`CellStepReceiptV1`] contract so a circuit can compose
-//! Representation, MemoryRead, Predictor, Value, and Evaluator roles without
-//! making each role a new process or persistence owner.
+//! Adapters convert receipts from existing owners into the shared
+//! [`CellStepReceiptV1`] contract. The crate also includes deterministic
+//! qualification owners and bounded snapshot/WAL implementations for testing
+//! lifecycle, restart and fault contracts. Integrating these components does
+//! not connect them to product dispatch, grant authority or establish the
+//! external target-host evidence described in `ROLE_PRODUCTION.md`.
 #![forbid(unsafe_code)]
 
 mod action_proposal;

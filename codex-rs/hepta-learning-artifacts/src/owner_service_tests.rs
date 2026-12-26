@@ -745,3 +745,12 @@ mod process;
 
 #[path = "owner_observed_service_tests.rs"]
 mod observed;
+
+#[path = "owner_service_clock_positive_tests.rs"]
+mod clock_positive_tests;
+
+#[path = "owner_service_clock_tests.rs"]
+mod clock_recovery_tests;
+
+#[path = "typed_candidate_owner_positive_tests.rs"]
+mod typed_candidate_owner_positive_tests;

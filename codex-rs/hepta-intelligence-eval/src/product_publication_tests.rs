@@ -1,10 +1,7 @@
 use super::*;
 
-use std::fs;
 use std::fs::OpenOptions;
 use std::path::PathBuf;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::StableId;
@@ -13,17 +10,18 @@ use pretty_assertions::assert_eq;
 use crate::IndependentEvaluationDecisionV1;
 use crate::IndependentEvaluationDispositionV1;
 
-static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
-
-pub(crate) struct TempFile(PathBuf);
+pub(crate) struct TempFile {
+    path: PathBuf,
+    _directory: tempfile::TempDir,
+}
 
 impl TempFile {
     pub(crate) fn new() -> Self {
-        Self(std::env::temp_dir().join(format!(
-            "hepta-product-publication-{}-{}",
-            std::process::id(),
-            NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed)
-        )))
+        let directory = tempfile::tempdir().expect("create product publication test directory");
+        Self {
+            path: directory.path().join("publication.bin"),
+            _directory: directory,
+        }
     }
 
     pub(crate) fn create(&self) -> io::Result<File> {
@@ -31,17 +29,11 @@ impl TempFile {
             .create_new(true)
             .read(true)
             .write(true)
-            .open(&self.0)
+            .open(&self.path)
     }
 
     pub(crate) fn open(&self) -> io::Result<File> {
-        OpenOptions::new().read(true).write(true).open(&self.0)
-    }
-}
-
-impl Drop for TempFile {
-    fn drop(&mut self) {
-        let _ = fs::remove_file(&self.0);
+        OpenOptions::new().read(true).write(true).open(&self.path)
     }
 }
 

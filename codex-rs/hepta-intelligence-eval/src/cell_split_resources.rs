@@ -38,6 +38,8 @@ pub struct CellSplitResourceReceiptV1 {
     pub restart_receipt_digest: Digest32,
     pub rollback_receipt_digest: Digest32,
     pub source_tree_digest: Digest32,
+    /// Digest of `future_window_signing_payload_v1` for the exact evaluation
+    /// bundle, observed timing and preregistered minimum duration.
     pub observed_window_digest: Digest32,
     /// Optional signed measurement extension. Absence preserves the original
     /// receipt bytes but cannot supply the six product resource metrics.
@@ -54,7 +56,7 @@ impl CellSplitResourceReceiptV1 {
         if self.split_id != split.split_id
             || self.measurement_id.as_str().is_empty()
             || self.target_host_id.as_str().is_empty()
-            || timing.windows.len() < 2
+            || !(2..=32).contains(&timing.windows.len())
             || self.dispatch_receipt_digest.is_zero()
             || self.restart_receipt_digest.is_zero()
             || self.rollback_receipt_digest.is_zero()

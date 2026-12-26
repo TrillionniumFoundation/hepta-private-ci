@@ -757,3 +757,7 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+#[cfg(test)]
+#[path = "sqlite_fetch_all_tests.rs"]
+mod sqlite_fetch_all_tests;

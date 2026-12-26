@@ -224,3 +224,9 @@ test-group = "hepta_durable_capacity"
 threads-required = "num-test-threads"
 slow-timeout = { period = "30s", terminate-after = 6 }
 retries = 0
+
+[[profile.default.overrides]]
+# Production keeps its encrypted-store startup deadline. Run the real
+# passphrase migration without competing with unrelated workspace tests.
+filter = 'package(codex-hepta-matrix-sdk) & test(=sdk::implementation::store_version_migration_tests::encrypted_state_identity_session_and_queues_survive_restart)'
+threads-required = 'num-test-threads'

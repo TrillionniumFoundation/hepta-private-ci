@@ -19,15 +19,15 @@ use crate::DurableLedgerError;
 struct TestDirectory(PathBuf);
 
 impl TestDirectory {
-    fn new() -> Self {
+    fn new() -> std::io::Result<Self> {
         static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
         let path = std::env::temp_dir().join(format!(
             "hepta-locked-file-qualification-{}-{}",
             std::process::id(),
             NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed)
         ));
-        fs::create_dir(&path).unwrap();
-        Self(path)
+        fs::create_dir(&path)?;
+        Ok(Self(path))
     }
 
     fn path(&self) -> &Path {
@@ -42,8 +42,9 @@ impl Drop for TestDirectory {
 }
 
 #[test]
-fn qualification_reads_observe_equal_length_changes_without_releasing_lock_or_cursor() {
-    let directory = TestDirectory::new();
+fn qualification_reads_observe_equal_length_changes_without_releasing_lock_or_cursor()
+-> std::io::Result<()> {
+    let directory = TestDirectory::new()?;
     let path = directory.path().join("owner");
     let mut owner = LockedFile::acquire(
         OpenOptions::new()
@@ -84,11 +85,12 @@ fn qualification_reads_observe_equal_length_changes_without_releasing_lock_or_cu
     ));
     #[cfg(windows)]
     assert_eq!(std::fs::read(&path).unwrap_err().raw_os_error(), Some(33));
+    Ok(())
 }
 
 #[test]
-fn qualification_reads_enforce_bounds_and_restore_cursor_after_read_error() {
-    let directory = TestDirectory::new();
+fn qualification_reads_enforce_bounds_and_restore_cursor_after_read_error() -> std::io::Result<()> {
+    let directory = TestDirectory::new()?;
     let path = directory.path().join("write-only-owner");
     let mut owner = LockedFile::acquire(
         OpenOptions::new()
@@ -124,4 +126,5 @@ fn qualification_reads_enforce_bounds_and_restore_cursor_after_read_error() {
         contender.try_lock(),
         Err(TryLockError::WouldBlock)
     ));
+    Ok(())
 }

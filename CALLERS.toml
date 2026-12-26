@@ -98,6 +98,8 @@ required_boundary_ids = [
   "cell_q24_original_source_receipt_attest_dataset",
   "cell_q24_original_source_receipt_readback_dataset",
   "final_use_effect_witness",
+  "cognitive_store_recovery_guarded_open",
+  "agentd_production_writer_guarded_recovery",
 ]
 
 [[boundary]]
@@ -169,22 +171,13 @@ caller_markers = ["LearningArtifactOwnerHost::open_with_required_current_head", 
 [[boundary]]
 id = "learning_artifact_verified_current_view"
 symbol = "RevalidatingCandidate::with_current"
-call_pattern = '\bcandidate\s*\.\s*with_current\s*\('
+call_pattern = "(?:\\b(?:candidate|cache)\\s*\\.\\s*with_current\\s*\\(|\\bpinned\\s*\\.\\s*with_current\\s*\\(\\s*current\\s*,)"
 definition_path = "codex-rs/hepta-learning-artifacts/src/pinned.rs"
 definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "with_verified_registry"]
-product_callers = [
-  "codex-rs/hepta-agentd/src/cell_head_artifact_publication.rs",
-  "codex-rs/hepta-agentd/src/cell_head_artifact_shadow.rs",
-  "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-  "codex-rs/hepta-agentd/src/neural_cognitive_ranker.rs",
-  "codex-rs/hepta-agentd/src/neuron_generation_update_selection.rs",
-  "codex-rs/hepta-agentd/src/neuron_generation_update_selection_root.rs",
-  "codex-rs/hepta-intelligence/src/cell_composite_current.rs",
-  "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
-  "codex-rs/hepta-learning-artifacts/src/selected.rs",
-  "codex-rs/hepta-learning-artifacts/src/selected_initial_smollm.rs",
+product_callers = ["codex-rs/hepta-agentd/src/cell_head_artifact_parent.rs", "codex-rs/hepta-agentd/src/cell_head_artifact_parent_use.rs", "codex-rs/hepta-agentd/src/cell_head_artifact_preparation.rs", "codex-rs/hepta-agentd/src/cell_head_artifact_publication.rs", "codex-rs/hepta-agentd/src/cell_head_artifact_shadow.rs", "codex-rs/hepta-agentd/src/cell_head_source_authority_consumer.rs", "codex-rs/hepta-agentd/src/cell_head_source_authority_preparation.rs", "codex-rs/hepta-agentd/src/cell_head_three_source_authority_consumer.rs", "codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs", "codex-rs/hepta-agentd/src/hcsn_native24_model.rs", "codex-rs/hepta-agentd/src/hcsn_pen_model.rs", "codex-rs/hepta-agentd/src/neural_cognitive_ranker.rs", "codex-rs/hepta-agentd/src/neuron_generation_update_selection.rs", "codex-rs/hepta-agentd/src/neuron_generation_update_selection_root.rs", "codex-rs/hepta-agentd/src/shared_memory_training.rs", "codex-rs/hepta-agentd/src/shared_terminal_publication.rs", "codex-rs/hepta-intelligence/src/cell_composite_current.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs", "codex-rs/hepta-learning-artifacts/src/selected.rs", "codex-rs/hepta-learning-artifacts/src/selected_initial_smollm.rs",
+  "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"
 ]
-caller_markers = ["VerifiedCurrentRegistryViewV1", "with_current"]
+caller_markers = ["with_current"]
 
 [[boundary]]
 id = "provider_effect_coordinator"
@@ -231,7 +224,7 @@ id = "final_use_claim_raw"
 symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
-definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces"]
+definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces", "claim_verified"]
 product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-prompt-registry/src/durable_relations.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs", "codex-rs/hepta-infer-worker-host/src/operator_final_use.rs", "codex-rs/hepta-neuron/src/runtime_durable.rs"]
 caller_markers = ["authority", "binding"]
 
@@ -341,7 +334,7 @@ id = "final_use_approval_verify"
 symbol = "FinalUseApprovalVerifier::verify"
 call_pattern = "approval_verifier\\s*\\.\\s*verify\\s*\\("
 definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
-definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "self.verify_with_key_id(grant, signed)", "candidate.key.verify(input, signature)"]
+definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "self.verify_with_key_id(grant, signed)", "candidate.key.verify(input, signature)", "verify_with_key_id", "verify_key_ring"]
 product_callers = ["codex-rs/hepta-bao-adapter/src/final_use_host.rs"]
 caller_markers = ["approval_verifier", ".verify(grant, approval)", "BaoFinalUseHostError::Control"]
 
@@ -493,31 +486,10 @@ caller_markers = []
 [[boundary]]
 id = "authority_lease_verify_use"
 symbol = "AuthorityLeaseVerifier::verify_use"
-call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
+call_pattern = "\\b(?:verifier|leases)\\s*\\.\\s*verify_use\\s*\\("
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = [
-  "codex-rs/hepta-fleet/src/authority_port.rs",
-  "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs",
-  "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs",
-  "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs",
-  "codex-rs/hepta-agentd/src/deployment_issuer_root.rs",
-  "codex-rs/hepta-agentd/src/deployment_writer.rs",
-  "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs",
-  "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
-  "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs",
-  "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs",
-  "codex-rs/hepta-agentd/src/deployment_paired.rs",
-  "codex-rs/hepta-agentd/src/cell_head_dual_model_update_lease.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_aggregate.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_next_use.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_publication_types.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_preparation.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs",
-  "codex-rs/hepta-agentd/src/cognitive_current_cut_three_source.rs",
-  "codex-rs/hepta-agentd/src/deployment_paired_consumer.rs",
-]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/cell_head_model_update_lease.rs", "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs", "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs", "codex-rs/hepta-agentd/src/deployment_writer_rotate.rs", "codex-rs/hepta-agentd/src/cell_head_source_set_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_start.rs", "codex-rs/hepta-agentd/src/cell_learning_cold_score.rs", "codex-rs/hepta-agentd/src/deployment_paired.rs", "codex-rs/hepta-agentd/src/cell_head_dual_model_update_lease.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_aggregate.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_next_use.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_dual_publication_types.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_preparation.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_parent_use.rs", "codex-rs/hepta-agentd/src/cognitive_current_cut_three_source.rs", "codex-rs/hepta-agentd/src/deployment_paired_consumer.rs", "codex-rs/hepta-contracts/src/authority_host_issuer.rs"]
 caller_markers = [".verify_use("]
 
 [[boundary]]
@@ -539,10 +511,16 @@ caller_markers = []
 [[boundary]]
 id = "authority_lease_dispatch_raw"
 symbol = "AuthorityLeaseVerifier::with_dispatch_boundary"
+receiver_type = "AuthorityLeaseVerifier"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn with_dispatch_boundary", "with_dispatch_boundary_witness", "dispatch_boundary"]
-product_callers = []
-caller_markers = []
+product_callers = [
+    "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs",
+    "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs",
+    "codex-rs/hepta-agentd/src/deployment_issuer_root.rs",
+    "codex-rs/hepta-contracts/src/authority_host_issuer.rs",
+]
+caller_markers = ["AuthorityLeaseVerifier", ".with_dispatch_boundary("]
 
 [[boundary]]
 id = "authority_lease_dispatch_witness"
@@ -551,6 +529,22 @@ definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn dispatch_authority_lease_with_witness", "VerifiedUseTokenWitnessV1", "with_dispatch_boundary_witness"]
 product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs"]
 caller_markers = ["dispatch_authority_lease_with_witness"]
+
+[[boundary]]
+id = "cognitive_store_recovery_guarded_open"
+symbol = "CognitiveStore::open_with_recovery_guarded"
+definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
+definition_markers = ["pub async fn open_with_recovery_guarded", "CognitiveRecoveryPublication", "RecoveryPublication::Guarded"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_recovery.rs"]
+caller_markers = ["CognitiveStore::open_with_recovery_guarded", "CognitiveRecoveryPublication"]
+
+[[boundary]]
+id = "agentd_production_writer_guarded_recovery"
+symbol = "AgentdProductionWriterHost::open_with_recovery_guarded"
+definition_path = "codex-rs/hepta-agentd/src/production_writer_recovery.rs"
+definition_markers = ["pub async fn open_with_recovery_guarded", "CognitiveRecoveryPublication", "publication_owner"]
+product_callers = []
+caller_markers = []
 
 [[protected_file]]
 path = "codex-rs/hepta-supervisor/src/main.rs"
@@ -3007,3 +3001,383 @@ path = "codex-rs/hepta-contracts/src/final_use_effect_witness.rs"
 required = ["pub fn effect_final_use_with_witness<T>(", "VerifiedUseTokenWitnessV1::final_use(", "!Arc::ptr_eq(&authority.0, &token.owner) || &token.grant.binding != expected", "authority.0.ensure_current_effect_state(state)?", "token.validate_entry(&state.head, authority.now_unix_ms()?)?", "VerifiedUseBoundaryV1::DispatchEntry", "final_use_binding_witness_sha256(expected)?", "ActiveDispatchGuard", "owner: Arc::clone(&authority.0)", "Ok((result, witness))"]
 forbidden = ["AllowVerifier", "permit_all", "SigningKey", "FinalUseAuthority::open", "unsafe", "spawn"]
 required_order = [["!Arc::ptr_eq(&authority.0, &token.owner) || &token.grant.binding != expected", ".state\n        .lock()", "authority.0.ensure_current_effect_state(state)?", "token.validate_entry(&state.head, authority.now_unix_ms()?)?", "VerifiedUseTokenWitnessV1::final_use(", "final_use_binding_witness_sha256(expected)?", ".active_dispatches", ".fetch_add(", "Ordering::AcqRel", "drop(state)", "ActiveDispatchGuard", "consumer(&witness)", "drop(guard)", "Ok((result, witness))"]]
+
+# Original guards retained at their current owners and concrete call sites.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/config.rs"
+required = ["dev_memory_owner_file: None"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/config_dev_memory.rs"
+required = ["pub fn with_dev_memory_owner_file", "self.dev_memory_owner_file = Some(path)", "memory_service_attached", "self.native_memory_process_host.is_some()", "cfg!(feature = \"qualification-cognitive-write\")"]
+forbidden = []
+required_function_order = [{ function = "fn require_dev_memory_owner_compatibility(", sequence = ["self.dev_memory_owner_file.is_none()", "return Ok(())", "if !cfg!(unix)", "return Err(", "cfg!(feature =", "self.production_writer_host.is_some()", "self.production_operations.is_some()", "memory_service_attached", "return Err(", "self.native_memory_process_host.is_some()", "return Err(", "Ok(())"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/runtime.rs"
+required = ["conflicting dev Memory mutation owners"]
+forbidden = []
+required_function_order = [{ function = "fn run_with_admitted_evidence_store(", sequence = ["config.require_dev_memory_owner_compatibility(memory_bootstrap.is_some())?", "dev_memory::open(&state, dev_memory_owner_file.as_deref()).await?", "match (dev_runtime, production_writer_host.as_ref())", "(Some(runtime), None) => runtime", "(Some(_), Some(_))", "return Err(", "(None, Some(host))", "(None, None)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/runtime_dev_memory.rs"
+required = ["#[cfg(unix)]", "#[cfg(not(unix))]", "dev Memory owner requires Unix peer credentials"]
+forbidden = []
+required_function_order = [{ function = "fn open(", sequence = ["let Some(descriptor) = descriptor else", "return Ok(None)", "DevNativeRecordHostV1::open(state, descriptor)", "let runtime = host.cognitive_runtime()", "state.dev_native_record_host.set(host)", "Ok(Some(runtime))"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/root_writer_registration.rs"
+required = ["self.authority_lease.binding.operation_class != \"runtime.agentd.production_writer\""]
+forbidden = []
+required_function_order = [{ function = "fn validate(", sequence = ["self.spawn_generation == 0", "self.owner_epoch == 0", "self.local_lease_generation == 0", "self.local_lease_id.is_empty()", "self.local_lease_id.len() > 128", "self.local_lease_id.as_bytes().contains(&0)", "self.authority_lease.binding.principal_id != self.registered_agent_id.as_str()", "self.authority_lease.binding.operation_class !=", "return Err(", "Ok(())"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_writer.rs"
+required = [".compare_and_set(STATE_OWNER, state, &reserved)", "self.with_live_issuer_writer_registration(registration, verifier", "fn with_live<T>("]
+forbidden = ["AuthorityPosture::ALLOW_ALL"]
+required_function_order = [{ function = "fn verify_live_token(", sequence = ["self.validate()?", "read_lease(&self.authority_lease.lease_id)", "if lease != self.authority_lease", "return Err(", ".verify_use(&lease.lease_id, lease.revision, &lease.binding)"] }, { function = "fn register_writer_authorization(", sequence = ["self.with_live_issuer_writer_registration(registration, verifier", "request_lock", "self.store.load(STATE_OWNER)", "self.validate_writer_proof(&state, registration, proof)?", "validate_writer_time(registration, state.head.authority_epoch, after)?", "Self::validate_issuer_lease_time(issuer, state.head.authority_epoch, after)?", "return Ok(proof.clone())", "self.retain_writer_authorization(&state, registration, now)?", "validate_writer_time(registration, state.head.authority_epoch, after)?", "Self::validate_issuer_lease_time(issuer, state.head.authority_epoch, after)?"] }, { function = "fn retain_writer_authorization(", sequence = [".checked_add(1)", "claims.signing_bytes()?", "compare_and_set(STATE_OWNER, state, &reserved)", "sign(&bytes)", "self.clock.now_unix_ms()", "if after < now", "return Err(", "validate_writer_time(registration, state.head.authority_epoch, after)?", "compare_and_set(STATE_OWNER, &reserved, &retained)", "self.validate_writer_proof(&retained, registration, &proof)?"] }, { function = "fn validate_writer_proof(", sequence = ["self.validate_writer_proof_identity(state, registration, proof)?", "self.clock.now_unix_ms()", "validate_writer_time(registration, state.head.authority_epoch, now)"] }]
+required_order = [["fn with_live<T>(", "self.verify_live_token(verifier)?", "dispatch_authority_lease_with_witness(verifier, token, &lease.binding", "VerifiedUseAuthorityRefV1::AuthorityLease", "dispatch(reference.store_revision)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_issuer_dependencies.rs"
+required = ["protected issuer required", "fn with_live_issuer_writer_registration<T>("]
+forbidden = []
+required_order = [["fn with_live_issuer_writer_registration<T>(", "registration.validate()?", "let pinned = self", "lease", "as_ref()", "ok_or_else(", "let writer = &registration.authority_lease", "verify_use(&writer.lease_id, writer.revision, &writer.binding)", "with_pinned_issuer_dispatch_boundary(", "pinned.identity()", "if actual_writer != writer", "return Err(", "dispatch(issuer)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/production_writer_recovery.rs"
+required = ["CognitiveRecoveryPublication", "authority: publication_owner", "grants: &recovery_grants"]
+forbidden = ["ProductionAuthorityToken::from_verified_bytes", "SigningKey::from_bytes", "AllowVerifier", "permit_all"]
+required_function_order = [{ function = "fn open_with_recovery_guarded(", sequence = ["config.retain_production_verifier(verifier)", "verify_sender_process_binding(", "CognitiveStore::open_with_recovery_guarded(", "authority: publication_owner", "grants: &recovery_grants", "Self::from_recovered_store("] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-automation/src/action_skill_driver.rs"
+required = ["self.provider.lookup(pending)", "authorized_effect::provider_recovery_key(pending)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-automation/src/authorized_effect.rs"
+required = ["ProviderEffectKey::for_logical_effect(&pending.destination_id, &legacy_id)"]
+forbidden = []
+required_function_order = [{ function = "fn provider_recovery_key(", sequence = ["ProviderEffectKey::for_taskflow_step(", "&pending.destination_id", "&pending.run_id", "&pending.step_id", "ProviderEffectKey::for_logical_effect(&pending.destination_id, &legacy_id)", "match &pending.provider_effect_key", "Some(durable) if durable == &current || durable == &legacy", "Some(_) => Err(AuthorizedEffectError::BindingMismatch)", "None => Ok(legacy)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_artifact_parent.rs"
+required = ["with_current", "fn with_current_parent<W: AnchorWitnessStore, T>("]
+forbidden = []
+required_order = [["fn with_current_parent<W: AnchorWitnessStore, T>(", "cache", "take()", "candidate.require_source(source)?", "clock.now_unix_ms()?", "owner.current_registry_view(now)?", "self.published.require_current(owner, &current, now)?", "cache.with_current(current, now, |_| ())?", "persist_admission(&admission)?", "source.replay.check_current()?", "owner.current_registry_view(now)?", "current.witness_digest() != admission.registry_witness_digest", "let outcome = cache.with_current(current, now, |bytes|", "source.replay.check_current()?", "bytes != candidate.payload", "let source_postcheck", "let artifact_postcheck", "if source_postcheck.is_ok() && artifact_postcheck.is_ok()", "self.cache = Some(cache)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_artifact_parent_use.rs"
+required = ["with_current", "fn with_derived_parent<T>("]
+forbidden = []
+required_order = [["fn with_derived_parent<T>(", "cache", "take()", "source.require_publication(", "clock.now_unix_ms()?", "owner.current_registry_view(now)?", "self.published.require_current(owner, &current, now)?", "cache.with_current(current, now, |_| ())?", "persist_admission(&admission)?", "source.check_current()?", "owner.current_registry_view(now)?", "current.witness_digest() != admission.parent.registry_witness_digest", "let outcome = cache.with_current(current, now, |bytes|", "source.check_current()?", "bytes != candidate.payload", "let source_postcheck", "let artifact_postcheck", "if source_postcheck.is_ok() && artifact_postcheck.is_ok()", "self.cache = Some(cache)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_artifact_preparation.rs"
+required = ["with_current", "fn with_parent_preparation<T>("]
+forbidden = []
+required_order = [["fn with_parent_preparation<T>(", "cache", "take()", "source.require_publication(", "clock.now_unix_ms()?", "owner.current_registry_view(now)?", "self.published.require_current(owner, &current, now)?", "cache.with_current(current, now, |_| ())?", "persist_admission(&admission)?", "source.check_current()?", "owner.current_registry_view(now)?", "current.witness_digest() != admission.parent.registry_witness_digest", "let outcome = cache.with_current(current, now, |bytes|", "source.check_current()?", "bytes != candidate.payload", "let source_postcheck", "let artifact_postcheck", "if source_postcheck.is_ok() && artifact_postcheck.is_ok()", "self.cache = Some(cache)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_source_authority_consumer.rs"
+required = ["with_current", "fn with_parent<T>("]
+forbidden = []
+required_order = [["fn with_parent<T>(", "cache", "take()", "self.descriptor != source.origin().descriptor", "source.require_publication(", "clock.now_unix_ms()?", "owner.current_registry_view(now)?", ".require_current(owner, &current, now)?", "cache.with_current(current, now, |_| ())?", "persist_admission(&admission)?", "source.check_current()?", "owner.current_registry_view(now)?", "current.witness_digest() != admission.parent.registry_witness_digest", "let outcome = cache.with_current(current, now, |bytes|", "source.check_current()?", "bytes != candidate.payload", "let source_postcheck", "let artifact_postcheck", "if source_postcheck.is_ok() && artifact_postcheck.is_ok()", "self.shadow.cache = Some(cache)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_source_authority_preparation.rs"
+required = ["with_current", "fn with_parent_preparation<T>("]
+forbidden = []
+required_order = [["fn with_parent_preparation<T>(", "cache", "take()", "self.descriptor != source.origin().descriptor", "source.require_publication(", "clock.now_unix_ms()?", "owner.current_registry_view(now)?", ".require_current(owner, &current, now)?", "cache.with_current(current, now, |_| ())?", "persist_admission(&admission)?", "source.check_current()?", "owner.current_registry_view(now)?", "current.witness_digest() != admission.parent.registry_witness_digest", "let outcome = cache.with_current(current, now, |bytes|", "source.check_current()?", "bytes != candidate.payload", "let source_postcheck", "let artifact_postcheck", "if source_postcheck.is_ok() && artifact_postcheck.is_ok()", "self.shadow.cache = Some(cache)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_three_source_authority_consumer.rs"
+required = ["with_current", "fn with_parent<T>("]
+forbidden = []
+required_order = [["fn with_parent<T>(", "cache", "take()", "self.descriptor != source.origin().descriptor", "source.require_publication(", "clock.now_unix_ms()?", "owner.current_registry_view(now)?", ".require_current(owner, &current, now)?", "cache.with_current(current, now, |_| ())?", "persist_admission(&admission)?", "source.check_current()?", "owner.current_registry_view(now)?", "current.witness_digest() != admission.parent.registry_witness_digest", "let outcome = cache.with_current(current, now, |bytes|", "source.check_current()?", "bytes != candidate.payload", "let source_postcheck", "let artifact_postcheck", "if source_postcheck.is_ok() && artifact_postcheck.is_ok()", "self.shadow.cache = Some(cache)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs"
+required = ["with_current"]
+forbidden = []
+required_function_order = [{ function = "fn predict_with_admission(", sequence = ["cache", "take()", "with_current_admission(", "with_current(current, now, |_| self.model.predict(sensor, action))", "if prediction.authority.grants_any()", "return Err(", "self.cache = Some(cache)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs"
+required = ["with_current"]
+forbidden = []
+required_function_order = [{ function = "fn consume_prediction(", sequence = ["cache", "take()", "prediction_final_use_binding(sensor, action)", "if expected != self.admission.binding().final_use_binding", "return Err(", "with_current_admission(", "authority.with_verified_effect(token, &expected", "cache.with_current(current, now, |_| self.model.predict(sensor, action))", "if prediction.authority.grants_any()", "return Err(", "self.cache = Some(cache)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/hcsn_native24_model.rs"
+required = ["with_current"]
+forbidden = []
+required_function_order = [{ function = "fn predict_native24_cyclic(", sequence = ["state", "take()", "self.require_parameter_scope(", "self.read_source(state.source.policy_id()).await?", "state.current(", "SharedTerminalClockV1::NativeMilliseconds.now()?", "state.cache.with_current(", "SharedTerminalClockV1::NativeMilliseconds.now()?", "state.model.predict_fixed_contexts()", "authority: AuthorityPosture::DENY_ALL", "model.state = Some(state)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/hcsn_pen_model.rs"
+required = ["with_current"]
+forbidden = []
+required_function_order = [{ function = "fn predict_pen_phase(", sequence = ["state", "take()", "self.read_source(state.source.policy_id()).await?", "SharedTerminalClockV1::NativeMilliseconds.now()?", "state.current(&source, owner, now)?", "with_current(current, now, |_| state.model.predict(points))", "authority: AuthorityPosture::DENY_ALL", "model.state = Some(state)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/shared_memory_training.rs"
+required = ["with_current", "fn with_current_memory_tensor<T>("]
+forbidden = []
+required_order = [["fn with_current_memory_tensor<T>(", "self.revalidate_memory_source(", "await?", "pinned", ".with_current(current, now, consume)", "self.revalidate_memory_source(", "await?", "Ok(result)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/shared_terminal_publication.rs"
+required = ["with_current"]
+forbidden = []
+required_function_order = [{ function = "fn predict(", sequence = ["cache", "take()", "current.trust_digest() != self.trust_digest", "validate_artifact_manifest_v2(self.manifest.manifest.clone(), now)? != self.manifest", "return Err(", "cache.with_current(current, now, |_| self.model.predict(sensor, action))", "self.cache = Some(cache)"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_artifact_publication.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cell_head_artifact_shadow.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neural_cognitive_ranker.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_generation_update_selection.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/neuron_generation_update_selection_root.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-intelligence/src/cell_composite_current.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/selected.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/selected_initial_smollm.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/runtime.rs"
+required = ["run_production_operation_reconciler"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/hcsn_native24_model.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+required = ["VerifiedCurrentRegistryViewV1"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-infer-worker-host/src/neuron_feature_intent.rs"
+required = ["plan.require_current(owner)?", "record_neuron_feature_dispatch"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-matrixd/src/final_use.rs"
+required = ["revocation_distributor_id", "revocation_verifying_key"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_issuer_root.rs"
+required = ["AuthorityLeaseVerifier"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_writer.rs"
+required = ["AuthorityLeaseVerifier"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-fleet/src/authority_port.rs"
+required = ["AuthorityLeaseVerifier"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_writer.rs"
+required = ["AuthorityLeaseVerifier"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-fleet/src/authority_port.rs"
+required = ["AuthorityLeaseVerifier"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-automation/src/action_skill_driver.rs"
+required = ["ProviderEffectTaskFlowDriver::new", "self.provider.lookup(pending)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
+required = [".with_current(current"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
+required = ["claim_verified"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_live_owner.rs"
+required = ["pub(super) fn ensure_live_state", "self.store.revalidate_owner()", "pub(super) fn ensure_current_effect_state", "frontier_store.load(&self.signer_id)", "trusted != self.frontier_for_state(&state)", "state.failed = true", "pub(super) fn validate_entry(", ".validate_grant_live(&self.grant, self.control.as_ref(), head, now_unix_ms)?", "if head != &self.claimed_head", "FinalUseError::StaleRevocationHead", "self.owner.store.revalidate_owner()?", "self.owner.clock.now_unix_ms().map_err(map_trust_error)?", "self.owner.validate_grant_live("]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_controlled.rs"
+required = ["pub(super) fn validate_grant_live(", "validate_live(grant, head, now_unix_ms)?", "control.feed.validate_live(profile, head, now_unix_ms)", "(Some(_), None) => Err(FinalUseError::ControlRequired)", "(None, Some(_)) => Err(FinalUseError::ControlProfileMismatch)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_control.rs"
+required = ["verify_key_ring"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_control_pq.rs"
+required = ["pub fn apply_or_confirm_current(", "if self.profile != authority.authentication_profile()", "self.verify_signed(signed, now_unix_ms)?", "let current = authority", ".revocation_head()", "if current != signed.update.head", ".update_revocations(signed.update.head.clone())", ".map_err(FinalUseControlError::Authority)?", "Ok(FinalUseRevocationReceipt", "keys: control_keys(keys)?"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_authentication.rs"
+required = ["impl PinnedAuthorityKey", "pub(crate) fn verify(&self, message: &[u8], signature: &[u8]) -> bool", ".is_ok_and(|signature| key.verify_strict(message, &signature).is_ok())"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record_host.rs"
+required = ["dev operation has no active owner Pending", ".verify(authority, agent)", "DevMemoryOwnerClientV1::load", "client.begin_bootstrap(operation)", "ProductionDurableWriter::open_with_live_verifier", "Arc<dyn ProductionAuthorityVerifier>", "write_slot: tokio::sync::Semaphore", "self.unresolved.load(Ordering::SeqCst)", "self.unresolved.store(/*val*/ true, Ordering::SeqCst)", "current_ready_running_generation(state)", ".persist(&self.writer, ticket.cut(), &operation)", ".acknowledge(cut, Some(receipt))", "DevNativeRecordStage::AfterMemoryReturnPendingDetach", "self.unresolved.store(/*val*/ false, Ordering::SeqCst)"]
+forbidden = [".writer.store()"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_native_record.rs"
+required = ["wire::validate(&record_json, owner, generation)", "pending_operation_digest != &self.operation_digest", "expected_cut.owner_agent_id != self.owner", "verify_current_authority", "cognitive_mutation_capability", "remember_with_kg", "CognitiveAccess::agent_private(self.owner.clone())", "self.require_receipt(writer, &receipt, &expected_input)", "cut.state_digest == expected_cut.state_digest", "receipt.authority_grant_digest == grant.grant_digest", "MemoryVerification::Provisional"]
+forbidden = ["CognitiveStore::open"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/dev_memory_owner_client.rs"
+required = ["protected_ancestry(parent, pin.owner_uid)", "pin.client_uid != pin.owner_uid", "pin.lease.generation == identity.spawn_generation", "self.check_descriptor()", "now()? < self.pin.lease.expires_at_unix_seconds", "stream.peer_cred()?.uid() == client.pin.owner_uid", "verify_strict", "reply.request_digest == request_digest", "binding.lease == self.pin.lease", "binding.token_sha256 == Sha256Digest::for_bytes(grant.token.as_bytes())", "*local = LocalState::Unknown", "Action::Check", "reply.head == self.head", "ack.pending == self.pending", "ack.mutation_receipt_digest == receipt", "ack.request_nonce == reply.request.nonce", "ack.request_digest == reply.request_digest"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/state_control.rs"
+required = ["federation mutation is unavailable with the dev native Memory owner", "crate::AgentdMethod::DevNativeRecordRemember", "require_cognitive_control_ready", "DevNativeRecordStage::BeforeBeginHostConfigured", ".remember(self, request_id, record_json)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/lib.rs"
+required = ["#[cfg(unix)]\nmod dev_memory_owner;", "#[cfg(unix)]\nmod dev_native_record;", "#[cfg(unix)]\nmod dev_native_record_host;"]
+forbidden = ["pub mod dev_native_record", "pub mod dev_native_record_host"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_issuer_root.rs"
+required = ["pub(super) struct ProtectedLease", "verifier: AuthorityLeaseVerifier", ".read_lease(&self.id)", "lease.revision != self.revision", "principal_id: binding.subject_id.clone()", "operation_class: \"runtime.agentd.production_operation\".into()", "destination_id: binding.destination_id.clone()", "scope_sha256: binding.scope_sha256", "payload_sha256: binding.payload_sha256", ".verify_use(&self.id, self.revision, &expected)", ".with_dispatch_boundary(token, &expected, || {", "dispatch(lease.authority_epoch, lease.expires_at_unix_ms)"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+required = ["pub struct HostFinalUseIssuer", "leases: &AuthorityLeaseVerifier", ".read_lease(lease_id)", "lease.revision != lease_revision", ".verify_use(lease_id, lease_revision, &expected)", ".with_dispatch_boundary(token, &expected, || {", "lease.authority_epoch != self.authority_epoch", ".min(lease.expires_at_unix_ms)", "if self.clock.now_unix_ms().map_err(HostIssuerError::Trust)? >= expires", "FinalUseError::Expired"]
+forbidden = []
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_writer.rs"
+required = ["impl HostAuthorityWriterRegistration", "pub(crate) fn with_live<T>", "if lease != self.authority_lease", ".verify_use(&lease.lease_id, lease.revision, &lease.binding)", "dispatch_authority_lease_with_witness(verifier, token, &lease.binding", "VerifiedUseAuthorityRefV1::AuthorityLease", "request_lock", ".checked_add(1)", ".compare_and_set(STATE_OWNER, &reserved, &retained)", "self.validate_writer_proof(&retained, registration, &proof)", "if after < now", "claims.authority_lease != registration.authority_lease", "claims.authority_lease_sha256", "proof.signature_hex.len() != 128", ".verify_strict(&claims.signing_bytes()?, &signature)", "lease.authority_epoch != epoch", "now >= lease.expires_at_unix_ms"]
+forbidden = ["permit_all", "AllowVerifier", "AuthorityPosture::ALLOW_ALL"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/authority_host_learning_resident_authority.rs"
+required = ["Registry ->", "issuer -> Root file CAS", "self.root_pid != std::process::id()", "without_owner_waiting", "current.lease != *lease", "intent.grant.binding != expected", "lease.binding != binding", "hold_original_resident_intent_v3"]
+forbidden = ["permit_all", "AllowVerifier"]
+required_function_order = [{ function = "fn perform(", sequence = ["self.root_pid != std::process::id()", "libc::geteuid()", "cancellation.is_cancelled()", "ResidentAccessV3::Work", "self.readonly()", "let before = Instant::now() + Duration::from_secs(2)", "self.artifacts()", "self.profile.expected(", "lease_binding(&expected)", "self.registry.verifier().without_owner_waiting()", "read_lease(&lease.lease_id)", "current.lease != *lease", "intent.grant.binding != expected", "lease.binding != binding", "verify_use(&lease.lease_id, lease.revision, &binding)", "with_dispatch_boundary(token, &binding", "hold_original_resident_intent_v3(intent, &expected, before)", "let started = issuer.require_current()?", "require_time(started, lease, self.profile.deadline_ms, access)?", "cancellation.is_cancelled()", "let value = match action", "let now_ms = issuer.require_current()?", "require_time(now_ms, lease, self.profile.deadline_ms, access)?", "now_ms < started || cancellation.is_cancelled()", "Ok(ResidentBoundaryV3 { value, now_ms })"] }, { function = "fn require_time(", sequence = ["now_ms < lease.issued_at_unix_ms", "now_ms >= lease.expires_at_unix_ms", "ResidentAccessV3::Work", "now_ms >= deadline_ms", "deadline_ms.saturating_sub(now_ms) > 86_400_000", "return Err(", "Ok(())"] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs"
+required = ["no effect dispatch, Outcome, reserved-dataset, adoption, or FinalUse", "self.material.agent_id", "self.root != checked_root(layout)?", "self.binding != host_memory_recovery_binding_v1(layout, &self.scope)?", "ProductionAuthorityLease::from_verified_parts", "checked_mul(1000)", "token.lease() != &self.actual_lease"]
+forbidden = ["permit_all", "AllowVerifier"]
+required_function_order = [{ function = "fn from_registry(", sequence = ["verifier.owner_id() != scope.registry_owner_id", "host_memory_recovery_binding_v1(layout, &scope)?", "verify_use(lease_id, revision, &binding)", "let actual_lease = token.lease().clone()", "with_verified_use(token, &binding", "ProductionAuthorityToken::from_verified_bytes", "ProductionAuthorityLease::from_verified_parts(", "actual_lease.authority_epoch", "scope.owner_epoch", "actual_lease.expires_at_unix_ms / 1000", "root: checked_root(layout)?", "result.check_current()?", "Ok(result)"] }, { function = "fn current_token(", sequence = [".verifier", ".verify_use(", "&self.actual_lease.lease_id", "self.actual_lease.revision", "&self.binding", "self", ".material", ".lease_expires_at_unix_seconds", ".checked_mul(1000)", "token.lease() != &self.actual_lease", "self.clock.now_unix_ms()? >= expires", "return Err(", "Ok(token)"] }, { function = "fn check_current(", sequence = ["let token = self.current_token()?", "with_verified_use(token, &self.binding, || ())"] }, { function = "fn verify(", sequence = ["authority != &self.material || expected_agent != &self.material.agent_id", "return Err(", "self.check_current().map_err("] }]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/cognitive_current_cut_authority.rs"
+required = ["fn admit_pending<T>(", "No await, model call, or SQLite mutation"]
+required_order = [["fn admit_pending<T>(", "let token = self.current_token()?", "self.verifier", ".with_dispatch_boundary(token, &self.binding, publish)", ".map_err(|e| E::Authority(e.to_string()))?"]]
+forbidden = ["permit_all", "AllowVerifier"]
+
+# Restored typed candidate and live phase-clock consumers: exact current owners.
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/typed_candidate_v5.rs"
+required = ["pub struct TypedSelectedCandidateV5<T>", "load_selected_candidate", "ArtifactKind::Parameters", "PinnedCandidateLoadError::FrontierMismatch", "TypedCandidateErrorV5::RollbackTarget"]
+forbidden = ["AuthorityPosture::ALLOW_ALL", "permit_all"]
+required_order = [["pub fn load<E>(", "let mut candidate = load_selected_candidate(snapshot, payload, selection)", "compatibility.is_zero()", "manifest.kind != ArtifactKind::Parameters", "manifest.compatibility_digest != compatibility", "return Err(TypedCandidateErrorV5::Binding)", "let observed_frontier = current.receipt()", ".with_current(current, now, |bytes| decode(bytes, &manifest))", "unavailable: false"], ["pub fn with_current<R>(", "let observation = self.observe_frontier(&current)", "if self.unavailable", "return Err(PinnedCandidateLoadError::Unavailable)", "self.unavailable = true", "observation?", ".with_current(current, now, |_| consume(&self.decoded))", "if result.is_ok()", "self.unavailable = false", "result"], ["pub fn rollback_to_predecessor<E>(", "self.observe_frontier(&current)", "let previous = &self.spec().manifest", "previous.predecessor_id.as_ref() != Some(selection.artifact_id())", "return Err(TypedCandidateErrorV5::RollbackTarget)", "let replacement = Self::load(", "current,", "now,", "self.compatibility,", "decode,", "replacement.spec().manifest.objective_digest != previous.objective_digest", "return Err(TypedCandidateErrorV5::Binding)", "*self = replacement"]]
+[[protected_file.required_function_order]]
+function = "fn observe_frontier("
+sequence = ["let previous = self.observed_frontier", "current.receipt().binding != previous.binding", "current.receipt().records < previous.records", "previous.records == 0", ".get(previous.records - 1)", ".map(|row| row.chain_digest)", "!= Some(previous.head_digest)", "return Err(PinnedCandidateLoadError::FrontierMismatch)", "self.observed_frontier = current.receipt()"]
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/typed_candidate_owner_v5.rs"
+required = ["OwnerCandidateContextV5", "OwnerTypedSelectedCandidateV5", "OwnerTypedCandidateErrorV5::ManifestBinding", "OwnerTypedCandidateErrorV5::WithdrawalFrontier"]
+forbidden = ["AuthorityPosture::ALLOW_ALL", "permit_all"]
+required_order = [["fn load_with_floor<E>(", "sample_clock(context.clock, floor, context.now)?", ".current_registry_view(observed_at)", ".manifest(selection.artifact_id())", "let admitted_at = sample_clock(context.clock, floor, context.now)?", "check_manifest(context.owner, context.manifest, compact, admitted_at)?", ".revalidate_current_registry_view(&current, admitted_at)", "TypedSelectedCandidateV5::load(", "current,", "admitted_at,", "compatibility,", "decode,", "let observed_at = sample_clock(context.clock, floor, context.now)?", ".current_registry_view(observed_at)", "let final_now = sample_clock(context.clock, floor, context.now)?", "check_manifest(", "&selected.spec().manifest,", "final_now,", ".revalidate_current_registry_view(&current, final_now)", "selected.with_current(current, final_now, |_| ())", "withdrawals: context.owner.withdrawal_registry().snapshot()", "last_now: *floor", "owner_trust: context.owner.trust_digest()"], ["pub fn with_owner<R>(", "let was_unavailable = self.selected.unavailable", "self.selected.unavailable = true", "owner.trust_digest() != self.owner_trust", "return Err(OwnerTypedCandidateErrorV5::ManifestBinding)", "sample_clock(clock, &mut self.last_now, now)?", ".current_registry_view(observed_at)", "self.observe(owner, &current)?", "if was_unavailable", "PinnedCandidateLoadError::Unavailable", "let final_now = sample_clock(clock, &mut self.last_now, now)?", "check_manifest(owner, &self.manifest, &self.spec().manifest, final_now)?", ".revalidate_current_registry_view(&current, final_now)", "self.selected.unavailable = false", ".with_current(current, final_now, consume)"], ["pub fn rollback_to_predecessor<E>(", "self.selected.unavailable = true", "context.owner.trust_digest() != self.owner_trust", "sample_clock(context.clock, &mut self.last_now, context.now)?", ".current_registry_view(observed_at)", "self.observe(context.owner, &current)?", "let final_now = sample_clock(context.clock, &mut self.last_now, context.now)?", ".revalidate_current_registry_view(&current, final_now)", "self.spec().manifest.predecessor_id.as_ref() != Some(selection.artifact_id())", "self.manifest.rollback_predecessor.as_ref() != Some(selection.artifact_id())", "TypedCandidateErrorV5::RollbackTarget", "let replacement = Self::load_with_floor(", "&mut self.last_now,", "replacement.spec().manifest.objective_digest != self.spec().manifest.objective_digest", "*self = replacement"], ["fn observe<E>(", "let registry_result = self.selected.observe_frontier(current)", "let next = owner.withdrawal_registry().snapshot()", "next.scope_digest() == self.withdrawals.scope_digest()", "next.records().len() >= self.withdrawals.records().len()", "next.records().get(..self.withdrawals.records().len())", "== Some(self.withdrawals.records())", "if withdrawal_matches", "self.withdrawals = next", "registry_result.map_err", "if !withdrawal_matches", "return Err(OwnerTypedCandidateErrorV5::WithdrawalFrontier)"], ["fn sample_clock<E>(", "let now = clock().map_err(OwnerTypedCandidateErrorV5::Owner)?", "if now < *floor || now < minimum", "LearningArtifactOwnerServiceError::ClockRegression", "*floor = now", "Ok(now)"], ["fn check_manifest<E>(", "let admission = admit_manifest_at_withdrawal_head_v3(", "owner.withdrawal_registry(),", "owner.withdrawal_registry().head_digest(),", "manifest.clone(),", "now,", "let full = &admission.validated_manifest.manifest", "let expected = ArtifactManifest", "artifact_id: full.artifact_id.clone()", "kind: full.kind", "generation: full.generation", "predecessor_id: if full.predecessor_ids.len() == 1", "full.predecessor_ids.first().cloned()", "content_digest: full.bytes_digest", "objective_digest: full.objective_class_digest", "support_digest: admission.validated_manifest.manifest_digest", "producer_id: full.producer_id.clone()", "compatibility_digest: full.compatibility_digest", "encoded_size_bytes: full.encoded_size_bytes", "if &expected != compact", "return Err(OwnerTypedCandidateErrorV5::ManifestBinding)"]]
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/owner_service_clock.rs"
+required = ["PublicationClock", "ClockRegression", "publish_with_clock", "publish_pft_shards_with_clock"]
+forbidden = ["unwrap_or", "AuthorityPosture::ALLOW_ALL"]
+required_order = [["pub fn publish_pft_shards_with_clock<'a>(", "self.publish_payload_with_clock(", "PublicationPayloadV1::PftShards { verified, payloads }", "clock,"]]
+[[protected_file.required_function_order]]
+function = "fn sample("
+sequence = ["let now = (self.source)()?", "if now < self.floor", "return Err(LearningArtifactOwnerServiceError::ClockRegression)", "self.floor = now", "Ok(now)"]
+[[protected_file.required_function_order]]
+function = "fn publish_with_clock("
+sequence = ["request: LearningArtifactPublishRequestV1", "clock: &mut dyn FnMut()", "self.publish_payload_with_clock(request, PublicationPayloadV1::Ordinary, clock)"]
+[[protected_file.required_function_order]]
+function = "fn refresh_publication_time("
+sequence = ["let now = clock.sample()?", "self.last_now = now", "request.now = now", "Ok(())"]
+
+[[protected_file]]
+path = "codex-rs/hepta-learning-artifacts/src/owner_service.rs"
+required = ["PublicationClock::new(request.now, source)", "publish_payload_with_clock", "refresh_publication_time", "payload.recheck_ack", "reconcile_acknowledged_publication"]
+forbidden = ["AuthorityPosture::ALLOW_ALL", "permit_all"]
+[[protected_file.required_function_order]]
+function = "fn publish_payload("
+sequence = ["let now = request.now", "self.publish_payload_with_clock(request, payload, &mut || Ok(now))"]
+[[protected_file.required_function_order]]
+function = "fn publish_payload_with_clock("
+sequence = ["self.require_settled_withdrawals()?", "if self.draining", "LearningArtifactOwnerServiceError::ShuttingDown", "self.original_preparation_fenced.load(Ordering::Acquire)", "ArtifactOwnerHostError::Indeterminate", "if self.original_preparation_active", "LearningArtifactOwnerServiceError::RecoveryRequired", "if request.now < self.last_now", "LearningArtifactOwnerServiceError::NonMonotonicTime", "self.last_now = request.now", "if let Some(blocked) = &self.recovery_required", "blocked != &request.operation_id", "LearningArtifactOwnerServiceError::RecoveryRequired", "self.ensure_observation_guard()?", "let mut clock = PublicationClock::new(request.now, source)", "self.publish_inner(&mut request, &payload, &mut clock)", "Err(error) =>", "self.rejected_requests = self.rejected_requests.saturating_add(1)", "ArtifactOwnerHostError::Indeterminate", "self.recovery_required = Some(operation_id.clone())", "match self.host.recover_publication(&operation_id)", "ArtifactPublicationPhaseV1::Acknowledged", "self.recovery_required = Some(operation_id)", "Err(recovery_error)", "self.recovery_required = Some(operation_id)", "return Err(recovery_error.into())", "Err(error)", "if self.recovery_required.is_none()", "self.observation_guard = None", "result"]
+[[protected_file.required_function_order]]
+function = "fn publish_inner("
+sequence = ["self.validate_request(request)?", "self.host.require_settled_revocations()?", "payload.validate_bytes(request)?", "self.host.recover_publication(&request.operation_id)?", "validate_request_against_checkpoint(request, &recovery.checkpoint)?", "ArtifactPublicationPhaseV1::Acknowledged", "self.authenticated_receipt(request, &recovery.checkpoint)?", "payload.recheck_ack(&self.host, &recovery.checkpoint, request)?", ".reconcile_acknowledged_publication(&recovery.checkpoint)?", "self.terminal_replays = self.terminal_replays.saturating_add(1)", "return Ok(receipt)", "self.refresh_publication_time(request, clock)?", "self.authenticate_head(request, request.now,", "self.host.discover_current_head(request.now)?", "self.refresh_publication_time(request, clock)?", "ArtifactPublicationTransactionV1::begin(", "self.refresh_publication_time(request, clock)?", "payload.prepare_contract(&self.host, &preview, request)?", "self.refresh_publication_time(request, clock)?", "let mut transaction = match checkpoint", "rebuild_transaction(", "self.refresh_publication_time(request, clock)?", ".resume_publication(rebuilt.snapshot(), request.now)?", "None => self.host.begin_publication(", "self.refresh_publication_time(request, clock)?", "payload.persist(&self.host, &transaction, request)?", "ArtifactPublicationPhaseV1::Prepared", "self.refresh_publication_time(request, clock)?", "self.host.ensure_pft_payload_durable(", "self.host.ensure_payload_durable(", "ArtifactPublicationPhaseV1::PayloadDurable", "self.refresh_publication_time(request, clock)?", "self.host.ensure_pft_registry_durable(", "self.host.ensure_registry_durable(", "ArtifactPublicationPhaseV1::RegistryDurable", "self.refresh_publication_time(request, clock)?", "self.host.ensure_pft_witness_durable(", "self.host.ensure_witness_durable(", "transaction.phase() != ArtifactPublicationPhaseV1::WitnessDurable", "LearningArtifactOwnerServiceError::UnexpectedPhase", "self.refresh_publication_time(request, clock)?", "self.host.acknowledge_pft(", ".acknowledge(&mut transaction, &self.withdrawal_registry, request.now)?", "self.registry = staged", "Ok(receipt)"]

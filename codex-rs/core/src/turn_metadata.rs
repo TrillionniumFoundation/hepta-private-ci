@@ -366,7 +366,8 @@ impl TurnMetadataState {
     }
 
     fn responses_metadata_template(&self) -> CodexResponsesMetadata {
-        // Filter caller attribution and merge product metadata from one snapshot.
+        // Use one product configuration snapshot for filtering and merging.
+        // Connection and recovery identity still bind the complete merged map.
         let configured_extra = self
             .responses_api_metadata
             .read()

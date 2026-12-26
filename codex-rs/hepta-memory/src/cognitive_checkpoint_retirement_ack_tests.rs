@@ -69,6 +69,13 @@ async fn lost_target_ack_remains_pending_until_exact_metadata_reack() {
     assert!(
         fixture
             .writer
+            .retained_calculator_retirement_ack(&operation)
+            .await
+            .is_err()
+    );
+    assert!(
+        fixture
+            .writer
             .retained_notes_retirement_ack("foreign-notes-operation")
             .await
             .is_err()
@@ -493,3 +500,6 @@ async fn typed_notes_ack_survives_exact_current_reopen_without_a_new_event() {
     recovered.close().await;
     drop(checkpoint);
 }
+
+#[path = "cognitive_checkpoint_retirement_ledger_tests.rs"]
+mod complete_ledger_tests;

@@ -28,12 +28,13 @@ pub fn read_original_file(
     if length < HEADER as u64 || !(length - HEADER as u64).is_multiple_of(RECORD as u64) {
         return Err(WitnessStoreError::Corrupt);
     }
-    let records = ((length - HEADER as u64) / RECORD as u64) as usize;
+    let records = usize::try_from((length - HEADER as u64) / RECORD as u64)
+        .map_err(|_| WitnessStoreError::Capacity)?;
     if records > max_records {
         return Err(WitnessStoreError::Capacity);
     }
     let mut header = [0; HEADER];
-    file.read_exact_at(&mut header, 0)?;
+    file.read_exact_at(&mut header, /*offset*/ 0)?;
     if header != encode_header(scope, generation) {
         return Err(WitnessStoreError::ContextMismatch);
     }

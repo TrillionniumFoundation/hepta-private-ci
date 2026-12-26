@@ -110,6 +110,11 @@ impl<S: FinalHoldoutCasStoreV1> BudgetedFinalHoldoutCasStoreV1<S> {
         &self.inner
     }
 
+    #[cfg(test)]
+    pub(crate) fn inner_mut(&mut self) -> &mut S {
+        &mut self.inner
+    }
+
     fn validate_record(
         &self,
         record: &FinalHoldoutCasRecordV1,

@@ -142,6 +142,11 @@ impl CognitiveStore {
     /// independent production-authority verification. Activation is one atomic
     /// pointer rename; the predecessor database is left untouched.
     /// Platforms without the retained-descriptor backend cannot recover a writer.
+    ///
+    /// Compatibility boundary: the verifier is re-read before publication, but
+    /// a successful read does not fence concurrent external revocation through
+    /// rename. Product hosts needing that ordering must use
+    /// `open_with_recovery_guarded`; there is no automatic guarded fallback.
     pub async fn open_with_recovery<V>(
         layout: &HeptaAgentLayout,
         requirement: CognitiveRecoveryRequirement<'_>,

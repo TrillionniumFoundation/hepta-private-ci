@@ -5,6 +5,7 @@ use crate::MatrixDurableError;
 use crate::MatrixDurableStore;
 use crate::MatrixEventId;
 use crate::MatrixRoomId;
+use crate::MatrixTransactionId;
 use crate::model::MAX_PAGE_ITEMS;
 use codex_hepta_matrix_protocol::MatrixSyncMutationBodyV2;
 use codex_hepta_matrix_protocol::MatrixSyncMutationV2;
@@ -131,6 +132,26 @@ pub(crate) async fn quarantine_dispatched_redaction_tx(
     .await
     .map_err(unavailable)?;
     Ok(inserted.rows_affected() == 1)
+}
+
+/// Fresh phases honor quarantine; identity-only settlement retains observed effects.
+pub(crate) async fn is_outbox_scope_quarantined_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    txn_id: &MatrixTransactionId,
+) -> Result<bool, MatrixDurableError> {
+    let exists: i64 = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM outbox_messages AS outbox
+         JOIN matrix_redaction_quarantines AS quarantine
+           ON quarantine.room_id = outbox.room_id
+          AND quarantine.binding_revision = outbox.binding_revision
+          AND quarantine.generation = outbox.generation
+         WHERE outbox.stable_txn_id = ?)",
+    )
+    .bind(txn_id.as_str())
+    .fetch_one(&mut **transaction)
+    .await
+    .map_err(unavailable)?;
+    Ok(exists == 1)
 }
 
 fn from_i64(value: i64) -> Result<u64, MatrixDurableError> {

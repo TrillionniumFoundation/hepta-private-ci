@@ -9,6 +9,9 @@ use std::sync::atomic::Ordering;
 
 use pretty_assertions::assert_eq;
 
+#[cfg(target_os = "linux")]
+use crate::observe_original_file_anchor_v1;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
@@ -210,7 +213,7 @@ fn original_readonly_witness_observer_does_not_take_the_live_writer_lock() {
         Err(TryLockError::WouldBlock)
     ));
 
-    checked(writer.compare_and_swap(/*expected*/ None, anchor(1)));
+    checked(writer.compare_and_swap(/*expected*/ None, anchor(/*sequence*/ 1)));
     let committed = checked(fs::read(fixture.path()));
     assert_eq!(
         checked(observe_original_file_anchor_v1(
@@ -219,7 +222,7 @@ fn original_readonly_witness_observer_does_not_take_the_live_writer_lock() {
             generation(),
             /*max_records*/ 8
         )),
-        Some(anchor(1)),
+        Some(anchor(/*sequence*/ 1)),
     );
     assert_eq!(checked(fs::read(fixture.path())), committed);
     assert!(matches!(

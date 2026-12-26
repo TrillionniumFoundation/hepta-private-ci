@@ -88,6 +88,10 @@ impl ProductionDurableWriter {
         Ok(Some(receipt))
     }
 
+    /// Settle an indeterminate replacement from a distinct, committed fence.
+    /// Both selected operations and the typed terminal are verified in one
+    /// source snapshot, then reverified under the actual append transaction.
+    /// The new event is source exclusion evidence, never an application receipt.
     pub async fn settle_notes_original_from_fence(
         &self,
         original_operation_id: &str,

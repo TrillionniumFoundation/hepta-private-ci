@@ -384,6 +384,7 @@ impl LocalLeaseOutbox {
             .await?;
             live_check().map_err(LocalLeaseOutboxError::AccessDenied)?;
             self.require_current_transaction(&mut transaction).await?;
+            self.verify_current_in_transaction(&mut transaction).await?;
             live_check().map_err(LocalLeaseOutboxError::AccessDenied)?;
 
             Ok::<_, LocalLeaseOutboxError>(true)

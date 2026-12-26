@@ -309,7 +309,7 @@ impl ProductionDurableWriter {
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         rollback_attempt.acknowledge();
         let observed = observed?;
-        self.verify_authority().await?;
+        self.require_protected_checkpoint_reader().await?;
         self.retirement_live_check()?;
         Ok(observed)
     }

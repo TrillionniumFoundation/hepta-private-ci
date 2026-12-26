@@ -42,7 +42,7 @@ impl ProductionDurableWriter {
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         settlement.acknowledge();
         let observed = observed?;
-        self.verify_authority().await?;
+        self.require_protected_checkpoint_reader().await?;
         self.retirement_live_check()?;
         Ok(observed)
     }
@@ -50,15 +50,16 @@ impl ProductionDurableWriter {
     pub(super) async fn require_protected_checkpoint_reader(
         &self,
     ) -> Result<(), ProductionWriterError> {
-        if self.live_verifier.is_none() {
-            return Err(ProductionWriterError::LiveVerifierRequired);
-        }
-        self.verify_authority().await?;
+        self.retirement_live_check()?;
         if !self.store.commit_gate.is_managed() {
             return Err(ProductionWriterError::Durability(
                 "checkpoint observation requires the original protected owner".into(),
             ));
         }
+        if self.store.commit_gate.is_fenced() {
+            return Err(ProductionWriterError::CheckpointFenced);
+        }
+        self.verify_readonly_authority().await?;
         if self.store.commit_gate.is_fenced() {
             return Err(ProductionWriterError::CheckpointFenced);
         }
@@ -70,6 +71,9 @@ impl ProductionDurableWriter {
         transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
     ) -> Result<crate::CognitiveCheckpointReceipt, ProductionWriterError> {
         self.lease.require_current_transaction(transaction).await?;
+        self.lease
+            .verify_current_in_transaction(transaction)
+            .await?;
         let cut = capture_recovery_anchor(transaction, self.owner_agent_id())
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;

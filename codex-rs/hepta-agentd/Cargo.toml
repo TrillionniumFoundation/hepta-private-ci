@@ -178,3 +178,8 @@ core_test_support = { workspace = true }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
 wiremock = { workspace = true }
+
+[[example]]
+name = "native_memory_daemon"
+path = "examples/native_memory_daemon.rs"
+required-features = ["qualification-cognitive-write"]

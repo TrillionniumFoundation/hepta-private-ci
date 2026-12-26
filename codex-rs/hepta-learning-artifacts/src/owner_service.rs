@@ -38,6 +38,10 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[path = "owner_service_clock.rs"]
+mod clock;
+use clock::PublicationClock;
+
 #[path = "owner_request_journal.rs"]
 mod request_journal;
 #[path = "owner_request_journal_codec.rs"]
@@ -420,6 +424,17 @@ impl LearningArtifactOwnerService {
         request: LearningArtifactPublishRequestV1,
         payload: PublicationPayloadV1<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        // Preserve the existing fixed logical-time embedding contract.
+        let now = request.now;
+        self.publish_payload_with_clock(request, payload, &mut || Ok(now))
+    }
+
+    fn publish_payload_with_clock(
+        &mut self,
+        mut request: LearningArtifactPublishRequestV1,
+        payload: PublicationPayloadV1<'_>,
+        source: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
+    ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.require_settled_withdrawals()?;
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
@@ -447,7 +462,8 @@ impl LearningArtifactOwnerService {
         }
         self.ensure_observation_guard()?;
         let operation_id = request.operation_id.clone();
-        let result = match self.publish_inner(&request, &payload) {
+        let mut clock = PublicationClock::new(request.now, source);
+        let result = match self.publish_inner(&mut request, &payload, &mut clock) {
             Ok(receipt) => {
                 self.recovery_required = None;
                 self.successful_requests = self.successful_requests.saturating_add(1);
@@ -504,8 +520,9 @@ impl LearningArtifactOwnerService {
 
     fn publish_inner(
         &mut self,
-        request: &LearningArtifactPublishRequestV1,
+        request: &mut LearningArtifactPublishRequestV1,
         payload: &PublicationPayloadV1<'_>,
+        clock: &mut PublicationClock<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
         self.host.require_settled_revocations()?;
@@ -530,6 +547,7 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
         }
 
+        self.refresh_publication_time(request, clock)?;
         self.authenticate_head(request, request.now, /*historical*/ false)?;
         if let Some(current) = self.host.discover_current_head(request.now)? {
             let witness = &request.signed_current_head.witness;
@@ -551,6 +569,7 @@ impl LearningArtifactOwnerService {
         let mut staged = predecessor.clone();
         // Pure preview: invalid content, signature, lineage or head must not
         // leave a Prepared checkpoint that blocks subsequent valid operations.
+        self.refresh_publication_time(request, clock)?;
         let preview = ArtifactPublicationTransactionV1::begin(
             request.operation_id.clone(),
             request.admission.clone(),
@@ -567,7 +586,9 @@ impl LearningArtifactOwnerService {
         // Authentication and pure preview have completed, with the real writer
         // lease checked by staging. The mode marker must precede Prepared, but
         // sidecar I/O follows it so failures retain the existing recovery fence.
+        self.refresh_publication_time(request, clock)?;
         payload.prepare_contract(&self.host, &preview, request)?;
+        self.refresh_publication_time(request, clock)?;
         let mut transaction = match checkpoint {
             Some(recovery) => {
                 let rebuilt = rebuild_transaction(
@@ -578,6 +599,7 @@ impl LearningArtifactOwnerService {
                     request,
                     &recovery.checkpoint,
                 )?;
+                self.refresh_publication_time(request, clock)?;
                 // Do not overwrite Prepared with the new lease's digest.
                 self.host
                     .resume_publication(rebuilt.snapshot(), request.now)?
@@ -591,8 +613,10 @@ impl LearningArtifactOwnerService {
                 request.now,
             )?,
         };
+        self.refresh_publication_time(request, clock)?;
         let sidecars = payload.persist(&self.host, &transaction, request)?;
         if transaction.phase() == ArtifactPublicationPhaseV1::Prepared {
+            self.refresh_publication_time(request, clock)?;
             match &sidecars {
                 Some(guard) => self.host.ensure_pft_payload_durable(
                     &mut transaction,
@@ -610,6 +634,7 @@ impl LearningArtifactOwnerService {
             };
         }
         if transaction.phase() == ArtifactPublicationPhaseV1::PayloadDurable {
+            self.refresh_publication_time(request, clock)?;
             match &sidecars {
                 Some(guard) => self.host.ensure_pft_registry_durable(
                     &mut transaction,
@@ -629,6 +654,7 @@ impl LearningArtifactOwnerService {
             };
         }
         if transaction.phase() == ArtifactPublicationPhaseV1::RegistryDurable {
+            self.refresh_publication_time(request, clock)?;
             match &sidecars {
                 Some(guard) => self.host.ensure_pft_witness_durable(
                     &mut transaction,
@@ -648,6 +674,7 @@ impl LearningArtifactOwnerService {
         if transaction.phase() != ArtifactPublicationPhaseV1::WitnessDurable {
             return Err(LearningArtifactOwnerServiceError::UnexpectedPhase);
         }
+        self.refresh_publication_time(request, clock)?;
         let receipt = match &sidecars {
             Some(guard) => self.host.acknowledge_pft(
                 &mut transaction,
@@ -943,6 +970,8 @@ pub enum LearningArtifactOwnerServiceError {
     UnexpectedPhase,
     ShuttingDown,
     NonMonotonicTime,
+    ClockUnavailable,
+    ClockRegression,
 }
 
 impl fmt::Display for LearningArtifactOwnerServiceError {

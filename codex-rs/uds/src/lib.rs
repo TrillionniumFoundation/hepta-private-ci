@@ -27,11 +27,12 @@ pub async fn prepare_private_socket_directory(socket_dir: impl AsRef<Path>) -> I
     platform::prepare_private_socket_directory(socket_dir.as_ref()).await
 }
 
-/// Returns whether `socket_path` points at a stale Unix socket rendezvous path.
+/// Returns whether `socket_path` identifies a Unix socket rendezvous entry.
 ///
-/// On Unix this checks the file type. On Windows this inspects the entry's
-/// AF_UNIX reparse tag without following it. This classifies the rendezvous;
-/// callers must still probe for a live listener before removing the path.
+/// On Unix this checks the file type. On Windows this checks the AF_UNIX
+/// reparse tag without following the entry. This does not establish listener
+/// liveness or authorize removal; callers retain their connection probes and
+/// ownership checks.
 pub async fn is_stale_socket_path(socket_path: impl AsRef<Path>) -> IoResult<bool> {
     platform::is_stale_socket_path(socket_path.as_ref()).await
 }

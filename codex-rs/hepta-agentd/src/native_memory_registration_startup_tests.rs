@@ -26,6 +26,8 @@ async fn starting_install_waits_for_running_readiness_and_drain_revokes_current_
         .registration
         .attach(state, Arc::clone(&f.writer), &runtime)
         .unwrap();
+    let _tasks = super::current_tests::managed_tasks(&f.registration, &runtime)
+        .expect("required native factory worker");
     let host = f.registration.host().unwrap();
     let mut query = f
         .current

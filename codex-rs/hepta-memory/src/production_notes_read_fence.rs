@@ -28,6 +28,11 @@ impl ProductionDurableWriter {
     /// preserve revisions above SQLite integer/float precision. More than
     /// 1024 matching records returns an error instead of ignoring history.
     ///
+    /// Selected historical leases are checked once in the same snapshot using
+    /// the existing complete lease/event/outbox/operation verifiers. The 1024
+    /// ceiling bounds matching receipts and parsing, not that verification work
+    /// or SQLite execution time. This is not a whole-database absence oracle.
+    ///
     /// This assumes the original verified, immutable source journal. It adds
     /// no independent protected Current or whole-database corruption oracle.
     /// Source and destination restored together, external edits without source

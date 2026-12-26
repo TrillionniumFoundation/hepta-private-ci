@@ -329,6 +329,7 @@ fn write_header(file: &mut LockedFile, binding: Digest32) -> Result<(), DurableL
     let mut header = MAGIC.to_vec();
     header.extend_from_slice(binding.as_array());
     header.extend_from_slice(Digest32::of_bytes(&header).as_array());
+    file.seek(SeekFrom::Start(0))?;
     file.write_all(&header)
         .and_then(|()| file.sync_all())
         .map_err(|_| DurableLedgerError::Indeterminate)

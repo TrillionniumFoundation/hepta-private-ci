@@ -158,6 +158,10 @@ where
                     let dispatch_time = checked_time()?;
                     validate_grant(&grant, request, request_digest, dispatch_time)?;
                     self.validate_current_decision(request_set.plan_receipt_digest())?;
+                    // Anchor reads can consume the remaining grant lifetime.
+                    // Keep the prior checks, then refresh time after that I/O.
+                    let dispatch_time = checked_time()?;
+                    validate_grant(&grant, request, request_digest, dispatch_time)?;
                     attempted_effects += 1;
                     let terminal = match self.executor.execute(request, &grant, dispatch_time) {
                         Ok(terminal) => terminal,

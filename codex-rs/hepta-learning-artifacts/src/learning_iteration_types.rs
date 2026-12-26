@@ -134,7 +134,8 @@ pub enum LearningIterationObservationV1 {
     },
     /// No candidate was produced. The original Generator must attest this
     /// result; selection and actual retained-model next use remain required.
-    /// Unscoped legacy owners cannot admit or restore this versioned outcome.
+    /// Host admission and restoration require an independently held frozen
+    /// scope; structural replay alone does not establish that authority.
     TrainingNoUpdateV2(LearningTrainingNoUpdateV2),
     Evaluation {
         candidate_bundle: Digest32,
@@ -156,7 +157,8 @@ pub enum LearningIterationObservationV1 {
     },
     /// Explicit versioned local decision, signed by the original Selector.
     /// This remains at Selection until the original version owner publishes
-    /// and provides the separate Selection observation. Scoped owners only.
+    /// and provides the separate Selection observation. Host admission requires
+    /// an independently held frozen scope.
     LocalDecisionV2(LearningLocalDecisionV2),
     /// Actual committed use by another task, in the same principal/agent/cell.
     NextUse {
@@ -167,7 +169,7 @@ pub enum LearningIterationObservationV1 {
         committed_step_receipt: Digest32,
         state_cutover_receipt: Digest32,
     },
-    /// A distinct task used the unchanged bundle after an authenticated
+    /// A distinct task used the unchanged bundle after a recorded
     /// no-update decision. The published task owner is not a model-bundle cutover.
     RetainedModelNextUse {
         retained_bundle: Digest32,
@@ -225,7 +227,7 @@ impl LearningIterationSnapshotV1 {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum LearningIterationDispositionV1 {
     InProgress,
-    /// The authenticated decision retains the deployed bundle. Selection and
+    /// The recorded decision retains the deployed bundle. Selection and
     /// next-task use remain outstanding until next_stage returns None.
     NoUpdate,
     /// Local policy kept the parent despite a qualified proposal. Original

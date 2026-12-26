@@ -151,6 +151,16 @@ async fn calculator_previous_recovery_preserves_exact_terminal_and_retries_only_
     let events: Vec<String> = sqlx::query_scalar(
         "SELECT payload_json FROM cognitive_local_events WHERE occurrence_key = ? AND event_kind = 'reconcile_committed'"
     ).bind(&operation).fetch_all(&reopened.pool).await?;
+    let request = writer
+        .reconciliation_request(&operation, &channel.target.destination_id())
+        .await?;
+    let events = events
+        .into_iter()
+        .map(|payload| {
+            terminal_journal::committed_terminal_observation(&request, &payload)
+                .map(|observation| observation.receipt)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
     assert_eq!(events, vec![channel.receipt.clone()]);
     Ok(())
 }

@@ -2426,11 +2426,12 @@ impl LocalLeaseOutbox {
         &self,
         occurrence_key: &str,
         receipt: &crate::production_calculator::CalculatorTerminalReceipt,
+        payload: &str,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         self.reconcile_with_destination_evidence(
             occurrence_key.to_string(),
             receipt.outcome(),
-            receipt.as_str().to_string(),
+            payload.to_string(),
             Some(DestinationReconciliationEvidence::Calculator(receipt)),
         )
         .await

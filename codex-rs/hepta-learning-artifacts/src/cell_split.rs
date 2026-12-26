@@ -404,9 +404,11 @@ impl From<ArtifactStorageError> for CellArtifactOwnerErrorV1 {
     }
 }
 
-/// A fenced all-or-nothing artifact publication owner.  It has no signing or
-/// filesystem authority; those are supplied by the host that produces the CAS
-/// receipts.  Registry mutation happens only after every child receipt passes.
+/// A typed publication state machine over a cloned compatibility registry.
+/// Registry mutation is staged until every child receipt passes. It is not an
+/// atomic multi-file or multi-store publisher and does not authenticate CURRENT.
+/// The host must retain the current signed writer lease, withdrawal and final-use
+/// checks, and confirm file/directory durability before supplying its receipts.
 #[derive(Clone, Debug)]
 pub struct CellArtifactPublicationV1 {
     operation_id: StableId,
