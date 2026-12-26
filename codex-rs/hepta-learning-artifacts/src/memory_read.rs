@@ -1105,9 +1105,15 @@ mod tests {
             execution.role_step.receipt.state_successor_digest,
             initial.state_digest
         );
-        let directory =
-            std::env::temp_dir().join(format!("hepta-memory-read-state-{}", std::process::id()));
-        std::fs::create_dir_all(&directory).expect("directory");
+        let directory = std::env::temp_dir().join(format!(
+            "hepta-memory-read-state-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .expect("clock")
+                .as_nanos()
+        ));
+        std::fs::create_dir(&directory).expect("exclusive directory");
         let path = directory.join("state.snapshot");
         let successor = state_owner
             .commit_execution_persisted(
