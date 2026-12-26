@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.ndu.hia-admission-source-plan.v1",
+  "status": "frozen_source_only_no_dispatch",
+  "goal": "Qualify two exact unsigned acyclic admission components through the existing HIA workflow; do not translate or replace the full rational JS kernel.",
+  "sources": [
+    "ndu_s7_risk_row.hiaasm",
+    "ndu_budget_coordinate.hiaasm"
+  ],
+  "case_plan": "FIXED_CASES.json",
+  "case_plan_is_not_a_fabricated_tool_workload_schema": true,
+  "immutable_before_execution": [
+    "source texts",
+    "ABI_CONTRACT.json",
+    "FIXED_CASES.json",
+    "STATIC.json",
+    "exact selected HIA language/backend/validation profiles",
+    "actual original workload encoding under that profile"
+  ],
+  "entry_contracts": [
+    {
+      "source": "ndu_s7_risk_row.hiaasm",
+      "export": "ndu_s7_risk_row",
+      "abi": "SysV AMD64 (u64,u64,u64,u64)->u64",
+      "native_cases": 24,
+      "reference_cases": 24,
+      "max_reference_ticks_per_call": 31
+    },
+    {
+      "source": "ndu_budget_coordinate.hiaasm",
+      "export": "ndu_budget_coordinate",
+      "abi": "SysV AMD64 (u64,u64,u64,u64,u64,u64)->u64",
+      "native_cases": 16,
+      "reference_cases": 16,
+      "max_reference_ticks_per_call": 23
+    }
+  ],
+  "sequence": [
+    {
+      "step": 1,
+      "operation": "Root reads the actual selected manifest, language, backend and validation profile using the original hia_describe/hia_read contracts.",
+      "acceptance": "Actual catalog/worker/backend/producer/profile identities support this source format, v6 Core, scalar SysV ABI, shared output and the required supplied-byte proof. A repository declaration or historical 61325 receipt is not a substitute."
+    },
+    {
+      "step": 2,
+      "operation": "Retain exact UTF-8 inputs and one bounded context per component through original hia_artifact/hia_context.",
+      "acceptance": "The exact original profile controls workload encoding. Preserve all u64 words without Number conversion; no source edits after seeing results."
+    },
+    {
+      "step": 3,
+      "operation": "One import candidate and one whole-Core admission per component.",
+      "acceptance": "Compare the actual canonical Core's full function signature, block arguments, constants, ordered operations, edges and returns with the frozen assembly; the parser's returned Core, not an authored guess, supplies the Core digest."
+    },
+    {
+      "step": 4,
+      "operation": "One original canonical emit per component, separate single-function object/shared image.",
+      "acceptance": "Bind actual source/Core/object/ELF/build receipt and ABI. No optimizer choice, new compiler, implicit alternate provider or combined two-function profile."
+    },
+    {
+      "step": 5,
+      "operation": "Original independent native_artifact/lowering_refinement per emitted image.",
+      "acceptance": "Retained exact object and final ELF are the proof inputs; require exact subject binding, assumptions, checker/solver identity and proved obligations. Unsupported remains unsupported and cannot satisfy the proof gate."
+    },
+    {
+      "step": 6,
+      "operation": "One bounded fixed-table run per component using the original supported workload/Owner.",
+      "acceptance": "40 reference and 40 native calls total, exact u64 returns versus the frozen table. No sampling/model/exp/log, no previous JS cases replay."
+    },
+    {
+      "step": 7,
+      "operation": "Original owner/job closure and complete original result collection.",
+      "acceptance": "Retain attempted/returned counts, every actual result and first failure. No unknown-job relaunch, missing-row fabrication or automatic retry. Source/image/runtime identity and complete closure belong to the original workflow."
+    }
+  ],
+  "ceilings": {
+    "imported_candidates": 2,
+    "canonical_emits": 2,
+    "reference_calls": 40,
+    "native_calls": 40,
+    "model_calls": 0,
+    "random_samples": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "single_function_core_limits": {
+      "functions": 1,
+      "blocks": 16,
+      "operations": 64,
+      "abi_words": 6,
+      "borrowed_ranges": 0
+    },
+    "hand_expected_vm_ticks_total": 872,
+    "proposed_context_budget_each": {
+      "max_candidates": 1,
+      "max_model_tokens": 0,
+      "max_total_wall_ms": 120000,
+      "max_native_wall_ms": 10000,
+      "max_memory_bytes_decimal": "268435456"
+    },
+    "budget_scope": "Proposed external ceilings are not measured needs or proofs of wall time/RSS. The actual original profile must admit and enforce them; a cap failure remains a failed result.",
+    "code_has_no_embedded_native_fuel_counter": true
+  },
+  "expected": {
+    "cases": 40,
+    "ordinary_returns": 40,
+    "status_zero": 10,
+    "designated_nonzero": 30,
+    "native_traps": 0,
+    "no_empirical_sampling_guarantee": true,
+    "no_full_NDU_admission_claim": true,
+    "no_state_mutation": true,
+    "no_ref_updates": true
+  },
+  "actual": {
+    "installation": null,
+    "admission": null,
+    "objects": null,
+    "elfs": null,
+    "refinement": null,
+    "run": null,
+    "closure": null
+  },
+  "present_task_calls": {
+    "compiler": 0,
+    "proof_solver": 0,
+    "reference_evaluator": 0,
+    "native_evaluator": 0,
+    "HIA_workflow": 0,
+    "H": 0,
+    "host": 0,
+    "model": 0,
+    "ref_updates": 0
+  },
+  "no_new_owner_or_simulator": true
+}

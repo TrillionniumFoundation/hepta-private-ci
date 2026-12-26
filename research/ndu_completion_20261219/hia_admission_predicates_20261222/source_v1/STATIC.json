@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.ndu.hia-bounded-admission-static.v1",
+  "method": "literal authored-source inventory and hand path counts; no parser/compiler/evaluator/candidate execution",
+  "source_files": [
+    {
+      "file": "ndu_s7_risk_row.hiaasm",
+      "bytes": 2002,
+      "sha256": "c79d52a73ac1853bd5262ceaae871637d2a63d3116ee183bbe7e4c6483d50069",
+      "lines": 51,
+      "static_ops": 29,
+      "blocks": 9,
+      "checked_adds": 9
+    },
+    {
+      "file": "ndu_budget_coordinate.hiaasm",
+      "bytes": 1708,
+      "sha256": "f6f2afb603ff194758c6bfd553bc03b6986b51a44ba5eb5a7dbd3276507d28ed",
+      "lines": 39,
+      "static_ops": 21,
+      "blocks": 7,
+      "checked_adds": 3
+    }
+  ],
+  "fixed_row": {
+    "functions": 1,
+    "arguments": 4,
+    "blocks": 9,
+    "operations": 29,
+    "checked_adds": 9,
+    "max_path_operations": 25,
+    "max_path_terminators": 5,
+    "max_reference_vm_ticks": 31,
+    "status_reference_vm_ticks": {
+      "0": 31,
+      "1": 15,
+      "2": 19,
+      "3": 22,
+      "4": 31
+    },
+    "integer_intermediate_upper_decimal": "64424509425"
+  },
+  "budget_coordinate": {
+    "functions": 1,
+    "arguments": 6,
+    "blocks": 7,
+    "operations": 21,
+    "checked_adds": 3,
+    "max_path_operations": 18,
+    "max_path_terminators": 4,
+    "max_reference_vm_ticks": 23,
+    "status_reference_vm_ticks": {
+      "0": 23,
+      "1": 16,
+      "2": 20,
+      "3": 23
+    },
+    "integer_intermediate_upper_decimal": "12884901885"
+  },
+  "used_opcodes": [
+    "const",
+    "compare.gt",
+    "compare.le",
+    "compare.eq",
+    "compare.ge",
+    "bool.and",
+    "int.add.checked"
+  ],
+  "terminators": [
+    "branch",
+    "ret"
+  ],
+  "calls": 0,
+  "loops": 0,
+  "owned_buffers": 0,
+  "borrowed_buffers": 0,
+  "allocations": 0,
+  "requirements": {
+    "safe_core_operations_limit": 64,
+    "safe_core_block_limit": 16,
+    "safe_core_arg_word_limit": 6,
+    "separate_single_function_modules": true
+  },
+  "cases": {
+    "row": 24,
+    "budget": 16,
+    "total": 40,
+    "expected_normal_returns": 40,
+    "expected_status_zero": 10,
+    "expected_status_nonzero": 30,
+    "expected_native_traps": 0,
+    "hand_expected_reference_vm_ticks": 872,
+    "row_ticks": 558,
+    "budget_ticks": 314
+  },
+  "physical": {
+    "native_instruction_count": null,
+    "wall_time": null,
+    "memory_measured": null,
+    "ffi_cost": null,
+    "serialization_cost": null,
+    "prices": null
+  },
+  "actual": null
+}

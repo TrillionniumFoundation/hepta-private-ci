@@ -143,3 +143,101 @@
         "limit:u64",
         "used:u64",
         "held:u64",
+        "remaining:u64",
+        "cost:u64",
+        "reserve:u64"
+      ],
+      "return_type": "u64",
+      "effects": [
+        "trap"
+      ],
+      "domain_upper_u64_decimal": "4294967295",
+      "return_status_priority": [
+        {
+          "code": "1",
+          "meaning": "any parameter outside bounded profile"
+        },
+        {
+          "code": "2",
+          "meaning": "used+held+remaining != limit"
+        },
+        {
+          "code": "3",
+          "meaning": "cost+reserve > remaining"
+        },
+        {
+          "code": "0",
+          "meaning": "the supplied coordinate conserves budget and covers declared need"
+        }
+      ],
+      "state_mutation": false,
+      "new_owner_or_capability": false,
+      "does_not_verify": [
+        "identity or atomicity of the snapshot",
+        "paid-output mask",
+        "Ready/Emitted/Failed completion state",
+        "clock/deadline or external I/O status",
+        "correctness of actual cost and reserve",
+        "other resource coordinates"
+      ]
+    }
+  ],
+  "caller_binding": {
+    "existing_authority": "the existing execution session/Owner; no new Owner is defined",
+    "exact_fields": [
+      "model/encoder/decoder/utility epoch",
+      "complete state/action/atom identifiers",
+      "all resource limit/used/held/remaining coordinates",
+      "paid-output mask",
+      "completion and Ready/Emitted/Failed state",
+      "clock/deadline",
+      "full legal action menu",
+      "predeclared cost/reserve for every structural atom"
+    ],
+    "snapshot_rule": "All fields and per-atom amounts belong to one authoritative snapshot. Validation and reservation remain in the original owner's atomic/serialized admission boundary; do not validate one version and execute another.",
+    "all_structural_atoms": "Check every declared possible atom regardless of observed count, including count zero. Three scalar count slots are not evidence of full support.",
+    "row_catalog_profile": {
+      "fixed_rows": 4,
+      "each_k": 3,
+      "each_q": 8,
+      "confidence_union_budget": {
+        "num": "1",
+        "den": "64"
+      },
+      "new_or_changed_rows_require_full_contract": true
+    },
+    "risk_tv_rule": "The total true-to-empirical conditional TV radius must be bounded by 1/16 by accepted assumptions/evidence. Sampling beta=1/16 plus an unknown or positive extra representation TV cannot be silently bound to this profile.",
+    "budget_dimension_example": 15,
+    "maximum_fixed_catalog_calls": {
+      "row": 4,
+      "budget_coordinate": 180,
+      "total": 184,
+      "reference_vm_ticks_upper": 4264,
+      "checked_adds_upper": 576
+    },
+    "decision": "A zero local return is necessary only for the corresponding local gate. It does not set complete_admission, sampler_valid, policy_gain, physical_cost_pass, or execution_authority.",
+    "failure": "Record attempted/returned calls and first error using the original bounded executor. On trap, unknown completion, failed proof, or owner closure failure, preserve the prefix and do not invent missing returns or auto-retry."
+  },
+  "unaffected_full_kernel": {
+    "index": "79d4cf4ed206a6628f020192c7e0179740b23219",
+    "source": "8e45796ac2b1b72c66b1aa58a8b5675bbacf4bd4",
+    "remaining": [
+      "general rational normalization/gcd",
+      "arbitrary S7 products and confidence sums",
+      "all value-box/alias/menu hypotheses",
+      "Delta and terminal propagation",
+      "critic residual/gap and strict gain",
+      "all other risk/physical constraints"
+    ],
+    "old_sources_changed": false,
+    "old_cases_replayed": false
+  },
+  "actual": {
+    "core_admission": null,
+    "emission": null,
+    "refinement": null,
+    "fixed_calls": null,
+    "owner_closure": null,
+    "physical_prices": null
+  }
+}
