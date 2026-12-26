@@ -94,6 +94,9 @@ use tempfile::TempDir;
 use tokio::time::timeout;
 use uuid::Uuid;
 
+#[path = "thread_read_legacy_items_tests.rs"]
+mod legacy_items_tests;
+
 #[cfg(windows)]
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(25);
 #[cfg(not(windows))]
