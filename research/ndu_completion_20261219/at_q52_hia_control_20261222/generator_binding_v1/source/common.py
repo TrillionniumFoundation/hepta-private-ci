@@ -72,3 +72,74 @@ def options(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--freeze-sha256", required=True)
+    parser.add_argument("--publication", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    return parser
+
+
+def verify(args):
+    freeze_path = HERE / "SOURCE_FREEZE.json"
+    require(identity(freeze_path)["sha256"] == args.freeze_sha256, "Source-freeze digest changed")
+    freeze = json.loads(freeze_path.read_bytes())
+    require(freeze["schema"] == "hepta.joint-low-cost-training.freeze.v1" and freeze["plan"] == PLAN,
+            "Different scientific plan")
+    require(set(freeze["source_files"]) == set(SOURCES) and set(freeze["input_files"]) == set(INPUTS),
+            "Incomplete source/input identity")
+    observed = {}
+    for kind, root, expected in (("source", HERE, freeze["source_files"]), ("input", args.inputs, freeze["input_files"])):
+        for name, expected_identity in expected.items():
+            path = root / name
+            require(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink(), "Input path changed")
+            actual = identity(path)
+            require(actual == expected_identity, "Changed frozen member: " + name)
+            observed[kind + "/" + name] = actual
+    require(len(args.publication) == 40 and all(c in "0123456789abcdef" for c in args.publication),
+            "Published commit identity required")
+    return dict(source_freeze_sha256=args.freeze_sha256, members=observed)
+
+
+def read_training(inputs):
+    data = arrays(inputs / "train.npz")
+    require(set(data) == {"x", "target", "label", "id"}, "Training archive members differ")
+    for name, width in (("x", 128), ("target", 64)):
+        value = data[name]
+        require(value.dtype == np.float32 and value.shape == (1078, width) and np.isfinite(value).all()
+                and ((value >= 0) & (value <= 1)).all(), "Training image/observation format differs")
+    require(np.isin(data["x"][:, 64:], [0, 1]).all(), "Visibility bits changed")
+    for name in ("label", "id"):
+        require(data[name].dtype == np.int64 and data[name].shape == (1078,), "Training integer metadata differs")
+    require(np.isin(data["label"], np.arange(10)).all() and len(np.unique(data["id"])) == 1078
+            and np.all((data["id"] >= 0) & (data["id"] < 1797)), "Invalid labels or identifiers")
+    require(data["id"][:2].tolist() == PLAN["qualification_ids"], "Qualification prefix changed")
+    return data
+
+
+def initial(inputs, seed):
+    from model import JointLowCost
+    generator, actor = arrays(inputs / f"generator_{seed}.npz"), arrays(inputs / f"actor_{seed}.npz")
+    require(all(value.dtype.kind == "f" and np.isfinite(value).all() for value in (*generator.values(), *actor.values())),
+            "Nonfinite or nonfloat initial checkpoint")
+    model = JointLowCost(generator, actor)
+    inventory = {kind: {name: dict(shape=list(value.shape), dtype=value.dtype.str, bytes=value.nbytes)
+                        for name, value in table.items()} for kind, table in (("generator", generator), ("actor", actor))}
+    return model, inventory
+
+
+def reference(inputs):
+    root = (inputs / "reference").resolve()
+    sys.path.insert(0, str(root))
+    modules = {name: importlib.import_module(name) for name in ("frozen_generator", "linear_actor")}
+    require(all(Path(module.__file__).resolve() == root / (name + ".py") for name, module in modules.items()),
+            "Unexpected independent reference module")
+    return modules
+
+
+def tensor_data(data, indices):
+    return (torch.from_numpy(data["x"][indices].astype(np.float64)),
+            torch.from_numpy(data["target"][indices].astype(np.float64)),
+            torch.from_numpy(data["label"][indices].copy()))
+
+
+def manifest(output):
+    dump(output / "MANIFEST.json", {str(p.relative_to(output)): identity(p)
+                                  for p in sorted(output.rglob("*")) if p.is_file()})
