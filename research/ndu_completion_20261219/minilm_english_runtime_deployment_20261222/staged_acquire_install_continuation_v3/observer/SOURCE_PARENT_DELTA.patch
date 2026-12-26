@@ -1,0 +1,160 @@
+--- a/observe_start.py
++++ b/observe_start.py
+@@ -8,7 +8,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3")
+ SOURCE = ROOT / "source_v1"
+ BOOT = {"started_monotonic": time.monotonic(), "opens": 0, "requested_bytes": 0, "returned_bytes": 0,
+         "files": {}, "cleanup_errors": []}
+@@ -82,7 +82,7 @@
+     raw, auth_pin = read(ROOT / "transport_v1/AUTH.observe.json", 65536)
+     need(auth_pin["sha256"] == auth_sha, "Root_selected_observation_AUTH")
+     auth = decode(raw)
+-    need(auth["schema"] == "hepta.minilm.runtime-observation-authority.v2"
++    need(auth["schema"] == "hepta.minilm.runtime-observation-authority.v3"
+          and auth["approved"] is True and auth["source"] == str(SOURCE)
+          and auth["output"] == str(ROOT / "run_v1")
+          and auth["numeric_epoch_admitted"] is False, "Root_explicit_observation_only")
+--- a/run_observe.py
++++ b/run_observe.py
+@@ -16,7 +16,7 @@
+     NEED(auth["limits"] == support.LIMITS, "one_fixed_observation_budget")
+     work, final = started + 240, started + 280
+     io.READ_CAP, io.READ_CALL_CAP, io.WRITE_CAP = 3 << 30, 131072, 128 << 20
+-    state = {"schema": "hepta.minilm.current-runtime-observation-result.v2",
++    state = {"schema": "hepta.minilm.current-runtime-observation-result.v3",
+         "passed": False, "observation_complete": False, "numeric_epoch_admitted": False,
+         "first_error": None, "cleanup_errors": [], "commands": [],
+         "source_before": None, "source_after": None, "auth_pin": auth_pin,
+--- a/observe_runtime.py
++++ b/observe_runtime.py
+@@ -19,7 +19,16 @@
+ LIMITS = {"host_seconds":300,"work_seconds":240,"final_seconds":280,"child_seconds":180,"memory_max_bytes":4294967296,"cpu_quota_percent":100,"parent_read_bytes":3221225472,"child_read_bytes":268435456,"each_loaded_epoch_read_bytes":2147483648,"each_bootstrap_read_bytes":8388608,"parent_write_bytes":134217728,"child_write_bytes":67108864,"evidence_bytes":67108864,"new_root_disk_bytes":268435456,"free_reserve_bytes":2147483648,"child_stdout_bytes":65536,"child_stderr_bytes":4194304,"owner_attempts":1,"encoder_constructor_attempts":1,"forward_calls":0,"retries":0,"parent_read_calls":131072,"child_read_calls":16384,"each_loaded_epoch_read_calls":16384,"each_bootstrap_opens":36}
+ PYTHON_PIN = {"bytes": 7477160,
+               "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
++FAILED_H = {"job_id": "1a2b2eb629b-d253-30850", "request_digest": "82374d3ac38bc0140ec1a5478b0156c2411592cd359c80899f850ca83124ce4e", "exit_code": 1, "complete": True, "durable": True, "terminal": True, "stdout_eof": True, "stderr_eof": True}
++FAILED_PUBLICATION = "5d5b9f710dfe17ce27ea3bdb44dd91080b530950"
++FAILED_ROOT_REVIEW = {"name": "ROOT_REVIEW.json", "blob": "0316cca17a2c515aaa32ccf9d128d045df3605ae", "bytes": 43631, "sha256": "a2a7f95c4729ea76334ab90459a13cafb686f9c998373343882d0b8f2ed92b0c", "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_ranges_v1/actual_acquire_v1/ROOT_REVIEW.json", "ref": "5d5b9f710dfe17ce27ea3bdb44dd91080b530950"}
+ 
++REDIRECT_OBSERVER_PIN = {"bytes": 11853, "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15"}
++CONFIRMED_MODEL_REDIRECT_HOST = "us.aws.cdn.hf.co"
++REDIRECT_H = {"job_id": "1a2b3207848-d253-3115d", "request_digest": "541d33a0d62a38a129042800d659910e4ff6c2dee5fe4a545c7c83ef4170d9bd", "exit_code": 0, "complete": True, "durable": True, "terminal": True, "stdout_eof": True, "stderr_eof": True}
++REDIRECT_PUBLICATION = "abc6801e88af4717a32e305a45afd9e8b93d56ea"
++REDIRECT_STDOUT_PIN = {"bytes": 3821, "sha256": "7fe119b89b063a6e27feef721034b2fe06e0988c660fc196ac194f7d409e42aa"}
++REDIRECT_ROOT_REVIEW = {"name": "ROOT_REVIEW.json", "blob": "7688d38d9455496a449a04e8e36b1f3c35e76b90", "bytes": 959, "sha256": "a5597dd2cf2e6801cbd3787675072f86bcf7095d8d320a2fa38680ad11fa7400", "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/redirect_observation_v1/actual_v1/ROOT_REVIEW.json", "ref": "abc6801e88af4717a32e305a45afd9e8b93d56ea"}
+ 
+ def decode(raw):
+     def pairs(items):
+@@ -105,13 +114,13 @@
+     for role, item in sorted(selected["inputs"].items()):
+         path = Path(item["path"])
+         NEED(path.is_absolute() and root in path.parents and path.name == names[role]
+-             and (role == "root_review" or path.parent == root / "install_v2"),
++             and (role == "root_review" or path.parent == root / "install_v3"),
+              "fixed_actual_install_member:" + role)
+         value, observed = read_json(path, deadline, item["pin"],
+                                    65536 if role == "manifest" else 32 << 20)
+         values[role], proofs[role] = value, observed
+     result, manifest = values["result"], values["manifest"]
+-    NEED(result["schema"] == "hepta.minilm.staged-deployment-result.v3"
++    NEED(result["schema"] == "hepta.minilm.continued-deployment-result.v1"
+          and result["stage"] == "install" and result["passed"] is True
+          and result["first_error"] is None and not result["cleanup_errors"]
+          and not result["python_cleanup"] and result["numeric_forward_calls"] ==
+@@ -120,7 +129,7 @@
+          and all(result["phases"].get(k) == "complete" for k in
+                  ("admission", "acquisition_inputs", "wheel_metadata", "offline_install", "after")),
+          "complete_staged_install_is_not_numerical_qualification")
+-    NEED(manifest["schema"] == "hepta.minilm.staged-output-manifest.v3"
++    NEED(manifest["schema"] == "hepta.minilm.continued-output-manifest.v1"
+          and manifest["stage"] == "install"
+          and manifest["files"]["RESULT.json"] == proofs["result"]["pin"]
+          and manifest["files"]["INSTALLED_TREE.json"] == proofs["installed_tree"]["pin"]
+@@ -152,30 +161,62 @@
+          and all(closed_owner(row["receipt"]) for row in result["commands"]),
+          "four_current_offline_install_Owners")
+     predecessors = selected["staged_predecessors"]
+-    NEED(type(predecessors) is dict and set(predecessors) == {"ort", "remaining"},
+-         "two_separate_accepted_predecessor_bindings")
+-    for label, field in (("ort", "ort_binding"), ("remaining", "acquisition_binding")):
++    NEED(type(predecessors) is dict and set(predecessors) ==
++         {"ort", "failed_acquisition", "continuation", "redirect_observation"},
++         "four_explicit_prior_roles_not_a_relabelled25_Owner_success")
++    for label, field in (("ort", "ort_binding"), ("failed_acquisition", "previous_acquisition_failure"),
++                         ("continuation", "acquisition_binding"),
++                         ("redirect_observation", "redirect_observation_binding")):
+         chosen, observed = predecessors[label], result[field]
+-        keys = {"H", "publication", "result_pin", "manifest_pin"}
+-        if label == "remaining":
++        keys = ({"H", "publication", "Root_review", "stdout_pin", "source_pin", "frozen_host"}
++                if label == "redirect_observation" else
++                {"H", "publication", "result_pin", "manifest_pin"})
++        if label == "continuation":
+             keys.add("acquired_inputs_pin")
+         NEED(type(chosen) is dict and set(chosen) == keys | {"accepted_by_Root"}
+              and chosen["accepted_by_Root"] is True
+              and all(chosen[key] == observed[key] for key in keys),
+-             "Root_selected_actual_prior_stage:" + label)
++             "Root_selected_actual_prior_role:" + label)
+         H = observed["H"]
+-        NEED(H["exit_code"] == 0 and all(H[k] is True for k in ("complete", "durable", "terminal"))
++        required_exit = 1 if label == "failed_acquisition" else 0
++        NEED(H["exit_code"] == required_exit
++             and all(H[k] is True for k in ("complete", "durable", "terminal"))
+              and type(H["job_id"]) is str and H["job_id"]
+              and type(H["request_digest"]) is str and len(H["request_digest"]) == 64
+              and type(observed["publication"]) is str and len(observed["publication"]) == 40,
+-             "closed_prior_stage_H:" + label)
+-    ort = result["ort_binding"]
++             "closed_prior_H_with_its_actual_status:" + label)
++    ort, failed = result["ort_binding"], result["previous_acquisition_failure"]
++    continued = result["acquisition_binding"]
+     NEED(ort["root"] == "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3"
+          and ort["Owner_closed"] is True and ort["wheel"]["pin"] == {
+              "bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
+-         and result["acquisition_binding"]["complete"] is True
+-         and result["acquisition_binding"]["closed_Owners"] == 25,
+-         "one_prior_ORT_plus_twenty_five_acquire_not_thirty_current_Owners")
++         and failed["H"] == FAILED_H and failed["publication"] == FAILED_PUBLICATION
++         and failed["Root_review"] == FAILED_ROOT_REVIEW
++         and failed["result_pin"] == {
++             "bytes": 380539, "sha256": "61e12817ea9ffe55d2cfdb259a15da72413c2dd0b977b40b84053fff8e4a8bef"}
++         and failed["manifest_pin"] == {
++             "bytes": 15893, "sha256": "5e116e067341d570fbc8fbe9669ca7ace0746abd8f3d04ecbd6a6503ce1065d6"}
++         and failed["passed"] is False and failed["old_attempts"] == 22
++         and failed["old_complete_indices"] == list(range(1, 22)) and failed["failed_index"] == 22
++         and failed["complete_failure_record"] is True
++         and failed["preserved_empty_prefix"]["pin"]["bytes"] == 0
++         and len(failed["reusable_objects"]) == 22
++         and continued["complete"] is True and continued["closed_Owners"] == 4
++         and continued["network_indices"] == list(range(22, 26)) and continued["reused_objects"] == 22
++         and continued["previous_failed_H"] == failed["H"],
++         "retained_H1_plus_four_new_completion_Owners_are_separate")
++    redirect = result["redirect_observation_binding"]
++    NEED(redirect["H"] == REDIRECT_H and redirect["publication"] == REDIRECT_PUBLICATION
++         and redirect["Root_review"] == REDIRECT_ROOT_REVIEW
++         and redirect["stdout_pin"] == REDIRECT_STDOUT_PIN
++         and redirect["source_pin"] == REDIRECT_OBSERVER_PIN
++         and redirect["frozen_host"] == CONFIRMED_MODEL_REDIRECT_HOST
++         and redirect["observed_origin"]["scheme"] == "https"
++         and redirect["observed_origin"]["hostname"] == CONFIRMED_MODEL_REDIRECT_HOST
++         and redirect["observed_origin"]["effective_port"] == 443
++         and redirect["observed_origin"]["download_authorized"] is False
++         and redirect["prior_failed_target_known"] is False,
++         "same_one_observed_origin_not_historical_target_inference")
+     choices, _ = read_json(SOURCE / "WHEEL_INPUTS.json", deadline, cap=65536)
+     resolved = values["resolved_inputs"]["wheels"]
+     NEED(len(choices["files"]) == len(resolved) == 20, "original_twenty_wheel_count")
+@@ -194,7 +235,7 @@
+     model = Path(selected["model_directory"])
+     NEED(venv.parent == root and venv.name == "venv_v1"
+          and venv.resolve(strict=True) == venv
+-         and model.parent == root and model.name == "model_v1"
++         and model.parent == root and model.name == "model_v2"
+          and model.resolve(strict=True) == model,
+          "explicit_installed_environment_and_English_model")
+     site = Path(installed["site"])
+--- a/byte_inputs.py
