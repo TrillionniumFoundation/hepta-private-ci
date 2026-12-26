@@ -1,0 +1,36 @@
+--- a/run_minilm_staged.py
++++ b/run_minilm_staged.py
+@@ -10,7 +10,7 @@
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
+ LEGACY_ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1")
+ ORT_PIN = {"bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
+-SOURCE = ROOT / "source_v1"
++SOURCE = ROOT / "source_v2"
+ STARTED = time.monotonic()
+ def need(ok, rule):
+     if not ok:
+@@ -38,17 +38,17 @@
+      and sys.argv[2] in ("acquire", "install") and sys.argv[3] == "--auth-sha256",
+      "fixed_stage_arguments")
+ STAGE = sys.argv[2]
+-AUTH_PATH = ROOT / "transport_v1" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_v2" / ("AUTH." + STAGE + ".json")
+ auth_raw, auth_pin = boot_read(AUTH_PATH, 1 << 20)
+ need(auth_pin["sha256"] == sys.argv[4], "approved_auth_complete_sha")
+ AUTH = json.loads(auth_raw)
+-need(AUTH["schema"] == "hepta.minilm.staged-deployment-authorization.v2"
++need(AUTH["schema"] == "hepta.minilm.staged-deployment-authorization.v3"
+      and AUTH["approved"] is True and AUTH["stage"] == STAGE
+      and AUTH["source"] == str(SOURCE), "actual_stage_authorization")
+ freeze_raw, freeze_pin = boot_read(SOURCE / "SOURCE_FREEZE.json", 1 << 20)
+ need(freeze_pin == AUTH["source_freeze"], "approved_source_freeze")
+ FREEZE = json.loads(freeze_raw)
+-need(FREEZE["schema"] == "hepta.minilm.staged-deployment-source-freeze.v2"
++need(FREEZE["schema"] == "hepta.minilm.staged-deployment-source-freeze.v3"
+      and FREEZE["source"] == str(SOURCE) and len(FREEZE["files"]) <= 24,
+      "bounded_fixed_source_manifest")
+ boot_sources = {}
+@@ -67,7 +67,7 @@
+ need(io.ROOT == ROOT and io.SOURCE == SOURCE, "same_deployment_root")
+ DEADLINE = STARTED + (5160 if STAGE == "acquire" else 780)
+ FINAL_DEADLINE = STARTED + (5320 if STAGE == "acquire" else 860)
