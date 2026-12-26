@@ -1,0 +1,144 @@
+{
+  "schema": "hepta.agentd-warm.observation-plan.v1",
+  "source_only": true,
+  "paths": {
+    "root": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1",
+    "source": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1",
+    "output": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/run_v1",
+    "authority": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/transport_v1/AUTH.json",
+    "unit_observation": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/transport_v1/UNIT_OBSERVATION.json",
+    "old_task": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1",
+    "old_run": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1",
+    "old_source": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/source_v1",
+    "old_authority": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/transport_v1/AUTH.json",
+    "workspace": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/workspace",
+    "cargo_home": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/cargo_home",
+    "target": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/target",
+    "tmp": "/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1/run_v1/tmp"
+  },
+  "limits": {
+    "H_seconds": 180,
+    "work_seconds": 150,
+    "final_seconds": 170,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100,
+    "read_bytes": 2147483648,
+    "read_calls": 200000,
+    "metadata_calls": 1000000,
+    "opens": 600000,
+    "write_bytes": 100663296,
+    "write_calls": 512,
+    "fsync_calls": 128,
+    "one_output_bytes": 33554432,
+    "output_files": 32,
+    "files_per_tree": 100000,
+    "directories_per_tree": 30000,
+    "tree_logical_bytes": 12884901888,
+    "path_depth": 40,
+    "PIDs_per_sample": 16384,
+    "matched_PIDs": 256,
+    "fd_links_per_sample": 32768,
+    "proc_stat_bytes": 4096,
+    "proc_fdinfo_bytes": 4096,
+    "proc_maps_bytes": 262144
+  },
+  "source_commit": "eed3f9e1e63c775135294da4c539c4361befa3c0",
+  "original_result": {
+    "bytes": 1301346,
+    "sha256": "fb4e0ee1657fe99d65e4d44c6ad7ad21179c667b3786e67538b8017ca5773962"
+  },
+  "original_source_freeze": {
+    "bytes": 5378,
+    "sha256": "31fc7ee2b5952fd2de72d6ecec189f25d777eceeafb55735629765f49ba1b490"
+  },
+  "Cargo_calls": 0,
+  "signals": 0,
+  "old_domain_writes": 0,
+  "child_execs": 0,
+  "tests": 0,
+  "compiler_execution": 0,
+  "network": 0,
+  "contract_revision": {
+    "parent_blob": "3e9f182b8ebb088c6d340faabc95d4faa45d0207",
+    "corrections": [
+      "Original command evidence is directly under old_run, not old_run/commands.",
+      "Old Owner contains no PID/PGID. No such identity, start time or cgroup is requested or synthesized.",
+      "Current exact system/user unit observations are not-found/inactive/dead/MainPID0; missing ControlGroup is represented as missing, not invented.",
+      "The observation writes only create-only evidence in its own new run_v1; it never opens the old task for writing."
+    ]
+  },
+  "runtime": "/usr/bin/python3.14 -I -S -B; three fixed stdlib-only modules. No import of original Owner, candidate Rust/Python, compiler or model.",
+  "sequence": [
+    "Full-byte bootstrap/source/AUTH validation, then create-only new output root.",
+    "Root-approved full unit raw packet and exact normalized current projection; full original failed RESULT/MF, every original output, nine source payloads, eleven fixed external inputs, original freeze/AUTH.",
+    "Both original process_group_absent=false and missing historical PID/PGID are retained.",
+    "Finite process sample 1 and free-space sample 1.",
+    "Complete workspace inventory + 10492 exact content hashes; complete private cache metadata + 2268 declared content hashes and required exact pack aliases; target/tmp metadata inventories.",
+    "Repeat the same four domain observations, then finite process sample 2 and exact old-run top-level membership; free-space sample 2.",
+    "Compare the current metadata sets and each fixed input's full final bytes/metadata. Save complete or partial snapshots, first error, counters, RESULT and manifest."
+  ],
+  "source": {
+    "files": 10492,
+    "bytes": 110705193,
+    "whole_source_content_twice": true,
+    "source_map_parts": 4,
+    "part_rows": 2623,
+    "sole_symlink": {
+      "path": "codex-rs/vendor/bubblewrap/LICENSE",
+      "target": "COPYING"
+    },
+    "original_six_audio_omissions_preserved": true
+  },
+  "cache": {
+    "fixed_primaries": 2268,
+    "fixed_primary_bytes": 343508292,
+    "original_pairs": 10,
+    "all_alias_bytes_upper": 77310790,
+    "passes": 2,
+    "rule": "If original fixed primary has nlink2, exact original alias must have identical full metadata and complete content pin. Otherwise primary nlink1. Original nonpair metadata must match saved private_cache_after. Whole-cache metadata is also recorded; extra generated file contents are not claimed hashed.",
+    "credentials": "Presence of root config/config.toml/credentials/credentials.toml rejects; their contents are never read.",
+    "license": {
+      "path": "git/checkouts/nucleo-425d994cd74b3654/4253de9/matcher/LICENSE",
+      "target": "../LICENSE",
+      "contained_target_pin": {
+        "bytes": 16725,
+        "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+      }
+    }
+  },
+  "process": {
+    "initial_scope": "Bounded numeric /proc stat identity and cwd readlink only. Match cwd under the one fixed task; add only those current groups and observed descendants.",
+    "details": "For matched processes only, current cgroup text, fd links, fdinfo access flags for task paths, and maps projected to task paths. No argv/environ/memory/credential/fd contents.",
+    "historical_PID": null,
+    "historical_PGID": null,
+    "ControlGroup": null,
+    "old_service_unit": "hepta-runtime-job-1a2b0e9a25c-d253-2cbe5.service",
+    "unit_lookup_performed_by_runner": false,
+    "unknowns": "Unmatched/new/regrouped processes may remain outside scope. An inaccessible PID's relevance is unresolved, not proved unrelated. Matched uncertainty is recorded. Runtime cap/identity errors stop with partial evidence.",
+    "whole_host_no_writer_proof": false
+  },
+  "target": {
+    "content_hashes": false,
+    "metadata_passes": 2,
+    "root_required": true,
+    "empty_reuse_root_eligible": false,
+    "unrecognized_links_or_special_files": "reject",
+    "hardlinks": "record logical names and nlink; no undeclared alias deletion or absence assertion"
+  },
+  "headroom": {
+    "L": 12884901888,
+    "reserve": 2147483648,
+    "formula": "F >= (L - A) + 2 GiB when A <= L",
+    "A": "Sum of separately timed four-domain logical inventories plus all manifest-covered original evidence and its manifest, with exact current old-run top membership.",
+    "atomic_snapshot": false,
+    "requires_new_full_root_scan_at_warm_use": true,
+    "free_sampling": "Exactly before/after observations, no continuous or per-second guarantee; no exclusive reservation."
+  },
+  "outcomes": {
+    "exit0": "Complete fixed read observation and current input before/after equality, not a compile/writer-absence/target-content certificate.",
+    "exit1": "First error with completed or partial records; any late output failure preserves prior first error and already-retained output pins in stdout.",
+    "warm_permission_always": false,
+    "automatic_retry": false,
+    "actual": null
+  }
+}

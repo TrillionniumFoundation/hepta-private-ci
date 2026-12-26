@@ -77,3 +77,94 @@ def sample(root, state):
             cwd = proc_link(pid, "cwd")
         except OSError as exc:
             state["discovery_gaps"].append(gap(pid, "cwd", exc))
+            continue
+        if within(cwd, root):
+            row["task_cwd"] = cwd
+            seeds.add(pid)
+    # PGIDs originate only in this sample's path-matched processes, not the old receipt.
+    groups = {table[pid]["pgrp"] for pid in seeds}
+    selected = {pid for pid, row in table.items() if pid in seeds or row["pgrp"] in groups}
+    children = {}
+    for pid, row in table.items():
+        children.setdefault(row["ppid"], []).append(pid)
+    queue = list(selected)
+    while queue:
+        io.tick()
+        pid = queue.pop()
+        for child in children.get(pid, ()):
+            if child not in selected:
+                selected.add(child)
+                queue.append(child)
+        io.need(len(selected) <= io.LIMITS["matched_PIDs"], "matched_process_cap")
+    selected.discard(own["pid"])
+    state["path_seeds"] = sorted(seeds)
+    state["observed_current_groups"] = sorted(groups)
+    for pid in sorted(selected):
+        row = dict(table[pid])
+        row.update(details_complete=False, task_fd_links=[], task_mappings=[],
+                   other_fd_links=0, cgroup_text=None)
+        state["matched"][str(pid)] = row
+        try:
+            current = identity(pid)
+            io.need(current["starttime_ticks"] == row["starttime_ticks"],
+                    "matched_PID_reused")
+            row["current_identity"] = current
+            if current["state"] == "Z":
+                state["matched_zombies"].append(pid)
+            else:
+                state["matched_live"].append(pid)
+            row["cgroup_text"] = io.proc_read("/proc/" + str(pid) + "/cgroup", 4096).decode("utf-8")
+            fd_names = names("/proc/" + str(pid) + "/fd", io.LIMITS["fd_links_per_sample"])
+            for item in fd_names:
+                io.tick()
+                state["fd_links_attempted"] += 1
+                io.need(state["fd_links_attempted"] <= io.LIMITS["fd_links_per_sample"],
+                        "all_matched_fd_link_cap")
+                target = proc_link(pid, "fd/" + item)
+                if not within(target, root):
+                    row["other_fd_links"] += 1
+                    continue
+                raw = io.proc_read("/proc/" + str(pid) + "/fdinfo/" + item,
+                                   io.LIMITS["proc_fdinfo_bytes"]).decode("ascii")
+                flags = [line.split(":", 1)[1].strip() for line in raw.splitlines()
+                         if line.startswith("flags:")]
+                io.need(len(flags) == 1, "single_fdinfo_flags")
+                mode = int(flags[0], 8) & os.O_ACCMODE
+                item_row = {"fd": int(item), "target": target, "access_mode": mode,
+                            "possible_write_access": mode in (os.O_WRONLY, os.O_RDWR)}
+                row["task_fd_links"].append(item_row)
+                if item_row["possible_write_access"]:
+                    state["possible_writer_handles"].append({"pid": pid, **item_row})
+            maps = io.proc_read("/proc/" + str(pid) + "/maps",
+                                io.LIMITS["proc_maps_bytes"]).decode("utf-8")
+            for line in maps.splitlines():
+                fields = line.split(None, 5)
+                if len(fields) != 6 or not within(fields[5], root):
+                    continue
+                io.need(len(fields[1]) == 4, "maps_permissions")
+                item_row = {"range": fields[0], "permissions": fields[1],
+                            "offset": fields[2], "device": fields[3], "inode": fields[4],
+                            "path": fields[5],
+                            "possible_shared_write": fields[1][1] == "w" and fields[1][3] == "s"}
+                row["task_mappings"].append(item_row)
+                if item_row["possible_shared_write"]:
+                    state["possible_writer_handles"].append({"pid": pid, "mapping": item_row})
+            after = identity(pid)
+            io.need(after["starttime_ticks"] == row["starttime_ticks"] and
+                    all(after[k] == current[k] for k in ("ppid", "pgrp", "session")),
+                    "matched_identity_changed")
+            row.update(details_complete=True, after_identity=after)
+        except (OSError, ValueError, UnicodeError) as exc:
+            row["detail_error"] = gap(pid, "selected_details", exc)
+            state["unknown_matched"].append(row["detail_error"])
+    state.update(complete=True, end_ns=time.monotonic_ns(),
+                 bounded_scope_clear=(not state["matched_live"] and
+                                      not state["unknown_matched"] and
+                                      not state["possible_writer_handles"]),
+                 scope_limits=[
+                     "Unrelated cwd/group and newly created processes may remain outside the sample.",
+                     "An inaccessible PID has unresolved relevance; it is not evidence of safety.",
+                     "Read-only handles, stable paths and absent units do not prevent a future write.",
+                     "No argv, environ, process memory, credential file or referenced fd content is read.",
+                 ])
+    return state

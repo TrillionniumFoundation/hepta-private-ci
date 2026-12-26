@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.agentd-warm.observation-request-template.v1",
+  "source_only": true,
+  "dispatchable": false,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_agentd.py",
+      "--source-freeze-sha256",
+      "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea",
+      "--authority-sha256",
+      null
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-agentd-warm-observation-282018167c22-v1"
+  },
+  "required_before_dispatch": [
+    "Root fully reviews this fixed source and its complete original failure inputs.",
+    "Root fills actual normal source and failure publications, old MF pin, complete unit raw packet/time and packet pin; approved remains false until then.",
+    "Materialize four exact payloads plus freeze, approved AUTH and UNIT_OBSERVATION create-only; fully read back every file and pass the exact approved AUTH SHA.",
+    "Do not retry or reuse an existing output root. Ambiguous H transport is reconciled only by the original durable request identity, never a new observation dispatch."
+  ],
+  "expected": {
+    "new_Cargo_calls": 0,
+    "new_tests": 0,
+    "old_domain_writes": 0,
+    "warm_permission": false
+  },
+  "actual": {
+    "H": null,
+    "request_digest": null,
+    "RESULT": null,
+    "OUTPUT_MANIFEST": null
+  }
+}
