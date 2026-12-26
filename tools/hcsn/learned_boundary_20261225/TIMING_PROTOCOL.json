@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.hcsn.learned-boundary.timing-followup.v1",
+  "reason": "First frozen panel short wall-time ratios ranged 0.15..8.99, indicating scheduling/noise risk. This follow-up changes no model, optimizer, data seeds, starts, or budgets.",
+  "frozen_before_followup": true,
+  "primary_panel": "PANEL_CPU.json",
+  "methods": [
+    "analytic_lbfgsb",
+    "torch_lbfgsb"
+  ],
+  "train_size": 2048,
+  "seeds": [
+    2026122551,
+    2026122552,
+    2026122553,
+    2026122554
+  ],
+  "initializations": [
+    "zero",
+    "offset"
+  ],
+  "repeats": 5,
+  "cpu": 3,
+  "affinity": "Pin this process to CPU3 for its lifetime; parent panel uses CPU2. Record original mask. Other workloads may still share cores or memory bandwidth.",
+  "order": "Randomized method order separately for each pair with RNG seed 2026122560",
+  "timers": "perf_counter and process_time around entire fit_one call, including data copies/backend setup and solver work; report internal training time separately.",
+  "quality_guard": "Every fit must match its exact primary-panel objective within 2e-11, and paired analytic/AD objectives within 2e-11.",
+  "claims": "Small single-CPU synthetic implementation timing only; no GPU, multimodal model, or universal BP replacement speed claim."
+}

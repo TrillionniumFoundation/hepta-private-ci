@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.hcsn.learned-boundary.frozen-protocol.v1",
+  "frozen_before_any_panel": true,
+  "model": "Independent reset Brownian first-passage windows; terminal last-written symbol; known sigma/window/features",
+  "goal": "Joint observed-likelihood learning of drift and distance. No persistent membrane, no foundation-model or universal speed claim.",
+  "seeds": [
+    2026122551,
+    2026122552,
+    2026122553,
+    2026122554
+  ],
+  "train_sizes": [
+    512,
+    2048
+  ],
+  "validation_size": 1024,
+  "test_size": 2048,
+  "steps": 4,
+  "drift_dimension": 4,
+  "boundary_dimension": 3,
+  "distance_floor": 0.15,
+  "ridge_drift": 0.002,
+  "ridge_boundary": 0.002,
+  "initial_parameters": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "lower_bounds": [
+    -1.5,
+    -1.5,
+    -1.5,
+    -1.5,
+    -2,
+    -2,
+    -2
+  ],
+  "upper_bounds": [
+    1.5,
+    1.5,
+    1.5,
+    1.5,
+    2,
+    2,
+    2
+  ],
+  "methods": [
+    "analytic_lbfgsb",
+    "torch_lbfgsb",
+    "hybrid_gem",
+    "fixed_boundary"
+  ],
+  "max_full_data_evaluations": 160,
+  "max_outer_iterations": 64,
+  "max_train_seconds": 15,
+  "optimizer": {
+    "name": "scipy.optimize L-BFGS-B",
+    "ftol": 1e-12,
+    "gtol": 1e-8,
+    "maxls": 30,
+    "maxfun": 160
+  },
+  "selection": "Minimum evaluated penalized training objective within bounds; same selection for every solver. Validation/test never select updates or parameters.",
+  "budget_definition": "Same caps on full-data likelihood evaluations, outer iterations, and training wall seconds. An in-progress evaluation may finish after the wall cap. Actual calls, time, and convergence are reported; early convergence is not padded.",
+  "timing": "Single CPU thread. Separate setup, training, endpoint diagnostic scoring; include all solver line-search and moment evaluations in training calls. Randomized method order per dataset; warm up both backends before timed fits.",
+  "partial_execution": "Explicit methods subset is allowed only with complete_matrix=false. It is not an AD timing comparison.",
+  "data": "Synthetic independent windows from check.fixture; train seed=seed, validation=seed+1000, test=seed+2000. True parameters are used only for data generation and post-fit diagnostic risk.",
+  "truth_drift": [
+    0.6,
+    -0.5,
+    0.4,
+    0.3
+  ],
+  "truth_boundary": [
+    -0.1,
+    0.8,
+    -0.6
+  ],
+  "primary_metrics": [
+    "test_nll",
+    "test_brier",
+    "training_seconds",
+    "full_data_evaluations",
+    "objective"
+  ],
+  "secondary_metrics": [
+    "validation_nll",
+    "test_accuracy",
+    "test_distance_rmse",
+    "test_drift_rmse",
+    "parameter_error",
+    "training_fisher_eigenvalues"
+  ],
+  "required_preflight": "Numerical math checks; Torch value/gradient parity at initialization and 7 predeclared in-box points before any complete panel. No custom Torch backward or surrogate gradient.",
+  "negative_results": "Keep every seed/method, optimization status, cap interruption, and failure; no post-result seed or tolerance changes.",
+  "qualification": "Within the frozen feature and parameter boxes, z is above 0.09 and below 7.4, |u| below 3.72. Torch stable divided-difference implementation is qualified only on this fit box; analytic scalar kernel has separately checked wider profile."
+}

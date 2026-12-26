@@ -1,0 +1,1080 @@
+{
+  "environment": {
+    "executable": "/workspace/scratch/4ee13ef21c5c/py/bin/python",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "scipy": "1.17.0",
+    "threads": 1,
+    "torch": "2.10.0+cpu"
+  },
+  "original_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "protocol": {
+    "affinity": "Pin this process to CPU3 for its lifetime; parent panel uses CPU2. Record original mask. Other workloads may still share cores or memory bandwidth.",
+    "claims": "Small single-CPU synthetic implementation timing only; no GPU, multimodal model, or universal BP replacement speed claim.",
+    "cpu": 3,
+    "frozen_before_followup": true,
+    "initializations": [
+      "zero",
+      "offset"
+    ],
+    "methods": [
+      "analytic_lbfgsb",
+      "torch_lbfgsb"
+    ],
+    "order": "Randomized method order separately for each pair with RNG seed 2026122560",
+    "primary_panel": "PANEL_CPU.json",
+    "quality_guard": "Every fit must match its exact primary-panel objective within 2e-11, and paired analytic/AD objectives within 2e-11.",
+    "reason": "First frozen panel short wall-time ratios ranged 0.15..8.99, indicating scheduling/noise risk. This follow-up changes no model, optimizer, data seeds, starts, or budgets.",
+    "repeats": 5,
+    "schema": "hepta.hcsn.learned-boundary.timing-followup.v1",
+    "seeds": [
+      2026122551,
+      2026122552,
+      2026122553,
+      2026122554
+    ],
+    "timers": "perf_counter and process_time around entire fit_one call, including data copies/backend setup and solver work; report internal training time separately.",
+    "train_size": 2048
+  },
+  "records": [
+    {
+      "ad_over_analytic_cpu": 1.4919804904896259,
+      "ad_over_analytic_wall": 1.4879706128525136,
+      "initialization": "zero",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.05776444299999994,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05496927600052004,
+          "wall_seconds": 0.05791429700002482
+        },
+        "torch_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.08618342199999995,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.08183645099961723,
+          "wall_seconds": 0.08617477200004942
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 1.557007263634051,
+      "ad_over_analytic_wall": 1.5552225066715042,
+      "initialization": "zero",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.04552514599999968,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.04376000199954433,
+          "wall_seconds": 0.0457433689998652
+        },
+        "torch_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.07088298300000018,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.0686858970002504,
+          "wall_seconds": 0.07114111699956993
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 0.6296344718519535,
+      "ad_over_analytic_wall": 0.6275740729466512,
+      "initialization": "zero",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.10765641500000012,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.10330969499955245,
+          "wall_seconds": 0.10800019299949781
+        },
+        "torch_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.0677841899999998,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06536730599964358,
+          "wall_seconds": 0.06777812099971925
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 2.2053673390070885,
+      "ad_over_analytic_wall": 2.1971948568562274,
+      "initialization": "zero",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.051362174000000316,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.04964212100003351,
+          "wall_seconds": 0.0515501680001762
+        },
+        "torch_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.11327246099999977,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.11118218999945384,
+          "wall_seconds": 0.11326576400006161
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 1.2143428590762175,
+      "ad_over_analytic_wall": 1.2168230701191396,
+      "initialization": "zero",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.06508279800000016,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06148237399975187,
+          "wall_seconds": 0.06507443600003171
+        },
+        "torch_lbfgsb": {
+          "calls": 14,
+          "cpu_seconds": 0.07903283100000014,
+          "objective": 0.504199851764877,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.07523515899993072,
+          "wall_seconds": 0.07918407499983005
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 1.1384325716409927,
+      "ad_over_analytic_wall": 1.1384291825842343,
+      "initialization": "offset",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06921871700000004,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06711548800012679,
+          "wall_seconds": 0.06921297099961521
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.07880084200000015,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.07518838899977709,
+          "wall_seconds": 0.07879406599931826
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 0.9070928680669467,
+      "ad_over_analytic_wall": 0.9040104378072059,
+      "initialization": "offset",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06422631800000023,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06224062899946148,
+          "wall_seconds": 0.06443967299946962
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.058259234999999965,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05606561900003726,
+          "wall_seconds": 0.058254137000403716
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 1.1733391355566352,
+      "ad_over_analytic_wall": 1.181242369735124,
+      "initialization": "offset",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.053085397999999895,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.051460114999827056,
+          "wall_seconds": 0.0531101309998121
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.062287174999999806,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.060602389000450785,
+          "wall_seconds": 0.06273593699916091
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 3.55680716204908,
+      "ad_over_analytic_wall": 3.5671260971511,
+      "initialization": "offset",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.0520088030000001,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.04947428600007697,
+          "wall_seconds": 0.05200409600001876
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.18498528300000006,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.18168220499956078,
+          "wall_seconds": 0.18550516800041805
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 1.1157679163925476,
+      "ad_over_analytic_wall": 1.1117268506871731,
+      "initialization": "offset",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.054891183999999704,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05312666699956026,
+          "wall_seconds": 0.055085156000131974
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06124582199999962,
+          "objective": 0.5041998517648901,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05885218499952316,
+          "wall_seconds": 0.06123964699963835
+        }
+      },
+      "seed": 2026122551
+    },
+    {
+      "ad_over_analytic_cpu": 1.1216956870676482,
+      "ad_over_analytic_wall": 1.1216897773372863,
+      "initialization": "zero",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.046537548999999956,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.0444016700002976,
+          "wall_seconds": 0.046531953000339854
+        },
+        "torch_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.05220096799999929,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05010934000074485,
+          "wall_seconds": 0.05219441600002028
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.0605372797269734,
+      "ad_over_analytic_wall": 1.0605539024506025,
+      "initialization": "zero",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.051585865999999925,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.049021168999388465,
+          "wall_seconds": 0.05157973099994706
+        },
+        "torch_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.05470873400000009,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.0522986400001173,
+          "wall_seconds": 0.054703084999346174
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 0.9358740302657346,
+      "ad_over_analytic_wall": 0.9383630245718909,
+      "initialization": "zero",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.06725863199999971,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06340641299993877,
+          "wall_seconds": 0.06725329999972018
+        },
+        "torch_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.06294560699999963,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06059358200036513,
+          "wall_seconds": 0.06310801000017818
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 0.9543159592794096,
+      "ad_over_analytic_wall": 0.9568598770164422,
+      "initialization": "zero",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.05546400799999951,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05171319300006871,
+          "wall_seconds": 0.05545821000032447
+        },
+        "torch_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.05293018800000038,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05093827900054748,
+          "wall_seconds": 0.05306573600046249
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.3232532639878791,
+      "ad_over_analytic_wall": 1.3273377162865807,
+      "initialization": "zero",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.04614654099999971,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.04375917600009416,
+          "wall_seconds": 0.04614092800056824
+        },
+        "torch_lbfgsb": {
+          "calls": 13,
+          "cpu_seconds": 0.0610635610000001,
+          "objective": 0.5052835461049231,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.058927516999574436,
+          "wall_seconds": 0.06124459399961779
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.5117195973443303,
+      "ad_over_analytic_wall": 1.5177984348769848,
+      "initialization": "offset",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06447533800000027,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06228090799959318,
+          "wall_seconds": 0.06449749700004759
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.097468632,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.09294536299967149,
+          "wall_seconds": 0.09789420000015525
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.0979301291599632,
+      "ad_over_analytic_wall": 1.0926745765306995,
+      "initialization": "offset",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.0632717739999995,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06159099399974366,
+          "wall_seconds": 0.06357184700027574
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06946798699999945,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06742942900018534,
+          "wall_seconds": 0.06946334100030072
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.1361639488781745,
+      "ad_over_analytic_wall": 1.1329145862437004,
+      "initialization": "offset",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.05747025600000022,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05570623000039632,
+          "wall_seconds": 0.05763065000064671
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06529563299999985,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06309675800002879,
+          "wall_seconds": 0.06529060400043818
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.0060019241814666,
+      "ad_over_analytic_wall": 1.005978282573287,
+      "initialization": "offset",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.065467838,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06362320199968963,
+          "wall_seconds": 0.06546127500041621
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06586077100000054,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06369787200037536,
+          "wall_seconds": 0.06585262099997635
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 1.0567232672473985,
+      "ad_over_analytic_wall": 1.0567508722663574,
+      "initialization": "offset",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.0497039069999996,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.047645636000197555,
+          "wall_seconds": 0.04969645199980732
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.052523275000000424,
+          "objective": 0.5052835461049348,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05064907199994195,
+          "wall_seconds": 0.05251676899933955
+        }
+      },
+      "seed": 2026122552
+    },
+    {
+      "ad_over_analytic_cpu": 0.6480215693216088,
+      "ad_over_analytic_wall": 0.6504345607042339,
+      "initialization": "zero",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.07443831700000025,
+          "objective": 0.49204155690735746,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.07273987400003534,
+          "wall_seconds": 0.0744327530001101
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.04823763499999956,
+          "objective": 0.4920415569073574,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.04674197800068214,
+          "wall_seconds": 0.04841363499963336
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.0218852872875501,
+      "ad_over_analytic_wall": 1.0218919044272232,
+      "initialization": "zero",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.05524172400000005,
+          "objective": 0.49204155690735746,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05347081200034154,
+          "wall_seconds": 0.05523589800031914
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.0564507049999996,
+          "objective": 0.4920415569073574,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05457532699983858,
+          "wall_seconds": 0.056445117000293976
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.6806216372874947,
+      "ad_over_analytic_wall": 1.6744280991157843,
+      "initialization": "zero",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.061562652000000107,
+          "objective": 0.49204155690735746,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.059462332999828504,
+          "wall_seconds": 0.06178636099957657
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.10346352500000044,
+          "objective": 0.4920415569073574,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.0982699420001154,
+          "wall_seconds": 0.10345681899980264
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.2434375082247993,
+      "ad_over_analytic_wall": 1.2456272524122576,
+      "initialization": "zero",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.06147565799999999,
+          "objective": 0.49204155690735746,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.057778972000051,
+          "wall_seconds": 0.06157267099933961
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.07644113899999994,
+          "objective": 0.4920415569073574,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.07437585899970145,
+          "wall_seconds": 0.07669659700059128
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 3.743301085240829,
+      "ad_over_analytic_wall": 3.7523481638678526,
+      "initialization": "zero",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.06091781499999982,
+          "objective": 0.49204155690735746,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.05746328300028836,
+          "wall_seconds": 0.06091248600023391
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.22803372299999936,
+          "objective": 0.4920415569073574,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.22538642199924652,
+          "wall_seconds": 0.228564854999604
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.1106485872492402,
+      "ad_over_analytic_wall": 1.1320314052424365,
+      "initialization": "offset",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.07775670899999998,
+          "objective": 0.4920415569068098,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.075931161999506,
+          "wall_seconds": 0.0781529589994534
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.08636037900000026,
+          "objective": 0.49204155690680973,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.08557581500008382,
+          "wall_seconds": 0.08847160400000575
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.1805979226547574,
+      "ad_over_analytic_wall": 1.3479908636121174,
+      "initialization": "offset",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06227939300000074,
+          "objective": 0.4920415569068098,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.060222040000553534,
+          "wall_seconds": 0.062273496999296185
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.0735269220000001,
+          "objective": 0.49204155690680973,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.08156345399947895,
+          "wall_seconds": 0.08394410500022786
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.0601912005511258,
+      "ad_over_analytic_wall": 1.2242980611922103,
+      "initialization": "offset",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06356791299999998,
+          "objective": 0.4920415569068098,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.061611262999576866,
+          "wall_seconds": 0.06356241299999965
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06739414199999949,
+          "objective": 0.49204155690680973,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.07562480199976562,
+          "wall_seconds": 0.07781933900059812
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.2842811082932528,
+      "ad_over_analytic_wall": 1.2866486616235098,
+      "initialization": "offset",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06247606499999936,
+          "objective": 0.4920415569068098,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06034400999942591,
+          "wall_seconds": 0.06246843400003854
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.08023683000000048,
+          "objective": 0.49204155690680973,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.07822389300054056,
+          "wall_seconds": 0.08037492699986615
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 0.9938862954991775,
+      "ad_over_analytic_wall": 0.9980701056481645,
+      "initialization": "offset",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06498187800000021,
+          "objective": 0.4920415569068098,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06265152300056798,
+          "wall_seconds": 0.06497506000050635
+        },
+        "torch_lbfgsb": {
+          "calls": 17,
+          "cpu_seconds": 0.06458459799999972,
+          "objective": 0.49204155690680973,
+          "status": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "training_seconds": 0.06248581900035788,
+          "wall_seconds": 0.0648496649992012
+        }
+      },
+      "seed": 2026122553
+    },
+    {
+      "ad_over_analytic_cpu": 1.1478456079436015,
+      "ad_over_analytic_wall": 1.1443693245099689,
+      "initialization": "zero",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.060103428999999764,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.05833740900015982,
+          "wall_seconds": 0.060279606000221975
+        },
+        "torch_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06898945699999981,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06681065899920213,
+          "wall_seconds": 0.06898213200020109
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 1.0532455458272145,
+      "ad_over_analytic_wall": 1.0570970887438407,
+      "initialization": "zero",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.060285268000000336,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.05814832100077183,
+          "wall_seconds": 0.06027988599998935
+        },
+        "torch_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06349519000000026,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06132627999977558,
+          "wall_seconds": 0.06372169200039934
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 0.9240000420474694,
+      "ad_over_analytic_wall": 0.9223838004214507,
+      "initialization": "zero",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06592549700000028,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06370332999995298,
+          "wall_seconds": 0.0660344879997865
+        },
+        "torch_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06091516200000058,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.05866861800041079,
+          "wall_seconds": 0.06090914200012776
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 0.9908835198204362,
+      "ad_over_analytic_wall": 0.9943079318218406,
+      "initialization": "zero",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06803919800000013,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06596881299992674,
+          "wall_seconds": 0.06803168700025708
+        },
+        "torch_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06741891999999972,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06533090399989305,
+          "wall_seconds": 0.06764444599957642
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 1.075833499237071,
+      "ad_over_analytic_wall": 1.0758247037075166,
+      "initialization": "zero",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06448518200000031,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06226459600020462,
+          "wall_seconds": 0.06447976399977051
+        },
+        "torch_lbfgsb": {
+          "calls": 16,
+          "cpu_seconds": 0.06937531899999971,
+          "objective": 0.5096717412937971,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06670752900026855,
+          "wall_seconds": 0.06936892300018371
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 0.960841275608798,
+      "ad_over_analytic_wall": 0.9607440019849636,
+      "initialization": "offset",
+      "repeat": 0,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.06573745800000008,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06367090300045675,
+          "wall_seconds": 0.06592154400004802
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.06316326299999986,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.0611259709994556,
+          "wall_seconds": 0.06333372799963399
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 1.1961860913978375,
+      "ad_over_analytic_wall": 1.1988708851315675,
+      "initialization": "offset",
+      "repeat": 1,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.0621872269999999,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.060369989000719215,
+          "wall_seconds": 0.06218233499930648
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.07438749599999994,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.07238004200007708,
+          "wall_seconds": 0.0745485910001662
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 1.053250581379279,
+      "ad_over_analytic_wall": 1.0536388289550793,
+      "initialization": "offset",
+      "repeat": 2,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.06165123300000008,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.05954584699975385,
+          "wall_seconds": 0.061872529000538634
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.06493419699999947,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06286831299985352,
+          "wall_seconds": 0.06519129900061671
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 0.5624223523559693,
+      "ad_over_analytic_wall": 0.5504723937602216,
+      "initialization": "offset",
+      "repeat": 3,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.14484261099999962,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.14533295100045507,
+          "wall_seconds": 0.1479717909996907
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.08146272200000038,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.07937335599945072,
+          "wall_seconds": 0.08145438600058696
+        }
+      },
+      "seed": 2026122554
+    },
+    {
+      "ad_over_analytic_cpu": 1.3247176173901523,
+      "ad_over_analytic_wall": 1.3247333328655846,
+      "initialization": "offset",
+      "repeat": 4,
+      "results": {
+        "analytic_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.07097719299999916,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.06763093700010359,
+          "wall_seconds": 0.07096937599999364
+        },
+        "torch_lbfgsb": {
+          "calls": 18,
+          "cpu_seconds": 0.09402473799999989,
+          "objective": 0.5096717412937944,
+          "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "training_seconds": 0.08850714799973503,
+          "wall_seconds": 0.09401549799986242
+        }
+      },
+      "seed": 2026122554
+    }
+  ],
+  "selected_affinity": [
+    3
+  ],
+  "source_sha256": {
+    "PANEL_CPU.json": "793ec0654ff818abd1e68b5e6c27aad7793f5bb0cdb7bbac6cbcfadbe39c99ad",
+    "TIMING_PROTOCOL.json": "6696a9a90f898922b60c7a1738452d194f03eee11759cdd18e3096d05e600939",
+    "boundary.py": "7923743e129aebc5770d09cea8670662936180de0f609aee2f39006b73afc5b5",
+    "fit.py": "35c28f5694b9e5e7959f22ba886f9ebd7a6941a43b9f4545f94e62b38ef9203d",
+    "timing.py": "0faa907376eca84d3be1a0e53f3fad542f5bb930a9fdd0230c1b39bb0b8f4478",
+    "torch_backend.py": "925d5ea5c01d148fe274701d44da0a64b71d3b522db86e0a19e28489fbb3702a"
+  },
+  "status": "passed",
+  "summary": {
+    "cpu": {
+      "analytic_faster_count": 30,
+      "maximum": 3.743301085240829,
+      "median": 1.113208251820894,
+      "minimum": 0.5624223523559693,
+      "pairs": 40
+    },
+    "wall": {
+      "analytic_faster_count": 30,
+      "maximum": 3.7523481638678526,
+      "median": 1.1268605912898613,
+      "minimum": 0.5504723937602216,
+      "pairs": 40
+    }
+  }
+}
