@@ -1,0 +1,213 @@
+--- originals/natural400_objective.py
++++ research/natural400_objective_native.py
+@@ -1,4 +1,7 @@
+-"""Actual hard objectives and separately labelled proposal cotangents.
++"""Research copy: explicit native-regression C0, original defaults preserved.
++
++Original source is retained separately, never overwritten by this module.
++Actual hard objectives and separately labelled proposal cotangents.
+ 
+ C0 fees and action/context CE follow the frozen weighted_objective contract.
+ No head/codec/physical operator is rerun here; the pinned C0 adapter is supplied.
+@@ -23,7 +26,12 @@
+ ADAPTER_SHA256 = "c6d7769ad498bf93a2496cc4969e39bb9127c8235acea6cb76a060f412afc98d"
+ 
+ 
+-def _admit_adapter(adapter):
++def _admit_adapter(adapter, *, allow_native=False):
++    if type(allow_native) is not bool:
++        raise TypeError("Explicit native-profile flag")
++    if allow_native:
++        from native_weighted_adapter import admit
++        return admit(adapter, core.q)
+     cls = type(adapter)
+     module = sys.modules.get(cls.__module__)
+     if module is None or cls is not getattr(module, "HcsnWeightedAdapter", None):
+@@ -150,18 +158,18 @@
+     if type(obj) is not Objective or obj.tree is not tree:
+         raise ValueError("Objective must belong to this exact tree")
+     tree.validate()
+-    _admit_adapter(obj.adapter)
++    _admit_adapter(obj.adapter, allow_native=obj.metrics.get("native_regression_profile", False))
+     if obj.binding != _binding(tree) or obj.identity != _identity(obj):
+         raise ValueError("Objective or its generating tree changed")
+     return obj
+ 
+ 
+-def _evaluate(tree, adapter, gross, moments, scope, proposal_bars, *, retain_c0):
++def _evaluate(tree, adapter, gross, moments, scope, proposal_bars, *, retain_c0, native_profile=False):
+     _retainer(retain_c0)
+     tree.validate()
+     if scope not in (ACTUAL, PROPOSAL, FIXTURE):
+         raise ValueError("Explicit actual/proposal/qualification scope")
+-    _admit_adapter(adapter)
++    _admit_adapter(adapter, allow_native=native_profile)
+     if (core.CAP, core.INIT_UNITS, core.EMIT_UNITS, core.REFINE_UNITS, core.ETA) != (52, 7, 9, 18, 4.0):
+         raise ValueError("Exact natural400 cap52 fee/time profile required")
+     if core.PRICE != float(terminal.UNIT_PRICE) or adapter.q is not core.q:
+@@ -205,9 +213,18 @@
+                     "probability_plus": node.signals[action].probability_plus,
+                     "bounds": (-.35, 1.0),
+                     "current_fees": (REFINE_UNITS * core.PRICE,) * n})
++                extra = {}
++                if native_profile:
++                    from native_c0_client import fword
++                    extra["conditioning"] = {
++                        "tree_identity": tree.identity, "owner_identity": tree.owner.identity,
++                        "input_identity": tree.input_tape.identity, "node_identity": node.identity,
++                        "kernel_source_id": tree.kernel.source_id, "path": path, "action": action,
++                        "probability_words": tuple(fword(float(p)) for p in
++                                                   node.signals[action].probability_plus)}
+                 step = adapter.forward(node.state, children.tolist(),
+                     node.signals[action].probability_plus.tolist(), bounds=bounds,
+-                    current_fees=[REFINE_UNITS * core.PRICE] * n)
++                    current_fees=[REFINE_UNITS * core.PRICE] * n, **extra)
+                 retain_c0({"operation": "c0_forward", "phase": "returned",
+                            "path": path, "action": action, "returned": _step_record(step)})
+                 steps[path, action] = step
+@@ -249,6 +266,15 @@
+                "hard_codec_derivative_claimed": False,
+                "outward_ieee_bound_claimed": False,
+                "core_ledger_snapshot_not_complete_codec_or_optimization_work": dict(tree.ledger)}
++    if native_profile:
++        metrics.update(native_regression_profile=True,
++            numeric_profile="hepta.hcsn.native-weighted-regression-c0.research.v1",
++            native_binding=dict(adapter.native_binding),
++            native_reference_duration_micros=1000000,
++            native_clock_is_physical_QVI_or_wall=False,
++            native_raw_law_f64_equals_original_closed_step_claimed=False,
++            native_external_ce_gradient_supported=False,
++            monotonicity_margin_scope="original real normalized two-atom box; not IEEE certificate")
+     obj = Objective(tree, adapter, scope, _binding(tree), paths, gross, moments, values,
+                     actions, posterior, steps, row_fixed, context_values, context_posterior,
+                     global_tilt, physical_mass, root, physical_root, proposal_bars, metrics)
+@@ -256,16 +282,17 @@
+     return obj
+ 
+ 
+-def evaluate_independent_inputs(tree, gross, external_moments, adapter, *, retain_c0):
++def evaluate_independent_inputs(tree, gross, external_moments, adapter, *, retain_c0, native_profile=False):
+     """Qualification-only continuous inputs, never a hard-media result.
+ 
+     This permits FD of C0/actor/kernel/state with leaf G and net M held fixed.
+     It performs no head/codec call and carries no Gaussian head cotangent.
+     """
+-    return _evaluate(tree, adapter, gross, external_moments, FIXTURE, {}, retain_c0=retain_c0)
+-
+-
+-def evaluate_actual(tree, scored_tree, adapter, *, retain_c0):
++    return _evaluate(tree, adapter, gross, external_moments, FIXTURE, {}, retain_c0=retain_c0,
++                     native_profile=native_profile)
++
++
++def evaluate_actual(tree, scored_tree, adapter, *, retain_c0, native_profile=False):
+     """Only retained unperturbed hard returns; no target or codec call."""
+     tree.validate()
+     if scored_tree.get("tree_binding") != _binding(tree):
+@@ -301,10 +328,11 @@
+             terms.append(math.exp(-ETA * float(net)))
+         gross[path] = owned(np.array(qualities, dtype="<f8"))
+         moments[path] = owned(np.array(terms, dtype="<f8"))
+-    return _evaluate(tree, adapter, gross, moments, ACTUAL, {}, retain_c0=retain_c0)
+-
+-
+-def evaluate_proposal(tree, samples, adapter, *, retain_c0):
++    return _evaluate(tree, adapter, gross, moments, ACTUAL, {}, retain_c0=retain_c0,
++                     native_profile=native_profile)
++
++
++def evaluate_proposal(tree, samples, adapter, *, retain_c0, native_profile=False):
+     """samples[path][row] is a nonempty tuple of retained {pair,bars} records.
+ 
+     Sample counts/scales/law must be fixed by the later execution protocol.
+@@ -389,7 +417,8 @@
+             "quality": tuple(owned(np.stack([row[m] for row in quality_rows])) for m in range(4)),
+             "moment": tuple(owned(np.stack([row[m] for row in moment_rows])) for m in range(4)),
+             "pair_identities": tuple(identities)}
+-    return _evaluate(tree, adapter, gross, moments, PROPOSAL, output_bars, retain_c0=retain_c0)
++    return _evaluate(tree, adapter, gross, moments, PROPOSAL, output_bars, retain_c0=retain_c0,
++                     native_profile=native_profile)
+ 
+ 
+ def _actor_bar(node, log_probability_bar, forced):
+@@ -412,6 +441,8 @@
+     _admit_objective(tree, obj)
+     if which not in ("recursive_ndu", "external_ce"):
+         raise ValueError("Explicit fixed objective")
++    if obj.metrics.get("native_regression_profile", False) and which != "recursive_ndu":
++        raise ValueError("Native research entry is recursive_ndu only; original CE branch unchanged")
+     n, paths = len(tree.packets), obj.paths
+     quality = {path: np.zeros(n, dtype="<f8") for path in paths}
+     moment = {path: np.zeros(n, dtype="<f8") for path in paths}
+--- originals/ntrain_pool.py
++++ research/ntrain_pool_native.py
+@@ -3,7 +3,7 @@
+ import math
+ import numpy as np
+ import natural400_bank as bank
+-import natural400_objective as objective
++import natural400_objective_native as objective
+ from natural400_common import checked, owned
+ 
+ @dataclass(frozen=True)
+--- originals/ntrain_proposals.py
++++ research/ntrain_proposals_native.py
+@@ -2,10 +2,10 @@
+ from fractions import Fraction
+ import numpy as np
+ import natural400_terminal as terminal
+-import natural400_objective as objective
++import natural400_objective_native as objective
+ import natural400_adjoint as adjoint
+ from natural400_common import owned
+-from ntrain_pool import pool, select_tilt
++from ntrain_pool_native import pool, select_tilt
+ from ntrain_parameters import flatten_gradient, pool_gradients, direction
+ from ntrain_generation import ids, latest
+ 
+@@ -37,8 +37,9 @@
+ 
+ def run(m,generated,observations,targets,adapter,which):
+     if (type(generated) is not tuple or len(generated)!=4
+-        or which not in ("recursive_ndu","external_ce")):
++        or which != "recursive_ndu"):
+         raise ValueError("Complete incumbent dynamic forest and declared proposal role")
++    objective._admit_adapter(adapter,allow_native=True)
+     m.phase="proposal";m.case="fixed_noise"
+     noise=draw_noise(m,observations.packets)
+     all_pairs=[];emissions=[];retained=[]
+@@ -84,13 +85,13 @@
+                 bar=terminal.proposal_output_bars(packet,pair,(a,),(b,),(Fraction(1),))
+                 rows.append(({"pair":pair,"bars":bar},))
+             samples[path]=tuple(rows)
+-        obj=objective.evaluate_proposal(batch.tree,samples,adapter,retain_c0=m.c0_retainer())
++        obj=objective.evaluate_proposal(batch.tree,samples,adapter,retain_c0=m.c0_retainer(),native_profile=True)
+         objectives.append(obj)
+     objectives=tuple(objectives)
+     pooled=m.call("pool_proposal",pool,objectives,scope=objective.PROPOSAL,
+                   expected_packets=ids(observations))
+     weights=select_tilt(pooled,objectives,which)
+-    gradients=[];reviews=[]
++    gradients=[];reviews=[];input_bars=[]
+     for number,(batch,obj) in enumerate(zip(generated,objectives)):
+         m.case="reverse_batch"+str(number)
+         bars=objective.cotangents(batch.tree,obj,which=which,retain_c0=m.c0_retainer())
+@@ -99,10 +100,16 @@
+         if review["complete_edge_reverse_sweeps"]!=20 or review["initial_reverse_sweeps"]!=1:
+             raise ValueError("Complete body/carry and exactly one initial reverse")
+         flat=m.call("flatten_complete_gradient",flatten_gradient,gradient)
+-        gradients.append(flat);reviews.append(review)
++        gradients.append(flat);reviews.append(review);input_bars.append(inputs)
+     total=m.call("pool_complete_gradient",pool_gradients,tuple(gradients),weights)
+     proposal=m.call("block_normalized_proposal",direction,total)
+-    result={"pooled_proposal":pooled,"which":which,"outer_tilt":weights,
++    upstream={name:owned(np.concatenate([float(w)*bars[name] for w,bars in
++               zip(weights,input_bars)],axis=0)) for name in ("embedding","missing")}
++    if any(not np.isfinite(value).all() for value in upstream.values()):
++        raise FloatingPointError("Nonfinite pooled upstream input cotangents")
++    result={"native_regression_profile":True,
++        "upstream_embedding_missing_bars":upstream,"foundation_encoder_updated":False,
++        "local_upstream_bars":tuple(input_bars),"pooled_proposal":pooled,"which":which,"outer_tilt":weights,
+         "local_objective_identities":tuple(o.identity for o in objectives),
+         "complete_gradient_estimate":total,"proposal":proposal,"reverse_reviews":tuple(reviews),
+         "K":1,"actual_pairs":pair_count,"actual_antithetic_emissions":emission_count,

@@ -1,8 +1,8 @@
 {
-  "schema": "hepta.ndu.research-blockers.v15",
+  "schema": "hepta.ndu.research-blockers.v16",
   "observed_at_utc": "2026-12-26T16:55:30.407Z",
   "base_main": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
-  "last_observed_research_head": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
+  "last_observed_research_head": "c95b28222350f70afa16d48624bf00e84fbcea27",
   "ci_observation_at_utc": null,
   "ci_observation_head": "2b214a4c1559891a0e728abf638311585ad1e3db",
   "objective": "Encoder-conditioned Hepta generation controlled by global NDU under a dynamic output and compute portfolio",
@@ -31,13 +31,18 @@
     },
     {
       "id": "input_initialization_and_readout",
-      "status": "qualified_for_declared_profile",
-      "observed": "Full 400-coordinate QVI initialization; eight current boundaries fix the old depth-zero rank limit; two trained direct models mapped without new updates",
+      "status": "old_full_state_profile_qualified_fixed_parameter_input_rank5_new_initial_field_in_preparation",
+      "observed": "Old full400 state and8boundary readout qualification remains. A distinct fixed-parameter input bottleneck is now established: multimodal embedding3072 plus missing4 is compressed by the old stem/fusion to5continuous coordinates; old initial state and all smooth learned tree quantities factor through these5 for fixed masks/parameters. Visible byte-copy composition and hard branch/codec maps are outside that Jacobian claim. Independently reviewed boundary-plus49-mass-per-cell augmentation has exact analytic VJP,explicit lambda0 legacy mode,and single replacement initial reverse; implementation and numerical evidence pending. This dimensional observation alone does not prove a quality-loss cause.",
       "exit": "Preserve source model costs, complete output law and actual serialization with explicit new readout semantics",
       "evidence": [
         "hepta_readout_20261225/RESULTS_ZH.md",
-        "hepta_readout_20261225/NATIVE_BOUNDARY_RESULTS_ZH.md"
-      ]
+        "hepta_readout_20261225/NATIVE_BOUNDARY_RESULTS_ZH.md",
+        "native_c0_integration_20261226/research_notes/INITIAL_STATE_INDEPENDENT_REVIEW_V1.json"
+      ],
+      "previous_413_observation": {
+        "status": "qualified_for_declared_profile",
+        "observed": "Full 400-coordinate QVI initialization; eight current boundaries fix the old depth-zero rank limit; two trained direct models mapped without new updates"
+      }
     },
     {
       "id": "full_state_dynamics_and_credit",
@@ -434,26 +439,32 @@
     },
     {
       "id": "population_law_full_control_derivative",
-      "status": "native_JVP_VJP_ten_new_tests_pass_global_graph_connection_open",
-      "observed": "Root fully reviewed four native files,57 source members,33 unchanged dependency bindings and ten fixed new tests. Actual offline compile and the ten new tests exit0,25 old tests filtered out;59 complete API returns include12 intended refusals.37 fixed exact comparisons have maximum observed difference3.219646771412954e-15 within2e-12. Original first outer failed for compile cwd;second outer failed only in its PASS-name parser after both commands exit0. Both original failures remain. A later readback establishes unchanged57 source bytes and interprets raw results without rerunning numerical work. Actual C0/physical training-consumer connection remains open.",
+      "status": "native_C0_complete_source_published_static_passed_actual_graph_verification_pending",
+      "observed": "New native numeric bin and explicit recursive-NDU profile connect original 409 finite-law nu/Z and VJP through the existing nonlinear C0, physical tree and aggregate initial/input pullback. Root independently checked all65source files,44legacy files against original jointmanifest,5native algorithms against409manifest,and all7new/changed implementations. Actual preparation1a2b36662af-d253-31f58 passed53Python AST/compile-only,complete/durable1287/0;no Rust build,numeric command,model,bank,eval or new training ran. Original START raw was lost during runtime replacement;request is explicitly reconstructed,not passed off as original. First actual N2 graph numeric check is being prepared.",
       "exit": "Implement and qualify bounded pure numeric JVP/VJP using the same primal law and factorization, then wire the actual global C0/physical graph without duplicate cotangents.",
       "evidence": [
         "population_moment_sensitivity_20261226/source/THEORY_ZH.md",
         "population_moment_sensitivity_20261226/source/INTERFACE_ZH.md",
         "population_moment_sensitivity_20261226/review/ROOT_SOURCE_AND_ACTUAL_REVIEW.json",
         "native_finite_law_sensitivity_20261226/ROOT_SOURCE_REVIEW.json",
-        "native_finite_law_sensitivity_20261226/ROOT_ACTUAL_REVIEW.json"
+        "native_finite_law_sensitivity_20261226/ROOT_ACTUAL_REVIEW.json",
+        "native_c0_integration_20261226/preparation/ROOT_SOURCE_AND_STATIC_REVIEW.json",
+        "native_c0_integration_20261226/source/CALL_CHAIN_ZH.md"
       ],
       "previous_408_observation": {
         "status": "conditional_derivation_and_56_exact_assertions_pass_native_derivative_in_progress",
         "observed": "Complete normalized-mass, increment, continuation and fee JVP/VJP derived under fixed legal support and positive definite C. Independent raw polynomial references match the centered scalar and 2x2 calculations, 7 groups/56 assertions; duration and coordinate-transform chains and rank rejection are explicit. Native derivative API is being implemented, not yet qualified or connected to the training consumer."
       },
-      "integration_finding": "The existing external_ce branch does not invoke adapter/C0 pullback and already has its separate physical/probability derivative. The new native weighted-regression profile must be explicit on recursive_ndu, replace rather than append the old child/probability branch, use the same actualF64 p/x/y primal, and preserve old external_ce/default behavior. Source implementation is in progress; no new graph execution or performance gain is claimed."
+      "integration_finding": "The existing external_ce branch does not invoke adapter/C0 pullback and already has its separate physical/probability derivative. The new native weighted-regression profile must be explicit on recursive_ndu, replace rather than append the old child/probability branch, use the same actualF64 p/x/y primal, and preserve old external_ce/default behavior. Source implementation is in progress; no new graph execution or performance gain is claimed.",
+      "previous_413_observation": {
+        "status": "native_JVP_VJP_ten_new_tests_pass_global_graph_connection_open",
+        "observed": "Root fully reviewed four native files,57 source members,33 unchanged dependency bindings and ten fixed new tests. Actual offline compile and the ten new tests exit0,25 old tests filtered out;59 complete API returns include12 intended refusals.37 fixed exact comparisons have maximum observed difference3.219646771412954e-15 within2e-12. Original first outer failed for compile cwd;second outer failed only in its PASS-name parser after both commands exit0. Both original failures remain. A later readback establishes unchanged57 source bytes and interprets raw results without rerunning numerical work. Actual C0/physical training-consumer connection remains open."
+      }
     }
   ],
   "latest_main_integrated": "a2ec74eec54f9f2f5802e7535e8ba8601e2988ea",
-  "recorded_at_utc": "2026-12-26T17:18:26.086Z",
-  "research_head": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
+  "recorded_at_utc": "2026-12-26T17:47:02Z",
+  "research_head": "c95b28222350f70afa16d48624bf00e84fbcea27",
   "source_observation_commit": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
   "ci_observation": {
     "head": "2b214a4c1559891a0e728abf638311585ad1e3db",
@@ -473,8 +484,8 @@
     "branch_push_cancels_in_progress_checks": true
   },
   "previous_ledger": {
-    "commit": "e1e1f1bce8e78765fa6fb791469ed533177d71e7",
-    "schema": "hepta.ndu.research-blockers.v14"
+    "commit": "c95b28222350f70afa16d48624bf00e84fbcea27",
+    "schema": "hepta.ndu.research-blockers.v15"
   },
   "duration_reporting": "No completed-research duration is inferred from a process timeout, resource budget, queued CI job, or scheduled continuation.",
   "current_source_and_agent_observations": {
@@ -482,13 +493,14 @@
     "official_head_v2_same_asset_actual_PASSED": true,
     "saved_window_admission_source_reviewed_not_executed": false,
     "native_ten_new_tests_exit0_outer_parser_failed_preserved": true,
-    "native_recursive_ndu_consumer_source_in_progress": true,
+    "native_recursive_ndu_consumer_source_in_progress": false,
     "video_v2_complete_window_returned_original_normal_FAILED": true,
     "saved_window_v1_failed_typed_JSON_boundary": true,
     "saved_window_v2_minimal_source_reviewed_not_executed": false,
     "saved_window_v2_actual_passed": true,
     "model_bounded_resume_v2_source_reviewed_static_passed_GET_unexecuted": false,
     "model_bounded_resume_v2_actual_normal_running": true,
-    "remaining15_source_reviewed_static_passed_media_unexecuted": true
+    "remaining15_source_reviewed_static_passed_media_unexecuted": true,
+    "native_recursive_ndu_consumer_source_reviewed_static_passed_numeric_unexecuted": true
   }
 }
