@@ -79,6 +79,8 @@ async fn discover_with_local_http_client(
 
 async fn assert_authorization_requests_exclude_resource_headers(
     authorization_server: &MockServer,
+    resource_paths: &[&str],
+    authorization_paths: &[&str],
 ) -> anyhow::Result<()> {
     let requests = authorization_server
         .received_requests()
@@ -88,17 +90,53 @@ async fn assert_authorization_requests_exclude_resource_headers(
         !requests.is_empty(),
         "OAuth discovery must contact the authorization server"
     );
+    let mut authorization_requests = 0;
     for request in requests {
-        assert_eq!(request.headers.get("authorization"), None);
-        assert_eq!(request.headers.get("x-api-key"), None);
-        assert_eq!(
-            request
-                .headers
-                .get("user-agent")
-                .map(wiremock::http::HeaderValue::as_bytes),
-            Some(MCP_USER_AGENT.as_bytes())
-        );
+        assert_eq!(request.method.as_str(), "GET");
+        if resource_paths.contains(&request.url.path()) {
+            assert_eq!(
+                request
+                    .headers
+                    .get("authorization")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+                Some(RESOURCE_AUTHORIZATION.as_bytes())
+            );
+            assert_eq!(
+                request
+                    .headers
+                    .get("x-api-key")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+                Some(RESOURCE_API_KEY.as_bytes())
+            );
+            assert_eq!(
+                request
+                    .headers
+                    .get("user-agent")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+                Some(RESOURCE_USER_AGENT.as_bytes())
+            );
+        } else {
+            assert!(
+                authorization_paths.contains(&request.url.path()),
+                "unexpected OAuth fixture request path: {}",
+                request.url.path()
+            );
+            authorization_requests += 1;
+            assert_eq!(request.headers.get("authorization"), None);
+            assert_eq!(request.headers.get("x-api-key"), None);
+            assert_eq!(
+                request
+                    .headers
+                    .get("user-agent")
+                    .map(wiremock::http::HeaderValue::as_bytes),
+                Some(MCP_USER_AGENT.as_bytes())
+            );
+        }
     }
+    assert!(
+        authorization_requests > 0,
+        "OAuth discovery must contact the authorization server"
+    );
     Ok(())
 }
 
@@ -135,7 +173,8 @@ async fn assert_legacy_oauth_without_starting_an_mcp_session(
     metadata_delivery: MetadataDelivery,
 ) -> anyhow::Result<()> {
     let resource_server = MockServer::start().await;
-    let authorization_server = MockServer::start().await;
+    // Both roles use the explicitly authorized local origin; paths retain their roles.
+    let authorization_server = &resource_server;
     let resource_url = format!("{}/mcp", resource_server.uri());
     let resource_metadata_url = format!("{}/resource-metadata", resource_server.uri());
 
@@ -184,7 +223,7 @@ async fn assert_legacy_oauth_without_starting_an_mcp_session(
                         .insert_header("location", "/redirected-authorization-metadata"),
                 )
                 .expect(2)
-                .mount(&authorization_server)
+                .mount(authorization_server)
                 .await;
             (
                 "/redirected-resource-metadata",
@@ -225,7 +264,7 @@ async fn assert_legacy_oauth_without_starting_an_mcp_session(
         .and(path(authorization_metadata_path))
         .respond_with(ResponseTemplate::new(200).set_body_json(metadata))
         .expect(2)
-        .mount(&authorization_server)
+        .mount(authorization_server)
         .await;
 
     for redirect_mode in [
@@ -268,7 +307,15 @@ async fn assert_legacy_oauth_without_starting_an_mcp_session(
 
     resource_server.verify().await;
     authorization_server.verify().await;
-    assert_authorization_requests_exclude_resource_headers(&authorization_server).await?;
+    assert_authorization_requests_exclude_resource_headers(
+        authorization_server,
+        &["/mcp", "/resource-metadata", resource_metadata_path],
+        &[
+            "/.well-known/oauth-authorization-server",
+            authorization_metadata_path,
+        ],
+    )
+    .await?;
     Ok(())
 }
 
@@ -295,7 +342,8 @@ async fn legacy_oauth_discovery_follows_same_origin_metadata_redirects() -> anyh
 async fn legacy_oauth_discovery_rejects_cross_origin_authorization_metadata_redirects()
 -> anyhow::Result<()> {
     let resource_server = MockServer::start().await;
-    let authorization_server = MockServer::start().await;
+    // Both roles use the explicitly authorized local origin; paths retain their roles.
+    let authorization_server = &resource_server;
     let redirect_target = MockServer::start().await;
     let resource_url = format!("{}/mcp", resource_server.uri());
     let resource_metadata_url = format!("{}/resource-metadata", resource_server.uri());
@@ -336,7 +384,7 @@ async fn legacy_oauth_discovery_rejects_cross_origin_authorization_metadata_redi
             ),
         ))
         .expect(1)
-        .mount(&authorization_server)
+        .mount(authorization_server)
         .await;
 
     Mock::given(method("GET"))
@@ -360,7 +408,12 @@ async fn legacy_oauth_discovery_rejects_cross_origin_authorization_metadata_redi
     redirect_target.verify().await;
     authorization_server.verify().await;
     resource_server.verify().await;
-    assert_authorization_requests_exclude_resource_headers(&authorization_server).await?;
+    assert_authorization_requests_exclude_resource_headers(
+        authorization_server,
+        &["/mcp", "/resource-metadata"],
+        &["/.well-known/oauth-authorization-server"],
+    )
+    .await?;
     Ok(())
 }
 
@@ -368,7 +421,8 @@ async fn legacy_oauth_discovery_rejects_cross_origin_authorization_metadata_redi
 async fn legacy_oauth_discovery_rejects_authorization_metadata_redirect_cycles()
 -> anyhow::Result<()> {
     let resource_server = MockServer::start().await;
-    let authorization_server = MockServer::start().await;
+    // Both roles use the explicitly authorized local origin; paths retain their roles.
+    let authorization_server = &resource_server;
     let resource_url = format!("{}/mcp", resource_server.uri());
     let resource_metadata_url = format!("{}/resource-metadata", resource_server.uri());
 
@@ -405,7 +459,7 @@ async fn legacy_oauth_discovery_rejects_authorization_metadata_redirect_cycles()
                 .insert_header("location", "/.well-known/oauth-authorization-server"),
         )
         .expect(2..=MAX_METADATA_REDIRECT_REQUESTS)
-        .mount(&authorization_server)
+        .mount(authorization_server)
         .await;
 
     let discovery = timeout(
@@ -436,7 +490,12 @@ async fn legacy_oauth_discovery_rejects_authorization_metadata_redirect_cycles()
     );
     authorization_server.verify().await;
     resource_server.verify().await;
-    assert_authorization_requests_exclude_resource_headers(&authorization_server).await?;
+    assert_authorization_requests_exclude_resource_headers(
+        authorization_server,
+        &["/mcp", "/resource-metadata"],
+        &["/.well-known/oauth-authorization-server"],
+    )
+    .await?;
     Ok(())
 }
 
