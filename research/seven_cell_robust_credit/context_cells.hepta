@@ -1,0 +1,48 @@
+hia-asm.v1 hepta.hia.program.v8 count_specialization
+exports(context_route,context_bit)
+fn context_route(size:u64,mask:u64) -> (u64) effects(trap) entry(entry)
+block entry(size:u64,mask:u64)
+  none:u64 = const() {"value":0}
+  cap:u64 = const() {"value":12}
+  valid:u64 = const() {"value":15}
+  a:bool = compare.gt(size,none)
+  b:bool = compare.le(size,cap)
+  c:bool = compare.le(mask,valid)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok dispatch(size,mask,none) invalid()
+block dispatch(width:u64,packed:u64,zero:u64)
+  groups:u64 = const() {"value":4}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  above:bool = compare.gt(width,groups)
+  bucket:u64 = select(above,groups,width)
+  shift:u64 = int.sub.checked(bucket,one)
+  word:u64 = int.shr.checked(packed,shift)
+  tail:u64 = int.shr.checked(word,one)
+  rest:u64 = int.mul.checked(tail,two)
+  active:bool = compare.gt(word,rest)
+  result:u64 = select(active,bucket,zero)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn context_bit(level:u64,vote:u64) -> (u64) effects(trap) entry(entry)
+block entry(level:u64,vote:u64)
+  hi:u64 = const() {"value":17}
+  high:u64 = const() {"value":16}
+  x:bool = compare.le(level,hi)
+  y:bool = compare.le(vote,high)
+  ok:bool = bool.and(x,y)
+  branch ok classify(level,vote) invalid()
+block classify(cut:u64,weight:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  use:bool = compare.ge(weight,cut)
+  answer:u64 = select(use,one,zero)
+  ret(answer)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
