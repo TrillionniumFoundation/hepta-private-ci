@@ -21,3 +21,5 @@ mod lock_owner;
 mod original;
 #[path = "cell_head_training_budgeted_budget_tests.rs"]
 mod owner_budget;
+#[path = "cell_head_training_compatibility_tests.rs"]
+mod compatibility;
