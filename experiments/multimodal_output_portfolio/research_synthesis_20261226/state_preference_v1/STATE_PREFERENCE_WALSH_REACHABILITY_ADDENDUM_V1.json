@@ -1,0 +1,16 @@
+{
+  "frozen_source_modified": false,
+  "previous_packet": {
+    "bytes": 14725,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/STATE_PREFERENCE_THEORY_PACKET_V1.json",
+    "sha256": "a837c764de6024226f8567f4222a6f3f08a2fb65623f811cdc7742b32906b287"
+  },
+  "proof": "# C0反例的单行Walsh初值可达性补充\n\n本补充不改V1证明、429源码或实际N2参数；零投影/模型执行。它只证明一个合法单行输入和盒内owner的存在，不证明当前已保存两行owner有同样的全树改善方向。\n\n取四个768维embedding均为第767个标准基向量，missing四项为0。每个归一Walsh投影u是四个±1/64之和，故|u|≤1/16；所有数均为dyadic。这是声明的数学输入，不是另取真实银行样本。\n\n令body[68:76]=0、adapter=0；令392个gain=1/4、8个mix=1/2。将8个boundary bias设为−u_boundary/4，其他384个mass bias取0。冻结算子于是给old_raw=0，h=0，raw=0，boundary feature f=0。所有初值参数在相应盒内（gain取允许下端点，mix严格在内部），49类logit绝对值≤1/64且最后logit为0，softmax严格正。质量(q0+P)/2是合法概率场，含正age/escape，不是escape顶点。\n\n只把第三cell的boundary bias减少1，其余791个初值词不变。则h3=-1、raw3=-1/2、f3=-tanh(1/4)，其他f仍为0。新bias绝对值≤65/64<4，mix仍为内点1/2；这只改变一个允许的参数词。于是V1反例的ε可取tanh(1/4)，满足0<ε<1/4：固定ψ的ρ、κ严格下降，而Z=0时A不参与，固定continuation与同outside fee的局部C0严格改善。\n\n冷B3部分会随boundary变化，不能称全部state不变；softmax部分保持不变。该构造只接通合法Walsh初值→boundary→ψ→局部C0的存在链。完整21节点的后代C0也会改变，局部child固定1/2不自动等于整树child；因此没有完整21节点净NDU严格改善或当前N2可达性声明。\n\n若另外选择完全常数head，其硬payload对状态变化可保持一致；这说明硬质量不变与系数变化兼容，但仍未执行或宣称整个21节点结果。原冻结fwd_002、20块方向和数据完全保留。\n",
+  "schema": "ndu.state-preference.walsh-reachability-addendum.v1",
+  "scientific_execution": 0,
+  "source_pin": {
+    "bytes": 12659,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/source/research/initial_walsh_field.py",
+    "sha256": "0c2db1803358eb2a5d98611db51cb46fc1a27896466dd3550bb80a98c427d069"
+  }
+}

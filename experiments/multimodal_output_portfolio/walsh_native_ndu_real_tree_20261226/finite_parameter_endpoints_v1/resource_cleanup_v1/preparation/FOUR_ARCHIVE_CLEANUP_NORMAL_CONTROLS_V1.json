@@ -1,0 +1,111 @@
+{
+  "authorization": {
+    "authorization_text": "先清四个目录：full885-v2/first_qualification_v2、Gram-v3/first_training_q1、full885-v3/first_training_v3、Gram-v5/first_training_q1；执行前再核归档、当前精确成员及原字/singlelink，无新增/变化/软链接/硬链接才删。仅这四展开，所有父source、ZIP、receipt/审计及当前input/native/owner保护。其余三项暂不删。",
+    "cases": [
+      {
+        "allocated": 556998656,
+        "archive": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v2/first_qualification_v2.original.zip",
+        "bytes": 78653002,
+        "case": "full885_v2_failed",
+        "count": 55331,
+        "expanded": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v2/first_qualification_v2",
+        "sha256": "6cf9c9aa26876861a65b2d5dc83e52fc1fefda892a376c32b96259808dc59c66"
+      },
+      {
+        "allocated": 315400192,
+        "archive": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1.original.zip",
+        "bytes": 48018793,
+        "case": "gram_v3_failed",
+        "count": 2249,
+        "expanded": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_training_q1",
+        "sha256": "39d70d4acd73e161616a8b1a670a998a410a8b09e196b6ff9ca5c8e11e80ac53"
+      },
+      {
+        "allocated": 396951552,
+        "archive": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/first_training_v3.original.zip",
+        "bytes": 204393164,
+        "case": "full885_v3_completed",
+        "count": 6677,
+        "expanded": "/home/qian-qi/work/ndu-full885-bridge-29c21622-20261225-v3/first_training_v3",
+        "sha256": "8fa9fba0310f67f2abd5eb5b12db66af6f1817e288bd7528f3b0661a74f56c91"
+      },
+      {
+        "allocated": 154722304,
+        "archive": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1.original.zip",
+        "bytes": 99632404,
+        "case": "gram_v5_completed",
+        "count": 2781,
+        "expanded": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_training_q1",
+        "sha256": "dcb7e107eea08f01324a8f387f7660baf999655f7c74eeff7d8569c2c96adad0"
+      }
+    ],
+    "scope": "Root explicit four-directory authorization after complete independent ZIP SHA and all 316 closure identities.",
+    "source_changes": 0,
+    "source_commit": "e139aa0fad580285bd70b843691b594236b22029"
+  },
+  "logs": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b45484f7-d253-34ce1\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2264656c657465645f66696c6573223a2036373033382c2022667265655f6166746572223a2033333933383434303139322c20227265706f7274223a207b226279746573223a20363536352c202270617468223a20222f686f6d652f7169616e2d71692f776f726b2f6e64752d77616c73682d6e61746976652d6e64752d656e64706f696e742d32396332313632322d32303236313232362d76312f7072657061726174696f6e2f617574686f72697a65645f666f75725f636c65616e75705f76312f5245504f52542e6a736f6e222c2022736861323536223a202238306532306135623363316439386461356235393832343630393439396661316663333636653333306635316130316166366136353033633961306563353863227d2c2022736369656e63655f63616c6c73223a20302c2022737461747573223a2022504153534544227d0a\",\n    \"eof\": true,\n    \"next_offset\": 329,\n    \"offset\": 0,\n    \"size\": 329,\n    \"text\": \"{\\\"deleted_files\\\": 67038, \\\"free_after\\\": 33938440192, \\\"report\\\": {\\\"bytes\\\": 6565, \\\"path\\\": \\\"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/authorized_four_cleanup_v1/REPORT.json\\\", \\\"sha256\\\": \\\"80e20a5b3c1d98da5b59824609499fa1fc366e330f51a01af6a6503c9a0ec58c\\\"}, \\\"science_calls\\\": 0, \\\"status\\\": \\\"PASSED\\\"}\\n\"\n  }\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "observed_free_note": "Global free-space change is not causal attribution: this job removed 1424072704 allocated file bytes; other concurrent allocations may change free bytes. Four archives were fully rehashed unchanged after removal.",
+  "report": {
+    "bytes": 6565,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/authorized_four_cleanup_v1/REPORT.json",
+    "sha256": "80e20a5b3c1d98da5b59824609499fa1fc366e330f51a01af6a6503c9a0ec58c"
+  },
+  "request": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/REMOVE_AUTHORIZED_FOUR_ARCHIVED_EXPANSIONS_V1.py"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation",
+    "env": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "ndu-authorized-four-archive-cleanup-v1-29c216-20261226",
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "schema": "ndu.endpoint.authorized-cleanup-normal.v1",
+  "source": {
+    "bytes": 12901,
+    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/REMOVE_AUTHORIZED_FOUR_ARCHIVED_EXPANSIONS_V1.py",
+    "sha256": "46009a53aaa893b7ad395bfe0f3459697cff863517060fa18ded09e2ae27290f"
+  },
+  "start": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation/REMOVE_AUTHORIZED_FOUR_ARCHIVED_EXPANSIONS_V1.py\"\n    ],\n    \"created_unix_ms\": 1798321767671,\n    \"cwd\": \"/home/qian-qi/work/ndu-walsh-native-ndu-endpoint-29c21622-20261226-v1/preparation\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"NUMEXPR_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.14\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2b45484f7-d253-34ce1\",\n    \"idempotency_key\": \"ndu-authorized-four-archive-cleanup-v1-29c216-20261226\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b45484f7-d253-34ce1\",\n    \"request_digest\": \"4b8856c65e263933b0441f0c55aabea5963007f15fc7b26fd1444ccb6b8c21aa\",\n    \"request_fingerprint\": 5442695559660321075,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b45484f7-d253-34ce1\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b45484f7-d253-34ce1\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "status": {
+    "content": [
+      {
+        "text": "{\n  \"at_unix_ms\": 1798321849012,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b45484f7-d253-34ce1\",\n  \"launch_nonce\": \"385e7cbc0b53e3cbdcefab71d53eb33a\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 329,\n      \"stored\": 329\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.ndu.endpoint.unclipped-first-order-diagnostic.v1",
+  "source": "actual RESULT.direction_diagnostics",
+  "all_block_norms_below_one": true,
+  "sum_squared_reported_norms": 0.0023764664365175767,
+  "actor_squared_norm_sum": 0.0023724804690484986,
+  "actor_fraction": 0.9983227335308303,
+  "heads_squared_norm_sum": 3.4452484436364963e-10,
+  "heads_fraction": 1.449735788688474e-7,
+  "steps": [
+    {
+      "step": 0.0078125,
+      "actual_saved_NDU_gain": 0.00001856780355569132,
+      "unclipped_first_order_prediction": 0.000018566144035293568,
+      "prediction_scope": "saved rounded L2 diagnostics; assumes proposal direction is unclipped; not finite causal attribution"
+    },
+    {
+      "step": 0.00390625,
+      "actual_saved_NDU_gain": 0.000009283486951949804,
+      "unclipped_first_order_prediction": 0.000009283072017646784,
+      "prediction_scope": "saved rounded L2 diagnostics; assumes proposal direction is unclipped; not finite causal attribution"
+    },
+    {
+      "step": 0.001953125,
+      "actual_saved_NDU_gain": 0.000004641639749114468,
+      "unclipped_first_order_prediction": 0.000004641536008823392,
+      "prediction_scope": "saved rounded L2 diagnostics; assumes proposal direction is unclipped; not finite causal attribution"
+    }
+  ],
+  "limits": [
+    "Uses already reported norm values; no new forward or target",
+    "Not a finite actor-only ablation",
+    "No stronger-static comparison or hard quality claim",
+    "Clipping or shared-state effects require separate saved-parameter analysis"
+  ]
+}

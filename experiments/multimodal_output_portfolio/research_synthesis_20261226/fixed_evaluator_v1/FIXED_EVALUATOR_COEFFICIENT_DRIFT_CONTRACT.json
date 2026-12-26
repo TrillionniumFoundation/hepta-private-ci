@@ -1,0 +1,49 @@
+{
+  "schema": "ndu.fixed-evaluator.coefficient-drift.contract.v1",
+  "status": "THEORY_AND_INTERFACE_DESIGN_ONLY",
+  "same_owner_pair_must_share": [
+    "actual normalized action probabilities",
+    "actual normalized event law",
+    "terminal values",
+    "fee values and cost placement",
+    "finite history support",
+    "outer normalized context law and eta"
+  ],
+  "required_domain": [
+    "common convex child rectangle including mixed comparison points",
+    "all implicit roots bounded by U",
+    "both F derivatives >=d_min>0",
+    "both continuations coordinatewise monotone on the full rectangle"
+  ],
+  "one_node_bias": "(U*abs(delta_rho)+U^3*abs(delta_kappa)+abs(delta_A))/d_min",
+  "child_lipschitz": "L<=1/d_min; with kappa>=0,rho>=rho_min>=0 use d_min=1+rho_min or a stronger certified lower bound",
+  "finite_tree_error": "B_h=sum_a pi_ha*(b_ha+L_ha*max_j B_haj); terminal B=0",
+  "outer_CE": "Fixed normalized measure and eta; monotone, translation-equivariant and 1-Lipschitz in sup norm",
+  "improvement_interval": "Delta-b_candidate+a_baseline <= reference_delta <= Delta-a_candidate+b_baseline",
+  "symmetric_interval": "Delta-(B_candidate+B_baseline) <= reference_delta <= Delta+(B_candidate+B_baseline)",
+  "critical_distinctions": [
+    "same policy function does not mean same actual probabilities if states change",
+    "physical p/q are not generally C0 error-propagation weights",
+    "fixed psi source does not alone establish invariant/calibrated preference semantics",
+    "hard-payoff CE is distinct from CE aggregation of recursive values",
+    "saved words and normalized real law do not certify the whole IEEE graph"
+  ],
+  "preferred_first_interface": "Explicit immutable coefficient provider in a retained-tree shadow evaluator; no new physics or hidden target use; charge every new coefficient/C0 computation",
+  "evaluator_identity": [
+    "reference coefficient rule/table SHA",
+    "C0 source",
+    "terminal scorer",
+    "fee profile",
+    "eta",
+    "support/normalization",
+    "context weights",
+    "common-domain and monotonicity certificate version"
+  ],
+  "unperformed": {
+    "new_model_calls": 0,
+    "new_C0_solves": 0,
+    "new_target_reads": 0,
+    "new_experiments": 0,
+    "old_source_changes": 0
+  }
+}
