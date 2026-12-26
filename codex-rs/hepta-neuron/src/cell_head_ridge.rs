@@ -17,6 +17,13 @@ use crate::SharedFeatureBatchV1;
 use crate::canonical_cell_head_digest_v1;
 use crate::cell_head_ridge_solver;
 
+#[path = "cell_head_dual_ridge.rs"]
+mod dual_ridge;
+pub use dual_ridge::CELL_HEAD_DUAL_ACTION_ONLY_RIDGE_PROFILE_V1;
+pub use dual_ridge::CellHeadDualActionOnlyFitReceiptV1;
+pub use dual_ridge::CellHeadDualActionOnlyFitV1;
+pub use dual_ridge::fit_cell_head_action_only_dual_ridge;
+
 #[path = "cell_head_ridge_targets.rs"]
 mod targets;
 pub use targets::CELL_HEAD_ACTION_ONLY_RIDGE_PROFILE_V1;
