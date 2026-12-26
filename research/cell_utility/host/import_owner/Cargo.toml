@@ -1,0 +1,26 @@
+[package]
+name = "study-session-owner"
+edition.workspace = true
+version.workspace = true
+publish = false
+
+[dependencies]
+codex-app-server = { path = "../app-server", optional = true }
+codex-app-server-protocol = { workspace = true }
+codex-external-agent-migration = { workspace = true }
+codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-types = { path = "../hepta-types" }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tempfile = { workspace = true }
+
+[features]
+public-api = ["dep:codex-app-server"]
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "session-owner-replay"
+path = "replay.rs"
