@@ -525,3 +525,483 @@
 -    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
 +    "bytes": 2290,
 +    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+   },
+   "python_pin": {
+     "bytes": 7477160,
+@@ -68,7 +68,10 @@
+     "network_payload_bytes": 0,
+     "network_sentinel_bytes": 0,
+     "network_retries": 0,
+-    "numeric_forwards": 0
++    "numeric_forwards": 0,
++    "network_primary_requests": 0,
++    "network_http_attempts": 0,
++    "network_read_calls": 0
+   },
+   "resolution": {
+     "accepted_by_Root": true,
+@@ -161,15 +164,26 @@
+       "fixed Owner15"
+     ],
+     "writes": [
+-      "install_v1",
++      "install_v2",
+       "venv_v1"
+     ],
+     "no_rewrite": [
+       "original deploy failure",
+       "original ORT v2 failure",
+       "ORT v3 source/outputs",
+-      "existing caches/environments"
++      "existing caches/environments",
++      "staged d177 source_v1/transport_v1/acquire_v1/install_v1"
+     ]
+   },
+-  "required_Root_review": "Keep approved=false until exact materialized source, whole prior successful H/summary/RESULT/MF/Root review and actual full files are independently accepted. An acquisition is not a numerical epoch."
++  "required_Root_review": "Keep approved=false until exact materialized source, whole prior successful H/summary/RESULT/MF/Root review and actual full files are independently accepted. An acquisition is not a numerical epoch.",
++  "range_contract": {
++    "large_objects": 8,
++    "large_ranges": 109,
++    "small_whole_objects": 17,
++    "main_GETs": 126,
++    "total_HTTP_open_ceiling": 630,
++    "retries": 0,
++    "large_200_fallback": false,
++    "capability_is_not_preclaimed": true
++  }
+ }
+--- a/REQUESTS.template.json
++++ b/REQUESTS.template.json
+@@ -1,10 +1,10 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-requests.template.v3",
++  "schema": "hepta.minilm.staged-deployment-requests.template.v4",
+   "dispatchable": false,
+   "reason": "Only Root may fill approved AUTH and the exact SHA after complete predecessor output acceptance. Unknown or failed original identities are never replayed.",
+   "source_freeze": {
+-    "bytes": 2289,
+-    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
++    "bytes": 2290,
++    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+   },
+   "requests": [
+     {
+@@ -17,7 +17,7 @@
+           "-I",
+           "-S",
+           "-B",
+-          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/run_minilm_staged.py",
++          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/run_minilm_staged.py",
+           "--stage",
+           "acquire",
+           "--auth-sha256",
+@@ -26,7 +26,7 @@
+         "timeout_seconds": 5400,
+         "memory_max_bytes": 1073741824,
+         "cpu_quota_percent": 100,
+-        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v2-acquire"
++        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v2-acquire-ranges-v1"
+       },
+       "launch_rule": "One invocation per exact key. A terminal failed prefix needs a separate explicit successor; no automatic retry or new-key replay."
+     },
+@@ -40,7 +40,7 @@
+           "-I",
+           "-S",
+           "-B",
+-          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1/run_minilm_staged.py",
++          "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2/run_minilm_staged.py",
+           "--stage",
+           "install",
+           "--auth-sha256",
+@@ -49,7 +49,7 @@
+         "timeout_seconds": 900,
+         "memory_max_bytes": 1073741824,
+         "cpu_quota_percent": 100,
+-        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v2-install"
++        "idempotency_key": "ndu-minilm-english-runtime-282018167c22-v2-install-ranges-v1"
+       },
+       "launch_rule": "One invocation per exact key. A terminal failed prefix needs a separate explicit successor; no automatic retry or new-key replay."
+     }
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -1,19 +1,19 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-plan.v3",
++  "schema": "hepta.minilm.staged-deployment-plan.v4",
+   "source_only": true,
+   "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
+   "source_freeze": {
+-    "bytes": 2289,
+-    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
++    "bytes": 2290,
++    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+   },
+   "source_payload_files": 15,
+-  "source_payload_bytes": 137288,
++  "source_payload_bytes": 146080,
+   "native_files": 16,
+   "phases": {
+     "acquire": {
+-      "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/acquire_v1",
+-      "auth": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v1/AUTH.acquire.json",
++      "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/acquire_v2",
++      "auth": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2/AUTH.acquire.json",
+       "requires": [
+         "Actual original resolve H0/20 closed metadata Owners and all142 manifest files",
+         "Actual segmented ORT v3 H0/one closed Owner/24 exact complete response rows/full wheel and prefix pins",
+@@ -21,13 +21,13 @@
+       ],
+       "procedure": [
+         "Copy the accepted complete ORT wheel once into new wheelhouse; no ORT fetch_00 in this stage.",
+-        "Run fetch_01..fetch_25 exactly once each: original19 remaining wheels and English6, exact URLs/length/SHA; size-derived finite times in STAGE_CONTRACT.",
+-        "Create original source.json; full27 artifact pins and metadata after; retain ACQUIRED_INPUTS, complete commands, RESULT/MF and H separately."
++        "Run fetch_01..fetch_25 once each. Eight frozen objects >512KiB use109 exact206 intervals; remaining17 use one200 each. Total126 primaryGETs and at most630 HTTP opens including4 explicit allowlisted redirects each. Full original bytes/SHA unchanged; preserve Range through all hops; no200 large fallback or retry.",
++        "After every range: exact body, EOF, fsync and response close; all25 complete then current request totals and27 artifact full pins/metadata. Preserve ACQUIRED_INPUTS, complete streams/receipts, RESULT/MF/H independently."
+       ]
+     },
+     "install": {
+-      "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v1",
+-      "auth": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v1/AUTH.install.json",
++      "output": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/install_v2",
++      "auth": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2/AUTH.install.json",
+       "requires": [
+         "Same fixed source freeze and current original resolve/ORT evidence",
+         "Actual acquire H0 plus all manifest members/25 closed Owners, ACQUIRED_INPUTS and27 full file/meta identities"
+@@ -48,7 +48,8 @@
+     ],
+     "acquire": [
+       "25 exact new acquisition Owners; one prior ORT receipt is separately bound",
+-      "27 complete source files with fixed full bytes/SHA/current metadata"
++      "27 complete source files with fixed full bytes/SHA/current metadata",
++      "network_request_totals primary126/body56116969/http<=630/readcalls<=12800 and every segment EOF/close/fsync; unsupported206 fails before later requests."
+     ],
+     "install": [
+       "Four current offline Owners, not fabricated30",
+@@ -59,23 +60,24 @@
+   "contracts": {
+     "stage_contract": {
+       "name": "STAGE_CONTRACT.json",
+-      "blob": "78d80bfb68360ed389fc4e418e82191efb554bfa",
+-      "bytes": 18507,
+-      "sha256": "e653f1aa081e66643442d97a64577b599b7579e6c770a46e6486a4939c3eb9b3"
++      "blob": "3a3b12208f4f2717ed2ee8b146a82c7791894716",
++      "bytes": 22610,
++      "sha256": "aced6ed87dd6425ba846de69e3dc4cc67b04d3b75bd417f524e9e440fd265b18"
+     },
++    "fixed_requests": {
++      "name": "FIXED_REQUESTS.json",
++      "blob": "2478c6f1bef5851d3dd2be7b2eafdfc9923c5829",
++      "bytes": 39618,
++      "sha256": "4ed53f69a1fca88978a197ff5e89185755e01c1bc42b3f6c1e35a72a484006ae"
++    },
+     "ORT_producer": "bc9c8f2300378c443d4c6aa0899ccb205ea6d40e",
+     "source_delta": {
+-      "name": "DEPLOYMENT_PARENT_DELTA.patch",
+-      "blob": "fb54af19622ff213b460b00618e58311faa3223b",
+-      "bytes": 35752,
+-      "sha256": "07c2679905f4ed07bb2b9b7767cddafb5ccac803dff0a5b5779a320edfbf6e8c"
++      "name": "RANGE_PARENT_DELTA.patch",
++      "blob": "ede8595f0151d84a46fbab0d17158769f8ec0ef3",
++      "bytes": 28373,
++      "sha256": "bb4848a03e79af7086381b28b7f30e6c2f99f528cb8fed9a824fe2e990dc571f"
+     },
+-    "ORT_producer_adaptation": {
+-      "name": "ORT_PRODUCER_ADAPTATION.patch",
+-      "blob": "0e61293c82e7282069e5f6c4b4571b39ff9679cf",
+-      "bytes": 4663,
+-      "sha256": "70f26b60671e8bba2e0b5f1e945ac7131f80254e18f5a3749e1cbc6c315eb961"
+-    }
++    "parent_index": "d177f2a096e4fd11d246bac930b874ba67e13cef"
+   },
+   "bootstrap": {
+     "selector_contract": "CPython314_WHEEL_PKG_DIR_then_literal_PIP_VERSION",
+@@ -107,8 +109,8 @@
+     "metadata": "Exact nanosecond metadata is consumed from original RESULT bytes in Python, not reserialized by this template.",
+     "later_checks": "Complete original CRC/RECORD/WHEEL/METADATA preflight is still required at offline install."
+   },
+-  "remaining_network_boundary": "The original25 per-file HTTPS fetch kernel remains one attempt/file with fixed deadline, no range/retry added to these files. ORT segmentation does not guarantee their network completion.",
+-  "observer": "A separate minimal observer v2 accepts successful staged install plus explicit prior ORT/acquire bindings; one original constructor and zero forwards. Final observer source freeze is separate.",
++  "remaining_network_boundary": "No new object's206 capability is assumed from ORT or hostname. First and each subsequent real interval is the validation; no separate probe is performed.",
++  "observer": "Separate observer v2 successor accepts staged install-result.v3/install_v2 and explicit prior ORT/acquire bindings, without reading a fabricated original30 receipt. Same one constructor/zero forwards.",
+   "scientific_13": {
+     "index": "3d370fc715ec8c3b34e80e660d33bdf0e197e10e",
+     "unchanged": true,
+@@ -120,5 +122,20 @@
+     "install": null,
+     "observer": null,
+     "numeric_epoch": null
++  },
++  "path_scope": {
++    "retained_d177": [
++      "source_v1",
++      "transport_v1",
++      "acquire_v1",
++      "install_v1"
++    ],
++    "new": [
++      "source_v2",
++      "transport_v2",
++      "acquire_v2",
++      "install_v2"
++    ],
++    "data_v1_rule": "wheelhouse/model/venv directories remain create-only and must be absent; no replay of another staged candidate."
+   }
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-budget.v3",
++  "schema": "hepta.minilm.staged-deployment-budget.v4",
+   "scope": "Per invocation; prior ORT, remaining acquisition, offline install, later observer and science remain separate.",
+   "limits": {
+     "source_files": 15,
+-    "source_bytes": 137288,
++    "source_bytes": 146080,
+     "source_freeze_cap": 1048576,
+     "authorization_cap": 1048576,
+     "metadata_file_cap": 33554432,
+@@ -29,7 +29,7 @@
+     "boot_per_source_read_cap": 33554432,
+     "boot_source_count_cap": 24,
+     "boot_read_structural_max_bytes": 807403520,
+-    "source_freeze_bytes": 2289,
++    "source_freeze_bytes": 2290,
+     "disk_sample_records": 640,
+     "prior_unique_files": 384,
+     "prior_unique_bytes": 134217728
+@@ -49,7 +49,7 @@
+     "owner_attempts": 25,
+     "network_files": 25,
+     "network_payload_bytes": 56116969,
+-    "network_sentinel_bytes": 25,
++    "network_sentinel_bytes": 126,
+     "network_retries": 0,
+     "numeric_forwards": 0,
+     "Owner_names": [
+@@ -81,16 +81,24 @@
+     ],
+     "transfer_rule": "ceil(exact_bytes/20480)+60 network seconds; unchanged Owner gets an additional30s to close",
+     "network": {
+-      "fixed_new_GETs": 25,
++      "fixed_new_GETs": 126,
+       "redirect_followups_each_maximum": 4,
+       "retries": 0,
+       "payload_exact_bytes": 56116969,
+-      "overrun_sentinels_maximum": 25,
+-      "body_cap_with_sentinels": 56116994,
++      "overrun_sentinels_maximum": 126,
++      "body_cap_with_sentinels": 56117095,
+       "socket_timeout_seconds": 10,
+       "whole25_deadlines_sum": 4254,
+       "whole25_Owner_maxima_sum": 5004,
+-      "remaining_models_bytes": 23514300
++      "remaining_models_bytes": 23514300,
++      "large_objects": 8,
++      "large_ranges": 109,
++      "small_whole_files": 17,
++      "redirect_followups_maximum": 504,
++      "total_http_open_attempts_maximum": 630,
++      "read_calls_per_file_cap": 512,
++      "read_calls_whole_cap": 12800,
++      "filled_read_calls_complete_path": 998
+     },
+     "current_output_streams": {
+       "each_stdout": 65536,
+@@ -98,7 +106,10 @@
+     },
+     "prior_ORT_copy_bytes": 17097531,
+     "all27_artifact_bytes": 73216651,
+-    "installed_bytes": 0
++    "installed_bytes": 0,
++    "network_primary_requests": 126,
++    "network_http_attempts": 630,
++    "network_read_calls": 12800
+   },
+   "install": {
+     "host_seconds": 900,
+@@ -160,13 +171,16 @@
+     "bootstrap_pip_cap": 16777216,
+     "bootstrap_source_each_cap": 2097152,
+     "bootstrap_names_cap": 256,
+-    "all27_artifact_bytes": 73216651
++    "all27_artifact_bytes": 73216651,
++    "network_primary_requests": 0,
++    "network_http_attempts": 0,
++    "network_read_calls": 0
+   },
+   "coverage": {
+     "parent_IO": "Original shared8GiB/200000 parent meter includes input/output rereads, current runtime and archive bytes. Every read reservation is enforced; an exhausted shared cap fails without completing remaining work. No claim that independent per-file maxima can all be realized simultaneously.",
+-    "boot": "Before imports: fixed15 source files total137288 B plus source freeze2289 B and approved AUTH<=1MiB are full-read; structural malformed-freeze read ceiling remains24*32MiB+2MiB, with accepted total4MiB checked afterward.",
++    "boot": "Before imports: fixed15 source files total146080 B plus source freeze2290 B and approved AUTH<=1MiB are full-read; structural malformed-freeze read ceiling remains24*32MiB+2MiB, with accepted total4MiB checked afterward.",
+     "zip": "Original wheel expansion meter separately caps1GiB/20000entries and member/header sizes; complete CRC/RECORD graph admission occurs only at install.",
+-    "network": "Successful body bytes and finite redirects are bounded; HTTPS/TLS/header physical wire bytes and kernel buffers are not equated to body counters. Deadline checks occur around blocking I/O with socket<=10s; original Owner gives30s close margin.",
++    "network": "Fixed126 primary GETs, at most4 explicit allowlisted redirect followups each, at most630 HTTP opens. SameRange is rebuilt after every redirect. 109 large response bodies each<=512KiB plus17 original small whole responses; complete full-file SHA unchanged. Source checks per-range/file deadlines, but socket<=10s does not bound a complete urllib.open or HTTPResponse.read. Unchanged Owner enforces finite process/group closure. TLS/header/DNS/kernel wire work remains distinct from body counters.",
+     "installer": "venv/pip transitive kernel IO is not represented as parent Python reads; it remains constrained by Owner/H time,1GiB memory and sampled2GiB owned disk.",
+     "disk": "Original full scan10s cadence and throttled cheap-free checks only when invoked; no continuous1s or exclusive-free guarantee. Record actual maximum gap and require initial growth+2GiB reserve and final complete scan.",
+     "failure": "First acquisition/Owner failure stops later names; new output/prefix is retained. No hash of possible concurrent-writer prefix; no deletion/retry/rollover.",
+@@ -182,6 +196,25 @@
+       "old": 256,
+       "new": 640,
+       "basis": "5400s/10s cadence plus fixed command/admission boundaries; all byte/disk/memory caps otherwise retained."
++    },
++    "segmented_successor": {
++      "parent": "d177f2a096e4fd11d246bac930b874ba67e13cef",
++      "whole_file_seconds_changed": false,
++      "Owners_changed": false,
++      "read_disk_memory_caps_changed": false,
++      "primary_GETs": {
++        "old": 25,
++        "new": 126
++      },
++      "redirect_followups_cap": {
++        "old": 100,
++        "new": 504
++      },
++      "body_sentinel_cap": {
++        "old": 25,
++        "new": 126
++      },
++      "new_network_read_call_cap": 12800
+     }
+   },
+   "unknowns": [
+@@ -189,5 +222,21 @@
+     "Future download throughput/redirects and raw wheel preflight",
+     "Future private install peak and numerical runtime catalog",
+     "No numeric forward or original13 qualification"
+-  ]
++  ],
++  "additional_work": {
++    "per_range_SHA256_hash_bytes_complete_path": 56116969,
++    "data_fsync_calls": 126,
++    "extra_data_fsync_over_parent": 101,
++    "primary_GET_increase": 101,
++    "redirect_followup_cap_increase": 404,
++    "physical_IO_TLS_CPU_energy_price": null
++  },
++  "output_record_bound": {
++    "maximum_rows": 44,
++    "max_fixed_row_json_bytes": 1036,
++    "extra_global_reservation": 4096,
++    "conservative_json_bytes": 49724,
++    "cap": 65536,
++    "note": "Fixed admitted index25 input scope; compact redirect tuples expose only host/path hash/query hash. Checked output cap still fails explicitly."
++  }
+ }
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -1,23 +1,15 @@
+-# MiniLM 固定输入的分阶段部署 v3
+-
+-本包只有候选源码；不包含新的下载、安装、模型输出或数值资格。此前原部署60秒失败及ORT v2连接重置失败保持原件。冻结的中间core 1aa3d354依赖已失败ORT v2，因此保留但不可派；本后继明确消费新24段ORT v3的完整成功事实。
+-
+-## 阶段与身份
++# 固定剩余输入的分段部署后继 v4
+ 
+-1. 原resolve已由Root实际闭合：257783989b138baacf071ccf99937a5c5899fcdc。完整20份原release JSON、全部142输出成员及MF和已核本地bootstrap仍逐件读取。ABI不重跑。
+-2. ORT前件只能是bc9c8f2300378c443d4c6aa0899ccb205ea6d40e规定的新v3实际：一Owner、24个互不重试的固定Range、全部EOF/close、最终17097531字节及原SHA。实际H、RESULT/MF/publication先留null。旧部分文件不成为wheel。
+-3. acquire在新/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2下工作。只复制已接受的完整ORT一次；fetch_01至fetch_25对应原19 wheels和English6。每件仍是原单次HTTPS获取核，允许原白名单最多4跳，绝无自动重试。新网络正文共56116969字节；完整27输入共73216651字节。
+-4. install必须另经Root批准。它读完整acquire原件和27文件的当前bytes/SHA/metadata，再执行原wheel CRC/RECORD/WHEEL/METADATA/20节点19边门与原4条离线命令。2574字节安装块完整不变。venv_v1专用，系统Python包不修改。
+-5. observer使用另封v2薄后继：本次4个安装Owner、先前25个取得Owner及ORT单Owner分列，不能伪造原30条当前成功回执。观察只加载原English encoder/session一次，零forward；原13科学资格仍独立。
++保留 d177f2a096e4fd11d246bac930b874ba67e13cef 全部冻结原件。本后继不扩大整件时间，不改变依赖、English revision、全文件长度/SHA、25个取得Owner或4个离线Owner；原2574字节离线块与Owner7逐字不变。
+ 
+-## 时间与工作量
++新源码写 source_v2，批准写 transport_v2，新证据写 acquire_v2/install_v2；仍位于独立 runtime-v2 根。旧 source_v1/transport_v1/acquire_v1/install_v1 不覆盖。wheelhouse_v1/model_v1/venv_v1 保持已约定的最终路径，但创建时必须不存在，不能重放另一候选的失败目录。
+ 
+-剩余25文件按 ceil(bytes/20480)+60 秒给网络截止，原Owner另给30秒收尾；总网络上限和4254秒、Owner上限和5004秒，共享work5160/final5320/H5400秒。10秒socket可跨越一次源码截止检查，不能称逐时硬中断。新时间合同不承诺网络速度；任一文件失败即保留已得前缀并停止后续文件。install保持原work780/final860/H900秒与120/120/20/30秒命令。
++8件大于512KiB的对象是 numpy、tokenizers、sympy、mpmath、huggingface_hub、PyYAML、hf_xet及English ONNX。它们分别32/7/13/2/2/2/7/44段，共109段；其余17件一次整件GET。FIXED_REQUESTS.json给全126主请求。每主请求最多4次明确白名单跳转，HTTP open总帽630；每跳重新加入完全相同的Range和identity编码。禁止隐式redirect、任何重试和大对象200fallback。新对象是否支持206仍未知，不能从旧ORT或同域名推定。
+ 
+-1GiB内存、CPU100%、2GiB owned disk、2GiB free reserve、8GiB父读取及1GiB父写入不变。整树扫描仍原10秒cadence；记录上限256改640以容纳新有限阶段，不声称连续每秒free保证。TLS/header/内核和pip转递IO不是Python正文/父读取计数；这些范围在预算中分列。
++每个大响应必须是206，Content-Range精确为该固定区间及已冻结总长，单个Content-Length如存在也必须精确。接收字节、EOF、落盘fsync与响应close成功才进入下一段。每件末尾仍核整个原SHA。小件保持200整件及全SHA。网络数据总56116969字节，最多126个越界探测字节；各文件512次read调用帽、总12800。固定填满read的成功算术是998次，并不是预填实际次数。
+ 
+-## 派发与结果
++原file截止仍 ceil(bytes/20480)+60，原Owner另30秒；大段取min(file截止,段开始+60秒)。socket≤10秒不证明高层urllib.open/HTTPResponse.read至多耗时10秒，也不推出70秒段硬界。原25 Owner上限和5004、work5160/final5320/H5400均保持；installer原900秒保持。若传输不满足这些有限门，则明确失败并保留新前缀。
+ 
+-两个AUTH模板均approved=false；ORT和remaining实际槽均null。Root须先核完整前件和实际批准字节SHA，再以模板精确request唯一启动。未知launch只按原工具同身份恢复；终态失败不重派、不换key伪作重试。
++新增工作含每段hash（共56116969输入字节）、126次数据fsync（较父增加101）、更多HTTP/TLS握手。物理IO/CPU/能耗/价格未知，不计为零。重定向记录只保存状态、白名单host、path/query的SHA及close事实；没有signed query正文泄露。64KiB原stdout帽不放宽，固定44段最大记录的结构上界小于此帽。
+ 
+-验收同时需要H0、完整durable终态双EOF、末端summary passed、完整RESULT/MF及每条原Owner闭合。RESULT写出后的晚期close/manifest失败可令H失败，故RESULT.passed单独不是准入。源、ABI、bootstrap、完整prior、固定15 runtime与27输入首末均核；失败时保留首错和可读取前缀。新numeric_epoch始终false，未来库/ELF延迟加载及13资格未被本包认证。
++ORT前件仍是bc9c8f23的独立24段完整成功；此前两次失败保持。剩余取得的实际H、RESULT、MF和安装实际全部null。安装仅在Root接受全部原始输出及27文件的当前full pins之后执行。observer后继按新stage-result.v3与四条当前安装Owner消费，不制造旧30条成功。所有候选尚未执行；无模型forward或原13资格重放。
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -1,25 +1,26 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-source-bindings.v3",
++  "schema": "hepta.minilm.staged-deployment-source-bindings.v4",
+   "repository": "TrillionniumFoundation/hepta-private-ci",
+   "parents": {
+     "deployment": "c1c042a89a0f6a547111470c5dad4439f38b115b",
+     "stopped_core": "1aa3d354c3f2191ec09b3a0fc0deebc7daad5dc0",
+     "ORT_segmented": "bc9c8f2300378c443d4c6aa0899ccb205ea6d40e",
+-    "observer_v1": "6a9cac0e76e2fcbf9e061e853d4e10d1ad46a0c9"
++    "observer_v1": "6a9cac0e76e2fcbf9e061e853d4e10d1ad46a0c9",
++    "staged_v3": "d177f2a096e4fd11d246bac930b874ba67e13cef"
+   },
+   "sources": [
+     {
+       "name": "run_minilm_staged.py",
+-      "blob": "babe064a2ea90ac61125f182a9f6e43c6c57c9ba",
+-      "bytes": 39541,
+-      "sha256": "b0a53b8402c4718f0a9bcf1abc715c3b7d2ecadb662d843a5456ab131ee13334",
++      "blob": "139c6a73ae47ca2b7c652e8d74676360ebdcea1b",
++      "bytes": 42536,
++      "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e",
+       "relative": "source/run_minilm_staged.py"
+     },
+     {
+       "name": "deploy_network.py",
+-      "blob": "f7e546ecd433e680ed147b9cfaa88b093304f66d",
+-      "bytes": 8084,
+-      "sha256": "85f0016d867a14a104bd86ebf55fb8c685f806b30dec0e95ea2c2871aaf54485",
++      "blob": "79cd1698b532e9e04a2f87d9ed08f41e40d406de",
++      "bytes": 13881,
++      "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877",
+       "relative": "source/deploy_network.py"
+     },
+     {
+@@ -45,9 +46,9 @@
+     },
+     {
+       "name": "byte_inputs.py",
+-      "blob": "efddd25d675417152aa2bc90088ed08620a73345",
++      "blob": "42634e96ca89dceb1a6bb51905d6ce6c8f61a8f1",
+       "bytes": 9429,
+-      "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857",
++      "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1",
+       "relative": "source/byte_inputs.py"
+     },
+     {
+@@ -117,9 +118,9 @@
+   "source_freeze": {
+     "name": "SOURCE_FREEZE.json",
+     "relative": "source/SOURCE_FREEZE.json",
+-    "blob": "7a87d36f5c3806eb91d36d8336562e92bf460583",
+-    "bytes": 2289,
+-    "sha256": "555f1ddd337d8b4bd0b0af6f6969fe52dbbcfa4f31a48dddb2b6e5476d3290c2"
++    "blob": "bd8911e523ead51c5e8701b990eabd62acd83673",
++    "bytes": 2290,
++    "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+   },
+   "original_resolve": {
+     "publication": "257783989b138baacf071ccf99937a5c5899fcdc",
+@@ -222,106 +223,47 @@
+     {
+       "name": "run_minilm_staged.py",
+       "parent": {
+-        "relative": "source/run_minilm_deploy.py",
+-        "blob": "5c2285d8038b8506a593ef7c73529aec179bd973",
+-        "bytes": 23741,
+-        "sha256": "2e9a78ae6f979afea3b1b3227b17c57f0e25e3002b963868cbccfb38d41fb9c8"
+-      },
+-      "candidate": {
++        "blob": "babe064a2ea90ac61125f182a9f6e43c6c57c9ba",
+         "bytes": 39541,
+         "sha256": "b0a53b8402c4718f0a9bcf1abc715c3b7d2ecadb662d843a5456ab131ee13334"
+       },
+-      "patch": {
+-        "bytes": 32431,
+-        "sha256": "09cfec7ca6dcda44fb79e35aa69e32dead1ce91a235ef24b4c6a3e0e5ba594ef"
++      "candidate": {
