@@ -47,7 +47,9 @@ fn fresh() -> TrainingFixture {
         .unwrap();
     let message = codex_hepta_authbus::SignedMessage {
         claims: crate::authbus_text_claims(&f.identity.agent_id, &f.ingress).unwrap(),
-        signature: crate::authbus_trust::hex_bytes(&f.ingress.signature_hex).unwrap(),
+        signature: codex_hepta_authbus::AuthBusSignature::Ed25519(
+            crate::authbus_trust::hex_bytes(&f.ingress.signature_hex).unwrap(),
+        ),
     };
     f.original.registration.request.original.delivery_id = message.delivery_id();
     f.original.registration.effect_revision = 1;
