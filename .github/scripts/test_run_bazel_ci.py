@@ -502,6 +502,29 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         )
         self.assertEqual(args[args.index("--") + 1 :], ["//fake:target"])
 
+    def test_macos_ci_serializes_bazel_9_cache_uploads_without_waivers(self) -> None:
+        # The current common policy also covers keyless jobs and other platforms.
+        bazelrc = (SCRIPTS.parent.parent / ".bazelrc").read_text(encoding="utf-8")
+        configs = [
+            line
+            for line in bazelrc.splitlines()
+            if line and not line.lstrip().startswith("#")
+        ]
+        self.assertIn("common --remote_cache_async=false", configs)
+        async_options = [
+            option
+            for line in configs
+            for option in shlex.split(line, comments=True)
+            if option == "--remote_cache_async"
+            or option.startswith("--remote_cache_async=")
+            or option == "--noremote_cache_async"
+        ]
+        self.assertEqual(async_options, ["--remote_cache_async=false"])
+        self.assertIn(
+            "common:ci-macos --strategy=TestRunner=darwin-sandbox,local", configs
+        )
+        self.assertIn("common:ci-macos --config=ci-bazel", configs)
+
     def test_macos_remote_release_build_limits_jobs_without_changing_targets(
         self,
     ) -> None:
