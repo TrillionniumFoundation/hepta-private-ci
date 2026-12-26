@@ -1,0 +1,189 @@
+{
+  "schema": "hepta.minilm.historical-input-evidence.v1",
+  "scope": "Read-only Git historical content; no current host/model/runtime existence was inferred.",
+  "model_source": {
+    "path": "qualification/memory-cell-v2/MODEL_SOURCE.json",
+    "restored_commit": "70d18433fd973274b3a679f0824e3dc73fff5df7",
+    "blob_sha": "70f5098e380df4e1e561871cf7b30cc08edb21a2",
+    "bytes": 2151,
+    "sha256": "2babe368a9319399ed0e0ffc884b69c193d95630cecea7dcb980f6542c6a1279",
+    "source_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "repo": "sentence-transformers/all-MiniLM-L6-v2",
+    "license": "apache-2.0",
+    "full_original_six_model_files": {
+      "1_Pooling/config.json": {
+        "bytes": 190,
+        "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json"
+      },
+      "config.json": {
+        "bytes": 612,
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json"
+      },
+      "onnx/model_quint8_avx2.onnx": {
+        "bytes": 23046789,
+        "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx"
+      },
+      "special_tokens_map.json": {
+        "bytes": 112,
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json"
+      },
+      "tokenizer.json": {
+        "bytes": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json"
+      },
+      "tokenizer_config.json": {
+        "bytes": 350,
+        "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+        "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json"
+      }
+    },
+    "six_file_bytes": 23514300,
+    "modeldir_actual": null,
+    "raw_source_json_actual": null
+  },
+  "historical_v6": {
+    "prepare_run": {
+      "blob_sha": "a7845bc9d414e313c3e554af8bfd3f91c762b1e1",
+      "bytes": 12533
+    },
+    "freeze": {
+      "blob_sha": "d5680b3b7bcd683c3086521b718b0ac525cbe0a1",
+      "bytes": 6157,
+      "scope": "Package versions and evaluation selection; not full ELF/interpreter current pins"
+    },
+    "prepared": {
+      "blob_sha": "d45b577a8d1c9609c7bbed643b73df67e4b3c2c5",
+      "bytes": 60211,
+      "sha256": "13965f75c1f36a8e9c0b1af9bd04f09592164222d4f785aac0e9e3670f034dd1",
+      "selected_model_historical_path": "/workspace/scratch/528d510b462f/model-cache/multilingual-minilm",
+      "reusable_as_English_ROG_path": false
+    },
+    "router_training": {
+      "blob_sha": "554811c9cbeee57d04571415fd311866a17786b2",
+      "bytes": 5070,
+      "English_base_digest": "8c9ab4a8c2402315d9720099f7e72559da6af12ea1440b030029ef3cd9ab75d2",
+      "note": "Base0 English reported; selected heads are multilingual hybrid_split. The historical result does not supply a current ROG English model directory.",
+      "training_rows": 416,
+      "selection_rows": 102,
+      "held_read": false,
+      "corpus_authors": "training assistant; no independent human annotations",
+      "train_sha256": "b10505af1b48e29bc98b9a6b33cec4f235b1d947d294ce00e1c16abd1f319c59",
+      "selection_sha256": "d8bf1213d10d17c346a80402ebeb941298ab79acbefa99ce31533a1f41913e1f"
+    },
+    "downloader": {
+      "blob_sha": "670701119c1473c68ebc042e3be5e3a9679f2258",
+      "bytes": 2102,
+      "note": "Writes source.json in canonical JSON. The archived MODEL_SOURCE file is semantic source, not an assumed raw modeldir source.json pin."
+    },
+    "training_source": {
+      "blob_sha": "f3d971516a966c0edd5c3870353d83f01e52b793",
+      "bytes": 9757
+    },
+    "router_source": {
+      "blob_sha": "c29103b3c3897c8f1e80b4d63dad48f1b04f862d",
+      "bytes": 16676
+    },
+    "training_language_source": {
+      "blob_sha": "afa3b69258f0d3f2710c04774569659df18939be",
+      "bytes": 25133,
+      "review_scope": "Corpus/split and negative-group functions; not a claim to independently semantically audit every prose template."
+    }
+  },
+  "original_owner7": {
+    "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "actual_commit": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
+    "result_blob": "86c77fc3ec3153aecc2c5c7259f732e93379497d",
+    "result_bytes": 6776,
+    "result_sha256": "546991e69f86eada0cacdccb4da703a49ac57c61b10af40ed655da2a5ac49e87",
+    "original_runtime_15": {
+      "schema": "hepta.minilm.original-owner7-runtime.v1",
+      "actual_commit": "5dcdc3a2695f03572fd4bc51749ad7dd140c5674",
+      "review_blob": "9be70a8ea4bbfa0768a454fd3b336c8076a6acc5",
+      "files": {
+        "/usr/bin/python3.14": {
+          "bytes": 7477160,
+          "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+        },
+        "/usr/lib/python3.14/ctypes/__init__.py": {
+          "bytes": 22131,
+          "sha256": "72f2df568380c275a5596944810953124ff2ee8d678c5f8ddcf50f0f77577eb3"
+        },
+        "/usr/lib/python3.14/ctypes/__pycache__/__init__.cpython-314.pyc": {
+          "bytes": 29676,
+          "sha256": "b0b49fd3c48612589ff84787d59f4090dbb20b84b5c4c0df62e4366e5d41743f"
+        },
+        "/usr/lib/python3.14/ctypes/__pycache__/_endian.cpython-314.pyc": {
+          "bytes": 3682,
+          "sha256": "15e316e88328b69fe626d5f7c94b865f3b509503c6d9a060bd5465590c92879f"
+        },
+        "/usr/lib/python3.14/ctypes/_endian.py": {
+          "bytes": 2557,
+          "sha256": "499773a028a41ee18153fedfe0a00a26efb2a650f568b9bc17e2f3a914a23468"
+        },
+        "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so": {
+          "bytes": 158368,
+          "sha256": "140e837f2bc9344f3a98dea90e8bdf6f208370e45f3eccbac759c59e59d4d045"
+        },
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so": {
+          "bytes": 64448,
+          "sha256": "f57bc22cc1b6f3b48c43778634af1a7e79c5ae0632350fa5144d050c7848112c"
+        },
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+          "bytes": 254864,
+          "sha256": "762c680e5d2f5c391602b431e5b6c5ee79ee360bf98b86fdc72863da6e98e0dc"
+        },
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+          "bytes": 2190608,
+          "sha256": "74e5624e4c170ab0583b76f7dd2ccbb84a97abdfbb3aeccd8b20780d2fcbfbfa"
+        },
+        "/usr/lib/x86_64-linux-gnu/libcrypto.so.3": {
+          "bytes": 6390624,
+          "sha256": "d4e13113857c082b6b514a32e32e88eb160a4cfb654478f3fcb2078db8cc2622"
+        },
+        "/usr/lib/x86_64-linux-gnu/libexpat.so.1.11.2": {
+          "bytes": 190808,
+          "sha256": "3f225244a92a283a88c531607a7c58599334bee937f94de1b66c95683d92b908"
+        },
+        "/usr/lib/x86_64-linux-gnu/libffi.so.8.2.0": {
+          "bytes": 64184,
+          "sha256": "1a0dc86f787f73e025a6e521056360afcbe70f2a82cd808132fefc2b4ee95daa"
+        },
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+          "bytes": 1198376,
+          "sha256": "9f9e1940647ef9b9fca3c1f683ca26757244faf8010232493d45b4cecbad3a08"
+        },
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": {
+          "bytes": 121272,
+          "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de"
+        },
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7": {
+          "bytes": 796824,
+          "sha256": "c10ce8c1a4417fc10e1b7ac4fa1d6df16da13335f5d613d17a60253b106252a9"
+        }
+      },
+      "scope": "15 originally qualified Owner7 critical objects; current before/after re-read required, not a claim to contain the entire ORT runtime"
+    }
+  },
+  "original_dependencies": {
+    "index": "418fb45c4fd59b6b1c9915b547a194fc0daaeffc",
+    "accepted_unit29_commit": "3ab66ce49fce3ad8085eea7074eb9ecaf5b4af8d",
+    "source_base": "70d18433fd973274b3a679f0824e3dc73fff5df7",
+    "dependency_blob": "5c665c300ea8d1400d1d75b9209ad2bb4d532a69",
+    "source_mode": "Whole joined worker-host crate + original workspace dependency graph; not PEN/Agentd reduced lock"
+  },
+  "actual_compiler_reference": {
+    "blob_sha": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+    "bytes": 64682,
+    "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+    "path": "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json",
+    "current_status": null,
+    "rule": "Reference only; a current full snapshot and Root-selected actual pin are required."
+  },
+  "current_numeric_binding": null,
+  "no_host_reads_or_new_execution": true
+}
