@@ -66,3 +66,229 @@
     "environment": "functions V8 pure JavaScript, Root only after source review",
     "root_invocations": 1,
     "source_loading": "Function(kernelSource+'\\nreturn finiteSamplingAdmissionV1;')(); Function(caseSource+'\\nreturn runFiniteSamplingAdmissionFixedV1;')()",
+    "single_call": "runFiniteSamplingAdmissionFixedV1(finiteSamplingAdmissionV1, fixedInputsRaw)",
+    "kernel_calls": 11,
+    "no_other_work": [
+      "imports",
+      "tools",
+      "I/O",
+      "clock",
+      "random sampling",
+      "exp",
+      "log",
+      "sqrt",
+      "models",
+      "H",
+      "host commands",
+      "ref mutation"
+    ],
+    "measurement": "No hard wall-time guarantee. If Root observes elapsed time, distinguish that observation from a timer/cap."
+  },
+  "frozen_inputs": {
+    "complete_file": {
+      "name": "FIXED_INPUTS.json",
+      "blob": "44a9223ded0715309c430503bf30b682a5ba4fcc",
+      "bytes": 101445,
+      "sha256": "9043572a289b016e13aece383347a4c23666cb4b21c235c70351c4279e9ec594",
+      "lines": 2794,
+      "readback_equal": true
+    },
+    "raw_inputs_ASCII": true,
+    "per_input_pins": [
+      {
+        "id": "C01",
+        "bytes": 2792,
+        "sha256": "11661fa354aa96267b4ca2ab43c0e1b1959286a760b7c065cbbed769ee447cfa",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": true,
+        "expected_error": null
+      },
+      {
+        "id": "C02",
+        "bytes": 2792,
+        "sha256": "7196a9a13ad6db137fe00e343c0abc17ed6e204355dd00fa6dc982592a1e03ec",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "ConfidenceSampleSize"
+      },
+      {
+        "id": "C03",
+        "bytes": 2792,
+        "sha256": "9ac86e65991f016976d407ccd045e2ab487f7fa4b5d6a3925c47d608e6519f25",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "PathBudget"
+      },
+      {
+        "id": "C04",
+        "bytes": 2793,
+        "sha256": "184ab747b17a72b8268785db1cc38d80238b3d8ea22d94bde00fa49db826d12f",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "ConditionalRisk"
+      },
+      {
+        "id": "C05",
+        "bytes": 2793,
+        "sha256": "57d798347c143e7af0306219e7d623017de46ad65bb10d8dff869da60b5594a2",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": true,
+        "expected_error": null
+      },
+      {
+        "id": "C06",
+        "bytes": 2794,
+        "sha256": "03c6c7d1cb3a93582dc062150b92af5e324bddee9006dadd5541180c6ccc88a6",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "FullCoverageRequired"
+      },
+      {
+        "id": "C07",
+        "bytes": 2793,
+        "sha256": "9a5510708f6559750f4cc4693ddc1ed3a1395e1ece448a4503ba1a8cb6bd3f04",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "AliasDefect"
+      },
+      {
+        "id": "C08",
+        "bytes": 2768,
+        "sha256": "0b0a3f081c3b33bef2374fd3f1641619d74db8e32b55a97dc0a7853dfbbc25f9",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "CountsAtomSet"
+      },
+      {
+        "id": "C09",
+        "bytes": 2793,
+        "sha256": "d5935a753c4a736e70c010ecf7bd2c0f556af5aae611501a82f89287f8f6d1b8",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "ConfidenceAllocation"
+      },
+      {
+        "id": "C10",
+        "bytes": 2796,
+        "sha256": "1e655a79240c6bb0e566b2dd8602bf2aadcb119787e2c85329017c17440392e8",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "GainNotStrict"
+      },
+      {
+        "id": "C11",
+        "bytes": 2792,
+        "sha256": "e0afb1b625cb9fb64cd781fd9d1155f061b1eb90ab59a7677784a0c00dbe26e5",
+        "lines": 1,
+        "parsed_schema": "hepta.finite-sampling.admission.input.v1",
+        "expected_accepted": false,
+        "expected_error": "NonAdjacentRank"
+      }
+    ],
+    "count_origin": "Deliberately specified count tables, not observations.",
+    "expected_semantic_output": "Each complete mathematical/result/first-error/row-prefix object is frozen in FIXED_INPUTS.json.",
+    "structural_expected": "Exact parses/rows/counts/atoms/rank totals and each per-case structural count are frozen.",
+    "low_level_expected": "All integer/rational/gcd/comparison/export/check counts must be preserved and within the exact source caps. They are not prefilled as observed values."
+  },
+  "expected_results": {
+    "cases": 11,
+    "accepted": 2,
+    "designated_rejected": 9,
+    "all_returned_normally_from_kernel": 11,
+    "structural_totals": {
+      "parses": 11,
+      "rows_entered": 22,
+      "rows_completed": 16,
+      "counts_checked": 63,
+      "atoms_checked": 57,
+      "rank_steps": 6
+    },
+    "normal_harness_serializations": 47,
+    "oracle_notes": [
+      "C02 checks the chosen conservative rational S7 profile; n986 is not claimed to be a statistically necessary global minimum.",
+      "C03 retains the zero-count failing atom and its required5/available4 budget witness.",
+      "C04 exact conditional risk upper is1/64 and rejects; C05 upper is0 and passes the non-strict risk gate.",
+      "C07 the alias consistency gate is necessary only; passing does not itself prove a true uniform representation bound.",
+      "C10 retains the complete composition with gain0 before returning a strict-gain rejection.",
+      "C11 rejects the explicit skip edge before layerwise composition."
+    ]
+  },
+  "budgets": {
+    "kernel_caps": {
+      "input_chars": 32768,
+      "rows": 8,
+      "atoms": 8,
+      "horizon": 4,
+      "decimal_chars": 40,
+      "bits": 128,
+      "gcd_steps_per_call": 256,
+      "parses": 1,
+      "checks": 10000,
+      "integer_ops": 50000,
+      "rational_ops": 12000,
+      "gcd_steps": 30000,
+      "comparisons": 12000,
+      "exports": 8192,
+      "rows_entered": 8,
+      "rows_completed": 8,
+      "counts_checked": 64,
+      "atoms_checked": 64,
+      "rank_steps": 4
+    },
+    "wrapper_caps": {
+      "input_chars": 131072,
+      "cases": 11,
+      "checks": 2048,
+      "kernel_calls": 11,
+      "json_serializations": 48,
+      "per_case_semantic_chars": 32768,
+      "report_chars": 262144
+    },
+    "integers": "at most128 stored magnitude bits; checked intermediate arithmetic, with a product of two valid operands at most256 temporary bits; raw decimal parse at most40 characters",
+    "rational": "positive denominator, exact gcd normalization, canonical input encoding, overflow or work cap rejects",
+    "bounded_structure": "Object/array traversal is bounded by parsed input size and explicit row/atom/rank limits.",
+    "counters": "Semantic operation counters, not native instruction count or physical time/cost.",
+    "report_cap": "A completion admission gate, not failure-prefix truncation; the function has no I/O.",
+    "independent_caps": "They may reject before all dimension maxima are simultaneously exercised. No automatic expansion or retry."
+  },
+  "failure_protocol": {
+    "kernel": "first_error plus false complete/accepted; preserve completed rows, current partially computed row, confidence/composition when already built, work and refused reservation",
+    "last_complete_assignment": "only after the final counted arithmetic/export/gain checks",
+    "harness": "push case record and retain actual immediately on return; stop on first unexpected semantic/structural/cap difference; preserve earlier cases",
+    "expected_rejects": "count as fixed-case pass only when every frozen semantic prefix and expected work structure matches",
+    "rerun": "not authorized by this plan",
+    "no_empirical_claim": "accepted=true is conditional arithmetic admission; sampling_hypotheses_verified and protected_runtime_identity_verified remain false"
+  },
+  "HIA_translation": {
+    "source_only": true,
+    "requires_later": [
+      "actual typed ABI",
+      "bounded checked integer/rational lowering",
+      "matching rejection and work-prefix semantics",
+      "native parity against these exact inputs",
+      "separate source/object/ELF identity"
+    ],
+    "currently_claimed_native_HIA": false,
+    "currently_claimed_iid_sampler": false,
+    "currently_claimed_full_runtime_control": false
+  },
+  "actual": {
+    "root_invocation": null,
+    "result_blob": null,
+    "result_bytes": null,
+    "result_sha256": null,
+    "passed": null,
+    "observed_work": null,
+    "normal_publication": null
+  }
+}
