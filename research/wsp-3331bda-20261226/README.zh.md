@@ -15,6 +15,10 @@
 
 J 采用本仓 E6 有限任务定义，等于平均净回报减去 0.25 倍混合损失 CVaR95，再减去 0.01 倍平均合同调用数。原始回报已经计入模拟路径收费。全分支守卫会增加前向成本，预算敏感时应计入实际 CPU、延迟和验证时间。这里没有把 J 解释为完整 NDU 全局最优或资产收益率。
 
+## GPT 能从权重中识别什么
+
+[96 例隐藏损伤实验与精度消融](circuit_e6/README.zh.md)分别让三个 GPT 编程 Agent 只看参数、补充 32 个动作标签或补充 32 个连续参考输出。针对 64 个单错，前两种程序各定位两处，均未精确复原参数。连续参考程序恢复 64 处。在新批次用 FP16 参考时，基于舍入区间主动挑选探针可恢复 31/64，固定随机追加为 8/64。剩余 33 例在全部 160 个可查询输入上都有不同修复给出相同观测。测试针对已知错误家族，不能把这些数字当作一般 GPT 在未受损模型上的能力增益。
+
 ## 参数能够解释多少差距
 
 **风险目标有时奖励放弃。** 在[有限状态图与混合 CVaR 证书](risk_e6/README.zh.md)的 64 个压力世界中，全部立即 STOP 即可得到最优 J=−0.01。若应用要求完成，停止不能充当有效提交。只比较 J 会错误奖励这类候选。
@@ -68,6 +72,7 @@ python3 -B -m unittest discover -s reproduction
 python3 -B -m unittest discover -s static_e6
 python3 -B -m unittest discover -s transfer_e6
 python3 -B -m unittest discover -s operator_e6
+python3 -B -m unittest discover -s circuit_e6
 python3 -B risk_e6/tests.py
 python3 -B risk_e6/check.py
 python3 -B service_e6/tests.py
