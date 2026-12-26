@@ -1,0 +1,105 @@
+{
+  "schema": "hia.exp-fee-bridge.legacy-source-bindings.v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "6b223bc3257f31cdfbd5a94c29ea2d3e53337ea8",
+  "prefix": "experiments/multimodal_output_portfolio/hia_general_gate_isolated_20261225/metadata_job_revision_r2",
+  "copied_unchanged": [
+    {
+      "name": "admission.py",
+      "bytes": 8290,
+      "sha256": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491",
+      "expected": "0bf06a5be6d7a78fd8399518449e418d60e5dbccb14857843c99184dab985491",
+      "match": true
+    },
+    {
+      "name": "retention.py",
+      "bytes": 3529,
+      "sha256": "d0a3dfb8cdc77e72381177f54c345343e83826a1c42e0f8c6b419e0f26f77531",
+      "expected": "d0a3dfb8cdc77e72381177f54c345343e83826a1c42e0f8c6b419e0f26f77531",
+      "match": true
+    },
+    {
+      "name": "runtime_job_identity.py",
+      "bytes": 2016,
+      "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689",
+      "expected": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689",
+      "match": true
+    },
+    {
+      "name": "artifact_checks.py",
+      "bytes": 7676,
+      "sha256": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919",
+      "expected": "f4f8f93408d31447303cc536f8904a8072127785962814e6c7592bb7b7a35919",
+      "match": true
+    },
+    {
+      "name": "native_checks.py",
+      "bytes": 5724,
+      "sha256": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc",
+      "expected": "798ded8a3f1b59be249f8668a2869ced5647605ecf382a0d873fde131cd7dccc",
+      "match": true
+    },
+    {
+      "name": "probe_sources.py",
+      "bytes": 2858,
+      "sha256": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54",
+      "expected": "0afa18d8b6a88b48b3e4e2f18f306aa301d3997e911bcb20f4f216441f36ac54",
+      "match": true
+    },
+    {
+      "name": "qualification_cases.py",
+      "bytes": 3915,
+      "sha256": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5",
+      "expected": "3063f0c9b29959ad12e7fbe596c26a1e82107b257d5af79d99fb536b37ea42b5",
+      "match": true
+    },
+    {
+      "name": "mutations.py",
+      "bytes": 2835,
+      "sha256": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565",
+      "expected": "9a2f4eb98613c63aa07a2e3bf7d0f884dc588c4ba8ce31d2947ca598624c9565",
+      "match": true
+    },
+    {
+      "name": "overlay/hepta/hia_safe_core.py",
+      "bytes": 60220,
+      "sha256": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c",
+      "expected": "ed51279c3a894ab8d426fa33a36966770f696652358df2f10a8f0caa59b1e17c",
+      "match": true
+    },
+    {
+      "name": "overlay/hepta/hia_safe_core_x64.py",
+      "bytes": 28809,
+      "sha256": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303",
+      "expected": "7daf8c6f29ee80719b90c21dad6ecb02e0a915e18db9b95dce5629b0124c2303",
+      "match": true
+    }
+  ],
+  "original_outer": {
+    "name": "execute_once.py",
+    "bytes": 12147,
+    "sha256": "3d8374079a3e2e2a1c4cc2d6bfb6fbc4fd783dc720e29e73c958dbd34f6eedbd",
+    "new_adapter": "execute_bridge_once.py"
+  },
+  "original_child": {
+    "name": "run_qualification.py",
+    "bytes": 7550,
+    "sha256": "9e128db02b9fe9260dae09e5d336d2e5399e1d0269ee000b7b3d7ed04f9b1fa9",
+    "new_adapter": "run_bridge_qualification.py"
+  },
+  "original_environment": {
+    "file": "ORIGINAL_ENVIRONMENT_LOCK.json",
+    "bytes": 1701,
+    "sha256": "226da12021e4c1fd37bb9191d5530935bb6df0c5bb2390a771f3273fd2b3495f",
+    "source_path": "actual_environment_v1/ENVIRONMENT_LOCK.json",
+    "bytes_unchanged": true
+  },
+  "original_snapshot_materialization": "All base efc259 tracked blobs; no packaged production runtime or native owner",
+  "original_matrix_functions_not_called": [
+    "build_positives",
+    "check_refusals",
+    "check_mutants",
+    "run_native",
+    "check_host_refusals"
+  ]
+}

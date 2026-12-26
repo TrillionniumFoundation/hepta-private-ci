@@ -1,0 +1,98 @@
+{
+  "schema": "hia.exp-fee-bridge.revision.v2",
+  "predecessor_packet": "2058370a7d9030721af097b1528b33890309a006",
+  "predecessor_manifest": "cb0874d8a61c3f5e23d6f1dec8d0ad0b586d5dbddddd1e2103c40f75f0c01a9c",
+  "prior_handoff": "6256cc0069b11ec4f02e3bfcd7ddf7a4e1fae254",
+  "prior_peer_review": "603fe96ca2069ee474b1be9c68f787b454fe1370",
+  "prior_status": "source-only HOLD, never executed",
+  "resolved_source_finding": {
+    "finding": "save checked deadline before preserving a completed exp/return",
+    "fix": "remove only check() inside save; keep computation/start checks and preserve full current prefix first",
+    "old_sha256": "e3404a44e31c20a208abd757e5142c187a5886c589421ab87454a09951b81e66",
+    "new_sha256": "29a4252ec39d5cdf69210bd90ef66c15218daebc6c0d018701c96e3910b0d2d1",
+    "exact_patch": "--- v1/qualify_bridge_host.py\n+++ v2/qualify_bridge_host.py\n@@ -25,7 +25,7 @@\n     rows = []\n     def save(value):\n         try:\n-            check()\n+            # Capture a returned value before any next deadline check.\n             detached = clone(value)\n             if canonical_bytes(detached) != canonical_bytes(value):\n                 raise ValueError(\"Exact record clone differs\")\n",
+    "new_regression_science_added": 0,
+    "host50_and_native28_changed": false
+  },
+  "root_scope_revision": "New isolated one-program fresh5 proof and28 clean native calls through the original loader; no historical-receipt-only loading",
+  "environment_use": "Original actual lock unchanged and revalidated; new source association is explicit rather than editing old lock",
+  "unchanged_math_and_source": [
+    {
+      "path": "bridge_exact_records.py",
+      "bytes": 4848,
+      "sha256": "9f424686e995b5e64db9c33cabe9233fd6a9b685ac5fd8ebb27a3c573e03a048"
+    },
+    {
+      "path": "fee_budget_bridge.py",
+      "bytes": 7302,
+      "sha256": "d07cc28125190b7f2ccbeb560f74ebd74594ad77abb207a630a83878e3f7d1cd"
+    },
+    {
+      "path": "bridge_compare.py",
+      "bytes": 3460,
+      "sha256": "192c037d675cdcbe23a82564960186e59ab037cb304f244b4f1328af66339a17"
+    },
+    {
+      "path": "bridge_cases.py",
+      "bytes": 1993,
+      "sha256": "6ade9e48c66ac3cb8f13f22d54bc91d21747dd8c2f073e85e10610d4c9d88b0d"
+    },
+    {
+      "path": "image_coordinate_exact_gate.py",
+      "bytes": 9022,
+      "sha256": "fb3a6d96f17f70dcc4cebff8d25b621261ec249096cc4ed7822ebce8fd7cfa8e"
+    },
+    {
+      "path": "gate_reference.py",
+      "bytes": 5280,
+      "sha256": "2ba3ff74812c9091c7f194947e58811729301ca9e8d25945e4122dd671071c0a"
+    },
+    {
+      "path": "risk_budget_general.hia",
+      "bytes": 2343,
+      "sha256": "91713e5682eff82718ce9b49af450eb49eceeef0148831fab64fa23a86d59611"
+    },
+    {
+      "path": "ORIGINAL_GATE_PROOF.json",
+      "bytes": 19178,
+      "sha256": "6a6ad9d37f30563f573c2ec932100982db69c49b55e57686fd3409d6266d7d1c"
+    },
+    {
+      "path": "ORIGINAL_GATE_SOURCE_MANIFEST.json",
+      "bytes": 3995,
+      "sha256": "55535f4f1e96978857ab48f4ba37fe5c5da54e9214b84b013ddbc5c1e6c1f188"
+    },
+    {
+      "path": "ORIGINAL_GATE_RESULT.json",
+      "bytes": 1829,
+      "sha256": "fd1222ede2fd1a4bf44077b7c537f9dfa5d209f3bfc26849be2ca150ca560ecf"
+    },
+    {
+      "path": "ORIGINAL_GATE_ROOT_READBACK.json",
+      "bytes": 3762,
+      "sha256": "eb86b7058a2feb87a0340bc67212baac73b0e2cfd17f1d0067065ff265e218bc"
+    },
+    {
+      "path": "PROVENANCE.json",
+      "bytes": 8354,
+      "sha256": "999a4044905debd5af92f74ce9a299a624807868120c179179ab6893cc080e9b"
+    },
+    {
+      "path": "PURE18_SUCCESS_BINDING.json",
+      "bytes": 9497,
+      "sha256": "e76f10755052b2da053da5fed63e2e87a749fc7f4fe472699f7663b0eba04ae2"
+    }
+  ],
+  "current_execution": {
+    "ast": 0,
+    "imports": 0,
+    "host50": 0,
+    "exp": 0,
+    "compile": 0,
+    "smt": 0,
+    "native": 0,
+    "model": 0,
+    "bank": 0,
+    "rog": 0
+  }
+}
