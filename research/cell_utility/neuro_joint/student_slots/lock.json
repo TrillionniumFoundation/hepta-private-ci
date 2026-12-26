@@ -1,0 +1,138 @@
+{
+  "development": {
+    "data": "fbac1fe1657641f4f1f319975ccff20b325b5a776af083fa684bac4a76624dc2",
+    "gate": {
+      "checks": {
+        "absent": true,
+        "complete": true,
+        "improvement": true,
+        "parameters": true,
+        "protected": true,
+        "refused": true,
+        "risk": true
+      },
+      "passed": true
+    },
+    "metrics": "a3f2393b8b1fe08a8272ae90fa97f8228c709da09e1fa1b2a1db6cc8b0b73551",
+    "n": 32
+  },
+  "fit": {
+    "added": 5,
+    "after": {
+      "0": 33,
+      "1": 33,
+      "2": 33,
+      "5": 14,
+      "6": 14,
+      "7": 9
+    },
+    "before": {
+      "0": {
+        "email": "contact.mail"
+      },
+      "1": {
+        "first_name": "contact.given",
+        "last_name": null,
+        "zip": "contact.postcode"
+      },
+      "2": {
+        "order_id": "request.reference"
+      },
+      "5": {
+        "order_id": "request.reference",
+        "reason": "request.why"
+      },
+      "6": {
+        "address1": "new.address1",
+        "address2": "new.address2",
+        "city": "new.city",
+        "country": null,
+        "order_id": "request.reference",
+        "state": "new.state",
+        "zip": "new.zip"
+      },
+      "7": {
+        "item_ids": "receipt.entries",
+        "order_id": "request.reference",
+        "payment_method_id": "receipt.tender"
+      }
+    },
+    "example_count": 131,
+    "initial": {
+      "0": 32,
+      "1": 32,
+      "2": 32,
+      "5": 13,
+      "6": 13,
+      "7": 9
+    },
+    "selectors": {
+      "0": {
+        "email": "contact.mail"
+      },
+      "1": {
+        "first_name": "contact.given",
+        "last_name": "contact.family",
+        "zip": "contact.postcode"
+      },
+      "2": {
+        "order_id": "request.reference"
+      },
+      "5": {
+        "order_id": "request.reference",
+        "reason": "request.why"
+      },
+      "6": {
+        "address1": "new.address1",
+        "address2": "new.address2",
+        "city": "new.city",
+        "country": "new.country",
+        "order_id": "request.reference",
+        "state": "new.state",
+        "zip": "new.zip"
+      },
+      "7": {
+        "item_ids": "receipt.entries",
+        "order_id": "request.reference",
+        "payment_method_id": "receipt.tender"
+      }
+    },
+    "withdrawal": true
+  },
+  "modes": [
+    "normal",
+    "dual",
+    "conflict",
+    "ambiguous",
+    "foreign",
+    "missing",
+    "contradiction"
+  ],
+  "n": 512,
+  "policies": [
+    "learned",
+    "ambiguous_fit",
+    "no_write_args",
+    "fixed",
+    "reference"
+  ],
+  "proof": {
+    "cases": 80,
+    "digest": "08f1b8b167befcd993afdbc0c92792f92eaffe33602453ab84ee574c64803c3b",
+    "violations": 0,
+    "worst": "1/50"
+  },
+  "sources": {
+    "../student_fresh/lock.json": "3cc1d6753386b9918943b7879301fa42e9958f6ff330e899053c12c3ff03ee82",
+    "../student_fresh/seed.txt": "41938a6becdc60ac130ddcd45342c69de1270a959cc5c982c43422a5e099242c",
+    "INTERVENTION.md": "453dd7b1bac0f8e4382a849abcc57ef64190ee630c3990fb97a1747a537f3d49",
+    "PLAN.md": "f24b77a70ac6e4fc758f492d4f8b68ffe9cc9007a3fa1422f02f4006cd19b0b9",
+    "device.py": "09b6b05a147cdda125c89dfa3ddc37276705581877716340d1de7b9eb8bc57c0",
+    "freeze.py": "d341113f4d7aa5b4b17f312fea07a3bac74364d046187ad9ecf6e9a25c3e3a04",
+    "learner.py": "5b1050239cfe6954fdd4dd3c7d49e97e5d5b96e032827d79f50dd30e42ade7e0",
+    "live.py": "8ef829c1559ebb088043b63c2dd0c387ddb301c5ab7252ab858b76205a522298",
+    "panel.py": "2e613954f17f372fc9f9eeb30a23201742f46320d1cf24ad9999bd679142f111",
+    "study.py": "d07e1b5b555ba1b837661edf40271a1b65b8a07ca9acf0c47d7df751fe86a836",
+    "test_frozen.py": "d8e0052e76927e4137716b23a2d92f02e20b2501bcb89e133fb66fd44a5f4939"
+  }
+}
