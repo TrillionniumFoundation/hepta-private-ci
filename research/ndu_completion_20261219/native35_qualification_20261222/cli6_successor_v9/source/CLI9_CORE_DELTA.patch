@@ -32,3 +32,285 @@
  }
  RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
                   "native35_proc.py", "owned_command.py", "SOURCE_TARGET_MAP.json",
+-                 "SOURCE_CANDIDATES.json", "TEST_PLAN.json", "native_cli6.py"}
++                 "SOURCE_CANDIDATES.json", "TEST_PLAN.json", "native_cli6.py",
++                 "cli9_binding.py", "OWNER_QUALIFICATION.json"}
+ OLD_MODULES = ("byte_inputs", "build_profile", "worker_checks", "worker_inputs", "cargo_disk")
+-NEW_MODULES = ("owned_command", "native35_install", "native35_tests", "native35_disk", "native35_proc", "native_cli6")
++NEW_MODULES = ("owned_command", "native35_install", "native35_tests", "native35_disk", "native35_proc", "native_cli6", "cli9_binding")
+ START = time.monotonic()
+ STAGE = sys.argv[2] if len(sys.argv) == 7 and sys.argv[1] == "--stage" else ""
+ WORK = START + (1680 if STAGE == "unit29" else 540)
+ FINAL = START + (1760 if STAGE == "unit29" else 580)
+ OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
+-AUTH_PATH = ROOT / "transport_cli6_v8" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_cli6_v9" / ("AUTH." + STAGE + ".json")
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ BOOT_SEEN = {}
+ META_WRITTEN = 0
+ OUTPUT_CREATED = False
+ LAST_RESULT = None
+-bio = checks = build_profile = inputs = install = tests = disk = proc = cli = None
++bio = checks = build_profile = inputs = install = tests = disk = proc = cli = binding = None
+ def need(ok, rule):
+     if not ok:
+         raise RuntimeError(rule)
+@@ -781,7 +784,7 @@
+         "bootstrap_reads": 32}
+ 
+ def main():
+-    global bio, checks, build_profile, inputs, install, tests, disk, proc, cli, OUTPUT_CREATED, LAST_RESULT
++    global bio, checks, build_profile, inputs, install, tests, disk, proc, cli, binding, OUTPUT_CREATED, LAST_RESULT
+     need(STAGE == "cli6", "CLI6_only_no_Cargo_no_overlay_stage")
+     OUTPUT.mkdir(mode=0o700)
+     OUTPUT_CREATED = True
+@@ -798,10 +801,12 @@
+         "disk_policy": "hepta.native35.remaining-growth-free-reserve.v1", "Owner_successor_pin": None,
+         "CLI_successor": "hepta.native35.cli6-short-tmp-exact.v1", "retained_cli6_v5": None,
+         "short_tmp": None, "retained_cli6_v6": None, "cache_recovery": None,
+-        "retained_cli6_v7": None, "artifact_recovery": None}
++        "retained_cli6_v7": None, "artifact_recovery": None,
++        "retained_cli6_v8": {"admitted": False, "files_read": []},
++        "Owner_qualification": {"admitted": False, "files_read": []}, "Owner_runtime": None}
+     LAST_RESULT = result
+     expected_inputs, before_raw = dict(EXTERNAL), {}
+-    expected_profile = freeze = authority = cache_manifest = current_tree = meter = None
++    expected_profile = freeze = authority = cache_manifest = current_tree = meter = owner_proof = None
+     phase = None
+     def evidence(path, pin):
+         need(type(pin) is dict and set(pin) == {"bytes", "sha256"} and
+@@ -828,6 +833,7 @@
+                  "target": str(TARGET), "cache": str(CACHE), "short_tmp": str(SHORT_TMP),
+                  "retained_short_tmp": str(RETAINED_SHORT_TMP),
+                  "retained_cli7_short_tmp": str(RETAINED_CLI7_SHORT_TMP),
++                  "retained_cli8_short_tmp": str(RETAINED_CLI8_SHORT_TMP),
+                  "artifact_recovery_output": str(RECOVERY_OUTPUT)}
+         paths = {**roots, "output_root": str(OUTPUT), "authority": str(AUTH_PATH)}
+         parents = {name: EXTERNAL[str(path / "RESULT.json")] for name, path in
+@@ -837,7 +843,7 @@
+              freeze["roots"] == roots and freeze["external_files"] == EXTERNAL and
+              set(freeze["files"]) == RUNTIME_NAMES, "complete_fixed_native_source_closure")
+         need(set(authority) == {"schema", "approved", "source_freeze_sha256", "stage", "paths",
+-             "parents", "unit29", "cache_recovery", "artifact_recovery",
++             "parents", "unit29", "cache_recovery", "artifact_recovery", "owner_qualification",
+              "Cargo_allowed", "source_overlay_allowed", "limits"} and
+              authority["schema"] == "hepta.native35.cli6-single-process-authority.v1" and authority["approved"] is True and
+              authority["source_freeze_sha256"] == sys.argv[4] and authority["stage"] == STAGE and
+@@ -846,8 +852,19 @@
+              authority["source_overlay_allowed"] is (STAGE == "unit29") and
+              authority["limits"] == limits(), "exact_native35_authority")
+         need(Path(__file__).resolve() == SOURCE / "run_native35.py", "fixed_entry_location")
+-        for name, pin in freeze["files"].items():
+-            boot_read(SOURCE / name, pin)
++        boot_payloads = {name: boot_read(SOURCE / name, pin) for name, pin in freeze["files"].items()}
++        owner_proof = json.loads(boot_payloads["OWNER_QUALIFICATION.json"])
++        need(owner_proof["schema"] == "hepta.native35.cli9-qualified-owner-evidence.v1" and
++             authority["owner_qualification"] == {k: owner_proof["qualification"][k]
++                 for k in ("result", "H", "publication_commit", "root_review_pin")},
++             "Root_approved_same_actual_qualified_owner")
++        closed_h(owner_proof["qualification"]["H"])
++        runtime_pins = {row["path"]: {"bytes": row["size"], "sha256": row["sha256"]}
++                        for row in owner_proof["runtime_files"]}
++        need(len(runtime_pins) == 15 and len(owner_proof["before_import_paths"]) == 6,
++             "fifteen_actual_runtime_pins_six_new_import_inputs")
++        for path in owner_proof["before_import_paths"]:
++            boot_read(Path(path), runtime_pins[path])
+         for name in OLD_MODULES:
+             boot_read(OLD_SOURCE / (name + ".py"), EXTERNAL[str(OLD_SOURCE / (name + ".py"))])
+         sys.path[:0] = [str(SOURCE), str(OLD_SOURCE)]
+@@ -859,6 +876,7 @@
+         bio, checks, build_profile = loaded["byte_inputs"], loaded["worker_checks"], loaded["build_profile"]
+         inputs, install, tests = loaded["worker_inputs"], loaded["native35_install"], loaded["native35_tests"]
+         disk, proc, cli = loaded["native35_disk"], loaded["native35_proc"], loaded["native_cli6"]
++        binding = loaded["cli9_binding"]
+         need(checks.run is loaded["owned_command"].run and
+              disk.FREE_RESERVE == 2 * 1024 ** 3 and disk.FREE_INTERVAL_NS == 1000000000 and
+              disk.FREE_SAMPLE_CAP == 4096 and disk.SHORT_TMP_ROOT == SHORT_TMP == cli.SHORT_TMP and
+@@ -869,8 +887,10 @@
+              disk.RETAINED_ROOTS["retained_cli6_v6_short_tmp"] == RETAINED_SHORT_TMP and
+              disk.RETAINED_CLI7_SHORT_ROOT == RETAINED_CLI7_SHORT_TMP and
+              disk.RETAINED_ROOTS["retained_cli6_v7_short_tmp"] == RETAINED_CLI7_SHORT_TMP and
+-             len(disk.RETAINED_ROOTS) == 20 and len(disk.ACTIVE_ROOTS) == 3,
+-             "exact_twenty_four_counted_roots")
++             disk.RETAINED_CLI8_SHORT_ROOT == RETAINED_CLI8_SHORT_TMP and
++             disk.RETAINED_ROOTS["retained_cli6_v8_short_tmp"] == RETAINED_CLI8_SHORT_TMP and
++             len(disk.RETAINED_ROOTS) == 21 and len(disk.ACTIVE_ROOTS) == 3,
++             "exact_twenty_five_counted_roots")
+         result["Owner_successor_pin"] = freeze["files"]["owned_command.py"]
+         need(bio.SOURCE == OLD_SOURCE and inputs.TREE == TREE and inputs.CACHE == CACHE and
+              disk.RUN_ROOT == ROOT and install.FAILED_OUTPUT == FAILED_OUTPUT and
+@@ -881,6 +901,11 @@
+         result["source_before"] = dict(BOOT_SEEN)
+         for path, pin in EXTERNAL.items():
+             evidence(Path(path), pin)
++        binding.qualification(owner_proof, result["Owner_qualification"], evidence,
++                              result["Owner_successor_pin"])
++        result["Owner_runtime"] = {}
++        binding.runtime_before(owner_proof, result["Owner_runtime"], evidence)
++        result["Owner_runtime"]["mapping_before"] = binding.runtime_mapping(owner_proof, WORK)
+         expected_profile = json.loads(before_raw[str(PROFILE)])
+         parent, old_artifacts, cache_manifest = saved_parents(before_raw, expected_profile)
+         result["parents"] = {"pins": parents, "old_v16_passed": False,
+@@ -895,10 +920,13 @@
+         proc.UNITS += ("hepta-runtime-job-1a2af8d6cf7-d253-2a541.service",)
+         proc.ROOTS += (FAILED_OUTPUT, FAILED_CLI_OUTPUT, CACHE_FAILURE_OUTPUT,
+                        ARTIFACT_FAILURE_OUTPUT, RECOVERY_OUTPUT, RETAINED_SHORT_TMP,
+-                       RETAINED_CLI7_SHORT_TMP, SHORT_TMP)
++                        RETAINED_CLI7_SHORT_TMP, RETAINED_CLI8_OUTPUT, RETAINED_CLI8_SHORT_TMP,
++                        Path(owner_proof["qualification"]["output"]), SHORT_TMP)
+         proc.UNITS += ("hepta-runtime-job-1a2afd8a2ca-d253-2ad64.service",
+                        "hepta-runtime-job-1a2b00cf71e-d253-2b20f.service",
+-                       "hepta-runtime-job-1a2b0602144-d253-2bb46.service")
++                        "hepta-runtime-job-1a2b0602144-d253-2bb46.service",
++                        "hepta-runtime-job-1a2b0955cde-d253-2c1b8.service",
++                        "hepta-runtime-job-1a2b0bcf22a-d253-2c6de.service")
+         proc.UNITS += tuple("hepta-runtime-job-" + authority["cache_recovery"][role]["H"]["job_id"] +
+                             ".service" for role in ("inventory", "repair"))
+         prior = json.loads(before_raw[str(PRIOR)])
+@@ -970,6 +998,8 @@
+             artifact_recovery_binding(authority["artifact_recovery"], result["artifact_recovery"], unit,
+                 authorization, expected_profile, result["retained_cli6_v7"], evidence,
+                 authority["cache_recovery"], cache_manifest, before_raw)
++            binding.retained_cli8(owner_proof, result["retained_cli6_v8"], evidence, unit,
++                authority, expected_profile, closed_command, disk.RETAINED_CLI8_SHORT_IDENTITY)
+             proc.UNITS += ("hepta-runtime-job-" + authority["artifact_recovery"]["H"]["job_id"] + ".service",)
+             proc.UNITS += ("hepta-runtime-job-" + authorization["H"]["job_id"] + ".service",)
+         else:
+@@ -1011,6 +1041,14 @@
+         need([c["name"] for c in checks.OBSERVED] == expected_names and
+              len(expected_names) == result["expected_commands"] and
+              all(c["complete"] is True for c in checks.OBSERVED), "only_fixed_stage_commands")
++        for command in checks.OBSERVED:
++            closed_command(command)
++            sub = command["receipt"]["linux_subreaper"]
++            need(sub["enabled_before_spawn"] is True and sub["restored"] is True and
++                 sub["prior_flag"] == sub["restored_flag"] and
++                 sub["phases"]["natural"]["complete"] is True and
++                 sub["phases"]["cleanup"]["complete"] is True,
++                 "all_eight_new_owner_processes_and_prior_flags_closed")
+         result["phases"][phase], phase = "completed", None
+         result["passed"] = True
+         if STAGE == "cli6":
+@@ -1059,6 +1097,9 @@
+                 result["source_after"][path] = {"pin": digest(raw), "metadata": metadata}
+                 need(result["source_after"][path] == before, "same_source_and_authority_after")
+             close_check("source:" + path, source_after)
++        if binding is not None and result["Owner_runtime"] is not None:
++            close_check("qualified_Owner_runtime_after", lambda: binding.runtime_after(
++                owner_proof, result["Owner_runtime"], result["inputs_after"], FINAL))
+         if meter is not None:
+             close_check("complete_disk_after", lambda: meter.sample(meter.assets, FINAL, strict=True))
+         close_check("python_cleanup", lambda: need(not bio.CLEANUP, "no_python_cleanup_error"))
+@@ -1077,6 +1118,11 @@
+         result["passed_cases"] == result["expected_cases"] and result["tree_after_complete"] is True)
+     if STAGE == "cli6" and not result["passed"]:
+         result["CLI_AppServer_fixed_tests_passed"] = None
++    result["assertion_passed_cases"] = result["passed_cases"]
++    result["fully_closed_exact_cases"] = sum(
++        "_exact_" in c["name"] and c["complete"] is True and c["receipt"] is not None and
++        c["receipt"]["passed"] is True and c["receipt"]["process_group_absent"] is True
++        for c in result["commands"])
+     result["actual_owner_attempts"] = len(result["commands"])
+     result["actual_started_count"] = (None if any(c["receipt"] is None for c in result["commands"])
+         else sum(c["receipt"]["started"] is True for c in result["commands"]))
+--- a/native35_disk.py
++++ b/native35_disk.py
+@@ -1,4 +1,4 @@
+-"""Same caps over twenty-four roots, including the short owned CLI socket namespace."""
++"""Same caps over twenty-five roots, including the short owned CLI socket namespace."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -38,12 +38,15 @@
+     "retained_cache_repair": Path("/home/qian-qi/.cache/ndu-worker-v9-cache-isolation-282018167c22-v1"),
+     "retained_cli6_v6_short_tmp": Path("/home/qian-qi/.cache/n35c6-282018167c22-v1"),
+     "retained_cli6_v7_short_tmp": Path("/home/qian-qi/.cache/n35c6-282018167c22-v2"),
++    "retained_cli6_v8_short_tmp": Path("/home/qian-qi/.cache/n35c6-282018167c22-v3"),
+ }
+ RETAINED_CLI6_SHORT_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
+ RETAINED_CLI6_SHORT_IDENTITY = (66306, 47633450, 16832, 1000, 1000)
+ RETAINED_CLI7_SHORT_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v2")
+ RETAINED_CLI7_SHORT_IDENTITY = (66306, 47710550, 16832, 1000, 1000)
+-SHORT_TMP_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v3")
++RETAINED_CLI8_SHORT_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v3")
++RETAINED_CLI8_SHORT_IDENTITY = (66306, 47710218, 16832, 1000, 1000)
++SHORT_TMP_ROOT = Path("/home/qian-qi/.cache/n35c6-282018167c22-v4")
+ ACTIVE_ROOTS = {"warm_v6": WARM_ROOT, "new_native35": RUN_ROOT, "cli_short_tmp": SHORT_TMP_ROOT}
+ SOCKET_RELATIVE = re.compile(
+     r"\.tmp[A-Za-z0-9]{6}/(?:agent/fleet/run/aaghu64s7r56mdd2v36p3hkrmcm\.(?:ctl|app)"
+@@ -207,6 +210,12 @@
+                     (root_before.st_dev, root_before.st_ino, root_before.st_mode,
+                      root_before.st_uid, root_before.st_gid) == RETAINED_CLI7_SHORT_IDENTITY,
+                     "same_original_cli6_v7_short_root_identity")
++        if label == "retained_cli6_v8_short_tmp":
++            row["retained_original_identity"] = list(RETAINED_CLI8_SHORT_IDENTITY)
++            require(root == RETAINED_CLI8_SHORT_ROOT and strict and
++                    (root_before.st_dev, root_before.st_ino, root_before.st_mode,
++                     root_before.st_uid, root_before.st_gid) == RETAINED_CLI8_SHORT_IDENTITY,
++                    "same_original_cli6_v8_short_root_identity")
+ 
+         def add_identity(relative, st):
+             encoded = json.dumps([relative, list(stamp(st))],
+@@ -285,7 +294,7 @@
+                                 "warm_v6_plus_new_native35_and_short_tmp_12GiB")
+                     total = prefix_bytes + row["bytes"]
+                     self.peak = max(self.peak, total)
+-                    require(total <= AGGREGATE_LIMIT, "all_twenty_four_roots_20GiB")
++                    require(total <= AGGREGATE_LIMIT, "all_twenty_five_roots_20GiB")
+                 if strict:
+                     require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+             if strict:
+@@ -296,6 +305,9 @@
+             if label == "retained_cli6_v7_short_tmp":
+                 require(row["entries"] == row["bytes"] == 0 and row["directories"] == 1,
+                         "retained_cli6_v7_short_root_still_completely_empty")
++            if label == "retained_cli6_v8_short_tmp":
++                require(row["entries"] == row["bytes"] == 0 and row["directories"] == 1,
++                        "retained_cli6_v8_short_root_still_completely_empty")
+             row["metadata_sha256"] = digest.hexdigest()
+             if label in RETAINED_ROOTS:
+                 identity = {"bytes": row["bytes"], "entries": row["entries"],
+@@ -319,7 +331,7 @@
+     def sample(self, root, deadline=None, strict=False):
+         deadline = self.deadline if deadline is None else deadline
+         require(Path(root) == Path(self.assets) and self.samples_attempted < 600,
+-                "same_twenty_four_root_meter_sample_cap")
++                "same_twenty_five_root_meter_sample_cap")
+         self.samples_attempted += 1
+         started = time.monotonic_ns()
+         self.last = {"complete": False, "roots": {}, "old_assets_bytes": None,
+@@ -349,10 +361,10 @@
+             self.last_completed_source = {"root": str(root), "complete": True,
+                 "sample": self.samples_attempted, "started_ns": started,
+                 "completed_ns": completed, "aggregate_bytes": total, "active_build_bytes": active,
+-                "old_assets_bytes": old, "twenty_four_roots": [str(root),
++                "old_assets_bytes": old, "twenty_five_roots": [str(root),
+                     *(str(v) for v in RETAINED_ROOTS.values()),
+                     *(str(v) for v in ACTIVE_ROOTS.values())],
+-                "scope": "complete twenty_four-root observation, sampled not atomic"}
++                "scope": "complete twenty_five-root observation, sampled not atomic"}
+             return self.last["aggregate_bytes"]
+         except BaseException as exc:
+             self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+--- a/native_cli6.py
++++ b/native_cli6.py
+@@ -10,7 +10,7 @@
+ import worker_checks as checks
+ import native35_tests as original
+ 
+-SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v3")
++SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v4")
+ RUN_ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+ SOCKET_KEY = "aaghu64s7r56mdd2v36p3hkrmcm"
+ TMP_STATE = {"path": str(SHORT_TMP), "created": False, "identity": None, "observations": [],
+--- a/TEST_PLAN.json
++++ b/TEST_PLAN.json
+@@ -451,7 +451,7 @@
+     "requires_actual_unit_stage": true,
+     "required_env": {
+       "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/.npm-global/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+-      "TMPDIR": "/home/qian-qi/.cache/n35c6-282018167c22-v3"
++      "TMPDIR": "/home/qian-qi/.cache/n35c6-282018167c22-v4"
+     },
+     "command_names": [
+       "worker_original_cli3_list",
