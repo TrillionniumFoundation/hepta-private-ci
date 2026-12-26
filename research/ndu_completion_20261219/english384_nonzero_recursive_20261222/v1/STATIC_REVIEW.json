@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.english384.recursive-static-review.v1",
+  "candidate_execution": false,
+  "Python_compile": false,
+  "source_lexical": [
+    {
+      "file": "english_pair_recursive.py",
+      "bytes": 19787,
+      "sha256": "2bf64a1468843cdce058c8e67af72011b636be8a611fd3147bee1e55f383e5fa",
+      "lines": 383,
+      "brackets_balanced": true,
+      "string_literals": 279,
+      "scope": "lexical only, not Python syntax compilation"
+    },
+    {
+      "file": "test_english_pair_recursive.py",
+      "bytes": 9216,
+      "sha256": "50a0bd4e631c25d201a35925fa733d789219016571203547884c6413005fba98",
+      "lines": 186,
+      "brackets_balanced": true,
+      "string_literals": 201,
+      "scope": "lexical only, not Python syntax compilation"
+    }
+  ],
+  "fixed_source_counts": {
+    "case_blocks": 8,
+    "check_calls": 37,
+    "catalogue_call_sites": 7,
+    "comparison_call_sites": 3
+  },
+  "mathematical_checks": "hand-derived formulae and exact dependency inspection only; no candidate/oracle invocation",
+  "late_completion": "complete set after summaries/guards; catch forces complete false and preserves first error/prefix",
+  "bounds": "conditional uniform group multiplicities preserved; true-P identity included; conditional risk independent of Phi; actor masking does not mutate true P",
+  "external_gates_not_proved": [
+    "actual parent training/model pin",
+    "P dynamics table producer",
+    "real paid runtime access",
+    "unknown failure law",
+    "old cheap baseline dominance",
+    "independent generalization"
+  ]
+}

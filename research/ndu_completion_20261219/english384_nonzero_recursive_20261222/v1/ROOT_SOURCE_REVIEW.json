@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.root177.nonzero-source-review.v1",
+  "status": "source reviewed; fixed qualification not yet executed",
+  "index": "c37cda70ba937db2650c1c99aa56c03a9fcd0212",
+  "reviewed": [
+    "RECURSIVE_SUCCESSOR_ZH.md",
+    "english_pair_recursive.py",
+    "test_english_pair_recursive.py",
+    "CONTRACT.json",
+    "WORK_BUDGET.json"
+  ],
+  "findings": {
+    "operator": "nonzero convex continuation Phi_P; box-preserving with derivative[29/32,35/32]; not risk-averse CRRA/Merton closed form",
+    "backup": "E[Phi_P(child continuation)|full observed history] on one joint root law; no Phi(E) substitution",
+    "policy": "complete observed-group consistency including off-path histories; bounded physical menu oracle only",
+    "P_ablation": "mask only two actor coordinates, fixed true-P table and dynamics; physical P0 intervention rejected by common identity",
+    "comparison": "same objective/mode/law/full trueP/paid program; separate two output risk deltas and original meanG",
+    "training": "original f0 source and cheap baseline retained; no recursive fit executed",
+    "numerical": "exact Fraction with finite caps, bit bounds and failure prefixes; caps are not physical latency",
+    "known_data": "public original DATA_SPEC rules exposed; no new IID generalization claim"
+  },
+  "fixed_qualification": {
+    "cases": 8,
+    "checks": 37,
+    "catalogue_calls": 7,
+    "comparison_calls": 3,
+    "standalone_phi_attempts": 14,
+    "actual": null
+  },
+  "root_accepts_declared_finite_objective_for_fixed_qualification": true,
+  "model_calls": 0,
+  "fit_calls": 0,
+  "production_adopted": false
+}
