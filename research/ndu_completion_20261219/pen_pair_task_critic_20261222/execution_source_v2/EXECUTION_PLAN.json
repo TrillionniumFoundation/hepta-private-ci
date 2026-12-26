@@ -494,3 +494,173 @@
     "intercept_penalized": false,
     "fit_attempts": 1,
     "fit_returns_required": 1,
+    "calibration_pairs": 128,
+    "calibration_baseline": "minimum exact sum of saved F64 fit target words; first tie",
+    "critic_wire_bytes": 7776,
+    "critic_wire_magic": "PNPCR001",
+    "critic_native_calls": 256,
+    "critic_reference_calls": 384,
+    "reference_policy": "sequential F64 words must equal actual Rust scores and choice",
+    "fit_exp_calls": 2,
+    "fit_exp_arguments": [
+      -2.5,
+      -5
+    ],
+    "fit_numerics_certified_as_exact_moments": false,
+    "generator_updates": 0,
+    "backward_calls": 0,
+    "Gram_dot_terms": 19071488,
+    "RHS_dot_terms": 296448,
+    "residual_dot_terms": 111747
+  },
+  "certified_scoring": {
+    "interval_source": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1",
+    "account_source": "1b926e1f14bbcb2d86b2a1bdf468bc0bcb640aaa",
+    "peer_binding": "c3936f9a39b0290f3d695c2e77fcc88741b370e9",
+    "arguments": [
+      [
+        -5,
+        2
+      ],
+      [
+        -5,
+        1
+      ]
+    ],
+    "calls": 2,
+    "expression_reservations": 4096,
+    "per_call": {
+      "ratio_calls": 1,
+      "exp_interval_calls": 1,
+      "integer_divide_calls": 49,
+      "interval_multiply_calls": 58,
+      "interval_add_calls": 49,
+      "exp_nonconstant_terms": 48,
+      "exp_squarings": 10
+    },
+    "joint_correctness_atoms": [
+      0,
+      1,
+      2
+    ],
+    "utility": "(correct_output_0+correct_output_1)/2",
+    "eta": 5,
+    "epsilon": [
+      1,
+      512
+    ],
+    "vertices": 256,
+    "same_mu": true,
+    "identical_exponents_merge_before_interval": true,
+    "strict_moment_upper_negative": true,
+    "each_output_error_support_nonpositive": true,
+    "physical_price": null,
+    "operation_costs_reported_independently": true,
+    "quality_pass_does_not_certify_physical_budget_or_generalization": true
+  },
+  "work": {
+    "sessions": 5888,
+    "points": 35328,
+    "paid_heads": 5888,
+    "native_model_loads": 2,
+    "native_class_comparisons": 52992,
+    "reference_class_comparisons": 52992,
+    "point_upper": [
+      70656,
+      5888,
+      847872,
+      1695744,
+      1695744,
+      847872,
+      847872,
+      847872,
+      847872,
+      2826240,
+      141312,
+      847872,
+      847872,
+      35328,
+      3391488
+    ],
+    "hit_dependent_slots": [
+      6,
+      7,
+      8
+    ],
+    "critic_per_call": [
+      192,
+      192,
+      192,
+      576,
+      576,
+      2
+    ],
+    "loader_gain_audits_per_native": 48,
+    "original_loader_gain_checks_per_native": 48,
+    "physical_cost": null
+  },
+  "IO": {
+    "original_reader_bytes": 8589934592,
+    "original_read_calls": 200000,
+    "original_python_write_bytes": 1073741824,
+    "Epoch_separate_bytes": 2147483648,
+    "Epoch_calls": 16384,
+    "bootstrap_read_files": 4,
+    "bootstrap_each_max": 262144,
+    "source_payload_each_max": 1048576,
+    "build_stdout_owner_reservation": 35651584,
+    "science_payload_write_cap": 50331648,
+    "science_with_owner_disk_cap": 54525952,
+    "science_write_attempts": 32,
+    "science_normal_payload_files": 30,
+    "science_max_payload_files": 32,
+    "science_normal_max_cap_sum": 47259232,
+    "science_owner_output_bytes_cap": 4194304,
+    "science_owner_file_caps": {
+      "argv_json": 8192,
+      "stdin_bin": 262144,
+      "stderr_bin": 65536,
+      "receipt_json": 1048576
+    },
+    "science_result_cap": 6291456,
+    "science_manifest_cap": 65536,
+    "science_quality_cap": 1048576,
+    "science_fit_cap": 1048576,
+    "failure_stream_cap": 3145728,
+    "data_output_files": 7,
+    "data_total_cap": 3555328,
+    "build_disk_cap": 2147483648,
+    "build_evidence_cap": 100663296,
+    "build_final_result_cap": 6291456,
+    "build_retained_artifact_bytes_cap": 16777216,
+    "build_added_copy_full_read_bytes_upper": 50331648,
+    "build_added_copy_normal_read_calls_upper": 57,
+    "build_added_full_disk_samples": 2,
+    "build_normal_manifest_entries": 23,
+    "build_normal_evidence_files_including_manifest": 24,
+    "build_normal_evidence_upper_bytes": 98664448,
+    "build_normal_evidence_margin_bytes": 1998848,
+    "build_python_write_conservative_upper_bytes": 261105028,
+    "build_copy_payload_transient_upper_bytes": 33554432,
+    "build_copy_memory_scope": "Only chunks plus joined retained binary payload; not Python allocator overhead or a process RSS measurement.",
+    "build_artifact_budget_failure_scope": "The copy has its own 16 MiB aggregate reservation and existing per-write 1 GiB gate. Accepted command receipts are <=1 MiB; the 96 MiB manifest bound can reject later after a larger failed Owner receipt was already retained. Time/read-call/read-byte/full-walk limits remain authoritative; no retry or enlargement."
+  },
+  "closure": {
+    "source_and_runtime_before_after": "Every phase checks all frozen bytes; science additionally uses the original full Epoch before/after.",
+    "data_late_error": "DATA_RESULT is never overwritten; ENTRY_RESULT and ENTRY_MANIFEST plus closed H control acceptance.",
+    "science_negative": "completed=true may coexist with quality_passed=false; negative results retained.",
+    "late_failure": "A failed write/deadline may prevent the final file; original partial files and H stdout/stderr remain. No replay/auto-budget increase.",
+    "failed_sink": "Delivered stdout prefix may be smaller than original Owner observed stdout after failure. Both scopes stay explicit.",
+    "continuation": "Computational stopping with the complete 16-coordinate input already visible.",
+    "not_claimed": [
+      "production critic service",
+      "four-modality training",
+      "general recursive NDU optimum",
+      "fresh independent test performance",
+      "physical-price feasibility"
+    ],
+    "failure_before_output": "If the stage has not created its output yet, the final stdout includes its retained partial record; if a later result write fails, stdout also retains the first error and output-write prefix without retry.",
+    "retained_native_artifacts": "Cargo records keep original target path/pin/metadata; the independently copied fixed binaries are read back, fsynced, rechecked and included in MANIFEST. Science requires the current inference copy to equal the original Cargo pin and the accepted complete build.",
+    "retention_revision_native_paths": "Source revision v2 retains the originally proposed native source_v1/compile_run_v1/data_run_v1/science_run_v1 names and their create-only admission. It does not assert current host absence. Old source package remains immutable and must not be deployed; Root must verify all targets before installation, and any occupied target stops this proposal without overwrite."
+  }
+}
