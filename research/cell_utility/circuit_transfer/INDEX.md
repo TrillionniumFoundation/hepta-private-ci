@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE31.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE33.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -97,6 +97,8 @@
 [转交图的原始回放](DIVERSITY.md)存在上游逐题与汇总冲突，[数据核对](VERIFIED_PLAN.md)排除了三份完整但相互矛盾的记录。原分数只保留追溯用途。
 
 [更正后转交结果](VERIFIED.md)覆盖 22,100 个完整且汇总一致的结果。跨域多语言方向多救回 50 次但调用更多，Verified 方向多救回 11 次，仍未胜同入度对照。
+
+[固定表示的可达上限](UPDATE33.md)从主线人工例落到十对配置。[独立枚举](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/0118e55f182ad7567ded92bb84aca1230e156144/qualification/trajectory-useful-learning/circuit_transfer/HANDOFF.md)发现有 22 和 42 种重连能多救回且少调用。
 
 ## 阻碍真实部署的证据缺口
 
