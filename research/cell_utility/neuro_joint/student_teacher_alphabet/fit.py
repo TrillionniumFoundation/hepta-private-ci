@@ -9,7 +9,7 @@ a,x,p,m,HERE,np,check = l.a,l.x,l.p,l.m,l.HERE,l.np,l.check
 bit,g,b = a.bit,a.g,a.b
 r,u,e = bit.r,bit.u,bit.i.previous
 CATEGORY = g.t.HIDDEN
-FILES = ("base.json","base.py","rank.hpp","law.cc","law.py","test_law.py","fit.py","test_fit.py",
+FILES = ("base.json","base.py","correction.json","correct.py","test_correct.py","rank.hpp","law.cc","law.py","test_law.py","fit.py","test_fit.py",
          "../student_teacher_bit/results.json","../student_teacher_exchange/selection.json",
          "../student_teacher_exchange/policies.py","../student_teacher_exchange/evaluate.py",
          "../student_teacher_response/selection.json","../student_teacher_response/policy.py")

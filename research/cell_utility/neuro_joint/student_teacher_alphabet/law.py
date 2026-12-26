@@ -3,12 +3,13 @@ from contextlib import contextmanager
 import ctypes
 import json
 from math import comb
+from itertools import combinations_with_replacement
 from pathlib import Path
 from shutil import which
 import subprocess
 from tempfile import TemporaryDirectory
 
-from . import base as a
+from . import base as a,correct
 
 check,np,p,x,HERE,m = a.check,a.np,a.p,a.x,a.HERE,a.m
 Q = a.Q
@@ -82,8 +83,34 @@ def restore(high,shift):
 def source():
     record = json.loads((HERE/"base.json").read_bytes())
     check(record["files"]==a.identity() and record["summary"]["scale"]==SIZE)
-    check(all(item["differences"]==0 for item in record["observed"].values()))
+    corrected = json.loads((HERE/"correction.json").read_bytes())
+    check(corrected["files"]==correct.identity())
+    previous,*_ = a.bit.sources()
+    record["correction"] = a.a.restore(corrected["correction"])
+    record["anchor"] = a.a.restore(previous["lookup"])
     return record
+
+
+def groups(d,split,n=47):
+    check(2<=d<=4 and 1<=split<d)
+    result=np.full(comb(n+d-1,d-1),-1,dtype=np.int32)
+    for points in combinations_with_replacement(range(n+1),d-1):
+        h=(0,)+points+(n,)
+        counts=tuple(y-x for x,y in zip(h,h[1:]))
+        result[rank(counts)]=n-points[split-1]
+    check(result.min()>=0 and result.max()==n)
+    return result
+
+
+def refine(coarse,correction,anchor,d,split):
+    flags=groups(d,split)
+    check(len(flags)==len(coarse) and correction.shape==anchor.shape==(48,96))
+    if d==2:
+        check(np.array_equal(flags,np.arange(47,-1,-1)))
+        return np.ascontiguousarray(anchor[flags])
+    values=coarse*correction[flags]
+    check(values.min()>0 and np.isfinite(values).all())
+    return values/values.max(axis=1,keepdims=True)
 
 
 def compute(fn,model,cuts):
@@ -92,8 +119,16 @@ def compute(fn,model,cuts):
     weights = a.letters(model["weights"],cuts)
     high,shift,marginal = evaluate(fn,weights,cuts.index(6)+1)
     check(x.digest(json.dumps(marginal,separators=(",",":")).encode())==model["summary"]["binary_projection"])
-    matrix = restore(high,shift)
+    matrix = refine(restore(high,shift),model["correction"],model["anchor"],len(cuts)+1,cuts.index(6)+1)
+    # One portable deployment table can use ten bytes per entry for the rounded
+    # 64-bit significand and signed exponent of the final normalized matrix.
+    check(np.finfo(F).nmant==63)
+    mantissa,exponent=np.frexp(matrix)
+    encoded=np.ldexp(mantissa,64).astype(np.uint64)
+    check(np.array_equal(np.ldexp(encoded.astype(F),exponent-64),matrix))
+    check(exponent.min()>=-32768 and exponent.max()<32768)
     record = dict(cuts=list(cuts),states=len(high),bytes=high.nbytes+shift.nbytes,
-                  loaded_bytes=matrix.nbytes,mantissa=x.digest(high.astype("<u8").tobytes()),
+                  loaded_bytes=matrix.nbytes,lookup=x.digest(encoded.astype("<u8").tobytes()+exponent.astype("<i2").tobytes()),
+                  mantissa=x.digest(high.astype("<u8").tobytes()),
                   exponent=x.digest(shift.astype("<u2").tobytes()))
     return matrix,record,p.interval(start)

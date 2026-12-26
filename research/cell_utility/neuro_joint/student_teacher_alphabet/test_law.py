@@ -49,3 +49,15 @@ class Exact(TestCase):
                         self.assertEqual(int(hi[k,z]),value>>int(shift[k,z]))
                         self.assertEqual(int(shift[k,z]),max(0,value.bit_length()-64))
                 self.assertTrue((a.restore(hi,shift).max(axis=1)==1).all())
+
+    def test_conditional(self):
+        prior=np.random.default_rng(59).random((48,96)).astype(a.F)
+        anchors=np.random.default_rng(92).random((48,96)).astype(a.F)
+        self.assertTrue(np.array_equal(a.refine(prior,prior,anchors,2,1),anchors[::-1]))
+        for d in (3,4):
+            for split in range(1,d):
+                flags=a.groups(d,split)
+                tags=np.random.default_rng(7+d).integers(0,d,size=(6,48),dtype=np.uint8)
+                seen=tags>=split
+                expected=seen.sum(axis=1,keepdims=True)-seen
+                self.assertTrue(np.array_equal(flags[a.indices(tags,d)],expected))
