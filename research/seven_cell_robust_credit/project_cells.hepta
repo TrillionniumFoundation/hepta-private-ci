@@ -1,0 +1,55 @@
+hia-asm.v1 hepta.hia.program.v8 tool_projection
+exports(project_threshold,project_priority)
+fn project_threshold(parent:u64,vote:u64,goal:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,vote:u64,goal:u64)
+  max_t:u64 = const() {"value":17}
+  max_v:u64 = const() {"value":16}
+  bit:u64 = const() {"value":1}
+  a:bool = compare.le(parent,max_t)
+  b:bool = compare.le(vote,max_v)
+  c:bool = compare.le(goal,bit)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok choose(parent,vote,goal,bit) invalid()
+block choose(old:u64,v:u64,y:u64,one:u64)
+  top:u64 = int.add.checked(v,one)
+  present:bool = compare.ge(v,old)
+  yes:u64 = select(present,old,v)
+  no:u64 = select(present,top,old)
+  keep:bool = compare.eq(y,one)
+  result:u64 = select(keep,yes,no)
+  ret(result)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn project_priority(whole:u64,repair:u64,damage:u64,mode:u64) -> (u64) effects(trap) entry(entry)
+block entry(whole:u64,repair:u64,damage:u64,mode:u64)
+  full:u64 = const() {"value":256}
+  cap:u64 = const() {"value":16384}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(whole,full)
+  b:bool = compare.le(repair,cap)
+  c:bool = compare.le(damage,cap)
+  d:bool = compare.le(mode,one)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok rank(whole,repair,damage,mode,cap,one) invalid()
+block rank(total:u64,good:u64,lost:u64,kind:u64,mid:u64,bit:u64)
+  wide:u64 = const() {"value":65536}
+  narrow:u64 = const() {"value":32768}
+  center:u64 = const() {"value":128}
+  exact:bool = compare.eq(kind,bit)
+  first:u64 = select(exact,total,center)
+  upper:u64 = int.mul.checked(first,wide)
+  next:u64 = int.add.checked(good,mid)
+  shift:u64 = int.sub.checked(next,lost)
+  value:u64 = int.add.checked(upper,shift)
+  align:u64 = int.mul.checked(value,narrow)
+  out:u64 = int.add.checked(align,good)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
