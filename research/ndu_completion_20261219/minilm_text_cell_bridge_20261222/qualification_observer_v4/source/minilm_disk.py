@@ -115,3 +115,103 @@ class WorkerDisk:
                         self.license_link(path, relative, root, label, st, deadline)
                     elif stat.S_ISSOCK(st.st_mode):
                         parts = path.relative_to(ROOT).parts
+                        require(not strict and label == "minilm" and len(parts) == 4
+                            and parts[:2] == ("integration_run_v1", "tmp")
+                            and parts[2].startswith(".tmp") and 4 < len(parts[2]) <= 64
+                            and all(c.isascii() and c.isalnum() for c in parts[2][4:])
+                            and parts[3] == "feature.sock" and st.st_size == 0
+                            and st.st_nlink == 1 and stat.S_IMODE(st.st_mode) == 0o600
+                            and st.st_uid == os.getuid(), "only_live_original_feature_socket")
+                        parent = path.parent.lstat()
+                        require(stat.S_ISDIR(parent.st_mode)
+                            and stat.S_IMODE(parent.st_mode) == 0o700
+                            and parent.st_uid == os.getuid()
+                            and path.parent.resolve(strict=True) == path.parent,
+                            "original_feature_socket_private_parent")
+                        row["active_feature_sockets"].append(relative)
+                        require(len(row["active_feature_sockets"]) <= 1,
+                                "one_sequential_original_feature_service")
+                    else:
+                        require(stat.S_ISREG(st.st_mode) and st.st_size >= 0 and
+                                path.resolve(strict=False) == path, "owned_regular_only")
+                        if strict:
+                            require(stamp(st) == stamp(path.lstat()), "closed_file_metadata")
+                    add_identity(relative, st)
+                    row["bytes"] += st.st_size
+                    if label in ACTIVE_ROOTS:
+                        require(active_prefix + row["bytes"] <= NEW_ROOT_LIMIT,
+                                "isolated_root_12GiB")
+                    total = prefix_bytes + row["bytes"]
+                    self.peak = max(self.peak, total)
+                    require(total <= AGGREGATE_LIMIT, "isolated_aggregate_20GiB")
+                if strict:
+                    require(stamp(before) == stamp(directory.lstat()), "closed_directory_metadata")
+            if strict:
+                require(stamp(root_before) == stamp(root.lstat()), "closed_root_metadata")
+            row["metadata_sha256"] = digest.hexdigest()
+            if label in RETAINED_ROOTS:
+                identity = {"bytes": row["bytes"], "entries": row["entries"],
+                            "directories": row["directories"],
+                            "metadata_sha256": row["metadata_sha256"]}
+                if label not in self.retained_metadata:
+                    self.retained_metadata[label] = identity
+                if identity != self.retained_metadata[label]:
+                    original = self.retained_metadata[label]
+                    row["retained_identity_delta"] = {
+                        k: identity[k] - original[k] for k in ("bytes", "entries", "directories")}
+                    row["retained_identity_delta"].update(before_sha256=original["metadata_sha256"],
+                        after_sha256=identity["metadata_sha256"], exact_changed_paths=None)
+                require(identity == self.retained_metadata[label], "retained_failed_root_unchanged")
+            row["complete"] = True
+            return row["bytes"]
+        except BaseException as exc:
+            row["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+
+
+    def check_free(self, deadline, where, force=False):
+        check_time(deadline)
+        now = time.monotonic_ns()
+        if not force and self.free_last and now-self.free_last["at_ns"] < 1000000000:
+            return
+        require(self.free_attempted < 2400, "bounded_free_space_observations")
+        self.free_attempted += 1
+        current = os.statvfs(ROOT)
+        free = current.f_bavail * current.f_frsize
+        self.free_last = {"at_ns": now, "where": where, "bytes_available": free}
+        require(free >= MINIMUM_FREE, "actual_free_space_floor")
+
+    def sample(self, root, deadline=None, strict=False):
+        deadline = self.deadline if deadline is None else deadline
+        require(Path(root) == ROOT and self.samples_attempted < 200,
+                "fixed_new_root_sample_bound")
+        self.samples_attempted += 1
+        started = time.monotonic_ns()
+        self.last = {"complete": False, "roots": {}, "first_error": None,
+            "sample": self.samples_attempted, "started_ns": started, "completed_ns": None}
+        try:
+            total = self.scan(ROOT, "minilm", deadline, strict, 0)
+            check_time(deadline)
+            completed = time.monotonic_ns()
+            self.last.update(complete=True, aggregate_bytes=total, completed_ns=completed)
+            self.last_completed_ns = completed
+            self.last_completed_source = {"root": str(ROOT), "complete": True,
+                "completed_ns": completed, "sample": self.samples_attempted,
+                "aggregate_bytes": total, "scope": "new root only; sampled, not atomic"}
+            self.samples_completed += 1
+            return total
+        except BaseException as exc:
+            self.last["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+            raise
+        finally:
+            self.sample_wall_ns += time.monotonic_ns()-started
+
+    def report(self):
+        return {"schema": "hepta.minilm.isolated-disk.v1", "root": str(ROOT),
+            "samples_attempted": self.samples_attempted,
+            "samples_completed": self.samples_completed, "sample_wall_ns": self.sample_wall_ns,
+            "peak_sum_bytes": self.peak, "last": self.last,
+            "license_identities": self.license_identities, "last_free": self.free_last,
+            "free_attempted": self.free_attempted, "sampled_not_atomic": True,
+            "active_limit_bytes": NEW_ROOT_LIMIT, "aggregate_limit_bytes": AGGREGATE_LIMIT,
+            "not_a_whole_host_scan": True}
