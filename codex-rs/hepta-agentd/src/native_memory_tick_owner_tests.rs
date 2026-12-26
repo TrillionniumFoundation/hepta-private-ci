@@ -225,3 +225,6 @@ async fn shadow_delivery_is_immutable_owner_bound_and_late_withdrawal_closes_own
         assert!(owner_a.state.lock().unwrap().failed);
     }
 }
+
+#[path = "native_memory_typed_tick_owner_tests.rs"]
+mod typed_inference;

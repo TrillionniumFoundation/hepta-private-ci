@@ -155,3 +155,6 @@ async fn proof_replacement_refuses_before_source_admission_and_decoder() {
         .await
         .unwrap();
 }
+
+#[path = "native_memory_typed_context_binding_tests.rs"]
+mod typed_inference;

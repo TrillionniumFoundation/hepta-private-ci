@@ -1,4 +1,6 @@
 //! Durable source/profile namespace on the independent witness header.
+//! Raw and typed-inference encodings retain their original, distinct domains.
+//! Selection is explicit; opening one encoding never upgrades the other.
 
 use crate::native_memory_types::ENCODER;
 use crate::native_memory_types::HEAD;
@@ -33,9 +35,31 @@ pub struct NativeMemoryShadowFilesV1 {
     pub start: NativeMemoryShadowStartV1,
 }
 
+/// Select initialization/recovery and the receipt encoding together.
+/// The existing variants keep the raw model contract. Typed variants use the
+/// inference-control receipt contract and its independent witness namespace.
 pub enum NativeMemoryShadowStartV1 {
     Bootstrap,
     Recover,
+    BootstrapTypedInference,
+    RecoverTypedInference,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum NativeMemoryShadowEncodingV1 {
+    Raw,
+    TypedInference,
+}
+
+impl NativeMemoryShadowStartV1 {
+    pub(crate) fn encoding(&self) -> NativeMemoryShadowEncodingV1 {
+        match self {
+            Self::Bootstrap | Self::Recover => NativeMemoryShadowEncodingV1::Raw,
+            Self::BootstrapTypedInference | Self::RecoverTypedInference => {
+                NativeMemoryShadowEncodingV1::TypedInference
+            }
+        }
+    }
 }
 
 /// Sparse parameters and limits are supplied by the host and bound to the
@@ -88,7 +112,7 @@ pub(crate) fn open_runtime(
         &profile.cell_id,
         model,
         config.semantic_digest().map_err(reject)?,
-        binding,
+        (binding, files.start.encoding()),
     )?;
     // Keep the real objective in both journals. The independent witness's scope
     // also binds the source/model namespace before any recovery is attempted.
@@ -113,7 +137,8 @@ pub(crate) fn open_runtime(
     )
     .map_err(reject)?;
     let runtime = match files.start {
-        NativeMemoryShadowStartV1::Bootstrap => NeuronRuntime::bootstrap_shadow(
+        NativeMemoryShadowStartV1::Bootstrap
+        | NativeMemoryShadowStartV1::BootstrapTypedInference => NeuronRuntime::bootstrap_shadow(
             files.journal,
             profile.sparse,
             scope,
@@ -121,7 +146,7 @@ pub(crate) fn open_runtime(
             config,
             witness,
         ),
-        NativeMemoryShadowStartV1::Recover => {
+        NativeMemoryShadowStartV1::Recover | NativeMemoryShadowStartV1::RecoverTypedInference => {
             let anchor = witness.current().map_err(reject)?.ok_or_else(|| {
                 NativeMemoryError::Rejected("independent acknowledged witness required".to_string())
             })?;
@@ -147,12 +172,26 @@ pub(crate) fn source_namespace(
     cell_id: &StableId,
     model: &NativeMemoryModelConfigV1,
     profile_digest: Digest32,
-    context_binding: Option<&crate::NativeMemoryContextBindingV1>,
+    context_encoding: (
+        Option<&crate::NativeMemoryContextBindingV1>,
+        NativeMemoryShadowEncodingV1,
+    ),
 ) -> Result<Digest32, NativeMemoryError> {
+    let (context_binding, encoding) = context_encoding;
+    let (source_domain, owner_domain): (&str, &[u8]) = match encoding {
+        NativeMemoryShadowEncodingV1::Raw => (
+            "hepta.memory-cell.shadow-namespace.v1",
+            b"hepta.memory-cell.shadow-namespace.v2",
+        ),
+        NativeMemoryShadowEncodingV1::TypedInference => (
+            "hepta.memory-cell.shadow-namespace.typed-inference.v1",
+            b"hepta.memory-cell.shadow-namespace.typed-inference.v2",
+        ),
+    };
     // Query nonce/deadline are deliberately excluded from this stable source
     // cut. Every individual callback still binds them in NativeTickBindingV1.
     let bytes = serde_json::to_vec(&(
-        "hepta.memory-cell.shadow-namespace.v1",
+        source_domain,
         owner,
         subject.as_str(),
         cell_id.as_str(),
@@ -171,11 +210,9 @@ pub(crate) fn source_namespace(
     let source = Digest32::of_bytes(&bytes);
     Ok(match context_binding {
         None => source,
-        Some(binding) => Digest32::of_parts(&[
-            b"hepta.memory-cell.shadow-namespace.v2",
-            source.as_array(),
-            binding.digest().as_array(),
-        ]),
+        Some(binding) => {
+            Digest32::of_parts(&[owner_domain, source.as_array(), binding.digest().as_array()])
+        }
     })
 }
 

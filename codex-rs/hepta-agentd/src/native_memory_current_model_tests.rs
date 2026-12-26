@@ -248,3 +248,6 @@ async fn ndu_change_during_source_revalidation_stops_decoder_and_successful_tick
         ));
     }
 }
+
+#[path = "native_memory_typed_current_model_tests.rs"]
+mod typed_inference;

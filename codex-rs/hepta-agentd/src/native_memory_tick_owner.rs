@@ -7,6 +7,7 @@ use current_model::NativeCurrentModel;
 
 use crate::native_memory_model::NativeMemoryModelPort;
 use crate::native_memory_shadow_namespace::NativeMemoryJournalContext;
+use crate::native_memory_shadow_namespace::NativeMemoryShadowEncodingV1;
 use crate::native_memory_shadow_namespace::NativeMemoryShadowFilesV1;
 use crate::native_memory_shadow_namespace::NativeMemoryShadowProfileV1;
 use crate::native_memory_shadow_namespace::open_runtime;
@@ -24,6 +25,7 @@ use codex_hepta_memory::MemoryCellSourceClaimV1;
 use codex_hepta_memory::MemoryCellUseReceiptV1;
 use codex_hepta_memory::ProductionDurableWriter;
 use codex_hepta_neuron::FileAnchorWitnessStore;
+use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronShadowOutputV1;
 use codex_hepta_neuron::NeuronShadowRuntimeV1 as NeuronRuntime;
@@ -101,6 +103,7 @@ struct ShadowState<C> {
 
 pub struct AgentdNativeMemoryShadowOwner<C> {
     host: NativeShadowHostBinding,
+    encoding: NativeMemoryShadowEncodingV1,
     state: Mutex<ShadowState<C>>,
     namespace: Digest32,
     cell_id: StableId,
@@ -197,6 +200,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 "current context changed during source authorization",
             ));
         }
+        let encoding = files.start.encoding();
         let cell_id = profile.cell_id.clone();
         let (runtime, namespace) = open_runtime(
             files,
@@ -217,6 +221,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
             .map_err(reject)?;
         Ok(Arc::new(Self {
             host,
+            encoding,
             state: Mutex::new(ShadowState {
                 runtime,
                 context,
@@ -338,7 +343,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                     &owner.cell_id,
                     &owner.host.model,
                     owner.profile_digest,
-                    owner.context_binding.as_ref(),
+                    (owner.context_binding.as_ref(), owner.encoding),
                 )?;
                 if actual_namespace != owner.namespace {
                     return Err(reject(
@@ -393,7 +398,15 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 input: &job.input,
                 binding: owner.context_binding.as_ref(),
             };
-            runtime.tick_shadow(&mut model, job.input.clone())
+            match owner.encoding {
+                NativeMemoryShadowEncodingV1::Raw => {
+                    runtime.tick_shadow(&mut model, job.input.clone())
+                }
+                NativeMemoryShadowEncodingV1::TypedInference => runtime.tick_shadow(
+                    &mut InferenceControlModelPort::new(&mut model),
+                    job.input.clone(),
+                ),
+            }
         };
         let observation = match tick {
             Ok(output) => output,
@@ -456,7 +469,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 &self.cell_id,
                 &self.host.model,
                 self.profile_digest,
-                self.context_binding.as_ref(),
+                (self.context_binding.as_ref(), self.encoding),
             )?;
             if namespace != self.namespace {
                 return Err(reject("result belongs to another source/profile namespace"));

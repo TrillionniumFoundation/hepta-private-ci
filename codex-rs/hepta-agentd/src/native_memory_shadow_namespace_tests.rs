@@ -234,3 +234,6 @@ async fn durable_shadow_namespace_rejects_source_and_profile_substitution_before
         journal_before
     );
 }
+
+#[path = "native_memory_typed_namespace_tests.rs"]
+mod typed_inference;
