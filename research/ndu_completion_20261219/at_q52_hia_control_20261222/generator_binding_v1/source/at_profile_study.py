@@ -312,3 +312,34 @@ def run(policies, publics, old_groups, old_scores, *, record, deadline, at_nativ
                 check(total == MASS_DENOMINATOR and len(observed) == 141
                       and sum(row["output_evaluated"] for row in leaves) == 270,
                       "complete_normalized_270_positive_50_zero_law", 3)
+                group.update(nodes=list(observed.values()), complete=True,
+                             law_verified=record["mismatch_count"] == mismatch_before,
+                             total_numerator_hex=hex(total))
+            a, b = record["groups"][-2:]
+            for before, after in zip(a["leaves"], b["leaves"]):
+                check(before["numerator_hex"] == after["numerator_hex"]
+                      and before["image_hex"] == after["image_hex"], "coupled_complete_leaf", 65)
+
+        check((record["calls_started"], record["calls_returned"], record["expected_rejections"])
+              == (MAX_CALLS, EXPECTED_RETURNED, 5), "all_fixed_calls_complete", 3)
+        check((record["mass_rows_reserved"], record["mass_factors_reserved"],
+               record["ticket_rows_reserved"], record["ticket_prefix_steps_reserved"])
+              == (2560, 10000, 1095, 4254), "complete_mass_and_ticket_reservations", 4)
+        check(record["network_attempted"]["linear_mac"] == record["network_returned"]["linear_mac"]
+              == EXPECTED_MAC, "all_fixed_linear_MAC_accounted", 2)
+        for position, (index, identity) in enumerate(CONTEXTS):
+            final_words = words(publics[position], 128)
+            raw = struct.pack("<128d", *(float.fromhex(v) for v in final_words))
+            record["hash_bytes"] += len(raw)
+            observed = dict(index=index, identity=identity, sha256=hashlib.sha256(raw).hexdigest())
+            record["final_input_pins"].append(observed)
+            check(observed == record["initial_input_pins"][position], "public_input_unchanged")
+        need(record["exports_reserved"] == record["exports_returned"], "complete_observer_exports")
+        record["completed"] = True
+    except BaseException as error:
+        if record["first_error"] is None:
+            record["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        else:
+            record["operation_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+    record["passed"] = record["completed"] and record["first_error"] is None
+    return record
