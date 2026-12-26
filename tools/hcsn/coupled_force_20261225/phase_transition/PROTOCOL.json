@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.hcsn.reset-dependent-phase.qualification.v1",
+  "frozen_before_checks": true,
+  "top": 0.8,
+  "kappa": 0.4,
+  "rho": 0.7,
+  "nominal_reset": 0.3,
+  "alternative_reset": 0.5,
+  "deltas": [0.01, 0.001, 0.0001, 0.00001, 0.000001, 0.0000001],
+  "noise_levels": [0.4, 0.2, 0.1],
+  "curvature_proof": {
+    "interval_decimal_precision": 60,
+    "normal_series_terms": 100,
+    "domain": [0, 0.8],
+    "grid_intervals": 400,
+    "global_extension": "Interval point lower bound minus analytic uniform third-derivative bound times half grid spacing. Normal CDF uses monotonic endpoint enclosures and alternating-series remainder."
+  },
+  "scope": "Deterministic autonomous between resets, plus separately evaluated positive-noise steady flux. Preserve nominal reset and qualify the alternative separately. No Hopf claim.",
+  "asymptotics": "For reset beyond interior minimum, square-root bottleneck at I=min g; for reset before it, endpoint logarithm at I=g(reset); equality reset=minimizer has half-bottleneck.",
+  "numerical_limits": "Quadrature errors are reported estimates; interval curvature evaluation encloses elementary functions for the declared fixed decimal contract. No trained-model quality or universal finite-noise phase claim."
+}
