@@ -2,7 +2,7 @@
 
 日期：2026-12-25。用户时区：America/New_York。本文区分本轮新测量、已有仓库证据和未完成的能力；完整原始数据与执行回执随私有归档交付。
 
-状态：执行中。真实ACT2固定缓存已通过888项Core/native观察及独立保存记录复核；NDU预算、价格与信息敏感性和配对统计合成组件已验证。第15节为最新阶段，第12—14节保留此前过程记录。正式Runtime质量入口、原D/A工件恢复、新独立样本与Pocket4数据入口仍在推进，尚无生产收益改善结论。
+状态：执行中，最新进展见第17节。新LS159匹配比较已完成128训练world、两臂拟合、64选择world与1024对测试，30联合门和六primary均未通过；原参数、全部失败和经验权衡保留。HIA binary64除法、精确数值回执组件及隔离Core预算工程已实测，完整LDL核仍在独立资格验证。Pocket4纽约21:31现场仍无在跑训练或有效quote，尚无生产收益改善结论。第12—16节及晚间增量保留各自阶段事实。
 
 ## 1. 当前结论
 
@@ -667,7 +667,7 @@ Pocket4的真实训练与数据链仍是生产门槛。15:06纽约时间为RUNNI
 
 所有时长按实际回执记录。本报告没有通过长任务、定时器或空等凑时长，也没有声称持续研究已达20小时。未完成门槛继续以实际推导、实验和发布推进。
 
-## 12. 前一阶段记录（当前状态见第15节）
+## 12. 前一阶段记录（当前状态见第17节）
 
 本节更新此前各阶段状态；截至本次报告快照，研究主分支为 `8f38e21f94aad4998029ab62bdd93347d897daac`。本批两个提交的58件及16件文件，均核对远端原字节、Git对象、父提交、树与main引用，未只依赖提交返回值。本版更正上一快照的阈值标注：原ETA_0000的序号为0，但其精确η为−1；上界族阻断论证使用的是这个已保存的η=−1点。
 
@@ -1173,3 +1173,95 @@ q2实际146 owned=2 patch+144 quality，另4 Core/4 native准入，总150 native
 最初合成资格因缺threadpoolctl在任何拟合之前失败。现用官方固定SHA原始模块的任务私有副本，保持旧环境不变。独立审阅补齐入口前后对前置成功凭据的校验、ASSETS原字节后核，以及候选参数门之前不读取独立评价原字节的顺序。
 
 新数值资格实际通过四个解析系统、全部8,427个Gram与159个RHS字、4次抽象教师DP、121,200个统计区间检查、15,150个矩坐标、96个经验尾部度量包络，以及预设拒绝门；wall4.918170秒、CPU4.851255秒。合成直接臂4次求解使用0梯度，合成Adam共16,384更新。另16项元数据资格通过。这些资格尚不是新训练/选择/测试的端到端结果，真实世界与候选拟合在本记录中均为0；后续实际phase结果单独增补。原始结果和独立审阅见 [lsq159_preparation](lsq159_preparation/ANALYTIC_QUALIFICATION_RESULT.json)。
+
+## 17. 新 LS159 匹配比较完成、原生数值链推进与 E6 语义修复方向
+
+本节更新于2026-12-25晚间（America/New_York）。新研究使用新的命名、协议和抽样；它没有覆盖此前未恢复的旧D/A端点或旧512-world研究。完整材料位于[new_lsq159_matched_study](new_lsq159_matched_study/README.zh.md)。
+
+### 17.1 同目标直接求解取得数值优势，端到端门仍失败
+
+实际执行TRAIN128、两次匹配拟合、SELECTION64和候选冻结后的TEST1024对（IID1024、OOD1024）。57,635次TRAIN原Actor predict、相同次数的独立head重建、128个受限teacher DP及128个自由终端诊断DP为两臂共用。全部阶段共78,661次原Actor predict。TEST实际完成16,384次条件PMF请求，统计独立单位仍是1,024对。
+
+两种优化使用同一封存G/b/c、同一159坐标和三块共同球。Direct为三次53维谱分解及共同乘子的96次二分，没有优化梯度或模型backward；Adam为同一二次型上的4,096次一阶更新，不是整模型encoder BP。
+
+| 保存的量 | Direct | Adam |
+| --- | ---: | ---: |
+| 编译二次目标 | 0.007066439602597378 | 0.007718880851118679 |
+| 最优差证据 | 全球上界约1.8990×10⁻¹⁵ | 由Direct下界得到约0.0006524412485213至0.0006524412485232 |
+| 优化器CPU秒 | 0.004515368 | 0.112185333 |
+| fit入口CPU秒 | 1.890704291 | 1.856836509 |
+| 模型质量采用 | 未通过 | 未通过 |
+
+Direct的编译目标低约8.4525%，这是严格同问题的数值结果。优化器内核约25倍的时间差不能写成研究整体约25倍加速：精确SPD与最终数值复核占用更多时间，teacher准备及质量评价还有共同成本。[方法](new_lsq159_matched_study/METHODS.zh.md)、[完整成本](new_lsq159_matched_study/COSTS_AND_FAILURES.zh.md)。
+
+两臂五尺度菜单全部未通过原mean/risk/calls与严格J选择门，按冻结规则都回退至同一个1,272字节全零残差。这个zero159使用新的table-posterior terminal decoder，**不是原E6**。实际TEST的30行联合门及六个primary全部失败；原非零拟合端点、所有尺度、门和失败结果均保留。
+
+### 17.2 保留经验权衡，不以单一平均数代替联合门
+
+下面是D=A=zero159相对E6的保存经验差值，不是总体置信区间。CVaR差为候选减基线，负数表示风险下降。
+
+| Law | 组 | mean差 | CVaR差 | calls差 | J差 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| learned | IID | -0.03752110 | -0.01387376 | +0.39482842 | -0.03800094 |
+| learned | OOD | +0.02943500 | -0.20256364 | +0.32693422 | +0.07680657 |
+| learned | pooled | -0.00404305 | -0.06382359 | +0.36088132 | +0.00830403 |
+| independent | IID | -0.03952607 | -0.01419836 | +0.39499151 | -0.03992640 |
+| independent | OOD | +0.03208487 | -0.20299232 | +0.32693750 | +0.07956358 |
+| independent | pooled | -0.00372060 | -0.06498069 | +0.36096451 | +0.00891493 |
+
+pooled经验J略好，mean较低、calls较高；IID与OOD方向不同。原要求是联合通过，不能只取pooled J宣布能力提升。30报告使用原15,150单侧坐标的同时界；负LCB不等于已证明总体劣化。相同参数与相同非E6解码又独立证明本轮所选D和A的策略差恒为零，追加TEST不能创造严格D>A。
+
+根代理另对五份原结果的哈希、30个门的有理算术、六primary映射和24行经验表作独立保存记录审核，未重新计算统计引擎、模型或PMF；[审核结果](lsq159_actual_progress_v1/ROOT_SAVED_TEST_AUDIT.json)。全部经验行与门见[RESULTS.zh.md](new_lsq159_matched_study/RESULTS.zh.md)。
+
+### 17.3 下一项修改必须落到真实决策结构
+
+保存TRAIN诊断中，自由终端teacher与受限teacher的root差在128/128世界精确为零；71个root存在正continuation option gain，平均约0.11142025。它表明保存标签中存在续行价值信号，不等于现有159参数策略或真实交易有同等收益。当前没有学生逐节点实际score与occupancy，因而不补造数值regret。[六组件诊断](new_lsq159_matched_study/SIX_COMPONENT_DIAGNOSIS.zh.md)。
+
+新的[E6语义与动作边界推导](e6_zero_preserving_design_v1/PROOF_AND_DESIGN.zh.md)给出：
+
+- 零编辑须保留原forward、belief、mask、tie及费用语义。
+- 三行既有Q readout的147逻辑坐标对应严格/弱动作半空间；必要半径与非负组合矛盾可以在训练前排除指定不可达动作计划。
+- mean、固定η的tail hinge及calls分别满足基线优势与候选占用的差分恒等式，不能由一个MSE或标量优势替代。
+- 仅在同一tick反链修改动作且在全部其他正概率支持上保持原E6时，三个变化可用原占用精确计算；共享权重若额外改变别处动作，这个简化不再成立。
+- 在全部正概率可达历史上没有首次动作分歧，就没有固定law上的质量变化。margin稳健性与收益是不同目标。
+
+该目录在本节交付时为数学、源码和纯代数接口准备，没有新增真实参数或模型效果。
+
+[策略混合几何](ndu_policy_mixture_geometry/GEOMETRY.zh.md)进一步证明：对本研究固定J，整回合独立随机选策略的无约束J不超过库内最佳纯策略；有限完整PMF与预算约束可精确写为支持阈值索引下的一组LP。当前E6/zero的任意正常数根混合仍使六组经验calls增加，无需继续对曝光TEST搜索混合概率。状态条件选择与路径收益组合属于不同操作。
+
+### 17.4 同仓原147参数研究的新证据
+
+外部增量[855ebf3](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/855ebf3181ba939eaaaecc7ef2339570c647a05d)完成了另一轮原E6真实147参数写回。根代理读取了该提交的完整结果、状态别名范围及三偏置后续推导，没有把它计为本轮159运行。
+
+该研究采用32/16/64 split、四个teacher调用价格和三尺度，真实保存、重载完整checkpoint并运行原Actor。zero147在原模型字节、动作和PMF上恢复E6。Direct在同一编译二次目标上仍近最优，但新64-world测试中selected Direct的风险和calls增加，两law质量门失败；两个研究暂存候选已恢复原172,222字节gzip。Direct−Adam的independent-law J点差约+0.00244，pointwise bootstrap区间跨零，不支持模型质量优胜。
+
+其TRAIN状态别名见证具有相同实际hidden49、mask和原分数，却在一个预声明teacher价格下要求相反的唯一最优动作；该147域不能同时实现两者。但两处teacher根占用均为零，因此不能由这个见证推断正root损失。[外部完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/855ebf3181ba939eaaaecc7ef2339570c647a05d/research/wsp_continuation_20261225_e044/HEAD147_V3_RESULTS.zh.md)。
+
+### 17.5 HIA除法与工程预算通过，完整LDL数值资格仍待执行
+
+| 部件 | 已发生的执行 | 范围 |
+| --- | --- | --- |
+| binary64除法 | 224独立Fraction oracle、448 Core、448 native；状态及全缓冲一致 | 固定有限菜单，含零分母、次正规、非有限与extent拒绝 |
+| 三块53维LDL159源 | 50,688字节HIA；全部三块完成后才提交159个输出词 | 源码与静态证明 |
+| LDL159编译 | 1次Core准入、1次直接机器码生成、1次encoding重推；63,728字节ELF | 0 Core/native算术、0实际矩阵，尚非数值资格 |
+| 数值回执检查器 | 14方法、17合成review通过；6数值提议、1不可接受、5未评价、4未知、1拒绝 | 0模型/kernel/native；全部decision=null，无质量/采用权限 |
+| 隔离Core预算工程 | 12方法通过、5直接加3子进程tiny Core、2子批次 | 0完整LDL/RN64/native/model；默认profile上限不变 |
+
+除法材料见[rn64_division](rn64_division/README.zh.md)，检查器见[数值回执结果](lsq159_numeric_receipt_v1/RESULTS.zh.md)，LDL编译见[PUBLIC_RESULT.json](native_lsq159_compile_v1/PUBLIC_RESULT.json)。完整核与独立闭式参考分别位于native_lsq159_kernel_v1和native_lsq159_kernel_reference_v1。
+
+旧Core每例1,000万步不足以执行固定完整LDL。隔离研究profile显式声明每例1亿步；12个预定闭式用例的静态上界为90,911,072步。工程首败发生在安装身份读取：复制清单漏掉原426字节pyproject路由标记，尚未导入测试、未执行Core。原失败完整保留；独立v2补齐同一原件后通过12方法，实际worker/backend/catalog身份前后一致。该成功不继承为完整LDL资格。
+
+### 17.6 Pocket4最新现场
+
+根代理重新按版本读取的三个文件时间为纽约21:31:35–21:31:56。RUNNING=0、ADMITTED=0、COMPLETED=114、FAILED=2，last candidate未变。当前段25次SOCKET_CONNECT_FAILED、0 quote；active prediction workers=0，source freshness=false。
+
+MemAvailable为12,185,358,336字节，高于8GiB门槛；当前仍有HOST_FULL_MEMORY_PSI_PRESSURE与TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT。PSI avg10=3.2、avg60=1.37。早前“可用内存低于8GiB”的快照不能继续写成当前原因；进程RSS排行也不证明因果。
+
+原状态说明114个完成任务不是连续累计更新：每job从配置parent开始，job内多epoch优化器连续，job间重置。最新候选为NO_FORWARD_TRIAL，future_observations=0。交易开关false、orders_sent=0、canonical owner未连接；本次未修改服务、模型或broker。[快照投影](pocket4_status/REFRESH_20261225_2131_NY.json)。
+
+### 17.7 继续推进的具体接口
+
+下一步是12例完整LDL核的oracle/Core/native逐字验证，随后把已封存TRAIN的同一G/b及原λ送入该核，用精确残差和球界审查实际输出。这属于数值后端验证，不重新选择策略或重开原TEST。
+
+模型研究围绕原E6语义、可观测状态别名、实际动作边界与mean/tail/calls向量目标继续。所选D/A相同、固定混合调用门失败、同一二次型已近最优等结构事实，不再通过重复训练试图改变。当前仍未获得符合原联合预算的端到端质量提升或Pocket4生产收益改善。
+

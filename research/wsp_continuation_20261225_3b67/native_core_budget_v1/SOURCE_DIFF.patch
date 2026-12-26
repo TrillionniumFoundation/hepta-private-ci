@@ -1,0 +1,569 @@
+--- a/docs/HIA_AGENT_NATIVE_TOOL_CATALOG.json
++++ b/docs/HIA_AGENT_NATIVE_TOOL_CATALOG.json
+@@ -1373,6 +1373,12 @@
+                   "uri"
+                 ],
+                 "additionalProperties": false
++              },
++              "max_core_steps_per_case": {
++                "type": "integer",
++                "minimum": 1,
++                "maximum": 100000000,
++                "description": "Optional exact integer Core ticks per borrowed reference case. Default 10000000. Counts above 10000000 require the administrator-selected isolated research Core profile; scalar, native wall and memory limits are unchanged."
+               }
+             },
+             "required": [
+--- a/docs/HIA_MCP_SCHEMA_PROJECTION.json
++++ b/docs/HIA_MCP_SCHEMA_PROJECTION.json
+@@ -1,6 +1,6 @@
+ {
+   "catalog_schema": "hepta.hia.agent-native-tool-catalog.v1",
+-  "catalog_sha256": "e2f7a2377812edd8fe500e27da70aa702ca5be16fe9510f7feb405b6e5ec84a9",
++  "catalog_sha256": "e1cbb7889780268d2e41a94daf9f867323065a00b27b0f28df981c37b4c50163",
+   "schema": "hepta.hia.mcp-schema-projection.v1",
+   "tools": [
+     {
+@@ -1245,6 +1245,12 @@
+               },
+               "max_candidates": {
+                 "maximum": 4096,
++                "minimum": 1,
++                "type": "integer"
++              },
++              "max_core_steps_per_case": {
++                "description": "Optional exact integer Core ticks per borrowed reference case. Default 10000000. Counts above 10000000 require the administrator-selected isolated research Core profile; scalar, native wall and memory limits are unchanged.",
++                "maximum": 100000000,
+                 "minimum": 1,
+                 "type": "integer"
+               },
+--- a/hepta/hia_agent_buffers.py
++++ b/hepta/hia_agent_buffers.py
+@@ -112,7 +112,7 @@
+             "sha256": sha256(data).hexdigest()}
+ 
+ 
+-def reference_observation(program, case, exports, *, steps, heap):
++def reference_observation(program, case, exports, *, steps, heap, core_step_policy=None):
+     """Call the existing VM on separately owned, nonaliased external roots.
+ 
+     These roots are not VM allocations and cannot be dropped by admitted Core.
+@@ -123,6 +123,9 @@
+     from .hia_program import HIAProgramRejected, verify_program
+     from .hia_program_runtime import (_Machine, _Owner, _View,
+                                      HIAProgramBudgetExceeded, HIAProgramTrap)
++    from .hia_core_step_budget import check_limit_identity, require_hosted_observation_policy
++    core_step_policy = check_limit_identity(core_step_policy, steps)
++    require_hosted_observation_policy(core_step_policy)
+     checked = verify_program(program)
+     admitted = dict(normalize_exports(exports, checked))
+     function = case["function"]
+@@ -132,7 +135,7 @@
+     signature = {"params": [p["type"] for p in fn["params"]], "returns": fn["returns"],
+                  "abi": PROFILE, "max_buffer_bytes": admitted[function]}
+     validate_arguments(signature, case["arguments"])
+-    machine = _Machine(checked, steps, heap, None, 256)
++    machine = _Machine(checked, steps, heap, None, 256, core_step_policy=core_step_policy)
+     external, arguments = [], []
+     for index, (typ, value) in enumerate(zip(signature["params"], case["arguments"])):
+         if typ in LOANS:
+--- a/hepta/hia_agent_runner.py
++++ b/hepta/hia_agent_runner.py
+@@ -26,6 +26,8 @@
+ from .hia_agent_buffers import (PROFILE as BUFFER_PROFILE, buffer_bytes,
+                                buffer_observation, validate_cases)
+ from .hia_native_byte_abi import LOANS
++from .hia_core_step_budget import (checked_policy, check_reference_request,
++    check_reference_report_policy, require_hosted_observation_policy)
+ 
+ _CTYPES = {"i8": ctypes.c_int8, "u8": ctypes.c_uint8, "i16": ctypes.c_int16,
+     "u16": ctypes.c_uint16, "i32": ctypes.c_int32, "u32": ctypes.c_uint32,
+@@ -97,7 +99,10 @@
+ def run_native_batch(artifact_bytes, signatures, cases, *, warmup=0, repetitions=1,
+                      timeout_ms=30000, memory_bytes=256 * 1024 * 1024, _mode="native",
+                      foreign_buffer_exports=(), capture_buffers=False, _execution_inputs=None,
+-                     _temporary_root=None):
++                     _temporary_root=None, _reference_core_step_policy=None):
++    core_policy = check_reference_request(_mode, _reference_core_step_policy,
++                                          foreign_buffer_exports)
++    require_hosted_observation_policy(core_policy)
+     if sys.platform != "linux" or not 64 * 1024 * 1024 <= memory_bytes <= 4 * 1024 * 1024 * 1024:
+         reject("E_HIA_EXECUTION_PROFILE", "native execution requires Linux and 64 MiB..4 GiB address-space budget")
+     if timeout_ms <= 0:
+@@ -142,6 +147,8 @@
+                    "warmup": warmup, "repetitions": repetitions, "mode": _mode,
+                    "foreign_buffer_exports": [list(pair) for pair in foreign_buffer_exports],
+                    "snapshot_files": snapshot_files}
++        if core_policy is not None:
++            request["core_step_policy"] = core_policy
+         execution_queries = []
+         if _execution_inputs is not None:
+             request.update(execution_inputs=_execution_inputs,
+@@ -248,6 +255,8 @@
+                 for row, snapshot in zip(rows, snapshots):
+                     if snapshot["buffers"] and row.get("buffers") != snapshot["buffers"]:
+                         raise ValueError("native external byte report differs from owned post-exit snapshot")
++            if _mode == "reference":
++                check_reference_report_policy(report, core_policy, cases, foreign_buffer_exports)
+             admitted = True
+             if _execution_inputs is not None:
+                 if report.get("worker_pid") != proc.pid:
+@@ -278,11 +287,12 @@
+ 
+ 
+ def run_reference_batch(program, cases, *, timeout_ms, memory_bytes, foreign_buffer_exports=(),
+-                        _temporary_root=None):
++                        _temporary_root=None, core_step_policy=None):
+     """Run the existing VM under the same disposable process/deadline owner."""
+     return run_native_batch(program.canonical_bytes, {}, cases, timeout_ms=timeout_ms,
+                             memory_bytes=memory_bytes, _mode="reference", foreign_buffer_exports=foreign_buffer_exports,
+-                            _temporary_root=_temporary_root)
++                            _temporary_root=_temporary_root,
++                            _reference_core_step_policy=core_step_policy)
+ 
+ 
+ @contextmanager
+@@ -342,6 +352,11 @@
+     if len(raw) > 8 * 1024 * 1024:
+         return 2
+     request = json.loads(raw)
++    core_policy = check_reference_request(request.get("mode"), request.get("core_step_policy"),
++                                          request.get("foreign_buffer_exports", ()))
++    if "core_step_policy" in request and core_policy is None:
++        return 2
++    require_hosted_observation_policy(core_policy)
+     execution = _execution_module(request.get("mode"))
+     if (execution is not None) != (memory_fd is not None):
+         return 2
+@@ -359,7 +374,8 @@
+         observations = []
+         for case in request["cases"]:
+             observation = _vm_observation(program, case,
+-                foreign_buffer_exports=tuple(map(tuple, request["foreign_buffer_exports"])))
++                foreign_buffer_exports=tuple(map(tuple, request["foreign_buffer_exports"])),
++                core_step_policy=core_policy)
+             observations.append(observation)
+             if observation["status"] == "budget_exceeded":
+                 break
+@@ -370,6 +386,10 @@
+             "planned_cases": len(request["cases"]), "completed_cases": len(observations),
+             "warmup": request["warmup"], "repetitions": request["repetitions"],
+             "observations": observations, "native_code_executed": False}
++        if core_policy is not None:
++            result["core_step_policy"] = core_policy
++        check_reference_report_policy(result, core_policy, request["cases"],
++                                      request["foreign_buffer_exports"])
+         sys.stdout.buffer.write(wire(result) + b"\n")
+         return 0
+     if execution is not None:
+--- a/hepta/hia_agent_service.py
++++ b/hepta/hia_agent_service.py
+@@ -26,6 +26,10 @@
+     catalog, installation_manifest, validate)
+ from .hia_agent_store import (AgentRejected, AgentStore, capture_path, digest, keys,
+     reject, uint64, wire, decode_data, _agent_resource_path)
++from .hia_core_step_budget import (CoreStepBudgetRejected, FIELD as CORE_STEP_FIELD,
++    DEFAULT_STEPS, RESEARCH_MAX_STEPS, RESEARCH_PROFILE, POLICY_SCHEMA,
++    check_administrator_profile, context_policy, check_context, steps_for_policy,
++    require_hosted_observation_policy)
+ from .hia_program import HIAProgramRejected, verify_program
+ from .hia_program_tools import decode_json
+ from .hia_proof_contract import (PROOF_SCHEMA, PROVED_MEANING, proof_subject, proof_result,
+@@ -119,12 +123,13 @@
+ 
+ 
+ def _vm_observation(program, case, *, steps=1_000_000, heap=16 * 1024 * 1024,
+-                    foreign_buffer_exports=()):
++                    foreign_buffer_exports=(), core_step_policy=None):
+     from .hia_program_runtime import execute_program, HIAProgramBudgetExceeded, HIAProgramTrap
+     if case["function"] in dict(foreign_buffer_exports):
+         from .hia_agent_buffers import reference_observation
+         return reference_observation(program, case, foreign_buffer_exports,
+-                                     steps=10_000_000, heap=heap)
++                                     steps=steps_for_policy(core_step_policy), heap=heap,
++                                     core_step_policy=core_step_policy)
+     try:
+         result = execute_program(program, case["function"], case["arguments"],
+                                  max_steps=steps, max_heap_bytes=heap)
+@@ -273,6 +278,10 @@
+             binding["current_v9_module_backend"] = self.identities["backend_sha256"]
+         elif self._selfhost_execution():
+             binding["selfhost_execution_backend"] = self.identities["backend_sha256"]
++        if self.core_step_profile is not None:
++            binding["core_step_administrator_profile"] = self.core_step_profile
++            binding["core_step_implementation"] = {name: self.identities[name]
++                for name in ("worker_sha256", "backend_sha256", "catalog_sha256")}
+         return binding
+ 
+     def _check_journal_replay_identity(self):
+@@ -280,10 +289,13 @@
+         if native_helpers_identity().get("native_helpers_sha256") != self.identities.get("native_helpers_sha256"):
+             reject("E_HIA_IMPLEMENTATION_STALE", "native helper bundle differs before retained replay")
+         if (self.complete_pipeline_source is not None or self.hosted_scalar is not None or self.typed_workspace is not None
+-                or self._module_object_only() or self._checked_execution()) and installation_manifest() != self.identities:
++                or self._module_object_only() or self._checked_execution()
++                or self.core_step_profile is not None) and installation_manifest() != self.identities:
+             reject("E_HIA_IMPLEMENTATION_STALE", "installed selected producer changed before retained replay")
+ 
+-    def __init__(self, state_root, *, artifact_roots=()):
++    def __init__(self, state_root, *, artifact_roots=(), core_step_profile=None):
++        # This selector belongs to the administrator, never a tool request.
++        self.core_step_profile = check_administrator_profile(core_step_profile)
+         from .hia_compiler_producer import selected_compiler_producer
+         self.producer = selected_compiler_producer()
+         from .hia_scalar_call_execution_scope import selected_scalar_call_execution
+@@ -291,6 +303,13 @@
+         self.hosted_scalar = selected_hosted_scalar_producer()
+         self.typed_workspace = selected_typed_workspace_producer()
+         self.complete_pipeline_source = selected_complete_pipeline_producer()
++        if self.core_step_profile is not None:
++            if any(value is not None for value in (self.producer, self.scalar_call_execution,
++                    self.hosted_scalar, self.typed_workspace, self.complete_pipeline_source)):
++                reject("E_HIA_CORE_STEP_PROFILE",
++                       "research Core ticks require the ordinary borrowed-buffer service")
++            require_hosted_observation_policy({"schema": POLICY_SCHEMA,
++                "profile": self.core_step_profile, CORE_STEP_FIELD: DEFAULT_STEPS})
+         if self.complete_pipeline_source is not None:
+             self.complete_pipeline_source.check_selection()
+             if any(value is not None for value in (
+@@ -393,6 +412,14 @@
+                 "preserved": ["original Core", "checked scalar value locations", "logical operation and effect order within each block", "entry and CFG edges", "public ABI"],
+                 "unchecked_bytes": False, "automatic_layout_search": False},
+         }
++        if self.core_step_profile is not None:
++            selection = {"profile": self.core_step_profile,
++                "budget_field": CORE_STEP_FIELD, "default_steps": DEFAULT_STEPS,
++                "maximum_steps": RESEARCH_MAX_STEPS, "scope": "borrowed reference cases only",
++                "authority": "administrator constructor; caller chooses a bounded count",
++                "changes_native_wall_or_memory_budget": False}
++            bodies["compiler"]["core_step_budget"] = dict(selection)
++            bodies["backend"]["borrowed_byte_snapshots"]["core_step_budget"] = dict(selection)
+         if self.producer is not None:
+             producer = self.producer.description()
+             bodies["compiler"].update(backend="hia-selfhost", producer=producer)
+@@ -1369,6 +1396,10 @@
+             if (not self._checked_execution() or release != self.profiles["checked_release"]
+                     or not has_release_claims(objective)):
+                 reject("E_HIA_CONTEXT_STALE", "context checked release selection differs", "context")
++        try:
++            require_hosted_observation_policy(check_context(context, self.core_step_profile))
++        except CoreStepBudgetRejected as exc:
++            reject("E_HIA_CONTEXT_STALE", str(exc), "context")
+         context["ref"] = ref
+         return context
+ 
+@@ -1530,6 +1561,12 @@
+         else:
+             validate(workload, WORKLOAD_SCHEMA, "workload")
+             foreign_buffer_exports = export_manifest(workload)
++        try:
++            core_step_policy = context_policy(args["budget"], self.core_step_profile,
++                                              foreign_buffer_exports)
++            require_hosted_observation_policy(core_step_policy)
++        except CoreStepBudgetRejected as exc:
++            reject("E_HIA_CORE_STEP_BUDGET", str(exc), "context")
+         if self.hosted_scalar is not None and foreign_buffer_exports:
+             reject("E_HIA_HOSTED_SCALAR_PROFILE", "hosted ARM64 contexts admit scalar workloads only", "context")
+         if self.producer is not None and foreign_buffer_exports:
+@@ -1585,6 +1622,10 @@
+             "target_observation": {"system": platform.system(), "machine": platform.machine(),
+                 "cpu_count": os.cpu_count(), "observation_only": True},
+             "resource_reservation_held": False, "context_is_execution_authority": False}
++        if self.core_step_profile is not None:
++            record["core_step_administrator_profile"] = self.core_step_profile
++        if core_step_policy is not None:
++            record["core_step_policy"] = core_step_policy
+         from .hia_assurance_profile import has_release_claims
+         if self._checked_execution() and has_release_claims(objective):
+             record["acceptance_profile"] = self.profiles["checked_release"]
+@@ -3086,7 +3127,8 @@
+         for label, program in (("baseline", baseline_program), ("candidate", candidate_program)):
+             reference = run_reference_batch(program, workload["cases"], timeout_ms=remaining_total_ms(),
+                 memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
+-                foreign_buffer_exports=exports, _temporary_root=self.store.root)
++                foreign_buffer_exports=exports, _temporary_root=self.store.root,
++                core_step_policy=context.get("core_step_policy"))
+             references[label] = reference
+             if reference["status"] != "returned" or not reference["report"]["complete"]:
+                 complete = False
+@@ -3211,6 +3253,8 @@
+             "improvement_ratio": ratio, "reference_wall_ns": str(reference_ns),
+             "planned_cases": len(workload["cases"]), "observations": observations, "native_runs": runs,
+             "reference_runs": references,
++            **({"core_step_policy": context["core_step_policy"]}
++               if "core_step_policy" in context else {}),
+             "native_correctness_scope": "frozen workload return/trap behavior and all external snapshot bytes; VM first-trap/resource observations recorded separately",
+             "universal_equivalence_or_native_refinement_proved": False,
+             "measurement_scope": "same host and immutable workload, baseline then candidate; call latency includes ctypes FFI overhead; snapshot reset/hash outside call timing is included in subprocess wall cost",
+--- /dev/null
++++ b/hepta/hia_core_step_budget.py
+@@ -0,0 +1,183 @@
++"""Explicit, bounded Core tick policy for isolated borrowed-buffer research.
++
++The service constructor selects authority. A tool request may select only a
++count within that authority. This record is not a capability for native code,
++model adoption, wall time, memory, or the ordinary scalar VM entry point.
++"""
++
++FIELD = "max_core_steps_per_case"
++DEFAULT_PROFILE = "hepta.hia.agent.borrowed-core-budget.default.v1"
++RESEARCH_PROFILE = "hepta.hia.agent.borrowed-core-budget.research.v1"
++POLICY_SCHEMA = "hepta.hia.agent.borrowed-core-step-policy.v1"
++DEFAULT_STEPS = 10_000_000
++RESEARCH_MAX_STEPS = 100_000_000
++
++
++class CoreStepBudgetRejected(ValueError):
++    """A selected, retained, or reported Core budget differs from its contract."""
++
++
++def check_administrator_profile(profile):
++    if profile is not None and not (
++            type(profile) is str and profile == RESEARCH_PROFILE):
++        raise CoreStepBudgetRejected("unknown administrator Core step profile")
++    return profile
++
++
++def checked_policy(policy):
++    if policy is None:
++        return None
++    if (type(policy) is not dict
++            or set(policy) != {"schema", "profile", FIELD}
++            or type(policy["schema"]) is not str
++            or policy["schema"] != POLICY_SCHEMA
++            or type(policy["profile"]) is not str
++            or policy["profile"] not in {DEFAULT_PROFILE, RESEARCH_PROFILE}):
++        raise CoreStepBudgetRejected("Core step policy shape or identity differs")
++    ceiling = (RESEARCH_MAX_STEPS if policy["profile"] == RESEARCH_PROFILE
++               else DEFAULT_STEPS)
++    count = policy[FIELD]
++    if type(count) is not int or not 1 <= count <= ceiling:
++        raise CoreStepBudgetRejected("Core step count is not an exact bounded integer")
++    return {"schema": POLICY_SCHEMA, "profile": policy["profile"], FIELD: count}
++
++
++def context_policy(budget, administrator_profile, foreign_buffer_exports):
++    check_administrator_profile(administrator_profile)
++    if type(budget) is not dict:
++        raise CoreStepBudgetRejected("context budget must be an object")
++    explicit = FIELD in budget
++    if explicit and not foreign_buffer_exports:
++        raise CoreStepBudgetRejected("Core step override requires borrowed-buffer exports")
++    if not foreign_buffer_exports or (not explicit and administrator_profile is None):
++        # The original default context and ledger shapes remain unchanged.
++        return None
++    profile = administrator_profile or DEFAULT_PROFILE
++    return checked_policy({"schema": POLICY_SCHEMA, "profile": profile,
++                           FIELD: budget[FIELD] if explicit else DEFAULT_STEPS})
++
++
++def check_context(context, administrator_profile):
++    check_administrator_profile(administrator_profile)
++    if type(context) is not dict:
++        raise CoreStepBudgetRejected("retained context must be an object")
++    marker = "core_step_administrator_profile"
++    if administrator_profile is None:
++        if marker in context:
++            raise CoreStepBudgetRejected("context has an unselected administrator profile")
++    elif context.get(marker) != administrator_profile:
++        raise CoreStepBudgetRejected("context administrator Core profile differs")
++    expected = context_policy(context["budget"], administrator_profile,
++                              context.get("foreign_buffer_exports", ()))
++    if expected is None:
++        if "core_step_policy" in context:
++            raise CoreStepBudgetRejected("legacy context has an unexpected Core policy")
++    elif ("core_step_policy" not in context
++          or checked_policy(context["core_step_policy"]) != expected):
++        raise CoreStepBudgetRejected("retained Core step policy differs from its budget")
++    return expected
++
++
++def steps_for_policy(policy):
++    policy = checked_policy(policy)
++    return DEFAULT_STEPS if policy is None else policy[FIELD]
++
++
++def observation_step_ceiling(policy):
++    policy = checked_policy(policy)
++    return (RESEARCH_MAX_STEPS if policy is not None
++            and policy["profile"] == RESEARCH_PROFILE else DEFAULT_STEPS)
++
++
++def check_limit_identity(policy, max_steps):
++    policy = checked_policy(policy)
++    if policy is not None and (type(max_steps) is not int or max_steps != policy[FIELD]):
++        raise CoreStepBudgetRejected("actual Core limit differs from selected policy")
++    return policy
++
++
++def check_reference_request(mode, policy, foreign_buffer_exports):
++    policy = checked_policy(policy)
++    if policy is not None and (mode != "reference" or not foreign_buffer_exports):
++        raise CoreStepBudgetRejected("Core policy requires a borrowed reference batch")
++    return policy
++
++
++def require_hosted_observation_policy(policy):
++    """Do not replace an explicitly selected, older native observation owner."""
++    policy = checked_policy(policy)
++    if policy is not None:
++        from . import hia_opcodes
++        from .hia_execution_observation_selection import selected_execution_observation
++        if selected_execution_observation(vars(hia_opcodes)) is not None:
++            raise CoreStepBudgetRejected(
++                "selected native execution-observation owner does not admit this Core policy")
++    return policy
++
++
++def check_reference_report_policy(report, policy, cases, foreign_buffer_exports):
++    """Bind a child report to the already admitted parent policy.
++
++    This checks identity and finite tick accounting, not the truth of a child
++    or compiler refinement. Existing wall/termination and snapshot gates still
++    apply. Legacy batches retain their original report-validation behavior.
++    """
++    policy = checked_policy(policy)
++    if policy is None:
++        if "core_step_policy" in report:
++            raise CoreStepBudgetRejected("legacy reference report introduced a Core policy")
++        return
++    if checked_policy(report.get("core_step_policy")) != policy:
++        raise CoreStepBudgetRejected("reference report Core policy differs")
++    observations = report.get("observations")
++    if (type(observations) is not list or not 1 <= len(observations) <= len(cases)
++            or type(report.get("completed_cases")) is not int
++            or report["completed_cases"] != len(observations)
++            or type(report.get("planned_cases")) is not int
++            or report["planned_cases"] != len(cases)
++            or report.get("native_code_executed") is not False):
++        raise CoreStepBudgetRejected("reference report prefix inventory differs")
++    exports = dict(foreign_buffer_exports)
++    stopped = False
++    for index, row in enumerate(observations):
++        if type(row) is not dict or type(row.get("ledger")) is not dict:
++            raise CoreStepBudgetRejected("reference row lacks a Core ledger")
++        ledger = row["ledger"]
++        status = row.get("status")
++        if (type(status) is not str or status not in {"returned", "trapped", "budget_exceeded"}
++                or ledger.get("status") != status
++                or ledger.get("function") != cases[index]["function"]):
++            raise CoreStepBudgetRejected("reference row outcome or function differs")
++        if status == "returned":
++            if "error" in ledger or row.get("values") != ledger.get("values"):
++                raise CoreStepBudgetRejected("reference row values or error differ")
++        else:
++            error = ledger.get("error")
++            key = "budget_code" if status == "budget_exceeded" else "trap_code"
++            permitted = ({"steps", "heap", "calls", "host_memory"} if status == "budget_exceeded"
++                         else {"user", "overflow", "division_by_zero", "bounds", "allocation"})
++            if (type(error) is not dict or type(row.get(key)) is not str
++                    or row[key] not in permitted or error.get("code") != row[key]):
++                raise CoreStepBudgetRejected("reference row error classification differs")
++        if cases[index]["function"] in exports:
++            if checked_policy(ledger.get("core_step_policy")) != policy:
++                raise CoreStepBudgetRejected("borrowed ledger Core policy differs")
++            count = ledger.get("steps")
++            if type(count) is not int:
++                raise CoreStepBudgetRejected("Core tick count is not an exact integer")
++            if status == "budget_exceeded" and row.get("budget_code") == "steps":
++                if count != policy[FIELD] + 1:
++                    raise CoreStepBudgetRejected("Core tick stop does not equal limit plus one")
++            elif not 1 <= count <= policy[FIELD]:
++                raise CoreStepBudgetRejected("Core ticks exceed the admitted per-case limit")
++        elif "core_step_policy" in ledger:
++            raise CoreStepBudgetRejected("scalar ledger acquired a borrowed Core policy")
++        if status == "budget_exceeded":
++            if index != len(observations) - 1:
++                raise CoreStepBudgetRejected("reference report continued after a finite stop")
++            stopped = True
++    complete = len(observations) == len(cases) and not stopped
++    if type(report.get("complete")) is not bool or report["complete"] != complete:
++        raise CoreStepBudgetRejected("reference completion claim differs from the prefix")
++    if not complete and not stopped:
++        raise CoreStepBudgetRejected("reference prefix ended without a finite stop")
+--- a/hepta/hia_opcodes.py
++++ b/hepta/hia_opcodes.py
+@@ -50,22 +50,25 @@
+ 
+ def validate_execution_observation(status, ledger, *, steps, max_steps, max_heap_bytes,
+                                    error_code=None, with_chains=False, allow_host_memory=False,
+-                                   live_external_roots=0):
++                                   live_external_roots=0, core_step_policy=None):
+     from .hia_execution_observation_selection import selected_execution_observation
+     owner = selected_execution_observation(globals())
+     if owner is not None:
++        if core_step_policy is not None:
++            raise ExecutionObservationRejected(
++                "selected native observation owner does not admit explicit Core step policies")
+         return owner.invoke('validate_execution_observation', (status, ledger,
+             (steps, max_steps, max_heap_bytes, error_code, with_chains,
+              allow_host_memory, live_external_roots)))
+     return _reference_validate_execution_observation(status, ledger, steps=steps,
+         max_steps=max_steps, max_heap_bytes=max_heap_bytes, error_code=error_code,
+         with_chains=with_chains, allow_host_memory=allow_host_memory,
+-        live_external_roots=live_external_roots)
++        live_external_roots=live_external_roots, core_step_policy=core_step_policy)
+ 
+ 
+ def _reference_validate_execution_observation(status, ledger, *, steps, max_steps, max_heap_bytes,
+                                    error_code=None, with_chains=False, allow_host_memory=False,
+-                                   live_external_roots=0):
++                                   live_external_roots=0, core_step_policy=None):
+     """Check finite wire/accounting invariants, without running or admitting Core.
+ 
+     Return, program trap and evaluator stop remain distinct. In particular a
+@@ -82,6 +85,13 @@
+         if not condition:
+             raise ExecutionObservationRejected("E_HIA_EXECUTION_CONTRACT: " + message)
+ 
++    from .hia_core_step_budget import (CoreStepBudgetRejected, check_limit_identity,
++                                       observation_step_ceiling)
++    try:
++        policy = check_limit_identity(core_step_policy, max_steps)
++        step_ceiling = observation_step_ceiling(policy)
++    except CoreStepBudgetRejected as exc:
++        raise ExecutionObservationRejected(str(exc)) from exc
+     need(type(status) is str and status in {"returned", "trapped", "budget_exceeded"},
+          "unknown execution outcome")
+     need(type(with_chains) is bool and type(allow_host_memory) is bool, "exact profile flags required")
+@@ -91,7 +101,7 @@
+     need(type(ledger) is dict and set(ledger) == fields, "resource field inventory differs")
+     need(all(type(value) is int and 0 <= value < 1 << 64 for value in ledger.values()),
+          "resource counters must be exact unsigned u64 integers")
+-    need(type(steps) is int and type(max_steps) is int and 1 <= max_steps <= 10_000_000
++    need(type(steps) is int and type(max_steps) is int and 1 <= max_steps <= step_ceiling
+          and type(max_heap_bytes) is int and 0 <= max_heap_bytes <= 1024 * 1024 * 1024,
+          "invalid explicit evaluator limits")
+     allocated, freed = ledger["allocations"], ledger["frees"]
+--- a/hepta/hia_program_runtime.py
++++ b/hepta/hia_program_runtime.py
+@@ -94,7 +94,10 @@
+ 
+ 
+ class _Machine:
+-    def __init__(self, program, max_steps, max_heap_bytes, allocation_fail_at, max_call_depth):
++    def __init__(self, program, max_steps, max_heap_bytes, allocation_fail_at, max_call_depth,
++                 *, core_step_policy=None):
++        from .hia_core_step_budget import check_limit_identity
++        self.core_step_policy = check_limit_identity(core_step_policy, max_steps)
+         self.program = program
+         document = program.as_dict()
+         self.functions = {f["name"]: f for f in document["functions"]}
+@@ -524,7 +527,8 @@
+                 max_steps=self.max_steps, max_heap_bytes=self.max_heap_bytes,
+                 error_code=error.code if error is not None else None,
+                 with_chains=self.recursive_chain, allow_host_memory=True,
+-                live_external_roots=len(external_roots))
++                live_external_roots=len(external_roots),
++                core_step_policy=self.core_step_policy)
+         except ExecutionObservationRejected as exc:
+             raise HIAProgramRejected(str(exc), "E_HIA_RUNTIME_INVARIANT") from exc
+         result = {"schema": "hepta.hia.program-execution.v1", "status": status,
+@@ -535,6 +539,8 @@
+                   "claims": {"finite_core_execution": True,
+                              "whole_language_soundness_proved": False,
+                              "backend_refinement_proved": False}}
++        if self.core_step_policy is not None:
++            result["core_step_policy"] = dict(self.core_step_policy)
+         if values is not None:
+             result["values"] = values
+             result["result"] = values[0] if len(values) == 1 else values

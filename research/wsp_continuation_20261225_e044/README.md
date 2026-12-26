@@ -1,5 +1,13 @@
 # WSP: actual E6 checkpoint, matched direct editing and Adam, and native transactions
 
+## Current consolidated result
+
+Read [the complete Chinese research and execution report](Hepta_WSP_Research_And_Execution_Report_20261225_ZH.md), [six-module evidence review](six_module_evidence/review.md), and `DELIVERY_INDEX.json` for the latest result and complete retained artifacts. All five scientific rounds completed, with no production-adoptable improvement established. The actual Rust MCP/Worker/HIA F32 transaction completed 218 owned calls and full 9,988-byte restoration. The exact Pocket B-only domain cannot change ACT40 actions under the fixed PRICE32 byte guard; the separate A real-nullspace result has four independent ACT response directions and does not establish F32 feasibility.
+
+Saved Library copies: [Hepta_WSP_Research_And_Execution_Report_20261225_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-58d1228e8f588191900c6e1793af64bb_8da960a3c0b48191a74898256d846263&account_id=personal) and [Hepta_WSP_Delivery_Index_20261225.json](https://chatgpt.com/library?file_id=libfile_fde3_f-ef17be908c108191bbdc3250abed1d67_8da960a3c0b48191a74898256d846263&account_id=personal). The index binds thirteen saved files by complete SHA256 and size, including private reproducible artifacts and the original failure records.
+
+At 22:07:10 America/New_York, the single bounded PAPER API probe completed its handshake and three result groups without order/execution callbacks. Current API reachability is established; the historic E5 terminal lifecycle remains unresolved. Earlier observations and preregistrations below retain their original times and scope. Source publication has not deployed the trader telemetry patch or adopted a failed model.
+
 This continuation starts from `hepta-private-ci@5bb826a44b29a15edfb3edafcae25be5f0c24461`. It preserves the distinction between the live Pocket4 Laya adapter, the smaller E6 Hepta Neuron checkpoint, controlled finite-world experiments, and native runtime qualification.
 
 ## Results completed in this continuation
@@ -117,3 +125,42 @@ Four stages used 83.061052158 measured CPU seconds including imports and packagi
 See [the full v3 report](HEAD147_V3_RESULTS.zh.md), [machine summary](head147_v3/results/RESULT.public.json), and [independent audit](head147_v3/review/V3_RESULT_AUDIT.json). TRAIN-only state-alias evidence separately shows a limitation of the fixed hidden representation; its two witness states have zero teacher occupancy, so it does not establish a root-value loss.
 
 The latest Pocket4 observation still shows a held training controller, unavailable fresh capture, and no active training/prediction jobs. A scientific simulator result cannot close the missing live-data and execution-reconciliation requirements. No automatic trading was enabled and no production model was adopted in this continuation.
+
+## V4 preregistration: five fixed programs editing three original biases
+
+V4 tests a different hypothesis prompted by the retained v3 failures: lowering all three existing continuation biases may reduce calls while preserving the baseline's continuation action order. It changes only `b2[:3]`; all other 4,321 network words, the original terminal decoder and the legal action mask are protected. Five gammas are fixed to `{1/1024, 1/256, 1/64, 1/16, 1/4}`. The programs use no gradient, teacher targets, Gram compilation or parameter fitting. Behavioral selection still uses data.
+
+The actual saved F64 Actor must pass an all-state condition in every evaluated finite world: whenever the edited policy continues, it must choose the baseline continuation action. The complete candidate trajectory is then a prefix of the baseline trajectory under a coupled transition law, so inclusive calls cannot increase on that finite graph. This does not imply better mean return or tail risk and is not an unseen-input guarantee. A retained numerical near-tie example explains why common real-number bias shifts alone do not establish the machine-level condition.
+
+Protocol `bias3_v4/PROTOCOL.json` has SHA-256 `778dc8081a20c12d83cf0696da5e224e07b1a96f09a89a443bf3528452506cb7`. It freezes seventeen scientific source files, a new 16-world selection split and 64-world test split, all eight reporting arms and 4,000 paired whole-world bootstrap replicates. The selected program must pass mean, pooled CVaR95, call and finite-prefix gates. Test randomness is generated only after candidate sealing and full original checkpoint materialization. Any test-gate failure restores the research staging checkpoint's exact original bytes; every raw program and failed result remains immutable.
+
+At this preregistration, only old-TRAIN functional qualification has executed. No v4 selection or test world has been generated. Official readiness checks found no available Colab account (`AUTH_KEYRING_LOCKED`) and no available Kaggle account (`HTTP_ERROR`), so execution will use the declared identical local fallback after Git publication and readback, with real one-CPU, CPU45/46-second, 60-second wall, 1-GiB address-space and 4-MiB per-file bounds. V4 has no same-objective Adam arm; the matched gradient comparisons remain the completed v1–v3 experiments.
+
+## Completed v4: finite-path control passes, selected quality fails
+
+The v4 protocol and independent reviews were published in `6d5a8bf82d759059b71fd3bceec0faa4602bfeb6` and read back byte for byte before execution. All four bounded stages completed with unchanged source and menus. Selection locked gamma 1/64; larger gamma 1/16 and 1/4 were excluded by the selection mean gate, while the two smaller gammas had the same selection payoff distribution as E6.
+
+All five programs passed actual-Actor prefix and score checks over every one of the 30,622 physical states in the new test graphs. Their exact inclusive-call bounds also held separately in every world under both model laws. These checks support the declared finite-graph path property; the selected program nevertheless failed the mean gate in both laws and its research staging file was restored to the complete original gzip.
+
+| Independent model law | Mean | Pooled CVaR95 loss | Inclusive calls | J |
+| --- | ---: | ---: | ---: | ---: |
+| Original E6 | 0.0566247854 | 1.1924903148 | 2.8027427096 | -0.2695252204 |
+| Selected gamma 1/64 | 0.0432800942 | 1.1907001046 | 2.6767312809 | -0.2811622448 |
+
+The primary selected-minus-E6 J difference is -0.0116370244, paired pointwise 95% interval [-0.0325542907, +0.0019667222]. Calls decline by 0.1260114287 and tail loss by 0.0017902102, while mean return declines by 0.0133446912. A post-test accounting decomposition shows lower fees accompanied by lower prediction correctness; fee savings do not offset that loss. Gamma 1/1024 has a small positive exploratory test point difference, attributable to one of the 64 worlds, but it was not selected and was not substituted after testing.
+
+![All declared three-bias contrasts](figures/Hepta_WSP_Bias3_V4_Comparison_20261225.svg)
+
+The four actual local stages used 42.206402698 CPU seconds. The test made 184,884 original prediction calls, including 1,152 uncached qualifications; the statistical unit remains 64 worlds. A separate read-only root audit checked all eight saved checkpoints, 4,321 protected words, exact radii, all 96 reported metrics, all 1,024 per-world call inequalities, selection and rollback, and the four input/output resource chains. It recomputed all 48 metric contrasts using the alternative VaR-plus-excess CVaR formula; the largest bootstrap difference was 4.44e-16. It generated no new worlds and ran no Actor or fitting.
+
+The [full v4 report](BIAS3_V4_RESULTS.zh.md), [all results](bias3_v4/results/RESULT.public.json), [independent audit](bias3_v4/review/V4_RESULT_AUDIT.json), and [native subsystem architecture](WSP_NATIVE_SUBSYSTEM_ARCHITECTURE.zh.md) retain the complete decisions and implementation boundaries. The full private archive contains every original phase bundle, checkpoint and payoff record; its manifest is retained in `bias3_v4/PRIVATE_ARCHIVE_MANIFEST.json`.
+
+## v5：全局 J 与分量不回退规则的独立比较
+
+`bias3_v5/` 封存并实际执行了同一组五个原三偏置程序的两种选择合同。严格合同保留 v4 所有分量门；J 合同按原全局标量目标选择并报告全部分量。新16个selection与64个test世界、9个逻辑臂、双方各自的研究副本恢复、主要配对比较和统计方法均在测试前固定。原 v1–v4 结果不改。
+
+`pocket48_b_only/` 新增真实 ACT2 缓存的完整两 B 权重可行域证明：PRICE32字节门下仅400对可行F32词，全部不能改变ACT40动作。独立主审以另一舍入实现复核64个逐行区间边界及全部400对，0新模型、HIA或质量调用；私有最小复核包已保存Library。
+
+### v5 已完成结果
+
+新selection中两合同都选择γ1/64。新64个test世界中，两law的均值与J均下降；strict因mean失败、J合同因J失败，两个研究副本都恢复完整原gzip。主比较为同一checkpoint，点值与配对区间均为0，不能解释为两个选择算法总体等价。独立law相对E6的ΔJ=-0.007933680337，95%区间[-0.024012726812,0.002816307335]；全部9臂与rawγ保留。四阶段实际CPU31.952289275s，主审108精确指标/64统计对比通过，0梯度/拟合/生产采用。详见 `BIAS3_V5_RESULTS.zh.md` 与 `bias3_v5/`。
