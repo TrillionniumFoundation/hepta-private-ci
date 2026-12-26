@@ -1,0 +1,122 @@
+diff --git a/agentd_prepare.py b/agentd_prepare.py
+index af878bd006e01a790fe0f2dc8caefb1686f50707..3d5c59ff26debd266773e419693df146b5706cdc 100644
+--- a/agentd_prepare.py
++++ b/agentd_prepare.py
+@@ -1,225 +1,300 @@
++"""Copy the fixed published Agentd workspace and original cache into one independent root."""
+-"""Create-only fixed PEN three-crate workspace and original locked sources; no subprocess."""
+ from pathlib import Path, PurePosixPath
++from hashlib import sha1, sha256
+-from hashlib import sha256
+-import base64
+-import gzip
+-import io
+ import json
+ import os
+ import stat
+-import tarfile
+-import tomllib
+ import byte_inputs as bio
+ 
++SOURCE_COMMIT = "eed3f9e1e63c775135294da4c539c4361befa3c0"
++OLD_TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
++OLD_CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
++OLD_MANIFEST_ROOT = "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/dependency_run_v1/cargo_home"
++SOURCE_COUNT, SOURCE_BYTES = 10492, 110705193
++CACHE_COUNT, CACHE_BYTES = 2268, 343508292
++OMITTED = {"codex-rs/hepta-infer-worker-host/src/" + name for name in (
++    "audio_owner_driver.rs", "audio_owner_driver_tests.rs", "audio_owner_io.rs",
++    "audio_text_artifact.rs", "audio_text_completion.rs", "audio_text_completion_tests.rs")}
+-INFLATED_LIMIT = 128 * 1024 ** 2
+-MEMBER_LIMIT = 16 * 1024 ** 2
+-FILE_COUNT_LIMIT = 10000
+ 
+ 
+ def pin(raw):
+     return {"bytes": len(raw), "sha256": sha256(raw).hexdigest()}
+ 
+ 
++def relative(name, cache=False):
++    bio.require(type(name) is str and name and "\0" not in name and "\\" not in name and
++                len(name.encode()) <= 1024, "bounded_relative_name")
++    p = PurePosixPath(name)
++    bio.require(not p.is_absolute() and str(p) == name and
++                all(v not in ("", ".", "..") for v in p.parts) and
++                (cache or ".git" not in p.parts), "relative_path_components")
++    return p
++
++
+ def sync_dir(path):
+     fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    primary = None
+     try:
+         os.fsync(fd)
++    except BaseException as exc:
++        primary = exc
++        raise
+     finally:
++        try:
++            os.close(fd)
++        except BaseException as exc:
++            bio.CLEANUP.append({"type": type(exc).__name__, "message": str(exc)})
++            if primary is None:
++                raise
+-        os.close(fd)
+ 
+ 
++def directory(path, output, work):
++    bio.require(path == output or output in path.parents, "new_owned_directory")
++    if path == output:
++        bio.require(path.resolve(strict=True) == path and path.is_dir(), "new_output_is_plain")
+-def directory(path, root, work):
+-    bio.require(path == root or root in path.parents, "new_owned_directory")
+-    if path == root:
+-        bio.require(path.is_dir() and path.resolve(strict=True) == path, "created_owned_root")
+         return
++    directory(path.parent, output, work)
++    if os.path.lexists(path):
++        bio.require(path.resolve(strict=True) == path and stat.S_ISDIR(path.lstat().st_mode),
++                    "owned_plain_directory")
+-    directory(path.parent, root, work)
+-    if path.exists():
+-        bio.require(path.resolve(strict=True) == path and path.is_dir(), "owned_plain_directory")
+         return
+     path.mkdir(mode=0o700)
+     work["directories_created"] += 1
++    bio.require(work["directories_created"] <= 20000, "bounded_created_directories")
+-    bio.require(work["directories_created"] <= 4096, "directory_count_cap")
+     sync_dir(path.parent)
+ 
+ 
++def metadata_digest(root, expected, deadline):
++    rows = {}
++    for name in sorted(expected):
++        bio.check_time(deadline)
++        path = root / name
++        st = path.lstat()
++        want_link = expected[name]["mode"] == "120000"
++        bio.require(stat.S_ISLNK(st.st_mode) if want_link else
++                    stat.S_ISREG(st.st_mode) and st.st_nlink == 1, "source_metadata_kind")
++        rows[name] = list(bio.stamp(st))
++    raw = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()
++    bio.require(len(raw) <= 4 * 1024 ** 2, "source_metadata_serialization_bound")
++    return {"files": len(rows), "sha256": sha256(raw).hexdigest()}
++
++
++def admit(plan, chunks, bundle_raw, old_tree, cache_manifest, pairs_raw, work, deadline):
++    files = {}
++    bio.require(len(chunks) == 4 and set(chunks) == set(plan["source_maps"]),
++                "four_complete_source_map_parts")
++    for index, name in enumerate(sorted(chunks), 1):
++        bio.check_time(deadline)
++        raw = chunks[name]
++        bio.require(pin(raw) == plan["source_maps"][name], "fixed_full_source_map_part")
++        part = json.loads(raw)
++        bio.require(set(part) == {"schema", "index", "parts", "source_commit", "files"} and
++                    part["schema"] == "hepta.agentd-neuron.qualification-source-map-part.v1" and
++                    part["index"] == index and part["parts"] == 4 and
++                    part["source_commit"] == SOURCE_COMMIT and len(part["files"]) == 2623,
++                    "fixed_map_part_identity")
++        for row in part["files"]:
++            bio.check_time(deadline)
++            bio.require(set(row) == {"path", "mode", "bytes", "sha256", "blob_sha"} and
