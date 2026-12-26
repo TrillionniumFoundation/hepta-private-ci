@@ -1,0 +1,355 @@
+--- a/source/SOURCE_FREEZE.json
++++ b/source/SOURCE_FREEZE.json
+@@ -24,8 +24,8 @@
+       "sha256": "87c355b19145b8fc5cfdb76ad9ba3c3800e38bf4d30c8a8e7b114f8f1adcf2ef"
+     },
+     "run_minilm.py": {
+-      "bytes": 18525,
+-      "sha256": "010fa193bb18287ec72e2f96282f160cb6504105f04f6619adc7febea6a9c02e"
++      "bytes": 34330,
++      "sha256": "903876a5103acca311506f6fe64aa5883bea49a77e306d13ba2d79f2f158b7ec"
+     },
+     "byte_inputs.py": {
+       "bytes": 9423,
+--- a/AUTH_build.template.json
++++ b/AUTH_build.template.json
+@@ -12,7 +12,7 @@
+   "target": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/target",
+   "source_freeze": {
+     "bytes": 3989,
+-    "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929"
++    "sha256": "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4"
+   },
+   "compiler_profile": null,
+   "numeric_binding": null,
+--- a/AUTH_integration.template.json
++++ b/AUTH_integration.template.json
+@@ -12,7 +12,7 @@
+   "target": "/home/qian-qi/.cache/ndu-mm384-282018-v2/build_run_v1/target",
+   "source_freeze": {
+     "bytes": 3989,
+-    "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929"
++    "sha256": "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4"
+   },
+   "compiler_profile": null,
+   "numeric_binding": null,
+@@ -54,5 +54,29 @@
+     "network_submissions": 0
+   },
+   "hardware_actual": null,
+-  "actual_H": null
++  "actual_H": null,
++  "accepted_observation": {
++    "schema": "hepta.minilm.accepted-zero-forward-observation.v4",
++    "accepted_by_Root": false,
++    "root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4",
++    "source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
++    "source_freeze": {
++      "bytes": 2539,
++      "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"
++    },
++    "authority": {
++      "bytes": 12526,
++      "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
++    },
++    "publication": null,
++    "H": null,
++    "result": null,
++    "manifest": null,
++    "candidate": null,
++    "numeric_result": null,
++    "numeric_manifest": null,
++    "parent_epoch": null,
++    "numeric_epoch": null,
++    "owner_receipt": null
++  }
+ }
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.minilm.bounded-qualification-plan.v1",
+-  "status": "source_only_no_build_no_ORT_no_Rust_execution",
++  "status": "source_only_with_v4_observer_admission_no_qualification_execution",
+   "roots": {
+     "root": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+     "source": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1",
+@@ -12,8 +12,8 @@
+   },
+   "source_freeze": {
+     "bytes": 3989,
+-    "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929",
+-    "blob_sha": "b7408d178db1dd64da2c4561be0ef8fd92cd9372"
++    "sha256": "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4",
++    "blob_sha": "0a387904200c94dad5d2a240907b32898b936e4c"
+   },
+   "science_source_index": "65b8b62099a644c2040b3a7075100862d0eca23b",
+   "shared_owner": {
+@@ -23,7 +23,7 @@
+   },
+   "source_input": {
+     "native_count": 21,
+-    "native_bytes": 2106642,
++    "native_bytes": 2122447,
+     "workspace_count": 10505,
+     "workspace_bytes": 110829486,
+     "workspace_parent": "70d18433fd973274b3a679f0824e3dc73fff5df7",
+@@ -39,7 +39,7 @@
+   "stages": [
+     {
+       "name": "build",
+-      "request_key": "ndu-minilm384-build-282018167c22-v2",
++      "request_key": "ndu-minilm384-build-282018167c22-observer-v4",
+       "outer_seconds": 1800,
+       "work_seconds": 1680,
+       "final_seconds": 1760,
+@@ -95,8 +95,8 @@
+     },
+     {
+       "name": "integration",
+-      "request_key": "ndu-minilm384-integration-282018167c22-v2",
+-      "requires": "Root accepted build H0 + complete closed receipts + 8 exact cases + retained artifact whole pin",
++      "request_key": "ndu-minilm384-integration-282018167c22-observer-v4",
++      "requires": "Root accepted complete build H0 and original11 closed Owners/8 exact cases/retained artifact; accepted observer v4 H0, all11 output files, exact Owner/epochs and four-field candidate projection",
+       "outer_seconds": 600,
+       "work_seconds": 540,
+       "final_seconds": 580,
+@@ -145,11 +145,12 @@
+     "complete10505 source tree; build only complete2268 fresh cache/nlink1; fixed root disk+free-space gates",
+     "build real joined worker-host Cargo/defaultfeatures/list/listignored/8 exact; retain independent full lib-test",
+     "integration validates accepted build result, manifest, H and retained artifact before numerical child",
++    "integration full-read accepted v4 observer11 outputs plus MF/sourcefreeze/AUTH; fixed install v4 provenance, original closed Owner and stable parent/child epochs; candidate becomes selected binding by only four declared Root fills",
+     "numeric actual model7 complete bytes, source.json semantic original, CPU AVX2/current package catalog",
+     "current complete runtime preflight before third-party imports; one model load; before loaded epoch",
+     "exact4 forwards and two packet writes; final complete runtime/source/model/selected-input identities",
+     "only accepted original packet raw bytes feed one ignored realCell test; original Owner all terminal gates",
+-    "after every failure retain actual command prefix; final all source/runtime/tree/copy pins and tmp empty"
++    "after every failure retain actual command prefix; final all source/runtime/tree/copy pins and tmp empty; integration rereads whole observer evidence and actual binding, requiring identical pins/metadata"
+   ],
+   "preserved_flags": [
+     "-I",
+@@ -179,5 +180,68 @@
+     "candidate_Python": "ordinary CPython3.14",
+     "actual_new_numeric_epoch": null,
+     "old_qualification_source_preserved": true
+-  }
++  },
++  "observer_admission": {
++    "source_commit": "5197d81f35d2e8c68a3683b350eac77702c4a541",
++    "source_freeze": {
++      "bytes": 2539,
++      "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"
++    },
++    "authority": {
++      "bytes": 12526,
++      "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
++    },
++    "output_root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/run_v1",
++    "selected_actual": {
++      "schema": "hepta.minilm.accepted-zero-forward-observation.v4",
++      "accepted_by_Root": false,
++      "root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4",
++      "source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
++      "source_freeze": {
++        "bytes": 2539,
++        "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"
++      },
++      "authority": {
++        "bytes": 12526,
++        "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
++      },
++      "publication": null,
++      "H": null,
++      "result": null,
++      "manifest": null,
++      "candidate": null,
++      "numeric_result": null,
++      "numeric_manifest": null,
++      "parent_epoch": null,
++      "numeric_epoch": null,
++      "owner_receipt": null
++    },
++    "candidate_to_actual_allowed_fields": [
++      "actual",
++      "runtime.actual",
++      "observation_H",
++      "observation_record_pin"
++    ],
++    "constructor_is_not_numeric_qualification": true,
++    "lazy_imports_not_in_observed_catalog": "Fail the unchanged MiniLmEpoch before/after gates; do not widen the catalog or retry implicitly.",
++    "qualifier_local_file_slots": 26,
++    "unchanged_qualification_roots_are_explicit_future_policy_paths_in_candidate": true
++  },
++  "known_install": {
++    "publication": "acba85e37d2cb8586640201db761d0da34d57a50",
++    "result": {
++      "bytes": 854505,
++      "sha256": "4ba4e7988b323ec2be11fc69403e570dd4dddf29ef791554222f51d6b823d344"
++    },
++    "manifest": {
++      "bytes": 3277,
++      "sha256": "f22c5b80e10ba498f9552d0a36e482b98e37c23bbba42579b488b06f4eff5034"
++    },
++    "root_review": {
++      "bytes": 5373,
++      "sha256": "32b8dde8ae54f69548a88b6847ba027642ea694d3ab671b28df733aecf65cf6f"
++    },
++    "forwards": 0
++  },
++  "directory_boundary": "Use the original explicitly selected qualification-v2 roots only if Root's create-only materialization succeeds. No claim that these host paths are currently absent; no overwrite of old source/run paths. No change to observer roots to resolve a conflict."
+ }
+--- a/BUDGET.json
++++ b/BUDGET.json
+@@ -5,7 +5,7 @@
+     "per_process_opens": 68,
+     "per_process_requested_bytes": 16777216,
+     "source_files": 21,
+-    "actual_source_bytes": 2106642
++    "actual_source_bytes": 2122447
+   },
+   "disk": {
+     "owned_root": "/home/qian-qi/.cache/ndu-mm384-282018-v2",
+@@ -93,5 +93,39 @@
+     "cold_compile_wall_sufficiency": null,
+     "current_disk_availability": null
+   },
+-  "execution_by_author": false
++  "execution_by_author": false,
++  "observer_evidence_admission": {
++    "scope": "Integration only; existing byte reader, no new Owner or model call.",
++    "returned_bytes_per_pass_upper": 71383769,
++    "passes": 2,
++    "returned_bytes_two_passes_upper": 142767538,
++    "complete_manifest_member_count": 11,
++    "original_outputs_sum_cap": 67108864,
++    "manifest_bytes_cap": 65536,
++    "source_freeze_bytes": 2539,
++    "authority_bytes": 12526,
++    "selected_binding_bytes_cap": 4194304,
++    "per_member_bytes_cap": 33554432,
++    "complete_file_opens_normal": 30,
++    "complete_read_calls_normal_upper": 192,
++    "reads_charged_to_existing_parent_cap": true,
++    "remaining_parent_after_nested_two_owner_and_this_upper": 3838282313,
++    "unchanged_parent_total_cap": 8589934592,
++    "source_delta_bytes": 15805,
++    "normal_first_failure_retains_prefix": true,
++    "no_claim_all_actual_guard_reads_fit_without_existing_live_reservations": true
++  },
++  "qualification_counting": {
++    "owner_commands": 13,
++    "build_owner_commands": 11,
++    "integration_owner_commands": 2,
++    "pure_Rust_exact": 8,
++    "real_ORT_forwards": 4,
++    "ignored_Rust_exact": 1,
++    "these_scientific_items_are_not_thirteen_independent_numeric_tests": true,
++    "observer_loads_are_prior_separate_work": 1,
++    "additional_model_loads_this_successor": 0,
++    "added_existing_owner_commands": 0,
++    "training": 0
++  }
+ }
+--- a/MATERIALIZATION_MAP.json
++++ b/MATERIALIZATION_MAP.json
+@@ -46,9 +46,9 @@
+     {
+       "relative": "run_minilm.py",
+       "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/run_minilm.py",
+-      "blob_sha": "8c4cc937a963989e3c8e3aa8ff7849dfdeb9def2",
+-      "bytes": 18525,
+-      "sha256": "010fa193bb18287ec72e2f96282f160cb6504105f04f6619adc7febea6a9c02e",
++      "blob_sha": "7d7bbe10712b5ba25c3bd3411e8b5924fe6f17b7",
++      "bytes": 34330,
++      "sha256": "903876a5103acca311506f6fe64aa5883bea49a77e306d13ba2d79f2f158b7ec",
+       "mode": "0600"
+     },
+     {
+@@ -166,9 +166,9 @@
+     {
+       "relative": "SOURCE_FREEZE.json",
+       "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/source_v1/SOURCE_FREEZE.json",
+-      "blob_sha": "b7408d178db1dd64da2c4561be0ef8fd92cd9372",
++      "blob_sha": "0a387904200c94dad5d2a240907b32898b936e4c",
+       "bytes": 3989,
+-      "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929",
++      "sha256": "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4",
+       "mode": "0600"
+     }
+   ],
+@@ -212,30 +212,32 @@
+     {
+       "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/NUMERIC_BINDING.actual.json",
+       "pin": null,
+-      "role": "Root observed exact English model+CPU+runtime catalog, only integration",
+-      "max_bytes": 4194304
++      "role": "Only the exact v4 observer candidate with four Root-authorized field fills; the full evidence gate and in-process numerical Epoch remain mandatory.",
++      "max_bytes": 4194304,
++      "projection": {
++        "relative": "NUMERIC_BINDING_PROJECTION.json",
++        "blob_sha": "29c1e1ec5d6c63bad827e353f5cd68caf434eaff",
++        "bytes": 1678,
++        "sha256": "1044d00bed27b7ffc9cfc4b77c69a2b3ba2765a5e9654cb78795297184d511b6"
++      }
+     },
+     {
+       "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/AUTH_build_v1.json",
+       "template": {
+-        "relative": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/qualification_cpython314_v2/AUTH_build.template.json",
+-        "blob_sha": "2cc60a65ca654c3d85beacad2f75d12196c55484",
++        "relative": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/qualification_observer_v4/AUTH_build.template.json",
++        "blob_sha": "3416121677f0620bae85108ea9f70478b20afc24",
+         "bytes": 1630,
+-        "sha256": "308226f4b3909e5185f5be8511fe72c2524ac695000f792733af77a8264885e8",
+-        "lines": 43,
+-        "full_readback": true
++        "sha256": "0b99035ce413d0e21fb2dfe71e7213475d57bbc6e5be92f317ff39f3111efb9b"
+       },
+       "pin": null
+     },
+     {
+       "destination": "/home/qian-qi/.cache/ndu-mm384-282018-v2/AUTH_integration_v1.json",
+       "template": {
+-        "relative": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/qualification_cpython314_v2/AUTH_integration.template.json",
+-        "blob_sha": "f01a6eeaa3383e0b2a3cf62ef2b1315ca91dc74c",
+-        "bytes": 1886,
+-        "sha256": "756e6bf1e27131ab7e471cdd1b5a1f5efe1068dbe5b572ef365fbd8b1f97934b",
+-        "lines": 58,
+-        "full_readback": true
++        "relative": "research/ndu_completion_20261219/minilm_text_cell_bridge_20261222/qualification_observer_v4/AUTH_integration.template.json",
++        "blob_sha": "050405873886fd2bf84cdcbe9242696795563924",
++        "bytes": 2677,
++        "sha256": "dac287ebc2a3cd6690c43407922c76593ad81e6ea7e7123fe8b35ae5e3d1610a"
+       },
+       "pin": null
+     }
+@@ -245,5 +247,36 @@
+     "/home/qian-qi/.cache/ndu-mm384-282018-v2/integration_run_v1"
+   ],
+   "approved": false,
+-  "materialization_actual": null
++  "materialization_actual": null,
++  "observer_read_only": {
++    "root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4",
++    "source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
++    "future_actual": {
++      "schema": "hepta.minilm.accepted-zero-forward-observation.v4",
++      "accepted_by_Root": false,
++      "root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4",
++      "source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
++      "source_freeze": {
++        "bytes": 2539,
++        "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"
++      },
++      "authority": {
++        "bytes": 12526,
++        "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
++      },
++      "publication": null,
++      "H": null,
++      "result": null,
++      "manifest": null,
++      "candidate": null,
++      "numeric_result": null,
++      "numeric_manifest": null,
++      "parent_epoch": null,
