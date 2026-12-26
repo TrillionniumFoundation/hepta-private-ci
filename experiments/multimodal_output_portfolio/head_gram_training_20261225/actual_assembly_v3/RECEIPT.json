@@ -1,0 +1,122 @@
+{
+  "actual_authoritative_exit_zero_required": true,
+  "archive": {
+    "archive": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v3/first_assembly_q1.original.zip",
+    "archive_record": {
+      "bytes": 11136291,
+      "sha256": "5726a4de4ea76f03dc89e426eee177ce0133b7435115305630bbfadf1c3e65bd"
+    },
+    "errors": [],
+    "manifest_members": 887,
+    "partial_files_are_retained": true,
+    "payload_files": 886,
+    "preservation_passed": true,
+    "within_fixed_cap": true
+  },
+  "execution": {
+    "automatic_retry": false,
+    "child_returncode": 0,
+    "child_started": true,
+    "child_started_monotonic": 1783572.063288988,
+    "child_terminal": true,
+    "child_wait_wall_seconds": 7.679394750855863,
+    "error": null,
+    "parent_IO_and_scheduler_not_hard_realtime": true,
+    "pid": 4001880,
+    "role": "assembly",
+    "science_manifest": {
+      "bytes": 128900,
+      "sha256": "cf5234029b3c7bf0bfd9d22d7a0ef7bacf31cc275cf79e94cce4c86ff9f8ab4b"
+    },
+    "science_passed": true,
+    "scientific_counts_when_not_returned": {
+      "physics": {
+        "completed": {
+          "channel_law": 1,
+          "encoder": 2,
+          "fixed_controller": 1,
+          "head": 3,
+          "head_reverse": 2,
+          "implicit": 2,
+          "implicit_reverse": 2,
+          "initial_state": 2,
+          "prior_law": 2,
+          "qvi_step": 64,
+          "terminal": 3,
+          "terminal_reverse": 3
+        },
+        "entered": {
+          "channel_law": 1,
+          "encoder": 2,
+          "fixed_controller": 1,
+          "head": 3,
+          "head_reverse": 2,
+          "implicit": 2,
+          "implicit_reverse": 2,
+          "initial_state": 2,
+          "prior_law": 2,
+          "qvi_step": 64,
+          "terminal": 3,
+          "terminal_reverse": 3
+        }
+      },
+      "qp": {
+        "active_column": null,
+        "active_head": null,
+        "actual_qp_log_bytes_attempted": 20821180,
+        "all_producer_and_consumer_calls_share_one_Work": true,
+        "close_errors": [],
+        "completed_head_consumers": 2,
+        "completed_head_solves": 2,
+        "last_work_refusal_attempt": null,
+        "log_cap": 268435456,
+        "request_logs": [
+          {
+            "bytes": 9153377,
+            "close_succeeded": true,
+            "directory": "assembly_static",
+            "records": 2285
+          },
+          {
+            "bytes": 11667803,
+            "close_succeeded": true,
+            "directory": "assembly_query",
+            "records": 2285
+          }
+        ],
+        "role_log": {
+          "bytes": 0,
+          "close_attempted": true,
+          "close_succeeded": true,
+          "directory": "role_events",
+          "records": 0
+        },
+        "work_counts": {
+          "arithmetic_attempts": 582432,
+          "candidate_coordinates": 2268,
+          "candidate_trust_rows": 756,
+          "columns_completed": 84,
+          "columns_failed": 0,
+          "columns_started": 84,
+          "direction_float_conversions": 756,
+          "dot_products": 14196,
+          "float_parses": 5400,
+          "iterations": 168,
+          "kkt_checks": 168,
+          "ldl_factorizations": 168,
+          "linear_solves": 168,
+          "max_integer_bits_seen": 890,
+          "pivots": 1512,
+          "rank_tests": 0,
+          "rational_checks": 1814160
+        },
+        "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+      }
+    },
+    "timed_out": false,
+    "wall_before_archive_seconds": 7.9882890759035945
+  },
+  "finalization_errors": [],
+  "passed": true,
+  "total_wall_seconds": 8.437097955029458
+}
