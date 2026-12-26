@@ -39,6 +39,6 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 bash exchangeable_build.sh "$compiler" "$WEIGHTS"
 python3 -B exchangeable_train.py "$PARTS" "$WEIGHTS" "$WEEK" | cmp - exchangeable_trials.json
 python3 -B exchangeable_verify.py "$PARTS" | cmp - exchangeable_verify.json
-python3 -B -S exchangeable_review.py | cmp - exchangeable_review.json
-python3 -B -S exchangeable_stability.py | cmp - exchangeable_stability.json
+python3 -B exchangeable_review.py | cmp - exchangeable_review.json
+python3 -B exchangeable_stability.py | cmp - exchangeable_stability.json
 ~~~
