@@ -58,10 +58,20 @@ python3 -B terminal_gate.py "$ORIGIN" "$HEPTA" "$work/hia" "$PROBE" > "$OUT"
 | 仅提交 1 | 227,963,067 | 0 | 174,747,462 |
 | 两项 | 53,215,605 | 174,747,462 | 174,747,462 |
 
-完成上述测量后执行工作盘离线，原始逐次计时和分段记录未取回。上面的观察汇总只保留实际读取过的字段，不能充当完整原始日志。已用远端原版和同一变换重建优化源码，按固定编译器的模块替换和规范空行处理，原版与优化版的编译输入 SHA256 均与此前记录一致。此检查只用于这两份语法已经规范的具体源码。
+测量后工作盘一度离线，当时的[观察摘要](terminal_observed.json)是手工转录。工作盘恢复后已找回[两次原始计时之一](terminal_profile1.json)、[另一次](terminal_profile2.json)和[完整 25 段原生输出](terminal_exhaust.json)。[对账测试](test_terminal_record.py)重算 24 组中位数，核对舍入、三类输入的冻结记录、生成物与 25 段连续覆盖，逐项比对三份判定计数。原生格点运行包含生成和对照，共 412.591804538 秒。
 
-随后[独立 JavaScript](terminal_compare.mjs)对 402,710,529 对格点逐项比较整数效用与端点阈值，并按四种许可累计。[分段结果](terminal_compare.json)为新的算术运行，与此前原生总数逐项相同。此复算没有再次编译或执行原生代码。
+[优化源码生成](terminal_specialize.py) · [交错测量](terminal_profile.py) · [原生格点比较](terminal_exhaust.cc) · [逐段核对](terminal_exhaust.py)
+
+[独立 JavaScript](terminal_compare.mjs)对 402,710,529 对格点逐项比较整数效用与端点阈值，并按四种许可累计。[分段结果](terminal_compare.json)为新的算术运行，与此前原生总数逐项相同。此复算没有再次编译或执行原生代码。
 
 ~~~sh
 node terminal_compare.mjs | cmp - terminal_compare.json
 ~~~
+
+~~~sh
+python3 -B -m unittest test_terminal_fast test_terminal_gate test_terminal_box test_terminal_record
+python3 -B terminal_profile.py "$ORIGIN" "$HEPTA" "$work/hia" "$PROBE" > "$PROFILE"
+python3 -B terminal_exhaust.py "$ORIGIN" "$HEPTA" "$work/hia" "$PROBE" > "$GRID"
+~~~
+
+重新计时不要求时间匹配。按上述程序可重做编译和比较。性能仍有明显差距。格点范围以外和一般长序列的权重训练没有由此得到验证。
