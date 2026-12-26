@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.root.offline-install-materializer-review.v4",
+  "user_date": "2026-12-22",
+  "accepted_for_one_materialization": true,
+  "index": {
+    "blob": "7954c9694e2388a4cc6795c7f3ef3413b21b405e",
+    "bytes": 11816,
+    "sha256": "db153069637e620fa68e06c51369345466fe609eb3ef9f0b4f6765d4ef5a1db3"
+  },
+  "source_publication": "6517df39b3cd36e9633bbcb901957e8f0990d7e4",
+  "approval_publication": "82ac2ee19f640ae3d2e111ed0ec6fe6e2fc87bcf",
+  "exact_parent_delta": {
+    "hunks": 8,
+    "adds": 88,
+    "dels": 54,
+    "forward_equal": true,
+    "reverse_equal": true
+  },
+  "original_source_files": 20,
+  "original_source_bytes": 195929,
+  "approved_original_auth": {
+    "bytes": 14490,
+    "sha256": "aa66f5613daf946ee175302ce340dd35cb08dff8e2cca41350e965431b3af195"
+  },
+  "previous_original_auth": {
+    "bytes": 9278,
+    "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"
+  },
+  "unchanged_inherited_fields": [
+    "python_pin",
+    "abi",
+    "bootstrap_roots",
+    "original_Owner",
+    "limits",
+    "resolution",
+    "ort_acquisition",
+    "bootstrap_actual_reference",
+    "previous_failed_acquisition",
+    "redirect_observation",
+    "continuation_acquisition"
+  ],
+  "exact_request_source_and_stdin": true,
+  "compile_only_before_write": 7,
+  "normal_write_scope": {
+    "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+    "create_only": [
+      "source_v4",
+      "transport_v4",
+      "MATERIALIZATION_OFFLINE_INSTALL_SOURCE_v4.json"
+    ],
+    "never_create": [
+      "install_v4",
+      "venv_v1"
+    ],
+    "candidate_compile_only_before_first_write": 7,
+    "candidate_exec": 0,
+    "candidate_imports": 0,
+    "subprocesses": 0,
+    "network_requests": 0,
+    "installer_commands": 0,
+    "numeric_forwards": 0,
+    "normal_ref_mutations": 0
+  },
+  "original_caps": {
+    "H_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "inner_work_seconds": 30,
+    "inner_final_seconds": 50,
+    "read_requested_bytes": 1048576,
+    "write_bytes": 524288,
+    "open_calls": 128,
+    "read_calls": 4096,
+    "write_calls": 4096,
+    "metadata_calls": 1024,
+    "directory_entries": 512,
+    "fsync_calls": 128
+  },
+  "acceptance": [
+    "Original H exit0, complete/durable/terminal, stdout and stderr EOF.",
+    "Final summary complete=true; no first_error, receipt_error or cleanup_errors; final_inventory_complete=true.",
+    "Exact create-only receipt pin/full bytes; 21 complete new payload records; 21 equal final readbacks; 7 fixed attempted/completed syntax checks; all prohibited operation counters zero.",
+    "Final written prefix includes the receipt as the 22nd completed file. Receipt.complete alone is insufficient.",
+    "Retained old install_v3 H1, source/transport/failure directories and all model/wheel inputs remain unchanged by this materializer; this does not qualify installation or numerics."
+  ],
+  "actual_H": null,
+  "installation": null,
+  "numerics": null
+}
