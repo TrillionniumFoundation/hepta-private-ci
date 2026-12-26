@@ -27,6 +27,7 @@ class Optimum(TestCase):
         cap=Q(1,5)
         for left,right in ((first,second),(second,first)):
             result=b.bounds(target,left,right,cap,Q(0))
+            self.assertIsInstance(result["lower"],Q)
             self.assertEqual(result["upper"],Q(19,30))
             self.assertEqual(result["upper"],result["lower"])
             self.assertEqual(set(result["deterministic"].selected),{0})

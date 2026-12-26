@@ -120,7 +120,7 @@ def bounds(power,first,second,alpha,epsilon,rounds=15):
     # Re-evaluate all positive parts for the enlarged true-law budget.
     proposal=min(candidates.values(),key=lambda v:v.fractional[0])
     upper=min(Q(1),dual(power,first,second,proposal,alpha+epsilon)+epsilon)
-    target=max(Q(0),lower/total-epsilon)
+    target=max(Q(0),Q(lower,total)-epsilon)
     check(Q(deterministic.detected,total)-epsilon<=upper and target<=upper)
     robust=tuple(i for i,(a,b,c) in enumerate(zip(power,first,second,strict=True))
                  if max(b,c)*total<=a*cap)
