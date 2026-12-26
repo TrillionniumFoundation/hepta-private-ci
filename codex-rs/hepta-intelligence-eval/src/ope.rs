@@ -18,6 +18,9 @@ use crate::push_id;
 
 #[path = "ope_confidence.rs"]
 mod confidence;
+#[path = "ope_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_ope as estimate_ope_strict_support;
 
 pub use confidence::ClusterAssignment;
 pub use confidence::ClusterConfidenceError;
@@ -25,6 +28,7 @@ pub use confidence::ClusterConfidencePlan;
 pub use confidence::ClusterOpeEstimate;
 pub use confidence::OpeInterval;
 pub use confidence::estimate_cluster_intervals;
+pub use confidence::estimate_cluster_intervals_strict_support;
 pub(crate) use confidence::radius as conservative_bounded_radius;
 
 const SCALE: i128 = 1_i128 << 32;

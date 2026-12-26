@@ -36,6 +36,10 @@ use super::fixed;
 use super::round_ratio;
 use crate::push_id;
 
+#[path = "ope_confidence_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_cluster_intervals as estimate_cluster_intervals_strict_support;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ClusterAssignment {
     pub decision_id: StableId,

@@ -23,6 +23,11 @@ const MAX_STEPS: usize = 65_536;
 mod model;
 #[path = "sequential_step.rs"]
 mod step;
+#[path = "sequential_wide.rs"]
+mod wide;
+#[path = "sequential_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_sequential as estimate_sequential_strict_support;
 
 pub use model::DepthSupport;
 pub use model::FiniteHorizonEstimand;
