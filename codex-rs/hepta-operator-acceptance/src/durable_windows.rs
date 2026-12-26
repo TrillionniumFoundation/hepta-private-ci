@@ -100,7 +100,44 @@ impl DirectoryGuard {
             return Err(invalid("replacement must remain in the retained directory"));
         }
         self.verify()?;
+        // Retain the exact private staging object through native publication.
+        // A later file with equal bytes must not satisfy its identity check.
+        let replacement =
+            open_private_state_child(&self.file, leaf(source)?, PrivateFileAccess::Read)?;
+        let before = winapi_util::file::information(&replacement)?;
         replace_private_state_child(&self.file, leaf(source)?, leaf(destination)?)?;
+        #[cfg(test)]
+        if let Some(substitute) = REPLACEMENT_TEST_SUBSTITUTE.with(|slot| slot.borrow_mut().take()) {
+            replace_private_state_child(&self.file, leaf(&substitute)?, leaf(destination)?)?;
+        }
+        self.verify()?;
+        let after = winapi_util::file::information(&replacement)?;
+        if (
+            before.file_attributes(),
+            before.creation_time(),
+            before.file_index(),
+            before.last_write_time(),
+            before.number_of_links(),
+            before.file_size(),
+            before.volume_serial_number(),
+        ) != (
+            after.file_attributes(),
+            after.creation_time(),
+            after.file_index(),
+            after.last_write_time(),
+            after.number_of_links(),
+            after.file_size(),
+            after.volume_serial_number(),
+        ) {
+            return Err(invalid(
+                "replacement sidecar handle changed during publication",
+            ));
+        }
+        // Rename may update native change time. Capture its complete current
+        // private snapshot from the original handle, then require the published
+        // pathname to resolve to that same object and unchanged snapshot.
+        let published = FileSnapshot::capture(&replacement, "replacement sidecar")?;
+        verify_unchanged(&replacement, destination, &published, "replacement sidecar")?;
         self.verify()
     }
 }
@@ -277,3 +314,13 @@ mod tests;
 #[cfg(test)]
 #[path = "durable_windows_private_tests.rs"]
 mod private_tests;
+
+#[cfg(test)]
+std::thread_local! {
+    static REPLACEMENT_TEST_SUBSTITUTE: std::cell::RefCell<Option<PathBuf>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+#[cfg(test)]
+#[path = "durable_windows_replacement_tests.rs"]
+mod replacement_tests;
