@@ -1,0 +1,82 @@
+{
+  "bundle_sha256": "e5bc919c70c0712aec973945d43fcf4af95726aeac66f35cd40f8f398e4c5673",
+  "direction_formula_check": "synthetic W,u; published column masks; alpha 0,1,6 passed",
+  "editor_search_rerun": false,
+  "files": 47,
+  "inference_rerun": false,
+  "math500_recount": {
+    "p10c": {
+      "accuracy": 0.1235,
+      "better": 87,
+      "correct_of_2000": 247,
+      "delta_vs_base": 0.0445,
+      "paired_95pct_percentile": [
+        0.0275,
+        0.0615
+      ],
+      "reported_cut_share": 0.8725,
+      "reported_mean_tokens": 30084.0215,
+      "tied": 384,
+      "worse": 29
+    },
+    "p25c": {
+      "accuracy": 0.141,
+      "better": 98,
+      "correct_of_2000": 282,
+      "delta_vs_base": 0.062,
+      "paired_95pct_percentile": [
+        0.0455,
+        0.079
+      ],
+      "reported_cut_share": 0.8635,
+      "reported_mean_tokens": 29658.5365,
+      "tied": 381,
+      "worse": 21
+    },
+    "p50c": {
+      "accuracy": 0.481,
+      "better": 306,
+      "correct_of_2000": 962,
+      "delta_vs_base": 0.402,
+      "paired_95pct_percentile": [
+        0.368,
+        0.436
+      ],
+      "reported_cut_share": 0.3305,
+      "reported_mean_tokens": 22037.1475,
+      "tied": 194,
+      "worse": 0
+    },
+    "unedited": {
+      "accuracy": 0.079,
+      "correct_of_2000": 158,
+      "reported_cut_share": 0.93,
+      "reported_mean_tokens": 30868.4345
+    }
+  },
+  "p50c_patch": {
+    "15": {
+      "columns": 64,
+      "rows": 1024,
+      "selected_slots": 65536,
+      "unique_bf16_writes": 65260,
+      "unwritten_slots": 276
+    },
+    "19": {
+      "columns": 64,
+      "rows": 1023,
+      "selected_slots": 65536,
+      "unique_bf16_writes": 64928,
+      "unwritten_slots": 608
+    }
+  },
+  "paired_bootstrap": {
+    "draws": 20000,
+    "scope": "pointwise, conditional on the four released runs and saved judgments",
+    "seed": 20261226,
+    "unit": "problem"
+  },
+  "qwen_base_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "replayed_and_restored_two_real_base_tensors": false,
+  "source": "https://github.com/RikiyaT/lm_understand-logs/tree/4d09ba6d6a7e891dd8063974dfe81b3d78e3494f/exp8_math"
+}
