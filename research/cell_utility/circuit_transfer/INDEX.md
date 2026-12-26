@@ -134,6 +134,8 @@
 
 [Chain 最坏情况证明](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bb65f749593bf68a920cacefb374c98d14d05865/qualification/trajectory-useful-learning/circuit_transfer/DEADLINE_BOUND.md)给出允许独立符号时的精确最优增量。[HIA 实现](DEADLINE_HIA.md)在两台设备复现相同对象和动作，逐条仍慢于 Python。
 
+[延迟成败反馈](CALIBRATE.md)让 16 个模拟来源在共享信道上保留参考保证的 95.56%。64 次发布中仍有 10 次回落。部署准确率变为 84% 后，固定规则相对停止亏损约 0.01568。
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。
