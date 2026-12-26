@@ -1,0 +1,18 @@
+[workspace]
+[package]
+name = "cell-utility-replay"
+edition = "2024"
+version = "0.1.0"
+publish = false
+[dependencies]
+codex-hepta-neuron = {path = "../codex-rs/hepta-neuron"}
+codex-hepta-types = {path = "../codex-rs/hepta-types"}
+serde = {version = "1", features = ["derive","rc"]}
+serde_json = "1"
+
+[[test]]
+name = "point"
+path = "../codex-rs/hepta-neuron/tests/hcsn_pen_point.rs"
+[[test]]
+name = "trace"
+path = "../codex-rs/hepta-neuron/tests/hcsn_pen_trace.rs"
