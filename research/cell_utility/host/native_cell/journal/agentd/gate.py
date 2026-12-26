@@ -73,7 +73,7 @@ class Pair:
         require(sha256(self.executable.read_bytes()).hexdigest() == self.code, "changed module")
         path = self.owner.path.parent/generation
         if seq == 0:
-            path.mkdir(exist_ok=True)
+            path.mkdir(mode=0o700, exist_ok=True)
         packet = encoded(dict(generation=generation, sequence=seq, checkpoint=list(checkpoint),
                               command=command))
         start = perf_counter_ns()

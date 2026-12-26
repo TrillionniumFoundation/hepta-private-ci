@@ -88,8 +88,8 @@ async def panel(directory, side, folder, worker, cell):
     pairs = [p[1:] for p in cases(side, mini)]
     n = 4 if mini else 16
     first, second = folder/"trained", folder/"reset"
-    first.mkdir()
-    second.mkdir()
+    first.mkdir(mode=0o700)
+    second.mkdir(mode=0o700)
     with opened(first/"owner.sqlite", worker, cell, create=True) as owner, opened(
             second/"owner.sqlite", worker, cell, create=True) as reset:
         start = wall()
@@ -122,7 +122,7 @@ async def run(directory, worker, cell, tmp):
     results = {}
     for i in range(3):
         path = tmp/str(i)
-        path.mkdir()
+        path.mkdir(mode=0o700)
         if i == 0:
             results["lifecycle"] = await lifecycle(path, worker, cell)
         else:

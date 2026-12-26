@@ -179,7 +179,7 @@ async def exercise(root, worker, cell, agent):
     values = dict(sdk=version("openai-agents"), binary_bytes=agent.stat().st_size)
     for key in ("main", "opposite", "interrupted", "mid_request"):
         directory = root/key
-        directory.mkdir()
+        directory.mkdir(mode=0o700)
         args = (directory/"owner.sqlite", worker, cell, agent)
         if key == "main":
             values[key] = await run(*args)

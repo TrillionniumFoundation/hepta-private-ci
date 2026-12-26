@@ -63,6 +63,8 @@ SQLite 终态和两个原生文件没有跨库事务。未完成投影前旧结�
 
 ## 复验
 
+**目录权限复现条件。** 锁定版面板的建目录操作依赖宿主权限掩码，本次正式数据于 0077 下生成。0022 下原版会产生 0755 子目录，Controller 正确拒绝打开。现把新宿主和原生状态目录创建模式显式设为 0700，未改动已有目录、Controller 权限检查、模型、程序参数或原始汇总。修订后在 0022 与 0077 下分别完成合成小面板和联合单元试验，没有用修订版覆盖已锁定数据。复跑历史锁时先在专用子 shell 执行 `umask 0077`。
+
 在 research/cell_utility 目录，使用含 openai-agents 0.28.0 的环境，按[原构建说明](../README.md)准备固定版本 release 依赖目录 DEPS、原生程序 HEPTA_CELL_BIN、独立新路径 HEPTA_JOURNAL_BIN 和固定 τ² 根目录 TAU。该次使用 Rust 1.100.0。链接需要同一依赖目录里各一份 codex_hepta_neuron、codex_hepta_types、codex_hepta_infer_core、serde、serde_json 的 rlib。两个测试路径变量需导出。
 
 ```sh

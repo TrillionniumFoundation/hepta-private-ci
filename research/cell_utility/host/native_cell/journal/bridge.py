@@ -46,7 +46,7 @@ class Choice:
 
 def advance(cell, folder, generation, votes, meter, *, mode="Advance"):
     if mode != "ReplayOnly":
-        folder.mkdir(exist_ok=True)
+        folder.mkdir(mode=0o700, exist_ok=True)
     start = perf_counter_ns()
     packet = encoded(dict(votes=votes, generation=generation,
                           mode=mode))
