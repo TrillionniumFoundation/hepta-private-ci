@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.root.cli8-dispatch-intent.v1",
+  "user_date": "2026-12-22",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8/run_native35.py",
+      "--stage",
+      "cli6",
+      "--source-freeze-sha256",
+      "c009a270ab84a0118283c86bbc15f8eaf90857d9ee7147bdf9eb2d282b8e08cb",
+      "--authority-sha256",
+      "4b181fce3cadd786057ec4ffc812fa509c0d9cb624576ec7d52b55a5b5b36388"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v8",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-native35-cli6-282018167c22-v8"
+  },
+  "source": {
+    "commit": "d91fdc6a0e6a5461a08ed452dd91063e00b76f7c",
+    "tree": "2639ff1e6e4b51cf9ed39df5c3615705fa26ca62",
+    "parent": "916b8282304dbdfb2db98b3982521d71bd21cacb",
+    "files": 2,
+    "actual_stats": {
+      "total": 295,
+      "additions": 295,
+      "deletions": 0
+    },
+    "normal_ref_full_content_and_blob_equal": true
+  },
+  "approval": {
+    "commit": "b0d0f28e44c331f3a325aa47a69cbee0ceabc40d",
+    "tree": "ac222e8b604e30433e6e4743f77731ab45ac926f",
+    "parent": "193700a277ec8c86d48af9619fd306695288af5c",
+    "files": 3,
+    "actual_stats": {
+      "total": 318,
+      "additions": 318,
+      "deletions": 0
+    },
+    "normal_ref_full_content_and_blob_equal": true
+  },
+  "materialization": {
+    "commit": "ddce00e7ce82d8597c725bb8cf096e2e9111f9c7",
+    "tree": "d13716431c9434cff3e8d2058d21d65b646abe0c",
+    "parent": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+    "files": 6,
+    "actual_stats": {
+      "total": 154,
+      "additions": 154,
+      "deletions": 0
+    },
+    "normal_ref_full_content_and_blob_equal": true
+  },
+  "recovery": {
+    "commit": "193700a277ec8c86d48af9619fd306695288af5c",
+    "tree": "c4d82e89c4781d277231f01cb79245fae2467d62",
+    "parent": "5d8d4e0b10792c2d72bfeaecb575f06169edff9f",
+    "files": 5,
+    "actual_stats": {
+      "total": 396,
+      "additions": 396,
+      "deletions": 0
+    },
+    "normal_ref_full_content_and_blob_equal": true
+  },
+  "review": {
+    "schema": "hepta.root.cli8-materialization-actual-review.v1",
+    "passed": true,
+    "H": {
+      "job_id": "1a2b093d11b-d253-2c17b",
+      "request_digest": "6e074c8782df4b09a68526536b4ba18766cbed55235abe68d01fd094d3a44902",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "files": 12,
+    "bytes": 223121,
+    "all_full_external_bytes_and_same_versions": true,
+    "preserved_original_files": 7,
+    "old_source_bytes_and_metadata_same": true,
+    "created_only_directories": [
+      "source_cli6_v8",
+      "transport_cli6_v8"
+    ],
+    "source_commit": "d91fdc6a0e6a5461a08ed452dd91063e00b76f7c",
+    "approval_commit": "b0d0f28e44c331f3a325aa47a69cbee0ceabc40d",
+    "program_stdin_pins": {
+      "program": {
+        "bytes": 11905,
+        "sha256": "3e73aa25f851f19ad3c8999d636d5a301c8f9e1fcaaba28f5662821b299c1aa1"
+      },
+      "stdin": {
+        "bytes": 298256,
+        "sha256": "d07d3c2b7e53ec9d907ce952e10afab5dc7bcb631d62f26e615746ee0b353254"
+      }
+    },
+    "payload_execution": false,
+    "Cargo": 0,
+    "tests": 0,
+    "counters": {
+      "directory_fsync": 14,
+      "file_fsync": 12,
+      "mkdir_attempts": 2,
+      "opens": 77,
+      "reads": 39,
+      "requested": 1117631,
+      "returned": 891560,
+      "stats": 173,
+      "write_attempts": 12,
+      "write_calls": 12,
+      "written": 223121
+    },
+    "observed_wall_seconds": 0.02664541290141642
+  },
+  "fixed_cases": 6,
+  "original_Owner_commands": 8,
+  "Cargo": 0,
+  "source_overlay": 0,
+  "no_automatic_retry": true
+}
