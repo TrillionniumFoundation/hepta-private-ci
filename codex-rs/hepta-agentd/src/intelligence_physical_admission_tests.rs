@@ -49,7 +49,7 @@ fn selected_receipt(
         production_record_id: Some(id("record:physical-admission-binding")),
         learning: Some(AppendReceipt {
             disposition: AppendDisposition::Appended,
-            sequence: 1,
+            sequence: codex_hepta_types::LogicalSequence::new(1).expect("valid test sequence"),
             event_digest: digest("binding-event"),
             chain_digest: digest("binding-chain"),
         }),

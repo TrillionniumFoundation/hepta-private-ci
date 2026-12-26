@@ -464,7 +464,7 @@ fn portfolio_receipt_replay_rejects_mutated_allocation_and_digest() {
         Err(NduError::InvalidSolverReceipt("portfolio receipt replay"))
     );
 
-    let mut altered_generation = receipt.clone();
+    let mut altered_generation = receipt;
     altered_generation.generation = Generation::new(/*value*/ 2).expect("nonzero generation");
     assert_eq!(
         verify_output_portfolio_receipt_v2(&ctx, &limits, &original, &altered_generation),

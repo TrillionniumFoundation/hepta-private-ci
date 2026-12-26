@@ -472,7 +472,7 @@ fn selection_digest_rejects_forged_candidate_snapshot_without_full_replay() {
     // This is an intentionally invalid input for digest-only consumers:
     // complete replay would reject it, but the advertised selection hash
     // must also change to prevent acceptance without full replay.
-    let mut foreign = canonical.clone();
+    let mut foreign = canonical;
     foreign[0].snapshot_digest = Digest32::of_bytes(b"foreign-candidate-snapshot");
     assert_ne!(
         digest_selection(&context, &budget, &foreign, &covariance, &receipt),
