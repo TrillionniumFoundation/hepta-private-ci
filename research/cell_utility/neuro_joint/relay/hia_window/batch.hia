@@ -1,0 +1,152 @@
+fn valid64(value:u64) -> (bool) effects(trap) entry(entry)
+block entry(value:u64)
+  unity:u64 = const() {"value":4607182418800017408}
+  negative_zero:u64 = const() {"value":9223372036854775808}
+  ordinary:bool = compare.le(value,unity)
+  signed_zero:bool = compare.eq(value,negative_zero)
+  valid:bool = bool.or(ordinary,signed_zero)
+  ret(valid)
+end
+
+fn grid24(raw:u64,kind:u64) -> (u64) effects(trap) entry(entry)
+block entry(raw:u64,kind:u64)
+  shift:u64 = const() {"value":52}
+  exp_mask:u64 = const() {"value":2047}
+  raw_exp:u64 = int.shr.checked(raw,shift)
+  exponent:u64 = bit.and(raw_exp,exp_mask)
+  cutoff:u64 = const() {"value":998}
+  unity:u64 = const() {"value":1023}
+  tiny:bool = compare.lt(exponent,cutoff)
+  outside:bool = compare.gt(exponent,unity)
+  special:bool = bool.or(tiny,outside)
+  branch special small(raw,kind) normal(raw,kind,exponent)
+block small(word:u64,mode:u64)
+  magnitude:u64 = const() {"value":9223372036854775807}
+  absval:u64 = bit.and(word,magnitude)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  nonzero:bool = compare.gt(absval,zero)
+  ceiling:bool = compare.eq(mode,one)
+  up:bool = bool.and(nonzero,ceiling)
+  branch up finish(one) finish(zero)
+block normal(bits:u64,how:u64,e:u64)
+  mask:u64 = const() {"value":4503599627370495}
+  hidden:u64 = const() {"value":4503599627370496}
+  sig:u64 = bit.and(bits,mask)
+  mantissa:u64 = bit.or(sig,hidden)
+  power:u64 = const() {"value":1051}
+  drop:u64 = int.sub.wrap(power,e)
+  floor:u64 = int.shr.checked(mantissa,drop)
+  saved:u64 = int.shl.checked(floor,drop)
+  rem:u64 = int.sub.wrap(mantissa,saved)
+  nil:u64 = const() {"value":0}
+  exact:bool = compare.eq(rem,nil)
+  down:bool = compare.eq(how,nil)
+  stay:bool = bool.or(exact,down)
+  branch stay finish(floor) round(floor,rem,drop,how)
+block round(a:u64,r:u64,d:u64,k:u64)
+  unit:u64 = const() {"value":1}
+  bigger:u64 = int.add.wrap(a,unit)
+  twice:u64 = int.add.wrap(r,r)
+  span:u64 = int.shl.checked(unit,d)
+  odd_bit:u64 = bit.and(a,unit)
+  odd:bool = compare.eq(odd_bit,unit)
+  tie:bool = compare.eq(twice,span)
+  high:bool = compare.gt(twice,span)
+  ceiled:bool = compare.eq(k,unit)
+  bump:bool = bool.and(tie,odd)
+  rise:bool = bool.or(high,ceiled)
+  above:bool = bool.or(bump,rise)
+  branch above finish(bigger) finish(a)
+block finish(result:u64)
+  ret(result)
+end
+
+fn charge(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  offset:u64 = const() {"value":281474976710656}
+  s:u64 = int.mul.wrap(a,a)
+  q:u64 = int.mul.wrap(b,b)
+  positive:u64 = int.add.wrap(offset,s)
+  result:u64 = int.sub.wrap(positive,q)
+  ret(result)
+end
+
+fn batch(input:readbuf,output:mutbuf,budget:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,budget:u64)
+  size:usize = buffer.len(input)
+  cap:usize = buffer.len(output)
+  inrow:usize = const() {"value":16}
+  outrow:usize = const() {"value":24}
+  min:usize = const() {"value":1}
+  max:usize = const() {"value":256}
+  limit:u64 = const() {"value":281474976710656}
+  n:usize = int.div.checked(size,inrow)
+  bytes:usize = int.mul.wrap(n,inrow)
+  needed:usize = int.mul.wrap(n,outrow)
+  enough:bool = compare.ge(n,min)
+  fits:bool = compare.le(n,max)
+  aligned:bool = compare.eq(bytes,size)
+  exact:bool = compare.eq(needed,cap)
+  budget_ok:bool = compare.le(budget,limit)
+  width:bool = bool.and(enough,fits)
+  shape:bool = bool.and(aligned,exact)
+  frame:bool = bool.and(width,shape)
+  valid:bool = bool.and(frame,budget_ok)
+  first:usize = const() {"value":0}
+  branch valid validate(input,output,budget,size,first) bad_frame()
+block validate(vi:readbuf,vo:mutbuf,vb:u64,vn:usize,k:usize)
+  unit:usize = const() {"value":8}
+  word:u64 = call(vi,k,unit) {"function":"hr_read"}
+  ok:bool = call(word) {"function":"valid64"}
+  next:usize = int.add.wrap(k,unit)
+  branch ok advance(vi,vo,vb,vn,next) bad_word()
+block advance(ai:readbuf,ao:mutbuf,ab:u64,an:usize,j:usize)
+  done:bool = compare.eq(j,an)
+  zero:usize = const() {"value":0}
+  branch done row(ai,ao,ab,an,zero,zero) validate(ai,ao,ab,an,j)
+block row(ri:readbuf,ro:mutbuf,rb:u64,rn:usize,rk:usize,rj:usize)
+  bytes8:usize = const() {"value":8}
+  offset:usize = int.add.wrap(rk,bytes8)
+  rawp:u64 = call(ri,rk,bytes8) {"function":"hr_read"}
+  rawq:u64 = call(ri,offset,bytes8) {"function":"hr_read"}
+  near:u64 = const() {"value":2}
+  ceil:u64 = const() {"value":1}
+  floor:u64 = const() {"value":0}
+  p:u64 = call(rawp,near) {"function":"grid24"}
+  l:u64 = call(rawq,floor) {"function":"grid24"}
+  h:u64 = call(rawq,ceil) {"function":"grid24"}
+  s:u64 = call(p,l,h,rb) {"function":"guard"}
+  sentinel:u64 = const() {"value":16777217}
+  empty:bool = compare.eq(s,sentinel)
+  m:u64 = const() {"value":281474976710656}
+  branch empty store(ri,ro,rb,rn,rk,rj,s,m,m) calculate(ri,ro,rb,rn,rk,rj,s,l,h)
+block calculate(ci:readbuf,co:mutbuf,cb:u64,cn:usize,ck:usize,cj:usize,w:u64,lower:u64,upper:u64)
+  q:u64 = const() {"value":16777216}
+  z:u64 = int.sub.wrap(q,w)
+  u:u64 = int.sub.wrap(q,upper)
+  d0:u64 = call(w,lower) {"function":"charge"}
+  d1:u64 = call(z,u) {"function":"charge"}
+  jump store(ci,co,cb,cn,ck,cj,w,d0,d1)
+block store(si:readbuf,so:mutbuf,sb:u64,sn:usize,sk:usize,sj:usize,value:u64,a:u64,c:u64)
+  stride:usize = const() {"value":8}
+  iwidth:usize = const() {"value":16}
+  right:usize = int.add.wrap(sk,iwidth)
+  pos:usize = int.add.wrap(sj,stride)
+  later:usize = int.add.wrap(pos,stride)
+  start:usize = int.add.wrap(later,stride)
+  w0:u32 = call(so,sj,value) {"function":"write64"}
+  w1:u32 = call(so,pos,a) {"function":"write64"}
+  w2:u32 = call(so,later,c) {"function":"write64"}
+  complete:bool = compare.eq(right,sn)
+  branch complete finish() row(si,so,sb,sn,right,start)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad_frame()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+block bad_word()
+  wrong:u32 = const() {"value":101}
+  ret(wrong)
+end
