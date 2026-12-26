@@ -421,3 +421,139 @@ def read_file(parent, name, expected, deadline):
         raise primary
     need(stamp(stated(name, parent)) == stamp(before), "readback_path_metadata")
     return {"pin": actual, "metadata": stamp(before)}
+
+
+def scan(files, auth_raw):
+    clock(FINAL_END)
+    root, transport = DIRS["root"], DIRS["transport"]
+    need(stamp(stated(LEAF, DIRS["parent"])) == stamp(os.fstat(root)),
+         "current_root_path_fd_identity")
+    ordinary_directory(root, True)
+    old = STATE["root_before"]["members"]
+    need(set(listed(root)) == set(old) | {"source_v1", "transport_v1"},
+         "preserved_old_root_exact_top_set")
+    for name, saved in old.items():
+        need(stamp(stated(name, root)) == saved, "old_root_member_metadata_unchanged")
+    absent("run_v1", root)
+    for name, key in (("source_v1", ""), ("transport_v1", "transport")):
+        need(stamp(stated(name, root)) == stamp(os.fstat(DIRS[key])), "owned_top_directory_identity")
+        ordinary_directory(DIRS[key], True)
+    wanted = {"": set()}
+    for relative in files:
+        path = PurePosixPath(relative)
+        key = "" if str(path.parent) == "." else str(path.parent)
+        wanted[key].add(path.name)
+    for key in wanted:
+        if key:
+            path = PurePosixPath(key)
+            parent_key = "" if str(path.parent) == "." else str(path.parent)
+            wanted[parent_key].add(path.name)
+    for key in wanted:
+        if key:
+            path = PurePosixPath(key)
+            parent_key = "" if str(path.parent) == "." else str(path.parent)
+            need(stamp(stated(path.name, DIRS[parent_key])) == stamp(os.fstat(DIRS[key])),
+                 "source_subdirectory_identity")
+        ordinary_directory(DIRS[key], True)
+        need(set(listed(DIRS[key])) == wanted[key], "exact_source_file_and_directory_set")
+    need(listed(transport) == [AUTH_NAME], "transport_only_new_AUTH_before_receipt")
+    result = {}
+    for relative, raw in sorted(files.items()):
+        path = PurePosixPath(relative)
+        key = "" if str(path.parent) == "." else str(path.parent)
+        result["source_v1/" + relative] = read_file(DIRS[key], path.name, pin(raw), FINAL_END)
+    result["transport_v1/" + AUTH_NAME] = read_file(transport, AUTH_NAME, pin(auth_raw), FINAL_END)
+    need(len(result) == 25, "all24_sources_plus_AUTH_read")
+    return result
+
+
+def close_others(keep):
+    for fd in list(LIVE):
+        if fd not in keep:
+            e = closed(fd)
+            if e is not None:
+                err(e)
+
+
+def main():
+    success, receipt_pin = False, None
+    previous_umask = None
+    try:
+        files, auth_raw = validate()
+        previous_umask = os.umask(0o077)
+        prepare_directories(files)
+        for relative, raw in sorted(files.items()):
+            path = PurePosixPath(relative)
+            key = "" if str(path.parent) == "." else str(path.parent)
+            write_file(DIRS[key], path.name, raw, SOURCE + "/" + relative, WORK_END)
+        write_file(DIRS["transport"], AUTH_NAME, auth_raw,
+                   ROOT + "/transport_v1/" + AUTH_NAME, WORK_END)
+        STATE["readbacks"]["first"] = scan(files, auth_raw)
+        STATE["readbacks"]["second"] = scan(files, auth_raw)
+        need(STATE["readbacks"]["first"] == STATE["readbacks"]["second"],
+             "two_full_stable_passes")
+        need(not CLEANUP, "no_source_or_AUTH_close_error")
+        success = True
+    except BaseException as exc:
+        err(exc)
+    finally:
+        # Close all source/read descriptors before constructing the receipt.
+        keep = {DIRS[k] for k in ("root", "transport") if k in DIRS and DIRS[k] in LIVE}
+        close_others(keep)
+        success = success and STATE["first_error"] is None and not CLEANUP
+        STATE["materialization_complete"] = success
+        STATE["cleanup_errors_before_receipt"] = list(CLEANUP)
+        STATE["io_before_receipt"] = dict(IO)
+        STATE["elapsed_seconds_before_receipt"] = time.monotonic() - START
+        if DIRS.get("transport") in LIVE:
+            try:
+                clock(FINAL_END)
+                raw = canonical(STATE)
+                need(len(raw) <= 65536, "bounded_receipt_bytes")
+                receipt_pin = pin(raw)
+                write_file(DIRS["transport"], RECEIPT_NAME, raw,
+                           ROOT + "/transport_v1/" + RECEIPT_NAME, FINAL_END)
+                receipt = read_file(DIRS["transport"], RECEIPT_NAME, receipt_pin, FINAL_END)
+                need(receipt["pin"] == receipt_pin, "complete_receipt_readback")
+                if success:
+                    need(set(listed(DIRS["transport"])) == {AUTH_NAME, RECEIPT_NAME},
+                         "final_exact_transport_set")
+                    absent("run_v1", DIRS["root"])
+            except BaseException as exc:
+                err(exc)
+                success = False
+        else:
+            success = False
+        close_others(set())
+        if previous_umask is not None:
+            try:
+                os.umask(previous_umask)
+            except BaseException as exc:
+                CLEANUP.append({"type": type(exc).__name__, "message": str(exc)[:1000]})
+                err(exc)
+        success = (success and STATE["first_error"] is None and not CLEANUP and not LIVE
+                   and IO["opens"] == IO["closes"])
+        try:
+            clock(FINAL_END)
+        except BaseException as exc:
+            err(exc)
+            success = False
+        summary = {"schema": "hepta.english384.conditioned-materialization-summary.v1",
+            "passed": success, "materialization_complete": success,
+            "first_error": STATE["first_error"], "cleanup_errors": CLEANUP,
+            "receipt": receipt_pin, "receipt_path": ROOT + "/transport_v1/" + RECEIPT_NAME,
+            "authority": STATE["authority"], "source_freeze": FREEZE_PIN,
+            "source_files": SOURCE_COUNT, "source_bytes": SOURCE_BYTES,
+            "compile_only_completed": len(STATE["compile_only"]),
+            "two_readback_passes_equal": (len(STATE["readbacks"]) == 2
+                and STATE["readbacks"].get("first") == STATE["readbacks"].get("second")),
+            "io_after_all_close": dict(IO), "run_v1_created": False,
+            "elapsed_seconds": time.monotonic() - START,
+            "candidate_execution": False, "model": False, "fit": False}
+        # A failed stdout write is an uncaught process failure, never H0.
+        print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False),
+              flush=True)
+    return 0 if success else 1
+
+
+raise SystemExit(main())

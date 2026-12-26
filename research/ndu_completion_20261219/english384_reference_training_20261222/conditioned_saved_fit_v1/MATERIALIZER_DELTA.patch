@@ -1,0 +1,122 @@
+--- a/materialize_english384.py
++++ b/materialize_english384.py
+@@ -10,26 +10,26 @@
+ import sys
+ import time
+ 
+-ROOT = "/dev/shm/ndu-english384-reference-282018167c22-v2"
++ROOT = "/dev/shm/ndu-english384-conditioned-critic-282018167c22-v1"
+ PARENT = "/dev/shm"
+-LEAF = "ndu-english384-reference-282018167c22-v2"
++LEAF = "ndu-english384-conditioned-critic-282018167c22-v1"
+ SOURCE = ROOT + "/source_v1"
+-AUTH_NAME = "AUTH.reference.json"
++AUTH_NAME = "AUTH.critic.json"
+ RECEIPT_NAME = "MATERIALIZATION_RECEIPT.json"
+-BUNDLE_PIN = {"bytes": 241817, "sha256": "018fee31a6dd55eaac963dcc7c0266ffbd7a8833a9113b91c29980c9e56559b4"}
+-FREEZE_PIN = {"bytes": 3370, "sha256": "2fa8aff95ae31fdca380084ecbc648f19eec02ff89dfc7a6ee60a6995432e021"}
+-AUTH_TEMPLATE_PIN = {"bytes": 2770, "sha256": "2e87e24a79ddd360ba1d17154947980da1e7df4497cf3a94f2e3e50bccc5d1ca"}
+-INPUT_CAP, READ_CAP, WRITE_CAP = 1 << 20, 4 << 20, 512 << 10
++BUNDLE_PIN = {"bytes":604036,"sha256":"8ec83d56d83dbb3373d916c7920332aaae2dca5b7b67000fb26c4906771091a7"}
++FREEZE_PIN = {"bytes":3448,"sha256":"dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"}
++AUTH_TEMPLATE_PIN = {"bytes":4364,"sha256":"c061fbdcd750aead238bb2bddd8697c27c9775c5187f9566ae2993c5a5b2143d"}
++INPUT_CAP, READ_CAP, WRITE_CAP = 1 << 20, 4 << 20, 1 << 20
+ READ_CALL_CAP, WRITE_CALL_CAP, OPEN_CAP = 2048, 256, 512
+ FSYNC_CAP, STAT_CAP, LIST_CAP, LIVE_FD_CAP = 128, 4096, 128, 16
+-SOURCE_BYTES, SOURCE_COUNT, PY_COUNT = 222732, 23, 14
++SOURCE_BYTES, SOURCE_COUNT, PY_COUNT = 557156, 24, 13
+ START = time.monotonic()
+ WORK_END, FINAL_END = START + 90, START + 110
+ IO = {"read_requested_bytes": 0, "read_returned_bytes": 0, "read_calls": 0,
+       "write_bytes": 0, "write_calls": 0, "opens": 0, "close_attempts": 0,
+       "closes": 0, "fsyncs": 0, "stats": 0, "listings": 0, "peak_owned_fds": 0}
+ CLEANUP, LIVE, DIRS = [], {}, {}
+-STATE = {"schema": "hepta.english384.create-only-materialization.v1",
++STATE = {"schema": "hepta.english384.conditioned-create-only-materialization.v1",
+     "materialization_complete": False, "first_error": None, "errors": [],
+     "bundle": BUNDLE_PIN, "freeze": FREEZE_PIN, "authority": None,
+     "source_publication": None, "compile_only": [], "created": [],
+@@ -206,12 +206,12 @@
+     need(set(bundle) == {"schema", "source", "files", "freeze", "approved_authority",
+          "output_must_remain_absent", "compile_only_before_first_write",
+          "execute_or_import_compiled_code"}
+-         and bundle["schema"] == "hepta.english384.reference-source-bundle.v1"
++         and bundle["schema"] == "hepta.english384.conditioned-source-bundle.v1"
+          and bundle["source"] == SOURCE
+          and bundle["output_must_remain_absent"] == ROOT + "/run_v1"
+          and bundle["approved_authority"] is None
+          and bundle["execute_or_import_compiled_code"] is False
+-         and type(bundle["files"]) is list and len(bundle["files"]) == 22,
++         and type(bundle["files"]) is list and len(bundle["files"]) == 23,
+          "fixed_original_bundle_structure")
+     f = bundle["freeze"]
+     need(type(f) is dict and set(f) == {"name", "pin", "content"}
+@@ -221,9 +221,9 @@
+     need(pin(freeze_raw) == FREEZE_PIN, "full_freeze_bytes")
+     freeze = decode(freeze_raw)
+     need(set(freeze) == {"schema", "source", "files"}
+-         and freeze["schema"] == "hepta.english384.reference-source-freeze.v1"
++         and freeze["schema"] == "hepta.english384.conditioned-source-freeze.v1"
+          and freeze["source"] == SOURCE and type(freeze["files"]) is dict
+-         and len(freeze["files"]) == 22, "exact_freeze_map")
++         and len(freeze["files"]) == 23, "exact_freeze_map")
+     files = {}
+     for row in bundle["files"]:
+         clock(WORK_END)
+@@ -247,7 +247,7 @@
+          "exact_complete_frozen_member_set")
+     files["SOURCE_FREEZE.json"] = freeze_raw
+     need(len(files) == SOURCE_COUNT and sum(map(len, files.values())) == SOURCE_BYTES,
+-         "exact23_source_bytes")
++         "exact24_source_bytes")
+     template_raw = files["AUTH.template.json"]
+     need(pin(template_raw) == AUTH_TEMPLATE_PIN, "original_AUTH_template_pin")
+     template = decode(template_raw)
+@@ -271,7 +271,7 @@
+     need(type(python_names) is list and len(python_names) == PY_COUNT
+          and len(set(python_names)) == PY_COUNT
+          and set(python_names) == {n for n in files if n.endswith(".py")},
+-         "exact14_compile_only_names")
++         "exact13_compile_only_names")
+     # All content/authority checks precede compilation, and every compile
+     # precedes any mkdir/open-for-write. Compilation does not run imports.
+     for name in python_names:
+@@ -353,9 +353,7 @@
+         while str(path) != ".":
+             names.add(str(path))
+             path = path.parent
+-    need(names == {"", "qualification", "qualification/memory-cell-v2",
+-          "qualification/memory-cell-v6", "qualification/memory-cell-v6/v6"},
+-         "five_exact_source_directories")
++    need(names == {""}, "one_exact_flat_source_directory")
+     for relative in sorted(names - {""}, key=lambda x: (x.count("/"), x)):
+         path = PurePosixPath(relative)
+         parent_key = "" if str(path.parent) == "." else str(path.parent)
+@@ -440,8 +438,7 @@
+     for name, key in (("source_v1", ""), ("transport_v1", "transport")):
+         need(stamp(stated(name, root)) == stamp(os.fstat(DIRS[key])), "owned_top_directory_identity")
+         ordinary_directory(DIRS[key], True)
+-    wanted = {key: set() for key in ("", "qualification", "qualification/memory-cell-v2",
+-        "qualification/memory-cell-v6", "qualification/memory-cell-v6/v6")}
++    wanted = {"": set()}
+     for relative in files:
+         path = PurePosixPath(relative)
+         key = "" if str(path.parent) == "." else str(path.parent)
+@@ -466,7 +463,7 @@
+         key = "" if str(path.parent) == "." else str(path.parent)
+         result["source_v1/" + relative] = read_file(DIRS[key], path.name, pin(raw), FINAL_END)
+     result["transport_v1/" + AUTH_NAME] = read_file(transport, AUTH_NAME, pin(auth_raw), FINAL_END)
+-    need(len(result) == 24, "all23_sources_plus_AUTH_read")
++    need(len(result) == 25, "all24_sources_plus_AUTH_read")
+     return result
+ 
+ 
+@@ -541,7 +538,7 @@
+         except BaseException as exc:
+             err(exc)
+             success = False
+-        summary = {"schema": "hepta.english384.materialization-summary.v1",
++        summary = {"schema": "hepta.english384.conditioned-materialization-summary.v1",
+             "passed": success, "materialization_complete": success,
+             "first_error": STATE["first_error"], "cleanup_errors": CLEANUP,
+             "receipt": receipt_pin, "receipt_path": ROOT + "/transport_v1/" + RECEIPT_NAME,
