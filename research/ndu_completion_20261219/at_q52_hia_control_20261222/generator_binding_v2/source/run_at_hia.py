@@ -242,3 +242,191 @@ def main():
         epoch = Epoch(SOURCE, OUTPUT, historical, plan["current_system"], start + 480, start + 540)
         record["current_epoch"] = epoch.obs
         record["runtime_preflight_status"] = "started_in_this_H"
+        epoch.preflight()
+        record["runtime_preflight_status"] = "complete_in_this_H"
+        rounding = ctypes.CDLL(None).fegetround
+        rounding.argtypes, rounding.restype = [], ctypes.c_int
+        need(rounding() == 0, "FE_TONEAREST_before_import")
+        import numpy as np
+        import torch
+        import encodings.cp437
+        for name in plan["loaded_local_modules"]:
+            importlib.import_module(name)
+        import path_comparison_study as preparation_module
+        import at_profile_study as study
+        import at_profile_reward as reward_module
+        import at_hia_native as hia_native_module
+        import at_hia_checks as hia_checks_module
+        need(sys.version_info[:3] == (3, 14, 4) and np.__version__ == "2.3.5"
+             and torch.__version__ == "2.14.0+cpu" and torch.version.cuda is None and torch.version.hip is None,
+             "fixed_CPU_package_versions")
+        need(all(Path(p).resolve().is_relative_to(venv) for p in (np.__file__, torch.__file__)),
+             "same_venv_package_paths")
+        need(all(Path(sys.modules[n].__file__).resolve() == SOURCE / (n + ".py")
+                  for n in plan["loaded_local_modules"]), "actual_frozen_module_paths")
+        torch.set_num_threads(2); torch.set_num_interop_threads(1)
+        torch.use_deterministic_algorithms(True)
+        need(torch.get_default_device().type == "cpu" and rounding() == 0, "CPU_RNE")
+        need(plan["elf"] == hia_native_module.ELF_PIN, "fixed_hia_ELF_pin")
+        native_checks = hia_checks_module.new_record()
+        record["hia_checks"] = native_checks
+        hia_checks_module.qualify(native_checks)
+        record["hia_native"] = hia_native_module.new_record()
+        native = hia_native_module.AtHiaBinding(SOURCE, record=record["hia_native"],
+                                                deadline=start + 480, final_deadline=start + 540)
+        native.open()
+        epoch.snapshot("before")
+        image_path = str(SOURCE / hia_native_module.ELF_NAME)
+        mapped = epoch.obs["snapshots"]["before"]["maps"]["files"].get(image_path)
+        observed_image = epoch.obs["snapshots"]["before"]["files"].get(image_path)
+        first_image = native.obs["reads"][0]["before"]
+        need(mapped is not None and observed_image is not None
+             and mapped["inode"] == first_image["st_ino"] and mapped["device"] == first_image["st_dev"]
+             and observed_image["pin"] == hia_native_module.ELF_PIN,
+             "held_fd_HIA_image_in_original_Epoch")
+        record["hia_image_mapped_before"] = True
+        previous = json.loads(input_raw["REWARD_RESULT.json"])
+        original_names = ["LAW_" + policy + "_P" + str(i) + ".json"
+                          for policy in ("initial_baseline", "mean600", "full_root600") for i in (0, 1)]
+        need(previous["schema"] == "hepta.canonical-reward.study.v1"
+             and previous["passed"] is True and previous["completed"] is True
+             and previous["first_error"] is None
+             and [g["name"] for g in previous["groups"]] == original_names
+             and all(g["status"] == "complete" and g["error"] is None
+                     and g["work"]["completed"] is True and g["work"]["first_error"] is None
+                     for g in previous["groups"]), "complete_original_six_reward_groups")
+        old_groups = [json.loads(input_raw["LAW_mean600_P" + str(i) + ".json"]) for i in (0, 1)]
+        old_scores = [previous["groups"][2 + i]["result"] for i in (0, 1)]
+        need(all(g["policy"] == score["policy"] == "mean600"
+                 and g["index"] == score["index"] == i
+                 and g["identity"] == score["identity"] == (1059, 205)[i]
+                 for i, (g, score) in enumerate(zip(old_groups, old_scores))),
+             "only_two_original_mean_context_scores")
+        preparation = preparation_module.new_record()
+        record["preparation"] = preparation
+        prepared = preparation_module.prepare({n: input_raw[n] for n in inputs["weight_inputs"]},
+                                              inputs, preparation)
+        preparation_module.identity_pass(prepared, preparation, "before")
+        policies, publics, _ = prepared
+        report = study.new_record()
+        study.run(policies, publics, old_groups, old_scores, record=report,
+                  deadline=start + 480, at_native=native)
+        record["checks"] = report["qualification"]
+        need(report["passed"] is True and report["completed"] is True
+             and report["qualification"] == plan["expected_qualification"]
+             and (report["calls_started"], report["calls_returned"], report["expected_rejections"])
+                  == (1107, 1102, 5)
+             and report["network_returned"]["linear_mac"] == 13392288,
+             "exact_27_then_1080_positive_path_gate")
+        hia_checks_module.audit(native, report, native_checks)
+        identity_after_attempted = True
+        preparation_module.identity_pass(prepared, preparation, "after")
+        put("STUDY.json", json_bytes(report))
+        reward_report = reward_module.new_record()
+        reward_module.evaluate(report, old_groups, old_scores,
+            study_sha256=WRITES["files"]["STUDY.json"]["sha256"],
+            source_freeze_sha256=auth["source_freeze"]["sha256"],
+            record=reward_report, deadline=start + 480)
+        need(reward_report["completed"] is True and reward_report["first_error"] is None
+             and reward_report["new_exp_calls_started"] == reward_report["new_exp_calls_returned"] == 1,
+             "actual_one_new_cost_factor_after_word_gate")
+        put("REWARD.json", json_bytes(reward_report))
+        need(torch.get_num_threads() == 2 and torch.get_num_interop_threads() == 1
+             and torch.are_deterministic_algorithms_enabled() and rounding() == 0, "numeric_settings_after")
+    except BaseException:
+        record["first_error"] = traceback.format_exc()
+    def final(call):
+        try: call()
+        except BaseException: record["final_errors"].append(traceback.format_exc())
+    if prepared is not None and not identity_after_attempted:
+        identity_after_attempted = True
+        final(lambda: preparation_module.identity_pass(prepared, preparation, "after"))
+    record["model_identity_after_attempted"] = identity_after_attempted
+    if rounding is not None:
+        final(lambda: need(rounding() == 0, "FE_TONEAREST_final"))
+    if epoch is not None and epoch.obs["snapshots"].get("before", {}).get("complete"):
+        final(lambda: epoch.snapshot("after"))
+    else:
+        record["current_epoch_after_scope"] = "no_complete_before_snapshot; cannot qualify"
+    if native is not None:
+        native_close_attempted = True
+        final(native.close)
+    record["hia_close_attempted"] = native_close_attempted
+    for name, path in input_paths.items():
+        final(lambda n=name, p=path: record["input_after"].__setitem__(n, pin(checked(
+            p, expected_inputs[n], cap=input_caps[n]))))
+    for name, value in sources.items():
+        final(lambda n=name, p=value: record["source_after"].__setitem__(n, pin(checked(SOURCE / n, p))))
+    final(lambda: checked(args.authorization, auth_pin, cap=65536))
+    final(lambda: checked(SOURCE / "SOURCE_FREEZE.json", auth["source_freeze"], cap=65536))
+    final(lambda: checked(SOURCE / "SOURCE_MANIFEST.json", auth["source_manifest"], cap=65536))
+    if report is not None:
+        if not any(row["name"] == "STUDY.json" for row in WRITES["attempts"]):
+            final(lambda: put("STUDY.json", json_bytes(report)))
+        record["checks"] = report["qualification"]
+        record["study"] = {k: report[k] for k in (
+            "schema", "started", "completed", "passed", "first_error", "mismatch_count", "mismatch_prefix",
+            "calls_started", "calls_returned", "expected_rejections", "qualification",
+            "network_reserved", "network_attempted", "network_returned", "expected",
+            "exports_reserved", "exports_returned", "checks_reserved", "hash_bytes",
+            "mass_rows_reserved", "mass_factors_reserved", "ticket_rows_reserved",
+            "ticket_prefix_steps_reserved", "full_tree_calls", "training_updates", "reverse_calls",
+            "random_draws", "new_exp_calls")}
+    if reward_report is not None:
+        if not any(row["name"] == "REWARD.json" for row in WRITES["attempts"]):
+            final(lambda: put("REWARD.json", json_bytes(reward_report)))
+        record["reward"] = {k: reward_report[k] for k in (
+            "schema", "completed", "first_error", "common_factor", "leaf_rows", "positive_rows",
+            "factor_products_reserved", "factor_products_returned", "new_model_calls",
+            "new_log_calls", "new_exp_calls_started", "new_exp_calls_returned",
+            "comparisons", "physical_controller_cost", "loading_and_residency_cost",
+            "decoder_cost", "full_physical_feasibility", "optimality_claim")}
+    if record["hia_native"] is not None:
+        final(lambda: put("HIA_NATIVE.json", json_bytes(record["hia_native"])))
+    if native_checks is not None:
+        final(lambda: put("HIA_CHECKS.json", json_bytes(native_checks)))
+    record["outputs"] = dict(WRITES["files"])
+    stage_complete = (report is not None and report["passed"] is True
+        and report["qualification"] == plan["expected_qualification"]
+        and reward_report is not None and reward_report["completed"] is True
+        and reward_report["first_error"] is None and prepared is not None
+        and record["history_admission"] is not None
+        and native is not None and native.obs["completed"] is True
+        and record["hia_image_mapped_before"] and native_close_attempted
+        and native_checks is not None and native_checks["qualification_complete"]
+        and native_checks["audit_completed"] and native_checks["first_error"] is None
+        and set(record["outputs"]) == {"STUDY.json", "REWARD.json", "HIA_NATIVE.json", "HIA_CHECKS.json"})
+    success = (record["first_error"] is None and not record["final_errors"]
+        and record["source_before"] == record["source_after"] == sources
+        and record["input_before"] == record["input_after"] == expected_inputs
+        and epoch is not None and epoch.obs["snapshots"].get("after", {}).get("complete") is True
+        and stage_complete and not IO["cleanup_errors"] and not READBACK["cleanup_errors"]
+        and not WRITES["cleanup_errors"])
+    record.update(passed=success, elapsed_before_RESULT=time.monotonic()-start)
+    if time.monotonic() >= FINAL_DEADLINE:
+        record["final_errors"].append("final_deadline"); record["passed"] = False
+    record["named_IO_before_RESULT"] = json.loads(json.dumps(IO))
+    record["readback_IO_before_RESULT"] = json.loads(json.dumps(READBACK))
+    record["output_IO_before_RESULT"] = json.loads(json.dumps(WRITES))
+    try:
+        put("RESULT.json", json_bytes(record))
+        put("MANIFEST.json", json_bytes(dict(WRITES["files"])))
+        need(time.monotonic() < FINAL_DEADLINE, "post_output_deadline")
+        print(json.dumps(dict(passed=record["passed"], stage=STAGE, files=WRITES["files"],
+              read_calls=IO["reads"], returned_bytes=IO["returned_bytes"],
+              readback_calls=READBACK["reads"], readback_bytes=READBACK["returned_bytes"],
+              wall_before_stdout=time.monotonic()-start)), flush=True)
+        need(time.monotonic() < FINAL_DEADLINE, "post_stdout_deadline")
+        return 0 if record["passed"] else 1
+    except BaseException:
+        error = dict(passed=False, first_error=record["first_error"], final_errors=record["final_errors"],
+                     late_error=traceback.format_exc(), verified_output_files=WRITES["files"],
+                     output_attempts=WRITES["attempts"])
+        try: put("FINALIZATION_FAILED.json", json_bytes(error), True)
+        except BaseException: error["failure_artifact_error"] = traceback.format_exc()
+        print(json.dumps(error, allow_nan=False), flush=True)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
