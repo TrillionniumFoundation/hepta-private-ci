@@ -19,3 +19,15 @@ cmp "$work/kernel/manifest.json" pending_kernel.json
 python3 -B pending_checks.py "$work/kernel" | cmp - pending_checks.json
 python3 -B pending_replay.py "$nab" "$traffic" "$work/kernel" | cmp - pending_replay.json
 printf 'Numerical limits and collateral replays verified.\n'
+python3 -B -S - <<'PY'
+from hashlib import sha256
+import json
+from pathlib import Path
+cpu = json.loads(Path("pending_checks.json").read_bytes())
+raw = Path("pending_gpu.json").read_bytes()
+if sha256(raw).hexdigest()!="7d7c831c1b970ae67c1b64e0d2689592acfa64d3d5e4829a116af8ed968d3090":
+    raise ValueError("artifact digest")
+if json.loads(raw)!=dict(device="Tesla T4",bounds=cpu["bounds"],continuations=cpu["continuations"]):
+    raise ValueError("device mismatch")
+print("Stored T4 result verified against CPU.")
+PY
