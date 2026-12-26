@@ -1,0 +1,121 @@
+--- a/single_law_graph.py
++++ b/single_law_graph.py
+@@ -6,7 +6,8 @@
+ CALL_CAP, NODE_CAP, FRONTIER_CAP = 320, 141, 461
+ AUX_CAPS = dict(operations=5000, frontier_enqueues=461, frontier_pops=461,
+     prefix_steps_reserved=4096, node_observations=1280, node_records=141,
+-    word_checks_reserved=160000, image_exports=20480, result_leaves=320,
++    word_checks_reserved=160000, image_exports=20480, context_exports=28800,
++    fixed_at_word_checks_reserved=115200, result_leaves=320,
+     mass_multiplications_reserved=1280, mass_shifts_reserved=320,
+     integer_ops_reserved=1000000)
+ NETWORK_CAPS = {name: CALL_CAP * value for name, value in CAPS.items()}
+
+--- a/single_law_complete.py
++++ b/single_law_complete.py
+@@ -1,5 +1,7 @@
+ """Enumerate the Q52 joint law with the unchanged selected-path v2 operator."""
+ from single_path_generate import generate, ROUTE_MAC
++from at_profile_control import MODES, PROFILES, route_mac
++from holdout_at_nodes import observed_fixed, call_extension
+ from single_path_support import CAPS, ORDER, Q32, Q52, need, new_work
+ from single_law_graph import (Aux, CALL_CAP, NODE_CAP, FRONTIER_CAP, NETWORK_CAPS,
+     MASS_DENOMINATOR, new_law_work, remember_error, node_spec, leaf_specs,
+@@ -22,6 +24,8 @@
+     need(work["network_events"] <= CALL_CAP * 96, "network_event_cap")
+     for node in child["nodes"]:
+         compiler = node["compiler_work"]
++        if compiler is None and node.get("network_observation") is not None:
++            compiler = node["network_observation"]["compiler_work"]
+         if compiler is not None:
+             for name in ("integer_boundary_count", "integer_divisions", "ratio_conversions"):
+                 value = compiler[name]
+@@ -38,7 +42,7 @@
+         internal_tickets_consumed=child["internal_tickets_consumed"],
+         attempted=dict(child["attempted"]), returned=dict(child["returned"]),
+         events=len(child["events"]), first_error=child["first_error"],
+-        rejected_operation=child["rejected_operation"]))
++        rejected_operation=child["rejected_operation"], at_control=call_extension(child)))
+     if child["completed"]:
+         work["calls_returned"] += 1
+ 
+@@ -80,13 +84,15 @@
+     return check_words(words, 64)
+ 
+ 
+-def enumerate_law(policies, inputs, policy, *, work, deadline):
++def enumerate_law(policies, inputs, policy, *, work, deadline, at_control=None):
+     """One frozen policy/context only. Root mixture and physical pricing remain separate."""
+     nodes, outputs, specs, queue, cursor = {}, {}, None, [], 0
+     try:
+         aux = Aux(work, deadline)
+         need(type(policy) is str and policy in ORDER, "fixed_policy_name")
+-        work["policy"] = policy
++        need(at_control is None or (at_control in MODES and policy == "mean600"),
++             "explicit_mean_at_mode")
++        work["policy"], work["at_mode"] = policy, at_control
+         selected = ORDER.index(policy)
+         root_counts = tuple(Q32 if j == selected else 0 for j in range(3))
+         specs = leaf_specs()
+@@ -120,7 +126,7 @@
+             primary = None
+             try:
+                 output = generate(policies, inputs, root_counts, 0, tickets,
+-                                  work=child, deadline=deadline)
++                                  work=child, deadline=deadline, at_control=at_control)
+             except BaseException as error:
+                 primary = error
+                 remember_error(work, error)
+@@ -146,24 +152,35 @@
+                  and all(output[k] == spec[k] for k in
+                          ("route", "token", "initial_token", "refined_token"))
+                  and output["unused_internal_tickets"] == 4 - len(choices)
+-                 and child["returned"]["linear_mac"] == ROUTE_MAC[spec["route"]],
++                 and child["returned"]["linear_mac"] == (ROUTE_MAC[spec["route"]] if at_control is None
++                      else route_mac(at_control, spec["route"], ROUTE_MAC)),
+                  "selected_leaf_layout_and_cost")
++            context_words = None
++            if at_control is not None and spec["route"] in ("T", "TI"):
++                context_words = aux.run("export_actual_ctx_t",
++                    dict(context_exports=90, word_checks_reserved=90, integer_ops_reserved=90),
++                    lambda: check_words(tuple(float(v).hex() for v in
++                        output["at_prefix_context"].reshape(90).tolist()), 90))
+             prefix, feature_cursor = (), 0
+             for row in child["nodes"]:
+                 name, width, legal, actor = node_spec(prefix)
+                 feature = None
+-                if actor is not None:
++                if actor is not None and not (actor == "at" and at_control == "omit_at"):
+                     need(feature_cursor < len(child["actor_features"]), "actor_feature_missing")
+                     feature = child["actor_features"][feature_cursor]
+                     feature_cursor += 1
+                 previous = nodes.get(prefix)
+                 if previous is None:
+                     need(len(nodes) < NODE_CAP, "node_record_cap")
++                fixed_node = actor == "at" and at_control is not None
+                 record = aux.run("observe_node",
+                     dict(node_observations=1, node_records=int(previous is None),
+                          prefix_steps_reserved=1, word_checks_reserved=2 * (width + (96 if actor else 0)),
++                         fixed_at_word_checks_reserved=360 if fixed_node else 0,
+                          integer_ops_reserved=256),
+-                    lambda p=prefix, r=row, f=feature, old=previous: _observed_node(p, r, f, old))
++                    lambda p=prefix, r=row, f=feature, old=previous, fixed=fixed_node:
++                        observed_fixed(p, r, f, context_words, old, at_control) if fixed
++                        else _observed_node(p, r, f, old))
+                 nodes[prefix] = record
+                 if previous is None:
+                     for branch, count in enumerate(record["counts"]):
+@@ -211,9 +228,12 @@
+              and work["network_attempted"] == work["network_returned"]
+              and work["aux_attempted"] == work["aux_returned"], "complete_law_account")
+         need(work["network_returned"]["linear_mac"]
+-             == sum(ROUTE_MAC[specs[k]["route"]] for k in outputs), "exact_unique_leaf_MAC")
++             == sum(ROUTE_MAC[specs[k]["route"]] if at_control is None else
++                    route_mac(at_control, specs[k]["route"], ROUTE_MAC) for k in outputs), "exact_unique_leaf_MAC")
+         work["positive_mass_leaves"], work["zero_mass_leaves"] = positive, 320 - positive
++        need(at_control is None or positive <= 270, "fixed_at_positive_support_cap")
+         result = dict(schema="hepta.canonical-single-path-law.v1", policy=policy,
++            at_mode=at_control, generation_profile=None if at_control is None else PROFILES[at_control],
+             denominator_hex=hex(MASS_DENOMINATOR), leaves=leaves,
+             nodes=[nodes[prefix] for prefix in sorted(nodes)],
+             positive_edges=len(traversed), frontier_items=len(queue),
