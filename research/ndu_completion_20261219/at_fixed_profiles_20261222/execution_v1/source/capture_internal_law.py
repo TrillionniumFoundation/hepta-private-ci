@@ -114,3 +114,32 @@ def capture_policy(name, model, data, expected_parameters, expected_buffers, dea
         saved["leaf_cost"] = costs
         record["parameter_after"], record["buffers_after"] = model_identity(model, work)
         require(record["parameter_after"] == record["parameter_before"]
+                and record["buffers_after"] == record["buffers_before"]
+                and all(p.grad is None for p in model.parameters()), "No endpoint update or reverse")
+        work["full_summary_contexts"] += 1078
+        record["complete"] = True
+        work["completed"].append(name)
+        return table, saved
+    except BaseException as error:
+        record["failure"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        work["first_error"] = record["failure"]
+        raise
+
+
+def finish_capture(work):
+    require(tuple(work["attempted"]) == tuple(work["completed"]) == ORDER
+            and work["first_error"] is None and len(work["full_score_calls"]) == 51
+            and work["full_summary_contexts"] == 3234, "Complete three-policy capture")
+    fields = ("linear_attempted_mac", "linear_returned_mac",
+              "moment_exp_attempted_elements", "moment_exp_returned_elements",
+              "metric_scalar_attempted", "metric_scalar_returned")
+    totals = {key: sum(row["work"][key] for row in work["full_score_calls"]) for key in fields}
+    require(totals == dict(zip(fields, [2090561088, 2090561088, 1034880, 1034880,
+                                      112585392, 112585392]))
+            and all(row["returned"] and row["work"]["completed"] and row["work"]["first_error"] is None
+                    for row in work["full_score_calls"])
+            and work["copy_reserved"] == work["copy_returned"] <= COPY_CAP
+            and work["identity_reserved"] == work["identity_returned"] == 719184
+            and work["cost_check_elements"] == 16320,
+            "Exact paid model work and finite capture copies")
+    return totals
