@@ -2,7 +2,7 @@
 
 **能在获准的可观察动作上做本地小模型在线更新，能在固定表示下跨进程合并并撤回部分来源。现有证据不足以把训练量当作有用工作结算，也没有显示增加用户会自发产生基础模型。** 当前最明显的缺口是独立任务的终局收益。公开试次中的逐步命中可以达到六成以上，学生仍很少完整复现一条成功的动作序列。
 
-[仓库审计](AUDIT.md) · [开发进度复查](PROGRESS.md) · [Chain 接收到消费](CHAIN_SOURCES.md) · [Chain 模块与验收](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/984e9c48f3d3c491d9154bef586d7b9cea9a9450/qualification/cell-routing-20261226/AUDIT.md) · [论文与迁移条件](RELATED.md) · [试前规则](PROTOCOL.md)
+[仓库审计](AUDIT.md) · [Hepta 三条运行路径](HEPTA_SOURCES.md) · [开发进度复查](PROGRESS.md) · [Chain 接收到消费](CHAIN_SOURCES.md) · [Chain 模块与验收](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/984e9c48f3d3c491d9154bef586d7b9cea9a9450/qualification/cell-routing-20261226/AUDIT.md) · [论文与迁移条件](RELATED.md) · [试前规则](PROTOCOL.md)
 
 ## 哪些判断已经有数据
 
