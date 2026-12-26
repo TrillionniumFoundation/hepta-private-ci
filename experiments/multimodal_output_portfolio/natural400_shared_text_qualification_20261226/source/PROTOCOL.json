@@ -1,0 +1,197 @@
+{
+  "schema": "shared-text.fixed-pure-qualification.protocol.v1",
+  "status": "SOURCE_ONLY_FIRST_EXECUTION_REQUIRES_ROOT_PUBLICATION",
+  "original_packet": "dc5b839bbdda7f946766dab3bef2f12dfe538c91",
+  "original_manifest": "fd5b0ff0b08b1196e64309577e81a07915c81cd3d6499c68a6433ccedb963eb1",
+  "original_candidate_sha256": "53a10d432392d342109d2820c22e453c193a6b32afc9a287dc2299968ddc5f2a",
+  "original_candidate_bytes_unchanged": true,
+  "matrix": [
+    "P01_full_rank_distinct_labels_and_layout",
+    "P02_original_box_requires_common_scaling",
+    "P03_non_dyadic_parameter_conversion",
+    "P04_rank_deficient_but_labels_feasible",
+    "P05_positive_real_margin_rounds_to_zero",
+    "R06_arithmetic_and_result_bit_limits",
+    "R07_retainer_exception_keeps_original_prefix",
+    "R08_forged_witness_and_boolean_label"
+  ],
+  "expected_counts": {
+    "groups": 8,
+    "public_requests": {
+      "exact": 6,
+      "rounded": 5,
+      "reference": 3,
+      "work": 2
+    },
+    "public_returns": {
+      "exact": 4,
+      "rounded": 4,
+      "reference": 3
+    },
+    "public_refusals": {
+      "work": 2,
+      "exact": 2,
+      "rounded": 1
+    },
+    "exception_types": {
+      "CandidateFailure": 2,
+      "RetainerFault": 1,
+      "ValueError": 2
+    },
+    "normal_reference_calls": 3,
+    "candidate_stage_returns": 76,
+    "new_models": 0,
+    "bank_reads": 0,
+    "old_qualification_replays": 0
+  },
+  "fixtures": {
+    "rows": 8,
+    "features": 16,
+    "bias": 1,
+    "ascii_classes": 94,
+    "words_per_edit": 1598,
+    "row_permutation": [
+      3,
+      0,
+      7,
+      2,
+      5,
+      1,
+      6,
+      4
+    ],
+    "distinct_ascii_labels": [
+      33,
+      126,
+      48,
+      65,
+      90,
+      97,
+      123,
+      64
+    ],
+    "regular": [
+      {
+        "epsilon": "1",
+        "position": 0,
+        "alpha": "1"
+      },
+      {
+        "epsilon": "1/64",
+        "position": 62,
+        "alpha": "1/2"
+      },
+      {
+        "epsilon": "3/4",
+        "position": 17,
+        "alpha": "1"
+      }
+    ],
+    "reference": "Independent orthogonal-column Hadamard right-inverse formula; no candidate solver, candidate Work or candidate _affine. Converted 1/6 words are fixed literal IEEE words, and independent affine Fraction audit.",
+    "non_dyadic_margin": "1-2^-54, with winner1-7*2^-57, other7 active-class outputs2^-57, unused classes0",
+    "singular": "Eight identical bias-only rows, all labels33. This construction refuses despite existence of a simple constant-bias classifier.",
+    "underflow": "Valid manually supplied exact witness with alpha2^-1074 and weights+/-2^-1077; consumer must report zero converted margins, never adoption. Not claimed produced by exact_plan's chosen scaling. Exact converted word pattern must contain28 negative-zero and1570 positive-zero words, not merely numeric equality to0.",
+    "quota": "Actually perform65536 add(0,0), preserve all65536 returned values, attempt65537 is refused before arithmetic. No fake restored counter or modified cap.",
+    "bit": "Actually compute2^65535*2; preserve returned2^65536 before post-operation65537bit refusal.",
+    "retainer": "Raise one fixed RetainerFault only after gram actual payload is durably retained. No later solve stage; this is a callback exception, not a fabricated OS fault.",
+    "consumer": "Tamper one bounded exact parameter to make declared original interpolation false; reject after full affine check. Boolean ASCII label separately rejected before named arithmetic."
+  },
+  "arithmetic": {
+    "candidate_cap_per_call": 65536,
+    "candidate_result_bits": 65536,
+    "named_completed_upper_bound": 407014,
+    "named_attempted_upper_bound": 407015,
+    "scope": "Named candidate Work arithmetic only. Fixture construction, reference arithmetic, record conversion and hardware cost are separately scoped, not called zero or fully counted.",
+    "reference_public_calls": 3,
+    "normal_solver_exact_returns": 3,
+    "singular_constructor_returns": 1,
+    "normal_consumer_returns": 4,
+    "old_solver_or_model_execution": 0
+  },
+  "retention": {
+    "request_before_call": true,
+    "public_return_before_assert": true,
+    "stage_return_before_assert": true,
+    "expected_exception_before_refusal_assert": true,
+    "full_budget_return_vector": true,
+    "stage_names_reused_only_with_unique_event_ordinal": true,
+    "records": 119,
+    "record_labels": {
+      "PHASE_REQUEST": 1,
+      "REQUEST": 16,
+      "RETURN_BEFORE_ASSERT": 11,
+      "EXCEPTION_BEFORE_ASSERT": 5,
+      "CANDIDATE_STAGE_RETURN": 76,
+      "GROUP_RETURN_BEFORE_ASSERT": 8,
+      "QUALIFICATION_RETURN_BEFORE_ASSERT": 1,
+      "PHASE_RETURN_BEFORE_ASSERT": 1
+    },
+    "typed_integers": "Canonical hex, including65537bit returned overflow witness; no decimal digit-limit bypass or lossy float conversion.",
+    "write_contract": "Create-only write-all, fsync, full exact-byte readback. Paid completed payloads retained before next cooperative check; actual write/quota failures still fail and preserve available prefix.",
+    "scope": "Complete public requests/returns/exceptions and complete candidate stage values. Not every internal Fraction arithmetic return, except the explicitly complete65536-value quota probe.",
+    "expected_failure_count": 5
+  },
+  "resources": {
+    "work_seconds": 25,
+    "child_wait_seconds": 30,
+    "outer_deadline_seconds": 45,
+    "normal_h_timeout_seconds": 60,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        20,
+        22
+      ],
+      "RLIMIT_AS": [
+        268435456,
+        268435456
+      ],
+      "RLIMIT_FSIZE": [
+        67108864,
+        67108864
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "outer_limits": {
+      "RLIMIT_CPU": [
+        35,
+        40
+      ],
+      "RLIMIT_AS": [
+        536870912,
+        536870912
+      ],
+      "RLIMIT_FSIZE": [
+        134217728,
+        134217728
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "record_bytes": 33554432,
+    "record_count": 160,
+    "one_record_bytes": 8388608,
+    "record_integer_bits": 131074,
+    "child_archive_bytes": 50331648,
+    "outer_archive_bytes": 100663296,
+    "archive_caps": "Post-archive transport gates; no assumed compression guarantee. Actual FSIZE and outer wait also apply.",
+    "normal_h_cpu_quota_percent": 100,
+    "normal_h_memory_max_bytes": 536870912,
+    "nice": 15,
+    "child_affinity_count": 1
+  },
+  "acceptance": "All eight fixed groups, all independent closed-form/word/layout comparisons, expected five refusals, exact119 typed records and public/stage counts, actual environment/limits, complete originals and authoritative normal exit0.",
+  "failure": "Unique first qualification; preserve originals and any actual failure/timeout; no retries, source changes or threshold tuning in response.",
+  "not_claimed": [
+    "Actual current feature rank or conditioning",
+    "Actual bank or label table authentication",
+    "A real model/head/codec call",
+    "Actual BLAS or NumPy argmax correctness",
+    "Population/whole-network or dynamic NDU gains",
+    "All admissible input instances completing within this finite fixture resource budget"
+  ]
+}
