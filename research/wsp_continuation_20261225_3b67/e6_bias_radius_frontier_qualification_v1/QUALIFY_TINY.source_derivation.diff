@@ -1,0 +1,68 @@
+--- qualified_event_adapter/QUALIFY_TINY.py
++++ radius_frontier/QUALIFY_TINY.py
+@@ -11,7 +11,7 @@
+ import traceback
+ import types
+ 
+-OPERATION = "wsp-3b67-e6-event-adapter-tiny-v1-q1"
++OPERATION = "wsp-3b67-e6-radius-frontier-tiny-v1-q1"
+ HERE = Path(__file__).resolve().parent
+ 
+ 
+@@ -60,9 +60,9 @@
+     need(pin(request_raw)["sha256"] == sys.argv[1] and pin(approval_raw)["sha256"] == sys.argv[2],
+          "control identities")
+     request, approval = json.loads(request_raw), json.loads(approval_raw)
+-    need(request["schema"] == "hepta.e6.event-adapter.tiny-request.v1"
++    need(request["schema"] == "hepta.e6.radius-frontier.tiny-request.v1"
+          and request["operation_key"] == OPERATION, "fixed synthetic request")
+-    need(approval["schema"] == "hepta.e6.event-adapter.tiny-root-approval.v1"
++    need(approval["schema"] == "hepta.e6.radius-frontier.tiny-root-approval.v1"
+          and approval["operation_key"] == OPERATION and approval["request"] == pin(request_raw)
+          and approval["freeze"] == request["freeze"] and approval["authorized"] is True,
+          "explicit root source/protocol approval")
+@@ -71,9 +71,12 @@
+     start, cpu = time.monotonic(), time.process_time()
+     tracked = {"TINY_REQUEST.json": (pin(request_raw), request_version),
+                "ROOT_EXECUTION_APPROVAL.json": (pin(approval_raw), approval_version)}
++    own_raw, own_version = read(HERE / "QUALIFY_TINY.py")
++    need(pin(own_raw) == request["entry"], "actual pinned entry source")
++    tracked["QUALIFY_TINY.py"] = (pin(own_raw), own_version)
+     raw_sources = {}
+     result = {"operation_key": OPERATION, "passed": False, "fixture_started": False,
+-              "phase": "preconditions", "new_real_TRAIN_TEST_model_RN_Core_native": 0,
++              "phase": "preconditions", "new_real_TRAIN_TEST_model_Core_native": 0,
+               "decision": None, "outer_trusted_terminal_required": True}
+     exit_code = 1
+     try:
+@@ -101,7 +104,7 @@
+         need(pin(frozen_raw) == request["freeze"], "source freeze identity")
+         freeze = json.loads(frozen_raw)
+         tracked["FREEZE.json"] = (pin(frozen_raw), frozen_version)
+-        need(freeze["schema"] == "hepta.e6.event-adapter.source-freeze.v1", "freeze schema")
++        need(freeze["schema"] == "hepta.e6.radius-frontier.source-freeze.v1", "freeze schema")
+         for member in freeze["members"]:
+             name = member["path"]
+             need(type(name) is str and Path(name).name == name and name not in tracked, "flat unique frozen name")
+@@ -111,7 +114,7 @@
+             tracked[name] = (expected, version)
+             raw_sources[name] = raw
+         result["phase"] = "fixed_synthetic_menu"
+-        loader = types.ModuleType("frozen_event_tiny_loader")
++        loader = types.ModuleType("frozen_radius_tiny_loader")
+         loader.__file__ = str(HERE / "TINY_LOADER.py")
+         exec(compile(raw_sources["TINY_LOADER.py"], loader.__file__, "exec"), loader.__dict__)
+         result["fixture_started"] = True
+@@ -121,11 +124,10 @@
+     except BaseException as error:
+         result.update(passed=False, failure_type=type(error).__name__, failure=str(error)[:2000],
+                       traceback=traceback.format_exc(limit=8)[-12000:])
+-        module = sys.modules.get("test_tiny")
++        module = sys.modules.get("test_frontier")
+         if module is not None:
+             result["partial_api"] = dict(module.API)
+             result["partial_work"] = dict(module.WORK)
+-            result["partial_independent_work"] = dict(module.DIRECT)
+     finally:
+         signal.alarm(0)
+         after, errors = {}, {}
