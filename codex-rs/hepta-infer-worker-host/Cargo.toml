@@ -5,6 +5,11 @@ name = "codex-hepta-infer-worker-host"
 version.workspace = true
 publish = false
 
+[package.metadata.cargo-shear]
+# smollm_neural_study_tests includes hepta-agentd/cognitive_process_materials.rs
+# by #[path]; its TabularPayloadPinV1 conversions use this dev-dependency.
+ignored = ["codex-hepta-bellman-operator"]
+
 [features]
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
@@ -56,6 +61,9 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-bellman-operator = { path = "../hepta-bellman-operator" }
+codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-evidence = { path = "../hepta-evidence" }
 codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
 codex-arg0 = { workspace = true }

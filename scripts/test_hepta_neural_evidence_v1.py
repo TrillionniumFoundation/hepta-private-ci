@@ -80,6 +80,44 @@ class EvidenceReaderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.command("ordinary-native", 2)
 
+    def test_ansi_names_require_each_original_pidfd_control(self):
+        record, _ = self.namespace_receipt(colored=False)
+        names = [
+            "linux_run_main::tests::" + name for name in evidence.NAMESPACE_TESTS
+        ] + [
+            "pidfd_reaper::tests::" + name for name in evidence.PIDFD_TESTS
+        ]
+
+        def install(selected):
+            raw = (
+                "\n".join(
+                    "\x1b[32mPASS\x1b[0m [0.001s] codex-linux-sandbox " + name
+                    for name in selected
+                )
+                + "\nSummary [0.01s] 14 tests run: 14 passed, 0 skipped\n"
+            ).encode()
+            (self.root / "command.log").write_bytes(raw)
+            record.update(
+                minimum_tests=14,
+                observed_passed_tests=14,
+                log_bytes=len(raw),
+                log_sha256=hashlib.sha256(raw).hexdigest(),
+            )
+            (self.root / "namespace-and-pidfd.json").write_text(json.dumps(record))
+
+        install(names)
+        self.assertEqual(
+            evidence.Evidence(self.root).command("namespace-and-pidfd", 14)["passed"],
+            14,
+        )
+        install(names[:-1] + [names[-2]])
+        with self.assertRaises(ValueError):
+            evidence.Evidence(self.root).command("namespace-and-pidfd", 14)
+        install(names[:-1] + [names[-1] + "_impostor"])
+        with self.assertRaises(ValueError):
+            evidence.Evidence(self.root).command("namespace-and-pidfd", 14)
+
+
     def namespace_receipt(self, *, colored=True, progress=False):
         record = self.command_record()
         record["minimum_tests"] = 14
