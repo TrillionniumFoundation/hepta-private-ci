@@ -179,3 +179,63 @@ def exact_record(value):
 EXACT_RECORD_MAX_BITS = 2097152
 EXACT_RECORD_MAX_DIGITS = 699051  # ceil(MAX_BITS/3); 2**3 < 10.
 EXACT_RECORD_MAX_BYTES = 1398104
+_EXACT_RECORD_CHUNK = 256
+
+
+def _bounded_decimal(value):
+    if type(value) is not int or abs(value).bit_length() > EXACT_RECORD_MAX_BITS:
+        raise ValueError("exact_record_integer_limit")
+    negative, number = value < 0, abs(value)
+
+    def digits(n, width):
+        if width <= _EXACT_RECORD_CHUNK:
+            return str(n).rjust(width, "0")
+        right = width // 2
+        quotient, remainder = divmod(n, 10 ** right)
+        return digits(quotient, width - right) + digits(remainder, right)
+
+    width = max(1, (number.bit_length() + 2) // 3)
+    text = digits(number, width).lstrip("0") or "0"
+    return ("-" if negative else "") + text
+
+
+def bounded_exact_record(value):
+    """The existing decimal n/d value format, with explicit integer/output caps."""
+    if type(value) is not Fraction or value.denominator <= 0:
+        raise ValueError("exact_record_fraction_domain")
+    text = _bounded_decimal(value.numerator) + "/" + _bounded_decimal(value.denominator)
+    if len(text) > EXACT_RECORD_MAX_BYTES:
+        raise ValueError("exact_record_size_limit")
+    return text
+
+
+def _bounded_decimal_read(text, signed):
+    negative = text.startswith("-")
+    digits = text[1:] if negative else text
+    if (not digits or len(digits) > EXACT_RECORD_MAX_DIGITS or
+            (negative and not signed) or any(c < "0" or c > "9" for c in digits) or
+            (len(digits) > 1 and digits[0] == "0") or (negative and digits == "0")):
+        raise ValueError("exact_record_decimal_syntax")
+
+    def parse(s):
+        if len(s) <= _EXACT_RECORD_CHUNK:
+            return int(s)
+        middle = len(s) // 2
+        return parse(s[:middle]) * 10 ** (len(s) - middle) + parse(s[middle:])
+
+    value = parse(digits)
+    if value.bit_length() > EXACT_RECORD_MAX_BITS:
+        raise ValueError("exact_record_integer_limit")
+    return -value if negative else value
+
+
+def read_bounded_exact_record(text):
+    """Read bounded canonical decimal n/d without a global int-limit change."""
+    if type(text) is not str or len(text) > EXACT_RECORD_MAX_BYTES or text.count("/") != 1:
+        raise ValueError("exact_record_size_or_shape")
+    numerator, denominator = text.split("/", 1)
+    n = _bounded_decimal_read(numerator, True)
+    d = _bounded_decimal_read(denominator, False)
+    if d <= 0:
+        raise ValueError("exact_record_denominator")
+    return Fraction(n, d)
