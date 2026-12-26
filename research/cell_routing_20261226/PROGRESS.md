@@ -299,3 +299,11 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 [22 个候选的补查与 #8809 的复核](CANDIDATES.md)保留定版快照。两仓主线未变。#8809 另开修复分支完成三组格式调整，未干预原 PR。容量、依赖、冻结输入与工作区验证分别记录。
 
 [模拟环境](TICKET.md)里，逐步模仿较高仍可能整题失败。[因果干预](TICKET_MATCH.md)在保持原 14,385 行分数不变的情况下双向反转长任务结果。[按需询问](TICKET_ONLINE.md)实测从学生实际走到的视图纠正问题，原始权重增量并发求和则会出现错误写入。[HIA 合并选择](HIA_INTERVAL.md)已逐步接入，两机完成同表重放。另一数值环境的独立训练仍有 12 个浮点数组不同。
+
+### 22:32–23:17 UTC 复查与交叉验收
+
+[六个集成候选](checks41.json)逐提交复查，两仓主线分别仍是 26eb2d63 和 660e56dd。Hepta #8811、#8795、#8809 的失败检查数为 5、4、9，#8806 已移动到 0ce0523d，9 项排队。Chain #1107 和 #1118 分别有 33、9 项失败。工作流数量不能与检查数相加。没有改变合并目标。
+
+[相邻分支的 SDK 适配器](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7b1a0edd8f6e51e4d23aa25aa20d2d8af64a16f7/research/cell_utility/circuit_transfer)引入真实 Runner 与人工脚本。我们固定 15 个文件，在同一校验器上[独立复现并改用学生自己的历史](SDK_STUDENT.md)。相邻 Chain [另一份 SDK 计价](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2d2f8c2f765df2f8be830514fe0566a336fe9bda/qualification/trajectory-useful-learning/circuit_transfer/SDK_VALUE.md)区分接收方已经具备的示范及新增示范。其数据与我们的[四机端侧对照](PEER_TEACHING.md)和[转发价值](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/c17c178d25b1685382642c0a6ba0bb3148758f7c/qualification/cell-routing-20261226/RELAY_VALUE.md)不能合并统计。
+
+另一条研究分支的[五次派发反例](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6ddc909bd1e0d4c64b90f6e728fc1064572f4821/research/cell_utility/neuro_joint/relay/direct_poll_gap/README.md)限定了按需询问的事后最优性。我们在[不同任务样本](PULL.md)核对了单轮配对最优和完成任务最优之间的差别。均未发现对任意需求都占优的静态拓扑。
