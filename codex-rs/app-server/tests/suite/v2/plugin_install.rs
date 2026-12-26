@@ -9,6 +9,7 @@ use anyhow::Result;
 use anyhow::bail;
 use app_test_support::ChatGptAuthFixture;
 use app_test_support::DEFAULT_CLIENT_NAME;
+use app_test_support::HttpConnectProxy;
 use app_test_support::TestAppServer;
 use app_test_support::start_analytics_events_server;
 use app_test_support::write_chatgpt_auth;
@@ -1711,9 +1712,10 @@ async fn plugin_install_starts_mcp_oauth_with_formerly_disallowed_plugin_app() -
 
 #[tokio::test]
 async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Result<()> {
-    let proxy = MockServer::start().await;
-    let resource_url = "http://plugin-mcp.invalid";
-    let authorization_url = "http://plugin-oauth.invalid";
+    let origin = MockServer::start().await;
+    let proxy = HttpConnectProxy::start(*origin.address(), &[]).await?;
+    let resource_url = origin.uri();
+    let authorization_url = origin.uri();
     let resource_metadata_url = format!("{resource_url}/oauth-resource");
     let challenge = format!("Bearer resource_metadata=\"{resource_metadata_url}\"");
     Mock::given(method("GET"))
@@ -1721,7 +1723,7 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
         .respond_with(
             ResponseTemplate::new(401).insert_header("WWW-Authenticate", challenge.as_str()),
         )
-        .mount(&proxy)
+        .mount(&origin)
         .await;
     Mock::given(method("GET"))
         .and(path("/oauth-resource"))
@@ -1729,7 +1731,7 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
             "resource": resource_url,
             "authorization_servers": [authorization_url],
         })))
-        .mount(&proxy)
+        .mount(&origin)
         .await;
     Mock::given(method("GET"))
         .and(path("/.well-known/oauth-authorization-server"))
@@ -1740,12 +1742,12 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
             "response_types_supported": ["code"],
             "code_challenge_methods_supported": ["S256"],
         })))
-        .mount(&proxy)
+        .mount(&origin)
         .await;
     Mock::given(method("POST"))
         .and(path("/oauth/register"))
         .respond_with(ResponseTemplate::new(400))
-        .mount(&proxy)
+        .mount(&origin)
         .await;
 
     let plugin_callback_listener = TcpListener::bind("127.0.0.1:0").await?;
@@ -1784,7 +1786,7 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
     let marketplace_path =
         AbsolutePathBuf::try_from(repo_root.path().join(".agents/plugins/marketplace.json"))?;
 
-    let proxy_uri = proxy.uri();
+    let proxy_uri = proxy.uri().to_string();
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .with_env_overrides(&[
@@ -1811,14 +1813,14 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
     let _: PluginInstallResponse =
         timeout(DEFAULT_TIMEOUT, mcp.read_response(request_id)).await??;
     wait_for_remote_plugin_request_count(
-        &proxy,
+        &origin,
         "POST",
         "/oauth/register",
         /*expected_count*/ 1,
     )
     .await?;
 
-    let requests = proxy.received_requests().await.unwrap_or_default();
+    let requests = origin.received_requests().await.unwrap_or_default();
     let resource_metadata_requested = requests
         .iter()
         .any(|request| request.url.path() == "/oauth-resource");
@@ -1839,6 +1841,10 @@ async fn plugin_install_starts_mcp_oauth_through_configured_http_proxy() -> Resu
             .and_then(axum::http::uri::Authority::port_u16),
         Some(plugin_callback_port)
     );
+    let (connects, _, errors) = proxy.observations();
+    assert!(!connects.is_empty(), "OAuth discovery must traverse the configured CONNECT proxy");
+    assert!(connects.iter().all(|target| target == origin.address()));
+    assert_eq!(errors, Vec::<String>::new());
     Ok(())
 }
 
