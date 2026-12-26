@@ -1,0 +1,341 @@
+{
+  "schema": "hepta.natural400.fullchain-protocol.v1",
+  "source_only_until_actual_publication": true,
+  "scope": "Fixed synthetic N=2 continuous critic; no bank, target, hard quality, C0 or optimizer",
+  "prior_core_commit": "2a18da7501255a163d350199de221ad0628bad2e",
+  "prior_composition_source_commit": "24635648e1e0159dff6485902199e8287e46d713",
+  "batch_size": 2,
+  "parameter_words": 825327,
+  "unique_directions": [
+    "stem_w",
+    "stem_b",
+    "fusion_w",
+    "fusion_b",
+    "head_w0",
+    "head_b0",
+    "head_w1",
+    "head_b1",
+    "head_w2",
+    "head_b2",
+    "head_w3",
+    "head_b3",
+    "body",
+    "adapter",
+    "driver_raw",
+    "actor_w",
+    "actor_b"
+  ],
+  "fd_case_names": [
+    "stem_w",
+    "stem_b",
+    "fusion_w",
+    "fusion_b",
+    "head_w0",
+    "head_b0",
+    "head_w1",
+    "head_b1",
+    "head_w2",
+    "head_b2",
+    "head_w3",
+    "head_b3",
+    "body",
+    "adapter",
+    "driver_raw",
+    "actor_w",
+    "actor_b",
+    "body_half",
+    "driver_raw_half"
+  ],
+  "static_case_names": [
+    "static_inactive_words",
+    "static_initial_effect",
+    "static_initial_words"
+  ],
+  "refusal_case_names": [
+    "input_owner",
+    "head_words",
+    "edge_identity",
+    "trace_parameters",
+    "trace_initial",
+    "trace_inputs",
+    "trace_terminal",
+    "ledger",
+    "readout_state"
+  ],
+  "storage_case_names": [
+    "bytes_exact",
+    "cross_capture_reuse",
+    "mutable_refusal",
+    "length_and_kind_refusal",
+    "short_bytes_writes",
+    "partial_and_fsync"
+  ],
+  "central_step": 0.0001220703125,
+  "second_step": 0.00006103515625,
+  "absolute_tolerance": 1e-8,
+  "relative_tolerance": 0.00002,
+  "comparison_rule": "abs(ad-fd) <= atol + rtol*max(abs(ad),abs(fd)); no tuning after first call",
+  "second_step_rule": "Save both body/driver errors and every return; same absolute-relative gate; no strict monotone-truncation claim",
+  "fixed_counts": {
+    "dynamic_complete_trees": 39,
+    "static_complete_trees": 3,
+    "complete_vjp": 1,
+    "fd_comparisons": 19,
+    "unique_directions": 17,
+    "static_checks": 3,
+    "identity_refusals": 9,
+    "storage_case_groups": 6
+  },
+  "expected_actual_call_totals": {
+    "fixture_build": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_owner": {
+      "requested": 9,
+      "attempted": 9,
+      "returned": 9,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "head_owner": {
+      "requested": 17,
+      "attempted": 17,
+      "returned": 17,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "core_owner": {
+      "requested": 41,
+      "attempted": 41,
+      "returned": 41,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_forward": {
+      "requested": 42,
+      "attempted": 42,
+      "returned": 42,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_forward": {
+      "requested": 42,
+      "attempted": 42,
+      "returned": 42,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_initial": {
+      "requested": 43,
+      "attempted": 43,
+      "returned": 43,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_rollout": {
+      "requested": 780,
+      "attempted": 780,
+      "returned": 780,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_step": {
+      "requested": 12480,
+      "attempted": 12480,
+      "returned": 12480,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "composed_forward": {
+      "requested": 822,
+      "attempted": 822,
+      "returned": 822,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "readout_forward": {
+      "requested": 822,
+      "attempted": 822,
+      "returned": 822,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "actor": {
+      "requested": 822,
+      "attempted": 822,
+      "returned": 822,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_forward": {
+      "requested": 390,
+      "attempted": 390,
+      "returned": 390,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_pullback": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "head_pullback": {
+      "requested": 21,
+      "attempted": 21,
+      "returned": 21,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "readout_pullback": {
+      "requested": 21,
+      "attempted": 21,
+      "returned": 21,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "kernel_pullback": {
+      "requested": 10,
+      "attempted": 10,
+      "returned": 10,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_pullback": {
+      "requested": 20,
+      "attempted": 20,
+      "returned": 20,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "q_initial_pullback": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "input_pullback": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "critic_build": {
+      "requested": 1,
+      "attempted": 1,
+      "returned": 1,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "critic_evaluate": {
+      "requested": 39,
+      "attempted": 39,
+      "returned": 39,
+      "failed": 0,
+      "refused_before_call": 0
+    },
+    "tree_validate": {
+      "requested": 9,
+      "attempted": 9,
+      "returned": 0,
+      "failed": 9,
+      "refused_before_call": 0
+    }
+  },
+  "expected_arithmetic": {
+    "critic_dot_attempted": 7761,
+    "critic_dot_completed": 7761,
+    "critic_fsum_attempted": 39,
+    "critic_fsum_completed": 39,
+    "analytic_dot_attempted": 17,
+    "analytic_dot_completed": 17,
+    "central_difference_attempted": 19,
+    "central_difference_completed": 19
+  },
+  "physical_scope": {
+    "forward_batch_ticks": 12480,
+    "forward_sample_ticks": 24960,
+    "full_head_calculations": 822,
+    "full_head_blocks": 3288,
+    "head_block_examples": 6576,
+    "complete_reverse_segments": 20,
+    "initial_reverse": 1,
+    "static_tariff": 15,
+    "dynamic_tariff_by_depth": [
+      16,
+      34,
+      52
+    ],
+    "offline_complete_tree_work_is_not_a_deployed_path_price": true
+  },
+  "retention": {
+    "prior_profile": "885 v3 unchanged",
+    "new_magic": "HN4PK01 followed by LF",
+    "new_record_kind": {
+      "bytes": 4
+    },
+    "byte_values": "Immutable exact bytes only; no stringify, clipping, reinterpretation or pickle",
+    "scope": "Every original call request and completed return; q.step request words pinned by hashes to parent request/prior retained Step; each tick return durable before next tick",
+    "readback": "Every pack payload hash; complete typed expansion of fixture, fixed bars, one VJP and all42 trees; no model replay",
+    "partial_reverse": "Completed reverse calls have fixed16 ticks; unreturned reverse-tick prefix remains unknown",
+    "failures": "Keep first full or partial prefix and original exception/count; no scientific retry or threshold change",
+    "magic_hex": "484e34504b30310a"
+  },
+  "resources": {
+    "work_seconds": 1200,
+    "child_wait_seconds": 1560,
+    "outer_deadline_seconds": 1800,
+    "operator_timeout_seconds": 1920,
+    "operator_cpu_quota_percent": 100,
+    "operator_memory_max_bytes": 4294967296,
+    "operator_nice": 15,
+    "child_limits": {
+      "RLIMIT_CPU": [
+        1470,
+        1500
+      ],
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_FSIZE": [
+        4294967296,
+        4294967296
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ]
+    },
+    "recorder_raw_cap_bytes": 3221225472,
+    "one_completed_pack_cooperative_overshoot_bound_bytes": 67108863,
+    "recorder_content_record_cap": 2000000,
+    "one_pack_cap_bytes": 67108863,
+    "storage_fixture_raw_cap_bytes": 33554432,
+    "science_zip_cap_bytes": 4294967296,
+    "outer_zip_cap_bytes": 8589934592,
+    "minimum_free_disk_bytes": 21474836480,
+    "one_source_member_cap_bytes": 262144,
+    "complete_science_source_cap_bytes": 1048576,
+    "archive_compression": "ZIP_STORED",
+    "clock_scope": "1200s includes all imports, new storage tests, all numerical calls and retained-return readback; child CPU and outer deadlines additionally bound finalization; never an instruction to wait",
+    "reader_capture_cap": 32768
+  },
+  "thread_variables": [
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS"
+  ],
+  "automatic_retry": false,
+  "old_qualifications_replayed": 0,
+  "full_HIA_or_Rust_execution": false,
+  "natural_quality_or_convergence_claim": false
+}
