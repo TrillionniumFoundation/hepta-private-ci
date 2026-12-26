@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE82.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/265454885a65061afee2239e7eed7f62c816c343/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE88.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/265454885a65061afee2239e7eed7f62c816c343/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -211,6 +211,8 @@
 [仅抽查一名备选](SHADOW.md)在四分之一位置加读，主方案恢复 48.62% 的增益。相同预算的累积首选为 52.21%。
 
 [双教师共同学习 16 维表示](LATENT.md)三折 CPU 直接解 19.68 毫秒，交叉熵反传 2,542.43 毫秒。前者在 12 组均落后，平均 22.20% 对 27.57%。
+
+[22:00 全分支和证据复核](UPDATE88.md)确认 6,344 个可见分支，重加 TicketTalk 来源小计和 Chain 五份计价分片。自然对话与模拟工单的直接学习排序相反。
 
 ## 阻碍真实部署的证据缺口
 
