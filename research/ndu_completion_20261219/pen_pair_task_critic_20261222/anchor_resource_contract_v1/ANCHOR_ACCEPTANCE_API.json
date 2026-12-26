@@ -1,0 +1,306 @@
+{
+  "schema": "hepta.pen.anchor.resource-admission.v1",
+  "status": "source_only_no_new_candidate_execution",
+  "role": "Minimal receipt acceptance and reservation interface over the existing PortfolioSession and frozen StopHeads; no new Owner or scheduler.",
+  "supersedes": false,
+  "prerequisites": {
+    "fixed_external_utility": "The task must specify quality-only or a concrete priced recursive utility before evaluation. No implicit change of scale, driver, price, or failure payoff.",
+    "fixed_root_law": "One preregistered root input law and its fixed convex mu family for the whole trajectory; never reselect worst conditional mu at each step.",
+    "required_originals": [
+      "task_epoch",
+      "input_identity",
+      "old_model_identity",
+      "HEADS_identity",
+      "source_identity",
+      "numeric_runtime_identity",
+      "baseline_original_receipt",
+      "actual_complete_return_receipt"
+    ],
+    "missing_required_identity": "reject_or_unknown; never infer pass",
+    "online_label_access": false,
+    "candidate_origin": "Retained already-exposed calibration diagnostic; not an independently validated or originally preregistered choice.",
+    "post_freeze_retuning_of_caps_prices_or_thresholds": false,
+    "new_epoch_does_not_make_exposed_calibration_unseen": true
+  },
+  "cost_mode": {
+    "required_enum": [
+      "A_no_more_than_baseline",
+      "B_common_absolute_cap_quality"
+    ],
+    "automatic_switch": false,
+    "A": {
+      "comparator": "The original baseline under the same declared complete metric, unit, law and accounting policy.",
+      "requirement": "Every required original cost gate and original absolute resource gate must pass independently of quality.",
+      "expectation_gate": "For each original root vertex mu_i, E_mu_i[C_candidate-C_baseline] <= 0 in each required metric.",
+      "pathwise_gate": "Only if originally required; expectation comparison is not a pathwise substitute.",
+      "structural_result": "If shared baseline work is unchanged and extra work E is coordinatewise nonnegative, any coordinate with positive expected E violates its zero-slack no-more-work gate.",
+      "physical_price_rule": "Unknown physical prices or metrics remain unknown; logical counts do not prove wall-time or energy dominance."
+    },
+    "B": {
+      "comparator": "Baseline and candidate share the same preregistered absolute resource caps; no lower-cost claim.",
+      "required_new_epoch_if_original_contract_differs": true,
+      "required_caps": [
+        "native15",
+        "optional_head_logical_fields",
+        "ancillary_control_validation_copy_loading",
+        "delivery_and_recovery",
+        "original_wall_memory_io_requirements"
+      ],
+      "reserve_rule": "Before any optional head work: remaining >= whole_head_upper + componentwise_max(success_finish_upper,recoverable_failure_finish_upper).",
+      "missing_cap": "Do not run the optional head. Baseline return is separately subject to its already reserved complete-delivery contract.",
+      "utility_rule": "This mode does not replace an original net-cost utility by quality-only utility."
+    }
+  },
+  "fixed_selected_operator_profile": {
+    "native15_source": {
+      "blob": "b421c3b84f95dacabecfe573ca8bff83eb82b56d",
+      "bytes": 12984,
+      "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b"
+    },
+    "portfolio_source": {
+      "blob": "ac26a4f90343f55a19e6464cd8050efc78c16121",
+      "bytes": 11860,
+      "sha256": "fa3a3f8c59795a2fff108af50872c39bccee7de77033a6208ed0d4f2497ac56b"
+    },
+    "native_labels": [
+      "normalized_coordinates",
+      "decay_f64_exp",
+      "projection_fma",
+      "table_fma",
+      "sigmoid_exp",
+      "shape_exp",
+      "hit_ln",
+      "hit_exp",
+      "hit_expm1",
+      "readout_fma",
+      "feature_divisions",
+      "cells_started",
+      "cells_completed",
+      "points_completed",
+      "boundary_state_finite_words"
+    ],
+    "baseline_upper": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "bound_kind": "2 BEGIN + 12 worst POINT + 2 paid EMIT; not an observed actual vector and not full physical cost",
+    "successful_baseline_points": [
+      4,
+      8
+    ],
+    "successful_baseline_paid_mask": 3,
+    "native_head_charges_must_be_preserved": true,
+    "no_emitted_to_ready_transition": true,
+    "no_extra_point_freedom": "If right must actually reach 8 and left must reach at least 4, the shared 12-completed-point cap forces allocation (4,8). Any claimed dynamic actor advantage must use a genuinely distinct feasible action at the same complete budget.",
+    "strong_comparator": "Fixed (4,8) with the same frozen matched stop4 readout and same complete accounting; this is a mechanism comparator, not a preaccepted online or physical claim."
+  },
+  "fixed_optional_head_profile": {
+    "source": {
+      "blob": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+      "bytes": 15341,
+      "sha256": "4dd9cf9667c6950813cdf0d2b105cca1222dec04dbe626283ce4fde663fa41ea"
+    },
+    "entry": "StopHeads.predict",
+    "stop": 4,
+    "artifact_format": "PNPSH001",
+    "artifact_bytes": 14168,
+    "runtime_artifact_pin_required": true,
+    "input_words": {
+      "count": 48,
+      "type": "finite F32 raw words",
+      "order": "24 sum then 24 last",
+      "source": "same completed left point4 state"
+    },
+    "feature_semantics": "binary64 divide sum by 8; explicit binary32 round; then F64 features; denominator remains 8",
+    "arithmetic_semantics": "per-class intercept; increasing feature index; separate F64 multiply then add; lowest-index argmax tie",
+    "logical_labels": [
+      "head_predictions",
+      "head_prediction_returns",
+      "feature_calls",
+      "feature_F32_divisions",
+      "feature_F32_to_F64",
+      "head_standardization_subtractions",
+      "head_standardization_divisions",
+      "head_multiplies",
+      "head_additions",
+      "head_class_comparisons"
+    ],
+    "successful_counts": [
+      1,
+      1,
+      1,
+      24,
+      48,
+      48,
+      48,
+      480,
+      480,
+      9
+    ],
+    "max_attempts": 1,
+    "max_returns": 1,
+    "automatic_retry": false,
+    "additional_required_accounting": [
+      "artifact reads and identity hash",
+      "header/dtype/finite/scale validation",
+      "raw48 view and copy",
+      "packing/unpacking",
+      "guard checks and finite checks",
+      "score export",
+      "complete-pair selection",
+      "persistence/readback/fsync if used",
+      "failure recovery",
+      "actual final delivery"
+    ],
+    "source_port_parity": "A native port must prove the same feature and arithmetic words under its real FENV and runtime. Saved offline scores do not satisfy this requirement.",
+    "physical_cost_inference": "none"
+  },
+  "receipt_interface": {
+    "request_fields": [
+      "task_epoch",
+      "baseline_receipt",
+      "head_attempt_receipt",
+      "capacity_receipt",
+      "actual_return_receipt",
+      "offline_risk_and_moment_bounds"
+    ],
+    "baseline_receipt_required": [
+      "original pair identity",
+      "original right raw output identity",
+      "left raw48 identity",
+      "point counts",
+      "paid mask",
+      "native limit/used/held/remaining",
+      "child modes",
+      "original control-work accounting"
+    ],
+    "conservation": "used + held + remaining = declared limit, coordinatewise; no release of unresolved held work",
+    "head_attempt_required": [
+      "attempt ordinal",
+      "stage",
+      "actual charged prefix",
+      "return count",
+      "new left output or first error",
+      "cleanup errors",
+      "unresolved reservations"
+    ],
+    "return_required": [
+      "complete pair selected",
+      "original baseline or new-left/original-right choice",
+      "actual original-right raw-word equality",
+      "delivery status under the declared failure domain",
+      "all return and recovery cost"
+    ],
+    "outputs": [
+      "offline_quality_bound_status",
+      "left_risk_status",
+      "right_risk_status",
+      "failure_budget_status",
+      "operation_cap_status",
+      "required_physical_cost_status",
+      "online_anchor_delivered_status",
+      "whole_task_accepted"
+    ],
+    "status_enum": [
+      "pass",
+      "reject",
+      "unknown",
+      "not_applicable"
+    ],
+    "whole_task_accepted_rule": "true only if every task-required status is pass and actual complete return evidence exists; no default pass from source checks",
+    "failures": "Preserve first error and all actual charged/held/written/returned prefixes. Recoverable fallback is not OS-kill or external-delivery closure.",
+    "whole_task_scope": "Only the exact declared task_epoch. A new quality-under-cap task is not the original net-cost task or a full multimodal/global NDU claim.",
+    "no_success_conditioning": "Baseline-failed requests retain the original failure payoff and root-law denominator. Zero difference requires an actually shared outcome/cost on that branch."
+  },
+  "empirical_failure_gate": {
+    "scope": "Root-reported already-exposed cal128 law only; original raw diagnostic was not replayed by this interface.",
+    "eta": 5,
+    "reward_values": [
+      "0",
+      "1/2",
+      "1"
+    ],
+    "root_epsilon": "1/512",
+    "root_vertex": "mu_i=(1-epsilon)U_128+epsilon*delta_i",
+    "old_errors": [
+      118,
+      14
+    ],
+    "ideal_anchor_errors": [
+      27,
+      14
+    ],
+    "row_changes": {
+      "improved": 95,
+      "harmed": 4,
+      "unchanged": 29,
+      "improved_original_right_wrong": 12,
+      "improved_original_right_correct": 83
+    },
+    "ideal_right_class_identity_rows": 128,
+    "at_most_90_removed_improvements": {
+      "left_support_upper": "-383/65536",
+      "joint_moment_upper": "-(383/65536)*t*(1-t), t=exp(-5/2)",
+      "same_mu_quality_CE_gain_lower": "(383/327680)*t*(1-t)",
+      "conditions": [
+        "complete actual baseline return on the declared recoverable failure domain",
+        "no extra unhandled delivery-failure contribution",
+        "all original law and payoff identities fixed"
+      ]
+    },
+    "removed_91_witness": "+(1/512)*t*(1-t)",
+    "field_fault_frequency_claim": false,
+    "generalization_claim": false,
+    "cost_admission_inferred": false
+  },
+  "net_cost_gate": {
+    "required_scope": "Only a task with externally fixed costs in the same utility units.",
+    "path_formula": "m_A-m0 = 1_S*Delta + (exp(5*K)-1)*m_pre",
+    "expectation_formula": "DeltaM_A(mu)=E_mu[1_S*Delta+(exp(5*K)-1)*m_pre]",
+    "common_cost": "m0 and Delta include exp(5*C0); input-dependent common C0 requires correct root reweighting, not cancellation inside a restricted mu family",
+    "sufficient_gate": "Given DeltaM_pre <= -kappa, 0<m_pre<=Mbar, 0<=K<=Kbar: 5*Kbar < kappa/(Mbar+kappa) suffices via exp(x)<=1/(1-x).",
+    "interval_direction": "Use a certified lower kappa and upper Mbar/Kbar.",
+    "unknown_price": "not_admitted_for_net_cost_claim",
+    "kappa_requirement": "A positive lower bound on the true pre-extra-cost same-mu gain after including common C0 reweighting and subtracting actual failure-selection, undelivered-return, numerical, scorer and model defects. If only ideal gain is known: kappa <= kappa_ideal-B_failure-E_other; all losses require valid upper bounds, never unknown=0.",
+    "exp_envelope_domain": "exp(x)<=1/(1-x) is used only for 0<=x<1 with x=5*Kbar. The stated strict threshold implies x<1."
+  },
+  "general_recursive_gate": {
+    "source_main": "e6d37b013e1ab35a06231101e5a2eb99ed0a485f",
+    "failure_main": "26b7b63f6d41101dec097a17fcd0cc4145f8a7ae",
+    "requirements": [
+      "same task utility and root mu",
+      "complete coupled filtered law and clock",
+      "nonnegative common adjoint Gamma",
+      "proper driver/jump/terminal cost semantics",
+      "bounded/profile assumptions and true-martingale transport",
+      "independent hard-risk and resource feasibility"
+    ],
+    "lower_bound": "g_mu - E_mu[Gamma_T*(failure_terminal_loss+terminal_cost)+integral Gamma*(driver_cost+driver_defect)+sum Gamma_pre*(boundary_cost+boundary_defect)]",
+    "same_Gamma_required": true,
+    "unpriced_operation_count_is_utility_penalty": false,
+    "generic_translation_invariance_assumed": false,
+    "boundary_accounting": "A paid-head map counted as a finite boundary is included in N; a natural-jump map is included in the transformed driver/gamma and not counted twice."
+  },
+  "execution": {
+    "new_model_calls": 0,
+    "new_training": 0,
+    "new_candidate_runs": 0,
+    "new_H": 0,
+    "new_host_actions": 0,
+    "new_ref_writes": 0,
+    "statement": "This document defines the interface. It does not report a new implementation run or a successful full physical admission."
+  }
+}
