@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.hcsn.coupled-force.frozen-protocol.v1",
+  "frozen_before_formal_fit": true,
+  "scope": "Fixed genuine equity/mandatory-financing abandonment-option curves; source-dependent neural drift; fixed grid/reset/sigma; persistent truncated finite CTMC.",
+  "seeds": [
+    2026122591,
+    2026122592,
+    2026122593,
+    2026122594
+  ],
+  "train_sizes": [
+    64,
+    256
+  ],
+  "validation_size": 512,
+  "test_size": 1024,
+  "steps": 3,
+  "input_dimension": 3,
+  "input_features": "bias 1 and two independent Uniform[-.35,.35] coordinates; only observed features/symbols/durations/final labels enter fitting.",
+  "durations": "independent Uniform[.12,.6] per sample/window",
+  "grid": {
+    "spacing": 0.1,
+    "cells": 8,
+    "reset_distance": 0.3,
+    "sigma": 0.4,
+    "drift_limit": 2
+  },
+  "truth": [
+    0.52,
+    0.3,
+    -0.2,
+    0.4,
+    0.7
+  ],
+  "lower": [
+    0,
+    -0.5,
+    -0.5,
+    0,
+    0
+  ],
+  "upper": [
+    0.8,
+    0.5,
+    0.5,
+    1,
+    1
+  ],
+  "ridge": 0.1,
+  "initializations": [
+    {
+      "name": "center",
+      "parameters": [
+        0.4,
+        0,
+        0,
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "name": "offset",
+      "parameters": [
+        0.7,
+        -0.4,
+        0.4,
+        0.8,
+        0.8
+      ]
+    }
+  ],
+  "methods": [
+    "analytic_lbfgsb",
+    "torch_lbfgsb",
+    "source_em"
+  ],
+  "memory": "persistent",
+  "max_full_filter_calls": 96,
+  "max_outer_iterations": 40,
+  "max_train_seconds": 15,
+  "lbfgsb": {
+    "ftol": 1e-12,
+    "gtol": 1e-8,
+    "maxls": 30,
+    "maxfun": 96
+  },
+  "conditional_mstep": {
+    "maxiter": 100,
+    "max_backtracks": 30
+  },
+  "budget": "Full likelihood/tangent filters and source-count filters each count once; every EM objective evaluation and line search counts. Conditional Q evaluations are reported separately and covered by the common wall cap. Evaluation costs differ; no equal-work claim is inferred from equal caps.",
+  "selection": "Minimum evaluated penalized training objective for every method. Validation/test and truth are diagnostic only.",
+  "timing": "CPU3 affinity, BLAS/Torch one thread, randomized method order, both wall/process time, setup reported separately. A running native call may finish after the time cap.",
+  "data": "Generate final labels from the same declared truncated transition model conditional on retained Poisson counts; no event histories are passed to solvers. Train seed; validation seed+1000; test seed+2000.",
+  "preflight": "Eight true Torch gradient parity points; independent dense Frechet source counts and gradients; Fisher score; constant-field reduction; 80 monotone EM updates. Preflight precedes fitting.",
+  "negative_results": "Keep all seeds/methods/starts and failures/caps; no post-result change to objective, data, initialization or tolerances.",
+  "claims": "Mechanism and small synthetic optimizer result only. Fixed financial valuation curves do not reprice under the new neural drift. No original-paper vanilla put, continuously moving optimal boundary, multimodal/SNN/Transformer superiority or universal speed claim."
+}
