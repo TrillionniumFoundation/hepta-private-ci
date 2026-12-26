@@ -1,0 +1,46 @@
+hia-asm.v1 hepta.hia.program.v8 distinct_intent_assignment
+exports(part_credit)
+fn part_credit(i:u64,j:u64,k:u64,x:u64,y:u64,z:u64) -> (u64) effects(trap) entry(entry)
+block entry(i:u64,j:u64,k:u64,x:u64,y:u64,z:u64)
+  zero:u64 = const() {"value":0}
+  skipj:u64 = const() {"value":17}
+  skipk:u64 = const() {"value":18}
+  bound:u64 = const() {"value":67108864}
+  a:bool = compare.lt(i,skipj)
+  b:bool = compare.lt(j,skipj)
+  c:bool = compare.lt(k,skipj)
+  absentj:bool = compare.eq(j,skipj)
+  absentk:bool = compare.eq(k,skipk)
+  isy:bool = compare.eq(y,zero)
+  isz:bool = compare.eq(z,zero)
+  emptyj:bool = bool.and(absentj,isy)
+  emptyk:bool = bool.and(absentk,isz)
+  lastok:bool = bool.or(c,emptyk)
+  suffix:bool = bool.and(emptyj,emptyk)
+  jvalid:bool = bool.or(b,suffix)
+  tailvalid:bool = bool.and(jvalid,lastok)
+  iv:bool = bool.and(a,tailvalid)
+  v1:bool = compare.le(x,bound)
+  v2:bool = compare.le(y,bound)
+  v3:bool = compare.le(z,bound)
+  v12:bool = bool.and(v1,v2)
+  score:bool = bool.and(v12,v3)
+  valid:bool = bool.and(iv,score)
+  branch valid add(i,j,k,x,y,z) refuse()
+block add(u:u64,v:u64,w:u64,p:u64,q:u64,r:u64)
+  first:bool = compare.ne(u,v)
+  next:bool = compare.ne(v,w)
+  last:bool = compare.ne(u,w)
+  each:bool = bool.and(first,next)
+  all:bool = bool.and(each,last)
+  one:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  pq:u64 = int.add.checked(p,q)
+  total:u64 = int.add.checked(pq,r)
+  coded:u64 = int.add.checked(total,one)
+  value:u64 = select(all,coded,no)
+  ret(value)
+block refuse()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
