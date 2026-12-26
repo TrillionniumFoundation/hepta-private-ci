@@ -1671,6 +1671,49 @@ mod tests {
         }
     }
 
+    #[test]
+    fn malformed_critical_lifecycle_payloads_fail_without_disclosing_payload() {
+        for method in [
+            "turn/started",
+            "item/started",
+            "item/completed",
+            "turn/completed",
+        ] {
+            let error = app_server_event_from_notification(JSONRPCNotification {
+                method: method.to_string(),
+                params: Some(serde_json::json!({"secret":"private-payload-marker"})),
+            })
+            .unwrap_err();
+            assert_eq!(error.kind(), ErrorKind::InvalidData);
+            assert_eq!(
+                error.to_string(),
+                format!("malformed critical App Server lifecycle notification: {method}")
+            );
+            assert!(!error.to_string().contains("private-payload-marker"));
+        }
+        let invalid_phase = JSONRPCNotification {
+            method: "item/completed".into(),
+            params: Some(serde_json::json!({
+                "threadId":"thread-a", "turnId":"turn-a", "completedAtMs":2,
+                "item":{"type":"agentMessage", "id":"message-a", "text":"private-payload-marker", "phase":"future_unknown_phase"}
+            })),
+        };
+        assert_eq!(
+            app_server_event_from_notification(invalid_phase)
+                .unwrap_err()
+                .kind(),
+            ErrorKind::InvalidData
+        );
+        assert!(
+            app_server_event_from_notification(JSONRPCNotification {
+                method: "future/unknownNotification".into(),
+                params: Some(serde_json::json!({"secret":"private-payload-marker"}))
+            })
+            .unwrap()
+            .is_none()
+        );
+    }
+
     #[tokio::test]
     async fn shutdown_tolerates_worker_exit_after_command_is_queued() {
         let (command_tx, mut command_rx) = mpsc::channel(1);
