@@ -1,0 +1,203 @@
+{
+  "code": "b9e74acd732545e0b6136cb905bb2d0931f4b2d913bd585be8f5feea4db8bf04",
+  "controlled": true,
+  "distinct_queries": 96,
+  "plan": "8aaa4a06d593055dbc15a0dd83cc597ffcb29ae2b99c5751a6ddee5e69e01798",
+  "production": false,
+  "reference": "fullopt",
+  "results": {
+    "intent_standard_affinity": {
+      "children_cpu_ns": [
+        849948000,
+        860600000.0,
+        875731000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": null,
+      "on_time": 6,
+      "paired_wall_ratios": [
+        0.93321,
+        0.94739,
+        0.9673
+      ],
+      "peak": 435474432,
+      "source": "5af59a6f34d5d61c8e585f532ce769c485ad835a74b573bd59ae3964aa68023f",
+      "tasks": 61,
+      "valid": 6,
+      "wall_ns": [
+        954525157,
+        972930527.0,
+        979809254
+      ]
+    },
+    "intent_standard_both": {
+      "children_cpu_ns": [
+        871894000,
+        881692000.0,
+        931423000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": null,
+      "on_time": 6,
+      "paired_wall_ratios": [
+        0.88123,
+        0.921945,
+        0.97177
+      ],
+      "peak": 435474432,
+      "source": "f4fc89e1ab4aaac74f387d946ab37820b3377e9a3de59bcda7ae08dc0e421889",
+      "tasks": 65,
+      "valid": 6,
+      "wall_ns": [
+        971397255,
+        988593590.0,
+        1038091984
+      ]
+    },
+    "intent_standard_fullopt": {
+      "children_cpu_ns": [
+        967236000,
+        987725000.0,
+        1026914000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": null,
+      "on_time": 6,
+      "paired_wall_ratios": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "peak": 507555840,
+      "source": "bad3e96a9c58a6534b682fb251a125a2d78ab95c60f930dda2b8e9d5c96512a0",
+      "tasks": 54,
+      "valid": 6,
+      "wall_ns": [
+        892515258,
+        920725202.0,
+        943975543
+      ]
+    },
+    "intent_standard_pool": {
+      "children_cpu_ns": [
+        908039000,
+        974794500.0,
+        1020794000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": null,
+      "on_time": 6,
+      "paired_wall_ratios": [
+        0.95911,
+        1.00835,
+        1.09757
+      ],
+      "peak": 396615680,
+      "source": "4c043b76a2dbdc80323f71bf9513b4d5b959e7a51ea50be410a1f6976218d57a",
+      "tasks": 59,
+      "valid": 6,
+      "wall_ns": [
+        848161813,
+        903002032.5,
+        950240541
+      ]
+    },
+    "intent_strict_affinity": {
+      "children_cpu_ns": [
+        903672000,
+        931716000.0,
+        1015894000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": 0,
+      "on_time": 5,
+      "paired_wall_ratios": [
+        1.24039,
+        1.39065,
+        1.78538
+      ],
+      "peak": 378376192,
+      "source": "f7a9a818e4ea684cdea0e823f013e2b2a3a8a0cadbd976e42be987b143a1f0ce",
+      "tasks": 54,
+      "valid": 6,
+      "wall_ns": [
+        3776555638,
+        3803913377.5,
+        4122227399
+      ]
+    },
+    "intent_strict_both": {
+      "children_cpu_ns": [
+        917890000,
+        969191000.0,
+        1014769000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": 0,
+      "on_time": 3,
+      "paired_wall_ratios": [
+        1.27029,
+        1.35885,
+        1.65899
+      ],
+      "peak": 378179584,
+      "source": "4fb0e81efe1f64f3b4ac6114fd1c937d551053ca5d29b4de7236d65285735039",
+      "tasks": 54,
+      "valid": 6,
+      "wall_ns": [
+        3699614320,
+        4036741700.5,
+        4199657783
+      ]
+    },
+    "intent_strict_fullopt": {
+      "children_cpu_ns": [
+        1250922000,
+        1275962500.0,
+        1312011000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": 250922000,
+      "on_time": 0,
+      "paired_wall_ratios": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "peak": 379179008,
+      "source": "002254c80770d8508d3b9a038a8883b05b606f9d4d2cd652a91b373e5b792047",
+      "tasks": 57,
+      "valid": 6,
+      "wall_ns": [
+        5113180200,
+        5404738920.0,
+        6800629968
+      ]
+    },
+    "intent_strict_pool": {
+      "children_cpu_ns": [
+        1225315000,
+        1297625500.0,
+        1399079000
+      ],
+      "correct": 75,
+      "min_nominal_cpu_reduction_ns": 225315000,
+      "on_time": 0,
+      "paired_wall_ratios": [
+        0.93024,
+        0.97451,
+        1.21195
+      ],
+      "peak": 379252736,
+      "source": "70d136b6183acb83d0313e014b33be5eade30f6ca98f5144372142f849efd084",
+      "tasks": 60,
+      "valid": 6,
+      "wall_ns": [
+        5109368513,
+        5597879541.0,
+        5992277867
+      ]
+    }
+  },
+  "schedule": "8a96df761fa89a158765ccc305b59e77d3f8f05157ece0160af9c2be00508be1"
+}
