@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.english384.diagnostic-provenance.v1",
+  "author_task": "/root/runtime_hia",
+  "parent_source_index": {
+    "blob_sha": "435ab4d0833dd998b01818bc965472f4066b9920",
+    "bytes": 29726,
+    "sha256": "c4a48cb238306d13a322da39a651eaaa064a66bd1e2a18e8a3faf36a491f5087"
+  },
+  "parent_source_publication": "67dd8dba974e64fd4f4364115ed6a4a186bdfa55",
+  "parent_entry": {
+    "name": "minilm_start.py",
+    "blob_sha": "8b6369e80ac6698449dad6fa0bc7efe8d665ea74",
+    "bytes": 36323,
+    "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
+  },
+  "parent_materializer": {
+    "name": "materialize_english384.py",
+    "blob_sha": "f900165508dff20d61a2816520ae4076d89141bb",
+    "bytes": 23173,
+    "sha256": "b7e7152b37788e3f523a11d1ddc6c99f5e7ddea87e87947d6fa3384a3956d9c4"
+  },
+  "old_scientific_source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+  "old_full_manifest_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+  "old_full_archive_publication": "2f875a328a8112fc2d4a597ed4d242a0959974fa",
+  "old_diagnostic_extraction_publication": "c2fbf6e1aad59b18be47bef4999763b9370e04da",
+  "old_read_sources": [
+    {
+      "role": "old_CAL_OUTPUTS",
+      "blob_sha": "27c7b18fdaf374f3d28a4b9f02f585c9bbf788a5",
+      "bytes": 134710,
+      "sha256": "16cc8d5595d8275154a087fab347234d75603509ffd0bea9aa252317510fc1b5"
+    },
+    {
+      "role": "actual/TEST_OUTPUTS.json",
+      "blob_sha": "08f56cfb3b33e8e27c84382f538c88095e411d0c",
+      "bytes": 133576,
+      "sha256": "c3aa1ed4fa7dd6bbf3ff95f0eb3556f02ed4c763c5a8045b4085121ace9d135b"
+    },
+    {
+      "role": "actual/CALIBRATION_ACQUISITION.json",
+      "blob_sha": "42bb158463a8840f8a2180387dc5df542e0a262b",
+      "bytes": 23636,
+      "sha256": "19e4186e0e51988b41f3aca1fbc8408d5368e17a3e11440601092f2df788c10c"
+    },
+    {
+      "role": "actual/CAL_COMPARISON.json",
+      "blob_sha": "681f156aaaca6b7541ab099a2383d0d4f459ce15",
+      "bytes": 17389,
+      "sha256": "956d5e36088f11bf83dca915b1702f88f340d911bda34099588f572657ac6a5d"
+    },
+    {
+      "role": "actual/TEST_COMPARISON.json",
+      "blob_sha": "a85a47118fef430ed42df48fbf2080d80a200866",
+      "bytes": 17485,
+      "sha256": "de351c59cfca6beb8c6e210f74afd37445cd66cef312b6f8ebf9a89868259c39"
+    },
+    {
+      "role": "old_ROOT_ACTOR_DIAGNOSIS",
+      "blob_sha": "be6af7d77576c0f74d4e118bc2c314d9978dd9bf",
+      "bytes": 2301,
+      "sha256": "525de6fe3ebdde7747ebb1f2b6389be5f0debd30caa0274164cf70a0c168a25f"
+    }
+  ],
+  "math_unchanged": [
+    "original shared limits/reservations/settlement",
+    "complete384 typed head operation order",
+    "original32 controls and P drift/reset",
+    "Q24 and Q32 quantization, scale64, normalized +/-1/16 clipping",
+    "original unique legal max or tie-abstain",
+    "samef0 utility/uniform32 law"
+  ],
+  "new_source_only_work": [
+    "one completed actual fit consumer",
+    "401 original saved-member map",
+    "192 fixed exposure-aware saved trajectories",
+    "old baseline and all-abstain comparison",
+    "actual physical-cache/loop accounting distinct from nominal fees",
+    "new independent source/output root and conditional Root approval"
+  ],
+  "producer_actual_acceptance_pending_in_this_package": true,
+  "diagnostic_actual": null,
+  "independent_peer": {
+    "requested_from": "/root/ndu_theory_v2",
+    "source_index_supplied": "fbf5a7becbc8a55ddf2e475254d4bec1e4324e8f",
+    "report": null,
+    "scope": "Original math/rollout are not reimplemented. Peer source-only; no actual diagnostic credit."
+  },
+  "core_predecessor": {
+    "index": {
+      "name": "CORE_INDEX.json",
+      "blob_sha": "fbf5a7becbc8a55ddf2e475254d4bec1e4324e8f",
+      "bytes": 5581,
+      "sha256": "02f323ee6740173000f41ee24a95f29e153757d0e7b33a152dcf9037c86bb139"
+    },
+    "core": {
+      "name": "diagnose_saved_critic.py",
+      "blob_sha": "a0d35be688839f931e802b4b1dc721efeae53b2c",
+      "bytes": 27859,
+      "sha256": "abf3d538f7cfa18f97f2e50a384fead14a0a34cd93303c6b6571c8d7165fd04b"
+    },
+    "change": {
+      "name": "CORE_OUTPUT_CAP.patch",
+      "blob_sha": "bcaa69a7c63d4dbf7793145244f4f8dad99f6a35",
+      "bytes": 473,
+      "sha256": "617319310ceea67cebc63bd04dc4415353e1496ca06a15b6a3ed2e2442d408d7"
+    },
+    "reason": "One per-output2MiB reservation. No scientific operation or test assertion changed."
+  },
+  "all_execution_counters": {
+    "H": 0,
+    "host": 0,
+    "candidate_python": 0,
+    "compile": 0,
+    "fit": 0,
+    "model": 0,
+    "network_download": 0,
+    "normal_ref": 0
+  }
+}

@@ -126,3 +126,166 @@
 +             and sum(row["bytes"] for row in expected_names.values()) == 5072520,
 +             "all401 selected original diagnostic member pins")
          need(set(input_binding["original_metadata_decimals"]) == set(expected_names)
+              and input_binding["evidence"]["OUTPUT_MANIFEST.json"]["pin"] == mf_row["pin"]
+              and input_binding["evidence"]["RESULT.json"]["pin"] == original_manifest["members"]["RESULT.json"]
+@@ -504,8 +529,21 @@
+         sys.path[:] = [str(SOURCE), "/usr/lib/python314.zip", "/usr/lib/python3.14",
+                        "/usr/lib/python3.14/lib-dynload"]
+         from minilm_epoch import MiniLmEpoch
+-        from conditioned_operator_cases import run_checks
+-        from refit_saved_critic import run_saved_fit
++        from diagnostic_fit_admission import FIT_NAMES, FIT_FREEZE_PIN, admit_actual
++        from diagnose_saved_critic import run_saved_diagnostic
++        fitted_actual = auth["fitted_actual"]
++        fit_names = FIT_NAMES
++        RECORD["fit_acceptance"] = admit_actual(fitted_actual)
++        fit_contract_raw, fit_contract_row = read_file(SOURCE / "FITTED_INPUTS.template.json", WORK, 65536)
++        fit_contract = decode(fit_contract_raw)
++        need(auth["fitted_inputs_contract"] == fit_contract_row["pin"]
++             and fit_contract["producer_root"] == str(FITTED)
++             and fit_contract["members"] == list(FIT_NAMES)
++             and fit_contract["producer_source_freeze"] == FIT_FREEZE_PIN,
++             "exact_frozen_producer_contract")
++        fit_freeze_raw, _ = read_file(SOURCE / "CONDITIONED_SOURCE_FREEZE.json", WORK, 65536, FIT_FREEZE_PIN)
++        expected_fit_freeze = decode(fit_freeze_raw)
++        RECORD["fitted_evidence_before"] = fitted_evidence_snapshot(fitted_actual, fit_names, WORK)
+         original_runtime = binding["runtime"]
+         runtime = dict(original_runtime)
+         expected_old_roots = [str(Path(PYTHON).parent.parent), "/usr/lib", "/usr/bin",
+@@ -538,16 +576,9 @@
+         before_pin = persist("EPOCH_BEFORE.json", before, cap=2 << 20)
+         objective_raw, objective_row = read_file(SOURCE / "REFERENCE_OBJECTIVE.json", WORK, 16384)
+         need(auth["objective"] == objective_row["pin"], "unchanged_reference_objective_pin")
+-        RECORD["phases"] = {"operator": "running", "fit": "not_run", "typed_export": "not_run"}
+-        run_checks(RECORD["operator_checks"])
+-        need(RECORD["operator_checks"]["passed"] is True
+-             and RECORD["operator_checks"]["completed_cases"] == 12
+-             and len(RECORD["operator_checks"]["checks"]) == 60,
+-             "all12_new_operator_cases_before_fit")
+-        persist("OPERATOR_CHECKS.json", RECORD["operator_checks"], cap=1 << 20)
+-        RECORD["phases"]["operator"] = "completed"
++        RECORD["phases"] = {"diagnostic": "running"}
+         def read_original(name, *, after):
+-            need(name in expected_names, "only_declared268_original_members")
++            need(name in expected_names, "only_declared401_original_diagnostic_members")
+             deadline = FINAL if after else WORK
+             raw, row = read_file(ORIGINAL / name, deadline, 1 << 20, expected_names[name])
+             need([str(x) for x in row["metadata"]] == input_binding["original_metadata_decimals"][name],
+@@ -558,18 +589,31 @@
+             if after:
+                 need(row == RECORD["saved_inputs_before"][name], "original_source_metadata_stable:" + name)
+             return raw
+-        RECORD["phases"].update(fit="running", typed_export="coupled_with_fit_pending")
++        def read_fitted(name, *, expected, after):
++            need(name in fit_names, "only34_frozen_fitted_output_names")
++            raw, row = read_file(FITTED / name, FINAL if after else WORK, 16 << 20, expected)
++            table = RECORD["fitted_inputs_after" if after else "fitted_inputs_before"]
++            need(name not in table, "one_fitted_read_each_phase")
++            table[name] = row
++            if after:
++                need(row == RECORD["fitted_inputs_before"][name], "fitted_source_metadata_stable:" + name)
++            return raw
+         current = {"source_freeze": freeze_pin,
+-                   "runtime_epoch_before": {k: before_pin[k] for k in ("bytes", "sha256")}}
+-        run_saved_fit(numpy, expected_names, read_original, persist, tick, RECORD["science"],
+-                      final_tick=lambda: clock(FINAL), current_admission=current)
+-        RECORD["phases"]["fit"] = RECORD["phases"]["typed_export"] = "completed"
++                   "runtime_epoch_before": {k: before_pin[k] for k in ("bytes", "sha256")},
++                   "accepted_fit": RECORD["fit_acceptance"]}
++        run_saved_diagnostic(expected_names, fitted_actual, expected_fit_freeze, read_original,
++            read_fitted, persist, tick, RECORD["science"],
++            final_tick=lambda: clock(FINAL), current_admission=current)
++        RECORD["phases"]["diagnostic"] = "completed"
++        RECORD["labels_opened"] = list(RECORD["science"]["labels_opened"])
+         need(RECORD["science"]["complete"] is True
+-             and RECORD["science"]["critic_fit_attempts"] == RECORD["science"]["critic_fit_returns"] == 1
+-             and RECORD["science"]["actual_encoder_forwards"] ==
+-                 RECORD["science"]["task_fits"] == RECORD["science"]["preference_fits"] == 0
+-             and len(RECORD["saved_inputs_before"]) == len(RECORD["saved_inputs_after"]) == 268,
+-             "one_complete_critic_and_no_other_science")
++             and all(RECORD["science"][k] == 0 for k in ("actual_encoder_forwards", "constructors",
++                 "tokenizer_calls", "task_fits", "preference_fits", "critic_fits", "teacher_rebuilds"))
++             and len(RECORD["saved_inputs_before"]) == len(RECORD["saved_inputs_after"]) == 401
++             and len(RECORD["fitted_inputs_before"]) == len(RECORD["fitted_inputs_after"]) == 34
++             and RECORD["science"]["calibration_trajectory_returns"] ==
++                 RECORD["science"]["test_trajectory_returns"] == 96,
++             "one_complete_exposed_diagnostic_without_other_science")
+     except BaseException as exc:
+         error(exc)
+     finally:
+@@ -592,6 +636,13 @@
+                      "original_evidence_bytes_and_directory_unchanged")
+             except BaseException as exc:
+                 error(exc)
++        if fitted_actual is not None and fit_names is not None:
++            try:
++                RECORD["fitted_evidence_after"] = fitted_evidence_snapshot(fitted_actual, fit_names, FINAL)
++                need(RECORD["fitted_evidence_before"] == RECORD["fitted_evidence_after"],
++                     "fitted_evidence_bytes_and_directory_unchanged")
++            except BaseException as exc:
++                error(exc)
+         if freeze is not None:
+             try:
+                 RECORD["source_after"] = source_snapshot(freeze, freeze_pin, FINAL)
+@@ -614,14 +665,13 @@
+             and epoch is not None and epoch.obs["snapshots"].get("after", {}).get("complete") is True
+             and RECORD["model_load_attempts"] == RECORD["model_load_returns"] == 0
+             and RECORD["actual_forward_attempts"] == RECORD["actual_forward_returns"] == 0
+-            and RECORD["operator_checks"].get("passed") is True
+             and RECORD["saved_inputs_before"] == RECORD["saved_inputs_after"]
+-            and len(RECORD["saved_inputs_before"]) == 268 and not CLEANUP)
++            and RECORD["fitted_inputs_before"] == RECORD["fitted_inputs_after"]
++            and len(RECORD["saved_inputs_before"]) == 401
++            and len(RECORD["fitted_inputs_before"]) == 34 and not CLEANUP)
+         RECORD["passed"] = success
+         if made:
+             try:
+-                if "OPERATOR_CHECKS.json" not in CREATED:
+-                    persist("OPERATOR_CHECKS.json", RECORD["operator_checks"], FINAL, 1 << 20)
+                 persist("SCIENCE_STATE.json", RECORD["science"], FINAL)
+                 persist("EPOCH_OBSERVATIONS.json", None if epoch is None else epoch.obs, FINAL, 4 << 20)
+                 # Keep partial files and the first error. A failed write is not
+@@ -655,7 +705,7 @@
+                 if success:
+                     need(len(members) == len(CREATED) and all(row["complete"] for row in CREATED.values()),
+                          "complete_successful_terminal_member_set")
+-                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.conditioned-outputs.v1",
++                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.diagnostic-outputs.v1",
+                     "members": members, "incomplete_names": [name for name, row in CREATED.items()
+                         if not row["complete"]],
+                     "unobserved_names": [name for name in CREATED if name not in members],
+@@ -669,22 +719,25 @@
+         else:
+             success = False
+         RECORD["passed"] = success
+-        summary = {"schema": "hepta.english384.conditioned-summary.v1", "passed": success,
++        summary = {"schema": "hepta.english384.diagnostic-summary.v1", "passed": success,
+             "first_error": RECORD["first_error"], "late_output_error": RECORD["late_output_error"],
+             "output": str(OUTPUT), "complete_outputs": sum(r["complete"] for r in CREATED.values()),
+             "actual_forward_attempts": RECORD["actual_forward_attempts"],
+             "actual_forward_returns": RECORD["actual_forward_returns"],
+             "constructor_returns": RECORD["model_load_returns"],
+-            "operator_checks_passed": sum(x.get("passed") is True for x in RECORD["operator_checks"].get("checks", [])),
+-            "critic_fit_attempts": RECORD["science"].get("critic_fit_attempts", 0),
+-            "critic_fit_returns": RECORD["science"].get("critic_fit_returns", 0),
+-            "critic_completed_updates": RECORD["science"].get("fits", {}).get("critic", {}).get("completed_updates", 0),
+-            "typed_heads_complete": sum(name.startswith("CRITIC_") and name.endswith("_HEAD.json") and row["complete"]
+-                                        for name, row in CREATED.items()),
+             "task_fits": RECORD["science"].get("task_fits", 0),
+             "preference_fits": RECORD["science"].get("preference_fits", 0),
+-            "calibration_rows_consumed": RECORD["science"].get("calibration_rows_read", 0),
+-            "test_rows_consumed": RECORD["science"].get("test_rows_read", 0),
++            "critic_fits": RECORD["science"].get("critic_fits", 0),
++            "calibration_source_rows": RECORD["science"].get("calibration_source_rows", 0),
++            "test_source_rows": RECORD["science"].get("test_source_rows", 0),
++            "calibration_trajectory_returns": RECORD["science"].get("calibration_trajectory_returns", 0),
++            "test_trajectory_returns": RECORD["science"].get("test_trajectory_returns", 0),
++            "baseline_replay_checks": len(RECORD["science"].get("baseline_replay_checks", [])),
++            "saved_packet_validations": RECORD["science"].get("saved_packet_validations", 0),
++            "saved_duplicate_word_pairs": RECORD["science"].get("saved_duplicate_word_pairs", 0),
++            "physical_reference_work": RECORD["science"].get("reference_work", {}),
++            "quality": RECORD["science"].get("diagnostic_quality"),
++            "prior_calibration_and_test_exposed": True, "new_IID_evidence": False,
+             "reference_complete": RECORD["science"].get("complete") is True,
+             "Rust_or_Cell_executed": False, "qualification13_executed": False,
+             "production_adopted": False, "io_after_all_output_readbacks": dict(IO),

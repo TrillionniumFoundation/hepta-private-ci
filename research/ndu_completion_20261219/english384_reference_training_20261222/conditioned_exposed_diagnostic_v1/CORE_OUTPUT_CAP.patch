@@ -1,0 +1,11 @@
+--- a/diagnose_saved_critic.py
++++ b/diagnose_saved_critic.py
+@@ -192,7 +192,7 @@
+         return dict(original_pins[name], name=name)
+     def save(name, value):
+         raw = value if type(value) is bytes else canonical(value) + b"\n"
+-        out = persist(name, value)
++        out = persist(name, value, cap=2 << 20)
+         need(out == dict(pin(raw), name=name), "full exact diagnostic output receipt:" + name)
+         return out
+     def read(name, after=False):
