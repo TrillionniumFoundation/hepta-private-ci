@@ -137,3 +137,100 @@ def run(command, cwd, env, logroot, name, deadline, stdout_limit,
                     disk_peak_sampled = max(disk_peak_sampled, size)
                     require(size <= disk_limit, "owned_disk_sample_limit")
                     disk_sampling["accepted"] += 1
+                except BaseException as exc:
+                    sample["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+                    raise
+                finally:
+                    last_disk_sample = time.monotonic_ns()
+                    sample["finished_ns"] = last_disk_sample
+                    disk_sampling["wall_ns"] += last_disk_sample - sample_start
+            now = time.monotonic()
+            check_time(deadline)
+            drain_once(min(0.1, max(0.0, deadline - now)), True)
+        child.wait(timeout=max(0.001, deadline - time.monotonic()))
+        waited = True
+        require(child.returncode == 0, "child_exit_nonzero")
+        require(all(eof.values()), "child_both_eof")
+        require(group_absent(child.pid), "child_group_not_empty")
+        if sink is not None:
+            sink.finish()
+        if free_check is not None:
+            free_check(deadline, "owner_after_success", force=True)
+        check_time(deadline)
+    except BaseException as exc:
+        first = {"type": type(exc).__name__, "message": str(exc)}
+    finally:
+        if child is not None:
+            try:
+                if not group_absent(child.pid):
+                    os.killpg(child.pid, signal.SIGKILL)
+                close_deadline = time.monotonic() + 5
+                while selector.get_map() and time.monotonic() < close_deadline:
+                    try:
+                        drain_once(min(0.1, max(0.0, close_deadline - time.monotonic())), False)
+                    except BaseException as exc:
+                        if cleanup is None:
+                            cleanup = {"type": type(exc).__name__, "message": str(exc)}
+                if not waited:
+                    child.wait(timeout=max(0.001, close_deadline - time.monotonic()))
+                    waited = True
+                try:
+                    os.waitpid(child.pid, os.WNOHANG)
+                except ChildProcessError:
+                    echild = True
+                absent = group_absent(child.pid)
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        for item in list(selector.get_map().values()):
+            try:
+                item.fileobj.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        try:
+            selector.close()
+        except BaseException as exc:
+            cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        if sink is not None:
+            try:
+                sink.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        for key, stream in logs.items():
+            try:
+                stream.flush()
+                os.fsync(stream.fileno())
+                stream.close()
+            except BaseException as exc:
+                cleanup = cleanup or {"type": type(exc).__name__, "message": str(exc)}
+        report = {"schema": "ndu.owner.cargo-build-command.v3", "argv": command,
+            "returncode": None if child is None else child.returncode,
+            "started": child is not None, "wait_returned": waited, "waitpid_ECHILD": echild,
+            "process_group_absent": absent, "eof": eof, "observed_bytes": counts,
+            "observed_sha256": {k: v.hexdigest() for k, v in hashes.items()},
+            "retained_log_bytes": kept, "stdout_is_materialized_blob_stream": sink is not None,
+            "first_error": first, "cleanup_error": cleanup,
+            "elapsed_ns_before_receipt": time.monotonic_ns() - started,
+            "owned_disk_peak_sampled_bytes": disk_peak_sampled if disk_sampling["returned"] else None,
+            "disk_sampling": disk_sampling,
+            "free_space_sampling": {"enabled": free_check is not None,
+                "meter_attempts_before": free_attempts_before,
+                "meter_attempts_after": getattr(disk_measure, "free_attempted", None)},
+            "owner_successor": "hepta.native35.free-space-hook.v1",
+            "owner_parent_sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+            "latest_complete_disk_sample_source": getattr(disk_measure, "last_completed_source", None),
+            "disk_measurement": None if disk_measure is None else disk_measure.report(),
+            "original_owner_sha256": "205aab0a1bb7bc97a74d7fbe0b697b44dfa362ccdd93753c34758139ab609391",
+            "passed": child is not None and child.returncode == 0 and all(eof.values())
+                      and waited and echild and absent and first is None and cleanup is None}
+        try:
+            write_json(logroot / (name + ".receipt.json"), report)
+        except BaseException as exc:
+            import json
+            raise RuntimeError(json.dumps({"first_error": first, "command_report": report,
+                "receipt_write_error": {"type": type(exc).__name__, "message": str(exc)}})) from exc
+    require(report["passed"], "owned_command_failed:" + name)
+    check_time(deadline)
+    if sink is None:
+        outputs["stdout"] = (logroot / (name + ".stdout.bin")).read_bytes()
+    outputs["receipt"] = report
+    return outputs

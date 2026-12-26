@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.native35.headroom-requests.v1",
+  "source_only": true,
+  "automatic_dispatch": false,
+  "actual_unit29": null,
+  "actual_cli6": null,
+  "order": [
+    "Root reviews the complete new Owner/meter/runner and publishes all fixed source_v5 files, then creates and fully reads back the approved unit29 authority.",
+    "One unit29_v5 request. Admission measures all 21 roots in this H before checking F >= (12GiB-A)+2GiB; preserve any failure without replay.",
+    "Only after this exact freeze succeeds with all 29 names and nine closed Owner commands, fill result/tree/H in the independent CLI6 authority and issue one cli6_v5 request."
+  ],
+  "requests": [
+    {
+      "stage": "unit29",
+      "authority_template": "AUTH.unit29.template.json",
+      "approved_authority_sha256": null,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/run_native35.py",
+          "--stage",
+          "unit29",
+          "--source-freeze-sha256",
+          "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+          "--authority-sha256",
+          "<ROOT_APPROVED_AUTH_SHA256>"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-unit29-282018167c22-v5"
+      }
+    },
+    {
+      "stage": "cli6",
+      "authority_template": "AUTH.cli6.template.json",
+      "approved_authority_sha256": null,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5/run_native35.py",
+          "--stage",
+          "cli6",
+          "--source-freeze-sha256",
+          "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7",
+          "--authority-sha256",
+          "<ROOT_APPROVED_AUTH_SHA256>"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_v5",
+        "timeout_seconds": 600,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-cli6-282018167c22-v5"
+      }
+    }
+  ]
+}
