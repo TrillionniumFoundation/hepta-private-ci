@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.root.cli7.materialization-intent.v1",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-c",
+      {
+        "file": "MATERIALIZE.py",
+        "bytes": 11905,
+        "sha256": "66358a9667fef6cf360a77b6dac139be7b8312199a3afe9eb046c99c67fc9289"
+      },
+      "369d7e99d2ee6df10aeb83f33ac4efb0d94747e40ac06d310de39f7b8acc7d8d"
+    ],
+    "stdin": {
+      "file": "STDIN.json",
+      "bytes": 266500,
+      "sha256": "369d7e99d2ee6df10aeb83f33ac4efb0d94747e40ac06d310de39f7b8acc7d8d"
+    },
+    "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-cli6-v7-fixed-materialize-282018167c22-v1"
+  },
+  "review": {
+    "schema": "hepta.root.cli7.materializer-literal-delta-review.v1",
+    "parent_program": {
+      "bytes": 11900,
+      "sha256": "e75de07e61c2329a3d5be029a4a1b334472f27b37e086a3286d88c639894ee67"
+    },
+    "program": {
+      "bytes": 11905,
+      "sha256": "66358a9667fef6cf360a77b6dac139be7b8312199a3afe9eb046c99c67fc9289"
+    },
+    "stdin": {
+      "bytes": 266500,
+      "sha256": "369d7e99d2ee6df10aeb83f33ac4efb0d94747e40ac06d310de39f7b8acc7d8d"
+    },
+    "all_payload_full_pins": true,
+    "source_files": 11,
+    "authority_files": 1,
+    "new_directories": 2,
+    "total_written_bytes": 199303,
+    "preserved_original_files": 7,
+    "all_executable_body_unchanged_except_version_and_fixed_caps": true,
+    "changed_stdin_bound": [
+      262144,
+      524288
+    ],
+    "write_cap": 262144,
+    "read_requested_cap": 2097152,
+    "maximum_requested_first_last_bytes": 1068163,
+    "source_publication": "5daae7bd7017208c98353356a3c89fa0b9bed6e7",
+    "authority_publication": "bfb067be5188bbda58032d6f2e4c726db2a38975",
+    "actual": null
+  },
+  "logical_invocations": 1,
+  "no_automatic_retry": true
+}
