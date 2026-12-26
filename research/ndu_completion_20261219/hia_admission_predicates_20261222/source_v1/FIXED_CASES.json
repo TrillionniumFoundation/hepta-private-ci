@@ -1,0 +1,390 @@
+{
+  "schema": "hepta.ndu.hia-admission-fixed-cases.v1",
+  "status": "source_only_hand_derived_expected_values",
+  "generated_samples": false,
+  "empirical_sampling_guarantee": false,
+  "encoding": "Every u64 argument and expected return is a canonical unsigned decimal string; never coerce through JavaScript Number. The future original workload/FFI adapter must parse as exact u64 and bind this original UTF-8 artifact.",
+  "scope": "40 deterministic boundary calls: 24 row calls plus 16 single-coordinate budget calls. This is not the previous 11-case JS run, not a model or sampler.",
+  "row": [
+    {
+      "id": "R01",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "986",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 31,
+      "note": "minimum S7; two zero-frequency structural atoms retained"
+    },
+    {
+      "id": "R02",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "985",
+        "985",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "3",
+      "expected_reference_vm_ticks": 22,
+      "note": "19700 < 19712; conservative S7 refusal"
+    },
+    {
+      "id": "R03",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "zero denominator"
+    },
+    {
+      "id": "R04",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "3",
+      "expected_reference_vm_ticks": 22,
+      "note": "valid counts but insufficient S7"
+    },
+    {
+      "id": "R05",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "0",
+        "0",
+        "986"
+      ],
+      "expected_return_u64_decimal": "4",
+      "expected_reference_vm_ticks": 31,
+      "note": "zero empirical capital plus positive TV buffer"
+    },
+    {
+      "id": "R06",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "0",
+        "986",
+        "0"
+      ],
+      "expected_return_u64_decimal": "4",
+      "expected_reference_vm_ticks": 31,
+      "note": "positive empirical capital"
+    },
+    {
+      "id": "R07",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "493",
+        "0",
+        "493"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 31,
+      "note": "risk upper bound exactly zero"
+    },
+    {
+      "id": "R08",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "492",
+        "0",
+        "494"
+      ],
+      "expected_return_u64_decimal": "4",
+      "expected_reference_vm_ticks": 31,
+      "note": "one count below the risk boundary"
+    },
+    {
+      "id": "R09",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "500",
+        "1",
+        "485"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 31,
+      "note": "risk equality with a positive a1 count"
+    },
+    {
+      "id": "R10",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "499",
+        "1",
+        "486"
+      ],
+      "expected_return_u64_decimal": "4",
+      "expected_reference_vm_ticks": 31,
+      "note": "one count below mixed boundary"
+    },
+    {
+      "id": "R11",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "501",
+        "1",
+        "484"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 31,
+      "note": "one count above mixed boundary"
+    },
+    {
+      "id": "R12",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "987",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "n0 exceeds n"
+    },
+    {
+      "id": "R13",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "0",
+        "987",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "n1 exceeds n"
+    },
+    {
+      "id": "R14",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "0",
+        "0",
+        "987"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "n2 exceeds n"
+    },
+    {
+      "id": "R15",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "985",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "2",
+      "expected_reference_vm_ticks": 19,
+      "note": "sum below n"
+    },
+    {
+      "id": "R16",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "986",
+        "0",
+        "1"
+      ],
+      "expected_return_u64_decimal": "2",
+      "expected_reference_vm_ticks": 19,
+      "note": "sum above n"
+    },
+    {
+      "id": "R17",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "4294967295",
+        "4294967295",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 31,
+      "note": "maximum admitted n"
+    },
+    {
+      "id": "R18",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "4294967295",
+        "2147483648",
+        "0",
+        "2147483647"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 31,
+      "note": "maximum n: smallest passing integer n0 with n1 zero"
+    },
+    {
+      "id": "R19",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "4294967295",
+        "2147483647",
+        "0",
+        "2147483648"
+      ],
+      "expected_return_u64_decimal": "4",
+      "expected_reference_vm_ticks": 31,
+      "note": "maximum n: one count below boundary"
+    },
+    {
+      "id": "R20",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "4294967296",
+        "4294967296",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "n outside the declared 32-bit profile"
+    },
+    {
+      "id": "R21",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "u64 maximum is rejected before any add"
+    },
+    {
+      "id": "R22",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "u64 maximum in n0"
+    },
+    {
+      "id": "R23",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "0",
+        "18446744073709551615",
+        "0"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "u64 maximum in n1"
+    },
+    {
+      "id": "R24",
+      "function": "ndu_s7_risk_row",
+      "args_u64_decimal": [
+        "986",
+        "0",
+        "0",
+        "18446744073709551615"
+      ],
+      "expected_return_u64_decimal": "1",
+      "expected_reference_vm_ticks": 15,
+      "note": "u64 maximum in n2"
+    }
+  ],
+  "budget": [
+    {
+      "id": "B01",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "100",
+        "30",
+        "10",
+        "60",
+        "40",
+        "20"
+      ],
+      "expected_return_u64_decimal": "0",
+      "expected_reference_vm_ticks": 23,
+      "note": "conservation and exact cost-plus-reserve equality"
+    },
+    {
+      "id": "B02",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "100",
+        "30",
+        "10",
+        "60",
+        "41",
+        "20"
+      ],
+      "expected_return_u64_decimal": "3",
+      "expected_reference_vm_ticks": 23,
+      "note": "one resource unit above admissible need"
+    },
+    {
+      "id": "B03",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "100",
+        "30",
+        "10",
+        "59",
+        "40",
+        "20"
+      ],
+      "expected_return_u64_decimal": "2",
+      "expected_reference_vm_ticks": 20,
+      "note": "one unit missing from accounting"
+    },
+    {
+      "id": "B04",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "100",
+        "30",
+        "10",
+        "61",
+        "40",
+        "20"
+      ],
+      "expected_return_u64_decimal": "2",
+      "expected_reference_vm_ticks": 20,
+      "note": "one extra accounting unit"
+    },
+    {
+      "id": "B05",
+      "function": "ndu_budget_coordinate",
+      "args_u64_decimal": [
+        "0",
+        "0",
+        "0",
+        "0",

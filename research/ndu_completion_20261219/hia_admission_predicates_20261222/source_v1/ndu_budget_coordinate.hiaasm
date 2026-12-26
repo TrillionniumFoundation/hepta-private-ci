@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_budget_coordinate_v1
+exports(ndu_budget_coordinate)
+fn ndu_budget_coordinate(limit:u64,used:u64,held:u64,remaining:u64,cost:u64,reserve:u64) -> (u64) effects(trap) entry(entry)
+block entry(limit:u64,used:u64,held:u64,remaining:u64,cost:u64,reserve:u64)
+  bound:u64 = const() {"value":4294967295}
+  limit_ok:bool = compare.le(limit,bound)
+  used_ok:bool = compare.le(used,bound)
+  held_ok:bool = compare.le(held,bound)
+  remaining_ok:bool = compare.le(remaining,bound)
+  cost_ok:bool = compare.le(cost,bound)
+  reserve_ok:bool = compare.le(reserve,bound)
+  valid01:bool = bool.and(limit_ok,used_ok)
+  valid012:bool = bool.and(valid01,held_ok)
+  valid0123:bool = bool.and(valid012,remaining_ok)
+  valid01234:bool = bool.and(valid0123,cost_ok)
+  valid_all:bool = bool.and(valid01234,reserve_ok)
+  branch valid_all conservation(limit,used,held,remaining,cost,reserve) invalid_domain()
+block conservation(bl:u64,bu:u64,bh:u64,br:u64,bc:u64,be:u64)
+  consumed_and_held:u64 = int.add.checked(bu,bh)
+  accounted:u64 = int.add.checked(consumed_and_held,br)
+  balance_ok:bool = compare.eq(accounted,bl)
+  branch balance_ok admission(br,bc,be) invalid_balance()
+block admission(ar:u64,ac:u64,ae:u64)
+  required:u64 = int.add.checked(ac,ae)
+  admits:bool = compare.le(required,ar)
+  branch admits accepted() insufficient_remaining()
+block accepted()
+  status_ok:u64 = const() {"value":0}
+  ret(status_ok)
+block invalid_domain()
+  status_domain:u64 = const() {"value":1}
+  ret(status_domain)
+block invalid_balance()
+  status_balance:u64 = const() {"value":2}
+  ret(status_balance)
+block insufficient_remaining()
+  status_remaining:u64 = const() {"value":3}
+  ret(status_remaining)
+end

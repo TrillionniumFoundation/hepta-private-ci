@@ -1,0 +1,51 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_s7_risk_row_v1
+exports(ndu_s7_risk_row)
+fn ndu_s7_risk_row(n:u64,n0:u64,n1:u64,n2:u64) -> (u64) effects(trap) entry(entry)
+block entry(n:u64,n0:u64,n1:u64,n2:u64)
+  bound:u64 = const() {"value":4294967295}
+  zero:u64 = const() {"value":0}
+  n_positive:bool = compare.gt(n,zero)
+  n_bounded:bool = compare.le(n,bound)
+  n0_bounded:bool = compare.le(n0,n)
+  n1_bounded:bool = compare.le(n1,n)
+  n2_bounded:bool = compare.le(n2,n)
+  n_valid:bool = bool.and(n_positive,n_bounded)
+  first_counts_valid:bool = bool.and(n0_bounded,n1_bounded)
+  counts_valid:bool = bool.and(first_counts_valid,n2_bounded)
+  all_valid:bool = bool.and(n_valid,counts_valid)
+  branch all_valid normalize(n,n0,n1,n2) invalid_domain()
+block normalize(sn:u64,s0:u64,s1:u64,s2:u64)
+  sum01:u64 = int.add.checked(s0,s1)
+  sum012:u64 = int.add.checked(sum01,s2)
+  normalized:bool = compare.eq(sum012,sn)
+  branch normalized confidence(sn,s0,s1) invalid_counts()
+block confidence(cn:u64,c0:u64,c1:u64)
+  minimum_n:u64 = const() {"value":986}
+  sample_ok:bool = compare.ge(cn,minimum_n)
+  branch sample_ok risk(cn,c0,c1) insufficient_sample()
+block risk(rn:u64,r0:u64,r1:u64)
+  twice0:u64 = int.add.checked(r0,r0)
+  twice1:u64 = int.add.checked(r1,r1)
+  four1:u64 = int.add.checked(twice1,twice1)
+  eight1:u64 = int.add.checked(four1,four1)
+  twelve1:u64 = int.add.checked(eight1,four1)
+  fourteen1:u64 = int.add.checked(twelve1,twice1)
+  required:u64 = int.add.checked(fourteen1,rn)
+  risk_ok:bool = compare.ge(twice0,required)
+  branch risk_ok accepted() insufficient_risk()
+block accepted()
+  status_ok:u64 = const() {"value":0}
+  ret(status_ok)
+block invalid_domain()
+  status_domain:u64 = const() {"value":1}
+  ret(status_domain)
+block invalid_counts()
+  status_counts:u64 = const() {"value":2}
+  ret(status_counts)
+block insufficient_sample()
+  status_sample:u64 = const() {"value":3}
+  ret(status_sample)
+block insufficient_risk()
+  status_risk:u64 = const() {"value":4}
+  ret(status_risk)
+end
