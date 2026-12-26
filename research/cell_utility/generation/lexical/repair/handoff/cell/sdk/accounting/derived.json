@@ -1,0 +1,388 @@
+{
+  "panels": {
+    "large": {
+      "cost": {
+        "P3_joint": {
+          "passed": 160,
+          "per_success": "1077/80",
+          "per_task": "1077/80"
+        },
+        "P3_local": {
+          "passed": 2,
+          "per_success": "973/2",
+          "per_task": "973/160"
+        },
+        "P3_withdraw": {
+          "passed": 6,
+          "per_success": "1055/3",
+          "per_task": "211/16"
+        },
+        "R9_joint": {
+          "passed": 160,
+          "per_success": "1077/80",
+          "per_task": "1077/80"
+        },
+        "R9_local": {
+          "passed": 160,
+          "per_success": "1077/80",
+          "per_task": "1077/80"
+        },
+        "R9_withdraw": {
+          "passed": 160,
+          "per_success": "1557/80",
+          "per_task": "1557/80"
+        },
+        "rule": {
+          "passed": 160,
+          "per_success": "1077/80",
+          "per_task": "1077/80"
+        },
+        "rule_restart": {
+          "passed": 160,
+          "per_success": "1557/80",
+          "per_task": "1557/80"
+        },
+        "unknown": {
+          "passed": 0,
+          "per_success": null,
+          "per_task": "7"
+        }
+      },
+      "differences": {
+        "P3_joint-P3_local": {
+          "approval_delta": 1181,
+          "bound": "1181/158",
+          "model_delta": 1181,
+          "positive": "v > bound",
+          "request_delta": 1181,
+          "success_delta": 158
+        },
+        "P3_joint-rule": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "P3_withdraw-P3_joint": {
+          "approval_delta": -844,
+          "bound": "2/7",
+          "model_delta": -524,
+          "positive": "v < bound",
+          "request_delta": -44,
+          "success_delta": -154
+        },
+        "P3_withdraw-P3_local": {
+          "approval_delta": 337,
+          "bound": "1137/4",
+          "model_delta": 657,
+          "positive": "v > bound",
+          "request_delta": 1137,
+          "success_delta": 4
+        },
+        "P3_withdraw-rule": {
+          "approval_delta": -844,
+          "bound": "2/7",
+          "model_delta": -524,
+          "positive": "v < bound",
+          "request_delta": -44,
+          "success_delta": -154
+        },
+        "P3_withdraw-rule_restart": {
+          "approval_delta": -1004,
+          "bound": "502/77",
+          "model_delta": -1004,
+          "positive": "v < bound",
+          "request_delta": -1004,
+          "success_delta": -154
+        },
+        "R9_joint-R9_local": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "R9_joint-rule": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "R9_withdraw-P3_withdraw": {
+          "approval_delta": 1004,
+          "bound": "502/77",
+          "model_delta": 1004,
+          "positive": "v > bound",
+          "request_delta": 1004,
+          "success_delta": 154
+        },
+        "R9_withdraw-R9_joint": {
+          "approval_delta": 160,
+          "bound": null,
+          "model_delta": 480,
+          "positive": "never",
+          "request_delta": 960,
+          "success_delta": 0
+        },
+        "R9_withdraw-R9_local": {
+          "approval_delta": 160,
+          "bound": null,
+          "model_delta": 480,
+          "positive": "never",
+          "request_delta": 960,
+          "success_delta": 0
+        },
+        "R9_withdraw-rule": {
+          "approval_delta": 160,
+          "bound": null,
+          "model_delta": 480,
+          "positive": "never",
+          "request_delta": 960,
+          "success_delta": 0
+        },
+        "R9_withdraw-rule_restart": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "rule_restart-rule": {
+          "approval_delta": 160,
+          "bound": null,
+          "model_delta": 480,
+          "positive": "never",
+          "request_delta": 960,
+          "success_delta": 0
+        }
+      },
+      "experiment": {
+        "approved": 9447,
+        "attempts": 1920,
+        "audit_side_requests": 17232,
+        "audit_terminal_predicates": 2248,
+        "checks": 968,
+        "confirmed": 6399,
+        "denied": 640,
+        "entered": 9447,
+        "interruptions": 10087,
+        "issued": 6559,
+        "model_calls": 12007,
+        "native_bytes": 86720,
+        "native_processes": 1120,
+        "questions": 11520,
+        "receipt_once_bytes": 11520,
+        "requests": 19047,
+        "slots": 160,
+        "tasks": 1440,
+        "worker_bytes": 40265
+      }
+    },
+    "small": {
+      "cost": {
+        "P3_joint": {
+          "passed": 82,
+          "per_success": "897/82",
+          "per_task": "897/82"
+        },
+        "P3_local": {
+          "passed": 4,
+          "per_success": "511/4",
+          "per_task": "511/82"
+        },
+        "P3_withdraw": {
+          "passed": 5,
+          "per_success": "1082/5",
+          "per_task": "541/41"
+        },
+        "R9_joint": {
+          "passed": 82,
+          "per_success": "897/82",
+          "per_task": "897/82"
+        },
+        "R9_local": {
+          "passed": 82,
+          "per_success": "897/82",
+          "per_task": "897/82"
+        },
+        "R9_withdraw": {
+          "passed": 82,
+          "per_success": "1389/82",
+          "per_task": "1389/82"
+        },
+        "rule": {
+          "passed": 82,
+          "per_success": "897/82",
+          "per_task": "897/82"
+        },
+        "rule_restart": {
+          "passed": 82,
+          "per_success": "1389/82",
+          "per_task": "1389/82"
+        },
+        "unknown": {
+          "passed": 0,
+          "per_success": null,
+          "per_task": "7"
+        }
+      },
+      "differences": {
+        "P3_joint-P3_local": {
+          "approval_delta": 386,
+          "bound": "193/39",
+          "model_delta": 386,
+          "positive": "v > bound",
+          "request_delta": 386,
+          "success_delta": 78
+        },
+        "P3_joint-rule": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "P3_withdraw-P3_joint": {
+          "approval_delta": -225,
+          "bound": "-185/77",
+          "model_delta": -61,
+          "positive": "v < bound",
+          "request_delta": 185,
+          "success_delta": -77
+        },
+        "P3_withdraw-P3_local": {
+          "approval_delta": 161,
+          "bound": "571",
+          "model_delta": 325,
+          "positive": "v > bound",
+          "request_delta": 571,
+          "success_delta": 1
+        },
+        "P3_withdraw-rule": {
+          "approval_delta": -225,
+          "bound": "-185/77",
+          "model_delta": -61,
+          "positive": "v < bound",
+          "request_delta": 185,
+          "success_delta": -77
+        },
+        "P3_withdraw-rule_restart": {
+          "approval_delta": -307,
+          "bound": "307/77",
+          "model_delta": -307,
+          "positive": "v < bound",
+          "request_delta": -307,
+          "success_delta": -77
+        },
+        "R9_joint-R9_local": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "R9_joint-rule": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "R9_withdraw-P3_withdraw": {
+          "approval_delta": 307,
+          "bound": "307/77",
+          "model_delta": 307,
+          "positive": "v > bound",
+          "request_delta": 307,
+          "success_delta": 77
+        },
+        "R9_withdraw-R9_joint": {
+          "approval_delta": 82,
+          "bound": null,
+          "model_delta": 246,
+          "positive": "never",
+          "request_delta": 492,
+          "success_delta": 0
+        },
+        "R9_withdraw-R9_local": {
+          "approval_delta": 82,
+          "bound": null,
+          "model_delta": 246,
+          "positive": "never",
+          "request_delta": 492,
+          "success_delta": 0
+        },
+        "R9_withdraw-rule": {
+          "approval_delta": 82,
+          "bound": null,
+          "model_delta": 246,
+          "positive": "never",
+          "request_delta": 492,
+          "success_delta": 0
+        },
+        "R9_withdraw-rule_restart": {
+          "approval_delta": 0,
+          "bound": null,
+          "model_delta": 0,
+          "positive": "tie",
+          "request_delta": 0,
+          "success_delta": 0
+        },
+        "rule_restart-rule": {
+          "approval_delta": 82,
+          "bound": null,
+          "model_delta": 246,
+          "positive": "never",
+          "request_delta": 492,
+          "success_delta": 0
+        }
+      },
+      "experiment": {
+        "approved": 3613,
+        "attempts": 984,
+        "audit_side_requests": 7176,
+        "audit_terminal_predicates": 1157,
+        "checks": 501,
+        "confirmed": 2046,
+        "denied": 328,
+        "entered": 3613,
+        "interruptions": 3941,
+        "issued": 2128,
+        "model_calls": 4925,
+        "native_bytes": 44444,
+        "native_processes": 574,
+        "questions": 5904,
+        "receipt_once_bytes": 5904,
+        "requests": 8533,
+        "slots": 82,
+        "tasks": 738,
+        "worker_bytes": 23090
+      }
+    }
+  },
+  "training_mean32": {
+    "P3": {
+      "bytes": 58.96875,
+      "requests": 733.0,
+      "student": 74.15625,
+      "teacher": 7.84375,
+      "teacher_requests": 70.03125
+    },
+    "R9": {
+      "bytes": 46.0,
+      "requests": 733.0,
+      "student": 68.5625,
+      "teacher": 13.4375,
+      "teacher_requests": 120.21875
+    }
+  }
+}
