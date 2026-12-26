@@ -1,0 +1,92 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_research_peer_lookup_v1
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, scratch:mutbuf)
+  size:usize = buffer.len(input)
+  minimum:usize = const() {"value":$offset}
+  fits:bool = compare.ge(size,minimum)
+  branch fits header(input,output,size,minimum) invalid()
+block header(hi:readbuf,ho:mutbuf,hn:usize,hb:usize)
+  zero:usize = const() {"value":0}
+  four:usize = const() {"value":4}
+  magic:u64 = call(hi,zero,four) {"function":"hr_read"}
+  count:u64 = call(hi,four,four) {"function":"hr_read"}
+  signature:u64 = const() {"value":$tag}
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":65536}
+  format:bool = compare.eq(magic,signature)
+  positive:bool = compare.ge(count,one)
+  small:bool = compare.le(count,cap)
+  range:bool = bool.and(positive,small)
+  valid:bool = bool.and(format,range)
+  branch valid layout(hi,ho,hn,hb,count) invalid()
+block layout(li:readbuf,lo:mutbuf,ln:usize,lb:usize,lc:u64)
+  lines:usize = int.cast(lc) {"mode":"wrap"}
+  width:usize = const() {"value":4}
+  bytes:usize = int.mul.wrap(lines,width)
+  exact:usize = int.add.wrap(lb,bytes)
+  room:usize = buffer.len(lo)
+  shape:bool = compare.eq(ln,exact)
+  holds:bool = compare.ge(room,bytes)
+  ok:bool = bool.and(shape,holds)
+  branch ok verify(li,lo,ln,lb,lb) invalid()
+block verify(vi:readbuf,vo:mutbuf,vn:usize,vb:usize,vc:usize)
+  pair:usize = const() {"value":2}
+  second:usize = int.add.wrap(vc,pair)
+  hist:u64 = call(vi,vc,pair) {"function":"hr_read"}
+  peers:u64 = call(vi,second,pair) {"function":"hr_read"}
+  max_hist:u64 = const() {"value":58905}
+  max_total:u64 = const() {"value":48}
+  good_key:bool = compare.lt(hist,max_hist)
+  good_count:bool = compare.lt(peers,max_total)
+  good:bool = bool.and(good_key,good_count)
+  branch good next_scan(vi,vo,vn,vb,vc) invalid()
+block next_scan(ni:readbuf,no:mutbuf,nn:usize,nb:usize,nc:usize)
+  row:usize = const() {"value":4}
+  nv:usize = int.add.wrap(nc,row)
+  more:bool = compare.lt(nv,nn)
+  start:usize = const() {"value":0}
+  branch more verify(ni,no,nn,nb,nv) load(ni,no,nn,nb,start)
+block load(ai:readbuf,ao:mutbuf,an:usize,ac:usize,ad:usize)
+  half:usize = const() {"value":2}
+  apos:usize = int.add.wrap(ac,half)
+  key:u64 = call(ai,ac,half) {"function":"hr_read"}
+  needed:u64 = call(ai,apos,half) {"function":"hr_read"}
+  id:usize = int.cast(key) {"mode":"wrap"}
+  entry_size:usize = const() {"value":4}
+  index:usize = int.mul.wrap(entry_size,id)
+  head:usize = const() {"value":8}
+  addr:usize = int.add.wrap(head,index)
+  initial:u64 = call(ai,addr,entry_size) {"function":"hr_read"}
+  relative:usize = int.cast(initial) {"mode":"wrap"}
+  span:usize = int.mul.wrap(relative,entry_size)
+  area:usize = const() {"value":235628}
+  first:usize = int.add.wrap(area,span)
+  jump before(ai,ao,an,ac,ad,needed,first)
+block before(bi:readbuf,bo:mutbuf,bn:usize,bc:usize,bd:usize,bt:u64,bp:usize)
+  end:usize = const() {"value":$offset}
+  legal:bool = compare.lt(bp,end)
+  branch legal scan(bi,bo,bn,bc,bd,bt,bp) invalid()
+block scan(si:readbuf,so:mutbuf,sn:usize,sc:usize,sd:usize,st:u64,sp:usize)
+  segment:usize = const() {"value":4}
+  encoded:u64 = call(si,sp,segment) {"function":"hr_read"}
+  mask:u64 = const() {"value":63}
+  last:u64 = bit.and(encoded,mask)
+  match:bool = compare.ge(last,st)
+  advance:usize = int.add.wrap(sp,segment)
+  branch match emit(si,so,sn,sc,sd,encoded) before(si,so,sn,sc,sd,st,advance)
+block emit(ei:readbuf,eo:mutbuf,en:usize,ec:usize,ed:usize,ev:u64)
+  shift:u64 = const() {"value":6}
+  result:u64 = int.shr.checked(ev,shift)
+  store:u32 = call(eo,ed,result) {"function":"write32"}
+  stride:usize = const() {"value":4}
+  next:usize = int.add.wrap(ec,stride)
+  dest:usize = int.add.wrap(ed,stride)
+  complete:bool = compare.eq(next,en)
+  branch complete finish() load(ei,eo,en,next,dest)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+block invalid()
+  failure:u32 = const() {"value":100}
+  ret(failure)
+end
