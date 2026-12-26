@@ -126,7 +126,7 @@ def run(raw):
         for B in c.BUDGETS:
             mark=t.start()
             values=ceiling(model,Q(B),EPS)
-            timing[B]=t.elapsed(mark)
+            timing[str(B)]=t.elapsed(mark)
             upper[B]={}
             for repeats,value in values.items():
                 entry=selection["intervals"][str(repeats)]["budgets"][str(B)]
