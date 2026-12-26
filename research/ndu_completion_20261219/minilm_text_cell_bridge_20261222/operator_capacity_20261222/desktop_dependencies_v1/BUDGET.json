@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.minilm13.desktop-dependency-budget.v1",
+  "scope": "One source-frozen read-only observation; Root may dispatch exact REQUEST once. No migration or qualification run.",
+  "supervisor": {
+    "host": "desktop",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 0
+  },
+  "body": {
+    "work_seconds": 100,
+    "final_check_seconds": 115,
+    "stdin_bytes": 130288,
+    "stdin_read_requested_bytes": 130289,
+    "stdin_cap": 196608,
+    "returned_bytes_cap": 1073741824,
+    "requested_bytes_cap": 1073741824,
+    "read_calls_cap": 16384,
+    "read_chunk_max": 65536,
+    "open_attempts_cap": 16384,
+    "metadata_calls_cap": 32768,
+    "max_path_depth": 20,
+    "max_explicit_live_fds": 21,
+    "stdout_bytes_cap": 524288,
+    "filesystem_writes": 0,
+    "directory_enumerations": 0,
+    "subprocesses": 0,
+    "compiler_invocations": 0,
+    "model_invocations": 0,
+    "third_party_imports": 0,
+    "network_requests": 0
+  },
+  "full_hash_set": {
+    "original_compiler_objects": 97,
+    "original_compiler_bytes": 637943421,
+    "manifest_files": 5,
+    "manifest_bytes": 9485,
+    "additional_fixed_tools": 2,
+    "fixed_104_bytes": 649981930,
+    "source_and_cache_fingerprint_files": 12,
+    "total_files": 116,
+    "expected_total_bytes": 653517966,
+    "per_file_size_allowance": 1048576,
+    "maximum_sum_of_accepted_file_lengths": 775152782,
+    "whole_hashes": [
+      "sha256",
+      "Git blob SHA1"
+    ],
+    "original_metadata_equality_required": false
+  },
+  "metadata_only": {
+    "known_roots": 15,
+    "original_runtime_files": 182,
+    "original_model_files": 7,
+    "original_named_compiler_aliases": "Only aliases explicitly present in raw original profile",
+    "reported_package_paths": "At most 12 fixed package directory/__init__.py paths under the interpreter-reported purelib/platlib; no listing or package import"
+  },
+  "small_virtual_files": {
+    "meminfo_reads": 2,
+    "meminfo_each_returned_cap": 16384,
+    "cpuinfo_reads": 1,
+    "cpuinfo_returned_cap": 262144,
+    "cpu_flag_records_cap": 256,
+    "statvfs_calls": 2
+  },
+  "accounting_boundary": {
+    "arbitrary_short_reads": "Requested-byte and call hard caps always apply; bounded finite full traversal is not a proof it completes before caps on an arbitrary filesystem.",
+    "physical_io": "User read bytes, open/stat calls and hash work are not disk-sector/physical I/O measurements; cache/FS startup/runtime and supervisor logging are separate.",
+    "interpreter_startup": "The already-observed /usr/bin/python3 starts Python 3.12 in isolated/no-site/no-bytecode mode. Its startup/stdlib reads are outside body IO counters; this is not a numerical epoch.",
+    "stdout": "One JSON result, or a bounded failure summary if serialization exceeds 512 KiB. Root must require observation_complete=true, first_error=null, no close errors, whole output and H terminal/dual EOF; file content differences remain inventory outcomes.",
+    "metadata": "Complete content read + opened inode/fd/name stability + final metadata; not a global transaction or CAS. Missing path facts are time-local.",
+    "late_errors": "Explicit close errors and final deadline fail observation. Supervisor H120 remains final bound; no claimed recovery or retry."
+  },
+  "known_target_payloads": {
+    "checkout_files": 10505,
+    "checkout_bytes": 110829486,
+    "cache_files": 2268,
+    "cache_bytes": 343508292,
+    "loaded_venv_subset_files": 113,
+    "loaded_venv_subset_bytes": 82442254,
+    "model_files": 7,
+    "model_bytes": 23516451,
+    "private_subtotal": 560296483,
+    "qualification_source_files": 21,
+    "qualification_source_bytes": 2122447,
+    "with_qualification_sources": 562418930,
+    "meaning": "Known required bytes absent at the original private target paths, not minimal network transfer nor complete install/runtime closure. Other fixed base copies remain to be observed."
+  },
+  "unchanged_qualification_limits": {
+    "persistent_floor_bytes": 12884901888,
+    "preparation_floor_plus_512MiB": 13421772800,
+    "qualification_root_bytes_cap": 12884901888,
+    "aggregate_roots_bytes_cap": 21474836480,
+    "scientific_H_memory_max_bytes": 8589934592,
+    "original_scientific_operations": "8 pure Rust + 4 real ORT forwards + 1 ignored exact real Cell test"
+  },
+  "observed_capacity": {
+    "normal_ref": "7efcad398f461ee1e67bd0f25fcb97a0136276aa",
+    "desktop_persistent_available_bytes": 28804902912,
+    "root_plus_floor_24GiB": 25769803776,
+    "excess_over_24GiB": 3035099136,
+    "MemAvailable_before_bytes": 114468302848,
+    "resource_reservation": false,
+    "compile_peak_proven": false
+  }
+}
