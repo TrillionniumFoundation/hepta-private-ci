@@ -1,0 +1,193 @@
+--- a/materialize_observer_v4.py
++++ b/materialize_observer_v4.py
+@@ -1,25 +1,42 @@
+-"""Create only the frozen offline-install v4 source and exact approved authority."""
++"""Create only observer v4 sources/AUTH and the exact original install review sidecar."""
+ import sys, os, stat, time, json, hashlib
+ 
+-ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+-SOURCE_COMMIT = "6517df39b3cd36e9633bbcb901957e8f0990d7e4"
+-FREEZE_PIN = {"bytes": 2893, "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"}
+-TEMPLATE_PIN = {"bytes": 13672, "sha256": "fb1cc83645c04ae8379a12e2be3fe5e05b96f7da29f0ee6a3a46c21b9742f74b"}
+-PREVIOUS_AUTH_PIN = {"bytes": 9278, "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33"}
+-PYTHON_NAMES = {"run_minilm_continued.py", "deploy_network.py", "deploy_wheels.py",
+-                "deploy_support.py", "inspect_minilm_install.py", "byte_inputs.py",
+-                "owned_command.py"}
+-RECEIPT = "MATERIALIZATION_OFFLINE_INSTALL_SOURCE_v4.json"
+-OUTPUTS = {"install_v4", "venv_v1"}
++ROOT = "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4"
++SOURCE_COMMIT = "5197d81f35d2e8c68a3683b350eac77702c4a541"
++FREEZE_PIN = {"bytes": 2539, "sha256": "8eb6d07f1d1726bcfca75ceb92dd14295065ea1cdb68841baae6dca424fa80c0"}
++TEMPLATE_PIN = {"bytes": 11758, "sha256": "822f476e26129d8dc305167be4c2c895a74103ad1bf8ca16448a5fce2e04f379"}
++DEPLOYMENT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
++REVIEW_DIRECTORY = "transport_v4"
++REVIEW_NAME = "ROOT_REVIEW.json"
++REVIEW_PATH = DEPLOYMENT + "/" + REVIEW_DIRECTORY + "/" + REVIEW_NAME
++REVIEW_PIN = {"bytes": 5373, "sha256": "32b8dde8ae54f69548a88b6847ba027642ea694d3ab671b28df733aecf65cf6f"}
++REVIEW_PUBLICATION = "acba85e37d2cb8586640201db761d0da34d57a50"
++PRODUCER_AUTH_PIN = {"bytes": 14490, "sha256": "aa66f5613daf946ee175302ce340dd35cb08dff8e2cca41350e965431b3af195"}
++PYTHON_NAMES = {"observe_start.py", "run_observe.py", "observe_numeric.py",
++    "observe_runtime.py", "byte_inputs.py", "owned_command.py", "recovered_runtime.py",
++    "rescore_runtime.py", "bootstrap.py", "qualification/memory-cell-v6/v6/__init__.py",
++    "qualification/memory-cell-v6/v6/encoder.py",
++    "qualification/memory-cell-v6/v6/minilm_text_frontend.py",
++    "qualification/memory-cell-v6/v6/minilm_text_real_checks.py"}
++DIRECTORIES = ("source_v1", "transport_v1", "source_v1/qualification",
++               "source_v1/qualification/memory-cell-v6",
++               "source_v1/qualification/memory-cell-v6/v6",
++               "source_v1/qualification/memory-cell-v2")
++RECEIPT = "MATERIALIZATION_OBSERVER_SOURCE_v4.json"
++OUTPUTS = {"run_v1"}
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+ INITIAL, AFTER, CFG, CONFIG_PIN, ROOT_CREATED = {}, {}, {}, None, False
+-NEW_DIR_IDENTITIES = {}
++NEW_DIR_IDENTITIES, DIRECTORY_PREFIX, DIRECTORY_MEMBERS = {}, [], {}
++TREE_BEFORE, TREE_AFTER = {}, {}
++PRODUCER_BEFORE, PRODUCER_AFTER, REVIEW_BEFORE, REVIEW_AFTER = {}, {}, {}, {}
++PRODUCER_METADATA, REVIEW_METADATA_BEFORE, REVIEW_METADATA_AFTER = None, None, None
++PRODUCER_AUTH_BEFORE, PRODUCER_AUTH_AFTER = None, None
+ COMPILES = []
+ IO = {"read_requested": 0, "read_bytes": 0, "read_calls": 0,
+       "write_bytes": 0, "write_calls": 0, "opens": 0,
+-      "metadata_calls": 0, "directory_entries": 0, "fsync_calls": 0}
++      "metadata_calls": 0, "directory_entries": 0, "fsync_calls": 0, "mkdir_calls": 0}
+ FIRST = None
+ 
+ def need(ok, message):
+@@ -174,18 +191,151 @@
+     need(len(CLEANUP) == before_cleanup, "write_close_error:" + name)
+     row["complete"] = True
+ 
++def split_directory(path):
++    if "/" not in path:
++        return "root", path
++    return path.rsplit("/", 1)
++
++def create_directory(path):
++    tick()
++    need(path in DIRECTORIES and IO["mkdir_calls"] < 7, "fixed_directory_creation")
++    parent, name = split_directory(path)
++    row = {"path": path, "created": False, "opened": False, "complete": False}
++    DIRECTORY_PREFIX.append(row)
++    IO["mkdir_calls"] += 1
++    os.mkdir(name, 0o700, dir_fd=FD[parent])
++    row["created"] = True
++    fd = open_fd(path, name, os.O_RDONLY | os.O_DIRECTORY, directory=FD[parent])
++    row["opened"] = True
++    s = metadata(fd=fd)
++    need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid()
++         and stat.S_IMODE(s.st_mode) == 0o700
++         and stamp(metadata(directory=FD[parent], name=name)) == stamp(s),
++         "owned_new_directory:" + path)
++    NEW_DIR_IDENTITIES[path] = stamp(s)[:5]
++    row["complete"] = True
++
++def verify_new_tree():
++    result = {}
++    for path in DIRECTORIES:
++        parent, name = split_directory(path)
++        current = stamp(metadata(fd=FD[path]))
++        need(current == stamp(metadata(directory=FD[parent], name=name))
++             and current[:5] == NEW_DIR_IDENTITIES[path],
++             "fixed_new_directory_identity:" + path)
++        members = names(FD[path])
++        need(members == DIRECTORY_MEMBERS[path], "exact_new_directory_inventory:" + path)
++        result[path] = {"metadata": current, "members": sorted(members)}
++    return result
++
+ def verify_old_root(include_receipt=False):
+     global AFTER
+-    additions = {"source_v4", "transport_v4"} | ({RECEIPT} if include_receipt else set())
++    additions = {"source_v1", "transport_v1"} | ({RECEIPT} if include_receipt else set())
+     need(names(FD["root"]) == set(INITIAL) | additions, "only_fixed_root_additions")
+-    for name, expected in NEW_DIR_IDENTITIES.items():
+-        need(stamp(metadata(directory=FD["root"], name=name))[:5] == expected,
++    for name in ("source_v1", "transport_v1"):
++        need(stamp(metadata(directory=FD["root"], name=name))[:5] == NEW_DIR_IDENTITIES[name],
+              "new_directory_path_identity:" + name)
+     AFTER = {name: stamp(metadata(directory=FD["root"], name=name)) for name in sorted(INITIAL)}
+     need(AFTER == INITIAL, "old_top_level_metadata_unchanged")
+     need(stamp(metadata(fd=FD["root"])) ==
+          stamp(metadata(directory=FD["parent"], name=os.path.basename(ROOT))), "root_path_binding")
+ 
++def prepare_review_parent(parent):
++    global PRODUCER_BEFORE, REVIEW_BEFORE, PRODUCER_METADATA
++    global REVIEW_METADATA_BEFORE, PRODUCER_AUTH_BEFORE
++    need(os.path.dirname(DEPLOYMENT) == os.path.dirname(ROOT), "fixed_shared_cache_parent")
++    deployment = open_fd("deployment", os.path.basename(DEPLOYMENT),
++                         os.O_RDONLY | os.O_DIRECTORY, directory=parent)
++    s = metadata(fd=deployment)
++    need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid()
++         and stamp(s) == stamp(metadata(directory=parent, name=os.path.basename(DEPLOYMENT))),
++         "existing_owned_deployment_directory")
++    PRODUCER_METADATA = stamp(s)
++    PRODUCER_BEFORE = top_inventory(deployment)
++    need(REVIEW_DIRECTORY in PRODUCER_BEFORE, "original_transport_v4_must_exist")
++    review = open_fd("review_parent", REVIEW_DIRECTORY, os.O_RDONLY | os.O_DIRECTORY,
++                     directory=deployment)
++    s = metadata(fd=review)
++    need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid()
++         and stamp(s) == stamp(metadata(directory=deployment, name=REVIEW_DIRECTORY)),
++         "existing_owned_review_parent")
++    REVIEW_METADATA_BEFORE = stamp(s)
++    REVIEW_BEFORE = top_inventory(review)
++    need(len(REVIEW_BEFORE) <= 63 and REVIEW_NAME not in REVIEW_BEFORE
++         and "AUTH.install.json" in REVIEW_BEFORE, "new_sidecar_only_original_authority_present")
++    _, meta = read_file(review, "AUTH.install.json", PRODUCER_AUTH_PIN)
++    PRODUCER_AUTH_BEFORE = {"pin": PRODUCER_AUTH_PIN, "metadata": meta, "complete": True}
++
++
++def verify_review_parent(full=False):
++    global PRODUCER_AFTER, REVIEW_AFTER, REVIEW_METADATA_AFTER, PRODUCER_AUTH_AFTER
++    need(stamp(metadata(fd=FD["deployment"])) == PRODUCER_METADATA ==
++         stamp(metadata(directory=FD["parent"], name=os.path.basename(DEPLOYMENT))),
++         "unchanged_deployment_root_identity")
++    current = stamp(metadata(fd=FD["review_parent"]))
++    need(current == stamp(metadata(directory=FD["deployment"], name=REVIEW_DIRECTORY))
++         and current[:6] == REVIEW_METADATA_BEFORE[:6], "only_review_directory_content_change")
++    if full:
++        producer = top_inventory(FD["deployment"])
++        need(set(producer) == set(PRODUCER_BEFORE), "no_deployment_top_level_addition")
++        for name, before in PRODUCER_BEFORE.items():
++            need(producer[name][:6] == before[:6] if name == REVIEW_DIRECTORY
++                 else producer[name] == before, "original_deployment_top_level:" + name)
++        need(names(FD["review_parent"]) == set(REVIEW_BEFORE) | {REVIEW_NAME},
++             "only_one_review_sidecar_added")
++        original = {name: stamp(metadata(directory=FD["review_parent"], name=name))
++                    for name in sorted(REVIEW_BEFORE)}
++        need(original == REVIEW_BEFORE, "original_transport_members_unchanged")
++        _, meta = read_file(FD["review_parent"], "AUTH.install.json",
++                            PRODUCER_AUTH_PIN, PRODUCER_AUTH_BEFORE["metadata"])
++        PRODUCER_AUTH_AFTER = {"pin": PRODUCER_AUTH_PIN, "metadata": meta, "complete": True}
++        need(PRODUCER_AUTH_AFTER == PRODUCER_AUTH_BEFORE, "original_authority_full_first_last")
++        PRODUCER_AFTER, REVIEW_AFTER = producer, original
++        REVIEW_METADATA_AFTER = current
++    else:
++        need(REVIEW_METADATA_AFTER is not None and current == REVIEW_METADATA_AFTER,
++             "review_directory_unchanged_after_full_inventory")
++        for name, before in PRODUCER_AFTER.items():
++            need(stamp(metadata(directory=FD["deployment"], name=name)) == before,
++                 "late_deployment_metadata:" + name)
++        for name, before in REVIEW_AFTER.items():
++            need(stamp(metadata(directory=FD["review_parent"], name=name)) == before,
++                 "late_transport_metadata:" + name)
++    need(REVIEW_PATH in FINAL and stamp(metadata(directory=FD["review_parent"],
++         name=REVIEW_NAME)) == FINAL[REVIEW_PATH]["metadata"], "final_new_review_identity")
++
++
++def approved_authority(auth, template, review):
++    need(type(auth) is dict and type(template) is dict
++         and template["schema"] == "hepta.minilm.runtime-observation-authority.v4"
++         and template["approved"] is False
++         and template["deployment"]["accepted_by_Root"] is False
++         and review["schema"] == "hepta.root.actual-minilm-offline-install.v4"
++         and review["accepted"] is True, "original_template_and_actual_Root_review")
++    expected = parse(json.dumps(template, allow_nan=False).encode("utf-8"))
++    expected["approved"] = True
++    deployment = expected["deployment"]
++    deployment["accepted_by_Root"] = True
++    need(all(value is None for value in deployment["H"].values()),
++         "original_future_H_slots_only")
++    deployment["H"] = {key: review["H"][key] for key in deployment["H"]}

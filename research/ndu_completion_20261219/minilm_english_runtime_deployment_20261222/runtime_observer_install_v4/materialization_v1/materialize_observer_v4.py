@@ -478,3 +478,92 @@ def main():
         directory, name = row["directory"], row["name"]
         key = directory + "/" + name
         raw, meta = read_file(FD[directory], name, row["pin"], WRITES[key]["metadata"])
+        FINAL[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+        need(raw == values[key] and FINAL[key] == WRITES[key], "last_full_readback:" + key)
+    raw, meta = read_file(FD["review_parent"], REVIEW_NAME, REVIEW_PIN,
+                         WRITES[REVIEW_PATH]["metadata"])
+    FINAL[REVIEW_PATH] = {"pin": REVIEW_PIN, "metadata": meta, "complete": True}
+    need(raw == values[REVIEW_PATH] and FINAL[REVIEW_PATH] == WRITES[REVIEW_PATH],
+         "last_full_review_readback")
+    TREE_AFTER = verify_new_tree()
+    need(TREE_AFTER == TREE_BEFORE, "whole_new_tree_metadata_and_inventory_unchanged")
+    verify_review_parent(full=True)
+    verify_old_root()
+    sync(root)
+    sync(parent)
+    for directory in reversed(DIRECTORIES):
+        close(directory)
+    need(not CLEANUP, "materialization_close_error")
+
+
+try:
+    main()
+except BaseException as error:
+    remember(error)
+finally:
+    DEADLINE = START + 50
+    for key in list(FD):
+        if key not in ("root", "parent", "deployment", "review_parent"):
+            close(key)
+    if CLEANUP and FIRST is None:
+        remember(RuntimeError("materialization_cleanup_errors"))
+
+result = {"schema": "hepta.minilm.observer-source-materialization.v4",
+          "complete": FIRST is None and len(WRITES) == 19 and FINAL == WRITES
+              and TREE_AFTER == TREE_BEFORE and len(COMPILES) == 13
+              and all(row["complete"] for row in COMPILES) and not CLEANUP,
+          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v1",
+          "authority": ROOT + "/transport_v1/AUTH.observe.json", "config_pin": CONFIG_PIN,
+          "source_publication": CFG.get("source_publication"),
+          "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+          "old_top_level_before": INITIAL, "old_top_level_after": AFTER,
+          "new_directory_identities": NEW_DIR_IDENTITIES, "directory_prefix": DIRECTORY_PREFIX,
+          "source_tree_before": TREE_BEFORE, "source_tree_after": TREE_AFTER,
+          "compile_only": COMPILES,
+          "producer": {"root": DEPLOYMENT, "metadata": PRODUCER_METADATA,
+              "old_top_level_before": PRODUCER_BEFORE, "old_top_level_after": PRODUCER_AFTER,
+              "review_parent_before": REVIEW_METADATA_BEFORE,
+              "review_parent_after": REVIEW_METADATA_AFTER,
+              "old_transport_members_before": REVIEW_BEFORE,
+              "old_transport_members_after": REVIEW_AFTER,
+              "authority_before": PRODUCER_AUTH_BEFORE, "authority_after": PRODUCER_AUTH_AFTER},
+          "review_copy": {"path": REVIEW_PATH, "pin": REVIEW_PIN,
+              "original_publication": REVIEW_PUBLICATION, "create_only": True,
+              "old_install_output_manifest_changed": False},
+          "new_files": WRITES, "final_readback": FINAL, "written_prefix": list(WRITE_PREFIX),
+          "first_error": FIRST, "cleanup_errors": list(CLEANUP), "IO_before_receipt": dict(IO),
+          "old_files_opened_for_write": 0, "candidate_imports": 0, "candidate_exec": 0,
+          "network_calls": 0, "subprocesses": 0, "model_calls": 0,
+          "runner_outputs_created": 0, "installed_environment_writes": 0}
+receipt_pin, receipt_error, final_inventory_complete = None, None, False
+try:
+    need("root" in FD, "root_descriptor_for_failure_receipt")
+    raw = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+    need(len(raw) <= 65536, "bounded_materialization_receipt")
+    write_new(FD["root"], RECEIPT, raw, RECEIPT)
+    returned, _ = read_file(FD["root"], RECEIPT, pin(raw))
+    need(returned == raw, "receipt_full_readback")
+    receipt_pin = pin(raw)
+    sync(FD["root"])
+    if result["complete"]:
+        verify_old_root(include_receipt=True)
+        verify_review_parent(full=False)
+        final_inventory_complete = True
+except BaseException as error:
+    receipt_error = {"type": type(error).__name__, "message": str(error)}
+    remember(error)
+finally:
+    for key in list(FD):
+        close(key)
+    if CLEANUP and FIRST is None:
+        remember(RuntimeError("late_materialization_cleanup_errors"))
+ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+summary = {"schema": "hepta.minilm.observer-materialization-summary.v4", "complete": ok,
+           "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+           "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+           "final_inventory_complete": final_inventory_complete, "IO": IO,
+           "written_prefix": WRITE_PREFIX, "compile_only": COMPILES,
+           "review_copy": {"path": REVIEW_PATH, "pin": REVIEW_PIN},
+           "elapsed_seconds": time.monotonic() - START}
+print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+sys.exit(0 if ok else 1)
