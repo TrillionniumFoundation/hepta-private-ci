@@ -156,6 +156,7 @@ pub(crate) fn start_streaming_output(process: &UnifiedExecProcess, context: &Uni
 /// Observe command completion or failure and emit one canonical completed item.
 /// Only a known exit can also produce the legacy ExecCommandEnd event; an
 /// unconfirmed operation failure does not release the retained process owner.
+/// The initial caller can await this task when it observes exit before yielding.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn spawn_exit_watcher(
     process: Arc<UnifiedExecProcess>,
@@ -170,7 +171,7 @@ pub(crate) fn spawn_exit_watcher(
     started_at: Instant,
     network_denial_monitor: Option<tokio::task::JoinHandle<()>>,
     plugin_metrics_sidecar: Option<SharedPluginMetricsSidecar>,
-) {
+) -> tokio::task::JoinHandle<()> {
     let exit_token = process.cancellation_token();
     let output_drained = process.output_drained_notify();
     let interaction_lock = process.interaction_lock();
@@ -239,7 +240,7 @@ pub(crate) fn spawn_exit_watcher(
             )
             .await;
         }
-    });
+    })
 }
 
 impl<const MAX_BYTES: usize> Buffer<MAX_BYTES> {

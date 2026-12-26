@@ -258,6 +258,7 @@ struct PreparedProcessHandles {
 struct InitialExecCommandGuard {
     active: Option<Arc<AtomicBool>>,
     metrics_sidecar: Option<PluginMetricsSidecar>,
+    exit_watcher: Option<tokio::task::JoinHandle<()>>,
 }
 
 impl InitialExecCommandGuard {
@@ -572,7 +573,7 @@ impl UnifiedExecProcessManager {
         let process_started_alive = !process.has_exited() && process.exit_code().is_none();
         let mut initial_exec_command_guard = if process_started_alive {
             let initial_exec_command_active = Arc::new(AtomicBool::new(true));
-            self.store_process(
+            let exit_watcher = self.store_process(
                 Arc::clone(&process),
                 context,
                 &request.command,
@@ -592,11 +593,13 @@ impl UnifiedExecProcessManager {
             InitialExecCommandGuard {
                 active: Some(initial_exec_command_active),
                 metrics_sidecar: None,
+                exit_watcher: Some(exit_watcher),
             }
         } else {
             InitialExecCommandGuard {
                 active: None,
                 metrics_sidecar,
+                exit_watcher: None,
             }
         };
 
@@ -712,6 +715,16 @@ impl UnifiedExecProcessManager {
                         &context.call_id,
                     )
                     .await;
+                    // This call will return a final tool response, so its canonical
+                    // completion must be queued before the model can finish the turn.
+                    // The original watcher still owns output draining and classification.
+                    if let Some(exit_watcher) = initial_exec_command_guard.exit_watcher.take() {
+                        exit_watcher.await.map_err(|err| {
+                            UnifiedExecError::process_failed(format!(
+                                "process completion task failed: {err}"
+                            ))
+                        })?;
+                    }
                     (None, exit_code)
                 }
                 ProcessStatus::Unknown => {
@@ -1054,7 +1067,7 @@ impl UnifiedExecProcessManager {
         metrics_sidecar: Option<PluginMetricsSidecar>,
         transcript: Arc<tokio::sync::Mutex<HeadTailBuffer>>,
         initial_exec_command_active: Arc<AtomicBool>,
-    ) {
+    ) -> tokio::task::JoinHandle<()> {
         let plugin_metrics_sidecar =
             metrics_sidecar.map(|sidecar| Arc::new(std::sync::Mutex::new(Some(sidecar))));
         let entry = ProcessEntry {
@@ -1096,7 +1109,7 @@ impl UnifiedExecProcessManager {
             started_at,
             network_denial_monitor,
             plugin_metrics_sidecar,
-        );
+        )
     }
 
     #[allow(clippy::too_many_arguments)]
