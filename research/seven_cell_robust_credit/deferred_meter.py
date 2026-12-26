@@ -14,7 +14,7 @@ from intent_load import STRICT,controller,usage
 TEST = "learning_fit::cache::calendar_refresh_with_external_questions"
 
 
-def measure(binary,archive,native,mode,strict):
+def measure(binary,archive,native,mode,strict,probe=None):
     require(mode in ("clock","value"),"assignment")
     image = sha256(binary.read_bytes()).hexdigest()
     expected = (HERE/f"deferred_{mode}.json").read_bytes()
@@ -22,6 +22,8 @@ def measure(binary,archive,native,mode,strict):
         state = controller()
         if strict:
             require(all(state[k]==v for k,v in STRICT.items()) and len(os.sched_getaffinity(0))==1,"quota")
+        if probe is not None:
+            probe()
         return state
     initial = snapshot()
     results = []

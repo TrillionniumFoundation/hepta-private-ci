@@ -21,13 +21,13 @@ def stamp():
     return [wall,state["cpu"]["usage_usec"]]
 
 
-def observer(archive,sensor,address,mode):
+def observer(archive,sensor,address,mode,clock=stamp):
     rows = assign(archive,sensor,mode)
     entries = []
     code, = [c for c in serve.__code__.co_consts if getattr(c,"co_name",None)=="send"]
     def boundary(frame,event,arg):
         if event=="call" and frame.f_code is code:
-            entries.append(stamp())
+            entries.append(clock())
     sys.setprofile(boundary)
     try:
         result = serve(address,rows)
@@ -42,23 +42,23 @@ def observer(archive,sensor,address,mode):
     print(json.dumps([sha256(raw).hexdigest(),entries]))
 
 
-def profile(binary,archive,native,mode):
+def profile(binary,archive,native,mode,clock=stamp,program=__file__):
     begin,end = [],[]
     fingerprint = sha256(binary.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory(prefix="pt-") as root:
         addr = Path(root)/"p"
         env = dict(os.environ,TMPDIR=root,RUST_MIN_STACK="8388608",HEPTA_TEST_CACHE_SOCKET=str(addr),
                    HEPTA_TEST_CACHE_DEFERRED="1")
-        proc = subprocess.Popen([sys.executable,"-B","-S",__file__,"observer",archive,native,addr,mode],
+        proc = subprocess.Popen([sys.executable,"-B","-S",program,"observer",archive,native,addr,mode],
                                 stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env)
         try:
             require(proc.stderr.readline()==b"ready\n","observer")
             for i in range(8):
                 env["HEPTA_TEST_CACHE_SLOT"] = str(i)
-                begin.append(stamp())
+                begin.append(clock())
                 p = subprocess.run([binary,"--ignored","--exact",TEST,"--test-threads=1"],
                                    capture_output=True,env=env,timeout=150)
-                end.append(stamp())
+                end.append(clock())
                 require(p.returncode==0 and b"1 passed" in p.stdout,f"slot {i} exit {p.returncode}")
             data,err = proc.communicate(timeout=15)
             require(proc.returncode==0 and not err,"observer exit")
@@ -79,7 +79,7 @@ def profile(binary,archive,native,mode):
     for i in range(8):
         t = [begin[i]]+events[i*19:(i+1)*19]+[end[i]]
         d = [subtract(b,a) for a,b in zip(t,t[1:])]
-        require(all(x>=0 and y>=0 for x,y in d),"monotonic")
+        require(all(x>=0 and y>=0 for x,y,*_ in d),"monotonic")
         slots.append(d)
         for name,(l,r) in blocks.items():
             for j in range(2):
