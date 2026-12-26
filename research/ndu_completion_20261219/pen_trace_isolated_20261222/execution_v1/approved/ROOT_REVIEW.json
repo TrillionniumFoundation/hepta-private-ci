@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.pen-trace.root-execution-approval.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_publication": "3974ff942533e8f138482fa8d78a25db2a10e3ac",
+  "source_index": "73f4fd1e10ebc0a03f82d3335f80881612b79c96",
+  "source_freeze": {
+    "bytes": 10450,
+    "sha256": "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11"
+  },
+  "approved_AUTH": {
+    "bytes": 2008,
+    "sha256": "12d4aedf627b545d7b73d6d710fed46fc208e9206de096930ae3883bc43e485a"
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1/run_pen_trace.py",
+      "--source-freeze-sha256",
+      "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11",
+      "--authority-sha256",
+      "12d4aedf627b545d7b73d6d710fed46fc208e9206de096930ae3883bc43e485a"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-trace-isolated-282018167c22-v1"
+  },
+  "scope": "One actual isolated compile, one list and three exact Rust cases using the original command Owner",
+  "authorization": "User authorized continuous research, experiments, fixes and automatic GitHub pushes; Colab/Kaggle authentication unavailable in retained original-provider checks",
+  "source_review": {
+    "whole_native_source_files": 9,
+    "whole_native_source_bytes": 2134230,
+    "rust_sources": {
+      "source_files": 178,
+      "source_bytes": 1930018,
+      "source_binding_digest": "eda5dbd7dcb29edf730d0ce2e6fe48331cfb2848a2f24ae9f26e04a4e87fab82",
+      "all_whole_sources_match": true
+    },
+    "bundles": 4,
+    "python_delta": [
+      {
+        "source": "run_pen_trace.py",
+        "parent": "run_golden_rust2.py",
+        "hunks": 12,
+        "additions": 37,
+        "deletions": 61,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "source": "pen_prepare.py",
+        "parent": "golden_prepare.py",
+        "hunks": 5,
+        "additions": 57,
+        "deletions": 36,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "source": "pen_checks.py",
+        "parent": "golden_checks.py",
+        "hunks": 7,
+        "additions": 113,
+        "deletions": 21,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "Root_full_read": [
+      "Three Python candidates",
+      "Entire exact predecessor delta",
+      "Protocol, budget, freeze, materialization map, authority and request",
+      "Rust trace implementation and exact tests in the preceding package"
+    ],
+    "peer_manifest": "5f250b9757760b58f692713233cc5931549b2c97",
+    "original_Owner_unchanged": true
+  },
+  "scope_unchanged_except_two_authority_fields": true,
+  "materialization": "Original H file-editor create-only calls for nine source files plus approved authority; full immutable-version readback before execution",
+  "actual_H": null,
+  "actual_compilation": null,
+  "actual_cases": null,
+  "physical_cost_or_quality_claim": null
+}

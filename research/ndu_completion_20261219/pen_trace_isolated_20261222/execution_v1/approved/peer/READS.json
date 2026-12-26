@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.pen-trace.runner-peer-reads.v1",
+  "scope": "static source only; no execution",
+  "objects": [
+    {
+      "name": "run_golden_rust2.py",
+      "blob": "779733b8879c9d71b17a6c50e1fa7daf0e713981",
+      "bytes": 21961,
+      "sha256": "2fbc9700eec74b435c1c8d2123a656cd530f5a3c542e78744011903bc631af19",
+      "lines": 401,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "golden_prepare.py",
+      "blob": "6ac53d335cae03966a9ac1530948f194fb81fe24",
+      "bytes": 10515,
+      "sha256": "c692421d1a829fa34de357531d2e6fe5042f6b79ec4fb2b5b4d36965f04fc1cf",
+      "lines": 204,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "golden_checks.py",
+      "blob": "bdb0d3eb2f724bcbd1a9987016e80dc6c8af2b73",
+      "bytes": 8312,
+      "sha256": "80f1008232db2cad87627070b6039af1c4d5c3c3c03d81967494e537a604af75",
+      "lines": 164,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "run_pen_trace.py",
+      "blob": "45228897b1d708385d473528ed3279152293247e",
+      "bytes": 20369,
+      "sha256": "5e897d287c7dc078252eb8a9c2914abd12b7e0611173780100989e543cdf5ebc",
+      "lines": 377,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "pen_prepare.py",
+      "blob": "af878bd006e01a790fe0f2dc8caefb1686f50707",
+      "bytes": 11856,
+      "sha256": "aca70fba2bd93a4bffb42f76473c43c0b1511b0f177fdd73897dc68f59df9d17",
+      "lines": 225,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "pen_checks.py",
+      "blob": "22927fe55caa56879e7c6d46f45b7271e323d492",
+      "bytes": 13476,
+      "sha256": "6f97096a5e8300ece382f79445d29d6d02c59cbad687d45ea9781e5c5c9c2312",
+      "lines": 256,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "PEN_PLAN.json",
+      "blob": "0d6ff495dcd11e781a608f3a467ed1be113fdcae",
+      "bytes": 60658,
+      "sha256": "d3d15cd79cecb22bb70aa62dd35de6e32926500b78387868d6b8dea8bc46ecb1",
+      "lines": 1431,
+      "complete_second_read_equal": true
+    },
+    {
+      "name": "PEN_SUCCESSOR.patch",
+      "blob": "ebea230507a9cd2b7175d0f8e1e581f51e64e0ef",
+      "bytes": 32530,
+      "sha256": "ba810e43e44f6a139ea610fe49b6ceca39d052430f2d0e94410c6c7b16cad97b",
+      "lines": 551,
+      "complete_second_read_equal": true
+    }
+  ],
+  "patch": [
+    {
+      "parent": "run_golden_rust2.py",
+      "next": "run_pen_trace.py",
+      "hunks": 12,
+      "added": 37,
+      "removed": 61,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "parent": "golden_prepare.py",
+      "next": "pen_prepare.py",
+      "hunks": 5,
+      "added": 57,
+      "removed": 36,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "parent": "golden_checks.py",
+      "next": "pen_checks.py",
+      "hunks": 7,
+      "added": 113,
+      "removed": 21,
+      "forward": true,
+      "reverse": true
+    }
+  ]
+}
