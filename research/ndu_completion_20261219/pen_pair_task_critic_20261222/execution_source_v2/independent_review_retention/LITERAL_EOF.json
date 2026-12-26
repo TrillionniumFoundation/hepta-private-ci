@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.pen-pair.retention.peer-literal-EOF-addendum.v1",
+  "parent_review_index": "7670627742680b32674a541ef51416881adcb56e",
+  "candidate_index": "cd87f3e368fb92c443aeaf2ee7159ffe3fbccc1c",
+  "patch": {
+    "blob_sha": "d30cc593486cd905a60600e0fea4c6017d8c2149",
+    "bytes": 27993,
+    "sha256": "1a5d3f0aa869e5d647b1ff02065f32fcf82e069323c6a9103240e610ccc78207",
+    "lines": 476
+  },
+  "statement": "Additional strict byte reconstruction: every source line carries its actual LF bit; the unified diff EOF marker changes that bit on its preceding row. No source normalization, no insertion/removal outside the patch. All ten forward outputs equal frozen new strings and reverse outputs equal frozen parent strings.",
+  "io_contract": {
+    "old": {
+      "bytes": 6478,
+      "sha256": "772511ee94f724dc3c3cdb6dc099165faf9b4fe5fca0a13aaac19bfb7df3bfb0",
+      "lines": 49
+    },
+    "new": {
+      "bytes": 8949,
+      "sha256": "3724bba0c6782b5e5bc3fcfb1dde5b9e4d7ad2a84a20a80ce01c451623238cff",
+      "lines": 60
+    },
+    "marker_line": 466
+  },
+  "checks": [
+    {
+      "name": "EXECUTION_PLAN.json",
+      "hunks": 4,
+      "added": 46,
+      "removed": 7,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "hunks": 1,
+      "added": 6,
+      "removed": 6,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "hunks": 4,
+      "added": 12,
+      "removed": 12,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "AUTH_build.template.json",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "AUTH_data.template.json",
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "AUTH_science.template.json",
+      "hunks": 2,
+      "added": 2,
+      "removed": 2,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "REQUESTS.template.json",
+      "hunks": 10,
+      "added": 19,
+      "removed": 19,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "ARTIFACT_INTERFACE.json",
+      "hunks": 2,
+      "added": 25,
+      "removed": 2,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "BUDGET_DELTA.json",
+      "hunks": 1,
+      "added": 74,
+      "removed": 1,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": true,
+      "new_final_newline": true,
+      "normalization": false
+    },
+    {
+      "name": "IO_CONTRACT_ZH.md",
+      "hunks": 2,
+      "added": 13,
+      "removed": 2,
+      "forward_literal_equal": true,
+      "reverse_literal_equal": true,
+      "old_final_newline": false,
+      "new_final_newline": true,
+      "normalization": false
+    }
+  ],
+  "reproducible_static_patch_helper": "function exactEOF(src,patch,reverse=false){\nconst input=(src.match(/[^\\n]*\\n|[^\\n]+$/g)||[]).map(x=>({s:x.endsWith(\"\\n\")?x.slice(0,-1):x,lf:x.endsWith(\"\\n\")}));\nconst p=patch.split(\"\\n\");if(p[p.length-1]===\"\")p.pop();if(!p[0]?.startsWith(\"--- \")||!p[1]?.startsWith(\"+++ \"))throw Error(\"file headers\");\nlet i=2,cur=0,out=[],hunks=0,adds=0,dels=0;\nwhile(i<p.length){const m=/^@@ -(\\d+),(\\d+) \\+(\\d+),(\\d+) @@$/.exec(p[i++]);if(!m)throw Error(\"hunk header\");\nconst start=Number(reverse?m[3]:m[1]),oldCount=Number(reverse?m[4]:m[2]),newCount=Number(reverse?m[2]:m[4]),at=start-(oldCount?1:0);\nif(at<cur||at>input.length)throw Error(\"overlap\");out.push(...input.slice(cur,at));cur=at;\nconst rows=[];while(i<p.length&&!p[i].startsWith(\"@@ \")){const l=p[i++];if(l===\"\\\\ No newline at end of file\"){if(!rows.length||rows[rows.length-1].lf===false)throw Error(\"EOF marker\");rows[rows.length-1].lf=false;continue;}if(![\" \",\"+\",\"-\"].includes(l[0]))throw Error(\"row\");const raw=l[0],kind=reverse?(raw===\"+\"?\"-\":raw===\"-\"?\"+\":raw):raw;rows.push({k:kind,s:l.slice(1),lf:true});if(raw===\"+\")adds++;if(raw===\"-\")dels++;}\nlet oldN=0,newN=0;for(const r of rows){if(r.k!==\"+\"){const a=input[cur++];if(!a||a.s!==r.s||a.lf!==r.lf)throw Error(\"literal context / EOF at \"+cur);oldN++;}if(r.k!==\"-\"){out.push({s:r.s,lf:r.lf});newN++;}}\nif(oldN!==oldCount||newN!==newCount)throw Error(\"hunk counts\");hunks++;}\nout.push(...input.slice(cur));return{value:out.map(x=>x.s+(x.lf?\"\\n\":\"\")).join(\"\"),hunks,adds,dels};}",
+  "execution": {
+    "static_text_reconstruction": true,
+    "candidate": false,
+    "model": false,
+    "H": false,
+    "host": false,
+    "refs": false
+  }
+}
