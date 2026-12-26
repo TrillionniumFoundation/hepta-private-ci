@@ -1,0 +1,155 @@
+fn is_finite64(word:u64) -> (bool) effects(trap) entry(entry)
+block entry(word:u64)
+  shift:u64 = const() {"value":52}
+  shifted:u64 = int.shr.checked(word,shift)
+  mask:u64 = const() {"value":2047}
+  field:u64 = bit.and(shifted,mask)
+  finite:bool = compare.ne(field,mask)
+  ret(finite)
+end
+fn score_at(src:readbuf,idx:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(src:readbuf,idx:usize)
+  three:usize = const() {"value":3}
+  state:usize = int.div.checked(idx,three)
+  row:usize = int.rem.checked(idx,three)
+  shared:usize = const() {"value":1272}
+  stride:usize = const() {"value":448}
+  size:usize = const() {"value":424}
+  width:usize = const() {"value":8}
+  ws:usize = int.mul.checked(row,size)
+  sb:usize = int.mul.checked(state,stride)
+  xs:usize = int.add.checked(sb,shared)
+  pb:usize = int.add.checked(xs,size)
+  col:usize = int.mul.checked(row,width)
+  ps:usize = int.add.checked(pb,col)
+  first:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump loop(src,ws,xs,ps,first,zero)
+block loop(input:readbuf,w:usize,x:usize,p:usize,k:usize,acc:u64)
+  endx:usize = const() {"value":424}
+  more:bool = compare.lt(k,endx)
+  branch more term(input,w,x,p,k,acc) finish(input,p,acc)
+block term(r:readbuf,wi:usize,xi:usize,pi:usize,ki:usize,total:u64)
+  wa:usize = int.add.checked(wi,ki)
+  xa:usize = int.add.checked(xi,ki)
+  a:u64 = call(r,wa) {"function":"load_word64"}
+  b:u64 = call(r,xa) {"function":"load_word64"}
+  product:u64 = call(a,b) {"function":"f64_mul_word"}
+  good:bool = call(product) {"function":"is_finite64"}
+  branch good add(r,wi,xi,pi,ki,total,product) fault(product)
+block add(s:readbuf,ww:usize,xx:usize,pp:usize,kk:usize,t:u64,y:u64)
+  value:u64 = call(t,y) {"function":"f64_add_word"}
+  ok:bool = call(value) {"function":"is_finite64"}
+  eight:usize = const() {"value":8}
+  next:usize = int.add.checked(kk,eight)
+  branch ok loop(s,ww,xx,pp,next,value) fault(value)
+block finish(buf:readbuf,pos:usize,scalar:u64)
+  parent:u64 = call(buf,pos) {"function":"load_word64"}
+  answer:u64 = call(parent,scalar) {"function":"f64_add_word"}
+  ret(answer)
+block fault(code:u64)
+  ret(code)
+end
+fn head159_batch(src:readbuf,dst:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf)
+  insize:usize = buffer.len(src)
+  outsize:usize = buffer.len(dst)
+  stride:usize = const() {"value":24}
+  rows:usize = int.div.checked(outsize,stride)
+  exact:usize = int.mul.checked(rows,stride)
+  match:bool = compare.eq(exact,outsize)
+  first:usize = const() {"value":0}
+  positive:bool = compare.gt(rows,first)
+  cap:usize = const() {"value":64}
+  bounded:bool = compare.le(rows,cap)
+  ok:bool = bool.and(positive,bounded)
+  valid:bool = bool.and(ok,match)
+  branch valid shape(src,dst,insize,rows) extent()
+block shape(a:readbuf,b:mutbuf,length:usize,n:usize)
+  common:usize = const() {"value":1272}
+  delta:usize = const() {"value":448}
+  payload:usize = int.mul.checked(n,delta)
+  expected:usize = int.add.checked(common,payload)
+  same:bool = compare.eq(length,expected)
+  three:usize = const() {"value":3}
+  scores:usize = int.mul.checked(n,three)
+  start:usize = const() {"value":0}
+  branch same check(a,b,scores,start) extent()
+block check(ci:readbuf,co:mutbuf,cn:usize,cj:usize)
+  checked:u64 = call(ci,cj) {"function":"score_at"}
+  good:bool = call(checked) {"function":"is_finite64"}
+  branch good advance(ci,co,cn,cj) failed(checked)
+block advance(ai:readbuf,ao:mutbuf,an:usize,aj:usize)
+  one:usize = const() {"value":1}
+  plus:usize = int.add.checked(aj,one)
+  more:bool = compare.lt(plus,an)
+  zero:usize = const() {"value":0}
+  branch more check(ai,ao,an,plus) emit(ai,ao,an,zero)
+block emit(ei:readbuf,eo:mutbuf,en:usize,ej:usize)
+  word:u64 = call(ei,ej) {"function":"score_at"}
+  width:usize = const() {"value":8}
+  offset:usize = int.mul.checked(ej,width)
+  shift0:u64 = const() {"value":0}
+  part0:u64 = int.shr.checked(word,shift0)
+  byte0:u8 = int.cast(part0) {"mode":"wrap"}
+  index0:usize = const() {"value":0}
+  addr0:usize = int.add.checked(offset,index0)
+  _ = buffer.store(eo,addr0,byte0)
+  shift1:u64 = const() {"value":8}
+  part1:u64 = int.shr.checked(word,shift1)
+  byte1:u8 = int.cast(part1) {"mode":"wrap"}
+  index1:usize = const() {"value":1}
+  addr1:usize = int.add.checked(offset,index1)
+  _ = buffer.store(eo,addr1,byte1)
+  shift2:u64 = const() {"value":16}
+  part2:u64 = int.shr.checked(word,shift2)
+  byte2:u8 = int.cast(part2) {"mode":"wrap"}
+  index2:usize = const() {"value":2}
+  addr2:usize = int.add.checked(offset,index2)
+  _ = buffer.store(eo,addr2,byte2)
+  shift3:u64 = const() {"value":24}
+  part3:u64 = int.shr.checked(word,shift3)
+  byte3:u8 = int.cast(part3) {"mode":"wrap"}
+  index3:usize = const() {"value":3}
+  addr3:usize = int.add.checked(offset,index3)
+  _ = buffer.store(eo,addr3,byte3)
+  shift4:u64 = const() {"value":32}
+  part4:u64 = int.shr.checked(word,shift4)
+  byte4:u8 = int.cast(part4) {"mode":"wrap"}
+  index4:usize = const() {"value":4}
+  addr4:usize = int.add.checked(offset,index4)
+  _ = buffer.store(eo,addr4,byte4)
+  shift5:u64 = const() {"value":40}
+  part5:u64 = int.shr.checked(word,shift5)
+  byte5:u8 = int.cast(part5) {"mode":"wrap"}
+  index5:usize = const() {"value":5}
+  addr5:usize = int.add.checked(offset,index5)
+  _ = buffer.store(eo,addr5,byte5)
+  shift6:u64 = const() {"value":48}
+  part6:u64 = int.shr.checked(word,shift6)
+  byte6:u8 = int.cast(part6) {"mode":"wrap"}
+  index6:usize = const() {"value":6}
+  addr6:usize = int.add.checked(offset,index6)
+  _ = buffer.store(eo,addr6,byte6)
+  shift7:u64 = const() {"value":56}
+  part7:u64 = int.shr.checked(word,shift7)
+  byte7:u8 = int.cast(part7) {"mode":"wrap"}
+  index7:usize = const() {"value":7}
+  addr7:usize = int.add.checked(offset,index7)
+  _ = buffer.store(eo,addr7,byte7)
+  unit:usize = const() {"value":1}
+  nxt:usize = int.add.checked(ej,unit)
+  again:bool = compare.lt(nxt,en)
+  branch again emit(ei,eo,en,nxt) done()
+block done()
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block failed(code:u64)
+  mask:u64 = const() {"value":3}
+  low:u64 = bit.and(code,mask)
+  status:u32 = int.cast(low) {"mode":"checked"}
+  ret(status)
+block extent()
+  bad:u32 = const() {"value":3}
+  ret(bad)
+end
