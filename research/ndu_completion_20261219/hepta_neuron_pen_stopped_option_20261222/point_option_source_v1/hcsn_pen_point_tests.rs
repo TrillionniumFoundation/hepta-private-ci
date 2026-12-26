@@ -153,3 +153,91 @@ fn point_early_emit_retains_prefix_and_stops_work() -> Result<(), Box<dyn Error>
 #[test]
 fn point_budget_rejections_and_failed_head_preserve_account() -> Result<(), Box<dyn Error>> {
     let model = load()?;
+    let points = fixed_rows()?[0].1;
+    assert_eq!(model.start_point_session_v1(&[0; 15],
+        HcsnPenPointWorkV1::full_pass_limit()).err(),
+        Some(HcsnPenPointErrorV1::Native(HcsnPenPhaseErrorV1::InputLength)));
+    assert_eq!(model.start_point_session_v1(&[101; 16],
+        HcsnPenPointWorkV1::full_pass_limit()).err(),
+        Some(HcsnPenPointErrorV1::Native(HcsnPenPhaseErrorV1::Coordinate)));
+    assert_eq!(model.start_point_session_v1(&points,
+        HcsnPenPointWorkV1::default()).err(), Some(HcsnPenPointErrorV1::OperationBudget));
+
+    let only_emit = HcsnPenPointWorkV1 {
+        units: [0,1,0,0,0,0,0,0,0,480,24,0,0,0,0],
+    };
+    let mut first = model.start_point_session_v1(&points, only_emit)?;
+    let before = first.view();
+    assert_eq!(first.refine(), Err(HcsnPenPointErrorV1::OperationBudget));
+    assert_eq!(first.view(), before);
+    first.emit()?;
+    assert_eq!(first.view().used.units[9], 480);
+    assert_eq!(first.view().used, expected_work(0, 0, true));
+
+    let one_point = HcsnPenPointWorkV1 {
+        units: [2,1,24,48,48,24,24,24,24,480,24,24,24,1,96],
+    };
+    let mut second = model.start_point_session_v1(&points, one_point)?;
+    second.refine()?;
+    let before = second.view();
+    assert_eq!(second.refine(), Err(HcsnPenPointErrorV1::OperationBudget));
+    assert_eq!(second.view(), before);
+    let mut changed_observation = before.clone();
+    changed_observation.completed_points = 7;
+    changed_observation.remaining = HcsnPenPointWorkV1::full_pass_limit();
+    assert_ne!(changed_observation, second.view());
+    second.emit()?;
+    assert_eq!(second.view().used.units[13], 1);
+    assert_eq!(second.view().used.units[9], 480);
+    assert_eq!(second.view().used, expected_work(1, second.view().spike_count, true));
+
+    // Original head-only finite-weight overflow mutation, with a distinct model pin.
+    let mut bytes = MODEL.to_vec();
+    let head = 4 + 2050 + 48 + 24 + 48;
+    for field in head..head + 48 {
+        bytes[8 + 4 * field..12 + 4 * field].copy_from_slice(&f32::MAX.to_le_bytes());
+    }
+    let head_pin = Digest32::of_bytes(&bytes);
+    assert_eq!(head_pin, "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1".parse::<Digest32>()?);
+    let bad = HcsnPenPhaseV1::load(&bytes, head_pin)?;
+    let mut failed = bad.start_point_session_v1(&[0; 16], HcsnPenPointWorkV1::full_pass_limit())?;
+    for _ in 0..8 { failed.refine()?; }
+    assert_eq!(failed.emit().err(),
+        Some(HcsnPenPointErrorV1::Native(HcsnPenPhaseErrorV1::Arithmetic)));
+    let closed = failed.view();
+    assert_eq!(closed.mode, HcsnPenPointModeV1::Failed);
+    assert_eq!(closed.stage, HcsnPenPointStageV1::Readout);
+    assert_eq!(closed.completed_points, 8);
+    assert_eq!(closed.used.units[9], 480);
+    assert_eq!(closed.used.units[14], 768);
+    assert_eq!(closed.used, expected_work(8, closed.spike_count, true));
+    assert!(closed.attempted_logits.expect("failed decoder words")
+        .iter().any(|w| ((w >> 23) & 255) == 255));
+    assert_eq!(failed.refine(), Err(HcsnPenPointErrorV1::Closed));
+    assert_eq!(failed.emit().err(), Some(HcsnPenPointErrorV1::Closed));
+    assert_eq!(failed.view(), closed);
+
+    // Valid normal F32 sd; normalization overflows on coordinate 100.
+    // This independently exercises a partially charged first-cell failure.
+    let mut projection_bytes = MODEL.to_vec();
+    projection_bytes[8..12].copy_from_slice(&0.0_f32.to_le_bytes());
+    projection_bytes[16..20].copy_from_slice(&f32::MIN_POSITIVE.to_le_bytes());
+    let projection_pin = Digest32::of_bytes(&projection_bytes);
+    assert_eq!(projection_pin, "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b".parse::<Digest32>()?);
+    let projection_model = HcsnPenPhaseV1::load(&projection_bytes, projection_pin)?;
+    let mut partial = projection_model.start_point_session_v1(
+        &[100; 16], HcsnPenPointWorkV1::full_pass_limit())?;
+    assert_eq!(partial.refine(),
+        Err(HcsnPenPointErrorV1::Native(HcsnPenPhaseErrorV1::Arithmetic)));
+    let stopped = partial.view();
+    assert_eq!(stopped.mode, HcsnPenPointModeV1::Failed);
+    assert_eq!(stopped.stage, HcsnPenPointStageV1::Projection);
+    assert_eq!(stopped.active_cell, Some(0));
+    assert_eq!(stopped.completed_points, 0);
+    assert_eq!(stopped.used.units, [2,1,1,0,0,0,0,0,0,0,0,1,0,0,0]);
+    assert!(partial.events().is_empty());
+    assert_eq!(partial.refine(), Err(HcsnPenPointErrorV1::Closed));
+    assert_eq!(partial.emit().err(), Some(HcsnPenPointErrorV1::Closed));
+    assert_eq!(partial.view(), stopped);
+    Ok(())
+}
