@@ -112,7 +112,7 @@ impl PairedTurnRequest {
     ) -> Result<(), AgentdError> {
         let message = codex_hepta_authbus::SignedMessage {
             claims: crate::authbus_text_claims(&owner.route.agent_id, ingress)?,
-            signature: crate::authbus_trust::hex_bytes(&ingress.signature_hex)?,
+            signature: crate::authbus_trust::hex_bytes::<64>(&ingress.signature_hex)?.into(),
         };
         self.match_original(
             &format!("hepta.authbus:{}", message.delivery_id()),

@@ -47,8 +47,9 @@ impl PairedRootInspection<'_> {
         let message = codex_hepta_authbus::SignedMessage {
             claims: crate::authbus_text_claims(&identity.agent_id, ingress)
                 .map_err(io::Error::other)?,
-            signature: crate::authbus_trust::hex_bytes(&ingress.signature_hex)
-                .map_err(io::Error::other)?,
+            signature: crate::authbus_trust::hex_bytes::<64>(&ingress.signature_hex)
+                .map_err(io::Error::other)?
+                .into(),
         };
         if message.delivery_id() != original.delivery_id {
             return Err(denied("paired original signed delivery changed"));
