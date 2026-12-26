@@ -760,3 +760,28 @@
     "retained_ELF_reserved_bytes": 41163,
     "retained_ELF_returned_bytes": 41160,
     "FFI_arguments_reserved": 1236,
+    "FFI_results_returned": 618,
+    "reference_comparison_slots_reserved": 9888,
+    "audit_rows": 1107,
+    "audit_comparison_slots_reserved": 26568,
+    "one_real_pt_j_and_existing_fourth_ticket": true,
+    "old_80_native_calls_replayed": 0,
+    "native_return_drives_T_or_TI": true,
+    "python_return_is_comparison_only": true,
+    "no_fallback": true
+  },
+  "hia_load_contract": {
+    "materialization": "Root create-only decodes the retained base64 into a canonical ordinary single-link file inside this source_root; no linker or compiler.",
+    "ABI": "Linux x86_64 LP64 SysV scalar C: ctypes.c_uint64, ctypes.c_uint64 -> ctypes.c_uint64",
+    "invalid_host_arguments": "Exact Python int excluding bool; j in0..9 and ticket in0..2^52-1. Reject before conversion/call.",
+    "fd": "One O_RDONLY|O_NOFOLLOW|O_CLOEXEC fd; pread full bytes plus EOF sentinel before/after CDLL and at close.",
+    "load": "ctypes.CDLL(/proc/self/fd/N, RTLD_NOW|RTLD_LOCAL); the inspected ordinary source file must appear in unchanged Epoch.before maps/files with held-fd device/inode/full SHA.",
+    "lifetime": "Keep CDLL and function live through unchanged Epoch.after and process exit; then close fd only. No manual dlclose, no memfd or deleted executable map exception.",
+    "before_after_hashes_required": true,
+    "loader_and_libc_trusted": true,
+    "hostile_concurrency_excluded_from_proof": true,
+    "native_trap_cleanup_guaranteed": false,
+    "valid_domain_native_traps_expected": 0,
+    "current_host_mapping_observed": null
+  }
+}
