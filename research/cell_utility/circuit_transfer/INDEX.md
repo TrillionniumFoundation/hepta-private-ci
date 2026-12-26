@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a213e3f9a52eadcb970b9b68b7422d3dd21b8d0e/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE27.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a213e3f9a52eadcb970b9b68b7422d3dd21b8d0e/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -75,6 +75,12 @@
 五层 260,032 参数模型的末层直接编辑，缓存后快约 34–37 倍，加入公共前向只快约 1.19 倍。调整写入幅度后仍只命中 2.01% 的工具真值，分角色岭头为 33.99%。7 种更新在 C 模型上的 27,398 次首选均与计算结果相同。压缩到 16 维的 3,712 个联合更新系数跨端一致，但八轮质量都低于未压缩直接解。12:44 UTC 两仓主线不变，Hepta 并行线另有[学生恢复条件重算](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d3517927a7969f6c47ce14855207f581db219cc5)，此处未计作语言模型的测试。
 
 [外加动作适配器](FACE.md)可把已有结构头送到完整 512 词表，双精度复现全部 3,914 项，但这要求宿主显式路由。加入模型表示后组均从 55.89% 降至 55.38%，未取得迁移证据。[精度检查](FACE_MATH.md)表明单精度在另设的并列和最低一位差异样例上失败 61/64。
+
+## 未见工具和来源权重
+
+[未见同名工具](UNKNOWN.md)的 400 个请求中，条件连边首选正确 329 次，读取 429 组字段。固定名称加描述为 337 次，读取 800 组。调换邻居字段仍为 329 次。这里没有执行外部工具。
+
+[第 27 次主线复核](UPDATE27.md)独立重算所有 145 对有限策略。两个来源单独都不退步时，合并后仍可能变差，必须按共用阈值和任务占比重新评估。
 
 ## 阻碍真实部署的证据缺口
 
