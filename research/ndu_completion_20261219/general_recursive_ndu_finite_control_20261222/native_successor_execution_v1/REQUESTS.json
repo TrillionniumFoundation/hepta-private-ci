@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.native26.requests.v1",
+  "source_only": true,
+  "dispatchable": false,
+  "automatic_dispatch": false,
+  "actual": null,
+  "prerequisites": {
+    "Native35_source_freeze": {
+      "bytes": 5977,
+      "sha256": "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+    },
+    "unit29_actual": null,
+    "cli6_actual": null,
+    "accepted_parent_tree": null
+  },
+  "order": [
+    "Wait for exact v5 unit29 and CLI6 complete successful actuals; retain every historical failure.",
+    "Root verifies complete prior raw results/tree/compiler artifacts and fills only the five null actual slots plus approved=true in the exact authority template.",
+    "Root publishes/materializes the eight fixed source files create-only, fully reads them back, and writes/reads back the one approved authority.",
+    "One bounded finite26 H. No dispatch from this unapproved source package and no automatic retry after failure."
+  ],
+  "requests": [
+    {
+      "stage": "finite26",
+      "authority_template": "AUTH.template.json",
+      "approved_authority_sha256": null,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3.14",
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v1/run_native26.py",
+          "--stage",
+          "finite26",
+          "--source-freeze-sha256",
+          "e1ee312f9126dabf789228ecfa0e5695e7a79e5ac17e6074b7d48fd75cb96e75",
+          "--authority-sha256",
+          "<ROOT_APPROVED_AUTH_SHA256>"
+        ],
+        "cwd": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/finite_recursive26_source_v1",
+        "timeout_seconds": 1800,
+        "memory_max_bytes": 8589934592,
+        "cpu_quota_percent": 200,
+        "idempotency_key": "ndu-native35-finite-recursive26-282018167c22-v1"
+      }
+    }
+  ]
+}

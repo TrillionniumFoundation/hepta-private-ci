@@ -51,3 +51,134 @@
   "expected_cases": 26,
   "expected_commands": 3,
   "expected_names": [
+    "finite_recursive::tests::c01_affine_zero_noise",
+    "finite_recursive::tests::c02_z_weights_keep_physical_law",
+    "finite_recursive::tests::c03_nonlinear_relu_all_slopes",
+    "finite_recursive::tests::c04_next_z_is_not_euler_z",
+    "finite_recursive::tests::c05_nonzero_orthogonal_residual",
+    "finite_recursive::tests::c06_noise_coordinate_conversion",
+    "finite_recursive::tests::c07_clip_order_changes_utility",
+    "finite_recursive::tests::c08_q32_positive_half_even",
+    "finite_recursive::tests::c09_q32_negative_half_even",
+    "finite_recursive::tests::c10_existing_ndu_gv001_arithmetic",
+    "finite_recursive::tests::c11_bellman_and_all_eight_maps",
+    "finite_recursive::tests::c12_clipping_only_weak_consistency",
+    "finite_recursive::tests::c13_reject_lipschitz_noncomparison",
+    "finite_recursive::tests::c14_reject_singular_designated_noise",
+    "finite_recursive::tests::c15_reject_uncentered_increment",
+    "finite_recursive::tests::c16_reject_false_full_representation",
+    "finite_recursive::tests::c17_expected_cost_cannot_hide_bad_branch",
+    "finite_recursive::tests::c18_reject_wrong_remaining_budget",
+    "finite_recursive::tests::c19_fail_before_unbudgeted_integer",
+    "finite_recursive::tests::c20_reject_noncanonical_fraction",
+    "finite_recursive::tests::p01_reject_result_outside_small_numeric_profile",
+    "finite_recursive::tests::p02_reject_limit_expansion_before_work",
+    "finite_recursive::tests::p03_encoding_budget_is_reserved_first",
+    "finite_recursive::tests::p04_failed_second_action_keeps_prefix_work",
+    "finite_recursive::tests::p05_bind_scope_and_all_coefficients",
+    "finite_recursive::tests::p06_oversized_law_rejected_before_hash_or_math"
+  ],
+  "feature": "finite-recursive-v1",
+  "default_feature_stays_off": true,
+  "commands": [
+    {
+      "name": "compile_finite_recursive26_lib_test",
+      "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/codex-rs",
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-ndu",
+        "--lib",
+        "--no-run",
+        "--features",
+        "finite-recursive-v1",
+        "--profile",
+        "ci-test",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-j",
+        "1",
+        "--message-format=json"
+      ],
+      "seconds": 1500,
+      "stream_bytes_each": 16777216
+    },
+    {
+      "name": "finite_recursive26_list",
+      "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/codex-rs/hepta-ndu",
+      "argv": [
+        "<ACTUAL_FEATURE_LIB_TEST_EXECUTABLE>",
+        "finite_recursive::tests::",
+        "--list",
+        "--color",
+        "never"
+      ],
+      "seconds": 10,
+      "stream_bytes_each": 1048576
+    },
+    {
+      "name": "finite_recursive26_run",
+      "cwd": "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1/codex-rs/hepta-ndu",
+      "argv": [
+        "<ACTUAL_FEATURE_LIB_TEST_EXECUTABLE>",
+        "finite_recursive::tests::",
+        "--test-threads=1",
+        "--color",
+        "never",
+        "--format",
+        "pretty"
+      ],
+      "seconds": 60,
+      "stream_bytes_each": 1048576
+    }
+  ],
+  "tree_before": {
+    "files": 10494,
+    "bytes": 110737433
+  },
+  "tree_after": {
+    "files": 10502,
+    "bytes": 110811945
+  },
+  "source_delta": {
+    "new_files": 8,
+    "hook_targets": 2,
+    "hook_hunks": 3,
+    "inserted_lines": 39,
+    "deleted_lines": 0,
+    "full_target_bytes": 86117,
+    "source_backups_bytes": 11605,
+    "net_tree_bytes": 74512
+  },
+  "ordering": [
+    "Both exact Native35 v5 stages must first close and pass 29+6 actual names and 9+4 original-Owner commands. Null AUTH slots refuse.",
+    "Fresh complete compiler, source/input, default-artifact and cache reads; original process observation; fresh full 21-root scan and approved incremental-free admission.",
+    "Full accepted parent source tree re-read before any source write. Two literal hook parents backed up. Eight exact new files and three original insertion hunks applied once, preserving partial writes.",
+    "One actual feature compile with original Owner; select only current Cargo lib-test executable whose features are exactly finite-recursive-v1 and whose path differs from all three default artifacts.",
+    "Exact 26-name list then exact 26-case run; no ignored, missing, extra, duplicate or empty filtered success.",
+    "Full source/input/compiler/cache/tree and all three original default artifacts re-read; new feature artifact pinned across list/run and finalization. Any late mismatch fails."
+  ],
+  "unchanged_originals": [
+    "All eight Rust modules and both candidate hook files are original frozen bytes.",
+    "Cargo.lock, workspace profile, default features, audio lib attachment and all outside-map sources remain byte-identical.",
+    "Original headroom-v5 Owner/meter and v16 reader/cache/compiler/checks are reused by exact external pin."
+  ],
+  "excluded": [
+    "No old40 or Native35 rerun.",
+    "No CLI invocation or CLI build.",
+    "No dependency/archive download or cache-copy/repair.",
+    "No model/AD/training/JS20 rerun.",
+    "No automatic retry, rollback, deletion or parent-success synthesis."
+  ],
+  "actual": {
+    "unit29": null,
+    "cli6": null,
+    "feature_artifact": null,
+    "H": null,
+    "result": null,
+    "tests_passed": null
+  }
+}
