@@ -132,6 +132,8 @@
 
 [到期读取](DEADLINE.md)用同一条规则在四套律的 1,024 个新世界中都比立即停止高约 0.003423。提交率只有 6.90%，且依赖原信道下界。没有神经网络更新。
 
+[Chain 最坏情况证明](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/bb65f749593bf68a920cacefb374c98d14d05865/qualification/trajectory-useful-learning/circuit_transfer/DEADLINE_BOUND.md)给出允许独立符号时的精确最优增量。[HIA 实现](DEADLINE_HIA.md)在两台设备复现相同对象和动作，逐条仍慢于 Python。
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。

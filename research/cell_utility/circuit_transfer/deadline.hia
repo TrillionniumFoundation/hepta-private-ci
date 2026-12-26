@@ -1,0 +1,218 @@
+hia-asm.v1 hepta.hia.program.v8 deadline_read_v1
+fn f0(src:readbuf,dst:mutbuf,tmp:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(src:readbuf,dst:mutbuf,tmp:mutbuf)
+  n:usize = buffer.len(src)
+  m:usize = buffer.len(dst)
+  w:usize = buffer.len(tmp)
+  z:usize = const() {"value":0}
+  cap:usize = const() {"value":4096}
+  no:bool = compare.eq(w,z)
+  some:bool = compare.gt(m,z)
+  small:bool = compare.le(m,cap)
+  ok1:bool = bool.and(no,some)
+  ok2:bool = bool.and(ok1,small)
+  branch ok2 extent(src,dst,n,m) bad()
+block extent(d:readbuf,o:mutbuf,size:usize,cnt:usize)
+  step:usize = const() {"value":8}
+  expect:usize = int.mul.checked(cnt,step)
+  shape:bool = compare.eq(size,expect)
+  start:usize = const() {"value":0}
+  branch shape scan(d,o,size,start) bad()
+block scan(rd:readbuf,wr:mutbuf,lim:usize,cur:usize)
+  ready:bool = compare.eq(cur,lim)
+  ix:usize = const() {"value":0}
+  branch ready output(rd,wr,lim,ix,ix) validate(rd,wr,lim,cur)
+block validate(vd:readbuf,vo:mutbuf,vn:usize,vi:usize)
+  row:usize = const() {"value":8}
+  end:usize = int.add.checked(vi,row)
+  good:bool = call(vd,vi) {"function":"valid"}
+  branch good scan(vd,vo,vn,end) reject()
+block output(id:readbuf,od:mutbuf,length:usize,pos:usize,index:usize)
+  finished:bool = compare.eq(pos,length)
+  branch finished done() write(id,od,length,pos,index)
+block write(buf:readbuf,res:mutbuf,bytes:usize,loc:usize,at:usize)
+  ans:u64 = call(buf,loc) {"function":"choose"}
+  octet:u8 = int.cast(ans) {"mode":"wrap"}
+  _ = buffer.store(res,at,octet)
+  one:usize = const() {"value":1}
+  span:usize = const() {"value":8}
+  following:usize = int.add.checked(loc,span)
+  next:usize = int.add.checked(at,one)
+  jump output(buf,res,bytes,following,next)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  wrong:u32 = const() {"value":1}
+  ret(wrong)
+block reject()
+  invalid:u32 = const() {"value":2}
+  ret(invalid)
+end
+
+fn price(v:u64) -> (bool) effects(trap) entry(entry)
+block entry(v:u64)
+  j:u64 = const() {"value":0}
+  k:u64 = const() {"value":8}
+  l:u64 = const() {"value":40}
+  m:u64 = const() {"value":96}
+  a:bool = compare.eq(v,j)
+  b:bool = compare.eq(v,k)
+  c:bool = compare.eq(v,l)
+  d:bool = compare.eq(v,m)
+  ab:bool = bool.or(a,b)
+  cd:bool = bool.or(c,d)
+  good:bool = bool.or(ab,cd)
+  ret(good)
+end
+fn valid(d:readbuf,i:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(d:readbuf,i:usize)
+  offset0:usize = const() {"value":0}
+  address0:usize = int.add.checked(i,offset0)
+  byte0:u8 = buffer.load(d,address0)
+  t:u64 = int.cast(byte0) {"mode":"wrap"}
+  offset1:usize = const() {"value":1}
+  address1:usize = int.add.checked(i,offset1)
+  byte1:u8 = buffer.load(d,address1)
+  delay:u64 = int.cast(byte1) {"mode":"wrap"}
+  offset2:usize = const() {"value":2}
+  address2:usize = int.add.checked(i,offset2)
+  byte2:u8 = buffer.load(d,address2)
+  first:u64 = int.cast(byte2) {"mode":"wrap"}
+  offset3:usize = const() {"value":3}
+  address3:usize = int.add.checked(i,offset3)
+  byte3:u8 = buffer.load(d,address3)
+  second:u64 = int.cast(byte3) {"mode":"wrap"}
+  offset4:usize = const() {"value":4}
+  address4:usize = int.add.checked(i,offset4)
+  byte4:u8 = buffer.load(d,address4)
+  low:u64 = int.cast(byte4) {"mode":"wrap"}
+  offset5:usize = const() {"value":5}
+  address5:usize = int.add.checked(i,offset5)
+  byte5:u8 = buffer.load(d,address5)
+  high:u64 = int.cast(byte5) {"mode":"wrap"}
+  offset6:usize = const() {"value":6}
+  address6:usize = int.add.checked(i,offset6)
+  byte6:u8 = buffer.load(d,address6)
+  failure:u64 = int.cast(byte6) {"mode":"wrap"}
+  offset7:usize = const() {"value":7}
+  address7:usize = int.add.checked(i,offset7)
+  byte7:u8 = buffer.load(d,address7)
+  obs:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift:u64 = const() {"value":8}
+  upper:u64 = int.shl.checked(high,shift)
+  b:u64 = bit.or(upper,low)
+  zero:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  last:u64 = const() {"value":144}
+  grid:u64 = const() {"value":4096}
+  before:bool = compare.lt(t,six)
+  final:bool = compare.eq(t,six)
+  empty:bool = compare.eq(obs,zero)
+  filled:bool = compare.gt(obs,zero)
+  proper:bool = compare.le(obs,three)
+  prompt:bool = bool.and(before,empty)
+  delivered:bool = bool.and(final,filled)
+  timely:bool = bool.or(prompt,delivered)
+  timeok:bool = bool.and(timely,proper)
+  pa:bool = call(first) {"function":"price"}
+  pb:bool = call(second) {"function":"price"}
+  slots:bool = bool.and(pa,pb)
+  minok:bool = compare.ge(delay,six)
+  maxok:bool = compare.le(delay,last)
+  rangeok:bool = bool.and(minok,maxok)
+  fees:bool = bool.and(slots,rangeok)
+  f0:bool = compare.eq(failure,zero)
+  f2:bool = compare.eq(failure,two)
+  f5:bool = compare.eq(failure,five)
+  f02:bool = bool.or(f0,f2)
+  fok:bool = bool.or(f02,f5)
+  bound:bool = compare.le(b,grid)
+  probs:bool = bool.and(fok,bound)
+  frame:bool = bool.and(timeok,fees)
+  ok:bool = bool.and(frame,probs)
+  ret(ok)
+end
+fn choose(d:readbuf,i:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(d:readbuf,i:usize)
+  offset0:usize = const() {"value":0}
+  address0:usize = int.add.checked(i,offset0)
+  byte0:u8 = buffer.load(d,address0)
+  t:u64 = int.cast(byte0) {"mode":"wrap"}
+  offset1:usize = const() {"value":1}
+  address1:usize = int.add.checked(i,offset1)
+  byte1:u8 = buffer.load(d,address1)
+  delay:u64 = int.cast(byte1) {"mode":"wrap"}
+  offset2:usize = const() {"value":2}
+  address2:usize = int.add.checked(i,offset2)
+  byte2:u8 = buffer.load(d,address2)
+  first:u64 = int.cast(byte2) {"mode":"wrap"}
+  offset3:usize = const() {"value":3}
+  address3:usize = int.add.checked(i,offset3)
+  byte3:u8 = buffer.load(d,address3)
+  second:u64 = int.cast(byte3) {"mode":"wrap"}
+  offset4:usize = const() {"value":4}
+  address4:usize = int.add.checked(i,offset4)
+  byte4:u8 = buffer.load(d,address4)
+  low:u64 = int.cast(byte4) {"mode":"wrap"}
+  offset5:usize = const() {"value":5}
+  address5:usize = int.add.checked(i,offset5)
+  byte5:u8 = buffer.load(d,address5)
+  high:u64 = int.cast(byte5) {"mode":"wrap"}
+  offset6:usize = const() {"value":6}
+  address6:usize = int.add.checked(i,offset6)
+  byte6:u8 = buffer.load(d,address6)
+  failure:u64 = int.cast(byte6) {"mode":"wrap"}
+  offset7:usize = const() {"value":7}
+  address7:usize = int.add.checked(i,offset7)
+  byte7:u8 = buffer.load(d,address7)
+  obs:u64 = int.cast(byte7) {"mode":"wrap"}
+  shift:u64 = const() {"value":8}
+  upper:u64 = int.shl.checked(high,shift)
+  b:u64 = bit.or(upper,low)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  five:u64 = const() {"value":5}
+  six:u64 = const() {"value":6}
+  scale:u64 = const() {"value":20}
+  callcost:u64 = const() {"value":48}
+  limit:u64 = const() {"value":255}
+  a0:bool = compare.eq(first,zero)
+  a1:bool = compare.eq(second,zero)
+  x:u64 = select(a0,limit,first)
+  y:u64 = select(a1,limit,second)
+  early:bool = compare.le(x,y)
+  slot:u64 = select(early,four,five)
+  extra:u64 = select(early,x,y)
+  possible:bool = compare.ne(extra,limit)
+  u:u64 = int.add.checked(delay,extra)
+  hc:u64 = const() {"value":5600}
+  downside:u64 = const() {"value":19660800}
+  factor:u64 = const() {"value":81920}
+  c5:u64 = int.mul.checked(u,five)
+  c6:u64 = int.mul.checked(u,six)
+  h:u64 = int.add.checked(hc,c5)
+  penalty:u64 = int.add.checked(c6,callcost)
+  success:u64 = int.sub.checked(scale,failure)
+  hit:u64 = int.mul.checked(success,b)
+  gross:u64 = int.mul.checked(hit,h)
+  miss:u64 = int.mul.checked(downside,success)
+  fees:u64 = int.mul.checked(penalty,factor)
+  hurdle:u64 = int.add.checked(miss,fees)
+  positive:bool = compare.gt(gross,hurdle)
+  active:bool = bool.and(possible,positive)
+  issue:bool = compare.eq(t,slot)
+  query:u64 = select(issue,two,one)
+  complete:bool = compare.eq(t,six)
+  signal:bool = compare.ge(obs,two)
+  symbol:u64 = int.add.checked(obs,two)
+  submit:u64 = select(signal,symbol,zero)
+  action:u64 = select(complete,submit,query)
+  final:u64 = select(active,action,zero)
+  ret(final)
+end
