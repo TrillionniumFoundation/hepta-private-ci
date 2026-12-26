@@ -147,8 +147,12 @@ The four actual local stages used 42.206402698 CPU seconds. The test made 184,88
 
 The [full v4 report](BIAS3_V4_RESULTS.zh.md), [all results](bias3_v4/results/RESULT.public.json), [independent audit](bias3_v4/review/V4_RESULT_AUDIT.json), and [native subsystem architecture](WSP_NATIVE_SUBSYSTEM_ARCHITECTURE.zh.md) retain the complete decisions and implementation boundaries. The full private archive contains every original phase bundle, checkpoint and payoff record; its manifest is retained in `bias3_v4/PRIVATE_ARCHIVE_MANIFEST.json`.
 
-## v5：全局 J 与分量不回退规则的预注册比较
+## v5：全局 J 与分量不回退规则的独立比较
 
-`bias3_v5/` 封存同一组五个原三偏置程序的两种选择合同，尚未运行新科学阶段。严格合同保留 v4 所有分量门；J 合同按原全局标量目标选择并报告全部分量。新16个selection与64个test世界、9个逻辑臂、双方各自的研究副本恢复、主要配对比较和统计方法均在测试前固定。原 v1–v4 结果不改。
+`bias3_v5/` 封存并实际执行了同一组五个原三偏置程序的两种选择合同。严格合同保留 v4 所有分量门；J 合同按原全局标量目标选择并报告全部分量。新16个selection与64个test世界、9个逻辑臂、双方各自的研究副本恢复、主要配对比较和统计方法均在测试前固定。原 v1–v4 结果不改。
 
 `pocket48_b_only/` 新增真实 ACT2 缓存的完整两 B 权重可行域证明：PRICE32字节门下仅400对可行F32词，全部不能改变ACT40动作。独立主审以另一舍入实现复核64个逐行区间边界及全部400对，0新模型、HIA或质量调用；私有最小复核包已保存Library。
+
+### v5 已完成结果
+
+新selection中两合同都选择γ1/64。新64个test世界中，两law的均值与J均下降；strict因mean失败、J合同因J失败，两个研究副本都恢复完整原gzip。主比较为同一checkpoint，点值与配对区间均为0，不能解释为两个选择算法总体等价。独立law相对E6的ΔJ=-0.007933680337，95%区间[-0.024012726812,0.002816307335]；全部9臂与rawγ保留。四阶段实际CPU31.952289275s，主审108精确指标/64统计对比通过，0梯度/拟合/生产采用。详见 `BIAS3_V5_RESULTS.zh.md` 与 `bias3_v5/`。
