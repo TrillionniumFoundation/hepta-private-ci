@@ -1,6 +1,7 @@
 //! Final live clock check after durable Cell admission and before model contact.
 //! Refusal leaves the original pending record intact; it never permits redispatch.
 
+use codex_hepta_infer_core::NeuronFeatureRequestViewV1;
 use codex_hepta_neuron::CellInferenceAdmissionV1;
 use codex_hepta_neuron::NeuronFeatureReceiptV1;
 use codex_hepta_neuron::NeuronFeatureRequestV1;
@@ -68,4 +69,24 @@ where
         self.observed = Some(now);
         self.control.execute_feature(request)
     }
+
+    fn execute_feature_view(
+        &mut self,
+        request: &NeuronFeatureRequestViewV1<'_>,
+    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+        let now = (self.clock)();
+        if now.circuit_millis < self.not_before.circuit_millis
+            || now.cell_micros < self.not_before.cell_micros
+            || now.circuit_millis >= self.circuit_deadline_ms
+            || now.cell_micros >= self.cell_deadline_micros
+        {
+            return Err(NeuronModelError::Rejected);
+        }
+        self.observed = Some(now);
+        self.control.execute_feature_view(request)
+    }
 }
+
+#[cfg(test)]
+#[path = "circuit_cell_dispatch_tests.rs"]
+mod tests;
