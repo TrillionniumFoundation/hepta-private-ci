@@ -13,7 +13,7 @@ concurrency:
   group: hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}
   # Preserve an active full integration run while new commits accumulate.
   # Other branches continue to cancel superseded qualification runs.
-  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'source/hia-product-integration-7b2979' }}
+  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'source/hia-product-integration-7b2979' && (github.event.pull_request.head.ref || github.ref_name) != 'rewrite/hia-native' }}
 
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
