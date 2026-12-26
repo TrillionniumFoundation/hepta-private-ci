@@ -187,7 +187,7 @@ async fn historical_lineages_remain_distinct_at_the_real_production_open_boundar
             .fetch_all(&current.pool)
             .await
             .unwrap();
-            assert_eq!(after.len(), 24);
+            assert_eq!(after.len(), 25);
             assert_eq!(&after[..22], original.as_slice());
             current.close().await;
         }
@@ -399,7 +399,7 @@ async fn current_union_v2_fixture_preserves_memory_and_revokes_legacy_projection
         .fetch_one(&migrated.pool)
         .await
         .expect("migration ledger"),
-        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24"
+        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
     );
 
     let shared_experience_migration =

@@ -84,6 +84,13 @@ fn legacy_migrator(extent: LegacyExtent) -> Migrator {
             include_str!("../migrations/0024_replay_grant_effect.sql").into_sql_str(),
             false,
         ));
+        migrations.push(Migration::new(
+            25,
+            "federation terminal revision".into(),
+            MigrationType::Simple,
+            include_str!("../migrations/0025_federation_terminal_revision.sql").into_sql_str(),
+            false,
+        ));
     }
     Migrator::with_migrations(migrations)
 }
@@ -145,6 +152,11 @@ fn source16d_migrator() -> Migrator {
             24,
             "source16d replay grant effect",
             include_str!("../migrations/0024_replay_grant_effect.sql"),
+        ),
+        (
+            25,
+            "federation terminal revision",
+            include_str!("../migrations/0025_federation_terminal_revision.sql"),
         ),
     ] {
         migrations.push(Migration::new(
@@ -608,12 +620,14 @@ async fn completed_arm22_appends_only_the_new_guard_without_relabeling_history()
     pool.close().await;
     let store = CognitiveStore::open(&layout).await.unwrap();
     let migrated = ledger(&store.pool).await;
-    assert_eq!(migrated.len(), 24);
+    assert_eq!(migrated.len(), 25);
     assert_eq!(&migrated[..22], original.as_slice());
     assert_eq!(migrated[22].0, 23);
     assert_eq!(migrated[22].1, "legacy pre boundary rejection insert guard");
     assert_eq!(migrated[23].0, 24);
     assert_eq!(migrated[23].1, "legacy replay grant effect");
+    assert_eq!(migrated[24].0, 25);
+    assert_eq!(migrated[24].1, "federation terminal revision");
     assert_eq!(business(&store.pool).await, retained);
     assert_eq!(
         store
@@ -696,7 +710,14 @@ async fn completed_source16d_reopens_without_rewriting_its_original_records() {
     assert_eq!(original.len(), 24);
     pool.close().await;
     let store = CognitiveStore::open(&layout).await.unwrap();
-    assert_eq!(ledger(&store.pool).await, original);
+    let migrated = ledger(&store.pool).await;
+    assert_eq!(&migrated[..original.len()], original.as_slice());
+    assert_eq!(migrated.len(), 25);
+    let terminal = MIGRATOR.iter().find(|migration| migration.version == 25).unwrap();
+    assert_eq!(migrated[24].0, terminal.version);
+    assert_eq!(migrated[24].1, terminal.description);
+    assert!(migrated[24].3);
+    assert_eq!(migrated[24].4.as_slice(), terminal.checksum.as_ref());
     assert_eq!(business(&store.pool).await, retained);
     assert_eq!(
         store

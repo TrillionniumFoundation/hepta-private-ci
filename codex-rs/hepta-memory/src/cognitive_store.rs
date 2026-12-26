@@ -290,7 +290,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("replay_grant_effect_v1_no_delete", "trigger"),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "e0b259dd1ad130d818d65367aaf35e7a624f8273bf771021e777e1d16f203d87";
+    "3c1240ec0699e1f46e0bdd437445282f17bc8696337705d46443cc2404a78dca";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {

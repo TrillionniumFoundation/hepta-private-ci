@@ -52,7 +52,7 @@ async fn assert_complete_compiled_ledger(pool: &SqlitePool) {
     let ledger = migration_ledger(pool).await;
     assert_eq!(
         MIGRATOR.migrations.len(),
-        24,
+        25,
         "the reviewed canonical migration set"
     );
     assert_eq!(ledger.len(), MIGRATOR.migrations.len());
@@ -129,16 +129,16 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
         .expect("real committed version-two store");
     assert_eq!(
         MIGRATOR.iter().last().expect("compiled migrations").version,
-        24
+        25
     );
-    // The real twenty-fourth script executes before SQLx inserts its ledger row.
+    // The real twenty-fifth script executes before SQLx inserts its ledger row.
     // An actual SQLite trigger aborts that final insertion, after all earlier
     // pending scripts have run. No migration SQL or checksum is substituted.
     sqlx::raw_sql(
         "CREATE TABLE migration_atomicity_fixture (value TEXT NOT NULL);
          INSERT INTO migration_atomicity_fixture(value) VALUES ('retained owner data');
          CREATE TRIGGER migration_atomicity_fail_last
-         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 24
+         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 25
          BEGIN
              SELECT RAISE(ABORT, 'cognitive migration atomicity fixture');
          END;",
@@ -161,7 +161,7 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
     let error = match CognitiveStore::open(&agent_layout).await {
         Ok(store) => {
             store.close().await;
-            panic!("the genuine twenty-fourth-migration failure must propagate");
+            panic!("the genuine twenty-fifth-migration failure must propagate");
         }
         Err(error) => error,
     };

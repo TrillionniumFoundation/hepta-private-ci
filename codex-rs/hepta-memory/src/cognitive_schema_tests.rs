@@ -52,7 +52,7 @@ async fn assert_original_schema_selection(pool: &SqlitePool) {
     let batched = read_required_schema_objects(pool)
         .await
         .expect("bounded schema batch");
-    assert_eq!(batched.len(), 152, "the migration-24 schema inventory");
+    assert_eq!(batched.len(), 152, "the migration-25 schema inventory");
     for ((name, _), row) in REQUIRED_SCHEMA_OBJECTS.iter().zip(batched) {
         // This is the original production statement, including its unordered
         // first-row selection when a table and trigger share a name.
@@ -214,3 +214,6 @@ fn private_initialization_never_replaces_existing_database() -> std::io::Result<
     );
     Ok(())
 }
+
+#[path = "cognitive_federation_migration_tests.rs"]
+mod federation_terminal;
