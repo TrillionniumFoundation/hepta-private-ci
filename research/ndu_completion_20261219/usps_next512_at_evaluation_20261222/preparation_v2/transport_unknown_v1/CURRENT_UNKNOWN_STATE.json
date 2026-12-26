@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.usps-next512.delegated-current-observation.v1",
+  "approved_support_ref": "0a469925837ee82844446608e09b2ed553a7220a",
+  "support_request_pin": {
+    "relative": "usps_next512_prepare_v2_fixed_install/REQUEST.proposed.json",
+    "blob_sha": "536c31c13d19fca95de48828e274652f95d40688",
+    "bytes": 159632,
+    "sha256": "778d6677ce3c644da5bc88ed79f67497094c3d249c0f745b26727277b32779cd",
+    "lines": 35,
+    "full_readback": "full_equal"
+  },
+  "support_dispatch_intent_pin": {
+    "relative": "usps_next512_prepare_v2_delegated_actual/FIXED_INSTALL_DISPATCH_INTENT.json",
+    "blob_sha": "5d7b666e976715c0c6a1d86d82338e4fed9ad2ea",
+    "bytes": 1706,
+    "sha256": "405dc4c11e7f35aa04b978d8d13d877b4c9d1fed098d08395875c4b18ed5b59d",
+    "lines": 39,
+    "full_readback": "full_equal"
+  },
+  "scientific_request_pin": {
+    "name": "REQUEST.approved.json",
+    "path": "research/ndu_completion_20261219/usps_next512_at_evaluation_20261222/preparation_v2/REQUEST.approved.json",
+    "ref": "2d26661f5f80f6b6303a79f0cab1ff3437f719b2",
+    "blob_sha": "5c598485cf06ec3c01c705a9ce195bcbbdcfbb6e",
+    "bytes": 2405,
+    "sha256": "8ef7ffa9803b42e457037a6f6db29d8f81ecf13cab57b9ab95b501d801f4897b"
+  },
+  "operations": [
+    {
+      "kind": "binary_write_create_only",
+      "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EVALUATION_INPUTS.actual.json",
+      "expected_version": "absent",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.binary_write`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+          }
+        ],
+        "isError": true
+      },
+      "effect": "unknown",
+      "replayed": false
+    },
+    {
+      "kind": "async_file_info_reconciliation",
+      "request": {
+        "idempotency_key": "ndu-usps-next512-prepv2-create01-reconcile-282018167c22-v1",
+        "operation": {
+          "tool": "file_info",
+          "arguments": {
+            "host": "rog",
+            "path": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_source_v2/EVALUATION_INPUTS.actual.json"
+          }
+        }
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.operation_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+          }
+        ],
+        "isError": true
+      },
+      "operation_id": null,
+      "effect": "unknown",
+      "replayed": false
+    },
+    {
+      "kind": "support_H_process_start",
+      "idempotency_key": "ndu-usps-next512-prepv2-fixed-install-282018167c22-v1",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      },
+      "job_id": null,
+      "request_digest": null,
+      "terminal": null,
+      "replayed": false
+    },
+    {
+      "kind": "readonly_process_list_page",
+      "request": {
+        "host": "rog",
+        "limit": 128
+      },
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/h.process_list_page`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      },
+      "cursor": null
+    }
+  ],
+  "materialized_known_before_dispatch": "Only Root's four original full SHA observations; later effects unknown",
+  "source_overwrites": 0,
+  "scientific_H_start_calls": 0,
+  "support_H_start_calls": 1,
+  "automatic_retry": false,
+  "cancel_calls": 0,
+  "ordinary_refs_written": 0,
+  "next_required": "Read-only recovery of the same support key/job; inspect complete terminal/stdout/stderr and 18 exact file pins. Do not assume absence or dispatch the scientific H while support outcome is unknown."
+}
