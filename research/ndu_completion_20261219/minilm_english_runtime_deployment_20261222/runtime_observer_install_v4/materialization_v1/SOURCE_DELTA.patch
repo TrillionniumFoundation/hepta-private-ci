@@ -191,3 +191,304 @@
 +    need(all(value is None for value in deployment["H"].values()),
 +         "original_future_H_slots_only")
 +    deployment["H"] = {key: review["H"][key] for key in deployment["H"]}
++    need(deployment["H"]["exit_code"] == 0 and all(deployment["H"][key] is True
++         for key in ("complete", "durable", "terminal", "stdout_eof", "stderr_eof")),
++         "actual_accepted_v4_install_H0")
++    for role, field in (("result", "result_pin"), ("manifest", "manifest_pin"),
++                        ("installed_tree", "installed_tree_pin"),
++                        ("resolved_inputs", "resolved_inputs_pin")):
++        need(deployment["inputs"][role]["pin"] is None, "original_actual_pin_slot:" + role)
++        deployment["inputs"][role]["pin"] = review[field]
++    need(deployment["inputs"]["root_review"] == {"path": None, "pin": None},
++         "original_review_slot")
++    deployment["inputs"]["root_review"] = {"path": REVIEW_PATH, "pin": REVIEW_PIN}
++    need(auth == expected, "only_declared_Root_slots_match_exact_accepted_install")
++    need(auth["source"] == ROOT + "/source_v1" and auth["output"] == ROOT + "/run_v1"
++         and auth["source_freeze"] == FREEZE_PIN
++         and auth["numeric_epoch_admitted"] is False, "observer_only_authority")
++
++
+ def preflight():
+     global CFG, CONFIG_PIN
+     need(__debug__ and sys.flags.isolated == sys.flags.no_site ==
+@@ -202,78 +352,74 @@
+     parsed = parse(raw_cfg)
+     need(type(parsed) is dict and set(parsed) == {"schema", "materialization_approved",
+          "root", "source_publication", "approval_publication", "rows", "authority_template",
+-         "authority", "previous_install_authority"}, "exact_configuration_object")
++         "authority", "root_review"}, "exact_configuration_object")
+     CFG = parsed
+-    need(CFG["schema"] == "hepta.minilm.offline-install-materialization-config.v4"
++    need(CFG["schema"] == "hepta.minilm.observer-materialization-config.v4"
+          and CFG["materialization_approved"] is True and CFG["root"] == ROOT
+-         and CFG["source_publication"] == SOURCE_COMMIT
++         and hexword(SOURCE_COMMIT, 40) and CFG["source_publication"] == SOURCE_COMMIT
+          and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
+     rows = CFG["rows"]
+-    need(type(rows) is list and len(rows) == 20, "fixed_twenty_sources")
++    need(type(rows) is list and len(rows) == 17, "fixed_seventeen_sources")
+     values, expected = {}, set()
+     for row in rows:
+         need(type(row) is dict and set(row) == {"name", "directory", "content", "pin"}
+              and type(row["content"]) is str, "exact_source_row")
+-        name = row["name"]
+-        need(type(name) is str and name not in ("", ".", "..") and "/" not in name
+-             and "\\" not in name and row["directory"] == "source_v4" and name not in expected,
+-             "flat_unique_source_member")
++        directory, name = row["directory"], row["name"]
++        need(type(name) is str and name not in ("", ".", "..")
++             and "/" not in name and "\\" not in name
++             and directory in DIRECTORIES and directory != "transport_v1",
++             "fixed_source_parent_and_basename")
++        key = directory + "/" + name
++        relative = key[len("source_v1/"):]
++        need(key not in values and key.startswith("source_v1/"), "unique_source_member")
+         raw = row["content"].encode("utf-8", errors="strict")
+-        need(pin(raw) == row["pin"], "embedded_source_bytes:" + name)
+-        values["source_v4/" + name] = raw
+-        expected.add(name)
+-    need(sum(len(raw) for raw in values.values()) == 195929, "fixed_source_bytes")
+-    need(pin(values["source_v4/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
+-    freeze = parse(values["source_v4/SOURCE_FREEZE.json"])
+-    need(type(freeze) is dict and set(freeze) == {"schema", "source", "files"}
+-         and freeze["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
+-         and freeze["source"] == ROOT + "/source_v4"
++        need(pin(raw) == row["pin"], "embedded_source_bytes:" + relative)
++        values[key] = raw
++        expected.add(relative)
++    need(sum(len(raw) for raw in values.values()) == 167729, "fixed_source_bytes")
++    need(pin(values["source_v1/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
++    freeze = parse(values["source_v1/SOURCE_FREEZE.json"])
++    need(type(freeze) is dict and set(freeze) == {"schema", "source_root", "files"}
++         and freeze["schema"] == "hepta.minilm.runtime-observer-freeze.v1"
++         and freeze["source_root"] == ROOT + "/source_v1"
+          and set(freeze["files"]) == expected - {"SOURCE_FREEZE.json"}, "exact_freeze_inventory")
+     for name, expected_pin in freeze["files"].items():
+-        need(pin(values["source_v4/" + name]) == expected_pin, "source_freeze_join:" + name)
++        need(pin(values["source_v1/" + name]) == expected_pin, "source_freeze_join:" + name)
+     need(type(CFG["authority_template"]) is str, "authority_template_text")
+     template_raw = CFG["authority_template"].encode("utf-8", errors="strict")
+     need(pin(template_raw) == TEMPLATE_PIN, "original_authority_template")
+     template = parse(template_raw)
+-    old_row = CFG["previous_install_authority"]
+-    need(type(old_row) is dict and set(old_row) == {"content", "pin"}
+-         and type(old_row["content"]) is str and old_row["pin"] == PREVIOUS_AUTH_PIN,
+-         "exact_previous_install_authority_input")
+-    old_raw = old_row["content"].encode("utf-8", errors="strict")
+-    need(pin(old_raw) == PREVIOUS_AUTH_PIN, "previous_install_authority_full_pin")
+-    old_auth = parse(old_raw)
+-    need(type(old_auth) is dict and old_auth["approved"] is True
+-         and old_auth["stage"] == "install" and old_auth["source"] == ROOT + "/source_v3"
+-         and old_auth["output"] == ROOT + "/install_v3", "exact_failed_install_authority")
++    item = CFG["root_review"]
++    need(type(item) is dict and set(item) == {"publication", "content", "pin"}
++         and item["publication"] == REVIEW_PUBLICATION and item["pin"] == REVIEW_PIN
++         and type(item["content"]) is str, "exact_original_review_row")
++    review_raw = item["content"].encode("utf-8", errors="strict")
++    need(pin(review_raw) == REVIEW_PIN, "complete_original_review_bytes")
++    review = parse(review_raw)
+     authority = CFG["authority"]
+     need(type(authority) is dict and set(authority) == {"directory", "name", "content", "pin"},
+          "exact_authority_row")
+-    need(authority["directory"] == "transport_v4" and authority["name"] == "AUTH.install.json"
++    need(authority["directory"] == "transport_v1" and authority["name"] == "AUTH.observe.json"
+          and type(authority["content"]) is str, "exact_authority_target")
+     auth_raw = authority["content"].encode("utf-8", errors="strict")
+     need(1 <= len(auth_raw) <= 65536 and pin(auth_raw) == authority["pin"], "approved_authority_bytes")
+     auth = parse(auth_raw)
+-    need(type(auth) is dict and set(auth) == set(template) and auth["approved"] is True
+-         and all(auth[key] == value for key, value in template.items()
+-                 if key not in {"approved", "ort_acquisition", "continuation_acquisition"}),
+-         "unchanged_stage_authority_contract")
+-    for key in ("ort_acquisition", "continuation_acquisition"):
+-        binding, original = auth[key], template[key]
+-        need(type(binding) is dict and set(binding) == set(original)
+-             and type(binding["Root_review"]) is dict and bool(binding["Root_review"])
+-             and all(binding[name] == value for name, value in original.items()
+-                     if name != "Root_review"), "only_original_Root_review_slot:" + key)
+-        need(binding == old_auth[key], "unchanged_actual_prior_binding:" + key)
+-    inherited = ("python_pin", "abi", "bootstrap_roots", "original_Owner", "limits",
+-                 "resolution", "ort_acquisition", "bootstrap_actual_reference",
+-                 "previous_failed_acquisition", "redirect_observation", "continuation_acquisition")
+-    need(all(auth[key] == old_auth[key] for key in inherited), "all_inherited_authority_fields")
+-    values["transport_v4/AUTH.install.json"] = auth_raw
++    approved_authority(auth, template, review)
++    values["transport_v1/AUTH.observe.json"] = auth_raw
++    values[REVIEW_PATH] = review_raw
++    for directory in DIRECTORIES:
++        DIRECTORY_MEMBERS[directory] = set()
++    for directory in DIRECTORIES:
++        parent, name = split_directory(directory)
++        if parent != "root":
++            DIRECTORY_MEMBERS[parent].add(name)
++    for row in rows + [authority]:
++        DIRECTORY_MEMBERS[row["directory"]].add(row["name"])
+     need({name for name in expected if name.endswith(".py")} == PYTHON_NAMES,
+-         "exact_seven_Python_sources")
++         "exact_thirteen_Python_sources")
+     for name in sorted(PYTHON_NAMES):
+         tick()
+-        key = "source_v4/" + name
++        key = "source_v1/" + name
+         row = {"path": key, "pin": pin(values[key]), "attempted": True, "complete": False}
+         COMPILES.append(row)
+         code = compile(values[key], ROOT + "/" + key, "exec", dont_inherit=True, optimize=0)
+@@ -282,33 +428,36 @@
+         tick()
+     return values, expected, authority
+ 
++
+ def main():
+-    global INITIAL, ROOT_CREATED
++    global INITIAL, ROOT_CREATED, TREE_BEFORE, TREE_AFTER
+     values, expected, authority = preflight()
+     parent = open_fd("ancestor0", "/", os.O_RDONLY | os.O_DIRECTORY)
+     for number, part in enumerate(os.path.dirname(ROOT).strip("/").split("/"), 1):
+         key = "parent" if number == 3 else "ancestor" + str(number)
+         parent = open_fd(key, part, os.O_RDONLY | os.O_DIRECTORY, directory=parent)
++    prepare_review_parent(parent)
+     try:
+         s = metadata(directory=parent, name=os.path.basename(ROOT))
+     except FileNotFoundError:
+         tick()
++        need(IO["mkdir_calls"] < 7, "fixed_root_creation_budget")
++        IO["mkdir_calls"] += 1
+         os.mkdir(os.path.basename(ROOT), 0o700, dir_fd=parent)
+         ROOT_CREATED = True
+     else:
+         need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid(), "ordinary_existing_owned_root")
+     root = open_fd("root", os.path.basename(ROOT), os.O_RDONLY | os.O_DIRECTORY, directory=parent)
++    root_stat = metadata(fd=root)
++    need(stat.S_ISDIR(root_stat.st_mode) and root_stat.st_uid == os.geteuid()
++         and stamp(root_stat) == stamp(metadata(directory=parent, name=os.path.basename(ROOT))),
++         "opened_root_path_identity")
+     INITIAL = top_inventory(root)
+     need(len(INITIAL) <= 61, "bounded_previous_root_inventory")
+-    need(not set(INITIAL) & (OUTPUTS | {"source_v4", "transport_v4", RECEIPT}),
++    need(not set(INITIAL) & (OUTPUTS | {"source_v1", "transport_v1", RECEIPT}),
+          "create_only_source_authority_and_absent_runner_outputs")
+-    for directory in ("source_v4", "transport_v4"):
+-        tick()
+-        os.mkdir(directory, 0o700, dir_fd=root)
+-        fd = open_fd(directory, directory, os.O_RDONLY | os.O_DIRECTORY, directory=root)
+-        s = metadata(fd=fd)
+-        need(s.st_uid == os.geteuid() and stat.S_IMODE(s.st_mode) == 0o700, "owned_new_directory")
+-        NEW_DIR_IDENTITIES[directory] = stamp(s)[:5]
++    for directory in DIRECTORIES:
++        create_directory(directory)
+     rows = CFG["rows"] + [authority]
+     for row in rows:
+         directory, name = row["directory"], row["name"]
+@@ -317,23 +466,36 @@
+         raw, meta = read_file(FD[directory], name, row["pin"])
+         need(raw == values[key], "first_full_readback:" + key)
+         WRITES[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+-    need(names(FD["source_v4"]) == expected and
+-         names(FD["transport_v4"]) == {"AUTH.install.json"}, "exact_new_directory_inventory")
+-    sync(FD["source_v4"])
+-    sync(FD["transport_v4"])
++    write_new(FD["review_parent"], REVIEW_NAME, values[REVIEW_PATH], REVIEW_PATH)
++    raw, meta = read_file(FD["review_parent"], REVIEW_NAME, REVIEW_PIN)
++    need(raw == values[REVIEW_PATH], "first_full_review_readback")
++    WRITES[REVIEW_PATH] = {"pin": REVIEW_PIN, "metadata": meta, "complete": True}
++    TREE_BEFORE = verify_new_tree()
++    for directory in reversed(DIRECTORIES):
++        sync(FD[directory])
++    sync(FD["review_parent"])
+     for row in rows:
+         directory, name = row["directory"], row["name"]
+         key = directory + "/" + name
+         raw, meta = read_file(FD[directory], name, row["pin"], WRITES[key]["metadata"])
+         FINAL[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+         need(raw == values[key] and FINAL[key] == WRITES[key], "last_full_readback:" + key)
++    raw, meta = read_file(FD["review_parent"], REVIEW_NAME, REVIEW_PIN,
++                         WRITES[REVIEW_PATH]["metadata"])
++    FINAL[REVIEW_PATH] = {"pin": REVIEW_PIN, "metadata": meta, "complete": True}
++    need(raw == values[REVIEW_PATH] and FINAL[REVIEW_PATH] == WRITES[REVIEW_PATH],
++         "last_full_review_readback")
++    TREE_AFTER = verify_new_tree()
++    need(TREE_AFTER == TREE_BEFORE, "whole_new_tree_metadata_and_inventory_unchanged")
++    verify_review_parent(full=True)
+     verify_old_root()
+     sync(root)
+     sync(parent)
+-    for key in ("source_v4", "transport_v4"):
+-        close(key)
++    for directory in reversed(DIRECTORIES):
++        close(directory)
+     need(not CLEANUP, "materialization_close_error")
+ 
++
+ try:
+     main()
+ except BaseException as error:
+@@ -341,25 +503,38 @@
+ finally:
+     DEADLINE = START + 50
+     for key in list(FD):
+-        if key not in ("root", "parent"):
++        if key not in ("root", "parent", "deployment", "review_parent"):
+             close(key)
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("materialization_cleanup_errors"))
+ 
+-result = {"schema": "hepta.minilm.offline-install-source-materialization.v4",
+-          "complete": FIRST is None and len(WRITES) == 21 and FINAL == WRITES and not CLEANUP,
+-          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v4",
+-          "authority": ROOT + "/transport_v4/AUTH.install.json", "config_pin": CONFIG_PIN,
++result = {"schema": "hepta.minilm.observer-source-materialization.v4",
++          "complete": FIRST is None and len(WRITES) == 19 and FINAL == WRITES
++              and TREE_AFTER == TREE_BEFORE and len(COMPILES) == 13
++              and all(row["complete"] for row in COMPILES) and not CLEANUP,
++          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v1",
++          "authority": ROOT + "/transport_v1/AUTH.observe.json", "config_pin": CONFIG_PIN,
+           "source_publication": CFG.get("source_publication"),
+           "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+           "old_top_level_before": INITIAL, "old_top_level_after": AFTER,
+-          "new_directory_identities": NEW_DIR_IDENTITIES, "compile_only": COMPILES,
+-          "previous_install_authority_pin": PREVIOUS_AUTH_PIN,
++          "new_directory_identities": NEW_DIR_IDENTITIES, "directory_prefix": DIRECTORY_PREFIX,
++          "source_tree_before": TREE_BEFORE, "source_tree_after": TREE_AFTER,
++          "compile_only": COMPILES,
++          "producer": {"root": DEPLOYMENT, "metadata": PRODUCER_METADATA,
++              "old_top_level_before": PRODUCER_BEFORE, "old_top_level_after": PRODUCER_AFTER,
++              "review_parent_before": REVIEW_METADATA_BEFORE,
++              "review_parent_after": REVIEW_METADATA_AFTER,
++              "old_transport_members_before": REVIEW_BEFORE,
++              "old_transport_members_after": REVIEW_AFTER,
++              "authority_before": PRODUCER_AUTH_BEFORE, "authority_after": PRODUCER_AUTH_AFTER},
++          "review_copy": {"path": REVIEW_PATH, "pin": REVIEW_PIN,
++              "original_publication": REVIEW_PUBLICATION, "create_only": True,
++              "old_install_output_manifest_changed": False},
+           "new_files": WRITES, "final_readback": FINAL, "written_prefix": list(WRITE_PREFIX),
+           "first_error": FIRST, "cleanup_errors": list(CLEANUP), "IO_before_receipt": dict(IO),
+           "old_files_opened_for_write": 0, "candidate_imports": 0, "candidate_exec": 0,
+-          "network_calls": 0,
+-          "subprocesses": 0, "model_calls": 0, "runner_outputs_created": 0}
++          "network_calls": 0, "subprocesses": 0, "model_calls": 0,
++          "runner_outputs_created": 0, "installed_environment_writes": 0}
+ receipt_pin, receipt_error, final_inventory_complete = None, None, False
+ try:
+     need("root" in FD, "root_descriptor_for_failure_receipt")
+@@ -372,6 +547,7 @@
+     sync(FD["root"])
+     if result["complete"]:
+         verify_old_root(include_receipt=True)
++        verify_review_parent(full=False)
+         final_inventory_complete = True
+ except BaseException as error:
+     receipt_error = {"type": type(error).__name__, "message": str(error)}
+@@ -382,11 +558,12 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("late_materialization_cleanup_errors"))
+ ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+-summary = {"schema": "hepta.minilm.offline-install-materialization-summary.v4", "complete": ok,
++summary = {"schema": "hepta.minilm.observer-materialization-summary.v4", "complete": ok,
+            "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+            "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+            "final_inventory_complete": final_inventory_complete, "IO": IO,
+            "written_prefix": WRITE_PREFIX, "compile_only": COMPILES,
++           "review_copy": {"path": REVIEW_PATH, "pin": REVIEW_PIN},
+            "elapsed_seconds": time.monotonic() - START}
+ print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+ sys.exit(0 if ok else 1)
