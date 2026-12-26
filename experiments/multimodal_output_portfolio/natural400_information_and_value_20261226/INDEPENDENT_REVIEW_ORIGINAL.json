@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.independent_theory_review.v1",
+  "reviewer": "/root/ndu_theory",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "7e522f48c056fa7397f9515348fb10fab2e456f2",
+    "bytes": 8040,
+    "sha256": "2cccabcf2b44c19e6b37c3a0b205324921b2e7481607a9f98c6127ac86e05695",
+    "stated_reference_commit": "7a4855fda5dbbcac2c9019c47ff605f8e46afb7f"
+  },
+  "decision": "no_blocking_mathematical_finding_in_declared_scope",
+  "review_scope": "Full eight-section text, independent algebra and assumptions; read-only source-shape evidence from retained immutable natural400 sources.",
+  "checked": [
+    {
+      "area": "Conditional independence",
+      "result": "With fixed parameters, the complete effective Z and auxiliary noise generate H causally. Conditional independence of that noise from Y yields Y independent of H and unknown-output functions of H given Z.",
+      "boundary": "Every consumed observation-side channel must be included or fixed. Copied raw bytes cannot be treated as functions only of the five encoded coordinates; section 2 explicitly limits this claim."
+    },
+    {
+      "area": "Collision and stem kernel",
+      "result": "The two-observation success bound 1/2, moment lower bound and positive CE gap have the stated signs. The 4-by-768 stem kernel has dimension at least 764 and admits the stated unit-circle collision.",
+      "boundary": "The text does not infer actual natural/F32 realizability, observed bank collisions, exact F64 word collisions, or flattening general nonlinear NDU."
+    },
+    {
+      "area": "TV to CE",
+      "result": "For TV=sup-event distance, expectation error is delta times function oscillation, without an additional factor of two. The positive minimum moment yields log(1+delta*(exp(eta*(u-l))-1))/eta.",
+      "boundary": "Identical internal conditional kernels, scoring function, fixed context prior and uniform net-return bounds are required. Use uniform conditional TV over contexts, or the joint-law TV under that same prior; one context alone does not control a pooled objective."
+    },
+    {
+      "area": "Early Emit and recursive error",
+      "result": "Fixed-probability action/context CE are monotone, translation equivariant and sup-norm nonexpansive. The recurrence D<=max(epsilon,L*D_child) gives epsilon*max_{0<=k<=d}L^k.",
+      "boundary": "The complete common continuation box, identical state/probability/fee/C0 maps and every legal terminal bound are explicit assumptions. This is not a claim for law-dependent physical dynamics."
+    },
+    {
+      "area": "Selection and feasibility",
+      "result": "Uniform error on one unchanged strategy class gives 2*epsilon_U+zeta. Known baseline requires epsilon_C margin; separately Q-evaluated baseline requires 2*epsilon_C. Section 7 correctly excludes unconstrained transfer to the original changed feasible set.",
+      "boundary": "No all-neural global optimality, population calibration, or constrained-global-regret result follows from a finite menu or an empirical gate."
+    }
+  ],
+  "nonblocking_precision_notes": [
+    "For pooled external CE one may explicitly set delta=sup_context TV, or use the prior-weighted conditional TV with a common global return range. Section 6 already assumes a uniform bound over all legal terminal values.",
+    "If u=l, handle epsilon_C=0 directly rather than divide by M-m in the proof. State 0<=delta<=1 for the normalized TV convention.",
+    "The regret proof does not require an attained pi*: prove the bound for every comparator pi and then take its supremum, or use an approximating optimizer."
+  ],
+  "verification": {
+    "full_text_read": true,
+    "proof_only": true,
+    "scientific_execution": false,
+    "new_model_calls": 0,
+    "new_data_reads": 0,
+    "source_imports": 0,
+    "numerical_qualification": false,
+    "branch_ref_changes": 0,
+    "original_theory_modified": false
+  },
+  "upstream_read_only_evidence": [
+    "d2769c55c84f8e894bbb2e45e9188d8932271b5b",
+    "f7f2a0ffc2200f95d6ef98be2c5118af09bf9b99",
+    "a4884beac9f1c74cf251cdc6086d9de1e2fed267"
+  ]
+}
