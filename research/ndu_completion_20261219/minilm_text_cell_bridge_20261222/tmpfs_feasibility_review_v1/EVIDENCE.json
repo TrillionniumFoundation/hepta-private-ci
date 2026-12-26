@@ -1,0 +1,336 @@
+{
+  "schema": "hepta.minilm13.tmpfs-feasibility-evidence.v1",
+  "scope": "Static path/resource review only. Original 8 pure Rust + 4 ORT + 1 Cell scientific qualifications unexecuted.",
+  "conclusion": "original13_open_resource_unproven",
+  "normal_refs": {
+    "qualification_source": "88efb86ad5a66961904284e8575854c36fdf418c",
+    "preparation_source": "aadc18eff470716adfd4f6e0495c647f047fd11c",
+    "checkpoint176": "b0870ecdd80f736c76f68e999880c46f43ee57fa",
+    "preparation_guard_source": "1da93a38da4960f893e0c591ec35472426574c73",
+    "preparation_guard_only_actual": "f75e3bbd42ecfed47852152fc36518f429049b4d",
+    "readonly_storage_observation": "a9211b9d29fc838ef17f76e7a34c8aa448ec879b",
+    "later_python384_terminal": "c245b5465242fccd7151642a743280fd7be4c3b5"
+  },
+  "retained_preparation": {
+    "H": "1a2b3e97ac4-d253-336e8",
+    "accepted": false,
+    "ordinary_written_bytes": 456572826,
+    "workspace_files": 10505,
+    "workspace_bytes": 110829486,
+    "cache_files": 2268,
+    "cache_bytes": 343508292,
+    "no_copy_replay": true
+  },
+  "checkpoint": {
+    "path": "research/ndu_completion_20261219/checkpoints/root176/STATE.json",
+    "blob_sha": "02edd47f2a7aae293f2e6def0b581af32bb58e55",
+    "bytes": 32490,
+    "sha256": "b5fbc5f61eb0c1a2a153e372c50751b00b9e02001e238195efe8fea67aa437c0",
+    "scope": "Complete raw read; selected preparation and resource entries inspected"
+  },
+  "storage_observation": {
+    "path": "research/ndu_completion_20261219/english384_reference_training_20261222/candidate_v1/storage_followup/original_observation_v1/H_READ.json",
+    "blob_sha": "818fc17842079882b69466736eb1d6822d646401",
+    "bytes": 2613,
+    "sha256": "3e7c1e8dde040add8ea7e7df7fef9955164fe50394c0dc53b947a7ef8f8cc19c",
+    "observation": {
+      "at_unix_ms": 1798320348792,
+      "memory_kib": {
+        "MemAvailable": 7570648,
+        "MemFree": 1540172,
+        "MemTotal": 128651320,
+        "Shmem": 107189292,
+        "SwapFree": 2272,
+        "SwapTotal": 8388604
+      },
+      "mutations": 0,
+      "paths": {
+        "/dev/shm": {
+          "available_bytes": 18316267520,
+          "canonical": "/dev/shm",
+          "device": 29,
+          "flags": 6,
+          "free_bytes": 18316267520,
+          "gid": 0,
+          "mode": 17407,
+          "total_bytes": 65869475840,
+          "uid": 0
+        },
+        "/home/qian-qi/.cache": {
+          "available_bytes": 2222919680,
+          "canonical": "/home/qian-qi/.cache",
+          "device": 66306,
+          "flags": 4096,
+          "free_bytes": 7359696896,
+          "gid": 1000,
+          "mode": 16893,
+          "total_bytes": 1005867986944,
+          "uid": 1000
+        }
+      },
+      "schema": "hepta.english384.storage-readonly.v1",
+      "selected_mounts": [
+        "33 2 259:2 / / rw,relatime shared:1 - ext4 /dev/nvme0n1p2 rw",
+        "35 30 0:29 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64,usrquota"
+      ]
+    }
+  },
+  "later_terminal": {
+    "path": "research/ndu_completion_20261219/english384_reference_training_20261222/tmpfs_successor_v2/actual/original_run_v2/H_READ.json",
+    "blob_sha": "e8d4bc26dbbf9d10c7e774a69250bdf5909dbdf4",
+    "bytes": 2688,
+    "sha256": "33a6573e04f97f0725e74312ad63e09a3fc60d10ccdeb46922df5cb17a680c98",
+    "free_bytes": 18421211136,
+    "new_memory_observation": false,
+    "qualification13": false
+  },
+  "arithmetic": {
+    "GiB": 1073741824,
+    "prep_floor": 12884901888,
+    "prep_write_cap": 536870912,
+    "prep_initial_required": 13421772800,
+    "latest_tmpfs_free": 18421211136,
+    "latest_above_floor": 5536309248,
+    "baseline_ordinary_preparation_bytes": 456572826,
+    "latest_after_baseline_copy": 17964638310,
+    "latest_margin_after_baseline": 5079736422,
+    "latest_margin_after_full_prep_cap": 4999438336,
+    "memAvailable_bytes": 7752343552,
+    "memAvailable_GiB": 7.219932556152344,
+    "process_requested_cap": 8589934592,
+    "process_cap_minus_observed_memavailable": 837591040,
+    "old_swap_free": 2326528,
+    "worst_full_newroot_plus_floor": 25769803776,
+    "latest_short_of_full_root_plus_floor": 7348592640,
+    "persistent_available_at_observation": 2222919680,
+    "persistent_gap_below_floor": 10661982208,
+    "conditional_process_cap_plus_copy": 9046507418,
+    "conditional_process_cap_plus_copy_minus_observed_available": 1294163866,
+    "actual_scope": "Deterministic arithmetic on previously published observations and frozen source caps, not a new host measurement or candidate run.",
+    "compilation_peak_bytes": null,
+    "actual_peak_RSS": null,
+    "cgroup_charging": null,
+    "current_availability": null
+  },
+  "proposed_root": {
+    "path": "/dev/shm/ndu-mm384-282018-v3",
+    "existence_observed": false,
+    "selected_for_execution": false,
+    "AUTH_approved": false,
+    "source_package_created": false
+  },
+  "read_objects": [
+    {
+      "name": "source/minilm_start.py",
+      "blob_sha": "6e766782b873179db365ec00781660e709826a0d",
+      "bytes": 3182,
+      "sha256": "cf4d8606a42698908a009e7429219ff544a4feb1da16989a7a224cb42dcd2feb",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/byte_inputs.py",
+      "blob_sha": "b856e743fecbbd44efefabc91c91bb2e593d21df",
+      "bytes": 9423,
+      "sha256": "3debf6972beace72e0cdb663067ab259c01b40addefb86e2d4c871a24ef53a03",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/minilm_guards.py",
+      "blob_sha": "d2fa370c0a560feaa0cb6062bebd290e46869e4c",
+      "bytes": 13706,
+      "sha256": "fbffa7f31925fc15a1e91a52fc395547a7ee9cb0be53daaae71bb01d23feda83",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/minilm_disk.py",
+      "blob_sha": "eadbc8ad6eaa5ba3d42ba6cbd81c6af8d003363c",
+      "bytes": 11455,
+      "sha256": "79294d3a60c2118b8f5a2c99b9d28424cb6d46bf482ffdea90804289cc26dac0",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/run_minilm.py",
+      "blob_sha": "7d7bbe10712b5ba25c3bd3411e8b5924fe6f17b7",
+      "bytes": 34330,
+      "sha256": "903876a5103acca311506f6fe64aa5883bea49a77e306d13ba2d79f2f158b7ec",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/minilm_epoch.py",
+      "blob_sha": "a5f122db50c4e1baf02d6020aebe4deb3429b7d0",
+      "bytes": 5451,
+      "sha256": "f3c4e3953d5d52ee9d6f7a17b366992190770785d96393d97e266e2947c1a817",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/minilm_numeric.py",
+      "blob_sha": "afb4b50ee589ef017d40ca4dbe4075b2be43a28c",
+      "bytes": 10551,
+      "sha256": "87c355b19145b8fc5cfdb76ad9ba3c3800e38bf4d30c8a8e7b114f8f1adcf2ef",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/build_profile.py",
+      "blob_sha": "6e6b62e24ac1bb67b50f9476056031d6167c3007",
+      "bytes": 1778,
+      "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/worker_checks.py",
+      "blob_sha": "b0e94e140fd023632d6ade1e73d9dd7a0a57b812",
+      "bytes": 15924,
+      "sha256": "d3f4b0e2efc8d9e42272e89673a18fe7e7d3e3cca66b702354afdc0f5fc79967",
+      "scope": "Full source fetched/hash-verified; command/free/sample/closure sections reviewed"
+    },
+    {
+      "name": "source/owned_command.py",
+      "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+      "scope": "Full source fetched/hash-verified; command/free/sample/closure sections reviewed"
+    },
+    {
+      "name": "source/TOOL_PLAN.json",
+      "blob_sha": "51ca68590cb2a6fc17979cbff36af1e1a630d946",
+      "bytes": 13780,
+      "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "source/TREE.json",
+      "blob_sha": "2e39e5469d09e7218cfadc1c9e436eae612a7785",
+      "bytes": 1559859,
+      "sha256": "e4c981180f109815f6cb91e386876d717535c1937f3671528d08574ec78b4027",
+      "scope": "Complete byte inventory; Cargo rows inspected, not every leaf read"
+    },
+    {
+      "name": "COMPILER_PROFILE.actual.json",
+      "blob_sha": "8c7f4da8adaa96cbeb077fd1829dbabfa06c0f05",
+      "bytes": 64682,
+      "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4",
+      "scope": "Raw full bytes preserved; profile structure inspected, no new host snapshot"
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "blob_sha": "0539dbf1b577ba53d38e65ec6f2294c0cd925541",
+      "bytes": 11651,
+      "sha256": "c7ee3474258ea19c8498047d4b83f64921f72fecec341457d650d55afeb9b6ca",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "BUDGET.json",
+      "blob_sha": "c37ad248a667018449bb8acfb87fb7fa4c75461a",
+      "bytes": 5260,
+      "sha256": "23e8cc8a83b64844db24a6bc661d634c2a6842bf30d53786de8a0079e5ed0cd5",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "REQUESTS.template.json",
+      "blob_sha": "381129ddb6242d996e5e1c22f057d9df8c0433cc",
+      "bytes": 2890,
+      "sha256": "186ffb6709605122546b38cc3d7898b538aa2ce824f9504471b98c7b5058418f",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "AUTH_build.template.json",
+      "blob_sha": "3416121677f0620bae85108ea9f70478b20afc24",
+      "bytes": 1630,
+      "sha256": "0b99035ce413d0e21fb2dfe71e7213475d57bbc6e5be92f317ff39f3111efb9b",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "AUTH_integration.template.json",
+      "blob_sha": "050405873886fd2bf84cdcbe9242696795563924",
+      "bytes": 2677,
+      "sha256": "dac287ebc2a3cd6690c43407922c76593ad81e6ea7e7123fe8b35ae5e3d1610a",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "PREPARATION_BUDGET.json",
+      "blob_sha": "a2eade486eb23a0226d6c8fc0a2ee7397b8c4595",
+      "bytes": 2940,
+      "sha256": "077a2ae41a110531f919e7eb63e713b411861ad3cf237f2f685ad1465ec3e98d",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "PREPARATION_PLAN.json",
+      "blob_sha": "d0ae3f6807b1fd92446173027d1a2d689bf5a7cd",
+      "bytes": 10695,
+      "sha256": "f491080e3cb4e13c24be31aac3b407a325514059c3155526a1cade2431f6153c",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "guard_prepare_start.py",
+      "blob_sha": "49659c61f3726fec9bdac2a77b16be1c15f899ea",
+      "bytes": 27194,
+      "sha256": "572f1d44080f0d13c2430b6a833153e63725d4fdb18f2eacae31afdeed898339",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "guard_PROTOCOL.md",
+      "blob_sha": "df1b23fb6a7e278b12a4aec49bf6bf38929b1f5e",
+      "bytes": 1979,
+      "sha256": "93a0b7516b480a2063e9659892c2fe004d6c5466ea20ededc71e12a1ce7e2c44",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "guard_ROOT_REVIEW.json",
+      "blob_sha": "534c1b2307b555b5e8c9ab45192b2f8b4accab64",
+      "bytes": 587,
+      "sha256": "48d8ea89942662291dfd0db0834d6dd9eda10d010bd9259278f2f7cef5adfb0b",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "codex-rs/Cargo.toml",
+      "blob_sha": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "bytes": 23519,
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "blob_sha": "c01252bb6afd3b55fc44b592733cb1760938406c",
+      "bytes": 1808,
+      "sha256": "6af7ac11fcf25c3adc1a8d9b1ac374738172ddd19caf73e08e6dcb7bdfb66c8e",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "codex-rs/.cargo/config.toml",
+      "blob_sha": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44",
+      "bytes": 634,
+      "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "codex-rs/rust-toolchain.toml",
+      "blob_sha": "917d2492264a35bc9c0feaef41878d8825870866",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    },
+    {
+      "name": "qualification_INDEX",
+      "blob_sha": "d8fcff0f13c9cc3d82cb2dc50a81d10da6cd8114",
+      "bytes": 17149,
+      "sha256": "816fc02b941d193954da105f425883b501465193bc3a7dd93b1a662050bbed75",
+      "scope": "Full fetched/hash-verified source; task-relevant semantic review"
+    }
+  ],
+  "scope_exclusions": [
+    "No new host/current resource read",
+    "No candidate/qualification/compiler/model execution",
+    "No evaluation data read",
+    "No new downloads or deletion",
+    "No normal ref changes",
+    "No claim every workspace leaf semantically reviewed",
+    "No claim tmpfs free is reserved physical memory"
+  ],
+  "actuals": {
+    "fresh_storage": null,
+    "cgroup_memory": null,
+    "new_preparation": null,
+    "build": null,
+    "integration": null
+  }
+}
