@@ -1,0 +1,236 @@
+{
+  "schema": "hepta.usps-root-reweight-radius.fixed-plan.v1",
+  "state": "SOURCE_ONLY_NOT_EXECUTED",
+  "source_namespace": "usps_root_reweight_radius_v1",
+  "files": [
+    {
+      "relative": "usps_root_reweight_radius_v1/reweight_radius.js",
+      "blob_sha": "b335291134dee3f961ac0718b52b19138bb2fa0a",
+      "bytes": 10030,
+      "sha256": "636ff7a0edcdd692f93538b4924980e8c8948a63c0451af6a4bebb23887ff84c",
+      "lines": 196,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/vertex_reference.js",
+      "blob_sha": "8f03e63013ebfc89a5cdeb08b64be2d67cbb4401",
+      "bytes": 4001,
+      "sha256": "61e34051c2e7cb225a1534cf6ad3e52fa2af3c4b47a942b2f713428f2c3a6443",
+      "lines": 89,
+      "full_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/fixed_cases.js",
+      "blob_sha": "089230a5583adb6acb5e2b80fbd627f3650eb9c1",
+      "bytes": 7770,
+      "sha256": "2f3d42791bdef81480b5d97c51f57f92b7041a77c9f3ca1854764c33087124c2",
+      "lines": 131,
+      "full_readback": "full_equal"
+    }
+  ],
+  "frozen_science": {
+    "index": "f5047ee8ecbff9cd5ce8f8c667678d2def0a273d",
+    "primary_epsilon": [
+      "1",
+      "512"
+    ],
+    "reference": "old_mean",
+    "primary": "omit_at",
+    "mechanistic_secondary": "keep_at",
+    "input_rows": [
+      512,
+      1024
+    ],
+    "identities": {
+      "first": 4000512,
+      "count": 512
+    },
+    "policies_changed": false,
+    "samples_changed": false,
+    "criteria_changed": false,
+    "source_changes": 0
+  },
+  "task": "Supplementary root fixed-sample reweight sensitivity only",
+  "primary_conventions": {
+    "non_strict_zero_margin_metrics": [
+      "moment",
+      "negative_quality",
+      "pixel",
+      "normalized_linear_mac"
+    ],
+    "raw_gate_separate": "raw_linear_mac",
+    "strict_moment_separate": true,
+    "unknown_physical_costs": null
+  },
+  "interval_contract": {
+    "encoded_ratio": "two canonical decimal strings [signed numerator, positive denominator]",
+    "output": "empty/supremum/attained; nonempty intervals start at epsilon0",
+    "certified": "upper difference endpoint vector",
+    "not_ruled_out": "lower difference endpoint vector",
+    "outside_not_ruled_out": "certified failure",
+    "epsilon_domain": [
+      "0",
+      "1"
+    ],
+    "generic_margin": "nonnegative and measured in this metric's units"
+  },
+  "qualification": {
+    "expected_case_count": 16,
+    "expected_assertions": 156,
+    "expected_rejections": 5,
+    "expected_kernel_gate_calls": 38,
+    "expected_complete_canonical_synthetic_comparisons": 3,
+    "expected": [
+      {
+        "name": "radius01_uniform_already_failed",
+        "expected": "exact d=(-1,3); mean=1; both radius sets empty"
+      },
+      {
+        "name": "radius02_closed_boundary_one_third",
+        "expected": "exact d=(-2,1); [0,1/3]"
+      },
+      {
+        "name": "radius03_strict_boundary_one_third",
+        "expected": "same d; [0,1/3), supremum not attained"
+      },
+      {
+        "name": "radius04_only_uniform_epsilon_zero",
+        "expected": "exact d=(-1,1); nonstrict {0}"
+      },
+      {
+        "name": "radius05_all_zero_strict_empty",
+        "expected": "d=(0,0); strict set empty"
+      },
+      {
+        "name": "radius06_constant_negative_full_radius",
+        "expected": "d=(-2,-2); strict [0,1]"
+      },
+      {
+        "name": "radius07_all_zero_nonstrict_full_radius",
+        "expected": "d=(0,0); nonstrict [0,1]"
+      },
+      {
+        "name": "radius08_zero_maximum_strict_open_at_one",
+        "expected": "d=(-2,0); strict [0,1)"
+      },
+      {
+        "name": "radius09_interval_uniform_unresolved",
+        "expected": "both rows[-1,1]; certified empty, not_ruled_out[0,1]"
+      },
+      {
+        "name": "radius10_interval_safe_possible_separated",
+        "expected": "lo=(-3,1),hi=(-2,2); certified{0},not_ruled_out[0,1/2]"
+      },
+      {
+        "name": "radius11_positive_margin_one_sixth",
+        "expected": "d=(-2,1),margin=1/4; certified[0,1/6]"
+      },
+      {
+        "name": "radius12_hard_intersection_raw_units_and_two_candidates",
+        "expected": "four/allfive closed1/3; raw closed3/4; strict joint open1/3; separate second candidate closed1/2"
+      },
+      {
+        "name": "radius13_canonical_512_vertex_inversion",
+        "expected": "synthetic fixed IDs; keep closed255/511, strict open255/511, primary -130049/262144; independent constant-negative omit radius1"
+      },
+      {
+        "name": "radius14_reject_reversed_interval",
+        "expected": "radius:reversed_interval"
+      },
+      {
+        "name": "radius15_reject_negative_margin",
+        "expected": "radius:negative_margin"
+      },
+      {
+        "name": "radius16_reject_identity_grid_or_arm_swap",
+        "expected": "radius:vertex_identity; radius:grid_sum_integrality; radius:original_arm_and_completion"
+      }
+    ],
+    "probe_epsilons": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "512"
+      ],
+      [
+        "1",
+        "3"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "assertion_static_sum": "11*12+6+13+1+1+3=156",
+    "reference": "independent rational implementation; explicit vertex dot products and signed halfspaces; qualification n<=16",
+    "data": "fixed rational constants plus two synthetic512 comparisons; no actual scientific data",
+    "execution_actor": "Root only after full source review",
+    "execution_count_authorized_here": 0,
+    "actual": null
+  },
+  "kernel_limits": {
+    "rows": 512,
+    "gates": 64,
+    "normalized_rational_bits": 512,
+    "intermediate_bits": 2048,
+    "registered_arithmetic_units": 1000000,
+    "gcd_remainders": 20000000,
+    "work_scope": "explicit registered arithmetic functions/selected inversion operations, not CPU-instruction accounting"
+  },
+  "reference_limits": {
+    "rows": 16,
+    "normalized_rational_bits": 512,
+    "intermediate_bits": 2048,
+    "rational_operations": 100000,
+    "gcd_remainders": 1000000,
+    "dot_products": 20000
+  },
+  "case_limits": {
+    "assertions": 2048,
+    "fixed_cases": 16,
+    "automatic_retry": false
+  },
+  "usage": {
+    "source_format": "each JS file is a parenthesized function expression; no module loader or I/O",
+    "qualification_steps": [
+      "Root verifies complete immutable source bytes and pins.",
+      "Evaluate the reweight_radius.js function expression and instantiate its returned factory once.",
+      "Evaluate vertex_reference.js and instantiate its independent factory once.",
+      "Evaluate fixed_cases.js and invoke the returned function with those two instances once.",
+      "Preserve its full report, first_error/partial cases/work and exact totals; a failure is not rerun automatically."
+    ],
+    "actual_supplement_later": "Pass only an already accepted complete hepta.usps-next512.final-comparisons.v1 object to a fresh kernel.twoCandidates(original). It validates fixed labels/order/512IDs/primary/work and recovers original160grid endpoints; no new source/score/data read is performed by this package.",
+    "original_primary_status_reconstruction_required": true,
+    "actual_input_pins": null,
+    "actual_radius_results": null
+  },
+  "boundaries": {
+    "H_calls": 0,
+    "model_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "scientific_data_reads": 0,
+    "scientific_data_writes": 0,
+    "host_writes": 0,
+    "ref_writes": 0,
+    "original_files_modified": 0,
+    "root_distribution_not_conditional_ambiguity": true,
+    "generalization_certified": false,
+    "physical_feasibility": null,
+    "no_policy_or_epsilon_selection": true
+  },
+  "pure_symbolic_peer": {
+    "reviewer": "ndu_theory_v2",
+    "scope": "only support/constant case/strict endpoints and interval direction",
+    "conclusion": "no symbolic omission reported",
+    "source_review": false,
+    "candidate_execution": false
+  }
+}

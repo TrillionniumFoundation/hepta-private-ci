@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.usps-root-reweight-radius.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "state": "SOURCE_ONLY_STOPPED_WRITING",
+  "logical_prefix": "usps_root_reweight_radius_v1/",
+  "source_manifest": {
+    "relative": "usps_root_reweight_radius_v1/SOURCE_MANIFEST.json",
+    "blob_sha": "8e0823c6e9231047f136ff5f7af5d3094018ea1d",
+    "bytes": 3259,
+    "sha256": "7fabcde0e8815c96bb628a358ff4ab6e2c1c58b28cbc9946519234434e7e62be",
+    "lines": 94,
+    "full_readback": "full_equal"
+  },
+  "files": [
+    {
+      "relative": "usps_root_reweight_radius_v1/reweight_radius.js",
+      "blob_sha": "b335291134dee3f961ac0718b52b19138bb2fa0a",
+      "bytes": 10030,
+      "sha256": "636ff7a0edcdd692f93538b4924980e8c8948a63c0451af6a4bebb23887ff84c",
+      "lines": 196,
+      "full_readback": "full_equal",
+      "final_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/vertex_reference.js",
+      "blob_sha": "8f03e63013ebfc89a5cdeb08b64be2d67cbb4401",
+      "bytes": 4001,
+      "sha256": "61e34051c2e7cb225a1534cf6ad3e52fa2af3c4b47a942b2f713428f2c3a6443",
+      "lines": 89,
+      "full_readback": "full_equal",
+      "final_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/fixed_cases.js",
+      "blob_sha": "089230a5583adb6acb5e2b80fbd627f3650eb9c1",
+      "bytes": 7770,
+      "sha256": "2f3d42791bdef81480b5d97c51f57f92b7041a77c9f3ca1854764c33087124c2",
+      "lines": 131,
+      "full_readback": "full_equal",
+      "final_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/PROOF_ZH.md",
+      "blob_sha": "b1a6fecbd0f95aba59588a771ca974b20eff5111",
+      "bytes": 10604,
+      "sha256": "53fc0bff1eb3b862d4f6ae8d653c6c6dd3cb00425807383c28ddb334c504da14",
+      "lines": 103,
+      "full_readback": "full_equal",
+      "final_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/PLAN.json",
+      "blob_sha": "0668f278c7df9fbc8ece1bf5626a3dd437ded718",
+      "bytes": 7936,
+      "sha256": "7a53630bb7d2afb961acf11e4b0fe4731e918cfc4ad6a45847e52775b2f3eda4",
+      "lines": 236,
+      "full_readback": "full_equal",
+      "final_readback": "full_equal"
+    },
+    {
+      "relative": "usps_root_reweight_radius_v1/PARENT_READS.json",
+      "blob_sha": "53bcf1cf10aa95942f91e9920701a0718f80ed11",
+      "bytes": 2519,
+      "sha256": "9075dd0ebac2e4501ced1f004a82b2387d51014a3cbef12c7685da4224607995",
+      "lines": 69,
+      "full_readback": "full_equal",
+      "final_readback": "full_equal"
+    }
+  ],
+  "read_order": [
+    "PROOF_ZH.md",
+    "reweight_radius.js",
+    "vertex_reference.js",
+    "fixed_cases.js",
+    "PLAN.json",
+    "PARENT_READS.json"
+  ],
+  "summary": {
+    "support": "mean(d)+epsilon*(max(d)-mean(d))",
+    "domain": [
+      "0",
+      "1"
+    ],
+    "original_primary_epsilon": [
+      "1",
+      "512"
+    ],
+    "strict_and_closed_endpoints_separate": true,
+    "interval_certified_from_upper": true,
+    "interval_not_ruled_out_from_lower": true,
+    "original_four_and_raw_MAC_separate": true,
+    "keep_and_omit_independent": true,
+    "complete_original_vertices_recovered_exactly": true,
+    "new_score_or_model_reads": 0
+  },
+  "qualification": {
+    "fixed_cases": 16,
+    "expected_assertions": 156,
+    "expected_designated_rejections": 5,
+    "reference_algorithm": "explicit finite vertices and signed half-space intersection, separate rational implementation",
+    "actual": null,
+    "Root_only_pure_execution_after_review": true
+  },
+  "expected_interfaces": {
+    "qualification": "runReweightRadiusCases(createReweightRadius(),createRadiusVertexReference())",
+    "actual": "freshKernel.twoCandidates(authenticatedOriginalFinalComparisons)",
+    "frozen_input_schema": "hepta.usps-next512.final-comparisons.v1",
+    "new_input_paths": [],
+    "actual_input_pin": null
+  },
+  "publication_groups_below_499_lines": [
+    [
+      "reweight_radius.js",
+      "vertex_reference.js",
+      "fixed_cases.js"
+    ],
+    [
+      "PROOF_ZH.md",
+      "PLAN.json",
+      "PARENT_READS.json"
+    ],
+    [
+      "SOURCE_MANIFEST.json",
+      "DELIVERY_INDEX.json"
+    ]
+  ],
+  "scope_limits": [
+    "Fixed admitted samples and saved intervals; not population generalization.",
+    "Root mixture weights; not conditionally rectangular or time-consistent ambiguity.",
+    "Keep original epsilon/samples/labels/criteria; no policy selection.",
+    "Unknown physical selector/load/nonlinear/delivery costs stay unknown.",
+    "Supremum is not a maximum when attained=false; empty is distinct from radius0."
+  ],
+  "author_actions": {
+    "candidate_parse_import_run": false,
+    "H": 0,
