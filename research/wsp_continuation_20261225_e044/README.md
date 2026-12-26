@@ -118,7 +118,7 @@ See [the full v3 report](HEAD147_V3_RESULTS.zh.md), [machine summary](head147_v3
 
 The latest Pocket4 observation still shows a held training controller, unavailable fresh capture, and no active training/prediction jobs. A scientific simulator result cannot close the missing live-data and execution-reconciliation requirements. No automatic trading was enabled and no production model was adopted in this continuation.
 
-## Preregistered v4: five fixed programs editing three original biases
+## V4 preregistration: five fixed programs editing three original biases
 
 V4 tests a different hypothesis prompted by the retained v3 failures: lowering all three existing continuation biases may reduce calls while preserving the baseline's continuation action order. It changes only `b2[:3]`; all other 4,321 network words, the original terminal decoder and the legal action mask are protected. Five gammas are fixed to `{1/1024, 1/256, 1/64, 1/16, 1/4}`. The programs use no gradient, teacher targets, Gram compilation or parameter fitting. Behavioral selection still uses data.
 
@@ -127,3 +127,22 @@ The actual saved F64 Actor must pass an all-state condition in every evaluated f
 Protocol `bias3_v4/PROTOCOL.json` has SHA-256 `778dc8081a20c12d83cf0696da5e224e07b1a96f09a89a443bf3528452506cb7`. It freezes seventeen scientific source files, a new 16-world selection split and 64-world test split, all eight reporting arms and 4,000 paired whole-world bootstrap replicates. The selected program must pass mean, pooled CVaR95, call and finite-prefix gates. Test randomness is generated only after candidate sealing and full original checkpoint materialization. Any test-gate failure restores the research staging checkpoint's exact original bytes; every raw program and failed result remains immutable.
 
 At this preregistration, only old-TRAIN functional qualification has executed. No v4 selection or test world has been generated. Official readiness checks found no available Colab account (`AUTH_KEYRING_LOCKED`) and no available Kaggle account (`HTTP_ERROR`), so execution will use the declared identical local fallback after Git publication and readback, with real one-CPU, CPU45/46-second, 60-second wall, 1-GiB address-space and 4-MiB per-file bounds. V4 has no same-objective Adam arm; the matched gradient comparisons remain the completed v1–v3 experiments.
+
+## Completed v4: finite-path control passes, selected quality fails
+
+The v4 protocol and independent reviews were published in `6d5a8bf82d759059b71fd3bceec0faa4602bfeb6` and read back byte for byte before execution. All four bounded stages completed with unchanged source and menus. Selection locked gamma 1/64; larger gamma 1/16 and 1/4 were excluded by the selection mean gate, while the two smaller gammas had the same selection payoff distribution as E6.
+
+All five programs passed actual-Actor prefix and score checks over every one of the 30,622 physical states in the new test graphs. Their exact inclusive-call bounds also held separately in every world under both model laws. These checks support the declared finite-graph path property; the selected program nevertheless failed the mean gate in both laws and its research staging file was restored to the complete original gzip.
+
+| Independent model law | Mean | Pooled CVaR95 loss | Inclusive calls | J |
+| --- | ---: | ---: | ---: | ---: |
+| Original E6 | 0.0566247854 | 1.1924903148 | 2.8027427096 | -0.2695252204 |
+| Selected gamma 1/64 | 0.0432800942 | 1.1907001046 | 2.6767312809 | -0.2811622448 |
+
+The primary selected-minus-E6 J difference is -0.0116370244, paired pointwise 95% interval [-0.0325542907, +0.0019667222]. Calls decline by 0.1260114287 and tail loss by 0.0017902102, while mean return declines by 0.0133446912. A post-test accounting decomposition shows lower fees accompanied by lower prediction correctness; fee savings do not offset that loss. Gamma 1/1024 has a small positive exploratory test point difference, attributable to one of the 64 worlds, but it was not selected and was not substituted after testing.
+
+![All declared three-bias contrasts](figures/Hepta_WSP_Bias3_V4_Comparison_20261225.svg)
+
+The four actual local stages used 42.206402698 CPU seconds. The test made 184,884 original prediction calls, including 1,152 uncached qualifications; the statistical unit remains 64 worlds. A separate read-only root audit checked all eight saved checkpoints, 4,321 protected words, exact radii, all 96 reported metrics, all 1,024 per-world call inequalities, selection and rollback, and the four input/output resource chains. It recomputed all 48 metric contrasts using the alternative VaR-plus-excess CVaR formula; the largest bootstrap difference was 4.44e-16. It generated no new worlds and ran no Actor or fitting.
+
+The [full v4 report](BIAS3_V4_RESULTS.zh.md), [all results](bias3_v4/results/RESULT.public.json), [independent audit](bias3_v4/review/V4_RESULT_AUDIT.json), and [native subsystem architecture](WSP_NATIVE_SUBSYSTEM_ARCHITECTURE.zh.md) retain the complete decisions and implementation boundaries. The full private archive contains every original phase bundle, checkpoint and payoff record; its manifest is retained in `bias3_v4/PRIVATE_ARCHIVE_MANIFEST.json`.
