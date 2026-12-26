@@ -1,0 +1,5244 @@
+{
+  "Hepta_Actor_calls": 0,
+  "generic_runs": [
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "parity:0110101",
+        "input": "0110101",
+        "kind": "released",
+        "task": "parity"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": {
+            "answer": "0",
+            "correct": true,
+            "reference": "0"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 7,
+            "forward_calls": 8,
+            "forward_token_rows_sum": 8,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 56,
+            "layer_query_rows_sum": 56,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 3136,
+            "peak_cache_logical_bytes": 1792,
+            "score_shape_histogram": [
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  8
+                ]
+              }
+            ],
+            "score_tile_calls": 56,
+            "softmax_function_calls": 56,
+            "total_score_elements_computed": 252
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "answer": "0",
+            "correct": true,
+            "reference": "0"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 8,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 7,
+            "layer_query_rows_sum": 56,
+            "max_score_bytes": 512,
+            "max_score_elements": 64,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 7,
+                "shape": [
+                  8,
+                  8
+                ]
+              }
+            ],
+            "score_tile_calls": 7,
+            "softmax_function_calls": 7,
+            "total_score_elements_computed": 448
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "answer": "0",
+            "correct": true,
+            "reference": "0"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 8,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 7,
+            "layer_query_rows_sum": 56,
+            "max_score_bytes": 512,
+            "max_score_elements": 64,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 7,
+                "shape": [
+                  8,
+                  8
+                ]
+              }
+            ],
+            "score_tile_calls": 7,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 448
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "answer": "0",
+            "correct": true,
+            "reference": "0"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 8,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 7,
+            "layer_query_rows_sum": 56,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 7,
+                "shape": [
+                  1,
+                  8
+                ]
+              }
+            ],
+            "score_tile_calls": 56,
+            "softmax_function_calls": 56,
+            "total_score_elements_computed": 252
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "answer": "0",
+            "correct": true,
+            "reference": "0"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 8,
+            "fully_masked_tile_rows": 28,
+            "layer_calls": 7,
+            "layer_query_rows_sum": 56,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 56,
+                "shape": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "score_tile_calls": 56,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 448
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "parity:1011001010010110101010011010100110101",
+        "input": "1011001010010110101010011010100110101",
+        "kind": "released",
+        "task": "parity"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": {
+            "answer": "1",
+            "correct": true,
+            "reference": "1"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 37,
+            "forward_calls": 38,
+            "forward_token_rows_sum": 38,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 1406,
+            "layer_query_rows_sum": 1406,
+            "max_score_bytes": 304,
+            "max_score_elements": 38,
+            "peak_cache_backing_bytes": 73408,
+            "peak_cache_logical_bytes": 44992,
+            "score_shape_histogram": [
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  17
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  18
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  19
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  20
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  21
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  22
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  23
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  24
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  25
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  26
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  27
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  29
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  30
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  31
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  32
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  33
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  34
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  35
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  36
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  37
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  38
+                ]
+              }
+            ],
+            "score_tile_calls": 1406,
+            "softmax_function_calls": 1406,
+            "total_score_elements_computed": 27417
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "answer": "1",
+            "correct": true,
+            "reference": "1"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 38,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 37,
+            "layer_query_rows_sum": 1406,
+            "max_score_bytes": 11552,
+            "max_score_elements": 1444,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 37,
+                "shape": [
+                  38,
+                  38
+                ]
+              }
+            ],
+            "score_tile_calls": 37,
+            "softmax_function_calls": 37,
+            "total_score_elements_computed": 53428
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "answer": "1",
+            "correct": true,
+            "reference": "1"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 38,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 37,
+            "layer_query_rows_sum": 1406,
+            "max_score_bytes": 11552,
+            "max_score_elements": 1444,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 37,
+                "shape": [
+                  38,
+                  38
+                ]
+              }
+            ],
+            "score_tile_calls": 37,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 53428
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "answer": "1",
+            "correct": true,
+            "reference": "1"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 38,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 37,
+            "layer_query_rows_sum": 1406,
+            "max_score_bytes": 304,
+            "max_score_elements": 38,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  17
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  18
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  19
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  20
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  21
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  22
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  23
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  24
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  25
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  26
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  27
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  28
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  29
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  30
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  31
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  32
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  33
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  34
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  35
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  36
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  37
+                ]
+              },
+              {
+                "calls": 37,
+                "shape": [
+                  1,
+                  38
+                ]
+              }
+            ],
+            "score_tile_calls": 1406,
+            "softmax_function_calls": 1406,
+            "total_score_elements_computed": 27417
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              1,
+              2
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "answer": "1",
+            "correct": true,
+            "reference": "1"
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 38,
+            "fully_masked_tile_rows": 6660,
+            "layer_calls": 37,
+            "layer_query_rows_sum": 1406,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 703,
+                "shape": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "calls": 6327,
+                "shape": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "score_tile_calls": 7030,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 53428
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "hanoi:3",
+        "input": "3",
+        "kind": "released",
+        "task": "hanoi"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            1,
+            6,
+            5,
+            13,
+            2,
+            9,
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              8,
+              262
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": {
+            "goal": true,
+            "moves": 7,
+            "optimal_moves": 7,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 15,
+            "forward_token_rows_sum": 15,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 30,
+            "layer_query_rows_sum": 30,
+            "max_score_bytes": 120,
+            "max_score_elements": 15,
+            "peak_cache_backing_bytes": 20160,
+            "peak_cache_logical_bytes": 10080,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  15
+                ]
+              }
+            ],
+            "score_tile_calls": 30,
+            "softmax_function_calls": 30,
+            "total_score_elements_computed": 240
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            1,
+            6,
+            5,
+            13,
+            2,
+            9,
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              8,
+              262
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "goal": true,
+            "moves": 7,
+            "optimal_moves": 7,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 8,
+            "forward_token_rows_sum": 15,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 16,
+            "layer_query_rows_sum": 30,
+            "max_score_bytes": 512,
+            "max_score_elements": 64,
+            "peak_cache_backing_bytes": 10752,
+            "peak_cache_logical_bytes": 10080,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  8,
+                  8
+                ]
+              }
+            ],
+            "score_tile_calls": 16,
+            "softmax_function_calls": 16,
+            "total_score_elements_computed": 296
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            1,
+            6,
+            5,
+            13,
+            2,
+            9,
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              8,
+              262
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "goal": true,
+            "moves": 7,
+            "optimal_moves": 7,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 8,
+            "forward_token_rows_sum": 15,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 16,
+            "layer_query_rows_sum": 30,
+            "max_score_bytes": 512,
+            "max_score_elements": 64,
+            "peak_cache_backing_bytes": 10752,
+            "peak_cache_logical_bytes": 10080,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  8,
+                  8
+                ]
+              }
+            ],
+            "score_tile_calls": 16,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 296
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            1,
+            6,
+            5,
+            13,
+            2,
+            9,
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              8,
+              262
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "goal": true,
+            "moves": 7,
+            "optimal_moves": 7,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 8,
+            "forward_token_rows_sum": 15,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 16,
+            "layer_query_rows_sum": 30,
+            "max_score_bytes": 120,
+            "max_score_elements": 15,
+            "peak_cache_backing_bytes": 10752,
+            "peak_cache_logical_bytes": 10080,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  15
+                ]
+              }
+            ],
+            "score_tile_calls": 30,
+            "softmax_function_calls": 30,
+            "total_score_elements_computed": 240
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            1,
+            6,
+            5,
+            13,
+            2,
+            9,
+            1
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              8,
+              262
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "goal": true,
+            "moves": 7,
+            "optimal_moves": 7,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 8,
+            "forward_token_rows_sum": 15,
+            "fully_masked_tile_rows": 8,
+            "layer_calls": 16,
+            "layer_query_rows_sum": 30,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 10752,
+            "peak_cache_logical_bytes": 10080,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 14,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 16,
+                "shape": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "score_tile_calls": 44,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 296
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "checker:2",
+        "input": "2",
+        "kind": "released",
+        "task": "checker"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            5,
+            4,
+            11,
+            14,
+            6,
+            0,
+            4,
+            9
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              9,
+              846
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": {
+            "goal": true,
+            "moves": 8,
+            "optimal_moves": 8,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 3,
+            "forward_calls": 20,
+            "forward_token_rows_sum": 20,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 60,
+            "layer_query_rows_sum": 60,
+            "max_score_bytes": 160,
+            "max_score_elements": 20,
+            "peak_cache_backing_bytes": 118080,
+            "peak_cache_logical_bytes": 78720,
+            "score_shape_histogram": [
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  17
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  18
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  19
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  20
+                ]
+              }
+            ],
+            "score_tile_calls": 60,
+            "softmax_function_calls": 60,
+            "total_score_elements_computed": 630
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            5,
+            4,
+            11,
+            14,
+            6,
+            0,
+            4,
+            9
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              9,
+              846
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "goal": true,
+            "moves": 8,
+            "optimal_moves": 8,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 3,
+            "forward_calls": 9,
+            "forward_token_rows_sum": 20,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 27,
+            "layer_query_rows_sum": 60,
+            "max_score_bytes": 1152,
+            "max_score_elements": 144,
+            "peak_cache_backing_bytes": 94464,
+            "peak_cache_logical_bytes": 78720,
+            "score_shape_histogram": [
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  17
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  18
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  19
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  20
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  12,
+                  12
+                ]
+              }
+            ],
+            "score_tile_calls": 27,
+            "softmax_function_calls": 27,
+            "total_score_elements_computed": 828
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            5,
+            4,
+            11,
+            14,
+            6,
+            0,
+            4,
+            9
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              9,
+              846
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": {
+            "goal": true,
+            "moves": 8,
+            "optimal_moves": 8,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 3,
+            "forward_calls": 9,
+            "forward_token_rows_sum": 20,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 27,
+            "layer_query_rows_sum": 60,
+            "max_score_bytes": 1152,
+            "max_score_elements": 144,
+            "peak_cache_backing_bytes": 94464,
+            "peak_cache_logical_bytes": 78720,
+            "score_shape_histogram": [
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  17
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  18
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  19
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  20
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  12,
+                  12
+                ]
+              }
+            ],
+            "score_tile_calls": 27,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 828
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            5,
+            4,
+            11,
+            14,
+            6,
+            0,
+            4,
+            9
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              9,
+              846
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "goal": true,
+            "moves": 8,
+            "optimal_moves": 8,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 3,
+            "forward_calls": 9,
+            "forward_token_rows_sum": 20,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 27,
+            "layer_query_rows_sum": 60,
+            "max_score_bytes": 160,
+            "max_score_elements": 20,
+            "peak_cache_backing_bytes": 94464,
+            "peak_cache_logical_bytes": 78720,
+            "score_shape_histogram": [
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  9
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  10
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  11
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  12
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  13
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  14
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  15
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  16
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  17
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  18
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  19
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  20
+                ]
+              }
+            ],
+            "score_tile_calls": 60,
+            "softmax_function_calls": 60,
+            "total_score_elements_computed": 630
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            5,
+            4,
+            11,
+            14,
+            6,
+            0,
+            4,
+            9
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              9,
+              846
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": {
+            "goal": true,
+            "moves": 8,
+            "optimal_moves": 8,
+            "valid": true
+          },
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 3,
+            "forward_calls": 9,
+            "forward_token_rows_sum": 20,
+            "fully_masked_tile_rows": 36,
+            "layer_calls": 27,
+            "layer_query_rows_sum": 60,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 94464,
+            "peak_cache_logical_bytes": 78720,
+            "score_shape_histogram": [
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "calls": 3,
+                "shape": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "calls": 39,
+                "shape": [
+                  1,
+                  8
+                ]
+              },
+              {
+                "calls": 54,
+                "shape": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "score_tile_calls": 114,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 828
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "none_last",
+        "kind": "synthetic"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 12,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 24,
+            "max_score_bytes": 200,
+            "max_score_elements": 25,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  5,
+                  5
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 6,
+            "total_score_elements_computed": 100
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 12,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 24,
+            "max_score_bytes": 200,
+            "max_score_elements": 25,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  5,
+                  5
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 6,
+            "total_score_elements_computed": 100
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 12,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 24,
+            "max_score_bytes": 200,
+            "max_score_elements": 25,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  5,
+                  5
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 100
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 12,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 24,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 10,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "calls": 4,
+                "shape": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "score_tile_calls": 18,
+            "softmax_function_calls": 18,
+            "total_score_elements_computed": 100
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 12,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 24,
+            "max_score_bytes": 64,
+            "max_score_elements": 8,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 4,
+                "shape": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "calls": 8,
+                "shape": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "score_tile_calls": 20,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 100
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "prefix_last",
+        "kind": "synthetic"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 6,
+            "total_score_elements_computed": 36
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 6,
+            "total_score_elements_computed": 36
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 36
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 48,
+            "max_score_elements": 6,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 8,
+            "softmax_function_calls": 8,
+            "total_score_elements_computed": 36
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 48,
+            "max_score_elements": 6,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 8,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 36
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "causal_last",
+        "kind": "synthetic"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 5,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 10,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 40,
+            "max_score_elements": 5,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              }
+            ],
+            "score_tile_calls": 10,
+            "softmax_function_calls": 10,
+            "total_score_elements_computed": 30
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 6,
+            "total_score_elements_computed": 36
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 6,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 36
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 40,
+            "max_score_elements": 5,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  2
+                ]
+              }
+            ],
+            "score_tile_calls": 8,
+            "softmax_function_calls": 8,
+            "total_score_elements_computed": 32
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 2,
+            "forward_calls": 3,
+            "forward_token_rows_sum": 5,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 6,
+            "layer_query_rows_sum": 10,
+            "max_score_bytes": 48,
+            "max_score_elements": 6,
+            "peak_cache_backing_bytes": 384,
+            "peak_cache_logical_bytes": 320,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 8,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 36
+          },
+          "variant": "research"
+        }
+      ]
+    },
+    {
+      "all_generated_ids_equal": true,
+      "case": {
+        "id": "none_all",
+        "kind": "synthetic"
+      },
+      "runs": [
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": null,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 3,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 2,
+            "layer_query_rows_sum": 6,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 2,
+            "softmax_function_calls": 2,
+            "total_score_elements_computed": 18
+          },
+          "variant": "old"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 3,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 2,
+            "layer_query_rows_sum": 6,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 2,
+            "softmax_function_calls": 2,
+            "total_score_elements_computed": 18
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 1048576,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 3,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 2,
+            "layer_query_rows_sum": 6,
+            "max_score_bytes": 72,
+            "max_score_elements": 9,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 2,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 18
+          },
+          "variant": "research"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 3,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 2,
+            "layer_query_rows_sum": 6,
+            "max_score_bytes": 48,
+            "max_score_elements": 6,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 4,
+            "softmax_function_calls": 4,
+            "total_score_elements_computed": 18
+          },
+          "variant": "new"
+        },
+        {
+          "generated_ids": [
+            0,
+            0,
+            0
+          ],
+          "logits_vs_old": {
+            "all_finite": true,
+            "allclose": true,
+            "bitwise_equal": true,
+            "max_absolute_error": 0.0,
+            "relative_l2_error": 0.0,
+            "shape": [
+              3,
+              3
+            ]
+          },
+          "score_cap_override": 8,
+          "task_check": null,
+          "trace": {
+            "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+            "cache_instances": 0,
+            "forward_calls": 1,
+            "forward_token_rows_sum": 3,
+            "fully_masked_tile_rows": 0,
+            "layer_calls": 2,
+            "layer_query_rows_sum": 6,
+            "max_score_bytes": 48,
+            "max_score_elements": 6,
+            "peak_cache_backing_bytes": 0,
+            "peak_cache_logical_bytes": 0,
+            "score_shape_histogram": [
+              {
+                "calls": 2,
+                "shape": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "calls": 2,
+                "shape": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "score_tile_calls": 4,
+            "softmax_function_calls": 0,
+            "total_score_elements_computed": 18
+          },
+          "variant": "research"
+        }
+      ]
+    }
+  ],
+  "gradients": 0,
+  "helpers": {
+    "cancellation_diagnostic": {
+      "bitwise_equal": true,
+      "claim": "F64 reduction error is separate from the algebraic softmax identity",
+      "dense_float64": [
+        [
+          0.0
+        ]
+      ],
+      "online_float64": [
+        [
+          0.0
+        ]
+      ],
+      "real_arithmetic_value": "1/3"
+    },
+    "cases": [
+      {
+        "case": {
+          "cap": 30,
+          "causal": false,
+          "d": 3,
+          "id": "noncausal_partial_last_tile",
+          "k": 10,
+          "q": 7,
+          "v": 5
+        },
+        "official_exceeds_declared_scaled_score_cap": false,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 240,
+          "max_score_elements": 30,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                10
+              ]
+            },
+            {
+              "calls": 2,
+              "shape": [
+                3,
+                10
+              ]
+            }
+          ],
+          "score_tile_calls": 3,
+          "softmax_function_calls": 3,
+          "total_score_elements_computed": 70
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 8.326672684688674e-17,
+          "relative_l2_error": 1.8189913626092663e-16,
+          "shape": [
+            7,
+            5
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 240,
+          "max_score_elements": 30,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                4
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                6
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                5,
+                4
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                5,
+                6
+              ]
+            }
+          ],
+          "score_tile_calls": 4,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 70
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 1.1102230246251565e-16,
+          "relative_l2_error": 3.0913469129517087e-16,
+          "shape": [
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 30,
+          "causal": true,
+          "d": 3,
+          "id": "causal_cached_offset3",
+          "k": 10,
+          "q": 7,
+          "v": 5
+        },
+        "official_exceeds_declared_scaled_score_cap": false,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 216,
+          "max_score_elements": 27,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                10
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                3,
+                6
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                3,
+                9
+              ]
+            }
+          ],
+          "score_tile_calls": 3,
+          "softmax_function_calls": 3,
+          "total_score_elements_computed": 55
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 2.7755575615628914e-17,
+          "relative_l2_error": 4.839572951704288e-17,
+          "shape": [
+            7,
+            5
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 3,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 240,
+          "max_score_elements": 30,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                4
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                6
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                5,
+                4
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                5,
+                6
+              ]
+            }
+          ],
+          "score_tile_calls": 4,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 70
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 1.1102230246251565e-16,
+          "relative_l2_error": 1.708470471756517e-16,
+          "shape": [
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 8,
+          "causal": true,
+          "d": 2,
+          "id": "causal_no_cache_k_gt_cap",
+          "k": 9,
+          "q": 9,
+          "v": 3
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 72,
+          "max_score_elements": 9,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                2
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                3
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                4
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                5
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                6
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                7
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                8
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                9
+              ]
+            }
+          ],
+          "score_tile_calls": 9,
+          "softmax_function_calls": 9,
+          "total_score_elements_computed": 45
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            9,
+            3
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 12,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 64,
+          "max_score_elements": 8,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "calls": 2,
+              "shape": [
+                1,
+                4
+              ]
+            },
+            {
+              "calls": 4,
+              "shape": [
+                2,
+                1
+              ]
+            },
+            {
+              "calls": 8,
+              "shape": [
+                2,
+                4
+              ]
+            }
+          ],
+          "score_tile_calls": 15,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 81
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 2.220446049250313e-16,
+          "relative_l2_error": 1.1017744121196087e-16,
+          "shape": [
+            9,
+            3
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 8,
+          "causal": false,
+          "constant_counterexample": true,
+          "d": 1,
+          "id": "single_query_k_gt_cap",
+          "k": 9,
+          "q": 1,
+          "v": 1
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_output": [
+          [
+            4.0
+          ]
+        ],
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 72,
+          "max_score_elements": 9,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                9
+              ]
+            }
+          ],
+          "score_tile_calls": 1,
+          "softmax_function_calls": 1,
+          "total_score_elements_computed": 9
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            1,
+            1
+          ]
+        },
+        "reference_output": [
+          [
+            4.0
+          ]
+        ],
+        "research_output": [
+          [
+            4.0
+          ]
+        ],
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 64,
+          "max_score_elements": 8,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                8
+              ]
+            }
+          ],
+          "score_tile_calls": 2,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 9
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 8,
+          "causal": true,
+          "constant_counterexample": true,
+          "d": 1,
+          "id": "single_query_causal_k_gt_cap",
+          "k": 9,
+          "q": 1,
+          "v": 1
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_output": [
+          [
+            4.0
+          ]
+        ],
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 72,
+          "max_score_elements": 9,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                9
+              ]
+            }
+          ],
+          "score_tile_calls": 1,
+          "softmax_function_calls": 1,
+          "total_score_elements_computed": 9
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            1,
+            1
+          ]
+        },
+        "reference_output": [
+          [
+            4.0
+          ]
+        ],
+        "research_output": [
+          [
+            4.0
+          ]
+        ],
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 64,
+          "max_score_elements": 8,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                8
+              ]
+            }
+          ],
+          "score_tile_calls": 2,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 9
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 8,
+          "causal": false,
+          "constant_counterexample": true,
+          "d": 1,
+          "id": "multi_query_k_gt_cap",
+          "k": 9,
+          "q": 2,
+          "v": 1
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_output": [
+          [
+            4.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 72,
+          "max_score_elements": 9,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 2,
+              "shape": [
+                1,
+                9
+              ]
+            }
+          ],
+          "score_tile_calls": 2,
+          "softmax_function_calls": 2,
+          "total_score_elements_computed": 18
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            2,
+            1
+          ]
+        },
+        "reference_output": [
+          [
+            4.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "research_output": [
+          [
+            4.0
+          ],
+          [
+            4.0
+          ]
+        ],
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 64,
+          "max_score_elements": 8,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                1
+              ]
+            },
+            {
+              "calls": 2,
+              "shape": [
+                2,
+                4
+              ]
+            }
+          ],
+          "score_tile_calls": 3,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 18
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 8,
+          "causal": true,
+          "constant_counterexample": true,
+          "d": 1,
+          "id": "multi_query_causal_k_gt_cap",
+          "k": 9,
+          "q": 2,
+          "v": 1
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_output": [
+          [
+            3.5
+          ],
+          [
+            4.0
+          ]
+        ],
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 72,
+          "max_score_elements": 9,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                8
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                9
+              ]
+            }
+          ],
+          "score_tile_calls": 2,
+          "softmax_function_calls": 2,
+          "total_score_elements_computed": 17
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            2,
+            1
+          ]
+        },
+        "reference_output": [
+          [
+            3.5
+          ],
+          [
+            4.0
+          ]
+        ],
+        "research_output": [
+          [
+            3.5
+          ],
+          [
+            4.0
+          ]
+        ],
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 1,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 64,
+          "max_score_elements": 8,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                1
+              ]
+            },
+            {
+              "calls": 2,
+              "shape": [
+                2,
+                4
+              ]
+            }
+          ],
+          "score_tile_calls": 3,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 18
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 7,
+          "causal": false,
+          "d": 2,
+          "id": "noncausal_q_gt_k",
+          "k": 3,
+          "q": 13,
+          "v": 3
+        },
+        "official_exceeds_declared_scaled_score_cap": false,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 48,
+          "max_score_elements": 6,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                3
+              ]
+            },
+            {
+              "calls": 6,
+              "shape": [
+                2,
+                3
+              ]
+            }
+          ],
+          "score_tile_calls": 7,
+          "softmax_function_calls": 7,
+          "total_score_elements_computed": 39
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            13,
+            3
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 48,
+          "max_score_elements": 6,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                3
+              ]
+            },
+            {
+              "calls": 6,
+              "shape": [
+                2,
+                3
+              ]
+            }
+          ],
+          "score_tile_calls": 7,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 39
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 1.1102230246251565e-16,
+          "relative_l2_error": 1.0285266731120601e-16,
+          "shape": [
+            13,
+            3
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 1,
+          "causal": true,
+          "d": 2,
+          "id": "causal_cap_one",
+          "k": 11,
+          "q": 5,
+          "v": 3
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 88,
+          "max_score_elements": 11,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                7
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                8
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                9
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                10
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                11
+              ]
+            }
+          ],
+          "score_tile_calls": 5,
+          "softmax_function_calls": 5,
+          "total_score_elements_computed": 45
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            5,
+            3
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 10,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 8,
+          "max_score_elements": 1,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 55,
+              "shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "score_tile_calls": 55,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 55
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": false,
+          "max_absolute_error": 8.326672684688674e-17,
+          "relative_l2_error": 1.7750299475967792e-16,
+          "shape": [
+            5,
+            3
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 4,
+          "causal": true,
+          "d": 2,
+          "id": "large_logits",
+          "k": 5,
+          "k_scale": 1000000,
+          "q": 3,
+          "q_scale": 10000000,
+          "v": 2
+        },
+        "official_exceeds_declared_scaled_score_cap": true,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 40,
+          "max_score_elements": 5,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                3
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                4
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                5
+              ]
+            }
+          ],
+          "score_tile_calls": 3,
+          "softmax_function_calls": 3,
+          "total_score_elements_computed": 12
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            3,
+            2
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 2,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 32,
+          "max_score_elements": 4,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            },
+            {
+              "calls": 2,
+              "shape": [
+                1,
+                2
+              ]
+            },
+            {
+              "calls": 1,
+              "shape": [
+                2,
+                1
+              ]
+            },
+            {
+              "calls": 2,
+              "shape": [
+                2,
+                2
+              ]
+            }
+          ],
+          "score_tile_calls": 6,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 15
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            3,
+            2
+          ]
+        }
+      },
+      {
+        "case": {
+          "cap": 1,
+          "causal": true,
+          "d": 1,
+          "id": "single_key",
+          "k": 1,
+          "q": 1,
+          "v": 2
+        },
+        "official_exceeds_declared_scaled_score_cap": false,
+        "official_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 8,
+          "max_score_elements": 1,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "score_tile_calls": 1,
+          "softmax_function_calls": 1,
+          "total_score_elements_computed": 1
+        },
+        "official_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            1,
+            2
+          ]
+        },
+        "research_trace": {
+          "cache_bytes_scope": "Cache.K/V arrays only; excludes activations, temporaries, allocator, RSS",
+          "cache_instances": 0,
+          "forward_calls": 0,
+          "forward_token_rows_sum": 0,
+          "fully_masked_tile_rows": 0,
+          "layer_calls": 0,
+          "layer_query_rows_sum": 0,
+          "max_score_bytes": 8,
+          "max_score_elements": 1,
+          "peak_cache_backing_bytes": 0,
+          "peak_cache_logical_bytes": 0,
+          "score_shape_histogram": [
+            {
+              "calls": 1,
+              "shape": [
+                1,
+                1
+              ]
+            }
+          ],
+          "score_tile_calls": 1,
+          "softmax_function_calls": 0,
+          "total_score_elements_computed": 1
+        },
+        "research_vs_row_reference": {
+          "all_finite": true,
+          "allclose": true,
+          "bitwise_equal": true,
+          "max_absolute_error": 0.0,
+          "relative_l2_error": 0.0,
+          "shape": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "invalid_inputs": [
+      {
+        "case": "zero_cap",
+        "message": "max_scores must be a positive integer",
+        "rejected": true
+      },
+      {
+        "case": "bool_cap",
+        "message": "max_scores must be a positive integer",
+        "rejected": true
+      },
+      {
+        "case": "empty_keys",
+        "message": "incompatible nonempty attention shapes",
+        "rejected": true
+      },
+      {
+        "case": "causal_q_gt_k",
+        "message": "incompatible nonempty attention shapes",
+        "rejected": true
+      },
+      {
+        "case": "nonfinite",
+        "message": "Q/K/V must be finite",
+        "rejected": true
+      },
+      {
+        "case": "float32",
+        "message": "Q/K/V must be float64 matrices",
+        "rejected": true
+      }
+    ],
+    "masked_state_fixture": {
+      "later_valid_output": [
+        [
+          2.0,
+          3.0
+        ],
+        [
+          0.5,
+          4.0
+        ]
+      ],
+      "masked_after_valid_state_unchanged": true,
+      "prefix_state_unchanged": true,
+      "scope": "synthetic online-update state, not a claim of reachable fully masked prefix in official ascending cache"
+    }
+  },
+  "native_runtime_calls": 0,
+  "new_model_capability_claimed": false,
+  "production_changes": 0,
+  "receipt": {
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_seconds": 1.7128990499999999,
+    "exit_code": 0,
+    "finished_at_utc": "2026-12-26T13:07:58.392566+00:00",
+    "max_rss_kib_linux": 48060,
+    "protocol_sha256": "df569d63b73d99a21dc1f664d3492dcff75cebc8f73e33d4fddf50537fc3bd43",
+    "resource_limits": {
+      "address_space_bytes": 805306368,
+      "blas_threads": 1,
+      "cpu_affinity_count": 1,
+      "cpu_hard_seconds": 32,
+      "cpu_soft_seconds": 30,
+      "file_size_bytes": 4194304,
+      "open_files": 128,
+      "outer_timeout_seconds": 55,
+      "wall_alarm_seconds": 45
+    },
+    "source_pins_verified_before_numpy_import": true,
+    "started_at_utc": "2026-12-26T13:07:56.642624+00:00",
+    "system_seconds": 0.26749,
+    "user_seconds": 1.574208,
+    "wall_seconds": 1.7500298640006804
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "observed_pools": [
+      {
+        "architecture": "SkylakeX",
+        "filepath_basename": "libscipy_openblas64_-fdde5778.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      }
+    ],
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "requested_threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "schema": "hepta.looped-prefill-functional-results.v1",
+  "scope": "fixed program/weights functional and numerical qualification only",
+  "status": "PASS",
+  "task_domains": {
+    "all_ten_configs": [
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "none",
+        "max_new": 512,
+        "max_tokens": 2048,
+        "name": "boolean_expressions",
+        "position_field": true
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "none",
+        "max_new": 1,
+        "max_tokens": 65,
+        "name": "chains",
+        "position_field": false
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "causal",
+        "max_new": null,
+        "max_tokens": 4096,
+        "name": "checker",
+        "position_field": false
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "none",
+        "max_new": 512,
+        "max_tokens": 2048,
+        "name": "dyck_languages",
+        "position_field": true
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "none",
+        "max_new": 1,
+        "max_tokens": 4097,
+        "name": "graph",
+        "position_field": false
+      },
+      {
+        "context_gt_default_score_cap": true,
+        "mask": "causal",
+        "max_new": null,
+        "max_tokens": 2097152,
+        "name": "hanoi",
+        "position_field": false
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "none",
+        "max_new": null,
+        "max_tokens": 16384,
+        "name": "maze",
+        "position_field": false
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "causal",
+        "max_new": 1,
+        "max_tokens": 4096,
+        "name": "parity",
+        "position_field": true
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "prefix",
+        "max_new": 64,
+        "max_tokens": 16384,
+        "name": "shuffled_objects",
+        "position_field": true
+      },
+      {
+        "context_gt_default_score_cap": false,
+        "mask": "prefix",
+        "max_new": 64,
+        "max_tokens": 16384,
+        "name": "web_of_lies",
+        "position_field": true
+      }
+    ],
+    "hanoi": {
+      "K_after_all_N20_moves_if_correctly_generated": 1048617,
+      "N20_largest_token_id": 261,
+      "N20_prompt_tokens": 42,
+      "actual_token_embedding_shape": [
+        262,
+        264
+      ],
+      "allowed_N_tokens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "bytes_over_eight_MiB": 328,
+      "million_move_run_executed": false,
+      "observed_real_task_OOM": false,
+      "optimal_N20_move_count": 1048575,
+      "reason": "No positional embedding in hanoi; generate only bounds context at 2^21. The normal prompt has 42 tokens; crossing 2^20 keys is a conditional late-decoding property, not a long-prompt test.",
+      "score_bytes_at_that_decode_step": 8388936
+    }
+  },
+  "training_runs": 0
+}

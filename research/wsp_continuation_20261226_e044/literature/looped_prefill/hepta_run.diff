@@ -1,0 +1,40 @@
+--- upstream/8b97f86/weights/run.py
++++ hepta_copy/run.py
+@@ -28,6 +28,7 @@
+ import sys
+ 
+ import numpy as np
++from bounded_attention import attend as bounded_attend
+ 
+ NETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "networks")
+ 
+@@ -94,26 +95,12 @@
+     return net
+ 
+ 
+-MAX_SCORES = 2 ** 20  # at most 8 MiB per float64 score matrix
++MAX_SCORES = 2 ** 20  # per-score-tile bound; not total KV, temporary storage or RSS
+ 
+ 
+ def attend(q, k, v, causal):
+-    """Split queries only, so each softmax still sees a complete row of keys."""
+-    rows = max(1, MAX_SCORES // len(k))
+-    scale = np.sqrt(q.shape[1])
+-    if len(q) == 1 or (not causal and len(q) <= rows):
+-        return softmax(q @ k.T / scale) @ v
+-    out = np.empty((len(q), v.shape[1]))
+-    for start in range(0, len(q), rows):
+-        stop = min(start + rows, len(q))
+-        # The new queries occupy the last len(q) positions in the cache.
+-        end = len(k) - len(q) + stop if causal else len(k)
+-        s = q[start:stop] @ k[:end].T / scale
+-        if causal:
+-            pos = len(k) - len(q) + np.arange(start, stop)
+-            s[np.arange(end) > pos[:, None]] = -np.inf
+-        out[start:stop] = softmax(s) @ v[:end]
+-    return out
++    """Hepta research copy: all-key softmax with two-axis score tiles."""
++    return bounded_attend(q, k, v, causal, max_scores=MAX_SCORES)
+ 
+ 
+ def layer(L, h, cache, causal=False):
