@@ -9,8 +9,10 @@ use super::MAX_OUTPUT_BYTES;
 use super::NativeRunOutput;
 use super::native_output::AgentMessageOutput;
 
-pub(super) const MAX_OUTPUT_ITEMS: usize = 1024;
-pub(super) const MAX_OUTPUT_ID_BYTES: usize = 64 * 1024;
+#[cfg(test)]
+use super::native_output::MAX_OUTPUT_ID_BYTES;
+#[cfg(test)]
+use super::native_output::MAX_OUTPUT_ITEMS;
 
 #[derive(Default)]
 pub(super) struct AgentOutput {
