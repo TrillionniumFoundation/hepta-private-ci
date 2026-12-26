@@ -1,0 +1,107 @@
+{
+  "originals_retained_privately": true,
+  "protocol": {
+    "original": {
+      "bytes": 14450,
+      "git_blob": "7181019ac6c745c7f367831b744a5d0e97d32669",
+      "sha256": "0ef45472e65ba9da3318de7499c3561827db580a13d9417ef3b995e1e63bb20e"
+    },
+    "public": {
+      "bytes": 13862,
+      "git_blob": "dfaa3f8d8b26ee9dbd3dc104ad1dc4f0ed6242e5",
+      "sha256": "73e196b6da85d566808d6f510aa72673c12b644b706be81541bfa51a10c561e8"
+    },
+    "public_projection_executed": false,
+    "replacements": [
+      {
+        "json_pointer": "/inputs/GIT_INPUT_MANIFEST.json/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/GIT_INPUT_MANIFEST.json",
+        "original_value_sha256": "c841389f02712607d8f75d57a6a8ad69836bb0e276a4094ba792bb7b164fba8e"
+      },
+      {
+        "json_pointer": "/inputs/STREAM.raw.json/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/STREAM.raw.json",
+        "original_value_sha256": "00358075a62af1868117a0515e4b4ba834ea4ac4d316be0125745ba880bd012e"
+      },
+      {
+        "json_pointer": "/inputs/TERMINAL.raw.json/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/TERMINAL.raw.json",
+        "original_value_sha256": "39144b12f75486c332103dcc05a8fc458cee97909acbca7174bc0fd07628a45b"
+      },
+      {
+        "json_pointer": "/inputs/archive/path",
+        "new_value": "TASK_ROOT/numerical_archive_v1/NUMERICAL_Q1_PRIVATE_RAW.zip",
+        "original_value_sha256": "67ac6d150744e874a835ae8388a541bfdbc61b670d969ee49825cc17c806c961"
+      },
+      {
+        "json_pointer": "/inputs/numerics.py/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/numerics.py",
+        "original_value_sha256": "2ea08fb00e55dfcb9bfd3793e2ef28d0e63290759c6f486a769f8a862f4e7278"
+      },
+      {
+        "json_pointer": "/inputs/numpy_loops_utils.h.src/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/numpy_loops_utils.h.src",
+        "original_value_sha256": "ce7213cc9c1fccc2c2f2ef6505c201be377f8b8383aab0501df958805c005bdb"
+      },
+      {
+        "json_pointer": "/inputs/paired_fashion.npz/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/paired_fashion.npz",
+        "original_value_sha256": "9ed44cd51dbb3179021976df914f099da3bc5046702b714d0bd2cec4586fc504"
+      },
+      {
+        "json_pointer": "/inputs/paired_mnist.npz/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/paired_mnist.npz",
+        "original_value_sha256": "fc379a927c2bd8be5081e56283276f1bbb3fc8f7791be14327b2c6d18dbbdf69"
+      },
+      {
+        "json_pointer": "/inputs/semantic_manifest/path",
+        "new_value": "TASK_ROOT/data_semantic_v2/SEMANTIC_DATA_MANIFEST.json",
+        "original_value_sha256": "eec8f9d9be9f106331cf7cc376fca56771cf34ae3fc8f4a6dd1db6be371ddd7f"
+      },
+      {
+        "json_pointer": "/inputs/stdout.log/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/stdout.log",
+        "original_value_sha256": "fe7adaac2b63b4babefe23bee5536048198b84708f03de87d557e9d95cf4b6c8"
+      },
+      {
+        "json_pointer": "/inputs/uncertainty.py/path",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/input/uncertainty.py",
+        "original_value_sha256": "fb5f3e69db03012872ad465b5841b7ff18868d4ca978445377fe3e37224b246e"
+      },
+      {
+        "json_pointer": "/inputs/upstream_manifest/path",
+        "new_value": "TASK_ROOT/input_transfer_v1/upstream/HEPTA_INPUT_MANIFEST.json",
+        "original_value_sha256": "7bb5822d7a06ee2f46a2198c3e1d264505ab5046b0f7a3ab650bd59e2366630e"
+      },
+      {
+        "json_pointer": "/output_directory",
+        "new_value": "TASK_ROOT/saved_audit_rebuilt_v2/result_q1",
+        "original_value_sha256": "8021c12a5ec79e803f6e7685d79bda518c7a733a709e05d3cbf91665c8ac830e"
+      },
+      {
+        "json_pointer": "/upstream_root",
+        "new_value": "TASK_ROOT/input_transfer_v1/upstream",
+        "original_value_sha256": "982c4bda2e2547d34b55ea150a7efe09da748da091b32e52e88b50e5160ea697"
+      }
+    ],
+    "rule": "Replace the private task-root prefix in string values with TASK_ROOT/; serialize declared public derivative only"
+  },
+  "schema": "hepta.diagnosis-public-projection-map.v1",
+  "source": {
+    "only_change": "One original ROOT assignment string; no other byte changes",
+    "original": {
+      "bytes": 23073,
+      "git_blob": "750ab32820e22ff8f6674b60c1d97f330beba73d",
+      "sha256": "39600f4baadb7e88e99878285daeffb5a56492f5661a26867cbd44dd803b8ef4"
+    },
+    "original_literal_sha256": "dcece38aa210142f427a0a603ce32184fdb5d06f402a0b4c2a9fb883d57291a5",
+    "public": {
+      "bytes": 23031,
+      "git_blob": "840d4876f6d73257b4da65cd955ac3070c8e1054",
+      "sha256": "7fc400b16b0d2369170d7d4653ccdbd11270b8593b7bde77914ea15051d92607"
+    },
+    "public_projection_executed": false,
+    "replacement_count": 1,
+    "replacement_literal": "ROOT=Path('TASK_ROOT')"
+  }
+}

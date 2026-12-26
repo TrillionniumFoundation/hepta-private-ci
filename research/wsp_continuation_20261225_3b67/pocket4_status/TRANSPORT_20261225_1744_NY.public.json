@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.wsp.readonly-transport-public-summary.v1",
+  "observation_new_york": "2026-12-25T17:44:06.461425-05:00",
+  "observation_atomic": false,
+  "read_only": true,
+  "default_tools_socket": {
+    "exists": false,
+    "listeners": 0
+  },
+  "execution_socket": {
+    "exists": true,
+    "listeners": 1,
+    "connecting_state_records": 4097,
+    "connecting_state_is_not_unique_active_clients": true
+  },
+  "supervisor_socket": {
+    "exists": false,
+    "listeners": 0
+  },
+  "services": {
+    "gateway": {
+      "active_state": "active",
+      "sub_state": "running",
+      "NRestarts": 7639
+    },
+    "execution": {
+      "active_state": "activating",
+      "sub_state": "auto-restart",
+      "exit_status": 6,
+      "NRestarts": 60763
+    }
+  },
+  "native_collector_operation": "market.get_quote",
+  "source_health": {
+    "observed_at_ms": 1798237879565,
+    "published_at_ms": 1798237879602,
+    "assessment_kind": "STALE_HOLD_HEARTBEAT",
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "usable": 0,
+    "unusable": 24,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "cached_result_may_grant_ready": false,
+    "source_revalidation_pending": true,
+    "probes_are_not_independent_efficacy_samples": true
+  },
+  "source_identities": {
+    "actual_collector": {
+      "bytes": 14741,
+      "sha256": "d129a9520bbd9779e51d1174668e9dc949aa4ee4f48cd2e724c926596c3621c6"
+    },
+    "operator_launcher": {
+      "bytes": 6879,
+      "sha256": "1611e218c9b627b88d2336beea9492e5d86cbf5cf2233c2f423a9f2f22b39a51"
+    },
+    "source_health": {
+      "bytes": 62639,
+      "sha256": "a3840d2dceac10024699e354ce18e7128cc5c22e09977cf73e32a884bd3aa3f6"
+    }
+  },
+  "service_gateway_active_does_not_establish_tool_readiness": true,
+  "upstream_broker_failure_proved": false,
+  "root_cause_established": false,
+  "services_weights_authorization_changed": false,
+  "automatic_trading": false,
+  "orders_sent": 0,
+  "new_model_training_calls": 0
+}

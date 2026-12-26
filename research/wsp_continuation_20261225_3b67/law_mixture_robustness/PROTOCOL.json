@@ -1,0 +1,115 @@
+{
+  "K_interval_basis": "Original saved K and K+1 risk evidence, not new PMF or floor qualification",
+  "compute": {
+    "CPU_hard_seconds": 11,
+    "CPU_soft_seconds": 10,
+    "no_installs": true,
+    "outer_wrapper_seconds": 25,
+    "standard_library_only": true,
+    "wall_seconds": 20
+  },
+  "derivation": {
+    "bytes": 6635,
+    "sha256": "76bcb243b2bf210d27b3766413a20643dc098c64f61d3718567c4a739f6f52b4"
+  },
+  "failure_rule": "Preserve original source/protocol/logs and stop. Any correction requires explicit review before a new single run.",
+  "fixed_algebra_matrix": {
+    "delta_symbols": [
+      "0",
+      "a/12",
+      "a/6",
+      "a/3"
+    ],
+    "exact_sign_classes": [
+      "strict positive",
+      "exact zero",
+      "strict negative"
+    ],
+    "integer_algebra_points": [
+      "0",
+      "1",
+      "Kmax//2",
+      "Kmax-1",
+      "Kmax"
+    ],
+    "integer_gap_checks": 50,
+    "mixture_checks": 35,
+    "price_checks": 140,
+    "q_symbols": [
+      "0",
+      "q_K/2",
+      "q_K",
+      "q_max/2",
+      "q_max"
+    ],
+    "rectangle_min_checks": 50,
+    "rectangles": 10,
+    "theta_symbols": [
+      "0",
+      "theta_star/2",
+      "theta_star",
+      "(theta_star+1)/2",
+      "1",
+      "Q64_floor(theta_star)",
+      "Q64_ceil(theta_star)"
+    ]
+  },
+  "forbidden": [
+    "model/encoder/native execution",
+    "new PMF reconstruction",
+    "new LP/DP/backward",
+    "sampling",
+    "dependency installation",
+    "source artifact changes",
+    "original candidate reselection"
+  ],
+  "frozen_utc": "2026-12-25T17:19:03.430391+00:00",
+  "inherited_K_interval": [
+    0,
+    427465620
+  ],
+  "inputs": {
+    "PROTOCOL.json": {
+      "bytes": 4654,
+      "sha256": "0767cd51599342f939c704173d1e22c74028b50cbc9fbc96f3cc364f0c0e4c50"
+    },
+    "SOURCE.py": {
+      "bytes": 23981,
+      "sha256": "06437ad75b9929494bfaec7600cd878fe155bd9ac13f12e66a6dd0239369e95c"
+    },
+    "results/FRACTIONS.private.json": {
+      "bytes": 370231,
+      "sha256": "1bc4f1d889a4a525c439aae7ce44106b822597386889a19773cb9000fd9b95c7"
+    },
+    "results/RESULT.json": {
+      "bytes": 168426,
+      "sha256": "2887835039676c9bf69f43fbe7b94e19e788025365bc40faf35e59e50599b144"
+    }
+  },
+  "limits": [
+    "Law sampled once per episode; not per-step switching or law-adaptive control.",
+    "Uniform independent root control and unchanged continuation/source dynamics are inherited assumptions.",
+    "The proof of a common minimizer precedes equality of CVaR mixtures; no blanket linear CVaR claim.",
+    "E6 reference distribution-mixture CVaR uses the infimum concavity direction; equality is not assumed and no E6 PMF loaded.",
+    "No real theta interval or delta bound estimated.",
+    "No original K, parameter bytes, continuation, PMF, weights or publication changed.",
+    "Boundary rules are formal implications, not a new policy adoption or general model-quality claim.",
+    "Physical runtime, RNG/validation overhead and external action effects are not measured or added to NDU."
+  ],
+  "objective": {
+    "extra_call_count": "6*q",
+    "extra_price_delta_scope": "additional scalar objective price per additional logical call, not measured physical or monetary cost",
+    "old_logical_call_price": "1/100",
+    "risk_coefficient": "1/4",
+    "tail_mass": "1/20"
+  },
+  "read_only_source_files": true,
+  "runs_before_freeze": 0,
+  "schema": "hepta.episode-law-mixture-protocol.v1",
+  "scope": "Fixed continuation and the two previously exposed whole-episode laws; common inherited eta=1 on intersection of first feasible risk segments; pure exact algebra only",
+  "source": {
+    "bytes": 12935,
+    "sha256": "38aca92b70b531dace29ef68061ac53eb086b83123ec6da0879841dd6a980986"
+  },
+  "status_at_freeze": "not_executed; independent root static review before one algebra run"
+}

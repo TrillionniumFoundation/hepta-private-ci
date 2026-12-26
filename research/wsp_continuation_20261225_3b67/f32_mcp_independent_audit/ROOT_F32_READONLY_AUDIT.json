@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.wsp.f32-mcp-independent-readonly-audit.v1",
+  "passed": true,
+  "archive": {
+    "bytes": 821385,
+    "sha256": "afa2e3c5a22c8c54162850a113ad1fe9d0815f2257a457cec710678b4a7d5f48"
+  },
+  "source_result": {
+    "bytes": 42636,
+    "sha256": "ea673a3cf8ee985f167aa4b9de2baebae3a2647ed20a19b08b510a126011b80d"
+  },
+  "runtime_commit_qualified": "42f0acd040eaf28a955191a08ad109d1625fe28c",
+  "manifest_original_files_verified": 261,
+  "database": {
+    "bytes": 241664,
+    "sha256": "ac1f2f81b8af4cff3f56f010fa0f0f148c71c7e3f48aeb0f1271261208758261"
+  },
+  "recorded_owned_native_calls": 2,
+  "recorded_released_leases": 3,
+  "recorded_active_leases": 0,
+  "recorded_owner_closed": true,
+  "artifact_rows_verified": 5,
+  "binary_pages_verified": 8,
+  "recorded_mcp_weight_call_requests": 5,
+  "controller_restart_reused_same_worker_and_stage_job": true,
+  "both_same_content_retries_returned_identical_job": true,
+  "changed_content_same_identity_rejected": true,
+  "operations": [
+    {
+      "label": "stage",
+      "changed_word_indices": [
+        64,
+        65
+      ],
+      "other_f32_words_unchanged": 2377,
+      "payload": {
+        "bytes": 9516,
+        "sha256": "87579e0a7041ec6fe6fa716f550f40acbbabfceae9b11a7286ffad7d24f4fe86"
+      },
+      "whole_checkpoint": {
+        "bytes": 9988,
+        "sha256": "c0181aac1d645767352f19ce63c9f0df252cc5e7fc78dfa907d8021b9c7de912"
+      }
+    },
+    {
+      "label": "inverse",
+      "changed_word_indices": [
+        64,
+        65
+      ],
+      "other_f32_words_unchanged": 2377,
+      "payload": {
+        "bytes": 9516,
+        "sha256": "258d13b4e6afc3bcdb99a66466d26ded45cc670075bf28b9873fa59a489b4030"
+      },
+      "whole_checkpoint": {
+        "bytes": 9988,
+        "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+      }
+    }
+  ],
+  "whole_9988_byte_checkpoint_restored": true,
+  "header_472_bytes_unchanged": true,
+  "native_calls_during_audit": 0,
+  "model_calls_during_audit": 0,
+  "new_quality_observations": 0,
+  "new_production_or_live_state_claim": false,
+  "archive_and_forensic_database_unchanged": true,
+  "scope": "Independent cross-check of archived bytes, SQLite rows and original MCP logs; the database copy is not a live lease authority. This is not a quality-improvement experiment or qualification of a later source commit.",
+  "wall_seconds": 0.05743609700039087,
+  "cpu_seconds": 0.057437653000000005
+}

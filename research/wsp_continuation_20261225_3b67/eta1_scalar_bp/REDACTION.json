@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.scalar-bp-public-redaction.v1",
+  "original_public_summary": {
+    "name": "PUBLIC_RESULT.json",
+    "bytes": 38070,
+    "sha256": "e871163e5b3e9654a20021b2c7791871131332e898be209de391587be234504b",
+    "git_blob_sha": "30039775536a74c17b03fd29744eb37199d029f9"
+  },
+  "published_derivative": {
+    "name": "PUBLIC_RESULT.redacted.json",
+    "bytes": 38089,
+    "sha256": "89e09c5cf5d6408ef56b34028bccc392fd2175cdcc501418a2be8230040d6a92",
+    "git_blob_sha": "b47e6d8abeeb131d18a59f5d51095adf648b66c7"
+  },
+  "raw_scientific_result": {
+    "name": "RESULT.json",
+    "bytes": 52935,
+    "sha256": "ec151b57bdeb0fd6e64fd0d3fe8b5e43191996e4dc354cde9f9981ec487de6df",
+    "git_blob_sha": "636b04c0b45b030da502d6f4b7689a1717dfb1ee"
+  },
+  "replacement_count": 1,
+  "field": "$.environment.executable",
+  "original_field_kind": "absolute operator-host interpreter path, retained in the private original",
+  "published_value": "isolated CPU Python environment; exact executable retained in private result",
+  "method": "One exact UTF-8 JSON string substitution. All other bytes unchanged. Original scientific files and original public summary remain unchanged.",
+  "verification": "Parsed copies compared with only this field changed; published bytes were not produced by JSON reserialization.",
+  "scope": "Privacy-only derivative, no scientific rerun, parameter or outcome change."
+}

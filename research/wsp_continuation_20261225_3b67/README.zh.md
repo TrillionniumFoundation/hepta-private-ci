@@ -1,0 +1,76 @@
+# Hepta Weight-Space Programming：2026-12-25 增量研究
+
+本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
+
+当前结果见完整报告第15节：真实ACT2固定缓存888项Core/native观察与独立记录复核通过，原stage仍被质量门拒绝；原NDU敏感性和配对统计合成组件已完成。共同控制近零上界保持，正式Runtime质量入口、真实新样本与Pocket4本地行情端点继续推进。下表保留各阶段来源与范围。
+
+| 目录 | 本轮结果 | 适用范围 |
+| --- | --- | --- |
+| `looped_replay/` | Colab 官方 LoopedWSP 权重、循环消融、独立 BFS | 已写权重的机制复现 |
+| `ndu_budget_lp/` | 276 阈值三预算占用流、精确策略验证与上界 | 固定 396 节点来源世界 |
+| `root_coin_math/` | 9 概率表示、16 格点组合、K/K+1 精确边界 | 固定根混合和续行策略 |
+| `continuation159_fixed_decoder/` | 正概率终端状态给出固定解码冲突 | 原 159 continuation 合同无法实现指定新目标 |
+| `risk_control_eta1/` | 显式 η=1 + 一字 READ；四臂及 32 行 native 资格 | 同源八行续行；根 K 与新控制合同独立 |
+| `pythia_same_support/` | 六任务同支持 257 参数：直接编辑 0/6，BP 1/6 | 独立机制对照；非论文原表或普遍能力结果 |
+| `pythia_saved_diagnosis/` | 事后解析原六任务：三直接法各6/6间隔提高、0/6目标成功；局部F64读入分数与完整输出分开 | 0 新模型调用、0 新候选；十点网格失败不等于全参数类不可达 |
+| `eta1_scalar_bp/` | 同一 READ 标量：解析与 margin64 均 8/8；CE 固定步数均 7/8 | 已曝光八状态；保留全部 16 项表示资格与 128 backward 成本 |
+| `eta1_maxmargin/` | 同一 READ 坐标全 Q48 唯一最大共同 margin；8 actor + 8 codec | 同 η=1、同八行；保留连续 gap，不增加 J 或替换原候选 |
+| [Hepta 原生 maxmargin](https://github.com/TrillionniumFoundation/Hepta/tree/f54616877f0b10e59965199dfd16296432c47528/examples/hia_maxmargin_q53) | HIA 自行选 Q48 权重并构造参数；32 优化器 + 8 仿射 owned 调用、0 活动租约 | host 提供有身份的包络与舍入界；同八行全分数一致，无额外 J；324 编译源文件与固定 Git 身份一致 |
+| `root_robustness/` | 固定根混合 q>0 的 secondary 改进必负；相对各自根 SUBMIT_0=4 基线的 maximin 唯一 q=0 | 两条已曝光 law 的代数推论；K 上界继承原 K+1 拒绝证据 |
+| `base170_numeric_audit/` | 实际底座 170 张量、321,908,998 数值全部有限；完整逐张量统计 | 同一643.8MB顺序流统计及SHA；无模型调用，无质量改善结论 |
+| [Hepta 原生 F32 补丁](https://github.com/TrillionniumFoundation/Hepta/tree/efc25976cddc127aca6ec763aea404a723adc7e1/examples/hia_f32_patch) | 29 合成 + 4 实际 adapter 隔离副本 owned 调用；9988B完整逆补丁恢复、0活动租约 | 两阶段全部检查后写入；公开合成输入，实际原字仅私有；无模型收益或生产采用 |
+| `act_rank1_machine_bound/` | 合并 F32 范数到未合并 rank-one 动作间隔的条件界；68 案例 × 4 算序全部覆盖 | 精确有理算术与独立 binary32 参考；实际后端、激活和预算合同需另行绑定 |
+| `f32_norm_gate_bound/` | F64 norm gate 的条件外包围与逐候选精确预算；16 案例、1,488 组合 | pow 误差须另有后端合同；1,030 个条件接受组合全部覆盖，0 模型调用 |
+| `joint_source_bundle/` | 根 K、η、159 参数与质量同包切换/整包回滚；53 owned、八个 SIGKILL 窗口 | 主44 complete/0 lease；独立UNKNOWN保留1 pending+1 root lease；0新模型，secondary退化保留 |
+| `law_mixture_robustness/` | 整回合隐藏law混合的共同η证明、临界secondary占比23.50855%、价格/比例矩形最坏增益 | 固定原续行；35/140/50/50精确代数，0新PMF/模型/策略选择 |
+| `act_head_real_noop/` | 原环境72行真实ACT缓存逐字节重现；40行ACT仍20/40，推荐全部升级处理 | 0 encoder/BP/编辑；原温度与5/6阈值固定，七数组独立字节审计，无交易收益结论 |
+| `wsp4vla_record_replay/` | 固定官方表格全重算；592条记录独立配对审计，发现平均保持可掩盖个体损失 | 0模型/机器人/Agent新实验；保留全部8设置，不分发上游源码或CSV |
+| `f32_mcp_independent_audit/` | 原42f MCP F32档案独立核对：261文件、5产物、8分页、2次调用与9988B逆补丁恢复 | 只读原日志和数据库副本；0新增native/模型，不覆盖新源码或质量 |
+| `act64_geometry/` | 真实72缓存的精确PRICE秩32/ACT秩35/合并秩36；固定B的64维预算族排除20个原raw错误修复 | 两预算中心分别保留；条件F32与理想PRICE/推荐明确分开，0新模型 |
+| `act_variable_factor_bound/` | 扩至全部有限64A+2B仍排除旧预算目标；必要层预算约183倍才能可能修复任一原raw错误 | 必要非充分；额外精确层门与原gate交集、有限IEEE条件；0候选/BP |
+| `two_law_terminal_structure/` | 437边中432势等式精确成立、5个终端汇合精确失败；独立重构及终端缺陷上下界设计 | 不改两种law、不把微小残差置零、不声称共同策略不可能；本阶段仅诊断；后续运行见two_law_eta1_lp |
+| `pocket4_status/` | 12:44纽约只读刷新：RUNNING=0，当前段281失败/0quote，内存与窗口均不足 | 非原子三文件快照；未修改服务、权重或broker |
+| `act64_unbounded_response/` | 固定64坐标与非零反对称B、PRICE原理想响应保持时，三个全目标均有精确Farkas反证；原坐标独立重构通过 | 无半径限制仍不可满足全部目标；不推广至256维，不排除部分改善；PRICE漂移必要界限于ACT logit-gap |
+| `two_law_eta1_lp/` | 原两law的U11/L11两次LP完成；全1469列对偶复核，固定eta=(1,1)共同gain在[0,1.656e-14] | 反投影候选恰为根SUBMIT_0、实际gain=0；微小概率残差保留；不是全eta结果 |
+| `all_eta_readonly_screen/` | 原276项upper逐来源核验，primary仅eta=1存留，secondary仍192项 | 0新LP/DP/PMF；184项数值未解决由已验证Bellman上界排除，未把status当证明 |
+| `diagnosis_record_replay/` | 原629会话统计及4000次配对bootstrap逐字节重放；九模型Astra−Adam区间含0，约束迁移平均略高但repair-only选择0/15接受 | 82个上游文件固定身份，0新模型/BP/编辑；公开历史记录重放与本轮实测区分 |
+| `act_full256_anchor/` | 原72×256激活精确满秩72，PRICE保持后40维ACT自由响应；三固定等式anchor均精确实现，独立原坐标验收通过 | 只扩已有head可编辑支持；指定anchor范数巨大且非分类必要预算；0新模型/F32权重/原gate/泛化声明 |
+| `secondary_eta_partial/` 与 `transport_dual_family/` | 唯一67点partial保留失败；独立精确首点证明同一transport上界族全域仍为P，无需重复扫描 | 0新LP/DP/模型；真实共同增益仍0，实际最优仅在原[0,P]区间；不把(1,1)上界泛化 |
+| `act_full256_price_bound/` 与 `act_full256_unprotected_bound/` | 一次精确 PRICE 消元及原256坐标独立审计；撤去PRICE等式后，原raw错误必要L仍约45.9%、v2约27.7%–32.9%，原0.5%预算逐行排除全部错误 | 理想实数层预算必要界；240旧界复核+240无PRICE新界，0候选/QP/BP/模型，原部署门保持 |
+| `f32_semantic_rollback/` 与 `f32_semantic_independent_audit/` | 实际 Rust 返回载荷接入 Torch head；固定负对照因 PRICE 保持失败拒绝，inverse 恢复完整 9,988 B 和 72 条 logits/v2；574 原始 payload 独立审计通过 | 2 owned 调用、3 released/0 active，另计编译准入；无质量提升或原生浮点 head 声明 |
+| `pocket4_status/REFRESH_20261225_1506_NY.json` | 15:06 纽约时间新只读快照：RUNNING 0，QUOTE 0，内存压力和窗口不适配继续阻塞 | 3 个研究服务 active 不等于训练正在运行；不触发 broker 或改变 guard |
+| `diagnosis_numerical/` | 九来源八臂实际编辑/BP；独立737指标、72菜单及36万官方correctness标记逐字一致 | 局部damped均值略低于Adam、测试门9/9对8/9；已曝光基准复现，原NPZ容器身份缺失仍open |
+| `rn_f32_primitives/` | 481固定F32原语案例，962 Core与962 native全四观察一致；q1失败与独立保存数据审计保留 | 整数HIA加/乘/固定dot64；未证明Torch BLAS、ACT2或完整编译器等价 |
+| `law_observation_scope/` | tick2原记录反例澄清432项是势平衡，不是相同转移概率 | 0新图/PMF/model；微小终端势残差不是轨迹TV上界 |
+| `var_tail_farkas/` | 低184阈值点严格反证；独立两矩阵／六向量／8814列复核通过，全阈值共同上界收至正U11 | 中心、primary筛选及世界构造仍继承；0新模型／PMF／策略 |
+| `law_observation_scope/COMMON_HISTORY_SCOPE_PROOF.zh.md` | 同一规范历史下x/z占用映射，条件扩展共同历史策略上界 | 保持转移、终端条件核、预算与信息；不扩展L11恢复或实际市场 |
+| `research_contract/` | 六模块与实际Laya接口、159解析梯度和fit-only成本澄清 | 旧源码和回执只读核对；无新拟合或生产语义等价 |
+| `act2_b_cache/` | 真实三profile、72缓存行、222案例，444 Core+444 native全部逐字一致；独立79输入/355ZIP成员/39journal复核 | 原stage依旧REJECT；0新holdout、0质量提升、未接正式quality role |
+| `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
+| `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
+| `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第15节 | 当前实现、合成资格与实际收益分别由证据支持 |
+
+
+新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
+组合可能意外向上舍入而超预算。新策略 primary J 优于旧 support_safe，但 secondary J
+更差，完整保留该负面结果。新的求解域尚不能等同于原 159 参数网络。新检查进一步
+证明旧固定终端解码合同阻止该指定策略落入原 159 类；这不等于所有 159 策略都无效。
+
+本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
+0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
+17:07纽约再次读取仍无新训练或有效quote；17:44本地工具端点缺失。详见 pocket4_status 的最新只读快照。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
+
+公开 Git 保存程序、协议、摘要与上游MIT/Apache-2.0许可的公开材料；私有 checkpoint、
+输入、完整 PMF、主机日志和云账号绑定保存在私有交付中。
+
+## 来源
+
+- [Looped Weight-Space Programming，2026-12-24](https://arxiv.org/abs/2612.41432)
+- [Weight-Space Programming as Knowledge Editing，2026-12-22](https://arxiv.org/abs/2612.36214)
+- [Exploring Weight-Space Programming，2026-11-06](https://arxiv.org/abs/2611.09382)
+- [WSP4VLA，2026-12-24](https://arxiv.org/abs/2612.41035)
+- [From Diagnosis to Repair，2026-12-09](https://arxiv.org/abs/2612.14947)
+- [Hepta owned lease 实现](https://github.com/TrillionniumFoundation/Hepta/commit/5b486bb60da16f0444f8f894c1e6f792af6bf861)
+
+上述五篇论文均为预印本。论文结果、旧仓库结果和本轮新测量分别归属其来源。

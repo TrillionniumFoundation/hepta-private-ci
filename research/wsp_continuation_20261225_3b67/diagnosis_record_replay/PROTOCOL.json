@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.diagnosis-record-replay-protocol.v1",
+  "purpose": "Post-hoc reproducibility and denominator audit of publicly released Weight-Space Programming comparisons. Source tables and narrative outcomes were inspected before this protocol.",
+  "upstream": {
+    "repository": "FabSchmeiss/FromDiagnosisToRepair",
+    "commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+    "license": "Apache-2.0",
+    "manifest_sha256": "a2444070fc9789b4543dbb94231c5ba1331bab11c5a428dc4170bc53e5cf77f4",
+    "files": 82,
+    "bytes": 13082061
+  },
+  "execution": {
+    "location": "current local analysis runtime",
+    "provider_choice": "2026-12-25 18:17:36Z read-only hepta-compute evaluate found zero ready accounts: three Colab AUTH_KEYRING_LOCKED, three Kaggle HTTP_ERROR. This byte/CSV replay needs no accelerator or network.",
+    "original_reproduce_max_runs": 1,
+    "original_bootstrap_max_runs": 1,
+    "original_bootstrap_replicates": 4000,
+    "original_seed": 20261207,
+    "repeats_after_failure": 0,
+    "new_output_directory": "/tmp/hepta-wsp-3b67-diagnosis-records/results_q1"
+  },
+  "resources": {
+    "cpu_affinity": "one initially allowed CPU",
+    "numerical_threads": 1,
+    "address_space_bytes": 2147483648,
+    "coordinator_cpu_soft_hard_seconds": [
+      150,
+      155
+    ],
+    "each_child_cpu_soft_hard_seconds": [
+      90,
+      95
+    ],
+    "overall_alarm_seconds": 180,
+    "child_timeouts_seconds": [
+      45,
+      90
+    ],
+    "file_size_bytes": 33554432
+  },
+  "frozen_analysis": [
+    "Verify SHA256, Git blob, byte length of all 82 inputs before and after.",
+    "Run original scripts/reproduce.py with isolated stdlib Python once; preserve all stdout/stderr and original totals/panel.",
+    "Run original submission_analysis.uncertainty module once, unchanged. Keep 4000 paired class-stratified replicates, joint methods/checkpoints per example, original seed and NumPy implementation. Record byte identity and numeric identity separately.",
+    "Recompute session/permission/architecture/editor/deficiency tables by exact session/source identities. Count missing held-out fields separately; never impute absent observations.",
+    "Recompute all 14 published matched-panel rows with 216 sessions from 18 sources; compare counts exactly and means from rounded session decimals at fixed 1e-6 percentage-point tolerance.",
+    "Audit evaluated/final parameter categories and repeated candidates. These are released annotations; no missing historical candidate tensors are reconstructed.",
+    "Use 20000 released correctness rows, reshaped in recorded case/method order. Compute all class recalls, balanced accuracy, gain, retention and 721 point statistics using integer counts and exact rational arithmetic.",
+    "Compare 45 source/candidate columns to recorded per-case point outcomes, and all721 estimates to bootstrap table, at fixed 1e-9 percentage-point tolerance. Keep unclipped negative worst-class-loss values as in original code.",
+    "Compare original bootstrap and seed CSV structurally and numerically at fixed 1e-9 tolerance, separately retaining byte hashes and mismatches; version differences do not justify changing seed or method.",
+    "Reaggregate all225 released transfer rows, every method and selection rule, and six same-source validation comparisons against Adam. Record descriptive win/loss/tie at fixed 1e-6 pp. Show dataset/seed cluster means and no inferential p-value because source cases share initialization.",
+    "Archive own exact points, all raw failures and original outputs; no source rewriting or selective result deletion."
+  ],
+  "scope": {
+    "checkpoint_deserializations": 0,
+    "model_forwards": 0,
+    "editor_sessions": 0,
+    "weight_edits": 0,
+    "backward_steps": 0,
+    "new_source_training": 0,
+    "new_holdout_observations": 0,
+    "is_method_execution_replication": false,
+    "is_public_record_replication": true,
+    "uncertainty": "Conditional image uncertainty on saved checkpoints, not training-seed/editor-run/new-dataset uncertainty. Historical generation timing is not a new speed measurement."
+  },
+  "failure_policy": "Failed original scripts or mismatched data remain visible. A completed analysis is not synonymous with all checks passing. No automatic rerun; any correction must preserve the first source and result and avoid rerunning successful original stages.",
+  "runtime_observed_before_run": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}

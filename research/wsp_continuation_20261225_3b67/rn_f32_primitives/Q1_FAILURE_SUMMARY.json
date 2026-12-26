@@ -1,0 +1,61 @@
+{
+  "Core_native_build_model_calls": 0,
+  "cause": "official_utf8_artifact_65536_character_limit",
+  "coordinator_CPU_seconds": 0.47274290099999994,
+  "derived_summary": true,
+  "exception_type": "ValidationError",
+  "exit_code": 1,
+  "official_utf8_limit": 65536,
+  "oracle": {
+    "case_generator_invocations": 1,
+    "direct_add_cases": 234,
+    "direct_mul_cases": 234,
+    "dot_add_words_invocations": 513,
+    "dot_cases_including_extent_refusal": 13,
+    "dot_mul_words_invocations": 514,
+    "expected_invocations": 481,
+    "independent_rational_reference_only": true
+  },
+  "oracle_wall_seconds": 0.021303834160789847,
+  "original_private_archive": {
+    "bytes": 1420883,
+    "sha256": "38626fd610606221a94a9efe5474ee63dcd88ddd81b59a9c3c13867f87225cfa"
+  },
+  "phase": "preflight",
+  "raw_error_and_journal_retained": true,
+  "schema": "hepta.rn-f32-q1-failure-public.v1",
+  "service_cost_rows": [
+    {
+      "status": "completed",
+      "tool": "hia_describe",
+      "wall_ns": "31720922"
+    },
+    {
+      "status": "completed",
+      "tool": "hia_read",
+      "wall_ns": "26813793"
+    },
+    {
+      "status": "completed",
+      "tool": "hia_artifact",
+      "wall_ns": "31935811"
+    }
+  ],
+  "source_member": "prior/RN_F32_Q1_FAILURE_RAW.zip::q1/run_q1/RESULT.json",
+  "source_result": {
+    "bytes": 321584,
+    "sha256": "8b703b8412b535b958a4e21f8818328834e370809c002d806d5e9530ca023dbd"
+  },
+  "sqlite_counts": {
+    "contexts": 0,
+    "costs": 3,
+    "execution_budgets": 0,
+    "leases": 0,
+    "requests": 1,
+    "slots": 0
+  },
+  "status": "failed",
+  "wall_seconds": 0.9521628119982779,
+  "workload_canonical_characters": 71662,
+  "zero_execution_basis": "client-side hia_artifact input validation before context/candidate/verify/emit/evaluate; complete original journal only describe/read/cost artifact and persisted contexts/execution/slots/leases all zero; service discovery/artifact costs retained separately"
+}

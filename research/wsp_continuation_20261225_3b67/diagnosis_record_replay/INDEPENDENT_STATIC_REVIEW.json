@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "methodology",
+  "review_type": "read-only source and protocol review; no scientific execution",
+  "source_protocol": {
+    "SOURCE.py": {
+      "bytes": 27720,
+      "sha256": "5debd40c75c533503aaab21d888b4007f7c04541e7e7b5bc72ffae92f1742e27"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4664,
+      "sha256": "3135ba6a5e4627d00f7250f49c7aaf82cd34c2703d2afd65bbe3104678dc95d1"
+    }
+  },
+  "upstream_commit": "76a4b00513e4d1abb55794efd6617ce3dbd22168",
+  "read_sources": [
+    "SOURCE.py",
+    "PROTOCOL.json",
+    "submission_analysis/uncertainty.py",
+    "submission_analysis/common.py",
+    "scripts/reproduce.py",
+    "review_followup/manifest.json",
+    "docs/reproduction.md"
+  ],
+  "blocking_findings": [],
+  "checks": [
+    "The released class-wise joint correctness pattern vector is resampled with one multinomial count vector shared across all methods/checkpoints in the same dataset and class. This preserves the original within-example pairing; classes are separate strata. NumPy seed, 4000 replicates, original module and dataset order are unchanged.",
+    "The independent count calculation uses class counts as recall denominators, then equal class means for balanced accuracy. It reproduces per-case unclipped negative minimum recall delta and pooled mean-of-case worst loss rather than interchanging max/min with averaging.",
+    "Original saved case IDs and method order are checked before the Boolean matrix is reshaped. Shape, integer labels 0..9, positive class counts, source identities, the 45 case/method point comparisons and 721 estimate keys are bound to the fixed archive.",
+    "Session, source checkpoint and candidate row counts remain separate. Matched216 is 18 shared sources with 12 sessions per source. Missing test fields are counted separately and mean denominators explicitly use observed published values.",
+    "Transfer comparisons join the same source hash and assert case/dataset/seed/target identities. Descriptive source-paired differences and dataset/seed cluster means do not introduce an independent-source p-value.",
+    "Released acceptance on validation remains a recorded flag; this replay does not reconstruct validation decisions or claim to execute an editor. Historical generation seconds are labeled recorded timing.",
+    "All82 input SHA/length/Git-blob identities are checked before and, on a completed analysis path, after. Original scripts run at most once; stdout/stderr, return codes/timeouts and numeric/structural discrepancies are retained.",
+    "complete denotes completion of the analysis, not successful bootstrap reproduction: the bootstrap can fail while later fixed-point analysis completes. Reproduce-stage failure aborts with complete false. Reports must inspect child receipt and comparison flags separately.",
+    "No checkpoint deserialization, model/editor/BP calls, new holdout or fresh-source uncertainty is introduced. The existing test records have already been observed and the protocol declares post-hoc scope."
+  ],
+  "reporting_boundaries": [
+    "The all-nine statistic averages nine saved checkpoints: the manifest has three MNIST and six Fashion-MNIST cases, so it is not an equally weighted two-dataset average or nine independent dataset replications.",
+    "Image bootstrap intervals are conditional on saved checkpoints and labels, not uncertainty over training seeds, language-model editing sessions, target selection or fresh data distributions.",
+    "A partial/failing path may not reach the after-input identity check; report that field only when actually present and true. Hard resource termination can leave partial artifacts and is not completion.",
+    "Decimal-table agreement tolerances are fixed in pp. Exact Fraction arithmetic here is exact for released counts/decimal strings; it does not reconstruct missing original candidate tensors or unrounded historical observations."
+  ],
+  "operation_counts": {
+    "source_execution": 0,
+    "bootstrap": 0,
+    "statistics_recomputation": 0,
+    "models": 0,
+    "new_edits": 0,
+    "backward": 0
+  },
+  "conclusion": "No static blocker found for the single frozen public-record replay. This is not an execution result."
+}
