@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.minilm.observer-install-v4-static-review.v1",
+  "source_only": true,
+  "patch_files": [
+    {
+      "name": "observe_start.py",
+      "parent": {
+        "bytes": 4696,
+        "sha256": "cf690c6914e0782554dcc48ddec1950c044f00c6e271a22a01611046dea66d6d"
+      },
+      "candidate": {
+        "bytes": 4696,
+        "sha256": "28216aa2363b3a4a37d7cc4ef8861759f2171a48e4a154dfb2f3aea4cce9d063"
+      },
+      "hunks": 2,
+      "added": 2,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "run_observe.py",
+      "parent": {
+        "bytes": 12062,
+        "sha256": "30e27f6300fcffe20eae89816f981378ef4719de5c3cf0b0c6d0e4a70ee41347"
+      },
+      "candidate": {
+        "bytes": 12062,
+        "sha256": "3ce3a13d776441037acf1e6e08ad55ddbdd29d238db703eae7e1b158e1d75037"
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "observe_runtime.py",
+      "parent": {
+        "bytes": 29006,
+        "sha256": "6e4d6e76ace32b2873d5f34a6fe3e5c604afbf3b291d1d8f49e595eff3ef2720"
+      },
+      "candidate": {
+        "bytes": 38163,
+        "sha256": "65cfefb2b9905bf89f8002e4d78a00be5ca1ae14c3a0b318a6628291fa368d13"
+      },
+      "hunks": 3,
+      "added": 142,
+      "removed": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "byte_inputs.py",
+      "parent": {
+        "bytes": 9435,
+        "sha256": "7aba990a3809c306c04dc182a4aae46ab98c406cd13d725214caf13355f802e1"
+      },
+      "candidate": {
+        "bytes": 9435,
+        "sha256": "70232ebdfb67f9b2d1b27c6d5968b5d2c3606836d454bcb124d9758a171e9ab9"
+      },
+      "hunks": 1,
+      "added": 1,
+      "removed": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "hunks": 7,
+  "added": 146,
+  "removed": 9,
+  "preserved_owner": {
+    "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+    "bytes": 18154,
+    "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+  },
+  "checks": [
+    "new v4 observer root and authority/result schemas; numeric child source unchanged",
+    "fixed producer source_v4/install_v4; execution_revision4 and six completed phases",
+    "fixed approved AUTH and failure descriptor plus exact prior H1 projection",
+    "manifest full-member read and first/last metadata via original bounded io",
+    "four ordered raw Owner receipts joined to nested result and exact argv/stdin",
+    "all retained stream pins joined to actual observed bytes and sha256",
+    "atomic tag sets and real runtime intersections from saved v4 wheel checks",

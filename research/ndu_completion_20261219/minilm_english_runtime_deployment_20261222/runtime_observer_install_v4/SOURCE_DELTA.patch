@@ -137,3 +137,96 @@
 +         str(producer / "requirements-cp314.lock")],
 +        [python, "-I", "-B", "-m", "pip", "--isolated", "--disable-pip-version-check", "check"],
 +        [python, "-I", "-B", str(producer / "inspect_minilm_install.py")]]
++    versions = {row["name"]: row["version"] for row in resolved}
++    versions["pip"] = result["bootstrap_before"]["selected_pip"]["version"]
++    expected_stdin = [b"", b"", b"", (json.dumps({"versions": versions},
++                                               sort_keys=True) + "\n").encode()]
++    for row, expected_argv, stdin in zip(result["commands"], argv, expected_stdin):
++        prefix = "commands/" + row["name"]
++        receipt, args = parsed[prefix + ".receipt.json"], parsed[prefix + ".argv.json"]
++        NEED(row["attempted"] is True and row["receipt"] == receipt
++             and row["receipt_pin"] == files[prefix + ".receipt.json"]
++             and closed_owner(receipt) and row["argv"] == receipt["argv"] == expected_argv,
++             "actual_v4_command_receipt_and_argv_join")
++        NEED(raw_inputs[prefix + ".stdin.bin"] == stdin and args == {
++            "argv": expected_argv, "cwd": str(producer), "stdin_bytes": len(stdin),
++            "stdin_sha256": sha256(stdin).hexdigest(), "environment_values_not_published": True},
++             "actual_original_v4_stdin_and_argument_record")
++        NEED(receipt["stdout_is_materialized_blob_stream"] is False
++             and receipt["retained_log_bytes"] == receipt["observed_bytes"],
++             "all_original_command_stream_bytes_retained")
++        for stream in ("stdout", "stderr"):
++            NEED(files[prefix + "." + stream + ".bin"] == {
++                "bytes": receipt["observed_bytes"][stream],
++                "sha256": receipt["observed_sha256"][stream]},
++                 "original_command_stream_whole_pin:" + stream)
++    NEED(decode(raw_inputs["commands/installed_distribution_inventory.stdout.bin"]) ==
++         result["installed"], "original_inventory_stdout_is_the_installed_record")
++
++
+ def proof_inputs(auth, deadline):
+     selected = auth["deployment"]
+     NEED(selected["accepted_by_Root"] is True and selected["H"]["exit_code"] == 0
+-         and all(selected["H"][k] is True for k in ("complete", "durable", "terminal"))
++         and all(selected["H"][k] is True for k in
++                 ("complete", "durable", "terminal", "stdout_eof", "stderr_eof"))
+          and type(selected["H"]["job_id"]) is str and selected["H"]["job_id"]
+          and type(selected["H"]["request_digest"]) is str
+          and len(selected["H"]["request_digest"]) == 64,
+@@ -114,20 +244,22 @@
+     for role, item in sorted(selected["inputs"].items()):
+         path = Path(item["path"])
+         NEED(path.is_absolute() and root in path.parents and path.name == names[role]
+-             and (role == "root_review" or path.parent == root / "install_v3"),
++             and (role == "root_review" or path.parent == root / "install_v4"),
+              "fixed_actual_install_member:" + role)
+         value, observed = read_json(path, deadline, item["pin"],
+                                    65536 if role == "manifest" else 32 << 20)
+         values[role], proofs[role] = value, observed
+     result, manifest = values["result"], values["manifest"]
+     NEED(result["schema"] == "hepta.minilm.continued-deployment-result.v1"
+-         and result["stage"] == "install" and result["passed"] is True
++         and result["stage"] == "install" and result["execution_revision"] == 4
++         and result["passed"] is True
+          and result["first_error"] is None and not result["cleanup_errors"]
+          and not result["python_cleanup"] and result["numeric_forward_calls"] ==
+              result["inference_library_imports"] == result["training_calls"] == result["retries"] == 0
+          and result["new_numeric_epoch_admitted"] is False
+          and all(result["phases"].get(k) == "complete" for k in
+-                 ("admission", "acquisition_inputs", "wheel_metadata", "offline_install", "after")),
++                 ("admission", "acquisition_inputs", "retained_install_failure",
++                   "wheel_metadata", "offline_install", "after")),
+          "complete_staged_install_is_not_numerical_qualification")
+     NEED(manifest["schema"] == "hepta.minilm.continued-output-manifest.v1"
+          and manifest["stage"] == "install"
+@@ -153,13 +285,18 @@
+                 and receipt.get("passed") is True and receipt.get("returncode") == 0
+                 and receipt.get("wait_returned") is True and receipt.get("waitpid_ECHILD") is True
+                 and receipt.get("process_group_absent") is True and receipt.get("cleanup_error") is None
++                and receipt.get("first_error") is None
++                and receipt.get("schema") == "ndu.owner.cargo-build-command.v3"
+                 and receipt.get("eof") == {"stdout": True, "stderr": True}
+-                and receipt.get("linux_subreaper", {}).get("restored") is True)
++                and receipt.get("linux_subreaper", {}).get("restored") is True
++                and receipt.get("linux_subreaper", {}).get("phases", {}).get(
++                    "natural", {}).get("complete") is True)
+     NEED(type(result["commands"]) is list and [row["name"] for row in result["commands"]] ==
+          ["bootstrap_private_venv", "offline_install_fixed_wheels",
+           "offline_pip_check", "installed_distribution_inventory"]
+          and all(closed_owner(row["receipt"]) for row in result["commands"]),
+          "four_current_offline_install_Owners")
++    install_v4_evidence(selected, root, result, manifest, values, proofs, deadline, closed_owner)
+     predecessors = selected["staged_predecessors"]
+     NEED(type(predecessors) is dict and set(predecessors) ==
+          {"ort", "failed_acquisition", "continuation", "redirect_observation"},
+--- a/source/byte_inputs.py
++++ b/source/byte_inputs.py
+@@ -7,7 +7,7 @@
+ import stat
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v3")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4")
+ SOURCE = ROOT / "source_v1"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
