@@ -205,3 +205,116 @@ class Epoch:
             definitions, public = vars(owner), vars(top)
             kind = definitions.get(type_name)
             need(type(kind) is type and type(module) is kind and table.get(name) is module
+                 and definitions.get(singleton) is module and public.get(singleton) is module
+                 and vars(kind).get("__module__") == owner_name and kind.__name__ == type_name,
+                 "fixed_torch_virtual_singleton")
+            need(vars(module).get("__name__") == name
+                 and vars(kind).get("__file__") == sentinel
+                 and static_field(module, "__file__") == sentinel, "fixed_torch_virtual_sentinel")
+            declared = definitions.get("__file__")
+            need(type(declared) is str and declared == str(old.SITE / "torch" / sentinel),
+                 "fixed_torch_virtual_source_path")
+            source = str(self._target(Path(declared)))
+            need(source == declared and self.expected.get(source) == VIRTUAL_SOURCE_PINS[source],
+                 "preflight_torch_virtual_source_pin")
+            return dict(kind="virtual", sentinel=sentinel, type_module=owner_name,
+                        type_name=type_name, singleton_attr=singleton, source_file=source)
+        path = static_field(module, "__file__")
+        spec = static_field(module, "__spec__")
+        origin = None if spec is None else static_field(spec, "origin")
+        need(origin is None or type(origin) is str, "serializable_module_origin")
+        if path is not None:
+            need(type(path) is str, "ordinary_module_file_string")
+            need(Path(path).is_absolute(), "absolute_loaded_member")
+        if origin in ("built-in", "frozen"):
+            return dict(kind=origin)
+        if path is not None:
+            target = self._target(Path(path))
+            need(target.suffix != ".pyc", "no_unbound_bytecode_input")
+            return dict(kind="file", file=str(target), declared=path)
+        locations = [str(self._target(Path(p))) for p in static_field(module, "__path__", ())]
+        return dict(kind="namespace_or_intrinsic", locations=locations, origin=origin)
+
+    def _modules(self):
+        table = dict(sys.modules)
+        need(len(table) <= MODULE_CAP, "bounded_module_set")
+        rows = {name: self._module(name, module, table) for name, module in sorted(table.items())}
+        for name, (_, owner_name, _, _) in VIRTUAL.items():
+            need(rows.get(name, {}).get("kind") == "virtual"
+                 and rows.get(owner_name, {}).get("kind") == "file"
+                 and rows[owner_name]["file"] == rows[name]["source_file"],
+                 "virtual_alias_source_in_full_SHA_set")
+        return rows
+
+    def _after_budget(self, row):
+        # The first pass has now measured every file. Admit its complete second
+        # pass before scoring; this is a reservation projection, not returned I/O.
+        budget = dict(bytes=self.obs["reserved_bytes"] + 2 * (MAP_CAP + 1),
+                      calls=self.obs["reserved_calls"] + 2,
+                      opens=self.obs["opens"] + len(row["files"]) + 2,
+                      file_opens=sum(r["opens"] for r in self.obs["readers"]) + len(row["files"]))
+        for item in row["files"].values():
+            size = item["pin"]["bytes"]
+            budget["bytes"] += size + min(1 << 20, size + 1) + 1
+            budget["calls"] += (size + (1 << 20) - 1) // (1 << 20) + 2
+        row["complete_after_reservation"] = budget
+        need(budget["bytes"] <= BYTE_CAP and budget["calls"] <= CALL_CAP
+             and budget["opens"] <= OPEN_CAP
+             and budget["file_opens"] <= READER_FILE_CAP * READER_CAP,
+             "complete_after_snapshot_fits_current_budget")
+
+    def snapshot(self, phase):
+        need(phase in ("before", "after") and phase not in self.obs["snapshots"],
+             "one_loaded_snapshot_each_phase")
+        if phase == "after":
+            self.deadline = self.final_deadline
+        need(__debug__ and sys.flags.isolated == sys.flags.no_site == sys.flags.dont_write_bytecode == 1
+             and sys.pycache_prefix == str(self.output / "pycache")
+             and not (self.output / "pycache").exists(), "isolated_empty_bytecode_namespace")
+        row = dict(complete=False, modules=None, maps=None, files={}, error=None)
+        self.obs["snapshots"][phase] = row
+        try:
+            self._critical_links()
+            modules, maps = self._modules(), self._maps()
+            row.update(modules=modules, maps=maps)
+            targets = {r["file"] for r in modules.values() if r["kind"] == "file"}
+            targets.update(maps["files"])
+            targets.update(self.expected)
+            need(len(targets) <= FILE_CAP, "bounded_loaded_file_union")
+            for name in sorted(targets):
+                previous = self.obs["preflight"].get(name) if phase == "before" else None
+                if previous is not None:
+                    need(previous["pin"] == self.expected[name]
+                         and old.metadata(Path(name)) == previous["after"], "preimport_SHA_still_current")
+                    row["files"][name] = dict(previous)
+                else:
+                    self._file(name, row["files"])
+            self._critical_links()
+            last = self._maps()
+            row["maps_after"] = last
+            need(last["files"] == maps["files"] and last["kernel_executable"] == maps["kernel_executable"]
+                 and self._modules() == modules, "loaded_set_stable_during_snapshot")
+            need(all(not r["cleanup_errors"] for r in self.obs["readers"]) and not self.obs["cleanup_errors"],
+                 "current_epoch_reader_cleanup")
+            actual = self.obs["actual_IO_reservations"]
+            need(actual == dict(
+                bytes=sum(r["reserved_bytes"] for r in self.obs["readers"]) + self.obs["maps_reads"] * (MAP_CAP + 1),
+                calls=sum(r["read_calls"] for r in self.obs["readers"]) + self.obs["maps_reads"],
+                opens=sum(r["opens"] for r in self.obs["readers"]) + self.obs["maps_reads"]),
+                "actual_per_request_global_account_join")
+            need(sum(r["reserved_bytes"] for r in self.obs["readers"])
+                 + self.obs["maps_reads"] * (MAP_CAP + 1) <= self.obs["reserved_bytes"],
+                 "actual_reader_requests_within_reserved_bound")
+            if phase == "before":
+                self._after_budget(row)
+            if phase == "after":
+                first = self.obs["snapshots"]["before"]
+                need(first["complete"] and modules == first["modules"]
+                     and maps["files"] == first["maps"]["files"]
+                     and maps["kernel_executable"] == first["maps"]["kernel_executable"]
+                     and row["files"] == first["files"], "same_complete_loaded_epoch_before_after")
+            row["complete"] = True
+            return row
+        except BaseException as error:
+            row["error"] = dict(type=type(error).__name__, message=str(error)[:2000])
+            raise
