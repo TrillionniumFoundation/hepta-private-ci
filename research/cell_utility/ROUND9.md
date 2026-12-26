@@ -24,7 +24,7 @@
 
 - [八进程](neuro_joint/relay/direct_process/README.md)按批先预测、后收反馈，确认与后续使用分别核算。[报价下放](neuro_joint/relay/direct_quoted/README.md)使 HIA 从启动到确认的中位数从 420 / 511 毫秒降至 280 / 359 毫秒，八个子进程的 CPU 总量增加，同时报告 C 对照。每次全部 6,144 个版本均核对。不能据此推算跨地域时延。
 - [轮换根端](neuro_joint/relay/direct_rotate/README.md)使最忙端收发均值由 15,478 降到 5,583 字节，但后续 Brier 从 .131977 变成 .132092，略差。[HIA 位打包](neuro_joint/relay/direct_bitpack/README.md)与 Python、C 逐字相等，两次各 15,360 帧。表示选择、拓扑和模型效用需要分别验收。
-- [固定教师族中的最坏情形](neuro_joint/student_teacher_mandatory/README.md)在 128 次事件下，纯观察和多获成败反馈的最优功效分别为 30.58% 和 31.29%。[在线 HIA 核对](neuro_joint/student_teacher_evidence/README.md)发现 16 位朴素舍入有 112 次假阳性，24 位夹逼仅需两次精算。逐项跨语言调用慢于大整数参考。[六字节状态](neuro_joint/student_teacher_compact/README.md)允许恢复计数。[精确计数](neuro_joint/student_teacher_census/PROOF.md)在还需恢复模式和首达时刻时略多于 47 位容量，打包不等同保密。第二条计数路径的[辅助上限](neuro_joint/student_teacher_census/FAILURE.md)已有反例，待独立重跑。
+- [固定教师族中的最坏情形](neuro_joint/student_teacher_mandatory/README.md)在 128 次事件下，纯观察和多获成败反馈的最优功效分别为 30.58% 和 31.29%。[在线 HIA 核对](neuro_joint/student_teacher_evidence/README.md)发现 16 位朴素舍入有 112 次假阳性，24 位夹逼仅需两次精算。逐项跨语言调用慢于大整数参考。[六字节状态](neuro_joint/student_teacher_compact/README.md)允许恢复计数。[精确计数](neuro_joint/student_teacher_census/PROOF.md)在还需恢复模式和首达时刻时略多于 47 位容量，打包不等同保密。第二条计数路径的[辅助上限](neuro_joint/student_teacher_census/FAILURE.md)已有反例。改用全部直方图后，两条独立程序的 [1,026 个分片](neuro_joint/student_teacher_census/README.md)逐项相符。
 
 ## 直接权重写入能替代什么
 
