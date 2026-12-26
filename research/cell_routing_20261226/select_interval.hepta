@@ -1,0 +1,139 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_select_interval_v1
+fn f0(input:readbuf, output:mutbuf, work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, work:mutbuf)
+  bytes:usize = buffer.len(input)
+  header_size:usize = const() {"value":24}
+  complete:bool = compare.ge(bytes,header_size)
+  branch complete header(input,output,bytes,header_size) shape_error()
+block header(q:readbuf, out:mutbuf, total:usize, first:usize)
+  at0:usize = const() {"value":0}
+  at1:usize = const() {"value":8}
+  at2:usize = const() {"value":16}
+  tag:u64 = call(q,at0) {"function":"read_word"}
+  width:u64 = call(q,at1) {"function":"read_word"}
+  count:u64 = call(q,at2) {"function":"read_word"}
+  magic:u64 = const() {"value":826493512}
+  one:u64 = const() {"value":1}
+  cap:u64 = const() {"value":4096}
+  match:bool = compare.eq(tag,magic)
+  a:bool = compare.ge(width,one)
+  b:bool = compare.le(width,cap)
+  c:bool = compare.ge(count,one)
+  d:bool = compare.le(count,cap)
+  cols:bool = bool.and(a,b)
+  rows:bool = bool.and(c,d)
+  shape:bool = bool.and(cols,rows)
+  ok:bool = bool.and(match,shape)
+  branch ok layout(q,out,total,first,width,count) shape_error()
+block layout(i:readbuf, o:mutbuf, size:usize, start:usize, n:u64, k:u64)
+  pair:usize = const() {"value":16}
+  nu:usize = int.cast(n) {"mode":"wrap"}
+  ku:usize = int.cast(k) {"mode":"wrap"}
+  edits:usize = int.mul.wrap(nu,pair)
+  actions:usize = int.mul.wrap(ku,pair)
+  split:usize = int.add.wrap(start,edits)
+  both:usize = int.add.wrap(split,actions)
+  exact:bool = compare.eq(both,size)
+  branch exact capacity(i,o,start,split,both,n,pair) shape_error()
+block capacity(ci:readbuf, co:mutbuf, cs:usize, ce:usize, limit:usize, cd:u64, need:usize)
+  available:usize = buffer.len(co)
+  fits:bool = compare.ge(available,need)
+  branch fits check(ci,co,cs,ce,limit,cd) short_error()
+block check(vi:readbuf, vo:mutbuf, vp:usize, ve:usize, vend:usize, vd:u64)
+  eight:usize = const() {"value":8}
+  second:usize = int.add.wrap(vp,eight)
+  next:usize = int.add.wrap(second,eight)
+  low:u64 = call(vi,vp) {"function":"read_word"}
+  high:u64 = call(vi,second) {"function":"read_word"}
+  max_value:u64 = const() {"value":1073741824}
+  ordered:bool = compare.le(low,high)
+  bounded:bool = compare.le(high,max_value)
+  allowed:bool = bool.and(ordered,bounded)
+  branch allowed checked(vi,vo,next,ve,vend,vd) data_error()
+block checked(di:readbuf, do:mutbuf, dp:usize, de:usize, stop_at:usize, dd:u64)
+  stop:bool = compare.eq(dp,de)
+  empty:u64 = const() {"value":0}
+  branch stop candidate(di,do,de,stop_at,dd,empty,empty,empty) check(di,do,dp,de,stop_at,dd)
+block candidate(ri:readbuf, ro:mutbuf, at:usize, end_at:usize, dimensions:u64, index:u64, best:u64, winner:u64)
+  word:usize = const() {"value":8}
+  col_at:usize = int.add.wrap(at,word)
+  after:usize = int.add.wrap(col_at,word)
+  base:u64 = call(ri,at) {"function":"read_word"}
+  slot:u64 = call(ri,col_at) {"function":"read_word"}
+  maximum:u64 = const() {"value":4294967295}
+  score_ok:bool = compare.le(base,maximum)
+  slot_ok:bool = compare.le(slot,dimensions)
+  valid:bool = bool.and(score_ok,slot_ok)
+  branch valid adjust(ri,ro,after,end_at,dimensions,index,best,winner,base,slot) data_error()
+block adjust(ai:readbuf, ao:mutbuf, ap:usize, ae:usize, ad:u64, idx:u64, top:u64, key:u64, x:u64, col:u64)
+  zero:u64 = const() {"value":0}
+  origin:usize = const() {"value":8}
+  stride:usize = const() {"value":16}
+  slot_u:usize = int.cast(col) {"mode":"wrap"}
+  delta:usize = int.mul.wrap(slot_u,stride)
+  pos:usize = int.add.wrap(delta,origin)
+  raw:u64 = call(ai,pos) {"function":"read_word"}
+  unchanged:bool = compare.eq(col,zero)
+  plus:u64 = select(unchanged,zero,raw)
+  score:u64 = int.add.wrap(x,plus)
+  better:bool = compare.lt(top,score)
+  value:u64 = select(better,score,top)
+  pick:u64 = select(better,idx,key)
+  step:u64 = const() {"value":1}
+  next_i:u64 = int.add.wrap(idx,step)
+  last:bool = compare.eq(ap,ae)
+  branch last emit(ao,pick,value) candidate(ai,ao,ap,ae,ad,next_i,value,pick)
+block emit(eo:mutbuf, accepted:u64, maximum_score:u64)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":8}
+  put_index:u32 = call(eo,p0,accepted) {"function":"write_word"}
+  put_value:u32 = call(eo,p1,maximum_score) {"function":"write_word"}
+  done:u32 = const() {"value":0}
+  ret(done)
+block shape_error()
+  bad_size:u32 = const() {"value":1}
+  ret(bad_size)
+block data_error()
+  invalid:u32 = const() {"value":2}
+  ret(invalid)
+block short_error()
+  short:u32 = const() {"value":4}
+  ret(short)
+end
+fn read_word(buf:readbuf, at:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(buf:readbuf, at:usize)
+  start:u64 = const() {"value":0}
+  jump scan(buf,at,start,start)
+block scan(b:readbuf, pos:usize, shift:u64, acc:u64)
+  digit:u8 = buffer.load(b,pos)
+  wide:u64 = int.cast(digit) {"mode":"wrap"}
+  chunk:u64 = int.shl.checked(wide,shift)
+  value:u64 = bit.or(acc,chunk)
+  stride:u64 = const() {"value":8}
+  one:usize = const() {"value":1}
+  p:usize = int.add.wrap(pos,one)
+  n:u64 = int.add.wrap(shift,stride)
+  size:u64 = const() {"value":64}
+  last:bool = compare.eq(n,size)
+  branch last finish(value) scan(b,p,n,value)
+block finish(x:u64)
+  ret(x)
+end
+fn write_word(buf:mutbuf, at:usize, value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(buf:mutbuf, at:usize, value:u64)
+  width:usize = const() {"value":8}
+  limit:usize = int.add.wrap(at,width)
+  jump emit(buf,at,limit,value)
+block emit(b:mutbuf, pos:usize, end_at:usize, x:u64)
+  digit:u8 = int.cast(x) {"mode":"wrap"}
+  _ = buffer.store(b,pos,digit)
+  one:usize = const() {"value":1}
+  p:usize = int.add.wrap(pos,one)
+  stride:u64 = const() {"value":8}
+  left:u64 = int.shr.checked(x,stride)
+  last:bool = compare.eq(p,end_at)
+  branch last finish() emit(b,p,end_at,left)
+block finish()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
