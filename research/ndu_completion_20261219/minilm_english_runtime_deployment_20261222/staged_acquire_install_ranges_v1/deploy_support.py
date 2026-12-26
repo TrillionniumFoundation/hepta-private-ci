@@ -160,3 +160,66 @@ class Disk:
             io.check_time(deadline)
             for name in list(dirs):
                 path = Path(directory) / name
+                if path.is_symlink():
+                    need(path == ROOT / "venv_v1" / "lib64" and os.readlink(path) == "lib"
+                         and path.resolve(strict=True) == ROOT / "venv_v1" / "lib",
+                         "only_venv_lib64_alias")
+                    dirs.remove(name)
+            count += len(dirs)
+            for name in names:
+                path = Path(directory) / name
+                try:
+                    st = path.lstat()
+                except FileNotFoundError:
+                    if strict:
+                        raise
+                    continue
+                need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1
+                     and st.st_uid == os.getuid(), "owned_regular_deployment_file")
+                count += 1
+                total += st.st_size
+                need(count <= 30000 and total <= LIMIT, "bounded_owned_deployment_tree")
+        self.check_free(deadline, "full_disk_sample", force=True)
+        completed = time.monotonic_ns()
+        row = {"root": str(ROOT), "bytes": total, "entries": count,
+               "complete": True, "completed_ns": completed, "strict": strict}
+        self.samples.append(row)
+        need(len(self.samples) <= 640, "deployment_sample_cap")
+        self.last_completed_ns, self.last_completed_source = completed, row
+        return total
+
+    def admit(self, deadline):
+        size = self.sample(ROOT, deadline, strict=True)
+        fs = os.statvfs(ROOT)
+        need(fs.f_bavail * fs.f_frsize >= LIMIT - size + RESERVE,
+             "deployment_growth_plus_reserve")
+
+    def report(self):
+        return {"limit_bytes": LIMIT, "free_reserve_bytes": RESERVE,
+                "samples": self.samples, "free_attempted": self.free_attempted,
+                "free_minimum": self.free_minimum,
+                "maximum_free_observation_gap_ns": self.maximum_free_observation_gap_ns,
+                "continuous_or_exclusive_space_guarantee": False}
+
+def inventory(root, deadline, byte_cap=1 << 30, count_cap=20000):
+    root = Path(root)
+    result, total = {}, 0
+    def failed(exc):
+        raise exc
+    for directory, dirs, names in os.walk(root, followlinks=False, onerror=failed):
+        io.check_time(deadline)
+        for name in list(dirs):
+            path = Path(directory) / name
+            if path.is_symlink():
+                need(path == ROOT / "venv_v1" / "lib64" and os.readlink(path) == "lib"
+                     and path.resolve(strict=True) == ROOT / "venv_v1" / "lib",
+                     "only_final_venv_alias")
+                dirs.remove(name)
+                result[path.relative_to(root).as_posix()] = {"kind": "symlink", "target": "lib"}
+        for name in sorted(names):
+            path = Path(directory) / name
+            pin, _, stamp = io.read_file(path, deadline, 512 << 20)
+            total += pin["bytes"]
+            need(total <= byte_cap and len(result) < count_cap, "complete_inventory_cap")
+            result[path.relative_to(root).as_posix()] = {"kind": "file", "pin": pin, "metadata": stamp}
+    return {"root": str(root), "files": result, "regular_bytes": total, "complete": True}
