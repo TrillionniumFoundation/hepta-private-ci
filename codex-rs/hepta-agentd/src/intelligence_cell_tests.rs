@@ -237,16 +237,15 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
             "template" => value.inputs.intuition_request.sequence += 1,
             _ => unreachable!(),
         }
-        let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
-        ports.cell_stage = Some((
-            crate::AgentdCanonicalCellScopesV1::Single(scope.clone()),
+        let ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
+        let scopes = crate::AgentdCanonicalCellScopesV1::Single(scope.clone());
+        let stage =
             crate::AgentdCanonicalCellStageV3::Single(crate::AgentdCanonicalCellStageV2::Sparse(
                 Box::new(PriorCompletion {
                     scope,
                     completion: Some(completion),
                 }),
-            )),
-        ));
+            ));
         let runner = fixture_runner(
             directory.path().join("unused-authority"),
             authority_verifier(),
@@ -255,10 +254,13 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
         let expected = AgentdOwnerPortsV1::reject(input.stage, "committed Cell input changed");
         let result = runner
             .spawn_owner_work(move || {
-                ports.cell_execution = Some((
+                let mut ports = ports.with_cell(
+                    scopes,
+                    stage,
                     tokio::runtime::Handle::current(),
                     Instant::now() + Duration::from_secs(10),
-                ));
+                    /*evaluation*/ None,
+                );
                 ports.collect_neural_signal(&input)
             })
             .expect("permit")

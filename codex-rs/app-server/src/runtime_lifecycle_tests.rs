@@ -262,5 +262,83 @@ async fn dropping_unpolled_parent_still_reclaims_immediately_owned_transport() {
     let contender = locked_contender(&path);
     drop(parent);
     assert_reclaimed(&tracker, released, contender).await;
+    assert!(!drain.drained());
+    assert!(!drain.completed());
+}
+
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn dropping_transport_owner_reclaims_every_lock_without_completion_before_drain_acknowledgement() {
+    let directory = tempfile::tempdir().expect("temporary owner directory");
+    let tracker = TaskTracker::new();
+    let drain = AppServerDrainHandle::new();
+    let mut tasks = OwnedTransportTasks::default();
+    let mut observations = Vec::new();
+    for name in ["first.lock", "second.lock"] {
+        let path = directory.path().join(name);
+        let LockedChild {
+            task,
+            started,
+            released,
+        } = spawn_locked_child(&path, &tracker);
+        tasks.0.push(task);
+        timeout(DEADLINE, started)
+            .await
+            .expect("child must be polled")
+            .expect("child reports its live owner");
+        observations.push((released, locked_contender(&path)));
+    }
+    tracker.close();
+    drain.request_drain();
+    assert!(!drain.drained());
+    assert!(!drain.completed());
+    drop(tasks);
+    for (released, contender) in observations {
+        assert_reclaimed(&tracker, released, contender).await;
+    }
+    assert!(!drain.drained());
+    assert!(!drain.completed());
+}
+
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn aborted_parent_reclaims_owned_processor_lock_without_completion_before_drain_acknowledgement() {
+    let directory = tempfile::tempdir().expect("temporary owner directory");
+    let path = directory.path().join("processor.lock");
+    let tracker = TaskTracker::new();
+    let drain = AppServerDrainHandle::new();
+    let LockedChild {
+        task,
+        started,
+        released,
+    } = spawn_locked_child(&path, &tracker);
+    tracker.close();
+    let processor = AbortOnDropHandle::new(task);
+    let (parent_ready_tx, parent_ready) = oneshot::channel();
+    let parent = AbortOnDropHandle::new(tokio::spawn(async move {
+        let _processor = processor;
+        let _ = parent_ready_tx.send(());
+        pending::<()>().await;
+    }));
+    timeout(DEADLINE, parent_ready)
+        .await
+        .expect("parent must own its processor")
+        .expect("parent entered its running future");
+    timeout(DEADLINE, started)
+        .await
+        .expect("child must be polled")
+        .expect("child reports its live owner");
+    let contender = locked_contender(&path);
+    assert!(!drain.drained());
+    parent.abort();
+    assert!(
+        timeout(DEADLINE, parent)
+            .await
+            .expect("parent abort must be joined")
+            .expect_err("parent must retain its cancelled outcome")
+            .is_cancelled()
+    );
+    assert_reclaimed(&tracker, released, contender).await;
+    assert!(!drain.drained());
     assert!(!drain.completed());
 }

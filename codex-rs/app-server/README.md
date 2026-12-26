@@ -5630,3 +5630,21 @@ For server-initiated request payloads, annotate the field the same way so schema
 ````
 
 </details>
+
+
+### Graceful shutdown for Rust embedders
+
+Rust embedders can supply an AppServerDrainHandle through
+AppServerRuntimeOptions.graceful_drain. The request_drain() method requests shutdown.
+The drained() signal observes closed RPC admission and zero running turns; it is
+not an acknowledgement that task owners have been destroyed. The completed()
+signal additionally requires a non-forced processor result and successful joins
+of the outer processor, outbound, telemetry and transport tasks. These are the
+current two-stage lifecycle signals, not a receipt for every nested cleanup operation.
+
+Dropping or aborting the server future requests cancellation of its owned tasks.
+The request is asynchronous and does not set completion. A cancellation or join
+failure after drained() can leave completed() false. An embedder reclaiming
+resources after cancellation must independently observe their owner release.
+Cloned drain handles retain the same lifetime identity; a separate handle with
+equal counters represents a different owner.
