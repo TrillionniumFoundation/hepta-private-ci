@@ -10,3 +10,202 @@
   "work": {
     "integer": 74581,
     "rational": 11839,
+    "gcd": 11839,
+    "comparisons": 4380,
+    "guards": 24270,
+    "atoms": 76,
+    "policy_tables": 30,
+    "node_backups": 244,
+    "forward_steps": 117,
+    "error_nodes": 32,
+    "max_bits": 32
+  },
+  "result": {
+    "filename": "RESULT.json",
+    "blob": "49f6017234178b15f3116857d58bc1b1b446cb46",
+    "bytes": 124688,
+    "sha256": "1f3d1adb10ff3934a3dc4a215fcaee9b6a87398e180e9b38d9c59989b5b88c1d",
+    "lines": 4697
+  },
+  "preexecution_index": {
+    "filename": "PREEXECUTION_INDEX.json",
+    "blob": "7d435ed184f1260f0c09a1ed071cb21f98d05897",
+    "bytes": 3924,
+    "sha256": "e14bc492717edd0b7d97fc5564f4e925809b4168b66241aefa4d0484492d0e24",
+    "lines": 116
+  },
+  "cases": [
+    {
+      "id": "F01_joint_correlation",
+      "complete": true,
+      "first_error": null,
+      "checks": 8,
+      "policy_count": 2,
+      "finite_mu_robust_value": "1/2"
+    },
+    {
+      "id": "F02_visible_coupling_P",
+      "complete": true,
+      "first_error": null,
+      "checks": 8,
+      "policy_count": 4,
+      "finite_mu_robust_value": "1"
+    },
+    {
+      "id": "F03_visible_coupling_Q",
+      "complete": true,
+      "first_error": null,
+      "checks": 6,
+      "policy_count": 4,
+      "finite_mu_robust_value": "1"
+    },
+    {
+      "id": "F04_early_late_order",
+      "complete": true,
+      "first_error": null,
+      "checks": 12,
+      "policy_count": 2,
+      "finite_mu_robust_value": "1/2"
+    },
+    {
+      "id": "F05_root_nonrectangular",
+      "complete": true,
+      "first_error": null,
+      "checks": 6,
+      "policy_count": 1,
+      "finite_mu_robust_value": "511/1024"
+    },
+    {
+      "id": "F06_interleaved_paid_failure",
+      "complete": true,
+      "first_error": null,
+      "checks": 8,
+      "policy_count": 1,
+      "finite_mu_robust_value": "1/2"
+    },
+    {
+      "id": "F07_both_paid_before_head",
+      "complete": true,
+      "first_error": null,
+      "checks": 5,
+      "policy_count": 1,
+      "finite_mu_robust_value": "1/2"
+    },
+    {
+      "id": "F08_signed_negative_gain",
+      "complete": true,
+      "first_error": null,
+      "checks": 7,
+      "policy_count": 2,
+      "finite_mu_robust_value": "1"
+    },
+    {
+      "id": "F09_positive_gain_and_conditional_J22",
+      "complete": true,
+      "first_error": null,
+      "checks": 8,
+      "policy_count": 2,
+      "finite_mu_robust_value": "1"
+    },
+    {
+      "id": "F10_critic_residual",
+      "complete": true,
+      "first_error": null,
+      "checks": 6,
+      "policy_count": 2,
+      "finite_mu_robust_value": "1"
+    },
+    {
+      "id": "F11_uniform_driver_defect",
+      "complete": true,
+      "first_error": null,
+      "checks": 6,
+      "policy_count": 2,
+      "finite_mu_robust_value": "1"
+    },
+    {
+      "id": "F12_shared_policy_conflict",
+      "complete": true,
+      "first_error": null,
+      "checks": 7,
+      "policy_count": 2,
+      "finite_mu_robust_value": "0"
+    },
+    {
+      "id": "F13_only_two_mu",
+      "complete": true,
+      "first_error": null,
+      "checks": 4,
+      "policy_count": 1,
+      "finite_mu_robust_value": "1/2"
+    },
+    {
+      "id": "F14_interior_mu_changes_value",
+      "complete": true,
+      "first_error": null,
+      "checks": 4,
+      "policy_count": 1,
+      "finite_mu_robust_value": "3/8"
+    },
+    {
+      "id": "F15_zero_probability_does_not_waive_budget",
+      "complete": false,
+      "first_error": {
+        "type": "Error",
+        "message": "action_reserve"
+      },
+      "checks": 2,
+      "policy_count": null,
+      "finite_mu_robust_value": null
+    },
+    {
+      "id": "F16_right_risk_not_joint_scalar",
+      "complete": false,
+      "first_error": {
+        "type": "Error",
+        "message": "terminal_risk_capital"
+      },
+      "checks": 2,
+      "policy_count": null,
+      "finite_mu_robust_value": null
+    },
+    {
+      "id": "F17_hidden_history_split_rejected",
+      "complete": false,
+      "first_error": {
+        "type": "Error",
+        "message": "duplicate_observable_history"
+      },
+      "checks": 2,
+      "policy_count": null,
+      "finite_mu_robust_value": null
+    },
+    {
+      "id": "F18_common_box_rejected",
+      "complete": false,
+      "first_error": {
+        "type": "Error",
+        "message": "common_value_box"
+      },
+      "checks": 3,
+      "policy_count": null,
+      "finite_mu_robust_value": null
+    },
+    {
+      "id": "F19_conditional_capital_allocation",
+      "complete": true,
+      "first_error": null,
+      "checks": 6,
+      "policy_count": 1,
+      "finite_mu_robust_value": "1/2"
+    }
+  ],
+  "candidate_invocations": 1,
+  "post_result_source_changes": 0,
+  "models": 0,
+  "host": 0,
+  "H": 0,
+  "PEN_UJI": 0,
+  "normal_refs": 0,
+  "peer_review": "not implied by author execution"
+}
