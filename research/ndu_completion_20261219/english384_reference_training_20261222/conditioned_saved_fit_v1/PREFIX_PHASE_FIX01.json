@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.english384.conditioned-export-phase-fix.v1",
+  "finding": "On a partial export failure critic_fit had created outputs, yet the old entry could retain typed_export=not_run. Final H was already failure; the incorrect phase description is now removed.",
+  "old_entry": {
+    "name": "minilm_start.py",
+    "blob_sha": "280f8693b0faa0b8abb1f3c7209ab3101650ce79",
+    "bytes": 36279,
+    "sha256": "cf324e677d44c6e66189fce7eeff0981ae5f80b2e34a26665b2171fdd569d7ab"
+  },
+  "new_entry": {
+    "name": "minilm_start.py",
+    "blob_sha": "8b6369e80ac6698449dad6fa0bc7efe8d665ea74",
+    "bytes": 36323,
+    "sha256": "03088e612302b82bdbd5dbd275f1bd20cfa1c1af85efbe0a1644dc0807a0477a"
+  },
+  "exact_patch": {
+    "name": "PREFIX_PHASE_FIX01.patch",
+    "blob_sha": "890b42cc03da5ad608a91b27173a1ddb38b870c7",
+    "bytes": 591,
+    "sha256": "7387808a442366bab82734f9b51226798e9d0e175f154f035d8f1a080365e252"
+  },
+  "change": "Only one entry line: before entering the coupled fit/export pipeline mark fit=running and typed_export=coupled_with_fit_pending; all actual per-file prefix and numerical counters retained. completed still requires complete pipeline return.",
+  "old_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "da887aca77b9655b91791b9325448e986a59fcd0",
+    "bytes": 3448,
+    "sha256": "990a5dc99d676bf6dabf5501e84fca05b8da861dff5af7b3128404b4fed3d8fd"
+  },
+  "new_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "db297cedf0a4a0473e2170056358d78355ec0eba",
+    "bytes": 3448,
+    "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+  },
+  "derived_objects": [
+    {
+      "name": "SOURCE_TARGET_MAP.json",
+      "parent": {
+        "name": "SOURCE_TARGET_MAP.json",
+        "blob_sha": "d2c23fb5df811c42aee663dd2f51f580522286a8",
+        "bytes": 9045,
+        "sha256": "33f09264a32bf344ed08f5313c932d20aa051e0acb117255b4f5216a2cbcea32"
+      },
+      "current": {
+        "name": "SOURCE_TARGET_MAP.json",
+        "blob_sha": "83a5803d3ce78d50afc5da82a7bf0af27ae018bd",
+        "bytes": 9045,
+        "sha256": "e12cfae1b2506968c7a29bb2302249d2acd05b9b98be615ffecc64f144c2fd9a"
+      }
+    },
+    {
+      "name": "SOURCE_BUNDLE.json",
+      "parent": {
+        "name": "SOURCE_BUNDLE.json",
+        "blob_sha": "6639a54f83c19b7a6e3d245bbecf6df70b5e95be",
+        "bytes": 603992,
+        "sha256": "e78f9ede1febe1bd3eea6cccab803b6cf7f89ec68085b881521c5caa3b5f75f5"
+      },
+      "current": {
+        "name": "SOURCE_BUNDLE.json",
+        "blob_sha": "d5218a6f8670a35e3bb18ed199f39c35e409d7ab",
+        "bytes": 604036,
+        "sha256": "8ec83d56d83dbb3373d916c7920332aaae2dca5b7b67000fb26c4906771091a7"
+      }
+    },
+    {
+      "name": "REQUEST.template.json",
+      "parent": {
+        "name": "REQUEST.template.json",
+        "blob_sha": "78d4d0ddc8b4bb37b243ba50d7f942f03e5dbb7e",
+        "bytes": 2081,
+        "sha256": "c0a4944147353bdf4a3dc85bbbd02518580561a7177e611ae8d93405a35c7a5e"
+      },
+      "current": {
+        "name": "REQUEST.template.json",
+        "blob_sha": "30b2da8f5f22ae299ab08146e2709686ee179d63",
+        "bytes": 2081,
+        "sha256": "baa2c2a7b494981b0f5c0a5702f3977a12ea6c86a156437900d0a82341ab58f6"
+      }
+    },
+    {
+      "name": "BUDGET.json",
+      "parent": {
+        "name": "BUDGET.json",
+        "blob_sha": "87929b1c057a36eeb8c0d58ea7e321d6a16ce426",
+        "bytes": 4495,
+        "sha256": "4da193bda33e07e6064093064215afcbf45108f86d604dae484f3a8b26eec313"
+      },
+      "current": {
+        "name": "BUDGET.json",
+        "blob_sha": "9e3d149c25577ad70f0dc8c5fad2d63bd65046d8",
+        "bytes": 4495,
+        "sha256": "cda0657350edcc05c36bf38a03d6865d88855244df7173e387c21ef7d89a50c4"
+      }
+    },
+    {
+      "name": "OUTPUT_CONTRACT.json",
+      "parent": {
+        "name": "OUTPUT_CONTRACT.json",
+        "blob_sha": "00252c3a2d0bbdb79ebbf631090f96ee66a3d0bf",
+        "bytes": 3937,
+        "sha256": "f9b5462ea5ec18843bb6429ef33257e74467b5f7091b2336de39ad0c63d08d0a"
+      },
+      "current": {
+        "name": "OUTPUT_CONTRACT.json",
+        "blob_sha": "587440cfc096e01deda39aaf9be996e4a3b6b454",
+        "bytes": 4141,
+        "sha256": "9801e43276f07164fec54192e2046159656907a6873ea64f33937fb003ab7abc"
+      }
+    },
+    {
+      "name": "MATERIALIZE_CONFIG.template.json",
+      "parent": {
+        "name": "MATERIALIZE_CONFIG.template.json",
+        "blob_sha": "6c66fd3a12d983b91ac9c044215c89f9e135b292",
+        "bytes": 681504,
+        "sha256": "40eff49ee1b5f4063e8c2dba74394f1c4d12c9cb7309308f8b3658f2616eb62f"
+      },
+      "current": {

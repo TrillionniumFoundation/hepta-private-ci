@@ -1197,3 +1197,96 @@
       "passed": true
     },
     {
+      "name": "packet254",
+      "passed": true
+    },
+    {
+      "name": "packet255",
+      "passed": true
+    }
+  ],
+  "runtime_source_evidence": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/lib/python3.14/site-packages/numpy.libs/libgfortran-040039e1-0352e75f.so.5.0.0",
+      "pin": {
+        "bytes": 2833617,
+        "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980"
+      },
+      "present_in_original_before": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/lib/python3.14/site-packages/numpy.libs/libquadmath-96973f99-934c22de.so.0.0.0",
+      "pin": {
+        "bytes": 250985,
+        "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6"
+      },
+      "present_in_original_before": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "pin": {
+        "bytes": 25034001,
+        "sha256": "ee2039cf13a45e1e89f04d0cea9585657d93ffaa425594e1935161013fdf4e12"
+      },
+      "present_in_original_before": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "pin": {
+        "bytes": 10800697,
+        "sha256": "61052ef771d926665ca135b1840662516f058d5c98843aa429ef2abdd7f46a04"
+      },
+      "present_in_original_before": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/lib/python3.14/site-packages/numpy/lib/_arraysetops_impl.py",
+      "pin": {
+        "bytes": 41275,
+        "sha256": "545760a456497322616053dc4e4fcb403fd2aea5faa68cbfb21b0b2af662832d"
+      },
+      "present_in_original_before": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/venv_v1/lib/python3.14/site-packages/numpy/linalg/_umath_linalg.cpython-314-x86_64-linux-gnu.so",
+      "pin": {
+        "bytes": 231833,
+        "sha256": "ce9f59d6d4adf07b7ad262400d87484af53a3c3bafbfcca10c25327cbc75f5e9"
+      },
+      "present_in_original_before": true
+    }
+  ],
+  "scope_checks": {
+    "native_set": 24,
+    "python_files": 13,
+    "bundle_exact_whole_pin": {
+      "bytes": 604036,
+      "sha256": "8ec83d56d83dbb3373d916c7920332aaae2dca5b7b67000fb26c4906771091a7"
+    },
+    "bundle_members": "23 exact files plus separate freeze",
+    "source_bytes": 557156,
+    "saved_original_names": 268,
+    "saved_original_bytes": 3372731,
+    "original_metadata_exact_decimals": true,
+    "original_RESULT_not_parsed": true,
+    "old_negative_evidence_preserved": true,
+    "new_epoch_required": true,
+    "no_constructor": true,
+    "no_forward": true,
+    "no_task_or_P_fit": true,
+    "no_cal_or_test_evaluation": true,
+    "phase_order": "12/60 before fixed200 critic then8 typed heads",
+    "normal_output_count": 34,
+    "terminal_receipt_semantics": "Final H+summary+MF/allbytes; RESULT alone insufficient.",
+    "phase_FIX01": "One line before critic_fit sets typed_export=coupled_with_fit_pending. Partial/8 HEAD count never alone establishes all exports."
+  },
+  "not_verified": [
+    "New runtime first-use loaded set",
+    "Python syntax compile at materialization",
+    "12 actual operator cases",
+    "200 actual updates/descent gates",
+    "New8 typed outputs/quantization certificate",
+    "New H/resource termination",
+    "Calibration/test quality or adoption"
+  ],
+  "new_actuals": null
+}

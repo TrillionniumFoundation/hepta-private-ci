@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.english384.conditioned-execution-plan.v1",
+  "source_only": true,
+  "normal_prefix": "research/ndu_completion_20261219/english384_reference_training_20261222/conditioned_saved_fit_v1/",
+  "source": {
+    "name": "SOURCE_FREEZE.json",
+    "blob_sha": "db297cedf0a4a0473e2170056358d78355ec0eba",
+    "bytes": 3448,
+    "sha256": "dfa6e998ed966e26091705a9dd35058ca39a4ba9e7c08caf805250573e3c7211"
+  },
+  "map": {
+    "name": "SOURCE_TARGET_MAP.json",
+    "blob_sha": "83a5803d3ce78d50afc5da82a7bf0af27ae018bd",
+    "bytes": 9045,
+    "sha256": "e12cfae1b2506968c7a29bb2302249d2acd05b9b98be615ffecc64f144c2fd9a"
+  },
+  "bundle": {
+    "name": "SOURCE_BUNDLE.json",
+    "blob_sha": "d5218a6f8670a35e3bb18ed199f39c35e409d7ab",
+    "bytes": 604036,
+    "sha256": "8ec83d56d83dbb3373d916c7920332aaae2dca5b7b67000fb26c4906771091a7"
+  },
+  "scope": {
+    "original_f0_objective": true,
+    "conditioned_critic_only": true,
+    "calibration_or_test_selected_parameters": false,
+    "original_task_P_encoder_unchanged": true,
+    "operator_cases": 12,
+    "operator_checks": 60,
+    "critic_fits": 1,
+    "critic_updates": 200,
+    "new_typed_heads": 8,
+    "model_constructors": 0,
+    "model_forwards": 0,
+    "old13": 0
+  },
+  "phases": [
+    {
+      "name": "materialize",
+      "owner": "Root",
+      "source": "materialize_english384.py",
+      "request_template": "MATERIALIZE_REQUEST.template.json",
+      "H_seconds": 120,
+      "output": "source_v1(24)+transport_v1/AUTH.critic.json+receipt",
+      "run_v1_created": false,
+      "actual": null
+    },
+    {
+      "name": "operator_checks",
+      "owner": "one scientific H",
+      "precondition": "Current source/AUTH/original evidence/new numeric before epoch",
+      "expected": "12 cases/60 named checks with independent record",
+      "actual": null
+    },
+    {
+      "name": "fit_and_export",
+      "owner": "same scientific H",
+      "precondition": "Operator phase passed; original268 inputs and provenance complete",
+      "expected": "1 critic pipeline,200 common commits,8 HEAD+8 MASTER+8 EXPORT,quantization/teacher conversion certificates",
+      "actual": null
+    },
+    {
+      "name": "close_and_accept",
+      "owner": "Root verifies original records",
+      "expected": "Fresh after epoch,source/AUTH/268inputs/oldMF+RESULT stable,34outputs,H0/dualEOF/summary/MF",
+      "actual": null
+    }
+  ],
+  "request_template": {
+    "name": "REQUEST.template.json",
+    "blob_sha": "30b2da8f5f22ae299ab08146e2709686ee179d63",
+    "bytes": 2081,
+    "sha256": "baa2c2a7b494981b0f5c0a5702f3977a12ea6c86a156437900d0a82341ab58f6"
+  },
+  "budget": {
+    "name": "BUDGET.json",
+    "blob_sha": "9e3d149c25577ad70f0dc8c5fad2d63bd65046d8",
+    "bytes": 4495,
+    "sha256": "cda0657350edcc05c36bf38a03d6865d88855244df7173e387c21ef7d89a50c4"
+  },
+  "outputs": {
+    "name": "OUTPUT_CONTRACT.json",
+    "blob_sha": "587440cfc096e01deda39aaf9be996e4a3b6b454",
+    "bytes": 4141,
+    "sha256": "9801e43276f07164fec54192e2046159656907a6873ea64f33937fb003ab7abc"
+  },
+  "actual_source_publication": null,
+  "actual_approved_authority": null,
+  "actual_scientific_H": null,
+  "actual_Root_acceptance": null,
+  "followup_not_in_this_H": "Any fixed non-training saved calibration/test diagnosis needs a separate explicit phase/budget. The nonzero target bridge is separate and must restore utility units correctly."
+}
