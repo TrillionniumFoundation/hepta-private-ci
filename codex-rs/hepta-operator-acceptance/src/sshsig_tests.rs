@@ -217,7 +217,15 @@ fn armor_is_bounded_and_cannot_hide_trailing_packets_or_bad_base64() {
     suffixed.extend(OPENSSH_SHA512);
     let mut invalid_base64 = OPENSSH_SHA512.to_vec();
     invalid_base64[29] = b'!';
-    for malformed in [oversized, prefixed, suffixed, invalid_base64] {
+    let mut invalid_base64_body = OPENSSH_SHA512.to_vec();
+    invalid_base64_body[super::HEADER.len()] = b'!';
+    for malformed in [
+        oversized,
+        prefixed,
+        suffixed,
+        invalid_base64,
+        invalid_base64_body,
+    ] {
         assert!(verify_ed25519(MESSAGE, &malformed, FINGERPRINT, SSHSIG_NAMESPACE).is_err());
     }
 }
