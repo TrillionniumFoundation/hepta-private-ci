@@ -17,6 +17,7 @@ use codex_extension_api::HostedModelConfigurationObservationV1;
 use codex_extension_api::HostedModelConfigurationOwnerV1;
 use codex_extension_api::HostedModelConfigurationV1;
 use codex_extension_api::HostedModelRequestEncodingV1;
+use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderSha256Digest;
 use codex_extension_api::ModelProviderTransport;
@@ -83,6 +84,10 @@ fn digest(value: &str) -> Result<Digest32, Box<dyn Error>> {
     Ok(Digest32::from_array(bytes))
 }
 
+fn policy_error(error: ModelProviderPolicyError) -> AgentdError {
+    AgentdError::Protocol(format!("{}: {}", error.reason_code(), error.detail()))
+}
+
 fn denied() -> AgentdError {
     AgentdError::Protocol(
         "qualification has no admitted Memory content, utility or snapshot".to_owned(),
@@ -116,7 +121,7 @@ impl AgentdGenerationMemoryMaterialOwnerV1 for FixtureSelection {
     ) -> Result<(), AgentdError> {
         self.configuration
             .require_same_observation(configuration)
-            .map_err(|error| AgentdError::Protocol(error.to_string()))?;
+            .map_err(policy_error)?;
         if selection.provider_id != self.selection.provider_id
             || selection.model != self.selection.model
             || selection.revision != self.selection.revision
@@ -192,8 +197,10 @@ async fn main() -> Result<(), Box<dyn Error>> {
     )?;
     let identity = reference.identity()?;
     reference.close()?;
-    let hash =
-        |value: &[u8]| ModelProviderSha256Digest::parse(Digest32::of_bytes(value).to_string());
+    let hash = |value: &[u8]| {
+        ModelProviderSha256Digest::parse(Digest32::of_bytes(value).to_string())
+            .map_err(policy_error)
+    };
     let host = HostedModelConfigurationOwnerV1::default();
     let selected = HostedModelConfigurationV1 {
         provider_id: selection.provider_id.clone(),
@@ -205,7 +212,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
         tools_sha256: hash(b"[]")?,
         request_settings_sha256: hash(b"qualification-settings")?,
     };
-    let configuration = host.observe(selected.clone())?;
+    let configuration = host.observe(selected.clone()).map_err(policy_error)?;
     let profile = ContextModelProfileV2 {
         model_digest: Digest32::of_bytes(b"qualification-not-model-weight-admission"),
         provider_id_digest: Digest32::of_bytes(selection.provider_id.as_bytes()),
@@ -267,7 +274,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
             .is_err()
     );
     let other_host = HostedModelConfigurationOwnerV1::default();
-    let other_configuration = other_host.observe(selected.clone())?;
+    let other_configuration = other_host.observe(selected.clone()).map_err(policy_error)?;
     assert!(
         prepared
             .require_ready_for_physical_attempt(&input.attempt_id, &other_configuration)
@@ -327,7 +334,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let burst = burst_started.elapsed();
     let mut changed = selected;
     changed.tools_sha256 = hash(b"changed actual tool configuration")?;
-    host.observe(changed)?;
+    host.observe(changed).map_err(policy_error)?;
     assert!(
         prepared
             .count_tokens(b"after actual configuration change")
