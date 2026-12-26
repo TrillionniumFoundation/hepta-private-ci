@@ -1,0 +1,4750 @@
+{
+  "actual_count_totals": {
+    "actual_returned_calls": 12,
+    "captures_attempted": 26,
+    "captures_durable": 18,
+    "captures_recorded": 25,
+    "durable_return_calls": 8,
+    "events_recorded": 39,
+    "frame_sequences_attempted": 65,
+    "frames_completed": 64,
+    "frames_durable": 57,
+    "group_fsync_attempted": 15,
+    "group_fsync_returned": 14,
+    "recorded_return_calls": 11
+  },
+  "actual_group_sync_is_not_total_process_fsync": true,
+  "actual_literal_call_totals": {
+    "attempted": 12,
+    "failed": 0,
+    "refused_before_call": 1,
+    "requested": 13,
+    "returned": 12
+  },
+  "cases": [
+    {
+      "actual_counts": {
+        "actual_returned_calls": 4,
+        "captures_attempted": 7,
+        "captures_durable": 7,
+        "captures_recorded": 7,
+        "durable_return_calls": 4,
+        "events_recorded": 3,
+        "frame_sequences_attempted": 10,
+        "frames_completed": 10,
+        "frames_durable": 10,
+        "group_fsync_attempted": 3,
+        "group_fsync_returned": 3,
+        "recorded_return_calls": 4
+      },
+      "actual_final_state": {
+        "captures_attempted": 7,
+        "captures_durable": 7,
+        "captures_recorded": 7,
+        "durable_arrays": 2,
+        "durable_content": 11,
+        "events_durable": 3,
+        "events_recorded": 3,
+        "frontier": {
+          "append_bytes": 22968,
+          "closed": true,
+          "completed_frames": 10,
+          "durable_bytes": 22968,
+          "durable_frames": 10,
+          "groups_acknowledged": 3,
+          "last_durable_frame_sha256": "619ac25abca6852876daa36e9a719ab22cf7e2be020524237cd3be579921ae52",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 9211,
+            "first_frame": 1,
+            "frame_count": 4,
+            "group_sequence": 1,
+            "last_frame": 4,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "before_complete_typed_readback",
+            "sha256": "969460a1b47441a9b7ac70a29f7ed446d0de75ca703d7dd8781b1c39b8f061b8"
+          },
+          {
+            "bytes": 9165,
+            "first_frame": 5,
+            "frame_count": 4,
+            "group_sequence": 2,
+            "last_frame": 8,
+            "offset": 9219,
+            "oversized_singleton": false,
+            "reason": "before_final_call_ledger",
+            "sha256": "517400daeee115ef9a068481622e19aea1b8f8c50e4cea35021705eb35efca4e"
+          },
+          {
+            "bytes": 4584,
+            "first_frame": 9,
+            "frame_count": 2,
+            "group_sequence": 3,
+            "last_frame": 10,
+            "offset": 18384,
+            "oversized_singleton": false,
+            "reason": "final_complete_prefix",
+            "sha256": "90fc5511d37d299c7084ee2ccae82602cc3a1385fe3caf9a8eba522109aa037f"
+          }
+        ],
+        "meter": {
+          "actual_returned_calls": 4,
+          "actual_returned_without_complete_capture_ids": [],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 3,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 3,
+              "returned": 3
+            },
+            "setup:q_step": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "durable_return_calls": 4,
+          "frontier": {
+            "append_bytes": 22968,
+            "completed_frames": 10,
+            "durable_bytes": 22968,
+            "durable_frames": 10,
+            "open_frame": null,
+            "pending_complete_frames": 0,
+            "poisoned": false
+          },
+          "last_call_id": 4,
+          "logging_errors": [],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [],
+          "recorded_by_role": {
+            "setup:literal": 3,
+            "setup:q_step": 1
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 4,
+          "retained_by_role": {
+            "setup:literal": 3,
+            "setup:q_step": 1
+          },
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 3,
+        "sync_returned": 3,
+        "timing": {
+          "array_cache_entries": 2,
+          "array_operations": {
+            "checkpoint_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.001220273999999577,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.05067075299939461
+            },
+            "checkpoint_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.0005401770000004191,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00030063800022617215
+            },
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0014341010000000765,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.04763962999913929
+            },
+            "fresh_F64_words_and_hash": {
+              "attempted": 7,
+              "cpu_seconds": 0.0009999940000007257,
+              "failed": 0,
+              "returned": 7,
+              "wall_seconds": 0.00010768299944174942
+            },
+            "npy_cache_hit": {
+              "attempted": 5,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 5,
+              "wall_seconds": 0.0
+            },
+            "numpy_save": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.0003370869999343995
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00014873699999995438,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.006867834999866318
+            }
+          },
+          "capture_sequence": 7,
+          "captures_recorded": 7,
+          "captures_retained": 7,
+          "events_durable": 3,
+          "events_recorded": 3,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 10,
+              "cpu_seconds": 0.0009987529999992972,
+              "failed": 0,
+              "returned": 10,
+              "wall_seconds": 0.0009662940001362585
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0005766419999417849
+            },
+            "group_fsync": {
+              "attempted": 3,
+              "cpu_seconds": 0.0016232339999993073,
+              "failed": 0,
+              "returned": 3,
+              "wall_seconds": 0.05938122699990345
+            },
+            "group_readback_and_hash": {
+              "attempted": 3,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 3,
+              "wall_seconds": 0.0007868159991630819
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00033663100000058677,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.04013159900023311
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00020915699999957127,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0296685070006788
+            },
+            "write_all": {
+              "attempted": 63,
+              "cpu_seconds": 0.0009998969999998053,
+              "failed": 0,
+              "returned": 63,
+              "wall_seconds": 0.0011646689990811865
+            }
+          },
+          "frames_acknowledged": 10,
+          "group_frontier": {
+            "append_bytes": 22968,
+            "closed": true,
+            "completed_frames": 10,
+            "durable_bytes": 22968,
+            "durable_frames": 10,
+            "groups_acknowledged": 3,
+            "last_durable_frame_sha256": "619ac25abca6852876daa36e9a719ab22cf7e2be020524237cd3be579921ae52",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 3,
+          "group_fsync_returned": 3,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 22968,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": false,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "G01_pending_reuse_and_tick",
+      "checks": {
+        "all_returns_converge": true,
+        "checkpoint_promotes": true,
+        "current_words_not_object_id": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "expected_groups": true,
+        "no_checkpoint_reader_rejects": true,
+        "pending_not_durable": true,
+        "stale_checkpoint_rejects_tail": true,
+        "tick_is_grouped_pure_intent": true
+      },
+      "close_error": null,
+      "expected_counts": {
+        "actual_returned_calls": 4,
+        "captures_attempted": 7,
+        "captures_durable": 7,
+        "captures_recorded": 7,
+        "durable_return_calls": 4,
+        "events_recorded": 3,
+        "frame_sequences_attempted": 10,
+        "frames_completed": 10,
+        "frames_durable": 10,
+        "group_fsync_attempted": 3,
+        "group_fsync_returned": 3,
+        "recorded_return_calls": 4
+      },
+      "expected_error": null,
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 32,
+            "sha256": "5784e8c02197e8f53fcda632033e288db9f97cc508d8ea96fff94c0ced9c87f2"
+          },
+          {
+            "bytes": 160,
+            "name": "BYTES.raw",
+            "offset": 64,
+            "sha256": "75629ddc6320c74f8aa313c4373683c88a2ea9b70170cc883abd5000633399ca"
+          },
+          {
+            "bytes": 160,
+            "name": "BYTES.raw",
+            "offset": 224,
+            "sha256": "557f78242a59a5de153033066cacd00c3fa3999824b16f1fcf303e25f889910b"
+          }
+        ],
+        "bytes": 70597,
+        "close_attempted": true,
+        "durably_retained_returns": 21,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 384,
+            "name": "BYTES.raw",
+            "sha256": "de25285b09096bf7c505b1999faf4f027ba6ce65b07a788316f48c4b339b7bb2"
+          },
+          {
+            "bytes": 70213,
+            "name": "RETURNS.jsonl",
+            "sha256": "d57b13634e17709a2e532d1d91c5da54907a67406ea50db36d1401c189e52885"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 21,
+        "records": [
+          {
+            "bytes": 280,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "95abff871fe8a72aaf658d7de19b31ff3508d8e44648cb982a4a08d19ddf20b2"
+          },
+          {
+            "bytes": 228,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 280,
+            "sequence": 2,
+            "sha256": "d34893fc9e1b937a225c269c136c8ea90e257817424d4e0d1557b1725b32ac05"
+          },
+          {
+            "bytes": 270,
+            "label": "literal_1",
+            "name": "RETURNS.jsonl",
+            "offset": 508,
+            "sequence": 3,
+            "sha256": "796c3826539f7baf1dd074a1c351f66f324a44b45700fe9371b03f0fa8de1db6"
+          },
+          {
+            "bytes": 228,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 778,
+            "sequence": 4,
+            "sha256": "cbd5b91131042279f7c6c3d516803c260d6cfeb65a27e4ee7120db0d36aeec3f"
+          },
+          {
+            "bytes": 270,
+            "label": "literal_2",
+            "name": "RETURNS.jsonl",
+            "offset": 1006,
+            "sequence": 5,
+            "sha256": "a9707e4b19ef07b13ca2ae1860f9a1542d22d7f00380f6617b42c14c2acda1ca"
+          },
+          {
+            "bytes": 7258,
+            "label": "pending_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 1276,
+            "sequence": 6,
+            "sha256": "f53f948b4b558ca1e3eeeeacd536d520fa7f4f90f415e73ea4e2bac3381cb502"
+          },
+          {
+            "bytes": 1895,
+            "label": "reader_without_checkpoint",
+            "name": "RETURNS.jsonl",
+            "offset": 8534,
+            "sequence": 7,
+            "sha256": "8f03730efcf9e78ea64edeb29c0b7430389d5e31e4ab94f08d94bb692db8c342"
+          },
+          {
+            "bytes": 1675,
+            "label": "checkpoint",
+            "name": "RETURNS.jsonl",
+            "offset": 10429,
+            "sequence": 8,
+            "sha256": "49eb36252bfb4a3567badc3992dc38ed3f9f84dd9d3e0f6bfb36ae1cc8c0e427"
+          },
+          {
+            "bytes": 6453,
+            "label": "checkpoint_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 12104,
+            "sequence": 9,
+            "sha256": "52b4009b1d0240aaebdd9378fd5140aecf3a69b6c5882f2c57662d0bb01dfa0c"
+          },
+          {
+            "bytes": 230,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 18557,
+            "sequence": 10,
+            "sha256": "f8e32a84f3aa273343da621f603aad080cc20880b47c3f54d376d8eaa1216b06"
+          },
+          {
+            "bytes": 280,
+            "label": "literal_3_mutated",
+            "name": "RETURNS.jsonl",
+            "offset": 18787,
+            "sequence": 11,
+            "sha256": "b0d4b2f81a750f8542dd2e20f104aa580db006b23ae31c1c6d9ec9ed422b807c"
+          },
+          {
+            "bytes": 8228,
+            "label": "inside_pure_tick",
+            "name": "RETURNS.jsonl",
+            "offset": 19067,
+            "sequence": 12,
+            "sha256": "ced1817c76d78e92e7cf1d7a98e5f033d267122fd9ec123d6a4a6e2e1ad6495a"
+          },
+          {
+            "bytes": 230,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 27295,
+            "sequence": 13,
+            "sha256": "823c5c866c01b6d35e317277fb363c26ab6bc4c233865e058e576074838f6b6f"
+          },
+          {
+            "bytes": 272,
+            "label": "pure_tick",
+            "name": "RETURNS.jsonl",
+            "offset": 27525,
+            "sequence": 14,
+            "sha256": "b0389aa3fe1bb933615fa9c526b2c55003931952ea357279fa75ddbbe3b14d36"
+          },
+          {
+            "bytes": 1641,
+            "label": "reader_stale_checkpoint",
+            "name": "RETURNS.jsonl",
+            "offset": 27797,
+            "sequence": 15,
+            "sha256": "53ea7583c012ff1a5cf853e651bb66594a79c53c31d153f099871bd7b25f1ecb"
+          },
+          {
+            "bytes": 121,
+            "label": "meter_finish",
+            "name": "RETURNS.jsonl",
+            "offset": 29438,
+            "sequence": 16,
+            "sha256": "dda0b4eef7528ef97913849eb6534114d917c5688bc1540e7c86b88f1695f309"
+          },
+          {
+            "bytes": 2220,
+            "label": "store_close",
+            "name": "RETURNS.jsonl",
+            "offset": 29559,
+            "sequence": 17,
+            "sha256": "3d3d90a61f4c5794e1b5af1e04fac2ea0c243b21ee4c483c1340c8f6d5987a10"
+          },
+          {
+            "bytes": 14955,
+            "label": "complete_readbacks",
+            "name": "RETURNS.jsonl",
+            "offset": 31779,
+            "sequence": 18,
+            "sha256": "e9ab38d94c3b6165031531d10eccd4101049e7b613981f92b8d5472a76643a32"
+          },
+          {
+            "bytes": 7290,
+            "label": "complete_events",
+            "name": "RETURNS.jsonl",
+            "offset": 46734,
+            "sequence": 19,
+            "sha256": "85bb0b4f13b05e3d11633a9aa5f467986fd9c1af6a022c4fbea84fb84246d116"
+          },
+          {
+            "bytes": 7718,
+            "label": "final_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 54024,
+            "sequence": 20,
+            "sha256": "26e9c898491773b942c37809e029d95bd44d08ee090181adaa06600fd2acec5f"
+          },
+          {
+            "bytes": 8471,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 61742,
+            "sequence": 21,
+            "sha256": "47a667438234287336479308cce3bf52feb6b39dc344ddf257d62e586559389d"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 21,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 4,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 4,
+            "wall_seconds": 0.00012303699986659922
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 21,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 21,
+            "wall_seconds": 0.0005531270026040147
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.6775000403868034e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 3.270699926360976e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0006184039999999058,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.000580232000174874
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0019980429999995053,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0028887059997941833
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 6.242899999975293e-05,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.03536742799951753
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0009216560000000484,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.008692537999195338
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00024002900000041905,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.03291274900038843
+          },
+          "metadata_JSON_encode": {
+            "attempted": 21,
+            "cpu_seconds": 0.005000020999998078,
+            "failed": 0,
+            "returned": 21,
+            "wall_seconds": 0.004456675002074917
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 3,
+        "captures_attempted": 6,
+        "captures_durable": 2,
+        "captures_recorded": 5,
+        "durable_return_calls": 1,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 6,
+        "frames_completed": 5,
+        "frames_durable": 2,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 2
+      },
+      "actual_final_state": {
+        "captures_attempted": 6,
+        "captures_durable": 2,
+        "captures_recorded": 5,
+        "durable_arrays": 0,
+        "durable_content": 6,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 12082,
+          "closed": true,
+          "completed_frames": 5,
+          "durable_bytes": 4823,
+          "durable_frames": 2,
+          "groups_acknowledged": 1,
+          "last_durable_frame_sha256": "2e60e2cc7f220047d3da93f39f9f2f7727c20718463c52abf48fa81e9a5454e4",
+          "open_frame": {
+            "known_written_end": 12082,
+            "not_a_complete_return": true,
+            "offset": 12069,
+            "sequence": 6
+          },
+          "pending_complete_frames": [
+            {
+              "bytes": 2547,
+              "frame_sequence": 3,
+              "manifest_sha256": "86a624fa5e03e60cc8f12d988624bcd9b14163fab2a9947a95d95e4b0ca81296",
+              "offset": 4823,
+              "path": "RETURNS.frames",
+              "sha256": "ff87f8a42149ae384103fa780518cd673d7efcc0628cdfa26b52b86917c3b238"
+            },
+            {
+              "bytes": 2135,
+              "frame_sequence": 4,
+              "manifest_sha256": "4a7be14b65cbcb6bbecf2ffe1eb9a6976ec687cccc46e767d5bb261573a94127",
+              "offset": 7370,
+              "path": "RETURNS.frames",
+              "sha256": "12362f302f7caa7b0650f84be5ab15f745dec435be5b748d104916d805b8957b"
+            },
+            {
+              "bytes": 2564,
+              "frame_sequence": 5,
+              "manifest_sha256": "8f06c0f9f6d4ffe7270727691e11afe7166245118801fdf23dbe623f6adf64c2",
+              "offset": 9505,
+              "path": "RETURNS.frames",
+              "sha256": "3d6f4db9b2c3a5698c836af8463e4a0e2865168a03e9689e60cc1a834e02c5fa"
+            }
+          ],
+          "poisoned": true,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 4815,
+            "first_frame": 1,
+            "frame_count": 2,
+            "group_sequence": 1,
+            "last_frame": 2,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "fixed_seed",
+            "sha256": "2745eb37aef26a65b57977563109a64d64b880c58892a24ed3147e8904b78517"
+          }
+        ],
+        "meter": {
+          "actual_returned_calls": 3,
+          "actual_returned_without_complete_capture_ids": [
+            3
+          ],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 3,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 3,
+              "returned": 3
+            }
+          },
+          "durable_return_calls": 1,
+          "frontier": {
+            "append_bytes": 12082,
+            "completed_frames": 5,
+            "durable_bytes": 4823,
+            "durable_frames": 2,
+            "open_frame": {
+              "known_written_end": 12082,
+              "not_a_complete_return": true,
+              "offset": 12069,
+              "sequence": 6
+            },
+            "pending_complete_frames": 3,
+            "poisoned": true
+          },
+          "last_call_id": 3,
+          "logging_errors": [
+            {
+              "message": "fixed partial tail write",
+              "stage": "returned_value",
+              "type": "OSError"
+            }
+          ],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [
+            2,
+            3
+          ],
+          "recorded_by_role": {
+            "setup:literal": 2
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 2,
+          "retained_by_role": {
+            "setup:literal": 1
+          },
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 0,
+        "pending_content": 5,
+        "sync_attempted": 1,
+        "sync_returned": 1,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.001164574999999779,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.041697016000398435
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0007106879999998483,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.03420887500033132
+            }
+          },
+          "capture_sequence": 6,
+          "captures_recorded": 5,
+          "captures_retained": 2,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 5,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 5,
+              "wall_seconds": 0.00031621500147593906
+            },
+            "group_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0008316979999998253,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.008212291000745608
+            },
+            "group_readback_and_hash": {
+              "attempted": 1,
+              "cpu_seconds": 7.242900000026253e-05,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00016167800004041055
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0004214799999999741,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0072110470000552596
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00019196700000012612,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.033098025000072084
+            },
+            "write_all": {
+              "attempted": 44,
+              "cpu_seconds": 0.0,
+              "failed": 1,
+              "returned": 43,
+              "wall_seconds": 0.0005144259976077592
+            }
+          },
+          "frames_acknowledged": 2,
+          "group_frontier": {
+            "append_bytes": 12082,
+            "closed": true,
+            "completed_frames": 5,
+            "durable_bytes": 4823,
+            "durable_frames": 2,
+            "groups_acknowledged": 1,
+            "last_durable_frame_sha256": "2e60e2cc7f220047d3da93f39f9f2f7727c20718463c52abf48fa81e9a5454e4",
+            "open_frame": {
+              "known_written_end": 12082,
+              "not_a_complete_return": true,
+              "offset": 12069,
+              "sequence": 6
+            },
+            "pending_complete_frames": [
+              {
+                "bytes": 2547,
+                "frame_sequence": 3,
+                "manifest_sha256": "86a624fa5e03e60cc8f12d988624bcd9b14163fab2a9947a95d95e4b0ca81296",
+                "offset": 4823,
+                "path": "RETURNS.frames",
+                "sha256": "ff87f8a42149ae384103fa780518cd673d7efcc0628cdfa26b52b86917c3b238"
+              },
+              {
+                "bytes": 2135,
+                "frame_sequence": 4,
+                "manifest_sha256": "4a7be14b65cbcb6bbecf2ffe1eb9a6976ec687cccc46e767d5bb261573a94127",
+                "offset": 7370,
+                "path": "RETURNS.frames",
+                "sha256": "12362f302f7caa7b0650f84be5ab15f745dec435be5b748d104916d805b8957b"
+              },
+              {
+                "bytes": 2564,
+                "frame_sequence": 5,
+                "manifest_sha256": "8f06c0f9f6d4ffe7270727691e11afe7166245118801fdf23dbe623f6adf64c2",
+                "offset": 9505,
+                "path": "RETURNS.frames",
+                "sha256": "3d6f4db9b2c3a5698c836af8463e4a0e2865168a03e9689e60cc1a834e02c5fa"
+              }
+            ],
+            "poisoned": true,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 1,
+          "group_fsync_returned": 1,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 5,
+          "physical_bytes_observed": 12082,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": true,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": true
+        }
+      },
+      "candidate_pass": true,
+      "case": "F01_partial_tail",
+      "checks": {
+        "close_failure_preserved": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "expected_partial": true,
+        "no_commit_retry": true,
+        "normal_reader_rejects": true,
+        "partial_tail_never_complete": true,
+        "prior_ack_preserved": true,
+        "three_actual_two_recorded_one_durable": true
+      },
+      "close_error": {
+        "message": "Poisoned group retained without a commit retry",
+        "type": "OSError"
+      },
+      "expected_counts": {
+        "actual_returned_calls": 3,
+        "captures_attempted": 6,
+        "captures_durable": 2,
+        "captures_recorded": 5,
+        "durable_return_calls": 1,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 6,
+        "frames_completed": 5,
+        "frames_durable": 2,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 2
+      },
+      "expected_error": {
+        "message": "fixed partial tail write",
+        "type": "OSError"
+      },
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          }
+        ],
+        "bytes": 30549,
+        "close_attempted": true,
+        "durably_retained_returns": 14,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 30517,
+            "name": "RETURNS.jsonl",
+            "sha256": "165c48162b15ff33d964ba794f9b8fffb4cfe773ea204d58e46f0bfab31209c4"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 14,
+        "records": [
+          {
+            "bytes": 270,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "e656f28e39fa5397f95f0827d1fe3b1dd2f434a6d4e94a13486b1f21ecd4059a"
+          },
+          {
+            "bytes": 104,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 270,
+            "sequence": 2,
+            "sha256": "173fa6046005665e8fcdcd112ab8f8bc6e6d8a19976b45d6cbf7f3e7a27f87d1"
+          },
+          {
+            "bytes": 149,
+            "label": "literal_seed",
+            "name": "RETURNS.jsonl",
+            "offset": 374,
+            "sequence": 3,
+            "sha256": "b403be9c6e874917f6d23bd13fe26b4fa99ee6ef6d2b1338bc6ba153872d8dca"
+          },
+          {
+            "bytes": 504,
+            "label": "seed_flush",
+            "name": "RETURNS.jsonl",
+            "offset": 523,
+            "sequence": 4,
+            "sha256": "d7a7bd3337646f08339a1667e7376ee8b40b737a887c0f4a448d687c001e9e83"
+          },
+          {
+            "bytes": 104,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 1027,
+            "sequence": 5,
+            "sha256": "96943b73b21cda081df792591c0e1989023b77ced6ff8ce060e9f1954cafc13c"
+          },
+          {
+            "bytes": 152,
+            "label": "literal_pending",
+            "name": "RETURNS.jsonl",
+            "offset": 1131,
+            "sequence": 6,
+            "sha256": "e3f400f246028bf004081245be6d40c2ef80287f6f039ee411e6ab2fc5cd3182"
+          },
+          {
+            "bytes": 104,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 1283,
+            "sequence": 7,
+            "sha256": "39d78ae27ba11e70ca408f7c70f44cde219b55e39bcbd60984d5e91109c46d9c"
+          },
+          {
+            "bytes": 2485,
+            "label": "literal_return_partial_write",
+            "name": "RETURNS.jsonl",
+            "offset": 1387,
+            "sequence": 8,
+            "sha256": "95269c2b554ec4601e1a4ff15b0bded6639713429bfa0597acce1f2545031a5d"
+          },
+          {
+            "bytes": 7247,
+            "label": "paid_partial_prefix",
+            "name": "RETURNS.jsonl",
+            "offset": 3872,
+            "sequence": 9,
+            "sha256": "093ce2695ccc96ffc4f25641cffaa681e57eb38c51235e11a70a36ffb6974ca3"
+          },
+          {
+            "bytes": 1421,
+            "label": "failed_close_no_retry",
+            "name": "RETURNS.jsonl",
+            "offset": 11119,
+            "sequence": 10,
+            "sha256": "6018b95a1bdc3720052a069ec807c30e7f28e6f52f24bff9e99fb984cefbbb3b"
+          },
+          {
+            "bytes": 7510,
+            "label": "final_failed_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 12540,
+            "sequence": 11,
+            "sha256": "a9a57ecdef82b7ca76c9080a8493f006d5f2a43781e5491927054adf19e21997"
+          },
+          {
+            "bytes": 1376,
+            "label": "normal_reader_rejects_failed",
+            "name": "RETURNS.jsonl",
+            "offset": 20050,
+            "sequence": 12,
+            "sha256": "68354216cd8196d87bac697109927a13892263e7472db24197cc7d8eb0cd06c6"
+          },
+          {
+            "bytes": 841,
+            "label": "structural_partial_tail_rejects",
+            "name": "RETURNS.jsonl",
+            "offset": 21426,
+            "sequence": 13,
+            "sha256": "f73e492fc67bd670d32d888b97ed6a5599ee128270e0db9ee898dcccb12dfbac"
+          },
+          {
+            "bytes": 8250,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 22267,
+            "sequence": 14,
+            "sha256": "b087bf1c3f977806896722f8fc5d5469d9d2013443c84fd074bf811d251bd6c3"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 14,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.00026261700000063115,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 8.0176000665233e-05
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 14,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 14,
+            "wall_seconds": 0.00022690499918098794
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 2.5424999876122456e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.3699000191991217e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0003573100002540741
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0009224909999998587,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0008064949997788062
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0003639429999999777,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.03362889699928928
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0004933590000000265,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.033002301000124135
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0003289529999994656,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.007609324999975797
+          },
+          "metadata_JSON_encode": {
+            "attempted": 14,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 14,
+            "wall_seconds": 0.0014184550000209128
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 0,
+        "captures_recorded": 2,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 0,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 0,
+        "recorded_return_calls": 1
+      },
+      "actual_final_state": {
+        "captures_attempted": 2,
+        "captures_durable": 0,
+        "captures_recorded": 2,
+        "durable_arrays": 0,
+        "durable_content": 0,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 5146,
+          "closed": true,
+          "completed_frames": 2,
+          "durable_bytes": 8,
+          "durable_frames": 0,
+          "groups_acknowledged": 0,
+          "last_durable_frame_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "open_frame": null,
+          "pending_complete_frames": [
+            {
+              "bytes": 3040,
+              "frame_sequence": 1,
+              "manifest_sha256": "ad74ba576a44caf03b67ae24efcc89b38d17692fcccf4ffe19939010d05132d6",
+              "offset": 8,
+              "path": "RETURNS.frames",
+              "sha256": "6f4444147deee10a36f2cc4a37d6d3ab03322fe540ebff2c434267b722bd0ce3"
+            },
+            {
+              "bytes": 2098,
+              "frame_sequence": 2,
+              "manifest_sha256": "62e657c41f1f7452b428f4b2dd53e240f7211ddb7971bd41c0443975d6653ef0",
+              "offset": 3048,
+              "path": "RETURNS.frames",
+              "sha256": "83df26c6d37cac1631b2798188d8eb4489df5d5023bd77d9eb7dbdb03d15fdc0"
+            }
+          ],
+          "poisoned": true,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [],
+        "meter": {
+          "actual_returned_calls": 1,
+          "actual_returned_without_complete_capture_ids": [],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "durable_return_calls": 0,
+          "frontier": {
+            "append_bytes": 5146,
+            "completed_frames": 2,
+            "durable_bytes": 8,
+            "durable_frames": 0,
+            "open_frame": null,
+            "pending_complete_frames": 2,
+            "poisoned": true
+          },
+          "last_call_id": 1,
+          "logging_errors": [],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [
+            1
+          ],
+          "recorded_by_role": {
+            "setup:literal": 1
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 1,
+          "retained_by_role": {},
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 1,
+        "pending_content": 7,
+        "sync_attempted": 1,
+        "sync_returned": 0,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0016045010000000914,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.046352277999176295
+            },
+            "fresh_F64_words_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 1.6633999621262774e-05
+            },
+            "npy_cache_hit": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0
+            },
+            "numpy_save": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00010381100037193391
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0008636600000002659,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.03466234300049109
+            }
+          },
+          "capture_sequence": 2,
+          "captures_recorded": 2,
+          "captures_retained": 0,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.0001266449999093311
+            },
+            "group_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 1,
+              "returned": 0,
+              "wall_seconds": 8.009000339370687e-06
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00045129899999984957,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.005788191999272385
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00017897000000033358,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00821230099973036
+            },
+            "write_all": {
+              "attempted": 23,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 23,
+              "wall_seconds": 0.0002553650019763154
+            }
+          },
+          "frames_acknowledged": 0,
+          "group_frontier": {
+            "append_bytes": 5146,
+            "closed": true,
+            "completed_frames": 2,
+            "durable_bytes": 8,
+            "durable_frames": 0,
+            "groups_acknowledged": 0,
+            "last_durable_frame_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "open_frame": null,
+            "pending_complete_frames": [
+              {
+                "bytes": 3040,
+                "frame_sequence": 1,
+                "manifest_sha256": "ad74ba576a44caf03b67ae24efcc89b38d17692fcccf4ffe19939010d05132d6",
+                "offset": 8,
+                "path": "RETURNS.frames",
+                "sha256": "6f4444147deee10a36f2cc4a37d6d3ab03322fe540ebff2c434267b722bd0ce3"
+              },
+              {
+                "bytes": 2098,
+                "frame_sequence": 2,
+                "manifest_sha256": "62e657c41f1f7452b428f4b2dd53e240f7211ddb7971bd41c0443975d6653ef0",
+                "offset": 3048,
+                "path": "RETURNS.frames",
+                "sha256": "83df26c6d37cac1631b2798188d8eb4489df5d5023bd77d9eb7dbdb03d15fdc0"
+              }
+            ],
+            "poisoned": true,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 1,
+          "group_fsync_returned": 0,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 1,
+          "pending_content_records": 7,
+          "physical_bytes_observed": 5146,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": true,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": true
+        }
+      },
+      "candidate_pass": true,
+      "case": "F02_sync_failure",
+      "checks": {
+        "close_failure_preserved": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "expected_group_fault": true,
+        "no_commit_retry": true,
+        "normal_reader_rejects": true,
+        "pending_cache_not_published": true,
+        "returned_recorded_not_durable": true,
+        "structural_complete_is_not_ack": true,
+        "sync_accounting": true
+      },
+      "close_error": {
+        "message": "Poisoned group retained without a commit retry",
+        "type": "OSError"
+      },
+      "expected_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 0,
+        "captures_recorded": 2,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 0,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 0,
+        "recorded_return_calls": 1
+      },
+      "expected_error": {
+        "message": "fixed group fsync failure",
+        "type": "OSError"
+      },
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          }
+        ],
+        "bytes": 31320,
+        "close_attempted": true,
+        "durably_retained_returns": 10,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 31288,
+            "name": "RETURNS.jsonl",
+            "sha256": "58b2da805c4c82f99ce15f56f33911366178016b6b8052723318e1c40791b7b4"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 10,
+        "records": [
+          {
+            "bytes": 270,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "9f42aa3222a38d08332d724bc7c76e4ce2d1a844273ed982b5a27c2ca63a4e7b"
+          },
+          {
+            "bytes": 228,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 270,
+            "sequence": 2,
+            "sha256": "d34893fc9e1b937a225c269c136c8ea90e257817424d4e0d1557b1725b32ac05"
+          },
+          {
+            "bytes": 276,
+            "label": "literal_pending",
+            "name": "RETURNS.jsonl",
+            "offset": 498,
+            "sequence": 3,
+            "sha256": "9df624920dfb559055ed79e3adddb1bc187a37a3a8a1c8d76fec6d56521e064a"
+          },
+          {
+            "bytes": 1583,
+            "label": "failed_group_flush",
+            "name": "RETURNS.jsonl",
+            "offset": 774,
+            "sequence": 4,
+            "sha256": "4468cd8cc66fb5dbf2a33aae5a7c5cb9a1049beabde1474279463e28ecc5d2f1"
+          },
+          {
+            "bytes": 6410,
+            "label": "paid_unacknowledged_prefix",
+            "name": "RETURNS.jsonl",
+            "offset": 2357,
+            "sequence": 5,
+            "sha256": "c956ff804195dc025cbe6a172000b5a08847b7539962604c450df72339095826"
+          },
+          {
+            "bytes": 5655,
+            "label": "structural_scan_only",
+            "name": "RETURNS.jsonl",
+            "offset": 8767,
+            "sequence": 6,
+            "sha256": "586bc48bde942792eb57a0b4d7c7c39a5fc3444361b82de82694a864514927c0"
+          },
+          {
+            "bytes": 1420,
+            "label": "failed_close_no_retry",
+            "name": "RETURNS.jsonl",
+            "offset": 14422,
+            "sequence": 7,
+            "sha256": "18ceaacddce408b2b7b94e8948eafa102e971ad5a74f71bcc9059309fa7d1856"
+          },
+          {
+            "bytes": 6665,
+            "label": "final_failed_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 15842,
+            "sequence": 8,
+            "sha256": "519e960af396c747e11e83f16973e71a6e0da7795da2ab8dfdf1b3dbf1a812d7"
+          },
+          {
+            "bytes": 1375,
+            "label": "normal_reader_rejects_failed",
+            "name": "RETURNS.jsonl",
+            "offset": 22507,
+            "sequence": 9,
+            "sha256": "db646a442fd3ac5d10e642e5146e11044f4d52fa72d52b2b7d878d2e023b80c1"
+          },
+          {
+            "bytes": 7406,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 23882,
+            "sequence": 10,
+            "sha256": "6799522539900c4ad91ac4c280f366489ef32a1f503abc49844471c15f5118ac"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 10,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 5.019099990022369e-05
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 10,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 10,
+            "wall_seconds": 0.0002432490009596222
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.596000038261991e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.4399000065168366e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.00035955600014858646
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.000981802000000087,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0008322120002048905
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0003269860000001401,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.008948890999818104
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.00021637699999921267,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.03909317799934797
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00021443800000042756,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.04479123300006904
+          },
+          "metadata_JSON_encode": {
+            "attempted": 10,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 10,
+            "wall_seconds": 0.0019221039992771694
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 0,
+        "captures_recorded": 2,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 0,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 1
+      },
+      "actual_final_state": {
+        "captures_attempted": 2,
+        "captures_durable": 0,
+        "captures_recorded": 2,
+        "durable_arrays": 0,
+        "durable_content": 0,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 5163,
+          "closed": true,
+          "completed_frames": 2,
+          "durable_bytes": 8,
+          "durable_frames": 0,
+          "groups_acknowledged": 0,
+          "last_durable_frame_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "open_frame": null,
+          "pending_complete_frames": [
+            {
+              "bytes": 3040,
+              "frame_sequence": 1,
+              "manifest_sha256": "221660a66cbde4c972712a8f55fb4d2d214c8e5ca0f38d0c03624b58ca2f4a64",
+              "offset": 8,
+              "path": "RETURNS.frames",
+              "sha256": "65679d9dcd584326934a85f2d3666f877417a91c786a8a64317dc5886221e1d6"
+            },
+            {
+              "bytes": 2115,
+              "frame_sequence": 2,
+              "manifest_sha256": "c45a1d7ef49783879d4bdcd7b605a578d4965faa4340152fc0e8caefc08415a7",
+              "offset": 3048,
+              "path": "RETURNS.frames",
+              "sha256": "43ddb795bd6bbbd248f24dec86606e7ca75c81f5524db1959a495c90a0c46536"
+            }
+          ],
+          "poisoned": true,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [],
+        "meter": {
+          "actual_returned_calls": 1,
+          "actual_returned_without_complete_capture_ids": [],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "durable_return_calls": 0,
+          "frontier": {
+            "append_bytes": 5163,
+            "completed_frames": 2,
+            "durable_bytes": 8,
+            "durable_frames": 0,
+            "open_frame": null,
+            "pending_complete_frames": 2,
+            "poisoned": true
+          },
+          "last_call_id": 1,
+          "logging_errors": [],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [
+            1
+          ],
+          "recorded_by_role": {
+            "setup:literal": 1
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 1,
+          "retained_by_role": {},
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 1,
+        "pending_content": 7,
+        "sync_attempted": 1,
+        "sync_returned": 1,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0011917869999997777,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0631639390003329
+            },
+            "fresh_F64_words_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 4.014099977212027e-05
+            },
+            "npy_cache_hit": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0
+            },
+            "numpy_save": {
+              "attempted": 1,
+              "cpu_seconds": 0.001000318,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00021257699972920818
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0007536410000001936,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.09337504999984958
+            }
+          },
+          "capture_sequence": 2,
+          "captures_recorded": 2,
+          "captures_retained": 0,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.00032622600065224105
+            },
+            "group_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0011825390000002045,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.013317377999555902
+            },
+            "group_readback_and_hash": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 1,
+              "returned": 0,
+              "wall_seconds": 0.0002599720000944217
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.000492013999999763,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.06318712800020876
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00024058600000032015,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.004813909000404237
+            },
+            "write_all": {
+              "attempted": 23,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 23,
+              "wall_seconds": 0.0006650000032095704
+            }
+          },
+          "frames_acknowledged": 0,
+          "group_frontier": {
+            "append_bytes": 5163,
+            "closed": true,
+            "completed_frames": 2,
+            "durable_bytes": 8,
+            "durable_frames": 0,
+            "groups_acknowledged": 0,
+            "last_durable_frame_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+            "open_frame": null,
+            "pending_complete_frames": [
+              {
+                "bytes": 3040,
+                "frame_sequence": 1,
+                "manifest_sha256": "221660a66cbde4c972712a8f55fb4d2d214c8e5ca0f38d0c03624b58ca2f4a64",
+                "offset": 8,
+                "path": "RETURNS.frames",
+                "sha256": "65679d9dcd584326934a85f2d3666f877417a91c786a8a64317dc5886221e1d6"
+              },
+              {
+                "bytes": 2115,
+                "frame_sequence": 2,
+                "manifest_sha256": "c45a1d7ef49783879d4bdcd7b605a578d4965faa4340152fc0e8caefc08415a7",
+                "offset": 3048,
+                "path": "RETURNS.frames",
+                "sha256": "43ddb795bd6bbbd248f24dec86606e7ca75c81f5524db1959a495c90a0c46536"
+              }
+            ],
+            "poisoned": true,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 1,
+          "group_fsync_returned": 1,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 1,
+          "pending_content_records": 7,
+          "physical_bytes_observed": 5163,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": true,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": true
+        }
+      },
+      "candidate_pass": true,
+      "case": "F03_readback_failure",
+      "checks": {
+        "close_failure_preserved": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "expected_group_fault": true,
+        "no_commit_retry": true,
+        "normal_reader_rejects": true,
+        "pending_cache_not_published": true,
+        "returned_recorded_not_durable": true,
+        "structural_complete_is_not_ack": true,
+        "sync_accounting": true
+      },
+      "close_error": {
+        "message": "Poisoned group retained without a commit retry",
+        "type": "OSError"
+      },
+      "expected_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 0,
+        "captures_recorded": 2,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 0,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 1
+      },
+      "expected_error": {
+        "message": "Group readback digest differs",
+        "type": "OSError"
+      },
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          }
+        ],
+        "bytes": 32224,
+        "close_attempted": true,
+        "durably_retained_returns": 10,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 32192,
+            "name": "RETURNS.jsonl",
+            "sha256": "05882b0f0538e26380d070a96a662b7ad204599fbd2ba41f8b5bcf938a45ca60"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 10,
+        "records": [
+          {
+            "bytes": 274,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "c2bcbc471402e5a20861900291e6d0ab796474a721d2c546043da221463129f4"
+          },
+          {
+            "bytes": 228,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 274,
+            "sequence": 2,
+            "sha256": "d34893fc9e1b937a225c269c136c8ea90e257817424d4e0d1557b1725b32ac05"
+          },
+          {
+            "bytes": 276,
+            "label": "literal_pending",
+            "name": "RETURNS.jsonl",
+            "offset": 502,
+            "sequence": 3,
+            "sha256": "9df624920dfb559055ed79e3adddb1bc187a37a3a8a1c8d76fec6d56521e064a"
+          },
+          {
+            "bytes": 1615,
+            "label": "failed_group_flush",
+            "name": "RETURNS.jsonl",
+            "offset": 778,
+            "sequence": 4,
+            "sha256": "fb28d6e59aeb679e05e6f33e8e876cdb2b12be725a04a01cd675f56a15fca725"
+          },
+          {
+            "bytes": 6685,
+            "label": "paid_unacknowledged_prefix",
+            "name": "RETURNS.jsonl",
+            "offset": 2393,
+            "sequence": 5,
+            "sha256": "a420c851ac5d60f1680115a82f349ad90fcaeb64d802da29f6f18bebef4a70a9"
+          },
+          {
+            "bytes": 5698,
+            "label": "structural_scan_only",
+            "name": "RETURNS.jsonl",
+            "offset": 9078,
+            "sequence": 6,
+            "sha256": "e32ecebe126e8b0d1aacc182adc44bbf06c111ef9ce899f200b21545b6c340f1"
+          },
+          {
+            "bytes": 1420,
+            "label": "failed_close_no_retry",
+            "name": "RETURNS.jsonl",
+            "offset": 14776,
+            "sequence": 7,
+            "sha256": "18ceaacddce408b2b7b94e8948eafa102e971ad5a74f71bcc9059309fa7d1856"
+          },
+          {
+            "bytes": 6940,
+            "label": "final_failed_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 16196,
+            "sequence": 8,
+            "sha256": "9342ebcd0cf79616c87abf01a6035bb2c1bdf1bf5326f452b22e5588d5251f54"
+          },
+          {
+            "bytes": 1375,
+            "label": "normal_reader_rejects_failed",
+            "name": "RETURNS.jsonl",
+            "offset": 23136,
+            "sequence": 9,
+            "sha256": "db646a442fd3ac5d10e642e5146e11044f4d52fa72d52b2b7d878d2e023b80c1"
+          },
+          {
+            "bytes": 7681,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 24511,
+            "sequence": 10,
+            "sha256": "191469c5ff10af4811704ceaf8f643e5a53639305997452987091ba704ba5baf"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 10,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 7.640800049557583e-05
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 10,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 10,
+            "wall_seconds": 0.00028638799994951114
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.3236999620858114e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.5161999726842623e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0004195589999653748
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.000766022999999727,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.001011817999824416
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0008034200000004432,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.004880939000031503
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0009724179999999194,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.005075784999462485
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00028024300000062397,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.05828122200000507
+          },
+          "metadata_JSON_encode": {
+            "attempted": 10,
+            "cpu_seconds": 0.0014577800000008523,
+            "failed": 0,
+            "returned": 10,
+            "wall_seconds": 0.0019324309996591182
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 0,
+        "captures_attempted": 0,
+        "captures_durable": 0,
+        "captures_recorded": 0,
+        "durable_return_calls": 0,
+        "events_recorded": 33,
+        "frame_sequences_attempted": 33,
+        "frames_completed": 33,
+        "frames_durable": 33,
+        "group_fsync_attempted": 2,
+        "group_fsync_returned": 2,
+        "recorded_return_calls": 0
+      },
+      "actual_final_state": {
+        "captures_attempted": 0,
+        "captures_durable": 0,
+        "captures_recorded": 0,
+        "durable_arrays": 0,
+        "durable_content": 0,
+        "events_durable": 33,
+        "events_recorded": 33,
+        "frontier": {
+          "append_bytes": 16999,
+          "closed": true,
+          "completed_frames": 33,
+          "durable_bytes": 16999,
+          "durable_frames": 33,
+          "groups_acknowledged": 2,
+          "last_durable_frame_sha256": "c92f24b28cb0beced1d5b16fb0493b8bb60ab21eef0a38e48d39fa472220e89b",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 16475,
+            "first_frame": 1,
+            "frame_count": 32,
+            "group_sequence": 1,
+            "last_frame": 32,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "count_or_byte_boundary",
+            "sha256": "98fcbaa3f42717243db8341b68f069348a9ca603733b389fa6256121fcb8a03b"
+          },
+          {
+            "bytes": 516,
+            "first_frame": 33,
+            "frame_count": 1,
+            "group_sequence": 2,
+            "last_frame": 33,
+            "offset": 16483,
+            "oversized_singleton": false,
+            "reason": "final_complete_prefix",
+            "sha256": "c92f24b28cb0beced1d5b16fb0493b8bb60ab21eef0a38e48d39fa472220e89b"
+          }
+        ],
+        "meter": null,
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 2,
+        "sync_returned": 2,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0014781729999997495,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.05456660799973179
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0007247050000005473,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.005049104999670817
+            }
+          },
+          "capture_sequence": 0,
+          "captures_recorded": 0,
+          "captures_retained": 0,
+          "events_durable": 33,
+          "events_recorded": 33,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 33,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 33,
+              "wall_seconds": 0.0011455959984232322
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00044085399986215634
+            },
+            "group_fsync": {
+              "attempted": 2,
+              "cpu_seconds": 0.001344032000000439,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.044130506001238246
+            },
+            "group_readback_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.0001522180000002038,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.0006226549994607922
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00033977299999943256,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.010211865000201215
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0001250290000003318,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.036938439000550716
+            },
+            "write_all": {
+              "attempted": 133,
+              "cpu_seconds": 0.003999366999999587,
+              "failed": 0,
+              "returned": 133,
+              "wall_seconds": 0.0011203740041310084
+            }
+          },
+          "frames_acknowledged": 33,
+          "group_frontier": {
+            "append_bytes": 16999,
+            "closed": true,
+            "completed_frames": 33,
+            "durable_bytes": 16999,
+            "durable_frames": 33,
+            "groups_acknowledged": 2,
+            "last_durable_frame_sha256": "c92f24b28cb0beced1d5b16fb0493b8bb60ab21eef0a38e48d39fa472220e89b",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 2,
+          "group_fsync_returned": 2,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 16999,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": false,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "B01_frame_count",
+      "checks": {
+        "all_events_original": true,
+        "count_flush": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "groups_exact": true
+      },
+      "close_error": null,
+      "expected_counts": {
+        "actual_returned_calls": 0,
+        "captures_attempted": 0,
+        "captures_durable": 0,
+        "captures_recorded": 0,
+        "durable_return_calls": 0,
+        "events_recorded": 33,
+        "frame_sequences_attempted": 33,
+        "frames_completed": 33,
+        "frames_durable": 33,
+        "group_fsync_attempted": 2,
+        "group_fsync_returned": 2,
+        "recorded_return_calls": 0
+      },
+      "expected_error": null,
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          }
+        ],
+        "bytes": 20196,
+        "close_attempted": true,
+        "durably_retained_returns": 38,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 20164,
+            "name": "RETURNS.jsonl",
+            "sha256": "6bfab7273086263b7065a9f2ef2c94630a4797d142f7d6ffd33380cdf7c1f188"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 38,
+        "records": [
+          {
+            "bytes": 269,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "5386c2659b879d548e66d779d798917a37bb7bb35e86aeb9d1428c58fd92810c"
+          },
+          {
+            "bytes": 116,
+            "label": "event_00",
+            "name": "RETURNS.jsonl",
+            "offset": 269,
+            "sequence": 2,
+            "sha256": "b080d2a38ea192eea343fb550c1cce92af08a4b1064a8fa58e4c4aaaa6c25e86"
+          },
+          {
+            "bytes": 116,
+            "label": "event_01",
+            "name": "RETURNS.jsonl",
+            "offset": 385,
+            "sequence": 3,
+            "sha256": "f17d201a2618615271a05885ba9f52dfeda67aee3c52df4cb56a128fd801f005"
+          },
+          {
+            "bytes": 116,
+            "label": "event_02",
+            "name": "RETURNS.jsonl",
+            "offset": 501,
+            "sequence": 4,
+            "sha256": "1118f3437f40dbb9797bf55b881f4b1f4e994f8378757669d70e60e00f330549"
+          },
+          {
+            "bytes": 116,
+            "label": "event_03",
+            "name": "RETURNS.jsonl",
+            "offset": 617,
+            "sequence": 5,
+            "sha256": "0a003d9277cb086227c248f937e9b415652001eec00a43a923ac8cd771e9f491"
+          },
+          {
+            "bytes": 116,
+            "label": "event_04",
+            "name": "RETURNS.jsonl",
+            "offset": 733,
+            "sequence": 6,
+            "sha256": "4a6b65b95d6391745029c4e8d7df2369b375a72a82992d6d84c81c338b4b14c4"
+          },
+          {
+            "bytes": 116,
+            "label": "event_05",
+            "name": "RETURNS.jsonl",
+            "offset": 849,
+            "sequence": 7,
+            "sha256": "7bc8dc022265c95b015368f3d96c02c1b5ef4b01964ed3f855079378ecc11b4d"
+          },
+          {
+            "bytes": 116,
+            "label": "event_06",
+            "name": "RETURNS.jsonl",
+            "offset": 965,
+            "sequence": 8,
+            "sha256": "9ddd6dd18e686682081078e557295160a277b509023a3f7538c20612071eabf2"
+          },
+          {
+            "bytes": 116,
+            "label": "event_07",
+            "name": "RETURNS.jsonl",
+            "offset": 1081,
+            "sequence": 9,
+            "sha256": "2c2f15243829e9e320cc284799d8040584e99d236805eacb57b857848a310ba7"
+          },
+          {
+            "bytes": 117,
+            "label": "event_08",
+            "name": "RETURNS.jsonl",
+            "offset": 1197,
+            "sequence": 10,
+            "sha256": "5ec9195b88008c8b33c01b0939e2ca3324b748334033b3409eb15e0ee414e101"
+          },
+          {
+            "bytes": 117,
+            "label": "event_09",
+            "name": "RETURNS.jsonl",
+            "offset": 1314,
+            "sequence": 11,
+            "sha256": "f585d0a328c5c7c6dde416aea5225816c3cb4a29036fab66f280155703598658"
+          },
+          {
+            "bytes": 117,
+            "label": "event_10",
+            "name": "RETURNS.jsonl",
+            "offset": 1431,
+            "sequence": 12,
+            "sha256": "ed964791ef98fc6f72c75ca276d027c0fe64ddae06040d4264189cb79ebd74a8"
+          },
+          {
+            "bytes": 117,
+            "label": "event_11",
+            "name": "RETURNS.jsonl",
+            "offset": 1548,
+            "sequence": 13,
+            "sha256": "a14dd8cbac4b1e6a116fa7d6442e660d573c53e25eed563a06e7daa17176d26f"
+          },
+          {
+            "bytes": 117,
+            "label": "event_12",
+            "name": "RETURNS.jsonl",
+            "offset": 1665,
+            "sequence": 14,
+            "sha256": "1e2fdd370e1b239a9ca750a6c64f9904e667fc585a498f84f146c10b4a2db2b2"
+          },
+          {
+            "bytes": 117,
+            "label": "event_13",
+            "name": "RETURNS.jsonl",
+            "offset": 1782,
+            "sequence": 15,
+            "sha256": "60febbdb70061ba01828957a054459d2226c42b6537494795a9c0436a901517f"
+          },
+          {
+            "bytes": 117,
+            "label": "event_14",
+            "name": "RETURNS.jsonl",
+            "offset": 1899,
+            "sequence": 16,
+            "sha256": "8b8d64b9a667c9e0ff36993be6d3ee324d9c181331a31a5a6bbaf88fc8b5939a"
+          },
+          {
+            "bytes": 117,
+            "label": "event_15",
+            "name": "RETURNS.jsonl",
+            "offset": 2016,
+            "sequence": 17,
+            "sha256": "d449609a2246ee7d9ce04ddd7db18f44da4867a8b60bb1a9f7650959b31fe194"
+          },
+          {
+            "bytes": 117,
+            "label": "event_16",
+            "name": "RETURNS.jsonl",
+            "offset": 2133,
+            "sequence": 18,
+            "sha256": "b4a937cd9a2bb72e7e63802163e51a7b692757887811d6ae095e7291ceb1ee2a"
+          },
+          {
+            "bytes": 117,
+            "label": "event_17",
+            "name": "RETURNS.jsonl",
+            "offset": 2250,
+            "sequence": 19,
+            "sha256": "a976476e35d509e11334237dc7fe730279168fc7cf5a2742fcba903a80888c06"
+          },
+          {
+            "bytes": 117,
+            "label": "event_18",
+            "name": "RETURNS.jsonl",
+            "offset": 2367,
+            "sequence": 20,
+            "sha256": "f8f030e6d8a790c045df59789763122b5df2d59a2d56a1f680208a509545714d"
+          },
+          {
+            "bytes": 117,
+            "label": "event_19",
+            "name": "RETURNS.jsonl",
+            "offset": 2484,
+            "sequence": 21,
+            "sha256": "2b6969dfc529008bf63c473b126d53fbfeb799f3bf183e6c40b28d75c68e796c"
+          },
+          {
+            "bytes": 117,
+            "label": "event_20",
+            "name": "RETURNS.jsonl",
+            "offset": 2601,
+            "sequence": 22,
+            "sha256": "e828a1d172f14cc3bec35c62e5edf071401c3165763264d17381d3eb4da359c4"
+          },
+          {
+            "bytes": 117,
+            "label": "event_21",
+            "name": "RETURNS.jsonl",
+            "offset": 2718,
+            "sequence": 23,
+            "sha256": "95eba73ffd969cdeaf9e11d99623ccb1aefeb04991ddfbf80976576400f7c80e"
+          },
+          {
+            "bytes": 117,
+            "label": "event_22",
+            "name": "RETURNS.jsonl",
+            "offset": 2835,
+            "sequence": 24,
+            "sha256": "70a4c6fbb65340d927a6e1203263b6107253ad057d5339064ac9a85d0645b2eb"
+          },
+          {
+            "bytes": 117,
+            "label": "event_23",
+            "name": "RETURNS.jsonl",
+            "offset": 2952,
+            "sequence": 25,
+            "sha256": "713c82f43a4c858f62718167b91ddffdca19619e241b91fca74f40409ba71f0b"
+          },
+          {
+            "bytes": 117,
+            "label": "event_24",
+            "name": "RETURNS.jsonl",
+            "offset": 3069,
+            "sequence": 26,
+            "sha256": "84398f72b2d3de532a2259653bbee22dd6a29bdf284b78bce3269c41903804a6"
+          },
+          {
+            "bytes": 117,
+            "label": "event_25",
+            "name": "RETURNS.jsonl",
+            "offset": 3186,
+            "sequence": 27,
+            "sha256": "f88b701ec3d3b244c95707fa20a4236958c1ef3b01b50a435153829b5ab22b39"
+          },
+          {
+            "bytes": 117,
+            "label": "event_26",
+            "name": "RETURNS.jsonl",
+            "offset": 3303,
+            "sequence": 28,
+            "sha256": "9d6eba7b4cc399cb1a8012244eee82919e256f5741cbc2aff34d238f3cca2dec"
+          },
+          {
+            "bytes": 117,
+            "label": "event_27",
+            "name": "RETURNS.jsonl",
+            "offset": 3420,
+            "sequence": 29,
+            "sha256": "48f665cc480f2b77156066766930439219ada28b0b13a6f5946e2ca630bc24ac"
+          },
+          {
+            "bytes": 117,
+            "label": "event_28",
+            "name": "RETURNS.jsonl",
+            "offset": 3537,
+            "sequence": 30,
+            "sha256": "de769a68e4b9a4759ebe1c3b8ed25c190a09379c534675e50971f4a68ddec10c"
+          },
+          {
+            "bytes": 117,
+            "label": "event_29",
+            "name": "RETURNS.jsonl",
+            "offset": 3654,
+            "sequence": 31,
+            "sha256": "3ccc6f8a35d18f8b75557714f2a3130e266fc49f66536baa62cb6264459da93d"
+          },
+          {
+            "bytes": 117,
+            "label": "event_30",
+            "name": "RETURNS.jsonl",
+            "offset": 3771,
+            "sequence": 32,
+            "sha256": "903daa8d225b51d1efa04f50b2d72f6b6acaef199668b768f83709bc1302b0d3"
+          },
+          {
+            "bytes": 117,
+            "label": "event_31",
+            "name": "RETURNS.jsonl",
+            "offset": 3888,
+            "sequence": 33,
+            "sha256": "e8eccdce8e21065458a83dc73cd1af1e51a7a4faa843c27813c76373a3f91462"
+          },
+          {
+            "bytes": 117,
+            "label": "event_32",
+            "name": "RETURNS.jsonl",
+            "offset": 4005,
+            "sequence": 34,
+            "sha256": "6f2684cf8311369bfeeb982a066b762e8e274dc7b7ddca15c3e7b7599285ab0e"
+          },
+          {
+            "bytes": 4580,
+            "label": "count_boundary_before_close",
+            "name": "RETURNS.jsonl",
+            "offset": 4122,
+            "sequence": 35,
+            "sha256": "edc8a3daa5f10fa6d4502c4aa3bb46ea004c9bc5af808ceb3c348185eed600ad"
+          },
+          {
+            "bytes": 1934,
+            "label": "close",
+            "name": "RETURNS.jsonl",
+            "offset": 8702,
+            "sequence": 36,
+            "sha256": "c38ac267da7c442eca41de9c78c9846b1f2234e0ed28e8cb48c0dc4368a1def5"
+          },
+          {
+            "bytes": 3949,
+            "label": "all_events",
+            "name": "RETURNS.jsonl",
+            "offset": 10636,
+            "sequence": 37,
+            "sha256": "8a00ded6e82c076a149bb8a880c9ba85ca4106bb3e98d3c03755504043acda0e"
+          },
+          {
+            "bytes": 5579,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 14585,
+            "sequence": 38,
+            "sha256": "10b7361d0d45e7bd01e23be00cb57d1c2fd2d972402df4cb816c8a3df69ec4bf"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 38,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 3.8877000406500883e-05
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 38,
+            "cpu_seconds": 0.0020002190000010245,
+            "failed": 0,
+            "returned": 38,
+            "wall_seconds": 0.000455939004496031
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.434600017091725e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.701200017123483e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0003529150000005643,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.00043919700055994326
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0009995399999995769,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0008010780002223328
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 6.54510000002162e-05,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.04604792499958421
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0007965810000003515,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.005410584999481216
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00018345899999960835,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.043543607000174234
+          },
+          "metadata_JSON_encode": {
+            "attempted": 38,
+            "cpu_seconds": 0.0010004979999997943,
+            "failed": 0,
+            "returned": 38,
+            "wall_seconds": 0.0018575970007077558
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 0,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 2,
+        "group_fsync_attempted": 2,
+        "group_fsync_returned": 2,
+        "recorded_return_calls": 0
+      },
+      "actual_final_state": {
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_arrays": 0,
+        "durable_content": 4,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 8390870,
+          "closed": true,
+          "completed_frames": 2,
+          "durable_bytes": 8390870,
+          "durable_frames": 2,
+          "groups_acknowledged": 2,
+          "last_durable_frame_sha256": "09d437f71fef85c40cf3d389826f46a22b60f1787c739a49cd1d7f2c6c3a84b3",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 4195400,
+            "first_frame": 1,
+            "frame_count": 1,
+            "group_sequence": 1,
+            "last_frame": 1,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "byte_boundary_before_append",
+            "sha256": "a7b04b0abdc0610af923d1799e03790c6da02437b6c9ba5c263e3ca05d886445"
+          },
+          {
+            "bytes": 4195462,
+            "first_frame": 2,
+            "frame_count": 1,
+            "group_sequence": 2,
+            "last_frame": 2,
+            "offset": 4195408,
+            "oversized_singleton": false,
+            "reason": "final_complete_prefix",
+            "sha256": "09d437f71fef85c40cf3d389826f46a22b60f1787c739a49cd1d7f2c6c3a84b3"
+          }
+        ],
+        "meter": null,
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 2,
+        "sync_returned": 2,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0010267280000002543,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.04476832199998171
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.000292922999999945,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0650020389994097
+            }
+          },
+          "capture_sequence": 2,
+          "captures_recorded": 2,
+          "captures_retained": 2,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.00014729299891769188
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.08799013199999983,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.08736435799983155
+            },
+            "group_fsync": {
+              "attempted": 2,
+              "cpu_seconds": 0.00503960599999953,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.4055844860004072
+            },
+            "group_readback_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.08917986900000052,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.09026999000070646
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0005174379999992595,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.005161054999916814
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0001154050000007345,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.04434155900071346
+            },
+            "write_all": {
+              "attempted": 17,
+              "cpu_seconds": 0.006002259999999815,
+              "failed": 0,
+              "returned": 17,
+              "wall_seconds": 0.006299603000115894
+            }
+          },
+          "frames_acknowledged": 2,
+          "group_frontier": {
+            "append_bytes": 8390870,
+            "closed": true,
+            "completed_frames": 2,
+            "durable_bytes": 8390870,
+            "durable_frames": 2,
+            "groups_acknowledged": 2,
+            "last_durable_frame_sha256": "09d437f71fef85c40cf3d389826f46a22b60f1787c739a49cd1d7f2c6c3a84b3",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 2,
+          "group_fsync_returned": 2,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 8390870,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": false,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "B02_byte_boundary",
+      "checks": {
+        "earlier_complete_only": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "two_bounded_groups": true,
+        "two_exact_payloads": true
+      },
+      "close_error": null,
+      "expected_counts": {
+        "actual_returned_calls": 0,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 2,
+        "group_fsync_attempted": 2,
+        "group_fsync_returned": 2,
+        "recorded_return_calls": 0
+      },
+      "expected_error": null,
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 4194304,
+            "name": "BYTES.raw",
+            "offset": 32,
+            "sha256": "299285fc41a44cdb038b9fdaf494c76ca9d0c866672b2b266c1a0c17dda60a05"
+          },
+          {
+            "bytes": 4194304,
+            "name": "BYTES.raw",
+            "offset": 4194336,
+            "sha256": "61d678b48de600e6922df82ac9fb5d208d19e98064d0d1d5c14a2ee50481c593"
+          }
+        ],
+        "bytes": 8406018,
+        "close_attempted": true,
+        "durably_retained_returns": 8,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 8388640,
+            "name": "BYTES.raw",
+            "sha256": "6d3ea11c6147ca77c8f59bf61fc4f3dab8f9fac1106782336dc55e6282ac3cb7"
+          },
+          {
+            "bytes": 17378,
+            "name": "RETURNS.jsonl",
+            "sha256": "0b53bbd94812e30d2ee4e1d1bf07eba222930c24a5d7e436f829ee72842037d6"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 8,
+        "records": [
+          {
+            "bytes": 271,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "e816945d1a83f1465c99027aced2db05809e599629fb3709b41c9075f7a4c5d3"
+          },
+          {
+            "bytes": 374,
+            "label": "large_original_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 271,
+            "sequence": 2,
+            "sha256": "98741f7741f7a8d4f707eb53d4f1cf0f15b50c170f66a5e51bf33ecc1ac9a1a0"
+          },
+          {
+            "bytes": 121,
+            "label": "first_capture",
+            "name": "RETURNS.jsonl",
+            "offset": 645,
+            "sequence": 3,
+            "sha256": "b6cfe28b106422d39d9a2b11f3905ccd7123fe638222196e32c9f8f97704cfab"
+          },
+          {
+            "bytes": 122,
+            "label": "second_capture",
+            "name": "RETURNS.jsonl",
+            "offset": 766,
+            "sequence": 4,
+            "sha256": "ab8854a40a57c17d8214ef9634d0c000950a6193deef2b8c96d9b678808de9fd"
+          },
+          {
+            "bytes": 4599,
+            "label": "byte_boundary_before_close",
+            "name": "RETURNS.jsonl",
+            "offset": 888,
+            "sequence": 5,
+            "sha256": "605b97c3c508800728310a1096e4065fc1d9082f9b0469332c07c81afee5696d"
+          },
+          {
+            "bytes": 1944,
+            "label": "close",
+            "name": "RETURNS.jsonl",
+            "offset": 5487,
+            "sequence": 6,
+            "sha256": "3210cbf68f329f978201076ed1b52a52658dc3c4521060137a74e2dfc4f9d65f"
+          },
+          {
+            "bytes": 4364,
+            "label": "read_both",
+            "name": "RETURNS.jsonl",
+            "offset": 7431,
+            "sequence": 7,
+            "sha256": "a5c8c2914eb0c3bd6bca1d1e2fcb0f01fdbb4fa1a7be556938452e5054e7eb41"
+          },
+          {
+            "bytes": 5583,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 11795,
+            "sequence": 8,
+            "sha256": "05eeebd748e379def9f11ef76fe9f971bc7898a39848fd3395ec19685c168189"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 8,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 3,
+            "cpu_seconds": 0.004000654000000381,
+            "failed": 0,
+            "returned": 3,
+            "wall_seconds": 0.004095957000572525
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 8,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 8,
+            "wall_seconds": 0.00015050799902383005
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 2.5104000087594613e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.4186000043991953e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.12183698399999976,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.12219642200034286
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.00046010200003365753
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0009406310000006357,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.008035272999222798
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.004325104999999496,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.5133736170000702
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00024876400000017895,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0523871790001067
+          },
+          "metadata_JSON_encode": {
+            "attempted": 8,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 8,
+            "wall_seconds": 0.0008538779993614298
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 0,
+        "captures_attempted": 1,
+        "captures_durable": 1,
+        "captures_recorded": 1,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 1,
+        "frames_completed": 1,
+        "frames_durable": 1,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 0
+      },
+      "actual_final_state": {
+        "captures_attempted": 1,
+        "captures_durable": 1,
+        "captures_recorded": 1,
+        "durable_arrays": 0,
+        "durable_content": 2,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 9438286,
+          "closed": true,
+          "completed_frames": 1,
+          "durable_bytes": 9438286,
+          "durable_frames": 1,
+          "groups_acknowledged": 1,
+          "last_durable_frame_sha256": "bfeb7af05f82e5a16a58311f5acf3ea66af217a1f555e7001057984c0e00169a",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 9438278,
+            "first_frame": 1,
+            "frame_count": 1,
+            "group_sequence": 1,
+            "last_frame": 1,
+            "offset": 8,
+            "oversized_singleton": true,
+            "reason": "count_or_byte_boundary",
+            "sha256": "bfeb7af05f82e5a16a58311f5acf3ea66af217a1f555e7001057984c0e00169a"
+          }
+        ],
+        "meter": null,
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 1,
+        "sync_returned": 1,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.001205045999999932,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.08541996599979029
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0008995860000000633,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.006023677000484895
+            }
+          },
+          "capture_sequence": 1,
+          "captures_recorded": 1,
+          "captures_retained": 1,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 7.051700049487408e-05
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.09099973799999983,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.09080947100028425
+            },
+            "group_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.005933841000000051,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.6225567920000685
+            },
+            "group_readback_and_hash": {
+              "attempted": 1,
+              "cpu_seconds": 0.10561668799999957,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.10622366200004763
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00011835699999984683,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.03891506299987668
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00011568100000047821,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.006928694000635005
+            },
+            "write_all": {
+              "attempted": 9,
+              "cpu_seconds": 0.005999953999999974,
+              "failed": 0,
+              "returned": 9,
+              "wall_seconds": 0.006293446000199765
+            }
+          },
+          "frames_acknowledged": 1,
+          "group_frontier": {
+            "append_bytes": 9438286,
+            "closed": true,
+            "completed_frames": 1,
+            "durable_bytes": 9438286,
+            "durable_frames": 1,
+            "groups_acknowledged": 1,
+            "last_durable_frame_sha256": "bfeb7af05f82e5a16a58311f5acf3ea66af217a1f555e7001057984c0e00169a",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 1,
+          "group_fsync_returned": 1,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 9438286,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": false,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "B03_oversized_singleton",
+      "checks": {
+        "exact_large_original": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "oversize_rule": true,
+        "singleton_auto_flush": true
+      },
+      "close_error": null,
+      "expected_counts": {
+        "actual_returned_calls": 0,
+        "captures_attempted": 1,
+        "captures_durable": 1,
+        "captures_recorded": 1,
+        "durable_return_calls": 0,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 1,
+        "frames_completed": 1,
+        "frames_durable": 1,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 0
+      },
+      "expected_error": null,
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 9437184,
+            "name": "BYTES.raw",
+            "offset": 32,
+            "sha256": "d060a6ccc5e2c4b83eb80396af9a827be10fa5b46d65b20e82f31480f8375676"
+          }
+        ],
+        "bytes": 9450953,
+        "close_attempted": true,
+        "durably_retained_returns": 7,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 9437216,
+            "name": "BYTES.raw",
+            "sha256": "76b135e522a2b8c7de2756eb2e8714749b01be245ecb3e63502a615917cec53c"
+          },
+          {
+            "bytes": 13737,
+            "name": "RETURNS.jsonl",
+            "sha256": "f36437361949a9ed098c072036b8a974d237f7de022a8acf54cd49ac2511ec08"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 7,
+        "records": [
+          {
+            "bytes": 277,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "e0300a88e5cd86733eeca66dbdd0d9923a94dfb202670957b5f836f00f5f7628"
+          },
+          {
+            "bytes": 196,
+            "label": "oversized_original",
+            "name": "RETURNS.jsonl",
+            "offset": 277,
+            "sequence": 2,
+            "sha256": "dd915893aadf9646aee5175db6f0e4aaf3052b068a5f38f7461b53c21bd8f488"
+          },
+          {
+            "bytes": 121,
+            "label": "large_capture",
+            "name": "RETURNS.jsonl",
+            "offset": 473,
+            "sequence": 3,
+            "sha256": "4163d1d94e90d911392b7b8f3fc1d12d436b26bf6b2f7a4b617c6a1caa4410c9"
+          },
+          {
+            "bytes": 4039,
+            "label": "singleton_before_close",
+            "name": "RETURNS.jsonl",
+            "offset": 594,
+            "sequence": 4,
+            "sha256": "9c668284556c3f70246dc2ae577e05cb4d1a8706ae7b0f831ea19ef8a9765a18"
+          },
+          {
+            "bytes": 1658,
+            "label": "close",
+            "name": "RETURNS.jsonl",
+            "offset": 4633,
+            "sequence": 5,
+            "sha256": "c652bb1d4e2cb237c24f01cfb1d24e4f4c434fb1ce02852c009eb036ce614062"
+          },
+          {
+            "bytes": 2151,
+            "label": "read_large",
+            "name": "RETURNS.jsonl",
+            "offset": 6291,
+            "sequence": 6,
+            "sha256": "343d745949c372f89e51b0427bc40e522b94e406513ba34ef76f434f55e592de"
+          },
+          {
+            "bytes": 5295,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 8442,
+            "sequence": 7,
+            "sha256": "1b520f02b0d14c3d16c7e03b63e144be897b6532c3ca090262e77c8da3959f0b"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 7,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 2,
+            "cpu_seconds": 0.005000420000000005,
+            "failed": 0,
+            "returned": 2,
+            "wall_seconds": 0.005043447999923956
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 7,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 7,
+            "wall_seconds": 0.0001682920028542867
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 2.4482999833708163e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 8.246000106737483e-06
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.12499599499999992,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.12514324800031318
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0005119010002090363
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0007761669999997167,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.03644008599985682
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.004538056000000346,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.48865430200021365
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0002352950000004128,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.05377782499999739
+          },
+          "metadata_JSON_encode": {
+            "attempted": 7,
+            "cpu_seconds": 0.001001828000000593,
+            "failed": 0,
+            "returned": 7,
+            "wall_seconds": 0.0008341290013049729
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 1,
+        "events_recorded": 3,
+        "frame_sequences_attempted": 5,
+        "frames_completed": 5,
+        "frames_durable": 5,
+        "group_fsync_attempted": 2,
+        "group_fsync_returned": 2,
+        "recorded_return_calls": 1
+      },
+      "actual_final_state": {
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_arrays": 0,
+        "durable_content": 6,
+        "events_durable": 3,
+        "events_recorded": 3,
+        "frontier": {
+          "append_bytes": 10112,
+          "closed": true,
+          "completed_frames": 5,
+          "durable_bytes": 10112,
+          "durable_frames": 5,
+          "groups_acknowledged": 2,
+          "last_durable_frame_sha256": "47048580afdce354fc6f8b71b11a99149d64110a3e11574773fd0ed712af6eea",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 6262,
+            "first_frame": 1,
+            "frame_count": 3,
+            "group_sequence": 1,
+            "last_frame": 3,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "before_final_call_ledger",
+            "sha256": "4e1fcd1d538d7367608efa4f5b15dc58e08c5a90629ba7171a2ff02581e291fa"
+          },
+          {
+            "bytes": 3842,
+            "first_frame": 4,
+            "frame_count": 2,
+            "group_sequence": 2,
+            "last_frame": 5,
+            "offset": 6270,
+            "oversized_singleton": false,
+            "reason": "final_complete_prefix",
+            "sha256": "04a3455f345b50ac3f7ef0e8a3ebe08b1c92d7ce8d5716c6514ace1e6d8c2c1f"
+          }
+        ],
+        "meter": {
+          "actual_returned_calls": 1,
+          "actual_returned_without_complete_capture_ids": [],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 1,
+              "requested": 2,
+              "returned": 1
+            }
+          },
+          "durable_return_calls": 1,
+          "frontier": {
+            "append_bytes": 10112,
+            "completed_frames": 5,
+            "durable_bytes": 10112,
+            "durable_frames": 5,
+            "open_frame": null,
+            "pending_complete_frames": 0,
+            "poisoned": false
+          },
+          "last_call_id": 2,
+          "logging_errors": [],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [],
+          "recorded_by_role": {
+            "setup:literal": 1
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 1,
+          "retained_by_role": {
+            "setup:literal": 1
+          },
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 2,
+        "sync_returned": 2,
+        "timing": {
+          "array_cache_entries": 0,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0007265890000001107,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.04506304100050329
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0009065310000000437,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.037925585999801115
+            }
+          },
+          "capture_sequence": 2,
+          "captures_recorded": 2,
+          "captures_retained": 2,
+          "events_durable": 3,
+          "events_recorded": 3,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 5,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 5,
+              "wall_seconds": 0.000317107000228134
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00025149999964924064
+            },
+            "group_fsync": {
+              "attempted": 2,
+              "cpu_seconds": 0.0010895079999997392,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.07628493399988656
+            },
+            "group_readback_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.0001401510000000883,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.00040487800015398534
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00017041799999972795,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.036551109999891196
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00016340599999953298,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.005915034999816271
+            },
+            "write_all": {
+              "attempted": 33,
+              "cpu_seconds": 0.0006016449999997064,
+              "failed": 0,
+              "returned": 33,
+              "wall_seconds": 0.000554292000742862
+            }
+          },
+          "frames_acknowledged": 5,
+          "group_frontier": {
+            "append_bytes": 10112,
+            "closed": true,
+            "completed_frames": 5,
+            "durable_bytes": 10112,
+            "durable_frames": 5,
+            "groups_acknowledged": 2,
+            "last_durable_frame_sha256": "47048580afdce354fc6f8b71b11a99149d64110a3e11574773fd0ed712af6eea",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 2,
+          "group_fsync_returned": 2,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 10112,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": false,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "B04_deadline_finalize",
+      "checks": {
+        "actual_call_counts": true,
+        "before_flush_unacknowledged": true,
+        "deadline_refused": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "expected_groups": true,
+        "paid_return_finalized": true
+      },
+      "close_error": null,
+      "expected_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 1,
+        "events_recorded": 3,
+        "frame_sequences_attempted": 5,
+        "frames_completed": 5,
+        "frames_durable": 5,
+        "group_fsync_attempted": 2,
+        "group_fsync_returned": 2,
+        "recorded_return_calls": 1
+      },
+      "expected_error": {
+        "message": "Cooperative or failed-storage boundary before next operation",
+        "type": "RuntimeError"
+      },
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          }
+        ],
+        "bytes": 25867,
+        "close_attempted": true,
+        "durably_retained_returns": 10,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 25835,
+            "name": "RETURNS.jsonl",
+            "sha256": "1fccbeea425a80701d3b0071c8b585edd3058be442e40f08b5a176df840f661a"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 10,
+        "records": [
+          {
+            "bytes": 275,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "301cda4f0c4016ad36a0f50206cf99f9c47e0e97c3395490f8df04e639cffbd5"
+          },
+          {
+            "bytes": 104,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 275,
+            "sequence": 2,
+            "sha256": "173fa6046005665e8fcdcd112ab8f8bc6e6d8a19976b45d6cbf7f3e7a27f87d1"
+          },
+          {
+            "bytes": 150,
+            "label": "first_literal",
+            "name": "RETURNS.jsonl",
+            "offset": 379,
+            "sequence": 3,
+            "sha256": "b77c52144f4151e5114f9370a1f0f1f9553f239519b5792b2ad99b7fcd3bc834"
+          },
+          {
+            "bytes": 1093,
+            "label": "refused_next_literal",
+            "name": "RETURNS.jsonl",
+            "offset": 529,
+            "sequence": 4,
+            "sha256": "85ea8da77f56818f1483a6d0ab3bd526cc814294ae4f0cfc50472d0dbe02ddc9"
+          },
+          {
+            "bytes": 6010,
+            "label": "refused_before_finalize",
+            "name": "RETURNS.jsonl",
+            "offset": 1622,
+            "sequence": 5,
+            "sha256": "fbe7f88f8865455fc483fd68ef39c02e3f423e54ffe39a1b69c0af8a39250914"
+          },
+          {
+            "bytes": 135,
+            "label": "meter_finish_after_deadline",
+            "name": "RETURNS.jsonl",
+            "offset": 7632,
+            "sequence": 6,
+            "sha256": "53a67c18c0e7ddf4478a73108d8c5de9a73c3c252357c588d4393f1831710744"
+          },
+          {
+            "bytes": 1941,
+            "label": "close_after_deadline",
+            "name": "RETURNS.jsonl",
+            "offset": 7767,
+            "sequence": 7,
+            "sha256": "ecb8bacf588d7ec82625dbb24b184821efbcf42db2e332dbba6089e0f969d0a0"
+          },
+          {
+            "bytes": 3380,
+            "label": "read_paid_return",
+            "name": "RETURNS.jsonl",
+            "offset": 9708,
+            "sequence": 8,
+            "sha256": "8a25195025349177816a97e8bb5c2195df4c37bc82034e15a80adc46a296779a"
+          },
+          {
+            "bytes": 6004,
+            "label": "deadline_final_frontier",
+            "name": "RETURNS.jsonl",
+            "offset": 13088,
+            "sequence": 9,
+            "sha256": "682b50cb30848ca2d219aeb5e82207498dfa4b70081b3a8ce1bf1918c004381c"
+          },
+          {
+            "bytes": 6743,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 19092,
+            "sequence": 10,
+            "sha256": "15f68b52f42b23f8f7a73943e66f77208aada7460f43f6b4815315698332e966"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 10,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 4.853199970966671e-05
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 10,
+            "cpu_seconds": 0.000999949000000555,
+            "failed": 0,
+            "returned": 10,
+            "wall_seconds": 0.00017281300188187743
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.0990999726345763e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 7.384000127785839e-06
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.00021637399999985263,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.000250856999628013
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0005940949995419942
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0007005019999999362,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.056575055999928736
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0001854419999993695,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.024025853999773972
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00013868500000047135,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.006643319999966479
+          },
+          "metadata_JSON_encode": {
+            "attempted": 10,
+            "cpu_seconds": 0.0009994149999998925,
+            "failed": 0,
+            "returned": 10,
+            "wall_seconds": 0.0014095389997237362
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 1,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 2,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 1
+      },
+      "actual_final_state": {
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_arrays": 1,
+        "durable_content": 7,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 5161,
+          "closed": true,
+          "completed_frames": 2,
+          "durable_bytes": 5161,
+          "durable_frames": 2,
+          "groups_acknowledged": 1,
+          "last_durable_frame_sha256": "d149fc79d2fd7dc585684aa724dccc0370fcb6b733fec941fde70c04425eb08d",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 5153,
+            "first_frame": 1,
+            "frame_count": 2,
+            "group_sequence": 1,
+            "last_frame": 2,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "final_complete_prefix",
+            "sha256": "a229571fb0c875a4984b2208cb3d66df2d00e093b321777c46d47e90cf105aa0"
+          }
+        ],
+        "meter": {
+          "actual_returned_calls": 1,
+          "actual_returned_without_complete_capture_ids": [],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "durable_return_calls": 1,
+          "frontier": {
+            "append_bytes": 5161,
+            "completed_frames": 2,
+            "durable_bytes": 5161,
+            "durable_frames": 2,
+            "open_frame": null,
+            "pending_complete_frames": 0,
+            "poisoned": false
+          },
+          "last_call_id": 1,
+          "logging_errors": [],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [],
+          "recorded_by_role": {
+            "setup:literal": 1
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 1,
+          "retained_by_role": {
+            "setup:literal": 1
+          },
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 1,
+        "sync_returned": 1,
+        "timing": {
+          "array_cache_entries": 1,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.000885906999999797,
+              "failed": 1,
+              "returned": 0,
+              "wall_seconds": 0.00021761399966635508
+            },
+            "fresh_F64_words_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 2.9941000320832245e-05
+            },
+            "npy_cache_hit": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0
+            },
+            "numpy_save": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00014115900012257043
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00034408099999971853,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.3439786480003022
+            }
+          },
+          "capture_sequence": 2,
+          "captures_recorded": 2,
+          "captures_retained": 2,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.00020956699972884962
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00011576399992918596
+            },
+            "group_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0003069180000006,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.21904028300014033
+            },
+            "group_readback_and_hash": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00022695300049235811
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0002471889999995369,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.30427576799957023
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00017612900000063547,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.20691856099983852
+            },
+            "write_all": {
+              "attempted": 23,
+              "cpu_seconds": 0.000998887999999809,
+              "failed": 0,
+              "returned": 23,
+              "wall_seconds": 0.0004179150046184077
+            }
+          },
+          "frames_acknowledged": 2,
+          "group_frontier": {
+            "append_bytes": 5161,
+            "closed": true,
+            "completed_frames": 2,
+            "durable_bytes": 5161,
+            "durable_frames": 2,
+            "groups_acknowledged": 1,
+            "last_durable_frame_sha256": "d149fc79d2fd7dc585684aa724dccc0370fcb6b733fec941fde70c04425eb08d",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 1,
+          "group_fsync_returned": 1,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 5161,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": true,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "F04_close_metadata_write",
+      "checks": {
+        "actual_close_failed": true,
+        "data_ACK_not_rolled_back": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "failed_finalization_remains_failed": true,
+        "no_false_atomic_name": true,
+        "no_silent_repeat": true,
+        "normal_reader_rejects": true,
+        "partial_staging_original_preserved": true
+      },
+      "close_error": {
+        "message": "fixed checkpoint partial write",
+        "type": "OSError"
+      },
+      "expected_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 1,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 2,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 1
+      },
+      "expected_error": {
+        "message": "fixed checkpoint partial write",
+        "type": "OSError"
+      },
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 13,
+            "name": "BYTES.raw",
+            "offset": 32,
+            "sha256": "e24d48fbae6fdb026e842ebb4cba3c64fd7a3b7a188dec604e4fe4cac2b94e46"
+          },
+          {
+            "bytes": 906,
+            "name": "BYTES.raw",
+            "offset": 45,
+            "sha256": "21883ca3935c4d3cabf52791649aac560f9f159fe497de2a2c967684e05122f4"
+          }
+        ],
+        "bytes": 20677,
+        "close_attempted": true,
+        "durably_retained_returns": 11,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 951,
+            "name": "BYTES.raw",
+            "sha256": "f1f731db51c20325322b0e1eca4264850951d63153baa12a1d22333e3f741e89"
+          },
+          {
+            "bytes": 19726,
+            "name": "RETURNS.jsonl",
+            "sha256": "90fca6acb95d8bd1870ea459244cdbb7a0fb5c5deb9dfd471a55700bd46322a0"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 11,
+        "records": [
+          {
+            "bytes": 278,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "f3ad8fdcf392150ca0234e8e1fea66a964c08cb185e83665d4b9eeaf19e367aa"
+          },
+          {
+            "bytes": 228,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 278,
+            "sequence": 2,
+            "sha256": "d34893fc9e1b937a225c269c136c8ea90e257817424d4e0d1557b1725b32ac05"
+          },
+          {
+            "bytes": 273,
+            "label": "literal_paid",
+            "name": "RETURNS.jsonl",
+            "offset": 506,
+            "sequence": 3,
+            "sha256": "f663605f7615cc8191eafb894cb627b3db0e5927fd8e1cd0cee77d010755c79e"
+          },
+          {
+            "bytes": 2275,
+            "label": "actual_failed_close",
+            "name": "RETURNS.jsonl",
+            "offset": 779,
+            "sequence": 4,
+            "sha256": "f91a11b79818f31c0e7e910d2f42b0a0b266d5a72233cbc76fe4712529615ad5"
+          },
+          {
+            "bytes": 6427,
+            "label": "durable_data_failed_metadata",
+            "name": "RETURNS.jsonl",
+            "offset": 3054,
+            "sequence": 5,
+            "sha256": "f420085cabe07ad4a9e4a7de9b6d7c2685b91e904a6ea42c2d628a8bc9a19143"
+          },
+          {
+            "bytes": 219,
+            "label": "publication_original_.GROUP_CLOSE.json.pending",
+            "name": "RETURNS.jsonl",
+            "offset": 9481,
+            "sequence": 6,
+            "sha256": "4145eceb203dd4648baabe5fd081f9b5770630a369d75a45cd2bc3be4b490922"
+          },
+          {
+            "bytes": 215,
+            "label": "publication_original_STORAGE_FAILURE.json",
+            "name": "RETURNS.jsonl",
+            "offset": 9700,
+            "sequence": 7,
+            "sha256": "fcfde79cbada57de9dfb4c1d798210afeb7108f9052ff1f2e19d1527d4720765"
+          },
+          {
+            "bytes": 397,
+            "label": "publication_file_states",
+            "name": "RETURNS.jsonl",
+            "offset": 9915,
+            "sequence": 8,
+            "sha256": "d54ffaa9f0664071d57a34b3060ae28d8bf2d60073631e94cebb865e97f5fd66"
+          },
+          {
+            "bytes": 1378,
+            "label": "reader_rejects_metadata_failure",
+            "name": "RETURNS.jsonl",
+            "offset": 10312,
+            "sequence": 9,
+            "sha256": "77d58a33f383cd9fd15ab0fc461546ab8bd7069def7e7d0375a70426d54aab50"
+          },
+          {
+            "bytes": 875,
+            "label": "second_close_refuses_without_IO_retry",
+            "name": "RETURNS.jsonl",
+            "offset": 11690,
+            "sequence": 10,
+            "sha256": "0e7d6c32974d16464510e414f77f9f76c5db289d19f2350666fa0290c0e3a927"
+          },
+          {
+            "bytes": 7161,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 12565,
+            "sequence": 11,
+            "sha256": "7111e3936595b91305f49d9bcbb64990b565b8a780ab5075b4b0a219ad89ba13"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 11,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 3,
+            "cpu_seconds": 0.00020784499999937367,
+            "failed": 0,
+            "returned": 3,
+            "wall_seconds": 0.11571595600071305
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 11,
+            "cpu_seconds": 0.0009985629999995638,
+            "failed": 0,
+            "returned": 11,
+            "wall_seconds": 0.0003308020013719215
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.632899966352852e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 2.0944000425515696e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0004124690000004705,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.08393905799948698
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0007688500000000431,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0007153090000429074
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.0002575209999999828,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.3262567069996294
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0007328170000002743,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.32449570300013875
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.00028249099999921867,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.5714138560006177
+          },
+          "metadata_JSON_encode": {
+            "attempted": 11,
+            "cpu_seconds": 0.005000791000000504,
+            "failed": 0,
+            "returned": 11,
+            "wall_seconds": 0.0026053160027004196
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    },
+    {
+      "actual_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 1,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 2,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 1
+      },
+      "actual_final_state": {
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_arrays": 1,
+        "durable_content": 7,
+        "events_durable": 0,
+        "events_recorded": 0,
+        "frontier": {
+          "append_bytes": 5162,
+          "closed": true,
+          "completed_frames": 2,
+          "durable_bytes": 5162,
+          "durable_frames": 2,
+          "groups_acknowledged": 1,
+          "last_durable_frame_sha256": "9781e1d5f34fb9d6938bec50a555696eb60c2a82041306d68c85697174ee8e43",
+          "open_frame": null,
+          "pending_complete_frames": [],
+          "poisoned": false,
+          "schema": "hepta.pure-group-frontier.v4"
+        },
+        "groups": [
+          {
+            "bytes": 5154,
+            "first_frame": 1,
+            "frame_count": 2,
+            "group_sequence": 1,
+            "last_frame": 2,
+            "offset": 8,
+            "oversized_singleton": false,
+            "reason": "final_complete_prefix",
+            "sha256": "979b7b9626bc2537f9447c5ee1047a1a212501016d6910751e0ac7bfaacd90c0"
+          }
+        ],
+        "meter": {
+          "actual_returned_calls": 1,
+          "actual_returned_without_complete_capture_ids": [],
+          "arithmetic": {},
+          "calls": {
+            "setup:literal": {
+              "attempted": 1,
+              "failed": 0,
+              "refused_before_call": 0,
+              "requested": 1,
+              "returned": 1
+            }
+          },
+          "durable_return_calls": 1,
+          "frontier": {
+            "append_bytes": 5162,
+            "completed_frames": 2,
+            "durable_bytes": 5162,
+            "durable_frames": 2,
+            "open_frame": null,
+            "pending_complete_frames": 0,
+            "poisoned": false
+          },
+          "last_call_id": 1,
+          "logging_errors": [],
+          "lost_process_semantics": "Missing final counters are UNKNOWN; unACKed intent does not prove no call.",
+          "open_call_ids": [],
+          "pending_return_ids": [],
+          "recorded_by_role": {
+            "setup:literal": 1
+          },
+          "recorded_count_semantics": "Complete graph appended; group synchronization may still be pending.",
+          "recorded_return_calls": 1,
+          "retained_by_role": {
+            "setup:literal": 1
+          },
+          "retained_count_semantics": "Only returned group fsync plus complete readback advances durable IDs."
+        },
+        "pending_arrays": 0,
+        "pending_content": 0,
+        "sync_attempted": 1,
+        "sync_returned": 1,
+        "timing": {
+          "array_cache_entries": 1,
+          "array_operations": {
+            "close_atomic_publication": {
+              "attempted": 1,
+              "cpu_seconds": 0.0015036429999994994,
+              "failed": 1,
+              "returned": 0,
+              "wall_seconds": 0.622385110000323
+            },
+            "fresh_F64_words_and_hash": {
+              "attempted": 2,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 3.4081000194419175e-05
+            },
+            "npy_cache_hit": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.0
+            },
+            "numpy_save": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00018227500004286412
+            },
+            "store_parent_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0009190889999999285,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.37997035100033827
+            }
+          },
+          "capture_sequence": 2,
+          "captures_recorded": 2,
+          "captures_retained": 2,
+          "events_durable": 0,
+          "events_recorded": 0,
+          "frame_operations": {
+            "commit_metadata": {
+              "attempted": 2,
+              "cpu_seconds": 0.000999238999999541,
+              "failed": 0,
+              "returned": 2,
+              "wall_seconds": 0.0002310939999006223
+            },
+            "final_full_readback": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00013078800020593917
+            },
+            "group_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0008066150000001215,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.32737001899931784
+            },
+            "group_readback_and_hash": {
+              "attempted": 1,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.00017172299976664362
+            },
+            "header_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.0004725480000002946,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.45984614999997575
+            },
+            "log_directory_fsync": {
+              "attempted": 1,
+              "cpu_seconds": 0.00020047800000000393,
+              "failed": 0,
+              "returned": 1,
+              "wall_seconds": 0.47853539300012926
+            },
+            "write_all": {
+              "attempted": 23,
+              "cpu_seconds": 0.0,
+              "failed": 0,
+              "returned": 23,
+              "wall_seconds": 0.0004145339980823337
+            }
+          },
+          "frames_acknowledged": 2,
+          "group_frontier": {
+            "append_bytes": 5162,
+            "closed": true,
+            "completed_frames": 2,
+            "durable_bytes": 5162,
+            "durable_frames": 2,
+            "groups_acknowledged": 1,
+            "last_durable_frame_sha256": "9781e1d5f34fb9d6938bec50a555696eb60c2a82041306d68c85697174ee8e43",
+            "open_frame": null,
+            "pending_complete_frames": [],
+            "poisoned": false,
+            "schema": "hepta.pure-group-frontier.v4"
+          },
+          "group_fsync_attempted": 1,
+          "group_fsync_returned": 1,
+          "measurement_scope": "Timers are observed elapsed/CPU, not an explanation of scheduler or device waits.",
+          "pending_array_cache_entries": 0,
+          "pending_content_records": 0,
+          "physical_bytes_observed": 5162,
+          "schema": "hepta.natural400.storage-timing.v4",
+          "store_failed": true,
+          "timing_layers_overlap": "Array/write timings are included in capture precommit; do not add nested layers.",
+          "writer_closed": true,
+          "writer_poisoned": false
+        }
+      },
+      "candidate_pass": true,
+      "case": "F05_close_directory_sync",
+      "checks": {
+        "actual_close_failed": true,
+        "atomic_name_not_success": true,
+        "data_ACK_not_rolled_back": true,
+        "exact_preregistered_counts": true,
+        "expected_close_status": true,
+        "failed_finalization_remains_failed": true,
+        "no_silent_repeat": true,
+        "normal_reader_rejects": true,
+        "one_directory_failure": true
+      },
+      "close_error": {
+        "message": "fixed checkpoint directory fsync failure",
+        "type": "OSError"
+      },
+      "expected_counts": {
+        "actual_returned_calls": 1,
+        "captures_attempted": 2,
+        "captures_durable": 2,
+        "captures_recorded": 2,
+        "durable_return_calls": 1,
+        "events_recorded": 0,
+        "frame_sequences_attempted": 2,
+        "frames_completed": 2,
+        "frames_durable": 2,
+        "group_fsync_attempted": 1,
+        "group_fsync_returned": 1,
+        "recorded_return_calls": 1
+      },
+      "expected_error": {
+        "message": "fixed checkpoint directory fsync failure",
+        "type": "OSError"
+      },
+      "independent_evidence_error": null,
+      "independent_originals": {
+        "acknowledged_complete": true,
+        "blobs": [
+          {
+            "bytes": 32,
+            "name": "BYTES.raw",
+            "offset": 0,
+            "sha256": "4bc4776ebe703dab43fd6fa65918a75a3878f4c5a6f533d696906ec5548ea122"
+          },
+          {
+            "bytes": 1286,
+            "name": "BYTES.raw",
+            "offset": 32,
+            "sha256": "2bf4ceddd25bf577423d6c635eca66cef5c8a6f5d911a8834911a24d29d7ffa8"
+          },
+          {
+            "bytes": 916,
+            "name": "BYTES.raw",
+            "offset": 1318,
+            "sha256": "ee1cbf9d7e25dac61d0f6543ea8975243e049e19b3fab1479f817063a4bdb13f"
+          }
+        ],
+        "bytes": 21922,
+        "close_attempted": true,
+        "durably_retained_returns": 11,
+        "errors": [],
+        "files": [
+          {
+            "bytes": 2234,
+            "name": "BYTES.raw",
+            "sha256": "d6cdf13803d4e378089c7d3b15ac3acdc66488869883e458fa25b3f435f8f4aa"
+          },
+          {
+            "bytes": 19688,
+            "name": "RETURNS.jsonl",
+            "sha256": "ecb2bb1d2e06fd9df69a354d4208ad30bec45e1255c6d7db09ddd0591ff0d608"
+          }
+        ],
+        "not_the_tested_writer_ACK": true,
+        "pending_return": null,
+        "recorded_returns": 11,
+        "records": [
+          {
+            "bytes": 278,
+            "label": "literal_inputs",
+            "name": "RETURNS.jsonl",
+            "offset": 0,
+            "sequence": 1,
+            "sha256": "be9e573b931c2d4bc19c2e6b9ac0b56a2f3c8e69c35543ef54b9470d815be3b1"
+          },
+          {
+            "bytes": 228,
+            "label": "literal_value_produced_before_return",
+            "name": "RETURNS.jsonl",
+            "offset": 278,
+            "sequence": 2,
+            "sha256": "d34893fc9e1b937a225c269c136c8ea90e257817424d4e0d1557b1725b32ac05"
+          },
+          {
+            "bytes": 273,
+            "label": "literal_paid",
+            "name": "RETURNS.jsonl",
+            "offset": 506,
+            "sequence": 3,
+            "sha256": "f663605f7615cc8191eafb894cb627b3db0e5927fd8e1cd0cee77d010755c79e"
+          },
+          {
+            "bytes": 2251,
+            "label": "actual_failed_close",
+            "name": "RETURNS.jsonl",
+            "offset": 779,
+            "sequence": 4,
+            "sha256": "0710a42b480e539faf746861084f39fab32956d853edc1389ea1dd9fb36d74ce"
+          },
+          {
+            "bytes": 6426,
+            "label": "durable_data_failed_metadata",
+            "name": "RETURNS.jsonl",
+            "offset": 3030,
+            "sequence": 5,
+            "sha256": "1ae051190fa008e1ac502e69c325dd4f644b13bb7b17bed1db6a92cbe33705ce"
+          },
+          {
+            "bytes": 212,
+            "label": "publication_original_GROUP_CLOSE.json",
+            "name": "RETURNS.jsonl",
+            "offset": 9456,
+            "sequence": 6,
+            "sha256": "78c7594761029be105a0a7ac8bc3a8893b75bf56e09a9ad4c51b7eb07938ee00"
+          },
+          {
+            "bytes": 217,
+            "label": "publication_original_STORAGE_FAILURE.json",
+            "name": "RETURNS.jsonl",
+            "offset": 9668,
+            "sequence": 7,
+            "sha256": "97a7b5cc3a9931f598a47f1f61682cb2f60de725e69d9bcf92e1ee552f7d1b94"
+          },
+          {
+            "bytes": 390,
+            "label": "publication_file_states",
+            "name": "RETURNS.jsonl",
+            "offset": 9885,
+            "sequence": 8,
+            "sha256": "63354e8e903280a5d87a36f43e4e9e94f066a758017c5ad4fbf115effc9bf058"
+          },
+          {
+            "bytes": 1378,
+            "label": "reader_rejects_metadata_failure",
+            "name": "RETURNS.jsonl",
+            "offset": 10275,
+            "sequence": 9,
+            "sha256": "77d58a33f383cd9fd15ab0fc461546ab8bd7069def7e7d0375a70426d54aab50"
+          },
+          {
+            "bytes": 875,
+            "label": "second_close_refuses_without_IO_retry",
+            "name": "RETURNS.jsonl",
+            "offset": 11653,
+            "sequence": 10,
+            "sha256": "0e7d6c32974d16464510e414f77f9f76c5db289d19f2350666fa0290c0e3a927"
+          },
+          {
+            "bytes": 7160,
+            "label": "final_actual_counts_before_assert",
+            "name": "RETURNS.jsonl",
+            "offset": 12528,
+            "sequence": 11,
+            "sha256": "96ae331ca9160db4c618dba8cec0db1677e2ce60205929cbf2370ede22379cc9"
+          }
+        ],
+        "schema": "hepta.independent-case-originals.v2",
+        "sequence": 11,
+        "timing": {
+          "append_BYTES.raw": {
+            "attempted": 3,
+            "cpu_seconds": 9.003100000004594e-05,
+            "failed": 0,
+            "returned": 3,
+            "wall_seconds": 0.2801201480006057
+          },
+          "append_RETURNS.jsonl": {
+            "attempted": 11,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 11,
+            "wall_seconds": 0.00023485100064135622
+          },
+          "close_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.0732999726315029e-05
+          },
+          "close_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 1.7077999473258387e-05
+          },
+          "complete_readback_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.00031367500000012427,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.13599574199997733
+          },
+          "complete_readback_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0008129759999997432,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.0006804599997849436
+          },
+          "directory_fsync": {
+            "attempted": 1,
+            "cpu_seconds": 0.00017790100000070197,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.23540148899974156
+          },
+          "fsync_BYTES.raw": {
+            "attempted": 1,
+            "cpu_seconds": 0.00097889600000034,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.3690615049999906
+          },
+          "fsync_RETURNS.jsonl": {
+            "attempted": 1,
+            "cpu_seconds": 0.0003076589999997381,
+            "failed": 0,
+            "returned": 1,
+            "wall_seconds": 0.4394927019993702
+          },
+          "metadata_JSON_encode": {
+            "attempted": 11,
+            "cpu_seconds": 0.0,
+            "failed": 0,
+            "returned": 11,
+            "wall_seconds": 0.0014434989998335368
+          }
+        },
+        "timing_scope": "Independent channel only. JSON encode excludes plain traversal; append, fsync, close and readback are measured separately. No unmeasured wall residual is attributed."
+      },
+      "no_model_import_or_call": true,
+      "old_pure8_replayed": false,
+      "unexpected_error": null
+    }
+  ],
+  "environment_input": {
+    "bytes": 2330,
+    "sha256": "9e36e6406d7c1594916b258da333f7b04372dec2c2cb2046ab0dce84b374d06e"
+  },
+  "group_byte_limit": 8388608,
+  "group_frame_limit": 32,
+  "input_binding": {
+    "bytes": 421,
+    "sha256": "5748067343a10e176f0aa4f53be37b753a9c361037732859769488071cdb07ba"
+  },
+  "new_case_executions": 10,
+  "new_model_calls": 0,
+  "no_dense_or_encoder_model_execution": true,
+  "old_per_tick_durable_semantics_inherited": false,
+  "old_pure8_replayed": false,
+  "original_maximum_frame_bytes": 67108863,
+  "original_partial_cases_reexecuted": 6,
+  "passed": true,
+  "published_commit": "0ce0523d416052508f9d851ff70ba8428f61874d",
+  "schema": "hepta.initial-law.group-commit-pure-qualification.v4r2",
+  "setup_actual": {
+    "environment_returned": true,
+    "numerical_imports_returned": true,
+    "pure_case_reports_retained": 10
+  },
+  "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162",
+  "two_producer_case_executions": 16,
+  "work_wall_seconds": 57.438907917000506
+}

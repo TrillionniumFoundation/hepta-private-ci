@@ -1,0 +1,43 @@
+{
+  "PROCESS": {
+    "bytes": 1053,
+    "sha256": "1dacdbd8273691c48e38b58cd15afb043ff2042d10e037ae7c2283a30dbcd71b"
+  },
+  "RESULT": {
+    "bytes": 161105,
+    "sha256": "0da1d3ee49d4793bcfde38965a59581eddfa939c97c4309836f72352abfcdaec"
+  },
+  "actual_count_totals": {
+    "actual_returned_calls": 12,
+    "captures_attempted": 26,
+    "captures_durable": 18,
+    "captures_recorded": 25,
+    "durable_return_calls": 8,
+    "events_recorded": 39,
+    "frame_sequences_attempted": 65,
+    "frames_completed": 64,
+    "frames_durable": 57,
+    "group_fsync_attempted": 15,
+    "group_fsync_returned": 14,
+    "recorded_return_calls": 11
+  },
+  "case_reports_verified": 10,
+  "cases": [
+    "G01_pending_reuse_and_tick",
+    "F01_partial_tail",
+    "F02_sync_failure",
+    "F03_readback_failure",
+    "B01_frame_count",
+    "B02_byte_boundary",
+    "B03_oversized_singleton",
+    "B04_deadline_finalize",
+    "F04_close_metadata_write",
+    "F05_close_directory_sync"
+  ],
+  "expected_failed_closes": 5,
+  "new_model_calls": 0,
+  "outer_normal_success_and_complete_archives_separately_required": true,
+  "passed": true,
+  "published_commit": "0ce0523d416052508f9d851ff70ba8428f61874d",
+  "source_manifest_sha256": "cc09f8d002d8a9b708e64074d50ab840c2fca9e381253d80a2512eeb574df162"
+}
