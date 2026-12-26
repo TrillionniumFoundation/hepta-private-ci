@@ -66,6 +66,10 @@ mod lifecycle;
 #[path = "production_writer_recovery.rs"]
 mod recovery;
 
+#[cfg(target_os = "linux")]
+#[path = "production_terminal_owner.rs"]
+mod terminal_owner;
+
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
 /// Implementations must bound their synchronous work. The original host runs
@@ -286,6 +290,8 @@ pub struct AgentdProductionWriterHost {
     mutation: Option<Arc<ProductionCognitiveMutationCapability>>,
     recovered_source_anchor: Option<CognitiveRecoveryAnchor>,
     reconcile_cursor: Arc<AtomicUsize>,
+    #[cfg(target_os = "linux")]
+    terminal_owner_claimed: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl fmt::Debug for AgentdProductionWriterHost {
@@ -429,6 +435,8 @@ impl AgentdProductionWriterHost {
                 previous_notes: None,
                 previous_calculator: None,
                 reconcile_cursor: Arc::new(AtomicUsize::new(/*v*/ 0)),
+                #[cfg(target_os = "linux")]
+                terminal_owner_claimed: Arc::new(std::sync::atomic::AtomicBool::default()),
             })
         }
         .await;
@@ -472,6 +480,8 @@ impl AgentdProductionWriterHost {
             mutation: None,
             recovered_source_anchor: None,
             reconcile_cursor: Arc::new(AtomicUsize::new(/*v*/ 0)),
+            #[cfg(target_os = "linux")]
+            terminal_owner_claimed: Arc::new(std::sync::atomic::AtomicBool::default()),
         })
     }
 

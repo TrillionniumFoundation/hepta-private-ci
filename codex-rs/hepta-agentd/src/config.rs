@@ -1494,6 +1494,15 @@ impl AgentdConfig {
         Ok(self)
     }
 
+    pub(crate) fn require_terminal_learning_unconfigured(&self) -> Result<(), AgentdError> {
+        if self.terminal_learning_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "terminal learning owner already configured".into(),
+            ));
+        }
+        Ok(())
+    }
+
     pub(crate) fn take_terminal_learning_bootstrap(
         &mut self,
     ) -> Option<crate::TerminalLearningRuntimeBootstrapV1> {
