@@ -543,3 +543,258 @@
       "actual": null
     },
     {
+      "stage": "group",
+      "group": 59,
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g59-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g59-v1",
+      "provider_request_id": "hc-b8aa19d7772e0ab38bde49e36ca9bc3c41e08df2",
+      "submit_key": "hc-b8aa19d7772e0ab38bde49e36ca9bc3c41e08df2",
+      "actual": null
+    },
+    {
+      "stage": "group",
+      "group": 60,
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g60-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g60-v1",
+      "provider_request_id": "hc-943ac473519aee9e9fedde81a12b22cb4f616493",
+      "submit_key": "hc-943ac473519aee9e9fedde81a12b22cb4f616493",
+      "actual": null
+    },
+    {
+      "stage": "group",
+      "group": 61,
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g61-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g61-v1",
+      "provider_request_id": "hc-64bb5e90a356ac848f6408bef93795996b32a2cc",
+      "submit_key": "hc-64bb5e90a356ac848f6408bef93795996b32a2cc",
+      "actual": null
+    },
+    {
+      "stage": "group",
+      "group": 62,
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g62-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g62-v1",
+      "provider_request_id": "hc-30fd55581e0c3ee21416af13513cc482f4ead5dc",
+      "submit_key": "hc-30fd55581e0c3ee21416af13513cc482f4ead5dc",
+      "actual": null
+    },
+    {
+      "stage": "group",
+      "group": 63,
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g63-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g63-v1",
+      "provider_request_id": "hc-021c5cbae6b01bbefee9abcb3fb07e151d30de91",
+      "submit_key": "hc-021c5cbae6b01bbefee9abcb3fb07e151d30de91",
+      "actual": null
+    },
+    {
+      "stage": "fold",
+      "group": 64,
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
+      "provider_request_id": "hc-3d90e24ab03ba789a88145c355af13aeef4bf79b",
+      "submit_key": "hc-3d90e24ab03ba789a88145c355af13aeef4bf79b",
+      "actual": null
+    }
+  ],
+  "unique_scientific_tasks": 66,
+  "unique_expected_provider_keys": 66,
+  "all_task_lengths_le64": true,
+  "all_provider_keys_use_actual_installed_rule": true,
+  "approved_templates": false,
+  "actual_provider_records": 0,
+  "dependency_edges": [
+    [
+      "installed account observation",
+      "approved AUTH"
+    ],
+    [
+      "source freeze",
+      "approved AUTH"
+    ],
+    [
+      "approved AUTH",
+      "approved AUTH bytes"
+    ],
+    [
+      "approved AUTH bytes",
+      "private manifest"
+    ],
+    [
+      "private manifest",
+      "entry + private manifest + account request"
+    ],
+    [
+      "entry + private manifest + account request",
+      "actual original plan"
+    ],
+    [
+      "actual original plan",
+      "full record comparison"
+    ],
+    [
+      "full record comparison",
+      "one original execute"
+    ],
+    [
+      "one original execute",
+      "original context + allocate/bind/submit/run"
+    ],
+    [
+      "original inspect-key + all30 original artifacts",
+      "receiver"
+    ]
+  ],
+  "dependency_topological_order": [
+    "installed account observation",
+    "source freeze",
+    "original inspect-key + all30 original artifacts",
+    "approved AUTH",
+    "receiver",
+    "approved AUTH bytes",
+    "private manifest",
+    "entry + private manifest + account request",
+    "actual original plan",
+    "full record comparison",
+    "one original execute",
+    "original context + allocate/bind/submit/run"
+  ],
+  "dependency_cycle": false,
+  "auth_excludes_future_intent_digest_job_allocation": true,
+  "plan_user_artifacts": 26,
+  "router_added_reserved": 2,
+  "actual_intent_artifacts": 28,
+  "receiver_names": 30,
+  "source_deltas": [
+    {
+      "name": "cloud_packet.py",
+      "hunks": 4,
+      "added": 85,
+      "removed": 32,
+      "parent": {
+        "name": "cloud_packet.py",
+        "blob": "a95dd6d90638a15e691bbb5cc0e6c73e4f041b2a",
+        "bytes": 13882,
+        "sha256": "c2cf0d12f29a04eb49208c38f8bc435c8f05eb20c97c46fa3c6438720e78ef83",
+        "lines": 243
+      },
+      "candidate": {
+        "name": "cloud_packet.py",
+        "blob": "0b5f26c4bfa1b49ab76227ec921f9cafbf4b370a",
+        "bytes": 17101,
+        "sha256": "a75d52631a2e011cd79677cf7c831a6b50c60bcc5be22e0fa346fd03475b8a2a",
+        "lines": 296
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_admission.py",
+      "hunks": 2,
+      "added": 21,
+      "removed": 10,
+      "parent": {
+        "name": "cloud_admission.py",
+        "blob": "1e8a8c313a94b99f398ffc5b1734170a74a1379a",
+        "bytes": 10151,
+        "sha256": "9def0fde06fd2e55d37066b4ee258c5ba49fd5efbae493e4c4b86b336cc33534",
+        "lines": 169
+      },
+      "candidate": {
+        "name": "cloud_admission.py",
+        "blob": "b08737e5a813b2856d17033499ddbce64bb32852",
+        "bytes": 10812,
+        "sha256": "5d6a25cd1eac6d75e7692275e607e88340c2dfff1fabbfec4acb9ce28b72632f",
+        "lines": 180
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_work.py",
+      "hunks": 1,
+      "added": 4,
+      "removed": 0,
+      "parent": {
+        "name": "cloud_work.py",
+        "blob": "deb3f2f2decc8d1cf2667590948daf5dd0fc4a71",
+        "bytes": 14276,
+        "sha256": "68e039b05b86dba7d66357c7b44e7aad82de02f23fc1ebd8dabeb4f30336ba00",
+        "lines": 239
+      },
+      "candidate": {
+        "name": "cloud_work.py",
+        "blob": "51773f24e41a9ca94f38d3343c3bde3a2301a791",
+        "bytes": 14597,
+        "sha256": "0cc5a8567c80e27f140f63947fa90b5042cbde32ac7e8d32a90cfbf0bb5421ad",
+        "lines": 243
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_receive.py",
+      "hunks": 4,
+      "added": 8,
+      "removed": 2,
+      "parent": {
+        "name": "cloud_receive.py",
+        "blob": "854b516587ddef528409ab78601fcac97efa9eb9",
+        "bytes": 14491,
+        "sha256": "9efed454a73501404b94e645566855c87d39ef0f768fffa2681da93f56e3c4e1",
+        "lines": 224
+      },
+      "candidate": {
+        "name": "cloud_receive.py",
+        "blob": "64d96d24813e725ffb8eb021413f3a1847a20270",
+        "bytes": 14995,
+        "sha256": "44c2c3aed3ca5ebba970edef0e139b5c014c5acd05bc0865b036318bbb057a67",
+        "lines": 230
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "run_cloud.py",
+      "hunks": 1,
+      "added": 2,
+      "removed": 2,
+      "parent": {
+        "name": "run_cloud.py",
+        "blob": "5aa2d848b85677d56a6d836cc666c460b36b9c92",
+        "bytes": 76082,
+        "sha256": "01f648932efd7f15cb070d4ee8021b68e63a1e21af0830f168bcad010a8978e8",
+        "lines": 64
+      },
+      "candidate": {
+        "name": "run_cloud.py",
+        "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
+        "bytes": 80517,
+        "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+        "lines": 64
+      },
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "same_science_bundle": {
+    "bytes": 316832,
+    "sha256": "f2ae560b2600dce08ab074010699667d58ac2f45850ff7488b0bde5cdbb4ef81"
+  },
+  "same_science_count": 32,
+  "same_qualification_names": 40,
+  "qualifications_not_run": [
+    "Python routing helpers",
+    "cloud40",
+    "cloud numeric epoch"
+  ],
+  "static_rejection_boundaries": [
+    "stage string is not the provider submit key",
+    "changed account identity rejects",
+    "entry/manifest/input/artifact changes reject",
+    "different task/provision key rejects",
+    "another inspect-key terminal rejects",
+    "unresolved old attempt requires Root refusal"
+  ],
+  "rejection_execution": false
+}
