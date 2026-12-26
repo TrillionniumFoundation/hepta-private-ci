@@ -1,0 +1,67 @@
+hia-asm.v1 hepta.hia.program.v8 exact_bias_lattice
+exports(wsp_bias_word)
+fn pack_q40(q:i64) -> (i64) effects() entry(entry)
+block entry(q:i64)
+  z:i64 = const() {"value":0}
+  leading:i64 = const() {"value":4503599627370496}
+  bias:i64 = const() {"value":1034}
+  signbase:i64 = const() {"value":4611686018427387904}
+  sign:i64 = int.add.wrap(signbase,signbase)
+  neg:bool = compare.lt(q,z)
+  n:i64 = int.sub.wrap(z,q)
+  absolute:i64 = select(neg,n,q)
+  bit:i64 = select(neg,sign,z)
+  iszero:bool = compare.eq(absolute,z)
+  branch iszero zero(z) normalize(absolute,bias,leading,bit)
+block normalize(v:i64,e:i64,h:i64,sgn:i64)
+  ready:bool = compare.ge(v,h)
+  branch ready pack(v,e,h,sgn) scale(v,e,h,sgn)
+block scale(m:i64,p:i64,goal:i64,s:i64)
+  one:i64 = const() {"value":1}
+  dbl:i64 = int.add.wrap(m,m)
+  down:i64 = int.sub.wrap(p,one)
+  jump normalize(dbl,down,goal,s)
+block pack(mant:i64,offset:i64,lane:i64,sbit:i64)
+  exp:i64 = int.mul.wrap(offset,lane)
+  pos:i64 = int.add.wrap(exp,mant)
+  word:i64 = bit.or(pos,sbit)
+  ret(word)
+block zero(result:i64)
+  ret(result)
+end
+fn wsp_bias_word(source:i64,anchor:i64,step:i64,reject:i64) -> (i64) effects() entry(entry)
+block entry(source:i64,anchor:i64,step:i64,reject:i64)
+  zero:i64 = const() {"value":0}
+  last:i64 = const() {"value":31}
+  lower:i64 = const() {"value":-1099511627776}
+  upper:i64 = const() {"value":1099511627776}
+  maxstep:i64 = const() {"value":23552}
+  stride:i64 = const() {"value":16777216}
+  alo:bool = compare.lt(anchor,lower)
+  ahi:bool = compare.gt(anchor,upper)
+  slo:bool = compare.lt(step,zero)
+  shi:bool = compare.gt(step,maxstep)
+  rlo:bool = compare.lt(reject,zero)
+  rhi:bool = compare.gt(reject,last)
+  aerr:bool = bool.or(alo,ahi)
+  serr:bool = bool.or(slo,shi)
+  rerr:bool = bool.or(rlo,rhi)
+  bounds:bool = bool.or(aerr,serr)
+  invalid:bool = bool.or(bounds,rerr)
+  rollback:bool = compare.ne(reject,zero)
+  branch invalid bad() convert(source,anchor,step,stride,rollback)
+block convert(current:i64,parent:i64,steps:i64,delta:i64,restore:bool)
+  change:i64 = int.mul.wrap(steps,delta)
+  edited:i64 = int.sub.wrap(parent,change)
+  oldword:i64 = call(parent) {"function":"pack_q40"}
+  newword:i64 = call(edited) {"function":"pack_q40"}
+  expected:i64 = select(restore,newword,oldword)
+  output:i64 = select(restore,oldword,newword)
+  valid:bool = compare.eq(current,expected)
+  branch valid done(output) bad()
+block bad()
+  failure:i64 = const() {"value":9221120237041090560}
+  ret(failure)
+block done(answer:i64)
+  ret(answer)
+end

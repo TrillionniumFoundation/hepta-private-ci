@@ -1,0 +1,344 @@
+{
+  "adopted": false,
+  "checks": {
+    "independent": {
+      "decoder_only": {
+        "fewer_calls": 1160,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 1.260066506738129e-14
+      },
+      "e6": {
+        "fewer_calls": 0,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 0.0
+      },
+      "full_bias": {
+        "fewer_calls": 1866,
+        "mean_drop": 1302,
+        "more_calls": 0,
+        "worst_mean_gain": -0.8365355822326911,
+        "worst_reward_cdf_excess": 0.43451779111634553
+      },
+      "guarded": {
+        "fewer_calls": 1081,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 1.260066506738129e-14
+      },
+      "static": {
+        "fewer_calls": 170,
+        "mean_drop": 60,
+        "more_calls": 0,
+        "worst_mean_gain": -0.6555286395101085,
+        "worst_reward_cdf_excess": 0.37276431975505425
+      }
+    },
+    "learned": {
+      "decoder_only": {
+        "fewer_calls": 1160,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 5.0257902437386684e-14
+      },
+      "e6": {
+        "fewer_calls": 0,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 0.0
+      },
+      "full_bias": {
+        "fewer_calls": 1866,
+        "mean_drop": 1254,
+        "more_calls": 0,
+        "worst_mean_gain": -0.79002198585455,
+        "worst_reward_cdf_excess": 0.4351296808093344
+      },
+      "guarded": {
+        "fewer_calls": 1081,
+        "mean_drop": 0,
+        "more_calls": 0,
+        "worst_mean_gain": 0.0,
+        "worst_reward_cdf_excess": 5.0257902437386684e-14
+      },
+      "static": {
+        "fewer_calls": 170,
+        "mean_drop": 55,
+        "more_calls": 0,
+        "worst_mean_gain": -0.5581688799240881,
+        "worst_reward_cdf_excess": 0.32408443996204406
+      }
+    }
+  },
+  "events": {
+    "decoder_only": {
+      "both_laws_event": 525,
+      "paired_event_probability_lower_95": 0.11965846556270139
+    },
+    "e6": {
+      "both_laws_event": 0,
+      "paired_event_probability_lower_95": 0.0
+    },
+    "full_bias": {
+      "both_laws_event": 402,
+      "paired_event_probability_lower_95": 0.09059004177274746
+    },
+    "guarded": {
+      "both_laws_event": 492,
+      "paired_event_probability_lower_95": 0.11184210516473159
+    },
+    "static": {
+      "both_laws_event": 43,
+      "paired_event_probability_lower_95": 0.008019670618013557
+    }
+  },
+  "fit": [
+    717461095,
+    1024
+  ],
+  "full_bias": {
+    "actual_increase": 0,
+    "changed_continuation": 0,
+    "outside_cap": 0,
+    "parent_terminal": 12430,
+    "proxy_mismatch": 0,
+    "safe": 3579,
+    "safe_switched": 3301,
+    "states": 26983,
+    "terminal_changed": 0,
+    "unsafe": 10974,
+    "unsafe_changed": 10199,
+    "violation": 10199,
+    "worlds": 4096,
+    "worlds_with_safe_switch": 1294,
+    "worlds_with_violation": 1542
+  },
+  "guard_sha256": "f35f47bdecad65bb6a4527669503d0fa047e2c342858d63200cc0e8fe3ad9ec2",
+  "metrics": {
+    "independent": {
+      "decoder_only": {
+        "J": -0.2481094355266209,
+        "calls": 2.903545624255763,
+        "delta": {
+          "J": 0.010445123709034443,
+          "calls": -0.341454875334418,
+          "mean": 0.004666880121727238,
+          "pooled_CVaR95": -0.009454779335851926
+        },
+        "mean": 0.07660244347223628,
+        "pooled_CVaR95": 1.1827056910251983
+      },
+      "e6": {
+        "J": -0.25855455923565535,
+        "calls": 3.245000499590181,
+        "delta": {
+          "J": 0.0,
+          "calls": 0.0,
+          "mean": 0.0,
+          "pooled_CVaR95": 0.0
+        },
+        "mean": 0.07193556335050905,
+        "pooled_CVaR95": 1.1921604703610502
+      },
+      "full_bias": {
+        "J": -0.2626960398759206,
+        "calls": 1.081705946373004,
+        "delta": {
+          "J": -0.00414148064026526,
+          "calls": -2.1632945532171766,
+          "mean": -0.07141695035243838,
+          "pooled_CVaR95": -0.18257009672000546
+        },
+        "mean": 0.0005186129980706683,
+        "pooled_CVaR95": 1.0095903736410448
+      },
+      "guarded": {
+        "J": -0.24906806686256197,
+        "calls": 2.9207537726496025,
+        "delta": {
+          "J": 0.009486492373093375,
+          "calls": -0.32424672694057843,
+          "mean": 0.004281742661012833,
+          "pooled_CVaR95": -0.007849129770698848
+        },
+        "mean": 0.07621730601152188,
+        "pooled_CVaR95": 1.1843113405903514
+      },
+      "static": {
+        "J": -0.2590959807593292,
+        "calls": 3.1933424093290985,
+        "delta": {
+          "J": -0.0005414215236738684,
+          "calls": -0.05165809026108237,
+          "mean": -0.0013927858720423625,
+          "pooled_CVaR95": -0.0013391337830306327
+        },
+        "mean": 0.07054277747846668,
+        "pooled_CVaR95": 1.1908213365780196
+      }
+    },
+    "learned": {
+      "decoder_only": {
+        "J": -0.139370716313232,
+        "calls": 2.9041848137981106,
+        "delta": {
+          "J": 0.010332251187623459,
+          "calls": -0.3427415246216583,
+          "mean": 0.004693413461705154,
+          "pooled_CVaR95": -0.008845689918806965
+        },
+        "mean": 0.18473987789945218,
+        "pooled_CVaR95": 1.1802749842988123
+      },
+      "e6": {
+        "J": -0.14970296750085546,
+        "calls": 3.246926338419769,
+        "delta": {
+          "J": 0.0,
+          "calls": 0.0,
+          "mean": 0.0,
+          "pooled_CVaR95": 0.0
+        },
+        "mean": 0.18004646443774702,
+        "pooled_CVaR95": 1.1891206742176192
+      },
+      "full_bias": {
+        "J": -0.1415254339124107,
+        "calls": 1.0817005812952862,
+        "delta": {
+          "J": 0.008177533588444752,
+          "calls": -2.1652257571244826,
+          "mean": -0.05846732863531501,
+          "pooled_CVaR95": -0.1799704186100597
+        },
+        "mean": 0.12157913580243201,
+        "pooled_CVaR95": 1.0091502556075596
+      },
+      "guarded": {
+        "J": -0.14031071557128078,
+        "calls": 2.9213594956586815,
+        "delta": {
+          "J": 0.009392251929574685,
+          "calls": -0.3255668427610874,
+          "mean": 0.004309155099957385,
+          "pooled_CVaR95": -0.007309713608025792
+        },
+        "mean": 0.1843556195377044,
+        "pooled_CVaR95": 1.1818109606095935
+      },
+      "static": {
+        "J": -0.1499023323836164,
+        "calls": 3.194916724376669,
+        "delta": {
+          "J": -0.00019936488276092734,
+          "calls": -0.052009614043099894,
+          "mean": -0.0010558052195055179,
+          "pooled_CVaR95": -0.0013453767852542597
+        },
+        "mean": 0.1789906592182415,
+        "pooled_CVaR95": 1.187775297432365
+      }
+    }
+  },
+  "optimization": {
+    "box_radius": 0.05154913116564294,
+    "eps": 5.960464477539063e-08,
+    "hidden_coefficients": 48,
+    "iterations": 39,
+    "max_constraint_residual": 6.245004513516506e-17,
+    "norm_all_rows": 0.1332333288618655,
+    "objective": 107.59897218688506,
+    "protected": 2672,
+    "reduction_range": [
+      5.9604644710338495e-08,
+      0.018072515833501644
+    ],
+    "rows": 6491,
+    "safe": 805,
+    "status": "optimal_surrogate",
+    "vector_sha256": "e5116e53dbcd68f0ecfa1ac53af042fc7bf03743c55e7c2adbd16d0d71c3efc6"
+  },
+  "plan_sha256": "765bee43d6fdbd4eae522bf74330da017bfca3df51c4e4470564c55986ccfea8",
+  "protocol_sha256": "13e7712dae0b15cfe7cea9bfb671a9d39cfb6ddbd113a5ad17d900481753020c",
+  "receipt": {
+    "actual_norm_squared": "94381142214744880958071595033658969/5316911983139663491615228241121378304",
+    "base": {
+      "bytes": 172222,
+      "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+    },
+    "changed_saved_coordinates": 147,
+    "editable_coordinates": 147,
+    "edited": {
+      "bytes": 162017,
+      "sha256": "b183d074347924e20dac3a5d7a1b8cd1eb3733691734d4ffc2cc14d2a63eb640"
+    },
+    "evaluation_required": "original Actor on saved checkpoint; residual output shortcut is not the evaluation contract",
+    "mode": "existing_parameter_edit",
+    "parameter_arithmetic": "componentwise binary64 add for nonzero requests; zero requests preserve words; exact saved-word budget",
+    "protected_network_words": {
+      "bytes": 33416,
+      "sha256": "7b22a174296a16fd75843724be62ad4dea83dcad1e11320713e7b9320090efdd"
+    },
+    "protected_semantics": {
+      "bytes": 380711,
+      "sha256": "314aa7f7debaba4e5fd26f4e87a989bd3224cbef857da507e4fb5ba85a6efab0"
+    },
+    "radius_squared": "25/64",
+    "requested_norm_squared": "377524568858979556694886549794923725/21267647932558653966460912964485513216"
+  },
+  "restored": true,
+  "smoke": false,
+  "source_sha256": "1366bf68e32c8c10008ed7754f39a358b66f95c16dfeb0322556211b542fb4a4",
+  "static": {
+    "actual_increase": 239,
+    "changed_continuation": 0,
+    "outside_cap": 239,
+    "parent_terminal": 12430,
+    "proxy_mismatch": 0,
+    "safe": 3579,
+    "safe_switched": 120,
+    "states": 26983,
+    "terminal_changed": 0,
+    "unsafe": 10974,
+    "unsafe_changed": 80,
+    "violation": 80,
+    "visited_bad_worlds": 73,
+    "visited_safe_switch": 117,
+    "visited_violation": 73,
+    "worlds": 4096,
+    "worlds_with_safe_switch": 115,
+    "worlds_with_violation": 73
+  },
+  "test": [
+    388209461,
+    4096
+  ],
+  "train": {
+    "actual_increase": 0,
+    "changed_continuation": 0,
+    "outside_cap": 0,
+    "parent_terminal": 3014,
+    "proxy_mismatch": 0,
+    "safe": 805,
+    "safe_switched": 21,
+    "states": 6491,
+    "terminal_changed": 0,
+    "unsafe": 2672,
+    "unsafe_changed": 0,
+    "violation": 0,
+    "worlds": 1024,
+    "worlds_with_safe_switch": 20,
+    "worlds_with_violation": 0
+  },
+  "versions": [
+    "3.12.16",
+    "2.3.5",
+    "1.17.0"
+  ]
+}
