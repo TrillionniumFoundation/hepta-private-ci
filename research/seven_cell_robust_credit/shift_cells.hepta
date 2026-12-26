@@ -1,0 +1,40 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_shift
+exports(shift_pick)
+fn shift_pick(many:u64,count:u64,numer:u64,denom:u64,margin:u64) -> (u64) effects(trap) entry(entry)
+block entry(many:u64,count:u64,numer:u64,denom:u64,margin:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  full:u64 = const() {"value":64}
+  limit:u64 = const() {"value":4294967295}
+  a:bool = compare.le(many,count)
+  b:bool = compare.le(count,full)
+  c:bool = compare.le(numer,denom)
+  d:bool = compare.le(denom,limit)
+  e:bool = compare.gt(denom,zero)
+  f:bool = compare.le(margin,one)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  mid:bool = bool.and(ab,cd)
+  valid:bool = bool.and(mid,ef)
+  branch valid pick(many,count,numer,denom,margin) refuse()
+block pick(m:u64,n:u64,x:u64,y:u64,p:u64)
+  eight:u64 = const() {"value":8}
+  warm:u64 = const() {"value":16}
+  times:u64 = int.mul.checked(m,eight)
+  offset:u64 = int.mul.checked(n,p)
+  adj:u64 = int.add.checked(times,offset)
+  left:u64 = int.mul.checked(adj,y)
+  slots:u64 = int.mul.checked(n,eight)
+  right:u64 = int.mul.checked(slots,x)
+  ready:bool = compare.ge(n,warm)
+  lower:bool = compare.lt(left,right)
+  take:bool = bool.and(ready,lower)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  result:u64 = select(take,yes,no)
+  ret(result)
+block refuse()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
