@@ -1,0 +1,183 @@
+--- a/run_saved_dynamic.py
++++ b/run_saved_joint_v2.py
+@@ -1,6 +1,6 @@
++"""Saved-only joint-Q52 V2: original Reader/writer and NumPy Epoch.
++Eight finite pure checks; suffix128/root64/internal64; CAL128 only after internal pass.
++No model/head prediction, child Owner, UJI/test, exp/log or automatic retry.
+-"""Saved-only two-stage PEN training H; original Reader/writer and NumPy Epoch.
+-Eight frozen pure checks, B256 three ridge solves, cal128 and four fixed saved references.
+-No PEN forward, child Owner, HEADS refit, UJI/test-shard read, exp/log or automatic retry.
+ """
+ from pathlib import Path
+ from hashlib import sha256
+@@ -12,9 +12,9 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
++SOURCE = ROOT / "dynamic_joint_source_v2"
++OUTPUT = ROOT / "dynamic_joint_run_v2"
++AUTHORITY = ROOT / "AUTH_dynamic_joint_v2.json"
+-SOURCE = ROOT / "dynamic_saved_source_v1"
+-OUTPUT = ROOT / "dynamic_saved_run_v1"
+-AUTHORITY = ROOT / "AUTH_dynamic_saved_v1.json"
+ START = time.monotonic()
+ LIMITS = dict(H_seconds=600, work_seconds=480, final_seconds=540,
+               memory_bytes=536870912, cpu_percent=100)
+@@ -23,13 +23,15 @@
+     "bootstrap.py", "byte_inputs.py", "recovered_runtime.py", "pen_numpy_epoch.py",
+     "pen_pair_data.py", "pen_pair_transport.py", "pen_pair_critic.py", "pen_pair_verify.py",
+     "pen_constrained_backoff.py", "pen_backoff_saved_inputs.py", "pen_stop_readout.py",
++    "pen_dynamic_two_stage.py", "pen_dynamic_joint_v2.py", "pen_dynamic_joint_checks_v2.py",
++    "pen_joint_saved_v2.py", "run_saved_joint_v2.py", "PREREG_JOINT_V2.json",
++    "ALLOWED_PROJECTION.json", "INPUTS.json", "HEADS_BINDING.json",
+-    "pen_dynamic_two_stage.py", "pen_dynamic_two_stage_checks.py", "pen_dynamic_saved.py",
+-    "run_saved_dynamic.py", "DYNAMIC_CONTRACT.json", "INPUTS.json", "HEADS_BINDING.json",
+     "RECONCILIATION_ACCEPTED.json", "RUNTIME_BINDING.json", "EXECUTION_PLAN.json"}
+ OUTPUT_CAPS = {"QUALIFICATION.json":65536, "FAMILY.json":16384, "PROJECTION.json":131072,
++    "J_STAGE64.bin":18152, "J_STAGE46.bin":18152, "J_STAGE44.bin":18152, "JOINT_DYNAMIC.bin":54112,
++    "FIT.json":4194304, "INTERNAL_VALIDATION.json":524288,
++    "CALIBRATION.json":2097152, "ADOPTION.json":65536,
++    "RESULT.json":12*1048576, "MANIFEST.json":65536}
+-    "STAGE64.bin":14552, "STAGE46.bin":14552, "STAGE44.bin":14552, "DYNAMIC.bin":43312,
+-    "FIT.json":4194304, "CALIBRATION.json":2097152, "ADOPTION.json":65536,
+-    "SAVED_PARITY.json":262144, "RESULT.json":12*1048576, "MANIFEST.json":65536}
+ READ_BYTES, READ_CALLS, READ_OPENS = 128*1048576, 4096, 192
+ WRITE_BYTES, WRITE_CALLS = 32*1048576, 16
+ BOOT = dict(reads=0, requested_bytes=0, returned_bytes=0)
+@@ -78,7 +80,7 @@
+          and sys.argv[3]=="--authority-sha256","fixed_dynamic_saved_arguments")
+     work,final=START+LIMITS["work_seconds"],START+LIMITS["final_seconds"]
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==sys.flags.dont_write_bytecode==1
++         and Path(__file__).resolve()==SOURCE/"run_saved_joint_v2.py"
+-         and Path(__file__).resolve()==SOURCE/"run_saved_dynamic.py"
+          and ROOT.resolve(strict=True)==ROOT and SOURCE.resolve(strict=True)==SOURCE
+          and not os.path.lexists(OUTPUT) and sys.pycache_prefix==str(OUTPUT/"pycache"),
+          "fixed_isolated_new_source_and_output")
+@@ -88,13 +90,13 @@
+          "Root_exact_freeze_and_AUTH_bytes")
+     freeze,auth=loads(freeze_raw),loads(auth_raw)
+     need(type(freeze) is dict and set(freeze)=={"schema","source_root","files"}
++         and freeze["schema"]=="hepta.pen-dynamic.joint-saved-execution-freeze.v2"
+-         and freeze["schema"]=="hepta.pen-dynamic.saved-execution-freeze.v1"
+          and freeze["source_root"]==str(SOURCE) and set(freeze["files"])==SOURCE_NAMES
+          and {p.name for p in SOURCE.iterdir()}==SOURCE_NAMES|{"SOURCE_FREEZE.json"},
+          "entire_fixed_flat_source_set")
+     need(set(auth)=={"schema","approved","source_publication","source_freeze","source_root",
+                     "output_root","limits","runtime","reconciliation","input_spec","heads_binding"}
++         and auth["schema"]=="hepta.pen-dynamic.joint-saved-authority.v2"
+-         and auth["schema"]=="hepta.pen-dynamic.saved-authority.v1"
+          and auth["approved"] is True and auth["source_freeze"]==pin(freeze_raw)
+          and auth["source_root"]==str(SOURCE) and auth["output_root"]==str(OUTPUT)
+          and auth["limits"]==LIMITS and type(auth["source_publication"]) is str
+@@ -107,7 +109,7 @@
+     bio=importlib.import_module("byte_inputs")
+     need(Path(bio.__file__).resolve()==SOURCE/"byte_inputs.py","frozen_reader_origin")
+     bio.READ_CAP,bio.READ_CALL_CAP,bio.WRITE_CAP=READ_BYTES,READ_CALLS,WRITE_BYTES
++    record=dict(schema="hepta.pen-dynamic.joint-saved-execution-result.v2",execution_passed=False,
+-    record=dict(schema="hepta.pen-dynamic.saved-execution-result.v1",execution_passed=False,
+         first_error=None,cleanup_errors=[],qualification={},consumer_work={},consumer=None,
+         entry=dict(source_freeze=pin(freeze_raw),authority=pin(auth_raw),
+             source_publication=auth["source_publication"],bootstrap_IO=BOOT),
+@@ -177,7 +179,7 @@
+         accepted=loads(source_raw["RECONCILIATION_ACCEPTED.json"])
+         binding=loads(source_raw["RUNTIME_BINDING.json"])
+         heads_binding=loads(source_raw["HEADS_BINDING.json"])
++        need(plan["schema"]=="hepta.pen-dynamic.joint-saved-execution-plan.v2"
+-        need(plan["schema"]=="hepta.pen-dynamic.saved-execution-plan.v1"
+              and plan["source_root"]==str(SOURCE) and plan["output_root"]==str(OUTPUT)
+              and plan["limits"]==LIMITS and set(plan["source_names"])==SOURCE_NAMES
+              and plan["code_bindings"]=={n:freeze["files"][n] for n in SOURCE_NAMES if n.endswith(".py")}
+@@ -225,30 +227,40 @@
+         import tokenize
+         import traceback
+         import unittest
++        import pen_dynamic_joint_checks_v2 as cases
++        import pen_dynamic_joint_v2 as dynamic_core
++        import pen_joint_saved_v2 as consumer
+-        import pen_dynamic_two_stage_checks as cases
+-        import pen_dynamic_two_stage as dynamic_core
+-        import pen_dynamic_saved as consumer
+         from pen_constrained_backoff import canonical as canon
+         for name in plan["loaded_local_modules"]:
+             need(Path(sys.modules[name].__file__).resolve()==SOURCE/(name+".py"),
+                  "frozen_actual_module_path:"+name)
++        need(pin(source_raw["PREREG_JOINT_V2.json"])==plan["dynamic_contract"] and
+-        from pen_backoff_saved_inputs import ROOTS, CAPS
+-        need(pin(source_raw["DYNAMIC_CONTRACT.json"])==plan["dynamic_contract"] and
+              plan["dynamic_contract"]["sha256"]==dynamic_core.CONTRACT_SHA and
+              all(OUTPUT_CAPS[n]==cap for n,cap in consumer.OUTPUT_CAPS.items()),
+              "frozen_dynamic_family_and_output_contract")
++        expected_names=set(consumer.PARENT_PINS)|{f"science/teacher_{k:02}.jsonl" for k in range(6,16)}
++        need(inputs["schema"]=="hepta.pen-dynamic.joint-inputs.v2"
++             and inputs["roots"]==dict(parent=str(ROOT/"dynamic_saved_run_v1"),
++                                     science=str(ROOT/"science_numpy_v1"))
++             and set(inputs["pins"])==expected_names and inputs["caps"]==
++                 {n:p["bytes"] for n,p in inputs["pins"].items()}
++             and inputs["allowed_projection"]==pin(source_raw["ALLOWED_PROJECTION.json"])
++             and inputs["allowed_projection"]==consumer.PROJECTION_PIN
++             and inputs["parent_actual"]["publication"]=="302516f78b3cc9cb4deabade12fa734b3e8a6047"
++             and inputs["parent_actual"]["calibration_adopted"] is False,
++             "fixed13_saved_inputs_and_allowed_label_projection")
+-        need(inputs["roots"]==ROOTS and set(inputs["pins"])==set(CAPS)
+-             and inputs["caps"]==CAPS and inputs["reconciliation_accepted"]==accepted,
+-             "original_37_pin_reader_path_projection")
+         runtime.settings("before",np)
+         runtime.snapshot("before")
+         phase="eight_frozen_dynamic_cases"
+         record["qualification"]=dict(started=True,returned=False,passed=False,result=None)
+         checkpoint();qualification=cases.run_checks();checkpoint()
+         record["qualification"].update(returned=True,result=qualification)
++        need(qualification["passed"] is True and qualification["cases"]==plan["pure_case_names"]
++             and len(qualification["cases"])==8 and qualification["checks"]==45
++             and qualification["work"]==dict(projection_calls=15,projection_returns=9,decision_calls=3)
++             and qualification["fits"]==qualification["model_calls"]==
++                 qualification["head_calls"]==qualification["exp_calls"]==qualification["log_calls"]==0,
++             "all_eight_fixed_joint_cases")
+-        need(qualification["case_count"]==8 and qualification["passed"]==plan["pure_case_names"]
+-             and qualification["fit_calls"]==qualification["new_model_calls"]==
+-                 qualification["Owner_calls"]==0,"all_eight_fixed_dynamic_cases")
+         record["qualification"]["passed"]=True
+         save("QUALIFICATION.json",canon(record["qualification"]),work)
+         phase="permanently_frozen_HEADS"
+@@ -263,9 +275,9 @@
+         head_inputs.append(head_obs);record["head_inputs_before"]=head_inputs
+         def read_saved(name,expected,cap):
+             part,member=name.split("/",1)
++            need(name in inputs["pins"] and expected==inputs["pins"][name] and cap==inputs["caps"][name],
+-            need(name in CAPS and expected==inputs["pins"][name] and cap==CAPS[name],
+                  "only_fixed_logical_input_callback")
++            raw,observed=read(Path(inputs["roots"][part])/member,expected,cap,work,purpose="saved_input_before")
+-            raw,observed=read(Path(ROOTS[part])/member,expected,cap,work,purpose="saved_input_before")
+             visited.append(dict(name=name,**observed))
+             record["saved_inputs_before"]=visited
+             return raw,observed
+@@ -274,8 +286,8 @@
+             need(name in consumer.OUTPUT_CAPS and cap==consumer.OUTPUT_CAPS[name],
+                  "only_fixed_dynamic_output_callback")
+             return save(name,raw,work)
++        consumer.run_saved_joint(read_saved,write_candidate,head_raw=head_raw,
++            input_pins=inputs["pins"],allowed_projection_raw=source_raw["ALLOWED_PROJECTION.json"],
+-        consumer.run_saved_dynamic(read_saved,write_candidate,head_raw=head_raw,
+-            input_pins=inputs["pins"],accepted_reconciliation=accepted,
+             checkpoint=checkpoint,work=consumer_work)
+         need(consumer_work["completed"] is True,"saved_consumer_returned_complete")
+     except BaseException as exc:
+@@ -358,7 +370,8 @@
+         and record["qualification"].get("passed") is True and consumer_work.get("completed") is True
+         and runtime is not None and runtime.obs["snapshots"].get("after",{}).get("complete") is True
+         and record["head_inputs_after"]==record["head_inputs_before"]
++        and len(record["output_after"])==1+len(consumer_work.get("writes",[]))
++        and all(r["returned"] for r in consumer_work.get("writes",[]))
+-        and len(record["output_after"])==11
+         and record["candidate_fit_attempts"]==record["candidate_fit_returns"]==3)
+     record["execution_passed"]=successful
+     record["byte_IO_before_result"]=snapshot(bio.IO)
+@@ -374,7 +387,7 @@
+         complete={r["name"]:dict(r["pin"]) for r in record["outputs"]["attempts"] if r["complete"]}
+         names={p.name for p in OUTPUT.iterdir()}
+         need(names=={r["name"] for r in record["outputs"]["attempts"]},"only_fixed_attempted_outputs")
++        manifest=dict(schema="hepta.pen-dynamic.joint-saved-execution-manifest.v2",files=complete,
+-        manifest=dict(schema="hepta.pen-dynamic.saved-execution-manifest.v1",files=complete,
+             execution_passed=successful,original_H_exit_code=1,original_quality_passed=False,
+             consumer_status=None if record["consumer"] is None else record["consumer"]["status"],
+             UJI_evaluation=None if record["consumer"] is None else
