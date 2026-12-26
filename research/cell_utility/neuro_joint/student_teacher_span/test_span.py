@@ -39,3 +39,8 @@ class TestSpan(unittest.TestCase):
         self.assertEqual(r.bound((0,limit),(2,1)),0)
         self.assertEqual(r.winner([10,10,3]),0)
         self.assertEqual(b.contrasts([(1,0),(0,1)]),((-1,1),))
+
+    def test_raw_head(self):
+        zero=(0,)*85
+        lock={"models":{"empty":{"model":r.root(zero)}}}
+        self.assertEqual(r.raw_weights({},"empty",lock),zero)

@@ -37,7 +37,7 @@ def source_rows(parts):
 
 def raw_weights(parts,name,lock):
     examples=[ep for rows in parts.values() for ep in rows]
-    model=t.head(t.moments(examples))
+    model=t.t.head(t.t.moments(examples))
     check(root(model)==lock["models"][name]["model"])
     return model
 
