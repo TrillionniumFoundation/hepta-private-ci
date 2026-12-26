@@ -290,3 +290,27 @@ def selected_metrics(model, inputs, target, label, counts, words, *, work,
         need(len(work["linear_events"]) == 25
              and work["linear_attempted_mac"] == work["linear_returned_mac"] == plan_mac
              and work["moment_exp_attempted_elements"] == work["moment_exp_returned_elements"]
+             == sum(index.numel() for index, _, _ in selected), "complete_forward_ledger")
+        quality = _metric(work, "sum_quality", 4 * batch,
+                          lambda: torch.stack(quality_parts, -1).sum(-1))
+        pixel = _metric(work, "sum_pixel", 4 * batch,
+                        lambda: torch.stack(pixel_parts, -1).sum(-1))
+        cost = _metric(work, "sum_cost", 4 * batch,
+                       lambda: torch.stack(cost_parts, -1).sum(-1))
+        negative_quality = _metric(work, "negative_quality", batch, lambda: -quality)
+        scaled_cost = _metric(work, "normalized_physical_cost", batch, lambda: cost / BUDGET)
+        table = torch.stack((moment, negative_quality, pixel, scaled_cost), -1)
+        expected = 263 * sum(index.numel() for index, _, _ in selected) + 969 * batch
+        need(bool(torch.isfinite(table).all()) and len(work["metric_events"]) == 80
+             and work["metric_scalar_attempted"] == work["metric_scalar_returned"] == expected,
+             "complete_selected_metric_ledger")
+        work["completed"] = True
+        return dict(schema="hepta.selected-leaf.four-metric-estimate.v1",
+                    estimated_moment=moment, loss=moment.mean(), strata=strata,
+                    metrics=table, quality=quality, pixel=pixel, macs=cost,
+                    metric_order=["moment_eta5", "negative_quality", "pixel", "mac_over_18000"])
+
+    except BaseException as error:
+        if work["first_error"] is None:
+            work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        raise
