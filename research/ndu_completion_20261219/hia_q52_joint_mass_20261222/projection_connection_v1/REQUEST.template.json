@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.q52-connect.request-template.v1",
+  "dispatch_allowed": false,
+  "tool": "h.process_start",
+  "fixed_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/source_v1/q52_start.py",
+      "b67bc53a0bce9af5764270fce1db15f30d6be1089753ed50540692d36c976caa",
+      "<ROOT_APPROVED_AUTH_SHA256>"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/source_v1",
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "",
+      "LD_PRELOAD": ""
+    },
+    "stdin": "",
+    "timeout_seconds": 300,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 0,
+    "idempotency_key": "ndu-q52-projection-hia-connection-282018167c22-v1"
+  },
+  "Root_only_binding": {
+    "approved_AUTH": {
+      "path": "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/AUTH_v1.json",
+      "blob": null,
+      "bytes": null,
+      "sha256": null
+    },
+    "source_publication": null,
+    "materialization": null
+  },
+  "binding_rule": "Root preserves every fixed request field and substitutes only args[7] after source publication, full review of the exact limited HIA/ELF bridge, and create-only materialization. Retain the exact request before one logical H. No adapter/projection/ELF result is prefilled.",
+  "actual": null
+}

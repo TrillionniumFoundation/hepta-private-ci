@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.q52-connect.author-static-checks.v1",
+  "scope": "Author source/identity/diff/data-format review only; not an independent peer, compiler, candidate API execution or actual qualification.",
+  "checks": [
+    {
+      "name": "fixed_source_count",
+      "passed": true,
+      "observed": 30
+    },
+    {
+      "name": "eight_python_files",
+      "passed": true,
+      "observed": [
+        "build_profile.py",
+        "byte_inputs.py",
+        "connection_checks.py",
+        "owned_command.py",
+        "q52_disk.py",
+        "q52_start.py",
+        "run_q52_connection.py",
+        "worker_checks.py"
+      ]
+    },
+    {
+      "name": "no_projection_call_in_new_harness_or_FFI",
+      "passed": true
+    },
+    {
+      "name": "24_literal_original_receipt_cases",
+      "passed": true
+    },
+    {
+      "name": "adapter_forbid_unsafe_preserved",
+      "passed": true
+    },
+    {
+      "name": "original_projector_types_and_functions_unchanged",
+      "passed": true
+    },
+    {
+      "name": "all_six_parent_deltas_forward_reverse_exact",
+      "passed": true,
+      "hunks": 22,
+      "added": 810,
+      "removed": 458
+    },
+    {
+      "name": "actual_ELF_whole_SHA",
+      "passed": true
+    },
