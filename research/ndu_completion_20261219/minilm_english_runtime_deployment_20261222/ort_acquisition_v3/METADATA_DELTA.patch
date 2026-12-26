@@ -1,0 +1,175 @@
+--- a/AUTH.template.json
++++ b/AUTH.template.json
+@@ -1,11 +1,11 @@
+ {
+-  "schema": "hepta.minilm.ort-prefix-acquisition-authority.v1",
++  "schema": "hepta.minilm.ort-segmented-acquisition-authority.v1",
+   "approved": false,
+-  "source": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1",
+-  "output": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/run_v1",
++  "source": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/source_v1",
++  "output": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/run_v1",
+   "source_freeze": {
+-    "bytes": 1188,
+-    "sha256": "ffbda3f71c38353e183fdbf8a02732b3880ecd70342b94d8013c415466e96c7e"
++    "bytes": 1288,
++    "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
+   },
+   "limits": {
+     "host_seconds": 1080,
+@@ -19,19 +19,21 @@
+     "parent_read_bytes": 268435456,
+     "parent_read_calls": 4096,
+     "parent_write_bytes": 16777216,
+-    "child_source_and_prefix_read_bytes": 8388608,
+-    "network_body_bytes": 17097532,
++    "child_source_and_prefix_read_bytes": 16777216,
++    "network_body_bytes": 12116819,
+     "child_wheel_write_bytes": 17097531,
+     "new_root_disk_bytes": 67108864,
+     "free_reserve_bytes": 2147483648,
+     "stdout_bytes": 65536,
+     "stderr_bytes": 1048576,
+     "owner_attempts": 1,
+-    "HTTP_requests": 1,
++    "HTTP_requests": 24,
+     "redirects": 0,
+     "retries": 0,
+     "installations": 0,
+-    "numeric_forwards": 0
++    "numeric_forwards": 0,
++    "segment_bytes": 524288,
++    "segment_seconds": 60
+   },
+   "original_failure": {
+     "accepted_by_Root": false,
+@@ -61,5 +63,45 @@
+       "sha256": "7770b6ef96b5609bc968b50012c711853b8c15ae6182a69599bc887c0a7aa81a"
+     }
+   },
+-  "actual_acquisition": null
++  "actual_acquisition": null,
++  "resume_failure": {
++    "accepted_by_Root": false,
++    "publication": "571968ddaee8d1c770d7763d241e10a7e7ed0ab0",
++    "H": {
++      "job_id": "1a2b2848821-d253-2fa6f",
++      "request_digest": "e63cad40b9ae7ec9dd2818b040cd91c1dac12c2fb26681d3d677c2eba8a01d41",
++      "exit_code": 1,
++      "complete": true,
++      "durable": true,
++      "terminal": true
++    },
++    "manifest_pin": {
++      "bytes": 1503,
++      "sha256": "07d2d20ae736b7629989a63b97651d2f54b8cc498aa6831e39aa6044e6c9221e"
++    },
++    "result_pin": {
++      "bytes": 33911,
++      "sha256": "2fbf04728dfabf0b3440bb14517dfd554be37f4b393b59efda0b2ba4b962117e"
++    },
++    "receipt_pin": {
++      "bytes": 5979,
++      "sha256": "1ccaa968d293dfa3b21bf341ee7e9d03d06c4870683c8c4f339fe37846740dae"
++    },
++    "job_pin": {
++      "bytes": 1728,
++      "sha256": "d6d8b332e7ea5e8297c97e024deba78da4740c64cabc5a007c392e483b5d1581"
++    },
++    "stdout_pin": {
++      "bytes": 4665,
++      "sha256": "e3b6e03a446e7b686ab3ef03673a1e88651ccb36484a29895e7859d2e08d9d83"
++    },
++    "Root_review": {
++      "name": "ROOT_REVIEW.json",
++      "blob": "7627f3ad125f5260b4e79e2c61e1f853190f8d15",
++      "bytes": 5873,
++      "sha256": "863f7c55c9e4a30e784a00170bf36bad528855fabfafc8f419ce1b1deebb4252",
++      "ref": "571968ddaee8d1c770d7763d241e10a7e7ed0ab0",
++      "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/ort_acquisition_v2/actual_failure/ROOT_REVIEW.json"
++    }
++  }
+ }
+--- a/REQUEST.template.json
++++ b/REQUEST.template.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "hepta.minilm.ort-acquisition-request.template.v1",
++  "schema": "hepta.minilm.ort-segmented-request.template.v1",
+   "dispatch_ready": false,
+   "source_freeze": {
+-    "bytes": 1188,
+-    "sha256": "ffbda3f71c38353e183fdbf8a02732b3880ecd70342b94d8013c415466e96c7e"
++    "bytes": 1288,
++    "sha256": "0096d18273a4a09130b7151f349854d5e04c5e66f2b6fedd6e38baec24ae4137"
+   },
+   "approved_AUTH_pin": null,
+   "actual_H": null,
+@@ -14,15 +14,15 @@
+       "-I",
+       "-S",
+       "-B",
+-      "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1/run_ort_acquire.py",
++      "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/source_v1/run_ort_acquire.py",
+       "--auth-sha256",
+       "{APPROVED_AUTH_SHA256}"
+     ],
+-    "cwd": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1",
++    "cwd": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/source_v1",
+     "timeout_seconds": 1080,
+     "memory_max_bytes": 268435456,
+     "cpu_quota_percent": 100,
+-    "idempotency_key": "ndu-minilm-ort-prefix-acquire-282018167c22-v2"
++    "idempotency_key": "ndu-minilm-ort-segment-acquire-282018167c22-v3"
+   },
+   "launch_rule": "Root only; one new acquisition identity. Unknown launch reconciles only the same original typed request; never replay a terminal result or issue a replacement key automatically."
+ }
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -1,66 +1,13 @@
+ {
+-  "schema": "hepta.minilm.single-ORT-acquisition-plan.v1",
+-  "status": "source_only_Root_review_required",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1",
+-  "output": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/run_v1",
+-  "wheelhouse": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/wheelhouse_v1",
+-  "auth": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/transport_v1/AUTH.acquire.json",
++  "schema": "hepta.minilm.ort-segmented-plan.v1",
++  "status": "source_only_Root_approval_required",
++  "source": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/source_v1",
++  "output": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/run_v1",
++  "wheelhouse": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/wheelhouse_v1",
++  "auth": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3/transport_v1/AUTH.acquire.json",
+   "source_freeze": {
+-    "bytes": 1188,
+-    "sha256": "ffbda3f71c38353e183fdbf8a02732b3880ecd70342b94d8013c415466e96c7e"
+-  },
+-  "stages": [
+-    {
+-      "name": "admit",
+-      "operations": [
+-        "Read exact new source/Auth/freeze before imports; verify unchanged original Owner7 runtime 15 objects.",
+-        "Consume old failed H1, complete seven-member original manifest, raw RESULT/job/receipt, full original source bytes, and exact stable 1,572,864-byte prefix.",
+-        "Reject any changed prior member, missing old file, symlink, nonordinary prefix, unclosed prior Owner or changed original prefix metadata."
+-      ]
+-    },
+-    {
+-      "name": "copy",
+-      "operations": [
+-        "Create new output/wheelhouse once. Copy old prefix into a distinct .prefix file; full hash/readback and metadata binding.",
+-        "Leave original path and every old output/source byte untouched."
+-      ]
+-    },
+-    {
+-      "name": "network",
+-      "operations": [
+-        "One original Owner7 child; one GET with Range: bytes=1572864- and Accept-Encoding: identity.",
+-        "Use the exact previously resolved files.pythonhosted.org URL; no proxy, redirect, HEAD, retry or alternate source.",
+-        "206 must state bytes 1572864-17097530/17097531; seed the newly created wheel from the new copy and append exactly 15,524,667 response bytes.",
+-        "200 must have no Content-Range; write an entirely fresh 17,097,531-byte wheel, retain copied prefix separately.",
+-        "All other status/header/length/hash outcomes fail; retain whatever exact new prefix was written."
+-      ]
+-    },
+-    {
+-      "name": "close_and_admit",
+-      "operations": [
