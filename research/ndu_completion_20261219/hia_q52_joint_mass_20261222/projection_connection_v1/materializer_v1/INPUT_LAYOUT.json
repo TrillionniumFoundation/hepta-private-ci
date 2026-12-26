@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.q52-connect.materializer-input-layout.v1",
+  "original_bundle": {
+    "blob_sha": "e9f45a13dcc94e815361fb6adb3bba7a5ceac0e3",
+    "bytes": 1007743,
+    "sha256": "1368c782943ec7f6f5407906de05280d2a37f687c131241039eabc2c8a91e53e"
+  },
+  "bundle_encoding": "Use the original 1007743 UTF8 bytes as a JSON object value, including its final LF. Do not JSON.stringify the bundle text itself.",
+  "prefix_by_phase": {
+    "source": "{\"schema\":\"hepta.q52-connect.materializer-input.v1\",\"phase\":\"source\",\"bundle\":",
+    "authority": "{\"schema\":\"hepta.q52-connect.materializer-input.v1\",\"phase\":\"authority\",\"bundle\":"
+  },
+  "after_bundle": ",\"qualification_AUTH\":",
+  "after_AUTH": ",\"preparation\":",
+  "suffix": "}\n",
+  "exact_formula": "UTF8(prefix[phase]) || original_bundle_UTF8 || UTF8(after_bundle) || exact_AUTH_segment || UTF8(after_AUTH) || preparation_JSON_UTF8 || UTF8(suffix)",
+  "source_phase_AUTH_segment": "null",
+  "authority_phase_AUTH_segment": "Exact Root-approved qualification AUTH UTF8, not an escaped JSON string and not canonicalized by this materializer.",
+  "qualification_AUTH_template": {
+    "blob_sha": "3850e0c1bd3f939bf0f323a43af12d265b1e7694",
+    "bytes": 1790,
+    "sha256": "edeebe74e7a10b71dbcf0a982ca8305d6abe5276c24f6a57e74834d9aaa05489"
+  },
+  "qualification_AUTH_allowed_changes_only": [
+    "approved",
+    "source_review_complete",
+    "materialization_complete",
+    "hia_binding_review_complete",
+    "source_publication"
+  ],
+  "source_preparation_allowed_changes_only": [
+    "approved",
+    "source_review_complete",
+    "source_publication"
+  ],
+  "authority_preparation_allowed_changes_only": [
+    "approved",
+    "source_review_complete",
+    "source_publication",
+    "accepted_source"
+  ],
+  "accepted_source_shape_all_future_values_null": {
+    "receipt": {
+      "bytes": null,

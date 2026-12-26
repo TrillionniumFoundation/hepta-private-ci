@@ -258,3 +258,415 @@
 +             "qualification_AUTH_only_after_Root_accepted_source_stage")
 +        for key in ("approved", "source_review_complete", "materialization_complete",
 +                    "hia_binding_review_complete", "source_publication"):
++            template[key] = auth[key]
++        need(same(auth, template), "only_five_declared_qualification_AUTH_changes")
++        STATE["authority"] = pin(auth_raw)
++        STATE["accepted_source"] = accepted
++    python_names = sorted(n for n in files if n.endswith(".py"))
++    need(len(python_names) == PY_COUNT, "exact8_Python_sources")
++    # Every payload and authority gate precedes all compile-only work and all writes.
+     for name in python_names:
+         clock(WORK_END)
+-        code = compile(files[name].decode("utf-8", errors="strict"),
+-                       SOURCE + "/" + name, "exec", dont_inherit=True, optimize=0)
++        code = compile(files[name], SOURCE + "/" + name, "exec", dont_inherit=True, optimize=0)
+         del code
+         STATE["compile_only"].append({"name": name, "pin": pin(files[name]), "completed": True})
+-    need(len(STATE["compile_only"]) == PY_COUNT and not LIVE, "all_compile_only_before_files")
+-    return files, auth_raw
++    need(len(STATE["compile_only"]) == PY_COUNT and not LIVE,
++         "eight_compile_only_before_first_filesystem_write")
++    return files, auth_raw, prep
+ 
+ 
+ def open_parent():
+@@ -318,51 +369,6 @@
+     return fd
+ 
+ 
+-def prepare_directories(files):
+-    cache = open_parent()
+-    DIRS["parent"] = cache
+-    try:
+-        before = stated(LEAF, cache)
+-    except FileNotFoundError:
+-        before = None
+-    if before is None:
+-        root = new_directory(LEAF, cache, "root")
+-        old = {}
+-    else:
+-        need(stat.S_ISDIR(before.st_mode) and before.st_uid == os.geteuid()
+-             and stat.S_IMODE(before.st_mode) == 0o700, "ordinary_existing_private_root")
+-        root = opened(LEAF, os.O_RDONLY | os.O_DIRECTORY, parent=cache)
+-        need(stamp(os.fstat(root)) == stamp(before), "existing_root_fd_identity")
+-        DIRS["root"] = root
+-        names = listed(root)
+-        need(len(names) <= 62, "preserved_root_entry_cap")
+-        old = {}
+-        for name in names:
+-            previous = stated(name, root)
+-            need(stat.S_ISREG(previous.st_mode) or stat.S_ISDIR(previous.st_mode),
+-                 "ordinary_preserved_root_entry")
+-            old[name] = stamp(previous)
+-    STATE["root_before"] = {"existed": before is not None, "members": old}
+-    for name in ("source_v1", "transport_v1", "run_v1"):
+-        absent(name, root)
+-    transport = new_directory("transport_v1", root, "transport")
+-    source = new_directory("source_v1", root, "")
+-    names = {""}
+-    for relative in files:
+-        path = PurePosixPath(relative).parent
+-        while str(path) != ".":
+-            names.add(str(path))
+-            path = path.parent
+-    need(names == {"", "qualification", "qualification/memory-cell-v2",
+-          "qualification/memory-cell-v6", "qualification/memory-cell-v6/v6"},
+-         "five_exact_source_directories")
+-    for relative in sorted(names - {""}, key=lambda x: (x.count("/"), x)):
+-        path = PurePosixPath(relative)
+-        parent_key = "" if str(path.parent) == "." else str(path.parent)
+-        new_directory(path.name, DIRS[parent_key], relative)
+-    return source, transport
+-
+-
+ def write_file(parent, name, raw, label, deadline):
+     clock(deadline)
+     need(type(raw) is bytes and len(raw) <= 512 << 10
+@@ -396,12 +402,12 @@
+     synced(parent)
+ 
+ 
+-def read_file(parent, name, expected, deadline):
++def read_file(parent, name, expected, deadline, keep=False):
+     clock(deadline)
+     before = stated(name, parent)
+     ordinary_file(before, expected["bytes"])
+     fd, primary = None, None
+-    total, digest = 0, hashlib.sha256()
++    total, digest, parts = 0, hashlib.sha256(), []
+     try:
+         fd = opened(name, os.O_RDONLY, parent=parent)
+         need(stamp(os.fstat(fd)) == stamp(before), "read_open_identity")
+@@ -413,6 +419,8 @@
+             if not raw:
+                 break
+             digest.update(raw)
++            if keep:
++                parts.append(raw)
+         actual = {"bytes": total, "sha256": digest.hexdigest()}
+         need(actual == expected and stamp(os.fstat(fd)) == stamp(before),
+              "full_readback_content_and_fd_metadata")
+@@ -422,54 +430,141 @@
+     if primary is not None:
+         raise primary
+     need(stamp(stated(name, parent)) == stamp(before), "readback_path_metadata")
+-    return {"pin": actual, "metadata": stamp(before)}
++    row = {"pin": actual, "metadata": stamp(before)}
++    return (row, b"".join(parts)) if keep else row
+ 
+ 
+-def scan(files, auth_raw):
++def prepare_directories():
++    global ALLOW_RECEIPT
++    cache = open_parent()
++    DIRS["parent"] = cache
++    try:
++        before = stated(LEAF, cache)
++    except FileNotFoundError:
++        before = None
++    if PHASE == "source":
++        if before is None:
++            root = new_directory(LEAF, cache, "root")
++            old = {}
++        else:
++            need(stat.S_ISDIR(before.st_mode) and before.st_uid == os.geteuid()
++                 and stat.S_IMODE(before.st_mode) == 0o700, "ordinary_existing_private_root")
++            root = opened(LEAF, os.O_RDONLY | os.O_DIRECTORY, parent=cache)
++            need(stamp(os.fstat(root)) == stamp(before), "existing_root_fd_identity")
++            DIRS["root"] = root
++            names = listed(root)
++            need(len(names) <= 60, "preserved_root_entry_cap")
++            old = {}
++            for name in names:
++                previous = stated(name, root)
++                need(stat.S_ISREG(previous.st_mode) or stat.S_ISDIR(previous.st_mode),
++                     "ordinary_preserved_root_entry")
++                old[name] = stamp(previous)
++        STATE["root_before"] = {"existed": before is not None, "members": old}
++        for name in ("source_v1", "transport_v1", "run_v1", AUTH_NAME):
++            absent(name, root)
++        new_directory("transport_v1", root, "transport")
++        ALLOW_RECEIPT = True
++        new_directory("source_v1", root, "")
++    else:
++        need(before is not None and stat.S_ISDIR(before.st_mode), "accepted_source_root_exists")
++        root = opened(LEAF, os.O_RDONLY | os.O_DIRECTORY, parent=cache)
++        DIRS["root"] = root
++        need(stamp(os.fstat(root)) == stamp(before), "accepted_source_root_fd")
++        ordinary_directory(root, True)
++        absent("run_v1", root)
++        absent(AUTH_NAME, root)
++        for name, key in (("source_v1", ""), ("transport_v1", "transport")):
++            fd = opened(name, os.O_RDONLY | os.O_DIRECTORY, parent=root)
++            DIRS[key] = fd
++            ordinary_directory(fd, True)
++            need(stamp(stated(name, root)) == stamp(os.fstat(fd)), "accepted_child_directory_fd")
++        need(listed(DIRS["transport"]) == [SOURCE_RECEIPT], "only_accepted_source_receipt")
++        expected = STATE["accepted_source"]["receipt"]
++        observed, raw = read_file(DIRS["transport"], SOURCE_RECEIPT, expected, WORK_END, keep=True)
++        prior = decode(raw)
++        need(prior["schema"] == "hepta.q52-connect.create-only-materialization.v1"
++             and prior["phase"] == "source" and prior["phase_complete"] is True
++             and prior["source_materialization_complete"] is True
++             and prior["authority_materialization_complete"] is False
++             and prior["first_error"] is None and prior["errors"] == []
++             and prior["cleanup_errors_before_receipt"] == []
++             and same(prior["bundle"], BUNDLE_PIN) and same(prior["freeze"], FREEZE_PIN)
++             and prior["source_publication"] == STATE["source_publication"]
++             and prior["source_files"] == SOURCE_COUNT and prior["source_bytes"] == SOURCE_BYTES
++             and len(prior["compile_only"]) == PY_COUNT
++             and len(prior["readbacks"]["first"]) == SOURCE_COUNT
++             and same(prior["readbacks"]["first"], prior["readbacks"]["second"]),
++             "whole_accepted_source_phase_receipt")
++        old = prior["root_before"]["members"]
++        need(type(old) is dict and len(old) <= 60
++             and set(listed(root)) == set(old) | {"source_v1", "transport_v1"},
++             "accepted_source_exact_top_set")
++        for name, saved in old.items():
++            need(stamp(stated(name, root)) == saved, "preserved_prior_root_entry_metadata")
++        current_dirs = {"root": stamp(os.fstat(root)), "source": stamp(os.fstat(DIRS[""])),
++                        "transport": stamp(os.fstat(DIRS["transport"]))}
++        expected_dirs = prior["directory_identities"]["second"]
++        need(current_dirs["root"] == expected_dirs["root"]
++             and current_dirs["source"] == expected_dirs["source"]
++             and current_dirs["transport"][:6] == expected_dirs["transport"][:6],
++             "source_root_full_identity_and_transport_inode_after_prior_receipt")
++        STATE["root_before"] = {"existed": True, "members": old}
++        STATE["source_receipt_observations"]["first"] = observed
++        STATE["accepted_source_files"] = prior["readbacks"]["second"]
++        STATE["source_materialization_complete"] = True
++    STATE["directory_open_identities"] = {
++        "root": stamp(os.fstat(DIRS["root"])),
++        "source": stamp(os.fstat(DIRS[""])),
++        "transport": stamp(os.fstat(DIRS["transport"]))}
++
++
++def scan_sources(files, label, auth_written):
+     clock(FINAL_END)
+-    root, transport = DIRS["root"], DIRS["transport"]
++    root, source, transport = DIRS["root"], DIRS[""], DIRS["transport"]
+     need(stamp(stated(LEAF, DIRS["parent"])) == stamp(os.fstat(root)),
+          "current_root_path_fd_identity")
+-    ordinary_directory(root, True)
+     old = STATE["root_before"]["members"]
+-    need(set(listed(root)) == set(old) | {"source_v1", "transport_v1"},
+-         "preserved_old_root_exact_top_set")
++    wanted_root = set(old) | {"source_v1", "transport_v1"}
++    if auth_written:
++        wanted_root.add(AUTH_NAME)
++    need(set(listed(root)) == wanted_root, "preserved_exact_top_set")
+     for name, saved in old.items():
+         need(stamp(stated(name, root)) == saved, "old_root_member_metadata_unchanged")
+     absent("run_v1", root)
++    if not auth_written:
++        absent(AUTH_NAME, root)
+     for name, key in (("source_v1", ""), ("transport_v1", "transport")):
+-        need(stamp(stated(name, root)) == stamp(os.fstat(DIRS[key])), "owned_top_directory_identity")
+-        ordinary_directory(DIRS[key], True)
+-    wanted = {key: set() for key in ("", "qualification", "qualification/memory-cell-v2",
+-        "qualification/memory-cell-v6", "qualification/memory-cell-v6/v6")}
+-    for relative in files:
+-        path = PurePosixPath(relative)
+-        key = "" if str(path.parent) == "." else str(path.parent)
+-        wanted[key].add(path.name)
+-    for key in wanted:
+-        if key:
+-            path = PurePosixPath(key)
+-            parent_key = "" if str(path.parent) == "." else str(path.parent)
+-            wanted[parent_key].add(path.name)
+-    for key in wanted:
+-        if key:
+-            path = PurePosixPath(key)
+-            parent_key = "" if str(path.parent) == "." else str(path.parent)
+-            need(stamp(stated(path.name, DIRS[parent_key])) == stamp(os.fstat(DIRS[key])),
+-                 "source_subdirectory_identity")
++        need(stamp(stated(name, root)) == stamp(os.fstat(DIRS[key])), "top_directory_path_fd")
+         ordinary_directory(DIRS[key], True)
+-        need(set(listed(DIRS[key])) == wanted[key], "exact_source_file_and_directory_set")
+-    need(listed(transport) == [AUTH_NAME], "transport_only_new_AUTH_before_receipt")
++    ordinary_directory(root, True)
++    need(set(listed(source)) == set(files), "exact31_flat_source_set")
++    need(listed(transport) == ([] if PHASE == "source" else [SOURCE_RECEIPT]),
++         "no_transport_mutation_before_this_receipt")
++    current = {"root": stamp(os.fstat(root)), "source": stamp(os.fstat(source)),
++               "transport": stamp(os.fstat(transport))}
++    for name, saved in STATE["directory_open_identities"].items():
++        need(current[name][:6] == saved[:6], "owned_directory_inode_mode_owner")
++    STATE["directory_identities"][label] = current
+     result = {}
+-    for relative, raw in sorted(files.items()):
+-        path = PurePosixPath(relative)
+-        key = "" if str(path.parent) == "." else str(path.parent)
+-        result["source_v1/" + relative] = read_file(DIRS[key], path.name, pin(raw), FINAL_END)
+-    result["transport_v1/" + AUTH_NAME] = read_file(transport, AUTH_NAME, pin(auth_raw), FINAL_END)
+-    need(len(result) == 24, "all23_sources_plus_AUTH_read")
++    STATE["readbacks"][label] = result
++    for name, raw in sorted(files.items()):
++        result[name] = read_file(source, name, pin(raw), FINAL_END)
++        if PHASE == "authority":
++            need(same(result[name], STATE["accepted_source_files"].get(name)),
++                 "every_source_same_bytes_and_metadata_as_accepted_A")
++    need(len(result) == SOURCE_COUNT, "complete31_source_readback")
+     return result
+ 
+ 
++def accepted_receipt_after(label):
++    observed = read_file(DIRS["transport"], SOURCE_RECEIPT,
++                        STATE["accepted_source"]["receipt"], FINAL_END)
++    need(same(observed, STATE["source_receipt_observations"]["first"]),
++         "original_source_receipt_bytes_and_metadata_unchanged")
++    STATE["source_receipt_observations"][label] = observed
++
++
+ def close_others(keep):
+     for fd in list(LIVE):
+         if fd not in keep:
+@@ -479,36 +574,57 @@
+ 
+ 
+ def main():
++    global ALLOW_RECEIPT
+     success, receipt_pin = False, None
+     previous_umask = None
++    auth_raw = None
++    auth_written = False
++    authority_post_receipt = None
+     try:
+-        files, auth_raw = validate()
++        files, auth_raw, prep = validate()
+         previous_umask = os.umask(0o077)
+-        prepare_directories(files)
+-        for relative, raw in sorted(files.items()):
+-            path = PurePosixPath(relative)
+-            key = "" if str(path.parent) == "." else str(path.parent)
+-            write_file(DIRS[key], path.name, raw, SOURCE + "/" + relative, WORK_END)
+-        write_file(DIRS["transport"], AUTH_NAME, auth_raw,
+-                   ROOT + "/transport_v1/" + AUTH_NAME, WORK_END)
+-        STATE["readbacks"]["first"] = scan(files, auth_raw)
+-        STATE["readbacks"]["second"] = scan(files, auth_raw)
+-        need(STATE["readbacks"]["first"] == STATE["readbacks"]["second"],
+-             "two_full_stable_passes")
++        prepare_directories()
++        if PHASE == "source":
++            for name, raw in sorted(files.items()):
++                write_file(DIRS[""], name, raw, SOURCE + "/" + name, WORK_END)
++        scan_sources(files, "first", False)
++        if PHASE == "authority":
++            # No AUTH or failure receipt is written until the entire accepted
++            # source set has passed current full-byte/metadata admission.
++            ALLOW_RECEIPT = True
++            write_file(DIRS["root"], AUTH_NAME, auth_raw, ROOT + "/" + AUTH_NAME, WORK_END)
++            auth_written = True
++            STATE["authority_readbacks"] = {
++                "first": read_file(DIRS["root"], AUTH_NAME, pin(auth_raw), FINAL_END)}
++        scan_sources(files, "second", auth_written)
++        need(same(STATE["readbacks"]["first"], STATE["readbacks"]["second"]),
++             "two_full_stable_source_passes")
++        if PHASE == "source":
++            need(same(STATE["directory_identities"]["first"],
++                      STATE["directory_identities"]["second"]), "source_directory_first_last")
++        else:
++            accepted_receipt_after("second")
++            STATE["authority_readbacks"]["second"] = read_file(
++                DIRS["root"], AUTH_NAME, pin(auth_raw), FINAL_END)
++            need(same(STATE["authority_readbacks"]["first"],
++                      STATE["authority_readbacks"]["second"]), "two_full_stable_AUTH_passes")
+         need(not CLEANUP, "no_source_or_AUTH_close_error")
+         success = True
+     except BaseException as exc:
+         err(exc)
+     finally:
+-        # Close all source/read descriptors before constructing the receipt.
+         keep = {DIRS[k] for k in ("root", "transport") if k in DIRS and DIRS[k] in LIVE}
+         close_others(keep)
+         success = success and STATE["first_error"] is None and not CLEANUP
+-        STATE["materialization_complete"] = success
++        STATE["phase_complete"] = success
++        if PHASE == "source":
++            STATE["source_materialization_complete"] = success
++        elif PHASE == "authority":
++            STATE["authority_materialization_complete"] = success
+         STATE["cleanup_errors_before_receipt"] = list(CLEANUP)
+         STATE["io_before_receipt"] = dict(IO)
+         STATE["elapsed_seconds_before_receipt"] = time.monotonic() - START
+-        if DIRS.get("transport") in LIVE:
++        if ALLOW_RECEIPT and DIRS.get("transport") in LIVE:
+             try:
+                 clock(FINAL_END)
+                 raw = canonical(STATE)
+@@ -516,12 +632,29 @@
+                 receipt_pin = pin(raw)
+                 write_file(DIRS["transport"], RECEIPT_NAME, raw,
+                            ROOT + "/transport_v1/" + RECEIPT_NAME, FINAL_END)
+-                receipt = read_file(DIRS["transport"], RECEIPT_NAME, receipt_pin, FINAL_END)
+-                need(receipt["pin"] == receipt_pin, "complete_receipt_readback")
++                observed = read_file(DIRS["transport"], RECEIPT_NAME, receipt_pin, FINAL_END)
++                need(observed["pin"] == receipt_pin, "complete_receipt_readback")
+                 if success:
+-                    need(set(listed(DIRS["transport"])) == {AUTH_NAME, RECEIPT_NAME},
++                    expected_transport = {SOURCE_RECEIPT}
++                    if PHASE == "authority":
++                        expected_transport.add(AUTH_RECEIPT)
++                    need(set(listed(DIRS["transport"])) == expected_transport,
+                          "final_exact_transport_set")
++                    expected_root = set(STATE["root_before"]["members"]) | {"source_v1", "transport_v1"}
++                    if PHASE == "authority":
++                        expected_root.add(AUTH_NAME)
++                        accepted_receipt_after("after_authority_receipt")
++                        authority_post_receipt = read_file(
++                            DIRS["root"], AUTH_NAME, pin(auth_raw), FINAL_END)
++                        need(same(authority_post_receipt, STATE["authority_readbacks"]["first"]),
++                             "AUTH_unchanged_after_transport_receipt")
++                    else:
++                        absent(AUTH_NAME, DIRS["root"])
++                    need(set(listed(DIRS["root"])) == expected_root, "final_exact_root_set")
+                     absent("run_v1", DIRS["root"])
++                    for name, saved in STATE["root_before"]["members"].items():
++                        need(stamp(stated(name, DIRS["root"])) == saved,
++                             "preserved_old_root_metadata_after_receipt")
+             except BaseException as exc:
+                 err(exc)
+                 success = False
+@@ -541,19 +674,24 @@
+         except BaseException as exc:
+             err(exc)
+             success = False
+-        summary = {"schema": "hepta.english384.materialization-summary.v1",
+-            "passed": success, "materialization_complete": success,
++        summary = {"schema": "hepta.q52-connect.materialization-summary.v1",
++            "phase": PHASE, "passed": success, "phase_complete": success,
+             "first_error": STATE["first_error"], "cleanup_errors": CLEANUP,
+-            "receipt": receipt_pin, "receipt_path": ROOT + "/transport_v1/" + RECEIPT_NAME,
+-            "authority": STATE["authority"], "source_freeze": FREEZE_PIN,
++            "receipt": receipt_pin,
++            "receipt_path": ROOT + "/transport_v1/" + RECEIPT_NAME if RECEIPT_NAME else None,
++            "qualification_AUTH": STATE["authority"], "source_freeze": FREEZE_PIN,
+             "source_files": SOURCE_COUNT, "source_bytes": SOURCE_BYTES,
+             "compile_only_completed": len(STATE["compile_only"]),
+-            "two_readback_passes_equal": (len(STATE["readbacks"]) == 2
+-                and STATE["readbacks"].get("first") == STATE["readbacks"].get("second")),
++            "two_source_readback_passes_equal": (len(STATE["readbacks"]) == 2
++                and same(STATE["readbacks"].get("first"), STATE["readbacks"].get("second"))),
++            "source_receipt_observations": STATE["source_receipt_observations"],
++            "authority_post_receipt": authority_post_receipt,
+             "io_after_all_close": dict(IO), "run_v1_created": False,
+             "elapsed_seconds": time.monotonic() - START,
+-            "candidate_execution": False, "model": False, "fit": False}
+-        # A failed stdout write is an uncaught process failure, never H0.
++            "candidate_execution": False, "ELF_loaded": False, "rustc": False,
++            "Owner": False, "projection": False, "model": False}
++        # The durable receipt precedes final descriptor close. H0 + this final
++        # stdout + complete receipt must all agree. A stdout error is uncaught.
+         print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False),
+               flush=True)
+     return 0 if success else 1
