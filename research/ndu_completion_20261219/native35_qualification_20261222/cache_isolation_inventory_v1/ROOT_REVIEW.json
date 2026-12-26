@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.cache2268.inventory.root-source-review.v1",
+  "full_source_lines_read": 358,
+  "source": {
+    "bytes": 18632,
+    "sha256": "dfb9f331fa8f63dba8bfe952b0036064b068bd3bc9ef3dce35ea6eaf7b87599d"
+  },
+  "fixed_inputs": 5,
+  "original_manifest": {
+    "count": 2268,
+    "bytes": 343508292,
+    "source_result_bytes": 4740814,
+    "source_result_sha256": "e8c7ec7dd7b4eaa25925ef20bb49185c666533bb4c809aaf38f6641b0bd24348"
+  },
+  "additional_aliases": {
+    "count": 10,
+    "bytes": 77310790
+  },
+  "total_names": 2278,
+  "total_cache_bytes": 420819082,
+  "read_request_projection_bytes": 430582066,
+  "read_cap_bytes": 536870912,
+  "stdout_cap_bytes": 8388608,
+  "budget": {
+    "H_seconds": 120,
+    "work_seconds": 100,
+    "memory_bytes": 268435456,
+    "CPU_percent": 100
+  },
+  "findings": [
+    "Fixed original V16 two complete byte-pin maps must agree; the manifest is not regenerated.",
+    "Failed v6 result remains a failure with zero commands/Owner/Cargo. Current observations do not fill missing historical failure metadata.",
+    "Every known cache name and ten exact aliases receives full hash, stable descriptor/name checks, and final metadata sweep.",
+    "Bad link counts are diagnostic and do not truncate the fixed inventory. Original link predicate and fixed pair integrity are distinct.",
+    "Unknown names and configuration contents are never opened. Original configuration absence is checked by stat only.",
+    "No cache/file writes, model, Cargo, Owner, tests, repair, rollback, or automatic retry."
+  ],

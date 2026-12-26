@@ -120,3 +120,80 @@
     "namespace_mutations": 0,
     "models": 0,
     "Cargo": 0,
+    "Owner": 0
+  },
+  "normal_byte_accounting": {
+    "fixed_original_input_bytes": 4880348,
+    "fixed_inputs_double_read_bytes": 9760696,
+    "cache_primary_and_alias_bytes": 420819082,
+    "total_returned_bytes": 430579778,
+    "eof_probe_requested_bytes": 2288,
+    "total_requested_bytes_without_short_reads": 430582066,
+    "remaining_requested_byte_headroom": 106288846
+  },
+  "normal_call_accounting": {
+    "fixed_input_opens_and_closes": 70,
+    "cache_root_opens_and_closes": 14,
+    "all_fixed_input_read_calls": 28,
+    "cache_path_opens_formula": "sum_{2278 names}(2 * component_count(relative) - 1)",
+    "cache_read_calls_formula": "sum_{2278 pins}(ceil(bytes/1048576)+1)",
+    "total_metadata_calls_without_failure": 11437,
+    "exact_total_opens_and_reads": "computed and preserved from the exact fixed V16 manifest before cache reading; author has not claimed a count from an unread parent",
+    "short_reads": "each requested call debited before read; partial bytes retained; global caps include failed/short calls"
+  },
+  "identity_scope": {
+    "author_reads_complete_parent_v16_this_turn": false,
+    "parent_pin_from_root_and_original_consumer": true,
+    "author_cli6_failure_full_read": true,
+    "source_blob_readback": true,
+    "python": "/usr/bin/python3.14 -I -S -B -c fixed reviewed UTF-8; invocation exact in H_REQUEST.json",
+    "full_python_or_stdlib_epoch_not_claimed": true,
+    "cache_namespace_atomic": false,
+    "no_external_writer_claim": false,
+    "atime_not_part_of_nine_field_stamp": true,
+    "read_only_may_update_kernel_atime": true,
+    "unknown_hardlink_names_not_discovered": true
+  },
+  "failure_contract": {
+    "first_error_retained": true,
+    "all_handled_errors_retained": true,
+    "partial_file_observation_retained": true,
+    "late_input_errors_fail_inventory": true,
+    "link_mismatch_does_not_short_circuit": true,
+    "content_or_read_error_continues_other_fixed_names_within_caps": true,
+    "full_report_over_cap": "explicit exit1 compact prefix, never complete evidence",
+    "unhandled_kill_or_pipe_failure": "H terminal/partial stdout must be preserved, not a complete inventory",
+    "automatic_retry": false,
+    "rollback": false
+  },
+  "historical_cli6": {
+    "result_pin": {
+      "role": "cli6_v6_failure",
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/RESULT.json",
+      "bytes": 49350,
+      "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8",
+      "blob": "30ac7be50975fbc6a943d962668f4c18d4638931",
+      "source_of_pin": "author full read-only native read; full immutable readback; Root publication 9b5004288985f81155f23b6a9c472babdf3a42fc"
+    },
+    "job_id": "1a2b00cf71e-d253-2b20f",
+    "request_digest": "80a00bd50fd8a10949b7e834e45b3a090e033bbbde227ceff37ddebc88fb1e58",
+    "exit_code": 1,
+    "stdout_eof_bytes": 237,
+    "stderr_eof_bytes": 0,
+    "first_error": "single_new_cache_file",
+    "Owner": 0,
+    "Cargo": 0,
+    "tests": 0,
+    "short_root_preserved": "/home/qian-qi/.cache/n35c6-282018167c22-v1"
+  },
+  "future_cli7": {
+    "authorized_by_this_plan": false,
+    "new_source_required": true,
+    "new_output_required": true,
+    "new_short_root_required": true,
+    "proposed_short_root": "/home/qian-qi/.cache/n35c7-282018167c22-v1",
+    "proposed_short_root_bytes": 42,
+    "old_short_root_retained_in_disk_accounting": true,
+    "original_tests_Owner_and_budget_unchanged": true
+  }
+}

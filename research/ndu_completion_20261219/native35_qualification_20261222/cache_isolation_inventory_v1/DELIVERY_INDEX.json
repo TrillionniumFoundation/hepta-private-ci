@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.native35.cache2268.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_publication_prefix": "research/ndu_completion_20261219/native35_qualification_20261222/cache_inventory_v1/",
+  "source_state": "frozen; no candidate execution",
+  "files": [
+    {
+      "name": "cache_inventory.py",
+      "blob": "14a84056979ffb039270f92d8e8e6b1918657e9c",
+      "bytes": 18632,
+      "sha256": "dfb9f331fa8f63dba8bfe952b0036064b068bd3bc9ef3dce35ea6eaf7b87599d",
+      "lines": 358
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "7599fd10ef47c6121331f41013a81ba553d5aff9",
+      "bytes": 8695,
+      "sha256": "afafaa7e9f49c659261a874c50b1ede72baa154ea8618b1f8f6c2766261dd2fa",
+      "lines": 199
+    },
+    {
+      "name": "H_REQUEST.json",
+      "blob": "0e8a92779d83dfdbf8da46fe8e36122fff9a4c4f",
+      "bytes": 20157,
+      "sha256": "2f61533de4c94ea1aeeed90bcb80549d545954750f42950551df7a9abe5bc50f",
+      "lines": 16
+    },
+    {
+      "name": "DIAGNOSIS_AND_PROTOCOL_ZH.md",
+      "blob": "68d77cb1fad79017c49884dda00d9e37db565aef",
+      "bytes": 8707,
+      "sha256": "5c720eaee5f697d537f0e82f568b1d47f529b7c07cf8958602fe8443e539e793",
+      "lines": 79
+    },
+    {
+      "name": "SOURCE_READS.json",
+      "blob": "9c0282fd19cef255ad2b7e1ca0bfa227e890d78c",
+      "bytes": 1617,
+      "sha256": "7ba04cd65dac339c689f3b46583e2533bd422b10572478ae1b4a79ce7016b898",
+      "lines": 49
+    },
+    {
+      "name": "MANIFEST.json",
+      "blob": "e75df7f56007d55a5469e7cca98ce89866bc77b5",
+      "bytes": 2149,
+      "sha256": "891bfabd60e7a369a2a6dc05baac7b580a59b12c1a02d27ccec18328cfb32e68",
+      "lines": 64
+    }
+  ],
+  "payload_total_including_manifest": 59957,
+  "entry": {
+    "name": "cache_inventory.py",
+    "blob": "14a84056979ffb039270f92d8e8e6b1918657e9c",
+    "request": "H_REQUEST.json",
+    "invocation": "/usr/bin/python3.14 -I -S -B -c <exact frozen source>",
+    "dispatch_owner": "Root only",
+    "actual_H": null,
+    "actual_inventory": null
+  },
+  "scope": {
+    "manifest_names": 2268,
+    "fixed_alias_names": 10,
+    "distinct_names": 2278,
+    "manifest_bytes": 343508292,
+    "aliases_bytes": 77310790,
+    "full_cache_read_bytes": 420819082,
+    "normal_all_input_and_cache_read_request_bytes": 430582066,
+    "requested_read_cap_bytes": 536870912,
+    "output_stdout_cap_bytes": 8388608,
+    "work_seconds": 100,
+    "H_seconds": 120,
+    "memory_bytes": 268435456,
+    "CPU_percent": 100,
+    "cache_writes": 0,
+    "other_file_creates": 0,
+    "models": 0,
+    "Cargo": 0,
+    "Owner": 0,
+    "tests": 0,
+    "automatic_retry": false,
+    "repair_authorized": false
+  },
+  "known_failure": {
+    "normal_ref": "9b5004288985f81155f23b6a9c472babdf3a42fc",
+    "normal_prefix": "research/ndu_completion_20261219/native35_qualification_20261222/cli6_successor_v6/actual_v6/",
+    "blob": "30ac7be50975fbc6a943d962668f4c18d4638931",
+    "bytes": 49350,
+    "sha256": "817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8",
+    "first_error": "single_new_cache_file",
+    "failed_entry_metadata_not_saved_by_original_guard": true
+  },
+  "original_sources": [
+    {
+      "name": "worker_inputs.py",
+      "blob": "f1860766015f753fe5e80290c4bce1a5c77ebdc4"
+    },
+    {
+      "name": "byte_inputs.py",
+      "blob": "389ef67adcc409a9b530bbafbed9be0b80ee73a5"
+    },
+    {
+      "name": "CACHE_LINK_PAIRS.json",
+      "blob": "1edeb7aa4d74ebcd32ccb784c437f5d44035567f"
+    },
+    {
+      "name": "run_native35.py",
+      "blob": "78b7e3459ad171f346f478388d2a549e902ebcb9"
+    }
+  ],
+  "boundary": [
+    "full fixed V16 result is read and pinned by the future inventory; no author claim of rereading it this turn",
+    "link discrepancies do not short-circuit the read inventory; exit0 is not a cache/CLI success",
+    "historical metadata is preserved and compared, never reset in old evidence",
+    "fixed-name inventory does not discover unknown names or prove no concurrent writer",
+    "full stdlib/runtime epoch is not claimed; H captures exact -c argument",
+    "future two-name repair is sequential atomic-renames, not a two-name atomic transaction; scope waits for full current inventory",
+    "old CLI6 v6 output and created empty short root remain retained; any CLI7 uses new source/output/short root"
+  ],
+  "source_history": {
+    "unused_draft_blob": "9b462db0460bc1d83d06cb5326c8db02b3bac1a3",
+    "final_small_changes": "two metadata helpers check deadline; all_fixed_names_attempted names the attempt counter honestly",
+    "draft_not_executed": true
+  },
+  "publication_groups": [
+    {
+      "group": "A",
+      "files": [
+        "cache_inventory.py"
+      ],
+      "added_lines": 358
+    },
+    {
+      "group": "B",
+      "files": [
+        "PLAN.json",
+        "DIAGNOSIS_AND_PROTOCOL_ZH.md",
+        "SOURCE_READS.json"
+      ],
+      "added_lines": 327
+    },
+    {
+      "group": "C",
+      "files": [
+        "H_REQUEST.json",
+        "MANIFEST.json",
+        "DELIVERY_INDEX.json"
+      ],
+      "added_lines": "16+64+this index; each group under 500"
+    }
+  ],
+  "author_actions": {
+    "Git_read_and_create_blob_only_except_one_authorized_read_only_native_result": true,
+    "new_H": 0,
+    "host_writes": 0,
+    "Git_ref_changes": 0,
+    "independent_peer_state": "requested; pending; not counted as passed"
+  }
+}
