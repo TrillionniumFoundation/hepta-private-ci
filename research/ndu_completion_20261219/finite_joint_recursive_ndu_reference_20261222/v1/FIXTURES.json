@@ -8677,3 +8677,483 @@
                     {
                       "child": 7,
                       "obs": "w2",
+                      "worlds": [
+                        2
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "child": 8,
+                      "obs": "w3",
+                      "worlds": [
+                        3
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 7,
+              "rank": 3,
+              "worlds": [
+                2
+              ],
+              "history": [
+                "region:B",
+                "flow:elapsed",
+                "assessment:w2"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "clock": "1",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  0,
+                  0
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": {
+                "kind": "assessment",
+                "values": [
+                  "0",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                "errors": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "baseline": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "actions": []
+            },
+            {
+              "id": 8,
+              "rank": 3,
+              "worlds": [
+                3
+              ],
+              "history": [
+                "region:B",
+                "flow:elapsed",
+                "assessment:w3"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "clock": "1",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  0,
+                  0
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": {
+                "kind": "assessment",
+                "values": [
+                  "0",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                "errors": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "baseline": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              },
+              "actions": []
+            }
+          ]
+        },
+        "restricted_serials": [
+          0
+        ],
+        "improvement": null,
+        "ce_witness": null
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "checks": [
+          {
+            "path": [
+              "result",
+              "finite_mu_robust_value"
+            ],
+            "equals": "3/8"
+          },
+          {
+            "path": [
+              "result",
+              "full_catalogue_best_values"
+            ],
+            "equals": [
+              "1/2",
+              "1/2",
+              "3/8"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "F15_zero_probability_does_not_waive_budget",
+      "input": {
+        "schema": "hepta.joint-exact-reference.input.v1",
+        "model": {
+          "world_count": 2,
+          "laws": [
+            {
+              "id": "mu0",
+              "weights": [
+                "1",
+                "0"
+              ]
+            }
+          ],
+          "limit": [
+            "0",
+            "0",
+            "0"
+          ],
+          "deadline": "0",
+          "required_paid": 0,
+          "nodes": [
+            {
+              "id": 0,
+              "rank": 0,
+              "worlds": [
+                0,
+                1
+              ],
+              "history": [],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  0,
+                  0
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "reveal",
+                  "kind": "observe",
+                  "driver": "zero",
+                  "hat_driver": "zero",
+                  "reserve": [
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 1,
+                      "obs": "seen",
+                      "worlds": [
+                        0
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "child": 2,
+                      "obs": "zero_mass",
+                      "worlds": [
+                        1
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "rank": 1,
+              "worlds": [
+                0
+              ],
+              "history": [
+                "reveal:seen"
+              ],
+              "state": {
+                "used": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "held": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "remaining": [
+                  "0",
+                  "0",
+                  "0"
+                ],
+                "clock": "0",
+                "paid": 0,
+                "completed": 0,
+                "cursors": [
+                  0,
+                  0
+                ]
+              },
+              "capital": [
+                [
+                  "0",
+                  "0"
+                ]
+              ],
+              "terminal": null,
+              "actions": [
+                {
+                  "id": 0,
+                  "name": "continue",
+                  "kind": "refine",
+                  "driver": "zero",
+                  "hat_driver": "zero",
+                  "reserve": [
+                    "0",
+                    "0",
+                    "0"
+                  ],
+                  "atoms": [
+                    {
+                      "child": 3,
+                      "obs": "done",
+                      "worlds": [
+                        0
+                      ],
+                      "debit": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "release": [
+                        "0",
+                        "0",
+                        "0"
+                      ],
+                      "dt": "0",
+                      "paid_add": 0,
+                      "complete_add": 0,
+                      "advance": [
+                        0,
+                        0
+                      ]
+                    }
+                  ]
+                }
