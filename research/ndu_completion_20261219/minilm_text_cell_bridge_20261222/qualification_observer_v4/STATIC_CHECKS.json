@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.minilm.observer-qualification-static-source-checks.v1",
+  "executed_candidate": false,
+  "H_calls": 0,
+  "host_calls": 0,
+  "models": 0,
+  "normal_ref_writes": 0,
+  "validation_method": "Pure V8 byte hashing, exact text patch round trips, JSON relation checks, and manual source reading; no Python/Rust import/compile/test.",
+  "source_patch": {
+    "bytes": 18377,
+    "sha256": "0655dafdf55a706bbbb7c6a9442c3de5530666328f66a9e66ab78ae2838e9e73",
+    "hunks": 4,
+    "added": 234,
+    "removed": 4,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "metadata_patch": {
+    "bytes": 19456,
+    "sha256": "b072f29cda4bd17a0b78aff64648e12e7ba2ad630786ff2fce37b33157db15ba",
+    "targets": [
+      {
+        "name": "source/SOURCE_FREEZE.json",
+        "parent": {
+          "bytes": 3989,
+          "sha256": "5ad304c10e9be974d0ca4083633f379643748cda04b475e1b645b14c8a405929"
+        },
+        "successor": {
+          "bytes": 3989,
+          "sha256": "0d0ed25caa2d811efadbb6dac599b169b1f571b47845c25bfd84801777ebe5f4"
+        },
+        "hunks": 1,
+        "added": 2,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "AUTH_build.template.json",
+        "parent": {
+          "bytes": 1630,
+          "sha256": "308226f4b3909e5185f5be8511fe72c2524ac695000f792733af77a8264885e8"
+        },
+        "successor": {
+          "bytes": 1630,
+          "sha256": "0b99035ce413d0e21fb2dfe71e7213475d57bbc6e5be92f317ff39f3111efb9b"
+        },
+        "hunks": 1,
+        "added": 1,
+        "removed": 1,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "AUTH_integration.template.json",
+        "parent": {
+          "bytes": 1886,
+          "sha256": "756e6bf1e27131ab7e471cdd1b5a1f5efe1068dbe5b572ef365fbd8b1f97934b"
+        },
+        "successor": {
+          "bytes": 2677,
+          "sha256": "dac287ebc2a3cd6690c43407922c76593ad81e6ea7e7123fe8b35ae5e3d1610a"
+        },
+        "hunks": 2,
+        "added": 26,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "EXECUTION_PLAN.json",
+        "parent": {
+          "bytes": 8638,
+          "sha256": "1021ba92cb06411387785efcaffa38e16fa33b9422e5c74975957aedb8680b42"
+        },
+        "successor": {
+          "bytes": 11651,
+          "sha256": "c7ee3474258ea19c8498047d4b83f64921f72fecec341457d650d55afeb9b6ca"
+        },
+        "hunks": 7,
+        "added": 73,
+        "removed": 9,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "BUDGET.json",
+        "parent": {
+          "bytes": 3896,
+          "sha256": "5e7e8e35801ec0205929e413a5728e86f5ba83554df71d2c72c9387fa3144e42"
+        },
+        "successor": {
+          "bytes": 5260,
+          "sha256": "23e8cc8a83b64844db24a6bc661d634c2a6842bf30d53786de8a0079e5ed0cd5"
+        },
+        "hunks": 2,
+        "added": 36,
+        "removed": 2,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "MATERIALIZATION_MAP.json",
+        "parent": {
+          "bytes": 10271,
+          "sha256": "ee46f6f92c42bf9882f81fc57df3ca588b188707610949c1c6e48318dcc76df2"
+        },
+        "successor": {
+          "bytes": 11816,
+          "sha256": "e2b4f2caaba6cdaea9629140e3660c8b2139aaf05db18c2bd9874e43ef905aad"
+        },
+        "hunks": 4,
+        "added": 52,
+        "removed": 19,
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "name": "REQUESTS.template.json",
+        "parent": {
+          "bytes": 2927,
+          "sha256": "ab16e7e89c3ba62a4d94b5bfcbf166bb78b3cba4cdc1255c030869c7523ed22e"
+        },
+        "successor": {
+          "bytes": 2890,
+          "sha256": "186ffb6709605122546b38cc3d7898b538aa2ce824f9504471b98c7b5058418f"
+        },
+        "hunks": 6,
+        "added": 12,
+        "removed": 16,
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ]
+  },
+  "original_work_unchanged": {
+    "pure_names": [
+      "minilm_text_sequence_v1::tests::minilm_q24_exact_ties_signed_zero_and_subnormal",
+      "minilm_text_sequence_v1::tests::minilm_q24_nonfinite_range_and_noncanonical_words_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_preserves_full384_shared_allocation_and_raw_identity",
+      "minilm_text_sequence_v1::tests::minilm_packet_scope_epoch_request_and_runtime_cannot_be_rebound",
+      "minilm_text_sequence_v1::tests::minilm_packet_last_word_mismatch_and_dimension_truncation_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_token_masks_profile_and_unreturned_forward_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_external_pin_and_extra_field_reject",
+      "minilm_text_sequence_v1::tests::minilm_packet_raw_text_and_source_selection_are_independent_exact_inputs"
+    ],
+    "real_name": "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::minilm_real::minilm_two_real_packets_use_original_cell_and_single_completion",
+    "owner_commands_build": 11,
+    "owner_commands_integration": 2,
+    "ORT_forwards": 4,
+    "packet_words": 768,
+    "dynamic_science_files_changed": 0,
+    "full_retained_lib_test": true,
+    "tree_count": 10505,
+    "tree_bytes": 110829486,
+    "cache_primary_count": 2268,
+    "cache_primary_bytes": 343508292,
+    "native_source_count": 21,
+    "numeric_local_slots": 26,
+    "compiler_lock_default_features_unchanged": true,
+    "scientific_coverage_document": "SCIENTIFIC_SCOPE_ZH.md",
+    "build_stage_bytes_equal": true,
+    "PURE_REAL_constants_equal": true,
+    "integration_after_binding_bytes_equal": true
+  },
+  "binding_checks": [
+    "Fixed observer source5197d81 and exact approved AUTH; no future observer result accepted in source.",
+    "Full11 output set and MF total/pins; original parent/child schema and zero-forward load scope.",
+    "Actual v4 install RESULT/MF/Rootreview exact; source17/sourcefreeze join.",
+    "Parent and child stable module/file/map snapshots and cleanup.",
+    "Original observer Owner argv/stdin/full streams/receipt/child summary close.",
+    "Candidate runtime catalog equals observed non-source files; files+26<=2048.",
+    "Actual binding equals unchanged candidate except four explicit Root fields.",
+    "Original four-forward numerical Epoch remains the current use-site gate.",
+    "Whole observer evidence and actual binding reread after integration with exact pin/metadata.",
+    "First error and failure prefix retained by existing runner; Root H0 plus final full MF still necessary."
+  ],
+  "actuals": {
+    "observer_full_acceptance": null,
+    "build": null,
+    "integration": null
+  },
+  "source_only_limitations": [
+    "No forward/batch/norm/semantic quality result inferred from construction.",
+    "No claim old compiler/cache/qualification roots currently exist or are available.",
+    "No proof that numerical lazy loading will stay within the observed catalog.",
+    "No newly trained head, projection, ContributionSet, two-output PEN training or semantic decoder."
+  ],
+  "independent_peer": null
+}
