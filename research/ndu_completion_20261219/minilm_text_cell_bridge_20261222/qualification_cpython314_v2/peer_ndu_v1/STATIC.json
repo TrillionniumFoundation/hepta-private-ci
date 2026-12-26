@@ -66,3 +66,354 @@
       "patch": "METADATA_DELTA.patch",
       "name": "MATERIALIZATION_MAP.json",
       "hunks": 19,
+      "adds": 55,
+      "dels": 55,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "name": "REQUESTS.template.json",
+      "hunks": 4,
+      "adds": 16,
+      "dels": 16,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "name": "AUTH_build.template.json",
+      "hunks": 2,
+      "adds": 12,
+      "dels": 12,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "name": "AUTH_integration.template.json",
+      "hunks": 2,
+      "adds": 9,
+      "dels": 9,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "name": "NUMERIC_BINDING.template.json",
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "name": "CURRENT_INPUTS_REQUIRED_ZH.md",
+      "hunks": 2,
+      "adds": 7,
+      "dels": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "METADATA_DELTA.patch",
+      "name": "EXECUTION_CONTRACT_ZH.md",
+      "hunks": 3,
+      "adds": 8,
+      "dels": 2,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "TREE_ROOT_DELTA.patch",
+      "name": "source/TREE.json",
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "patch": "CACHE_ROOT_DELTA.patch",
+      "name": "source/CACHE_PLAN.json",
+      "hunks": 1,
+      "adds": 1,
+      "dels": 1,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "payload_manifest",
+      "passed": true,
+      "detail": {
+        "count": 41,
+        "bytes": 6128450
+      }
+    },
+    {
+      "name": "manifest_index_join",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native_map21",
+      "passed": true,
+      "detail": {
+        "count": 21,
+        "bytes": 2106642,
+        "delta": 18
+      }
+    },
+    {
+      "name": "native:minilm_start.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:minilm_guards.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:minilm_disk.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:minilm_epoch.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:minilm_numeric.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:run_minilm.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:byte_inputs.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:worker_checks.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:owned_command.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:build_profile.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:recovered_runtime.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:rescore_runtime.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:bootstrap.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:TREE.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:CACHE_PLAN.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:CACHE_LINK_PAIRS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:TOOL_PLAN.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:OWNER_RUNTIME.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:MODEL_SOURCE.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:empty_git_config",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native:SOURCE_FREEZE.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "freeze20_plus_self",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "freeze_AUTH_join",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "byte_splice:source/TREE.json",
+      "passed": true,
+      "detail": {
+        "offset": 110,
+        "bytes": 52
+      }
+    },
+    {
+      "name": "nonroot_all:source/TREE.json",
+      "passed": true,
+      "detail": {
+        "count": 10505
+      }
+    },
+    {
+      "name": "byte_splice:source/CACHE_PLAN.json",
+      "passed": true,
+      "detail": {
+        "offset": 255,
+        "bytes": 51
+      }
+    },
+    {
+      "name": "nonroot_all:source/CACHE_PLAN.json",
+      "passed": true,
+      "detail": {
+        "count": 2268
+      }
+    },
+    {
+      "name": "tree_total",
+      "passed": true,
+      "detail": {
+        "count": 10505,
+        "bytes": 110829486
+      }
+    },
+    {
+      "name": "cache_total",
+      "passed": true,
+      "detail": {
+        "count": 2268,
+        "bytes": 343508292
+      }
+    },
+    {
+      "name": "numeric5_tree_join",
+      "passed": true,
+      "detail": {
+        "count": 5,
+        "init_sha256_independently_read": true
+      }
+    },
+    {
+      "name": "reused15",
+      "passed": true,
+      "detail": [
+        "source/minilm_guards.py",
+        "source/minilm_disk.py",
+        "source/minilm_numeric.py",
+        "source/run_minilm.py",
+        "source/worker_checks.py",
+        "source/owned_command.py",
+        "source/build_profile.py",
+        "source/recovered_runtime.py",
+        "source/rescore_runtime.py",
+        "source/bootstrap.py",
+        "source/CACHE_LINK_PAIRS.json",
+        "source/TOOL_PLAN.json",
+        "source/OWNER_RUNTIME.json",
+        "source/MODEL_SOURCE.json",
+        "source/empty_git_config"
+      ]
+    },
+    {
+      "name": "all_caps_parent_same",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "nested_sum",
+      "passed": true,
+      "detail": {
+        "reserved": 4606787589,
+        "remaining": 3981049851
+      }
+    },
+    {
+      "name": "13_commands",
+      "passed": true,
+      "detail": {
+        "build": 11,
+        "integration": 2,
+        "forwards": 4,
+        "Rust_tests": 9
+      }
+    },
+    {
+      "name": "all_command_names_args_caps_parent_same",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "future_AUTH:build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "request:build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "future_AUTH:integration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "request:integration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "numeric_unknown",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "notes": [
+    "Review helper construction errors were corrected without candidate execution.",
+    "TREE v6/__init__.py is Git-blob-bound; its 84-byte source was read separately to check numeric SHA."
+  ],
+  "actual_qualification": null
+}
