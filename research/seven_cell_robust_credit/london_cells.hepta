@@ -1,0 +1,39 @@
+hia-asm.v1 hepta.hia.program.v8 london
+exports(london_cost)
+fn london_cost(k:u64,s:u64,w:u64,u:u64,c:u64) -> (u64) effects(trap) entry(entry)
+block entry(k:u64,s:u64,w:u64,u:u64,c:u64)
+  four:u64 = const() {"value":4}
+  one:u64 = const() {"value":1}
+  span:u64 = const() {"value":16}
+  a:bool = compare.le(k,four)
+  b:bool = compare.le(u,span)
+  d:bool = compare.le(c,one)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,d)
+  branch valid bounds(k,s,w,u,c,span) bad()
+block bounds(rounds:u64,total:u64,peaks:u64,stress:u64,swap:u64,width:u64)
+  cap:u64 = const() {"value":2000000}
+  scale:u64 = const() {"value":10}
+  limit:u64 = int.mul.checked(cap,rounds)
+  max_ok:bool = compare.le(peaks,limit)
+  branch max_ok relation(rounds,total,peaks,stress,swap,width,scale) bad()
+block relation(period:u64,xs:u64,xw:u64,xu:u64,change:u64,maxu:u64,mult:u64)
+  high:u64 = int.mul.checked(xw,mult)
+  sum_ok:bool = compare.le(xs,high)
+  lower_ok:bool = compare.le(xw,xs)
+  ok:bool = bool.and(sum_ok,lower_ok)
+  branch ok score(period,xs,high,xu,change,maxu) bad()
+block score(n:u64,v:u64,m:u64,q:u64,pay:u64,size:u64)
+  rate:u64 = const() {"value":16000}
+  balance:u64 = int.sub.checked(size,q)
+  base:u64 = int.mul.checked(balance,v)
+  tail:u64 = int.mul.checked(m,q)
+  raw:u64 = int.add.checked(base,tail)
+  charge:u64 = int.mul.checked(rate,pay)
+  fee:u64 = int.mul.checked(charge,n)
+  full:u64 = int.add.checked(raw,fee)
+  ret(full)
+block bad()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
