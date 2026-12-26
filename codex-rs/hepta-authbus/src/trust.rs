@@ -32,7 +32,7 @@ pub struct IssuerSpec {
 /// Read model for the durable registry. Production mutations resolve their
 /// current issuer in the owner store; this value cannot construct a
 /// VerifiedIssuerHandle through the public API.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct IssuerRecord {
     pub issuer_id: StableId,
     pub purpose: IssuerPurpose,

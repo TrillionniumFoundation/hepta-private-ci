@@ -856,3 +856,6 @@ async fn retained_lookup_rejects_missing_or_corrupt_original_data_without_repair
 
 #[path = "authbus_profile_upgrade_tests.rs"]
 mod profile_upgrade_tests;
+
+#[path = "authbus_diagnostics_tests.rs"]
+mod diagnostics_tests;

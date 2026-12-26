@@ -104,6 +104,9 @@ impl AuthBusAuthorityHost {
         result: Result<(ExpiredReservationSweep, u32), AuthBusAuthorityError>,
     ) -> Result<AuthorityMaintenanceReport, AuthBusAuthorityError> {
         // Publish even when a later maintenance phase failed after a commit.
+        // A compound maintenance error cannot prove that its earlier phases
+        // did not commit; retain that distinction in the queue observation.
+        crate::owner::record_partial_maintenance(&result);
         let (sweep, compacted) = self.finish(result).await?;
         let snapshot = self.store.operational_snapshot(now_ms).await?;
         Ok(AuthorityMaintenanceReport::from_parts(

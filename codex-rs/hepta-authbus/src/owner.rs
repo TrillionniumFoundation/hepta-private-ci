@@ -24,6 +24,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use serde::Serialize;
 use tokio::sync::mpsc;
+#[cfg(all(test, unix))]
 use tokio::sync::oneshot;
 
 use crate::AuthBusAlgorithm;
@@ -61,11 +62,25 @@ mod maintenance;
 #[path = "owner_health.rs"]
 mod health;
 
+#[path = "owner_observation.rs"]
+mod observation;
+
+#[path = "owner_queue.rs"]
+mod queue;
+
+pub use observation::AuthBusMutationObservation;
+pub use observation::AuthBusMutationPhase;
+pub use observation::AuthBusMutationSnapshot;
+pub(crate) use observation::record_checkpoint_result;
+pub(crate) use observation::record_domain_result;
+pub(crate) use observation::record_partial_maintenance;
+
 type AuthorityCommand = Box<dyn FnOnce() -> Pin<Box<dyn Future<Output = ()> + Send>> + Send>;
 
 struct AuthorityState {
     host: Arc<AuthBusAuthorityHost>,
     lease: Arc<AuthorityWriterLease>,
+    diagnostics: Arc<crate::diagnostics::OwnerDiagnostics>,
 }
 
 /// The only public constructor for the durable AuthBus authority owner.
@@ -81,6 +96,7 @@ struct AuthorityState {
 pub struct AuthBusAuthorityOwner {
     state: Arc<AuthorityState>,
     writer: mpsc::Sender<AuthorityCommand>,
+    writer_task: tokio::task::JoinHandle<()>,
     #[cfg(test)]
     pub(crate) host: Arc<AuthBusAuthorityHost>,
 }
@@ -161,6 +177,7 @@ impl AuthBusAuthorityOwner {
         let state = Arc::new(AuthorityState {
             host: Arc::clone(&host),
             lease,
+            diagnostics: Arc::default(),
         });
         let (writer, mut commands) = mpsc::channel::<AuthorityCommand>(MAX_QUEUED_MUTATIONS);
         // The idle worker owns no authority state. Accepted commands retain the
@@ -170,62 +187,15 @@ impl AuthBusAuthorityOwner {
                 command().await;
             }
         });
-        // Closing every sender drains accepted commands before the worker exits.
-        drop(writer_task);
+        // Ordinary Drop detaches this same task. Explicit close awaits it
+        // after closing the sender, so every accepted command drains first.
         Ok(Self {
             state,
             writer,
+            writer_task,
             #[cfg(test)]
             host,
         })
-    }
-
-    async fn mutate<T, Factory, Operation, OperationFuture>(
-        &self,
-        make_operation: Factory,
-    ) -> Result<T, AuthBusAuthorityError>
-    where
-        T: Send + 'static,
-        Factory: FnOnce() -> Operation,
-        Operation: FnOnce(Arc<AuthBusAuthorityHost>) -> OperationFuture + Send + 'static,
-        OperationFuture: Future<Output = Result<T, AuthBusAuthorityError>> + Send + 'static,
-    {
-        // Reserve capacity before copying borrowed input into an owned request.
-        // Cancellation while waiting for capacity has not accepted any work.
-        let permit = self.writer.reserve().await.map_err(|_| {
-            AuthBusAuthorityError::Storage("authority writer is unavailable".to_owned())
-        })?;
-        let operation = make_operation();
-        let state = Arc::clone(&self.state);
-        let (reply, response) = oneshot::channel();
-        let command: AuthorityCommand = Box::new(move || {
-            Box::pin(async move {
-                let result = async {
-                    state.lease.assert_current()?;
-                    // A previous command can publish the external successor
-                    // before its local checkpoint acknowledgement fails. Keep
-                    // that frontier recognizable before another SQLite write.
-                    state.host.sync_checkpoint().await?;
-                    state.lease.assert_current()?;
-                    let result = operation(Arc::clone(&state.host)).await;
-                    state.lease.assert_current()?;
-                    result
-                }
-                .await;
-                // Release this request's lease references before waking its
-                // caller. The response itself never owns authority state.
-                drop(state);
-                let _ = reply.send(result);
-            })
-        });
-        // This synchronous insertion is the acceptance point. The worker never
-        // cancels an accepted command when its response receiver is dropped.
-        permit.send(command);
-        response.await.map_err(|_| {
-            AuthBusAuthorityError::Storage(
-                "authority writer stopped before acknowledging accepted work".to_owned(),
-            )
-        })?
     }
 
     /// Bootstrap a brand-new database and its independently retained checkpoint.
@@ -1211,3 +1181,15 @@ mod serialization_tests;
 #[cfg(all(test, unix))]
 #[path = "owner_publication_fence_tests.rs"]
 mod publication_fence_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_observation_tests.rs"]
+mod observation_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_scope_tests.rs"]
+mod scope_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_process_tests.rs"]
+mod process_tests;

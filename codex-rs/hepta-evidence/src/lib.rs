@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 
 mod authbus_crypto_profile;
+mod authbus_diagnostics;
 mod authbus_issuer_floor;
 mod authbus_outbox;
 mod authbus_outbox_record;
@@ -36,6 +37,7 @@ mod summary;
 mod verify1_checker;
 mod verify1_report;
 
+pub use authbus_diagnostics::AuthBusOutboxDiagnostics;
 pub use authbus_outbox_record::AUTHBUS_OUTBOX_MAX_ACTIVE_PER_ISSUER;
 pub use authbus_outbox_record::AUTHBUS_OUTBOX_MAX_ATTEMPTS;
 pub use authbus_outbox_record::AUTHBUS_OUTBOX_MAX_LEASE_MS;

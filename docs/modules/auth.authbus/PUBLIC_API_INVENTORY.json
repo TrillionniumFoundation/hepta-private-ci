@@ -1,0 +1,156 @@
+{
+  "activation": false,
+  "module": "auth.authbus",
+  "observation": {
+    "authority": false,
+    "binding": "first_same_owner_queue_entry",
+    "mechanism": "tokio_task_local",
+    "nestedScopes": "inner_shadows_outer_while_polled",
+    "ownerRetention": "weak",
+    "returnedValue": "original_future_output",
+    "spawnInheritance": false,
+    "type": "AuthBusMutationObservation"
+  },
+  "operationsByCapability": {
+    "AuthBusAdminPort": [
+      "compact_terminal_reservations",
+      "create_policy",
+      "create_quota",
+      "enroll_issuer",
+      "maintenance_tick",
+      "replace_policy",
+      "replace_quota",
+      "retire_issuer_epoch",
+      "retire_policy",
+      "revoke_issuer",
+      "revoke_policy",
+      "rotate_issuer",
+      "run_maintenance",
+      "run_maintenance_with_health",
+      "run_signed_maintenance",
+      "sweep_expired_reservations",
+      "sync_checkpoint"
+    ],
+    "AuthBusAuthorityOwner": [
+      "admin",
+      "bootstrap_new",
+      "bootstrap_new_pq",
+      "close",
+      "effects",
+      "mutation_observation",
+      "open",
+      "open_pq",
+      "read"
+    ],
+    "AuthBusAuthorityWorker": [
+      "new",
+      "run_once",
+      "run_until_shutdown"
+    ],
+    "AuthBusEffectPort": [
+      "authorize",
+      "cancel_reservation",
+      "claim_dispatch_attempt",
+      "mark_dispatch_attempted",
+      "mark_indeterminate",
+      "observe_trusted_time_attestation",
+      "reconcile_expired_reservation",
+      "reserve",
+      "seal_unreserved_operation",
+      "settle",
+      "trusted_time_challenge"
+    ],
+    "AuthBusMutationObservation": [
+      "scope",
+      "snapshot"
+    ],
+    "AuthBusReadPort": [
+      "health_snapshot",
+      "issuer_record",
+      "maintenance_snapshot",
+      "message_issuer",
+      "operational_snapshot",
+      "owner_diagnostics",
+      "quota_snapshot",
+      "reservation",
+      "reservation_by_operation",
+      "verified_message_issuer"
+    ],
+    "MessageIssuerRegistrySnapshot": [
+      "document_digest",
+      "from_retained_file",
+      "issuer",
+      "load",
+      "owner_id",
+      "permits_route",
+      "route_ids"
+    ],
+    "RoleIssuerRegistrySnapshot": [
+      "active_bindings",
+      "configured_roles",
+      "document_digest",
+      "issuer_for",
+      "load",
+      "owner_id"
+    ],
+    "VerifiedIssuerHandle": [
+      "is_active",
+      "is_revoked",
+      "issuer_id",
+      "key_epoch",
+      "purpose",
+      "registry_digest",
+      "registry_revision",
+      "signing_identity_digest",
+      "state",
+      "verifying_key",
+      "verifying_key_bytes"
+    ]
+  },
+  "periodicOwner": "AuthBusAuthorityWorker",
+  "schema": "hepta.authbus.public-api-inventory.v2",
+  "scope": {
+    "kind": "enumerated_capability_definitions",
+    "runtimeAuthorizationEvidence": false,
+    "sourceFiles": [
+      "codex-rs/hepta-authbus/src/lib.rs",
+      "codex-rs/hepta-authbus/src/owner.rs",
+      "codex-rs/hepta-authbus/src/owner_queue.rs",
+      "codex-rs/hepta-authbus/src/owner_observation.rs",
+      "codex-rs/hepta-authbus/src/owner_maintenance.rs",
+      "codex-rs/hepta-authbus/src/owner_health.rs",
+      "codex-rs/hepta-authbus/src/registry_owner.rs",
+      "codex-rs/hepta-authbus/src/verified_issuer.rs",
+      "codex-rs/hepta-authbus/src/registry.rs",
+      "codex-rs/hepta-authbus/src/worker.rs",
+      "codex-rs/hepta-authbus/src/authority_store.rs",
+      "codex-rs/hepta-authbus/src/host.rs"
+    ],
+    "wholeWorkspaceAudit": false
+  },
+  "verifiedIssuer": {
+    "construction": [
+      "current_owner_registry",
+      "private_retained_registry"
+    ],
+    "fieldsExternallyWritable": false,
+    "legacyInertData": [
+      "IssuerRegistration",
+      "IssuerRecord"
+    ],
+    "type": "VerifiedIssuerHandle"
+  },
+  "writer": {
+    "acceptedCommandCancellation": "caller_cancellation_does_not_cancel_writer",
+    "explicitClose": "drain_same_writer_then_checkpoint_and_close_pool",
+    "ordinaryDrop": "nonwaiting",
+    "privateTypes": [
+      "AuthBusAuthorityHost",
+      "AuthBusAuthorityStore"
+    ],
+    "publicMutationOwner": "AuthBusAuthorityOwner",
+    "queueCapacity": 64,
+    "staleWitnessRecovery": "explicit",
+    "visibility": "private_modules_and_crate_private_reexports"
+  }
+}

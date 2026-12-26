@@ -14,6 +14,7 @@ mod authority_schema;
 mod authority_store;
 mod crypto;
 mod crypto_profile;
+mod diagnostics;
 mod health;
 mod host;
 mod metrics;
@@ -47,6 +48,10 @@ pub(crate) use authority_store::AuthBusAuthorityStore;
 pub use crypto::AuthBusAlgorithm;
 pub use crypto::AuthBusSignature;
 pub use crypto::AuthBusVerifyingKey;
+pub use diagnostics::AuthBusBlockingReason;
+pub use diagnostics::AuthBusMutationDisposition;
+pub use diagnostics::AuthBusOwnerDiagnostics;
+pub use diagnostics::LatencyDistribution;
 pub use health::AuthBusHealthAlertKind;
 pub use health::AuthBusHealthMaintenanceReport;
 pub use health::AuthBusHealthSnapshot;
@@ -64,6 +69,9 @@ pub use operations::AuthorityMaintenanceReport;
 pub use owner::AuthBusAdminPort;
 pub use owner::AuthBusAuthorityOwner;
 pub use owner::AuthBusEffectPort;
+pub use owner::AuthBusMutationObservation;
+pub use owner::AuthBusMutationPhase;
+pub use owner::AuthBusMutationSnapshot;
 pub use owner::AuthBusReadPort;
 #[cfg(feature = "qualification-issuer-retirement")]
 pub use qualification::retire_message_issuer_in_isolated_store;
@@ -289,3 +297,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "ownership_test_support.rs"]
+mod ownership_test_support;

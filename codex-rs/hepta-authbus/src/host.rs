@@ -1,9 +1,12 @@
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::time::Instant;
 
 #[cfg(test)]
 use std::sync::atomic::AtomicBool;
+#[cfg(all(test, unix))]
+use std::sync::atomic::AtomicU8;
 #[cfg(test)]
 use std::sync::atomic::Ordering;
 
@@ -60,6 +63,10 @@ mod health;
 
 #[path = "host_expiry_recovery.rs"]
 mod expiry_recovery;
+
+#[cfg(all(test, unix))]
+#[path = "host_checkpoint_fault.rs"]
+mod checkpoint_fault;
 
 pub(crate) struct AuthBusAuthorityHost {
     store: AuthBusAuthorityStore,
@@ -150,27 +157,33 @@ impl AuthBusAuthorityHost {
     }
 
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
-        self.lease.assert_current()?;
-        let external = self.checkpoint.read()?;
-        if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
-            // SQLite reconciliation can suspend. Recheck the same lease before
-            // publishing the external successor, including from Host::finish.
+        let started = Instant::now();
+        let result = async {
             self.lease.assert_current()?;
-            self.checkpoint.replace(external, next)?;
-            #[cfg(test)]
-            if self
-                .fail_after_external_replace
-                .swap(false, Ordering::SeqCst)
-            {
-                return Err(AuthBusAuthorityError::Storage(
-                    "injected crash after external checkpoint publication".to_owned(),
-                ));
+            let external = self.checkpoint.read()?;
+            if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
+                // SQLite reconciliation can suspend. Recheck the same lease before
+                // publishing the external successor, including from Host::finish.
+                self.lease.assert_current()?;
+                self.checkpoint.replace(external, next)?;
+                #[cfg(test)]
+                if self
+                    .fail_after_external_replace
+                    .swap(false, Ordering::SeqCst)
+                {
+                    return Err(AuthBusAuthorityError::Storage(
+                        "injected crash after external checkpoint publication".to_owned(),
+                    ));
+                }
+                self.store
+                    .advance_authority_checkpoint(external.generation, next)
+                    .await?;
             }
-            self.store
-                .advance_authority_checkpoint(external.generation, next)
-                .await?;
+            self.lease.assert_current()
         }
-        self.lease.assert_current()
+        .await;
+        crate::owner::record_checkpoint_result(started.elapsed(), &result);
+        result
     }
 
     /// Inspect the local checkpoint and reservation backlog without reconciling
@@ -188,10 +201,18 @@ impl AuthBusAuthorityHost {
             .store(true, Ordering::SeqCst);
     }
 
+    #[cfg(all(test, unix))]
+    fn set_checkpoint_failpoint(&self, stage: checkpoint_fault::CheckpointStage) {
+        self.checkpoint.fault.store(stage as u8, Ordering::SeqCst);
+    }
+
     async fn finish<T>(
         &self,
         result: Result<T, AuthBusAuthorityError>,
     ) -> Result<T, AuthBusAuthorityError> {
+        // Preserve the actual domain result even if checkpoint publication
+        // or the later owner-lease fence prevents its normal acknowledgement.
+        crate::owner::record_domain_result(&result);
         self.sync_checkpoint().await?;
         result
     }
@@ -262,7 +283,14 @@ impl AuthBusAuthorityHost {
         &self,
     ) -> Result<Option<crate::TrustedTimeChallenge>, AuthBusAuthorityError> {
         let result = self.store.trusted_time_challenge().await;
-        self.finish(result).await
+        if matches!(&result, Ok(None)) {
+            // The classical profile issues no persistent challenge. A
+            // successful checkpoint alone confirms no domain commit.
+            self.sync_checkpoint().await?;
+            result
+        } else {
+            self.finish(result).await
+        }
     }
 
     pub async fn issuer_record(
@@ -514,6 +542,8 @@ struct CheckpointDocument {
 struct AuthorityCheckpointFile {
     path: PathBuf,
     owner_id: String,
+    #[cfg(all(test, unix))]
+    fault: AtomicU8,
 }
 
 impl AuthorityCheckpointFile {
@@ -529,6 +559,8 @@ impl AuthorityCheckpointFile {
         let file = Self {
             path,
             owner_id: owner_id.to_owned(),
+            #[cfg(all(test, unix))]
+            fault: AtomicU8::new(checkpoint_fault::CheckpointStage::Disabled as u8),
         };
         let checkpoint = file.read()?;
         Ok((file, checkpoint))
@@ -576,7 +608,10 @@ impl AuthorityCheckpointFile {
         {
             return Err(AuthBusAuthorityError::RollbackDetected);
         }
+        #[cfg(not(all(test, unix)))]
         write_private_atomic(&self.path, &self.owner_id, next)?;
+        #[cfg(all(test, unix))]
+        write_private_atomic(&self.path, &self.owner_id, next, &self.fault)?;
         if self.read()? != next {
             return Err(AuthBusAuthorityError::UnsafeCheckpoint);
         }
@@ -648,6 +683,7 @@ fn write_private_atomic(
     path: &Path,
     owner_id: &str,
     next: AuthorityCheckpoint,
+    #[cfg(test)] fault: &AtomicU8,
 ) -> Result<(), AuthBusAuthorityError> {
     use std::os::unix::fs::OpenOptionsExt;
 
@@ -680,12 +716,20 @@ fn write_private_atomic(
             .mode(0o600)
             .open(&temporary)
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+        #[cfg(test)]
+        checkpoint_fault::check(fault, checkpoint_fault::CheckpointStage::TemporaryCreated)?;
         file.write_all(&payload)
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+        #[cfg(test)]
+        checkpoint_fault::check(fault, checkpoint_fault::CheckpointStage::BytesWritten)?;
         file.sync_all()
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+        #[cfg(test)]
+        checkpoint_fault::check(fault, checkpoint_fault::CheckpointStage::FileSynced)?;
         std::fs::rename(&temporary, path)
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+        #[cfg(test)]
+        checkpoint_fault::check(fault, checkpoint_fault::CheckpointStage::Renamed)?;
         File::open(parent)
             .and_then(|directory| directory.sync_all())
             .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
@@ -713,3 +757,7 @@ mod terminal_settlement_tests;
 #[cfg(all(test, unix))]
 #[path = "host_lifecycle_tests.rs"]
 mod lifecycle_tests;
+
+#[cfg(all(test, unix))]
+#[path = "host_ownership_tests.rs"]
+mod ownership_tests;

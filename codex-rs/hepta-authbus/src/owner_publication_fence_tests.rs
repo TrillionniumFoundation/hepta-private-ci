@@ -331,3 +331,99 @@ async fn retained_host_keeps_the_same_writer_lease_until_it_is_closed_and_droppe
     reopened.host.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn observation_keeps_confirmed_commit_separate_from_publication_fence() -> TestResult {
+    for checkpoint_lock in [false, true] {
+        let (_database_root, _checkpoint_root, database, checkpoint, owner) = fixture().await?;
+        let protected = if checkpoint_lock {
+            &checkpoint
+        } else {
+            &database
+        };
+        let lock = writer_lock_path(protected)?;
+        let retired = lock.with_extension("retired");
+        let replaced_lock = lock.clone();
+        let retired_lock = retired.clone();
+        let spec = issuer_spec("issuer:interrupted-lock")?;
+        let issuer_id = spec.issuer_id.clone();
+        let epoch = spec.key_epoch;
+        let first = external_checkpoint(&checkpoint)?;
+        let observation = owner.mutation_observation();
+        let result = observation
+            .scope(owner.mutate(|| {
+                move |host| async move {
+                    std::fs::rename(replaced_lock, retired_lock)
+                        .map_err(|error| AuthBusAuthorityError::Storage(error.to_string()))?;
+                    // This real host operation commits SQLite before its
+                    // finish path attempts external checkpoint publication.
+                    host.enroll_issuer(IssuerPurpose::Message, spec).await
+                }
+            }))
+            .await;
+        let observed = observation.snapshot();
+        assert_eq!(
+            observed.disposition,
+            Some(crate::AuthBusMutationDisposition::Committed)
+        );
+        assert_eq!(observed.returned_success, Some(false));
+        assert!(observed.owner_fenced);
+        assert!(observed.checkpoint_pending);
+        assert!(matches!(
+            result,
+            Err(AuthBusAuthorityError::WriterLeaseLost)
+        ));
+        assert_eq!(external_checkpoint(&checkpoint)?, first);
+        let unpublished = owner
+            .host
+            .operational_snapshot(/*expiry_cutoff_ms*/ 1_000)
+            .await?;
+        assert_eq!(unpublished.checkpoint, first);
+        assert!(unpublished.checkpoint_dirty);
+        assert_ne!(unpublished.frontier_digest, first.digest);
+        assert_eq!(
+            owner
+                .host
+                .issuer_record(IssuerPurpose::Message, &issuer_id, epoch)
+                .await?
+                .state,
+            IssuerLifecycleState::Active
+        );
+        assert!(matches!(
+            owner.admin().sync_checkpoint().await,
+            Err(AuthBusAuthorityError::WriterLeaseLost)
+        ));
+        assert!(!lock.try_exists()?);
+        assert!(retired.try_exists()?);
+
+        owner.host.close().await;
+        drop(owner);
+        remove_owned_fixture_sentinels(&database, &checkpoint)?;
+        std::fs::remove_file(&retired)?;
+        let reopened = AuthBusAuthorityOwner::open(
+            &database,
+            checkpoint.clone(),
+            "owner-publication-fence-test",
+        )
+        .await?;
+        let recovered = external_checkpoint(&checkpoint)?;
+        assert_eq!(recovered.generation, first.generation + 1);
+        let snapshot = reopened
+            .read()
+            .operational_snapshot(/*expiry_cutoff_ms*/ 1_000)
+            .await?;
+        assert_eq!(snapshot.checkpoint, recovered);
+        assert_eq!(snapshot.frontier_digest, recovered.digest);
+        assert!(!snapshot.checkpoint_dirty);
+        assert_eq!(
+            reopened
+                .read()
+                .issuer_record(IssuerPurpose::Message, &issuer_id, epoch)
+                .await?
+                .state,
+            IssuerLifecycleState::Active
+        );
+        reopened.host.close().await;
+    }
+    Ok(())
+}

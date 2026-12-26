@@ -920,3 +920,6 @@ async fn maintenance_checkpoint_failure_retains_committed_expiry_and_recovers_on
     );
     reopened.host.store.pool.close().await;
 }
+
+#[path = "maintenance_observation_tests.rs"]
+mod observation;
