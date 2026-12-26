@@ -431,3 +431,77 @@
 +             "one_complete_critic_and_no_other_science")
      except BaseException as exc:
          error(exc)
+     finally:
+@@ -650,13 +580,18 @@
+                 error(exc)
+         if binding is not None:
+             try:
+-                RECORD["model_after"] = model_snapshot(binding, FINAL)
+-                need(RECORD["model_before"] == RECORD["model_after"], "unchanged_seven_model_files")
+                 RECORD["cpu_after"] = cpu_observation(binding, FINAL)
+                 need(RECORD.get("cpu_before", {}).get("capabilities") ==
+                      RECORD["cpu_after"]["capabilities"], "unchanged_CPU_capabilities")
+             except BaseException as exc:
+                 error(exc)
++        if evidence_pins is not None:
++            try:
++                RECORD["original_evidence_after"] = original_evidence_snapshot(evidence_pins, FINAL)
++                need(RECORD["original_evidence_before"] == RECORD["original_evidence_after"],
++                     "original_evidence_bytes_and_directory_unchanged")
++            except BaseException as exc:
++                error(exc)
+         if freeze is not None:
+             try:
+                 RECORD["source_after"] = source_snapshot(freeze, freeze_pin, FINAL)
+@@ -677,11 +612,16 @@
+             error(exc)
+         success = (RECORD["first_error"] is None and RECORD["science"].get("complete") is True
+             and epoch is not None and epoch.obs["snapshots"].get("after", {}).get("complete") is True
+-            and RECORD["model_load_attempts"] == RECORD["model_load_returns"] == 1
+-            and not CLEANUP)
++            and RECORD["model_load_attempts"] == RECORD["model_load_returns"] == 0
++            and RECORD["actual_forward_attempts"] == RECORD["actual_forward_returns"] == 0
++            and RECORD["operator_checks"].get("passed") is True
++            and RECORD["saved_inputs_before"] == RECORD["saved_inputs_after"]
++            and len(RECORD["saved_inputs_before"]) == 268 and not CLEANUP)
+         RECORD["passed"] = success
+         if made:
+             try:
++                if "OPERATOR_CHECKS.json" not in CREATED:
++                    persist("OPERATOR_CHECKS.json", RECORD["operator_checks"], FINAL, 1 << 20)
+                 persist("SCIENCE_STATE.json", RECORD["science"], FINAL)
+                 persist("EPOCH_OBSERVATIONS.json", None if epoch is None else epoch.obs, FINAL, 4 << 20)
+                 # Keep partial files and the first error. A failed write is not
+@@ -715,7 +655,7 @@
+                 if success:
+                     need(len(members) == len(CREATED) and all(row["complete"] for row in CREATED.values()),
+                          "complete_successful_terminal_member_set")
+-                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.reference-outputs.v1",
++                persist("OUTPUT_MANIFEST.json", {"schema": "hepta.english384.conditioned-outputs.v1",
+                     "members": members, "incomplete_names": [name for name, row in CREATED.items()
+                         if not row["complete"]],
+                     "unobserved_names": [name for name in CREATED if name not in members],
+@@ -729,12 +669,22 @@
+         else:
+             success = False
+         RECORD["passed"] = success
+-        summary = {"schema": "hepta.english384.reference-summary.v1", "passed": success,
++        summary = {"schema": "hepta.english384.conditioned-summary.v1", "passed": success,
+             "first_error": RECORD["first_error"], "late_output_error": RECORD["late_output_error"],
+             "output": str(OUTPUT), "complete_outputs": sum(r["complete"] for r in CREATED.values()),
+             "actual_forward_attempts": RECORD["actual_forward_attempts"],
+             "actual_forward_returns": RECORD["actual_forward_returns"],
+             "constructor_returns": RECORD["model_load_returns"],
++            "operator_checks_passed": sum(x.get("passed") is True for x in RECORD["operator_checks"].get("checks", [])),
++            "critic_fit_attempts": RECORD["science"].get("critic_fit_attempts", 0),
++            "critic_fit_returns": RECORD["science"].get("critic_fit_returns", 0),
++            "critic_completed_updates": RECORD["science"].get("fits", {}).get("critic", {}).get("completed_updates", 0),
++            "typed_heads_complete": sum(name.startswith("CRITIC_") and name.endswith("_HEAD.json") and row["complete"]
++                                        for name, row in CREATED.items()),
++            "task_fits": RECORD["science"].get("task_fits", 0),
++            "preference_fits": RECORD["science"].get("preference_fits", 0),
++            "calibration_rows_consumed": RECORD["science"].get("calibration_rows_read", 0),
++            "test_rows_consumed": RECORD["science"].get("test_rows_read", 0),
+             "reference_complete": RECORD["science"].get("complete") is True,
+             "Rust_or_Cell_executed": False, "qualification13_executed": False,
+             "production_adopted": False, "io_after_all_output_readbacks": dict(IO),
