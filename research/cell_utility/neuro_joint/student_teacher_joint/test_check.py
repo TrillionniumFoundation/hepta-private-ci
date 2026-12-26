@@ -30,3 +30,17 @@ class Inverse(TestCase):
             hist=join(z,x,y)
         laws,_=c.project(hist,z)
         self.assertEqual(laws,[{0:1},{0:1}])
+
+    def test_unbalanced(self):
+        x=c.np.array([[c.S,0,0,0,0,c.S,0,0]],c.np.uint64)
+        y=c.np.array([[c.S,0,0,0]],c.np.uint64)
+        z=c.ladder()
+        with c.program() as (join,_):
+            hist=join(z,x,y)
+        # Add the matching orientation. Marginals still total one.
+        hist[1,0]=hist[0,0]
+        (p,q),book=c.project(hist,z)
+        self.assertEqual(book["outside"],[c.S,c.S])
+        self.assertEqual(book["remainder"],[0,0])
+        self.assertEqual(p,q)
+        self.assertFalse(p)

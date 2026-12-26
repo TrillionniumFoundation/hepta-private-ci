@@ -22,7 +22,7 @@ R,S,T=11264,1<<63,(1728<<48)**48
 E=Q(297,1<<45)
 U=10**15
 SOURCES=("hidden","one","independent","sizes")
-FILES=("full.json","invert.cc","check.py","test_check.py")
+FILES=("full.json","invert.cc","check.py","test_check.py","ZERO.md")
 check=gmp.check
 
 
@@ -144,9 +144,14 @@ def project(out,edge):
                     p[-k]+=large
                     q[-k]+=small
     missing=[S-sum(d.values()) for d in (p,q)]
-    check(min(missing)>=0 and max(missing)*10**9<S)
+    # One component can round to zero even if its counterpart has appreciable mass.
+    # Those cells have zero overlap under the lowered laws. Preserve their marginal debit.
+    outside=[int(out[j,0,0]) for j in (0,1)]
+    remainder=[a-b for a,b in zip(missing,outside,strict=True)]
+    check(min(remainder)>=0 and max(remainder)*10**9<S)
     laws=[{k:Q(v,S) for k,v in d.items() if v} for d in (p,q)]
-    record=dict(discarded=discarded,missing=missing,terms=list(map(len,laws)),
+    record=dict(discarded=discarded,missing=missing,outside=outside,remainder=remainder,
+                terms=list(map(len,laws)),
                 digest=sha256(out.astype("<u8").tobytes()).hexdigest())
     return laws,record
 
