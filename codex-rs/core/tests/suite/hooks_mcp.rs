@@ -1473,3 +1473,136 @@ async fn active_tool_policy_disables_explicit_model_hidden_hooks_before_transpor
     )
     .await
 }
+
+async fn pre_tool_use_blocks_mcp_tool_before_execution_non_official(
+    prefix_mcp_tool_names: bool,
+    mcp_namespace: &'static str,
+) -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let call_id = "pretooluse-rmcp-echo";
+    let arguments = json!({ "message": RMCP_ECHO_MESSAGE }).to_string();
+    let responses = mount_sse_sequence(
+        &server,
+        vec![
+            sse(vec![
+                ev_response_created("resp-1"),
+                ev_function_call_with_namespace(call_id, mcp_namespace, "echo", &arguments),
+                ev_completed("resp-1"),
+            ]),
+            sse(vec![
+                ev_response_created("resp-2"),
+                ev_assistant_message("msg-1", "mcp hook blocked it"),
+                ev_completed("resp-2"),
+            ]),
+        ],
+    )
+    .await;
+
+    let block_reason = "blocked mcp pre hook";
+    let rmcp_test_server_bin = stdio_server_bin()?;
+    let test = test_codex()
+        .with_pre_build_hook(move |home| {
+            write_pre_tool_use_hook(home, block_reason)
+                .expect("failed to write MCP pre tool use hook fixture");
+        })
+        .with_config(move |config| {
+            let _ = config.features.enable(Feature::ExecutedToolCallMetadata);
+            enable_hooks_and_rmcp_server(
+                config,
+                rmcp_test_server_bin,
+                AppToolApproval::Approve,
+                prefix_mcp_tool_names,
+            );
+        })
+        .build(&server)
+        .await?;
+    wait_for_mcp_server(&test.codex, RMCP_SERVER).await?;
+
+    test.submit_turn("call the rmcp echo tool with the MCP pre hook")
+        .await?;
+
+    let requests = responses.requests();
+    assert_eq!(requests.len(), 2);
+    let output_item = requests[1].function_call_output(call_id);
+    assert!(
+        output_item
+            .get("internal_chat_message_metadata_passthrough")
+            .is_none(),
+        "non-official model endpoints must not receive private tool metadata"
+    );
+    let local_input = requests[1].durable_input(&test.codex).await;
+    let local_output = local_input
+        .iter()
+        .find(|item| item["type"] == "function_call_output" && item["call_id"] == call_id)
+        .expect("blocked MCP call output must be persisted locally");
+    let local_output = serde_json::from_value(local_output.clone())?;
+    let retained_calls = codex_core::test_support::retained_executed_tool_calls_for_output(
+        &test.codex,
+        &local_output,
+    )
+    .expect("actual prompt output must retain its attempted calls");
+    assert_eq!(
+        serde_json::to_value(retained_calls)?,
+        json!([{
+            "name": format!("{mcp_namespace}__echo"),
+            "arguments": { "message": RMCP_ECHO_MESSAGE },
+        }]),
+        "a blocked MCP call must still retain the original model-attempted call locally",
+    );
+    let output = output_item
+        .get("output")
+        .and_then(Value::as_str)
+        .expect("blocked MCP tool output should be a string");
+    assert!(
+        output.contains(&format!(
+            "Tool call blocked by PreToolUse hook: {block_reason}. Tool: {RMCP_ECHO_TOOL_NAME}"
+        )),
+        "blocked MCP tool output should surface the hook reason and tool name",
+    );
+
+    let hook_inputs = read_hook_inputs(test.codex_home_path(), "pre_tool_use_hook_log.jsonl")?;
+    assert_eq!(hook_inputs.len(), 1);
+    assert_eq!(
+        json!({
+            "hook_event_name": hook_inputs[0]["hook_event_name"],
+            "tool_name": hook_inputs[0]["tool_name"],
+            "tool_use_id": hook_inputs[0]["tool_use_id"],
+            "tool_input": hook_inputs[0]["tool_input"],
+        }),
+        json!({
+            "hook_event_name": "PreToolUse",
+            "tool_name": RMCP_ECHO_TOOL_NAME,
+            "tool_use_id": call_id,
+            "tool_input": { "message": RMCP_ECHO_MESSAGE },
+        })
+    );
+    let transcript_path = hook_inputs[0]["transcript_path"]
+        .as_str()
+        .expect("pre tool use hook transcript_path should be a string");
+    assert!(
+        Path::new(transcript_path).exists(),
+        "pre tool use hook transcript_path should be materialized on disk",
+    );
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn pre_tool_use_blocks_mcp_tool_before_execution_with_legacy_prefixed_names_non_official() -> Result<()> {
+    pre_tool_use_blocks_mcp_tool_before_execution_non_official(
+        /*prefix_mcp_tool_names*/ true,
+        RMCP_PREFIXED_NAMESPACE,
+    )
+    .await
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn pre_tool_use_blocks_mcp_tool_before_execution_with_non_prefixed_names_non_official() -> Result<()> {
+    pre_tool_use_blocks_mcp_tool_before_execution_non_official(
+        /*prefix_mcp_tool_names*/ false,
+        RMCP_UNPREFIXED_NAMESPACE,
+    )
+    .await
+}

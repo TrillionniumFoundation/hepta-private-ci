@@ -6360,3 +6360,67 @@ fn trace_mcp_exclusion_phase(started: std::time::Instant, iteration: usize, phas
         started.elapsed().as_millis()
     );
 }
+
+#[cfg_attr(windows, ignore = "no exec_command on Windows")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn code_mode_exec_surfaces_handler_errors_as_exceptions_non_official() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let server = responses::start_mock_server().await;
+    let (test, second_mock) = run_code_mode_turn(
+        &server,
+        "surface nested tool handler failures as script exceptions",
+        r#"
+try {
+  await tools.exec_command({});
+  text("no-exception");
+} catch (error) {
+  text(`caught:${error?.message ?? String(error)}`);
+}
+"#,
+    )
+    .await?;
+
+    let request = second_mock.single_request();
+    assert!(
+        request
+            .custom_tool_call_output("call-1")
+            .get("internal_chat_message_metadata_passthrough")
+            .is_none(),
+        "non-official model endpoints must not receive private tool metadata"
+    );
+    let local_input = request.durable_input(&test.codex).await;
+    let local_output = local_input
+        .iter()
+        .find(|item| item["type"] == "custom_tool_call_output" && item["call_id"] == "call-1")
+        .expect("failed nested call output must be persisted locally");
+    let local_output = serde_json::from_value(local_output.clone())?;
+    let retained_calls = codex_core::test_support::retained_executed_tool_calls_for_output(
+        &test.codex,
+        &local_output,
+    )
+    .expect("actual prompt output must retain its attempted calls");
+    assert_eq!(
+        serde_json::to_value(retained_calls)?,
+        serde_json::json!([
+            {"name": "exec_command", "arguments": {}},
+        ]),
+        "failed nested tool attempts remain private prompt metadata",
+    );
+    let (output, success) = custom_tool_output_body_and_success(&request, "call-1");
+    assert_ne!(
+        success,
+        Some(false),
+        "script should catch the nested tool error: {output}"
+    );
+    assert!(
+        output.contains("caught:"),
+        "expected caught exception text in output: {output}"
+    );
+    assert!(
+        !output.contains("no-exception"),
+        "nested tool error should not allow success path: {output}"
+    );
+
+    Ok(())
+}

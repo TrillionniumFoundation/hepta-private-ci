@@ -350,8 +350,8 @@ async fn namespaced_custom_tool_call_preserves_namespace_through_dispatch_and_re
 {
     skip_if_no_network!(Ok(()));
 
-    let server = start_mock_server().await;
-    let mut builder = test_codex();
+    let server = core_test_support::first_party::FirstPartyMockServer::start().await?;
+    let mut builder = server.test_codex();
     builder = builder.with_config(|config| {
         let _ = config.features.enable(Feature::ExecutedToolCallMetadata);
     });
@@ -973,6 +973,282 @@ async fn unified_exec_spec_toggle_end_to_end() -> Result<()> {
             );
         }
     }
+
+    Ok(())
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn namespaced_custom_tool_call_preserves_namespace_through_dispatch_and_replay_non_official() -> Result<()>
+{
+    skip_if_no_network!(Ok(()));
+
+    let server = start_mock_server().await;
+    let mut builder = test_codex();
+    builder = builder.with_config(|config| {
+        let _ = config.features.enable(Feature::ExecutedToolCallMetadata);
+    });
+    let test = builder.build(&server).await?;
+
+    let call_id = "custom-namespaced";
+    let namespace = "test_namespace::";
+    let tool_name = "unsupported_tool";
+    let input = "\"payload\"";
+
+    mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-1"),
+            ev_custom_tool_call_with_namespace(call_id, namespace, tool_name, input),
+            ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+    let mock = mount_sse_once(
+        &server,
+        sse(vec![
+            ev_assistant_message("msg-1", "done"),
+            ev_completed("resp-2"),
+        ]),
+    )
+    .await;
+
+    test.submit_turn_with_approval_and_permission_profile(
+        "invoke namespaced custom tool",
+        AskForApproval::Never,
+        PermissionProfile::Disabled,
+    )
+    .await?;
+
+    let retained_calls = |items: &[Value], output_call_id: &str| -> Result<Value> {
+        let output = items
+            .iter()
+            .find(|item| {
+                item["type"] == "custom_tool_call_output" && item["call_id"] == output_call_id
+            })
+            .context("custom tool output must be persisted locally")?;
+        let output = serde_json::from_value(output.clone())?;
+        let calls =
+            codex_core::test_support::retained_executed_tool_calls_for_output(&test.codex, &output)
+                .context("actual prompt output must retain its attempted calls")?;
+        Ok(serde_json::to_value(calls)?)
+    };
+
+    let request = mock.single_request();
+    assert_eq!(
+        (
+            strip_response_item_ids_from_json(Value::Array(
+                request.inputs_of_type("custom_tool_call"),
+            )),
+            strip_response_item_ids_from_json(request.custom_tool_call_output(call_id)),
+        ),
+        (
+            Value::Array(vec![json!({
+                "type": "custom_tool_call",
+                "call_id": call_id,
+                "namespace": namespace,
+                "name": tool_name,
+                "input": input,
+            })]),
+            json!({
+                "type": "custom_tool_call_output",
+                "call_id": call_id,
+                "output": format!("unsupported custom tool call: {namespace}{tool_name}"),
+            }),
+        )
+    );
+    // Match the complete actual request to its ordered durable history. Private
+    // annotations stay local and must be absent from this non-official endpoint.
+    let local_input = request.durable_input(&test.codex).await;
+    let custom_tool_calls = local_input
+        .iter()
+        .filter(|item| item["type"] == "custom_tool_call")
+        .cloned()
+        .collect::<Vec<_>>();
+    let turn_id = custom_tool_calls
+        .first()
+        .and_then(|item| item.pointer("/internal_chat_message_metadata_passthrough/turn_id"))
+        .and_then(Value::as_str)
+        .map(str::to_string)
+        .expect("custom tool call should include turn metadata");
+    let custom_tool_output = local_input
+        .iter()
+        .find(|item| item["type"] == "custom_tool_call_output" && item["call_id"] == call_id)
+        .cloned()
+        .context("custom tool output must be persisted locally")?;
+    let output_create_time = custom_tool_output
+        .pointer("/internal_chat_message_metadata_passthrough/create_time")
+        .and_then(Value::as_f64)
+        .expect("custom tool output should include a creation timestamp");
+    assert_eq!(
+        (
+            strip_response_item_ids_from_json(Value::Array(custom_tool_calls)),
+            strip_response_item_ids_from_json(custom_tool_output),
+        ),
+        (
+            Value::Array(vec![json!({
+                "type": "custom_tool_call",
+                "call_id": call_id,
+                "namespace": namespace,
+                "name": tool_name,
+                "input": input,
+                "internal_chat_message_metadata_passthrough": {
+                    "turn_id": turn_id,
+                },
+            })]),
+            json!({
+                "type": "custom_tool_call_output",
+                "call_id": call_id,
+                "output": format!("unsupported custom tool call: {namespace}{tool_name}"),
+                "internal_chat_message_metadata_passthrough": {
+                    "turn_id": turn_id,
+                    "create_time": output_create_time,
+                },
+            }),
+        )
+    );
+    assert_eq!(
+        retained_calls(&local_input, call_id)?,
+        json!([{
+            "name": format!("{namespace}__{tool_name}"),
+            "arguments": input,
+        }]),
+    );
+    let escaped_call_id = "custom-namespaced-escaped";
+    let escaped_input = "\\".repeat(4_096);
+    mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-3"),
+            ev_custom_tool_call_with_namespace(
+                escaped_call_id,
+                namespace,
+                tool_name,
+                &escaped_input,
+            ),
+            ev_completed("resp-3"),
+        ]),
+    )
+    .await;
+    let escaped_mock = mount_sse_once(
+        &server,
+        sse(vec![
+            ev_assistant_message("msg-2", "done"),
+            ev_completed("resp-4"),
+        ]),
+    )
+    .await;
+    test.submit_turn_with_approval_and_permission_profile(
+        "invoke namespaced custom tool with escaped arguments",
+        AskForApproval::Never,
+        PermissionProfile::Disabled,
+    )
+    .await?;
+    let escaped_request = escaped_mock.single_request();
+    assert_eq!(
+        (
+            strip_response_item_ids_from_json(
+                escaped_request
+                    .inputs_of_type("custom_tool_call")
+                    .into_iter()
+                    .find(|item| item["call_id"] == escaped_call_id)
+                    .context("escaped custom tool call must reach the provider")?,
+            ),
+            strip_response_item_ids_from_json(
+                escaped_request.custom_tool_call_output(escaped_call_id),
+            ),
+        ),
+        (
+            json!({
+                "type": "custom_tool_call",
+                "call_id": escaped_call_id,
+                "namespace": namespace,
+                "name": tool_name,
+                "input": escaped_input,
+            }),
+            json!({
+                "type": "custom_tool_call_output",
+                "call_id": escaped_call_id,
+                "output": format!("unsupported custom tool call: {namespace}{tool_name}"),
+            }),
+        ),
+    );
+    let escaped_local_input = escaped_request.durable_input(&test.codex).await;
+    assert_eq!(
+        retained_calls(&escaped_local_input, call_id)?,
+        json!([{
+            "name": format!("{namespace}__{tool_name}"),
+            "arguments": input,
+        }]),
+    );
+    let expected_escaped_calls = json!([{
+        "name": format!("{namespace}__{tool_name}"),
+        "arguments": {
+            "_codex_executed_tool_call_truncated": {
+                "original_bytes": serde_json::to_vec(&escaped_input)?.len(),
+                "max_bytes": 8 * 1024,
+            },
+        },
+    }]);
+    assert_eq!(
+        retained_calls(&escaped_local_input, escaped_call_id)?,
+        expected_escaped_calls,
+    );
+
+    let direct_exec_call_id = "custom-direct-exec";
+    mount_sse_once(
+        &server,
+        sse(vec![
+            ev_response_created("resp-5"),
+            ev_custom_tool_call(
+                direct_exec_call_id,
+                codex_code_mode::PUBLIC_TOOL_NAME,
+                input,
+            ),
+            ev_completed("resp-5"),
+        ]),
+    )
+    .await;
+    let direct_exec_mock = mount_sse_once(
+        &server,
+        sse(vec![
+            ev_assistant_message("msg-3", "done"),
+            ev_completed("resp-6"),
+        ]),
+    )
+    .await;
+
+    test.submit_turn_with_approval_and_permission_profile(
+        "invoke direct custom exec outside code mode",
+        AskForApproval::Never,
+        PermissionProfile::Disabled,
+    )
+    .await?;
+
+    let direct_exec_request = direct_exec_mock.single_request();
+    let direct_exec_local_input = direct_exec_request.durable_input(&test.codex).await;
+    assert_eq!(
+        retained_calls(&direct_exec_local_input, call_id)?,
+        json!([{
+            "name": format!("{namespace}__{tool_name}"),
+            "arguments": input,
+        }]),
+    );
+    assert_eq!(
+        retained_calls(&direct_exec_local_input, escaped_call_id)?,
+        expected_escaped_calls,
+    );
+    let direct_exec_output = direct_exec_request.custom_tool_call_output(direct_exec_call_id);
+    assert_eq!(
+        direct_exec_output["output"],
+        json!("unsupported custom tool call: exec"),
+    );
+    assert_eq!(
+        retained_calls(&direct_exec_local_input, direct_exec_call_id)?,
+        json!([{
+            "name": codex_code_mode::PUBLIC_TOOL_NAME,
+            "arguments": input,
+        }]),
+    );
 
     Ok(())
 }

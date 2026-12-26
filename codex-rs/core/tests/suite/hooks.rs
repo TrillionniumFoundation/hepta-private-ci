@@ -1800,9 +1800,14 @@ async fn async_hook_finishing_while_idle_waits_for_the_next_turn() -> Result<()>
     assert!(matches!(submission, TurnInputSubmission::Started { .. }));
 
     let mut warning_event = None;
+    let mut observed_events = std::collections::VecDeque::new();
     timeout(Duration::from_secs(5), async {
         loop {
             let event = test.codex.next_event().await?;
+            observed_events.push_back(format!("{event:?}").chars().take(512).collect::<String>());
+            if observed_events.len() > 32 {
+                observed_events.pop_front();
+            }
             if matches!(
                 &event.msg,
                 EventMsg::Warning(warning)
@@ -1817,7 +1822,13 @@ async fn async_hook_finishing_while_idle_waits_for_the_next_turn() -> Result<()>
         }
     })
     .await
-    .context("timed out waiting for the next turn to complete")??;
+    .with_context(|| {
+        format!(
+            "timed out waiting for the next turn to complete: submission={submission:?}, requests={}, buffered_warning={}, events={observed_events:?}",
+            responses.requests().len(),
+            warning_event.is_some(),
+        )
+    })??;
 
     let requests = responses.requests();
     assert_eq!(requests.len(), 2);

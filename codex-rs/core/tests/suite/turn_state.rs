@@ -301,6 +301,56 @@ async fn websocket_turn_state_is_stable_within_turn() -> Result<()> {
         vec![json!(null), json!("ts-1"), json!("ts-1")]
     );
 
+    let bodies = warmup
+        .iter()
+        .chain(requests)
+        .map(core_test_support::responses::WebSocketRequest::body_json)
+        .collect::<Vec<_>>();
+    assert_eq!(bodies[0]["client_metadata"][TURN_STATE_HEADER], json!(null));
+    assert!(bodies[1..].iter().all(|body| body["generate"].is_null()));
+    let turn_metadata = bodies
+        .iter()
+        .map(|body| {
+            serde_json::from_str::<Value>(
+                body["client_metadata"]["x-codex-turn-metadata"]
+                    .as_str()
+                    .expect("websocket request should include turn metadata"),
+            )
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    assert_eq!(
+        turn_metadata
+            .iter()
+            .map(|metadata| metadata["request_kind"].clone())
+            .collect::<Vec<_>>(),
+        vec![
+            json!("prewarm"),
+            json!("turn"),
+            json!("turn"),
+            json!("turn")
+        ]
+    );
+    assert_eq!(
+        turn_metadata
+            .iter()
+            .map(|metadata| metadata["sandbox_mode"].clone())
+            .collect::<Vec<_>>(),
+        vec![
+            json!("read-only"),
+            json!("danger-full-access"),
+            json!("danger-full-access"),
+            json!("danger-full-access")
+        ]
+    );
+    let turn_id = turn_metadata[1]["turn_id"]
+        .as_str()
+        .expect("first turn should include turn_id");
+    assert!(
+        turn_metadata[1..]
+            .iter()
+            .all(|metadata| metadata["turn_id"].as_str() == Some(turn_id))
+    );
+
     assert_tool_stdout(&requests[1].body_json(), "ws-shell-1", "one");
     assert_tool_stdout(&requests[2].body_json(), "ws-shell-2", "two");
     server.shutdown().await;

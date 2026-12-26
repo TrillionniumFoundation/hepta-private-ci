@@ -73,6 +73,7 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
                 format!("printf '%s\\n' '{expected_output}'; exit {expected_exit}"),
             ]
         };
+        let exec_started = std::time::Instant::now();
         timeout(
             TEST_TIMEOUT,
             client.exec(ExecParams {
@@ -94,7 +95,8 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
         .await
         .with_context(|| {
             format!(
-                "forwarded exec {process_id:?} exceeded {TEST_TIMEOUT:?}; destination {}",
+                "forwarded exec {process_id:?} exceeded {TEST_TIMEOUT:?}; elapsed={:?}; destination {}",
+                exec_started.elapsed(),
                 destination.child_status()
             )
         })?
@@ -104,6 +106,7 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
                 destination.child_status()
             )
         })?;
+        let read_started = std::time::Instant::now();
         let (output, exit_code) = timeout(TEST_TIMEOUT, async {
             let mut output = Vec::new();
             let mut after_seq = None;
@@ -130,7 +133,8 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
         .await
         .with_context(|| {
             format!(
-                "forwarded output/exit {process_id:?} exceeded {TEST_TIMEOUT:?}; destination {}",
+                "forwarded output/exit {process_id:?} exceeded {TEST_TIMEOUT:?}; elapsed={:?}; destination {}",
+                read_started.elapsed(),
                 destination.child_status()
             )
         })?
@@ -150,6 +154,8 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
     let temp_dir = TempDir::new()?;
     let path = temp_dir.path().join("large-request.bin");
     let contents = vec![0xa5; 13 * 1024 * 1024];
+    let relay_before_write = connection.received_binary_progress();
+    let write_started = std::time::Instant::now();
     let write_result = timeout(
         LARGE_TRANSFER_TIMEOUT,
         client.fs_write_file(FsWriteFileParams {
@@ -172,9 +178,12 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
         Err(error) => {
             let forwarder_finished = forwarder.is_finished();
             let relay = connection.write_timeout_diagnostics();
+            let destination_file_bytes = std::fs::metadata(&path).map(|metadata| metadata.len());
             return Err(error).with_context(|| {
                 format!(
-                    "forwarded 13 MiB file write exceeded {LARGE_TRANSFER_TIMEOUT:?}; destination {}; forwarder_finished={forwarder_finished}; {relay}",
+                    "forwarded 13 MiB file write exceeded {LARGE_TRANSFER_TIMEOUT:?}; payload_bytes={}; elapsed={:?}; relay_received_frames_bytes_finished_before={relay_before_write:?}; owned_destination_file_bytes={destination_file_bytes:?}; destination {}; forwarder_finished={forwarder_finished}; {relay}",
+                    contents.len(),
+                    write_started.elapsed(),
                     destination.child_status()
                 )
             });
@@ -206,11 +215,13 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
     connection.assert_encrypted()?;
     connection.close().await;
     let _ = shutdown_tx.send(());
+    let shutdown_started = std::time::Instant::now();
     timeout(TEST_TIMEOUT, forwarder)
         .await
         .with_context(|| {
             format!(
-                "forwarder shutdown exceeded {TEST_TIMEOUT:?}; destination {}",
+                "forwarder shutdown exceeded {TEST_TIMEOUT:?}; elapsed={:?}; destination {}",
+                shutdown_started.elapsed(),
                 destination.child_status()
             )
         })?

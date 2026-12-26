@@ -4929,3 +4929,397 @@ async fn snapshot_request_shape_remote_manual_compact_without_previous_user_mess
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn remote_compact_v2_reuses_compaction_trigger_for_followups_non_official() -> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    let harness = TestCodexHarness::with_builder(
+        test_codex()
+            .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
+            .with_config(|config| {
+                let _ = config.features.enable(Feature::RemoteCompactionV2);
+            }),
+    )
+    .await?;
+    let durable_response_items = |path: &Path| -> Result<(Vec<Value>, bool)> {
+        let mut items = Vec::new();
+        let mut saw_replacement = false;
+        for line in fs::read_to_string(path)?
+            .lines()
+            .filter(|line| !line.trim().is_empty())
+        {
+            let entry: RolloutLine = serde_json::from_str(line)?;
+            match entry.item {
+                RolloutItem::ResponseItem(envelope) => {
+                    items.push(serde_json::to_value(envelope.item)?);
+                }
+                RolloutItem::Compacted(compacted) => {
+                    items = compacted
+                        .replacement_history
+                        .context("v2 compaction must persist replacement history")?
+                        .into_iter()
+                        .map(|envelope| serde_json::to_value(envelope.item))
+                        .collect::<std::result::Result<Vec<_>, _>>()?;
+                    saw_replacement = true;
+                }
+                _ => {}
+            }
+        }
+        Ok((items, saw_replacement))
+    };
+    let item_create_time = |items: &[Value], text: &str| {
+        items
+            .iter()
+            .find(|item| {
+                item["content"].as_array().is_some_and(|content| {
+                    content.iter().any(|part| {
+                        part["text"].as_str() == Some(text)
+                            || part["encrypted_content"].as_str() == Some(text)
+                    })
+                })
+            })
+            .and_then(|item| {
+                item.pointer("/internal_chat_message_metadata_passthrough/create_time")
+                    .cloned()
+            })
+            .expect("matching durable message should include a creation timestamp")
+    };
+    let image_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=";
+    let user_notice = "<image_resize_notice>retained user image</image_resize_notice>";
+    let tool_notice = "<image_resize_notice>discarded tool image</image_resize_notice>";
+    let unlisted_notice = "<unlisted_notice>discarded developer notice</unlisted_notice>";
+    let developer_message = |text| {
+        json!({
+            "type": "message",
+            "role": "developer",
+            "content": [{ "type": "input_text", "text": text }]
+        })
+    };
+    let initial_history = [
+        json!({
+            "type": "message",
+            "role": "user",
+            "content": [
+                { "type": "input_text", "text": "retained image source" },
+                { "type": "input_image", "image_url": image_url }
+            ]
+        }),
+        developer_message(user_notice),
+        developer_message(unlisted_notice),
+        json!({
+            "type": "function_call",
+            "name": "view_image",
+            "arguments": "{}",
+            "call_id": "image-call"
+        }),
+        json!({
+            "type": "function_call_output",
+            "call_id": "image-call",
+            "output": [{ "type": "input_image", "image_url": image_url }]
+        }),
+        developer_message(tool_notice),
+    ]
+    .into_iter()
+    .map(|item| {
+        serde_json::from_value::<ResponseItem>(item)
+            .map(|item| RolloutItem::ResponseItem(item.into()))
+    })
+    .collect::<serde_json::Result<Vec<_>>>()?;
+    let codex = harness
+        .test()
+        .thread_manager
+        .start_thread(StartThreadOptions {
+            initial_history: InitialHistory::Forked(initial_history),
+            ..StartThreadOptions::new(harness.test().config.clone())
+        })
+        .await?
+        .thread;
+
+    let responses_mock = responses::mount_sse_sequence(
+        harness.server(),
+        vec![
+            responses::sse(vec![
+                responses::ev_assistant_message("m1", "FIRST_REMOTE_REPLY"),
+                responses::ev_completed("resp-1"),
+            ]),
+            responses::sse(vec![
+                responses::ev_assistant_message("m-agent", "DELEGATED_TASK_REPLY"),
+                responses::ev_completed("resp-agent"),
+            ]),
+            responses::sse(vec![
+                responses::ev_assistant_message("m-descendant", "DESCENDANT_FOLLOWUP_REPLY"),
+                responses::ev_completed("resp-descendant"),
+            ]),
+            responses::sse(vec![
+                serde_json::json!({
+                    "type": "response.output_item.done",
+                    "item": {
+                        "type": "compaction",
+                        "encrypted_content": "ENCRYPTED_CONTEXT_COMPACTION_SUMMARY",
+                    }
+                }),
+                responses::ev_completed("resp-compact"),
+            ]),
+            responses::sse(vec![
+                responses::ev_assistant_message("m2", "AFTER_COMPACT_REPLY"),
+                responses::ev_completed("resp-2"),
+            ]),
+        ],
+    )
+    .await;
+
+    codex
+        .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+            text: "hello remote compact".into(),
+            text_elements: Vec::new(),
+        }]))
+        .await?;
+    wait_for_turn_complete(&codex).await;
+
+    codex
+        .submit(Op::InterAgentCommunication {
+            communication: InterAgentCommunication::new(
+                AgentPath::root().join("child").expect("valid child path"),
+                AgentPath::root(),
+                Vec::new(),
+                "Message Type: MESSAGE\nTask name: /root\nSender: /root/child\nPayload:\nchild progress"
+                    .to_string(),
+                /*trigger_turn*/ false,
+            ),
+        })
+        .await?;
+    codex
+        .submit(Op::InterAgentCommunication {
+            communication: InterAgentCommunication::new(
+                AgentPath::root().join("child").expect("valid child path"),
+                AgentPath::root(),
+                Vec::new(),
+                "Message Type: FINAL_ANSWER\nTask name: /root\nSender: /root/child\nPayload:\nchild completion".to_string(),
+                /*trigger_turn*/ false,
+            ),
+        })
+        .await?;
+    let delegated_task_ciphertext = format!("delegated compact task{}", "x".repeat(40_000));
+    codex
+        .submit(Op::InterAgentCommunication {
+            communication: InterAgentCommunication::new_encrypted(
+                AgentPath::root(),
+                AgentPath::root().join("worker").expect("valid worker path"),
+                Vec::new(),
+                delegated_task_ciphertext.clone(),
+                /*trigger_turn*/ true,
+            ),
+        })
+        .await?;
+    wait_for_turn_complete(&codex).await;
+
+    codex.flush_rollout().await?;
+    let rollout_path = codex.rollout_path().context("rollout path")?;
+    let (before_compact_history, saw_replacement) = durable_response_items(&rollout_path)?;
+    assert!(
+        !saw_replacement,
+        "the original timestamps must precede compaction"
+    );
+    let original_user_create_time =
+        item_create_time(&before_compact_history, "hello remote compact");
+    let delegated_task_create_time =
+        item_create_time(&before_compact_history, &delegated_task_ciphertext);
+
+    let descendant_followup_ciphertext = "descendant follow-up task";
+    let worker_path = AgentPath::root().join("worker").expect("valid worker path");
+    codex
+        .submit(Op::InterAgentCommunication {
+            communication: InterAgentCommunication::new_encrypted(
+                worker_path.join("child").expect("valid grandchild path"),
+                worker_path,
+                Vec::new(),
+                descendant_followup_ciphertext.to_string(),
+                /*trigger_turn*/ true,
+            ),
+        })
+        .await?;
+    wait_for_turn_complete(&codex).await;
+
+    codex.submit(Op::Compact).await?;
+    wait_for_turn_complete(&codex).await;
+
+    codex
+        .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+            text: "after compact".into(),
+            text_elements: Vec::new(),
+        }]))
+        .await?;
+    wait_for_turn_complete(&codex).await;
+
+    let response_requests = responses_mock.requests();
+    let compact_request = &response_requests[3];
+    // Creation timestamps remain internal and durable; this provider's wire copy
+    // intentionally omits the private metadata on every request.
+    assert!(response_requests.iter().all(|request| {
+        request.input().iter().all(|item| {
+            item.get("internal_chat_message_metadata_passthrough")
+                .is_none()
+        })
+    }));
+    codex.flush_rollout().await?;
+    let (follow_up_history, saw_replacement) = durable_response_items(&rollout_path)?;
+    assert!(
+        saw_replacement,
+        "follow-up must use the persisted replacement history"
+    );
+    assert!(
+        compact_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .any(|item| item["content"][1]["encrypted_content"].as_str()
+                == Some(delegated_task_ciphertext.as_str())),
+        "expected v2 compaction input to include the encrypted delegated task"
+    );
+    assert!(
+        compact_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .any(|item| item["content"][1]["encrypted_content"].as_str()
+                == Some(descendant_followup_ciphertext)),
+        "expected v2 compaction input to include the descendant-authored follow-up task"
+    );
+    assert!(
+        compact_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .any(|item| item.to_string().contains("child progress")),
+        "expected v2 compaction input to include the child progress update"
+    );
+    assert!(
+        compact_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .any(|item| item.to_string().contains("child completion")),
+        "expected v2 compaction input to include the child completion"
+    );
+    assert!(
+        compact_request
+            .header("x-codex-beta-features")
+            .as_deref()
+            .is_some_and(|value| value
+                .split(',')
+                .any(|feature| feature == "remote_compaction_v2")),
+        "expected compact request to advertise the remote_compaction_v2 beta feature"
+    );
+    assert_eq!(compact_request.path(), "/v1/responses");
+    let compact_metadata: Value = serde_json::from_str(
+        &compact_request
+            .header("x-codex-turn-metadata")
+            .expect("v2 compact request should include turn metadata"),
+    )
+    .expect("v2 compact turn metadata should be valid json");
+    assert_eq!(
+        compact_metadata["request_kind"].as_str(),
+        Some("compaction")
+    );
+    assert_eq!(
+        compact_metadata["window_id"].as_str(),
+        compact_request.header("x-codex-window-id").as_deref()
+    );
+    assert_eq!(
+        compact_request.body_json()["client_metadata"]["x-codex-window-id"].as_str(),
+        compact_metadata["window_id"].as_str()
+    );
+    assert_eq!(
+        compact_metadata["compaction"],
+        json!({
+            "trigger": "manual",
+            "reason": "user_requested",
+            "implementation": "responses_compaction_v2",
+            "phase": "standalone_turn",
+            "strategy": "memento",
+        })
+    );
+    let compact_body = compact_request.body_json().to_string();
+    assert!(
+        compact_body.contains("\"type\":\"compaction_trigger\""),
+        "expected v2 compaction request to include the compaction_trigger item"
+    );
+    assert!(
+        !compact_body.contains("ENCRYPTED_CONTEXT_COMPACTION_SUMMARY"),
+        "expected v2 compaction trigger item to omit encrypted_content"
+    );
+
+    let follow_up_request = response_requests.last().expect("follow-up request missing");
+    assert_eq!(
+        item_create_time(&follow_up_history, "hello remote compact"),
+        original_user_create_time
+    );
+    assert_eq!(
+        item_create_time(&follow_up_history, &delegated_task_ciphertext),
+        delegated_task_create_time
+    );
+    assert!(
+        item_create_time(&follow_up_history, "after compact")
+            .as_f64()
+            .is_some_and(|create_time| create_time > 0.0)
+    );
+    assert!(
+        follow_up_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .any(|item| item["content"][1]["encrypted_content"].as_str()
+                == Some(delegated_task_ciphertext.as_str())),
+        "expected v2 follow-up request to retain the encrypted delegated task"
+    );
+    assert!(
+        follow_up_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .any(|item| item["content"][1]["encrypted_content"].as_str()
+                == Some(descendant_followup_ciphertext)),
+        "expected v2 follow-up request to retain the descendant-authored follow-up task"
+    );
+    assert!(
+        follow_up_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .all(|item| !item.to_string().contains("child progress")),
+        "expected v2 follow-up request to omit the child progress update"
+    );
+    assert!(
+        follow_up_request
+            .inputs_of_type("agent_message")
+            .iter()
+            .all(|item| !item.to_string().contains("child completion")),
+        "expected v2 follow-up request to omit the child completion"
+    );
+    let follow_up_body = follow_up_request.body_json().to_string();
+    assert!(
+        follow_up_body.contains("\"type\":\"compaction\""),
+        "expected follow-up request to preserve the compaction item"
+    );
+    assert!(
+        follow_up_body.contains("ENCRYPTED_CONTEXT_COMPACTION_SUMMARY"),
+        "expected follow-up request to include the compaction payload"
+    );
+    assert!(
+        follow_up_body.contains("hello remote compact"),
+        "expected v2 follow-up request to preserve retained original user messages"
+    );
+    assert!(
+        follow_up_request.input().windows(2).any(|items| {
+            items[0]["role"] == "user"
+                && items[0]["content"][0]["text"] == "retained image source"
+                && items[1]["role"] == "developer"
+                && items[1]["content"][0]["text"] == user_notice
+        }),
+        "expected v2 compaction to retain the user image and its adjacent resize notice"
+    );
+    assert!(
+        !follow_up_body.contains(unlisted_notice),
+        "expected v2 compaction to drop unlisted developer notices"
+    );
+    assert!(
+        !follow_up_body.contains(tool_notice),
+        "expected v2 compaction to drop the resize notice with its tool output"
+    );
+
+    Ok(())
+}

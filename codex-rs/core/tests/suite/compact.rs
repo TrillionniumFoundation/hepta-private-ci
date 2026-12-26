@@ -5341,3 +5341,160 @@ async fn remote_v2_compaction_keeps_creation_time_instructions_after_same_path_m
 
     Ok(())
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn remote_v2_compaction_keeps_creation_time_instructions_after_same_path_mutation_non_official()
+-> Result<()> {
+    skip_if_no_network!(Ok(()));
+
+    // Set up an ordinary turn, a remote-v2 compact response, and a post-compaction turn.
+    let server = responses::start_mock_server().await;
+    let response_mock = responses::mount_sse_sequence(
+        &server,
+        vec![
+            responses::sse(vec![
+                responses::ev_response_created("remote-v2-initial-response"),
+                responses::ev_completed("remote-v2-initial-response"),
+            ]),
+            remote_v2_compaction_response(),
+            responses::sse(vec![
+                responses::ev_response_created("remote-v2-follow-up-response"),
+                responses::ev_completed("remote-v2-follow-up-response"),
+            ]),
+            responses::sse(vec![
+                responses::ev_response_created("remote-v2-resumed-response"),
+                responses::ev_completed("remote-v2-resumed-response"),
+            ]),
+        ],
+    )
+    .await;
+    let home = Arc::new(TempDir::new()?);
+    let source = write_global_file(
+        home.as_ref(),
+        GLOBAL_AGENTS_FILENAME,
+        OLD_GLOBAL_INSTRUCTIONS,
+    )?;
+    let mut builder = test_codex()
+        .with_home(Arc::clone(&home))
+        .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
+        .with_config(|config| {
+            let _ = config.features.enable(Feature::RemoteCompactionV2);
+        });
+    let test = builder.build(&server).await?;
+
+    // Materialize the old snapshot, rewrite the selected file in place, and compact remotely.
+    test.submit_turn("before remote v2 compaction").await?;
+    let rewritten_source = write_global_file(
+        home.as_ref(),
+        GLOBAL_AGENTS_FILENAME,
+        NEW_GLOBAL_INSTRUCTIONS,
+    )?;
+    assert_eq!(source, rewritten_source);
+    test.codex.submit(Op::Compact).await?;
+    wait_for_event(&test.codex, |event| {
+        matches!(event, EventMsg::TurnComplete(_))
+    })
+    .await;
+    test.submit_turn("after remote v2 compaction").await?;
+    test.codex.flush_rollout().await?;
+
+    // Assert the compact request, installed replacement history, and follow-up all keep the
+    // creation-time item despite the file-backed source now containing new text.
+    let requests = response_mock.requests();
+    assert_eq!(requests.len(), 3);
+    let old_fragment = expected_instruction_fragment(OLD_GLOBAL_INSTRUCTIONS);
+    assert_single_instruction_fragment(&requests[0], &old_fragment);
+    assert_single_instruction_fragment(&requests[1], &old_fragment);
+    assert_single_instruction_fragment(&requests[2], &old_fragment);
+    assert_eq!(
+        requests[1].input().last(),
+        Some(&json!({"type": "compaction_trigger"})),
+        "remote-v2 compact request should append exactly one compaction trigger"
+    );
+    let rollout_path = test.codex.rollout_path().expect("rollout path");
+    let replacement_history = replacement_history_from_rollout(&rollout_path)?;
+    assert_eq!(
+        instruction_fragments_in_items(&replacement_history),
+        Vec::<String>::new(),
+        "remote-v2 replacement history currently omits the global-instruction fragment"
+    );
+    assert_eq!(
+        test.codex.instruction_sources().await,
+        vec![PathUri::from_abs_path(&source)],
+        "running thread retains the selected same-path source"
+    );
+    assert_eq!(
+        fs::read_to_string(source.as_path())?,
+        NEW_GLOBAL_INSTRUCTIONS,
+        "the selected source path should contain the rewritten text"
+    );
+
+    // Cold-resume the persisted replacement history with freshly loaded same-path configuration.
+    test.codex.submit(Op::Shutdown).await?;
+    wait_for_event(&test.codex, |event| {
+        matches!(event, EventMsg::ShutdownComplete)
+    })
+    .await;
+    let resumed_cwd = test.config.cwd.clone();
+    let mut resume_builder = test_codex()
+        .with_home(Arc::clone(&home))
+        .with_auth(CodexAuth::create_dummy_chatgpt_auth_for_testing())
+        .with_config(move |config| {
+            config.cwd = resumed_cwd;
+            let _ = config.features.enable(Feature::RemoteCompactionV2);
+        });
+    let resumed = resume_builder
+        .resume(&server, Arc::clone(&home), rollout_path)
+        .await?;
+    resumed
+        .submit_turn("after remote v2 compaction cold resume")
+        .await?;
+
+    // Cold resume replays the persisted old context, then appends the newly loaded instructions as
+    // an explicit replacement.
+    let requests = response_mock.requests();
+    assert_eq!(requests.len(), 4);
+    let replacement_fragment = expected_instruction_fragment(&format!(
+        "These AGENTS.md instructions replace all previously provided AGENTS.md instructions.\n\n{NEW_GLOBAL_INSTRUCTIONS}"
+    ));
+    assert_eq!(
+        instruction_fragments(&requests[3]),
+        vec![old_fragment.clone(), replacement_fragment]
+    );
+    let resumed_input = requests[3].input();
+    assert_eq!(
+        replacement_history_from_rollout(&resumed.codex.rollout_path().expect("rollout path"))?,
+        replacement_history,
+        "cold resume must preserve the complete durable replacement history"
+    );
+    // Local content metadata remains durable, while this provider's request copy
+    // excludes that private field. Compare every other field and the full order.
+    assert!(resumed_input.iter().all(|item| {
+        item.get("internal_chat_message_metadata_passthrough")
+            .is_none()
+    }));
+    let mut replacement_wire_history = replacement_history.clone();
+    for item in &mut replacement_wire_history {
+        item.as_object_mut()
+            .expect("replacement response item must be an object")
+            .remove("internal_chat_message_metadata_passthrough");
+    }
+    assert_eq!(
+        resumed_input.get(..replacement_wire_history.len()),
+        Some(replacement_wire_history.as_slice()),
+        "remote-v2 cold resume must replay the complete provider-visible replacement history"
+    );
+    let post_compact_input = requests[2].input();
+    assert_eq!(
+        resumed_input.get(..post_compact_input.len()),
+        Some(post_compact_input.as_slice()),
+        "remote-v2 cold resume should replay the complete post-compaction structured prefix"
+    );
+    assert_eq!(
+        resumed.codex.instruction_sources().await,
+        vec![PathUri::from_abs_path(&source)],
+        "cold-resumed thread reports the same rewritten source path"
+    );
+
+    Ok(())
+}
