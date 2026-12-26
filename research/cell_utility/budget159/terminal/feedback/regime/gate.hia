@@ -1,0 +1,169 @@
+hia-asm.v1 hepta.hia.program.v9 cell_switch_v1
+fn gate(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  inlen:usize = buffer.len(frame)
+  outlen:usize = buffer.len(result)
+  correct:usize = const() {"value":2560}
+  needed:usize = const() {"value":112}
+  ok1:bool = compare.eq(inlen,correct)
+  ok2:bool = compare.eq(outlen,needed)
+  fits:bool = bool.and(ok1,ok2)
+  start:usize = const() {"value":0}
+  branch fits validate(frame,result,start,start) shape()
+block validate(src:readbuf,dst:mutbuf,pos:usize,ix:usize)
+  group:usize = const() {"value":8}
+  byte:usize = const() {"value":256}
+  slot:usize = int.div.checked(ix,group)
+  cell:usize = int.rem.checked(ix,group)
+  high:usize = int.mul.wrap(cell,byte)
+  tag:usize = int.add.wrap(high,slot)
+  word:u64 = buffer.load.u64.le(src,pos)
+  short:u64 = const() {"value":65535}
+  pair:u64 = bit.and(word,short)
+  real:usize = int.cast(pair) {"mode":"wrap"}
+  order:bool = compare.eq(tag,real)
+  startq:usize = const() {"value":2}
+  qa:usize = int.add.wrap(pos,startq)
+  packed:u64 = buffer.load.u64.le(src,qa)
+  lowmask:u64 = const() {"value":4294967295}
+  shift:u64 = const() {"value":32}
+  pred:u64 = bit.and(packed,lowmask)
+  den:u64 = int.shr.checked(packed,shift)
+  small:u64 = const() {"value":0}
+  maximum:u64 = const() {"value":1048576}
+  qlow:bool = compare.gt(pred,small)
+  qhigh:bool = compare.lt(pred,maximum)
+  ulow:bool = compare.gt(den,small)
+  uhigh:bool = compare.le(den,maximum)
+  qs:bool = bool.and(qlow,qhigh)
+  us:bool = bool.and(ulow,uhigh)
+  valid:bool = bool.and(qs,us)
+  allow:bool = bool.and(valid,order)
+  size:usize = const() {"value":10}
+  next:usize = int.add.wrap(pos,size)
+  unit:usize = const() {"value":1}
+  more:usize = int.add.wrap(ix,unit)
+  branch allow test(src,dst,next,more) invalid()
+block test(a:readbuf,b:mutbuf,p:usize,i:usize)
+  length:usize = const() {"value":256}
+  done:bool = compare.eq(i,length)
+  branch done init(a,b) validate(a,b,p,i)
+block init(data:readbuf,bank:mutbuf)
+  initial:u64 = const() {"value":16777216}
+  gross:u64 = const() {"value":134217728}
+  zero:u64 = const() {"value":0}
+  w0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(bank,w0,zero)
+  w1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(bank,w1,zero)
+  w2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(bank,w2,zero)
+  w3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(bank,w3,zero)
+  w4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(bank,w4,zero)
+  w5:usize = const() {"value":40}
+  _ = buffer.store.u64.le(bank,w5,initial)
+  w6:usize = const() {"value":48}
+  _ = buffer.store.u64.le(bank,w6,initial)
+  w7:usize = const() {"value":56}
+  _ = buffer.store.u64.le(bank,w7,initial)
+  w8:usize = const() {"value":64}
+  _ = buffer.store.u64.le(bank,w8,initial)
+  w9:usize = const() {"value":72}
+  _ = buffer.store.u64.le(bank,w9,initial)
+  w10:usize = const() {"value":80}
+  _ = buffer.store.u64.le(bank,w10,initial)
+  w11:usize = const() {"value":88}
+  _ = buffer.store.u64.le(bank,w11,initial)
+  w12:usize = const() {"value":96}
+  _ = buffer.store.u64.le(bank,w12,initial)
+  w13:usize = const() {"value":104}
+  _ = buffer.store.u64.le(bank,w13,initial)
+  jump accumulate(data,bank,w0,w0,initial,gross)
+block accumulate(f:readbuf,g:mutbuf,addr:usize,id:usize,before:u64,balance:u64)
+  stride:usize = const() {"value":8}
+  base:usize = const() {"value":48}
+  endpoint:usize = int.rem.checked(id,stride)
+  offset:usize = int.mul.wrap(endpoint,stride)
+  idx:usize = int.add.wrap(base,offset)
+  held:u64 = buffer.load.u64.le(g,idx)
+  qoff:usize = const() {"value":2}
+  qp:usize = int.add.wrap(addr,qoff)
+  values:u64 = buffer.load.u64.le(f,qp)
+  mask:u64 = const() {"value":4294967295}
+  bits:u64 = const() {"value":32}
+  q:u64 = bit.and(values,mask)
+  u:u64 = int.shr.checked(values,bits)
+  limit:u64 = const() {"value":16777216000}
+  wide:u64 = const() {"value":134217728000}
+  product:u64 = int.mul.wrap(before,q)
+  ratio:u64 = int.div.checked(product,u)
+  crossed:bool = compare.ge(ratio,limit)
+  updated:u64 = select(crossed,limit,ratio)
+  part:u64 = int.mul.wrap(held,q)
+  value:u64 = int.div.checked(part,u)
+  corrected:bool = compare.ge(value,wide)
+  local:u64 = select(corrected,wide,value)
+  _ = buffer.store.u64.le(g,idx,local)
+  others:u64 = int.sub.wrap(balance,held)
+  total:u64 = int.add.wrap(others,local)
+  enough:bool = compare.ge(total,wide)
+  loose:bool = compare.ge(local,limit)
+  first:usize = const() {"value":0}
+  last:usize = const() {"value":7}
+  lead:bool = compare.eq(endpoint,first)
+  close:bool = compare.eq(endpoint,last)
+  single:bool = bool.and(loose,lead)
+  mean:bool = bool.and(enough,close)
+  one:usize = const() {"value":1}
+  number:usize = int.add.wrap(id,one)
+  time:u64 = int.cast(number) {"mode":"wrap"}
+  none:u64 = const() {"value":0}
+  loc0:usize = const() {"value":0}
+  old0:u64 = buffer.load.u64.le(g,loc0)
+  clear0:bool = compare.eq(old0,none)
+  set0:bool = bool.and(clear0,crossed)
+  hit0:u64 = select(set0,time,old0)
+  _ = buffer.store.u64.le(g,loc0,hit0)
+  loc1:usize = const() {"value":8}
+  old1:u64 = buffer.load.u64.le(g,loc1)
+  clear1:bool = compare.eq(old1,none)
+  set1:bool = bool.and(clear1,single)
+  hit1:u64 = select(set1,time,old1)
+  _ = buffer.store.u64.le(g,loc1,hit1)
+  loc2:usize = const() {"value":16}
+  old2:u64 = buffer.load.u64.le(g,loc2)
+  clear2:bool = compare.eq(old2,none)
+  set2:bool = bool.and(clear2,mean)
+  hit2:u64 = select(set2,time,old2)
+  _ = buffer.store.u64.le(g,loc2,hit2)
+  loc3:usize = const() {"value":24}
+  old3:u64 = buffer.load.u64.le(g,loc3)
+  clear3:bool = compare.eq(old3,none)
+  set3:bool = bool.and(clear3,corrected)
+  hit3:u64 = select(set3,time,old3)
+  _ = buffer.store.u64.le(g,loc3,hit3)
+  loc4:usize = const() {"value":32}
+  old4:u64 = buffer.load.u64.le(g,loc4)
+  clear4:bool = compare.eq(old4,none)
+  set4:bool = bool.and(clear4,loose)
+  hit4:u64 = select(set4,time,old4)
+  _ = buffer.store.u64.le(g,loc4,hit4)
+  step:usize = const() {"value":10}
+  then:usize = int.add.wrap(addr,step)
+  stop:usize = const() {"value":2560}
+  ended:bool = compare.eq(then,stop)
+  branch ended success(g,updated) accumulate(f,g,then,number,updated,total)
+block success(out:mutbuf,final:u64)
+  dest:usize = const() {"value":40}
+  _ = buffer.store.u64.le(out,dest,final)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block invalid()
+  code:u32 = const() {"value":101}
+  ret(code)
+block shape()
+  wrong:u32 = const() {"value":100}
+  ret(wrong)
+end
