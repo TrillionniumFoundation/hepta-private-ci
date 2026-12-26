@@ -427,3 +427,118 @@
         },
         {
           "n": "0",
+          "d": "1"
+        }
+      ],
+      "root_family": "(1-epsilon)Uniform4+epsilon*nu; nu in full simplex.",
+      "first_vertex": [
+        {
+          "n": "515",
+          "d": "2048"
+        },
+        {
+          "n": "511",
+          "d": "2048"
+        },
+        {
+          "n": "511",
+          "d": "2048"
+        },
+        {
+          "n": "511",
+          "d": "2048"
+        }
+      ],
+      "third_vertex": [
+        {
+          "n": "511",
+          "d": "2048"
+        },
+        {
+          "n": "511",
+          "d": "2048"
+        },
+        {
+          "n": "515",
+          "d": "2048"
+        },
+        {
+          "n": "511",
+          "d": "2048"
+        }
+      ],
+      "artificial_pasting": {
+        "root_weights": [
+          {
+            "n": "1",
+            "d": "2"
+          },
+          {
+            "n": "1",
+            "d": "2"
+          }
+        ],
+        "A_conditional": "first_vertex",
+        "B_conditional": "third_vertex",
+        "joint_weights": [
+          {
+            "n": "515",
+            "d": "2052"
+          },
+          {
+            "n": "511",
+            "d": "2052"
+          },
+          {
+            "n": "515",
+            "d": "2052"
+          },
+          {
+            "n": "511",
+            "d": "2052"
+          }
+        ]
+      },
+      "expected": {
+        "original_worst": {
+          "n": "513",
+          "d": "1024"
+        },
+        "pasted_worst": {
+          "n": "515",
+          "d": "1026"
+        },
+        "gap": {
+          "n": "511",
+          "d": "525312"
+        },
+        "original_coordinate_lower": {
+          "n": "511",
+          "d": "2048"
+        },
+        "pasted_minimum": {
+          "n": "511",
+          "d": "2052"
+        },
+        "outside_original_family": true
+      },
+      "general_formula": {
+        "original": "(1+epsilon)/2",
+        "pasted": "(1+3*epsilon)/(2+2*epsilon)",
+        "gap": "epsilon*(1-epsilon)/(2*(1+epsilon))"
+      },
+      "logical_result": "Rechoosing a worst conditional law at each node changes the root problem."
+    }
+  ],
+  "verification_plan": {
+    "method": "Fixed exact rational identities and manual proof; not a stochastic experiment.",
+    "random_samples": 0,
+    "model_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "existing_qualification_replay": false,
+    "new_runner_or_owner": false,
+    "scope": "Only finite algebra and missing-information distinctions.",
+    "actual": null
+  }
+}
