@@ -130,6 +130,7 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod iteration_envelope_wire;
+mod joint_portfolio;
 mod lane_b_runtime;
 mod learning_iteration;
 #[cfg(unix)]
@@ -138,6 +139,7 @@ mod learning_iteration_checkpoint;
 mod learning_iteration_evidence_client;
 #[cfg(all(test, target_os = "linux"))]
 mod learning_iteration_original_test_data;
+mod learning_owner;
 mod learning_owner_evidence;
 mod learning_owner_journal;
 #[cfg(target_os = "linux")]
@@ -664,6 +666,13 @@ pub use intuition_policy::intuition_policy_record_id_v1;
 pub use intuition_policy::intuition_risk_rule_digest_v1;
 pub use intuition_policy_service::AgentdIntuitionServiceErrorV1;
 pub use iteration_envelope_wire::CanonicalIterationEnvelopeV1;
+pub use joint_portfolio::JointPortfolioContextV1;
+pub use joint_portfolio::JointPortfolioDecisionV1;
+pub use joint_portfolio::JointPortfolioErrorV1;
+pub use joint_portfolio::JointPortfolioFeedbackV1;
+pub use joint_portfolio::JointPortfolioHostV1;
+pub use joint_portfolio::joint_portfolio_action_id_v1;
+pub use joint_portfolio::joint_portfolio_state_id_v1;
 pub use lane_b_runtime::AgentRunCoordinator;
 pub use lane_b_runtime::AgentRunError;
 pub use lane_b_runtime::CancellationDisposition;
@@ -688,6 +697,10 @@ pub use learning_iteration_evidence_client::LearningIterationEvidenceClientV1;
 pub use learning_iteration_evidence_client::LearningIterationEvidencePeerV1;
 #[cfg(target_os = "linux")]
 pub use learning_iteration_evidence_client::Source16dLearningIterationEvidenceClientV1;
+pub use learning_owner::AgentdLearningActionV1;
+pub use learning_owner::AgentdLearningBindingV1;
+pub use learning_owner::AgentdLearningErrorV1;
+pub use learning_owner::AgentdLearningOwnerV1;
 pub use learning_owner_journal::LearningOriginalOwnerErrorV1;
 pub use native_capture_process_bootstrap::NativeCaptureProcessBootstrapV1;
 pub use native_capture_process_bootstrap::load_native_capture_process_bootstrap_v1;
