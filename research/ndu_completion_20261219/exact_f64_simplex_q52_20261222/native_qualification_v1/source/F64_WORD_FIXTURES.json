@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.exact-f64-simplex-q52.fixtures.v1",
+  "case_count": 26,
+  "interpretation": "Each string is a canonical 16-hex-digit u64 IEEE binary64 bit word; no F64/Number roundtrip",
+  "candidate_calls": 26,
+  "oracle_calls": 26,
+  "candidate_accepts": 19,
+  "candidate_rejects": 7,
+  "oracle_accepts": 20,
+  "oracle_rejects": 6,
+  "cases": [
+    {
+      "id": "C01_zero_uniform",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000",
+          "0000000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": true,
+        "error": null,
+        "oracle_complete": true,
+        "counts": [
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624"
+        ],
+        "rho": 4,
+        "extra": []
+      }
+    },
+    {
+      "id": "C02_signed_zeros",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "8000000000000000",
+          "0000000000000000",
+          "8000000000000000",
+          "0000000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": true,
+        "error": null,
+        "oracle_complete": true,
+        "counts": [
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624"
+        ],
+        "rho": 4,
+        "extra": []
+      }
+    },
+    {
+      "id": "C03_equal_one",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000",
+          "3ff0000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": true,
+        "error": null,
+        "oracle_complete": true,
+        "counts": [
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624"
+        ],
+        "rho": 4,
+        "extra": []
+      }
+    },
+    {
+      "id": "C04_equal_positive_bound",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "43f0000000000000",
+          "43f0000000000000",
+          "43f0000000000000",
+          "43f0000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": true,
+        "error": null,
+        "oracle_complete": true,
+        "counts": [
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624"
+        ],
+        "rho": 4,
+        "extra": []
+      }
+    },
+    {
+      "id": "C05_equal_negative_bound",
+      "input": {
+        "schema": "hepta.exact-f64-simplex-q52.input.v1",
+        "words": [
+          "c3f0000000000000",
+          "c3f0000000000000",
+          "c3f0000000000000",
+          "c3f0000000000000"
+        ],
+        "step_limit": 4096
+      },
+      "expected": {
+        "complete": true,
+        "error": null,
+        "oracle_complete": true,
+        "counts": [
+          "1125899906842624",
+          "1125899906842624",
