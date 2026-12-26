@@ -1,0 +1,26 @@
+hia-asm.v1 hepta.hia.program.v8 share_next
+exports(share_next)
+fn share_next(part:u64,total:u64) -> (u64) effects(trap) entry(entry)
+block entry(part:u64,total:u64)
+  low:u64 = const() {"value":1}
+  cap:u64 = const() {"value":274861244409}
+  nz:bool = compare.ge(part,low)
+  small:bool = compare.le(part,total)
+  bounded:bool = compare.le(total,cap)
+  included:bool = bool.and(nz,small)
+  valid:bool = bool.and(included,bounded)
+  branch valid advance(part,total) reject()
+block advance(score:u64,sum:u64)
+  one:u64 = const() {"value":1}
+  keep:u64 = const() {"value":16773120}
+  floor:u64 = const() {"value":512}
+  num:u64 = int.mul.checked(keep,score)
+  less:u64 = int.sub.checked(sum,one)
+  top:u64 = int.add.checked(num,less)
+  ratio:u64 = int.div.checked(top,sum)
+  weight:u64 = int.add.checked(floor,ratio)
+  ret(weight)
+block reject()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+end
