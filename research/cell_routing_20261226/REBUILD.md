@@ -10,7 +10,7 @@
 | 开发 | 2,482 | 24,363 | 913,105 |
 | 测试 | 4,201 | 42,297 | 1,703,040 |
 
-[重建摘要](dialogue_rebuild.json)中三个分区各八组连续数组均与原 Python 运行的 [训练与开发摘要](dialogue_inputs.json)、[测试摘要](dialogue_results.json)逐字节摘要相等。本次在 JavaScript 环境从 GitHub 读取数据并运行转换，文件入口提供小端 Node.js 下使用本地 JSON 或 .json.gz 的复算途径。该入口的文件读取依赖未在离线的原执行环境中重新运行。
+[重建摘要](dialogue_rebuild.json)中三个分区各八组连续数组均与原 Python 运行的 [训练与开发摘要](dialogue_inputs.json)、[测试摘要](dialogue_results.json)逐字节摘要相等。本次在 JavaScript 环境从 GitHub 读取数据并运行转换，文件入口提供小端 Node.js 下使用本地 JSON 或 .json.gz 的复算途径。工作盘恢复后在 Node.js 24.24.0 重跑整个本地文件入口，输出与断线期间的重建结果逐字节相同。
 
 ~~~sh
 node dialogue_rebuild.mjs "$SGD" | cmp - dialogue_rebuild.json
