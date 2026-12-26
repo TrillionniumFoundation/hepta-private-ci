@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.model-v3.root-original-failure-review.v1",
+  "source_commit": "f372c65a2dfbc5ae2beceac8374c222c47859753",
+  "source_manifest_sha256": "e1e982d2cb204867d4704936a4dc1bd535b49d6835b0c7dffd79fafea607c01a",
+  "root_full_handoff_read": {
+    "bytes": 864842,
+    "sha256": "eb3af1c588b6e75ce82f08025e95afc2ab7b2ad7354621d47cd74c6c55ae236a",
+    "original_members": 256,
+    "manifest_members": 255,
+    "all_utf8_bytes_and_hashes_checked": true,
+    "source_members_matched_to_published396": 20
+  },
+  "journal": {
+    "events": 689,
+    "requests": 222,
+    "returns": 222,
+    "completed_logical_windows": 216,
+    "authorized_transient_retries": 5,
+    "terminal_403_retry": false,
+    "continuity_reconciled": true,
+    "inherited_bytes": 24252690,
+    "new_bytes": 452984832,
+    "retained_bytes": 477237522,
+    "retained_prefix_sha256": "ddce8f7d35f4cb48cf49792907ea7aa5226478c63eb532ff3c00d0dcadcb1f01"
+  },
+  "normal_terminal": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798301705420,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 1,\n  \"job_id\": \"1a2b2eaf928-d253-30841\",\n  \"launch_nonce\": \"a95a72415ec2d66f1974370a795f121f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1133,\n      \"stored\": 1133\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"failed\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "prefix_identity_source": "Original runner full_identity; root has not independently rehashed the 477237522-byte payload.",
+  "transport_conclusion": {
+    "original_official_HEAD_followed_normal_redirect_to_200": true,
+    "terminal_CDN_status": 403,
+    "error_body_saved": false,
+    "expiry_proved": false,
+    "current_origin_authorized": false,
+    "new_network_requests": 0
+  },
+  "archive_scope": "Agent independently read the complete original 256-member ZIP and verified CRC/SHA. Root read all 256 UTF-8 originals through the pinned handoff, not the ZIP bytes or large asset payload.",
+  "sensitive_output_review": {
+    "HTTP_URL_queries_found": 0,
+    "active_signed_URL_or_token_included": false
+  },
+  "remaining": "A new official fixed-revision HEAD-only source must verify lawful access and exact representation before bounded continuation. HTTP403/identity errors remain terminal."
+}

@@ -1,8 +1,8 @@
 {
-  "schema": "hepta.ndu.research-blockers.v9",
+  "schema": "hepta.ndu.research-blockers.v10",
   "observed_at_utc": "2026-12-26T16:31:47.733Z",
   "base_main": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
-  "last_observed_research_head": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
+  "last_observed_research_head": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
   "ci_observation_at_utc": null,
   "ci_observation_head": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
   "objective": "Encoder-conditioned Hepta generation controlled by global NDU under a dynamic output and compute portfolio",
@@ -127,10 +127,10 @@
     },
     {
       "id": "natural_four_modalities",
-      "status": "old_natural_comparison_negative_fresh_encoder_environment_ready_window_and_model_open",
-      "observed": "Old 8+8 exposed-context results remain development evidence. New original train/validation CSVs are restored with exact fixed identities. The first original P25_05 Range attempt returned four real 206 responses, three whole blocks and 720896 retained tail bytes, then failed during body read; no successful container/codec/encoder call resulted. V2 source preserves the same selector, PTS extraction and codecs and resumes exactly the 170264-byte suffix; it has only static qualification at this snapshot. Complete 39-package encoder environment V4 actually passed in 704.463 s with all four stages exit 0. Fixed model restoration and 64 new forwards remain unfinished.",
+      "status": "environment_ready_model_partial_and_first_window_postcheck_failed",
+      "observed": "V4 encoder environment is complete. Root reconciled all 256 V3 model failure originals and 689 journal events: 222 Range intents/returns, 216 logical windows, five authorized IncompleteRead retries; final CDN403 remains terminal. Retained prefix is 477237522 bytes with the original runner SHA, not independently rehashed by root. New official fixed-revision HEAD-only source is fully reviewed but unexecuted at this publication. Runtime agent reports the V2 original video extractor returned the full window (2 containers,8 codecs) before the AFTER native-library closure gate failed on three newly mapped system libraries; root original-result review is pending. No 64 fresh encoder forwards have run.",
       "exit": "Qualify and execute complete 8 train plus 8 already-used evaluation contexts, every candidate and copy-only comparison; preserve negative outcomes and development-data labels",
-      "resource_blocker": "Last normal Colab probe returned AUTH_KEYRING_LOCKED and Kaggle HTTP_ERROR without a reported HTTP status; neither yielded an allocation. The desktop fallback is actually used. Model V3 has since reported a terminal HTTP 403 at its previously resolved CDN endpoint; original-control handoff and authorized official-entry continuation remain under review. No credential or access-control bypass.",
+      "resource_blocker": "Original model403 is preserved without an expiry claim. The new single official HEAD has zero GET/retry and does not authorize a continuation. Complete model SHA, first-window dependency identity and remaining15 windows remain required. Previously observed Colab AUTH_KEYRING_LOCKED and Kaggle HTTP_ERROR still yielded zero allocations.",
       "artifact_constraint": "Original V1 failure, retained blocks/prefix and private archives stay immutable; neither private annotation bodies nor target payloads are included in these public control publications.",
       "evidence": [
         "natural_memory_decoder_20261225/SOURCE_MANIFEST.json",
@@ -140,11 +140,17 @@
         "natural400_first_range_window_20261226/results/original_annotations_v1",
         "natural400_first_range_window_20261226/results/original_window_v1/ROOT_ACTUAL_FAILURE_REVIEW.json",
         "natural400_first_range_window_20261226/source_v2/preparation/ROOT_SOURCE_REVIEW.json",
-        "fresh_encoder_asset_recovery_20261226/recovery_v4/results/ROOT_ACTUAL_ENVIRONMENT_REVIEW.json"
+        "fresh_encoder_asset_recovery_20261226/recovery_v4/results/ROOT_ACTUAL_ENVIRONMENT_REVIEW.json",
+        "fresh_encoder_asset_recovery_20261226/model_v3_actual_failure/ROOT_FAILURE_REVIEW.json",
+        "fresh_encoder_asset_recovery_20261226/official_origin_head_v1/ROOT_SOURCE_REVIEW.json"
       ],
       "previous_observation": {
         "status": "complete_local_first_execution_copy_baseline_still_stronger",
         "observed": "New explicitly local ROG profile completed original prepare,8 train candidates and8 eval candidates over8+8 already-used contexts,128 actual and112 soft trees. Six updates improve pooled CE but all fail original per-modality nonregression gate. Selection memory_anchor evalCE .555139888050;copy .730211124380. Root read report/wrapper; independent selection/journal readback ongoing. No new encoder invocation or independent held-out evidence."
+      },
+      "previous_407_observation": {
+        "status": "old_natural_comparison_negative_fresh_encoder_environment_ready_window_and_model_open",
+        "observed": "Old 8+8 exposed-context results remain development evidence. New original train/validation CSVs are restored with exact fixed identities. The first original P25_05 Range attempt returned four real 206 responses, three whole blocks and 720896 retained tail bytes, then failed during body read; no successful container/codec/encoder call resulted. V2 source preserves the same selector, PTS extraction and codecs and resumes exactly the 170264-byte suffix; it has only static qualification at this snapshot. Complete 39-package encoder environment V4 actually passed in 704.463 s with all four stages exit 0. Fixed model restoration and 64 new forwards remain unfinished."
       }
     },
     {
@@ -400,8 +406,8 @@
   ],
   "latest_main_integrated": "a2ec74eec54f9f2f5802e7535e8ba8601e2988ea",
   "recorded_at_utc": "2026-12-26T16:31:47.733Z",
-  "research_head": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
-  "source_observation_commit": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
+  "research_head": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
+  "source_observation_commit": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
   "ci_observation": {
     "head": "7325316fbbe76bead42668dbfd06b98a3d5706a9",
     "basis": "repo_audit live Actions observation reported to root",
@@ -417,10 +423,15 @@
     "next_action": "Batch related changes; do not fabricate CI success or change workflow approval/resource controls."
   },
   "previous_ledger": {
-    "git_blob_sha": "d0265b503c2f2443c1523c19c25de3eb66391a6f",
-    "schema": "hepta.ndu.research-blockers.v8",
-    "source_observation_commit": "eff2d8d1391c75e60ee0434ca5a40609d4435a09",
-    "observed_at_utc": "2026-12-25 19:00:03 UTC"
+    "path": "experiments/multimodal_output_portfolio/RESEARCH_BLOCKERS_20261225.json",
+    "commit": "dd9983ece9bd90e32a903e532f48ae8a33f015de",
+    "schema": "hepta.ndu.research-blockers.v9"
   },
-  "duration_reporting": "No completed-research duration is inferred from a process timeout, resource budget, queued CI job, or scheduled continuation."
+  "duration_reporting": "No completed-research duration is inferred from a process timeout, resource budget, queued CI job, or scheduled continuation.",
+  "current_source_and_agent_observations": {
+    "official_head_source_reviewed": true,
+    "official_head_executed": false,
+    "native_sensitivity_source_delivered_not_yet_root_reviewed": true,
+    "video_v2_agent_report_is_not_root_terminal_verification": true
+  }
 }

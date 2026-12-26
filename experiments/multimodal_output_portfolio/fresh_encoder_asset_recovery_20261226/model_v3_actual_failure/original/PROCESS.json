@@ -1,0 +1,72 @@
+{
+  "error": {
+    "errno": null,
+    "http_status": 403,
+    "message": "[redacted external exception message]",
+    "message_chars": 25,
+    "message_redacted": true,
+    "message_sha256": "2fbdaaa36a31ec4853f2062504fc20ecfc24512cfe648271bc840f246a542911",
+    "traceback_locations": [
+      {
+        "file": "restore_once.py",
+        "function": "main",
+        "line": 20
+      },
+      {
+        "file": "restore_model.py",
+        "function": "run",
+        "line": 41
+      },
+      {
+        "file": "range_assets.py",
+        "function": "download",
+        "line": 170
+      },
+      {
+        "file": "range_assets.py",
+        "function": "download",
+        "line": 123
+      },
+      {
+        "file": "range_transport.py",
+        "function": "open_response",
+        "line": 52
+      },
+      {
+        "file": "request.py",
+        "function": "open",
+        "line": 521
+      },
+      {
+        "file": "request.py",
+        "function": "http_response",
+        "line": 630
+      },
+      {
+        "file": "request.py",
+        "function": "error",
+        "line": 559
+      },
+      {
+        "file": "request.py",
+        "function": "_call_chain",
+        "line": 492
+      },
+      {
+        "file": "request.py",
+        "function": "http_error_default",
+        "line": 639
+      }
+    ],
+    "type": "urllib.error.HTTPError"
+  },
+  "finalization_errors": [],
+  "job_after": "1a2b2eaf928-d253-30841",
+  "job_before": "1a2b2eaf928-d253-30841",
+  "model_imports": 0,
+  "role": "model",
+  "schema": "hepta.encoder-recovery.process.v1",
+  "science_calls": 0,
+  "status": "FAILED",
+  "wall_seconds": 3617.4605037830006
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.model-official-head.author-source-review.v1",
+  "scope": "Static implementation reading only; not independent peer approval or execution",
+  "checks": [
+    "fixed canonical official revision URL only",
+    "no GET/retry/credential handler or alternate-origin branch",
+    "normal redirect response saved before validation",
+    "separate private raw HTTP API records and public bounded projections",
+    "strict HEAD length/strong-ETag gate; expected SHA is declared rather than claimed computed",
+    "exact source/root authorization/job/resource binding",
+    "short-write loops/fsync/readback and independent finalization attempts",
+    "old 477237522-byte prefix not reopened in this phase",
+    "new continuation remains separately blocked"
+  ],
+  "execution": false,
+  "remaining_evidence": "Actual AST metadata and root-reviewed published commit precede the sole authorized HEAD."
+}
