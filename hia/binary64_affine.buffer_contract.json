@@ -1,0 +1,314 @@
+{
+  "schema": "codex.hia.binary64-affine-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_binary64_affine",
+  "source_bytes": 35002,
+  "source_sha256": "c0f554877f0d6acb229963bf36430932620aa115714245c3ecdecc137c8e5460",
+  "scope": "Finite-result binary64 addition, multiplication and the existing seven-term HCSN shadow-readout affine fold.",
+  "hepta_revision": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "bootstrap_sha256": "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+  "source_authority": {
+    "revision": "acd44322267bacebd2ca4b82e6097a455fbd18a3",
+    "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+    "git_blob": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+    "bytes": 11766,
+    "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6",
+    "original_method": "HcsnShadowReadoutV1::predict",
+    "predict_bytes": 731,
+    "predict_sha256": "bb7fa4eee2017c375301f802e701546d7f43bfe26b688dbfd416be733d218e38",
+    "frozen_source": "hia/tests/binary64_affine_original_source.json"
+  },
+  "input": {
+    "byte_order": "little",
+    "binary": {
+      "bytes": 24,
+      "words": [
+        "opcode: 0 = add, 1 = multiply",
+        "a: IEEE binary64 bit pattern",
+        "b: IEEE binary64 bit pattern"
+      ]
+    },
+    "affine": {
+      "bytes": 128,
+      "opcode": 2,
+      "bias_offset": 8,
+      "weights": {
+        "offset": 16,
+        "count": 7,
+        "stride": 8
+      },
+      "features": {
+        "offset": 72,
+        "count": 7,
+        "stride": 8
+      }
+    },
+    "length_priority": "Only lengths 24 and 128 are accepted before capacity and opcode checks.",
+    "numeric_payload": "All u64 patterns are admitted as data; non-finite inputs or intermediate/results reject with NonFinite."
+  },
+  "output": {
+    "minimum_bytes": 8,
+    "success_bytes": 8,
+    "format": "one exact finite IEEE binary64 bit pattern in little-endian bytes",
+    "on_failure": "unchanged",
+    "extra_capacity": "unchanged after byte 7"
+  },
+  "workspace": {
+    "minimum_bytes": 2176,
+    "ownership": "borrowed, caller-owned and disjoint from source/output",
+    "contents_after_return": "scratch only; reusable without reset",
+    "layout": [
+      {
+        "offset": 0,
+        "limb_slots": 132,
+        "slot_bytes": 8,
+        "limb_bits": 32
+      },
+      {
+        "offset": 1088,
+        "limb_slots": 132,
+        "slot_bytes": 8,
+        "limb_bits": 32
+      }
+    ]
+  },
+  "numeric_semantics": {
+    "rounding": "roundTiesToEven",
+    "subnormal": "gradual underflow",
+    "finite_result": "bit-exact binary64",
+    "signed_zero": "original IEEE addition and multiplication rules",
+    "affine_order": "bias then seven iterations of separately rounded multiply followed by separately rounded add",
+    "fused_multiply_add": false,
+    "reassociation": false,
+    "nonfinite": "NaN, infinity, rounded overflow or any non-finite affine intermediate returns the original NonFinite class; no NaN payload is returned.",
+    "rounding_modes_supported": [
+      "roundTiesToEven"
+    ],
+    "floating_point_exception_flags": "not exposed by this byte ABI"
+  },
+  "return_values": {
+    "8": "finite binary64 result, eight little-endian bit-pattern bytes",
+    "4294967292": "NonFinite",
+    "4294967293": "insufficient output or workspace",
+    "4294967295": "invalid length or opcode"
+  },
+  "mutation": {
+    "source": "never",
+    "output": "success writes exactly 8 bytes, error writes none",
+    "workspace": "only within supplied workspace",
+    "state_writers": "none",
+    "effects": "none"
+  },
+  "typed_host": {
+    "package": "codex-hepta-neuron",
+    "entry": "HcsnShadowReadoutV1::predict",
+    "feature": "hia-native",
+    "default_features": [],
+    "safety": "Neuron retains forbid(unsafe_code); only codex-utils-hia-native owns FFI through borrowed::invoke.",
+    "identity_precedence": "original FeatureOrigin mismatch rejects before native invocation",
+    "nonfinite_mapping": "only InvalidResult(0xffff_fffc) with untouched reply maps to original NonFinite",
+    "other_refusals": "NativeBoundary, with no Rust fallback",
+    "authority": "DENY_ALL unchanged",
+    "excludes": [
+      "feature generation",
+      "training",
+      "candidate adoption",
+      "state mutation",
+      "effect dispatch",
+      "full Neuron/NDU qualification",
+      "learning-quality improvement"
+    ]
+  },
+  "source_control_bounds": {
+    "common_scale_exponent": -2148,
+    "mantissa_bits_max": 53,
+    "product_bits_max": 106,
+    "product_shift_max": 4090,
+    "product_bits_shifted_max": 4196,
+    "limbs_max": 132,
+    "addition_shift_max": 3119,
+    "addition_limbs_max": 100,
+    "limb_base": "2^32",
+    "u64_operations": "all intermediates and actual shifts retain existing checked Core integer semantics",
+    "maximum_shift_instruction": 56,
+    "right_maximum_data_byte": 2151
+  },
+  "raw_population": {
+    "numeric": {
+      "boundary-cross": 8192,
+      "deterministic-full-bits": 4096,
+      "ordered-affine": 512,
+      "non-fma-witness": 1,
+      "multiply-overflow": 1,
+      "accumulation-overflow": 1,
+      "negative-zero-affine": 1,
+      "original-held-row": 48
+    },
+    "extras_per_symbol": {
+      "malformed": 38,
+      "capacity": 12,
+      "workspace-reuse": 32,
+      "concurrent": 64
+    },
+    "symbols": [
+      "f0",
+      "codex_hia_binary64_affine"
+    ]
+  },
+  "qualification_sources": [
+    {
+      "path": "hia/binary64_affine.hepta",
+      "bytes": 35002,
+      "sha256": "c0f554877f0d6acb229963bf36430932620aa115714245c3ecdecc137c8e5460"
+    },
+    {
+      "path": "hia/generate_binary64_affine.py",
+      "bytes": 13440,
+      "sha256": "7936af02e28953d76e6b085de69c696f447382ba4813b484e202f3c6f99abe93"
+    },
+    {
+      "path": "hia/tests/test_binary64_affine_abi.py",
+      "bytes": 16628,
+      "sha256": "0d367f72628103fcc19f54179b05f774693ce6c1a3e6f9bb43a875534d46b966"
+    },
+    {
+      "path": "hia/tests/binary64_affine_cases.py",
+      "bytes": 4269,
+      "sha256": "e1563dce6108bf247ac54a2e379dff70171489e3c162dd6a84c64d577f04e4fd"
+    },
+    {
+      "path": "hia/tests/binary64_affine_oracle.rs",
+      "bytes": 5150,
+      "sha256": "060095bf807b5d212a0bd6a12bcb250e077809cea7a20dec8d69cf4353c3977e"
+    },
+    {
+      "path": "hia/tests/binary64_affine_original_source.json",
+      "bytes": 15730,
+      "sha256": "ce0214a709c905ddf59c183e60ce27f9ad8730c674c4e8d1c868f80708335649"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3703,
+      "sha256": "1623ff0ecbe6cf20310d4d5c3450884a9a6dac19dad54998f51c2ddb1c52557f"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 160256,
+      "sha256": "1e36040c70d3ab60b6d60a810e10045ea2a92bf93dce5e086e392b9325c0362d"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 68936,
+      "sha256": "298fc76e626989eb187662e07e9402c67a235c47531e8121e5727c7b43b938d0"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 33456,
+      "sha256": "9ed956ce7fb7d6a10a8e9b00d42a0e3494e32b058f4c62efb86d4b3990d1a2eb"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 17490,
+      "sha256": "1affc665100bd99397d8fee289ff483476a950a38ed91224be9b54cb47f0d6fa"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 2906,
+      "sha256": "881fe5cac136dbdb80fc05142fbbe1b396f4edf6a355eaf8e55bc3b5dac1d23c"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 9035,
+      "sha256": "36a17194823b5af181058b74b2569e4ddb68e630e4a2ec3edba0589893e43d56"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 15701,
+      "sha256": "694cf5f13c77e7d01cf4eef215c9e3c647d8e54094d7e8fc8b5d5c657f129df2"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/binary64_affine.rs",
+      "bytes": 555,
+      "sha256": "d02842fe4e16fb152729ddc23caa14539d92c7e2fdf72678c330e76e0979d171"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 1225,
+      "sha256": "a7ee66d9f951c013f5c0e61d3bc234060e6d9cc5c154cd60b4fa761fa405ac21"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 17114,
+      "sha256": "9cc3074d613046f785ef90eebf45692c89fa6592a4de5b34fb22ca5135ce1247"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "bytes": 12050,
+      "sha256": "5651de6b3504328374727a113f2626e8aba69a3d5f7e9a2dc5dc5831d1e36522"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout_native.rs",
+      "bytes": 1522,
+      "sha256": "c9b0661b92691037dc96ed379b8b8ee2594dc2ead0eae62ce17a80383a244d7a"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout_native_tests.rs",
+      "bytes": 3689,
+      "sha256": "f45f35b575879b7dd723ae515aa17077a2ec3f1456d8553b2c322e871f83e921"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_binary64_boundaries.rs",
+      "bytes": 8299,
+      "sha256": "6f5cc876af7da2d22f8db598246639e8e42c5f1a1cce77d4019f4ed455dc5456"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs",
+      "bytes": 9695,
+      "sha256": "36b4f6cfde19a93f5c4a3e28b8abb24a9e365e955ae06be3738ca00ee13d78c3"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json",
+      "bytes": 590,
+      "sha256": "ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+      "bytes": 5390,
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json",
+      "bytes": 9963,
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8"
+    }
+  ],
+  "validation": {
+    "source_state": "SOURCE_ONLY",
+    "historical_qualification_transferred": false,
+    "raw_gate": "hia/tests/test_binary64_affine_abi.py",
+    "canonical_module_build_required": true,
+    "canonical_registry_identifier": "binary64_affine",
+    "module_population": "exact current toolchain module ID set; FD platform components remain separately enumerated",
+    "original_tests": "all seven original hcsn_shadow_readout tests and all 48 held rows, unchanged",
+    "consumer_gates": "complete original Neuron/default and hia-native owners, inventories, custody, original parents and full matrix",
+    "product_qualification_transferred": false,
+    "production_activated": false,
+    "general_floating_abi_qualified": false,
+    "learning_quality_improved": false
+  }
+}
