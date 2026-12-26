@@ -1,0 +1,15 @@
+{
+  "schema": "hepta.uji2.materialization-launch-recovery.v1",
+  "original_dispatch": "c6d1944e0fdffae4910f13f39b0b09b9d8280542",
+  "original_materialization_source": "ba36a7010234e2efea041bba66efa06269f624ef",
+  "observation": "Original launch_unknown; read-only status after SSH recovery returned missing original remote job directory.",
+  "request": {
+    "host": "rog",
+    "job_id": "1a2b2b1750c-d253-2fff6",
+    "expected_request_digest": "3e3c3da829237f1145a85554ef93185ecadeeb5a5f3accc15ad94ddeb8e1f606",
+    "acknowledge_historical_unknown": true
+  },
+  "historical_execution_and_business_effects": "unknown",
+  "action": "Fence future execution of only this original identity. Do not replay or relabel its historical result.",
+  "successor_condition": "Only after immutable original fence, inspect fixed target additions and retain create-only file operations; original scientific data process has not been dispatched."
+}
