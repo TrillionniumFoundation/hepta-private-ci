@@ -1,0 +1,11 @@
+--- saved_parser_v1
++++ saved_parser_v2
+@@ -28,7 +28,7 @@
+ pairs=[]
+ for a in o['cases']:
+     if a.get('inverse_of'):
+-        b=seen[a['inverse_of']];assert a['arguments'][2]['bytes_hex']==b['expected_new_model_hex'] and a['expected_new_model_hex']==b['arguments'][2]['bytes_hex'];assert len(bytes.fromhex(a['expected_new_model_hex']))==32;pairs.append([b['id'],a['id']])
++        b=seen[a['function']+':'+a['inverse_of']];assert a['arguments'][2]['bytes_hex']==b['expected_new_model_hex'] and a['expected_new_model_hex']==b['arguments'][2]['bytes_hex'];assert len(bytes.fromhex(a['expected_new_model_hex']))==32;pairs.append([b['id'],a['id']])
+ assert len(pairs)==3 and status==q['oracle_status_counts'] and nobs==120
+ for n,b in raw.items():assert (P/n).read_bytes()==b
+ audit={'passed':True,'schema':'hepta.bias3-patch.saved-observation-audit.v1','inputs':{n:pin(b) for n,b in raw.items()},'four_way_observations':nobs,'complete_buffer_records':nobs*5,'inverse_pairs_32_bytes':pairs,'status_counts':status,'Core_steps_max':max(ticks),'Core_steps_sum_all60':sum(ticks),'all_inputs_after_equal':True,'new_oracle_Core_native_or_model_calls':0}

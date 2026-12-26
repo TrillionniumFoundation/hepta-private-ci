@@ -1,0 +1,71 @@
+{
+  "allowed_runs": 1,
+  "expected": {
+    "Core_calls": 0,
+    "actual_rows_read": 0,
+    "api_requests": 93,
+    "direct_search_queries": 0,
+    "graph_PMFs": 0,
+    "hand_single_threshold_cases": 40,
+    "model_calls": 0,
+    "native_calls": 0,
+    "parameter_writes": 0,
+    "refused": 27,
+    "returned": 66,
+    "separate_helper_fraction_conversions": 8,
+    "state_internal_single_thresholds": 9,
+    "state_intersection_cases": 4
+  },
+  "failure_policy": "Preserve original outputs and prefixes; no automatic rerun, menu changes or budget growth.",
+  "maximum_bisection_predicates": 2560,
+  "resources": {
+    "AS_bytes": 268435456,
+    "CPU_hard_s": 8,
+    "CPU_soft_s": 5,
+    "FSIZE_bytes": 2097152,
+    "affinity_cpus": 1,
+    "nice": 19,
+    "wall_alarm_s": 12
+  },
+  "runtime": {
+    "identity": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "realpath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "version": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "schema": "hepta.two-rn-stopping-threshold.synthetic-qualification.v1",
+  "scope": "Fixed synthetic two-RN inverse menu. Shared RN primitives; no actual rows or rank_lock.py execution.",
+  "sources": {
+    "ENTRY.py": {
+      "bytes": 5365,
+      "sha256": "985595f3e421a540153c95a1863d872c257872da62248344fbdec580bfe9aca7"
+    },
+    "INDEPENDENT_PROOF.zh.md": {
+      "bytes": 8410,
+      "sha256": "732c364efde4c6cce368a5e2cbeb0719daee3716e2be972b69e476bea3738f13"
+    },
+    "INDEPENDENT_REVIEW.zh.md": {
+      "bytes": 3824,
+      "sha256": "90320ff10d61e7303e002113563a59d78ca5a9d7da545f75a672feadc5b6e3ac"
+    },
+    "PROOF.zh.md": {
+      "bytes": 5508,
+      "sha256": "c019e34f82eef308a6cb6daa99ce0bef132dfa22acbadce482683cb2193a06e0"
+    },
+    "rn64_reference.py": {
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    "test_tiny.py": {
+      "bytes": 10168,
+      "sha256": "f9604db4611cbc7610879dabf376aef8ca1ecc2b4a0f717a27c780c7e0a015a5"
+    },
+    "threshold.py": {
+      "bytes": 8251,
+      "sha256": "dcc684daa6b4b9198759cc0eb609fc3d20eca6895600128a32a58a093222ec01"
+    }
+  },
+  "status": "frozen_not_run"
+}
