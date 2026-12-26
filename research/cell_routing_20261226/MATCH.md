@@ -43,3 +43,5 @@ python3 -B match_fit.py "$TAU" "$RETAIL" "$work/matches" > "$work/match_lock.jso
 cmp "$work/match_lock.json" match_lock.json
 python3 -B match_eval.py "$TAU" "$RETAIL" "$work/matches" | cmp - match_results.json
 ~~~
+
+[原生计时](VOTE.md)已经核对提前停止的实际求值次数、结果和两轮耗时。
