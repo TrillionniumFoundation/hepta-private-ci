@@ -166,3 +166,6 @@ def generate(policies, inputs, root_counts, root_ticket, internal_tickets, *,
                           controller_physical_cost=None)
         return result if ti_continuation is None else ti_continuation.annotate(result, work)
     except BaseException as error:
+        if type(work) is dict and work.get("schema") == new_work()["schema"] and work.get("first_error") is None:
+            work["first_error"] = dict(type=type(error).__name__, message=str(error)[:1000])
+        raise
