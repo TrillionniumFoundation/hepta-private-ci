@@ -86,6 +86,8 @@
 
 [Chain 独立重放](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/4fb37fd2d48fd0f74c88ba0509f91142e5f2a7b3/qualification/trajectory-useful-learning/circuit_transfer/RISK.md)从五份公开数据复算所有分组计数与 HIA 调用路径。[主线第 28 次增量核验](UPDATE28.md)复现 40 次生成与 3,328 组对偶检查。并行线的秩一改动能恢复动作词元，旧故事仍有大幅变化。
 
+[从条件图写成六轮网络](LOOP.md)在未改动的通用执行器上复现原图。[只读矩阵转成 HIA](PLANES.md)能在 456 次调用内完成 28,726 次决策。64 项满批快于解释遍历，单项慢，预展表仍然适合这张小图。不能把编译等同于学会未知算法。
+
 ## 阻碍真实部署的证据缺口
 
 1. **采集和撤回**。尚无真实多方宿主的逐用途授权、删除回执、隐私预算或失联后的远程副本处置证据。矩阵和支持集合本身可能包含个人信息。
