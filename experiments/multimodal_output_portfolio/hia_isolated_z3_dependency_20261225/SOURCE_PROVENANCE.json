@@ -1,0 +1,42 @@
+{
+  "schema": "hia.isolated-z3.deployment-provenance.v1",
+  "parent_authorization": "Source-only independent dependency deployment candidate, root review/publication before any execution.",
+  "base_python": {
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "hash_authority": "root-provided observed binary identity",
+    "agent_observed_version": "3.14.4",
+    "agent_metadata_job": "1a2b058452e-d253-2ba4d",
+    "normal_site_z3_distribution": null
+  },
+  "pypi": {
+    "version": "4.15.4.0",
+    "wheel_sha256": "7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e",
+    "authority": "root verified official PyPI release URL/hash",
+    "downloaded_by_this_preparation": false
+  },
+  "identity_helper": {
+    "source_packet_blob": "4a685a7c3abbade22f44efc8142ec4326ff3d3da",
+    "member": "runtime_job_identity.py",
+    "sha256": "24ddf7de55b24e6840ee7e319bf4a9c837031d600319255746b44851978c7689",
+    "unchanged": true
+  },
+  "old_failure": {
+    "commit": "c2bf1203038394d70afa1b2cdbef83114a62dc55",
+    "job_id": "1a2b0463290-d253-2b7e0",
+    "exit_code": 1,
+    "preserved": true
+  },
+  "untouched": [
+    "system Python installation",
+    "shared Hepta runtime",
+    "auth/keyring",
+    "all HIA profiles",
+    "old scientific sources/results"
+  ],
+  "executed": false,
+  "source_publication_commit": null,
+  "installed_environment": null,
+  "exact_hepta_checkout": null,
+  "no_git_ref_mutation": true
+}

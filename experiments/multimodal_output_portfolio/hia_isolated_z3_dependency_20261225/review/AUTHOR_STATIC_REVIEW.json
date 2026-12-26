@@ -1,0 +1,41 @@
+{
+  "schema": "hia.isolated-z3.dependency-author-static-review.v1",
+  "source_manifest": {
+    "bytes": 1098,
+    "sha256": "b3a1c6b709d47f9ef17e648d9ce2edcc520e654952092bd9acd6182c5cbcad17"
+  },
+  "status": "SOURCE_READY_FOR_ROOT_REVIEW_NOT_EXECUTED",
+  "source_members": 8,
+  "new_python_source_files": 4,
+  "metadata_text_checks": [
+    "Root-provided wheel URL/SHA and base Python SHA copied exactly",
+    "Original r2 job identity helper exact",
+    "Three top-level subprocess sites and no installation retry branch",
+    "Pip offline/local/hash/dependency isolation flags present",
+    "No write/delete/clear of HEPTA environment variables",
+    "No Hepta/Z3 import or SMT/native entry point",
+    "Complete stage stdout/stderr retention precedes validation",
+    "Each finalization phase is independently attempted",
+    "New fixed output and no existing-output reuse"
+  ],
+  "planned_but_unverified": [
+    "Actual stdlib venv/ensurepip availability",
+    "Wheel download and metadata",
+    "Venv creation and offline pip compatibility",
+    "Actual installed prefix and complete archive",
+    "Host-enforced 300-second runtime limits"
+  ],
+  "ast_or_compile_executed": false,
+  "download_executed": false,
+  "installation_executed": false,
+  "scientific_execution": false,
+  "root_owns_future_execution_authorization": true,
+  "source_scope_limits": [
+    "Base binary SHA does not attest all standard-library/ensurepip inputs; actual origins are recorded",
+    "300-second hard job limit comes from normal h; Python timer covers work admission/waits, not hard preemption of I/O",
+    "Archive/admission sizes are not an arbitrary installer peak-memory or peak-disk proof",
+    "Only available original prefixes can survive hard kill, disk or transport failure",
+    "Successful installation is not HIA qualification or environment-lock approval"
+  ],
+  "exact_checkout_candidate": null
+}
