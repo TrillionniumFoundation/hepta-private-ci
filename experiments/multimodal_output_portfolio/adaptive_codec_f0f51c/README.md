@@ -16,6 +16,10 @@
 
 [单次请求实测](continuation/dynamic/learning/execution/RESULTS_ZH.md)处理了 31,176 单，实际还原 124,704 个文件。每种根分别维护余额，零初相时所有预约前缀都能支付。[保持单请求边际的储备证明](continuation/dynamic/learning/execution/FUNDING_ZH.md)表明，真实三树根的任意窗口最低需要 30 字节储备。实际文件试验采用零初相，分开统计随机初相模拟。
 
+[单字计数器](continuation/dynamic/learning/execution/clock/RESULTS_ZH.md)在三个表的 3,758,096,384 个有效状态上全部通过，达到 16、32 和 30 字节的单根窗口界。对一批请求先做选择再算非线性效用会引入[额外的方差损失](continuation/dynamic/learning/execution/clock/PHASE_ZH.md)。资金有上限并不保证这个损失也最小。
+
+[GRID 前瞻方案](grid/TRIAL_ZH.md)使用另一组说话人，分别检验跨请求资金配置、递归训练与 Hepta 演化。在满足条件独立性的多个候选上，[四头排序式](grid/choices/METHOD_ZH.md)可精确计算最差项和各头平均的联合期望。[Colab T4 实测](grid/choices/RESULTS_ZH.md)中每头 16 和 32 个候选加速，4 和 8 个时原枚举更快。
+
 ## 先读哪些结果
 
 |想回答的问题|主要证据|适用边界|
@@ -58,4 +62,4 @@
 
 - [确定性修复](DOMINANCE_ZH.md)、[RAVDESS](speech/RESULTS_ZH.md)、[共享生成器](content/shared/RESULTS_ZH.md)、[两句 CREMA-D](external/RESULTS_ZH.md)和[端到端更新](envelope/RESULTS_ZH.md)说明哪些改进未能迁移。
 - [合成动态控制](allocation_tree/GUARDED_ZH.md)、[T4 上的组合试验](allocation_tree/COLAB_ZH.md)、[信息分区](formation/RESULTS_ZH.md)和[有限混合](recourse/mixture/PRIVATE_ZH.md)用于分离信息时机、费用与随机化。
-- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)、[WSP 24](recourse/MAIN24_ZH.md)和[WSP 25](recourse/MAIN25_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
+- 主线增量核对见[第一批](AUDIT_INCREMENT_ZH.md)、[第二批](AUDIT_INCREMENT2_ZH.md)、[WSP 18](recourse/MAIN_ZH.md)、[WSP 19](recourse/MAIN19_ZH.md)、[WSP 20](recourse/MAIN20_ZH.md)、[WSP 21](recourse/MAIN21_ZH.md)、[WSP 22](recourse/MAIN22_ZH.md)、[WSP 23](recourse/MAIN23_ZH.md)、[WSP 24](recourse/MAIN24_ZH.md)、[WSP 25](recourse/MAIN25_ZH.md)和[WSP 26](recourse/MAIN26_ZH.md)。分支研究绑定初始审计版本，不覆盖 main。原始录制、可识别特征、私有检查点和云账号凭据不包含在本目录。
