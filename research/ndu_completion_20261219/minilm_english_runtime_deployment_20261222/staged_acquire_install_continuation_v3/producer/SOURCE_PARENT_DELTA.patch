@@ -135,3 +135,483 @@
 +             for i, start in enumerate(range(0, cap, 524288))] if ranged else [
 +                 {"index": 0, "start": 0, "end": cap - 1}]
 +    need(value["schema"] == "hepta.minilm.remaining-acquisition-result.v2"
++         and value["complete"] is True and value["error"] is None and not value["cleanup_errors"]
++         and value["kind"] == kind and value["index"] == index
++         and value["output"] == str(target) and value["https_chain_and_hostname_verified"] is True
++         and value["range_mode"] is ranged and value["segment_bytes"] == 524288
++         and value["retries"] == 0 and value["bytes"] == value["received_bytes"] == cap
++         and value["request_attempts"] == value["completed_segments"] == len(spans)
++         and value["http_open_attempts"] == len(spans) + value["redirects_followed"]
++         and 0 <= value["redirects_followed"] <= 4 * len(spans)
++         and 0 < value["network_read_calls"] <= 512
++         and value["segments_expected"] == spans and len(value["segments"]) == len(spans)
++         and all({k: observed[k] for k in ("index", "start", "end")} == span
++                 and observed["complete"] is True and observed["eof_observed"] is True
++                 and observed["response_closed"] is True and observed["flushed_fsynced"] is True
++                 and observed["response_status"] == (206 if ranged else 200)
++                 and observed["bytes"] == observed["received_bytes"] == span["end"] - span["start"] + 1
++                 and len(observed["redirects"]) <= 4
++                 and all(len(item) == 5 and item[4] is True for item in observed["redirects"])
++                 for observed, span in zip(value["segments"], spans)), "closed_fixed_acquisition")
++    need(value["sha256"] == expected["sha256"], "original_response_whole_sha")
++
++
++def consume_failed_acquisition(resolved, model):
++    binding = AUTH["previous_failed_acquisition"]
++    H = binding["H"]
++    need(binding["accepted_by_Root"] is True and H == FAILED_H
++         and binding["publication"] == FAILED_PUBLICATION,
++         "exact_normal_published_failed_H_not_success")
++    review = binding["Root_review"]
++    need(review == FAILED_ROOT_REVIEW, "fixed_normal_failed_Root_review_identity")
++    need(binding["result_pin"] == FAILED_RESULT_PIN
++         and binding["manifest_pin"] == FAILED_MANIFEST_PIN,
++         "one_fixed_original_failed_stage")
++    old_output = ROOT / "acquire_v2"
++    manifest = json.loads(prior_file(old_output / "OUTPUT_MANIFEST.json",
++                                    binding["manifest_pin"], DEADLINE, 65536, True))
++    expected_names = {"RESULT.json", "RESOLVED_INPUTS.json"}
++    for index in range(1, 23):
++        expected_names.add("jobs/%02d.json" % index)
++        for suffix in ("argv.json", "stdin.bin", "stdout.bin", "stderr.bin", "receipt.json"):
++            expected_names.add("commands/fetch_%02d.%s" % (index, suffix))
++    need(manifest["schema"] == "hepta.minilm.staged-output-manifest.v3"
++         and manifest["stage"] == "acquire" and set(manifest["files"]) == expected_names,
++         "full_fixed_failed_output_member_set")
++    for name, pin in sorted(manifest["files"].items()):
++        prior_file(old_output / io.safe_relative(name), pin, DEADLINE)
++    need(manifest["files"]["RESULT.json"] == binding["result_pin"],
++         "failed_manifest_result_join")
++    result = json.loads(prior_file(old_output / "RESULT.json", binding["result_pin"],
++                                   DEADLINE, 32 << 20, True))
++    legacy_freeze, legacy_pin, _ = support.read_json(
++        SOURCE / "FAILED_STAGE_SOURCE_FREEZE.json", DEADLINE, 65536)
++    need(result["schema"] == "hepta.minilm.staged-deployment-result.v3"
++         and result["stage"] == "acquire" and result["passed"] is False
++         and result["first_error"] == {
++             "type": "RuntimeError", "message": "owned_command_failed:fetch_22"}
++         and not result["cleanup_errors"] and not result["python_cleanup"]
++         and result["source_freeze"] == legacy_pin
++         and result["source_before"] == result["source_after"] == legacy_freeze["files"]
++         and result["ABI_before"] == result["ABI_after"] == STATE["ABI_before"]
++         and result["bootstrap_before"] == result["bootstrap_after"] == STATE["bootstrap_before"]
++         and result["resolve_inputs_before"] == result["resolve_inputs_after"] ==
++             STATE["resolve_inputs_before"]
++         and result["prior_inputs_before"] == result["prior_inputs_after"]
++         and result["owner_runtime_before"] == result["owner_runtime_after"] ==
++             STATE["owner_runtime_before"]
++         and result["ort_binding"] == STATE["ort_binding"]
++         and result["numeric_forward_calls"] == result["inference_library_imports"] ==
++             result["training_calls"] == result["retries"] == 0
++         and result["new_numeric_epoch_admitted"] is False
++         and result["phases"] == {"admission": "complete"}
++         and result["auth_pin"] == FAILED_AUTH_PIN,
++         "fixed_failed_stage_input_and_error_closure")
++    for name, pin in sorted(legacy_freeze["files"].items()):
++        prior_file(ROOT / "source_v2" / io.safe_relative(name), pin, DEADLINE)
++    prior_file(ROOT / "source_v2" / "SOURCE_FREEZE.json", legacy_pin, DEADLINE)
++    prior_file(ROOT / "transport_v2/AUTH.acquire.json", FAILED_AUTH_PIN, DEADLINE, 1 << 20)
++    need([row["name"] for row in result["commands"]] ==
++         ["fetch_%02d" % index for index in range(1, 23)]
++         and [row["index"] for row in result["acquisitions"]] == list(range(1, 23)),
++         "twenty_two_actual_old_attempts_no_invented_tail")
++    for index, command in enumerate(result["commands"], 1):
++        name = "commands/fetch_%02d.receipt.json" % index
++        receipt = json.loads(prior_file(old_output / name, manifest["files"][name],
++                                       DEADLINE, 2 << 20, True))
++        need(command["receipt_pin"] == manifest["files"][name] and command["receipt"] == receipt,
++             "whole_original_receipt_join")
++        need(owner_closed(receipt) if index < 22 else closed_failed_owner(receipt),
++             "successful_prefix_and_failed_final_closure")
++        argv_name = "commands/fetch_%02d.argv.json" % index
++        argv = json.loads(prior_file(old_output / argv_name, manifest["files"][argv_name],
++                                    DEADLINE, 65536, True))
++        original_argv = ["/usr/bin/python3.14", "-I", "-S", "-B",
++                         str(ROOT / "source_v2/deploy_network.py"),
++                         str(old_output / ("jobs/%02d.json" % index)),
++                         manifest["files"]["jobs/%02d.json" % index]["sha256"]]
++        need(argv["argv"] == command["argv"] == receipt["argv"] == original_argv
++             and argv["cwd"] == str(ROOT / "source_v2"),
++             "original_argv_receipt_command_job_join")
++        empty = {"bytes": 0, "sha256": sha256(b"").hexdigest()}
++        need(manifest["files"]["commands/fetch_%02d.stdin.bin" % index] == empty
++             and argv["stdin_bytes"] == 0 and argv["stdin_sha256"] == empty["sha256"],
++             "original_fetch_has_no_input_body")
++        for stream in ("stdout", "stderr"):
++            observed = manifest["files"]["commands/fetch_%02d.%s.bin" % (index, stream)]
++            need(receipt["observed_bytes"][stream] == receipt["retained_log_bytes"][stream] ==
++                 observed["bytes"] and receipt["observed_sha256"][stream] == observed["sha256"],
++                 "original_full_stream_receipt_manifest_join")
++    chosen = {}
++    copied = result["copied_ORT"]
++    ort_path = ROOT / "wheelhouse_v1" / resolved[0]["filename"]
++    need(copied["path"] == str(ort_path) and copied["pin"] == ORT_PIN,
++         "old_complete_ORT_copy_binding")
++    prior_file(ort_path, ORT_PIN, DEADLINE, 32 << 20)
++    need(PRIOR_INPUTS[str(ort_path)] == {key: copied[key] for key in ("pin", "metadata")},
++         "old_ORT_copy_live_identity")
++    chosen["wheelhouse_v2/" + resolved[0]["filename"]] = {
++        "old_path": str(ort_path), **PRIOR_INPUTS[str(ort_path)], "origin": "copied_ORT"}
++    models = sorted(model["files"].items())
++    for index, row in enumerate(result["acquisitions"][:21], 1):
++        kind = "wheel" if index < 20 else "model"
++        selected = resolved[index] if index < 20 else models[index - 20][1]
++        relative = ("wheelhouse_v1/" + selected["filename"] if index < 20 else
++                    "model_v1/" + models[index - 20][0])
++        destination = relative.replace("wheelhouse_v1/", "wheelhouse_v2/", 1).replace(
++            "model_v1/", "model_v2/", 1)
++        pin = {key: selected[key] for key in ("bytes", "sha256")}
++        path = ROOT / relative
++        need(row["kind"] == kind and row["index"] == index and row["path"] == str(path)
++             and row["expected"] == row["actual"] == pin and row["complete"] is True
++             and row["prefix"] is None, "complete_old_fixed_object")
++        stdout_name = "commands/fetch_%02d.stdout.bin" % index
++        network = json.loads(prior_file(old_output / stdout_name,
++                                       manifest["files"][stdout_name], DEADLINE, 65536, True))
++        need(network == row["network"], "original_child_response_join")
++        require_original_network_complete(kind, index, path, pin, network)
++        job_name = "jobs/%02d.json" % index
++        job = json.loads(prior_file(old_output / job_name, manifest["files"][job_name],
++                                   DEADLINE, 65536, True))
++        need(row["job_pin"] == manifest["files"][job_name]
++             and job["kind"] == kind and job["index"] == index
++             and job["url"] == selected["url"] and job["output"] == str(path)
++             and job["bytes"] == job["byte_cap"] == pin["bytes"]
++             and job["sha256"] == pin["sha256"], "original_fixed_job_join")
++        prior_file(path, pin, DEADLINE, 32 << 20)
++        need(PRIOR_INPUTS[str(path)] == {"pin": pin, "metadata": row["metadata"]},
++             "old_complete_object_fresh_identity")
++        chosen[destination] = {"old_path": str(path), **PRIOR_INPUTS[str(path)],
++                               "origin": "old_successful_fetch", "index": index}
++    need(len(chosen) == 22 and sum(row["pin"]["bytes"] for row in chosen.values()) == 49701002,
++         "fixed_reusable_full_object_set")
++    failed_stdout_name = "commands/fetch_22.stdout.bin"
++    need(manifest["files"][failed_stdout_name] == FAILED_STDOUT_PIN,
++         "exact_original_protocol_failure_stdout")
++    child = json.loads(prior_file(old_output / failed_stdout_name, FAILED_STDOUT_PIN,
++                                 DEADLINE, 65536, True))
++    failed = result["acquisitions"][-1]
++    original_path = ROOT / "model_v1/onnx/model_quint8_avx2.onnx"
++    expected = {key: model["files"]["onnx/model_quint8_avx2.onnx"][key]
++                for key in ("bytes", "sha256")}
++    empty = {"bytes": 0, "sha256": sha256(b"").hexdigest()}
++    need(failed["kind"] == "model" and failed["index"] == 22
++         and failed["path"] == str(original_path) and failed["expected"] == expected
++         and failed["complete"] is False and failed["network"] is None
++         and failed["prefix"]["not_accepted"] is True and failed["prefix"]["pin"] == empty,
++         "preserved_zero_byte_failed_prefix_is_not_reusable")
++    prior_file(original_path, empty, DEADLINE, 0)
++    need(PRIOR_INPUTS[str(original_path)] ==
++         {key: failed["prefix"][key] for key in ("pin", "metadata")},
++         "failed_empty_prefix_fresh_identity")
++    need(child["schema"] == "hepta.minilm.remaining-acquisition-result.v2"
++         and child["complete"] is False and child["error"] == {
++             "type": "RuntimeError", "rule": "fixed_https_origin"}
++         and child["kind"] == "model" and child["index"] == 22
++         and child["output"] == str(original_path) and not child["cleanup_errors"]
++         and child["http_open_attempts"] == child["request_attempts"] == 1
++         and child["network_read_calls"] == child["bytes"] == child["received_bytes"] ==
++             child["completed_segments"] == child["redirects_followed"] == child["retries"] == 0
++         and child["sha256"] == empty["sha256"]
++         and len(child["segments"]) == 1
++         and child["segments"][0]["redirects"] == [[302, None, None, None, True]],
++         "actual_first302_rejected_before_any_body")
++    failed_job = json.loads(prior_file(old_output / "jobs/22.json",
++        manifest["files"]["jobs/22.json"], DEADLINE, 65536, True))
++    need(failed["job_pin"] == manifest["files"]["jobs/22.json"]
++         and failed_job["kind"] == "model" and failed_job["index"] == 22
++         and failed_job["url"] == model["files"]["onnx/model_quint8_avx2.onnx"]["url"]
++         and failed_job["output"] == str(original_path)
++         and failed_job["bytes"] == failed_job["byte_cap"] == expected["bytes"]
++         and failed_job["sha256"] == expected["sha256"], "fixed_failed_model_job")
++    network = [row["network"] for row in result["acquisitions"][:21]]
++    old_work = {"primary_requests": sum(x["request_attempts"] for x in network),
++                "http_open_attempts": sum(x["http_open_attempts"] for x in network),
++                "redirect_followups": sum(x["redirects_followed"] for x in network),
++                "body_bytes": sum(x["received_bytes"] for x in network),
++                "read_calls": sum(x["network_read_calls"] for x in network)}
++    need(old_work == {"primary_requests": 79, "http_open_attempts": 81,
++                     "redirect_followups": 2, "body_bytes": 32603471, "read_calls": 589},
++         "actual_success_prefix_work_not_new_work")
++    STATE["previous_acquisition_failure"] = {
++        "H": H, "publication": binding["publication"], "Root_review": review,
++        "result_pin": binding["result_pin"], "manifest_pin": binding["manifest_pin"],
++        "old_attempts": 22, "old_complete_indices": list(range(1, 22)),
++        "failed_index": 22, "failed_child_stdout_pin": FAILED_STDOUT_PIN,
++        "first_error": result["first_error"], "passed": False,
++        "reusable_objects": chosen, "preserved_empty_prefix": {
++            "path": str(original_path), **PRIOR_INPUTS[str(original_path)]},
++        "completed_prefix_work": old_work, "failed_attempt_body_bytes": 0,
++        "failed_attempt_http_opens": 1, "complete_failure_record": True}
++    return chosen
++
++
++def consume_redirect_observation(model):
++    binding = AUTH["redirect_observation"]
++    prior_H(binding, "fixed_original_URL_redirect_observation")
++    need(binding["H"]["stdout_eof"] is True and binding["H"]["stderr_eof"] is True,
++         "actual_redirect_H_dual_EOF")
++    need(binding["H"] == REDIRECT_H and binding["publication"] == REDIRECT_PUBLICATION
++         and binding["stdout_pin"] == REDIRECT_STDOUT_PIN
++         and binding["Root_review"] == REDIRECT_ROOT_REVIEW,
++         "one_actual_published_redirect_observation")
++    path = SOURCE / "REDIRECT_OBSERVATION.json"
++    need(binding["path"] == str(path), "one_fixed_redacted_observation_input")
++    observed = json.loads(prior_file(path, binding["stdout_pin"], DEADLINE, 16384, True))
++    original = model["files"]["onnx/model_quint8_avx2.onnx"]["url"]
++    need(observed["schema"] == "hepta.minilm.fixed-redirect-observation.v1"
++         and observed["complete"] is True and observed["first_error"] is None
++         and not observed["cleanup_errors"] and observed["fixed_url"] == original
++         and observed["request_method"] == "GET" and observed["range"] == "bytes=0-524287"
++         and observed["request_attempts"] == observed["status_line_attempts"] ==
++             observed["location_count"] == 1 and observed["response_status"] == 302
++         and observed["response_closed"] is True and observed["connection_closed"] is True
++         and observed["parser_limits_restored"] is True and observed["default_https_verified"] is True
++         and observed["redirect_followups"] == observed["body_read_calls"] ==
++             observed["application_body_bytes"] == observed["file_writes"] ==
++             observed["installations"] == observed["numeric_forwards"] == observed["retries"] == 0
++         and observed["download_authorized"] is False
++         and observed["inputs_before"] == observed["inputs_after"]
++         and len(observed["inputs_before"]) == 5,
++         "completed_metadata_observation_only")
++    observer_source = ("/home/qian-qi/.cache/ndu-minilm-redirect-observation-282018167c22-v1/"
++                       "source_v1/observe_redirect.py")
++    need(observed["inputs_before"][observer_source]["pin"] == REDIRECT_OBSERVER_PIN
++         and observed["inputs_before"]["/usr/bin/python3.14"]["pin"] == AUTH["python_pin"],
++         "actual_observation_source_interpreter")
++    origin = observed["location"]
++    need(binding["source_pin"] == REDIRECT_OBSERVER_PIN
++         and binding["selected_exact_host"] == CONFIRMED_MODEL_REDIRECT_HOST
++         and type(CONFIRMED_MODEL_REDIRECT_HOST) is str and CONFIRMED_MODEL_REDIRECT_HOST
++         and origin["scheme"] == "https" and origin["hostname"] == CONFIRMED_MODEL_REDIRECT_HOST
++         and origin["port"] in (None, 443) and origin["effective_port"] == 443
++         and origin["userinfo_present"] is False and origin["username_present"] is False
++         and origin["password_present"] is False and origin["fragment_present"] is False
++         and origin["fragment_delimiter_present"] is False and origin["relative_location"] is False
++         and origin["download_authorized"] is False,
++         "new_frozen_exact_origin_requires_real_observation")
++    STATE["redirect_observation_binding"] = {
++        "H": binding["H"], "publication": binding["publication"],
++        "Root_review": binding["Root_review"],
++        "stdout_pin": binding["stdout_pin"], "path": str(path),
++        "source_pin": REDIRECT_OBSERVER_PIN, "observed_origin": origin,
++        "frozen_host": CONFIRMED_MODEL_REDIRECT_HOST, "prior_failed_target_known": False}
++
++
+ def expected_artifacts(resolved, model, model_pin):
+-    files = {"wheelhouse_v1/" + row["filename"]: {"bytes": row["bytes"], "sha256": row["sha256"]}
++    files = {"wheelhouse_v2/" + row["filename"]: {"bytes": row["bytes"], "sha256": row["sha256"]}
+              for row in resolved}
+-    files.update({"model_v1/" + name: {"bytes": row["bytes"], "sha256": row["sha256"]}
++    files.update({"model_v2/" + name: {"bytes": row["bytes"], "sha256": row["sha256"]}
+                   for name, row in model["files"].items()})
+-    files["model_v1/source.json"] = model_pin
++    files["model_v2/source.json"] = model_pin
+     need(len(files) == 27 and sum(x["bytes"] for x in files.values()) == 73216651,
+          "fixed_complete_twenty_plus_English_seven")
+     return files
+@@ -461,14 +756,16 @@
+ 
+ 
+ def consume_acquired(resolved, expected):
+-    binding = AUTH["remaining_acquisition"]
+-    root = ROOT / "acquire_v2"
++    binding = AUTH["continuation_acquisition"]
++    need(binding["H"]["stdout_eof"] is True and binding["H"]["stderr_eof"] is True,
++         "actual_continuation_H_dual_EOF")
++    root = ROOT / "acquire_v3"
+     manifest = complete_prior_outputs(binding, root, root / "OUTPUT_MANIFEST.json",
+-                                     "hepta.minilm.staged-output-manifest.v3", DEADLINE)
+-    need(manifest["stage"] == "acquire", "remaining_acquisition_stage")
++                                     "hepta.minilm.continued-output-manifest.v1", DEADLINE)
++    need(manifest["stage"] == "acquire", "continuation_acquisition_stage")
+     result_pin, inputs_pin = manifest["files"]["RESULT.json"], manifest["files"]["ACQUIRED_INPUTS.json"]
+     need(result_pin == binding["result_pin"] and inputs_pin == binding["acquired_inputs_pin"],
+-         "explicit_remaining_result_and_inventory")
++         "explicit_continuation_result_and_inventory")
+     result = json.loads(prior_file(root / "RESULT.json", result_pin, DEADLINE, 32 << 20, True))
+     inputs = json.loads(prior_file(root / "ACQUIRED_INPUTS.json", inputs_pin, DEADLINE, 2 << 20, True))
+     need(result["schema"] == STATE["schema"] and result["stage"] == "acquire"
+@@ -476,37 +773,66 @@
+          and not result["cleanup_errors"] and not result["python_cleanup"]
+          and result["source_freeze"] == freeze_pin
+          and result["source_before"] == result["source_after"] == boot_sources
+-         and result["ABI_before"] == result["ABI_after"]
++         and result["ABI_before"] == result["ABI_after"] == STATE["ABI_before"]
+          and result["bootstrap_before"] == result["bootstrap_after"] == STATE["bootstrap_before"]
+-         and result["resolve_inputs_before"] == result["resolve_inputs_after"]
++         and result["resolve_inputs_before"] == result["resolve_inputs_after"] ==
++             STATE["resolve_inputs_before"]
+          and result["prior_inputs_before"] == result["prior_inputs_after"]
+-         and result["owner_runtime_before"] == result["owner_runtime_after"]
++         and result["owner_runtime_before"] == result["owner_runtime_after"] ==
++             STATE["owner_runtime_before"]
+          and result["ort_binding"] == STATE["ort_binding"]
++         and result["previous_acquisition_failure"] == STATE["previous_acquisition_failure"]
++         and result["redirect_observation_binding"] == STATE["redirect_observation_binding"]
+          and all(result["phases"].get(k) == "complete" for k in ("admission", "acquisition", "after"))
+          and result["numeric_forward_calls"] == result["inference_library_imports"] ==
+              result["training_calls"] == result["retries"] == 0
+-         and result["new_numeric_epoch_admitted"] is False, "closed_remaining_acquisition")
+-    need([x["name"] for x in result["commands"]] == ["fetch_%02d" % i for i in range(1, 26)]
++         and result["new_numeric_epoch_admitted"] is False, "closed_four_fetch_continuation")
++    need([x["name"] for x in result["commands"]] == ["fetch_%02d" % i for i in range(22, 26)]
+          and all(owner_closed(x["receipt"]) for x in result["commands"])
+-         and len(result["acquisitions"]) == 25 and all(x["complete"] is True for x in result["acquisitions"]),
+-         "twenty_five_closed_new_acquisition_Owners")
++         and [x["index"] for x in result["acquisitions"]] == list(range(22, 26))
++         and all(x["complete"] is True for x in result["acquisitions"]),
++         "only_four_current_closed_acquisition_Owners")
++    for index, command in zip(range(22, 26), result["commands"]):
++        name = "commands/fetch_%02d.receipt.json" % index
++        receipt = json.loads(prior_file(root / name, manifest["files"][name],
++                                       DEADLINE, 2 << 20, True))
++        need(command["receipt"] == receipt and command["receipt_pin"] == manifest["files"][name]
++             and owner_closed(receipt), "actual_continuation_receipt_join")
+     totals = result["network_request_totals"]
+-    need(totals["primary_requests"] == 126 and totals["body_bytes"] == 56116969
+-         and totals["http_open_attempts"] == 126 + totals["redirect_followups"] <= 630
+-         and 0 < totals["read_calls"] <= 12800, "finite_completed_acquisition_requests")
+-    need(inputs["schema"] == "hepta.minilm.staged-acquired-inputs.v3"
++    need(totals["primary_requests"] == 47 and totals["body_bytes"] == 23513498
++         and totals["http_open_attempts"] == 47 + totals["redirect_followups"] <= 235
++         and 0 < totals["read_calls"] <= 2048, "finite_four_completed_acquisition_requests")
++    reuse = STATE["previous_acquisition_failure"]["reusable_objects"]
++    copied = result["copied_objects"]
++    need(len(copied) == 22 and {row["relative"] for row in copied} == set(reuse),
++         "twenty_two_current_copies_are_separate_from_new_Owners")
++    for row in copied:
++        saved = reuse[row["relative"]]
++        need(row["complete"] is True and row["source"] == saved
++             and row["path"] == str(ROOT / row["relative"])
++             and row["actual"]["pin"] == saved["pin"]
++             and row["actual"] == result["artifacts_after"][row["relative"]],
++             "copied_object_original_and_current_identity")
++    need(inputs["schema"] == "hepta.minilm.continued-acquired-inputs.v1"
+          and inputs["root"] == str(ROOT) and inputs["complete"] is True
+          and inputs["files"] == result["artifacts_after"]
+          and set(inputs["files"]) == set(expected)
+          and {k: v["pin"] for k, v in inputs["files"].items()} == expected
+          and inputs["resolved_inputs_pin"] == STATE["resolved_inputs_pin"]
+          and inputs["ort_binding"] == STATE["ort_binding"]
+-         and inputs["network_indices"] == list(range(1, 26)), "all_twenty_seven_original_artifact_pins")
++         and inputs["previous_acquisition_failure"] == STATE["previous_acquisition_failure"]
++         and inputs["redirect_observation_binding"] == STATE["redirect_observation_binding"]
++         and inputs["reused_objects"] == copied
++         and inputs["network_indices"] == list(range(22, 26)),
++         "all_twenty_seven_original_artifact_pins_and_history")
+     current = artifact_snapshot(expected, DEADLINE, inputs["files"])
+     STATE["artifacts_before"] = current
+-    STATE["acquisition_binding"] = {"H": binding["H"], "publication": binding["publication"],
++    STATE["acquisition_binding"] = {
++        "H": binding["H"], "publication": binding["publication"],
+         "result_pin": result_pin, "manifest_pin": binding["manifest_pin"],
+-        "acquired_inputs_pin": inputs_pin, "closed_Owners": 25, "complete": True}
++        "acquired_inputs_pin": inputs_pin, "closed_Owners": 4,
++        "network_indices": list(range(22, 26)), "reused_objects": 22,
++        "previous_failed_H": STATE["previous_acquisition_failure"]["H"], "complete": True}
+     STATE["phases"]["acquisition_inputs"] = "complete"
+ 
+ 
+@@ -537,34 +863,63 @@
+     return (size + 20479) // 20480 + 60
+ 
+ 
+-def acquire_only(resolved, model, model_pin, ort_raw):
+-    for directory in ("wheelhouse_v1", "model_v1", "model_v1/1_Pooling", "model_v1/onnx"):
++def copy_reused_objects(chosen):
++    # Every selected old object has already passed full set/hash/metadata admission.
++    for relative, before in sorted(chosen.items()):
++        destination = ROOT / io.safe_relative(relative)
++        row = {"relative": relative, "path": str(destination), "source": before,
++               "attempted": True, "complete": False, "actual": None, "prefix": None}
++        STATE["copied_objects"].append(row)
++        primary = None
++        try:
++            raw = prior_file(Path(before["old_path"]), before["pin"], DEADLINE, 32 << 20, True)
++            need(PRIOR_INPUTS[before["old_path"]] ==
++                 {key: before[key] for key in ("pin", "metadata")}, "reused_input_before_copy")
++            io.write_new(destination, raw)
++            pin, _, metadata = io.read_file(destination, DEADLINE, 32 << 20)
++            need(pin == before["pin"], "create_only_reused_object_full_readback")
++            row["actual"] = {"pin": pin, "metadata": metadata}
++            row["complete"] = True
++            if before["origin"] == "copied_ORT":
++                STATE["copied_ORT"] = {"path": str(destination), **row["actual"]}
++        except BaseException as error:
++            primary = error
++            raise
++        finally:
++            if not row["complete"] and destination.exists():
++                if io.CLEANUP:
++                    row["prefix"] = {"not_accepted": True, "not_hashed_close_error": True}
++                else:
++                    try:
++                        pin, _, metadata = io.read_file(destination, FINAL_DEADLINE, 32 << 20)
++                        row["prefix"] = {"pin": pin, "metadata": metadata, "not_accepted": True}
++                    except BaseException as error:
++                        STATE["cleanup_errors"].append({"role": "reused_copy_prefix",
++                            "path": str(destination), "type": type(error).__name__, "message": str(error)})
++                        if primary is None:
++                            raise
++
++
++def acquire_only(resolved, model, model_pin, chosen):
++    for directory in ("wheelhouse_v2", "model_v2", "model_v2/1_Pooling", "model_v2/onnx"):
+         support.fresh(ROOT / directory)
+-    ort_path = ROOT / "wheelhouse_v1" / resolved[0]["filename"]
+-    io.write_new(ort_path, ort_raw)
+-    pin, _, metadata = io.read_file(ort_path, DEADLINE, ORT_PIN["bytes"])
+-    need(pin == ORT_PIN, "create_only_ORT_copy_full_pin")
+-    STATE["copied_ORT"] = {"path": str(ort_path), "pin": pin, "metadata": metadata}
+-    for index, row in enumerate(resolved[1:], 1):
+-        fetch("wheel", index, row["url"], ROOT / "wheelhouse_v1" / row["filename"],
+-              {"bytes": row["bytes"], "sha256": row["sha256"]}, transfer_seconds(row["bytes"]))
++    copy_reused_objects(chosen)
+     for index, (name, row) in enumerate(sorted(model["files"].items()), 20):
+-        fetch("model", index, row["url"], ROOT / "model_v1" / name,
+-              {"bytes": row["bytes"], "sha256": row["sha256"]}, transfer_seconds(row["bytes"]))
+-    io.write_new(ROOT / "model_v1/source.json", io.raw_file(SOURCE / "MODEL_SOURCE.json", DEADLINE))
++        if index >= 22:
++            fetch("model", index, row["url"], ROOT / "model_v2" / name,
++                  {"bytes": row["bytes"], "sha256": row["sha256"]}, transfer_seconds(row["bytes"]))
++    io.write_new(ROOT / "model_v2/source.json", io.raw_file(SOURCE / "MODEL_SOURCE.json", DEADLINE))
+     expected = expected_artifacts(resolved, model, model_pin)
+     observed = artifact_snapshot(expected, DEADLINE)
+-    need(observed["wheelhouse_v1/" + resolved[0]["filename"]] ==
+-         {k: STATE["copied_ORT"][k] for k in ("pin", "metadata")}, "copied_ORT_after_unchanged")
++    need(len(STATE["copied_objects"]) == 22, "twenty_two_preserved_object_copies")
++    for row in STATE["copied_objects"]:
++        need(row["complete"] is True and observed[row["relative"]] == row["actual"],
++             "all_copied_artifacts_after_exact")
+     for row in STATE["acquisitions"]:
+         relative = Path(row["path"]).relative_to(ROOT).as_posix()
+         need(observed[relative] == {"pin": row["actual"], "metadata": row["metadata"]},
+-             "all_new_downloads_after_exact")
++             "all_four_new_downloads_after_exact")
+     STATE["artifacts_after"] = observed
+-    io.write_json(OUTPUT / "ACQUIRED_INPUTS.json", {
+-        "schema": "hepta.minilm.staged-acquired-inputs.v3", "root": str(ROOT),
+-        "complete": True, "files": observed, "network_indices": list(range(1, 26)),
+-        "resolved_inputs_pin": STATE["resolved_inputs_pin"], "ort_binding": STATE["ort_binding"]})
+     network = [row["network"] for row in STATE["acquisitions"]]
+     totals = {"primary_requests": sum(row["request_attempts"] for row in network),
+               "http_open_attempts": sum(row["http_open_attempts"] for row in network),
+@@ -572,9 +927,16 @@
+               "body_bytes": sum(row["received_bytes"] for row in network),
+               "read_calls": sum(row["network_read_calls"] for row in network)}
+     STATE["network_request_totals"] = totals
+-    need(totals["primary_requests"] == 126 and totals["body_bytes"] == 56116969
+-         and totals["http_open_attempts"] == 126 + totals["redirect_followups"] <= 630
+-         and 0 < totals["read_calls"] <= 12800, "fixed_completed_acquisition_totals")
++    need(totals["primary_requests"] == 47 and totals["body_bytes"] == 23513498
++         and totals["http_open_attempts"] == 47 + totals["redirect_followups"] <= 235
++         and 0 < totals["read_calls"] <= 2048, "fixed_four_completed_acquisition_totals")
++    io.write_json(OUTPUT / "ACQUIRED_INPUTS.json", {
++        "schema": "hepta.minilm.continued-acquired-inputs.v1", "root": str(ROOT),
++        "complete": True, "files": observed, "network_indices": list(range(22, 26)),
++        "resolved_inputs_pin": STATE["resolved_inputs_pin"], "ort_binding": STATE["ort_binding"],
++        "previous_acquisition_failure": STATE["previous_acquisition_failure"],
++        "redirect_observation_binding": STATE["redirect_observation_binding"],
++        "reused_objects": STATE["copied_objects"]})
+     STATE["phases"]["acquisition"] = "complete"
