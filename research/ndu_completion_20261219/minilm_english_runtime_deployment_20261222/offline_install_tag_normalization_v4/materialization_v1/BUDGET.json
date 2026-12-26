@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.minilm.offline-install-materializer-budget.v4",
+  "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+  "host": {
+    "seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100
+  },
+  "source_checks": {
+    "work_deadline_seconds": 30,
+    "final_deadline_seconds": 50,
+    "deadline_kind": "monotonic checks around operations; not a preemption guarantee for one blocking syscall or builtin compile"
+  },
+  "hard_counters": {
+    "configuration_bytes": 393216,
+    "read_requested_bytes": 1048576,
+    "read_calls": 4096,
+    "write_bytes": 524288,
+    "write_calls": 4096,
+    "open_calls": 128,
+    "metadata_calls": 1024,
+    "directory_entries": 512,
+    "fsync_calls": 128,
+    "receipt_bytes": 65536,
+    "old_top_level_entries": 61,
+    "one_directory_entries": 64
+  },
+  "frozen_payload": {
+    "source_files": 20,
+    "source_bytes": 195929,
+    "Python_source_files": 7,
+    "Python_source_bytes": 145913,
+    "authority_files": 1,
+    "authority_bytes_max": 65536,
+    "previous_authority_input_bytes": 9278,
+    "receipt_files": 1,
+    "receipt_bytes_max": 65536
+  },
+  "normal_path_bounds": {
+    "created_payload_files": 21,
+    "created_receipt_files": 1,
+    "created_directories_if_root_exists": 2,
+    "created_directories_if_root_absent": 3,
+    "whole_payload_readbacks": 42,
+    "whole_receipt_readbacks": 1,
+    "fsync_calls": 27,
+    "metadata_calls_at_61_old_entries": 366,
+    "directory_entries_at_61_old_entries": 209,
+    "filled_read_calls_max": 89,
+    "filled_read_requested_bytes_max": 981726,
+    "write_bytes_max": 327001,
+    "max_simultaneous_explicit_owned_descriptors": 8,
+    "scandir_iterators_at_once": 1,
+    "peak_explicit_plus_scandir_owned_descriptors": 8,
+    "explicit_os_open_calls": 72
+  },
+  "equations": {
+    "read_requested": "(393216 + 1) + 2 * (195929 + 65536 + 21 EOF bytes) + (65536 + 1) = 981726",
+    "written_bytes": "195929 + 65536 approved AUTH + 65536 receipt = 327001",
+    "opens": "7 directory descriptors + 21 creates + 42 payload readbacks + 2 receipt opens = 72",
+    "metadata": "3 * R + 183 <= 366 with 0 <= R <= 61",
+    "directory_entries": "3 * R + 26 <= 209 with 0 <= R <= 61",
+    "fsync": "21 payload files + 2 new directories + root and parent + receipt file and root = 27"
+  },
+  "limits_interpretation": [
+    "The filled-read parameter bound assumes every regular-file read returns its requested bytes except the one-byte EOF checks. Short reads add requested-byte charges and can exhaust the unchanged 1 MiB cap; they do not silently enlarge it.",
+    "Full source bytes, frozen manifest, AUTH template, old AUTH whole pin and approved AUTH structure are validated before the seven compile-only calls. No directories or files are created until all seven return and each code object is discarded.",
+    "JSON serialization, hashing and compile-only work are bounded by fixed input sizes plus the host memory/time envelope, not an invented operation-count price.",
+    "The receipt must independently fit 64 KiB. Larger old-root metadata or error records can cause a retained-prefix failure rather than increase that cap.",

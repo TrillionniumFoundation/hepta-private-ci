@@ -143,3 +143,93 @@
 +                 "previous_failed_acquisition", "redirect_observation", "continuation_acquisition")
 +    need(all(auth[key] == old_auth[key] for key in inherited), "all_inherited_authority_fields")
 +    values["transport_v4/AUTH.install.json"] = auth_raw
++    need({name for name in expected if name.endswith(".py")} == PYTHON_NAMES,
++         "exact_seven_Python_sources")
++    for name in sorted(PYTHON_NAMES):
++        tick()
++        key = "source_v4/" + name
++        row = {"path": key, "pin": pin(values[key]), "attempted": True, "complete": False}
++        COMPILES.append(row)
++        code = compile(values[key], ROOT + "/" + key, "exec", dont_inherit=True, optimize=0)
++        del code
++        row["complete"] = True
++        tick()
+     return values, expected, authority
+ 
+ def main():
+@@ -269,9 +300,9 @@
+     root = open_fd("root", os.path.basename(ROOT), os.O_RDONLY | os.O_DIRECTORY, directory=parent)
+     INITIAL = top_inventory(root)
+     need(len(INITIAL) <= 61, "bounded_previous_root_inventory")
+-    need(not set(INITIAL) & (OUTPUTS | {"source_v3", "transport_v3", RECEIPT}),
++    need(not set(INITIAL) & (OUTPUTS | {"source_v4", "transport_v4", RECEIPT}),
+          "create_only_source_authority_and_absent_runner_outputs")
+-    for directory in ("source_v3", "transport_v3"):
++    for directory in ("source_v4", "transport_v4"):
+         tick()
+         os.mkdir(directory, 0o700, dir_fd=root)
+         fd = open_fd(directory, directory, os.O_RDONLY | os.O_DIRECTORY, directory=root)
+@@ -286,10 +317,10 @@
+         raw, meta = read_file(FD[directory], name, row["pin"])
+         need(raw == values[key], "first_full_readback:" + key)
+         WRITES[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+-    need(names(FD["source_v3"]) == expected and
+-         names(FD["transport_v3"]) == {"AUTH.acquire.json"}, "exact_new_directory_inventory")
+-    sync(FD["source_v3"])
+-    sync(FD["transport_v3"])
++    need(names(FD["source_v4"]) == expected and
++         names(FD["transport_v4"]) == {"AUTH.install.json"}, "exact_new_directory_inventory")
++    sync(FD["source_v4"])
++    sync(FD["transport_v4"])
+     for row in rows:
+         directory, name = row["directory"], row["name"]
+         key = directory + "/" + name
+@@ -299,7 +330,7 @@
+     verify_old_root()
+     sync(root)
+     sync(parent)
+-    for key in ("source_v3", "transport_v3"):
++    for key in ("source_v4", "transport_v4"):
+         close(key)
+     need(not CLEANUP, "materialization_close_error")
+ 
+@@ -315,17 +346,19 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("materialization_cleanup_errors"))
+ 
+-result = {"schema": "hepta.minilm.continued-source-materialization.v1",
+-          "complete": FIRST is None and len(WRITES) == 19 and FINAL == WRITES and not CLEANUP,
+-          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v3",
+-          "authority": ROOT + "/transport_v3/AUTH.acquire.json", "config_pin": CONFIG_PIN,
++result = {"schema": "hepta.minilm.offline-install-source-materialization.v4",
++          "complete": FIRST is None and len(WRITES) == 21 and FINAL == WRITES and not CLEANUP,
++          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v4",
++          "authority": ROOT + "/transport_v4/AUTH.install.json", "config_pin": CONFIG_PIN,
+           "source_publication": CFG.get("source_publication"),
+           "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+           "old_top_level_before": INITIAL, "old_top_level_after": AFTER,
+-          "new_directory_identities": NEW_DIR_IDENTITIES,
++          "new_directory_identities": NEW_DIR_IDENTITIES, "compile_only": COMPILES,
++          "previous_install_authority_pin": PREVIOUS_AUTH_PIN,
+           "new_files": WRITES, "final_readback": FINAL, "written_prefix": list(WRITE_PREFIX),
+           "first_error": FIRST, "cleanup_errors": list(CLEANUP), "IO_before_receipt": dict(IO),
+-          "old_files_opened_for_write": 0, "candidate_imports": 0, "network_calls": 0,
++          "old_files_opened_for_write": 0, "candidate_imports": 0, "candidate_exec": 0,
++          "network_calls": 0,
+           "subprocesses": 0, "model_calls": 0, "runner_outputs_created": 0}
+ receipt_pin, receipt_error, final_inventory_complete = None, None, False
+ try:
+@@ -349,10 +382,11 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("late_materialization_cleanup_errors"))
+ ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+-summary = {"schema": "hepta.minilm.continued-materialization-summary.v1", "complete": ok,
++summary = {"schema": "hepta.minilm.offline-install-materialization-summary.v4", "complete": ok,
+            "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+            "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+            "final_inventory_complete": final_inventory_complete, "IO": IO,
+-           "written_prefix": WRITE_PREFIX, "elapsed_seconds": time.monotonic() - START}
++           "written_prefix": WRITE_PREFIX, "compile_only": COMPILES,
++           "elapsed_seconds": time.monotonic() - START}
+ print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+ sys.exit(0 if ok else 1)

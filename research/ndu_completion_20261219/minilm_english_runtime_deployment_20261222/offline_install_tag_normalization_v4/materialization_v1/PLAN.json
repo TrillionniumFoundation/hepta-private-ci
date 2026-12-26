@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.minilm.offline-install-materialization-plan.v4",
+  "source_only": true,
+  "parent_source": {
+    "name": "materialize_minilm_continued.py",
+    "blob": "3c9fa487c4b444291a71747d58c794f4044205a6",
+    "ref": "f176d6e233469e6357855c569bd8a81b62839506",
+    "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/materialization_v1/materialize_minilm_continued.py",
+    "bytes": 16546,
+    "sha256": "7307f3f78cdc1aef5c9f52dd7ae1541e27bdd5dac8b8e6621a6ca553d4de09ae"
+  },
+  "payload_package": {
+    "index": {
+      "blob": "f9ee3d06c5744f17cc45fa27cf2e919f5a5f183b",
+      "bytes": 20210,
+      "sha256": "d088b3c1f2fbab87c1f3c04ff3de0d484d378bbdab33866ad4f193401be10bd9"
+    },
+    "source_publication": "6517df39b3cd36e9633bbcb901957e8f0990d7e4",
+    "source_files": 20,
+    "source_bytes": 195929,
+    "source_freeze": {
+      "blob": "ed8b89b5fc8075d4228bea3c9ec4513f79f61af6",
+      "bytes": 2893,
+      "sha256": "85f168e3bd8174d4003f981695c38409168e27dbb1ef08afe13cb2186713d37e"
+    }
+  },
+  "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+  "new_directories": [
+    "source_v4",
+    "transport_v4"
+  ],
+  "new_receipt": "MATERIALIZATION_OFFLINE_INSTALL_SOURCE_v4.json",
+  "must_remain_absent": [
+    "install_v4",
+    "venv_v1"
+  ],
+  "candidate_Python_syntax_compiles": 7,
+  "candidate_exec_or_import": 0,
+  "payload_files_written": 21,
+  "payload_full_readbacks": 42,
+  "receipt_full_readbacks": 1,
+  "existing_files_opened_for_write": 0,
+  "ordinary_file_rules": "O_NOFOLLOW, regular, effective-uid-owned, nlink=1, mode0600, exact bytes and SHA256, stable descriptor/path identity",
+  "old_root_scope": "Exact bounded top-level ordinary names and metadata before/twice after; no old subtree traversal or exclusive-writer claim.",
+  "single_dispatch": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "python_pin": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "argv_prefix": [
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "idempotency_key": "ndu-minilm-offline-install-source-materialize-282018167c22-v4",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100
+  },
+  "known_install_approval": {
+    "name": "AUTH.install.approved.json",
+    "blob": "1b22c000dfca69a1b5434fb10f3b8726f1f4455f",
+    "bytes": 14490,
+    "sha256": "aa66f5613daf946ee175302ce340dd35cb08dff8e2cca41350e965431b3af195",
+    "ref": "82ac2ee19f640ae3d2e111ed0ec6fe6e2fc87bcf",
+    "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/offline_install_tag_normalization_v4/approval_v1/AUTH.install.approved.json"
+  },
+  "known_previous_authority": {
+    "name": "previous_AUTH.install.approved.json",
+    "blob": "be602eb5487a5c6280f0761fa8eb65af42c2f9f0",
+    "bytes": 9278,
+    "sha256": "9ab1f5ce3b937d1ebaeeeea0285c6df7dc2b8e79431a0b69ef9a8a0129e00f33",
+    "ref": "b900c985ea2c9eefa62d363c484fefee93be6cef",
+    "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_continuation_v3/install_v1/approval/AUTH.install.approved.json"
+  },
+  "configuration_complete": true,
+  "request_complete": true,
+  "configuration_approval_basis": "Root's explicit instruction to materialize the published v4 source and unchanged approved AUTH. Root reviews and dispatches the one request; no new authority is invented.",
+  "retained_failed_install": {
+    "normal_ref": "18012fbb5b1c56f82fcef99283df4b85ab7e8217",
+    "H": "1a2b36e2c91-d253-320bf",
+    "exit_code": 1,
+    "first_error": "actual_filename_wheel_tag_compatibility",
+    "commands": 0,
+    "numeric_forwards": 0
+  },
+  "actual": {
+    "H": null,
+    "summary": null,
+    "receipt": null,
+    "install": null,
+    "numeric": null
+  }
+}
