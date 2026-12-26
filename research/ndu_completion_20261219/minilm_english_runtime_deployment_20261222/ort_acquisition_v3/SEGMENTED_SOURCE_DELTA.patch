@@ -1,0 +1,95 @@
+--- a/source/run_ort_acquire.py
++++ b/source/run_ort_acquire.py
+@@ -1,4 +1,4 @@
+-"""A new, single Owner acquisition; the original failed deployment remains read-only."""
++"""One original Owner for a fixed 24-range successor; both failures stay read-only."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -7,13 +7,15 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2")
++ROOT = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v3")
+ SOURCE, OUTPUT = ROOT / "source_v1", ROOT / "run_v1"
+ OLD = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1")
+ AUTH_PATH = ROOT / "transport_v1" / "AUTH.acquire.json"
+ FILENAME = "onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+ FULL = {"bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
+-PREFIX = {"bytes": 1572864, "sha256": "af7b18139927f60e85df864632b27b73b5543438adf9d2ec4f8d671c93698805"}
++FIRST_PREFIX = {"bytes": 1572864, "sha256": "af7b18139927f60e85df864632b27b73b5543438adf9d2ec4f8d671c93698805"}
++PREFIX = {"bytes": 4980736, "sha256": "d8a12c6efe22f07437964a2383e9f2ed9d3e548bed24b6ed105911c105824e3c"}
++RESUME = Path("/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2")
+ OLD_PREFIX = OLD / "wheelhouse_v1" / FILENAME
+ COPIED = ROOT / "wheelhouse_v1" / (FILENAME + ".prefix")
+ TARGET = ROOT / "wheelhouse_v1" / FILENAME
+@@ -55,14 +57,14 @@
+ auth_raw, auth_pin, auth_meta = boot_read(AUTH_PATH, 65536)
+ need(auth_pin["sha256"] == sys.argv[2], "approved_full_auth")
+ AUTH = json.loads(auth_raw)
+-need(AUTH["schema"] == "hepta.minilm.ort-prefix-acquisition-authority.v1"
++need(AUTH["schema"] == "hepta.minilm.ort-segmented-acquisition-authority.v1"
+      and AUTH["approved"] is True and AUTH["source"] == str(SOURCE)
+      and AUTH["output"] == str(OUTPUT), "explicit_new_acquisition_authority")
+ freeze_raw, freeze_pin, freeze_meta = boot_read(SOURCE / "SOURCE_FREEZE.json", 65536)
+ need(freeze_pin == AUTH["source_freeze"], "approved_source_freeze")
+ FREEZE = json.loads(freeze_raw)
+-need(FREEZE["schema"] == "hepta.minilm.ort-acquisition-source-freeze.v1"
+-     and FREEZE["source"] == str(SOURCE) and len(FREEZE["files"]) == 7, "exact_seven_sources")
++need(FREEZE["schema"] == "hepta.minilm.ort-segmented-source-freeze.v1"
++     and FREEZE["source"] == str(SOURCE) and len(FREEZE["files"]) == 8, "exact_eight_sources")
+ BOOT_SOURCES = {}
+ for name, expected in sorted(FREEZE["files"].items()):
+     need(name and "/" not in name and "\\" not in name and name not in (".", ".."), "source_basename")
+@@ -80,14 +82,14 @@
+     "owner_seconds": 930, "network_seconds": 900, "socket_seconds": 10,
+     "memory_max_bytes": 268435456, "cpu_quota_percent": 100,
+     "parent_read_bytes": 256 << 20, "parent_read_calls": 4096,
+-    "parent_write_bytes": 16 << 20, "child_source_and_prefix_read_bytes": 8 << 20,
+-    "network_body_bytes": FULL["bytes"] + 1, "child_wheel_write_bytes": FULL["bytes"],
++    "parent_write_bytes": 16 << 20, "child_source_and_prefix_read_bytes": 16 << 20,
++    "network_body_bytes": FULL["bytes"] - PREFIX["bytes"] + 24, "child_wheel_write_bytes": FULL["bytes"],
+     "new_root_disk_bytes": 64 << 20, "free_reserve_bytes": 2 << 30,
+     "stdout_bytes": 65536, "stderr_bytes": 1 << 20,
+-    "owner_attempts": 1, "HTTP_requests": 1, "redirects": 0, "retries": 0,
++    "owner_attempts": 1, "HTTP_requests": 24, "segment_bytes": 524288, "segment_seconds": 60, "redirects": 0, "retries": 0,
+     "installations": 0, "numeric_forwards": 0}
+ need(AUTH["limits"] == LIMITS, "exact_finite_resource_contract")
+-STATE = {"schema": "hepta.minilm.ort-prefix-acquisition-result.v1",
++STATE = {"schema": "hepta.minilm.ort-segmented-acquisition-result.v1",
+     "passed": False, "first_error": None, "cleanup_errors": [], "commands": [],
+     "source_freeze": freeze_pin, "source_before": BOOT_SOURCES, "source_after": None,
+     "auth_pin": auth_pin, "limits": LIMITS, "original_before": None, "original_after": None,
+@@ -102,11 +104,18 @@
+ 
+ def remember(path, expected, deadline, cap=4 << 20, keep=False):
+     global OLD_TOTAL
++    key = str(path)
++    need(type(expected["bytes"]) is int and 0 <= expected["bytes"] <= cap, "bounded_original_pin")
++    if key not in OLD_INPUTS:
++        need(len(OLD_INPUTS) < 64 and OLD_TOTAL + expected["bytes"] <= 16 << 20,
++             "complete_original_input_total_cap")
+     pin, raw, meta = io.read_file(path, deadline, cap, keep=keep)
+-    need(pin == expected, "original_full_pin:" + str(path))
+-    OLD_TOTAL += pin["bytes"]
+-    need(OLD_TOTAL <= 8 << 20, "complete_original_input_total_cap")
+-    OLD_INPUTS[str(path)] = {"pin": pin, "metadata": meta}
++    need(pin == expected, "original_full_pin:" + key)
++    row = {"pin": pin, "metadata": meta}
++    need(key not in OLD_INPUTS or OLD_INPUTS[key] == row, "same_prior_input_during_admission")
++    if key not in OLD_INPUTS:
++        OLD_TOTAL += pin["bytes"]
++    OLD_INPUTS[key] = row
+     STATE["original_before"] = dict(OLD_INPUTS)
+     return raw, meta
+ 
+@@ -178,14 +187,110 @@
+          and result["acquisitions"][0]["path"] == str(OLD_PREFIX)
+          and result["acquisitions"][0]["job_pin"] == binding["job_pin"], "original_failed_acquisition")
+     row = result["acquisitions"][0]["prefix"]
+-    prefix, meta = remember(OLD_PREFIX, PREFIX, DEADLINE, PREFIX["bytes"], True)
+-    need(row["pin"] == PREFIX and row["metadata"] == meta and row["not_accepted"] is True,
++    prefix, meta = remember(OLD_PREFIX, FIRST_PREFIX, DEADLINE, FIRST_PREFIX["bytes"], True)
++    need(row["pin"] == FIRST_PREFIX and row["metadata"] == meta and row["not_accepted"] is True,
+          "same_original_unaccepted_prefix")
