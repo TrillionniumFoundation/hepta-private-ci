@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.root.cli8.actual-failure-review.v1",
+  "review_complete": true,
+  "actual_passed": false,
+  "H": {
+    "job_id": "1a2b0955cde-d253-2c1b8",
+    "request_digest": "5d9aceb5293aef3fe1fae0c690b483eed3cb1be8ba1bbceccaba3e8bb850d0f3",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "first_error": {
+    "message": "closed_original_owner",
+    "type": "RuntimeError"
+  },
+  "original_Rust_assertions_passed": 2,
+  "Rust_assertion_names": [
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::async_cases::native_step_exact_candidate_local_seal_uses_fresh_binding_without_new_turn",
+    "sequence_reader_provider_v1::tests::host_tests::integration::async_host::cell_bridge::generation::native_binding::async_cases::native_step_real_loop_refreshes_state_and_evaluates_again_at_final_use"
+  ],
+  "fully_closed_exact_tests": 1,
+  "owner_commands_attempted": 4,
+  "owner_commands_closed_success": 3,
+  "original_inventory_commands": 2,
+  "remaining_original_tests_not_run": 4,
+  "Cargo": 0,
+  "source_overlay": 0,
+  "failed_owner": {
+    "name": "worker_original_cli3_exact_2",
+    "returncode": 0,
+    "first_error": {
+      "message": "child_group_not_empty",
+      "type": "RuntimeError"
+    },
+    "cleanup_error": null,
+    "wait_returned": true,
+    "waitpid_ECHILD": true,
+    "process_group_absent": false,
+    "eof": {
+      "stderr": true,
+      "stdout": true
+    }
+  },
+  "source_and_input_full_first_last_same": true,
+  "source_tree_original": true,
+  "compiler_before_after_same": true,
+  "three_recovered_artifacts_before_after_same": true,
+  "short_root": {
+    "path": "/home/qian-qi/.cache/n35c6-282018167c22-v3",
+    "identity": [
+      66306,
+      47710218,
+      16832,
+      1000,
+      1000
+    ],
+    "final_empty": true
+  },
+  "observed_runner_seconds": 42.649593643,
+  "IO_before_result": {
+    "read_bytes": 5234613554,
+    "read_calls": 59205,
+    "write_bytes": 246984,
+    "write_calls": 14
+  },
+  "checks": [
+    {
+      "name": "failed_H_closed",
+      "passed": true
+    },
+    {
+      "name": "source_and_input_unchanged",
+      "passed": true
+    },
+    {
+      "name": "tree_and_compiler_unchanged",
+      "passed": true
+    },
+    {
+      "name": "exact_four_original_commands",
+      "passed": true
+    },
+    {
+      "name": "two_assertions_one_closed_exact",
+      "passed": true
+    },
+    {
+      "name": "no_overall_success",
+      "passed": true
+    },
+    {
+      "name": "group_nonempty_original_failure",
+      "passed": true
+    },
+    {
+      "name": "full_artifact_pins_retained",
+      "passed": true
+    },
+    {
+      "name": "full_payload_inventory",
+      "passed": true
+    },
+    {
+      "name": "receipt_matches_worker_original_cli3_list",
+      "passed": true
+    },
+    {
+      "name": "receipt_matches_worker_concrete_cli3_list",
+      "passed": true
+    },
+    {
+      "name": "receipt_matches_worker_original_cli3_exact_1",
+      "passed": true
+    },
+    {
+      "name": "receipt_matches_worker_original_cli3_exact_2",
+      "passed": true
+    }
+  ],
+  "remaining_process_class": "unknown; live descendant versus unreaped zombie not established by the original receipt",
+  "scope": "Two Rust assertions printed success, but only the first exact case has a completely successful original Owner receipt. The overall six-case qualification remains failed. Preserve all original bytes and do not retry or weaken group-absence gates."
+}
