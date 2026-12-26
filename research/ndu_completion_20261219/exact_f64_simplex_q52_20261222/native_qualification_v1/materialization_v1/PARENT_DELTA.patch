@@ -1,0 +1,309 @@
+--- a/materialize_minilm_staged.py
++++ b/materialize_q52_sources.py
+@@ -1,16 +1,17 @@
+-"""Create only the fixed staged MiniLM source and approved acquire authority."""
++"""Create only the exact Q52 native source files; no AUTH and no payload execution."""
+ import sys, os, stat, time, json, hashlib
+ 
+-ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
+-SOURCE_COMMIT = "d53c5c004ca264c8bfbb430912f2db272bf0f404"
+-FREEZE_PIN = {"bytes": 2290, "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"}
+-TEMPLATE_PIN = {"bytes": 6292, "sha256": "457d51886b8d0ed04b11308dc49437748406fc940d88208f1f217b543f66dece"}
+-RECEIPT = "MATERIALIZATION_STAGED_v2.json"
+-OUTPUTS = {"acquire_v2", "install_v2", "wheelhouse_v1", "model_v1", "venv_v1"}
++ROOT = "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1"
++SOURCE_DIRECTORY = "source_v1"
++PACKAGE_INDEX = {"name":"INDEX.json","blob":"890923d544b5639f25d3bf8b967ab8c28b4824cf","bytes":15854,"sha256":"1a188ffe82f5f113d22ce55ab6e53b821862a1ab6a54e22181419d28ec4231ec"}
++FREEZE_PIN = {"bytes":2523,"sha256":"831b87e4888fb6b44985d29794cf1b332f85ac3ffc60e9578e705f7e4179bef5"}
++BUNDLE_PIN = {"bytes":400484,"sha256":"f1b42e7168123005429d276ce90c21ff1c6268f27c136712012cde29dcb17da0"}
++PYTHON_NAMES = ["build_profile.py","byte_inputs.py","owned_command.py","q52_checks.py","q52_disk.py","q52_start.py","run_q52_native.py","worker_checks.py"]
++RECEIPT = "Q52_SOURCE_MATERIALIZATION.json"
+ START = time.monotonic()
+ DEADLINE = START + 30
+ FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
+-INITIAL, AFTER, CFG, CONFIG_PIN, ROOT_CREATED = {}, {}, {}, None, False
++CFG, CONFIG_PIN, ROOT_CREATED, SYNTAX = {}, None, False, []
+ NEW_DIR_IDENTITIES = {}
+ IO = {"read_requested": 0, "read_bytes": 0, "read_calls": 0,
+       "write_bytes": 0, "write_calls": 0, "opens": 0,
+@@ -92,17 +93,9 @@
+             result.add(entry.name)
+     return result
+ 
+-def top_inventory(fd):
+-    result = {}
+-    for name in sorted(names(fd)):
+-        s = metadata(directory=fd, name=name)
+-        need(stat.S_ISDIR(s.st_mode) or stat.S_ISREG(s.st_mode), "ordinary_old_root_member")
+-        result[name] = stamp(s)
+-    return result
+-
+ def request_read(count):
+     tick()
+-    need(0 <= count and IO["read_requested"] + count <= 1048576
++    need(0 <= count and IO["read_requested"] + count <= 2097152
+          and IO["read_calls"] < 4096, "materialization_read_budget")
+     IO["read_requested"] += count
+     IO["read_calls"] += 1
+@@ -169,135 +162,110 @@
+     need(len(CLEANUP) == before_cleanup, "write_close_error:" + name)
+     row["complete"] = True
+ 
+-def verify_old_root(include_receipt=False):
+-    global AFTER
+-    additions = {"source_v2", "transport_v2"} | ({RECEIPT} if include_receipt else set())
+-    need(names(FD["root"]) == set(INITIAL) | additions, "only_fixed_root_additions")
+-    for name, expected in NEW_DIR_IDENTITIES.items():
+-        need(stamp(metadata(directory=FD["root"], name=name))[:5] == expected,
+-             "new_directory_path_identity:" + name)
+-    AFTER = {name: stamp(metadata(directory=FD["root"], name=name)) for name in sorted(INITIAL)}
+-    need(AFTER == INITIAL, "old_top_level_metadata_unchanged")
++def verify_new_root(include_receipt=False):
++    expected = {SOURCE_DIRECTORY} | ({RECEIPT} if include_receipt else set())
++    need(ROOT_CREATED and names(FD["root"]) == expected, "only_fixed_new_root_members")
++    need(stamp(metadata(directory=FD["root"], name=SOURCE_DIRECTORY))[:5] ==
++         NEW_DIR_IDENTITIES[SOURCE_DIRECTORY], "source_directory_path_identity")
+     need(stamp(metadata(fd=FD["root"])) ==
+          stamp(metadata(directory=FD["parent"], name=os.path.basename(ROOT))), "root_path_binding")
+ 
+ def preflight():
+     global CFG, CONFIG_PIN
+     need(__debug__ and sys.flags.isolated == sys.flags.no_site ==
+-         sys.flags.dont_write_bytecode == 1, "isolated_materializer")
+-    need(len(sys.argv) == 3 and sys.argv[1].isdigit() and hexword(sys.argv[2], 64),
+-         "exact_configuration_arguments")
++         sys.flags.dont_write_bytecode == 1 and sys.executable == "/usr/bin/python3.14",
++         "isolated_original_Python_path")
++    need(len(sys.argv) == 3 and sys.argv[1] == str(BUNDLE_PIN["bytes"]) and
++         sys.argv[2] == BUNDLE_PIN["sha256"], "fixed_bundle_arguments")
+     size = int(sys.argv[1])
+-    need(1 <= size <= 393216, "bounded_configuration")
++    need(1 <= size <= 524288, "bounded_source_bundle")
+     request_read(size + 1)
+     raw_cfg = sys.stdin.buffer.read(size + 1)
+     IO["read_bytes"] += len(raw_cfg)
+     CONFIG_PIN = pin(raw_cfg)
+-    need(len(raw_cfg) == size and sha(raw_cfg) == sys.argv[2], "full_configuration_identity")
+-    parsed = parse(raw_cfg)
+-    need(type(parsed) is dict, "configuration_object")
+-    CFG = parsed
+-    need(CFG["schema"] == "hepta.minilm.staged-materialization-config.v1"
+-         and CFG["materialization_approved"] is True and CFG["root"] == ROOT
+-         and CFG["source_publication"] == SOURCE_COMMIT
+-         and hexword(CFG["approval_publication"], 40), "exact_Root_configuration")
++    need(CONFIG_PIN == BUNDLE_PIN, "full_fixed_bundle_identity")
++    CFG = parse(raw_cfg)
++    need(type(CFG) is dict and CFG["schema"] == "hepta.q52-native.materialization-config.v1"
++         and CFG["root"] == ROOT and
++         CFG["operation"] == "create_only_fixed_sources_without_AUTH" and
++         CFG["scientific_package_index"] == PACKAGE_INDEX, "fixed_source_only_configuration")
+     rows = CFG["rows"]
+-    need(type(rows) is list and len(rows) == 16, "fixed_sixteen_sources")
++    need(type(rows) is list and len(rows) == 18, "fixed_eighteen_source_files")
+     values, expected = {}, set()
+     for row in rows:
+         name = row["name"]
+-        need(type(name) is str and name not in ("", ".", "..") and "/" not in name
+-             and "\\" not in name and row["directory"] == "source_v2" and name not in expected,
++        need(type(name) is str and 1 <= len(name) <= 128 and name not in (".", "..")
++             and "/" not in name and "\\" not in name and "\x00" not in name
++             and row["directory"] == SOURCE_DIRECTORY and name not in expected,
+              "flat_unique_source_member")
+         raw = row["content"].encode("utf-8", errors="strict")
+         need(pin(raw) == row["pin"], "embedded_source_bytes:" + name)
+-        values["source_v2/" + name] = raw
++        values[name] = raw
+         expected.add(name)
+-    need(sum(len(raw) for raw in values.values()) == 148370, "fixed_source_bytes")
+-    need(pin(values["source_v2/SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
+-    freeze = parse(values["source_v2/SOURCE_FREEZE.json"])
+-    need(freeze["schema"] == "hepta.minilm.staged-deployment-source-freeze.v3"
+-         and freeze["source"] == ROOT + "/source_v2"
++    need(sum(map(len, values.values())) == 374708, "exact_total_source_bytes")
++    need(pin(values["SOURCE_FREEZE.json"]) == FREEZE_PIN, "exact_frozen_manifest")
++    freeze = parse(values["SOURCE_FREEZE.json"])
++    need(freeze["schema"] == "hepta.q52-native.source-freeze.v1"
++         and freeze["source_root"] == ROOT + "/" + SOURCE_DIRECTORY
+          and set(freeze["files"]) == expected - {"SOURCE_FREEZE.json"}, "exact_freeze_inventory")
+-    for name, expected_pin in freeze["files"].items():
+-        need(pin(values["source_v2/" + name]) == expected_pin, "source_freeze_join:" + name)
+-    template_raw = CFG["authority_template"].encode("utf-8")
+-    need(pin(template_raw) == TEMPLATE_PIN, "original_authority_template")
+-    template = parse(template_raw)
+-    authority = CFG["authority"]
+-    need(authority["directory"] == "transport_v2" and authority["name"] == "AUTH.acquire.json"
+-         and type(authority["content"]) is str, "exact_authority_target")
+-    auth_raw = authority["content"].encode("utf-8", errors="strict")
+-    need(1 <= len(auth_raw) <= 65536 and pin(auth_raw) == authority["pin"], "approved_authority_bytes")
+-    auth = parse(auth_raw)
+-    need(auth["approved"] is True and all(auth.get(key) == value for key, value in template.items()
+-         if key not in {"approved", "ort_acquisition"}), "unchanged_stage_authority_contract")
+-    binding = auth["ort_acquisition"]
+-    need(type(binding) is dict and binding["accepted_by_Root"] is True
+-         and hexword(binding["publication"], 40) and type(binding["Root_review"]) is dict,
+-         "actual_ORT_Root_binding")
+-    prior = binding["H"]
+-    need(type(prior) is dict and type(prior["job_id"]) is str and prior["job_id"]
+-         and hexword(prior["request_digest"], 64) and prior["exit_code"] == 0
+-         and all(prior.get(key) is True for key in ("complete", "durable", "terminal")),
+-         "closed_actual_ORT_H")
+-    for key in ("manifest_pin", "result_pin"):
+-        item = binding[key]
+-        need(type(item) is dict and type(item["bytes"]) is int and item["bytes"] > 0
+-             and hexword(item["sha256"], 64), "actual_ORT_original_pin:" + key)
+-    values["transport_v2/AUTH.acquire.json"] = auth_raw
+-    return values, expected, authority
++    for name, wanted in freeze["files"].items():
++        need(pin(values[name]) == wanted, "source_freeze_join:" + name)
++    need(sorted(n for n in expected if n.endswith(".py")) == PYTHON_NAMES,
++         "fixed_eight_Python_sources")
++    for name in PYTHON_NAMES:
++        tick()
++        compile(values[name], ROOT + "/" + SOURCE_DIRECTORY + "/" + name,
++                "exec", dont_inherit=True, optimize=0)
++        SYNTAX.append({"name": name, "pin": pin(values[name]),
++                       "compile_only": True, "executed": False})
++    need(len(SYNTAX) == 8, "all_Python_compile_only_before_any_write")
++    return values, expected
+ 
+ def main():
+-    global INITIAL, ROOT_CREATED
+-    values, expected, authority = preflight()
++    global ROOT_CREATED
++    values, expected = preflight()
++    os.umask(0o077)
+     parent = open_fd("ancestor0", "/", os.O_RDONLY | os.O_DIRECTORY)
+     for number, part in enumerate(os.path.dirname(ROOT).strip("/").split("/"), 1):
+         key = "parent" if number == 3 else "ancestor" + str(number)
+         parent = open_fd(key, part, os.O_RDONLY | os.O_DIRECTORY, directory=parent)
+     try:
+-        s = metadata(directory=parent, name=os.path.basename(ROOT))
++        metadata(directory=parent, name=os.path.basename(ROOT))
+     except FileNotFoundError:
+-        tick()
+-        os.mkdir(os.path.basename(ROOT), 0o700, dir_fd=parent)
+-        ROOT_CREATED = True
++        pass
+     else:
+-        need(stat.S_ISDIR(s.st_mode) and s.st_uid == os.geteuid(), "ordinary_existing_owned_root")
++        raise RuntimeError("new_materialization_root_must_be_absent")
++    tick()
++    os.mkdir(os.path.basename(ROOT), 0o700, dir_fd=parent)
++    ROOT_CREATED = True
+     root = open_fd("root", os.path.basename(ROOT), os.O_RDONLY | os.O_DIRECTORY, directory=parent)
+-    INITIAL = top_inventory(root)
+-    need(len(INITIAL) <= 61, "bounded_previous_root_inventory")
+-    need(not set(INITIAL) & (OUTPUTS | {"source_v2", "transport_v2", RECEIPT}),
+-         "create_only_source_authority_and_absent_runner_outputs")
+-    for directory in ("source_v2", "transport_v2"):
+-        tick()
+-        os.mkdir(directory, 0o700, dir_fd=root)
+-        fd = open_fd(directory, directory, os.O_RDONLY | os.O_DIRECTORY, directory=root)
+-        s = metadata(fd=fd)
+-        need(s.st_uid == os.geteuid() and stat.S_IMODE(s.st_mode) == 0o700, "owned_new_directory")
+-        NEW_DIR_IDENTITIES[directory] = stamp(s)[:5]
+-    rows = CFG["rows"] + [authority]
+-    for row in rows:
+-        directory, name = row["directory"], row["name"]
+-        key = directory + "/" + name
+-        write_new(FD[directory], name, values[key], key)
+-        raw, meta = read_file(FD[directory], name, row["pin"])
+-        need(raw == values[key], "first_full_readback:" + key)
++    root_info = metadata(fd=root)
++    need(stat.S_ISDIR(root_info.st_mode) and root_info.st_uid == os.geteuid()
++         and stat.S_IMODE(root_info.st_mode) == 0o700, "owned_new_root")
++    tick()
++    os.mkdir(SOURCE_DIRECTORY, 0o700, dir_fd=root)
++    source = open_fd(SOURCE_DIRECTORY, SOURCE_DIRECTORY, os.O_RDONLY | os.O_DIRECTORY, directory=root)
++    info = metadata(fd=source)
++    need(info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700,
++         "owned_new_source_directory")
++    NEW_DIR_IDENTITIES[SOURCE_DIRECTORY] = stamp(info)[:5]
++    for row in CFG["rows"]:
++        name, key = row["name"], SOURCE_DIRECTORY + "/" + row["name"]
++        write_new(source, name, values[name], key)
++        raw, meta = read_file(source, name, row["pin"])
++        need(raw == values[name], "first_full_readback:" + key)
+         WRITES[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+-    need(names(FD["source_v2"]) == expected and
+-         names(FD["transport_v2"]) == {"AUTH.acquire.json"}, "exact_new_directory_inventory")
+-    sync(FD["source_v2"])
+-    sync(FD["transport_v2"])
+-    for row in rows:
+-        directory, name = row["directory"], row["name"]
+-        key = directory + "/" + name
+-        raw, meta = read_file(FD[directory], name, row["pin"], WRITES[key]["metadata"])
++    need(names(source) == expected, "exact_new_source_inventory")
++    sync(source)
++    for row in CFG["rows"]:
++        name, key = row["name"], SOURCE_DIRECTORY + "/" + row["name"]
++        raw, meta = read_file(source, name, row["pin"], WRITES[key]["metadata"])
+         FINAL[key] = {"pin": row["pin"], "metadata": meta, "complete": True}
+-        need(raw == values[key] and FINAL[key] == WRITES[key], "last_full_readback:" + key)
+-    verify_old_root()
++        need(raw == values[name] and FINAL[key] == WRITES[key], "last_full_readback:" + key)
++    verify_new_root()
+     sync(root)
+     sync(parent)
+-    for key in ("source_v2", "transport_v2"):
+-        close(key)
++    close(SOURCE_DIRECTORY)
+     need(not CLEANUP, "materialization_close_error")
+ 
+ try:
+@@ -312,21 +280,21 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("materialization_cleanup_errors"))
+ 
+-result = {"schema": "hepta.minilm.staged-source-materialization.v1",
+-          "complete": FIRST is None and len(WRITES) == 17 and FINAL == WRITES and not CLEANUP,
+-          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/source_v2",
+-          "authority": ROOT + "/transport_v2/AUTH.acquire.json", "config_pin": CONFIG_PIN,
+-          "source_publication": CFG.get("source_publication"),
+-          "approval_publication": CFG.get("approval_publication"), "source_freeze": FREEZE_PIN,
+-          "old_top_level_before": INITIAL, "old_top_level_after": AFTER,
+-          "new_directory_identities": NEW_DIR_IDENTITIES,
+-          "new_files": WRITES, "final_readback": FINAL, "written_prefix": list(WRITE_PREFIX),
+-          "first_error": FIRST, "cleanup_errors": list(CLEANUP), "IO_before_receipt": dict(IO),
+-          "old_files_opened_for_write": 0, "candidate_imports": 0, "network_calls": 0,
+-          "subprocesses": 0, "model_calls": 0, "runner_outputs_created": 0}
++result = {"schema": "hepta.q52-native.source-materialization.v1",
++          "complete": FIRST is None and len(WRITES) == 18 and FINAL == WRITES and not CLEANUP,
++          "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/" + SOURCE_DIRECTORY,
++          "config_pin": CONFIG_PIN, "scientific_package_index": PACKAGE_INDEX,
++          "source_freeze": FREEZE_PIN, "new_directory_identities": NEW_DIR_IDENTITIES,
++          "compile_only_sources": SYNTAX, "new_files": WRITES, "final_readback": FINAL,
++          "written_prefix": list(WRITE_PREFIX), "first_error": FIRST,
++          "cleanup_errors": list(CLEANUP), "IO_before_receipt": dict(IO),
++          "existing_files_opened_for_write": 0, "AUTH_files_created": 0,
++          "candidate_imports": 0, "network_calls": 0, "subprocesses": 0,
++          "rustc_calls": 0, "Owner_calls": 0, "model_calls": 0,
++          "PEN_UJI_reads": 0, "runner_outputs_created": 0}
+ receipt_pin, receipt_error, final_inventory_complete = None, None, False
+ try:
+-    need("root" in FD, "root_descriptor_for_failure_receipt")
++    need(ROOT_CREATED and "root" in FD, "new_root_descriptor_for_receipt")
+     raw = (json.dumps(result, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+     need(len(raw) <= 65536, "bounded_materialization_receipt")
+     write_new(FD["root"], RECEIPT, raw, RECEIPT)
+@@ -335,7 +303,7 @@
+     receipt_pin = pin(raw)
+     sync(FD["root"])
+     if result["complete"]:
+-        verify_old_root(include_receipt=True)
++        verify_new_root(include_receipt=True)
+         final_inventory_complete = True
+ except BaseException as error:
+     receipt_error = {"type": type(error).__name__, "message": str(error)}
+@@ -345,8 +313,10 @@
+         close(key)
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("late_materialization_cleanup_errors"))
++if time.monotonic() > DEADLINE:
++    remember(RuntimeError("materialization_final_deadline"))
+ ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
+-summary = {"schema": "hepta.minilm.staged-materialization-summary.v1", "complete": ok,
++summary = {"schema": "hepta.q52-native.materialization-summary.v1", "complete": ok,
+            "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+            "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+            "final_inventory_complete": final_inventory_complete, "IO": IO,

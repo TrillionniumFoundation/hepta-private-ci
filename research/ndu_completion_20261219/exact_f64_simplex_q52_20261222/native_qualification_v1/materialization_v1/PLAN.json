@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.q52-native.source-materialization-plan.v1",
+  "status": "source-only; no H, Python candidate, Rust, model or host command run",
+  "scientific_package_index": {
+    "name": "INDEX.json",
+    "blob": "890923d544b5639f25d3bf8b967ab8c28b4824cf",
+    "bytes": 15854,
+    "sha256": "1a188ffe82f5f113d22ce55ab6e53b821862a1ab6a54e22181419d28ec4231ec"
+  },
+  "source_freeze": {
+    "name": "SOURCE_FREEZE.json",
+    "blob": "686963901c487a089d785c55d307e6d0fa7186fd",
+    "bytes": 2523,
+    "sha256": "831b87e4888fb6b44985d29794cf1b332f85ac3ffc60e9578e705f7e4179bef5"
+  },
+  "native_map": {
+    "name": "NATIVE_SOURCE_MAP.json",
+    "blob": "2c00de79bfa3e45f7210aae00145e34a86baf9a4",
+    "bytes": 8845,
+    "sha256": "9c41f2f4d9e6081296e42847e123e3969525318b20c47b31fc982473804a0ca4"
+  },
+  "parent": {
+    "index": {
+      "blob": "d42ce9f6761445d2289b533c63bf609382cb8d79",
+      "bytes": 6823,
+      "sha256": "edefd8fe413304a427e023f2277888cb3e6b97a022ca3e1a005a8d30b7657484"
+    },
+    "source": {
+      "name": "materialize_minilm_staged.py",
+      "blob": "73715cb94b17af0f07d998dfd78f150f7020c660",
+      "bytes": 16318,
+      "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745"
+    },
+    "delta": {
+      "name": "PARENT_DELTA.patch",
+      "blob": "891d815834af5f461d90621d1e9c1a9c92ea3ac5",
+      "bytes": 17625,
+      "sha256": "bba4bbfcf1446d7ca3e12c3f94b3ff3dee103ef7be5c8482a844fabf250e357b"
+    },
+    "exact_delta": {
+      "hunks": 6,
+      "additions": 97,
+      "deletions": 127,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "scope": "reuse the already-read bounded fd-relative create-only/full-readback/final-close pattern; its old MiniLM authorities and roots are removed, not copied or modified"
+  },
+  "paths": {
+    "root": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1",
+    "source": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/source_v1",
+    "receipt": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/Q52_SOURCE_MATERIALIZATION.json",
+    "AUTH_not_created": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/AUTH_v1.json",
+    "qualification_output_not_created": "/home/qian-qi/.cache/ndu-exact-f64-simplex-q52-native-282018167c22-v1/run_v1",
+    "existing_root_action": "reject before first write; never overwrite, chmod, replace, remove or repair a prior directory or file"
+  },
+  "input": {
+    "bundle": {
+      "name": "SOURCE_BUNDLE.json",
+      "blob": "f31b66643a84ba87ce70ef3318ef0db95c830abf",
+      "bytes": 400484,
+      "sha256": "f1b42e7168123005429d276ce90c21ff1c6268f27c136712012cde29dcb17da0"
+    },
+    "stdin_bytes": 400484,
+    "sources": 18,
+    "source_bytes": 374708,
+    "rows": [
+      {
+        "name": "q52_start.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 3635,
+          "sha256": "cdf2946098d95c7ef6778b4a777ff400301262eb9beadabf0b00c5c6419457cb"
+        }
+      },
+      {
+        "name": "run_q52_native.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 16192,
+          "sha256": "63630dffed8af4b8ea120d7d32766bf3b3b81b940c8264b8400480e3fbf506d3"
+        }
+      },
+      {
+        "name": "q52_checks.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 13663,
+          "sha256": "f6074263d87fae64377a646cfeed689c467ac94a996fe930af559bb9b94e071b"
+        }
+      },
+      {
+        "name": "q52_disk.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 8441,
+          "sha256": "88674afe517f13f6979f6203a0d64fdb63f3efb5bfad9b9eccc143efc7664b8d"
+        }
+      },
+      {
+        "name": "byte_inputs.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 9459,
+          "sha256": "7a156ac1477024e0336016e5c8e9595d9740b6fbc28a3ab4a16ed5339045871a"
+        }
+      },
+      {
+        "name": "worker_checks.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 15923,
+          "sha256": "ff3833f4d0a8a3ea1f814ff42ead796e0fb0f27f34fdb078b19af2a295d19701"
+        }
+      },
+      {
+        "name": "owned_command.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 18154,
+          "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16"
+        }
+      },
+      {
+        "name": "build_profile.py",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 1778,
+          "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"
+        }
+      },
+      {
+        "name": "exact_f64_q52_18limb.rs",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 12147,
+          "sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38"
+        }
+      },
+      {
+        "name": "q52_harness.rs",
+        "directory": "source_v1",
+        "pin": {
+          "bytes": 6565,
+          "sha256": "07768ee817e3741a522051cb209aeda5b5a5439f23aa068aeaf0068ac258fe34"
+        }
+      },
+      {
+        "name": "native_cases.rs",
+        "directory": "source_v1",
+        "pin": {
