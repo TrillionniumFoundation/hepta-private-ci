@@ -150,3 +150,54 @@ fn empty_messages_and_large_ids_cannot_bypass_the_metadata_budget() {
     );
     assert_eq!(output.output, "");
 }
+
+#[test]
+    fn completed_only_message_is_preserved_and_repeated_completion_is_idempotent() {
+        let mut state = AgentOutput::default();
+        let mut output = output();
+        state
+            .observe(&mut output, &completed("a", "fresh context accepted"))
+            .unwrap();
+        state
+            .observe(&mut output, &completed("a", "fresh context accepted"))
+            .unwrap();
+        assert_eq!(output.output, "fresh context accepted");
+    }
+
+#[test]
+    fn interleaved_deltas_and_completions_preserve_message_order_and_utf8() {
+        let mut state = AgentOutput::default();
+        let mut output = output();
+        state.observe(&mut output, &delta("a", "前")).unwrap();
+        state.observe(&mut output, &delta("b", "后")).unwrap();
+        state.observe(&mut output, &completed("a", "前半")).unwrap();
+        state.observe(&mut output, &completed("b", "后半")).unwrap();
+        assert_eq!(output.output, "前半后半");
+        state.observe(&mut output, &completed("a", "前半")).unwrap();
+        assert_eq!(output.output, "前半后半");
+    }
+
+#[test]
+    fn completion_and_zero_length_items_obey_output_and_metadata_limits() {
+        let mut state = AgentOutput::default();
+        let mut output = output();
+        state.observe(&mut output, &delta("a", "x")).unwrap();
+        assert!(
+            state
+                .observe(&mut output, &completed("b", &"x".repeat(MAX_OUTPUT_BYTES)))
+                .is_err()
+        );
+        assert_eq!(output.output, "x");
+        for id in 1..MAX_OUTPUT_ITEMS {
+            state
+                .observe(&mut output, &completed(&format!("item-{id}"), ""))
+                .unwrap();
+        }
+        assert!(state.observe(&mut output, &completed("overflow", "")).is_err());
+        assert!(
+            state
+                .observe(&mut output, &completed(&"a".repeat(128 + 1), ""))
+                .is_err()
+        );
+        assert_eq!(output.output, "x");
+    }

@@ -541,6 +541,12 @@ async fn success_requires_both_matching_completion_and_final_ready_owner() {
 fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start() {
     let source = include_str!("native_app_server.rs");
     let compact_source = source.split_whitespace().collect::<String>();
+    let wire_admission = compact_source
+        .find("letrequest_receipt=adapt_product_wire_v3(")
+        .expect("product-bound wire admission");
+    let authority_claim = compact_source
+        .find("authorizer.claim(authority_binding.clone())")
+        .expect("final-use authority claim");
     let durable_dispatch = compact_source
         .find("control.dispatch_native_with_pre_effect_abort(")
         .expect("durable native dispatch");
@@ -569,6 +575,8 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
         .0;
     assert!(helper.contains("_entered: EnteredUseToken"));
     assert!(helper.contains(physical_request));
+    assert!(wire_admission < authority_claim);
+    assert!(authority_claim < durable_dispatch);
     assert!(durable_dispatch < revalidation);
     assert!(revalidation < durable_stop);
     assert!(durable_stop < final_use_entry);
@@ -1235,4 +1243,54 @@ fn completed_message_without_streamed_deltas_is_retained() {
     assert!(!observe_for_test(&mut output, &mut AgentOutput::default(), message).unwrap());
     assert!(!output.terminal_observed);
     assert_eq!(output.output, "Completed response");
+}
+
+#[test]
+fn completed_only_output_is_bound_deduplicated_and_never_predeclares_success() {
+    let mut output = output();
+    let binding = binding();
+    let mut messages = AgentOutput::default();
+    let item = ThreadItem::AgentMessage {
+        id: "message-final".to_string(),
+        text: "fresh context accepted".to_string(),
+        phase: None,
+        memory_citation: None,
+        delivery: None,
+    };
+    let completed = |thread: &str| {
+        observed(ServerNotification::ItemCompleted(
+            codex_app_server_protocol::ItemCompletedNotification {
+                thread_id: thread.to_string(),
+                turn_id: "turn-a".to_string(),
+                completed_at_ms: 0,
+                item: item.clone(),
+            },
+        ))
+    };
+    assert!(!observe_event(&mut output, &mut messages, &completed("foreign"), &binding).unwrap());
+    assert!(output.output.is_empty());
+    for _ in 0..2 {
+        assert!(
+            !observe_event(&mut output, &mut messages, &completed("thread-a"), &binding).unwrap()
+        );
+        assert_eq!(output.output, "fresh context accepted");
+        assert!(!output.terminal_observed);
+        assert!(!output.succeeded());
+    }
+    let mut notification = terminal("thread-a", "turn-a", TurnStatus::Completed);
+    if let ServerNotification::TurnCompleted(value) = &mut notification {
+        value.turn.items.push(item);
+    }
+    assert!(
+        observe_event(
+            &mut output,
+            &mut messages,
+            &observed(notification),
+            &binding
+        )
+        .unwrap()
+    );
+    assert_eq!(output.output, "fresh context accepted");
+    assert!(output.terminal_observed);
+    assert!(output.codex_terminal_correlation_digest.is_some());
 }
