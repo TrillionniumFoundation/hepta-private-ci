@@ -273,3 +273,23 @@ Hepta 仍为 26eb2d63，Chain 仍为 660e56dd。相邻研究分支的[八方 Sha
 - [Hepta 计数直方图](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/016a3c764684c7f1d5492c46503136f8c1f4f953/research/cell_utility/circuit_transfer/HISTOGRAM.md)用 246 字节工作区在 HIA 内求秩。两台机器各核对 12,491 帧，第一台的中位耗时领先两种 NumPy 实现，第二台落后。[后续撤回计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d4f93fcfd72d1655e60d4b91fe80c11a484ae784/research/cell_utility/circuit_transfer/CREDIT_PLAN.md)提出保留每回合的相对计数，尚需测量由此反推标签的风险。
 - [Hepta 配对判定](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/05ce0e58b374b3d0d07677ded96da8b52d30a478/research/cell_utility/budget159/service/collect/paired/README.md)的 144,576 次转移中 HIA、C 与 Python 一致，HIA 未胜过 C。[Chain 记录](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5b3541100e470c77201c4cfa8cb4db3eed30ebc8/qualification/trajectory-useful-learning/paired_replay.md)中，对照没有跟随任务共同变化时，1,024 次无效样本试验全部一致启用正向。实现一致无法代替对照适用性。
 - [Chain 434 个分支头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5cf3eeb8d6b7417e10165db93fe7f84b2a994a87/qualification/trajectory-useful-learning/public_fit_next.md)新增 158 对路径和对象，仍最多覆盖 31/60 个独立项，排除上一快照后新增零。[另一组账目复核](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/88e3af9c4ac2f2ecd80997c2304b5972e9a71735/qualification/trajectory-useful-learning/circuit_transfer/BAND_RECHECK.md)中，两个强信号组单任务平均分提升，三个环境总分下降，目标分母会改变参与判断。
+
+## 20:32、20:56 与 21:19 UTC 复查
+
+[20:32](checks34.json)、[20:56](checks35.json)和[21:19](checks36.json)的六个候选均未合并。主线保持 Hepta 26eb2d63 和 Chain 660e56dd。最后一次 Hepta #8811 与 #8795 仍分别有 5 和 4 项失败，#8806 新头的 9 项检查排队，#8809 有 89 项排队、3 项成功、1 项跳过和 1 项失败。Chain #1107 有 33 项失败，#1118 有 9 项失败、106 项排队。这里按检查项计数，另列工作流状态。时间取近似查询时刻。
+
+以下是相邻分支的报告，仅作证据对照。
+
+- [扩大名称表](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2867645371c437793890725e39ef6137c749c5f4/research/cell_utility/circuit_transfer/EXPAND.md)在 32 个回合混合后，新模式平衡命中从 17.395% 到 22.077%，强制替换令旧模式从 60.740% 降至 12.366%。[768 次连续更新](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c8ade329e7a127dc47f0c3293ec7cfec2494e0f8/research/cell_utility/circuit_transfer/ROLLING.md)四种解法均命中 6,606 / 11,352 个位置，活跃子系统直接重算中位 563.90 毫秒，完整逆矩阵递推 700.50 毫秒。活跃维度至多 127，全系统 257，不能直接解释为算法的普遍速度排序。
+- [错误改派的价格](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/f1f7e447cfb8526caf64dbb36d2ea5b47a6eb7f2/qualification/trajectory-useful-learning/circuit_transfer/TOOL_VALUE.md)估算新模式仅占 1%、零额外价格时，旧模式随机错误改派率约 0.130% 就可能抵消收益。任意混合下更低。该比例依赖指定模型和场景。
+- [付费历史的规则](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bd01950f370f761b9f15bc84051906d2c07fe77d/research/cell_utility/neuro_joint/relay/direct_flight_obscured/README.md)原序列最坏遗憾 4.836944，逆序为 6.898107，高于逆序的最佳固定值 6.697266。[434 个分支头的第 j 次核对](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/c526a87a2d1094eb2f1f6fec0da14f41fc482833/qualification/trajectory-useful-learning/public_fit_434j.json)现有 327,282 个路径与对象对，4 个分支变化，仍只匹配 31/60，扣掉先前快照后新增 0，独立验证文件为 0。该项不等同于实际收款资格。
+
+### 21:31 UTC 定位 #8809 的 CI 失败
+
+[Windows 工作流](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51996529604/job/160766566355)在合并预览 7bda5ca5 上以 Rust 1.96.0 检查三个包的格式。日志给出 6 个 codex-core 文件的 14 个位置。目标文件在 #8809 的 f83159b4 和合并预览上完全相同。主线只有其中 3 个，内容均不同。
+
+[独立格式提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/adddd1837046d8fb8b6f5d3f11f88b6e02ac4e1b)只有这 6 个文件，以 f83159b4 为父提交。两台设备使用同一版 rustfmt 和原始 justfile。稀疏副本第一次运行缺冻结清单。取回按清单及脚本绑定的 60 份原始文件，核对零长度夹具和登记的归档源码后，两台均先复现格式检查失败，再用 just fmt 生成相同差异、通过 just fmt --check。第三处重新应用差异核对 6 个输出文件、父提交及树。只验证所列文件。just test -p codex-core 在读取工作区成员 utils/yaml 时停止，未编译功能测试。独立分支当时没有远端自动检查，原 PR 和主线均未更新。
+
+### 本研究分支的测量边界
+
+[原生持久化](NATIVE_DISK.md)在第一台设备的 ext4 上两次完整核对成功。第二台早先一次超过时间上限，延长后再次运行的最后可见消息是第 9 个窗口。随后监督进程消失，未确认最终状态，重连时工作目录已不存在。两次均不计为完成，不据此判定数据是否损坏。另一个临时工作区失联后，直接按固定提交和树对象重建本研究目录，在替代环境复现[记忆试验](MEMORY.md)四份结果及单测。没有据此宣称完整工作区的全仓测试通过。

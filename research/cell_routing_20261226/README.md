@@ -1,5 +1,14 @@
 # 从智能体示范到可验证的 Cell 学习
 
+**[四端记忆接入](MEMORY_LINK.md)证明可精确合并 32 个统计块。** 在两个公开模拟领域，增加一条连接会使至少一个测试来源退步的比例分别为 800 / 1,024 与 848 / 1,024。不能据此给所有新增连接发奖。
+
+- [两仓审计](AUDIT.md)和[最新快照](PROGRESS.md)区分主线、集成候选、相邻实验及本分支证据。生产接收、外部运营者见证和实际有用工作结算均未闭合。
+- [候选分裂](SPLIT.md)、[整段可行性](WHOLE.md)和[短期记忆](MEMORY.md)显示新增状态能区分更多前缀，跨示范者收益仍会逆转。直接法仅在线性读出上具有本次测得的速度优势。
+- [Chain 联合成绩](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5b3ccebeb020f114bd055466aaa1ee55499f2d82/qualification/cell-routing-20261226/JOINT_TRIALS.md)发现航空中真实三方冲突。[通信价格](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/84725f5e8fef0fd2ad475a16d7e07806abcf2181/qualification/cell-routing-20261226/MEMORY_CREDIT.md)给出无统一定价可支持的零售预算选择，以及联合安装的最小宽度。
+
+[磁盘复核](NATIVE_DISK.md)另有一台设备两次 ext4 全量重放成功。第二台设备的磁盘观察中断，未取得完整回执。
+
+
 **[原生进程恢复](NATIVE_LIFE.md)已在两机各完成 4,739 个位置和 25 次中途退出。** 两机的完整回放均使用内存文件系统。154 次试次获准学习，撤回后数值复算一致。没有独立见证、真实终局或正式发布。
 
 [分片到达与准入](ARRIVAL_PLAN.md) · [开发集全部决定](arrival.json) · [Chain 独立复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/ee3afe83e791e78550e6bd6e58da1c0b90016a33/qualification/cell-routing-20261226/ARRIVAL_VALUE.md)。在给定的四端与全部到达顺序中，开发集准入策略相较全收平均节省 40.63% 的后续接收正文，多对 17 个完整请求，整段平均少 0.375 段。
