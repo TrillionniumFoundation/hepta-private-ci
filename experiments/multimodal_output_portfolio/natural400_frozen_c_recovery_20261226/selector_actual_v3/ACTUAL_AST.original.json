@@ -1,0 +1,12 @@
+{
+  "new": {
+    "assignment": "Assign(targets=[Name(id='matches', ctx=Store())], value=ListComp(elt=Name(id='name', ctx=Load()), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='index', ctx=Load()), slice=Constant(value='captures'), ctx=Load()), ifs=[Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='fullmatch', ctx=Load()), args=[BinOp(left=Constant(value='snapshot_[0-9]{6,}'), op=Add(), right=Call(func=Attribute(value=Name(id='re', ctx=Load()), attr='escape', ctx=Load()), args=[Name(id='suffix', ctx=Load())])), Name(id='name', ctx=Load())])], is_async=0)]))",
+    "guard": "If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='matches', ctx=Load())]), ops=[NotEq()], comparators=[Constant(value=1)]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[BinOp(left=Constant(value='Unique original C snapshot required: '), op=Add(), right=Name(id='suffix', ctx=Load()))]))])",
+    "source_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+  },
+  "old": {
+    "assignment": "Assign(targets=[Name(id='matches', ctx=Store())], value=ListComp(elt=Name(id='name', ctx=Load()), generators=[comprehension(target=Name(id='name', ctx=Store()), iter=Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='index', ctx=Load()), slice=Constant(value='captures'), ctx=Load()), ifs=[BoolOp(op=And(), values=[Call(func=Attribute(value=Name(id='name', ctx=Load()), attr='endswith', ctx=Load()), args=[Name(id='suffix', ctx=Load())]), Call(func=Attribute(value=Name(id='name', ctx=Load()), attr='startswith', ctx=Load()), args=[Constant(value='snapshot_')])])], is_async=0)]))",
+    "guard": "If(test=Compare(left=Call(func=Name(id='len', ctx=Load()), args=[Name(id='matches', ctx=Load())]), ops=[NotEq()], comparators=[Constant(value=1)]), body=[Raise(exc=Call(func=Name(id='ValueError', ctx=Load()), args=[BinOp(left=Constant(value='Unique original C snapshot required: '), op=Add(), right=Name(id='suffix', ctx=Load()))]))])",
+    "source_sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
+  }
+}
