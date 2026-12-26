@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.pen-portfolio.hia.async-recovery-evidence.v1",
+  "execution": "no_HIA_or_host_operation_performed",
+  "sources": [
+    {
+      "name": "MUTATION_HISTORY.json",
+      "blob_sha": "6580e189cdc721c49d96f15fe8a0e6cf8aa07db2",
+      "bytes": 27443,
+      "sha256": "5a99d1a651443d2846f0d7e848e252acf3cfe4c0af1436f56805f78521e9545d"
+    },
+    {
+      "name": "first_mutation_full.json",
+      "blob_sha": "c1b0a85577ab0605c10f7e8a7906db3e43e4ca7e",
+      "bytes": 5954,
+      "sha256": "aa1c3f2b073b80bd81ffa68882e8eb1bc3daa239463fde7c070fb093a5bff9b2"
+    },
+    {
+      "name": "emit9_full.json",
+      "blob_sha": "cbbf052d13e9df8a4787dc004302757db1231872",
+      "bytes": 9083,
+      "sha256": "e27aee82191301a41281c0439bff7f38541f95a3fe7243b4159cc0cc0242f32f"
+    },
+    {
+      "name": "first_accepted.json",
+      "blob_sha": "109edb1678a97b791ae0b7b47fda7e2af3f2b3be",
+      "bytes": 972,
+      "sha256": "44db1f1ede381da557e633840ce8b235cc56a071e60d2252b029bac860a7f539"
+    },
+    {
+      "name": "emit9_accepted.json",
+      "blob_sha": "d8b9333481688f7c2708b705efb305e8dba788ff",
+      "bytes": 972,
+      "sha256": "232e483b8a838d8b883186b504860cfbe01d5d7cf3682b327978f7d556038356"
+    },
+    {
+      "name": "HIA_ALIAS_SUPPLEMENT.json",
+      "blob_sha": "c8d398d9c637d567da1a902a3870cf9c7e2102fd",
+      "bytes": 6511,
+      "sha256": "d4ba1ac6183f993c5a4efd5829a5de6155fdaee8a3edba1634d7983e53814dd7"
+    }
+  ],
+  "verified_saved_examples": [
+    {
+      "name": "first",
+      "tests": {
+        "acknowledged_same_operation": true,
+        "same_job": true,
+        "terminal": true,
+        "no_log_loss": true,
+        "dual_eof": true,
+        "raw_text_same": true,
+        "raw_pin_same": true,
+        "report_same": true,
+        "request_same": true,
+        "complete_response": true
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2af96247f-d253-2a62c",
+        "report_artifact": null,
+        "request_sha256": "829819d34dac72d561ad3c7d5b6ab05e35c53fe0fb083b4044fe645364fbdb54"
+      },
+      "stdout_pin": {
+        "bytes": 951,
+        "sha256": "f8f4a846712b7a117c2d6900d44eb71d2aab97b1a26f3d88c3aff303babc3b4a"
+      },
+      "result_keys": [
+        "artifact",
+        "byte_length",
+        "content_admitted_as_program",
+        "execution_authority_granted"
+      ]
+    },
+    {
+      "name": "emit9",
+      "tests": {
+        "acknowledged_same_operation": true,
+        "same_job": true,
+        "terminal": true,
+        "no_log_loss": true,
+        "dual_eof": true,
+        "raw_text_same": true,
+        "raw_pin_same": true,
+        "report_same": true,
+        "request_same": true,
+        "complete_response": true
+      },
+      "operation": {
+        "host": "x230",
+        "job_id": "1a2af9ad67d-d253-2a6b2",
+        "report_artifact": null,
+        "request_sha256": "3a891bd2f9f0efb98cf995964b7e196a6931e5484956f424f87113a439f465cf"
+      },
+      "stdout_pin": {
+        "bytes": 1636,
+        "sha256": "fed3cda87688cd758122f08edeadeb85d2dd67502930486f4fbe5a440d5f846e"
+      },
+      "result_keys": [
+        "adopted",
+        "backend_profile",
+        "build_receipt",
+        "candidate",
+        "codegen_backend",
+        "external_assembler_used",
+        "linker_used",
+        "llvm_codegen_used",
+        "native_artifact",
+        "native_execution_observed",
+        "target_profile"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "mcp__codex_apps__h_process_status",
+      "contract": "Read the authoritative state of a durable process created by this runtime. A job id is always bound to its original configured host. This tool is part of plugin `h`."
+    },
+    {
+      "name": "mcp__codex_apps__h_process_read",
+      "contract": "Read bounded stdout and stderr ranges from a durable process using independent byte offsets. The response returns next offsets for lossless pagination. This tool is part of plugin `h`."
+    },
+    {
+      "name": "mcp__codex_apps__h_request_result",
+      "contract": "Page immutable serialized original native CallToolResult bytes using an exact server-generated owned request id and independent byte offset. At most 16384 bytes per page, base64 plus full SHA256; at most 64 KiB retained per result. Only validated host_list, host_health and effective_config DTO successes are retained; arbitrary output, errors, request parameters and credentials are not stored. Original boundary includes the server request identity before retention acknowledgement and transport-version normalization. The same verified private HTTP credential may resume after restart only while the complete current policy binding is unchanged; stdio remains native-session-only. Unknown, overflow, expired or unretained results are refused without replay. Not universal DC get_tool_result equivalence, early-return async start, business completion or authenticated ChatGPT caller isolation. This tool is part of plugin `h`."
+    }
+  ],
+  "new_program": {
+    "requests": 10,
+    "artifacts": 5,
+    "contexts": 1,
+    "candidates": 1,
+    "verifies": 2,
+    "emits": 1,
+    "evaluates": 0,
+    "expected_bindings": [
+      {
+        "sequence": 1,
+        "bind_response_as": "retained.assembly",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "artifact"
+        ]
+      },
+      {
+        "sequence": 2,
+        "bind_response_as": "retained.authored_core",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "artifact"
+        ]
+      },
+      {
+        "sequence": 3,
+        "bind_response_as": "retained.workload",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",

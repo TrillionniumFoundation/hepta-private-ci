@@ -69,3 +69,234 @@
     },
     {
       "name": "6_literal_invalid_rows",
+      "ok": true
+    },
+    {
+      "name": "workload_retained_as_string",
+      "ok": true
+    },
+    {
+      "name": "old_build_receipt_field",
+      "ok": true
+    },
+    {
+      "name": "old_verification_receipt_field",
+      "ok": true
+    },
+    {
+      "name": "future_actual_null",
+      "ok": true
+    },
+    {
+      "name": "alias_parent_exact",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_retained.assembly",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_retained.assembly",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_retained.authored_core",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_retained.authored_core",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_retained.workload",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_retained.workload",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_retained.objective",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_retained.objective",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_retained.cost_policy",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_retained.cost_policy",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_context",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_context",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_candidate",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_candidate",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_core_verification",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_core_verification",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_build.native_artifact",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_build.native_artifact",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_build.receipt",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_build.receipt",
+      "ok": true
+    },
+    {
+      "name": "actual_projection_native_verification",
+      "ok": true
+    },
+    {
+      "name": "distinct_alias_native_verification",
+      "ok": true
+    },
+    {
+      "name": "dependency_6_retained.authored_core",
+      "ok": true
+    },
+    {
+      "name": "dependency_6_retained.cost_policy",
+      "ok": true
+    },
+    {
+      "name": "dependency_6_retained.objective",
+      "ok": true
+    },
+    {
+      "name": "dependency_6_retained.workload",
+      "ok": true
+    },
+    {
+      "name": "dependency_7_retained.assembly",
+      "ok": true
+    },
+    {
+      "name": "dependency_7_context",
+      "ok": true
+    },
+    {
+      "name": "dependency_8_context",
+      "ok": true
+    },
+    {
+      "name": "dependency_8_candidate",
+      "ok": true
+    },
+    {
+      "name": "dependency_8_retained.authored_core",
+      "ok": true
+    },
+    {
+      "name": "dependency_9_candidate",
+      "ok": true
+    },
+    {
+      "name": "dependency_9_context",
+      "ok": true
+    },
+    {
+      "name": "dependency_9_core_verification",
+      "ok": true
+    },
+    {
+      "name": "dependency_10_context",
+      "ok": true
+    },
+    {
+      "name": "dependency_10_candidate",
+      "ok": true
+    },
+    {
+      "name": "dependency_10_retained.authored_core",
+      "ok": true
+    },
+    {
+      "name": "dependency_10_build.native_artifact",
+      "ok": true
+    },
+    {
+      "name": "dependency_10_build.receipt",
+      "ok": true
+    },
+    {
+      "name": "new_alias_actuals_null",
+      "ok": true
+    }
+  ],
+  "checks_total": 62,
+  "scope": "Literal source, pins, fixed integer tables and retained response field projection only; not candidate execution.",
+  "finding": {
+    "id": "F1",
+    "original": {
+      "request_source": "1d047f7d0440c4798ccba3872641aa3a487b9ed6",
+      "request10_lines": [
+        256,
+        259
+      ],
+      "specified_alias": "build.receipt",
+      "old_emit_completed_source": "cbbf052d13e9df8a4787dc004302757db1231872",
+      "actual_result_keys": [
+        "adopted",
+        "backend_profile",
+        "build_receipt",
+        "candidate",
+        "codegen_backend",
+        "external_assembler_used",
+        "linker_used",
+        "llvm_codegen_used",
+        "native_artifact",
+        "native_execution_observed",
+        "target_profile"
+      ],
+      "old_verify_completed_source": "4b12de4ea008f5e0c264bc595b0cc6d7116925e3",
+      "actual_verification_ref": {
+        "id": "a-07832f9865e341aca874a0f2b79e515c",
+        "sha256": "f8caa1e31a5675fd8e59176db8a570dbb6e45d4eaa9cb0bce942a3bec2c28811",
+        "uri": "hia://artifacts/e22772c3283a40cf853c8bbfdf295cba"
+      },
+      "required_projection": "emit result.build_receipt -> alias build.receipt; verify result.verification_receipt -> alias core_verification; or explicit renamed bind paths",
+      "old_entries_are_examples_not_new_refs": true
+    },
+    "resolution": "Explicit supplement maps complete_saved_operation.report.response.result.build_receipt to local build.receipt, and verification_receipt to each verify alias. Original template remains immutable.",
+    "closed_in_source": true,
+    "new_execution": null
+  },
+  "execution": {
+    "HIA_calls": 0,
+    "host_calls": 0,
+    "H_jobs": 0,
+    "Rust_compile": 0,
+    "model_calls": 0,
+    "candidate_execution": 0,
+    "ref_writes": 0
+  }
+}
