@@ -1,0 +1,24 @@
+{
+  "base_commit": "52fe29af418e7de216c2f5b2234ba998ff48aa49",
+  "base_science_manifest": "86886a3cb5137908a1f4cd37432572e6d37c0e47f49d5ae9c6a99a91e27489ac",
+  "base_executor_manifest": "595c887e1d3a5e9a5ab13d08053e871d4d2728bae900f1d16134e339921a1749",
+  "original_packet": "f26d668d4559e4b6738a40c93090cfbaf40aa98b",
+  "change": "Only the actual math-module identity boundary admits strict built-in math as well as the retained normal extension branch. Same executable/version/SHA and mapped libm checks remain.",
+  "numeric_python_modified": false,
+  "qualification_matrix_changed": false,
+  "resource_caps_changed": false,
+  "original_failure": {
+    "type": "AttributeError",
+    "message": "module 'math' has no attribute '__file__'",
+    "science_failure_sha256": "c4aebb8b2703c058d8c0d80b258bed0081f988e64d95ab8c533f285780912ef4",
+    "science_process_sha256": "e7fdfe7947f56e3a0b75cba48c1047632c2cefe91f9c13a5e74eef9c833ea488",
+    "archive_bytes": 63690,
+    "archive_sha256": "c5f606b11ffaf8f56eab5874eae21462c638f38920cbac4722ecda1eee5df8a3",
+    "archive_identity_source": "Root retained and reported original archive; this revision did not recreate or rehash it.",
+    "saved_work_counts": null,
+    "source_order_establishes_cases_and_coefficient_calls_not_entered": true,
+    "original_science_not_retried": true
+  },
+  "prior_review_limitation": "The first static review did not identify the extension-only math.__file__ assumption; the actual first failure remains authoritative.",
+  "v2_science_execution": false
+}
