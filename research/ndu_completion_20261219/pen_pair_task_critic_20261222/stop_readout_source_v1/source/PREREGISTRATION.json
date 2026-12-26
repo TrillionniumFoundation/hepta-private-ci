@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.pen-pair.stop-readout-preregistration.v1",
+  "scope": "source-only; no fit, decoder inference, model, exp, host or H has run",
+  "parent_data_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+  "parent_model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "reconciliation_commit": "366a017cde6eef0e14e9d3dd466332042042a7e8",
+  "stops": [
+    4,
+    6,
+    8
+  ],
+  "menus": [
+    [
+      8,
+      4
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      4,
+      8
+    ]
+  ],
+  "decoder_fit": {
+    "original_fit_pair_range": [
+      0,
+      256
+    ],
+    "digits": 512,
+    "features": "48: original binary32 sum divided by 8, then last; binary64 standardization",
+    "normalization": "same 512 training digits per stop; population std floor 1e-6",
+    "lambda": 1,
+    "intercept_penalized": false,
+    "targets": "10 one-hot true labels",
+    "fits": 3,
+    "never_refit_after_freeze": true
+  },
+  "critic_fit": {
+    "original_fit_pair_range": [
+      256,
+      512
+    ],
+    "pairs": 256,
+    "features": "original common-four pair 192 binary32 words, in original order",
+    "normalization": "only these 256 training pairs; population std floor 1e-6",
+    "lambda": 1,
+    "intercept_penalized": false,
+    "targets": "per action: frozen-new-head joint moment using original FIT.target_words, left error, right error",
+    "fits": 1,
+    "outputs": 9
+  },
+  "policy": {
+    "candidate_count": 1,
+    "baseline_action": 2,
+    "clipping": "joint estimate to [original exp(-5) F64,1], each risk estimate to [0,1]",
+    "feasible": "both estimated risks <= estimated risks of action 2",
+    "selection": "minimum clipped joint moment; lower action index on exact F64 tie",
+    "features_exclude": [
+      "label",
+      "ID",
+      "calibration outcome",
+      "future state",
+      "test outcome"
+    ]
+  },
+  "calibration": {
+    "pairs": 128,
+    "training_used": false,
+    "adjustment": false,
+    "gate": "original same-mu epsilon=1/512; strict joint moment improvement and each output error nonincrease against original frozen static action 2",
+    "diagnostics": "three new-head fixed schedules; no alternate schedule adoption"
+  },
+  "exposed_test": {
+    "pairs": 256,
+    "training_used": false,
+    "gate": "same gate; only after the sole frozen candidate passes calibration",
+    "shards_read_on_cal_rejection": 0,
+    "independent_generalization": false
+  },
+  "cost": {
+    "old_point_and_old_paid_head_receipts_preserved": true,
+    "new_decoder_and_risk_arithmetic_separate": true,
+    "physical_price": null,
+    "native_new_head_execution": null
+  },
+  "historical_exposure": "calibration and official test have prior observations; no new independence or finite-population sampling claim",
+  "failure": "no alternate split, lambda, feature, family, threshold or retraining on failure"
+}
