@@ -14,6 +14,7 @@ use codex_protocol::protocol::EventMsg;
 use super::SessionLoopTermination;
 use crate::event_delivery::EventDelivery;
 use crate::event_delivery::TerminalEventCompletion;
+use crate::event_delivery::TerminalEventObservation;
 use crate::state::StartTransitionCompletion;
 use codex_protocol::error::CodexErr;
 use codex_protocol::error::Result as CodexResult;
@@ -43,6 +44,13 @@ struct PublicationRecord {
 
 type TerminalOwners = HashMap<TerminalKey, VecDeque<PublicationRecord>>;
 
+#[derive(Default)]
+struct PublicationRecords {
+    by_event: TerminalOwners,
+    latest: Option<Arc<()>>,
+    incomplete: bool,
+}
+
 struct DeliveryOrder(tokio::sync::Semaphore);
 
 impl Default for DeliveryOrder {
@@ -65,7 +73,7 @@ impl DeliveryOrder {
 #[derive(Default)]
 struct PublicationState {
     order: DeliveryOrder,
-    owners: Mutex<TerminalOwners>,
+    owners: Mutex<PublicationRecords>,
 }
 
 #[derive(Clone, Default)]
@@ -87,10 +95,13 @@ impl Drop for PendingPublication {
             self.publications.0.owners.lock().unwrap_or_else(|error| {
                 panic!("terminal publication registry poisoned: {error:?}")
             });
-        if let Some(queue) = owners.get_mut(&self.key) {
+        // Delivery may continue, but this live session no longer has a complete
+        // observed publication prefix. Later receipts must not revive it.
+        owners.incomplete = true;
+        if let Some(queue) = owners.by_event.get_mut(&self.key) {
             queue.retain(|record| !Arc::ptr_eq(&record.identity, &self.identity));
             if queue.is_empty() {
-                owners.remove(&self.key);
+                owners.by_event.remove(&self.key);
             }
         }
     }
@@ -103,6 +114,15 @@ impl TerminalPublications {
         event: Event,
         completion: Option<Arc<StartTransitionCompletion>>,
     ) -> Result<(), SendError<Event>> {
+        if matches!(&event.msg, EventMsg::ThreadRolledBack(_)) {
+            // Invalidate before enqueue, so a listener backlog cannot expose a
+            // pre-rollback terminal prefix as a complete current observation.
+            self.0
+                .owners
+                .lock()
+                .unwrap_or_else(|error| panic!("terminal publication registry poisoned: {error:?}"))
+                .incomplete = true;
+        }
         let Some(kind) = TerminalKind::from_event(&event.msg) else {
             return sender.send(event).await;
         };
@@ -111,16 +131,20 @@ impl TerminalPublications {
         let _order = self.0.order.acquire().await;
         let key = (event.id.clone(), kind);
         let identity = Arc::new(());
-        self.0
-            .owners
-            .lock()
-            .unwrap_or_else(|error| panic!("terminal publication registry poisoned: {error:?}"))
-            .entry(key.clone())
-            .or_default()
-            .push_back(PublicationRecord {
-                identity: Arc::clone(&identity),
-                completion,
+        {
+            let mut owners = self.0.owners.lock().unwrap_or_else(|error| {
+                panic!("terminal publication registry poisoned: {error:?}")
             });
+            owners.latest = Some(Arc::clone(&identity));
+            owners
+                .by_event
+                .entry(key.clone())
+                .or_default()
+                .push_back(PublicationRecord {
+                    identity: Arc::clone(&identity),
+                    completion,
+                });
+        }
         let mut publication = PendingPublication {
             publications: self.clone(),
             key,
@@ -136,25 +160,52 @@ impl TerminalPublications {
         Ok(())
     }
 
-    fn take(&self, event: &Event) -> Option<Arc<StartTransitionCompletion>> {
-        let kind = TerminalKind::from_event(&event.msg)?;
+    fn take(&self, event: &Event) -> TerminalEventCompletion {
+        let Some(kind) = TerminalKind::from_event(&event.msg) else {
+            return TerminalEventCompletion::default();
+        };
         let key = (event.id.clone(), kind);
         let mut owners =
             self.0.owners.lock().unwrap_or_else(|error| {
                 panic!("terminal publication registry poisoned: {error:?}")
             });
-        let queue = owners.get_mut(&key)?;
+        let Some(queue) = owners.by_event.get_mut(&key) else {
+            return TerminalEventCompletion::default();
+        };
         let record = queue.pop_front();
         if queue.is_empty() {
-            owners.remove(&key);
+            owners.by_event.remove(&key);
         }
-        record.and_then(|record| record.completion)
+        record
+            .map(|record| TerminalEventCompletion {
+                owner: record.completion,
+                observation: Some(TerminalEventObservation(record.identity)),
+            })
+            .unwrap_or_default()
+    }
+
+    pub(crate) fn observation_is_current(
+        &self,
+        observation: Option<&TerminalEventObservation>,
+    ) -> bool {
+        let owners =
+            self.0.owners.lock().unwrap_or_else(|error| {
+                panic!("terminal publication registry poisoned: {error:?}")
+            });
+        if owners.incomplete {
+            return false;
+        }
+        match (&owners.latest, observation) {
+            (None, None) => true,
+            (Some(latest), Some(observation)) => Arc::ptr_eq(latest, &observation.0),
+            _ => false,
+        }
     }
 }
 
 struct PendingEvent {
     event: Event,
-    completion: Option<Arc<StartTransitionCompletion>>,
+    completion: TerminalEventCompletion,
 }
 
 #[derive(Default)]
@@ -192,10 +243,7 @@ impl PublicEventDelivery {
         // channel item. Only the caller chooses when to observe its owner.
         Ok(EventDelivery {
             event: pending.event,
-            terminalization: pending
-                .completion
-                .map(TerminalEventCompletion::owned)
-                .unwrap_or_default(),
+            terminalization: pending.completion,
         })
     }
 
@@ -237,7 +285,7 @@ impl PublicEventDelivery {
                 .unwrap_or_else(|error| panic!("terminal pending event poisoned: {error:?}"));
             pending
                 .as_ref()
-                .and_then(|event| event.completion.as_ref())
+                .and_then(|event| event.completion.owner.as_ref())
                 .cloned()
         };
         if let Some(completion) = completion
@@ -269,3 +317,7 @@ impl PublicEventDelivery {
 #[cfg(test)]
 #[path = "terminal_events_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "terminal_observation_tests.rs"]
+mod observation_tests;

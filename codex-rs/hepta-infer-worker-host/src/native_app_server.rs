@@ -25,8 +25,8 @@ use codex_app_server_protocol::SandboxMode;
 use codex_app_server_protocol::ServerNotification;
 #[cfg(test)]
 use codex_app_server_protocol::ThreadItem;
-use codex_app_server_protocol::ThreadReadParams;
-use codex_app_server_protocol::ThreadReadResponse;
+use codex_app_server_protocol::ThreadReadLiveParams;
+use codex_app_server_protocol::ThreadReadLiveResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
 use codex_app_server_protocol::ThreadUnsubscribeParams;
@@ -47,7 +47,7 @@ use codex_hepta_codex_adapter::CodexOperationIntent;
 use codex_hepta_codex_adapter::TURN_START_METHOD_ID;
 use codex_hepta_codex_adapter::adapt_observed_event;
 use codex_hepta_codex_adapter::adapt_observed_server_rejection;
-use codex_hepta_codex_adapter::adapt_observed_thread_read_reconciliation;
+use codex_hepta_codex_adapter::adapt_observed_thread_read_live_reconciliation;
 use codex_hepta_codex_adapter::adapt_request;
 use codex_hepta_codex_adapter::request_digest as codex_request_digest;
 use codex_hepta_contracts::AgentId;
@@ -97,10 +97,10 @@ pub use context::NativeContextDelivery;
 use context::NativeContextRequest;
 #[path = "native_run_control.rs"]
 mod control;
-#[path = "native_generation.rs"]
-mod generation;
 #[path = "native_control_backend.rs"]
 mod control_backend;
+#[path = "native_generation.rs"]
+mod generation;
 #[path = "native_recovery.rs"]
 mod recovery;
 #[cfg(all(test, unix))]
@@ -147,35 +147,35 @@ pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
 pub use control::NativeBoundedIntelligenceRunV1;
 pub use control::NativeIntelligenceRunBinding;
+pub use generation::NativeEncodedQueryV1;
+pub use generation::NativeGenerationActionEntryV1;
 pub use generation::NativeGenerationActionV1;
 pub use generation::NativeGenerationAdmissionV1;
+pub use generation::NativeGenerationBindingFutureV1;
 pub use generation::NativeGenerationCompletionModeV2;
+pub use generation::NativeGenerationContinuationV1;
+pub use generation::NativeGenerationFinalUseV1;
+pub use generation::NativeGenerationNduPolicyV1;
 pub use generation::NativeGenerationProfileV1;
 pub use generation::NativeGenerationProfileV2;
 pub use generation::NativeGenerationRunOutputV1;
 pub use generation::NativeGenerationRunOutputV2;
 pub use generation::NativeGenerationStatusV1;
-pub use generation::NativeGenerationStepV1;
-pub use generation::NativeGenerationStepV2;
-pub use generation::NativeGenerationContinuationV1;
-pub use generation::NativeGenerationActionEntryV1;
-pub use generation::NativeGenerationBindingFutureV1;
-pub use generation::NativeGenerationFinalUseV1;
-pub use generation::NativeGenerationNduPolicyV1;
 pub use generation::NativeGenerationStepInputsV1;
 pub use generation::NativeGenerationStepProviderV1;
 pub use generation::NativeGenerationStepQueryV1;
+pub use generation::NativeGenerationStepV1;
+pub use generation::NativeGenerationStepV2;
 pub use generation::NativeGenerationUseV1;
-pub use generation::NativeEncodedQueryV1;
-pub use generation::NativeProjectionContractV1;
-pub use generation::NativeProjectionEncoderV1;
-pub use generation::NativeProjectionWorkV1;
-pub use generation::NativeProjectionConsequenceModelV1;
 pub use generation::NativeProjectionCellPortV1;
 pub use generation::NativeProjectionCellReadbackV1;
+pub use generation::NativeProjectionConsequenceModelV1;
+pub use generation::NativeProjectionContractV1;
+pub use generation::NativeProjectionEncoderV1;
 pub use generation::NativeProjectionHostFutureV1;
 pub use generation::NativeProjectionSourceFrameV1;
 pub use generation::NativeProjectionStepProviderV1;
+pub use generation::NativeProjectionWorkV1;
 #[path = "native_run_monitor.rs"]
 mod run_monitor;
 pub use passive_capture::NATIVE_PASSIVE_VISIBLE_PROFILE_V1;
@@ -402,7 +402,7 @@ impl AppServerModelDriver {
     }
 
     /// Reconcile a previously prepared/dispatched operation without issuing a
-    /// new turn/start. Only an opaque thread/read response from the current
+    /// new turn/start. Only an opaque thread/readLive response from the current
     /// exact-generation Agent/App Server may settle the durable record.
     pub(super) async fn reconcile_existing(
         &self,
@@ -537,12 +537,12 @@ impl AppServerModelDriver {
 
         let observed = match timeout(
             RPC_TIMEOUT,
-            client.request_typed_observed_response::<ThreadReadResponse>(
-                ClientRequest::ThreadRead {
+            client.request_typed_observed_response::<ThreadReadLiveResponse>(
+                ClientRequest::ThreadReadLive {
                     request_id: RequestId::Integer(20),
-                    params: ThreadReadParams {
+                    params: ThreadReadLiveParams {
                         thread_id: dispatch.thread_id.clone(),
-                        include_turns: true,
+                        session_id: session_id.to_string(),
                     },
                 },
             ),
@@ -559,7 +559,7 @@ impl AppServerModelDriver {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("reconciled model provider does not match durable dispatch".into());
         }
-        let receipt = adapt_observed_thread_read_reconciliation(
+        let receipt = adapt_observed_thread_read_live_reconciliation(
             &intent,
             &record.request.request_id,
             &expected_input,
@@ -594,7 +594,7 @@ impl AppServerModelDriver {
             ),
             _ => {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                return Err("thread/read reconciliation produced nonterminal status".into());
+                return Err("thread/readLive reconciliation produced nonterminal status".into());
             }
         };
         let mut output = NativeRunOutput {
@@ -895,28 +895,41 @@ impl AppServerModelDriver {
             .await?;
         let checked: Result<()> = if let Some(gate) = step_gate.as_deref_mut() {
             async {
-                let record = control.native_record(request_id)
-                    .await?.ok_or("native final-use record disappeared")?;
+                let record = control
+                    .native_record(request_id)
+                    .await?
+                    .ok_or("native final-use record disappeared")?;
                 let budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?
                     .min(RPC_TIMEOUT);
-                timeout(budget, gate.before_effect(
-                    authority_binding.clone(), record, unix_time_ms()?,
-                )).await.map_err(|_| "native current NDU evaluation exceeded final-use deadline")??;
+                timeout(
+                    budget,
+                    gate.before_effect(authority_binding.clone(), record, unix_time_ms()?),
+                )
+                .await
+                .map_err(|_| "native current NDU evaluation exceeded final-use deadline")??;
                 match control {
                     NativeRunControl::Direct(durable) => gate.persist_before_enter(durable)?,
                     NativeRunControl::Authorized { .. } => {
-                        return Err("native per-step evidence requires the original direct journal owner".into());
+                        return Err(
+                            "native per-step evidence requires the original direct journal owner"
+                                .into(),
+                        );
                     }
                 }
                 Ok(())
-            }.await
+            }
+            .await
         } else {
             Ok(())
         };
         if let Err(error) = checked {
             let reason: String = format!("native per-step final-use binding denied: {error}")
-                .chars().take(1024).collect();
-            let stopped = control.abort_native_before_effect(pre_effect_abort, reason).await;
+                .chars()
+                .take(1024)
+                .collect();
+            let stopped = control
+                .abort_native_before_effect(pre_effect_abort, reason)
+                .await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             stopped?;
             return Err(error);
@@ -1061,12 +1074,18 @@ impl AppServerModelDriver {
         let checked: Result<()> = match step_gate.as_deref() {
             Some(gate) => (|| {
                 let NativeRunControl::Direct(durable) = control else {
-                    return Err("native per-step evidence requires the original direct journal owner".into());
+                    return Err(
+                        "native per-step evidence requires the original direct journal owner"
+                            .into(),
+                    );
                 };
-                let record = durable.native_record(request_id)
+                let record = durable
+                    .native_record(request_id)
                     .ok_or("native final-use record disappeared before entry")?;
                 gate.require_persisted_before_enter(
-                    &authority_binding, record, unix_time_ms()?,
+                    &authority_binding,
+                    record,
+                    unix_time_ms()?,
                     durable.native_ndu_final_use(request_id)?,
                 )
             })(),
@@ -1074,8 +1093,12 @@ impl AppServerModelDriver {
         };
         if let Err(error) = checked {
             let reason: String = format!("native per-step freshness denied at entry: {error}")
-                .chars().take(1024).collect();
-            let stopped = control.abort_native_before_effect(pre_effect_abort, reason).await;
+                .chars()
+                .take(1024)
+                .collect();
+            let stopped = control
+                .abort_native_before_effect(pre_effect_abort, reason)
+                .await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             stopped?;
             return Err(error);

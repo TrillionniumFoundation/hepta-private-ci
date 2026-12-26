@@ -189,6 +189,7 @@ Example with notification opt-out:
 - `threadSection/delete` — delete an existing custom section and atomically return its member threads to the unsectioned list; returns `{}`. The built-in pinned section cannot be deleted.
 - `thread/loaded/list` — list the thread ids currently loaded in memory.
 - `thread/read` — read a stored thread by id without resuming it; optionally include turns via `includeTurns`. The returned `thread` includes `status` (`ThreadStatus`), defaulting to `notLoaded` when the thread is not currently loaded. For loaded threads, experimental clients can use `canAcceptDirectInput` to determine whether `turn/start` and `turn/steer` are accepted (`false` for parent-owned Multi-Agent V2 subagents); unloaded stored threads report `null` when that capability is unavailable.
+- `thread/readLive` — experimental; read completed, volatile turn observations from the same currently loaded ephemeral runtime. Supply the `threadId` and exact `sessionId` returned by `thread/start`. This does not resume, materialize, subscribe to, or extend the lifetime of the thread.
 - `thread/turns/list` — experimental; page through a stored thread’s turn history without resuming it; supports cursor-based pagination with `sortDirection`, `itemsView`, `nextCursor`, and `backwardsCursor`.
 - `thread/items/list` — experimental; page through persisted thread items without resuming the thread. Pass `turnId` to restrict results to one turn, or omit it to page items across the thread. The active thread store must support item pagination.
 - `thread/searchOccurrences` — experimental; find literal, case-insensitive matches in visible user messages and summary-selected final assistant messages within one paginated thread.
@@ -586,6 +587,18 @@ Later, after the idle unload timeout:
 } }
 { "method": "thread/closed", "params": { "threadId": "thr_123" } }
 ```
+
+### Example: Read completed observations from a live ephemeral thread
+
+An experimental client can reconcile a previously submitted turn after reconnecting to the same App Server using `thread/readLive`. The request must name the original runtime session:
+
+```json
+{ "method": "thread/readLive", "id": 21, "params": { "threadId": "thr_123", "sessionId": "session_456" } }
+```
+
+The response contains the same `thread` shape as `thread/read`. Turns are returned only after the existing listener has observed their actual terminal event and its completion owner has finished. While Core or that listener still observes an active turn, the response has an empty `turns` list; this is not evidence that a submitted operation completed. Clients must correlate the original client message ID and exact input before using a terminal observation. A read never authorizes another provider request.
+
+These observations remain in memory only, with at most 64 terminal turns and 1 MiB of serialized turn data per loaded ephemeral runtime. Exceeding either limit, rewriting history, or losing the original listener invalidates the entire readback; older turns are not silently evicted. A mismatched session, persistent thread, unloaded runtime, or unavailable observation set is rejected. Shutdown and the existing idle-unload policy discard this state. The RPC does not create a rollout, recover an unloaded ephemeral thread, or change the existing `thread/read(includeTurns: true)` refusal for ephemeral threads.
 
 ### Example: Read a thread
 

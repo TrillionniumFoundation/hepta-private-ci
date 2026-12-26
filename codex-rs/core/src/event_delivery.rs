@@ -11,20 +11,46 @@ use codex_protocol::protocol::Event;
 use crate::session::terminal_events::TerminalPublications;
 use crate::state::StartTransitionCompletion;
 
+/// Identity of one actual in-process terminal publication.
+///
+/// This is only a read-only observation marker. It grants no admission or cleanup
+/// authority and retains neither the emitting owner nor the terminal event.
+#[derive(Clone, Debug)]
+pub struct TerminalEventObservation(pub(crate) Arc<()>);
+
 /// Read-only completion of the exact owner that emitted a terminal event.
 ///
 /// An unresolved failed-closed owner does not authorize a completed notification. This handle
 /// neither clears its admission fence nor waits for any subsequent turn, even if IDs are reused.
 #[derive(Clone, Default)]
-pub struct TerminalEventCompletion(Option<Arc<StartTransitionCompletion>>);
+pub struct TerminalEventCompletion {
+    pub(crate) owner: Option<Arc<StartTransitionCompletion>>,
+    pub(crate) observation: Option<TerminalEventObservation>,
+}
 
 impl TerminalEventCompletion {
     pub(crate) fn owned(completion: Arc<StartTransitionCompletion>) -> Self {
-        Self(Some(completion))
+        Self {
+            owner: Some(completion),
+            observation: None,
+        }
+    }
+
+    /// Retain the publication identity only after its exact owner has completed.
+    /// The marker itself never keeps that owner alive or retires any fence.
+    pub fn observation(&self) -> Option<TerminalEventObservation> {
+        if self
+            .owner
+            .as_ref()
+            .is_some_and(|owner| !owner.is_complete())
+        {
+            return None;
+        }
+        self.observation.clone()
     }
 
     pub async fn wait(&self) {
-        if let Some(completion) = &self.0 {
+        if let Some(completion) = &self.owner {
             completion.wait().await;
         }
     }
@@ -32,7 +58,7 @@ impl TerminalEventCompletion {
     /// Observe this owner, retaining the existing failure when its loop stops
     /// without completing. Neither branch releases or completes the owner.
     pub async fn wait_or_terminated(&self, stopped: impl Future<Output = ()>) -> CodexResult<()> {
-        let Some(completion) = &self.0 else {
+        let Some(completion) = &self.owner else {
             return Ok(());
         };
         if !completion.is_complete() {
@@ -53,7 +79,7 @@ impl std::fmt::Debug for TerminalEventCompletion {
     fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         formatter
             .debug_struct("TerminalEventCompletion")
-            .field("owner_bound", &self.0.is_some())
+            .field("owner_bound", &self.owner.is_some())
             .finish_non_exhaustive()
     }
 }
@@ -108,7 +134,7 @@ impl EventSender {
             terminalization,
         } = delivery;
         self.publications
-            .deliver(&self.sender, event, terminalization.0.clone())
+            .deliver(&self.sender, event, terminalization.owner.clone())
             .await
             .map_err(|error| {
                 SendError(EventDelivery {

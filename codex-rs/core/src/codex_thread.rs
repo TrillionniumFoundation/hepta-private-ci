@@ -333,6 +333,32 @@ impl CodexThread {
         self.session.pending_admission_fence_completion()
     }
 
+    /// Checks a consumed terminal publication against this exact live runtime.
+    ///
+    /// This read-only snapshot grants no admission or cleanup authority. A busy
+    /// active-turn lock, a retained terminalizer, or an unconsumed publication
+    /// prevents a complete live read even when the status watch appears idle.
+    pub fn terminal_observation_is_current(
+        &self,
+        observation: Option<&crate::TerminalEventObservation>,
+    ) -> bool {
+        let Ok(active_turn) = self.session.active_turn.try_lock() else {
+            return false;
+        };
+        if active_turn.is_some()
+            || self.session.has_pending_admission_fence()
+            || self.session.shutdown_started()
+        {
+            return false;
+        }
+        let current = self
+            .io
+            .terminal_publications
+            .observation_is_current(observation);
+        drop(active_turn);
+        current
+    }
+
     /// Waits only for the finish owner of an observed normal TurnComplete.
     ///
     /// This must not be used for TurnAborted, whose turn ID may be reused by

@@ -1010,6 +1010,74 @@ impl ThreadRequestProcessor {
             .map(|response| Some(response.into()))
     }
 
+    pub(crate) async fn thread_read_live(
+        &self,
+        params: ThreadReadLiveParams,
+    ) -> Result<Option<ClientResponsePayload>, JSONRPCErrorError> {
+        let thread_id = ThreadId::from_string(&params.thread_id)
+            .map_err(|err| invalid_request(format!("invalid thread id: {err}")))?;
+        let loaded = self
+            .thread_manager
+            .get_thread(thread_id)
+            .await
+            .map_err(|_| invalid_request("live thread is not loaded".to_string()))?;
+        let snapshot = loaded.config_snapshot().await;
+        if !snapshot.ephemeral {
+            return Err(invalid_request(
+                "thread/readLive requires an ephemeral thread".to_string(),
+            ));
+        }
+        let mut thread = build_thread_from_loaded_snapshot(thread_id, &snapshot, &loaded);
+        if thread.session_id != params.session_id {
+            return Err(invalid_request(
+                "live thread session does not match".to_string(),
+            ));
+        }
+        thread.status = self
+            .thread_watch_manager
+            .loaded_status_for_thread(&thread.id)
+            .await;
+        let state = self.thread_state_manager.thread_state(thread_id).await;
+        let current = self
+            .thread_manager
+            .get_thread(thread_id)
+            .await
+            .map_err(|_| invalid_request("live thread is no longer loaded".to_string()))?;
+        if !Arc::ptr_eq(&loaded, &current) {
+            return Err(invalid_request(
+                "live thread runtime was replaced".to_string(),
+            ));
+        }
+        let state = state.lock().await;
+        if !state.listener_matches(&loaded) {
+            return Err(invalid_request(
+                "live thread listener no longer owns this runtime".to_string(),
+            ));
+        }
+        let retained = state.ephemeral_terminal_turns.as_ref().ok_or_else(|| {
+            invalid_request(
+                "live terminal observations are unavailable or exceed capacity".to_string(),
+            )
+        })?;
+        // Match the exact consumed publication while this listener's complete
+        // observation set is locked. Core also checks the actual active owner
+        // and admission fences; neither a status watch nor an empty registry
+        // proves that the listener has caught up with an already finished turn.
+        if !state.ephemeral_turn_active
+            && loaded.terminal_observation_is_current(state.ephemeral_terminal_observation.as_ref())
+        {
+            thread.turns = retained
+                .iter()
+                .map(|bytes| {
+                    serde_json::from_slice::<Turn>(bytes).map_err(|_| {
+                        invalid_request("live terminal observation is invalid".to_string())
+                    })
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+        }
+        Ok(Some(ThreadReadLiveResponse { thread }.into()))
+    }
+
     pub(crate) async fn thread_turns_list(
         &self,
         params: ThreadTurnsListParams,

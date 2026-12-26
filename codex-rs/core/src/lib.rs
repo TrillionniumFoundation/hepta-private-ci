@@ -66,6 +66,7 @@ pub use codex_thread::ThreadConfigSnapshot;
 pub use event_delivery::EventDelivery;
 pub use event_delivery::EventSender;
 pub use event_delivery::TerminalEventCompletion;
+pub use event_delivery::TerminalEventObservation;
 pub use session::turn_context::TurnContext;
 pub use tasks::IdleWorkPriority;
 pub use user_message_admission::UserMessageAdmission;

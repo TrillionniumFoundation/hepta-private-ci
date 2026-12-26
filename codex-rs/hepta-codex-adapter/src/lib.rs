@@ -23,7 +23,9 @@ use codex_app_server_client::RemoteAppServerObservedResponse;
 use codex_app_server_client::RemoteAppServerObservedServerError;
 use codex_app_server_protocol::JSONRPCErrorError;
 use codex_app_server_protocol::ServerNotification;
+use codex_app_server_protocol::Thread;
 use codex_app_server_protocol::ThreadItem;
+use codex_app_server_protocol::ThreadReadLiveResponse;
 use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnStatus;
@@ -96,6 +98,7 @@ pub const APP_SERVER_V2_PROTOCOL_ID: &str = "codex.app-server.v2";
 pub const TURN_START_METHOD_ID: &str = "turn.start";
 pub const TURN_START_RPC_METHOD: &str = "turn/start";
 pub const THREAD_READ_RPC_METHOD: &str = "thread/read";
+pub const THREAD_READ_LIVE_RPC_METHOD: &str = "thread/readLive";
 pub const OVERLOADED_ERROR_CODE: i64 = -32_001;
 pub const INVALID_REQUEST_ERROR_CODE: i64 = -32_600;
 pub const METHOD_NOT_FOUND_ERROR_CODE: i64 = -32_601;
@@ -381,12 +384,53 @@ pub fn adapt_observed_thread_read_reconciliation(
     expected_input: &[UserInput],
     observed: &RemoteAppServerObservedResponse<ThreadReadResponse>,
 ) -> Result<Option<CodexAdapterReceipt>, Error> {
+    adapt_observed_thread_reconciliation(
+        intent,
+        expected_client_user_message_id,
+        expected_input,
+        observed,
+        &observed.response().thread,
+        THREAD_READ_RPC_METHOD,
+    )
+}
+
+/// Reconcile only a sealed readback from the original live ephemeral session.
+/// This observes an existing terminal turn and never grants execution authority.
+pub fn adapt_observed_thread_read_live_reconciliation(
+    intent: &CodexOperationIntent,
+    expected_client_user_message_id: &str,
+    expected_input: &[UserInput],
+    observed: &RemoteAppServerObservedResponse<ThreadReadLiveResponse>,
+) -> Result<Option<CodexAdapterReceipt>, Error> {
+    if !observed.response().thread.ephemeral {
+        return Err(Error::CorrelationMismatch(
+            "reconciliation ephemeral thread",
+        ));
+    }
+    adapt_observed_thread_reconciliation(
+        intent,
+        expected_client_user_message_id,
+        expected_input,
+        observed,
+        &observed.response().thread,
+        THREAD_READ_LIVE_RPC_METHOD,
+    )
+}
+
+fn adapt_observed_thread_reconciliation<T>(
+    intent: &CodexOperationIntent,
+    expected_client_user_message_id: &str,
+    expected_input: &[UserInput],
+    observed: &RemoteAppServerObservedResponse<T>,
+    thread: &Thread,
+    expected_method: &str,
+) -> Result<Option<CodexAdapterReceipt>, Error> {
     validate_intent_static(intent)?;
     let binding = intent
         .app_server_binding
         .as_ref()
         .ok_or(Error::ProductBindingRequired)?;
-    if observed.method() != THREAD_READ_RPC_METHOD {
+    if observed.method() != expected_method {
         return Err(Error::CorrelationMismatch("reconciliation method"));
     }
     if observed.connection_id() == 0 {
@@ -419,16 +463,15 @@ pub fn adapt_observed_thread_read_reconciliation(
         return Err(Error::CorrelationMismatch("reconciliation user input"));
     }
 
-    let response = observed.response();
-    if response.thread.id != intent.thread_id.as_str() {
+    if thread.id != intent.thread_id.as_str() {
         return Err(Error::CorrelationMismatch("reconciliation thread"));
     }
-    if response.thread.session_id != binding.session_id.as_str() {
+    if thread.session_id != binding.session_id.as_str() {
         return Err(Error::CorrelationMismatch("reconciliation session"));
     }
 
     let mut matched_turn = None;
-    for turn in &response.thread.turns {
+    for turn in &thread.turns {
         let mut saw_exact = false;
         for item in &turn.items {
             let ThreadItem::UserMessage {
@@ -677,8 +720,8 @@ fn terminal_correlation_digest(
     Digest32::of_bytes(&bytes)
 }
 
-fn reconciled_turn_response_digest(
-    observed: &RemoteAppServerObservedResponse<ThreadReadResponse>,
+fn reconciled_turn_response_digest<T>(
+    observed: &RemoteAppServerObservedResponse<T>,
     turn: &codex_app_server_protocol::Turn,
 ) -> Result<Digest32, Error> {
     let encoded_turn = serde_json::to_vec(turn).map_err(|_| Error::ObservationEncodingFailed)?;

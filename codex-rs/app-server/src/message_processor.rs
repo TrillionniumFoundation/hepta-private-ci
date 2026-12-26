@@ -1462,6 +1462,9 @@ impl MessageProcessor {
             ClientRequest::ThreadRead { params, .. } => {
                 processor.thread_processor.thread_read(params).await
             },
+            ClientRequest::ThreadReadLive { params, .. } => {
+                processor.thread_processor.thread_read_live(params).await
+            },
             ClientRequest::ThreadTurnsList { params, .. } => {
                 processor.thread_processor.thread_turns_list(params).await
             },

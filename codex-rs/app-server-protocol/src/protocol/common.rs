@@ -803,6 +803,12 @@ client_request_definitions! {
         serialization: thread_id(params.thread_id),
         response: v2::ThreadReadResponse,
     },
+    #[experimental("thread/readLive")]
+    ThreadReadLive => "thread/readLive" {
+        params: v2::ThreadReadLiveParams,
+        serialization: thread_id(params.thread_id),
+        response: v2::ThreadReadLiveResponse,
+    },
     #[experimental("thread/turns/list")]
     ThreadTurnsList => "thread/turns/list" {
         params: v2::ThreadTurnsListParams,

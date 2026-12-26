@@ -244,8 +244,8 @@ pub(super) async fn ensure_listener_task_running(
             &environments,
         )
         .await;
-    let thread_settings_baseline =
-        thread_settings_from_config_snapshot(&conversation.config_snapshot().await);
+    let config_snapshot = conversation.config_snapshot().await;
+    let thread_settings_baseline = thread_settings_from_config_snapshot(&config_snapshot);
     let (mut listener_command_rx, listener_generation) = {
         let mut thread_state = thread_state.lock().await;
         if thread_state.listener_matches(&conversation) {
@@ -256,6 +256,7 @@ pub(super) async fn ensure_listener_task_running(
             &conversation,
             watch_registration,
             thread_settings_baseline,
+            &config_snapshot,
         );
         let Some(listener_command_tx) = thread_state.listener_command_tx() else {
             tracing::warn!(
@@ -322,6 +323,7 @@ pub(super) async fn ensure_listener_task_running(
                         Vec::new(),
                         conversation_id,
                     );
+                    let terminalization = delivery.terminalization.clone();
                     let event = match prepare_bespoke_event_delivery(
                         delivery,
                         &conversation,
@@ -334,6 +336,8 @@ pub(super) async fn ensure_listener_task_running(
                         // publish state for an unfinished terminal owner.
                         ControlFlow::Break(()) => break,
                     };
+                    let terminal_observation = terminalization.observation();
+                    drop(terminalization);
 
                     if let Some(worker) = &turn_cost_worker {
                         worker.observe_event(
@@ -349,7 +353,22 @@ pub(super) async fn ensure_listener_task_running(
                     // synchronized with the conversation.
                     let raw_events_enabled = {
                         let mut thread_state = thread_state.lock().await;
+                        if thread_state.listener_generation != listener_generation
+                            || !thread_state.listener_matches(&conversation)
+                        {
+                            break;
+                        }
                         thread_state.track_current_turn_event(&event.id, &event.msg);
+                        if matches!(&event.msg, EventMsg::TurnComplete(_) | EventMsg::TurnAborted(_))
+                            && thread_state.ephemeral_terminal_turns.is_some()
+                        {
+                            // Commit only after the exact owner completed and
+                            // this listener retained the entire terminal turn.
+                            thread_state.ephemeral_terminal_observation = terminal_observation;
+                            if thread_state.ephemeral_terminal_observation.is_none() {
+                                thread_state.ephemeral_terminal_turns = None;
+                            }
+                        }
                         thread_state.experimental_raw_events
                     };
                     if matches!(

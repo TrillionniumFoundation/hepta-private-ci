@@ -1712,6 +1712,24 @@ pub struct ThreadReadResponse {
     pub thread: Thread,
 }
 
+/// Read bounded, completed observations from the same loaded ephemeral runtime.
+/// This never materializes, resumes, or reconstructs a thread from storage.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export_to = "v2/")]
+pub struct ThreadReadLiveParams {
+    pub thread_id: String,
+    /// The exact runtime session returned by thread/start.
+    pub session_id: String,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export_to = "v2/")]
+pub struct ThreadReadLiveResponse {
+    pub thread: Thread,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export_to = "v2/")]
