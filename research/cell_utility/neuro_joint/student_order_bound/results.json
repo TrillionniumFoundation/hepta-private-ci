@@ -1,0 +1,166 @@
+{
+  "active": {
+    "claude": {
+      "hits": 12288,
+      "rounds": 30720,
+      "supplements": 0,
+      "work": 30720
+    },
+    "pooled_guard": {
+      "hits": 12288,
+      "rounds": 30720,
+      "supplements": 12288,
+      "work": 30720
+    },
+    "pooled_raw": {
+      "hits": 0,
+      "rounds": 0,
+      "supplements": 0,
+      "work": 0
+    }
+  },
+  "elapsed": {
+    "cpu_ms": 57568.238292,
+    "wall_ms": 60259.388364
+  },
+  "identity": 512,
+  "pristine": true,
+  "reads": 359424,
+  "replay": {
+    "cpu_ms": 15491.260693,
+    "wall_ms": 18147.114415
+  },
+  "rows": [
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 4,
+        "maximum": 4,
+        "rounds": 30720,
+        "work": 30720
+      },
+      "plan": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "reads": "5/2",
+      "rounds": "5/2"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 3,
+        "maximum": 4,
+        "rounds": 27648,
+        "work": 33792
+      },
+      "plan": [
+        1,
+        1,
+        2
+      ],
+      "reads": "11/4",
+      "rounds": "9/4"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 3,
+        "maximum": 4,
+        "rounds": 24576,
+        "work": 33792
+      },
+      "plan": [
+        1,
+        2,
+        1
+      ],
+      "reads": "11/4",
+      "rounds": "2"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 2,
+        "maximum": 4,
+        "rounds": 21504,
+        "work": 39936
+      },
+      "plan": [
+        1,
+        3
+      ],
+      "reads": "13/4",
+      "rounds": "7/4"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 3,
+        "maximum": 4,
+        "rounds": 21504,
+        "work": 33792
+      },
+      "plan": [
+        2,
+        1,
+        1
+      ],
+      "reads": "11/4",
+      "rounds": "7/4"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 2,
+        "maximum": 4,
+        "rounds": 18432,
+        "work": 36864
+      },
+      "plan": [
+        2,
+        2
+      ],
+      "reads": "3",
+      "rounds": "3/2"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 2,
+        "maximum": 4,
+        "rounds": 15360,
+        "work": 39936
+      },
+      "plan": [
+        3,
+        1
+      ],
+      "reads": "13/4",
+      "rounds": "5/4"
+    },
+    {
+      "measured": {
+        "hits": 12288,
+        "max_rounds": 1,
+        "maximum": 4,
+        "rounds": 12288,
+        "work": 49152
+      },
+      "plan": [
+        4
+      ],
+      "reads": "4",
+      "rounds": "1"
+    }
+  ],
+  "source": "e9e9c62bf73f4f257b39eb2ea790c892f0352b1e95416361f3e81c9132ca0247",
+  "sources": {
+    "../student_multiorder/results.json": "42d31c5bcc72601ace5bea519b686743d13f7dfc626c06905f550b5e37034400",
+    "live.py": "02e6c24fe9bf468b78f9ba4c2c8b5680e846f03e4b4b817fcdee9080a15e876e",
+    "proof.json": "d027d22489bee9f1b789600abcd26009ccd0487688440f558659bca7965cc662"
+  },
+  "trials_per_plan": 12288
+}
