@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE99.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2d2f8c2f765df2f8be830514fe0566a336fe9bda/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE105.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2d2f8c2f765df2f8be830514fe0566a336fe9bda/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -239,6 +239,8 @@
 [首轮文字扩大到 2,048 维](TALK_WORDS.md)后，开发选择的直接法完整命中 1,489，反传 1,433。限选四项覆盖却少 18 段。去掉跨块项另少对 161 段。
 
 [跨块乘积求解](TALK_BLOCKS.md)第 64 步在 4,700 段恢复两种决定，误差界仍有 2 个首选和 10 个四项候选未决。所算方向传输量约为一次稀疏汇总的 171 倍。
+
+[23:30 两仓复核](UPDATE105.md)重建两个超过 300 项的路径差异，另一 SDK 学生分支在 44 个共同对照位置的成功数和调用数均与本分支相符。
 
 ## 阻碍真实部署的证据缺口
 

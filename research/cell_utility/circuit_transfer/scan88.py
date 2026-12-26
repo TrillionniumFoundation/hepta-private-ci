@@ -36,7 +36,10 @@ def scan(heads,row,root):
     changes = row["changes"]+row["new"]
     sizes = []
     for c in changes:
-        check(c["status"]=="ahead" and c["paths"]<300)
+        check(c["status"]=="ahead")
+        if c["paths"]>=300:
+            from scan_tree import verify
+            verify(c,root)
         for p,h in c["docs"]:
             check(not Path(p).is_absolute() and ".." not in Path(p).parts and p.endswith(".md"))
             sizes.append(len(read(root/"delta"/c["to"]/p,h)))
