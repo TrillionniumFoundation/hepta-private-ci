@@ -3,12 +3,12 @@
   "schemaVersion": 3,
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "d7f9c86975d26210ec587db2dcd05b914db88cc8",
+    "tree": "4a3b1e5c873fe9857d0fca3fa797a48e0cf387a2"
   },
   "observedAtHead": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "d7f9c86975d26210ec587db2dcd05b914db88cc8",
+    "tree": "4a3b1e5c873fe9857d0fca3fa797a48e0cf387a2"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -281,9 +281,20 @@
       "sourcePathExists": true,
       "mappingClass": "owner_native",
       "state": "source_navigation_only_product_binding_not_proved",
-      "delegatedCallees": [],
-      "tests": [],
-      "authority": "none"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+          "symbol": "admit_objective_v1"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+          "symbol": "invalid_utc_timestamps_leave_the_destination_journal_unchanged"
+        }
+      ],
+      "authority": "none",
+      "sourceSemantics": "The existing product composition obtains Objective admission before any destination run-start journal lookup or append. The opt-in HIA UTC parser is reached through that original admission boundary. Malformed observation and deadline timestamps fail with the existing admission error and leave the destination journal untouched. Durable publication remains owned by the original run-start journal; the UTC kernel has no journal, writer or effect capability. Current-source full qualification and deployment activation remain separate requirements."
     },
     {
       "operation": "compile_exercised_prompt_context_v1",
@@ -302,6 +313,18 @@
       "designOperation": "compile_prompt_registry_v2",
       "nativeSymbol": "compile_prompt_registry_v2",
       "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_navigation_only_product_binding_not_proved",
+      "delegatedCallees": [],
+      "tests": [],
+      "authority": "none"
+    },
+    {
+      "operation": "compile_prompt_registry_text_v3",
+      "designOperation": "compile_prompt_registry_text_v3",
+      "nativeSymbol": "compile_prompt_registry_text_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery_text.rs",
       "sourcePathExists": true,
       "mappingClass": "owner_native",
       "state": "source_navigation_only_product_binding_not_proved",
@@ -634,23 +657,23 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+      "object": "51acf096f3d3f7569b389c01e9c03944424102c4"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
-      "object": "d287cb7a77a06cf906252e1311bfd3f53fb74114"
+      "object": "4fa2716fcb70e7f63b97641d32428c5919805836"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-      "object": "2406d2e71efaabded835b0a0bcda1ec7b51c8b2d"
+      "object": "df4a3229b56c3195655a8978095263a7e4705de4"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "3f95e32841ce326f80be77dac9e0279d1602351b"
+      "object": "47d9e390c56b47fac83df2e43a4f660addcf41cc"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "e214f4be6e1268dcc22a4b6532a7595b4d4e05c8"
+      "object": "77f4e9c575774dde8c4ad6fa1a3bc7574e94f4bf"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
@@ -658,15 +681,15 @@
     },
     {
       "path": "codex-rs/hepta-intelligence",
-      "object": "f231a51e606d89174c16ac7ad9a238fd03d3104c"
+      "object": "ed647b19c8c1b7bf7cbe7d2a1a797833525958dc"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "bb774876e0cb7a3c2acda57eaacca9c042d75787"
+      "object": "0fa1404d574898b9fe9be8176170a13345b31f65"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/canonical.rs",
-      "object": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
+      "object": "1e6120041f523abe85ff99297c3ae648e7565002"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
@@ -677,8 +700,12 @@
       "object": "7e50d914aa43eb3e366276166f30375a8aa37e5b"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/canonical_identity.rs",
+      "object": "fb1336463f235200b67506543e74e87d45b09d29"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
-      "object": "932472a3e8b1de936280c788134917f4104d2d8b"
+      "object": "1656ed9d8997f7b211d3ff3eb0852edb23111ece"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
@@ -686,7 +713,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
-      "object": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456"
+      "object": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/intuition_qualification.rs",
@@ -698,7 +725,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib.rs",
-      "object": "6015026bfd07cb98a3cb62f9da044921f9e73065"
+      "object": "b14e7cdf7b4bc1c229bcf66b08de15d79e3e4a6d"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib_tests.rs",
@@ -723,6 +750,10 @@
     {
       "path": "codex-rs/hepta-intelligence/src/objective_run.rs",
       "object": "e06168476c00792fa1780cb0443e30042b0a2d84"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+      "object": "1002933fa5d4f6067ca3a2f8663601ff0ea4ee40"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
@@ -754,11 +785,15 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
-      "object": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8"
+      "object": "6669282f4122ae9cffdf23262f28ea3126dfe52e"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery_text.rs",
+      "object": "f3bc1125bc3092a9f769e21190d0f3abc3f90986"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
-      "object": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41"
+      "object": "ea15c55a6f7dc299f520fe2763f6e43e976ddc30"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
@@ -782,27 +817,31 @@
     },
     {
       "path": "codex-rs/hepta-intuition",
-      "object": "e591d1b1d255f562b7f89751cdb966cce62c9bf5"
+      "object": "7873d389c2e382d1f849b32536360bea7b25e9be"
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "f56c38e97c31f0805b108b6077b387d11994b23f"
+      "object": "9c07862a24513278e8908d973d26e0d353ff5e6c"
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "5a9df7d0307c12a7f615d7bb9ffebc3caec4802e"
+      "object": "7b34f20dc1af020e6b7797f9ea917d7a7f9af1a6"
     },
     {
       "path": "codex-rs/hepta-objective",
-      "object": "970822134cca0cfe4dee8d4932b925313eb5b078"
+      "object": "8e8dabce9c905e41a9146577b7aae66ab8885235"
+    },
+    {
+      "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+      "object": "6b7fcbf1d13e889abc6df0e7dd8aa08d1d474913"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer",
-      "object": "fea5ce3778724831719b36b4537397c812669ccf"
+      "object": "bd95009a20da3586bdc8e9da37bd9d8547d8b01d"
     },
     {
       "path": "docs/modules/intelligence.control/TECHNICAL.md",
-      "object": "255133762234bb470a3ee24e1c7c84554f2688c0"
+      "object": "b0e96904777b209dc817c54bae6f898f71ef6152"
     }
   ]
 }

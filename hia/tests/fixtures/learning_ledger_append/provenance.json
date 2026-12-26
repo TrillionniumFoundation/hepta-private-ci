@@ -1,0 +1,73 @@
+{
+  "adaptations": [
+    "The apply method name and visibility are changed; its complete body is unchanged.",
+    "The prepare block ends immediately before validate_event; reaching it is projected to Appended.",
+    "LogicalRecords models Vec len/get/last using a declared usize length and one typed LedgerRecord; no full ledger allocation is claimed.",
+    "The original index_record and Vec push call order remains in the retained apply body; fixture implementations only record these mutations.",
+    "Digest32, LogicalSequence, StableId and all ledger model/error variants are actual original types; no replacement type library is admitted."
+  ],
+  "fixtures": {
+    "original_append_cli.rs.txt": {
+      "bytes": 5179,
+      "git_blob": "92515103f2e0921b0fdc2970571e1e1a7232b7ac",
+      "sha256": "ac173b734f8e1d6d9444d643459f5cc96c7aa1726cbf03fd46066c0e9e1e2c19"
+    },
+    "original_error.rs.txt": {
+      "bytes": 13247,
+      "git_blob": "42162b7b81c0d8c8bbb321863a59bfa4e2465919",
+      "sha256": "0feece7d6a7d967fcc8e291767adf1b83184c5cbec90abb805f12dc73ccd1d2c"
+    },
+    "original_expression.rs.txt": {
+      "bytes": 5911,
+      "git_blob": "6f8af234600c232ee3491200f0c1f7100b3c54e0",
+      "sha256": "cb9caca4026d33e44f99c89e967bf7f2e24fe42f319ac357f79aeda94da68b45"
+    },
+    "original_ledger.rs.txt": {
+      "bytes": 63708,
+      "git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+      "sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f"
+    },
+    "original_model.rs.txt": {
+      "bytes": 12595,
+      "git_blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+      "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8"
+    }
+  },
+  "full_ledger_validation_or_io_executed_by_projection": false,
+  "oracle_source_sha256": "cb9caca4026d33e44f99c89e967bf7f2e24fe42f319ac357f79aeda94da68b45",
+  "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+  "pending_actual_rust_execution": true,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "revision": "c2bb3efbb7227cdd04eba439b3962cf39726cb4b",
+  "schema": "codex.hia.learning-ledger-append.original-expression-provenance.v1",
+  "selected_blocks": [
+    {
+      "bytes": 666,
+      "name": "prepare_decision",
+      "retained_in_generated_file": true,
+      "sha256": "68f837d51cd0f9199326bb9744bafce16423df05d5c60ea86185d4d39ef6ae50",
+      "source_end_byte": 6377,
+      "source_start_byte": 5711
+    },
+    {
+      "bytes": 777,
+      "name": "apply",
+      "retained_in_generated_file": true,
+      "sha256": "93491464013bce184aae3cb8954f506072721ef2fe0183b3a8ad971b25cfa726",
+      "source_end_byte": 8050,
+      "source_start_byte": 7273
+    },
+    {
+      "bytes": 254,
+      "name": "receipt",
+      "retained_in_generated_file": true,
+      "sha256": "061bce09bbbbfd9b2cf2443583c7dc2841eb093b954e72c931f94d146b3abee3",
+      "source_end_byte": 51087,
+      "source_start_byte": 50833
+    }
+  ],
+  "source_bytes": 63708,
+  "source_git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+  "source_sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f",
+  "whole_original_crate_qualification": false
+}

@@ -130,6 +130,12 @@ impl AgentdCompactionCheckpointHostV1 {
         &self.owner_id
     }
 
+    /// The generation already authenticated by the existing production host.
+    #[must_use]
+    pub fn spawn_generation(&self) -> u64 {
+        self.production_writer.spawn_generation()
+    }
+
     /// A bounded process-local sample of checkpoint publications and recoveries.
     /// These observations are neither a durable receipt nor a service guarantee.
     pub async fn metrics_snapshot(&self) -> CompactEngineHostMetricsV1 {
@@ -137,7 +143,7 @@ impl AgentdCompactionCheckpointHostV1 {
             let timing = self
                 .timing
                 .lock()
-                .unwrap_or_else(|error| error.into_inner());
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
             timing.0.clone()
         };
         summarize_timings(samples)
@@ -165,7 +171,7 @@ impl AgentdCompactionCheckpointHostV1 {
         let end_to_end = started.elapsed();
         self.timing
             .lock()
-            .unwrap_or_else(|error| error.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .record(TimingSample {
                 queue_wait: queue_wait.unwrap_or(end_to_end),
                 end_to_end,
@@ -178,7 +184,7 @@ impl AgentdCompactionCheckpointHostV1 {
         lease_expires_at_unix_seconds: u64,
         now_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .renew_lease(lease_expires_at_unix_seconds, now_unix_seconds)
             .await
@@ -190,7 +196,7 @@ impl AgentdCompactionCheckpointHostV1 {
         manifest_bytes: &[u8],
         now_unix_seconds: u64,
     ) -> Result<Digest32, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         let mut successor = (*coordinator).clone();
         let digest = successor
             .install_successor_manifest(manifest_bytes, now_unix_seconds)
@@ -222,6 +228,36 @@ impl AgentdCompactionCheckpointHostV1 {
                 )
                 .await
                 .map_err(AgentdError::from)
+        }
+        .await;
+        self.record_timing(started, queue_wait, result.is_ok());
+        result
+    }
+
+    /// Read CURRENT under the existing serialized owner and authority checks.
+    /// This does not reconcile claims or finalize pending admissions.
+    pub async fn read_current_checkpoint(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        now_unix_seconds: u64,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, AgentdError> {
+        let started = Instant::now();
+        let mut queue_wait = None;
+        let result = async {
+            let (_operation, coordinator) = self
+                .checked_coordinator(Some((started, &mut queue_wait)))
+                .await?;
+            let selection = coordinator
+                .read_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+                .await
+                .map_err(AgentdError::from)?;
+            // A historical signature does not outlive current writer authority.
+            self.production_writer
+                .writer()
+                .verify_current_authority()
+                .await?;
+            Ok(selection)
         }
         .await;
         self.record_timing(started, queue_wait, result.is_ok());
@@ -262,7 +298,7 @@ impl AgentdCompactionCheckpointHostV1 {
         reason_digest: Digest32,
         revoked_at_unix_seconds: u64,
     ) -> Result<Digest32, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
             .await
@@ -274,7 +310,7 @@ impl AgentdCompactionCheckpointHostV1 {
         checkpoint_digest: Digest32,
         now_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .release_source_retention(checkpoint_digest, now_unix_seconds)
             .await
@@ -286,7 +322,7 @@ impl AgentdCompactionCheckpointHostV1 {
         now_unix_seconds: u64,
         claim_token: &str,
     ) -> Result<Option<DurableCompactionOutboxEventV1>, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .claim_next_outbox(now_unix_seconds, claim_token)
             .await
@@ -298,7 +334,7 @@ impl AgentdCompactionCheckpointHostV1 {
         event: &DurableCompactionOutboxEventV1,
         delivered_at_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .complete_outbox(event, delivered_at_unix_seconds)
             .await
@@ -306,7 +342,7 @@ impl AgentdCompactionCheckpointHostV1 {
     }
 
     pub async fn reconcile_startup(&self, now_unix_seconds: u64) -> Result<u64, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .verify_integrity(now_unix_seconds)
             .await

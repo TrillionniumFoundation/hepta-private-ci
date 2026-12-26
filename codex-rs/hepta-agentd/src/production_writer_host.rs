@@ -203,6 +203,9 @@ impl AgentdProductionOperationRuntimeConfig {
 #[derive(Clone)]
 pub struct AgentdProductionWriterHost {
     writer: Arc<ProductionDurableWriter>,
+    // Fleet process identity and durable lease sequence have distinct counters.
+    // Production construction binds this to the verified Agentd configuration.
+    spawn_generation: u64,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
     grants: Option<Arc<dyn AgentdFinalUseGrantProvider>>,
     // Private read-side clone of the exact recovered generation. Runtime
@@ -217,6 +220,7 @@ impl fmt::Debug for AgentdProductionWriterHost {
         formatter
             .debug_struct("AgentdProductionWriterHost")
             .field("writer", &self.writer)
+            .field("spawn_generation", &self.spawn_generation)
             .field("destination_count", &self.dispatchers.len())
             .field("grant_provider_attached", &self.grants.is_some())
             .field(
@@ -287,6 +291,7 @@ impl AgentdProductionWriterHost {
         let mutation = Arc::new(writer.cognitive_mutation_capability()?);
         Ok(Self {
             writer,
+            spawn_generation: config.identity().spawn_generation,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),
@@ -317,6 +322,9 @@ impl AgentdProductionWriterHost {
                 .await?;
         Ok(Self {
             writer: Arc::new(writer),
+            // This qualification-only seam preserves its historical binding;
+            // it cannot mint the production mutation capability.
+            spawn_generation: lease_generation,
             dispatchers: BTreeMap::new(),
             grants: None,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
@@ -378,6 +386,12 @@ impl AgentdProductionWriterHost {
         Ok(mutation
             .forget_with_kg(access, memory_id, expected_revision, source, draft)
             .await?)
+    }
+
+    /// Fleet spawn to which this host was attached. This is independent of
+    /// writer().generation(), the consecutive durable lease sequence.
+    pub fn spawn_generation(&self) -> u64 {
+        self.spawn_generation
     }
 
     pub fn writer(&self) -> Arc<ProductionDurableWriter> {

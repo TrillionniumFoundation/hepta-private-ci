@@ -1056,6 +1056,17 @@ def plasticity_current_state_projection(row: dict) -> dict:
     }
 
 
+def write_if_changed(path: Path, text: str, *, encoding: str | None = None) -> bool:
+    try:
+        with path.open("r", encoding=encoding, newline="") as stream:
+            unchanged = stream.read() == text
+    except (FileNotFoundError, UnicodeDecodeError):
+        unchanged = False
+    if not unchanged:
+        path.write_text(text, encoding=encoding)
+    return not unchanged
+
+
 def sync_plasticity_status() -> None:
     map_path = ROOT / "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json"
     doc_path = ROOT / "docs/modules/learning.plasticity/CURRENT_IMPLEMENTATION.md"
@@ -1072,8 +1083,9 @@ def sync_plasticity_status() -> None:
                 "learning.plasticity current implementation is missing Status matrix"
             )
         text = text.replace(marker, "\n" + expected + "\n" + marker, 1)
-    doc_path.write_text(text, encoding="utf-8")
-    (ROOT / "docs/modules/learning.plasticity/CURRENT_STATE.json").write_text(
+    write_if_changed(doc_path, text, encoding="utf-8")
+    write_if_changed(
+        ROOT / "docs/modules/learning.plasticity/CURRENT_STATE.json",
         json.dumps(
             plasticity_current_state_projection(row),
             indent=2,

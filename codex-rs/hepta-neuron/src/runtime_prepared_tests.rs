@@ -308,3 +308,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     assert_eq!(control.calls, 1);
     assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
 }
+
+#[cfg(feature = "hia-native")]
+#[path = "runtime_output_boundary_tests.rs"]
+mod output_boundary;

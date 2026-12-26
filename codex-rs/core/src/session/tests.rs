@@ -6652,9 +6652,16 @@ pub(crate) async fn build_world_state_from_turn_context(
 
 // todo: use online model info
 pub(crate) async fn make_session_and_context() -> (Session, TurnContext) {
+    make_session_and_context_with_config(|_config| {}).await
+}
+
+pub(crate) async fn make_session_and_context_with_config(
+    configure_config: impl FnOnce(&mut Config),
+) -> (Session, TurnContext) {
     let (tx_event, _rx_event) = async_channel::unbounded();
     let codex_home = tempfile::tempdir().expect("create temp dir");
-    let config = build_test_config(codex_home.path()).await;
+    let mut config = build_test_config(codex_home.path()).await;
+    configure_config(&mut config);
     let config = Arc::new(config);
     let thread_id = ThreadId::default();
     let auth_manager = AuthManager::from_auth_for_testing(CodexAuth::from_api_key("Test API Key"));
@@ -7556,7 +7563,19 @@ async fn request_permissions_emits_event_when_granular_policy_allows_requests() 
 
 #[tokio::test]
 async fn request_permissions_tool_resolves_relative_paths_against_selected_environment() {
-    let (session, mut turn_context, rx) = make_session_and_context_with_rx().await;
+    let cwd = tempfile::tempdir().expect("create temp dir");
+    let (session, mut turn_context, rx) = make_session_and_context_with_auth_and_config_and_rx(
+        CodexAuth::from_api_key("Test API Key"),
+        Vec::new(),
+        |config| {
+            config.cwd = cwd.path().abs();
+            config.workspace_roots = vec![config.cwd.clone()];
+            config
+                .permissions
+                .set_workspace_roots(config.workspace_roots.clone());
+        },
+    )
+    .await;
     *session.active_turn.lock().await = Some(ActiveTurn::default());
     let environment_cwd = {
         #[allow(deprecated)]

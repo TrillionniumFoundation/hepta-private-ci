@@ -59,9 +59,22 @@ impl ObjectiveFunctionV1Artifact {
 pub struct DecodedObjectiveFunctionV1 {
     canonical_bytes: Vec<u8>,
     protocol_digest: Digest32,
+    objective_id: String,
+    revision: u64,
 }
 
 impl DecodedObjectiveFunctionV1 {
+    /// Identity decoded only after the original canonical protocol checks.
+    #[must_use]
+    pub fn objective_id(&self) -> &str {
+        &self.objective_id
+    }
+
+    #[must_use]
+    pub const fn revision(&self) -> u64 {
+        self.revision
+    }
+
     #[must_use]
     pub fn canonical_bytes(&self) -> &[u8] {
         &self.canonical_bytes
@@ -372,6 +385,8 @@ pub fn decode_objective_function_v1(
     Ok(DecodedObjectiveFunctionV1 {
         protocol_digest: Digest32::of_bytes(&canonical),
         canonical_bytes: canonical,
+        objective_id: value.objective_id,
+        revision: value.revision,
     })
 }
 

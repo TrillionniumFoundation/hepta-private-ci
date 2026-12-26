@@ -162,7 +162,7 @@ impl VerifiedKnowledgeGenerationV2 {
                                         work.visibility_supports_inspected =
                                             work.visibility_supports_inspected.saturating_add(1);
                                     }
-                                    if support.visible_at(at) {
+                                    if support.try_visible_at(at)? {
                                         visible = true;
                                         break;
                                     }

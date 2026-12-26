@@ -12,6 +12,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 use crate::CognitiveAccess;
@@ -367,4 +368,151 @@ async fn owner_adapter_rejects_observation_from_a_different_cut() {
         generated_input_from_owner_observation(&observation, &snapshot_key, cut.snapshot()),
         Err(CognitiveStoreError::Conflict(_))
     ));
+}
+
+#[test]
+fn normalized_reciprocal_rank_matches_original_at_every_owner_rank() {
+    for rank in 1..=32 {
+        let original_raw = (61_u128 << 32) / (60_u128 + u128::from(rank));
+        let actual = reciprocal_rank_score(rank).expect("normalized rank");
+        assert_eq!(
+            actual.raw(),
+            i64::try_from(original_raw).expect("bounded original score"),
+            "rank {rank}"
+        );
+    }
+    assert_eq!(
+        reciprocal_rank_score(/*rank*/ 1).expect("first rank"),
+        FixedQ32::ONE
+    );
+}
+
+#[test]
+fn normalized_reciprocal_rank_refuses_invalid_ranks_before_arithmetic() {
+    for rank in [0, 33, u32::MAX] {
+        let result = reciprocal_rank_score_with(rank, |_, _| {
+            panic!("invalid rank reached fixed-point arithmetic")
+        });
+        assert!(matches!(
+            result,
+            Err(CognitiveStoreError::Corrupt(message))
+                if message == "owner retrieval channel rank is outside bounds"
+        ));
+    }
+}
+
+#[test]
+fn normalized_reciprocal_rank_keeps_native_failures_out_of_recovery() {
+    for error in [
+        FixedQ32Error::NativeBoundary,
+        FixedQ32Error::Overflow,
+        FixedQ32Error::DivisionByZero,
+        FixedQ32Error::InvalidRange,
+        FixedQ32Error::ProbabilityOutOfRange(u64::MAX),
+    ] {
+        let result = reciprocal_rank_score_with(/*rank*/ 1, |_, _| Err(error));
+        assert!(matches!(
+            result,
+            Err(CognitiveStoreError::NativeBoundary(_))
+        ));
+    }
+}
+
+#[tokio::test]
+async fn owner_retrieval_preserves_native_failure_and_keeps_the_durable_cut() {
+    let temp = TempDir::new().expect("temp");
+    let owner = agent_id(65);
+    let store = CognitiveStore::open(&layout(&temp, &owner))
+        .await
+        .expect("store");
+    let access = CognitiveAccess::agent_private(owner);
+    let scope = CognitiveScope::AgentPrivate;
+    let draft = revision("Beacon remains in its original owner.");
+    store
+        .remember_with_kg(
+            &access,
+            &source(scope.clone(), "native-boundary-source", &draft.content),
+            &MemoryDraft {
+                stable_key: "native-boundary-memory".to_string(),
+                revision: draft,
+            },
+            &KgFactSetDraft::default(),
+        )
+        .await
+        .expect("seed durable owner");
+    let cut = store
+        .lane_c_snapshot(&access, &scope, 200)
+        .await
+        .expect("cut");
+    let observation = store
+        .observe_memory_retrieval(&access, &RetrievalRequest::new("Beacon", 200))
+        .await
+        .expect("real owner observation");
+    let policy = sqlite_owner_retrieval_policy_v1().expect("policy");
+    let mut generation_vector = vector(&cut);
+    generation_vector.retrieval_profile_digest = policy.digest();
+    let vector_digest = generation_vector.digest();
+    let context = RetrievalExecutionContextV1 {
+        generation_vector,
+        objective_digest: Digest32::of_bytes(b"native failure owner objective"),
+        approved_context_digest: cut.snapshot().snapshot_digest,
+        cue_profile_digest: sqlite_owner_cue_profile_digest(),
+        retrieval_policy: policy,
+        engram_snapshot: EngramSnapshotV1::new(
+            vector_digest,
+            Digest32::of_bytes(b"native failure engram generation"),
+            Vec::new(),
+            Vec::new(),
+        )
+        .expect("engram"),
+        dynamics_policy: EngramDynamicsPolicyV1::product_default().expect("dynamics"),
+    };
+    context.validate().expect("valid execution context");
+
+    for (failure, native_failure) in [
+        (
+            GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary),
+            true,
+        ),
+        (
+            GeneratorErrorV1::Engram("generation mismatch".to_string()),
+            false,
+        ),
+    ] {
+        let calls = std::cell::Cell::new(0);
+        let result = execute_owner_observation_with(
+            &observation,
+            &cut,
+            &context,
+            Digest32::of_bytes(b"Beacon"),
+            200_000,
+            205_000,
+            |cue, generated| {
+                calls.set(calls.get() + 1);
+                assert_eq!(cue.snapshot_key.vector_digest, vector_digest);
+                assert!(
+                    !generated
+                        .flattened_candidates()
+                        .expect("admitted candidates")
+                        .is_empty()
+                );
+                Err(failure)
+            },
+        );
+        if native_failure {
+            assert!(matches!(
+                result,
+                Err(CognitiveStoreError::NativeBoundary(_))
+            ));
+        } else {
+            assert!(matches!(result, Err(CognitiveStoreError::Conflict(_))));
+        }
+        assert_eq!(calls.get(), 1);
+        let after = store
+            .lane_c_snapshot(&access, &scope, 200)
+            .await
+            .expect("unchanged owner cut");
+        assert_eq!(after.frontiers(), cut.frontiers());
+        assert_eq!(after.snapshot(), cut.snapshot());
+    }
 }

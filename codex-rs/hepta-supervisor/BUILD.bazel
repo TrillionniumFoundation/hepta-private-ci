@@ -1,4 +1,9 @@
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
     name = "hepta-supervisor",
@@ -10,6 +15,33 @@ codex_rust_crate(
         "hepta-supervisor-supervisor_hol_qualification-test": "long",
     },
     test_data_extra = glob(["fixtures/robrix-control-v2/**"]),
+)
+
+# Agentd's integration dependency list includes Supervisor. Keep its evaluation
+# and ledger edges on the same test-only variants as the selected Agentd library.
+_AGENTD_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-intelligence-eval": "//codex-rs/hepta-intelligence-eval:hepta-intelligence-eval-test-lib",
+}
+
+rust_library(
+    name = "hepta-supervisor-agentd-test-lib",
+    testonly = True,
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = DEP_DATA[package_name()]["binaries"].values(),
+    ),
+    aliases = crate_aliases(
+        DEP_DATA[package_name()],
+        RESOLVED_PLATFORMS,
+        replacements = _AGENTD_TEST_DEPENDENCIES,
+    ),
+    crate_features = [],
+    crate_name = "codex_hepta_supervisor",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+    deps = rust_test_dependencies(_AGENTD_TEST_DEPENDENCIES),
 )
 
 # Caller evidence inspected by the Hepta contracts tests.

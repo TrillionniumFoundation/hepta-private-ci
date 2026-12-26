@@ -1,0 +1,223 @@
+hia-asm.v1 hepta.hia.program.v9 codex_native_reserve_admission
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  work_size:usize = buffer.len(workspace)
+  required:usize = const() {"value":384}
+  zero:usize = const() {"value":0}
+  source_ok:bool = compare.eq(size,required)
+  work_ok:bool = compare.eq(work_size,zero)
+  extent_ok:bool = bool.and(source_ok,work_ok)
+  branch extent_ok header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  schema_at:usize = const() {"value":0}
+  reserved_at:usize = const() {"value":56}
+  schema:u64 = buffer.load.u64.le(h_source,schema_at)
+  reserved:u64 = buffer.load.u64.le(h_source,reserved_at)
+  one:u64 = const() {"value":1}
+  zero_word:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,one)
+  reserved_ok:bool = compare.eq(reserved,zero_word)
+  header_ok:bool = bool.and(schema_ok,reserved_ok)
+  branch header_ok capacity(h_source,h_output) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf)
+  available:usize = buffer.len(c_output)
+  needed:usize = const() {"value":416}
+  enough:bool = compare.ge(available,needed)
+  branch enough evaluate(c_source,c_output) short()
+block evaluate(e_source:readbuf,e_output:mutbuf)
+  status:u64 = call(e_source) {"function":"decide"}
+  _ = call(e_source,e_output,status) {"function":"reply"}
+  written:u32 = const() {"value":416}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn decide(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  length_at:usize = const() {"value":8}
+  start:usize = const() {"value":64}
+  length:u64 = buffer.load.u64.le(source,length_at)
+  valid:bool = call(source,start,length) {"function":"identity"}
+  branch valid principal(source) bad_request()
+block principal(p_source:readbuf)
+  p_length_at:usize = const() {"value":16}
+  p_start:usize = const() {"value":192}
+  p_length:u64 = buffer.load.u64.le(p_source,p_length_at)
+  p_valid:bool = call(p_source,p_start,p_length) {"function":"identity"}
+  branch p_valid payload(p_source) bad_principal()
+block payload(d_source:readbuf)
+  d_length_at:usize = const() {"value":24}
+  d_length:u64 = buffer.load.u64.le(d_source,d_length_at)
+  d_valid:bool = call(d_source,d_length) {"function":"digest"}
+  branch d_valid worker_model(d_source) bad_digest()
+block worker_model(w_source:readbuf)
+  model_at:usize = const() {"value":32}
+  generation_at:usize = const() {"value":40}
+  model_length:u64 = buffer.load.u64.le(w_source,model_at)
+  generation:u64 = buffer.load.u64.le(w_source,generation_at)
+  minimum:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":256}
+  generation_ok:bool = compare.ge(generation,minimum)
+  model_nonempty:bool = compare.ge(model_length,minimum)
+  model_bounded:bool = compare.le(model_length,maximum)
+  model_ok:bool = bool.and(model_nonempty,model_bounded)
+  worker_model_ok:bool = bool.and(generation_ok,model_ok)
+  branch worker_model_ok capacity(w_source) bad_worker_model()
+block capacity(c_source:readbuf)
+  limit_at:usize = const() {"value":48}
+  limit:u64 = buffer.load.u64.le(c_source,limit_at)
+  lower:u64 = const() {"value":1}
+  upper:u64 = const() {"value":256}
+  nonempty:bool = compare.ge(limit,lower)
+  bounded:bool = compare.le(limit,upper)
+  limit_ok:bool = bool.and(nonempty,bounded)
+  branch limit_ok accepted() bad_capacity()
+block accepted()
+  accepted_tag:u64 = const() {"value":0}
+  ret(accepted_tag)
+block bad_request()
+  request_tag:u64 = const() {"value":1}
+  ret(request_tag)
+block bad_principal()
+  principal_tag:u64 = const() {"value":2}
+  ret(principal_tag)
+block bad_digest()
+  digest_tag:u64 = const() {"value":3}
+  ret(digest_tag)
+block bad_worker_model()
+  worker_model_tag:u64 = const() {"value":4}
+  ret(worker_model_tag)
+block bad_capacity()
+  capacity_tag:u64 = const() {"value":5}
+  ret(capacity_tag)
+end
+fn identity(source:readbuf,start:usize,length:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,length:u64)
+  minimum:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":128}
+  nonempty:bool = compare.ge(length,minimum)
+  bounded:bool = compare.le(length,maximum)
+  length_ok:bool = bool.and(nonempty,bounded)
+  branch length_ok extent(source,start,length) bad()
+block extent(e_source:readbuf,e_start:usize,e_length:u64)
+  width:usize = int.cast(e_length) {"mode":"checked"}
+  end:usize = int.add.checked(e_start,width)
+  jump loop(e_source,e_start,end)
+block loop(l_source:readbuf,l_index:usize,l_end:usize)
+  more:bool = compare.lt(l_index,l_end)
+  branch more byte(l_source,l_index,l_end) good()
+block byte(b_source:readbuf,b_index:usize,b_end:usize)
+  octet:u8 = buffer.load(b_source,b_index)
+  allowed:bool = call(octet) {"function":"identity_byte"}
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  branch allowed loop(b_source,next,b_end) bad()
+block good()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn identity_byte(octet:u8) -> (bool) effects() entry(entry)
+block entry(octet:u8)
+  digit_low:u8 = const() {"value":48}
+  digit_high:u8 = const() {"value":57}
+  upper_low:u8 = const() {"value":65}
+  upper_high:u8 = const() {"value":90}
+  lower_low:u8 = const() {"value":97}
+  lower_high:u8 = const() {"value":122}
+  dot:u8 = const() {"value":46}
+  underscore:u8 = const() {"value":95}
+  colon:u8 = const() {"value":58}
+  hyphen:u8 = const() {"value":45}
+  digit_ge:bool = compare.ge(octet,digit_low)
+  digit_le:bool = compare.le(octet,digit_high)
+  digit:bool = bool.and(digit_ge,digit_le)
+  upper_ge:bool = compare.ge(octet,upper_low)
+  upper_le:bool = compare.le(octet,upper_high)
+  upper:bool = bool.and(upper_ge,upper_le)
+  lower_ge:bool = compare.ge(octet,lower_low)
+  lower_le:bool = compare.le(octet,lower_high)
+  lower:bool = bool.and(lower_ge,lower_le)
+  alpha:bool = bool.or(upper,lower)
+  alnum:bool = bool.or(alpha,digit)
+  is_dot:bool = compare.eq(octet,dot)
+  is_underscore:bool = compare.eq(octet,underscore)
+  is_colon:bool = compare.eq(octet,colon)
+  is_hyphen:bool = compare.eq(octet,hyphen)
+  first_punctuation:bool = bool.or(is_dot,is_underscore)
+  last_punctuation:bool = bool.or(is_colon,is_hyphen)
+  punctuation:bool = bool.or(first_punctuation,last_punctuation)
+  accepted:bool = bool.or(alnum,punctuation)
+  ret(accepted)
+end
+fn digest(source:readbuf,length:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,length:u64)
+  required:u64 = const() {"value":64}
+  exact:bool = compare.eq(length,required)
+  start:usize = const() {"value":320}
+  end:usize = const() {"value":384}
+  nonzero:bool = const() {"value":false}
+  branch exact loop(source,start,end,nonzero) bad()
+block loop(l_source:readbuf,l_index:usize,l_end:usize,l_nonzero:bool)
+  more:bool = compare.lt(l_index,l_end)
+  branch more byte(l_source,l_index,l_end,l_nonzero) done(l_nonzero)
+block byte(b_source:readbuf,b_index:usize,b_end:usize,b_nonzero:bool)
+  octet:u8 = buffer.load(b_source,b_index)
+  digit_low:u8 = const() {"value":48}
+  digit_high:u8 = const() {"value":57}
+  hex_low:u8 = const() {"value":97}
+  hex_high:u8 = const() {"value":102}
+  digit_ge:bool = compare.ge(octet,digit_low)
+  digit_le:bool = compare.le(octet,digit_high)
+  digit:bool = bool.and(digit_ge,digit_le)
+  hex_ge:bool = compare.ge(octet,hex_low)
+  hex_le:bool = compare.le(octet,hex_high)
+  hex:bool = bool.and(hex_ge,hex_le)
+  allowed:bool = bool.or(digit,hex)
+  differs:bool = compare.ne(octet,digit_low)
+  seen_nonzero:bool = bool.or(b_nonzero,differs)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(b_index,one)
+  branch allowed loop(b_source,next,b_end,seen_nonzero) bad()
+block done(d_nonzero:bool)
+  ret(d_nonzero)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64)
+  schema_at:usize = const() {"value":0}
+  status_at:usize = const() {"value":8}
+  schema:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(output,schema_at,schema)
+  _ = buffer.store.u64.le(output,status_at,status)
+  first:usize = const() {"value":0}
+  jump loop(source,output,first)
+block loop(l_source:readbuf,l_output:mutbuf,l_index:usize)
+  end:usize = const() {"value":384}
+  more:bool = compare.lt(l_index,end)
+  branch more word(l_source,l_output,l_index) finish(l_output)
+block word(w_source:readbuf,w_output:mutbuf,w_index:usize)
+  prefix:usize = const() {"value":16}
+  output_at:usize = int.add.checked(w_index,prefix)
+  value:u64 = buffer.load.u64.le(w_source,w_index)
+  _ = buffer.store.u64.le(w_output,output_at,value)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(w_index,width)
+  jump loop(w_source,w_output,next)
+block finish(f_output:mutbuf)
+  reserved0_at:usize = const() {"value":400}
+  reserved1_at:usize = const() {"value":408}
+  zero:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(f_output,reserved0_at,zero)
+  _ = buffer.store.u64.le(f_output,reserved1_at,zero)
+  ret()
+end

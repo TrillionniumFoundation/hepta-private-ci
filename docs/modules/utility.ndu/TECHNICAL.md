@@ -221,6 +221,8 @@ Current operating and state-format references:
 
 ## 12. Verification and qualification
 
+With `codex-hepta-ndu/hia-native`, Pareto filtering and profile-bound frontier scalarization execute complete HIA kernels. The [scalarization adapter](../../../codex-rs/hepta-ndu/src/scalarization_native.rs) retains typed normalization and binds each native response before applying scores. On an original domain error, only the completed candidate prefix changes; on a native boundary error, all candidates retain their original payloads and scores. The [raw gate](../../../hia/tests/test_ndu_scalarization_abi.py) compares native execution with the frozen original Rust implementation and an independent integer model. The complete policy/preference consumer oracle verifies public receipts and errors, while owner-crate and Control Plane tests verify their actual callers. Execution results remain in exact-source external qualification evidence.
+
 Current focused test sources (source references, not pass receipts):
 
 - [codex-rs/hepta-ndu/src/covariance_tests.rs](../../../codex-rs/hepta-ndu/src/covariance_tests.rs); named case: `scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds`.

@@ -16,9 +16,11 @@ doctest = false
 # production contract and authenticated V3 admission.
 default = ["legacy-intuition-api"]
 legacy-intuition-api = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/intuition-calibrated"]
 
 [lints]
 workspace = true
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { path = "../utils/hia-native", optional = true }

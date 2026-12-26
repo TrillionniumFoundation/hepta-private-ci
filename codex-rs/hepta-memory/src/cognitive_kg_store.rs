@@ -249,9 +249,10 @@ pub(crate) fn canonical_generation_from_projection(
         },
     )
     .map_err(|error| {
-        CognitiveStoreError::Corrupt(format!(
-            "canonical hepta-kg V2 generation rejected SQLite projection: {error}"
-        ))
+        CognitiveStoreError::from_knowledge_generation(
+            error,
+            "canonical hepta-kg V2 generation rejected SQLite projection",
+        )
     })
 }
 
@@ -260,6 +261,23 @@ pub(crate) async fn load_canonical_generation_tx(
     projection_scope: &str,
     generation: i64,
 ) -> Result<KnowledgeGenerationV2, CognitiveStoreError> {
+    let (generation, _, _) =
+        load_canonical_projection_tx(transaction, projection_scope, generation).await?;
+    Ok(generation)
+}
+
+pub(crate) async fn load_canonical_projection_tx(
+    transaction: &mut Transaction<'_, Sqlite>,
+    projection_scope: &str,
+    generation: i64,
+) -> Result<
+    (
+        KnowledgeGenerationV2,
+        Vec<ProjectionNode>,
+        Vec<ProjectionEdge>,
+    ),
+    CognitiveStoreError,
+> {
     if generation <= 0 {
         return Err(CognitiveStoreError::Corrupt(
             "KG generation must be positive".to_string(),
@@ -450,7 +468,7 @@ pub(crate) async fn load_canonical_generation_tx(
                 .to_string(),
         ));
     }
-    Ok(rebuilt)
+    Ok((rebuilt, nodes, edges))
 }
 
 pub(crate) async fn load_compact_edge_support_index_tx(
@@ -1012,9 +1030,10 @@ impl CognitiveStore {
         };
         let publication =
             publish_generation(predecessor.as_ref(), &candidate).map_err(|error| {
-                CognitiveStoreError::Corrupt(format!(
-                    "canonical hepta-kg V2 publication rejected SQLite projection: {error}"
-                ))
+                CognitiveStoreError::from_knowledge_generation(
+                    error,
+                    "canonical hepta-kg V2 publication rejected SQLite projection",
+                )
             })?;
         let generation_sha256 = sha256_from_digest32(candidate.generation_digest)?;
         let publication_sha256 = sha256_from_digest32(publication.publication_digest)?;

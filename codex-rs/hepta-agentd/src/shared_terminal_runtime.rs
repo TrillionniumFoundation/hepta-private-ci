@@ -40,6 +40,13 @@ pub use protocol::SharedTerminalRuntimeRequestV1;
 mod native_capture;
 pub use native_capture::*;
 
+#[path = "canonical_provider_output_capture.rs"]
+mod canonical_capture;
+pub use canonical_capture::*;
+
+#[path = "shared_terminal_retrieval_runtime.rs"]
+mod retrieval_runtime;
+
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 
@@ -80,6 +87,8 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
+                    #[cfg(test)]
+                    retrieval_post_append_pause: std::sync::Mutex::new(None),
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
@@ -112,6 +121,14 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    #[cfg(test)]
+    retrieval_post_append_pause: std::sync::Mutex<Option<RetrievalPostAppendPause>>,
+}
+
+#[cfg(test)]
+struct RetrievalPostAppendPause {
+    entered: Arc<tokio::sync::Notify>,
+    release: Arc<tokio::sync::Notify>,
 }
 
 // Only this owner stores model bytes. A caller's cloneable slot contains no
@@ -127,6 +144,24 @@ enum ResidentValue {
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
+    #[cfg(test)]
+    pub(crate) fn pause_next_retrieval_append_for_test(
+        &self,
+    ) -> (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>) {
+        let entered = Arc::new(tokio::sync::Notify::new());
+        let release = Arc::new(tokio::sync::Notify::new());
+        let mut slot = self
+            .retrieval_post_append_pause
+            .lock()
+            .expect("test pause lock");
+        assert!(slot.is_none(), "one original owner pause at a time");
+        *slot = Some(RetrievalPostAppendPause {
+            entered: Arc::clone(&entered),
+            release: Arc::clone(&release),
+        });
+        (entered, release)
+    }
+
     fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
         if self.agent_id != identity.agent_id || self.spawn_generation != identity.spawn_generation
         {
@@ -163,23 +198,34 @@ impl SharedTerminalRuntimeOwnerV1 {
                 return Ok(());
             };
             self.prune_models();
-            let result = match state.automation_admission_ready() {
-                Ok(true) if !cancellation.is_cancelled() => {
-                    self.execute(command.request, &state, &cancellation).await
-                }
-                Ok(_) => {
-                    self.models.clear();
-                    Err(SharedTerminalRuntimeErrorV1::NotReady)
-                }
-                Err(error) => {
-                    self.models.clear();
-                    Err(error.into())
+            // This new message only reconciles immutable original owners.
+            // Every existing message and Resume keep the original admission gate.
+            let historical_only = matches!(
+                &command.request,
+                SharedTerminalRuntimeRequestV1::ReconcileCanonicalProviderOutput { .. },
+            );
+            let result = if historical_only {
+                self.execute(command.request, &state, &cancellation).await
+            } else {
+                match state.automation_admission_ready() {
+                    Ok(true) if !cancellation.is_cancelled() => {
+                        self.execute(command.request, &state, &cancellation).await
+                    }
+                    Ok(_) => {
+                        self.models.clear();
+                        Err(SharedTerminalRuntimeErrorV1::NotReady)
+                    }
+                    Err(error) => {
+                        self.models.clear();
+                        Err(error.into())
+                    }
                 }
             };
             let result = match result {
                 Ok(reply) => {
-                    if matches!(state.automation_admission_ready(), Ok(true))
-                        && !cancellation.is_cancelled()
+                    if historical_only
+                        || (matches!(state.automation_admission_ready(), Ok(true))
+                            && !cancellation.is_cancelled())
                     {
                         Ok(reply)
                     } else {
@@ -198,9 +244,22 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            SharedTerminalRuntimeReplyV1::CanonicalProviderOutputRecovery(
+                                value,
+                            ) => match *value {
+                                CanonicalProviderOutputRecoveryV1::Historical {
+                                    receipt, ..
+                                } => Some(SharedTerminalRuntimeRecoveryV1::HistoricalAppend(
+                                    *receipt,
+                                )),
+                                _ => None,
+                            },
+                            SharedTerminalRuntimeReplyV1::CanonicalProviderOutputPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
+                            | SharedTerminalRuntimeReplyV1::RetrievalDataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
@@ -247,16 +306,69 @@ impl SharedTerminalRuntimeOwnerV1 {
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
-            learning
-                .with_writer(|writer| {
-                    Self::require_admission(state, cancellation)
-                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
-                    // Waiting for the shared synchronous owner cannot extend a lease.
-                    candidate.revalidate_ledger(writer, clock.now()?)
-                })
-                .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+            Self::revalidate_candidate_from_owners(&learning, state, cancellation, candidate, clock)
         };
         Ok(match request {
+            Request::PrepareCanonicalProviderOutput {
+                policy_id,
+                run_id,
+                host_attempt_id,
+                decision,
+            } => Reply::CanonicalProviderOutputPrepared(Box::new(
+                self.prepare_canonical_provider_output(
+                    policy_id,
+                    run_id,
+                    host_attempt_id,
+                    *decision,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::CommitCanonicalProviderOutput { prepared, signed } => Reply::Append(Box::new(
+                self.commit_canonical_provider_output(*prepared, *signed, state, cancellation)
+                    .await?,
+            )),
+            Request::PersistCanonicalProviderOutput { prepared, signed } => {
+                Reply::CanonicalProviderOutputPrepared(Box::new(
+                    self.persist_canonical_provider_output(*prepared, *signed, state, cancellation)
+                        .await?,
+                ))
+            }
+            Request::ReconcileCanonicalProviderOutput {
+                run_id,
+                host_attempt_id,
+            } => Reply::CanonicalProviderOutputRecovery(Box::new(
+                self.reconcile_canonical_provider_output(run_id, host_attempt_id, state)
+                    .await?,
+            )),
+            Request::ResumeCanonicalProviderOutput {
+                run_id,
+                host_attempt_id,
+            } => Reply::Append(Box::new(
+                self.resume_canonical_provider_output(run_id, host_attempt_id, state, cancellation)
+                    .await?,
+            )),
+            Request::PrepareNativeRetrievalTerminal {
+                policy_id,
+                observation,
+                decision,
+                retrieval,
+            } => Reply::NativeRetrievalTerminalPrepared(Box::new(
+                self.prepare_native_retrieval_terminal(
+                    policy_id,
+                    *observation,
+                    *decision,
+                    *retrieval,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::CommitNativeRetrievalTerminal { prepared, signed } => Reply::Append(Box::new(
+                self.commit_native_retrieval_terminal(*prepared, *signed, state, cancellation)
+                    .await?,
+            )),
             Request::PrepareNativeTerminal {
                 policy_id,
                 observation,
@@ -352,6 +464,51 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::HistoricalAppend(receipt.map(Box::new))
             }
+            Request::FreezeRetrieval { plan, evidence } => Reply::RetrievalDataset(Box::new(
+                self.freeze_retrieval_dataset(plan, *evidence, state, cancellation)?,
+            )),
+            Request::RestoreRetrieval { policy_id, history } => Reply::RetrievalDataset(Box::new(
+                self.restore_retrieval_dataset(policy_id, *history, state, cancellation)
+                    .await?,
+            )),
+            Request::RestoreRetrievalPublication { policy_id, history } => {
+                Reply::Publication(Box::new(
+                    self.restore_retrieval_publication(policy_id, *history, state, cancellation)
+                        .await?,
+                ))
+            }
+            Request::TrainRetrievalBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => Reply::Candidate(Box::new(
+                self.train_retrieval_bound(
+                    policy_id,
+                    *dataset,
+                    profile,
+                    source_bindings,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::TrainRetrievalSupportedBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => Reply::Candidate(Box::new(
+                self.train_retrieval_supported_bound(
+                    policy_id,
+                    *dataset,
+                    profile,
+                    source_bindings,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
@@ -394,6 +551,30 @@ impl SharedTerminalRuntimeOwnerV1 {
                     Self::require_admission(state, cancellation)
                         .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
                     AgentdSharedReplayHostV1::fit_bound_from_source(
+                        source,
+                        writer,
+                        &dataset,
+                        profile,
+                        source_bindings,
+                        clock.now()?,
+                    )
+                })??;
+                self.replay
+                    .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+                    .await?;
+                Reply::Candidate(Box::new(candidate))
+            }
+            Request::TrainSupportedBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => {
+                let source = self.replay.read_source(&policy_id).await?;
+                let candidate = learning.with_writer(|writer| {
+                    Self::require_admission(state, cancellation)
+                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    AgentdSharedReplayHostV1::fit_supported_bound_from_source(
                         source,
                         writer,
                         &dataset,

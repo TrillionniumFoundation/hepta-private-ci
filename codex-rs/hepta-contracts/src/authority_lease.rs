@@ -26,6 +26,17 @@ use std::path::Path;
 use std::sync::Arc;
 use std::sync::Mutex;
 
+#[path = "authority_lease_snapshot.rs"]
+mod snapshot;
+
+pub use snapshot::AuthorityLeaseSnapshotV1;
+
+#[path = "authority_lease_scope.rs"]
+mod scope;
+
+pub use scope::AuthorityLeaseScopeSnapshotV1;
+pub use scope::AuthorityLeaseScopeV1;
+
 #[cfg(windows)]
 #[path = "authority_lease_windows.rs"]
 mod windows;
@@ -1739,3 +1750,7 @@ mod tests {
 #[cfg(all(test, any(unix, windows)))]
 #[path = "authority_lease_entry_clock_tests.rs"]
 mod entry_clock_tests;
+
+#[cfg(all(test, any(unix, windows)))]
+#[path = "authority_lease_snapshot_tests.rs"]
+mod snapshot_tests;

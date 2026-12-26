@@ -25,8 +25,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Construct exact contract merge
+        if: github.event_name == 'pull_request'
+        id: synthetic
+        uses: ./.github/actions/hepta-synthetic-merge
+        with:
+          base-sha: ${{ github.event.pull_request.base.sha }}
+          source-sha: ${{ github.event.pull_request.head.sha }}
+          pr-number: ${{ github.event.pull_request.number }}
+          author-name: Hepta Contract CI
+          author-email: hepta-contract-ci@users.noreply.github.com
+          message: Synthetic contract merge
       - name: Validate branch policy
         shell: bash
         run: |
@@ -64,10 +76,11 @@ jobs:
       - name: Validate canonical contract and readiness documents
         env:
           VERIFICATION_PROFILE: ${{ inputs.profile }}
+          EXPECTED_SHA: ${{ steps.synthetic.outputs.sha || github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           git diff --check
           git diff --quiet
           git diff --cached --quiet
@@ -78,5 +91,5 @@ jobs:
           # Includes module, algorithm, readiness, CNS and HNMF checks.
           # Historical source evidence is revalidated only by qualification.
           python3 scripts/hepta-docs.py verify --profile "$VERIFICATION_PROFILE"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"

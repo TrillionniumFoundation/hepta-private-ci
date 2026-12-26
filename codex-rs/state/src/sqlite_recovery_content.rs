@@ -9,7 +9,6 @@ use super::RetainedOptionalObject;
 use super::SqliteRecoveryError;
 use sha2::Digest;
 use sha2::Sha256;
-use std::os::unix::fs::FileExt;
 
 pub(super) const MAX_FILE_BYTES: u64 = 128 * 1024 * 1024;
 // This includes database, WAL, SHM and journal. The image-copy aggregate below
@@ -77,8 +76,7 @@ impl RetainedObject {
         let mut offset = 0_u64;
         while offset < self.snapshot.length {
             let count = (self.snapshot.length - offset).min(READ_CHUNK_BYTES as u64) as usize;
-            self.descriptor
-                .read_exact_at(&mut buffer[..count], offset)
+            self.read_exact_at(&mut buffer[..count], offset)
                 .map_err(super::indeterminate)?;
             digest.update(&buffer[..count]);
             offset += count as u64;

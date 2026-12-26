@@ -1,0 +1,142 @@
+//! Typed retained-expression oracle. It never loads a candidate native library.
+
+use std::io;
+use std::io::Read;
+use std::io::Write;
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
+
+#[path = "original_error.rs"]
+mod error;
+#[path = "original_model.rs"]
+mod model;
+#[path = "original_expression.rs"]
+mod original_expression;
+
+pub use error::LedgerError;
+pub use model::*;
+
+/// Same field types as the retained original ledger's private prepared record.
+pub(crate) struct PreparedAppend {
+    pub(crate) record: LedgerRecord,
+    pub(crate) disposition: AppendDisposition,
+}
+
+const INVALID: u64 = u32::MAX as u64;
+const SHORT: u64 = u32::MAX as u64 - 1;
+
+fn word(bytes: &[u8], offset: usize) -> u64 {
+    u64::from_le_bytes(bytes[offset..offset + 8].try_into().expect("admitted word"))
+}
+
+fn digest(bytes: &[u8], offset: usize) -> Digest32 {
+    Digest32::from_array(bytes[offset..offset + 32].try_into().expect("admitted digest"))
+}
+
+// This is the new wire admission, separate from the retained old Rust decisions.
+fn canonical(operation: u64, source: &[u8], control: &[u8]) -> bool {
+    if control.len() != 32
+        || word(control, 0) != 1
+        || word(control, 8) != operation
+        || word(control, 16) != 0
+        || word(control, 24) != 0
+    {
+        return false;
+    }
+    match operation {
+        0 => {
+            source.len() == 96
+                && word(source, 8) == 1_000_000
+                && word(source, 16) <= 1
+                && (word(source, 16) != 0
+                    || (word(source, 24) == 0 && source[64..96].iter().all(|byte| *byte == 0)))
+        }
+        1 => {
+            source.len() == 88
+                && word(source, 0) <= 1
+                && word(source, 16) != 0
+                && (word(source, 0) == 1 || word(source, 8) != u64::MAX)
+                && (word(source, 8) != 0 || source[24..56].iter().all(|byte| *byte == 0))
+        }
+        _ => false,
+    }
+}
+
+fn original(operation: u64, source: &[u8]) -> Result<u64, LedgerError> {
+    let count_offset = if operation == 0 { 0 } else { 8 };
+    let count = usize::try_from(word(source, count_offset)).expect("64-bit qualification host");
+    if operation == 0 {
+        let record_id = StableId::new("append-oracle").expect("fixed original identity");
+        let existing = if word(source, 16) == 0 {
+            None
+        } else {
+            Some((
+                digest(source, 64),
+                usize::try_from(word(source, 24)).expect("64-bit qualification position"),
+            ))
+        };
+        original_expression::prepare(count, &record_id, digest(source, 32), existing.as_ref())
+            .map(|fresh| if fresh { 0 } else { 1 })
+    } else {
+        let disposition = if word(source, 0) == 0 {
+            AppendDisposition::Appended
+        } else {
+            AppendDisposition::IdempotentReplay
+        };
+        original_expression::apply(
+            count,
+            disposition,
+            word(source, 16),
+            digest(source, 24),
+            digest(source, 56),
+        )
+        .map(|append| if append { 0 } else { 1 })
+    }
+}
+
+fn main() -> io::Result<()> {
+    assert_eq!(usize::BITS, 64, "the raw context domain requires a 64-bit original fixture");
+    assert_eq!(std::env::args().skip(1).collect::<Vec<_>>(), ["--batch"]);
+    let mut input = io::stdin().lock();
+    let mut output = io::stdout().lock();
+    loop {
+        let mut header = [0_u8; 32];
+        match input.read(&mut header[..1])? {
+            0 => break,
+            1 => input.read_exact(&mut header[1..])?,
+            _ => unreachable!("one-byte read"),
+        }
+        let operation = word(&header, 0);
+        let source_len = usize::try_from(word(&header, 8)).expect("bounded source length");
+        let control_len = usize::try_from(word(&header, 16)).expect("bounded control length");
+        let capacity = usize::try_from(word(&header, 24)).expect("bounded output length");
+        if source_len > 1024 || control_len > 128 || capacity > 128 {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "oracle fixture frame bound"));
+        }
+        let mut source = vec![0; source_len];
+        let mut control = vec![0; control_len];
+        input.read_exact(&mut source)?;
+        input.read_exact(&mut control)?;
+        let mut bytes = vec![0xa5; capacity];
+        let returned = if !canonical(operation, &source, &control) {
+            INVALID
+        } else if capacity < 8 {
+            SHORT
+        } else {
+            let decision = match original(operation, &source) {
+                Ok(value) => value,
+                Err(LedgerError::IdentityConflict(_)) if operation == 0 => 2,
+                Err(LedgerError::InternalInvariant) => 3,
+                Err(LedgerError::RecordLimitExceeded) if operation == 0 => 4,
+                Err(error) => panic!("unprojected original decision: {error:?}"),
+            };
+            bytes[..8].copy_from_slice(&decision.to_le_bytes());
+            8
+        };
+        output.write_all(&returned.to_le_bytes())?;
+        output.write_all(&(bytes.len() as u64).to_le_bytes())?;
+        output.write_all(&bytes)?;
+    }
+    output.flush()
+}

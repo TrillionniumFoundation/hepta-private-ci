@@ -1,4 +1,5 @@
 use crate::auth::SharedAuthProvider;
+use crate::dispatch_metadata::RequestDispatchGuard;
 use crate::dispatch_metadata::RequestDispatchMetadata;
 use crate::error::ApiError;
 use crate::provider::Provider;
@@ -22,6 +23,7 @@ pub(crate) struct EndpointSession<T: HttpTransport> {
     provider: Provider,
     auth: SharedAuthProvider,
     request_telemetry: Option<Arc<dyn RequestTelemetry>>,
+    dispatch_guard: Option<Arc<dyn RequestDispatchGuard>>,
 }
 
 impl<T: HttpTransport> EndpointSession<T> {
@@ -31,6 +33,7 @@ impl<T: HttpTransport> EndpointSession<T> {
             provider,
             auth,
             request_telemetry: None,
+            dispatch_guard: None,
         }
     }
 
@@ -39,6 +42,11 @@ impl<T: HttpTransport> EndpointSession<T> {
         request: Option<Arc<dyn RequestTelemetry>>,
     ) -> Self {
         self.request_telemetry = request;
+        self
+    }
+
+    pub(crate) fn with_dispatch_guard(mut self, guard: Arc<dyn RequestDispatchGuard>) -> Self {
+        self.dispatch_guard = Some(guard);
         self
     }
 
@@ -158,12 +166,18 @@ impl<T: HttpTransport> EndpointSession<T> {
                 let auth = self.auth.clone();
                 let transport = &self.transport;
                 let dispatch_metadata = dispatch_metadata.clone();
+                let dispatch_guard = self.dispatch_guard.clone();
                 async move {
                     let req = auth.apply_auth(req).await.map_err(TransportError::from)?;
-                    if let Some(dispatch_metadata) = dispatch_metadata {
+                    if let Some(dispatch_metadata) = dispatch_metadata.as_ref() {
                         dispatch_metadata
                             .validate_headers(&req.headers)
                             .map_err(TransportError::Build)?;
+                    }
+                    if let Some(guard) = dispatch_guard {
+                        guard.revalidate().map_err(TransportError::Build)?;
+                    }
+                    if let Some(dispatch_metadata) = dispatch_metadata {
                         dispatch_metadata.mark_transport_invoked();
                     }
                     transport.execute(req).await
@@ -266,12 +280,18 @@ impl<T: HttpTransport> EndpointSession<T> {
                 let auth = self.auth.clone();
                 let transport = &self.transport;
                 let dispatch_metadata = dispatch_metadata.clone();
+                let dispatch_guard = self.dispatch_guard.clone();
                 async move {
                     let req = auth.apply_auth(req).await.map_err(TransportError::from)?;
-                    if let Some(dispatch_metadata) = dispatch_metadata {
+                    if let Some(dispatch_metadata) = dispatch_metadata.as_ref() {
                         dispatch_metadata
                             .validate_headers(&req.headers)
                             .map_err(TransportError::Build)?;
+                    }
+                    if let Some(guard) = dispatch_guard {
+                        guard.revalidate().map_err(TransportError::Build)?;
+                    }
+                    if let Some(dispatch_metadata) = dispatch_metadata {
                         dispatch_metadata.mark_transport_invoked();
                     }
                     transport.stream(req).await

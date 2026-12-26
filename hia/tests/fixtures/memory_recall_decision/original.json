@@ -1,0 +1,22 @@
+{
+  "schema": "codex.hia.memory-recall-original.v1",
+  "revision": "8e6586e90a630327085d4e61d2401959bfe8b863",
+  "tree": "70054399dce269c2b9b87f0b8f25ca39960db61c",
+  "files": [
+    {
+      "path": "codex-rs/hepta-memory/src/recall.rs",
+      "fixture": "hia/tests/fixtures/memory_recall_decision/recall.rs.txt",
+      "git_blob": "542fbfcd48870922471c52cf0081f3d958cb9ba8",
+      "sha256": "325d2c32764b20f85b4c939df07028f4ae4479c0f399511b0447751ff5eef2ed",
+      "bytes": 47494
+    },
+    {
+      "path": "codex-rs/hepta-contracts/src/memory.rs",
+      "fixture": "hia/tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+      "git_blob": "66dc7d0200e6708b080e67cb21c3d29988b595c1",
+      "sha256": "45162ae4d2dae44981cc2f4d36ab5477d02914247d048aa8d29030fda4067ec3",
+      "bytes": 30083
+    }
+  ],
+  "scope": "Exact original shadow_recall and its RecallLimits, RecallScorePpm and RankedMemoryRef semantics. Raw decision oracle must retain the original integer scoring and complete sorted selection loop; typed consumer oracle must retain all original preflight, filtering, Unicode tokenization and observation hashing."
+}

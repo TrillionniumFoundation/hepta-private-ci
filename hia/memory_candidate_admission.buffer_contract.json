@@ -1,0 +1,56 @@
+{
+  "schema": "codex.hia.memory-candidate-admission-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_candidate_admission",
+  "compiler_pin": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "source_bytes": 6063,
+  "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7",
+  "input": {
+    "version": 1,
+    "header_bytes": 32,
+    "row_bytes": 16,
+    "max_count": 512,
+    "header": [
+      "version",
+      "count",
+      "minimum_total_score_i64_bits",
+      "maximum_ood_u64"
+    ],
+    "row": [
+      "weighted_score_i64_bits",
+      "maximum_ood_u64"
+    ],
+    "exact_extent": true,
+    "full_scalar_domains": true
+  },
+  "output": {
+    "header_bytes": 32,
+    "row_bytes": 8,
+    "header": [
+      "version=1",
+      "count",
+      "score_admitted_count",
+      "risk_admitted_count"
+    ],
+    "row": "0=below score floor, 1=score admitted but OOD rejected, 3=both admitted",
+    "preserves_input_order": true,
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "required_bytes": 0,
+    "complete_buffer_unchanged": true
+  },
+  "returns": {
+    "success": "32 + 8*count",
+    "4294967295": "invalid complete frame, no writes",
+    "4294967294": "valid frame but insufficient output, no writes"
+  },
+  "predicate_order": [
+    "score >= floor using signed i64 order",
+    "OOD <= limit using unsigned u64 order, only for score-admitted population"
+  ],
+  "signed_representation": "XOR sign bit then unsigned comparison; preserves every two's-complement i64 boundary",
+  "owner_boundary": "No sorting, arithmetic score generation, identity, tabular state, graph settling, channel counting, writer, clock, or fallback. Existing owners retain these operations.",
+  "current74_registered": false,
+  "whole_product_qualified": false
+}

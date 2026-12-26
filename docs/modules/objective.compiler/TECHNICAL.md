@@ -113,6 +113,26 @@ Every producer validates output before publication and binds semantic fields int
 
 `ObjectiveFunction` has two deliberately separate identities. `ObjectiveFunction::semantic_digest` is the compact owner-native compiler identity used by `RunStartSnapshotV1.objectiveDigest`; `encode_objective_function_v1` materializes the registered canonical JSON `ObjectiveFunctionV1` and computes a separate protocol-wire digest. The durable run-start v2 record binds both byte strings and both digests, and Agentd refuses legacy records without canonical protocol identity at final use. Tests cover exact canonical round trips, unknown/non-canonical JSON, native/protocol digest separation, maximum bounds and durable revalidation. Error mapping preserves rejected, unavailable, timed out, indeterminate, quarantined and terminally failed outcomes.
 
+### HIA UTC parsing boundary
+
+With `hia-native` enabled, Objective admission delegates its existing UTC-to-microsecond
+conversion to `hia/objective_timestamp.hepta` through the checked borrowed-buffer
+bridge. The kernel preserves the original Gregorian range from 1970 through 9999,
+epoch zero, exact six-place microsecond scaling, and optional fractions of one to
+six digits. Calendar and clock rejection remains distinct from a native boundary
+failure. The two parsing calls retain their original order relative to observation
+freshness and deadline admission. A native boundary failure returns `OBJ-E010`;
+it does not execute the Rust parser as a fallback.
+
+The parser is a pure implementation slice. Structural admission, the remaining
+Objective compiler, run-start journal ownership and deployment activation keep their
+existing boundaries. The original Rust implementation remains the default-mode
+implementation and the frozen differential reference while the native feature is
+qualified. Current-source qualification includes the full Objective and Intelligence
+packages in both feature modes, the original ignored qualification fixture, raw ABI
+boundary tests and the real destination-journal rejection regression. A source map
+or isolated raw pass does not establish those results.
+
 ## 6. Data authority, persistence and migrations
 
 Owned authoritative or rebuildable domains:

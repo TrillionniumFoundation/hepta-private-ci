@@ -1,0 +1,52 @@
+{
+  "schema": "codex.hia.neuron-tick-input-buffer-contract.v1",
+  "source_bytes": 7486,
+  "source_sha256": "7803039a5ccf1d38994e3b1414860dbd2b5d465fc70e1d1f28d3bd0e7fea07c0",
+  "semantic_reference": {
+    "revision": "818aee4efeea5acbdf187454897d24e2577e218b",
+    "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+    "git_blob": "b9bfc9f1836b55df43cb84f65731dfda58a1769c"
+  },
+  "request": {
+    "bytes": 4160,
+    "encoding": "little-endian u64 header followed by 512 i64 bit patterns",
+    "header": [
+      "schema=1",
+      "sequence",
+      "time",
+      "count",
+      "checkpoint_zero",
+      "objective_zero",
+      "ndu_zero",
+      "modulator_zero"
+    ],
+    "boolean_words": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "feature_count": "Exact original length. Counts over 512 are semantic InvalidInput; no vector values are read for those counts.",
+    "unused_vector_words": "Ignored, matching a Vec with exactly feature_count elements; adapter zero fills unused slots."
+  },
+  "workspace": {
+    "bytes": 0
+  },
+  "reply": {
+    "bytes": 96,
+    "words": [
+      "schema=1",
+      "status=0 valid predicate, 1 InvalidInput",
+      "echo request words 1..7",
+      "three zero reserved words"
+    ]
+  },
+  "returns": {
+    "96": "reply written",
+    "4294967295": "shape, schema, boolean or workspace refusal; no output write",
+    "4294967294": "valid frame with short output; no output write"
+  },
+  "error_priority": "Frame refusal before output capacity. Original InvalidInput predicate before unchanged canonical feature-digest comparison in the typed consumer.",
+  "host_boundary": "Rust encodes existing digest zero predicates and computes the unchanged canonical feature digest after the HIA predicate passes. No journal, witness, grant or daemon activation is added.",
+  "platform_qualification": "unexecuted source candidate"
+}

@@ -1,6 +1,7 @@
 """Exercise scoped formatting with the host's real rustfmt and Cargo tools."""
 
 import importlib.util
+import json
 from pathlib import Path
 import os
 import subprocess
@@ -131,6 +132,276 @@ class RealRustfmtTests(unittest.TestCase):
                 sum(2 * len(os.fsencode(arg)) + 3 for arg in args), 16000
             )
         self.assertEqual(self.sources(), before)
+
+    def retained_lookup_references(self):
+        relative = Path("hia/tests/fixtures/tabular_grid_lookup")
+        original = Path(__file__).resolve().parents[1] / relative
+        destination = self.root / relative
+        destination.mkdir(parents=True)
+        manifest = original / "original-reference.json"
+        document = json.loads(manifest.read_bytes())
+        (destination / manifest.name).write_bytes(manifest.read_bytes())
+        paths = []
+        for row in document["files"]:
+            if Path(row["path"]).suffix == ".rs":
+                source = original / row["path"]
+                target = destination / row["path"]
+                target.write_bytes(source.read_bytes())
+                paths.append(target)
+        self.assertEqual(len(paths), 4)
+        return destination / manifest.name, paths
+
+    def test_retained_oracles_stay_exact_while_product_and_neighbor_are_formatted(self):
+        _, references = self.retained_lookup_references()
+        before = {path: path.read_bytes() for path in references}
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        neighbor = references[0].with_name("current_product.rs")
+        neighbor.write_bytes(b"pub fn neighbor( ) {}\n")
+        paths = [*references, product, neighbor]
+
+        group = self.group(paths, check=False)
+        self.assertEqual(
+            [command.args[-1] for command in group.commands],
+            sorted([str(product), str(neighbor)]),
+        )
+        result, _ = self.run_group(group)
+
+        self.assertEqual(result.returncode, 0, result.output)
+        self.assertEqual({path: path.read_bytes() for path in references}, before)
+        self.assertEqual(product.read_bytes(), b"pub fn product() {}\n")
+        self.assertEqual(neighbor.read_bytes(), b"pub fn neighbor() {}\n")
+        checked, _ = self.run_group(self.group(paths, check=True))
+        self.assertEqual(checked.returncode, 0, checked.output)
+        self.assertEqual({path: path.read_bytes() for path in references}, before)
+
+    def test_retained_oracle_drift_is_rejected_before_product_formatting(self):
+        _, references = self.retained_lookup_references()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        product_before = product.read_bytes()
+        for reference in references:
+            original = reference.read_bytes()
+            changed = bytes([original[0] ^ 1]) + original[1:]
+            for data in (changed, original + b"\n"):
+                reference.write_bytes(data)
+                for check in (False, True):
+                    with self.subTest(
+                        reference=reference.name, check=check, size=len(data)
+                    ):
+                        with self.assertRaisesRegex(
+                            ValueError, "retained Rust reference drift"
+                        ):
+                            self.group([product, reference], check=check)
+                        self.assertEqual(product.read_bytes(), product_before)
+                        self.assertEqual(reference.read_bytes(), data)
+            reference.write_bytes(original)
+
+    def test_retained_manifest_does_not_allow_new_rust_exemptions_or_missing_pins(self):
+        manifest, references = self.retained_lookup_references()
+        original = manifest.read_bytes()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        document = json.loads(original)
+        rust_row = next(row for row in document["files"] if row["path"].endswith(".rs"))
+        for kind in ("missing", "duplicate", "extra", "schema", "missing_manifest"):
+            with self.subTest(kind=kind):
+                changed = json.loads(original)
+                if kind == "missing":
+                    changed["files"].remove(rust_row)
+                elif kind == "duplicate":
+                    changed["files"].append(rust_row)
+                elif kind == "extra":
+                    changed["files"].append(
+                        {"path": "current_product.rs", "bytes": 0, "sha256": ""}
+                    )
+                elif kind == "schema":
+                    changed["schema"] = "unrecognized"
+                if kind == "missing_manifest":
+                    manifest.unlink()
+                else:
+                    manifest.write_text(json.dumps(changed), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "retained Rust reference"):
+                    self.group([product, *references], check=False)
+                self.assertEqual(product.read_bytes(), b"pub fn product( ) {}\n")
+                manifest.write_bytes(original)
+
+    def test_configuration_expansion_preserves_only_manifest_pinned_oracles(self):
+        _, references = self.retained_lookup_references()
+        before = {path: path.read_bytes() for path in references}
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        (self.root / "rustfmt.toml").write_text("max_width=100\n", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+
+        (group,) = FMT.scoped_formatter_groups(["rustfmt.toml"], check=False)
+        self.assertEqual(
+            [command.args[-1] for command in group.commands], [str(product)]
+        )
+        result, _ = self.run_group(group)
+
+        self.assertEqual(result.returncode, 0, result.output)
+        self.assertEqual(product.read_bytes(), b"pub fn product() {}\n")
+        self.assertEqual({path: path.read_bytes() for path in references}, before)
+
+    def retained_intuition_references(self):
+        relative = Path("hia/tests/fixtures/intuition_calibrated")
+        repository = Path(__file__).resolve().parents[1]
+        destination = self.root / relative
+        destination.mkdir(parents=True)
+        original = repository / relative / "manifest.json"
+        manifest = destination / original.name
+        manifest.write_bytes(original.read_bytes())
+        document = json.loads(original.read_bytes())
+        paths = []
+        for row in document["files"].values():
+            source = repository / row["path"]
+            target = self.root / row["path"]
+            target.write_bytes(source.read_bytes())
+            paths.append(target)
+        self.assertEqual(len(paths), 6)
+        framing = destination / "framing.rs"
+        framing.write_bytes((repository / relative / framing.name).read_bytes())
+        return manifest, paths, framing
+
+    def test_retained_intuition_oracles_leave_framing_and_neighbor_in_scope(self):
+        _, references, framing = self.retained_intuition_references()
+        before = {path: path.read_bytes() for path in references}
+        framing.write_bytes(framing.read_bytes() + b"\npub fn format_boundary( ) {}\n")
+        framing_before = framing.read_bytes()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        neighbor = framing.with_name("current_product.rs")
+        neighbor.write_bytes(b"pub fn neighbor( ) {}\n")
+        paths = [*references, framing, product, neighbor]
+
+        group = self.group(paths, check=False)
+        self.assertEqual(
+            [command.args[-1] for command in group.commands],
+            sorted([str(framing), str(product), str(neighbor)]),
+        )
+        result, _ = self.run_group(group)
+
+        self.assertEqual(result.returncode, 0, result.output)
+        self.assertEqual({path: path.read_bytes() for path in references}, before)
+        self.assertNotEqual(framing.read_bytes(), framing_before)
+        self.assertIn(b"pub fn format_boundary() {}", framing.read_bytes())
+        self.assertEqual(product.read_bytes(), b"pub fn product() {}\n")
+        self.assertEqual(neighbor.read_bytes(), b"pub fn neighbor() {}\n")
+        checked, _ = self.run_group(self.group(paths, check=True))
+        self.assertEqual(checked.returncode, 0, checked.output)
+        self.assertEqual({path: path.read_bytes() for path in references}, before)
+
+    def test_retained_intuition_source_drift_is_rejected_before_formatting(self):
+        _, references, _ = self.retained_intuition_references()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        product_before = product.read_bytes()
+        for reference in references:
+            original = reference.read_bytes()
+            changed = bytes([original[0] ^ 1]) + original[1:]
+            for data in (changed, original + b"\n"):
+                reference.write_bytes(data)
+                for check in (False, True):
+                    with self.subTest(
+                        reference=reference.name, check=check, size=len(data)
+                    ):
+                        with self.assertRaisesRegex(
+                            ValueError, "retained Intuition Rust reference drift"
+                        ):
+                            self.group([product, reference], check=check)
+                        self.assertEqual(product.read_bytes(), product_before)
+                        self.assertEqual(reference.read_bytes(), data)
+            reference.write_bytes(original)
+
+    def test_retained_intuition_manifest_requires_exact_original_pins(self):
+        manifest, references, framing = self.retained_intuition_references()
+        original = manifest.read_bytes()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        before = {path: path.read_bytes() for path in [*references, framing, product]}
+        kinds = (
+            "missing",
+            "unknown",
+            "schema",
+            "revision",
+            "files_type",
+            "row_type",
+            "path",
+            "original_path",
+            "bytes",
+            "bytes_bool",
+            "sha256",
+            "git_blob",
+            "missing_sha256",
+            "missing_git_blob",
+            "missing_manifest",
+        )
+        for kind in kinds:
+            with self.subTest(kind=kind):
+                changed = json.loads(original)
+                row = changed["files"]["calibrated"]
+                if kind == "missing":
+                    del changed["files"]["calibrated"]
+                elif kind == "unknown":
+                    changed["files"]["framing"] = changed["framing"]
+                elif kind in ("schema", "revision"):
+                    changed[kind] = "unrecognized"
+                elif kind == "files_type":
+                    changed["files"] = list(changed["files"].values())
+                elif kind == "row_type":
+                    changed["files"]["calibrated"] = None
+                elif kind == "path":
+                    row["path"] = framing.relative_to(self.root).as_posix()
+                elif kind == "original_path":
+                    row["original_path"] = "codex-rs/current_product.rs"
+                elif kind == "bytes":
+                    row["bytes"] += 1
+                elif kind == "bytes_bool":
+                    row["bytes"] = True
+                elif kind in ("sha256", "git_blob"):
+                    row[kind] = "0" * len(row[kind])
+                elif kind.startswith("missing_") and kind != "missing_manifest":
+                    del row[kind.removeprefix("missing_")]
+                if kind == "missing_manifest":
+                    manifest.unlink()
+                else:
+                    manifest.write_text(json.dumps(changed), encoding="utf-8")
+                for check in (False, True):
+                    with self.assertRaisesRegex(
+                        ValueError, "retained Intuition Rust reference"
+                    ):
+                        self.group([product, *references, framing], check=check)
+                    self.assertEqual(
+                        {path: path.read_bytes() for path in before}, before
+                    )
+                manifest.write_bytes(original)
+
+    def test_retained_intuition_missing_unselected_original_is_rejected(self):
+        _, references, _ = self.retained_intuition_references()
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        missing = references[-1]
+        missing.unlink()
+        for check in (False, True):
+            with self.assertRaisesRegex(
+                ValueError, "cannot read retained Intuition Rust reference"
+            ):
+                self.group([product, references[0]], check=check)
+            self.assertEqual(product.read_bytes(), b"pub fn product( ) {}\n")
+            self.assertFalse(missing.exists())
+
+    def test_configuration_expansion_keeps_intuition_authored_rust_selected(self):
+        _, references, framing = self.retained_intuition_references()
+        before = {path: path.read_bytes() for path in references}
+        product = self.write("current.rs", "pub fn product( ) {}\n")
+        (self.root / "rustfmt.toml").write_text("max_width=100\n", encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+
+        (group,) = FMT.scoped_formatter_groups(["rustfmt.toml"], check=False)
+        self.assertEqual(
+            [command.args[-1] for command in group.commands],
+            sorted([str(product), str(framing)]),
+        )
+        result, _ = self.run_group(group)
+
+        self.assertEqual(result.returncode, 0, result.output)
+        self.assertEqual(product.read_bytes(), b"pub fn product() {}\n")
+        self.assertEqual({path: path.read_bytes() for path in references}, before)
 
     def test_full_rust_group_keeps_one_real_cargo_fmt_invocation(self):
         workspace = self.root / "codex-rs"

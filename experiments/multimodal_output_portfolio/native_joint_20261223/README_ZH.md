@@ -29,6 +29,19 @@
 just test --locked -p codex-hepta-bellman-operator
 ```
 
+## 大型证据恢复
+
+四个大型历史证据文件由仓库根目录下的
+[固定清单](../../../qualification/native-joint-20261223/EVIDENCE.json)和
+[恢复器](../../../qualification/native-joint-20261223/restore_evidence.py)保留来源、Git blob、
+完整字节数和 SHA-256。恢复器从提交
+`8ff72549f6972c29fa4466e1b77be918ad353b83` 读取原件，在仓库外的新目录中
+重建原路径，并同时保留四个原始读取器输入。ZIP 与 gzip 字节不重新打包，
+科学读取器和已记录结果保持原样。
+
+具体命令见[原始读取器的恢复与复核步骤](independent/README.md#restore-and-audit-the-archived-inputs)。
+恢复只物化固定证据；随机抽样、云执行状态和多模态质量的验证范围沿用原始记录。
+
 ## 本轮机制实验的观察
 
 实验固定四个 outcome/successor 原子、正风险 eta=1、STOP=-0.2。41 个 context 只改变联合配对概率，两个总体边际始终各半。每个样本量使用 2048 个独立训练流种子；所有学习方法读取相同训练 counts，已知真分布只用于 oracle 和动作选定后的解析评价。

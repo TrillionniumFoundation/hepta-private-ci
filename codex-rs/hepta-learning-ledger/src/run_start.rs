@@ -21,6 +21,9 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+#[path = "run_start_recovery.rs"]
+mod recovery;
+
 const MAGIC: &[u8; 8] = b"HEPTRS01";
 const HEADER: usize = 72;
 const FRAME_OVERHEAD: usize = 112;
@@ -274,44 +277,6 @@ impl DurableRunStartJournal {
         })
     }
 
-    /// Recover complete frames and, only after validating an optional external
-    /// acknowledgement anchor, truncate an incomplete unacknowledged tail.
-    pub fn recover(
-        file: File,
-        binding: Digest32,
-        max_records: usize,
-        recovery: RunStartRecovery,
-    ) -> Result<Self, RunStartStoreError> {
-        validate_domain(binding, max_records)?;
-        validate_recovery(recovery, max_records)?;
-        let mut file = LockedRunStartFile::acquire(file)?;
-        let (records, by_run, cursor, length) = replay_frames(&mut file.0, binding, max_records)?;
-        if let RunStartRecovery::Acknowledged(anchor) = recovery {
-            let record = records
-                .get((anchor.sequence - 1) as usize)
-                .ok_or(RunStartStoreError::AcknowledgedHistoryMissing)?;
-            if record.chain_digest != anchor.chain_digest {
-                return Err(RunStartStoreError::AnchorMismatch);
-            }
-        }
-        if cursor != length {
-            file.0
-                .set_len(cursor)
-                .map_err(|_| RunStartStoreError::Indeterminate)?;
-            file.0
-                .sync_all()
-                .map_err(|_| RunStartStoreError::Indeterminate)?;
-        }
-        Ok(Self {
-            file,
-            records,
-            by_run,
-            max_records,
-            durable_length: cursor,
-            poisoned: false,
-        })
-    }
-
     /// Append one immutable run-start publication. Reuse of `run_id` is
     /// idempotent only for identical canonical record bytes.
     pub fn append(
@@ -463,6 +428,31 @@ impl DurableRunStartJournal {
             .and_then(|index| self.records.get(*index))
             .and_then(|value| match &value.record {
                 StoredRunStartRecord::Run(record) => Some(record.as_ref()),
+                StoredRunStartRecord::Conflict(_) => None,
+            }))
+    }
+
+    /// Observe the immutable receipt for an existing successful publication.
+    /// This is a read: no append, predecessor mutation, new signature, or retry
+    /// authorization occurs. Its disposition therefore denotes existing data.
+    pub fn publication_receipt(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<RunStartAppendReceipt>, RunStartStoreError> {
+        if self.poisoned {
+            return Err(RunStartStoreError::Poisoned);
+        }
+        Ok(self
+            .by_run
+            .get(run_id)
+            .and_then(|index| self.records.get(*index))
+            .and_then(|value| match &value.record {
+                StoredRunStartRecord::Run(_) => Some(RunStartAppendReceipt {
+                    disposition: RunStartAppendDisposition::IdempotentReplay,
+                    sequence: value.sequence,
+                    record_digest: value.record_digest,
+                    chain_digest: value.chain_digest,
+                }),
                 StoredRunStartRecord::Conflict(_) => None,
             }))
     }

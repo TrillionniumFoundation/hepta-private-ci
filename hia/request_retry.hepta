@@ -1,0 +1,176 @@
+hia-asm.v1 hepta.hia.program.v8 codex_request_retry
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  required:usize = const() {"value":64}
+  exact:bool = compare.eq(size,required)
+  branch exact header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  p0:usize = const() {"value":0}
+  p1:usize = const() {"value":8}
+  p2:usize = const() {"value":16}
+  p3:usize = const() {"value":24}
+  p4:usize = const() {"value":32}
+  p5:usize = const() {"value":40}
+  p6:usize = const() {"value":48}
+  p7:usize = const() {"value":56}
+  version:u64 = call(h_source,p0) {"function":"read_word"}
+  flags:u64 = call(h_source,p1) {"function":"read_word"}
+  kind:u64 = call(h_source,p2) {"function":"read_word"}
+  status:u64 = call(h_source,p3) {"function":"read_word"}
+  attempt:u64 = call(h_source,p4) {"function":"read_word"}
+  maximum:u64 = call(h_source,p5) {"function":"read_word"}
+  reserved0:u64 = call(h_source,p6) {"function":"read_word"}
+  reserved1:u64 = call(h_source,p7) {"function":"read_word"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  five:u64 = const() {"value":5}
+  seven:u64 = const() {"value":7}
+  hundred:u64 = const() {"value":100}
+  status_limit:u64 = const() {"value":999}
+  version_ok:bool = compare.eq(version,one)
+  flags_ok:bool = compare.le(flags,seven)
+  kind_ok:bool = compare.le(kind,five)
+  reserved0_ok:bool = compare.eq(reserved0,zero)
+  reserved1_ok:bool = compare.eq(reserved1,zero)
+  is_http:bool = compare.eq(kind,zero)
+  status_lower:bool = compare.ge(status,hundred)
+  status_upper:bool = compare.le(status,status_limit)
+  http_status_ok:bool = bool.and(status_lower,status_upper)
+  no_status:bool = compare.eq(status,zero)
+  status_ok:bool = select(is_http,http_status_ok,no_status)
+  a:bool = bool.and(version_ok,flags_ok)
+  b:bool = bool.and(kind_ok,status_ok)
+  c:bool = bool.and(reserved0_ok,reserved1_ok)
+  ab:bool = bool.and(a,b)
+  valid:bool = bool.and(ab,c)
+  branch valid decide(h_source,h_output,flags,kind,status,attempt,maximum) invalid()
+block decide(d_source:readbuf,d_output:mutbuf,d_flags:u64,d_kind:u64,d_status:u64,d_attempt:u64,d_maximum:u64)
+  action:u64,next_attempt:u64 = call(d_flags,d_kind,d_status,d_attempt,d_maximum) {"function":"decision"}
+  available:usize = buffer.len(d_output)
+  required_output:usize = const() {"value":96}
+  enough:bool = compare.ge(available,required_output)
+  branch enough reply(d_source,d_output,action,next_attempt) short()
+block reply(r_source:readbuf,r_output:mutbuf,r_action:u64,r_next:u64)
+  r_reserved:u64 = const() {"value":0}
+  _ = call(r_source,r_output,r_action,r_next,r_reserved) {"function":"write_reply"}
+  written:u32 = const() {"value":96}
+  ret(written)
+block invalid()
+  rejected:u32 = const() {"value":4294967295}
+  ret(rejected)
+block short()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end
+fn decision(flags:u64,kind:u64,status:u64,attempt:u64,maximum:u64) -> (u64,u64) effects(trap) entry(entry)
+block entry(flags:u64,kind:u64,status:u64,attempt:u64,maximum:u64)
+  remaining:bool = compare.lt(attempt,maximum)
+  branch remaining eligible(flags,kind,status,attempt) stop()
+block eligible(e_flags:u64,e_kind:u64,e_status:u64,e_attempt:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  rate_limit:u64 = const() {"value":429}
+  server_lower:u64 = const() {"value":500}
+  server_upper:u64 = const() {"value":599}
+  retry429:u64 = bit.and(e_flags,one)
+  retry5xx:u64 = bit.and(e_flags,two)
+  retrytransport:u64 = bit.and(e_flags,four)
+  allow429:bool = compare.ne(retry429,zero)
+  allow5xx:bool = compare.ne(retry5xx,zero)
+  allowtransport:bool = compare.ne(retrytransport,zero)
+  status429:bool = compare.eq(e_status,rate_limit)
+  status5xxlower:bool = compare.ge(e_status,server_lower)
+  status5xxupper:bool = compare.le(e_status,server_upper)
+  status5xx:bool = bool.and(status5xxlower,status5xxupper)
+  accept429:bool = bool.and(allow429,status429)
+  accept5xx:bool = bool.and(allow5xx,status5xx)
+  http_status_accept:bool = bool.or(accept429,accept5xx)
+  is_http:bool = compare.eq(e_kind,zero)
+  http_accept:bool = bool.and(is_http,http_status_accept)
+  transport_lower:bool = compare.ge(e_kind,two)
+  transport_upper:bool = compare.le(e_kind,four)
+  is_transport:bool = bool.and(transport_lower,transport_upper)
+  transport_accept:bool = bool.and(is_transport,allowtransport)
+  retry:bool = bool.or(http_accept,transport_accept)
+  branch retry next(e_attempt) stop()
+block next(n_attempt:u64)
+  n_one:u64 = const() {"value":1}
+  n_next:u64 = int.add.checked(n_attempt,n_one)
+  ret(n_one,n_next)
+block stop()
+  s_zero:u64 = const() {"value":0}
+  ret(s_zero,s_zero)
+end
+fn write_reply(source:readbuf,output:mutbuf,action:u64,next_attempt:u64,reserved0:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,action:u64,next_attempt:u64,reserved0:u64)
+  first:usize = const() {"value":0}
+  jump copy(source,output,action,next_attempt,reserved0,first)
+block copy(copy_source:readbuf,copy_output:mutbuf,copy_action:u64,copy_next_attempt:u64,copy_reserved0:u64,copy_index:usize)
+  limit:usize = const() {"value":64}
+  more:bool = compare.lt(copy_index,limit)
+  branch more byte(copy_source,copy_output,copy_action,copy_next_attempt,copy_reserved0,copy_index) suffix(copy_output,copy_action,copy_next_attempt,copy_reserved0)
+block byte(byte_source:readbuf,byte_output:mutbuf,byte_action:u64,byte_next_attempt:u64,byte_reserved0:u64,byte_index:usize)
+  octet:u8 = buffer.load(byte_source,byte_index)
+  _ = buffer.store(byte_output,byte_index,octet)
+  one:usize = const() {"value":1}
+  following:usize = int.add.checked(byte_index,one)
+  jump copy(byte_source,byte_output,byte_action,byte_next_attempt,byte_reserved0,following)
+block suffix(suffix_output:mutbuf,suffix_action:u64,suffix_next_attempt:u64,suffix_reserved0:u64)
+  at_action:usize = const() {"value":64}
+  at_next_attempt:usize = const() {"value":72}
+  at_reserved0:usize = const() {"value":80}
+  at_reserved:usize = const() {"value":88}
+  reserved:u64 = const() {"value":0}
+  _ = call(suffix_output,at_action,suffix_action) {"function":"write_word"}
+  _ = call(suffix_output,at_next_attempt,suffix_next_attempt) {"function":"write_word"}
+  _ = call(suffix_output,at_reserved0,suffix_reserved0) {"function":"write_word"}
+  _ = call(suffix_output,at_reserved,reserved) {"function":"write_word"}
+  ret()
+end
+fn read_word(b1_source:readbuf,b1_position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(b1_source:readbuf,b1_position:usize)
+  b1_first:usize = const() {"value":0}
+  b1_initial:u64 = const() {"value":0}
+  jump loop(b1_source,b1_position,b1_first,b1_initial)
+block loop(b2_l_source:readbuf,b2_l_position:usize,b2_l_index:usize,b2_l_value:u64)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_source,b2_l_position,b2_l_index,b2_l_value) done(b2_l_value)
+block byte(b3_b_source:readbuf,b3_b_position:usize,b3_b_index:usize,b3_b_value:u64)
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_at)
+  b3_word:u64 = int.cast(b3_octet) {"mode":"checked"}
+  b3_index_word:u64 = int.cast(b3_b_index) {"mode":"checked"}
+  b3_eight:u64 = const() {"value":8}
+  b3_shift:u64 = int.mul.checked(b3_index_word,b3_eight)
+  b3_shifted:u64 = int.shl.checked(b3_word,b3_shift)
+  b3_combined:u64 = bit.or(b3_b_value,b3_shifted)
+  b3_one:usize = const() {"value":1}
+  b3_next:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_source,b3_b_position,b3_next,b3_combined)
+block done(b4_d_value:u64)
+  ret(b4_d_value)
+end
+fn write_word(b1_output:mutbuf,b1_position:usize,b1_value:u64) -> () effects(write,trap) entry(entry)
+block entry(b1_output:mutbuf,b1_position:usize,b1_value:u64)
+  b1_first:usize = const() {"value":0}
+  jump loop(b1_output,b1_position,b1_value,b1_first)
+block loop(b2_l_output:mutbuf,b2_l_position:usize,b2_l_value:u64,b2_l_index:usize)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_output,b2_l_position,b2_l_value,b2_l_index) done()
+block byte(b3_b_output:mutbuf,b3_b_position:usize,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = int.cast(b3_b_value) {"mode":"wrap"}
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_at,b3_octet)
+  b3_eight:u64 = const() {"value":8}
+  b3_next_value:u64 = int.shr.checked(b3_b_value,b3_eight)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_output,b3_b_position,b3_next_value,b3_next_index)
+block done()
+  ret()
+end

@@ -1,0 +1,62 @@
+{
+  "schema": "codex.hia.experimental-native-elf-shared-contract.v1",
+  "profile": "pinned-single-function-gnu-shared-v1",
+  "revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "input": "Exact six-section raw or namespaced pinned HIA object; original scalar raw seven-section form has an empty .rela.text",
+  "output": "GNU ld closed single-object ET_DYN with GNU hash, NOW, RELRO, nonexecuting stack and no imported symbols",
+  "entry": "f0(readbuf, mutbuf, mutbuf) -> u32",
+  "limits": {
+    "input_bytes": 1048576,
+    "output_bytes": 1048576,
+    "workspace_bytes": 1048576,
+    "minimum_workspace_bytes": 144
+  },
+  "statuses": {
+    "invalid": 4294967295,
+    "no_space": 4294967294,
+    "success": "exact output length"
+  },
+  "refusal": "input and output unchanged; workspace private",
+  "original_link_flags": [
+    "-m",
+    "elf_x86_64",
+    "-shared",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none"
+  ],
+  "bootstrap_owner": "Original Python/B0 seed may invoke GNU ld; flat linker image is compiled by fresh B3 without ld",
+  "excluded": [
+    "FD adapter/multiobject linkage",
+    "bootstrap shared libraries",
+    "general ELF objects",
+    "relocations",
+    "multiple or undefined exports",
+    "TLS",
+    "COMDAT",
+    "dynamic dependencies",
+    "whole toolchain host exit"
+  ],
+  "canonical_link_flags": [
+    "-m",
+    "elf_x86_64",
+    "-shared",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none",
+    "--hash-style=gnu"
+  ],
+  "original_hash_style_observation": "The frozen GNU 2.46 default emitted GNU hash only; the canonical profile now selects it explicitly"
+}

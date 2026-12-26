@@ -584,6 +584,290 @@ Every package declares exact paths, predecessors, exit criteria, stop conditions
 
 ## 19. Delivery roadmap
 
+### HIA implementation migration
+
+The HIA migration follows the existing forty domain owners and execution
+boundaries. It preserves the product's public behavior while replacing complete
+called implementations. Component count is independent of domain completion.
+
+The opt-in Prompt portfolio step preserves the original ordered dispositions,
+checked Q32 gain addition and budget state. The existing Rust optimizer retains
+complete validation, graph and candidate identities, receipt digests and all
+publication ownership. Its borrowed-buffer adapter validates the full reply and
+request echo before changing caller state. Original arithmetic refusal remains
+distinct from a malformed native boundary; neither path falls back to a second
+implementation. Default behavior and activation authority remain unchanged.
+
+| Phase  | Work                                                                                                                                                            | Exit condition                                                                                                                      |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| HIA P0 | Freeze refs and PRs; select sources by domain; restore full backups; establish original behavior; repair ownership and CI failures; remove proven unused inputs | Each domain has one original behavior baseline, exact source identities, retained tests and independently restorable source objects |
+| HIA P1 | Continue the existing native HIA integration and qualify its components, actual consumers, both feature modes and merge candidate                               | Current sources pass their original gates and real product consumers execute the native implementations                             |
+| HIA P2 | Complete numerical and mathematical operations, module linking, ABI, memory, tasks and platform services                                                        | Declared compiler and runtime capabilities match native execution; compiler pin upgrades and clean builds are reproducible          |
+| HIA P3 | Port types, wire, codecs, validation, fixed-point arithmetic, parsing and pure Objective and Context logic                                                      | Protocol bytes, errors, boundaries, overflow, ordering and resource budgets preserve the original behavior                          |
+| HIA P4 | Move authority, operations, Memory/KG, ledger, artifacts and Prompt registry state ownership                                                                    | One active writer per domain; transactions, CAS, outbox, old data, cancellation, recovery and rollback pass                         |
+| HIA P5 | Port Neuron and NDU operators, Cells and Circuits, Bellman updates, weight editing, evaluation and plasticity                                                   | Independent numerical references, actual consumers, end-to-end tasks, retention and failed-update rollback pass                     |
+| HIA P6 | Port app-server, agentd, supervisor and fleet, sessions and tools, network and MCP, UI, SDK and browser interfaces                                              | Complete product flows, supported platforms, installation, upgrades, recovery and performance are qualified                         |
+| HIA P7 | Activate HIA defaults, migrate data, verify version rollback and retire replaced production implementations and branches                                        | All retained first-party production algorithms and state owners run in HIA; temporary Rust and Python owners are retired            |
+
+Source convergence, compiler/runtime work, domain implementation and product
+compatibility may proceed concurrently. Each durable domain keeps one active
+writer. Shared ABI, feature and registry edits are coordinated through one
+integration owner. Selected contributions are integrated with their actual
+consumers; unrelated branch trees are not mechanically overlaid.
+
+The first complete integration slice uses the existing read-only Memory retrieval
+and ranking path: Objective, authorized Memory/KG candidates, NDU/Neuron scoring,
+Context construction and output. Existing learning events feed the next artifact
+candidate through their authoritative owners. Comparative reads must not create
+duplicate writes or repeat external effects.
+
+The first Objective read resolves an actual published signed Objective by ID,
+revision and, when supplied, publication digest. It returns bounded candidates
+with their observed owner cuts. A later run-bound read uses the input already
+approved by canonical preparation. Both paths recheck current owners after
+asynchronous work. Neither path derives input identity from its own retrieval
+output. Task legal actions, NDU utility, Neuron signals and the final Context
+profile enter through their actual production owners.
+
+The hosted ModelClient binds the selected provider/model configuration, base
+instructions, tools and purpose to an owner incarnation. Memory contribution,
+HTTP retries and the physical WebSocket send path retain and revalidate that
+observation. Exact token counts require the selected model role's tokenizer and
+the actual final payload serializer. The existing byte-count estimator is not an
+ExactTokenizerV2 implementation. Configuration identity, numerical source
+mapping, compiled owner tests and complete product execution remain distinct
+qualification results.
+
+The explicit Context V3 text profile preserves admitted UTF-8 item bytes, role
+spellings, decimal byte lengths and selected order. With `hia-native`,
+`hia/context_text_framing.hepta` constructs each header and the existing
+`hia/utf8_stream.hepta` validates each complete item. The typed host retains
+allocation, segment and receipt construction, and complete payload tokenization.
+Each item remains bounded by 1 MiB and the complete serialized payload by 16 MiB;
+the native borrowed-buffer limit stays at 1 MiB. Native boundary errors refuse
+the serialization. The current complete native build, raw framing buffers and
+the complete Context default/native consumer inventories qualify this route.
+Shared native modules name the real consumer's explicit link site when more
+than one native owner is registered; the original Cargo dependency and feature
+forwarding checks still apply to that selected route.
+
+The explicit signed Objective submission uses the existing publication writer
+and then invokes the candidate reader with the actual published identity. A read
+refusal retains the durable publication observation. The original RunStart
+journal and restart reconciliation remain authoritative; the submission is not
+a permanent candidate-only mode. The typed client verifies the complete binding
+and leaves any subsequent read or run action explicit.
+
+The completed candidate read supplies actual record count and serialized bytes
+to the existing NDU read/abstain policy. The state owner revalidates live Objective
+and authority after planning, then consumes the private immutable delivery
+observation. The version-one response, four-candidate limit and 8192-byte bound
+remain unchanged. Its expiry is at most one second and never exceeds the actual
+request deadline. General task utility, trained Neuron signals and hosted
+Context inputs remain explicit dependencies of the complete product path.
+
+A concrete ExactTokenizerV2 artifact adapter admits the pinned MiniLM retrieval
+encoder and tokenizers runtime on Linux x86_64. It counts the complete supplied
+payload with padding and truncation disabled and binds that choice to its
+observation. Actual Python artifact qualification remains separate from Rust
+subprocess and product qualification. The selected hosted generation model needs
+its matching tokenizer, final serializer, template and tool schema.
+
+Complete consumer validation includes Core in both default and hia-native modes
+and extension-api in its existing default mode. Core's native execution requires
+the actual arithmetic-policy admission. Each added owner retains its complete
+compiled inventory and must execute exactly those test identities; controller
+regressions and Rust consumer qualification remain separate evidence.
+
+The source-package layout is selected explicitly with `--native-source-layout`
+in `hia/build.py` and `hia/validate.py`, together with the pinned source producer
+and ELF naming backend. Its HIA kernel owns metadata validation, error precedence,
+member labels, headers and offsets; the host copies the captured opaque source
+bytes into those checked ranges. Qualification retains the original 563 ABI
+cases, the complete ordered package comparison, original resource limits and
+coherently rehashed rejection cases in both Python and Cargo admission. The
+matrix binds the selector, actual build, native image and complete ABI result in
+each consumer mode. Fresh B1/B2/B3 generation and equal bootstrap/batch kernel
+objects are required. The legacy source-package path remains independently
+qualified while product hosts and state ownership follow their domain gates.
+
+The retrieval-to-candidate source composition is documented in the existing
+[Agentd guide](modules/runtime.agentd/TECHNICAL.md) and
+[Ledger guide](modules/learning.ledger/TECHNICAL.md): explicit native V2 terminal
+capture, the read-only relation between two configured Ledger owners, complete
+membership around the unchanged V3 dataset, bounded historical dataset export
+and fresh admission through current Memory and the original owners, and checks at candidate
+publication, loading and prediction. The
+[shared identity encodings](modules/cognitive.types/TECHNICAL.md) and
+[historical selector DTO](modules/kernel.authority/TECHNICAL.md) retain their
+original bytes and existing source owners.
+
+This remains temporary Rust host composition. Original Observer and Evaluator
+signatures, current Memory permission and both Ledger witnesses remain required.
+The historical dataset codec does not establish a durable candidate/model restart
+codec, HIA state ownership or production activation. Listed tests are source obligations;
+execution receipts must bind the final integrated source and its consumers.
+
+Numerical kernels and end-to-end probes may use the existing Rust product hosts
+while the HIA substrate is developed. P6 qualifies their replacements and P7
+retires the temporary hosts. Numerical equivalence and migration compatibility
+are evaluated separately from improvements in learned task quality.
+
+Preserve each numerical profile at its public API. FixedQ32 compatibility
+multiplication and division round toward zero; NDU scalarization and preference
+updates use signed Q32 nearest ties to even. Shared native code must retain
+separate operation tags and frozen original consumer oracles for these profiles.
+A primitive pass is combined with complete owner-crate and real consumer tests;
+state ownership and product activation require their own gates.
+
+The complete opt-in `ndu_preference` loop keeps its typed state and receipt
+boundary and remains pending qualification on the final integrated source.
+Types toward-zero operations, NDU nearest-ties-even operations and the legacy
+raw ABI remain separate profiles. The frozen `test_ndu_fixed_abi.py` entry is
+`run`; the independent Types opcode-six reference retains its own `exercise`
+entry. Original full-width, convergence, failure and consumer cases remain
+required.
+
+After reviewing a compiler pin upgrade in `hia/toolchain.json`, run
+`python3 hia/tests/refresh_qualification_contracts.py --write`, followed by
+`python3 hia/tests/refresh_qualification_contracts.py --check`. This refreshes the
+compiler identity and the existing qualification source bindings for the four
+registered buffer contracts. It preserves their ABI, HIA source identities,
+frozen original authorities and validation obligations. The current-locked ABI
+gates admit the actual compiler generations and complete native module build;
+rerun their original cases and the affected default/native product consumers.
+
+The Engram sparse competition kernel has an opt-in HIA implementation in
+`hia/memory_engram_sparse_select.hepta`. It selects positive activations within
+each of seven populations, applies rank-dependent inhibition and the original
+Q32 clamp, then applies the global cutoff with canonical ordinal tie-breaking.
+The typed adapter validates the entire native reply before updating activations.
+The original Rust path and all existing settling and recall tests remain available.
+The new raw ABI gate uses an independent widened Rust reference, full signed
+input values, exact buffer bounds, workspace reuse and concurrent calls.
+Full component, owner and real consumer execution qualify each exact source;
+state ownership and product activation continue to require their own gates.
+
+The Engram confidence kernel preserves full activation-by-confidence products
+and their wide sum before one final unsigned floor division. Its validated
+boundary contains at most 448 active nodes; it adds no floating-point profile.
+The default path retains the original u128 Rust function. Both `settle_engram`
+and `EngramRecallReceiptV1::validate` use the same typed adapter, retaining the
+original earlier validation and the zero/Arithmetic results for empty and
+nonempty zero-weight inputs. Native refusal or an invalid reply returns the
+existing typed error. Complete current component, raw ABI and owner gates
+qualify each integrated source independently of the isolated diagnostics.
+
+The Intuition calibrated decision routes request admission and numeric
+reduction through the same opt-in HIA feature. Admission retains the original
+error precedence, generation and artifact bindings, inclusive validity windows,
+quality limits and per-candidate order/support checks. The numerical stage
+retains signed utility ties, eligibility masks, assignment errors, counter draws
+and complete propensities. Original typed Rust request cases, both native ABI
+entries, complete owner tests and real consumer calls qualify these boundaries.
+Canonical commitment encoders and established hash libraries remain in the
+caller. Intelligence and Agentd forward the feature through existing callers;
+whole-domain completion also requires canonical encodings, authenticated host
+composition, state ownership and the corresponding product release gates.
+
+Port pure durable decisions at their original transaction and replay callsites.
+The existing CognitiveStore and ProductionDurableWriter continue to own SQL,
+fencing, CAS, append/commit and external effects while claim and outcome kernels
+are qualified. Preserve per-event decoding and error order during recovery. A
+native invocation failure remains NativeBoundary and cannot be reclassified as
+stored corruption, trigger repair, or fall back to the previous computation.
+
+The current Ledger and Artifact migration increments delegate pure validation
+and transition predicates at their existing owner callsites. Ledger delegates
+bounded retrieval assignment validation, authenticated outcome presence/time
+ordering and exact signed credit conservation. Artifact delegates registry,
+lifecycle and iteration state relations. Default Rust implementations remain
+available through the original default feature; an opt-in native boundary error
+does not invoke a Rust fallback.
+
+Production retrieval keeps the separate `retrieval_validation_native` →
+`learning_ledger_retrieval` chain. The retrieval domain of `ledger_validation`
+remains a test-only historical ABI oracle; its production use is limited to
+outcome state and credit conservation. Both original test inventories remain
+obligations of the final integrated source.
+
+Their existing Rust writers still own identities, authority and evidence checks,
+predecessor CAS, record encoding, journal append, witness advancement, recovery
+and rollback. These predicate increments do not complete HIA P4 state ownership
+or authorize HIA default activation. Navigation is maintained in the existing
+[Ledger guide](modules/learning.ledger/TECHNICAL.md),
+[Artifact guide](modules/learning.artifacts/TECHNICAL.md), operation maps and both
+source registries.
+
+Full and indexed Knowledge Graph queries call the typed `try_visible_at`
+boundary. The default feature retains the original signed visibility predicate;
+the opt-in HIA feature propagates invocation and malformed-reply failures as
+`KnowledgeGenerationErrorV2::NativeBoundary` through query admission without
+returning a partial result. The `knowledge_query_rules` HIA source retains
+revision `0de081171a881fda46db909b7c275421fe45459d`. Complete component and
+consumer execution must still qualify the final integrated source.
+
+The Memory retrieval increment delegates only score-floor and OOD-limit
+inclusion over the validated, ordered candidate union. Signed Q32 scores retain
+their inclusive floor and unsigned Q32 OOD values retain their inclusive limit.
+The native result preserves separate score-admitted and fully admitted
+populations, candidate order and the original 512-candidate bound. The existing
+Rust owner keeps candidate generation, completeness and identity validation,
+engram settling and selection, abstention priority, receipt digests and error
+propagation. CognitiveStore and its authorized adapters retain all storage and
+write authority.
+
+The `codex-hepta-memory/hia-native` route enables the retrieval crate's canonical
+`hia-native` feature, which selects its `hia-native-admission` implementation.
+The default feature retains the original Rust predicates. A native transport or
+malformed-result failure is `NativeBoundary` and does not invoke those predicates
+as a fallback. The public current-bundle raw gate builds both pinned original
+Rust references and checks complete native build inputs before and after use.
+Complete retrieval and Memory owner packages, including their existing child
+fixture protocols, and the real Agentd consumers still require qualification on
+the actual integrated source. This pure computation does not transfer state
+ownership or establish a complete product pass.
+
+The loaded Bellman lookup increment adds `tabular_grid_lookup` under the
+existing opt-in `hia-native` route. It performs complete read-only key search
+over an index built after the original pinned-payload and rectangular-grid
+admission. The typed bridge binds each returned index back to the original cell;
+signed Q32 values, evidence digests, missing-key abstention and all original
+limits remain. Agentd retains CURRENT authority, a 1,024-candidate owner bound,
+512-action transport windows, input-order error precedence and the existing
+stable learned ordering. The original default search remains the comparison
+implementation, and native boundary errors do not select it as a fallback.
+
+The public current-locked raw gate, complete Bellman and Agentd packages in
+both modes, three actual CURRENT owner cases and the retained physical
+Objective-to-output-to-learning cases must bind the final source and retained
+executables. Earlier isolated differential success does not satisfy these
+product gates. Complete-owner performance measurements still show a slowdown;
+the lookup increment makes no performance, state-ownership or default-activation
+claim. See the [Bellman guide](modules/learning.operator/TECHNICAL.md) and
+[Agentd guide](modules/runtime.agentd/TECHNICAL.md).
+
+Required evidence includes the complete current module/FD build and original
+admission checks, public current-bundle raw gates, complete default/native owner
+packages with zero retries and exact compiled-to-JUnit identity equality, and
+Ledger's two `qualification-ack-only-recovery` configurations. The original
+forty-map, Cargo/module registry and document qualification gates bind the real
+final source. Actual run counts and completion states remain in their immutable
+execution receipts; this document does not transfer prior results to a new tree.
+
+Keep main as the formal product line and rewrite/hia-native as the temporary
+integration line. Retire a branch only after its source pins and selected behavior
+are accounted for and the complete source objects have been restored from an
+independent backup. Partial clones, ref lists and test evidence archives do not
+provide that recovery guarantee. Keep active source oracles and failed experiment
+evidence until their consumers and durable external custody have been verified.
+
+Current measurements belong in immutable external evidence bound to the exact
+source and executable. A behavior pass does not imply a performance pass.
+Default activation waits for the affected end-to-end measurements and release
+conditions; opt-in native implementations must report boundary failures rather
+than silently execute an old business implementation.
+
 ### P0 — V8 document convergence
 
 - Materialize this complete V8 set as one commit on the observed default baseline.

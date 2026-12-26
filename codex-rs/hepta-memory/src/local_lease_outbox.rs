@@ -36,6 +36,14 @@ use crate::framing::frame_part;
 #[path = "local_lease_outbox_readback.rs"]
 mod readback;
 
+#[cfg(feature = "hia-native")]
+#[path = "local_outcome_transition_native.rs"]
+mod outcome_native;
+
+#[cfg(test)]
+#[path = "local_outcome_transition_tests.rs"]
+mod outcome_tests;
+
 pub const LOCAL_LEASE_OUTBOX_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_LEASE_OUTBOX_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_LEASE_OUTBOX_EXTERNAL_EFFECTS: bool = false;
@@ -4222,67 +4230,75 @@ fn advance_outcome_state(
     occurrence_key: &str,
     kind: &str,
 ) -> Result<(), LocalLeaseOutboxError> {
-    if !seen_kinds.insert((occurrence_key.to_string(), kind.to_string())) {
-        return Err(corrupt(format!(
-            "occurrence {occurrence_key} contains duplicate {kind} transition"
-        )));
+    #[cfg(feature = "hia-native")]
+    {
+        outcome_native::advance(states, seen_kinds, occurrence_key, kind)
     }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        if !seen_kinds.insert((occurrence_key.to_string(), kind.to_string())) {
+            return Err(corrupt(format!(
+                "occurrence {occurrence_key} contains duplicate {kind} transition"
+            )));
+        }
 
-    let current = states.get(occurrence_key).copied();
-    let next = match (current, kind) {
-        (None, "admitted") => LocalOutcomeState::Queued,
-        (None, _) => {
-            return Err(corrupt(format!(
-                "occurrence {occurrence_key} has {kind} transition before admission"
-            )));
-        }
-        (Some(_), "admitted") => {
-            return Err(corrupt(format!(
-                "occurrence {occurrence_key} contains a late or duplicate admission"
-            )));
-        }
-        (Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate), "indeterminate") => {
-            LocalOutcomeState::Indeterminate
-        }
-        // Higher-level qualification sagas may learn that the target-side
-        // write already committed while the local occurrence is still in its
-        // durable Queued state.  They record that fact as a single
-        // `reconcile_committed` event (the `apply` path).  Replay must accept
-        // this direct terminal transition just as it accepts the usual
-        // Indeterminate -> Committed recovery path.
-        (
-            Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
-            "reconcile_committed",
-        ) => LocalOutcomeState::Committed,
-        // The corresponding `reject` path can also settle a still-queued
-        // qualification without first manufacturing an indeterminate marker.
-        // It is terminal and one-shot; later transitions remain rejected by
-        // the terminal-state arm below (and duplicate kinds are rejected
-        // above).
-        (
-            Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
-            "reconcile_rejected",
-        ) => LocalOutcomeState::Rejected,
-        (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
-            LocalOutcomeState::Indeterminate
-        }
-        (
-            Some(
-                LocalOutcomeState::Queued
-                | LocalOutcomeState::Indeterminate
-                | LocalOutcomeState::RolledBack,
-            ),
-            "rolled_back",
-        ) => LocalOutcomeState::RolledBack,
-        (Some(state), _) => {
-            return Err(corrupt(format!(
-                "occurrence {occurrence_key} has invalid {kind} transition from {}",
-                state.as_str()
-            )));
-        }
-    };
-    states.insert(occurrence_key.to_string(), next);
-    Ok(())
+        let current = states.get(occurrence_key).copied();
+        let next = match (current, kind) {
+            (None, "admitted") => LocalOutcomeState::Queued,
+            (None, _) => {
+                return Err(corrupt(format!(
+                    "occurrence {occurrence_key} has {kind} transition before admission"
+                )));
+            }
+            (Some(_), "admitted") => {
+                return Err(corrupt(format!(
+                    "occurrence {occurrence_key} contains a late or duplicate admission"
+                )));
+            }
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "indeterminate",
+            ) => LocalOutcomeState::Indeterminate,
+            // Higher-level qualification sagas may learn that the target-side
+            // write already committed while the local occurrence is still in its
+            // durable Queued state.  They record that fact as a single
+            // `reconcile_committed` event (the `apply` path).  Replay must accept
+            // this direct terminal transition just as it accepts the usual
+            // Indeterminate -> Committed recovery path.
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "reconcile_committed",
+            ) => LocalOutcomeState::Committed,
+            // The corresponding `reject` path can also settle a still-queued
+            // qualification without first manufacturing an indeterminate marker.
+            // It is terminal and one-shot; later transitions remain rejected by
+            // the terminal-state arm below (and duplicate kinds are rejected
+            // above).
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "reconcile_rejected",
+            ) => LocalOutcomeState::Rejected,
+            (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
+                LocalOutcomeState::Indeterminate
+            }
+            (
+                Some(
+                    LocalOutcomeState::Queued
+                    | LocalOutcomeState::Indeterminate
+                    | LocalOutcomeState::RolledBack,
+                ),
+                "rolled_back",
+            ) => LocalOutcomeState::RolledBack,
+            (Some(state), _) => {
+                return Err(corrupt(format!(
+                    "occurrence {occurrence_key} has invalid {kind} transition from {}",
+                    state.as_str()
+                )));
+            }
+        };
+        states.insert(occurrence_key.to_string(), next);
+        Ok(())
+    }
 }
 
 /// Reject a normal release/rollback while any admitted local occurrence is
@@ -5442,7 +5458,12 @@ pub(crate) async fn verify_local_lease_outbox(
             .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
         let events = verify_event_chain(&mut transaction, &lease_id, owner)
             .await
-            .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
+            .map_err(|error| match error {
+                LocalLeaseOutboxError::Store(CognitiveStoreError::NativeBoundary(message)) => {
+                    CognitiveStoreError::NativeBoundary(message)
+                }
+                other => CognitiveStoreError::Corrupt(other.to_string()),
+            })?;
         let outbox = verify_outbox_chain(&mut transaction, &lease_id, owner)
             .await
             .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;

@@ -10,17 +10,21 @@
 
 #![forbid(unsafe_code)]
 
+mod claim_transition;
 mod destination_dedupe;
 mod dispatcher;
 mod durable_model;
 mod durable_store;
 mod error;
 mod exact_claim;
+#[cfg(any(feature = "hia-native", test))]
+mod lease_native;
 mod ledger;
 mod model;
 mod outbox;
 mod split_receipt_gate;
 mod sqlite;
+mod terminal_transition;
 
 pub use destination_dedupe::DestinationApplyStart;
 pub use destination_dedupe::DestinationApplyTransaction;
@@ -67,6 +71,9 @@ pub use split_receipt_gate::SplitReceiptGateV1;
 pub use split_receipt_gate::SplitStageReceiptV1;
 pub use split_receipt_gate::SplitStageV1;
 
+#[cfg(test)]
+#[path = "claim_transition_tests.rs"]
+mod claim_transition_tests;
 #[cfg(test)]
 mod exact_claim_tests;
 #[cfg(test)]

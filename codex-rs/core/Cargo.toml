@@ -12,6 +12,15 @@ path = "src/lib.rs"
 name = "codex-write-config-schema"
 path = "src/bin/config_schema.rs"
 
+[features]
+# Checked native HIA components for Linux x86-64 GNU.
+hia-native = [
+    "codex-api/hia-native",
+    "codex-exec-server/hia-native",
+    "codex-utils-output-truncation/hia-native",
+    "codex-utils-stream-parser/hia-native",
+]
+
 [lints]
 workspace = true
 

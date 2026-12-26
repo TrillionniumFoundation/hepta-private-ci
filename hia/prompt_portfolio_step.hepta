@@ -1,0 +1,239 @@
+hia-asm.v1 hepta.hia.program.v8 codex_prompt_portfolio_step
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  required:usize = const() {"value":104}
+  exact:bool = compare.eq(size,required)
+  branch exact header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  p0:usize = const() {"value":0}
+  version:u64 = call(h_source,p0) {"function":"read_word"}
+  p1:usize = const() {"value":8}
+  remaining:u64 = call(h_source,p1) {"function":"read_word"}
+  p2:usize = const() {"value":16}
+  count:u64 = call(h_source,p2) {"function":"read_word"}
+  p3:usize = const() {"value":24}
+  maximum:u64 = call(h_source,p3) {"function":"read_word"}
+  p4:usize = const() {"value":32}
+  total_bits:u64 = call(h_source,p4) {"function":"read_word"}
+  total:i64 = int.cast(total_bits) {"mode":"wrap"}
+  p5:usize = const() {"value":40}
+  marginal_bits:u64 = call(h_source,p5) {"function":"read_word"}
+  marginal:i64 = int.cast(marginal_bits) {"mode":"wrap"}
+  p6:usize = const() {"value":48}
+  gain_bits:u64 = call(h_source,p6) {"function":"read_word"}
+  gain:i64 = int.cast(gain_bits) {"mode":"wrap"}
+  p7:usize = const() {"value":56}
+  cost:u64 = call(h_source,p7) {"function":"read_word"}
+  p8:usize = const() {"value":64}
+  admitted:u64 = call(h_source,p8) {"function":"read_word"}
+  p9:usize = const() {"value":72}
+  legal:u64 = call(h_source,p9) {"function":"read_word"}
+  p10:usize = const() {"value":80}
+  conflict:u64 = call(h_source,p10) {"function":"read_word"}
+  p11:usize = const() {"value":88}
+  substitute:u64 = call(h_source,p11) {"function":"read_word"}
+  p12:usize = const() {"value":96}
+  budget:u64 = call(h_source,p12) {"function":"read_word"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  signed_zero:i64 = const() {"value":0}
+  selected_limit:u64 = const() {"value":128}
+  budget_limit:u64 = const() {"value":1000000}
+  version_ok:bool = compare.eq(version,one)
+  maximum_nonzero:bool = compare.gt(maximum,zero)
+  maximum_bounded:bool = compare.le(maximum,selected_limit)
+  count_ok:bool = compare.le(count,maximum)
+  budget_ok:bool = compare.le(budget,budget_limit)
+  remaining_ok:bool = compare.le(remaining,budget)
+  total_ok:bool = compare.ge(total,signed_zero)
+  marginal_ok:bool = compare.ge(marginal,signed_zero)
+  cost_ok:bool = compare.gt(cost,zero)
+  admitted_ok:bool = compare.le(admitted,one)
+  legal_ok:bool = compare.le(legal,one)
+  conflict_ok:bool = compare.le(conflict,one)
+  substitute_ok:bool = compare.le(substitute,one)
+  valid_a:bool = bool.and(version_ok,maximum_nonzero)
+  valid_b:bool = bool.and(maximum_bounded,count_ok)
+  valid_c:bool = bool.and(budget_ok,remaining_ok)
+  valid_d:bool = bool.and(total_ok,marginal_ok)
+  valid_e:bool = bool.and(cost_ok,admitted_ok)
+  valid_f:bool = bool.and(legal_ok,conflict_ok)
+  valid_g:bool = bool.and(valid_a,valid_b)
+  valid_h:bool = bool.and(valid_c,valid_d)
+  valid_i:bool = bool.and(valid_e,valid_f)
+  valid_j:bool = bool.and(valid_g,valid_h)
+  valid_k:bool = bool.and(valid_i,substitute_ok)
+  valid:bool = bool.and(valid_j,valid_k)
+  branch valid capacity(h_source,h_output,remaining,count,maximum,total,marginal,gain,cost,admitted,legal,conflict,substitute) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_remaining:u64,c_count:u64,c_maximum:u64,c_total:i64,c_marginal:i64,c_gain:i64,c_cost:u64,c_admitted:u64,c_legal:u64,c_conflict:u64,c_substitute:u64)
+  output_size:usize = buffer.len(c_output)
+  output_required:usize = const() {"value":152}
+  enough:bool = compare.ge(output_size,output_required)
+  branch enough decide(c_source,c_output,c_remaining,c_count,c_maximum,c_total,c_marginal,c_gain,c_cost,c_admitted,c_legal,c_conflict,c_substitute) short()
+block decide(d_source:readbuf,d_output:mutbuf,d_remaining:u64,d_count:u64,d_maximum:u64,d_total:i64,d_marginal:i64,d_gain:i64,d_cost:u64,d_admitted:u64,d_legal:u64,d_conflict:u64,d_substitute:u64)
+  disposition:u64 = call(d_gain,d_cost,d_remaining,d_count,d_maximum,d_admitted,d_legal,d_conflict,d_substitute) {"function":"choose"}
+  selected_tag:u64 = const() {"value":0}
+  selecting:bool = compare.eq(disposition,selected_tag)
+  branch selecting addition_check(d_source,d_output,d_remaining,d_count,d_total,d_marginal,d_gain,d_cost) excluded(d_source,d_output,disposition,d_remaining,d_count,d_total,d_marginal,d_gain)
+block addition_check(a_source:readbuf,a_output:mutbuf,a_remaining:u64,a_count:u64,a_total:i64,a_marginal:i64,a_gain:i64,a_cost:u64)
+  signed_maximum:i64 = const() {"value":9223372036854775807}
+  headroom:i64 = int.sub.checked(signed_maximum,a_total)
+  overflow:bool = compare.gt(a_gain,headroom)
+  branch overflow arithmetic(a_source,a_output,a_remaining,a_count,a_total,a_marginal) selected(a_source,a_output,a_remaining,a_count,a_total,a_marginal,a_gain,a_cost)
+block selected(s_source:readbuf,s_output:mutbuf,s_remaining:u64,s_count:u64,s_total:i64,s_marginal:i64,s_gain:i64,s_cost:u64)
+  selected_zero:u64 = const() {"value":0}
+  selected_one:u64 = const() {"value":1}
+  next_remaining:u64 = int.sub.checked(s_remaining,s_cost)
+  next_count:u64 = int.add.checked(s_count,selected_one)
+  next_gain:i64 = int.add.checked(s_total,s_gain)
+  jump emit(s_source,s_output,selected_zero,selected_zero,next_remaining,next_count,next_gain,s_marginal)
+block excluded(x_source:readbuf,x_output:mutbuf,x_disposition:u64,x_remaining:u64,x_count:u64,x_total:i64,x_marginal:i64,x_gain:i64)
+  excluded_zero:u64 = const() {"value":0}
+  budget_tag:u64 = const() {"value":4}
+  count_tag:u64 = const() {"value":5}
+  is_budget:bool = compare.eq(x_disposition,budget_tag)
+  is_count:bool = compare.eq(x_disposition,count_tag)
+  mark_marginal:bool = bool.or(is_budget,is_count)
+  greater:bool = compare.gt(x_gain,x_marginal)
+  largest:i64 = select(greater,x_gain,x_marginal)
+  next_marginal:i64 = select(mark_marginal,largest,x_marginal)
+  jump emit(x_source,x_output,excluded_zero,x_disposition,x_remaining,x_count,x_total,next_marginal)
+block arithmetic(r_source:readbuf,r_output:mutbuf,r_remaining:u64,r_count:u64,r_total:i64,r_marginal:i64)
+  arithmetic_status:u64 = const() {"value":1}
+  arithmetic_tag:u64 = const() {"value":8}
+  jump emit(r_source,r_output,arithmetic_status,arithmetic_tag,r_remaining,r_count,r_total,r_marginal)
+block emit(e_source:readbuf,e_output:mutbuf,e_status:u64,e_disposition:u64,e_remaining:u64,e_count:u64,e_total:i64,e_marginal:i64)
+  ep0:usize = const() {"value":0}
+  ep1:usize = const() {"value":8}
+  ep2:usize = const() {"value":16}
+  ep3:usize = const() {"value":24}
+  ep4:usize = const() {"value":32}
+  ep5:usize = const() {"value":40}
+  emitted_total:u64 = int.cast(e_total) {"mode":"wrap"}
+  emitted_marginal:u64 = int.cast(e_marginal) {"mode":"wrap"}
+  _ = call(e_output,ep0,e_status) {"function":"write_word"}
+  _ = call(e_output,ep1,e_disposition) {"function":"write_word"}
+  _ = call(e_output,ep2,e_remaining) {"function":"write_word"}
+  _ = call(e_output,ep3,e_count) {"function":"write_word"}
+  _ = call(e_output,ep4,emitted_total) {"function":"write_word"}
+  _ = call(e_output,ep5,emitted_marginal) {"function":"write_word"}
+  jump echo(e_source,e_output,ep0)
+block echo(q_source:readbuf,q_output:mutbuf,q_index:usize)
+  source_extent:usize = const() {"value":104}
+  echo_more:bool = compare.lt(q_index,source_extent)
+  branch echo_more copy(q_source,q_output,q_index) done()
+block copy(b_source:readbuf,b_output:mutbuf,b_index:usize)
+  echo_gap:usize = const() {"value":48}
+  echo_at:usize = int.add.checked(b_index,echo_gap)
+  echo_byte:u8 = buffer.load(b_source,b_index)
+  _ = buffer.store(b_output,echo_at,echo_byte)
+  echo_step:usize = const() {"value":1}
+  echo_next:usize = int.add.checked(b_index,echo_step)
+  jump echo(b_source,b_output,echo_next)
+block done()
+  written:u32 = const() {"value":152}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn choose(gain:i64,cost:u64,remaining:u64,count:u64,maximum:u64,admitted:u64,legal:u64,conflict:u64,substitute:u64) -> (u64) effects() entry(entry)
+block entry(gain:i64,cost:u64,remaining:u64,count:u64,maximum:u64,admitted:u64,legal:u64,conflict:u64,substitute:u64)
+  admitted_one:u64 = const() {"value":1}
+  is_admitted:bool = compare.eq(admitted,admitted_one)
+  branch is_admitted legality(gain,cost,remaining,count,maximum,legal,conflict,substitute) not_admitted()
+block legality(l_gain:i64,l_cost:u64,l_remaining:u64,l_count:u64,l_maximum:u64,l_legal:u64,l_conflict:u64,l_substitute:u64)
+  legal_one:u64 = const() {"value":1}
+  is_legal:bool = compare.eq(l_legal,legal_one)
+  branch is_legal positivity(l_gain,l_cost,l_remaining,l_count,l_maximum,l_conflict,l_substitute) illegal()
+block positivity(p_gain:i64,p_cost:u64,p_remaining:u64,p_count:u64,p_maximum:u64,p_conflict:u64,p_substitute:u64)
+  gain_zero:i64 = const() {"value":0}
+  is_positive:bool = compare.gt(p_gain,gain_zero)
+  branch is_positive conflicts(p_cost,p_remaining,p_count,p_maximum,p_conflict,p_substitute) non_positive()
+block conflicts(f_cost:u64,f_remaining:u64,f_count:u64,f_maximum:u64,f_conflict:u64,f_substitute:u64)
+  conflict_one:u64 = const() {"value":1}
+  has_conflict:bool = compare.eq(f_conflict,conflict_one)
+  branch has_conflict graph_conflict() substitutes(f_cost,f_remaining,f_count,f_maximum,f_substitute)
+block substitutes(u_cost:u64,u_remaining:u64,u_count:u64,u_maximum:u64,u_substitute:u64)
+  substitute_one:u64 = const() {"value":1}
+  has_substitute:bool = compare.eq(u_substitute,substitute_one)
+  branch has_substitute graph_substitute() selection_limit(u_cost,u_remaining,u_count,u_maximum)
+block selection_limit(n_cost:u64,n_remaining:u64,n_count:u64,n_maximum:u64)
+  at_limit:bool = compare.ge(n_count,n_maximum)
+  branch at_limit limited() token_limit(n_cost,n_remaining)
+block token_limit(t_cost:u64,t_remaining:u64)
+  too_costly:bool = compare.gt(t_cost,t_remaining)
+  branch too_costly over_budget() selected()
+block selected()
+  chosen:u64 = const() {"value":0}
+  ret(chosen)
+block not_admitted()
+  absent:u64 = const() {"value":1}
+  ret(absent)
+block illegal()
+  rejected:u64 = const() {"value":2}
+  ret(rejected)
+block non_positive()
+  nonpositive:u64 = const() {"value":3}
+  ret(nonpositive)
+block over_budget()
+  over:u64 = const() {"value":4}
+  ret(over)
+block limited()
+  limit:u64 = const() {"value":5}
+  ret(limit)
+block graph_conflict()
+  incompatible:u64 = const() {"value":6}
+  ret(incompatible)
+block graph_substitute()
+  redundant:u64 = const() {"value":7}
+  ret(redundant)
+end
+fn read_word(b1_source:readbuf,b1_position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(b1_source:readbuf,b1_position:usize)
+  b1_first:usize = const() {"value":0}
+  b1_initial:u64 = const() {"value":0}
+  jump loop(b1_source,b1_position,b1_first,b1_initial)
+block loop(b2_l_source:readbuf,b2_l_position:usize,b2_l_index:usize,b2_l_value:u64)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_source,b2_l_position,b2_l_index,b2_l_value) done(b2_l_value)
+block byte(b3_b_source:readbuf,b3_b_position:usize,b3_b_index:usize,b3_b_value:u64)
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_at)
+  b3_word:u64 = int.cast(b3_octet) {"mode":"checked"}
+  b3_index_word:u64 = int.cast(b3_b_index) {"mode":"checked"}
+  b3_eight:u64 = const() {"value":8}
+  b3_shift:u64 = int.mul.checked(b3_index_word,b3_eight)
+  b3_shifted:u64 = int.shl.checked(b3_word,b3_shift)
+  b3_combined:u64 = bit.or(b3_b_value,b3_shifted)
+  b3_one:usize = const() {"value":1}
+  b3_next:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_source,b3_b_position,b3_next,b3_combined)
+block done(b4_d_value:u64)
+  ret(b4_d_value)
+end
+fn write_word(b1_output:mutbuf,b1_position:usize,b1_value:u64) -> () effects(write,trap) entry(entry)
+block entry(b1_output:mutbuf,b1_position:usize,b1_value:u64)
+  b1_first:usize = const() {"value":0}
+  jump loop(b1_output,b1_position,b1_value,b1_first)
+block loop(b2_l_output:mutbuf,b2_l_position:usize,b2_l_value:u64,b2_l_index:usize)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_output,b2_l_position,b2_l_value,b2_l_index) done()
+block byte(b3_b_output:mutbuf,b3_b_position:usize,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = int.cast(b3_b_value) {"mode":"wrap"}
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_at,b3_octet)
+  b3_eight:u64 = const() {"value":8}
+  b3_next_value:u64 = int.shr.checked(b3_b_value,b3_eight)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_output,b3_b_position,b3_next_value,b3_next_index)
+block done()
+  ret()
+end

@@ -1,0 +1,69 @@
+{
+  "schema": "codex.hia.automation-interval-math-original.v1",
+  "revision": "550e68682aa35fc0a2d22e6f63c162310c4b6420",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": {
+    "lifecycle": {
+      "path": "hia/tests/fixtures/automation_interval_math_lifecycle.original.rs",
+      "original_path": "codex-rs/hepta-automation/src/lifecycle.rs",
+      "bytes": 65661,
+      "sha256": "7de2f2aec3decb23ac572138a49bc273786607358a58f95de7e31e28fe9ff443",
+      "git_blob": "c04840b662a6ef28ae2a74fcffce3da166a7d135"
+    },
+    "model": {
+      "path": "hia/tests/fixtures/automation_interval_math_model.original.rs",
+      "original_path": "codex-rs/hepta-automation/src/model.rs",
+      "bytes": 7617,
+      "sha256": "9765d311fa215a7c3c9a9cbb23d8d016a3df67567248fd9b2da151bc942992e9",
+      "git_blob": "9a9b25df05f87ccf61d3990bcda2ab6f5e28aadd"
+    }
+  },
+  "blocks": {
+    "first_after": {
+      "file": "lifecycle",
+      "byte_start": 60584,
+      "byte_end": 61133,
+      "bytes": 549,
+      "sha256": "36059dd8c3f1d4b7504ee453a9eca7d7364fd83111e0a2c1c073e188f2f0f29d",
+      "git_blob": "ae14edd9d0c5a8235f5b8b36a807dfcf96ec9434"
+    },
+    "latest_not_after": {
+      "file": "lifecycle",
+      "byte_start": 61135,
+      "byte_end": 61607,
+      "bytes": 472,
+      "sha256": "6a375ef15aa0b6680138c24733111415fea46fc8259382557825bfcf910fd173",
+      "git_blob": "a92d45ee2ee10bfba36817466231ad738a4769aa"
+    },
+    "baseline": {
+      "file": "lifecycle",
+      "byte_start": 57686,
+      "byte_end": 57795,
+      "bytes": 109,
+      "sha256": "0f29c85f5cf52b1726a0efd5c0f0ae33a667f98457e3be63ce0ce048872b3780",
+      "git_blob": "cac708bb0c68a72c9d4281f65fef5c23a50416ed"
+    },
+    "initial_catch_up_remaining": {
+      "file": "lifecycle",
+      "byte_start": 59218,
+      "byte_end": 59804,
+      "bytes": 586,
+      "sha256": "2ccf780f7159aeaf6bce7a749ac7d9ec314792d8efc07bbb9835edeb590f0dd9",
+      "git_blob": "c139b12407ce84910e9f8d1f171de4743dc5d0bc"
+    },
+    "AutomationError": {
+      "file": "model",
+      "byte_start": 6976,
+      "byte_end": 7617,
+      "bytes": 641,
+      "sha256": "098d0a07bb7a838aeba69b241cc7d37ac7ed7f5ea052fc16b2fdd72597858a69",
+      "git_blob": "05654a0b3b058a4b814c5d218cf6ac3c0914a4f9"
+    }
+  },
+  "adaptation": {
+    "error_type": "Complete original eight-variant AutomationError; only thiserror derive and display attributes removed for a standard-library-only arithmetic executable.",
+    "functions": "Complete original first_after/latest_not_after bodies unchanged; baseline and initial catch-up inline expressions lifted unchanged into typed wrappers.",
+    "panic": "Original divide-by-zero panic is caught only for the exact private-helper zero-divisor domain. Unexpected panics are resumed. Original stderr is retained.",
+    "scope": "Arithmetic oracle only. This is not the Automation crate, SQLite owner, scheduler, authority or recovery qualification."
+  }
+}

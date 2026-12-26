@@ -55,6 +55,15 @@ records the pre-qualification README; executable Rust source hashes match the
 formatted source committed here. No scientific input paths were supplied to
 this qualification, and it did not run a training arm.
 
+The historical build receipt is retained as
+[BUILD_RECEIPT.json](qualification/BUILD_RECEIPT.json). Its original bytes and
+SHA-256 are preserved. The [rename record](qualification/RECEIPT_RENAME.json)
+maps the former `BUILD.json` name recorded by the unchanged execution receipt
+to this path. The historical source identity, including the original producer
+hash, also remains unchanged. New runs write `BUILD_RECEIPT.json` so the
+repository's `BUILD.*` Starlark formatter does not parse a JSON receipt. This
+filename correction does not represent a new build qualification.
+
 An earlier combined build/training request returned an MCP transport timeout
 without a job ID. Its status is being recovered separately; missing output
 files do not prove that the original request failed or never started. That

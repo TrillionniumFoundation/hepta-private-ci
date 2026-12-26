@@ -822,3 +822,6 @@ fn canonical_event_shadow_receipt_tamper_fails_closed() {
         Err(CognitiveStoreV2Error::CanonicalShadowReceiptMismatch)
     );
 }
+
+#[path = "v2_snapshot_lease_tests.rs"]
+mod snapshot_lease;

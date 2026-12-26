@@ -77,7 +77,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Cold V8 builds use the upstream source-build budget:
+    # https://github.com/denoland/rusty_v8/blob/v150.4.0/.github/workflows/ci.yml
+    timeout-minutes: 180
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -94,84 +96,84 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: false
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: true
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: false
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: true
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: macos-15-intel
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_amd64
             sandbox: false
             target: x86_64-apple-darwin
             v8_cpu: x64
             variant: release
           - runner: macos-15-intel
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_amd64
             sandbox: true
             target: x86_64-apple-darwin
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: macos-15
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_arm64
             sandbox: false
             target: aarch64-apple-darwin
             v8_cpu: arm64
             variant: release
           - runner: macos-15
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_arm64
             sandbox: true
             target: aarch64-apple-darwin
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: false
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: true
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: false
             target: aarch64-unknown-linux-musl
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: true
             target: aarch64-unknown-linux-musl
@@ -291,6 +293,7 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -315,7 +318,8 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          # Select the staged artifact variant independently of product defaults.
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -342,7 +346,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    timeout-minutes: 180
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -445,7 +449,7 @@ jobs:
           V8_FROM_SOURCE: "1"
         shell: bash
         working-directory: upstream-rusty-v8
-        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox
+        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox --verbose --verbose
 
       - name: Stage upstream sandbox release pair
         env:
@@ -460,6 +464,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

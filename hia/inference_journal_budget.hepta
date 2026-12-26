@@ -1,0 +1,105 @@
+hia-asm.v1 hepta.hia.program.v9 codex_inference_journal_budget
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  work_size:usize = buffer.len(workspace)
+  required:usize = const() {"value":80}
+  zero:usize = const() {"value":0}
+  source_ok:bool = compare.eq(size,required)
+  work_ok:bool = compare.eq(work_size,zero)
+  extent_ok:bool = bool.and(source_ok,work_ok)
+  branch extent_ok header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  schema_at:usize = const() {"value":0}
+  reserved_at:usize = const() {"value":72}
+  schema:u64 = buffer.load.u64.le(h_source,schema_at)
+  reserved:u64 = buffer.load.u64.le(h_source,reserved_at)
+  one:u64 = const() {"value":1}
+  zero_word:u64 = const() {"value":0}
+  schema_ok:bool = compare.eq(schema,one)
+  reserved_ok:bool = compare.eq(reserved,zero_word)
+  header_ok:bool = bool.and(schema_ok,reserved_ok)
+  branch header_ok capacity(h_source,h_output) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf)
+  available:usize = buffer.len(c_output)
+  needed:usize = const() {"value":112}
+  enough:bool = compare.ge(available,needed)
+  branch enough evaluate(c_source,c_output) short()
+block evaluate(e_source:readbuf,e_output:mutbuf)
+  status:u64 = call(e_source) {"function":"decide"}
+  _ = call(e_source,e_output,status) {"function":"reply"}
+  written:u32 = const() {"value":112}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn decide(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  first:usize = const() {"value":8}
+  zero:u64 = const() {"value":0}
+  jump loop(source,first,zero)
+block loop(l_source:readbuf,l_index:usize,l_total:u64)
+  end:usize = const() {"value":56}
+  more:bool = compare.lt(l_index,end)
+  branch more word(l_source,l_index,l_total) bounds(l_source,l_total)
+block word(w_source:readbuf,w_index:usize,w_total:u64)
+  value:u64 = buffer.load.u64.le(w_source,w_index)
+  next_total:u64 = int.add.wrap(w_total,value)
+  overflow:bool = compare.lt(next_total,w_total)
+  width:usize = const() {"value":8}
+  next_index:usize = int.add.checked(w_index,width)
+  branch overflow arithmetic_overflow() loop(w_source,next_index,next_total)
+block bounds(b_source:readbuf,b_total:u64)
+  encoded_at:usize = const() {"value":16}
+  line_limit_at:usize = const() {"value":56}
+  journal_limit_at:usize = const() {"value":64}
+  encoded:u64 = buffer.load.u64.le(b_source,encoded_at)
+  line_limit:u64 = buffer.load.u64.le(b_source,line_limit_at)
+  journal_limit:u64 = buffer.load.u64.le(b_source,journal_limit_at)
+  line_ok:bool = compare.le(encoded,line_limit)
+  total_ok:bool = compare.le(b_total,journal_limit)
+  admitted:bool = bool.and(line_ok,total_ok)
+  branch admitted accepted() capacity_exceeded()
+block accepted()
+  accepted_tag:u64 = const() {"value":0}
+  ret(accepted_tag)
+block arithmetic_overflow()
+  overflow_tag:u64 = const() {"value":1}
+  ret(overflow_tag)
+block capacity_exceeded()
+  capacity_tag:u64 = const() {"value":2}
+  ret(capacity_tag)
+end
+fn reply(source:readbuf,output:mutbuf,status:u64) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64)
+  schema_at:usize = const() {"value":0}
+  status_at:usize = const() {"value":8}
+  schema:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(output,schema_at,schema)
+  _ = buffer.store.u64.le(output,status_at,status)
+  first:usize = const() {"value":0}
+  jump loop(source,output,first)
+block loop(l_source:readbuf,l_output:mutbuf,l_index:usize)
+  end:usize = const() {"value":80}
+  more:bool = compare.lt(l_index,end)
+  branch more word(l_source,l_output,l_index) finish(l_output)
+block word(w_source:readbuf,w_output:mutbuf,w_index:usize)
+  prefix:usize = const() {"value":16}
+  output_at:usize = int.add.checked(w_index,prefix)
+  value:u64 = buffer.load.u64.le(w_source,w_index)
+  _ = buffer.store.u64.le(w_output,output_at,value)
+  width:usize = const() {"value":8}
+  next:usize = int.add.checked(w_index,width)
+  jump loop(w_source,w_output,next)
+block finish(f_output:mutbuf)
+  reserved0_at:usize = const() {"value":96}
+  reserved1_at:usize = const() {"value":104}
+  zero:u64 = const() {"value":0}
+  _ = buffer.store.u64.le(f_output,reserved0_at,zero)
+  _ = buffer.store.u64.le(f_output,reserved1_at,zero)
+  ret()
+end

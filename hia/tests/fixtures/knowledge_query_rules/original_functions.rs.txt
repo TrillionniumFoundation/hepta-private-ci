@@ -1,0 +1,236 @@
+
+type StableId = String;
+type Revision = u64;
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct KnowledgeEdgeIdentityV2;
+struct LogicalLength(usize);
+impl LogicalLength {
+    fn len(&self) -> usize { self.0 }
+}
+struct KnowledgeRelationQueryV2 {
+    seed_node_ids: LogicalLength,
+    relation_kinds: LogicalLength,
+}
+#[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub struct Digest32([u8; 32]);
+
+impl Digest32 {
+    pub const ZERO: Self = Self([0; 32]);
+    pub const fn from_array(bytes: [u8; 32]) -> Self {
+        Self(bytes)
+    }
+    pub fn is_zero(self) -> bool {
+        self == Self::ZERO
+    }
+}
+pub const MAX_KNOWLEDGE_NODES_V2: usize = 65_536;
+pub const MAX_KNOWLEDGE_EDGES_V2: usize = 262_144;
+
+pub const DEFAULT_QUERY_SUPPORT_WORK_V2: u64 = 1_000_000;
+/// Maximum support work an external caller can request.
+pub const MAX_QUERY_SUPPORT_WORK_V2: u64 = DEFAULT_QUERY_SUPPORT_WORK_V2;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum KnowledgeGenerationErrorV2 {
+    EmptyDigest(&'static str),
+    DigestMismatch(&'static str),
+    IncompleteSourceCut,
+    NodeLimitExceeded,
+    EdgeLimitExceeded,
+    SupportLimitExceeded,
+    DuplicateNode(String),
+    DuplicateEdge(KnowledgeEdgeIdentityV2),
+    DuplicateSupport,
+    DuplicateDeltaIdentity,
+    UnknownEdgeNode,
+    InvalidSupportSet,
+    InvalidValidityWindow,
+    TombstonedSupportVisible,
+    NonCanonicalNodeOrder,
+    NonCanonicalEdgeOrder,
+    NonCanonicalSupportOrder,
+    InvalidPredecessor,
+    ProfileChangedInDelta,
+    DuplicateRelationKind,
+    InvalidQueryLimit,
+    AuthorityGranted,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum KnowledgeQueryAdmissionErrorV2 {
+    InvalidBudget {
+        requested_support_work: u64,
+        maximum_support_work: u64,
+    },
+    BudgetExceeded {
+        maximum_support_work: u64,
+        attempted_support_work: u64,
+    },
+    Query(KnowledgeGenerationErrorV2),
+}
+
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub struct KnowledgeSupportV2 {
+    pub source_id: StableId,
+    pub source_revision: Revision,
+    pub source_fact_digest: Digest32,
+    pub validity_digest: Digest32,
+    /// Inclusive temporal visibility bound when this support is time-scoped.
+    /// `None` means the source contract does not impose a clock lower bound.
+    pub valid_from_unix_seconds: Option<i64>,
+    /// Exclusive temporal visibility bound. `None` means no time expiry.
+    pub valid_to_unix_seconds: Option<i64>,
+    pub tombstoned: bool,
+}
+
+impl KnowledgeSupportV2 {
+    fn validate(&self) -> Result<(), KnowledgeGenerationErrorV2> {
+        ensure_digest("support_fact", self.source_fact_digest)?;
+        ensure_digest("support_validity", self.validity_digest)?;
+        if self
+            .valid_from_unix_seconds
+            .zip(self.valid_to_unix_seconds)
+            .is_some_and(|(valid_from, valid_to)| valid_to <= valid_from)
+        {
+            return Err(KnowledgeGenerationErrorV2::InvalidValidityWindow);
+        }
+        Ok(())
+    }
+
+    fn visible_at(&self, unix_seconds: i64) -> bool {
+        self.valid_from_unix_seconds
+            .is_none_or(|valid_from| valid_from <= unix_seconds)
+            && self
+                .valid_to_unix_seconds
+                .is_none_or(|valid_to| unix_seconds < valid_to)
+    }
+}
+
+#[derive(Default)]
+struct SupportWorkBudget {
+    maximum: Option<u64>,
+    used: u64,
+}
+
+impl SupportWorkBudget {
+    fn external(maximum: Option<u64>) -> Result<Self, KnowledgeQueryAdmissionErrorV2> {
+        let maximum = maximum.unwrap_or(DEFAULT_QUERY_SUPPORT_WORK_V2);
+        if maximum == 0 || maximum > MAX_QUERY_SUPPORT_WORK_V2 {
+            return Err(KnowledgeQueryAdmissionErrorV2::InvalidBudget {
+                requested_support_work: maximum,
+                maximum_support_work: MAX_QUERY_SUPPORT_WORK_V2,
+            });
+        }
+        Ok(Self {
+            maximum: Some(maximum),
+            used: 0,
+        })
+    }
+
+    fn charge(&mut self, amount: usize) -> Result<(), KnowledgeQueryAdmissionErrorV2> {
+        let Some(maximum) = self.maximum else {
+            return Ok(());
+        };
+        let attempted = self.used.saturating_add(saturating_u64(amount));
+        if attempted > maximum {
+            return Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+                maximum_support_work: maximum,
+                attempted_support_work: attempted,
+            });
+        }
+        self.used = attempted;
+        Ok(())
+    }
+}
+
+fn admit_external_query_shape(
+    query: &KnowledgeRelationQueryV2,
+) -> Result<(), KnowledgeGenerationErrorV2> {
+    if query.seed_node_ids.len() > MAX_KNOWLEDGE_NODES_V2
+        || query.relation_kinds.len() > MAX_KNOWLEDGE_EDGES_V2
+    {
+        return Err(KnowledgeGenerationErrorV2::InvalidQueryLimit);
+    }
+    Ok(())
+}
+
+fn ensure_digest(name: &'static str, digest: Digest32) -> Result<(), KnowledgeGenerationErrorV2> {
+    if digest.is_zero() {
+        return Err(KnowledgeGenerationErrorV2::EmptyDigest(name));
+    }
+    Ok(())
+}
+
+fn saturating_u64(value: usize) -> u64 {
+    u64::try_from(value).unwrap_or(u64::MAX)
+}
+
+pub fn evaluate(words: [u64; 16]) -> [u64; 3] {
+    assert_eq!(words[0], 1);
+    let option = |flag: u64, value: u64| {
+        assert!(flag <= 1);
+        assert!(flag != 0 || value == 0);
+        (flag != 0).then_some(value)
+    };
+    let digest = |offset: usize| {
+        let mut bytes = [0; 32];
+        for (index, word) in words[offset..offset + 4].iter().enumerate() {
+            bytes[index * 8..index * 8 + 8].copy_from_slice(&word.to_le_bytes());
+        }
+        Digest32::from_array(bytes)
+    };
+    match words[1] {
+        1 | 2 => {
+            let support = KnowledgeSupportV2 {
+                source_id: String::new(), source_revision: 1,
+                source_fact_digest: digest(8), validity_digest: digest(12),
+                valid_from_unix_seconds: option(words[2], words[3]).map(|value| value as i64),
+                valid_to_unix_seconds: option(words[4], words[5]).map(|value| value as i64),
+                tombstoned: false,
+            };
+            if words[1] == 2 {
+                return [0, u64::from(support.visible_at(words[6] as i64)), 0];
+            }
+            let status = match support.validate() {
+                Ok(()) => 0,
+                Err(KnowledgeGenerationErrorV2::EmptyDigest("support_fact")) => 1,
+                Err(KnowledgeGenerationErrorV2::EmptyDigest("support_validity")) => 2,
+                Err(KnowledgeGenerationErrorV2::InvalidValidityWindow) => 3,
+                other => panic!("unexpected original support result: {other:?}"),
+            };
+            [status, 0, 0]
+        }
+        3 => match SupportWorkBudget::external(option(words[2], words[3])) {
+            Ok(budget) => [0, budget.maximum.unwrap(), MAX_QUERY_SUPPORT_WORK_V2],
+            Err(KnowledgeQueryAdmissionErrorV2::InvalidBudget {
+                requested_support_work, maximum_support_work,
+            }) => [4, requested_support_work, maximum_support_work],
+            Err(other) => panic!("unexpected original budget result: {other:?}"),
+        },
+        4 => {
+            let mut budget = SupportWorkBudget { maximum: option(words[2], words[3]), used: words[4] };
+            match budget.charge(usize::try_from(words[5]).expect("original usize amount")) {
+                Ok(()) => [0, budget.used, 0],
+                Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+                    maximum_support_work, attempted_support_work,
+                }) => {
+                    assert_eq!(Some(maximum_support_work), budget.maximum);
+                    [5, budget.used, attempted_support_work]
+                }
+                Err(other) => panic!("unexpected original charge result: {other:?}"),
+            }
+        }
+        5 => {
+            let query = KnowledgeRelationQueryV2 {
+                seed_node_ids: LogicalLength(usize::try_from(words[2]).expect("original seed length")),
+                relation_kinds: LogicalLength(usize::try_from(words[3]).expect("original relation length")),
+            };
+            match admit_external_query_shape(&query) {
+                Ok(()) => [0, 0, 0],
+                Err(KnowledgeGenerationErrorV2::InvalidQueryLimit) => [6, 0, 0],
+                Err(other) => panic!("unexpected original query result: {other:?}"),
+            }
+        }
+        operation => panic!("unknown original operation: {operation}"),
+    }
+}

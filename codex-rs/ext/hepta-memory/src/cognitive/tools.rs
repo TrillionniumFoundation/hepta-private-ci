@@ -879,6 +879,10 @@ fn store_error(error: CognitiveStoreError) -> FunctionCallError {
             "hepta_cognitive_corrupt",
             "cognitive data failed integrity validation",
         ),
+        CognitiveStoreError::NativeBoundary(_) => typed_error(
+            "hepta_cognitive_native_boundary",
+            "cognitive native execution failed integrity validation",
+        ),
         CognitiveStoreError::Unavailable(_) => typed_error(
             "hepta_cognitive_unavailable",
             "cognitive runtime is unavailable",
@@ -999,3 +1003,7 @@ fn bounded_bytes(value: &[u8], max_bytes: usize) -> String {
 #[cfg(test)]
 #[path = "tools_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "tools_native_boundary_tests.rs"]
+mod native_boundary_tests;

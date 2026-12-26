@@ -685,6 +685,7 @@ async fn macos_unified_exec_resolves_command_from_tied_path_snapshot() -> Result
     Ok(())
 }
 
+#[cfg(target_os = "macos")]
 #[cfg_attr(not(target_os = "macos"), ignore)]
 #[cfg_attr(
     target_os = "macos",
@@ -718,6 +719,7 @@ async fn macos_unified_exec_uses_shell_snapshot() -> Result<()> {
     Ok(())
 }
 
+#[cfg(target_os = "windows")]
 // #[cfg_attr(not(target_os = "windows"), ignore)]
 #[ignore]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

@@ -117,12 +117,20 @@ impl AutomationStore {
                 // A separate read or a nested owner transaction would permit a
                 // handoff race or deadlock. Exact historical receipt replay above
                 // remains read-only, including after permanent retirement.
-                let phase = check_timer_writer(
+                let phase = match check_timer_writer(
                     apply.transaction().map_err(map_operation_error)?,
                     self.timer_epoch(),
                 )
-                .await?;
+                .await
+                {
+                    Ok(phase) => phase,
+                    Err(error) => {
+                        apply.rollback().await.map_err(map_operation_error)?;
+                        return Err(error);
+                    }
+                };
                 if phase != TimerPhase::Active {
+                    apply.rollback().await.map_err(map_operation_error)?;
                     return Err(AutomationError::Conflict);
                 }
                 draft.validate()?;
@@ -130,6 +138,20 @@ impl AutomationStore {
                     AutomationSchedule::Once => ("once", None),
                     AutomationSchedule::FixedInterval { interval_ms } => {
                         ("fixed_interval", Some(interval_ms))
+                    }
+                };
+                let timing = interval_ms.map(to_i64).transpose().and_then(|interval_ms| {
+                    Ok((
+                        interval_ms,
+                        to_i64(draft.first_run_at_ms)?,
+                        to_i64(draft.created_at_ms)?,
+                    ))
+                });
+                let (interval_ms, first_run_at_ms, created_at_ms) = match timing {
+                    Ok(timing) => timing,
+                    Err(error) => {
+                        apply.rollback().await.map_err(map_operation_error)?;
+                        return Err(error);
                     }
                 };
                 let result = sqlx::query(
@@ -143,16 +165,23 @@ impl AutomationStore {
                 .bind(&draft.thread_id)
                 .bind(&draft.prompt)
                 .bind(schedule_kind)
-                .bind(interval_ms.map(to_i64).transpose()?)
-                .bind(to_i64(draft.first_run_at_ms)?)
-                .bind(to_i64(draft.created_at_ms)?)
-                .bind(to_i64(draft.created_at_ms)?)
+                .bind(interval_ms)
+                .bind(first_run_at_ms)
+                .bind(created_at_ms)
+                .bind(created_at_ms)
                 .execute(&mut **apply.transaction().map_err(map_operation_error)?)
                 .await;
                 match result {
                     Ok(_) => {}
-                    Err(error) if is_constraint(&error) => return Err(AutomationError::Conflict),
-                    Err(_) => return Err(AutomationError::Unavailable),
+                    Err(error) => {
+                        let error = if is_constraint(&error) {
+                            AutomationError::Conflict
+                        } else {
+                            AutomationError::Unavailable
+                        };
+                        apply.rollback().await.map_err(map_operation_error)?;
+                        return Err(error);
+                    }
                 }
 
                 let destination_receipt = apply
@@ -238,6 +267,7 @@ fn map_operation_error(error: DurableOperationError) -> AutomationError {
         }
         DurableOperationError::Capacity
         | DurableOperationError::ClockRollback
+        | DurableOperationError::NativeBoundary
         | DurableOperationError::Authority(_)
         | DurableOperationError::Missing(_)
         | DurableOperationError::InvalidTransition { .. }

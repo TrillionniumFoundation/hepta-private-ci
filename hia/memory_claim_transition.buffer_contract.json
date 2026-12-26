@@ -1,0 +1,125 @@
+{
+  "schema": "codex.hia.memory-claim-transition-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_claim_transition",
+  "source_sha256": "e7bb3f5abfe828201e136893af76158b793e07d2f9402285d5d9a3eff4cc9746",
+  "source_bytes": 22459,
+  "source_authority": {
+    "schema": "codex.hia.memory-claim-original.v1",
+    "revision": "4333c769158e26eda1ceb34878e1c6b45758e59d",
+    "tree": "0ad3af6803814ab93581ad316c7ae0a0c62a2e5f",
+    "files": [
+      {
+        "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+        "fixture": "hia/tests/fixtures/memory_claim_transition_original.rs",
+        "git_blob": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7",
+        "sha256": "bfd74ed21dcf3276d5eb4327ff7e0d9b37f87256764df356b3625b36afbff556",
+        "bytes": 21430
+      }
+    ],
+    "scope": "Exact transaction-read decision statements and retry-backoff arithmetic; authority admission, SQL writes, digest construction and commits remain in the unchanged host and require separate real owner qualification."
+  },
+  "selected_original_blocks": {
+    "types": {
+      "start_byte": 160,
+      "bytes": 1645,
+      "sha256": "27d35e82dfb75bde19512433718eb7e79f4ab1fc67a1cf2d8fecc8be654ca966",
+      "first_line": 9
+    },
+    "claim": {
+      "start_byte": 2513,
+      "bytes": 2967,
+      "sha256": "f0876b7d83e6be9bad6b4438edf8c07f6f1ed5b2b688169f71a7e8cc27393c6c",
+      "first_line": 97
+    },
+    "renew": {
+      "start_byte": 6639,
+      "bytes": 1513,
+      "sha256": "0610ab5fba39f2b352df6f36a09f9aa08ffa43314c383c734a3adcb954b4504c",
+      "first_line": 209
+    },
+    "transition": {
+      "start_byte": 9848,
+      "bytes": 1515,
+      "sha256": "b332d746e46c8d85d048532560d1e3d562be8a0c3ef722f8a384aae1e92a8662",
+      "first_line": 302
+    },
+    "backoff": {
+      "start_byte": 20712,
+      "bytes": 189,
+      "sha256": "b667beb8e2cf9ee39096e705a81723db59205f808fe451b63e1f032fb32307e7",
+      "first_line": 612
+    }
+  },
+  "request": {
+    "bytes": 112,
+    "word_encoding": "Fourteen little-endian u64 words; attempts are u32 and all deadlines retain the original unsigned u64 domain.",
+    "words": [
+      "schema=1",
+      "action: claim=0, renew=1, enter=2, settle=3, transition-to-claimed=4, transition-to-renewed=5",
+      "previous-present: 0 or 1",
+      "previous state: claimed=0, renewed=1, entered=2, settled=3",
+      "previous attempt: u32",
+      "previous owner generation",
+      "previous lease expiry",
+      "previous retry eligibility",
+      "request attempt: u32",
+      "request owner generation",
+      "original complete fencing-token String equality: 0 or 1",
+      "original complete digest equality: 0 or 1",
+      "now",
+      "lease duration"
+    ],
+    "canonical": "Exact length; version, action, state, u32 attempts and boolean flags are validated before capacity. Absent-head metadata is ignored after shape validation. Public identifier, generation, clock and duration admission remains before BEGIN IMMEDIATE in the host."
+  },
+  "reply": {
+    "bytes": 160,
+    "words": [
+      "schema=1",
+      "disposition: append=0, reuse previous=1, domain error=2",
+      "domain error code, otherwise zero",
+      "append attempt, otherwise zero",
+      "append lease expiry, otherwise zero",
+      "append retry eligibility, otherwise zero",
+      "all fourteen request words echoed exactly"
+    ],
+    "errors": {
+      "1": "live owner holds claim",
+      "2": "expired claim needs strictly newer generation",
+      "3": "retry deadline not reached",
+      "4": "already entered; reconcile instead of retry",
+      "5": "already settled",
+      "6": "attempt capacity exceeded",
+      "7": "lease addition overflow",
+      "8": "retry deadline addition overflow",
+      "9": "claim missing",
+      "10": "renewal head mismatch, including digest",
+      "11": "renewal after expiry",
+      "12": "renewal does not extend lease",
+      "13": "transition head or state mismatch",
+      "14": "claim expired before effect entry"
+    }
+  },
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "INVALID before SHORT before any domain outcome. No source or output writes on refusal."
+  },
+  "ownership": {
+    "source": "Borrowed read-only; identity flags use exact original typed equality. No precomputed state, counter, deadline or backoff result is supplied.",
+    "output": "Exactly the first 160 bytes are written on canonical input with sufficient output capacity; suffix is unchanged.",
+    "workspace": "Unused and unchanged; zero length is valid."
+  },
+  "consumers": [
+    "operation_claims::claim",
+    "operation_claims::renew",
+    "operation_claims::mark_entered",
+    "operation_claims::mark_settled"
+  ],
+  "decision_placement": [
+    "Claim and renew retain validate_claim_input, BEGIN IMMEDIATE, current operation/active lease fence verification and complete latest-row decoding before this decision.",
+    "Transition retains the nonzero timestamp guard before BEGIN IMMEDIATE, then current fence verification and complete latest-row decoding.",
+    "Replay commits once and returns the unchanged previous receipt. Append retains original checked sequence, hash framing, SQLite i64 bind order, SQL insert and commit. No native failure falls back, mutates the journal or is reclassified as stored corruption."
+  ],
+  "scope": "Only the Memory-private pure Claimed/Renewed/Entered/Settled decision protocol is native. The different hepta-operations claim protocol is not reused. Single authoritative SQL writer, authority, final-use, external-effect boundaries, recovery and persistence remain host responsibilities."
+}

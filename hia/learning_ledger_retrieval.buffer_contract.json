@@ -1,0 +1,229 @@
+{
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "control": {
+    "bytes": 32,
+    "encoding": "four little-endian u64 words",
+    "readonly": true,
+    "word_names": [
+      "version",
+      "operation",
+      "reserved_0",
+      "reserved_1"
+    ],
+    "words": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "entry": "f0",
+  "memory": {
+    "accepted_write_extent": "output[0:8] only; output tail unchanged",
+    "alias_contract": "Existing borrowed-buffers bridge requires source, output and control to be non-aliasing.",
+    "control_readonly": true,
+    "hia_allocations": 0,
+    "refusal_write_extent": "none; all output bytes unchanged",
+    "source_readonly": true
+  },
+  "native_symbol": "codex_hia_learning_ledger_retrieval",
+  "original_provenance": {
+    "current_selected": {
+      "bytes": 2254,
+      "end": 18122,
+      "git_blob": "f6e9fab953704a9b40ed3b5b19f9533e868dfed8",
+      "sha256": "15ab58243b9ad5f86554f817e5f2d97079281ee50331ad6ccd340a8ec13e0665",
+      "start": 15868
+    },
+    "current_source": {
+      "bytes": 65075,
+      "git_blob": "4039bdb964775dbadae84b83ea7511b987c3a88a",
+      "sha256": "665768cf17f5ef74d25fabb7d1a5b6617fab1d37713f4e2863f017c8c07270a1"
+    },
+    "fixtures": {
+      "original_expression.rs.txt": {
+        "bytes": 2700,
+        "git_blob": "02010d5766e4241bac9d358737c871171e6d09a4",
+        "sha256": "1a41590d5f97dcbbfbd8f6e7fdb1c9b9117ad8d10c816997d8a8fb4054e35f60"
+      },
+      "original_retrieval_cli.rs.txt": {
+        "bytes": 6101,
+        "git_blob": "fed69d6c8d447e0a5457812ad26523909ababc2d",
+        "sha256": "2c09b3dea113f5f70ec10500d44f41e3b52d5c58605b822d2cff3792ba67cd34"
+      }
+    },
+    "historical_fixture": "hia/tests/fixtures/learning_ledger_append/original_ledger.rs.txt",
+    "historical_revision": "c2bb3efbb7227cdd04eba439b3962cf39726cb4b",
+    "historical_selected": {
+      "bytes": 2254,
+      "end": 16950,
+      "git_blob": "f6e9fab953704a9b40ed3b5b19f9533e868dfed8",
+      "sha256": "15ab58243b9ad5f86554f817e5f2d97079281ee50331ad6ccd340a8ec13e0665",
+      "start": 14696
+    },
+    "historical_source": {
+      "bytes": 63708,
+      "git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+      "sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f"
+    },
+    "path": "codex-rs/hepta-learning-ledger/src/ledger.rs",
+    "production_normalization_and_digest_order_retained": true,
+    "projection": {
+      "bytes": 2700,
+      "git_blob": "02010d5766e4241bac9d358737c871171e6d09a4",
+      "sha256": "1a41590d5f97dcbbfbd8f6e7fdb1c9b9117ad8d10c816997d8a8fb4054e35f60"
+    },
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "reused_original_fixtures": {
+      "original_error.rs.txt": {
+        "bytes": 13247,
+        "git_blob": "42162b7b81c0d8c8bbb321863a59bfa4e2465919",
+        "path": "hia/tests/fixtures/learning_ledger_append/original_error.rs.txt",
+        "sha256": "0feece7d6a7d967fcc8e291767adf1b83184c5cbec90abb805f12dc73ccd1d2c"
+      },
+      "original_ledger.rs.txt": {
+        "bytes": 63708,
+        "git_blob": "d043d06c49312f75a023f8d0766ea088fbdc60db",
+        "path": "hia/tests/fixtures/learning_ledger_append/original_ledger.rs.txt",
+        "sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f"
+      },
+      "original_model.rs.txt": {
+        "bytes": 12595,
+        "git_blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+        "path": "hia/tests/fixtures/learning_ledger_append/original_model.rs.txt",
+        "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8"
+      }
+    },
+    "revision": "dc20943e3b51f606e55dd694fa1bd1a44f2ac354",
+    "schema": "codex.hia.learning-ledger-retrieval.original-provenance.v1",
+    "selected_bytes_identical": true,
+    "whole_ledger_execution_claim": false
+  },
+  "production_boundary": {
+    "actual_append_and_replay_callers_retained": true,
+    "index_and_storage_operations_unchanged": true,
+    "normalization_error_order_retained": true,
+    "original_default_Rust_function_retained": true,
+    "runtime_authority_scope": false,
+    "snapshot_replay_path_retained": true,
+    "support_digest_error_order_retained": true
+  },
+  "profile": "borrowed-buffers-u32-v1",
+  "qualification_obligations": {
+    "ABI_admission_controls": 186,
+    "all_seven_errors_and_success_observed": true,
+    "assembly_is_not_native_qualification": true,
+    "bindings": "Fixed source, retained original block, actual compiler, complete new native producer, dependencies and all observed journals must be recorded and rechecked.",
+    "expected_algorithm_in_Python": false,
+    "native_symbols": [
+      "f0",
+      "codex_hia_learning_ledger_retrieval"
+    ],
+    "original_decision_expressions": 2876,
+    "output_capacity_controls": 64,
+    "real_original_Rust_cases": 3126,
+    "required_real_consumers": [
+      "default Rust append/replay/snapshot and error state invariants",
+      "HIA enabled append/replay/snapshot and typed original comparison"
+    ]
+  },
+  "result": {
+    "accepted_return": 8,
+    "bytes": 8,
+    "canonicality_before_output_capacity": true,
+    "encoding": "little-endian u64 decision code",
+    "error_codes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "invalid_return": 4294967295,
+    "output_profile_limit": 1048576,
+    "short_output_return": 4294967294,
+    "success_code": 0
+  },
+  "schema": "codex.hia.learning-ledger-retrieval-buffer-contract.v1",
+  "scope": "Only LearningLedger::validate_retrieval_assignment pure validation. Existing normalization, support-digest validation, index/state transitions and I/O keep their call positions.",
+  "semantic_order": [
+    {
+      "code": 1,
+      "condition": "candidate_count > 512 OR selected_count > 16 OR delivered_count > 16",
+      "error": "RetrievalCandidateLimitExceeded"
+    },
+    {
+      "code": 2,
+      "condition": "assignment_propensity_raw == 0",
+      "error": "ZeroSelectedPropensity"
+    },
+    {
+      "code": 3,
+      "condition": "delivery_propensity_raw == 0",
+      "error": "ZeroDeliveryPropensity"
+    },
+    {
+      "code": 4,
+      "condition": "Any legal, selected or delivered index >= candidate_count, in original chain order",
+      "error": "RetrievalIndexOutOfRange"
+    },
+    {
+      "code": 5,
+      "condition": "A selected index is not a member of legal indices",
+      "error": "RetrievalSelectionOutsideLegal"
+    },
+    {
+      "code": 6,
+      "condition": "A delivered index is not a member of selected indices",
+      "error": "RetrievalDeliveryOutsideSelection"
+    },
+    {
+      "code": 7,
+      "condition": "context_exposed == delivered_indices.is_empty() OR context_exposed != published_context_digest_present",
+      "error": "RetrievalExposureStateMismatch"
+    }
+  ],
+  "source": {
+    "bytes": 9670,
+    "core_sha256": "c66c365258cfa07db576a6e115ef7eb31e11461025d3d3279f7964dffdffce4a",
+    "git_blob": "42bd0e7efbea5113c82ced25afe0620834d8c0db",
+    "path": "hia/learning_ledger_retrieval.hepta",
+    "sha256": "540c9af28378e30a8647f8cb35e60409eb70eb9793597903ea502a5c59c75771"
+  },
+  "source_buffer": {
+    "additional_legal_count_semantic_limit": null,
+    "boolean_values": [
+      0,
+      1
+    ],
+    "candidate_projection": "Only original candidate_digests.len() is read by the selected validator; digest bytes remain validated by the unchanged surrounding Rust path.",
+    "encoding": "little-endian u64 words",
+    "exact_extent": "64 + 8 * (legal_count + selected_count + delivered_count)",
+    "extent_arithmetic": "Bound each declared count against actual source tail bytes before adding or multiplying. Require exact source length.",
+    "header_bytes": 64,
+    "header_words": [
+      "candidate_count",
+      "legal_count",
+      "selected_count",
+      "delivered_count",
+      "assignment_propensity_raw",
+      "delivery_propensity_raw",
+      "context_exposed",
+      "published_context_digest_present"
+    ],
+    "index_encoding": "u64 storage with canonical u32 values",
+    "preserve_index_order_and_duplicates": true,
+    "probability_raw_range_inclusive": [
+      0,
+      4294967296
+    ],
+    "profile_byte_limit": 1048576,
+    "tail_order": [
+      "legal_candidate_indices",
+      "selected_candidate_indices",
+      "delivered_candidate_indices"
+    ]
+  }
+}

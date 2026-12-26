@@ -2,8 +2,9 @@
 
 This directory contains a Python standard-library checker for the frozen full
 `synthetic-joint-control-v1` experiment. It does not import or execute the producer.
-All generated files remain under this directory. ZIP members are read in memory;
-no archive paths are extracted to the filesystem.
+The checker and its tests write under the restored `independent/` directory
+described below. ZIP members are read in memory; no archive paths are extracted
+to the filesystem.
 
 The supported full profile is 2,048 training-seed replications, sample sizes
 8/32/128/512 and 41 contexts. It requires exactly 335,872 canonical count rows,
@@ -35,11 +36,43 @@ are separately recorded in the audit report. The archive and expanded ZIP total
 are each capped at 32 MiB. Counts gzip expansion is capped at 32 MiB and root JSON
 gzip expansion at 16 MiB, with additional per-member limits in the checker.
 
-Run from this directory, using a fresh output subdirectory:
+## Restore and audit the archived inputs
+
+The four large historical files are retained in the fixed Git source commit
+`8ff72549f6972c29fa4466e1b77be918ad353b83`. The repository keeps the small
+[identity manifest](../../../../qualification/native-joint-20261223/EVIDENCE.json) and
+[restorer](../../../../qualification/native-joint-20261223/restore_evidence.py).
+The restorer also copies the four original reader inputs byte for byte, including
+the producer source used by the tests; it does not execute that producer.
+
+Run these commands from the repository root. The local Git object database must
+already contain the fixed source commit and its complete objects. The restorer
+does not fetch from the network. Its default repository is the root two levels
+above its containing `qualification/native-joint-20261223` directory;
+`--repository` can instead name an independently restored complete Git backup.
+Choose a fresh output outside the checkout:
 
 ```sh
-python3 -B audit_experiment.py ../cloud/local_fallback/experiment_bundle.zip --output-dir full_local_fallback_audit
+hepta_restore_parent=$(mktemp -d /tmp/hepta-native-joint.XXXXXX)
+python3 -B qualification/native-joint-20261223/restore_evidence.py \
+  --output "$hepta_restore_parent/restored"
+hepta_native_joint="$hepta_restore_parent/restored/experiments/multimodal_output_portfolio/native_joint_20261223"
+python3 -B "$hepta_native_joint/independent/audit_experiment_tests.py"
+python3 -B "$hepta_native_joint/independent/audit_experiment.py" \
+  "$hepta_native_joint/cloud/local_fallback/experiment_bundle.zip" \
+  --output-dir "$hepta_native_joint/independent/restored_audit"
 ```
+
+The checker requires its output to be a fresh subdirectory of its own
+`independent/` directory. The commands preserve that constraint in the external
+restored copy. `RESTORE_RECEIPT.json` binds the eight restored files; it records no
+experiment or reader execution. The next two commands separately run the
+unchanged deterministic tests and full historical-count audit.
+
+Existing `checker_freeze.json`, run manifests and historical audit reports retain
+their original paths and byte identities. Their recorded historical locations do
+not identify new files in the current checkout. New audit outputs remain separate
+from the restored historical `full_local_fallback_audit/recomputed_per_seed.csv.gz`.
 
 The deterministic qualification is recorded in `qualification_summary.json`.
 `checker_freeze.json` records the checker/test hashes, qualification result and

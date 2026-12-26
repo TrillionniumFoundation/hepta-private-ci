@@ -890,7 +890,15 @@ async fn session_configuration_apply_preserves_absolute_cwd_write_root_on_cwd_up
 
 #[tokio::test]
 async fn session_update_settings_does_not_rewrite_sticky_environment_cwds() {
-    let (session, turn_context) = make_session_and_context().await;
+    let cwd = tempfile::tempdir().expect("create temp dir");
+    let (session, turn_context) = make_session_and_context_with_config(|config| {
+        config.cwd = cwd.path().abs();
+        config.workspace_roots = vec![config.cwd.clone()];
+        config
+            .permissions
+            .set_workspace_roots(config.workspace_roots.clone());
+    })
+    .await;
     #[allow(deprecated)]
     let updated_cwd = turn_context.cwd.join("project");
     let current_environments = session.services.turn_environments.selections();
@@ -930,7 +938,15 @@ async fn session_update_settings_does_not_rewrite_sticky_environment_cwds() {
 #[tokio::test]
 async fn permission_profile_updates_apply_to_next_turn_environment() {
     for apply_on_turn_start in [false, true] {
-        let (session, active_turn) = make_session_and_context().await;
+        let cwd = tempfile::tempdir().expect("create temp dir");
+        let (session, active_turn) = make_session_and_context_with_config(|config| {
+            config.cwd = cwd.path().abs();
+            config.workspace_roots = vec![config.cwd.clone()];
+            config
+                .permissions
+                .set_workspace_roots(config.workspace_roots.clone());
+        })
+        .await;
         let active_environment_config = active_turn
             .environments
             .primary()
@@ -984,7 +1000,15 @@ async fn permission_profile_updates_apply_to_next_turn_environment() {
 
 #[tokio::test]
 async fn relative_cwd_update_without_environments_resolves_under_session_cwd() {
-    let (session, _turn_context) = make_session_and_context().await;
+    let cwd = tempfile::tempdir().expect("create temp dir");
+    let (session, _turn_context) = make_session_and_context_with_config(|config| {
+        config.cwd = cwd.path().abs();
+        config.workspace_roots = vec![config.cwd.clone()];
+        config
+            .permissions
+            .set_workspace_roots(config.workspace_roots.clone());
+    })
+    .await;
     let original_cwd = session
         .state
         .lock()
@@ -1013,7 +1037,15 @@ async fn relative_cwd_update_without_environments_resolves_under_session_cwd() {
 
 #[tokio::test]
 async fn environment_settings_preserve_explicit_primary_cwd() {
-    let (session, _turn_context) = make_session_and_context().await;
+    let cwd = tempfile::tempdir().expect("create temp dir");
+    let (session, _turn_context) = make_session_and_context_with_config(|config| {
+        config.cwd = cwd.path().abs();
+        config.workspace_roots = vec![config.cwd.clone()];
+        config
+            .permissions
+            .set_workspace_roots(config.workspace_roots.clone());
+    })
+    .await;
     let (original_cwd, environment_cwd, environments) = {
         let state = session.state.lock().await;
         let original_cwd = state.session_configuration.cwd().clone();
@@ -1045,7 +1077,19 @@ async fn environment_settings_preserve_explicit_primary_cwd() {
 
 #[tokio::test]
 async fn absolute_cwd_update_with_turn_environment_is_allowed() {
-    let (session, _turn_context, _rx) = make_session_and_context_with_rx().await;
+    let cwd = tempfile::tempdir().expect("create temp dir");
+    let (session, _turn_context, _rx) = make_session_and_context_with_auth_and_config_and_rx(
+        CodexAuth::from_api_key("Test API Key"),
+        Vec::new(),
+        |config| {
+            config.cwd = cwd.path().abs();
+            config.workspace_roots = vec![config.cwd.clone()];
+            config
+                .permissions
+                .set_workspace_roots(config.workspace_roots.clone());
+        },
+    )
+    .await;
     let absolute_cwd = {
         let state = session.state.lock().await;
         state.session_configuration.cwd().join("absolute-turn")

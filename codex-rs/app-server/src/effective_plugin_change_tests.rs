@@ -61,3 +61,50 @@ fn hook_trusted_hash_edit_targets_only_escaped_leaf() {
         }
     );
 }
+
+#[tokio::test]
+async fn plugin_worker_shutdown_joins_pending_owner_before_returning() {
+    let directory = tempfile::tempdir().expect("temporary owner directory");
+    let path = directory.path().join("owner.lock");
+    let owner = std::fs::OpenOptions::new()
+        .create_new(true)
+        .read(true)
+        .write(true)
+        .open(&path)
+        .expect("create owner lock");
+    owner.try_lock().expect("acquire owner lock");
+    let (started, start) = oneshot::channel::<()>();
+    let worker = EffectivePluginChangeWorker {
+        state: Arc::new(Mutex::new(EffectivePluginChangeState {
+            context: None,
+            tasks: JoinSet::new(),
+            abort_handles: Vec::new(),
+        })),
+    };
+    let completion = worker
+        .state
+        .lock()
+        .expect("worker state")
+        .spawn(async move {
+            let _ = started.send(());
+            std::future::pending::<()>().await;
+            drop(owner);
+        });
+    start.await.expect("owner task started");
+    worker.stop();
+    tokio::time::timeout(std::time::Duration::from_secs(1), completion)
+        .await
+        .expect("completion should follow actual cancellation")
+        .expect("the reaper must confirm completion");
+    let reopened = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(&path)
+        .expect("reopen original owner lock");
+    reopened
+        .try_lock()
+        .expect("completion must follow release of the previous owner");
+    tokio::time::timeout(std::time::Duration::from_secs(1), worker.shutdown())
+        .await
+        .expect("shutdown must join all reapers outside the state lock");
+}

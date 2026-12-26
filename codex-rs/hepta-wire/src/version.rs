@@ -1,6 +1,10 @@
 use std::error::Error;
 use std::fmt;
 
+#[cfg(feature = "hia-native")]
+#[path = "hia_native_negotiation.rs"]
+mod native;
+
 const NEGOTIATION_MAGIC: [u8; 4] = *b"HPTN";
 const NEGOTIATION_FORMAT_VERSION: u16 = 1;
 const NEGOTIATION_FIXED_BYTES: usize = 4 + 2 + 1 + 1 + 8;
@@ -214,6 +218,22 @@ pub fn negotiate(
     remote: &NegotiationOffer,
     required: WireCapabilities,
 ) -> Result<NegotiatedWire, NegotiationError> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::negotiate(local, remote, required)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        negotiate_reference(local, remote, required)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn negotiate_reference(
+    local: &NegotiationOffer,
+    remote: &NegotiationOffer,
+    required: WireCapabilities,
+) -> Result<NegotiatedWire, NegotiationError> {
     WireCapabilities::from_bits(required.bits())?;
     let common_capabilities = local.capabilities.intersection(remote.capabilities);
     let mut saw_common_version = false;
@@ -285,7 +305,12 @@ pub enum NegotiationError {
     LengthMismatch,
     NonCanonicalVersions,
     NoCommonVersion,
-    MissingRequiredCapabilities { required: u64, common: u64 },
+    MissingRequiredCapabilities {
+        required: u64,
+        common: u64,
+    },
+    /// The native ABI rejected the call or returned an invalid negotiation reply.
+    NativeBoundary,
 }
 
 impl fmt::Display for NegotiationError {
@@ -317,6 +342,7 @@ impl fmt::Display for NegotiationError {
                 formatter.write_str("wire versions must be strictly increasing")
             }
             Self::NoCommonVersion => formatter.write_str("no common wire version"),
+            Self::NativeBoundary => formatter.write_str("native wire negotiation boundary failure"),
             Self::MissingRequiredCapabilities { required, common } => write!(
                 formatter,
                 "common wire capabilities 0x{common:016x} do not satisfy 0x{required:016x}"

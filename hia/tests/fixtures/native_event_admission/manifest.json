@@ -1,0 +1,198 @@
+{
+  "schema": "codex.hia.native-event-admission-original.v1",
+  "revision": "a33deef4920516731fd06d3256148daf31046211",
+  "tree": "c4818e5b48fd276b2247cc5c36f662e44551a1ff",
+  "sources": {
+    "codex-rs/hepta-infer-core/src/native_control.rs": {
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "mode": "100644",
+      "bytes": 33104,
+      "sha256": "353c77e3b7a62f94bc644fe66b3f4a6b0d2228760e9dc5f5843efdff98657ade",
+      "git_blob": "377e1219b83eb127fa6dbc419d70db753c18a4a2"
+    },
+    "codex-rs/hepta-infer-core/src/durable_control.rs": {
+      "bytes": 30872,
+      "git_blob": "ded28965e4c2420fb7847560858a609df7e8d9dc",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "sha256": "0656908208fe50d3fedebf9040583fc884c58c9fecdad45898efacf866cc927a"
+    }
+  },
+  "blocks": {
+    "started": {
+      "path": "hia/tests/fixtures/native_event_admission/original_started.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 24824,
+      "byte_end": 25109,
+      "bytes": 285,
+      "sha256": "267615b852b66fa69133b1961c2ce6f1b1ee5da81eed6efaa679c0de0457e35f",
+      "git_blob": "60ea482e8ae08ad406e7986ed66fa2204952ff61"
+    },
+    "reject_before_start": {
+      "path": "hia/tests/fixtures/native_event_admission/original_reject_before_start.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 25295,
+      "byte_end": 26143,
+      "bytes": 848,
+      "sha256": "d01ca672801c63797b4331e4c5a855b1eda91fd977fcce25eb515b22d25f3ac1",
+      "git_blob": "5b3ce043d9472729ab511276c077b14ecc84c29c"
+    },
+    "cancel": {
+      "path": "hia/tests/fixtures/native_event_admission/original_cancel.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 26552,
+      "byte_end": 26786,
+      "bytes": 234,
+      "sha256": "da173fcb90f836c57ffd16673c5d2666fb9846fc37be5dc61ccb9d1c6896e432",
+      "git_blob": "5fe2ab10c0c4eb44a9bd06e6b0e5af1e856ea755"
+    },
+    "stop": {
+      "path": "hia/tests/fixtures/native_event_admission/original_stop.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 26959,
+      "byte_end": 27253,
+      "bytes": 294,
+      "sha256": "8f73cc288b323ff3e4e8466148ca23d36be289f98ec846a76f063333297fa263",
+      "git_blob": "36bf1a6481a30bf65e99fc307e6eed6eca3c3a8c"
+    },
+    "abort_before_effect": {
+      "path": "hia/tests/fixtures/native_event_admission/original_abort_before_effect.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 27446,
+      "byte_end": 27901,
+      "bytes": 455,
+      "sha256": "2fc8fa32c7ef4bde05f4edacb86a4b2665d00b014a23ef5410d7f968fc3e0908",
+      "git_blob": "b3550edc0c2656a453f2f6ea5ba34f0eb7b024b6"
+    },
+    "NativeRequest": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeRequest.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 637,
+      "byte_end": 889,
+      "bytes": 252,
+      "sha256": "f589eb8ae4bafc205549e24ed0d6d1a2624ebe9a523d722b49f689b1ca5b8d14",
+      "git_blob": "13f51ea991dbdc265c9e52915f1f80a26e7b16b5"
+    },
+    "NativeRunStatus": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeRunStatus.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 995,
+      "byte_end": 1087,
+      "bytes": 92,
+      "sha256": "e405dd174501e6e105f882f3ad6b44490d52579de6e11cf3ef87989d6e482f2b",
+      "git_blob": "f7772d92e691400f0fa0ffbf7a4ba15169d1dbb0"
+    },
+    "NativeBoundaryStatus": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeBoundaryStatus.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 1202,
+      "byte_end": 1360,
+      "bytes": 158,
+      "sha256": "02fecfceddd1fc0ecbd91c0aa60e83ccff3676bd191f0e1321819280abfcf658",
+      "git_blob": "d59ae8953954a0d08a6d1de7b989981017c9bc86"
+    },
+    "NativeOwnerAuthority": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeOwnerAuthority.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 1659,
+      "byte_end": 1910,
+      "bytes": 251,
+      "sha256": "31aa24d79dfedd30ce3e5c8bd3adba59a68f4706b1b0f6d0099bd96d0005fd81",
+      "git_blob": "35a33bdbefb61723a7f6d2d80bb161adf83adc39"
+    },
+    "NativeRunOutput": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeRunOutput.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 2082,
+      "byte_end": 2811,
+      "bytes": 729,
+      "sha256": "d7bfbd38c8b31c314ccbc899c55043df719dabd46ce3eb91f09adf4483af8cb7",
+      "git_blob": "d242a678c8518c4c343210abc1be79405936824c"
+    },
+    "NativeReservationState": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeReservationState.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 3480,
+      "byte_end": 3609,
+      "bytes": 129,
+      "sha256": "616e294c464c45213adb901bae333f218218f95d8b37b82e453d7774b221167b",
+      "git_blob": "97f7916e836bd64716126d44bb0685cae7f96063"
+    },
+    "NativeDispatch": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeDispatch.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 3703,
+      "byte_end": 5960,
+      "bytes": 2257,
+      "sha256": "fdd5b7ddae8ec67f45568d84367e812915093e80a7ea3c8a9890d88280b27f8b",
+      "git_blob": "ad987003dea0979f92ed92fc81789d3dc9f80ef1"
+    },
+    "NativeDispatchRejectionStatus": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeDispatchRejectionStatus.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 6680,
+      "byte_end": 6823,
+      "bytes": 143,
+      "sha256": "dfc3400a257c07f9f9760dddeb0f046d983045c81fa9c013e0db3d17f35316c7",
+      "git_blob": "02a115b9ce6d5f9cdcfcae062072b017f5c0b494"
+    },
+    "NativeDispatchRejection": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeDispatchRejection.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 6917,
+      "byte_end": 7168,
+      "bytes": 251,
+      "sha256": "6f76ba9aa2724c4eb4477aee17266066abd95e0d21a9edc507daf0cc3372bc9a",
+      "git_blob": "790db0de2532c18e6a28cdf93e92e023bb7c2851"
+    },
+    "NativeRunRecord": {
+      "path": "hia/tests/fixtures/native_event_admission/original_type_NativeRunRecord.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 7262,
+      "byte_end": 7822,
+      "bytes": 560,
+      "sha256": "a15cc2f7efc86c9929d56587b9da465de52f97f944d675f6e016bc858091eda7",
+      "git_blob": "ba43c5c8af01f95e6aa7981aa929ce69eecf7cdd"
+    },
+    "helpers": {
+      "path": "hia/tests/fixtures/native_event_admission/original_helpers.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "byte_start": 23665,
+      "byte_end": 24336,
+      "bytes": 671,
+      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58",
+      "git_blob": "51501a981e034b18546358bc14755826260c7f79"
+    },
+    "error": {
+      "path": "hia/tests/fixtures/native_event_admission/original_error.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "byte_start": 3595,
+      "byte_end": 4013,
+      "bytes": 418,
+      "sha256": "7b8b0284b46831214ebf45e3250a707edbad763c9235def18bee78028ab16628",
+      "git_blob": "9047c02c425eca785f9f98e5f48d3ddaebe6227e"
+    }
+  },
+  "new_durable_owner": false,
+  "derived_validator": {
+    "path": "hia/tests/fixtures/native_event_admission/original_validators.rs.txt",
+    "bytes": 2053,
+    "sha256": "b1f69dff95dc000fbfabf90b87a473ea491d2b127056b534fa2c85037145824a",
+    "git_blob": "877502e0fa94ae75a24e7ff58ee4ec43419101cf",
+    "derivation": "For each exact predicate remove twelve leading spaces, wrap in the recorded read-only signature, append Ok(()). Preserve all predicate tokens and error order.",
+    "signatures": {
+      "started": "record: &NativeRunRecord, turn_id: &str",
+      "reject_before_start": "record: &NativeRunRecord, rejection: &NativeDispatchRejection",
+      "cancel": "record: &NativeRunRecord",
+      "stop": "record: &NativeRunRecord, reason: &str",
+      "abort_before_effect": "record: &NativeRunRecord, reason: &str"
+    }
+  },
+  "derived_types": {
+    "path": "hia/tests/fixtures/native_event_admission/standalone_types.rs.txt",
+    "bytes": 4795,
+    "sha256": "06919357be885d6acf1fc9f80f5cfe85549030f9c564c8c631a1cc5474a1dad9",
+    "git_blob": "3a3c7565d984cd527430cec71966b8b6084ad502",
+    "derivation": "Preserve all ten exact data-definition bodies. Remove only literal nested serde(default)/default attribute lines; prepend Clone/Debug/Eq/PartialEq for standalone rustc fixtures."
+  }
+}

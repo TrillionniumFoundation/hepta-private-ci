@@ -210,6 +210,7 @@ pub enum CognitiveUnavailableReason {
     RevisionConflict,
     CorruptStore,
     StorageUnavailable,
+    NativeBoundary,
 }
 
 impl CognitiveUnavailableReason {
@@ -220,6 +221,7 @@ impl CognitiveUnavailableReason {
             Self::RevisionConflict => "revision_conflict",
             Self::CorruptStore => "corrupt_store",
             Self::StorageUnavailable => "storage_unavailable",
+            Self::NativeBoundary => "native_boundary",
         }
     }
 }
@@ -232,6 +234,7 @@ impl From<&CognitiveStoreError> for CognitiveUnavailableReason {
             CognitiveStoreError::Conflict(_) => Self::RevisionConflict,
             CognitiveStoreError::Corrupt(_) => Self::CorruptStore,
             CognitiveStoreError::Unavailable(_) => Self::StorageUnavailable,
+            CognitiveStoreError::NativeBoundary(_) => Self::NativeBoundary,
         }
     }
 }

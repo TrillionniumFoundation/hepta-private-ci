@@ -113,6 +113,15 @@ pub struct VerifiedLearningEvidenceV1 {
 }
 
 impl VerifiedLearningEvidenceV1 {
+    /// Original finite upper bound in the evidence's own clock units. This
+    /// readonly projection is not a currentness check or a renewed permission.
+    #[must_use]
+    pub fn validity_deadline(&self) -> u64 {
+        self.expires_at
+            .min(self.principal.expires_at)
+            .min(self.revoked_at.unwrap_or(u64::MAX))
+    }
+
     #[must_use]
     pub fn principal(&self) -> &AuthenticatedPrincipalV1 {
         &self.principal

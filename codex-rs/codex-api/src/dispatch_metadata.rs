@@ -6,6 +6,14 @@ use http::HeaderMap;
 use http::HeaderName;
 use http::HeaderValue;
 
+/// Host-owned current-state check at the final transport invocation boundary.
+///
+/// Implementations must perform a synchronous, bounded check. They must not
+/// publish state, perform I/O or turn a request into dispatch authority.
+pub trait RequestDispatchGuard: Send + Sync {
+    fn revalidate(&self) -> Result<(), String>;
+}
+
 /// Shared witness that a prepared request reached its transport invocation.
 ///
 /// `false` proves the host may classify an aborted attempt as not dispatched.

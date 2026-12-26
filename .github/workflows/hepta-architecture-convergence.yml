@@ -11,7 +11,9 @@ permissions:
 
 concurrency:
   group: hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
+  # Preserve an active full integration run while new commits accumulate.
+  # Other branches continue to cancel superseded qualification runs.
+  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'source/hia-product-integration-7b2979' && (github.event.pull_request.head.ref || github.ref_name) != 'rewrite/hia-native' }}
 
 env:
   SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -38,6 +40,34 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
           fetch-depth: 1
           persist-credentials: false
+      - name: Freeze pull-request base from the exact event merge
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_MERGE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hepta-command-records"
+          identity_log="$RUNNER_TEMP/hepta-command-records/event-merge-identity.txt"
+          printf 'evidence_type=diagnostic_only\nsource_sha=%s\npr_declared_base_sha=%s\nevent_merge_sha=%s\n' \
+            "$SOURCE_SHA" "$BASE_SHA" "$EVENT_MERGE_SHA" > "$identity_log"
+          [[ "$EVENT_MERGE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          event_json="$(gh api "repos/$REPO/git/commits/$EVENT_MERGE_SHA")"
+          test "$(jq -er '.sha' <<<"$event_json")" = "$EVENT_MERGE_SHA"
+          mapfile -t event_parents < <(jq -r '.parents[].sha' <<<"$event_json")
+          if ! test "${#event_parents[@]}" -eq 2 || ! test "${event_parents[1]}" = "$SOURCE_SHA"; then
+            echo "::error title=Architecture event merge identity mismatch::Expected exactly two event merge parents ending at the frozen source"
+            exit 1
+          fi
+          [[ "${event_parents[0]}" =~ ^[0-9a-f]{40}$ ]]
+          printf 'event_base_sha=%s\nevent_source_sha=%s\n' \
+            "${event_parents[0]}" "${event_parents[1]}" >> "$identity_log"
+          # Freeze the base of the immutable event merge before history fetch.
+          # The subsequent live-ref parent and deterministic-tree checks remain.
+          printf 'BASE_SHA=%s\n' "${event_parents[0]}" >> "$GITHUB_ENV"
       - name: Fetch exact qualification history
         env:
           GH_TOKEN: ${{ github.token }}
@@ -311,7 +341,7 @@ jobs:
 
   required:
     name: Architecture required
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     needs: qualification
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 5

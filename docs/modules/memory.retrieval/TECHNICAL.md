@@ -36,7 +36,10 @@ Existing declared roots at this exact source snapshot:
 
 Non-authoritative implementation evidence roots:
 
-None.
+- `codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs`
+- `codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs`
+- `hia/memory_candidate_admission.hepta`
+- `codex-rs/utils/hia-native/src/memory_candidate_admission.rs`
 
 Declared roots not yet present:
 
@@ -47,6 +50,40 @@ None.
 ### Native source and scope
 
 The source root now contains four complementary native surfaces: [v2.rs](../../../codex-rs/hepta-memory-retrieval/src/v2.rs) preserves the complete-input integrity binding; [generator.rs](../../../codex-rs/hepta-memory-retrieval/src/generator.rs) owns cue compilation, authenticated generator-batch canonicalization and policy-relative completeness; [engram.rs](../../../codex-rs/hepta-memory-retrieval/src/engram.rs) owns bounded HNMF expansion/settling/competition; and [decision.rs](../../../codex-rs/hepta-memory-retrieval/src/decision.rs) emits generator-relative assignment observations. The durable SQLite adapter and explicit Agentd host live in their existing owner roots and do not move ownership into this crate. These are source candidates, not proof of activation, target-host performance, independent acceptance or release. Read the [current native implementation](../../../qualification/module-execution-dossiers/detail/memory.retrieval.md#8-current-native-implementation) for the exact implemented subset and evidence gates.
+
+### Opt-in candidate inclusion
+
+`generation_bound::admit_entries` is the common entry for plain recall and the
+existing engram recall path. With `hia-native-admission`, it calls the typed
+`candidate_admission_native::admit` bridge and the bounded
+`memory_candidate_admission` HIA kernel. The canonical `hia-native` feature
+selects this implementation, and `codex-hepta-memory/hia-native` enables that
+retrieval feature. The default feature keeps the original Rust predicates.
+
+The kernel receives only the already validated union's signed Q32 scores,
+unsigned Q32 OOD values and policy thresholds. It computes inclusive score and
+risk masks for at most 512 candidates. Separate score-admitted and fully admitted
+populations preserve original order, including equal scores and empty inputs.
+The typed bridge validates framing, counts and every returned mask. Native
+invocation or result failure propagates `NativeBoundary`; it cannot select a
+Rust fallback or be relabelled as an ordinary empty or OOD result.
+
+Cue and generator validation, policy-relative completeness, identities and
+digests, engram dynamics and competition, channel and contradiction gates,
+selection, abstention priority and final receipt construction remain in their
+original Rust owners. CognitiveStore retains authorization, SQL, revalidation
+and all writes. This delegation does not migrate the retrieval engine or a
+state owner to HIA.
+
+`candidate_admission_native_tests.rs` covers the typed population, ordering,
+signed/unsigned boundary, capacity and malformed-result obligations. The public
+`hia/tests/test_memory_candidate_admission_abi.py --library-dir <current-build>
+--build-profile current-locked --report <new-report>` entry verifies the complete
+current native bundle and the namespaced module, builds the fixed original Rust
+predicate references at O0 and O3, compares all raw buffers and rechecks every
+input. These source obligations supplement the original complete retrieval and
+Memory package tests and real Agentd consumers. Actual integrated-source
+qualification, default activation and release remain separate.
 
 ## 3. Boundary, responsibilities and non-goals
 

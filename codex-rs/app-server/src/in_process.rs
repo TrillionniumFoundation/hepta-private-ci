@@ -276,7 +276,7 @@ impl InProcessClientSender {
 pub struct InProcessClientHandle {
     client: InProcessClientSender,
     event_rx: mpsc::Receiver<InProcessServerEvent>,
-    runtime_handle: tokio::task::JoinHandle<()>,
+    runtime_handle: tokio::task::JoinHandle<IoResult<()>>,
     #[cfg(test)]
     _test_codex_home: Option<tempfile::TempDir>,
 }
@@ -348,11 +348,17 @@ impl InProcessClientHandle {
             let _ = timeout(SHUTDOWN_ACK_TIMEOUT, done_rx).await;
         }
 
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut runtime_handle).await {
-            runtime_handle.abort();
-            let _ = runtime_handle.await;
+        match timeout(SHUTDOWN_TIMEOUT, &mut runtime_handle).await {
+            Ok(result) => result.map_err(IoError::other)?,
+            Err(_elapsed) => {
+                runtime_handle.abort();
+                let _ = runtime_handle.await;
+                Err(IoError::new(
+                    ErrorKind::TimedOut,
+                    "in-process app-server runtime did not finish shutdown",
+                ))
+            }
         }
-        Ok(())
     }
 
     pub fn sender(&self) -> InProcessClientSender {
@@ -365,7 +371,38 @@ impl InProcessClientHandle {
 /// This function sends `initialize` followed by `initialized` before returning
 /// the handle, so callers receive a ready-to-use runtime. If initialize fails,
 /// the runtime is shut down and an `InvalidData` error is returned.
-pub async fn start(mut args: InProcessStartArgs) -> IoResult<InProcessClientHandle> {
+pub async fn start(args: InProcessStartArgs) -> IoResult<InProcessClientHandle> {
+    start_with_objective_route(args, None, None).await
+}
+
+/// Start the existing embedded runtime with an explicitly owned Objective
+/// Memory route. It installs the original enforcing governance and the same
+/// Memory host, then binds only its actual MessageProcessor/ThreadManager.
+/// Independent content/tokenizer/value producers remain the embedder's duty.
+pub async fn start_with_objective_memory_turn(
+    args: InProcessStartArgs,
+    host: crate::AppServerObjectiveTurnHostV1,
+) -> IoResult<InProcessClientHandle> {
+    start_with_objective_route(args, Some(host), None).await
+}
+
+/// Install the embedding's original Prompt runtime alongside the original
+/// Objective Memory route. Both retain their existing policy/terminal owners;
+/// the canonical caller separately verifies that the actual attempt was
+/// admitted by its retained Prompt writer and proves the complete final body.
+pub async fn start_with_canonical_objective_memory_turn(
+    args: InProcessStartArgs,
+    host: crate::AppServerObjectiveTurnHostV1,
+    prompt: codex_hepta_prompt_extension::PromptRuntimeHost,
+) -> IoResult<InProcessClientHandle> {
+    start_with_objective_route(args, Some(host), Some(prompt)).await
+}
+
+async fn start_with_objective_route(
+    mut args: InProcessStartArgs,
+    host: Option<crate::AppServerObjectiveTurnHostV1>,
+    prompt: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
+) -> IoResult<InProcessClientHandle> {
     if let Ok(Some(err)) = check_execpolicy_for_warnings(&args.config.config_layer_stack).await {
         let (path, range) = crate::exec_policy_warning_location(&err);
         args.config_warnings.push(ConfigWarningNotification {
@@ -376,7 +413,10 @@ pub async fn start(mut args: InProcessStartArgs) -> IoResult<InProcessClientHand
         });
     }
     let initialize = args.initialize.clone();
-    let client = start_uninitialized(args).await?;
+    let client = match host {
+        Some(host) => start_uninitialized_with_objective_route(args, Some(host), prompt).await?,
+        None => start_uninitialized(args).await?,
+    };
 
     let initialize_response = client
         .request(ClientRequest::Initialize {
@@ -416,7 +456,38 @@ async fn run_outbound_router(
 }
 
 async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClientHandle> {
+    start_uninitialized_with_objective_route(args, None, None).await
+}
+
+async fn start_uninitialized_with_objective_route(
+    args: InProcessStartArgs,
+    objective_host: Option<crate::AppServerObjectiveTurnHostV1>,
+    prompt: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
+) -> IoResult<InProcessClientHandle> {
     args.config.auth_config().validate()?;
+    let mut hepta = HeptaExtensionBindings::absent();
+    hepta.prompt_runtime_host = prompt;
+    let (objective_ready_tx, objective_ready_rx) = if let Some(host) = &objective_host {
+        if args.state_db.is_none()
+            || !args
+                .config
+                .features
+                .enabled(codex_features::Feature::HeptaGovernance)
+        {
+            return Err(IoError::other(
+                "Objective Memory runtime requires original SQLite and enforcing governance",
+            ));
+        }
+        hepta.objective_memory_input_host =
+            Some(host.original_memory_input_host().map_err(|error| {
+                IoError::other(format!("{}: {}", error.reason_code(), error.detail()))
+            })?);
+        hepta.objective_turn_required = true;
+        let (tx, rx) = oneshot::channel::<std::result::Result<(), String>>();
+        (Some(tx), Some(rx))
+    } else {
+        (None, None)
+    };
     let channel_capacity = args.channel_capacity.max(1);
     let installation_id = resolve_installation_id(&args.config.codex_home).await?;
     let auth_manager =
@@ -491,8 +562,30 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
                 plugin_startup_tasks: crate::PluginStartupTasks::Start,
                 turn_queue_capacity: None,
                 external_session_observation: None,
-                hepta: HeptaExtensionBindings::absent(),
+                hepta,
             }));
+            let _objective_runtime_lease = match objective_host
+                .as_ref()
+                .map(|host| processor.bind_objective_turn_host(host))
+                .transpose()
+            {
+                Ok(lease) => {
+                    if let Some(ready) = objective_ready_tx {
+                        let _ = ready.send(Ok(()));
+                    }
+                    lease
+                }
+                Err(error) => {
+                    let detail = format!("{}: {}", error.reason_code(), error.detail());
+                    if let Some(ready) = objective_ready_tx {
+                        let _ = ready.send(Err(detail.clone()));
+                    }
+                    processor.clear_runtime_references();
+                    processor.drain_background_tasks().await;
+                    processor.shutdown_threads().await;
+                    return Err(IoError::other(detail));
+                }
+            };
             let mut thread_created_rx = processor.thread_created_receiver();
             let session = Arc::new(ConnectionSessionState::new());
             let mut listen_for_threads = true;
@@ -568,9 +661,12 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
             processor
                 .connection_closed(IN_PROCESS_CONNECTION_ID, &session)
                 .await;
-            processor.clear_all_thread_listeners().await;
+            let listener_result = processor.clear_all_thread_listeners().await;
             processor.drain_background_tasks().await;
             processor.shutdown_threads().await;
+            listener_result.map_err(|error| {
+                IoError::other(format!("thread listener shutdown drain failed: {error}"))
+            })
         });
         let mut pending_request_responses =
             HashMap::<RequestId, oneshot::Sender<PendingClientRequestResponse>>::new();
@@ -764,10 +860,18 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
             )));
         }
 
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut processor_handle).await {
-            processor_handle.abort();
-            let _ = processor_handle.await;
-        }
+        let processor_result = match timeout(SHUTDOWN_TIMEOUT, &mut processor_handle).await {
+            Ok(Ok(result)) => result,
+            Ok(Err(error)) => Err(IoError::other(error)),
+            Err(_elapsed) => {
+                processor_handle.abort();
+                let _ = processor_handle.await;
+                Err(IoError::new(
+                    ErrorKind::TimedOut,
+                    "in-process app-server processor did not finish shutdown",
+                ))
+            }
+        };
         let _ = outbound_shutdown_tx.send(());
         if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut outbound_handle).await {
             outbound_handle.abort();
@@ -776,18 +880,36 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
 
         analytics_events_flush_client.flush().await;
 
-        if let Some(done_tx) = shutdown_ack {
+        if processor_result.is_ok()
+            && let Some(done_tx) = shutdown_ack
+        {
             let _ = done_tx.send(());
         }
+        processor_result
     });
 
-    Ok(InProcessClientHandle {
+    let client = InProcessClientHandle {
         client: InProcessClientSender { client_tx },
         event_rx,
         runtime_handle,
         #[cfg(test)]
         _test_codex_home: None,
-    })
+    };
+    if let Some(ready) = objective_ready_rx {
+        match ready.await {
+            Ok(Ok(())) => {}
+            result => {
+                let detail = match result {
+                    Ok(Err(detail)) => detail,
+                    Err(error) => error.to_string(),
+                    Ok(Ok(())) => unreachable!("handled successful runtime binding"),
+                };
+                let _ = client.shutdown().await;
+                return Err(IoError::other(detail));
+            }
+        }
+    }
+    Ok(client)
 }
 
 #[cfg(test)]
@@ -1008,6 +1130,7 @@ mod tests {
             tokio::time::sleep(SHUTDOWN_TIMEOUT + SHUTDOWN_TIMEOUT + Duration::from_secs(24)).await;
             runtime_completed.store(true, Ordering::Release);
             let _ = done_tx.send(());
+            Ok(())
         });
         let client = InProcessClientHandle {
             client: InProcessClientSender { client_tx },

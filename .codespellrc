@@ -1,7 +1,13 @@
 [codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
+# Binary ZIP fragments and little-endian f64 payloads are preserved evidence.
+skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,*.zip.part-[0-9][0-9][0-9],*.zip.part[0-9][0-9][0-9],*.f64le
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)
+# Keep AST names, recorded module paths and typed Base64 fields intact.
+# Strictly validated decoder literals preserve the original encoded data.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|\bNotIn\b|/scipy/sparse/(?:__pycache__/)?_?coo(?:\.cpython-[0-9]+)?\.pyc?\b|(?<=PAYLOAD_BASE64 = ')[A-Za-z0-9+/]{128,}={0,2}(?='$)|(?<="stdin": ")[A-Za-z0-9+/]{128,}={0,2}(?=",?$)|(?<=base64\.b64decode\(')[A-Za-z0-9+/]{128,}={0,2}(?=',\s*validate=True\))
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness
+
+# Context-dependent valid terms use exact lines, not global short-word ignores.
+exclude-file = .codespell-exclude-lines

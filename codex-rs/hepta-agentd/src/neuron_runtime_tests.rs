@@ -40,3 +40,6 @@ fn agentd_neuron_owner_is_a_compiled_product_surface() {
     let name = std::any::type_name::<AgentdNeuronOwner<StubWitness, StubInferenceControl>>();
     assert!(name.contains("AgentdNeuronOwner"));
 }
+
+#[path = "neuron_runtime_owner_tests.rs"]
+mod owner;

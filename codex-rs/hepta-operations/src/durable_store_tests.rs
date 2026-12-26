@@ -17,6 +17,9 @@ use codex_hepta_types::StableId;
 #[path = "durable_clock_tests.rs"]
 mod clock_tests;
 
+#[path = "terminal_transition_store_tests.rs"]
+mod terminal_transition_tests;
+
 fn stable_id(value: &str) -> StableId {
     StableId::new(value).expect("test identifier")
 }
@@ -676,3 +679,7 @@ async fn retirement_cutoff_range_never_retires_pending_work_or_relaxes_batch_lim
     ));
     store.close().await;
 }
+
+#[cfg(unix)]
+#[path = "durable_dispatch_tests.rs"]
+mod final_entry;

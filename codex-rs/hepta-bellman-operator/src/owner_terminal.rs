@@ -220,3 +220,83 @@ pub fn fit_terminal_cell_from_owner_v1(
     owner.revalidate_dataset_snapshot(&frozen.dataset, now)?;
     fit_tabular_operator_strict_v2(frozen.plan).map_err(TerminalCellError::Fit)
 }
+
+/// A complete admitted Decision grammar and the cells with actual observations.
+/// Every observed outcome remains in the fit. Unobserved actions receive no cell.
+#[derive(Clone, Debug)]
+pub struct TerminalSupportedCellProfileV1 {
+    pub cells: TerminalCellProfileV1,
+    pub candidate_ids: Vec<StableId>,
+}
+
+impl TerminalSupportedCellProfileV1 {
+    /// Validate the bounded public input before entering the existing owner queue.
+    pub fn validate_bounds(&self) -> Result<(), TerminalCellError> {
+        if self.candidate_ids.is_empty()
+            || self.candidate_ids.len() > 128
+            || self.cells.action_ids.is_empty()
+            || self.cells.action_ids.len() > 128
+            || !(1..=MAX_SOURCE_RECORDS).contains(&self.cells.minimum_samples_per_action)
+        {
+            return Err(TerminalCellError::Unsupported("supported profile bounds"));
+        }
+        let mut candidates = self.candidate_ids.clone();
+        candidates.sort();
+        let mut actions = self.cells.action_ids.clone();
+        actions.sort();
+        if candidates.windows(2).any(|pair| pair[0] == pair[1])
+            || actions.windows(2).any(|pair| pair[0] == pair[1])
+            || !candidates.iter().any(|id| id.as_str() == "abstain")
+            || actions
+                .iter()
+                .any(|action| candidates.binary_search(action).is_err())
+        {
+            return Err(TerminalCellError::Unsupported("supported profile grammar"));
+        }
+        Ok(())
+    }
+}
+
+/// Reuse the full-grammar owner validation, then choose an explicit supported
+/// cell set. The legacy entry point above and its serialized profile are unchanged.
+/// This function never drops an observed action or manufactures an abstain target.
+pub fn freeze_supported_terminal_cells_from_owner_v1(
+    owner: &LedgerWriter,
+    dataset: &DatasetSnapshotReceiptV3,
+    profile: TerminalSupportedCellProfileV1,
+    now: u64,
+) -> Result<FrozenTerminalCellV1, TerminalCellError> {
+    profile.validate_bounds()?;
+    let mut actions = profile.cells.action_ids.clone();
+    actions.sort();
+    let mut complete = profile.cells;
+    complete.action_ids = profile.candidate_ids;
+    // The original function validates every complete Decision, every original
+    // source record, one terminal outcome per episode, units and current time.
+    let mut frozen = freeze_terminal_cell_from_owner_v1(owner, dataset, complete, now)?;
+    if frozen
+        .plan
+        .samples
+        .iter()
+        .any(|sample| actions.binary_search(&sample.action_id).is_err())
+    {
+        return Err(TerminalCellError::Unsupported(
+            "observed action excluded from fit",
+        ));
+    }
+    // The complete original grammar is already in the original profile digest.
+    // Bind both that digest and the explicit fitted subset under a new domain.
+    let mut bytes = b"hepta.terminal-cell.supported-profile.v1\0".to_vec();
+    bytes.extend_from_slice(frozen.plan.training_profile_digest.as_array());
+    bytes.extend_from_slice(&(actions.len() as u64).to_be_bytes());
+    for action in &actions {
+        let raw = action.as_str().as_bytes();
+        bytes.extend_from_slice(&(raw.len() as u64).to_be_bytes());
+        bytes.extend_from_slice(raw);
+    }
+    frozen.plan.action_ids = actions;
+    frozen.plan.training_profile_digest = Digest32::of_bytes(&bytes);
+    // fit_terminal_cell_from_owner_v1 still revalidates the original dataset
+    // and uses strict fitting, including minimum real support for every cell.
+    Ok(frozen)
+}

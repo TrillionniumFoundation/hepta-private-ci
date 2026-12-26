@@ -1,0 +1,80 @@
+{
+  "schema": "codex.hia.ndu-aggregation-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ndu_aggregation",
+  "source_bytes": 18479,
+  "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec",
+  "input": {
+    "exact_bytes": "32 + 24 * slots + 16 * updates",
+    "encoding": "little endian u64; signed values encoded as two-complement i64",
+    "header": [
+      "version=1",
+      "slots in 0..=80",
+      "updates in 0..=32768",
+      "reserved=0"
+    ],
+    "slots": "Three u64 per slot: operator (1=checked Sum,2=signed Maximum,3=signed Minimum,4=RequireEqual), present (0 or 1), value. Absent value must be zero.",
+    "updates": "Two u64 per update: valid slot index, signed incoming value.",
+    "maximum_required_bytes": 526240
+  },
+  "output": {
+    "exact_written_bytes": "48 + 16 * slots",
+    "header": [
+      "version=1",
+      "slots",
+      "status",
+      "applied count",
+      "failed slot or u64::MAX",
+      "reserved=0"
+    ],
+    "slots": "Two u64 per slot: present, signed value. Complete accepted prefix state, including on a domain error.",
+    "statuses": {
+      "0": "All updates applied; applied=updates and failed_slot=u64::MAX.",
+      "1": "Signed addition overflows i64; failed update not applied.",
+      "2": "RequireEqual conflict; failed update not applied."
+    },
+    "maximum_required_bytes": 1328,
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_capacity": "16 * slots",
+    "maximum_required_bytes": 1280,
+    "state": "Complete accepted-prefix [present,value] scratch; invocation-local, no authority.",
+    "tail_unchanged": true
+  },
+  "return_values": {
+    "48 + 16 * slots": "Complete domain reply; status determines success or domain error.",
+    "4294967294": "Valid frame but insufficient output/workspace capacity; no writes.",
+    "4294967295": "Invalid complete frame, including any update or slot; no writes."
+  },
+  "mutation": "Input is immutable. Validate the entire frame before checking capacity and writing. ABI refusals leave both complete destination buffers unchanged. Domain errors return the last accepted state.",
+  "typed_host": "Original envelope/profile/contribution validation, normalization, axis IDs, organ uniqueness, digests and receipts remain typed. Update ordinals retain original first-error order across candidate batching. Bounded chunk resume carries only prior native state; no numerical production fallback or second authority writer.",
+  "original_reference": {
+    "source_commit": "ffcbfdfad702537243f8d5b1a10dc6973d16ef3f",
+    "source_tree": "1903b59a499df317532770d28eb6d396183bbff7",
+    "actual_original_source": "verification/baseline-current-ndu-for-root-r1",
+    "files": [
+      {
+        "path": "evaluator.rs",
+        "bytes": 26753,
+        "git_blob": "f87e6d7c139f33e62b3bd57836d3043df64bae36",
+        "sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462"
+      },
+      {
+        "path": "evaluator_tests.rs",
+        "bytes": 12843,
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+      }
+    ],
+    "sourceObjects_evaluator_matches": true,
+    "legacy_operation_sourceBlob_not_used_as_current_identity": true
+  },
+  "qualification": {
+    "candidate_raw_abi_executed": true,
+    "raw_gate_path": "hia/tests/test_ndu_aggregation_abi.py",
+    "typed_full_crate_executed": false,
+    "actual_next_source_and_roles_bound": false,
+    "whole_product_qualified": false
+  }
+}

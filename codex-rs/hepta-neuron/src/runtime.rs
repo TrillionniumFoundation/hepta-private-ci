@@ -397,6 +397,20 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         )
     }
 
+    /// Read the current journal and independent witness together. An unresolved
+    /// publication cannot become a new host's read source. This observation is
+    /// neither authority nor a lease against a later witness change.
+    pub fn witnessed_current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {
+        if self.pending.is_some() {
+            return Err(NeuronRuntimeError::PendingReconciliation);
+        }
+        let anchor = self.current_anchor()?;
+        if self.witness.current()? != anchor {
+            return Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict));
+        }
+        Ok(anchor)
+    }
+
     pub fn current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {
         Ok(self.journal.current()?.map(|checkpoint| JournalAnchor {
             sequence: checkpoint.sequence(),

@@ -62,6 +62,7 @@ pub enum LedgerError {
     SnapshotRecordMismatch(u64),
     Arithmetic,
     InternalInvariant,
+    NativeBoundary,
 }
 
 impl LedgerError {
@@ -120,6 +121,7 @@ impl LedgerError {
             Self::RevocationOfRevocation => "LRN-E009",
             Self::SequenceOverflow | Self::Arithmetic => "LRN-E010",
             Self::SnapshotHeadMismatch | Self::SnapshotRecordMismatch(_) => "LRN-E011",
+            Self::NativeBoundary => "LRN-E013",
             Self::EmptyDigest(_) | Self::InvalidAuthorityEpoch | Self::InternalInvariant => {
                 "LRN-E012"
             }
@@ -130,6 +132,7 @@ impl LedgerError {
 impl fmt::Display for LedgerError {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::NativeBoundary => formatter.write_str("native ledger validation failed"),
             Self::RecordLimitExceeded => {
                 formatter.write_str("learning ledger record limit exceeded")
             }

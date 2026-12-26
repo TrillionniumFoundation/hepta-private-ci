@@ -17,6 +17,8 @@ use codex_hepta_types::StableId;
 pub mod canonical;
 mod graph;
 pub mod local_shadow;
+#[cfg(feature = "hia-native")]
+mod portfolio_step_native;
 pub mod resource_portfolio;
 pub mod verified;
 
@@ -107,6 +109,8 @@ pub enum Error {
     ZeroCost(String),
     RegistrySnapshotMismatch(String),
     Arithmetic,
+    #[cfg(feature = "hia-native")]
+    NativeBoundary,
     FactorGraph(String),
 }
 
@@ -164,6 +168,7 @@ pub(crate) fn optimize_with_factor_graph_constraints(
     let mut marginal_excluded_gain = FixedQ32::ZERO;
 
     for candidate in &request.candidates {
+        #[cfg(not(feature = "hia-native"))]
         let disposition = if !candidate.admitted {
             CandidateDisposition::NotAdmitted
         } else if !candidate.legal {
@@ -196,6 +201,43 @@ pub(crate) fn optimize_with_factor_graph_constraints(
             selected.push(candidate.candidate_id.clone());
             selected_factor_ids.insert(candidate.factor_id.clone());
             CandidateDisposition::Selected
+        };
+        #[cfg(feature = "hia-native")]
+        let disposition = {
+            let eligible =
+                candidate.admitted && candidate.legal && candidate.expected_gain > FixedQ32::ZERO;
+            let conflict = eligible
+                && selected_factor_ids.iter().any(|selected_factor| {
+                    let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);
+                    conflicts.contains(&pair)
+                });
+            let substitute = eligible
+                && !conflict
+                && selected_factor_ids.iter().any(|selected_factor| {
+                    let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);
+                    substitutes.contains(&pair)
+                });
+            let decision = portfolio_step_native::decide(portfolio_step_native::Request {
+                state: portfolio_step_native::State {
+                    remaining,
+                    count: selected.len(),
+                    total_gain,
+                    marginal_excluded_gain,
+                },
+                candidate,
+                maximum_selected: request.maximum_selected,
+                budget: request.budget,
+                conflict,
+                substitute,
+            })?;
+            remaining = decision.state.remaining;
+            total_gain = decision.state.total_gain;
+            marginal_excluded_gain = decision.state.marginal_excluded_gain;
+            if decision.disposition == CandidateDisposition::Selected {
+                selected.push(candidate.candidate_id.clone());
+                selected_factor_ids.insert(candidate.factor_id.clone());
+            }
+            decision.disposition
         };
         decisions.push(CandidateDecision {
             candidate_id: candidate.candidate_id.clone(),

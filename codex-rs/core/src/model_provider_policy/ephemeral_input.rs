@@ -1,6 +1,10 @@
+use std::sync::Arc;
+
+use codex_api::EncodedRequestBodyObserver;
 use codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES;
 use codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS;
 use codex_extension_api::EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION;
+use codex_extension_api::EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE;
 use codex_extension_api::EphemeralModelInputContext;
 use codex_extension_api::EphemeralModelInputFinalUseGuard;
 use codex_extension_api::EphemeralModelInputProposal;
@@ -15,6 +19,7 @@ use super::binding::ModelProviderPolicyContext;
 use super::binding::bytes_sha256;
 use super::binding::canonical_sha256;
 use super::binding::digest_parts_sha256;
+use super::has_required_objective_memory_input;
 use super::lifecycle::ActiveModelProviderPolicies;
 
 const WRAPPER_OPEN: &str = "<hepta_memory_reference schema=\"1\">";
@@ -58,6 +63,7 @@ pub(crate) struct PreparedEphemeralModelInput {
     item: ResponseItem,
     binding: EphemeralModelInputBinding,
     final_use_guard: Option<Box<dyn EphemeralModelInputFinalUseGuard>>,
+    encoded_body_observer: Option<Arc<dyn EncodedRequestBodyObserver>>,
 }
 
 impl PreparedEphemeralModelInput {
@@ -67,8 +73,14 @@ impl PreparedEphemeralModelInput {
         ResponseItem,
         EphemeralModelInputBinding,
         Option<Box<dyn EphemeralModelInputFinalUseGuard>>,
+        Option<Arc<dyn EncodedRequestBodyObserver>>,
     ) {
-        (self.item, self.binding, self.final_use_guard)
+        (
+            self.item,
+            self.binding,
+            self.final_use_guard,
+            self.encoded_body_observer,
+        )
     }
 }
 
@@ -83,14 +95,23 @@ pub(crate) async fn resolve_ephemeral_model_input(
     active_policies: &ActiveModelProviderPolicies,
     model_context_window: Option<i64>,
 ) -> Result<Option<PreparedEphemeralModelInput>, ModelProviderPolicyError> {
-    if attempt.request_kind() != ModelProviderRequestKind::Turn
-        || !attempt.generate()
-        || active_policies.is_empty()
-    {
+    if attempt.request_kind() != ModelProviderRequestKind::Turn || !attempt.generate() {
         return Ok(None);
     }
+    let objective_required = has_required_objective_memory_input(context);
+    if active_policies.is_empty() {
+        return if objective_required {
+            Err(required_objective_unavailable())
+        } else {
+            Ok(None)
+        };
+    }
     let Some(cwd) = context.ephemeral_input_cwd.as_deref() else {
-        return Ok(None);
+        return if objective_required {
+            Err(required_objective_unavailable())
+        } else {
+            Ok(None)
+        };
     };
     if context.thread_id != attempt.thread_id()
         || context.turn_id != attempt.turn_id()
@@ -143,7 +164,17 @@ pub(crate) async fn resolve_ephemeral_model_input(
         }
     }
 
+    if objective_required && prepared.is_none() {
+        return Err(required_objective_unavailable());
+    }
     Ok(prepared)
+}
+
+fn required_objective_unavailable() -> ModelProviderPolicyError {
+    ModelProviderPolicyError::new(
+        "objective_memory_required_input_unavailable",
+        "a staged Objective scope requires its original provider policy, local scope and actual Memory input",
+    )
 }
 
 /// Validates and renders one contributor proposal without retaining raw input
@@ -160,6 +191,7 @@ pub(super) fn prepare_ephemeral_model_input(
                 | HEPTA_COGNITIVE_PLANE_SOURCE
                 | HEPTA_COGNITIVE_FEDERATION_SOURCE
                 | HEPTA_COGNITIVE_COMBINED_SOURCE
+                | EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE
         )
         || proposal.attempt_id() != context.attempt_id
         || proposal.base_logical_request_sha256() != context.base_logical_request_sha256
@@ -173,7 +205,15 @@ pub(super) fn prepare_ephemeral_model_input(
     let source_binding_sha256 = proposal.source_binding_sha256().clone();
     let claimed_token_count = proposal.claimed_token_count();
     let claimed_content_sha256 = proposal.content_sha256().clone();
-    let (content, final_use_guard) = proposal.into_content_and_final_use_guard();
+    let (content, final_use_guard, encoded_body_observer) = proposal.into_attempt_parts();
+    if source == EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE
+        && (final_use_guard.is_none() || encoded_body_observer.is_none())
+    {
+        return Err(ModelProviderPolicyError::new(
+            "ephemeral_objective_memory_proof_missing",
+            "Objective Memory requires its source guard and exact encoded-request observer",
+        ));
+    }
     if content.len() > context.max_content_bytes as usize
         || claimed_token_count == 0
         || claimed_token_count > context.max_content_tokens
@@ -214,6 +254,7 @@ pub(super) fn prepare_ephemeral_model_input(
         item,
         binding: EphemeralModelInputBinding::new(input_sha256, authority_sha256),
         final_use_guard,
+        encoded_body_observer,
     })
 }
 
@@ -292,6 +333,10 @@ fn content_digest_mismatch() -> ModelProviderPolicyError {
         "ephemeral model input content does not match its claimed digest",
     )
 }
+
+#[cfg(test)]
+#[path = "ephemeral_objective_memory_tests.rs"]
+mod objective_memory_tests;
 
 #[cfg(test)]
 const TEST_ABSOLUTE_CWD: &str = if cfg!(windows) {
@@ -393,7 +438,8 @@ mod tests {
             ),
         )
         .expect("prepared input");
-        let (item, binding, final_use_guard) = prepared.into_parts();
+        let (item, binding, final_use_guard, observer) = prepared.into_parts();
+        assert!(observer.is_none());
         assert!(final_use_guard.is_none());
         let ResponseItem::Message { content, .. } = item else {
             panic!("ephemeral input must be a message");

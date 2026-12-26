@@ -43,6 +43,34 @@ Existing owning runtime composition:
 
 The durable causal-chain implementation is described in the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/automation.taskflow.md). The legacy local execution-boundary calculator in `src/taskflow_execution_boundary.rs` remains a deny-all structural assessment and is **not** the positive provider dispatcher. Positive external effect dispatch is the separately bounded `src/authorized_effect.rs` seam consuming kernel-owned final-use authority.
 
+### HIA fixed-interval arithmetic
+
+Agentd's existing `run_automation_scheduler` / `run_scheduler_loop` calls
+`AutomationScheduler::tick`; accepted occurrences reach
+`AutomationStore::record_occurrence_admitted`. Fixed-interval schedules use
+`advance_schedule` at their original admission or `complete_occurrence` point.
+
+With `hia-native`, `src/interval_math.rs` delegates baseline addition, first-after,
+latest-not-after and initial capped catch-up remaining to
+`hia/automation_interval_math.hepta`. Agentd forwards its existing native feature
+to this owner. The default retains the original Rust expressions. Calendar/DST,
+policy/state reads, clock access, SQL conversion, transactions and durable writes
+remain with AutomationStore.
+
+The borrowed ABI takes 64 request bytes, returns an 80-byte reply and uses empty
+workspace. Full u64 arithmetic, the original u16 catch-up cap, checked-overflow
+errors and the private zero-divisor panic boundary are preserved. The adapter
+checks reply identity, length and status; protocol failures return
+`AutomationError::Corrupt`.
+
+The raw gate compares both native symbols with the compiled original Rust and
+checks refusal ordering, buffer preservation and concurrency. The owner retains
+`fixed_interval_missed_run_policies_preserve_schedule_across_reopen`. Run
+`just test -p codex-hepta-automation` and
+`just test -p codex-hepta-automation --features codex-hepta-automation/hia-native`
+on the current source. Native-module results and scheduler/Agentd execution
+remain separately bound to their actual runs.
+
 ## 3. Boundary, responsibilities and non-goals
 
 Direct dependencies:

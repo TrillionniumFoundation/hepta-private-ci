@@ -22,14 +22,22 @@ mod fixed;
 mod generation_rollout;
 mod group;
 mod hardening;
+// Preserve the historical 32-byte helper tests; product calls use fixed::native.
+#[cfg(all(test, feature = "hia-native"))]
+mod hia_native_fixed;
 mod information_action;
 mod model;
 mod owner;
+#[cfg(feature = "hia-native")]
+mod pareto_native;
 mod preference;
 mod projection_journal;
 mod projection_store;
 mod protocol;
 mod recursive;
+#[cfg(feature = "hia-native")]
+mod scalarization_native;
+#[cfg(any(not(feature = "hia-native"), test))]
 mod scoring;
 mod shadow_system2;
 mod sngr_affine_shadow;
@@ -149,6 +157,7 @@ pub use model::SubjectClass;
 pub use model::UtilityContribution;
 pub use model::UtilityProfile;
 pub use owner::NduAuthenticatedOwnerV1;
+pub use owner::NduCurrentEvaluationV1;
 pub use owner::NduOwnerContextV1;
 pub use owner::NduOwnerError;
 pub use owner::NduOwnerMutationV1;

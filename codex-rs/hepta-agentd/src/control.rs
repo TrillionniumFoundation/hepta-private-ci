@@ -11,6 +11,7 @@ use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::Semaphore;
+use tokio::task::JoinSet;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
@@ -57,10 +58,24 @@ impl AgentdControlServer {
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
-        loop {
+        let mut handlers = JoinSet::new();
+        let mut result = loop {
             let stream = tokio::select! {
-                _ = self.cancellation.cancelled() => return Ok(()),
-                accepted = self.listener.accept() => accepted?,
+                biased;
+                _ = self.cancellation.cancelled() => break Ok(()),
+                completion = handlers.join_next(), if !handlers.is_empty() => {
+                    if matches!(completion, Some(Err(_))) {
+                        eprintln!("Agentd control connection ended: task_join_failed");
+                        break Err(AgentdError::Protocol(
+                            "agentd control connection task failed".to_string(),
+                        ));
+                    }
+                    continue;
+                }
+                accepted = self.listener.accept() => match accepted {
+                    Ok(stream) => stream,
+                    Err(error) => break Err(AgentdError::from(error)),
+                },
             };
             // Socket path permissions protect rendezvous, but same-UID peers
             // still need a kernel-authenticated identity check before they can
@@ -80,11 +95,35 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
-            tokio::spawn(async move {
+            handlers.spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                match timeout(IO_TIMEOUT, serve_connection(stream, state)).await {
+                    Ok(Ok(())) => {}
+                    Ok(Err(_)) => {
+                        eprintln!("Agentd control connection ended: handler_error");
+                    }
+                    Err(_) => {
+                        eprintln!("Agentd control connection ended: envelope_deadline_exceeded");
+                    }
+                }
             });
+        };
+        // Stop accepting before collecting the connections already admitted.
+        // Each still has its original two-second envelope; cancellation neither
+        // resets that deadline nor aborts a handler with an unknown effect.
+        // Collecting a task releases its state/writer references. It does not
+        // acknowledge an external effect or a durable owner's retirement.
+        while let Some(completion) = handlers.join_next().await {
+            if completion.is_err() {
+                eprintln!("Agentd control connection ended: task_join_failed");
+                if result.is_ok() {
+                    result = Err(AgentdError::Protocol(
+                        "agentd control connection task failed".to_string(),
+                    ));
+                }
+            }
         }
+        result
     }
 }
 
@@ -122,7 +161,11 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
         )
     } else {
         match state
-            .response(request.request_id, request.spawn_generation, request.method)
+            .response_with_memory_request(
+                request.request_id,
+                request.spawn_generation,
+                request.method,
+            )
             .await
         {
             Ok(response) => response,
@@ -138,6 +181,8 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
     let mut bytes = serde_json::to_vec(&response)?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_CONTROL_FRAME_BYTES {
+        let count = bytes.len();
+        eprintln!("Agentd control response rejected: oversized; bytes={count}");
         return Err(AgentdError::Protocol(
             "agentd control response exceeded frame bound".to_string(),
         ));
@@ -296,3 +341,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "control_connection_shutdown_tests.rs"]
+mod connection_shutdown_tests;

@@ -1,0 +1,98 @@
+{
+  "schema": "codex.hia.intuition-calibrated-buffer-contract.v1",
+  "module": "intuition_calibrated",
+  "semantic_reference": "c9aecced79779485e57883d3e967137e7a887612:codex-rs/hepta-intuition/src/calibrated.rs::decide_calibrated_with_routing",
+  "source_bytes": 27301,
+  "source_sha256": "2d4a39094fd4932ba769f77e4b7e6ae4861788c2dc75806da09b10f7a77edc39",
+  "request": {
+    "bytes": "80 + 48 * count",
+    "endian": "little",
+    "count_minimum": 1,
+    "count_maximum": 128,
+    "header_words": [
+      "schema=1",
+      "count",
+      "minimum_confidence:Q32",
+      "maximum_ood:Q32",
+      "risk:0|1|2",
+      "routing:0|1",
+      "assignment:0|1",
+      "random_stream_nonzero:0|1",
+      "draw:Q32",
+      "abstain_probability:Q32"
+    ],
+    "row_words": [
+      "legal:0|1",
+      "hard_veto:0|1",
+      "utility:i64 bits",
+      "confidence:Q32",
+      "ood:Q32",
+      "assignment_probability:Q32"
+    ],
+    "q32_range": [
+      0,
+      4294967296
+    ],
+    "deterministic_assignment_header": "stream, draw and abstain are numerically bounded but ignored; typed adapter writes zero"
+  },
+  "reply": {
+    "bytes": "64 + 8 * count",
+    "header_words": [
+      "schema=1",
+      "status",
+      "disposition:0 selected|1 slow|2 abstained|3 error",
+      "reason",
+      "selected or offending row index; otherwise u64::MAX",
+      "count",
+      "abstain_probability:Q32",
+      "slow_path_probability:Q32"
+    ],
+    "tail": "every candidate propensity in original canonical order",
+    "reason_codes": {
+      "selected": {
+        "0": "selected"
+      },
+      "slow": {
+        "1": "HighRisk",
+        "2": "OutOfDistribution",
+        "3": "LowConfidence",
+        "4": "Unsupported"
+      },
+      "abstained": {
+        "1": "NoLegalCandidate",
+        "2": "RandomizedAbstain"
+      },
+      "error": {
+        "0": "no disposition"
+      }
+    },
+    "domain_error_reply": "disposition=3; reason=0; probabilities all zero; only status=5 carries an offending index"
+  },
+  "statuses": {
+    "0": "success",
+    "1": "EmptyDigest(random stream)",
+    "2": "RandomDrawOutOfRange",
+    "3": "ProbabilityNotNormalized",
+    "5": "ProbabilityForIneligibleCandidate at the exact row index"
+  },
+  "error_order": [
+    "ordered request admission precedes the numeric native invocation",
+    "raw shape/scalar/workspace checks",
+    "output capacity",
+    "counter stream nonzero",
+    "counter draw below ONE",
+    "first ineligible row with nonzero probability",
+    "normalized total",
+    "risk and eligibility disposition"
+  ],
+  "abi_rejection": {
+    "4294967295": "invalid shape/header/enum/bool/Q32/workspace or output above 1 MiB",
+    "4294967294": "valid request with insufficient output capacity",
+    "output_unchanged": true
+  },
+  "workspace_bytes": 0,
+  "maximum_input_bytes": 6224,
+  "maximum_reply_bytes": 1088,
+  "arithmetic": "At most 128 candidate probabilities plus abstain, each <= 2^32: checked-u64 sums are exact below 2^40. Signed utility ordering preserves the full i64 range; exact utility/confidence ties retain the first canonical ID.",
+  "scope": "Numeric reduction only. Ordered request checks are provided by the separate intuition_admission component under the same opt-in feature. Typed identity construction, canonical encoding and hashing, artifact authentication, outer V2/V3/V4 checks, receipt encodings, RNG source and DENY_ALL authority retain their existing host boundaries. No new writer or external effect."
+}

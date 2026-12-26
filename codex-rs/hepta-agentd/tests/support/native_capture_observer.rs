@@ -12,16 +12,31 @@ use codex_hepta_infer_worker_host::native_app_server::NativeRunOutput;
 use codex_hepta_infer_worker_host::native_app_server::NativeTerminalObserverV1;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
 use tokio::sync::Notify;
 
-use crate::owners::Signing;
-use crate::owners::digest;
-use crate::owners::id;
-use crate::owners::{self};
+use super::owners::Signing;
+use super::owners::digest;
+use super::owners::id;
+use super::owners::{self};
 
 pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
+    /// Independent deterministic evaluation target for this test only. Physical
+    /// completion alone still follows the unchanged Censored profile.
+    /// A same-domain controlled Memory choice, tied to the original signed
+    /// Decision. This is observed fixture task reward, not population utility.
+    ExactContextChoiceFixture {
+        expected: String,
+        decision_record_id: codex_hepta_types::StableId,
+        decision_support_digest: Digest32,
+        value: FixedQ32,
+    },
+    ExactOutputFixture {
+        expected: &'static str,
+        value: FixedQ32,
+    },
 }
 
 pub(super) struct Observer {
@@ -45,6 +60,50 @@ impl Observer {
             signed: AtomicBool::new(false),
             intent: Mutex::new(None),
         })
+    }
+
+    pub async fn attest_retrieval(
+        &self,
+        binding: &NativeRetrievalTerminalCaptureBindingV2,
+        expected_predecessor: Digest32,
+        output: &NativeRunOutput,
+    ) -> Result<SignedNativeTerminalOutcomeV1, String> {
+        // Reuse the original fixture's actual output/correlation checks and
+        // censored Outcome. The v2 result is signed over the complete relation.
+        let mut signed = self
+            .attest(&binding.terminal, expected_predecessor, output)
+            .await?;
+        signed.outcome.support_digest = binding
+            .outcome_support_digest()
+            .map_err(|error| error.to_string())?;
+        let now = owners::now_ms().map_err(|error| error.to_string())?;
+        signed.outcome_evidence = self
+            .signing
+            .sign_until(
+                LearningEvidenceRoleV1::Observer,
+                &outcome_signing_payload_v2(&signed.outcome),
+                now + 15_000,
+            )
+            .map_err(|error| error.to_string())?;
+        signed.relation_evidence = self
+            .signing
+            .sign_until(
+                LearningEvidenceRoleV1::Observer,
+                &native_retrieval_terminal_outcome_relation_payload_v2(binding, &signed.outcome)
+                    .map_err(|error| error.to_string())?,
+                now + 15_000,
+            )
+            .map_err(|error| error.to_string())?;
+        *self
+            .intent
+            .lock()
+            .map_err(|_| "fixture signed intent lock poisoned".to_string())? =
+            Some(NativeTerminalAppendIntentV1 {
+                predecessor: expected_predecessor,
+                outcome: signed.outcome.clone(),
+                evidence: signed.outcome_evidence.clone(),
+            });
+        Ok(signed)
     }
 }
 
@@ -83,6 +142,29 @@ impl NativeTerminalObserverV1 for Observer {
                 std::future::pending::<()>().await;
             }
             let now = owners::now_ms().map_err(|error| error.to_string())?;
+            let target = match &self.mode {
+                ObserverMode::ExactOutputFixture { expected, value } => {
+                    if output.output != *expected {
+                        return Err("independent fixture output evaluation refused".into());
+                    }
+                    Some(*value)
+                }
+                ObserverMode::ExactContextChoiceFixture {
+                    expected,
+                    decision_record_id,
+                    decision_support_digest,
+                    value,
+                } => {
+                    if output.output != *expected
+                        || binding.decision_record_id != *decision_record_id
+                        || binding.decision_support_digest != *decision_support_digest
+                    {
+                        return Err("original Decision/physical Memory choice differs".into());
+                    }
+                    Some(*value)
+                }
+                ObserverMode::Censored | ObserverMode::NeverReturns => None,
+            };
             let outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
                     .map_err(|error| error.to_string())?,
@@ -90,8 +172,8 @@ impl NativeTerminalObserverV1 for Observer {
                     .map_err(|error| error.to_string())?,
                 episode_id: binding.observation.run_id.clone(),
                 observer: self.signing.principals[1].clone(),
-                observed_at: None,
-                value: None,
+                observed_at: target.map(|_| now),
+                value: target,
                 unit_profile_digest: digest("capture.units"),
                 support_digest: binding
                     .outcome_support_digest()
@@ -99,11 +181,19 @@ impl NativeTerminalObserverV1 for Observer {
                 watermark: OutcomeWatermarkV1 {
                     latest_observable_at: now,
                     expected_delay_profile_digest: digest("capture.delay"),
-                    terminality: OutcomeTerminalityV1::Censored,
-                    censoring_reason: Some(
-                        id("usefulness-not-independently-observed")
-                            .map_err(|error| error.to_string())?,
-                    ),
+                    terminality: if target.is_some() {
+                        OutcomeTerminalityV1::Terminal
+                    } else {
+                        OutcomeTerminalityV1::Censored
+                    },
+                    censoring_reason: if target.is_none() {
+                        Some(
+                            id("usefulness-not-independently-observed")
+                                .map_err(|error| error.to_string())?,
+                        )
+                    } else {
+                        None
+                    },
                     correction_predecessor: None,
                     finalized_at: Some(now),
                 },

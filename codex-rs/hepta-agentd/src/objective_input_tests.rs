@@ -422,5 +422,13 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
     }
 }
 
+#[path = "objective_candidate_control_tests.rs"]
+mod candidates;
 #[path = "objective_input_replay_tests.rs"]
 mod replay;
+
+#[path = "memory_request_control_tests.rs"]
+mod memory_request;
+
+#[path = "objective_canonical_input_tests.rs"]
+mod canonical_inputs;

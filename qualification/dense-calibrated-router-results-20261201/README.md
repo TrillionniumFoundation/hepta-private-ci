@@ -9,13 +9,29 @@ saved final inputs and all five prediction records. The historical development
 publication text below describes the earlier pre-final stage; its future-tense
 instructions do not authorize another final execution.
 
-From any checkout containing this publication, run:
+The large archives are retained by immutable Git object identity and restored
+outside the working tree. `EVIDENCE.json` pins both original archives to commit
+`b55cff773c450abe3ef49480ab887c8571d64b76`; `restore_evidence.py` checks every byte
+count, SHA256 and Git blob before writing a new destination. A complete recovery
+repository can be supplied with `--repository`; the restorer does not fetch or
+modify source. Run from the repository root:
 
 ```sh
-python3 -B qualification/dense-calibrated-router-results-20261201/review_final_saved_predictions.py
+hepta_router_evidence_root="$(mktemp -d)"
+python3 -B qualification/dense-calibrated-router-results-20261201/restore_evidence.py \
+  --output "$hepta_router_evidence_root/archives"
+python3 -B qualification/dense-calibrated-router-results-20261201/review_final_saved_predictions.py \
+  --archive "$hepta_router_evidence_root/archives/calibrated-final-e6dac557-20261201-fadf.tar.gz"
+python3 -B qualification/dense-calibrated-router-results-20261201/verify_development.py \
+  --archive "$hepta_router_evidence_root/archives/ci-development-46567461580-1.zip"
 ```
 
-The standard-library auditor reads the adjacent pinned archive directly into
+This removes archived binaries and logs from ordinary checkouts while preserving
+their original contents in repository history and independently restored source
+backups. It does not reduce the size of existing Git object databases. Historical
+readback manifests continue to describe their original publication paths.
+
+The standard-library auditor reads the selected pinned archive directly into
 memory, verifies all 52 members and 51 manifest entries, and recounts all 19,115
 saved prediction rows. It prints JSON without creating an extracted directory.
 It does not build or execute a model, change the selection, or run the saved
@@ -33,6 +49,7 @@ hepta_final_review_root="$(mktemp -d)"
 git fetch origin 30d4f13e517ffad9e72efd46b8f63c6517e74250
 git worktree add --detach "$hepta_final_review_root/source" 30d4f13e517ffad9e72efd46b8f63c6517e74250
 python3 -B qualification/dense-calibrated-router-results-20261201/review_final_saved_predictions.py \
+  --archive "$hepta_router_evidence_root/archives/calibrated-final-e6dac557-20261201-fadf.tar.gz" \
   --source-checkout "$hepta_final_review_root/source" \
   --output "$hepta_final_review_root/review.json"
 ```
@@ -76,7 +93,7 @@ The actual original-source qualification passed 7 example controls and 239 crate
 
 The original top-level archive manifest lists 64 files but omits the nested `development/MANIFEST.json`. The frozen `seal()` excludes every file whose basename is MANIFEST.json, whereas its strict `manifest()` checks complete coverage. The first independent audit check correctly rejected the top-level coverage; this failure is retained in READBACK.json. Every listed outer entry matches its byte count and SHA256. The inner selection manifest has exact coverage and passes the final evaluator's required validation. The original outer manifest is preserved unchanged, and the original ZIP digest binds the omitted nested manifest as well. This package does not repair the source or relabel the outer manifest as complete.
 
-Run `python3 -B verify_development.py` from this directory for read-only archive, selection, executable and publication checks. It does not execute any model or open a final input.
+The `verify_development.py --archive` command above performs read-only archive, selection, executable and publication checks against the restored original bytes. It does not execute any model or open a final input.
 
 ## Separate one-use final stage
 

@@ -1580,3 +1580,103 @@ async fn five_real_agent_identities_are_isolated_and_one_blocked_backlog_cannot_
         AutomationTick::Submitted { .. }
     ));
 }
+
+#[tokio::test]
+async fn fixed_interval_missed_run_policies_preserve_schedule_across_reopen() {
+    use codex_hepta_automation::AutomationMissedRunPolicy;
+    use codex_hepta_automation::AutomationOverlapPolicy;
+
+    let cases: [(AutomationMissedRunPolicy, &str, &[u64], &[u64]); 3] = [
+        (
+            AutomationMissedRunPolicy::Skip,
+            "019153a4-3088-7000-a56a-9b1964f75101",
+            &[11_000],
+            &[1_000],
+        ),
+        (
+            AutomationMissedRunPolicy::Coalesce,
+            "019153a4-3088-7000-a56a-9b1964f75102",
+            &[10_000, 11_000],
+            &[1_000, 10_000],
+        ),
+        (
+            AutomationMissedRunPolicy::CatchUp { max_occurrences: 3 },
+            "019153a4-3088-7000-a56a-9b1964f75103",
+            &[2_000, 3_000, 4_000, 11_000],
+            &[1_000, 2_000, 3_000, 4_000],
+        ),
+    ];
+    for (missed_run, task_id, expected_next, expected_admissions) in cases {
+        let fixture = FleetFixture::new(1);
+        let mut store = AutomationStore::open(&fixture.layouts[0])
+            .await
+            .expect("open interval store");
+        let task = draft(
+            task_id,
+            AutomationSchedule::FixedInterval { interval_ms: 1_000 },
+            1_000,
+        );
+        store
+            .create_task(&task)
+            .await
+            .expect("create interval task");
+        let initial = store
+            .schedule_policy(task.task_id)
+            .await
+            .expect("initial policy");
+        let policy = store
+            .set_schedule_policy(
+                task.task_id,
+                initial.revision,
+                missed_run,
+                AutomationOverlapPolicy::Allow,
+                2,
+            )
+            .await
+            .expect("set missed-run policy");
+        let queue = Arc::new(RecordingQueue::default());
+        for next in expected_next {
+            let scheduler = AutomationScheduler::new(
+                store.clone(),
+                Arc::clone(&queue),
+                7,
+                Duration::from_secs(30),
+                Duration::from_secs(2),
+            )
+            .expect("interval scheduler");
+            assert!(matches!(
+                scheduler.tick(10_000).await.expect("admit due interval"),
+                AutomationTick::Submitted { task_id: actual, .. } if actual == task.task_id
+            ));
+            drop(scheduler);
+            drop(store);
+            store = AutomationStore::open(&fixture.layouts[0])
+                .await
+                .expect("reopen interval store");
+            assert_eq!(
+                store
+                    .task(task.task_id)
+                    .await
+                    .expect("read interval task")
+                    .unwrap()
+                    .next_run_at_ms,
+                Some(*next)
+            );
+            assert_eq!(
+                store
+                    .schedule_policy(task.task_id)
+                    .await
+                    .expect("read policy"),
+                policy
+            );
+        }
+        let admissions = queue.admissions().await;
+        assert_eq!(
+            admissions
+                .iter()
+                .map(|item| item.scheduled_for_ms)
+                .collect::<Vec<_>>(),
+            expected_admissions
+        );
+    }
+}

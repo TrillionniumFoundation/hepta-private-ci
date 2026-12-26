@@ -1,0 +1,25 @@
+pub(crate) fn calibrate(
+    profile: &NeuronCalibrationProfileV1,
+    receipt: &SparseSignalReceipt,
+    sequence: u64,
+) -> Result<(u32, u32, bool), NeuronRuntimeError> {
+    if sequence < profile.valid_from_sequence || sequence > profile.expires_after_sequence {
+        return Ok((0, PPM as u32, true));
+    }
+    let error =
+        u64::try_from(receipt.prediction_error_q24).map_err(|_| NeuronRuntimeError::Arithmetic)?;
+    let zero_confidence = profile.zero_confidence_error_q24 as u64;
+    let in_domain = profile.maximum_in_domain_error_q24 as u64;
+    let confidence = PPM
+        .saturating_sub(error.saturating_mul(PPM) / zero_confidence)
+        .min(PPM);
+    let ood = (error.saturating_mul(PPM) / in_domain).min(PPM);
+    let confidence_ppm = confidence as u32;
+    let ood_ppm = ood as u32;
+    let abstain = confidence_ppm < profile.minimum_confidence_ppm
+        || ood_ppm > profile.maximum_ood_ppm
+        || receipt.active_fraction_ppm < profile.minimum_active_ppm
+        || receipt.active_fraction_ppm > profile.maximum_active_ppm
+        || receipt.projection_count > profile.maximum_projection_count;
+    Ok((confidence_ppm, ood_ppm, abstain))
+}

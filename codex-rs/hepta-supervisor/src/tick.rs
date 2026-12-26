@@ -202,6 +202,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             });
         }
         if runtime.fenced {
+            // A failed termination request retains the exact owner in Stopping.
+            // Retry that request at its deadline without admitting readiness or
+            // allowing the fenced process to re-enter normal lifecycle handling.
+            if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
+                runtime
+                    .process
+                    .kill()
+                    .map_err(|error| driver_error(agent_id, error))?;
+                runtime.phase = RuntimePhase::Killing;
+                slot.event(runtime.generation, SupervisorEventKind::KillRequested);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {
@@ -363,3 +374,7 @@ impl<D: ProcessDriver> Supervisor<D> {
 #[cfg(test)]
 #[path = "exit_finalization_tests.rs"]
 mod exit_finalization_tests;
+
+#[cfg(test)]
+#[path = "fenced_termination_tests.rs"]
+mod fenced_termination_tests;

@@ -1,0 +1,8 @@
+self.state_width != native.width
+            || !(1..=MAX_INPUT_FEATURES).contains(&self.input_feature_dimension)
+            || !(1..=MAX_MODULATORS).contains(&self.modulator_dimension)
+            || self.resource_envelope.p95_latency_micros == 0
+            || self.resource_envelope.p99_latency_micros < self.resource_envelope.p95_latency_micros
+            || self.resource_envelope.transient_allocation_bytes == 0
+            || self.resource_envelope.checkpoint_bytes == 0
+            || !(1_000_000..=4_000_000).contains(&self.resource_envelope.write_amplification_ppm)

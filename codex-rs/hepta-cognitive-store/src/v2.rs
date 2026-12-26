@@ -126,6 +126,8 @@ impl CanonicalDurableMemoryEventBindingV1 {
 /// Unlike the legacy admission shadow, this bridge proves source revision
 /// equivalence because the durable owner receipt carries the committed
 /// SourceRevisionId plus the exact source-content digest and observation time.
+/// A tombstone also binds `reason_sha256` to the committed reason's exact UTF-8
+/// bytes; no text normalization or receipt re-serialization participates.
 pub fn bind_canonical_event_to_durable_receipt(
     event: &MemoryEventV1,
     production: &ProductionCognitiveMutationReceiptV1,
@@ -183,16 +185,17 @@ pub fn bind_canonical_event_to_durable_receipt(
             MemoryVerificationStateV1::Unverified
         )
     );
-    let lifecycle_matches = matches!(
-        (&production.write.memory.lifecycle, &event.lifecycle,),
+    let lifecycle_matches = match (&production.write.memory.lifecycle, &event.lifecycle) {
         (
             DurableMemoryLifecycleState::Active,
-            codex_hepta_cognitive_types::hnmf::MemoryLifecycleV1::Active
-        ) | (
-            DurableMemoryLifecycleState::Tombstoned { .. },
-            codex_hepta_cognitive_types::hnmf::MemoryLifecycleV1::Tombstoned { .. }
-        )
-    );
+            codex_hepta_cognitive_types::hnmf::MemoryLifecycleV1::Active,
+        ) => true,
+        (
+            DurableMemoryLifecycleState::Tombstoned { reason },
+            codex_hepta_cognitive_types::hnmf::MemoryLifecycleV1::Tombstoned { reason_sha256 },
+        ) => reason_sha256.digest() == Digest32::of_bytes(reason.as_bytes()),
+        _ => false,
+    };
     if !verification_matches || !lifecycle_matches {
         return Err(CognitiveStoreV2Error::CanonicalDurableStateMismatch);
     }
@@ -1039,6 +1042,8 @@ impl StoreSnapshotPageV2 {
         }
         if self.opened_at_unix_ms == 0
             || self.lease_expires_unix_ms <= self.opened_at_unix_ms
+            || now_unix_ms < self.opened_at_unix_ms
+            || self.lease_expires_unix_ms - self.opened_at_unix_ms > MAX_V2_SNAPSHOT_LEASE_MS
             || now_unix_ms >= self.lease_expires_unix_ms
         {
             return Err(CognitiveStoreV2Error::SnapshotLeaseExpired);
@@ -1151,6 +1156,8 @@ impl StoreSnapshotV2 {
             .map_err(|error| CognitiveStoreV2Error::SnapshotBuild(error.to_string()))?;
         if self.opened_at_unix_ms == 0
             || self.lease_expires_unix_ms <= self.opened_at_unix_ms
+            || now_unix_ms < self.opened_at_unix_ms
+            || self.lease_expires_unix_ms - self.opened_at_unix_ms > MAX_V2_SNAPSHOT_LEASE_MS
             || now_unix_ms >= self.lease_expires_unix_ms
         {
             return Err(CognitiveStoreV2Error::SnapshotLeaseExpired);

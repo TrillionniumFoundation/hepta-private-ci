@@ -1,0 +1,72 @@
+{
+  "schema": "codex.hia.neuron-calibration-buffer-contract.v1",
+  "module": "neuron_calibration",
+  "semantic_reference": "34bf817281ced42092b1fefb937e715dd7d47fba:codex-rs/hepta-neuron/src/runtime_types.rs::calibrate",
+  "source_bytes": 11980,
+  "source_sha256": "22a53d4c89cd0b80786ab01f0e07b76dae7f16dfceff4f4d77f02f36ea10524d",
+  "request": {
+    "bytes": 128,
+    "endian": "little",
+    "words": [
+      "schema=1",
+      "sequence:u64",
+      "valid_from_sequence:u64",
+      "expires_after_sequence:u64",
+      "prediction_error_q24:i64 bits",
+      "zero_confidence_error_q24:i64 bits",
+      "maximum_in_domain_error_q24:i64 bits",
+      "minimum_confidence_ppm:u32",
+      "maximum_ood_ppm:u32",
+      "minimum_active_ppm:u32",
+      "maximum_active_ppm:u32",
+      "maximum_projection_count:u32",
+      "active_fraction_ppm:u32",
+      "projection_count:u32",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "reply": {
+    "bytes": 160,
+    "words": [
+      "schema=1",
+      "status",
+      "confidence_ppm or 0",
+      "ood_ppm or 0",
+      "abstain:0|1, or 0",
+      "echo request word 1",
+      "echo request word 2",
+      "echo request word 3",
+      "echo request word 4",
+      "echo request word 5",
+      "echo request word 6",
+      "echo request word 7",
+      "echo request word 8",
+      "echo request word 9",
+      "echo request word 10",
+      "echo request word 11",
+      "echo request word 12",
+      "echo request word 13",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "statuses": {
+    "0": "success, including expired (0,1000000,true)",
+    "1": "original NeuronRuntimeError::Arithmetic for negative error",
+    "2": "original divide-by-zero panic, re-raised by Rust adapter"
+  },
+  "error_order": [
+    "out-of-window success before numeric checks",
+    "negative prediction error Arithmetic",
+    "zero confidence denominator panic",
+    "zero in-domain denominator panic"
+  ],
+  "abi_rejection": {
+    "4294967295": "invalid shape/header/u32 field/workspace",
+    "4294967294": "valid request with output shorter than 160 bytes",
+    "output_unchanged": true
+  },
+  "workspace_bytes": 0,
+  "scope": "Existing confidence/OOD/abstain integer decision only. Fixed PPM constant, saturating u64 multiplication, unsigned casts of i64 denominators, and original panic precedence are preserved. Identity/profile validation, resource envelopes, model formulas/thresholds, receipt digests and persistent owners stay in existing callers."
+}

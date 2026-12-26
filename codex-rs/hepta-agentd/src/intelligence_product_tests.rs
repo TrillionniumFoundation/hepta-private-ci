@@ -961,7 +961,7 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         let (started, ready) = tokio::sync::oneshot::channel();
         let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
         let worker = runner
-            .spawn_owner_work(move || {
+            .spawn_owner_work(move |_permit| {
                 started.send(()).expect("announce worker start");
                 finish.recv().expect("test releases worker");
             })
@@ -994,11 +994,13 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
         MAX_CANONICAL_OWNER_WORKERS
     );
     let ready = runner
-        .spawn_owner_work(|| 7_u32)
+        .spawn_owner_work(|_permit| 7_u32)
         .expect("capacity restored");
     assert_eq!(ready.await.expect("new work completes"), 7);
 }
 
+#[path = "intelligence_memory_request_fixture.rs"]
+pub(crate) mod memory_request_fixture;
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
@@ -1099,3 +1101,26 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
+
+#[path = "intelligence_intuition_selection_tests.rs"]
+mod intuition_selection_tests;
+
+#[path = "intelligence_intuition_assignment_tests.rs"]
+mod intuition_assignment_tests;
+
+#[path = "intelligence_intuition_distribution_tests.rs"]
+mod intuition_distribution_tests;
+
+#[path = "intelligence_memory_owner_tests.rs"]
+mod memory_owner;
+
+#[path = "intelligence_canonical_memory_fixture.rs"]
+mod canonical_memory_fixture;
+pub(crate) use canonical_memory_fixture::current_memory_prompt_invocation_fixture;
+
+#[path = "intelligence_invocation_budget_tests.rs"]
+mod invocation_budget_tests;
+
+#[cfg(unix)]
+#[path = "intelligence_authority_read_tests.rs"]
+mod authority_read_tests;

@@ -83,6 +83,26 @@ Adapters translate one registered contract, verify final payload and grant immed
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 
+### Retained retrieval learning evidence
+
+`NativeDurableTerminalLearningV1::retained_retrieval_outcome_relation` reads the
+existing V2 capture journal after the original effect. It verifies the policy,
+episode, complete configured Decision and the retained Started/terminal/physical
+record bindings before returning the original signed relation and acknowledged
+append receipt. The original runtime owner answers HistoricalDecision and
+HistoricalOutcome under one shared deadline; both must identify the original
+learning ledger and witness. Historical queries retain the original append
+identity and return the current verified witness frontier; later acknowledged
+appends can advance that frontier. No provider or Observer is invoked, and no append,
+publication, witness repair or replacement writer is introduced.
+
+The returned historical relation enters the existing Agentd FreezeRetrieval
+and TrainRetrievalBound requests. Those consumers retain current Memory Replay
+and Generator requirements and both configured Ledger owners. A successful
+physical output is separate from its independently supplied evaluation target.
+The bridge remains Rust host code. It does not transfer production selection,
+activation, model-provider qualification or HIA host ownership.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -171,6 +191,8 @@ Current focused test sources (source references, not pass receipts):
 
 - [codex-rs/hepta-infer-worker-host/src/lib_tests.rs](../../../codex-rs/hepta-infer-worker-host/src/lib_tests.rs); named case: `terminal_success_requires_exact_authority_binding`.
 - [codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs](../../../codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs); named case: `loads_runs_and_unloads_exact_model_tuple`.
+
+- `codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs`; named case: `candidate_loop::actual_retrieval_output_to_acknowledged_learning_and_next_candidate_without_replay`. This source obligation keeps the original physical fixture and complete owner scopes.
 
 In `codex-rs`, run `just test -p codex-hepta-infer-worker-host`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/inference.worker.md) separately labels target acceptance designs.
 

@@ -775,10 +775,10 @@ pub fn build_qualified_candidate(
         return Err(QualifiedCompactionError::InputLimitExceeded);
     }
 
-    let mut snapshot_heads = BTreeMap::<StableId, MemoryRecord>::new();
+    let mut snapshot_heads = BTreeMap::<StableId, &MemoryRecord>::new();
     for record in &source_memory_snapshot.records {
         if snapshot_heads
-            .insert(record.record_id.clone(), record.clone())
+            .insert(record.record_id.clone(), record)
             .is_some()
         {
             return Err(QualifiedCompactionError::SourceSnapshotNotHeadOnly(
@@ -828,17 +828,18 @@ pub fn build_qualified_candidate(
         let Some(head) = lineage.pop() else {
             return Err(QualifiedCompactionError::EmptyLineage);
         };
-        if snapshot_heads.get(&record_id) != Some(&head.record) {
+        if snapshot_heads.get(&record_id).copied() != Some(&head.record) {
             return Err(QualifiedCompactionError::SourceSnapshotRecordMismatch(
                 record_id.to_string(),
             ));
         }
-        source_current_heads = checked_add(source_current_heads, 1)?;
+        source_current_heads = checked_add(source_current_heads, /*right*/ 1)?;
         if head.record.state == RecordState::Tombstone {
             deleted_input_digests.push(head.digest());
-            deleted_records = checked_add(deleted_records, 1)?;
+            deleted_records = checked_add(deleted_records, /*right*/ 1)?;
             if protected.contains(&record_id) {
-                protected_deleted_records = checked_add(protected_deleted_records, 1)?;
+                protected_deleted_records =
+                    checked_add(protected_deleted_records, /*right*/ 1)?;
             }
         } else {
             live_heads.push(head);

@@ -11,6 +11,7 @@ pub use codex_hepta_memory_federation::FederatedCoverageV2;
 pub use codex_hepta_memory_federation::FederatedFailureCoverageV2;
 
 mod cognitive_compact;
+mod cognitive_engram_source;
 mod cognitive_federation;
 mod cognitive_intelligence_writer;
 mod cognitive_kg_store;
@@ -19,6 +20,8 @@ mod cognitive_model;
 mod cognitive_path;
 mod cognitive_retrieval;
 mod cognitive_retrieval_adapter;
+#[cfg(feature = "hia-native")]
+mod cognitive_revision_native;
 mod cognitive_runtime;
 mod cognitive_store;
 mod compact_persistence;
@@ -77,6 +80,9 @@ pub use cognitive_compact::CompactRejectReason;
 pub use cognitive_compact::CompactSummaryReceipt;
 pub use cognitive_compact::RehydrationPlan;
 pub use cognitive_compact::RehydrationStatus;
+pub use cognitive_engram_source::CognitiveEngramMutationV1;
+pub use cognitive_engram_source::CognitiveEngramPublicationV1;
+pub use cognitive_engram_source::CurrentCognitiveEngramSourceV1;
 pub use cognitive_federation::FederatedMemoryExplanation;
 pub use cognitive_federation::FederatedMemoryReader;
 pub use cognitive_federation::FederatedMemoryRevalidationBinding;
@@ -531,3 +537,7 @@ mod cognitive_test_support;
 #[cfg(test)]
 #[path = "lane_c_snapshot_tests.rs"]
 mod lane_c_snapshot_tests;
+
+#[cfg(test)]
+#[path = "cognitive_revision_tests.rs"]
+mod cognitive_revision_tests;

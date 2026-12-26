@@ -28,6 +28,10 @@ use crate::AgentdIntuitionPolicyError;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
+use crate::SharedRetrievalDatasetEvidenceV1;
+use crate::SharedRetrievalDatasetHistoryV1;
+use crate::SharedRetrievalDatasetV1;
+use crate::SharedRetrievalPublicationHistoryV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
@@ -35,6 +39,43 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    /// Observe already delivered output; this performs no provider request.
+    PrepareCanonicalProviderOutput {
+        policy_id: Sha256Digest,
+        run_id: StableId,
+        host_attempt_id: String,
+        decision: Box<super::CanonicalProviderOutputDecisionV1>,
+    },
+    /// The original single writer appends only the independent Observer's label.
+    CommitCanonicalProviderOutput {
+        prepared: Box<super::PreparedCanonicalProviderOutputCaptureV1>,
+        signed: Box<super::SignedCanonicalProviderOutputOutcomeV1>,
+    },
+    /// Fsync the original two-signature intent, without a Ledger append.
+    PersistCanonicalProviderOutput {
+        prepared: Box<super::PreparedCanonicalProviderOutputCaptureV1>,
+        signed: Box<super::SignedCanonicalProviderOutputOutcomeV1>,
+    },
+    /// Historical joins only; MissingIntent remains explicitly incomplete.
+    ReconcileCanonicalProviderOutput {
+        run_id: StableId,
+        host_attempt_id: String,
+    },
+    /// Use the exact durable intent, with new current admission before any CAS.
+    ResumeCanonicalProviderOutput {
+        run_id: StableId,
+        host_attempt_id: String,
+    },
+    PrepareNativeRetrievalTerminal {
+        policy_id: Sha256Digest,
+        observation: Box<super::NativeTerminalObservationV1>,
+        decision: Box<super::NativeTerminalDecisionV1>,
+        retrieval: Box<super::NativeRetrievalTerminalInputV1>,
+    },
+    CommitNativeRetrievalTerminal {
+        prepared: Box<super::PreparedNativeRetrievalTerminalCaptureV2>,
+        signed: Box<super::SignedNativeTerminalOutcomeV1>,
+    },
     PrepareNativeTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -69,6 +110,30 @@ pub enum SharedTerminalRuntimeRequestV1 {
         plan: DatasetFreezePlanV2,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    FreezeRetrieval {
+        plan: DatasetFreezePlanV2,
+        evidence: Box<SharedRetrievalDatasetEvidenceV1>,
+    },
+    RestoreRetrieval {
+        policy_id: Sha256Digest,
+        history: Box<SharedRetrievalDatasetHistoryV1>,
+    },
+    RestoreRetrievalPublication {
+        policy_id: Sha256Digest,
+        history: Box<SharedRetrievalPublicationHistoryV1>,
+    },
+    TrainRetrievalBound {
+        policy_id: Sha256Digest,
+        dataset: Box<SharedRetrievalDatasetV1>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
+    TrainRetrievalSupportedBound {
+        policy_id: Sha256Digest,
+        dataset: Box<SharedRetrievalDatasetV1>,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
     Train {
         policy_id: Sha256Digest,
         dataset: Box<DatasetSnapshotReceiptV3>,
@@ -78,6 +143,14 @@ pub enum SharedTerminalRuntimeRequestV1 {
         policy_id: Sha256Digest,
         dataset: Box<DatasetSnapshotReceiptV3>,
         profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
+    /// Fit only explicitly supported cells while retaining the complete Decision
+    /// grammar and every actual Outcome. Unobserved actions receive no cell.
+    TrainSupportedBound {
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: codex_hepta_bellman_operator::TerminalSupportedCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
     Publish {
@@ -108,11 +181,15 @@ pub enum SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    CanonicalProviderOutputPrepared(Box<super::PreparedCanonicalProviderOutputCaptureV1>),
+    CanonicalProviderOutputRecovery(Box<super::CanonicalProviderOutputRecoveryV1>),
+    NativeRetrievalTerminalPrepared(Box<super::PreparedNativeRetrievalTerminalCaptureV2>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
+    RetrievalDataset(Box<SharedRetrievalDatasetV1>),
     Candidate(Box<SharedTerminalCandidateV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
@@ -216,7 +293,41 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if let SharedTerminalRuntimeRequestV1::PrepareCanonicalProviderOutput {
+            host_attempt_id,
+            decision,
+            ..
+        } = &request
+            && (host_attempt_id.trim().is_empty()
+                || host_attempt_id.len() > 256
+                || host_attempt_id.as_bytes().contains(&0)
+                || !(1..=128).contains(&decision.decision.candidate_ids.len()))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "canonical output request bounds",
+            ));
+        }
+        if let SharedTerminalRuntimeRequestV1::ReconcileCanonicalProviderOutput {
+            host_attempt_id,
+            ..
+        }
+        | SharedTerminalRuntimeRequestV1::ResumeCanonicalProviderOutput {
+            host_attempt_id, ..
+        } = &request
+            && (host_attempt_id.trim().is_empty()
+                || host_attempt_id.len() > 256
+                || host_attempt_id.as_bytes().contains(&0))
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "canonical recovery attempt bounds",
+            ));
+        }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
+            observation,
+            decision,
+            ..
+        }
+        | SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
             observation,
             decision,
             ..
@@ -229,6 +340,14 @@ impl SharedTerminalRuntimeHandleV1 {
                 ));
             }
         }
+        if let SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
+            observation,
+            retrieval,
+            ..
+        } = &request
+        {
+            retrieval.validate(observation)?;
+        }
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
@@ -239,7 +358,27 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
         }
+        if let SharedTerminalRuntimeRequestV1::FreezeRetrieval { evidence, .. } = &request {
+            evidence.validate_bounds()?;
+        }
+        if let SharedTerminalRuntimeRequestV1::RestoreRetrieval { history, .. } = &request {
+            history.validate_bounds()?;
+        }
+        if let SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication { history, .. } =
+            &request
+        {
+            history.validate_bounds()?;
+        }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
+            source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainSupportedBound {
+            source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainRetrievalBound {
+            source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound {
             source_bindings, ..
         } = &request
             && !(1..=4096).contains(&source_bindings.len())
@@ -247,6 +386,13 @@ impl SharedTerminalRuntimeHandleV1 {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
             ));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainRetrievalSupportedBound { profile, .. }
+        | SharedTerminalRuntimeRequestV1::TrainSupportedBound { profile, .. } = &request
+        {
+            profile
+                .validate_bounds()
+                .map_err(SharedTerminalCellError::from)?;
         }
         let (response, receive) = oneshot::channel();
         self.sender

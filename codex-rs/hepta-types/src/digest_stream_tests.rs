@@ -71,3 +71,44 @@ fn stream_error_never_returns_a_partial_digest() {
         io::ErrorKind::PermissionDenied
     );
 }
+
+#[test]
+fn every_buffer_boundary_preserves_mixed_and_empty_update_framing() {
+    for length in [255, 256, 257, 1023, 1024, 1025, 4095, 4096, 4097, 32771] {
+        let bytes: Vec<u8> = (0..length).map(|n| ((n * 29 + 7) % 251) as u8).collect();
+        for width in [
+            1, 31, 63, 64, 65, 255, 256, 257, 1023, 1024, 1025, 4096, 8192,
+        ] {
+            let mut builder = Digest32Builder::default();
+            let mut position = 0;
+            while position < bytes.len() {
+                builder.update(&[]);
+                let take = (width + (position % 7)).min(bytes.len() - position);
+                builder.update(&bytes[position..position + take]);
+                builder.update(&[]);
+                position += take;
+            }
+            assert_eq!(
+                builder.finish(),
+                Digest32::of_bytes(&bytes),
+                "length={length} width={width}"
+            );
+        }
+    }
+}
+
+#[test]
+fn interleaved_streams_keep_independent_partial_buffers() {
+    let left: Vec<u8> = (0..10003).map(|n| (n % 251) as u8).collect();
+    let right: Vec<u8> = (0..10003).map(|n| (250 - n % 251) as u8).collect();
+    let mut a = Digest32Builder::default();
+    let mut b = Digest32Builder::default();
+    for (x, y) in left.chunks(37).zip(right.chunks(37)) {
+        a.update(x);
+        b.update(y);
+        a.update(&[]);
+        b.update(&[]);
+    }
+    assert_eq!(a.finish(), Digest32::of_bytes(&left));
+    assert_eq!(b.finish(), Digest32::of_bytes(&right));
+}

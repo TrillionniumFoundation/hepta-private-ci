@@ -1,0 +1,55 @@
+{
+  "schema": "codex.hia.ndu-fixed-buffer-contract.v1",
+  "source_sha256": "39dcc1c2179abff55de975d0cc5147c581cca79985f7e50eef7e4d60a5729c8e",
+  "source_bytes": 7845,
+  "source_authority": {
+    "revision": "4bd130e540a0d4096271cf06c791eac6ce5df96d",
+    "tree": "080cefb71c9641be507cc8b6bd36c4e2ae1e1cd3",
+    "path": "codex-rs/hepta-ndu/src/fixed.rs",
+    "git_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+    "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2",
+    "bytes": 935,
+    "public_api": "codex_hepta_ndu::mul_q32_ties_even",
+    "type": "codex_hepta_types::FixedQ32",
+    "error": "codex_hepta_ndu::NduError::Arithmetic",
+    "oracle_requires_original_compiled_crate": true
+  },
+  "arithmetic_profile": "fixed-q32-nearest-ties-even-v1",
+  "byte_order": "little",
+  "input": {
+    "bytes": 32,
+    "words": ["protocol=1", "operation=0", "left_signed_i64_bits", "right_signed_i64_bits"],
+    "operations": {
+      "0": "Round the complete signed 128-bit product divided by 2^32 to the nearest integer, resolving exact half ties to the even integer. Accept every pair of signed i64 inputs."
+    }
+  },
+  "output": {
+    "bytes": 24,
+    "words": ["protocol=1", "tag", "value"],
+    "tags": {
+      "0": "success; value contains the resulting signed i64 bits",
+      "1": "arithmetic overflow after nearest-even rounding; value=0"
+    }
+  },
+  "abi": {
+    "entry_profile": "borrowed-buffers-u32-v1",
+    "success_return": 24,
+    "invalid_return": 4294967295,
+    "short_return": 4294967294,
+    "invalid_before_short": true,
+    "request_length_exact": true,
+    "source_unchanged": true,
+    "workspace_unchanged": true,
+    "workspace_required_bytes": 0,
+    "output_unchanged_on_abi_rejection": true,
+    "output_suffix_unchanged": true,
+    "unaligned_buffers_supported": true
+  },
+  "consumer": {
+    "package": "codex-hepta-ndu",
+    "feature": "hia-native",
+    "bridge_feature": "ndu-fixed",
+    "malformed_response": "Return the existing Arithmetic error; never fall back to the Rust arithmetic implementation.",
+    "default_feature_behavior": "Retain the unchanged original Rust arithmetic when hia-native is disabled."
+  }
+}

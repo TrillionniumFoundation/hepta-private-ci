@@ -1,0 +1,35 @@
+{
+  "schema": "codex.hia.memory-cell-q12-staged.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "capacity_per_buffer": 1048576,
+  "maximum_dimensions": [
+    512,
+    1024,
+    32
+  ],
+  "phases": {
+    "dot": {
+      "source": "n*h packed int16 weights",
+      "output": "h+1 i64 words: biased dot products, zero phase tail",
+      "workspace": "n unique int16 features, unchanged"
+    },
+    "clip": {
+      "source": "h packed int16 biases",
+      "output": "same h+1 words: encoded clipped Q12 activations, Q12 tail",
+      "workspace": "empty"
+    },
+    "logits": {
+      "source": "(h+1)*b packed int16 weights",
+      "output": "final b signed i64 logits",
+      "workspace": "same hidden allocation; only tail changes to unsigned u32 bitset"
+    }
+  },
+  "rejected_calls": "invalid shape, range or phase return 0xffffffff before either mutable buffer changes",
+  "successful_return": "exact output byte length",
+  "execute_numerical_arrays": "features 2*n + hidden 8*(h+1) + logits 8*b; unchanged drive/prediction allocations",
+  "public_predict_extra_allocation": "2*n bytes to preserve the public shared &[i16] API; execute must not use this route",
+  "runtime_resource_policy": "unchanged soft envelope: actual cost above ceiling causes abstain and still commits state",
+  "historical_gate": "test_memory_cell_q12_abi.py unchanged:151 original,415 boundary,256 concurrent",
+  "staged_gate": "test_memory_cell_q12_dot_abi.py covers all phases and unchanged original end-to-end oracle"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.hia.additional-module-role-template.v1",
+  "dispatch_ready": false,
+  "preserved_module_count": 71,
+  "preserve_all_existing_module_entries_and_top_level_fields": true,
+  "required_code_commit_binding": "Append the role only after the actual source child, bind its actual commit/blob/SHA. Apply semantic deltas on actual postlint head; do not replace current files with this base template.",
+  "module": {
+    "module": "ndu_aggregation",
+    "role": "current_opt_in_production",
+    "production_protocol_superseded": false,
+    "replacement": null,
+    "entry_profile": "borrowed-buffers-u32-v1",
+    "hia_source": "hia/ndu_aggregation.hepta",
+    "production_link_sites": [
+      "codex-rs/utils/hia-native/build.rs"
+    ],
+    "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained.",
+    "consumer_packages": [
+      {
+        "package": "codex-hepta-ndu",
+        "path": "codex-rs/hepta-ndu"
+      },
+      {
+        "package": "codex-hepta-agentd",
+        "path": "codex-rs/hepta-agentd",
+        "via": [
+          {
+            "package": "codex-hepta-ndu",
+            "path": "codex-rs/hepta-ndu"
+          }
+        ]
+      },
+      {
+        "package": "codex-hepta-control-plane",
+        "path": "codex-rs/hepta-control-plane",
+        "via": [
+          {
+            "package": "codex-hepta-ndu",
+            "path": "codex-rs/hepta-ndu"
+          }
+        ]
+      },
+      {
+        "package": "codex-hepta-intelligence",
+        "path": "codex-rs/hepta-intelligence",
+        "via": [
+          {
+            "package": "codex-hepta-ndu",
+            "path": "codex-rs/hepta-ndu"
+          }
+        ]
+      }
+    ],
+    "raw_abi_gate": "test_ndu_aggregation_abi.py",
+    "source_revision": null,
+    "source_git_blob": "515e89a47cd324e1af5b6f7561206764d13bf54f",
+    "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec"
+  }
+}

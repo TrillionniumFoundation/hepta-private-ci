@@ -18,6 +18,7 @@ mod manifest_readonly;
 mod model;
 mod module_catalog;
 mod registry;
+mod registry_manifest_cache;
 mod release;
 
 pub use allocation::calculate_local_allocation_v1;

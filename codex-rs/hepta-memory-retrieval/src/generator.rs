@@ -514,14 +514,30 @@ pub fn recall_generated_with_engram(
     engram_snapshot: &EngramSnapshotV1,
     dynamics_policy: &EngramDynamicsPolicyV1,
 ) -> Result<GeneratedRecallV1, GeneratorErrorV1> {
+    recall_generated_engram_with(cue, policy, input, |candidates| {
+        crate::recall_with_engram(cue, policy, candidates, engram_snapshot, dynamics_policy)
+    })
+}
+
+fn recall_generated_engram_with(
+    cue: &MemoryCueV1,
+    policy: &RetrievalPolicyV1,
+    input: &GeneratedCandidateInputV1,
+    invoke: impl FnOnce(
+        Vec<RetrievalChannelCandidateV1>,
+    ) -> Result<RecallPacketV1, crate::EngramErrorV1>,
+) -> Result<GeneratedRecallV1, GeneratorErrorV1> {
     cue.validate().map_err(GeneratorErrorV1::Recall)?;
     input.validate()?;
     ensure_input_generation(cue, input)?;
     ensure_policy_generators(policy, input)?;
     let candidates = input.flattened_candidates()?;
-    let packet =
-        crate::recall_with_engram(cue, policy, candidates, engram_snapshot, dynamics_policy)
-            .map_err(|error| GeneratorErrorV1::Engram(error.to_string()))?;
+    let packet = invoke(candidates).map_err(|error| match error {
+        crate::EngramErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+            GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary)
+        }
+        error => GeneratorErrorV1::Engram(error.to_string()),
+    })?;
     let mut value = GeneratedRecallV1 {
         packet,
         generator_receipts: input

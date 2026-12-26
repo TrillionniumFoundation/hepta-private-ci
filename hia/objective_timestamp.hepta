@@ -1,0 +1,356 @@
+hia-asm.v1 hepta.hia.program.v8 codex_objective_timestamp
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  minimum:usize = const() {"value":16}
+  complete:bool = compare.ge(size,minimum)
+  branch complete header(source,output,size) invalid()
+block header(h_source:readbuf,h_output:mutbuf,h_size:usize)
+  at_protocol:usize = const() {"value":0}
+  at_length:usize = const() {"value":8}
+  protocol:u64 = call(h_source,at_protocol) {"function":"read_word"}
+  length:u64 = call(h_source,at_length) {"function":"read_word"}
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":27}
+  protocol_ok:bool = compare.eq(protocol,one)
+  shorter:bool = compare.lt(length,maximum)
+  prefix:u64 = select(shorter,length,maximum)
+  prefix_size:usize = int.cast(prefix) {"mode":"checked"}
+  fixed:usize = const() {"value":16}
+  expected:usize = int.add.checked(prefix_size,fixed)
+  exact:bool = compare.eq(h_size,expected)
+  frame_ok:bool = bool.and(protocol_ok,exact)
+  branch frame_ok capacity(h_source,h_output,length) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_length:u64)
+  available:usize = buffer.len(c_output)
+  required:usize = const() {"value":32}
+  enough:bool = compare.ge(available,required)
+  branch enough evaluate(c_source,c_output,c_length) short()
+block evaluate(e_source:readbuf,e_output:mutbuf,e_length:u64)
+  value:u64 = call(e_source,e_length) {"function":"parse"}
+  rejected:u64 = const() {"value":18446744073709551615}
+  bad:bool = compare.eq(value,rejected)
+  zero:u64 = const() {"value":0}
+  version:u64 = const() {"value":1}
+  status:u64 = select(bad,version,zero)
+  micros:u64 = select(bad,zero,value)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  _ = call(e_output,at0,version) {"function":"write_word"}
+  _ = call(e_output,at8,status) {"function":"write_word"}
+  _ = call(e_output,at16,e_length) {"function":"write_word"}
+  _ = call(e_output,at24,micros) {"function":"write_word"}
+  written:u32 = const() {"value":32}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn parse(source:readbuf,length:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,length:u64)
+  whole_length:u64 = const() {"value":20}
+  fractional_minimum:u64 = const() {"value":22}
+  fractional_maximum:u64 = const() {"value":27}
+  whole:bool = compare.eq(length,whole_length)
+  fraction_min:bool = compare.ge(length,fractional_minimum)
+  fraction_max:bool = compare.le(length,fractional_maximum)
+  fraction:bool = bool.and(fraction_min,fraction_max)
+  shape:bool = bool.or(whole,fraction)
+  branch shape separators(source,length) bad()
+block separators(s_source:readbuf,s_length:u64)
+  at4:usize = const() {"value":4}
+  at7:usize = const() {"value":7}
+  at10:usize = const() {"value":10}
+  at13:usize = const() {"value":13}
+  at16:usize = const() {"value":16}
+  hyphen:u8 = const() {"value":45}
+  tee:u8 = const() {"value":84}
+  colon:u8 = const() {"value":58}
+  zulu:u8 = const() {"value":90}
+  extent:usize = int.cast(s_length) {"mode":"checked"}
+  one_index:usize = const() {"value":1}
+  last:usize = int.sub.checked(extent,one_index)
+  hyphen1:bool = call(s_source,at4,hyphen) {"function":"matches"}
+  hyphen2:bool = call(s_source,at7,hyphen) {"function":"matches"}
+  tee_ok:bool = call(s_source,at10,tee) {"function":"matches"}
+  colon1:bool = call(s_source,at13,colon) {"function":"matches"}
+  colon2:bool = call(s_source,at16,colon) {"function":"matches"}
+  zulu_ok:bool = call(s_source,last,zulu) {"function":"matches"}
+  pair1:bool = bool.and(hyphen1,hyphen2)
+  pair2:bool = bool.and(tee_ok,colon1)
+  pair3:bool = bool.and(colon2,zulu_ok)
+  pairs:bool = bool.and(pair1,pair2)
+  separators_ok:bool = bool.and(pairs,pair3)
+  branch separators_ok fields(s_source,extent) bad()
+block fields(f_source:readbuf,f_extent:usize)
+  year_at:usize = const() {"value":0}
+  month_at:usize = const() {"value":5}
+  day_at:usize = const() {"value":8}
+  hour_at:usize = const() {"value":11}
+  minute_at:usize = const() {"value":14}
+  second_at:usize = const() {"value":17}
+  four_digits:usize = const() {"value":4}
+  two_digits:usize = const() {"value":2}
+  year:u64 = call(f_source,year_at,four_digits) {"function":"decimal"}
+  month:u64 = call(f_source,month_at,two_digits) {"function":"decimal"}
+  day:u64 = call(f_source,day_at,two_digits) {"function":"decimal"}
+  hour:u64 = call(f_source,hour_at,two_digits) {"function":"decimal"}
+  minute:u64 = call(f_source,minute_at,two_digits) {"function":"decimal"}
+  second:u64 = call(f_source,second_at,two_digits) {"function":"decimal"}
+  epoch_year:u64 = const() {"value":1970}
+  last_year:u64 = const() {"value":9999}
+  one:u64 = const() {"value":1}
+  last_month:u64 = const() {"value":12}
+  last_hour:u64 = const() {"value":23}
+  last_minute:u64 = const() {"value":59}
+  year_min:bool = compare.ge(year,epoch_year)
+  year_max:bool = compare.le(year,last_year)
+  year_ok:bool = bool.and(year_min,year_max)
+  month_min:bool = compare.ge(month,one)
+  month_max:bool = compare.le(month,last_month)
+  month_ok:bool = bool.and(month_min,month_max)
+  day_min:bool = compare.ge(day,one)
+  hour_ok:bool = compare.le(hour,last_hour)
+  minute_ok:bool = compare.le(minute,last_minute)
+  second_ok:bool = compare.le(second,last_minute)
+  date_ok:bool = bool.and(year_ok,month_ok)
+  hour_day:bool = bool.and(day_min,hour_ok)
+  clock_ok:bool = bool.and(minute_ok,second_ok)
+  date_hour:bool = bool.and(date_ok,hour_day)
+  fields_ok:bool = bool.and(date_hour,clock_ok)
+  branch fields_ok calendar(f_source,f_extent,year,month,day,hour,minute,second) bad()
+block calendar(c_source:readbuf,c_extent:usize,c_year:u64,c_month:u64,c_day:u64,c_hour:u64,c_minute:u64,c_second:u64)
+  maximum_day:u64 = call(c_year,c_month) {"function":"month_days"}
+  day_ok:bool = compare.le(c_day,maximum_day)
+  branch day_ok fraction(c_source,c_extent,c_year,c_month,c_day,c_hour,c_minute,c_second) bad()
+block fraction(r_source:readbuf,r_extent:usize,r_year:u64,r_month:u64,r_day:u64,r_hour:u64,r_minute:u64,r_second:u64)
+  fractional:u64 = call(r_source,r_extent) {"function":"fractional_micros"}
+  invalid_fraction:u64 = const() {"value":18446744073709551615}
+  fraction_bad:bool = compare.eq(fractional,invalid_fraction)
+  branch fraction_bad bad() finish(r_year,r_month,r_day,r_hour,r_minute,r_second,fractional)
+block finish(v_year:u64,v_month:u64,v_day:u64,v_hour:u64,v_minute:u64,v_second:u64,v_fraction:u64)
+  days:u64 = call(v_year,v_month,v_day) {"function":"days_from_civil"}
+  day_seconds:u64 = const() {"value":86400}
+  hour_seconds:u64 = const() {"value":3600}
+  minute_seconds:u64 = const() {"value":60}
+  scale:u64 = const() {"value":1000000}
+  seconds1:u64 = int.mul.checked(days,day_seconds)
+  hours:u64 = int.mul.checked(v_hour,hour_seconds)
+  minutes:u64 = int.mul.checked(v_minute,minute_seconds)
+  seconds2:u64 = int.add.checked(seconds1,hours)
+  seconds3:u64 = int.add.checked(seconds2,minutes)
+  seconds4:u64 = int.add.checked(seconds3,v_second)
+  base:u64 = int.mul.checked(seconds4,scale)
+  result:u64 = int.add.checked(base,v_fraction)
+  ret(result)
+block bad()
+  bad_value:u64 = const() {"value":18446744073709551615}
+  ret(bad_value)
+end
+fn matches(source:readbuf,index:usize,expected:u8) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize,expected:u8)
+  base:usize = const() {"value":16}
+  at:usize = int.add.checked(base,index)
+  actual:u8 = buffer.load(source,at)
+  equal:bool = compare.eq(actual,expected)
+  ret(equal)
+end
+fn decimal(source:readbuf,start:usize,count:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,start:usize,count:usize)
+  base:usize = const() {"value":16}
+  first:usize = int.add.checked(base,start)
+  end:usize = int.add.checked(first,count)
+  initial:u64 = const() {"value":0}
+  jump loop(source,first,end,initial)
+block loop(l_source:readbuf,l_at:usize,l_end:usize,l_value:u64)
+  more:bool = compare.lt(l_at,l_end)
+  branch more digit(l_source,l_at,l_end,l_value) done(l_value)
+block digit(d_source:readbuf,d_at:usize,d_end:usize,d_value:u64)
+  octet:u8 = buffer.load(d_source,d_at)
+  ascii_zero:u8 = const() {"value":48}
+  ascii_nine:u8 = const() {"value":57}
+  low:bool = compare.ge(octet,ascii_zero)
+  high:bool = compare.le(octet,ascii_nine)
+  valid:bool = bool.and(low,high)
+  branch valid accumulate(d_source,d_at,d_end,d_value,octet) bad()
+block accumulate(a_source:readbuf,a_at:usize,a_end:usize,a_value:u64,a_octet:u8)
+  zero:u64 = const() {"value":48}
+  word:u64 = int.cast(a_octet) {"mode":"checked"}
+  digit_value:u64 = int.sub.checked(word,zero)
+  ten:u64 = const() {"value":10}
+  multiplied:u64 = int.mul.checked(a_value,ten)
+  added:u64 = int.add.checked(multiplied,digit_value)
+  step:usize = const() {"value":1}
+  next:usize = int.add.checked(a_at,step)
+  jump loop(a_source,next,a_end,added)
+block done(d_result:u64)
+  ret(d_result)
+block bad()
+  bad_value:u64 = const() {"value":18446744073709551615}
+  ret(bad_value)
+end
+fn fractional_micros(source:readbuf,length:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,length:usize)
+  whole_length:usize = const() {"value":20}
+  whole:bool = compare.eq(length,whole_length)
+  zero:u64 = const() {"value":0}
+  branch whole done(zero) fraction(source,length)
+block fraction(f_source:readbuf,f_length:usize)
+  at_dot:usize = const() {"value":19}
+  dot:u8 = const() {"value":46}
+  dot_ok:bool = call(f_source,at_dot,dot) {"function":"matches"}
+  branch dot_ok digits(f_source,f_length) bad()
+block digits(d_source:readbuf,d_length:usize)
+  prefix_and_zulu:usize = const() {"value":21}
+  count:usize = int.sub.checked(d_length,prefix_and_zulu)
+  start:usize = const() {"value":20}
+  parsed:u64 = call(d_source,start,count) {"function":"decimal"}
+  invalid:u64 = const() {"value":18446744073709551615}
+  valid:bool = compare.lt(parsed,invalid)
+  branch valid padding(parsed,count) bad()
+block padding(p_value:u64,p_digits:usize)
+  six:usize = const() {"value":6}
+  more:bool = compare.lt(p_digits,six)
+  branch more pad(p_value,p_digits) done(p_value)
+block pad(a_value:u64,a_digits:usize)
+  ten:u64 = const() {"value":10}
+  scaled:u64 = int.mul.checked(a_value,ten)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(a_digits,one)
+  jump padding(scaled,next)
+block done(d_value:u64)
+  ret(d_value)
+block bad()
+  bad_value:u64 = const() {"value":18446744073709551615}
+  ret(bad_value)
+end
+fn month_days(year:u64,month:u64) -> (u64) effects(trap) entry(entry)
+block entry(year:u64,month:u64)
+  two:u64 = const() {"value":2}
+  february:bool = compare.eq(month,two)
+  branch february leap(year) ordinary(month)
+block leap(l_year:u64)
+  four:u64 = const() {"value":4}
+  hundred:u64 = const() {"value":100}
+  four_hundred:u64 = const() {"value":400}
+  by4:u64 = int.div.checked(l_year,four)
+  by100:u64 = int.div.checked(l_year,hundred)
+  by400:u64 = int.div.checked(l_year,four_hundred)
+  reconstruct4:u64 = int.mul.checked(by4,four)
+  reconstruct100:u64 = int.mul.checked(by100,hundred)
+  reconstruct400:u64 = int.mul.checked(by400,four_hundred)
+  divisible4:bool = compare.eq(l_year,reconstruct4)
+  not_century:bool = compare.gt(l_year,reconstruct100)
+  divisible400:bool = compare.eq(l_year,reconstruct400)
+  century_ok:bool = bool.or(not_century,divisible400)
+  leap_year:bool = bool.and(divisible4,century_ok)
+  days28:u64 = const() {"value":28}
+  days29:u64 = const() {"value":29}
+  february_days:u64 = select(leap_year,days29,days28)
+  ret(february_days)
+block ordinary(o_month:u64)
+  april:u64 = const() {"value":4}
+  june:u64 = const() {"value":6}
+  september:u64 = const() {"value":9}
+  november:u64 = const() {"value":11}
+  is_april:bool = compare.eq(o_month,april)
+  is_june:bool = compare.eq(o_month,june)
+  is_september:bool = compare.eq(o_month,september)
+  is_november:bool = compare.eq(o_month,november)
+  first_pair:bool = bool.or(is_april,is_june)
+  second_pair:bool = bool.or(is_september,is_november)
+  shorter:bool = bool.or(first_pair,second_pair)
+  days30:u64 = const() {"value":30}
+  days31:u64 = const() {"value":31}
+  ordinary_days:u64 = select(shorter,days30,days31)
+  ret(ordinary_days)
+end
+fn days_from_civil(year:u64,month:u64,day:u64) -> (u64) effects(trap) entry(entry)
+block entry(year:u64,month:u64,day:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  january_or_february:bool = compare.le(month,two)
+  adjustment:u64 = select(january_or_february,one,zero)
+  adjusted_year:u64 = int.sub.checked(year,adjustment)
+  four_hundred:u64 = const() {"value":400}
+  era:u64 = int.div.checked(adjusted_year,four_hundred)
+  era_years:u64 = int.mul.checked(era,four_hundred)
+  year_of_era:u64 = int.sub.checked(adjusted_year,era_years)
+  nine:u64 = const() {"value":9}
+  twelve:u64 = const() {"value":12}
+  month_plus_nine:u64 = int.add.checked(month,nine)
+  month_subtract:u64 = select(january_or_february,zero,twelve)
+  shifted_month:u64 = int.sub.checked(month_plus_nine,month_subtract)
+  month_factor:u64 = const() {"value":153}
+  month_product:u64 = int.mul.checked(month_factor,shifted_month)
+  month_numerator:u64 = int.add.checked(month_product,two)
+  five:u64 = const() {"value":5}
+  month_days:u64 = int.div.checked(month_numerator,five)
+  day_sum:u64 = int.add.checked(month_days,day)
+  day_of_year:u64 = int.sub.checked(day_sum,one)
+  year_days:u64 = const() {"value":365}
+  year_product:u64 = int.mul.checked(year_of_era,year_days)
+  four:u64 = const() {"value":4}
+  hundred:u64 = const() {"value":100}
+  leap_days:u64 = int.div.checked(year_of_era,four)
+  century_days:u64 = int.div.checked(year_of_era,hundred)
+  with_leaps:u64 = int.add.checked(year_product,leap_days)
+  without_centuries:u64 = int.sub.checked(with_leaps,century_days)
+  day_of_era:u64 = int.add.checked(without_centuries,day_of_year)
+  era_days:u64 = const() {"value":146097}
+  era_product:u64 = int.mul.checked(era,era_days)
+  absolute_day:u64 = int.add.checked(era_product,day_of_era)
+  epoch_day:u64 = const() {"value":719468}
+  result:u64 = int.sub.checked(absolute_day,epoch_day)
+  ret(result)
+end
+fn read_word(b1_source:readbuf,b1_position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(b1_source:readbuf,b1_position:usize)
+  b1_first:usize = const() {"value":0}
+  b1_initial:u64 = const() {"value":0}
+  jump loop(b1_source,b1_position,b1_first,b1_initial)
+block loop(b2_l_source:readbuf,b2_l_position:usize,b2_l_index:usize,b2_l_value:u64)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_source,b2_l_position,b2_l_index,b2_l_value) done(b2_l_value)
+block byte(b3_b_source:readbuf,b3_b_position:usize,b3_b_index:usize,b3_b_value:u64)
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_at)
+  b3_word:u64 = int.cast(b3_octet) {"mode":"checked"}
+  b3_index_word:u64 = int.cast(b3_b_index) {"mode":"checked"}
+  b3_eight:u64 = const() {"value":8}
+  b3_shift:u64 = int.mul.checked(b3_index_word,b3_eight)
+  b3_shifted:u64 = int.shl.checked(b3_word,b3_shift)
+  b3_combined:u64 = bit.or(b3_b_value,b3_shifted)
+  b3_one:usize = const() {"value":1}
+  b3_next:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_source,b3_b_position,b3_next,b3_combined)
+block done(b4_d_value:u64)
+  ret(b4_d_value)
+end
+fn write_word(b1_output:mutbuf,b1_position:usize,b1_value:u64) -> () effects(write,trap) entry(entry)
+block entry(b1_output:mutbuf,b1_position:usize,b1_value:u64)
+  b1_first:usize = const() {"value":0}
+  jump loop(b1_output,b1_position,b1_value,b1_first)
+block loop(b2_l_output:mutbuf,b2_l_position:usize,b2_l_value:u64,b2_l_index:usize)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_output,b2_l_position,b2_l_value,b2_l_index) done()
+block byte(b3_b_output:mutbuf,b3_b_position:usize,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = int.cast(b3_b_value) {"mode":"wrap"}
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_at,b3_octet)
+  b3_eight:u64 = const() {"value":8}
+  b3_next_value:u64 = int.shr.checked(b3_b_value,b3_eight)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_output,b3_b_position,b3_next_value,b3_next_index)
+block done()
+  ret()
+end

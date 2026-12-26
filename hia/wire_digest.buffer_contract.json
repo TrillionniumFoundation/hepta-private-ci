@@ -1,0 +1,104 @@
+{
+  "abi": "borrowed-buffers-u32-v1",
+  "host_buffers_bytes": 680,
+  "input": {
+    "scratch_initial_value": "Arbitrary: initialize every state and schedule value before reading it.",
+    "source": "The original payload bytes; length 1..1048576 inclusive",
+    "workspace_bytes": 608,
+    "workspace_metadata": "LE u64 [protocol=1,schema byte length,producer byte length,generation], then schema and producer bytes. Caller provides validated StableId values (each 1..128 bytes) and nonzero Generation.",
+    "workspace_preserved_prefix_bytes": 320,
+    "workspace_scratch_range": [
+      320,
+      608
+    ]
+  },
+  "maximum_preimage_bytes": 1048867,
+  "mutation": "Failure changes no buffer. Success preserves source, workspace bytes 0..320 and output tail; only workspace bytes 320..608 and output bytes 0..72 may change.",
+  "original_workspace_lock_sha256": "9d2477764c4fc747c094bb2413ca53b059fa8fa0f9ce887af47ad91b899b1eff",
+  "output": {
+    "bytes": 72,
+    "digest": "32 SHA-256 bytes after the 40-byte metadata",
+    "metadata": "LE u64 [1,payload length,schema length,producer length,generation]"
+  },
+  "preimage": [
+    "13 bytes HPTA-WIRE-V2 followed by NUL",
+    "4 bytes HPTA",
+    "BE u16 version 2",
+    "BE u16 schema length",
+    "BE u16 producer length",
+    "BE u64 generation",
+    "BE u32 payload length",
+    "schema",
+    "producer",
+    "payload"
+  ],
+  "priority": [
+    "source/workspace extents",
+    "metadata values",
+    "output capacity",
+    "SHA-256 computation"
+  ],
+  "return": {
+    "4294967294": "valid request but output capacity below 72",
+    "4294967295": "invalid payload/workspace extent or metadata protocol, ID lengths or generation",
+    "72": "complete metadata-bound V2 digest"
+  },
+  "schema": "codex.hia.wire-digest-buffer-contract.v1",
+  "scope": "Complete V2 frame digest for existing new/decode callers; encode, UTF-8/ID validation and other wire responsibilities remain separately owned.",
+  "sha2_package_lock": {
+    "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+    "name": "sha2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "version": "0.10.9"
+  },
+  "source_authorities": {
+    "bounded.rs": {
+      "blob": "5b8afd7be362d5383283d03b785b57b6128fa28d",
+      "bytes": 3413,
+      "fixture": "hia/tests/fixtures/wire_frame_bounded_original.rs.gz",
+      "fixture_sha256": "2d26ca3fc73ec20253fee06077429cc19852c41737eb97189dd2782f0ef69d0c",
+      "path": "codex-rs/hepta-types/src/bounded.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "5907602ef8128b3237991e737e2fc687eb5ac9c716505cc7d884eed9523ea2a9"
+    },
+    "digest.rs": {
+      "blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "bytes": 4681,
+      "fixture": "hia/tests/fixtures/wire_frame_digest_original.rs.gz",
+      "fixture_sha256": "182d7ab6a4634d53bb21acc578db77817bb63eb02438e22906b6777a80134130",
+      "path": "codex-rs/hepta-types/src/digest.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    "envelope.rs": {
+      "blob": "00e767ccc12e1703296f8f73ef1f53da6996922a",
+      "bytes": 7725,
+      "fixture": "hia/tests/fixtures/wire_frame_v1_original.rs.gz",
+      "fixture_sha256": "7889333f2f7d11259f141f08caca116e51c1e99d76b538f5542b7cccc49fa390",
+      "path": "codex-rs/hepta-wire/src/envelope.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "3242f512996a04c453c2574b660f865049f05f07a0a183a7d6db50266f5743b5"
+    },
+    "envelope_v2.rs": {
+      "blob": "5a48c431a566cb29d8024e5cfedcddec958a833b",
+      "bytes": 9775,
+      "fixture": "hia/tests/fixtures/wire_digest_original.rs.gz",
+      "fixture_sha256": "a2fdd0f706a3da6e3180498a3bf8db23110c7d70bbc3d3c3166e4dafc60d79a5",
+      "path": "codex-rs/hepta-wire/src/envelope_v2.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "ee9c59a585e7b4d35646af7a2279b145101f3d1860c0499e10331bb9375daef8"
+    },
+    "identity.rs": {
+      "blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "bytes": 13353,
+      "fixture": "hia/tests/fixtures/wire_frame_identity_original.rs.gz",
+      "fixture_sha256": "b56b5a821a8ea134985fab210b6501482471799dba010755a5a6d3454ac2df0b",
+      "path": "codex-rs/hepta-types/src/identity.rs",
+      "revision": "610b531379edd499c81a93ba0e5365e55a668bb2",
+      "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d"
+    }
+  },
+  "source_bytes": 249352,
+  "source_sha256": "d1a112362ba896786de743a8c33631c42f61fd2c16a36ad99c590a7b9ab4c335",
+  "symbol": "codex_hia_wire_digest"
+}

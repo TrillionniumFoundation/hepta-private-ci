@@ -9,7 +9,12 @@ use codex_hepta_types::StableId;
 use crate::AxisValue;
 use crate::NduError;
 use crate::SubjectClass;
-use crate::mul_q32_ties_even;
+#[cfg(any(not(feature = "hia-native"), test))]
+use crate::fixed::mul_q32_ties_even_reference;
+
+#[cfg(feature = "hia-native")]
+#[path = "preference_native.rs"]
+mod native;
 
 const ETA_MIN_RAW: i64 = 1_i64 << 28;
 const ETA_MAX_RAW: i64 = 1_i64 << 30;
@@ -261,8 +266,33 @@ pub fn solve_preference_target(
     if expected_state_digest != state.state_digest {
         return Err(NduError::StateDigestMismatch);
     }
+    #[cfg(feature = "hia-native")]
+    {
+        native::solve_normalized(state, &target, eta)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        solve_normalized_reference(state, &target, eta)
+    }
+}
+
+// The original bounded Rust algorithm remains the default implementation and
+// an independent test oracle. Native production builds exclude this loop.
+#[cfg(any(not(feature = "hia-native"), test))]
+fn solve_normalized_reference(
+    mut state: PreferenceState,
+    target: &[AxisValue],
+    eta: FixedQ32,
+) -> Result<
+    (
+        PreferenceState,
+        NduSolverTerminationReceipt,
+        Vec<NduSolverIterationReceipt>,
+    ),
+    NduError,
+> {
     let predecessor_digest = state.state_digest;
-    let initial_residual_raw = maximum_residual(&state.values, &target)?;
+    let initial_residual_raw = maximum_residual(&state.values, target)?;
     if initial_residual_raw <= RESIDUAL_TOLERANCE_RAW {
         let termination = NduSolverTerminationReceipt {
             disposition: SolveDisposition::Converged,
@@ -281,7 +311,7 @@ pub fn solve_preference_target(
     let mut maximum_residual_raw = initial_residual_raw;
 
     for iteration in 1..=MAX_ITERATIONS {
-        let (next, receipt) = update_once(&state, &target, eta, iteration)?;
+        let (next, receipt) = update_once(&state, target, eta, iteration)?;
         let terminal_residual_raw = receipt.residual_raw;
         maximum_residual_raw = maximum_residual_raw.max(terminal_residual_raw);
         total_projection_count = total_projection_count
@@ -313,6 +343,7 @@ pub fn solve_preference_target(
     })
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn update_once(
     state: &PreferenceState,
     target: &[AxisValue],
@@ -327,7 +358,7 @@ fn update_once(
             .value
             .checked_sub(current.value)
             .map_err(|_| NduError::Arithmetic)?;
-        let step = mul_q32_ties_even(delta, eta)?;
+        let step = mul_q32_ties_even_reference(delta, eta)?;
         let raw_next = current
             .value
             .checked_add(step)
@@ -427,6 +458,7 @@ fn normalize_preference_values(values: &mut [AxisValue]) -> Result<(), NduError>
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn maximum_residual(current: &[AxisValue], target: &[AxisValue]) -> Result<i64, NduError> {
     let mut maximum = 0_i64;
     for (current, target) in current.iter().zip(target) {
@@ -474,3 +506,7 @@ fn usize_to_u32(value: usize) -> u32 {
 #[cfg(test)]
 #[path = "preference_tests.rs"]
 mod tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "preference_native_differential_tests.rs"]
+mod native_differential_tests;

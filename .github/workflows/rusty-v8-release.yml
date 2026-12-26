@@ -77,84 +77,84 @@ jobs:
       matrix:
         include:
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: false
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64
             sandbox: true
             target: x86_64-unknown-linux-gnu
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: false
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64
             sandbox: true
             target: aarch64-unknown-linux-gnu
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: macos-15-xlarge
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_amd64
             sandbox: false
             target: x86_64-apple-darwin
             v8_cpu: x64
             variant: release
           - runner: macos-15-xlarge
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_amd64
             sandbox: true
             target: x86_64-apple-darwin
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: macos-15-xlarge
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_arm64
             sandbox: false
             target: aarch64-apple-darwin
             v8_cpu: arm64
             variant: release
           - runner: macos-15-xlarge
-            bazel_config: ci-macos
+            bazel_config: ci-macos-native
             platform: macos_arm64
             sandbox: true
             target: aarch64-apple-darwin
             v8_cpu: arm64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: false
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: release
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: false
             target: aarch64-unknown-linux-musl
             v8_cpu: arm64
             variant: release
           - runner: ubuntu-24.04
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_amd64_musl
             sandbox: true
             target: x86_64-unknown-linux-musl
             v8_cpu: x64
             variant: ptrcomp-sandbox
           - runner: ubuntu-24.04-arm
-            bazel_config: ci-v8
+            bazel_config: ci-v8-native
             platform: linux_arm64_musl
             sandbox: true
             target: aarch64-unknown-linux-musl
@@ -271,7 +271,8 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          # Select the staged artifact variant independently of product defaults.
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi

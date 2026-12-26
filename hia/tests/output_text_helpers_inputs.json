@@ -1,0 +1,1721 @@
+{
+  "schema": "codex.hia.output-text-helpers-inputs.v1",
+  "valid_frames": [
+    {
+      "id": "format-empty",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "format-one-zero",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "format-token-equality",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "4",
+        "1",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "format-token-excess",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "5",
+        "1",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "format-full-byte-equality",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "format-full-token-before-saturation",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "18446744073709551615",
+        "4611686018427387903",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "0",
+        "4611686018427387903",
+        "0"
+      ]
+    },
+    {
+      "id": "format-full-token-saturation",
+      "words": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "18446744073709551615",
+        "4611686018427387904",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "format-full-byte-excess",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615",
+        "18446744073709551614",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "0",
+        "4611686018427387903",
+        "0"
+      ]
+    },
+    {
+      "id": "format-high-count",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "4294967297",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "2",
+        "0",
+        "1073741825",
+        "0"
+      ]
+    },
+    {
+      "id": "dispatch-0",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "3",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "dispatch-1",
+      "words": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "4",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-0",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-1",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-4",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "4",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-5",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "5",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-9223372036854775807",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "9223372036854775807",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "2305843009213693952",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-9223372036854775808",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "9223372036854775808",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "signed-18446744073709551615",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "5",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-kind-0",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "6",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-kind-1",
+      "words": [
+        "1",
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-kind-2",
+      "words": [
+        "1",
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "collect-kind-3",
+      "words": [
+        "1",
+        "3",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "7",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "start-empty",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "start-one",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "start-full",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "0",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "9",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "append-empty",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "10",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "append-after-empty-text",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "1",
+        "3",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "10",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "append-after-visible-text",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "1",
+        "3",
+        "1",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "11",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "append-full-counter",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "18446744073709551614",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "11",
+        "18446744073709551615",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-empty-text",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-byte-excess",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "2",
+        "2",
+        "5",
+        "4",
+        "0"
+      ],
+      "reply_suffix": [
+        "12",
+        "2",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-token-fit",
+      "words": [
+        "1",
+        "6",
+        "1",
+        "2",
+        "2",
+        "5",
+        "2",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-full-token-fit",
+      "words": [
+        "1",
+        "6",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0"
+      ],
+      "reply_suffix": [
+        "8",
+        "18446744073709551615",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish-full-token-excess",
+      "words": [
+        "1",
+        "6",
+        "1",
+        "1",
+        "1",
+        "18446744073709551615",
+        "4611686018427387903",
+        "0"
+      ],
+      "reply_suffix": [
+        "12",
+        "1",
+        "4611686018427387903",
+        "0"
+      ]
+    },
+    {
+      "id": "output-kind-0",
+      "words": [
+        "1",
+        "7",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "13",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "output-kind-1",
+      "words": [
+        "1",
+        "7",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "14",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "output-kind-2",
+      "words": [
+        "1",
+        "7",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "14",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "output-kind-3",
+      "words": [
+        "1",
+        "7",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "reply_suffix": [
+        "14",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "invalid_frames": [
+    {
+      "id": "invalid-0-0",
+      "words": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-0-2",
+      "words": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-0-18446744073709551615",
+      "words": [
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-1-8",
+      "words": [
+        "1",
+        "8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-1-18446744073709551615",
+      "words": [
+        "1",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-7-1",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "invalid-7-18446744073709551615",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615"
+      ]
+    },
+    {
+      "id": "invalid-selector-0",
+      "words": [
+        "1",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-1",
+      "words": [
+        "1",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-2",
+      "words": [
+        "1",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-3",
+      "words": [
+        "1",
+        "3",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-4",
+      "words": [
+        "1",
+        "4",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-5",
+      "words": [
+        "1",
+        "5",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-6",
+      "words": [
+        "1",
+        "6",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-selector-7",
+      "words": [
+        "1",
+        "7",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-state-0",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-state-1",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-state-2",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-state-3",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-state-4",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-state-7",
+      "words": [
+        "1",
+        "7",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-first-3",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-first-7",
+      "words": [
+        "1",
+        "7",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-second-1",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-second-2",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-second-3",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-second-4",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-second-7",
+      "words": [
+        "1",
+        "7",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-0",
+      "words": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-1",
+      "words": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-2",
+      "words": [
+        "1",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-3",
+      "words": [
+        "1",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-4",
+      "words": [
+        "1",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-5",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-third-7",
+      "words": [
+        "1",
+        "7",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-append-0-0",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-append-1-1",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-append-2-1",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-append-18446744073709551615-18446744073709551615",
+      "words": [
+        "1",
+        "5",
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-finish-0-0",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-finish-0-1",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-finish-2-1",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-finish-1-2",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "invalid-finish-18446744073709551614-18446744073709551615",
+      "words": [
+        "1",
+        "6",
+        "0",
+        "18446744073709551614",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "texts": [
+    {
+      "id": "text-0",
+      "text": ""
+    },
+    {
+      "id": "text-1",
+      "text": "a"
+    },
+    {
+      "id": "text-2",
+      "text": "abcd"
+    },
+    {
+      "id": "text-3",
+      "text": "abcde"
+    },
+    {
+      "id": "text-4",
+      "text": "\n"
+    },
+    {
+      "id": "text-5",
+      "text": "\r"
+    },
+    {
+      "id": "text-6",
+      "text": "\r\n"
+    },
+    {
+      "id": "text-7",
+      "text": "a\r\nb\n"
+    },
+    {
+      "id": "text-8",
+      "text": "\n\n"
+    },
+    {
+      "id": "text-9",
+      "text": "甲乙🙂é"
+    },
+    {
+      "id": "text-10",
+      "text": "\u0000\n"
+    },
+    {
+      "id": "text-11",
+      "text": "..."
+    },
+    {
+      "id": "text-12",
+      "text": "…5 tokens truncated…"
+    },
+    {
+      "id": "text-13",
+      "text": "first\nsecond\nthird"
+    },
+    {
+      "id": "text-14",
+      "text": " leading  trailing "
+    },
+    {
+      "id": "long-boundary",
+      "text": {
+        "repeat": "a",
+        "count": 1048577,
+        "suffix": "🙂\n"
+      }
+    },
+    {
+      "id": "unicode-window",
+      "text": {
+        "repeat": "甲乙🙂\n",
+        "count": 120000,
+        "suffix": "tail"
+      }
+    }
+  ],
+  "item_sequences": [
+    {
+      "id": "items-0",
+      "items": []
+    },
+    {
+      "id": "items-1",
+      "items": [
+        {
+          "type": "input_image",
+          "image_url": "image:\u0000opaque"
+        },
+        {
+          "type": "input_audio",
+          "audio_url": "audio:opaque\n"
+        },
+        {
+          "type": "encrypted_content",
+          "encrypted_content": "secret:opaque\u0000"
+        }
+      ]
+    },
+    {
+      "id": "items-2",
+      "items": [
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "items-3",
+      "items": [
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "items-4",
+      "items": [
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_text",
+          "text": "x"
+        }
+      ]
+    },
+    {
+      "id": "items-5",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "x"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "items-6",
+      "items": [
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_text",
+          "text": "x"
+        }
+      ]
+    },
+    {
+      "id": "items-7",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "x"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_text",
+          "text": "y"
+        }
+      ]
+    },
+    {
+      "id": "items-8",
+      "items": [
+        {
+          "type": "input_image",
+          "image_url": "image:\u0000opaque"
+        },
+        {
+          "type": "input_text",
+          "text": "first"
+        },
+        {
+          "type": "input_audio",
+          "audio_url": "audio:opaque\n"
+        },
+        {
+          "type": "input_text",
+          "text": "second"
+        },
+        {
+          "type": "encrypted_content",
+          "encrypted_content": "secret:opaque\u0000"
+        }
+      ]
+    },
+    {
+      "id": "items-9",
+      "items": [
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_image",
+          "image_url": "image:\u0000opaque"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        },
+        {
+          "type": "input_audio",
+          "audio_url": "audio:opaque\n"
+        },
+        {
+          "type": "encrypted_content",
+          "encrypted_content": "secret:opaque\u0000"
+        },
+        {
+          "type": "input_text",
+          "text": "x"
+        }
+      ]
+    },
+    {
+      "id": "items-10",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "甲乙🙂"
+        },
+        {
+          "type": "input_image",
+          "image_url": "image:\u0000opaque"
+        },
+        {
+          "type": "input_text",
+          "text": "é\n"
+        },
+        {
+          "type": "input_audio",
+          "audio_url": "audio:opaque\n"
+        },
+        {
+          "type": "input_text",
+          "text": "tail"
+        },
+        {
+          "type": "encrypted_content",
+          "encrypted_content": "secret:opaque\u0000"
+        }
+      ]
+    },
+    {
+      "id": "items-11",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "\u0000"
+        },
+        {
+          "type": "encrypted_content",
+          "encrypted_content": "secret:opaque\u0000"
+        },
+        {
+          "type": "input_text",
+          "text": "\r\n"
+        },
+        {
+          "type": "input_audio",
+          "audio_url": "audio:opaque\n"
+        },
+        {
+          "type": "input_image",
+          "image_url": "image:\u0000opaque"
+        }
+      ]
+    },
+    {
+      "id": "items-12",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "first"
+        },
+        {
+          "type": "input_text",
+          "text": "second"
+        },
+        {
+          "type": "input_text",
+          "text": "third"
+        }
+      ]
+    },
+    {
+      "id": "image-detail-auto",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "long visible prefix"
+        },
+        {
+          "type": "input_image",
+          "image_url": "opaque image auto",
+          "detail": "auto"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "image-detail-low",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "long visible prefix"
+        },
+        {
+          "type": "input_image",
+          "image_url": "opaque image low",
+          "detail": "low"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "image-detail-high",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "long visible prefix"
+        },
+        {
+          "type": "input_image",
+          "image_url": "opaque image high",
+          "detail": "high"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "image-detail-original",
+      "items": [
+        {
+          "type": "input_text",
+          "text": "long visible prefix"
+        },
+        {
+          "type": "input_image",
+          "image_url": "opaque image original",
+          "detail": "original"
+        },
+        {
+          "type": "input_text",
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "signed_values": [
+    -9223372036854775808,
+    -4294967296,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    2147483647,
+    2147483648,
+    4294967295,
+    4294967296,
+    9223372036854775807
+  ],
+  "budgets": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    16,
+    32,
+    64,
+    4294967295,
+    4611686018427387903,
+    4611686018427387904,
+    18446744073709551615
+  ]
+}

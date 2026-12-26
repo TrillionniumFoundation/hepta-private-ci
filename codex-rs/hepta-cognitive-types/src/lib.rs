@@ -14,7 +14,11 @@ mod memory_cell;
 mod memory_cell_values;
 mod memory_inventory;
 mod memory_inventory_values;
+mod native_retrieval_binding;
 pub mod wire;
+
+pub use native_retrieval_binding::native_retrieval_selector_binding_digest_v1;
+pub use native_retrieval_binding::retrieval_assignment_record_id_v2;
 
 pub use memory_cell::MemoryOperationV1;
 pub use memory_cell::MemoryPredictionKindV1;

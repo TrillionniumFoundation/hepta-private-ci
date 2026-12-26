@@ -8,6 +8,11 @@ mod lifecycle;
 mod memory;
 
 mod ephemeral_input;
+mod ephemeral_observer;
+mod objective_memory_submission;
+
+#[cfg(test)]
+mod objective_memory_host_tests;
 
 // Registered before the HTTP/WS callsites so cancellation ownership can be
 // reviewed and tested independently.
@@ -32,6 +37,7 @@ pub(crate) use binding::canonical_sha256;
 pub(crate) use binding::prepare_model_provider_attempt;
 pub(crate) use binding::prepare_model_provider_policy;
 pub(crate) use ephemeral_input::resolve_ephemeral_model_input;
+pub(crate) use ephemeral_observer::compose_ephemeral_body_observer;
 pub(crate) use lifecycle::ModelProviderPolicyBegin;
 pub(crate) use lifecycle::active_model_provider_policies;
 pub(crate) use lifecycle::begin_active_model_provider_policy;
@@ -39,6 +45,9 @@ pub(crate) use lifecycle::begin_model_provider_policy;
 pub(crate) use lifecycle::has_active_model_provider_policy;
 pub use memory::MemoryModelProviderPolicyHandle;
 pub use memory::MemoryTurnInputSubmission;
+pub(crate) use objective_memory_submission::ObjectiveMemorySubmission;
+pub(crate) use objective_memory_submission::has_required_objective_memory_input;
+pub(crate) use objective_memory_submission::observe_objective_memory_routing;
 pub(crate) use response_terminal::ProviderResponseTerminal;
 pub(crate) use transport::ProviderRoutingHint;
 pub(crate) use transport::ProviderWireSemantic;

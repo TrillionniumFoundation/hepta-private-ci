@@ -2,6 +2,8 @@
 
 #![forbid(unsafe_code)]
 
+#[cfg(feature = "hia-native-admission")]
+mod candidate_admission_native;
 mod decision;
 mod engram;
 mod fast_memory;

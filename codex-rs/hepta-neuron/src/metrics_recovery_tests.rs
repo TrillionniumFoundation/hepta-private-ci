@@ -40,6 +40,19 @@ impl Drop for Fixture {
     }
 }
 
+// Retain the exclusive writer lock while checking the complete physical journal.
+fn metric_bytes(writer: &NeuronMetricsGroupCommitWriterV1) -> Vec<u8> {
+    let mut file = &writer.file;
+    let position = file.stream_position().expect("owner cursor");
+    file.seek(SeekFrom::Start(0)).expect("owner start");
+    let mut bytes = Vec::new();
+    let result = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(position))
+        .expect("restore owner cursor");
+    result.expect("owner bytes");
+    bytes
+}
+
 fn d(name: &str) -> Digest32 {
     Digest32::of_bytes(name.as_bytes())
 }
@@ -96,7 +109,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
-    let bytes = std::fs::read(&fixture.0).expect("bytes");
+    let bytes = metric_bytes(&writer);
     drop(writer);
     let writer = fixture.open();
     assert_eq!(
@@ -112,7 +125,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
-    assert_eq!(std::fs::read(&fixture.0).expect("bytes"), bytes);
+    assert_eq!(metric_bytes(&writer), bytes);
 }
 
 #[test]

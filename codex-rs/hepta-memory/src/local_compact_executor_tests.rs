@@ -52,6 +52,8 @@ const PROCESS_SOAK_STAGE_ENV: &str = "HEPTA_MEMORY_PROCESS_SOAK_STAGE";
 const PROCESS_SOAK_EXPECTED_STATE_ENV: &str = "HEPTA_MEMORY_PROCESS_SOAK_EXPECTED_STATE";
 const PROCESS_SOAK_OPERATIONS_ENV: &str = "HEPTA_MEMORY_PROCESS_SOAK_OPERATIONS";
 const PROCESS_SOAK_CHILD_TIMEOUT_ENV: &str = "HEPTA_MEMORY_PROCESS_SOAK_CHILD_TIMEOUT_SECS";
+const PROCESS_SOAK_CHILD_EVIDENCE_ENV: &str = "HEPTA_MEMORY_PROCESS_SOAK_CHILD_EVIDENCE";
+const MEMORY_CRASH_EVIDENCE_ROOT_ENV: &str = "HEPTA_MEMORY_CRASH_EVIDENCE_ROOT";
 const PROCESS_SOAK_JOURNAL_ID: &str = "journal:host-process-soak";
 const PROCESS_SOAK_OWNER_NUMBER: u8 = 97;
 const PROCESS_SOAK_DEFAULT_OPERATIONS: usize = 1_000;
@@ -160,10 +162,28 @@ fn process_soak_marker_path(marker_dir: &Path, operation_index: usize, phase: &s
     marker_dir.join(format!("operation-{operation_index:04}-{phase}"))
 }
 
+fn process_soak_trace(phase: &str) {
+    if env::var_os(PROCESS_SOAK_CHILD_EVIDENCE_ENV).is_none() {
+        return;
+    }
+    eprintln!(
+        "PROCESS_SOAK_PHASE {}",
+        serde_json::json!({
+            "pid": std::process::id(),
+            "phase": phase,
+            "unix_millis": SystemTime::now().duration_since(UNIX_EPOCH).ok().map(|elapsed| elapsed.as_millis()),
+            "mode": env::var(PROCESS_SOAK_MODE_ENV).ok(),
+            "operation": env::var(PROCESS_SOAK_OPERATION_ENV).ok(),
+            "stage": env::var(PROCESS_SOAK_STAGE_ENV).ok(),
+        })
+    );
+}
+
 /// Publish a marker with a create-new temporary file and a rename.  The
 /// parent only treats a fully published marker as permission to kill the
 /// child, so a partially written marker cannot create a false crash point.
 fn publish_process_soak_marker(path: &Path, payload: &str) {
+    process_soak_trace("marker-publish-start");
     let parent = path.parent().expect("process soak marker parent");
     fs::create_dir_all(parent).expect("create process soak marker directory");
     let file_name = path
@@ -181,6 +201,7 @@ fn publish_process_soak_marker(path: &Path, payload: &str) {
     file.sync_all().expect("sync process soak marker");
     drop(file);
     fs::rename(&temporary, path).expect("publish process soak marker");
+    process_soak_trace("marker-publish-returned");
 }
 
 async fn open_process_soak_executor(
@@ -195,17 +216,21 @@ async fn open_process_soak_executor(
     let fleet = HeptaFleetRoot::parse(fleet_root.to_path_buf()).expect("process soak fleet root");
     let owner = agent_id(PROCESS_SOAK_OWNER_NUMBER);
     let layout = fleet.layout().agent(&owner);
+    process_soak_trace("store-open-start");
     let store = CognitiveStore::open(&layout)
         .await
         .expect("process soak store");
+    process_soak_trace("store-open-returned");
     let current_fence = fence(77, "fence:host-process-soak");
     let current = snapshot(current_fence.clone());
     let checkpoint = checkpoint(current_fence.clone());
     let checkpoint_sha256 = checkpoint_digest(&checkpoint).expect("process soak checkpoint digest");
+    process_soak_trace("executor-open-start");
     let executor = store
         .open_local_compact_executor(PROCESS_SOAK_JOURNAL_ID, current_fence)
         .await
         .expect("process soak executor");
+    process_soak_trace("executor-open-returned");
     (store, executor, current, checkpoint, checkpoint_sha256)
 }
 
@@ -265,6 +290,33 @@ fn process_soak_child_command(
     if let Some(expected_state) = expected_state {
         command.env(PROCESS_SOAK_EXPECTED_STATE_ENV, expected_state);
     }
+    if env::var_os(MEMORY_CRASH_EVIDENCE_ROOT_ENV).is_some() {
+        let logs = marker_dir
+            .parent()
+            .expect("process soak root")
+            .join("child-logs");
+        fs::create_dir_all(&logs).expect("process soak child logs");
+        let identity = format!(
+            "{mode}-{}",
+            operation_index.map_or_else(|| "final".to_string(), |index| format!("{index:04}"))
+        );
+        let evidence = logs.join(identity);
+        fs::create_dir(&evidence).expect("unique process soak child evidence");
+        let stdout = OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(evidence.join("stdout.log"))
+            .expect("process soak child stdout");
+        let stderr = OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(evidence.join("stderr.log"))
+            .expect("process soak child stderr");
+        command
+            .env(PROCESS_SOAK_CHILD_EVIDENCE_ENV, &evidence)
+            .stdout(Stdio::from(stdout))
+            .stderr(Stdio::from(stderr));
+    }
     command
 }
 
@@ -272,19 +324,116 @@ fn process_soak_child_command(
 /// child that waits forever at a deterministic kill marker.
 struct ProcessSoakChild {
     child: Option<Child>,
+    evidence: Option<PathBuf>,
+    pid: u32,
+    started: Instant,
 }
 
 impl ProcessSoakChild {
     fn spawn(mut command: Command) -> Self {
+        let evidence = command.get_envs().find_map(|(key, value)| {
+            (key == PROCESS_SOAK_CHILD_EVIDENCE_ENV)
+                .then(|| value.map(PathBuf::from))
+                .flatten()
+        });
+        let child = command.spawn().expect("spawn process soak child");
+        let started = Instant::now();
         Self {
-            child: Some(command.spawn().expect("spawn process soak child")),
+            pid: child.id(),
+            child: Some(child),
+            evidence,
+            started,
+        }
+    }
+
+    fn record(
+        &self,
+        phase: &str,
+        status: Option<&ExitStatus>,
+        marker: Option<&Path>,
+    ) -> std::io::Result<()> {
+        let Some(evidence) = self.evidence.as_ref() else {
+            return Ok(());
+        };
+        let mut stream = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(evidence.join("parent.jsonl"))?;
+        writeln!(
+            stream,
+            "{}",
+            serde_json::json!({
+                "pid": self.pid,
+                "phase": phase,
+                "elapsed_seconds": self.started.elapsed().as_secs_f64(),
+                "unix_millis": SystemTime::now().duration_since(UNIX_EPOCH).ok().map(|elapsed| elapsed.as_millis()),
+                "status": status.map(ToString::to_string),
+                "marker": marker,
+            })
+        )
+    }
+
+    fn record_failed_process(&self) -> std::io::Result<()> {
+        let Some(evidence) = self.evidence.as_ref() else {
+            return Ok(());
+        };
+        let observations = serde_json::Map::new();
+        // These are failure-time observations, never claims about past scheduling.
+        #[cfg(target_os = "linux")]
+        let observations = {
+            let mut observations = observations;
+            for path in [
+                format!("/proc/{}/status", self.pid),
+                format!("/proc/{}/stat", self.pid),
+                format!("/proc/{}/schedstat", self.pid),
+                format!("/proc/{}/wchan", self.pid),
+                format!("/proc/{}/io", self.pid),
+                format!("/proc/{}/cgroup", self.pid),
+                "/proc/loadavg".to_string(),
+                "/proc/pressure/cpu".to_string(),
+                "/proc/pressure/io".to_string(),
+                "/proc/pressure/memory".to_string(),
+            ] {
+                let value = match fs::read_to_string(&path) {
+                    Ok(content) => serde_json::json!({ "content": content }),
+                    Err(error) => serde_json::json!({ "read_error": error.to_string() }),
+                };
+                observations.insert(path, value);
+            }
+            observations
+        };
+        let value = serde_json::json!({ "pid": self.pid, "observations": observations });
+        let mut output = OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(evidence.join("failure-process.json"))?;
+        writeln!(output, "{value}")?;
+        output.sync_all()
+    }
+
+    fn record_failure(&self, phase: &str, status: Option<&ExitStatus>, marker: Option<&Path>) {
+        // Keep the original assertion/panic primary if failure-time evidence I/O fails.
+        for (kind, result) in [
+            ("event", self.record(phase, status, marker)),
+            ("process", self.record_failed_process()),
+        ] {
+            if let Err(error) = result {
+                let _ = writeln!(
+                    std::io::stderr(),
+                    "process soak {kind} evidence unavailable: {error}"
+                );
+            }
         }
     }
 
     fn wait_for_marker(&mut self, marker: &Path, timeout: Duration) -> String {
         let deadline = Instant::now() + timeout;
+        self.record("spawned", None, None)
+            .expect("retain process soak spawn");
         loop {
             if marker.is_file() {
+                self.record("marker-observed", None, Some(marker))
+                    .expect("retain process soak marker observation");
                 return fs::read_to_string(marker).expect("read process soak marker");
             }
             if let Some(status) = self
@@ -294,13 +443,18 @@ impl ProcessSoakChild {
                 .try_wait()
                 .expect("poll process soak child")
             {
+                self.record_failure("exited-before-marker", Some(&status), Some(marker));
                 panic!(
                     "process soak child exited before marker {}: {status}",
                     marker.display()
                 );
             }
+            let deadline_reached = Instant::now() >= deadline;
+            if deadline_reached {
+                self.record_failure("marker-timeout", None, Some(marker));
+            }
             assert!(
-                Instant::now() < deadline,
+                !deadline_reached,
                 "process soak child did not publish marker {} within {:?}",
                 marker.display(),
                 timeout
@@ -311,6 +465,8 @@ impl ProcessSoakChild {
 
     fn wait(&mut self, timeout: Duration) -> ExitStatus {
         let deadline = Instant::now() + timeout;
+        self.record("spawned", None, None)
+            .expect("retain process soak spawn");
         loop {
             if let Some(status) = self
                 .child
@@ -319,10 +475,17 @@ impl ProcessSoakChild {
                 .try_wait()
                 .expect("poll process soak child")
             {
+                if status.success() {
+                    self.record("exited", Some(&status), None)
+                        .expect("retain process soak child exit");
+                } else {
+                    self.record_failure("exited", Some(&status), None);
+                }
                 self.child.take();
                 return status;
             }
             if Instant::now() >= deadline {
+                self.record_failure("exit-timeout", None, None);
                 let _ = self
                     .child
                     .as_mut()
@@ -342,6 +505,8 @@ impl ProcessSoakChild {
     }
 
     fn kill_and_wait(&mut self) -> ExitStatus {
+        self.record("marker-kill-requested", None, None)
+            .expect("retain selected process soak kill");
         let _ = self
             .child
             .as_mut()
@@ -353,6 +518,8 @@ impl ProcessSoakChild {
             .expect("process soak child handle")
             .wait()
             .expect("wait killed process soak child");
+        self.record("marker-kill-completed", Some(&status), None)
+            .expect("retain selected process soak exit");
         self.child.take();
         status
     }
@@ -363,10 +530,13 @@ impl Drop for ProcessSoakChild {
         let Some(mut child) = self.child.take() else {
             return;
         };
+        let _ = self.record("cleanup-started", None, None);
         if child.try_wait().ok().flatten().is_none() {
             let _ = child.kill();
         }
-        let _ = child.wait();
+        if let Ok(status) = child.wait() {
+            let _ = self.record("cleanup-completed", Some(&status), None);
+        }
     }
 }
 
@@ -1317,6 +1487,7 @@ async fn host_restart_replay_process_helper() {
     let Some(mode) = env::var(PROCESS_SOAK_MODE_ENV).ok() else {
         return;
     };
+    process_soak_trace("helper-entry");
     let fleet_root = PathBuf::from(
         env::var(PROCESS_SOAK_FLEET_ROOT_ENV).expect("process soak fleet root environment"),
     );
@@ -1338,6 +1509,7 @@ async fn host_restart_replay_process_helper() {
                 .parse::<u8>()
                 .expect("process soak stage");
             let operation_id = format!("op:host-process:{operation_index:04}");
+            process_soak_trace("intent-start");
             assert!(matches!(
                 executor
                     .append_intent(&operation_id, &checkpoint, &current)
@@ -1345,6 +1517,7 @@ async fn host_restart_replay_process_helper() {
                     .expect("process soak append intent"),
                 CompactPersistenceAppend::Appended { .. }
             ));
+            process_soak_trace("intent-returned");
             if stage == 1 {
                 publish_process_soak_marker(
                     &process_soak_marker_path(&marker_dir, operation_index, "after-intent"),
@@ -1356,6 +1529,7 @@ async fn host_restart_replay_process_helper() {
                 std::future::pending::<()>().await;
             }
 
+            process_soak_trace("commit-start");
             assert!(matches!(
                 executor
                     .commit_checkpoint(&operation_id, &checkpoint_sha256)
@@ -1363,6 +1537,7 @@ async fn host_restart_replay_process_helper() {
                     .expect("process soak commit checkpoint"),
                 CompactPersistenceAppend::Appended { .. }
             ));
+            process_soak_trace("commit-returned");
             if stage == 2 {
                 publish_process_soak_marker(
                     &process_soak_marker_path(&marker_dir, operation_index, "after-commit"),
@@ -1371,6 +1546,7 @@ async fn host_restart_replay_process_helper() {
                 std::future::pending::<()>().await;
             }
 
+            process_soak_trace("rehydrate-start");
             assert_eq!(
                 executor
                     .rehydrate(&operation_id, &checkpoint, 0)
@@ -1379,6 +1555,7 @@ async fn host_restart_replay_process_helper() {
                     .status,
                 crate::RehydrationStatus::Complete
             );
+            process_soak_trace("rehydrate-returned");
             if stage == 3 {
                 publish_process_soak_marker(
                     &process_soak_marker_path(&marker_dir, operation_index, "after-rehydrate"),
@@ -1393,6 +1570,7 @@ async fn host_restart_replay_process_helper() {
             );
         }
         "recover" => {
+            process_soak_trace("recovery-start");
             let operation_index = env::var(PROCESS_SOAK_OPERATION_ENV)
                 .expect("process soak operation environment")
                 .parse::<usize>()
@@ -1469,6 +1647,7 @@ async fn host_restart_replay_process_helper() {
             );
         }
         "audit" => {
+            process_soak_trace("audit-start");
             let snapshot = executor
                 .snapshot()
                 .await
@@ -1508,7 +1687,9 @@ async fn host_restart_replay_process_helper() {
         other => panic!("unknown process soak helper mode {other}"),
     }
 
+    process_soak_trace("store-close-start");
     store.pool.close().await;
+    process_soak_trace("helper-complete");
 }
 
 /// Qualification-only process restart/reopen/replay soak.
@@ -1536,9 +1717,40 @@ fn host_restart_reopen_replay_process_soak() {
         "process soak operations must be in 1..={PROCESS_SOAK_DEFAULT_OPERATIONS}"
     );
     let child_timeout = process_soak_child_timeout();
-    let temp = TempDir::new().expect("process soak temp dir");
-    let fleet_root = temp.path().join("fleet");
-    let marker_dir = temp.path().join("markers");
+    let evidence_root = env::var_os(MEMORY_CRASH_EVIDENCE_ROOT_ENV);
+    let temp = match evidence_root.as_ref() {
+        Some(root) => {
+            fs::create_dir_all(root).expect("process soak evidence root");
+            tempfile::Builder::new()
+                .prefix("process-soak-")
+                .tempdir_in(fs::canonicalize(root).expect("canonical process soak evidence root"))
+                .expect("unique process soak evidence")
+        }
+        None => TempDir::new().expect("process soak temp dir"),
+    };
+    let root = temp.path().to_path_buf();
+    // The existing qualification opt-in retains the exact fleet, markers and
+    // child diagnostics on success and panic. Ordinary unit runs still clean up.
+    let _cleanup = if evidence_root.is_some() {
+        let _ = temp.keep();
+        let mut parameters = OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(root.join("parameters.json"))
+            .expect("process soak parameters");
+        writeln!(parameters, "{}", serde_json::json!({
+            "parent_pid": std::process::id(), "operations": operations,
+            "seed": format!("{PROCESS_SOAK_SEED:#018x}"), "child_deadline_seconds": child_timeout.as_secs(),
+            "production_authority": false,
+        })).expect("retain process soak parameters");
+        parameters.sync_all().expect("sync process soak parameters");
+        eprintln!("process soak retained evidence: {}", root.display());
+        None
+    } else {
+        Some(temp)
+    };
+    let fleet_root = root.join("fleet");
+    let marker_dir = root.join("markers");
     fs::create_dir_all(&fleet_root).expect("process soak fleet root");
     fs::create_dir_all(&marker_dir).expect("process soak marker root");
     let executable = env::current_exe().expect("process soak test executable");

@@ -1,6 +1,7 @@
 use std::error::Error;
 use std::fmt;
 
+#[cfg(not(feature = "hia-native"))]
 const SCALE: i128 = 1_i128 << 32;
 
 /// Arithmetic semantics for FixedQ32 compatibility methods. This is distinct
@@ -28,6 +29,7 @@ impl FixedQ32 {
         FIXED_Q32_ARITHMETIC_PROFILE_V1
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn checked_add(self, other: Self) -> Result<Self, FixedQ32Error> {
         self.0
             .checked_add(other.0)
@@ -35,6 +37,7 @@ impl FixedQ32 {
             .ok_or(FixedQ32Error::Overflow)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn checked_sub(self, other: Self) -> Result<Self, FixedQ32Error> {
         self.0
             .checked_sub(other.0)
@@ -46,6 +49,7 @@ impl FixedQ32 {
         self.checked_mul_toward_zero(other)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn checked_mul_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
         let product = i128::from(self.0) * i128::from(other.0);
         let scaled = product / SCALE;
@@ -58,6 +62,7 @@ impl FixedQ32 {
         self.checked_div_toward_zero(other)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn checked_div_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
         if other.0 == 0 {
             return Err(FixedQ32Error::DivisionByZero);
@@ -69,6 +74,7 @@ impl FixedQ32 {
             .map_err(|_| FixedQ32Error::Overflow)
     }
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn clamp(self, minimum: Self, maximum: Self) -> Result<Self, FixedQ32Error> {
         if minimum > maximum {
             return Err(FixedQ32Error::InvalidRange);
@@ -85,6 +91,7 @@ impl ProbabilityQ32 {
     pub const ZERO: Self = Self(0);
     pub const ONE: Self = Self(1_u64 << 32);
 
+    #[cfg(not(feature = "hia-native"))]
     pub fn from_raw(raw: u64) -> Result<Self, FixedQ32Error> {
         if raw > Self::ONE.0 {
             return Err(FixedQ32Error::ProbabilityOutOfRange(raw));
@@ -99,6 +106,7 @@ impl ProbabilityQ32 {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FixedQ32Error {
+    NativeBoundary,
     Overflow,
     DivisionByZero,
     InvalidRange,
@@ -108,6 +116,9 @@ pub enum FixedQ32Error {
 impl fmt::Display for FixedQ32Error {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::NativeBoundary => {
+                formatter.write_str("HIA fixed-point boundary rejected the result")
+            }
             Self::Overflow => formatter.write_str("Q32 arithmetic overflow"),
             Self::DivisionByZero => formatter.write_str("Q32 division by zero"),
             Self::InvalidRange => formatter.write_str("Q32 clamp range is inverted"),
@@ -123,3 +134,38 @@ impl Error for FixedQ32Error {}
 #[cfg(test)]
 #[path = "fixed_tests.rs"]
 mod tests;
+
+#[cfg(feature = "hia-native")]
+impl FixedQ32 {
+    pub fn checked_add(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(0, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn checked_sub(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(1, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn checked_mul_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(2, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn checked_div_toward_zero(self, other: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(3, self.0 as u64, other.0 as u64, 0)
+            .map(|raw| Self(raw as i64))
+    }
+
+    pub fn clamp(self, minimum: Self, maximum: Self) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(4, self.0 as u64, minimum.0 as u64, maximum.0 as u64)
+            .map(|raw| Self(raw as i64))
+    }
+}
+
+#[cfg(feature = "hia-native")]
+impl ProbabilityQ32 {
+    pub fn from_raw(raw: u64) -> Result<Self, FixedQ32Error> {
+        crate::hia_native_fixed::evaluate(5, raw, 0, 0).map(Self)
+    }
+}

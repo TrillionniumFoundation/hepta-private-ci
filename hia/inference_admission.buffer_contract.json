@@ -1,0 +1,92 @@
+{
+  "schema": "codex.hia.inference-admission-buffer-contract.v1",
+  "source_bytes": 11873,
+  "source_sha256": "f8422ecc8d955b251c31c2b7dda3c252972e3f7c981e230649453b32918cca43",
+  "semantic_reference": {
+    "revision": "818aee4efeea5acbdf187454897d24e2577e218b",
+    "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+    "git_blob": "fcc7792a30203bf81758667513f74167345631d9",
+    "function": "validate(now_ms, request, lease, reservation)"
+  },
+  "request": {
+    "bytes": 136,
+    "encoding": "17 little-endian u64 words",
+    "words": [
+      "schema",
+      "model_zero",
+      "prompt_zero",
+      "maximum_tokens",
+      "now_ms",
+      "request_deadline",
+      "lease_revoked",
+      "lease_expires",
+      "reservation_cancelled",
+      "reservation_valid_until",
+      "lease_request_matches",
+      "reservation_request_matches",
+      "reservation_id_matches",
+      "lease_model_matches",
+      "reservation_model_matches",
+      "reservation_max_tokens",
+      "lease_payload_zero"
+    ],
+    "boolean_words": [
+      1,
+      2,
+      6,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16
+    ],
+    "u32_words": [
+      3,
+      15
+    ],
+    "clocks": "Full u64 domain at words 4, 5, 7 and 9; equality is expired."
+  },
+  "workspace": {
+    "bytes": 0
+  },
+  "reply": {
+    "bytes": 160,
+    "words": [
+      "schema=1",
+      "status",
+      "exact request echo words 1..16",
+      "zero",
+      "zero"
+    ],
+    "statuses": {
+      "0": "Ok(())",
+      "1": "EmptyDigest(\"model\")",
+      "2": "EmptyDigest(\"prompt\")",
+      "3": "InvalidMaximumTokens",
+      "4": "RequestExpired",
+      "5": "LeaseRevoked",
+      "6": "LeaseExpired",
+      "7": "ReservationCancelled",
+      "8": "ReservationExpired",
+      "9": "IdentityMismatch(\"lease request\")",
+      "10": "IdentityMismatch(\"reservation request\")",
+      "11": "IdentityMismatch(\"reservation\")",
+      "12": "ModelMismatch(\"lease\")",
+      "13": "ModelMismatch(\"reservation\")",
+      "14": "ReservationTooSmall",
+      "15": "EmptyDigest(\"lease payload\")"
+    }
+  },
+  "returns": {
+    "160": "Complete reply, including an original semantic error status.",
+    "4294967295": "Invalid size/schema/boolean/u32/workspace; source, output and workspace unchanged.",
+    "4294967294": "Well-formed request and short output; source, output and workspace unchanged."
+  },
+  "error_priority": "ABI malformed before short capacity; semantic status is the first of the exact 15 original checks, before unchanged payload hashing and observation processing in execute.",
+  "numeric_semantics": "Unsigned comparisons only; no arithmetic, floating point, rounding, clock truncation or overflow-domain reduction. Request maximum_tokens keeps inclusive 1..=1000000, reservation maximum_tokens remains full u32.",
+  "host_boundary": "Rust encodes existing Digest32::is_zero and StableId/Digest32 equality facts. Rust retains canonical payload/receipt hashes, terminal observation and authority posture. No grant, dispatch, worker state or persistent writer is added.",
+  "caller_scope": "Existing legacy public-library execute() contract. Current hepta-infer-worker binary uses native_app_server and does not call this legacy entry; this candidate is not a daemon activation migration.",
+  "platform_qualification": "Uncompiled independent source candidate; not part of frozen final89."
+}

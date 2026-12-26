@@ -70,8 +70,7 @@ use wiremock::MockServer;
 
 use crate::TempDirExt;
 use crate::TestEnvironment;
-use crate::load_default_config_for_test;
-use crate::load_default_config_for_test_with_cloud_config_bundle;
+use crate::load_default_config_for_test_with_cloud_config_bundle_and_cwd;
 use crate::responses::WebSocketTestServer;
 use crate::responses::output_value_to_text;
 use crate::responses::start_mock_server;
@@ -887,11 +886,12 @@ impl TestCodexBuilder {
         for hook in self.pre_build_hooks.drain(..) {
             hook(home.path());
         }
-        let mut config = if let Some(cloud_config_bundle) = self.cloud_config_bundle.take() {
-            load_default_config_for_test_with_cloud_config_bundle(home, cloud_config_bundle).await
-        } else {
-            load_default_config_for_test(home).await
-        };
+        let mut config = load_default_config_for_test_with_cloud_config_bundle_and_cwd(
+            home,
+            self.cloud_config_bundle.take().unwrap_or_default(),
+            Some(cwd_override.to_path_buf()),
+        )
+        .await;
         // Keep generic tests stable when the bundled catalog default changes. Tests that need a
         // specific model can still override this with a config mutator.
         config.model = Some("gpt-5.5".to_string());

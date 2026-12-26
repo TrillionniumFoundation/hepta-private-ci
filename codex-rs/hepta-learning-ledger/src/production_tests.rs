@@ -23,6 +23,12 @@ use crate::SignedLearningTrustDistributionV1;
 use crate::TrustedLearningSignerV1;
 use crate::activate_learning_trust;
 
+#[path = "retrieval_outcome_relation_tests.rs"]
+mod retrieval_outcome_relation_tests;
+
+#[path = "retrieval_dataset_lineage_tests.rs"]
+mod retrieval_dataset_lineage_tests;
+
 #[path = "dataset_ledger_binding_tests.rs"]
 mod dataset_ledger_binding_tests;
 
@@ -188,6 +194,21 @@ fn sign(
         .sign(&evidence.signing_bytes())
         .to_bytes();
     evidence
+}
+
+// Read through the same locked descriptions: Windows excludes a second handle.
+// This is test-only and leaves both owner cursors and writer exclusion unchanged.
+impl LedgerWriter {
+    fn durable_bytes_for_test(&self) -> std::io::Result<(Vec<u8>, Vec<u8>)> {
+        match &self.backend {
+            LedgerBackend::Durable(ledger) => {
+                Ok((ledger.bytes_for_test()?, self.witness.bytes_for_test()?))
+            }
+            LedgerBackend::Segmented(_) => {
+                Err(std::io::Error::other("fixture requires a durable backend"))
+            }
+        }
+    }
 }
 
 struct Fixture {

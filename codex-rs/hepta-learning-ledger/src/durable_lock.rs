@@ -24,18 +24,19 @@ impl LockedFile {
     }
 
     #[cfg(test)]
-    pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+    pub(crate) fn bytes_for_test(&self) -> std::io::Result<Vec<u8>> {
         use std::io::Read;
         use std::io::Seek;
         use std::io::SeekFrom;
 
         // Windows can prohibit reads through a separately opened handle while
         // this lock is held. Read from the owner without changing its cursor.
-        let offset = self.0.stream_position()?;
-        self.0.seek(SeekFrom::Start(0))?;
+        let mut file = &self.0;
+        let offset = file.stream_position()?;
+        file.seek(SeekFrom::Start(0))?;
         let mut bytes = Vec::new();
-        let result = self.0.read_to_end(&mut bytes);
-        self.0.seek(SeekFrom::Start(offset))?;
+        let result = file.read_to_end(&mut bytes);
+        file.seek(SeekFrom::Start(offset))?;
         result.map(|_| bytes)
     }
 }

@@ -1,6 +1,8 @@
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::Path;
+use std::sync::Arc;
+use std::sync::Weak;
 
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
@@ -165,11 +167,36 @@ impl From<NduProjectionStoreError> for NduOwnerError {
 /// owner, current fence/revocation frontier and exact mutation bytes. The NDU
 /// module never mints those grants and cannot widen their authority.
 pub struct NduAuthenticatedOwnerV1 {
+    // Retire read observations before dropping the original writer fields.
+    incarnation: Arc<()>,
     context: NduOwnerContextV1,
     policy: NduProductionPolicyV1,
     production_policy_digest: Digest32,
     authority: FinalUseAuthority,
     store: NduProjectionStoreV1,
+}
+
+/// The immutable result of a real owner evaluation. Its weak lifetime marker
+/// never keeps the writer alive and cannot be reconstructed from receipt bytes.
+pub struct NduCurrentEvaluationV1 {
+    receipt: NduEvaluationReceiptV2,
+    incarnation: Weak<()>,
+}
+
+impl NduCurrentEvaluationV1 {
+    /// Historical value only; consumers must also require the original owner
+    /// to remain current at their use boundary.
+    #[must_use]
+    pub fn receipt(&self) -> &NduEvaluationReceiptV2 {
+        &self.receipt
+    }
+
+    pub fn require_current(&self) -> Result<(), NduOwnerError> {
+        if self.incarnation.strong_count() == 0 {
+            return Err(NduOwnerError::InvalidContext("evaluation owner retired"));
+        }
+        Ok(())
+    }
 }
 
 impl NduAuthenticatedOwnerV1 {
@@ -188,6 +215,7 @@ impl NduAuthenticatedOwnerV1 {
             production_policy_digest,
             authority,
             store,
+            incarnation: Arc::new(()),
         })
     }
 
@@ -212,6 +240,18 @@ impl NduAuthenticatedOwnerV1 {
             self.policy.evaluation_policy.clone(),
         )
         .map_err(NduOwnerError::Ndu)
+    }
+
+    /// Perform the original policy-bound evaluation and retain only a weak
+    /// reference to this exact owner incarnation. No projection is appended.
+    pub fn evaluate_current(
+        &self,
+        contributions: ContributionSet,
+    ) -> Result<NduCurrentEvaluationV1, NduOwnerError> {
+        Ok(NduCurrentEvaluationV1 {
+            receipt: self.evaluate(contributions)?,
+            incarnation: Arc::downgrade(&self.incarnation),
+        })
     }
 
     pub fn final_use_binding(

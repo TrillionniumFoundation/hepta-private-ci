@@ -1,11 +1,26 @@
-"""Analysis regressions for Cargo alias dependency edges."""
+"""Analysis regressions for Cargo alias and local test dependency edges."""
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 load("@rules_rs//rs/private:all_crate_deps.bzl", _all_crate_deps = "all_crate_deps")
+load("//bazel/rules/testing:local_test_dependencies.bzl", "local_test_dependencies")
 load(":crate_aliases.bzl", "crate_aliases")
 
 _AliasInfo = provider(fields = ["values"])
+_DependencyInfo = provider(fields = ["labels"])
+
+def _dependency_probe_impl(ctx):
+    return [_DependencyInfo(labels = [str(dependency.label) for dependency in ctx.attr.deps])]
+
+_dependency_probe = rule(implementation = _dependency_probe_impl, attrs = {"deps": attr.label_list()})
+
+def _dependencies_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    actual = analysistest.target_under_test(env)[_DependencyInfo].labels
+    asserts.equals(env, ctx.attr.expected, actual)
+    return analysistest.end(env)
+
+_dependencies_test = analysistest.make(_dependencies_test_impl, attrs = {"expected": attr.string_list()})
 
 def _alias_probe_impl(ctx):
     declared = {dependency.label: True for dependency in ctx.attr.deps}
@@ -57,6 +72,46 @@ def _resolved_platforms(platforms):
     return select({platform: [] for platform in platforms} | {
         "//conditions:default": ["@platforms//:incompatible"],
     })
+
+def _local_dependency_tests(name):
+    library = name + "_local_library"
+    build = name + "_local_build"
+    replacement = name + "_local_replacement"
+    for target in [library, build, replacement]:
+        native.filegroup(name = target, testonly = True)
+
+    own_label = _label(library)
+    build_label = _label(build)
+    replacement_label = _label(replacement)
+    original = [build, library]
+    replaced = [build_label, replacement_label]
+    cases = [
+        ("empty", original, {}, [build_label, own_label]),
+        ("other_package", original, {"//codex-rs/hepta-agentd:" + library: replacement_label}, [build_label, own_label]),
+        ("absolute", original, {own_label: replacement_label}, replaced),
+        ("relative", original, {":" + library: ":" + replacement}, replaced),
+        ("label", original, {Label(own_label): Label(replacement_label)}, replaced),
+        ("build_only", original, {build_label: replacement_label}, [build_label, own_label]),
+        ("build_and_library", original, {own_label: replacement_label, build_label: replacement_label}, replaced),
+        ("no_library", [build], {own_label: replacement_label}, [build_label]),
+        ("no_build", [library], {own_label: replacement_label}, [replacement_label]),
+    ]
+    tests = []
+    for suffix, dependencies, replacements, expected in cases:
+        probe = name + "_local_" + suffix
+        _dependency_probe(
+            name = probe,
+            deps = local_test_dependencies(dependencies, library, replacements),
+            testonly = True,
+        )
+        test = probe + "_test"
+        _dependencies_test(
+            name = test,
+            target_under_test = ":" + probe,
+            expected = [str(Label(label)) for label in expected],
+        )
+        tests.append(":" + test)
+    return tests
 
 def crate_aliases_test_suite(name):
     """Cover kind isolation, dependency variants, and platform-specific aliases."""
@@ -216,4 +271,4 @@ def crate_aliases_test_suite(name):
         test = probe + "_test"
         _aliases_test(name = test, target_under_test = ":" + probe, expected = {"matched": "True"})
         tests.append(":" + test)
-    native.test_suite(name = name, tests = tests)
+    native.test_suite(name = name, tests = tests + _local_dependency_tests(name))

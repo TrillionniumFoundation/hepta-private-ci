@@ -33,6 +33,10 @@ use codex_hepta_types::StableId;
 
 use crate::engram::EngramRecallReceiptV1;
 
+#[cfg(feature = "hia-native")]
+#[path = "candidate_union_order_native.rs"]
+mod candidate_union_order_native;
+
 pub const MAX_GENERATION_BOUND_CANDIDATES: usize = 512;
 pub const MAX_GENERATION_BOUND_RESULTS: usize = 16;
 const CUE_DOMAIN: &[u8] = b"hepta.memory-cue.v1";
@@ -900,6 +904,12 @@ pub fn build_candidate_union(
         .into_values()
         .map(UnionBuilder::finish)
         .collect::<Vec<_>>();
+    // BTreeMap iteration already establishes the original ID/revision tie order.
+    #[cfg(feature = "hia-native")]
+    {
+        entries = candidate_union_order_native::order(entries)?;
+    }
+    #[cfg(not(feature = "hia-native"))]
     entries.sort_by(|left, right| {
         right
             .weighted_score
@@ -920,6 +930,31 @@ pub fn build_candidate_union(
     result.union_digest = result.compute_union_digest();
     result.validate()?;
     Ok(result)
+}
+
+pub(crate) type AdmittedEntries<'a> = (
+    Vec<&'a CandidateUnionEntryV1>,
+    Vec<&'a CandidateUnionEntryV1>,
+);
+
+// This boundary receives the original validated, ordered candidate union.
+// Native mode supplies inclusion only; identities, ordering and reasons stay
+// with the original owner. The default and independent verification predicates
+// below remain available without a native fallback.
+pub(crate) fn admit_entries<'a>(
+    entries: &'a [CandidateUnionEntryV1],
+    policy: &RetrievalPolicyV1,
+) -> Result<AdmittedEntries<'a>, RecallErrorV1> {
+    #[cfg(feature = "hia-native-admission")]
+    {
+        crate::candidate_admission_native::admit(entries, policy)
+    }
+    #[cfg(not(feature = "hia-native-admission"))]
+    {
+        let score_admitted = score_admitted_entries(entries, policy);
+        let admitted = risk_admitted_entries(&score_admitted, policy);
+        Ok((score_admitted, admitted))
+    }
 }
 
 pub(crate) fn score_admitted_entries<'a>(
@@ -957,8 +992,7 @@ pub fn recall(
     candidates: Vec<RetrievalChannelCandidateV1>,
 ) -> Result<RecallPacketV1, RecallErrorV1> {
     let union = build_candidate_union(cue, policy, candidates)?;
-    let score_admitted = score_admitted_entries(&union.entries, policy);
-    let admitted = risk_admitted_entries(&score_admitted, policy);
+    let (score_admitted, admitted) = admit_entries(&union.entries, policy)?;
     let minimum_channels = usize::try_from(policy.minimum_distinct_channels).unwrap_or(usize::MAX);
     let admitted_channels = admitted_distinct_channel_count(&admitted);
     let contradiction_count = contradiction_population_count(&admitted);
@@ -1088,6 +1122,7 @@ pub enum RecallErrorV1 {
     DigestMismatch(&'static str),
     AuthorityGranted,
     Arithmetic,
+    NativeBoundary,
 }
 
 impl fmt::Display for RecallErrorV1 {

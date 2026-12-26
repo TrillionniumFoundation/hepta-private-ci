@@ -10,6 +10,13 @@ name = "codex_hepta_prompt_optimizer"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+hia-native = [
+    "codex-hepta-kg/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/prompt-portfolio-step",
+]
+
 [lints]
 workspace = true
 
@@ -19,7 +26,10 @@ codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-prompt-registry = { path = "../hepta-prompt-registry" }
 codex-hepta-types = { path = "../hepta-types" }
 
+codex-utils-hia-native = { workspace = true, optional = true }
+
 [dev-dependencies]
 codex-hepta-contracts = { path = "../hepta-contracts" }
+pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
 ed25519-dalek = { workspace = true }

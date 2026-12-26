@@ -52,7 +52,9 @@ pub use execution_contract::RuntimeExecutionError;
 pub use execution_contract::RuntimeReceiptV1;
 pub use execution_contract::RuntimeToolIntentV1;
 pub use execution_contract::ToolOutcomeV1;
+pub use runtime_prompt::PROMPT_RUNTIME_RETAIN_OUTPUT_HISTORY_V1;
 pub use runtime_prompt::PromptRuntimeAttachmentV1;
+pub use runtime_prompt::PromptRuntimeCompletedOutputV1;
 pub use runtime_prompt::PromptRuntimeDeveloperFragmentV1;
 pub use runtime_prompt::PromptRuntimeDispatchFuture;
 pub use runtime_prompt::PromptRuntimeDispatchRecordV1;
@@ -288,11 +290,11 @@ pub fn adapt_request(
     Ok(receipt(
         &intent,
         request_digest,
-        None,
-        None,
+        /*turn_id*/ None,
+        /*correlation_digest*/ None,
         AdapterStatus::Indeterminate,
         RetryPosture::ReconcileSameOperation,
-        None,
+        /*response_digest*/ None,
     ))
 }
 
@@ -349,8 +351,8 @@ pub fn adapt_observed_server_rejection(
     Ok(receipt(
         intent,
         request_digest,
-        None,
-        None,
+        /*turn_id*/ None,
+        /*correlation_digest*/ None,
         status,
         retry_posture,
         Some(response_digest),

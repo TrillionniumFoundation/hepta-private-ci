@@ -128,6 +128,70 @@ exercises evidence, freeze, fit, persistence, reload, a later generation and
 withdrawal. This is a deterministic table baseline, not a Laya backend, general
 Bellman solver, causal policy-improvement proof or deployment selection.
 
+### Opt-in HIA tabular statistics
+
+The existing tabular fit owner in `codex-rs/hepta-bellman-operator/src/learned.rs`
+keeps grid and sample admission, duplicate evidence rejection, work-control
+checkpoints, evidence ordering and artifact digest construction. With `hia-native`,
+its private `CellAccumulator` delegates the count, signed `i128` sum, minimum,
+maximum and final ties-to-even `FixedQ32` mean through
+`learned_statistics_native.rs` and the borrowed utility wrapper to
+`hia/tabular_statistics.hepta`. The default Rust arithmetic remains available
+through the original compile-time branch; native errors do not fall back to it.
+
+The compatibility fit keeps its 100,000-sample limit. The existing
+`fit_tabular_operator_controlled_v3` keeps the 1,000,000-sample limit and live
+`WorkControlV1` cancellation, deadline and operation-budget checks. The fixed
+frames use 72 input bytes, 64 output bytes and 64 workspace bytes on the stack.
+The input contract checks `count * minimum <= sum <= count * maximum` before
+rounding, including negative fractions and signed extrema. Rejected frames and
+insufficient buffers write neither output nor workspace. The typed decoder
+validates a complete reply before changing accumulator fields; mean calculation
+preserves the admitted count, sum and extrema. Native boundary failures map to
+the existing `LearnedOperatorError::Arithmetic` result.
+
+`hepta-agentd/hia-native` forwards to `hepta-bellman-operator/hia-native`, which
+selects the optional native utility and its `tabular-statistics` feature. The
+existing default feature lists do not change. Final Cargo lock, Bazel, toolchain,
+module-role and native link-receipt bindings must be regenerated and checked on
+the actual integrated source. This source description does not change ownership,
+writer authority, deployment state or the claim boundaries in the implementation
+map. A pure numeric leaf result does not establish the complete Bellman crate or
+a product learning loop.
+
+### Opt-in HIA cell statistic admissibility
+
+Direct prediction, payload encoding and pinned payload loading share the existing
+`validate_tabular_artifact` owner. Under `hia-native`, its numerical predicate calls
+`learned_cell_bounds_native.rs`, the safe borrowed utility and
+`hia/tabular_cell_bounds.hepta`. For count `n`, minimum `a`, maximum `b` and mean
+`m`, the leaf checks `a <= m <= b` and the original attainable interval:
+
+```text
+round_ties_even(((n - 1) * a + b) / n) <= m
+m <= round_ties_even((a + (n - 1) * b) / n)
+```
+
+The calculation retains exact signed 128-bit intermediates across the full
+`FixedQ32` range. A singleton requires identical minimum, maximum and mean.
+Counts outside `1..=1_000_000` produce a false result, matching the validator's
+existing `Grid` result. Each call uses 48 input bytes and 16 output/workspace
+bytes. The decoder accepts only a complete version-1 reply with Boolean 0 or 1;
+native refusal returns the existing `Grid` error.
+
+The validator retains authority and digest checks, ordered cells, unique evidence,
+sensor/action cardinality and the aggregate sample budget. The default feature
+keeps the original Rust arithmetic, which also remains available to the existing
+native-feature test references. The utility's `tabular-cell-bounds` feature can
+compile independently and links through the shared native build helper.
+
+The original full Rust validator, extracted verbatim with its cell/artifact types
+and rounding function, supplies the numerical differential oracle. The raw ABI
+gate covers signed extrema, ties-to-even neighbors, count limits, rejected frames,
+buffer boundaries and concurrent arithmetic. Complete Bellman default/native
+tests, current aggregate native/link admission and product consumers remain the
+integration gates for the final source.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -233,6 +297,8 @@ Current operating and state-format references:
 
 Current focused test sources (source references, not pass receipts):
 
+- `codex-rs/hepta-bellman-operator/src/learned_statistics_native_tests.rs` covers actual native statistics, original sample limits, exact unrounded bounds, atomic refusal and typed reply checks. The complete existing Bellman crate suite must also run in default and native modes.
+- `hia/tests/test_tabular_statistics_abi.py` uses `hia/tests/tabular_statistics_original.py` and the frozen original `learned.rs` fixture for the full original Rust differential and bounded ABI contract. These are source obligations; the candidate requires fresh exact-source execution evidence.
 - [codex-rs/hepta-bellman-operator/src/learned_tests.rs](../../../codex-rs/hepta-bellman-operator/src/learned_tests.rs); named cases include `op_05_tabular_operator_fits_complete_grid_deterministically` and `op_05_default_fit_rejects_relabelled_duplicate_evidence`.
 - [codex-rs/hepta-bellman-operator/src/world_model_tests.rs](../../../codex-rs/hepta-bellman-operator/src/world_model_tests.rs); named case: `op_04_world_model_rejects_relabelled_duplicate_evidence`.
 - [codex-rs/hepta-bellman-operator/src/authenticated_tests.rs](../../../codex-rs/hepta-bellman-operator/src/authenticated_tests.rs); signed evaluator and controller-separation cases.
@@ -549,3 +615,39 @@ The bootstrap source-location obligation for `learning.operator` is implemented 
 - `codex-rs/hepta-bellman-operator`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Opt-in loaded-grid lookup
+
+The existing `LoadedTabularOperatorV1::from_pinned_payload` still verifies the
+payload pin, generation, training identities and full original rectangular-grid
+validator. Under `hia-native`, it then serializes only the admitted sensor row
+heads and first action row into an immutable shared index. The original cells
+remain the authority for values, evidence digests and prediction metadata.
+The 64 MiB payload, 262,144 cells, 4,096 sensors, 128 actions and 128-byte
+StableId limits remain unchanged.
+
+`predict` and the bounded `predict_batch` lend that index to
+`hia/tabular_grid_lookup.hepta`. HIA performs the complete sensor/action search
+and row-major index calculation. The typed bridge in
+`src/loaded_grid_lookup_native.rs` validates the reply extent, ordinals, outcome
+fields and matching original cell identities. Missing keys remain
+`UnsupportedCell`; malformed native results and transport errors remain
+`NativeBoundary`. The native path does not invoke Rust search as a fallback.
+The default feature retains the original Rust comparator and search.
+
+A transport window contains at most 512 actions. The actual Agentd rank owner
+retains its separate 1,024-candidate limit, CURRENT fencing, original error order
+and stable signed-Q32 ordering. Later encoding or record errors cannot replace
+an earlier unsupported cell. Successful predictions retain complete original
+metadata and denied authority. No storage or single-writer boundary changes.
+
+`hia/tests/test_tabular_grid_lookup_abi.py` is the public current-locked gate.
+It validates the full current native build before and after use and executes
+both original Rust reference optimizations with full buffer/error checks.
+`loaded_grid_lookup_native_tests.rs` covers the typed malformed-result and
+transport boundary. `cognitive_rank_grid_owner_tests.rs` exercises the actual
+CURRENT-fenced owner, two transport windows, stable ties, unsupported-cell
+abstention and over-budget rejection. The original complete Bellman and Agentd
+default/native packages and physical Objective-to-learning consumers remain
+required. Isolated arithmetic or projection receipts do not qualify this tree,
+and the retained complete-owner slowdown remains an open performance issue.
