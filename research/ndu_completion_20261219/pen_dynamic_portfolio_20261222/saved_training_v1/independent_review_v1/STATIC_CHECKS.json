@@ -803,3 +803,136 @@
         {
           "oldStart": 22,
           "oldCount": 16,
+          "newStart": 22,
+          "newCount": 16
+        },
+        {
+          "oldStart": 75,
+          "oldCount": 10,
+          "newStart": 75,
+          "newCount": 10
+        },
+        {
+          "oldStart": 88,
+          "oldCount": 38,
+          "newStart": 88,
+          "newCount": 39
+        },
+        {
+          "oldStart": 151,
+          "oldCount": 7,
+          "newStart": 152,
+          "newCount": 7
+        },
+        {
+          "oldStart": 175,
+          "oldCount": 12,
+          "newStart": 176,
+          "newCount": 14
+        },
+        {
+          "oldStart": 222,
+          "oldCount": 27,
+          "newStart": 225,
+          "newCount": 42
+        },
+        {
+          "oldStart": 251,
+          "oldCount": 12,
+          "newStart": 269,
+          "newCount": 12
+        },
+        {
+          "oldStart": 271,
+          "oldCount": 6,
+          "newStart": 289,
+          "newCount": 14
+        },
+        {
+          "oldStart": 292,
+          "oldCount": 6,
+          "newStart": 318,
+          "newCount": 16
+        },
+        {
+          "oldStart": 303,
+          "oldCount": 13,
+          "newStart": 339,
+          "newCount": 11
+        },
+        {
+          "oldStart": 322,
+          "oldCount": 7,
+          "newStart": 356,
+          "newCount": 10
+        },
+        {
+          "oldStart": 337,
+          "oldCount": 26,
+          "newStart": 374,
+          "newCount": 27
+        }
+      ]
+    },
+    {
+      "patch": "RUNTIME_BINDING_DELTA.patch",
+      "oldKey": "parent/RUNTIME_BINDING.json",
+      "newKey": "final/RUNTIME_BINDING.json",
+      "oldName": "a/RUNTIME_BINDING.json",
+      "newName": "b/RUNTIME_BINDING.json",
+      "hunks": 2,
+      "add": 4,
+      "remove": 4,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "oldEndsLF": true,
+      "newEndsLF": true,
+      "hunk_headers": [
+        {
+          "oldStart": 1,
+          "oldCount": 5,
+          "newStart": 1,
+          "newCount": 5
+        },
+        {
+          "oldStart": 38,
+          "oldCount": 7,
+          "newStart": 38,
+          "newCount": 7
+        }
+      ]
+    }
+  ],
+  "create_patch": [
+    {
+      "key": "pen_dynamic_two_stage.py",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "add": 331,
+      "remove": 0
+    },
+    {
+      "key": "pen_dynamic_two_stage_checks.py",
+      "hunks": 1,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "add": 110,
+      "remove": 0
+    }
+  ],
+  "all_passed": true,
+  "candidate_executed": false,
+  "additional_scope": {
+    "source_read_count": 42,
+    "source_read_bytes": 424785,
+    "normal_request_assumption": "283 calls and53943796 requested bytes use complete 1MiB chunks plus EOF, bounded AUTH size and all output file maxima.",
+    "arbitrary_short_read_request_bound": 4294967296,
+    "ordinary_READ_CAP_semantics": "Original byte_inputs caps returned bytes; outer reserves whole expected file size+1 per attempt. It does not sum every repeated short-read request.",
+    "epoch_requested_bytes_cap": 2147483648,
+    "bootstrap_requested_bytes_cap": 196611,
+    "qualification_scope": "Eight source cases were manually inspected, not run. An unexpected assertion preserves outer started/returned/error state; the local passed list is returned only if run_checks completes.",
+    "calibration_gate": "fixed candidate must pass both same-mu joint moment and per-output risk gates against cal-selected static comparator and hybrid48; no population claim",
+    "actual": null
+  }
+}
