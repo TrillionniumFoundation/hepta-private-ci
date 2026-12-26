@@ -1,0 +1,532 @@
+{
+  "actual_upstream_inputs": 0,
+  "adoptions": 0,
+  "archives": {
+    "0": {
+      "archive": {
+        "bytes": 172222,
+        "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+      },
+      "changed": 0,
+      "recipe": {
+        "bytes": 1176,
+        "sha256": "ec104024820971356797c8442b297e46ea7904daef4d0719ec8901f69423f2aa"
+      },
+      "squared": "0"
+    },
+    "4569518751016077634": {
+      "archive": {
+        "bytes": 162014,
+        "sha256": "07d10fc114f19b44ef9bf463333b254411af44c54d922d76d1ce2f0ace07d70d"
+      },
+      "changed": 3,
+      "recipe": {
+        "bytes": 1176,
+        "sha256": "d344bb06857ff427d5fc5ef4ee7d7654f057d9859946975b36fcba61ae30f272"
+      },
+      "squared": "40763420520752556417308083680577/1329227995784915872903807060280344576"
+    },
+    "4599955976456573264": {
+      "archive": {
+        "bytes": 162021,
+        "sha256": "76e864287bbeec23b06546193bf9cc690814c70a3969949c95b1f37f167a1bc7"
+      },
+      "changed": 3,
+      "recipe": {
+        "bytes": 1176,
+        "sha256": "74323381a4c8c023f61b36639f830afc82b55bca962e571681b2b0e03bbcf2a3"
+      },
+      "squared": "462810200450285164493384672043/1267650600228229401496703205376"
+    },
+    "4600213690378631297": {
+      "archive": {
+        "bytes": 162021,
+        "sha256": "1589a4011cdbe0774f04f8c71b374e6f020aa07f74abe9d2f41740cbfa8a371d"
+      },
+      "changed": 3,
+      "recipe": {
+        "bytes": 1176,
+        "sha256": "628f19acae8d74815ebf1b6e0beef2ee04a2489e20545ff40b0a90543c51f483"
+      },
+      "squared": "128396057739286639465959035376387/324518553658426726783156020576256"
+    }
+  },
+  "controls": {
+    "boundary": 4600213690378631297,
+    "free": 4599955976456573264,
+    "parent": 0,
+    "primary": 4569518751016077634
+  },
+  "hand": {
+    "actual_worlds_read": 0,
+    "expected_refusals": 8,
+    "new_TEST_queries": 0,
+    "new_model_calls": 0,
+    "new_root_forward_calls": 0,
+    "observations": [
+      {
+        "case": "before endpoint 0",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 256,
+          "retained_world_event_endpoints_validated": 384,
+          "retained_world_event_terms_validated": 768
+        },
+        "returned": true,
+        "worlds": 128
+      },
+      {
+        "case": "before endpoint 4",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 256,
+          "retained_world_event_endpoints_validated": 384,
+          "retained_world_event_terms_validated": 768
+        },
+        "returned": true,
+        "worlds": 128
+      },
+      {
+        "case": "at or beyond endpoint 5",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 640,
+          "retained_world_event_endpoints_validated": 384,
+          "retained_world_event_terms_validated": 768
+        },
+        "returned": true,
+        "worlds": 128
+      },
+      {
+        "case": "at or beyond endpoint 4620693217682128896",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 640,
+          "retained_world_event_endpoints_validated": 384,
+          "retained_world_event_terms_validated": 768
+        },
+        "returned": true,
+        "worlds": 128
+      },
+      {
+        "case": "empty event stream",
+        "counts": {},
+        "error": "COMPLETE_128_WORLD_EVENT_END",
+        "refused": true
+      },
+      {
+        "case": "boolean parameter",
+        "counts": {},
+        "error": "FIXED_SELECTED_PARAMETER_WORD",
+        "refused": true
+      },
+      {
+        "case": "past finite parameter domain",
+        "counts": {},
+        "error": "FIXED_SELECTED_PARAMETER_WORD",
+        "refused": true
+      },
+      {
+        "case": "missing final delta",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 640,
+          "retained_world_event_endpoints_validated": 384,
+          "retained_world_event_terms_validated": 767
+        },
+        "error": "COMPLETE_EVENT_TERM_COUNT",
+        "refused": true
+      },
+      {
+        "case": "incorrect declared term count",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 2,
+          "retained_world_event_endpoints_validated": 1,
+          "retained_world_event_terms_validated": 2
+        },
+        "error": "COMPLETE_EVENT_TERM_COUNT",
+        "refused": true
+      },
+      {
+        "case": "wrong atom order",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 1,
+          "retained_world_event_endpoints_validated": 1,
+          "retained_world_event_terms_validated": 1
+        },
+        "error": "SORTED_UNIQUE_EVENT_ATOMS",
+        "refused": true
+      },
+      {
+        "case": "nonunit initial event mass",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 2,
+          "retained_world_event_endpoints_validated": 1,
+          "retained_world_event_terms_validated": 2
+        },
+        "error": "ORIGINAL_EVENT_BATCH_MASS",
+        "refused": true
+      },
+      {
+        "case": "missing interior world",
+        "counts": {
+          "retained_event_selected_atom_accumulations": 320,
+          "retained_world_event_endpoints_validated": 192,
+          "retained_world_event_terms_validated": 384
+        },
+        "error": "ORDERED_COMPLETE_WORLD_EVENT_AXIS",
+        "refused": true
+      }
+    ],
+    "passed": true,
+    "returns": 4,
+    "schema": "hepta.selected-actor-distribution.hand-wire.v1",
+    "top_level_calls": 12
+  },
+  "laws": {
+    "independent": {
+      "digest": "19fafc8a2f7c9516543711e9f45fe878eae66ddca619e22d46b3605285931013",
+      "frames": [
+        2102,
+        2379
+      ],
+      "per_word": {
+        "0": {
+          "counts": {
+            "atoms": 822,
+            "positive": 1675,
+            "predictions": 1809,
+            "worlds": 256
+          },
+          "joint": "6207e2e57fc2bd2700ef679f74e55d6725f8e332f99d9ea6e77e1e3f9f95ae6a",
+          "metrics": {
+            "J": [
+              -0.25468616564055,
+              -0.25468616564054997
+            ],
+            "calls": [
+              3.652548869512702,
+              3.6525488695127026
+            ],
+            "mean": [
+              0.08193371474661872,
+              0.08193371474661873
+            ],
+            "pooled_CVaR95": [
+              1.2003775667681666,
+              1.2003775667681669
+            ]
+          },
+          "original_metrics_checked": false,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 396,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 426,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "4d0cdb37327762b184f9b2e5d10f068d3d08e2d92d1b4de731d621d593fda444"
+        },
+        "4569518751016077634": {
+          "counts": {
+            "atoms": 804,
+            "positive": 1634,
+            "predictions": 1762,
+            "worlds": 256
+          },
+          "joint": "fae47b5fb36aba8f7b65c485c7d7527c3f1c094acb00dba2fc454424101f7eb4",
+          "metrics": {
+            "J": [
+              -0.2526293320382549,
+              -0.25262933203825483
+            ],
+            "calls": [
+              3.5953009399748375,
+              3.595300939974838
+            ],
+            "mean": [
+              0.08213034387716313,
+              0.08213034387716314
+            ],
+            "pooled_CVaR95": [
+              1.1952266660626782,
+              1.1952266660626785
+            ]
+          },
+          "original_metrics_checked": false,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 404,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 468,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "42bef928edb60693f926e95dfe3ef31a3fb08431ef624c30e3052d5837b30bf9"
+        },
+        "4599955976456573264": {
+          "counts": {
+            "atoms": 518,
+            "positive": 338,
+            "predictions": 342,
+            "worlds": 256
+          },
+          "joint": "591de8fc05b9e315330be3076af9d3726bf96167097d1a46c210f5e26685bd09",
+          "metrics": {
+            "J": [
+              -0.2592393746139474,
+              -0.25923937461394736
+            ],
+            "calls": [
+              1.2318359374999999,
+              1.2318359375
+            ],
+            "mean": [
+              0.007125119684401255,
+              0.007125119684401256
+            ],
+            "pooled_CVaR95": [
+              1.0161845396933946,
+              1.0161845396933948
+            ]
+          },
+          "original_metrics_checked": false,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 1344,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 1580,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "5515fe1de6d755dc80fcfb3c59c3af3920e7171766ff5550bfca937c5d1d5374"
+        },
+        "4600213690378631297": {
+          "counts": {
+            "atoms": 512,
+            "positive": 305,
+            "predictions": 308,
+            "worlds": 256
+          },
+          "joint": "ee1d2f7594c5432ab4b627cd8921e012149bf839fd9f917f1eb77d5ab83f13f4",
+          "metrics": {
+            "J": [
+              -0.2633492255924292,
+              -0.2633492255924291
+            ],
+            "calls": [
+              1.16015625,
+              1.16015625
+            ],
+            "mean": [
+              0.0011745949568009563,
+              0.0011745949568009565
+            ],
+            "pooled_CVaR95": [
+              1.0116890321969203,
+              1.0116890321969205
+            ]
+          },
+          "original_metrics_checked": false,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 1368,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 1600,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "1dbb85f104cd3db86c124329916c319ef898f97f184c3edfe709e1080fb78c38"
+        }
+      }
+    },
+    "learned": {
+      "digest": "9acae8ecf0bd4b323987c6c78a84184474640c3486079df76a52a5c645190b4f",
+      "frames": [
+        2102,
+        2379
+      ],
+      "per_word": {
+        "0": {
+          "counts": {
+            "atoms": 822,
+            "positive": 1675,
+            "predictions": 1809,
+            "worlds": 256
+          },
+          "joint": "102d565554e41ee35d5611958f051e2af3a15fc040349b9ecc580159a42194d9",
+          "metrics": {
+            "J": [
+              -0.14940315232421017,
+              -0.14940315232421014
+            ],
+            "calls": [
+              3.6558533858736473,
+              3.6558533858736477
+            ],
+            "mean": [
+              0.1862346503487873,
+              0.18623465034878733
+            ],
+            "pooled_CVaR95": [
+              1.196317075257044,
+              1.1963170752570442
+            ]
+          },
+          "original_metrics_checked": true,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 396,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 426,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "4d0cdb37327762b184f9b2e5d10f068d3d08e2d92d1b4de731d621d593fda444"
+        },
+        "4569518751016077634": {
+          "counts": {
+            "atoms": 804,
+            "positive": 1634,
+            "predictions": 1762,
+            "worlds": 256
+          },
+          "joint": "e70c9436db4e93215f80a29a053a438bfeb56ceccfd5ad47fd60359f900dbbdc",
+          "metrics": {
+            "J": [
+              -0.14721971724949812,
+              -0.1472197172494981
+            ],
+            "calls": [
+              3.5990010764133955,
+              3.599001076413396
+            ],
+            "mean": [
+              0.18679835413945214,
+              0.18679835413945217
+            ],
+            "pooled_CVaR95": [
+              1.192112242499265,
+              1.1921122424992652
+            ]
+          },
+          "original_metrics_checked": true,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 404,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 468,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "42bef928edb60693f926e95dfe3ef31a3fb08431ef624c30e3052d5837b30bf9"
+        },
+        "4599955976456573264": {
+          "counts": {
+            "atoms": 518,
+            "positive": 338,
+            "predictions": 342,
+            "worlds": 256
+          },
+          "joint": "9b08a57e17bdec80a5be9c695c016d3abd8792b8d3581379379bd4c103be3e0c",
+          "metrics": {
+            "J": [
+              -0.1399373087595107,
+              -0.13993730875951066
+            ],
+            "calls": [
+              1.2318359374999999,
+              1.2318359375
+            ],
+            "mean": [
+              0.12615232188329256,
+              0.1261523218832926
+            ],
+            "pooled_CVaR95": [
+              1.0150850850712128,
+              1.015085085071213
+            ]
+          },
+          "original_metrics_checked": true,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 1344,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 1580,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "5515fe1de6d755dc80fcfb3c59c3af3920e7171766ff5550bfca937c5d1d5374"
+        },
+        "4600213690378631297": {
+          "counts": {
+            "atoms": 512,
+            "positive": 305,
+            "predictions": 308,
+            "worlds": 256
+          },
+          "joint": "091afc7351647cef50a4ec6e2e440ae77491285d6d5db506cfe552616a13cf96",
+          "metrics": {
+            "J": [
+              -0.14426667821318462,
+              -0.1442666782131846
+            ],
+            "calls": [
+              1.16015625,
+              1.16015625
+            ],
+            "mean": [
+              0.12007097841151622,
+              0.12007097841151623
+            ],
+            "pooled_CVaR95": [
+              1.0109443764988033,
+              1.0109443764988035
+            ]
+          },
+          "original_metrics_checked": false,
+          "reader": [
+            {
+              "retained_event_selected_atom_accumulations": 1368,
+              "retained_world_event_endpoints_validated": 478,
+              "retained_world_event_terms_validated": 1624
+            },
+            {
+              "retained_event_selected_atom_accumulations": 1600,
+              "retained_world_event_endpoints_validated": 523,
+              "retained_world_event_terms_validated": 1856
+            }
+          ],
+          "trace": "1dbb85f104cd3db86c124329916c319ef898f97f184c3edfe709e1080fb78c38"
+        }
+      }
+    }
+  },
+  "new_worlds": 0,
+  "revision": "36b599a28267b8eb28e9e2cd496474c9be3b307f",
+  "worlds": 256
+}
