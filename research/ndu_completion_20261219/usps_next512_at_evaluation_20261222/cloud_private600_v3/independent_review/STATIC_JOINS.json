@@ -1,0 +1,245 @@
+{
+  "schema": "hepta.usps-cloud.v3-review-static-core.v1",
+  "candidate_executed": false,
+  "patches": [
+    {
+      "name": "cloud_packet.py",
+      "hunks": 4,
+      "added": 85,
+      "removed": 32,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_admission.py",
+      "hunks": 2,
+      "added": 21,
+      "removed": 10,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_work.py",
+      "hunks": 1,
+      "added": 4,
+      "removed": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "cloud_receive.py",
+      "hunks": 4,
+      "added": 8,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "run_cloud.py",
+      "hunks": 1,
+      "added": 2,
+      "removed": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "entry_embedded": [
+    {
+      "name": "cloud_admission.py",
+      "pin": {
+        "bytes": 10812,
+        "sha256": "5d6a25cd1eac6d75e7692275e607e88340c2dfff1fabbfec4acb9ce28b72632f"
+      },
+      "entry_pin_equal": true,
+      "freeze_pin_equal": true,
+      "new_exact": true
+    },
+    {
+      "name": "cloud_bytes.py",
+      "pin": {
+        "bytes": 13623,
+        "sha256": "37e546a6169cfb66105584a69b52cb8cc93418b3c204773d49a7d8c35d4372ee"
+      },
+      "entry_pin_equal": true,
+      "freeze_pin_equal": true,
+      "new_exact": null
+    },
+    {
+      "name": "cloud_cases.py",
+      "pin": {
+        "bytes": 4377,
+        "sha256": "8d7ef59bb15cdbd4fd847e9a4afda6b1e87c797d9502918c7c67ca7558705188"
+      },
+      "entry_pin_equal": true,
+      "freeze_pin_equal": true,
+      "new_exact": null
+    },
+    {
+      "name": "cloud_epoch.py",
+      "pin": {
+        "bytes": 12938,
+        "sha256": "fb87e6e3b1f8ced5f00df94303e83d7928767268108f8c65131d2206e622b39c"
+      },
+      "entry_pin_equal": true,
+      "freeze_pin_equal": true,
+      "new_exact": null
+    },
+    {
+      "name": "cloud_packet.py",
+      "pin": {
+        "bytes": 17101,
+        "sha256": "a75d52631a2e011cd79677cf7c831a6b50c60bcc5be22e0fa346fd03475b8a2a"
+      },
+      "entry_pin_equal": true,
+      "freeze_pin_equal": true,
+      "new_exact": true
+    },
+    {
+      "name": "cloud_work.py",
+      "pin": {
+        "bytes": 14597,
+        "sha256": "0cc5a8567c80e27f140f63947fa90b5042cbde32ac7e8d32a90cfbf0bb5421ad"
+      },
+      "entry_pin_equal": true,
+      "freeze_pin_equal": true,
+      "new_exact": true
+    }
+  ],
+  "original_science32_pin_exact": true,
+  "original_science_bundle": {
+    "bytes": 316832,
+    "sha256": "f2ae560b2600dce08ab074010699667d58ac2f45850ff7488b0bde5cdbb4ef81"
+  },
+  "qualification_counts_retained": {
+    "outer": 8,
+    "numeric": 16,
+    "science": 16,
+    "total": 40
+  },
+  "qualification_numeric_counts_retained": {
+    "generate": 18,
+    "returned": 10,
+    "specified_rejected": 8,
+    "full_tree_reference": 1,
+    "linear_MAC": 738848
+  },
+  "transport_caps_retained": {
+    "physical_parts_capacity": 100564992,
+    "logical_cap": 97714176,
+    "closed_received_upper": 100139008,
+    "aggregate_cap": 100663296,
+    "headroom": 524288
+  },
+  "private_caps_retained": {
+    "files_max": 16,
+    "candidate_files_max": 6,
+    "per_file_strict_less": 4194304,
+    "total_max": 8388608,
+    "source_bundle": 316832,
+    "DATA_declared_bytes": 1880780,
+    "full_prefix_capacity_observed": null
+  },
+  "installed_runtime_23_manifest_projection": [
+    {
+      "name": "hepta-compute",
+      "blob": "d0a463b8990256fc2776a5f5a76855fba3afda63",
+      "bytes": 464,
+      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+      "bootstrap_manifest_bound": false,
+      "manifest_sha_equal": null
+    },
+    {
+      "name": "bootstrap_fixed.py",
+      "blob": "1640cb33da54851adc5329787018d729f8c4340e",
+      "bytes": 4517,
+      "sha256": "5035bd700e3517a0aade4b3045640e8e232074de0c387051cfdd5f570d8d8d9f",
+      "bootstrap_manifest_bound": false,
+      "manifest_sha_equal": null
+    },
+    {
+      "name": "runtime-files.json",
+      "blob": "d3c3e9d7de01d939b81663aaa7dfae2f0ad22dba",
+      "bytes": 2355,
+      "sha256": "f3c8e79ad9d05b1b059412acbd77b41ee3644552fa3c69ff2ca841246c934a56",
+      "bootstrap_manifest_bound": false,
+      "manifest_sha_equal": null
+    },
+    {
+      "name": "hepta_compute_adoption.py",
+      "blob": "bb0cc36645653b13ab08c97f8e29eadfb7468f25",
+      "bytes": 27201,
+      "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1",
+      "bootstrap_manifest_bound": true,
+      "manifest_sha_equal": true
+    },
+    {
+      "name": "hepta_compute_base.py",
+      "blob": "c50f50e4a540fb0a4a5abba6bb216827e0cfb1a0",
+      "bytes": 131364,
+      "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+      "bootstrap_manifest_bound": true,
+      "manifest_sha_equal": true
+    },
+    {
+      "name": "hepta_compute_batch.py",
+      "blob": "4963b58387ab9da156718982b07366b7ad3c7889",
+      "bytes": 11120,
+      "sha256": "8d08f161857ef4e5297a7b83de3e5fba8321421b19812bb73ba1db0cfc0ea050",
+      "bootstrap_manifest_bound": true,
+      "manifest_sha_equal": true
+    },
+    {
+      "name": "resource_profiles.py",
+      "blob": "0aa43c9a0546e9af93dc305321cdd89f974dd88d",
+      "bytes": 14926,
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+      "bootstrap_manifest_bound": true,
+      "manifest_sha_equal": true
+    },
+    {
+      "name": "colab_private_protocol.py",
+      "blob": "e5653e658f56e6eacdb22a832d95342df09b687a",
+      "bytes": 15695,
+      "sha256": "c0b0e80b5441697b507425872ba8c7ca3fc1e0751b1f682f13ffc44458a38aae",
+      "bootstrap_manifest_bound": true,
+      "manifest_sha_equal": true
+    },
+    {
+      "name": "colab_private_cpu600.py",
+      "blob": "7dfc46383a95cda29484389d8e92272595398c69",
+      "bytes": 16064,
+      "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+      "bootstrap_manifest_bound": true,
+      "manifest_sha_equal": true
+    }
+  ],
+  "stage_identity_examples": [
+    {
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-qualification-v1",
+      "provider_request_id": "hc-bee47793690c57d6c1194f568a64d7cd7c7dceb0",
+      "length": 58
+    },
+    {
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g00-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g00-v1",
+      "provider_request_id": "hc-e8cec970efa26746564f134d737b10e3d6f6e473",
+      "length": 48
+    },
+    {
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-g63-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-g63-v1",
+      "provider_request_id": "hc-021c5cbae6b01bbefee9abcb3fb07e151d30de91",
+      "length": 48
+    },
+    {
+      "stage_key": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
+      "owning_task": "ndu-usps-next512-at-cloud-282018167c22-v1-fold-v1",
+      "provider_request_id": "hc-3d90e24ab03ba789a88145c355af13aeef4bf79b",
+      "length": 49
+    }
+  ],
+  "all66_unique_provider_keys": true,
+  "all66_task_lengths_within64": true,
+  "actuals": {
+    "plan": null,
