@@ -1,0 +1,2158 @@
+{
+  "accepted": {
+    "bp": false,
+    "bp_bias": true,
+    "hard_bp": true,
+    "written": true
+  },
+  "archive": {
+    "bytes": 172222,
+    "sha256": "da7e77018f55126fe75cb83b1013ac117b444314228438a1e1abde866b620e3d"
+  },
+  "deployed": false,
+  "panels": {
+    "dense": {
+      "counts": {
+        "bp_cheaper_paths": 736,
+        "bp_costlier_paths": 697,
+        "bp_higher_price": 1067,
+        "bp_rejected_structural": 0,
+        "optimal_cheaper_paths": 895,
+        "paths": 1724,
+        "queries": 2634,
+        "worlds": 512
+      },
+      "first_bp_loss": {
+        "after": 0.22375,
+        "before": 0.11375,
+        "path": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            3,
+            -2
+          ],
+          [
+            2,
+            -1
+          ]
+        ],
+        "queries": [
+          [
+            [
+              0.12,
+              0.01,
+              2,
+              1,
+              1,
+              2,
+              true,
+              true,
+              3,
+              true
+            ],
+            true
+          ],
+          [
+            [
+              0.12,
+              0.01,
+              2,
+              1,
+              3,
+              2,
+              false,
+              true,
+              2,
+              true
+            ],
+            false
+          ]
+        ],
+        "world": 1
+      },
+      "plan": "96eeb1989ef15ec327e40e2f595da6280ae178d099e2b64c7a935a74d7adc370",
+      "scores": {
+        "independent": {
+          "bp": {
+            "metrics": {
+              "CVaR95": 1.2146031127277703,
+              "J": -0.21596397118995703,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.12192946974402942
+            },
+            "violations": {
+              "cdf_fail": 113,
+              "mean_drop": 112,
+              "strong_fail": 112
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.1121285428619807,
+                "J": -0.06220123738515405,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.03416910166965887
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.004183194343855145,
+                "J": 0.0003967325703872936,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.0006490660155764927
+              },
+              "verdict": "fail"
+            }
+          },
+          "bp_bias": {
+            "metrics": {
+              "CVaR95": 1.1024745698657896,
+              "J": -0.153762733804803,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.1560985714136883
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11631173720583586,
+                "J": 0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.033520035654082375
+              },
+              "verdict": "pass"
+            }
+          },
+          "bp_fallback": {
+            "metrics": {
+              "CVaR95": 1.2187863070716256,
+              "J": -0.21636070376034433,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.12257853575960591
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11631173720583586,
+                "J": -0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.033520035654082375
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "e6": {
+            "metrics": {
+              "CVaR95": 1.2213817851253481,
+              "J": -0.22092089978487603,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.6049221653101244,
+              "mean": 0.12047376814956225
+            },
+            "violations": null,
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11890721525955843,
+                "J": -0.06715816598007303,
+                "accuracy": 0.0,
+                "calls": 0.18065589010573796,
+                "mean": -0.035624803264126044
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0025954780537225724,
+                "J": -0.0045601960245316864,
+                "accuracy": 0.0,
+                "calls": 0.18065589010573796,
+                "mean": -0.002104767610043664
+              },
+              "verdict": "fail"
+            }
+          },
+          "hard_bp": {
+            "metrics": {
+              "CVaR95": 1.1024745698657896,
+              "J": -0.153762733804803,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.1560985714136883
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11631173720583586,
+                "J": 0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.033520035654082375
+              },
+              "verdict": "pass"
+            }
+          },
+          "legacy": {
+            "metrics": {
+              "CVaR95": 1.1024745698657896,
+              "J": -0.153762733804803,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.1560985714136883
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11631173720583586,
+                "J": 0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.033520035654082375
+              },
+              "verdict": "pass"
+            }
+          },
+          "rule": {
+            "metrics": {
+              "CVaR95": 1.1024745698657896,
+              "J": -0.153762733804803,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.1560985714136883
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11631173720583586,
+                "J": 0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.033520035654082375
+              },
+              "verdict": "pass"
+            }
+          },
+          "streaming": {
+            "metrics": {
+              "CVaR95": 1.2187863070716256,
+              "J": -0.21636070376034433,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.12257853575960591
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11631173720583586,
+                "J": -0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.033520035654082375
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "written": {
+            "metrics": {
+              "CVaR95": 1.1024745698657896,
+              "J": -0.153762733804803,
+              "accuracy": 0.5924565557988529,
+              "calls": 3.4242662752043866,
+              "mean": 0.1560985714136883
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11631173720583586,
+                "J": 0.06259796995554134,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.033520035654082375
+              },
+              "verdict": "pass"
+            }
+          }
+        },
+        "learned": {
+          "bp": {
+            "metrics": {
+              "CVaR95": 1.2120939704219507,
+              "J": -0.11954872124638682,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.21772251474048082
+            },
+            "violations": {
+              "cdf_fail": 113,
+              "mean_drop": 112,
+              "strong_fail": 112
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11094090503838257,
+                "J": -0.06188050832414897,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.03414528206455333
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.005412410929863703,
+                "J": 0.0007796193884489145,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.0005734833440170113
+              },
+              "verdict": "fail"
+            }
+          },
+          "bp_bias": {
+            "metrics": {
+              "CVaR95": 1.1011530653835682,
+              "J": -0.057668212922237845,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.2518677968050341
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11635331596824627,
+                "J": 0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.03357179872053632
+              },
+              "verdict": "pass"
+            }
+          },
+          "bp_fallback": {
+            "metrics": {
+              "CVaR95": 1.2175063813518143,
+              "J": -0.12032834063483573,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.21829599808449782
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11635331596824627,
+                "J": -0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.03357179872053632
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "e6": {
+            "metrics": {
+              "CVaR95": 1.2201933024835683,
+              "J": -0.12494182933127083,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.606579810540787,
+              "mean": 0.21617229439502914
+            },
+            "violations": null,
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11904023710000022,
+                "J": -0.06727361640903298,
+                "accuracy": 0.0,
+                "calls": 0.18180547240279232,
+                "mean": -0.035695502410005006
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.002686921131753953,
+                "J": -0.004613488696435099,
+                "accuracy": 0.0,
+                "calls": 0.18180547240279232,
+                "mean": -0.0021237036894686877
+              },
+              "verdict": "fail"
+            }
+          },
+          "hard_bp": {
+            "metrics": {
+              "CVaR95": 1.1011530653835682,
+              "J": -0.057668212922237845,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.2518677968050341
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11635331596824627,
+                "J": 0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.03357179872053632
+              },
+              "verdict": "pass"
+            }
+          },
+          "legacy": {
+            "metrics": {
+              "CVaR95": 1.1011530653835682,
+              "J": -0.057668212922237845,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.2518677968050341
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11635331596824627,
+                "J": 0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.03357179872053632
+              },
+              "verdict": "pass"
+            }
+          },
+          "rule": {
+            "metrics": {
+              "CVaR95": 1.1011530653835682,
+              "J": -0.057668212922237845,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.2518677968050341
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11635331596824627,
+                "J": 0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.03357179872053632
+              },
+              "verdict": "pass"
+            }
+          },
+          "streaming": {
+            "metrics": {
+              "CVaR95": 1.2175063813518143,
+              "J": -0.12032834063483573,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.21829599808449782
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.11635331596824627,
+                "J": -0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.03357179872053632
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "written": {
+            "metrics": {
+              "CVaR95": 1.1011530653835682,
+              "J": -0.057668212922237845,
+              "accuracy": 0.6403459772530266,
+              "calls": 3.4247743381379947,
+              "mean": 0.2518677968050341
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.11635331596824627,
+                "J": 0.06266012771259788,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.03357179872053632
+              },
+              "verdict": "pass"
+            }
+          }
+        }
+      }
+    },
+    "iid": {
+      "counts": {
+        "bp_cheaper_paths": 1121,
+        "bp_costlier_paths": 1151,
+        "bp_higher_price": 1068,
+        "bp_rejected_structural": 0,
+        "optimal_cheaper_paths": 979,
+        "paths": 5950,
+        "queries": 7055,
+        "worlds": 2048
+      },
+      "first_bp_loss": {
+        "after": 0.1625,
+        "before": 0.1325,
+        "path": [
+          [
+            1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "queries": [
+          [
+            [
+              0.05,
+              0.01,
+              2,
+              1,
+              2,
+              1,
+              true,
+              true,
+              3,
+              true
+            ],
+            true
+          ],
+          [
+            [
+              0.05,
+              0.12,
+              2,
+              1,
+              2,
+              1,
+              true,
+              true,
+              2,
+              true
+            ],
+            true
+          ]
+        ],
+        "world": 0
+      },
+      "plan": "b349f93807dc47fe003cbc523d408264aaaebf5d158616e9bb035bd8ca3943cc",
+      "scores": {
+        "independent": {
+          "bp": {
+            "metrics": {
+              "CVaR95": 1.1824550941964056,
+              "J": -0.24758256846455437,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.07760783232962484
+            },
+            "violations": {
+              "cdf_fail": 205,
+              "mean_drop": 193,
+              "strong_fail": 200
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.016597244644222367,
+                "J": -0.00971002742453005,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.005560716263474458
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0005044798353965522,
+                "J": -0.0004480925451586867,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.00032197258630954867
+              },
+              "verdict": "fail"
+            }
+          },
+          "bp_bias": {
+            "metrics": {
+              "CVaR95": 1.1658578495521834,
+              "J": -0.2378725410400243,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.0831685485930993
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.016092764808825814,
+                "J": 0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005238743677164909
+              },
+              "verdict": "pass"
+            }
+          },
+          "bp_fallback": {
+            "metrics": {
+              "CVaR95": 1.1819506143610092,
+              "J": -0.24713447591939566,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.07792980491593439
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.016092764808825814,
+                "J": -0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.005238743677164909
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "e6": {
+            "metrics": {
+              "CVaR95": 1.1906324484147521,
+              "J": -0.255624569206781,
+              "accuracy": 0.5619141799139199,
+              "calls": 3.238606916463896,
+              "mean": 0.07441961206154601
+            },
+            "violations": null,
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.024774598862568865,
+                "J": -0.017752028166756688,
+                "accuracy": 0.0,
+                "calls": 0.2809441919561192,
+                "mean": -0.008748936531553281
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.008681834053743053,
+                "J": -0.008490093287385326,
+                "accuracy": 0.0,
+                "calls": 0.2809441919561192,
+                "mean": -0.0035101928543883713
+              },
+              "verdict": "fail"
+            }
+          },
+          "hard_bp": {
+            "metrics": {
+              "CVaR95": 1.1658578495521834,
+              "J": -0.2378725410400243,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.0831685485930993
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.016092764808825814,
+                "J": 0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005238743677164909
+              },
+              "verdict": "pass"
+            }
+          },
+          "legacy": {
+            "metrics": {
+              "CVaR95": 1.1658578495521834,
+              "J": -0.2378725410400243,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.0831685485930993
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.016092764808825814,
+                "J": 0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005238743677164909
+              },
+              "verdict": "pass"
+            }
+          },
+          "rule": {
+            "metrics": {
+              "CVaR95": 1.1658578495521834,
+              "J": -0.2378725410400243,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.0831685485930993
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.016092764808825814,
+                "J": 0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005238743677164909
+              },
+              "verdict": "pass"
+            }
+          },
+          "streaming": {
+            "metrics": {
+              "CVaR95": 1.1819506143610092,
+              "J": -0.24713447591939566,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.07792980491593439
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.016092764808825814,
+                "J": -0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.005238743677164909
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "written": {
+            "metrics": {
+              "CVaR95": 1.1658578495521834,
+              "J": -0.2378725410400243,
+              "accuracy": 0.5619141799139199,
+              "calls": 2.9576627245077773,
+              "mean": 0.0831685485930993
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.016092764808825814,
+                "J": 0.009261934879371363,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005238743677164909
+              },
+              "verdict": "pass"
+            }
+          }
+        },
+        "learned": {
+          "bp": {
+            "metrics": {
+              "CVaR95": 1.1800643286185055,
+              "J": -0.1376817454380485,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.18692099122007527
+            },
+            "violations": {
+              "cdf_fail": 201,
+              "mean_drop": 189,
+              "strong_fail": 196
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.017325167905660566,
+                "J": -0.009875446463335968,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.005544154486920826
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0005531944160320562,
+                "J": -0.00042902529370955893,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.0002907266897015449
+              },
+              "verdict": "fail"
+            }
+          },
+          "bp_bias": {
+            "metrics": {
+              "CVaR95": 1.1627391607128448,
+              "J": -0.12780629897471255,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1924651457069961
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.01677197348962851,
+                "J": 0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005253427797219281
+              },
+              "verdict": "pass"
+            }
+          },
+          "bp_fallback": {
+            "metrics": {
+              "CVaR95": 1.1795111342024733,
+              "J": -0.13725272014433895,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1872117179097768
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.01677197348962851,
+                "J": -0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.005253427797219281
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "e6": {
+            "metrics": {
+              "CVaR95": 1.1878451312864569,
+              "J": -0.14566973642532263,
+              "accuracy": 0.6165746818749436,
+              "calls": 3.240568323482554,
+              "mean": 0.18369722963111715
+            },
+            "violations": null,
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.025105970573612024,
+                "J": -0.0178634374506101,
+                "accuracy": 0.0,
+                "calls": 0.28190287313281265,
+                "mean": -0.008767916075878967
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.008333997083983516,
+                "J": -0.00841701628098369,
+                "accuracy": 0.0,
+                "calls": 0.28190287313281265,
+                "mean": -0.003514488278659686
+              },
+              "verdict": "fail"
+            }
+          },
+          "hard_bp": {
+            "metrics": {
+              "CVaR95": 1.1627391607128448,
+              "J": -0.12780629897471255,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1924651457069961
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.01677197348962851,
+                "J": 0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005253427797219281
+              },
+              "verdict": "pass"
+            }
+          },
+          "legacy": {
+            "metrics": {
+              "CVaR95": 1.1627391607128448,
+              "J": -0.12780629897471255,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1924651457069961
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.01677197348962851,
+                "J": 0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005253427797219281
+              },
+              "verdict": "pass"
+            }
+          },
+          "rule": {
+            "metrics": {
+              "CVaR95": 1.1627391607128448,
+              "J": -0.12780629897471255,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1924651457069961
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.01677197348962851,
+                "J": 0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005253427797219281
+              },
+              "verdict": "pass"
+            }
+          },
+          "streaming": {
+            "metrics": {
+              "CVaR95": 1.1795111342024733,
+              "J": -0.13725272014433895,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1872117179097768
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.01677197348962851,
+                "J": -0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": -0.005253427797219281
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "written": {
+            "metrics": {
+              "CVaR95": 1.1627391607128448,
+              "J": -0.12780629897471255,
+              "accuracy": 0.6165746818749436,
+              "calls": 2.9586654503497414,
+              "mean": 0.1924651457069961
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": -0.01677197348962851,
+                "J": 0.009446421169626408,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.005253427797219281
+              },
+              "verdict": "pass"
+            }
+          }
+        }
+      }
+    },
+    "stress": {
+      "counts": {
+        "bp_cheaper_paths": 0,
+        "bp_costlier_paths": 0,
+        "bp_higher_price": 0,
+        "bp_rejected_structural": 0,
+        "optimal_cheaper_paths": 0,
+        "paths": 788,
+        "queries": 470,
+        "worlds": 512
+      },
+      "first_bp_loss": null,
+      "plan": "0593b1098a097ca1a30ab16c5264157d99eab5c37b0df6b37cdc0e56fe6763db",
+      "scores": {
+        "independent": {
+          "bp": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "bp_bias": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "bp_fallback": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "e6": {
+            "metrics": {
+              "CVaR95": 1.2815647794762743,
+              "J": -0.3377331579622692,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.6784832574722732,
+              "mean": 0.00944286948152211
+            },
+            "violations": null,
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.05162362940327405,
+                "J": -0.03318988387985338,
+                "accuracy": 0.0,
+                "calls": 0.5418695285908198,
+                "mean": -0.014865281243126674
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.05162362940327405,
+                "J": -0.03318988387985338,
+                "accuracy": 0.0,
+                "calls": 0.5418695285908198,
+                "mean": -0.014865281243126674
+              },
+              "verdict": "fail"
+            }
+          },
+          "hard_bp": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "legacy": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "rule": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "streaming": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "written": {
+            "metrics": {
+              "CVaR95": 1.2299411500730004,
+              "J": -0.3045432740824158,
+              "accuracy": 0.5326631955215645,
+              "calls": 2.1366137288814535,
+              "mean": 0.024308150724648783
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          }
+        },
+        "learned": {
+          "bp": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "bp_bias": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "bp_fallback": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "e6": {
+            "metrics": {
+              "CVaR95": 1.2771579193133462,
+              "J": -0.26781670925616285,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.6797248218565035,
+              "mean": 0.07827001879073871
+            },
+            "violations": null,
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.05049771250551606,
+                "J": -0.03293440275642871,
+                "accuracy": 0.0,
+                "calls": 0.5429494361989623,
+                "mean": -0.014880480268060079
+              },
+              "verdict": "fail"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.05049771250551606,
+                "J": -0.03293440275642871,
+                "accuracy": 0.0,
+                "calls": 0.5429494361989623,
+                "mean": -0.014880480268060079
+              },
+              "verdict": "fail"
+            }
+          },
+          "hard_bp": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "legacy": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "rule": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "streaming": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          },
+          "written": {
+            "metrics": {
+              "CVaR95": 1.22666020680783,
+              "J": -0.23488230649973413,
+              "accuracy": 0.5670945957826258,
+              "calls": 2.1367753856575415,
+              "mean": 0.09315049905879878
+            },
+            "violations": {
+              "cdf_fail": 0,
+              "mean_drop": 0,
+              "strong_fail": 0
+            },
+            "vs_rule": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            },
+            "vs_streaming": {
+              "delta": {
+                "CVaR95": 0.0,
+                "J": 0.0,
+                "accuracy": 0.0,
+                "calls": 0.0,
+                "mean": 0.0
+              },
+              "verdict": "tie"
+            }
+          }
+        }
+      }
+    }
+  },
+  "seal": "a6705504206260da87aee3eea0425ddcae949f9be4650bd898fd217c1b9bf758",
+  "seed": 53419987321,
+  "selected_weights": "f72b568d7749a67ece009c3dcf76ae8b4d3c98f1826e60b3a4f6b33f99994278",
+  "smoke": false,
+  "sources": {
+    "../schedule_e6/run.py": "fccac97a30f2ae449b173b09f82996fa832eed8d81b0d7465158673a740af0b4",
+    "PROTOCOL.md": "8f83a5ee06d88513b0375c44835802c1984a6facee14b07c7f51fcba9f420ebd",
+    "audit.py": "1161513899ca2f67693fa096a92d295e6eab43a51bb894c3ce82d8a00658b07a",
+    "circuit.py": "37fd319bc1f68ea8df559566163740316fd9fd27c871ebca81e2b343d48e21ec",
+    "train.py": "790a3810a45ff508f239ace5b4a0812c21fd9a96db68c0190d6af363ce609868"
+  },
+  "timing": {
+    "block": 16,
+    "draw": 53419987322,
+    "n": 2048,
+    "ordering": 53419987323,
+    "rounds": 7,
+    "service": {
+      "bp": {
+        "median_us": 410.6907846679687,
+        "paired_vs_rule_us": 4.307686035156223,
+        "round_us": [
+          428.577859375,
+          508.5021245117187,
+          410.6907846679687,
+          375.5535581054688,
+          391.21289404296874,
+          628.6450341796875,
+          379.04729150390625
+        ]
+      },
+      "bp_bias": {
+        "median_us": 468.70034960937505,
+        "paired_vs_rule_us": -3.0868315429687527,
+        "round_us": [
+          468.70034960937505,
+          468.7298149414062,
+          489.84791113281256,
+          380.95188085937497,
+          392.9035717773438,
+          501.85867382812495,
+          335.40610302734376
+        ]
+      },
+      "hard_bp": {
+        "median_us": 427.29071972656254,
+        "paired_vs_rule_us": -1.9578579101563491,
+        "round_us": [
+          427.29071972656254,
+          455.4331606445313,
+          451.4231240234375,
+          382.64030517578124,
+          422.80426464843754,
+          488.3212216796875,
+          341.67874316406244
+        ]
+      },
+      "legacy": {
+        "median_us": 473.708134765625,
+        "paired_vs_rule_us": 77.71773144531244,
+        "round_us": [
+          554.2183090820313,
+          506.7898120117188,
+          404.64369238281245,
+          375.28349902343746,
+          473.708134765625,
+          772.9124409179688,
+          431.4248979492187
+        ]
+      },
+      "rule": {
+        "median_us": 406.3830986328125,
+        "paired_vs_rule_us": 0.0,
+        "round_us": [
+          431.9631611328125,
+          499.61527832031254,
+          406.3830986328125,
+          373.1953647460938,
+          395.99040332031257,
+          608.6193037109375,
+          343.6366010742188
+        ]
+      },
+      "streaming": {
+        "median_us": 452.22420361328125,
+        "paired_vs_rule_us": -13.526926757812532,
+        "round_us": [
+          640.2160742187501,
+          504.922107421875,
+          452.22420361328125,
+          356.4121860351563,
+          374.74161669921875,
+          505.9897529296875,
+          330.10967431640626
+        ]
+      },
+      "written": {
+        "median_us": 406.04260644531246,
+        "paired_vs_rule_us": -2.756837890625036,
+        "round_us": [
+          406.04260644531246,
+          508.7731235351563,
+          411.20382763671876,
+          379.3589921875,
+          380.56615820312504,
+          500.0218120117188,
+          340.87976318359375
+        ]
+      }
+    },
+    "single_swaps": {
+      "bp": 216,
+      "bp_bias": 90,
+      "hard_bp": 90,
+      "rule": 90,
+      "written": 90
+    },
+    "single_us": {
+      "bp": [
+        7.259104739342207,
+        7.088117259837962,
+        2.6612287808641977
+      ],
+      "bp_bias": [
+        2.6885330946180557,
+        2.5627592954282408,
+        2.6097256221064815
+      ],
+      "hard_bp": [
+        2.4783569577064046,
+        1.823162266107253,
+        3.779705753279321
+      ],
+      "rule": [
+        1.7809853696469906,
+        2.178557846257716,
+        1.917338764708719
+      ],
+      "written": [
+        2.7863152789834102,
+        2.8320666292920524,
+        3.246286006221065
+      ]
+    }
+  },
+  "trace": "e907c7ebf79f95fabd078c5c36c6a2db6958ac27f5df5d969bc4f7a61d4c97d2",
+  "weights_seed": 53419987300
+}
