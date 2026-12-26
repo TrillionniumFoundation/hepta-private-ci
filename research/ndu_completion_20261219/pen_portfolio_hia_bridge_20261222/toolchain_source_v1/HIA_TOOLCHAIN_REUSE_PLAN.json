@@ -136,3 +136,65 @@
     "expected_generation": "Fixed explicit expected tables in the source artifact, not a call of candidate code.",
     "u64_max": "WORKLOAD70 contains the exact unquoted decimal 18446744073709551615. Preserve its raw UTF-8 bytes through retain; do not JSON.parse/Number/reserialize it in V8.",
     "warmup": 0,
+    "repetitions": 1,
+    "evaluate": null
+  },
+  "resource": {
+    "retained_input_count": 5,
+    "retained_input_bytes": 15992,
+    "mutating_requests": 10,
+    "candidate_imports": 1,
+    "emits": 1,
+    "verifies": 2,
+    "evaluates": 0,
+    "native_evaluation_calls": 0,
+    "model_tokens": 0,
+    "context_budget": {
+      "max_candidates": 1,
+      "max_memory_bytes": "268435456",
+      "max_model_tokens": 0,
+      "max_native_wall_ms": 60000,
+      "max_total_wall_ms": 300000,
+      "cost_policy": {
+        "$bind": "retained.cost_policy"
+      }
+    },
+    "semantics": "Reuse existing service Owner and budget. Limits and context do not themselves grant execution authority or reserve host resources. Failed/unknown original requests are retained under their exact identities."
+  },
+  "outputs_required": [
+    "Full exact new context and complete canonical candidate.",
+    "Full Core and native verification receipts including subject/checker/profile/assumptions/obligations.",
+    "Original full emitted object and final shared ELF, build receipt, symbol/ABI and every output pin.",
+    "Full service cost ledger and all request/response/terminal records. No automatic adoption.",
+    "Root readback and publication of actual ELF before materializing libpen_portfolio_select_v1.so into the separate test stage."
+  ],
+  "Rust_handoff": {
+    "fixed_ELF_path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/libpen_portfolio_select_v1.so",
+    "fixed_export": "pen_portfolio_select_v1",
+    "ELF_bytes_cap": 262144,
+    "Root_approved_environment": [
+      "PEN_HIA_ELF_BYTES",
+      "PEN_HIA_ELF_SHA256"
+    ],
+    "ELF_identity_from_actual_build_only": true,
+    "loader": "6cd73156c4478ddf872007bfd3acf42b746107a6",
+    "next_qualification": "Exactly80 fresh Rust FFI over4 cases and6 original Owners after the separate final outer is frozen.",
+    "prior_counts_not_reused": [
+      80,
+      618
+    ],
+    "current_runtime_identity": null
+  },
+  "authorization_boundary": "This package proposes exact new requests for Root's approved original HIA service. The author invoked no HIA/host/H/compile/ref tools; all server refs, actual builds and qualifications remain null.",
+  "actual": {
+    "fresh_discovery": null,
+    "context": null,
+    "candidate": null,
+    "Core_verification": null,
+    "build": null,
+    "native_verification": null,
+    "ELF": null,
+    "Root_publication": null,
+    "Rust_qualification": null
+  }
+}

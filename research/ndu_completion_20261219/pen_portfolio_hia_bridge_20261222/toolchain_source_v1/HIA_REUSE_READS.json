@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.pen-portfolio.hia.toolchain-reuse-reads.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "read_kind": "Full immutable Git bytes; no live HIA/host/toolchain discovery or candidate execution.",
+  "old_inputs": [
+    {
+      "file": "ACTUAL_DISCOVERY.json",
+      "blob_sha": "07a2883e91fbf50e9fc77afe6b4a07b3f332c205",
+      "bytes": 9038,
+      "sha256": "8489697db1be51b81ae7ace652f0e2045a1351d6ffecf7c00b4d459280fe1eaa",
+      "lines": 1,
+      "full_read": true,
+      "sha_checked": true
+    },
+    {
+      "file": "EXECUTION_PLAN.json",
+      "blob_sha": "f5484bebca96d33f5f8c9632ba2025ec0b40b629",
+      "bytes": 7558,
+      "sha256": "23a1f5c4cd9825b46f5ce2fd86632d69b0fa4d1b419b9dbc3d26eecea7f58135",
+      "lines": 201,
+      "full_read": true,
+      "sha_checked": true
+    },
+    {
+      "file": "MUTATION_HISTORY.json",
+      "blob_sha": "6580e189cdc721c49d96f15fe8a0e6cf8aa07db2",
+      "bytes": 27443,
+      "sha256": "5a99d1a651443d2846f0d7e848e252acf3cfe4c0af1436f56805f78521e9545d",
+      "lines": 1,
+      "full_read": true,
+      "sha_checked": true
+    },
+    {
+      "file": "CONTEXT_MANIFEST.json",
+      "blob_sha": "b859605b5735732bbea2df838c48ea93f592acdb",
+      "bytes": 1835,
+      "sha256": "5ca43654be5c539cb1eca4cb5cc9b0cf8d568d54d16691d16eb716b7df559a06",
+      "lines": 1,
+      "full_read": true,
+      "sha_checked": true
+    }
+  ],
+  "old_typed_request_sequence": [
+    {
+      "sequence": 1,
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "stage": "artifact:assembly",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-artifact-assembly"
+    },
+    {
+      "sequence": 2,
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "stage": "artifact:authored_core",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-artifact-authored_core"
+    },
+    {
+      "sequence": 3,
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "stage": "artifact:workload",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-artifact-workload"
+    },
+    {
+      "sequence": 4,
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "stage": "artifact:objective",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-artifact-objective"
+    },
+    {
+      "sequence": 5,
+      "tool": "mcp__codex_apps__h_hia_artifact",
+      "stage": "artifact:cost_policy",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-artifact-cost_policy"
+    },
+    {
+      "sequence": 6,
+      "tool": "mcp__codex_apps__h_hia_context",
+      "stage": "context",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-context"
+    },
+    {
+      "sequence": 7,
+      "tool": "mcp__codex_apps__h_hia_candidate",
+      "stage": "candidate",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-candidate"
+    },
+    {
+      "sequence": 8,
+      "tool": "mcp__codex_apps__h_hia_verify",
+      "stage": "verify_core",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-verify-core"
+    },
+    {
+      "sequence": 9,
+      "tool": "mcp__codex_apps__h_hia_emit",
+      "stage": "emit",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-emit"
+    },
+    {
+      "sequence": 10,
+      "tool": "mcp__codex_apps__h_hia_verify",
+      "stage": "verify_native",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-verify-native"
+    },
+    {
+      "sequence": 11,
+      "tool": "mcp__codex_apps__h_hia_evaluate",
+      "stage": "evaluate",
+      "request_key": "ndu-at-q52-control-20261222-actual-v1-evaluate"
+    }
+  ],
+  "new_sequence": {
+    "artifact": 5,
+    "context": 1,
+    "candidate": 1,
+    "verify": 2,
+    "emit": 1,
+    "evaluate": 0,
+    "adopt": 0,
+    "rollback": 0,
+    "program_copies": 0,
+    "native_execution": 0
+  },
+  "source_connections": {
+    "old_input_schema": "hepta.hia.program.v6",
+    "new_input_schema": "hepta.hia.program.v6",
+    "old_function": "at_q52_control",
+    "old_parameter_count": 2,
+    "new_function": "pen_portfolio_select_v1",
+    "new_parameter_count": 5,
+    "new_constant_upper": 2674012278751232,
+    "new_operations": 46,
+    "new_basic_blocks": 1,
+    "new_Rust_qualification_index": "efbd7eca8777c6e5f56b6e03155ec7b94a0fc844"
+  },
+  "important_identity_distinctions": [
+    "The installation catalog SHA and opcode-file/internal-catalog SHAs are distinct; request templates use exactly the old actual installation catalog.",
+    "Old manifest's advertised v8 language catalog did not replace the accepted v6 program. Fresh schema/profile admission remains mandatory.",
+    "Objective/cost-policy bytes can match old immutable blobs while their new retained artifact references and context identity remain unknown.",
+    "New authored Core/candidate identity is a canonical identity claim, not proof of task quality or a learned continuous NDU policy.",
+    "Only new exact object/ELF/refinement/ABI receipts may feed the unsafe loader. Old80 and old618 results do not fill any new result slot."
+  ],
+  "workload": {
+    "new_cases": 70,
+    "expected_table_origin": "Four explicitly authored fixed tables matching the frozen scalar test's input inventory; no candidate or oracle function invoked.",
+    "u64_max_exact_text": "18446744073709551615",
+    "byte_transport": "Raw UTF-8 artifact text is authoritative; parsing/re-emitting through a floating Number is prohibited.",
+    "executed": false
+  },
+  "author_actions": {
+    "Git_reads": true,
+    "immutable_blob_writes": true,
+    "live_HIA_describe": false,
+    "live_HIA_mutations": 0,
+    "H_calls": 0,
+    "host_mutations": 0,
+    "ref_writes": 0,
+    "Rust_compile": 0,
+    "model_calls": 0
+  },
+  "unresolved": {
+    "fresh_installation_match": null,
+    "new_context": null,
+    "new_Core_admission": null,
+    "new_build": null,
+    "new_machine_proof": null,
+    "new_ELF": null,
+    "new_Rust_outer": null,
+    "new_test_results": null
+  }
+}

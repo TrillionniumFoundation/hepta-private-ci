@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.pen-portfolio.hia.response-alias-map.v1",
+  "source_only": true,
+  "parent_request_templates": {
+    "blob_sha": "1d047f7d0440c4798ccba3872641aa3a487b9ed6",
+    "bytes": 9487,
+    "sha256": "5e83c806bcdb7df1cfad34294323a18e48b26584bfe19243a2332274a56d1b9f"
+  },
+  "rule": "This supplement defines local aliases. No alias is an API field name. Read the exact complete saved operation at each path; do not use initial asynchronous acknowledgements, the whole result, receipt payloads reconstructed from IDs, or the old program's actual references.",
+  "bindings": [
+    {
+      "sequence": 1,
+      "bind_response_as": "retained.assembly",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 2,
+      "bind_response_as": "retained.authored_core",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 3,
+      "bind_response_as": "retained.workload",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 4,
+      "bind_response_as": "retained.objective",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 5,
+      "bind_response_as": "retained.cost_policy",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "artifact"
+      ]
+    },
+    {
+      "sequence": 6,
+      "bind_response_as": "context",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "context"
+      ]
+    },
+    {
+      "sequence": 7,
+      "bind_response_as": "candidate",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "candidate"
+      ]
+    },
+    {
+      "sequence": 8,
+      "bind_response_as": "core_verification",
+      "extract_from": "complete_saved_operation",
+      "path": [
+        "report",
+        "response",
+        "result",
+        "verification_receipt"
+      ]
+    },
+    {
+      "sequence": 9,
+      "bind_response_as": "build.native_artifact",
+      "extract_from": "complete_saved_operation",
