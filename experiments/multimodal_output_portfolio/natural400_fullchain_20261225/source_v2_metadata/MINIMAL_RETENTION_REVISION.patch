@@ -1,0 +1,2854 @@
+--- /dev/null
++++ b/science/AGGREGATE_SOURCE_MANIFEST.json
+@@ -0,0 +1,46 @@
++{
++  "schema": "hepta.natural400.aggregate-retention.source-manifest.v2",
++  "source_only": true,
++  "files": [
++    {
++      "path": "FORMAT_AND_SCOPE_ZH.md",
++      "bytes": 7789,
++      "sha256": "c6bd636226604c598f7a71bf65ea61bb9414eb329ba790d601eb04910ffba19e"
++    },
++    {
++      "path": "SOURCE_CHANGE_MAP.json",
++      "bytes": 1921,
++      "sha256": "47f30c262e8c14a1c76e025fead8d7eb9b1f7a35a2cb42de1df9791099d7cc0c"
++    },
++    {
++      "path": "STORAGE_PLAN.json",
++      "bytes": 2580,
++      "sha256": "7b36e999ca1e9d222d6a6189fbd425d20350a427c8d8563491125a82346c6fac"
++    },
++    {
++      "path": "n4_fraction.py",
++      "bytes": 1613,
++      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++    },
++    {
++      "path": "n4_retention.py",
++      "bytes": 12140,
++      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++    },
++    {
++      "path": "n4_retention_cases.py",
++      "bytes": 14033,
++      "sha256": "a18b53603740e3db6956df33b7e881cc570d6b056cd08c87041bd862eca426ad"
++    },
++    {
++      "path": "n4_return_pack.py",
++      "bytes": 17404,
++      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++    },
++    {
++      "path": "n4_return_reader.py",
++      "bytes": 9391,
++      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
++    }
++  ]
++}
+--- /dev/null
++++ b/science/FORMAT_AND_SCOPE_ZH.md
+@@ -0,0 +1,72 @@
++# Natural400 聚合追加帧：保存成本修复候选
++
++## 原因与本片边界
++
++本片针对真实首轮的保存瓶颈。父代理已直接报告原 fullchain 在 1200s cooperative 门失败：18 个完整 dynamic tree、8 个 FD、1 个完整 VJP、5905 次 q_step；第19树未完成，下一 step 在调用前拒绝。PROCESS wall约1228.016s，user+system CPU约44.148s。另一个中途观察中，单 q_step 计算约0.000516s，而 return capture 约0.013807s、其中CPU约0.001148s。本源码准备没有重读或重算那些运行原件；正式失败身份由父代理保留。
++
++不改原 v1 文件、正在运行进程或数学核。39动态+3静态、19FD、全部阈值和1200s work预算不变。新格式与 Meter 只改变保存表示和重复事件：不通过计划数量补填真实调用，不删除实际请求、返回数组或失败前缀。新8组纯存储资格尚未执行。
++
++## 单一文件与完整帧
++
++每个 Store 只新建 `RETURNS.frames`，文件魔数 HN4AF02+LF。之后仅顺序追加：
++
++1. 固定帧头：FRAME_MAGIC、EVENT/CAPTURE种类、真实帧序号、begin长度和SHA、上一个完整帧SHA。
++2. begin原文：capture含name/capture_sequence/实际completed_call元数据；event含event_sequence/tag/data。begin先写，但不单独同步。
++3. 零个或多个独立内容记录：kind、长度、SHA256、原字。类型为npy/node/graph/immutable bytes。每个新记录顺序落盘，序列化途中出现错误仍保留实际已写的原始前缀。
++4. commit记录：完整或明确failed状态、原帧前缀长度/SHA、实际新记录数，以及完整return manifest。commit自身也有长度/SHA。
++5. 整帧一次fsync，然后用同一fd的pread逐块核当前帧SHA和文件extent；只有全部通过后capture才能成功返回到调用方。
++
++没有pickle、动态类导入或压缩器。每个capture仍重新从当前ndarray调用np.save(allow_pickle=False)并对所得原字算SHA；bytes也重新算SHA。仅在相同kind/原字内容SHA和长度匹配时复用已经写入的不可变内容。不会跨capture按Python对象id跳过取字。对象id只用于同一次对象图的alias/cycle表示。
++
++帧头初次建立会有一次文件同步；正常每个event或capture一帧一次同步。内容记录和typed node本身不独立fsync，不再创建每次RETURNED.json、PAYLOAD.pack、RETURN.json和return_retained事件文件。不存在“若0新内容则省略实际返回记录”的优化。
++
++## Meter接线
++
++共享Meter由runtime提供，当前候选blob d76c5452d368c512bc47371ff945767ab2342ab4：
++
++- q_step将原tick_request的全部word hashes、parent_rollout和call_intent合成一个实际调用前event并同步。所有请求字仍由原rollout请求/此前step返回完整绑定。
++- 一般调用保留原完整request capture和call_intent，不擅自降低其语义。
++- 实际函数返回后，returned计数先真实增加；completed_call和完整值进入return capture。
++- capture成功返回后才增加独立retained_by_role，旧calls的5字段不改。取消重复call_returned事件同步。
++- snapshot/request capture、函数returned、Store物理保全和调用方acknowledged retained是不同计数，不互相冒充。
++
++因此正常q_step是一次前置意图同步和一次返回同步。此为源接线计数，不是未运行的速度保证。读回/总wall/CPU仍会实际计费。
++
++## 三种失败与acknowledgement
++
++1. 逻辑序列化失败：若写通道健康，关闭一个明确failed帧，保留已经写入的原字内容、返回元数据和错误。不会生成完整graph或增加captures_retained。
++2. 短写、写入异常或fsync/readback失败：保留原文件尾，不重试科学函数，不将半帧修补成成功。另尽力create-only写STORAGE_FAILURE.json；写失败本身也保留在调用者/外层错误中。
++3. 完整return已写/同步，但其后raw cap或调用者路径失败：Store内部可记录一个物理保全完成，调用方retained_by_role仍可能未增加。单帧status=complete只证明其结构声明；外层actual exit、PROCESS、manifest、无失败/无finalization error及最后实际计数仍是成功门。
++
++硬杀发生于序列化或同步窗口时，尚未写出的内存值不可凭空恢复。原文件中的完整/部分尾均保留，不能把调用意图算成实际完成，更不能把结构完整的未确认帧冒充整个任务成功。没有自动截尾、修补、重跑或prefix升级为完整输入。
++
++## Reader合同
++
++read_capture(root,name) 与 read_captures(root,names)仍给出 manifest/value/array_bytes/byte_values。manifest保留name和capture_sequence，并增加frame/begin定位、实际completed_call；旧每capture的pack路径不再存在。read_events(root)提供新event原文。
++
++Reader一次扫描**整个当时观察到的文件**：魔数、完整帧序号和SHA链、每个原字记录SHA/长度、commit前缀身份、capture链、记录/文件上限全部核对。未知种类、重复新内容、部分尾、failed帧或STORAGE_FAILURE标记均拒绝正常成功读取。图的每个引用只能指向同一或更早帧，不允许早期返回借用未来内容。每次展开又用同一个只读fd重新读取所需原字并复核SHA；不导入保留类、不重放模型。
++
++alias/cycle用明确object_id/object_ref保留；字典键/值及顺序、tuple/list区别、class字段、F64原字、NumPy dtype/shape与完整NPY、immutable bytes都保留。NPY header使用受限literal_eval而非pickle，并检查完整body长度及无object dtype。Fraction见下一节。
++
++read_captures的扫描结束后，调用方可以追加新的合法读回event；新追加内容不属于已验证的该次文件快照。返回内容原字仍按记录定位重新检查。失败审计可用scan_log(allow_failed=True)核完整failed帧，但部分尾仍拒绝；这不是成功准入API。
++
++## Fraction的统一表示
++
++n4_fraction.encode要求type(value)恰为Fraction，拒绝子类。保存两项canonical ASCII decimal字符串：
++
++- fraction_numerator_decimal：0或可带负号的非零整数，无+号/前导0/负0；
++- fraction_denominator_decimal：严格正，无符号/前导0。
++
++分子绝对值与分母各≤4096bit，gcd=1，零唯一0/1。decode先按长度/正则门，再转整数、核bit/gcd/零形式，并以encode逐字复核。返回typed graph和metadata都使用同一helper；没有浮点转换或JSON stringify代替精确数值。Structured/object NumPy scalar明确拒绝；原科学普通numeric scalar/NPY布局不变。
++
++## 资源边界与接口
++
++Store(root,seconds,raw_cap)原接口、root/bytes/capture_sequence/last_return_sha256不变，新增close和captures_retained。runner finally必须在meter.finish之后独立尝试close；close不重复fsync，因为每个已完成帧已经同步，关闭失败仍是finalization error。
++
++- cooperative原raw cap不变，最大3GiB；一个已开始的完整返回允许原64MiB−1帧上限的保全越界后拒绝下一计算；
++- 文件读上限为3GiB+64MiB+1MiB；post-cap administrative event有独立1MiB总reserve。该reserve不保证已超cap后还能写完整大索引；原outer PROCESS/counts/archive仍需独立保全；
++- capture begin/commit各≤1MiB；event begin≤8MiB以容纳真实complete_return_index，不能把完整约17000次调用索引限制为1MiB而必然失败；
++- 单帧≤64MiB−1；每图≤250000节点、全部原字记录≤2000000、captures≤32768、frames≤200000；
++- raw字节限制不是进程峰值内存保证。实际原进程AS/CPU/FSIZE/wall门保持由各profile runner施加。
++
++当前5模块无AST/import/资格/模型执行。实际第一次8组门通过后，根才能按各原科学合同授权运行；本片不启动它们。
+--- a/science/PROTOCOL.json
++++ b/science/PROTOCOL.json
+@@ -1,7 +1,7 @@
+ {
+-  "schema": "hepta.natural400.fullchain-protocol.v1",
++  "schema": "hepta.natural400.fullchain-protocol.v2",
+   "source_only_until_actual_publication": true,
+-  "scope": "Fixed synthetic N=2 continuous critic; no bank, target, hard quality, C0 or optimizer",
++  "scope": "Same fixed fullchain continuous-critic matrix, one new framed-retention attempt after retained v1 deadline failure",
+   "prior_core_commit": "2a18da7501255a163d350199de221ad0628bad2e",
+   "prior_composition_source_commit": "24635648e1e0159dff6485902199e8287e46d713",
+   "batch_size": 2,
+@@ -63,12 +63,14 @@
+     "readout_state"
+   ],
+   "storage_case_names": [
+-    "bytes_exact",
+-    "cross_capture_reuse",
+-    "mutable_refusal",
+-    "length_and_kind_refusal",
+-    "short_bytes_writes",
+-    "partial_and_fsync"
++    "typed_words_fraction_alias",
++    "cross_capture_fresh_reuse",
++    "fraction_canonical_refusals",
++    "logical_failure_prefix",
++    "frame_integrity_refusals",
++    "short_writes_single_sync",
++    "partial_write_and_fsync",
++    "acknowledgement_and_cap"
+   ],
+   "central_step": 0.0001220703125,
+   "second_step": 0.00006103515625,
+@@ -276,17 +278,17 @@
+     "offline_complete_tree_work_is_not_a_deployed_path_price": true
+   },
+   "retention": {
+-    "prior_profile": "885 v3 unchanged",
+-    "new_magic": "HN4PK01 followed by LF",
+-    "new_record_kind": {
+-      "bytes": 4
+-    },
+-    "byte_values": "Immutable exact bytes only; no stringify, clipping, reinterpretation or pickle",
+-    "scope": "Every original call request and completed return; q.step request words pinned by hashes to parent request/prior retained Step; each tick return durable before next tick",
+-    "readback": "Every pack payload hash; complete typed expansion of fixture, fixed bars, one VJP and all42 trees; no model replay",
+-    "partial_reverse": "Completed reverse calls have fixed16 ticks; unreturned reverse-tick prefix remains unknown",
+-    "failures": "Keep first full or partial prefix and original exception/count; no scientific retry or threshold change",
+-    "magic_hex": "484e34504b30310a"
++    "kind": "new shared single RETURNS.frames with canonical Fraction and immutable-byte records",
++    "old_885_v3_and_fullchain_v1_unchanged": true,
++    "complete_return_before_assert": true,
++    "q_step_request_hashes_in_call_intent": true,
++    "duplicate_call_returned_event_removed": true,
++    "no_cross_call_object_id_content_cache": true,
++    "attempted_returned_retained_separate": true,
++    "normal_reader_rejects_partial_or_failed_frame": true,
++    "partial_tail_preserved_for_failure_audit": true,
++    "math_inputs_call_order_and_qualification_source_unchanged": true,
++    "legacy_qualifier_pack_label_scope": "Legacy all_prefix_pack_records_sha_checked means all actual framed typed content records were verified; it does not claim old per-capture PACK files exist"
+   },
+   "resources": {
+     "work_seconds": 1200,
+@@ -315,9 +317,7 @@
+       ]
+     },
+     "recorder_raw_cap_bytes": 3221225472,
+-    "one_completed_pack_cooperative_overshoot_bound_bytes": 67108863,
+     "recorder_content_record_cap": 2000000,
+-    "one_pack_cap_bytes": 67108863,
+     "storage_fixture_raw_cap_bytes": 33554432,
+     "science_zip_cap_bytes": 4294967296,
+     "outer_zip_cap_bytes": 8589934592,
+@@ -326,7 +326,14 @@
+     "complete_science_source_cap_bytes": 1048576,
+     "archive_compression": "ZIP_STORED",
+     "clock_scope": "1200s includes all imports, new storage tests, all numerical calls and retained-return readback; child CPU and outer deadlines additionally bound finalization; never an instruction to wait",
+-    "reader_capture_cap": 32768
++    "reader_capture_cap": 32768,
++    "one_completed_frame_cooperative_overshoot_bound_bytes": 67108863,
++    "one_frame_cap_bytes": 67108863,
++    "event_metadata_cap_bytes": 8388608,
++    "capture_begin_commit_cap_bytes": 1048576,
++    "post_cap_administrative_event_reserve_bytes": 1048576,
++    "frame_count_cap": 200000,
++    "reader_total_file_cap_bytes": 3289382912
+   },
+   "thread_variables": [
+     "OMP_NUM_THREADS",
+@@ -335,7 +342,74 @@
+     "NUMEXPR_NUM_THREADS"
+   ],
+   "automatic_retry": false,
+-  "old_qualifications_replayed": 0,
+   "full_HIA_or_Rust_execution": false,
+-  "natural_quality_or_convergence_claim": false
++  "natural_quality_or_convergence_claim": false,
++  "old_input_head_composition_qualifications_replayed": 0,
++  "prior_execution_scope": {
++    "kind": "retained first v1 failure; this v2 is a fresh complete matrix, not resume",
++    "v1_source_manifest": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
++    "v1_executor_manifest": "c55a00ae6f4e0fd1bc41370b9e3e0255ffa824a2827b23487d3e418c139c1163",
++    "v1_packet_blob": "8d61cde4c105563d39897bcae45199c583d93ed0",
++    "source_of_current_counts": "Root's readback of the original terminal/PROCESS/ACTUAL_COUNTS/FAILURE and complete ZIP; this source preparation does not reexecute or independently reread those large originals.",
++    "original_terminal": "FAILED",
++    "original_process_wall_seconds": 1228.015563,
++    "original_process_cpu_user_seconds": 33.11706,
++    "original_process_cpu_system_seconds": 11.030996,
++    "completed_dynamic_trees": 18,
++    "completed_fd_comparisons": 8,
++    "completed_full_vjps": 1,
++    "returned_forward_batched_ticks": 5905,
++    "partial_dynamic_tree_ordinal": 19,
++    "refused_before_next_call": 1,
++    "logging_errors": 0,
++    "open_call_ids": 0,
++    "old_originals_unchanged": true,
++    "original_source_commit": "a4b754976fa7d8f4276ff056fd8f6892b8532d06",
++    "original_normal_job_id": "1a2b106c0e4-d253-2cf44",
++    "normal_operator_exit_code": 1,
++    "normal_operator_timed_out": false,
++    "child_exit_code": 1,
++    "child_wait_seconds": 1525.3965,
++    "child_killed_by_wait_deadline": false,
++    "original_files": {
++      "PROCESS.json": {
++        "bytes": 14201,
++        "sha256": "2d9cb7e049932549c9342fdab316e414b74cc2e26b246823ad730d7b2a5f2716"
++      },
++      "ACTUAL_COUNTS.json": {
++        "bytes": 5048,
++        "sha256": "8069659d07b51cd371abaa56d51071325fbc15911ac32cfd0dba11a59f0f745d"
++      },
++      "FAILURE.json": {
++        "bytes": 8460,
++        "sha256": "64b9dd3ec230fd369a61411d12fca72db045f9ef29711d5f94e5972610cbedd0"
++      }
++    },
++    "original_science_zip": {
++      "bytes": 735190524,
++      "sha256": "f9324518459e6fc28071651c3d143afa5e1542c4516e808de518ca16c5ffca91"
++    },
++    "original_outer_zip": {
++      "bytes": 1481658293,
++      "sha256": "02320872d774a523b1a7184e6bbffb13fca82a80b435707ca6290a4049180893",
++      "members": 60557,
++      "root_observed_all_SHA_and_CRC": true,
++      "preservation_passed": true
++    },
++    "original_outer_root": "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1"
++  },
++  "retention_format": {
++    "peer_packet_blob": "73c0fca9e803c12b3accc966d6fc679cd6ce7b8a",
++    "peer_manifest_sha256": "425bdb0c553a8849fd6bb48908cffcfc241517fd698bb62cecd169db3eb1f08f",
++    "scientific_source_files": [
++      "n4_fraction.py",
++      "n4_return_pack.py",
++      "n4_retention.py",
++      "n4_return_reader.py",
++      "n4_retention_cases.py"
++    ],
++    "magic": "HN4AF02\\n",
++    "normal_reader_rejects_incomplete_failed_tail": true,
++    "magic_hex": "484e34414630320a"
++  }
+ }
+--- /dev/null
++++ b/science/RETENTION_REVISION_ZH.md
+@@ -0,0 +1,25 @@
++# fullchain v2：完整矩阵不变，记录格式独立修订
++
++## 保留的首次失败
++
++v1 使用 source manifest 73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1、executor c55a00ae6f4e0fd1bc41370b9e3e0255ffa824a2827b23487d3e418c139c1163、原 packet 8d61cde4c105563d39897bcae45199c583d93ed0。其首次实际任务在 cooperative1200秒停止，不能记为矩阵通过。具体原文件/母档绑定见本版本 prior-execution 记录。
++
++root已取得的过程计数：18完整动态树、8对FD、1完整VJP、5905次前向batched q_step；第19棵为部分返回，下一step在实际调用前拒绝。PROCESS wall1228.015563s，CPU user33.11706+sys11.030996s，logging_errors0/open_call_ids0。这些历史开销独立保留，v2不能冲销它们，也不是从第19棵恢复。
++
++返回原件说明旧瓶颈是同步/元数据路径：已保存的某次 q_step 计算wall约0.000516s，而其capture约0.013807s，0新内容且pack仅8B仍有此开销；另一 composed_forward capture约0.011557s。这是两个已读原返回的范围，不是整个任务的性能分解或新计时试验。
++
++## 本次唯一修订
++
++1. Store/pack/reader/Fraction 采用独立共享 framed 格式。一个 RETURNS.frames 文件，typed原字内容+完整完成元数据+commit；一次完整fsync后读回当前帧并核hash才返回。内容复用每次重取实际bytes并哈希，不能用object id作为跨调用内容缓存。
++2. q_step 原tick_request与call_intent合为同一先行事件，保留参数、完整state与input原字hash和父rollout身份。实际函数调用顺序与参数不变。
++3. 完整return帧已携带实际returned meta，省去重复call_returned同步。requested/attempted/returned/failed/refused_before_call 五字段不变；新增独立 retained_by_role。返回后写帧失败仍已付计算，完整但未确认帧只能供失败审计。
++4. Meter.finish 与 Store.close 分别尝试、分别记录。close不是第二次重复fsync；任何失败都使 overall outcome FAILED。
++5. 新8组纯存储资格在科学矩阵前运行，记录实际费用；不借旧格式的6组成功来称新格式已资格。
++
++所有39 dynamic+3 static、17参数方向+body/driver第二h、19FD、9身份拒绝、1完整VJP、h/tol、full400/critic/fixture和数值 qualifier 的原字保持。work仍1200，CPU1470/1500、AS3GiB、child1560、outer1800、operator1920；不增加资源上限、不降矩阵。每个新科学调用及全部失败前缀仍保全。
++
++## 结果与兼容字段
++
++qualify_fullchain.py本体沿用原 v1 schema；外层新profile明确标识 framed-retention.v2，且公开结果去掉含混的old_qualification_replays，改为old_input_head_composition_qualifications_replayed=0。新的 complete-matrix attempt 与先前失败 scope同时记录。旧内部事件名all_prefix_pack_records_sha_checked只是兼容标签，在v2指全部真实frame typed records，并不声称磁盘仍有每capture旧PACK文件。
++
++reader逐原字验证所有已完成帧/record，正常读取遇partial/failed tail即拒绝；不得跳过失败尾补成成功。该格式的hash是普通原件完整性/provenance检查，不扩张成恶意代码或宿主攻击防护证明。0自然bank/target/codec/foundation/Rust/HIA。成功若发生也只是同一有限连续critic接口资格。
+--- a/science/RUN_FIRST_QUALIFICATION.md
++++ b/science/RUN_FIRST_QUALIFICATION.md
+@@ -1,4 +1,4 @@
+-# Fixed fullchain first qualification
++# Fixed fullchain framed-retention v2 qualification
+ 
+ This directory is source-only until the actual publication receipt binds every source and executor byte and the root authorizes one execution. Do not import numerical modules, run a storage fixture, or run the scientific child during static preparation.
+ 
+@@ -15,8 +15,8 @@
+   --commit ACTUAL_PUBLISHED_COMMIT
+   --executor-manifest ACTUAL_EXECUTOR_MANIFEST_SHA256
+   --publication ROOT/ROOT_ACTUAL_PUBLICATION.json
+-  --output ROOT/first_qualification_v1
+-stable key: natural400-fullchain-39-first-29c21622-v1
++  --output ROOT/first_qualification_v2
++stable key: natural400-fullchain-39-framed-first-29c21622-v2
+ CPU quota: 100 percent
+ MemoryMax: 4294967296 bytes
+ nice: 15
+@@ -30,18 +30,24 @@
+ ## Fixed sequence
+ 
+ 1. Source/publication/environment/disk admission before NumPy import.
+-2. Six new storage-only groups for immutable bytes, complete readback/reuse, strict refusal, short writes, partial writes and fsync failure.
++2. Eight new shared framed/Fraction storage groups. Keep every actual storage gate and its failure prefix; the old six groups do not qualify this new format.
+ 3. Reconstruct the four exact retained synthetic Memory results from the old25 return, with no codec call.
+ 4. Build the fixed parameter/direction arrays; 39 dynamic trees and one complete VJP; three additional static trees/one explicit initial; nine identity refusals.
+ 5. Preserve every actual request/return before corresponding assertions. Check actual counts and the complete retained typed trees; never rerun a model for readback.
+-6. Keep source/environment after-observations, final counts, actual errors, process costs and archive SHA/CRC. Success requires child exit0, complete same-source results, full archive preservation and actual operator terminal/log completeness.
++6. Keep source/environment after-observations, final counts, actual errors, process costs and archive SHA/CRC. Meter.finish and Store.close are attempted independently and either failure is fatal. Success requires child exit0, complete same-source results, full archive preservation and actual operator terminal/log completeness.
+ 
+-The fixed complete matrix is 17 unique directions, 19 FD comparisons, 39 dynamic trees, 3 static trees, 1 VJP, 3 static checks, 9 identity refusals and 6 storage groups. These are different units, not 39 training examples or a natural-quality experiment.
++The fixed complete matrix is 17 unique directions, 19 FD comparisons, 39 dynamic trees, 3 static trees, 1 VJP, 3 static checks, 9 identity refusals and 8 new storage groups. These are different units, not 39 training examples or a natural-quality experiment.
+ 
+ ## Resources and original bytes
+ 
+ Work budget1200s includes setup/storage/numerics/readback. CPU soft/hard1470/1500s leaves separate bounded finalization room; child wait1560s, outer deadline1800s, normal operator1920s. Limits are upper bounds, not artificial waits.
+ 
+-Primary returned-content recorder has3GiB cooperative raw cap; one completed pack can be retained before crossing by at most64MiB−1. One pack remains under64MiB and content count under2,000,000. Reader allows at most32,768 capture records. New storage fixtures have32MiB separate bound; the full science ZIP cap is4GiB and the complete outer ZIP cap8GiB. Both use ZIP_STORED and streaming SHA/CRC verification; no multi-GiB member is loaded whole for archiving. At least20GiB initially free is required. Old96/192MiB head-codec limits are not this profile.
++Primary returned-content recorder has3GiB cooperative raw cap; one completed frame can be retained before crossing by the fixed bounded-frame amount. One frame remains under64MiB and content count under2,000,000. Reader applies its frozen frame/capture/index bounds and rejects any incomplete or failed tail. New storage fixtures have32MiB separate bound; the full science ZIP cap is4GiB and the complete outer ZIP cap8GiB. Both use ZIP_STORED and streaming SHA/CRC verification; no multi-GiB member is loaded whole for archiving. At least20GiB initially free is required. Old96/192MiB head-codec limits are not this profile.
+ 
+ Raw partial files are retained even if an archive/size/time gate fails. A killed child has only its observed prefix; unknown unreturned work is not zero and no success is inferred from a plan. The full numerical process is synthetic and target-free; old code and every earlier first-run result remain unchanged.
++
++## Retained first attempt
++
++The v1 normal job 1a2b106c0e4-d253-2cf44 exited1 without operator timeout or wait-deadline kill. It completed18 dynamic trees/8FD/1VJP and5905 batched q_steps, with a partial19th tree. PROCESS wall1228.015563s and CPU33.11706+11.030996s remain paid history. Both complete ZIPs and original failure files are bound in V1_FAILURE_PROVENANCE.json.
++
++This v2 is a new complete-matrix attempt after a published retention revision, not a resume or an implicit retry. Original numeric qualifier, fixtures, critic, physics, thresholds and1200s budget are unchanged. Use a new owned root ending natural400-fullchain-29c21622-20261226-v2; never overwrite v1. No launch before root publishes these exact new bytes and explicitly authorizes this version.
+--- /dev/null
++++ b/science/SOURCE_CHANGE_MAP.json
+@@ -0,0 +1,63 @@
++{
++  "schema": "hepta.natural400.aggregate-retention.source-change.v2",
++  "base_packet": "8d61cde4c105563d39897bcae45199c583d93ed0",
++  "base_science_manifest": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
++  "changed_or_added_python": [
++    {
++      "path": "n4_fraction.py",
++      "before": null,
++      "after": {
++        "bytes": 1613,
++        "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
++      }
++    },
++    {
++      "path": "n4_return_pack.py",
++      "before": {
++        "bytes": 5588,
++        "sha256": "ae08a8c7cef6588941496f66835ae726832e67ea411df285c282abf608cf7463"
++      },
++      "after": {
++        "bytes": 17404,
++        "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++      }
++    },
++    {
++      "path": "n4_retention.py",
++      "before": {
++        "bytes": 8059,
++        "sha256": "24bdf52414828f3fed113e78527c555de75f78524093741c74b15e67cb921187"
++      },
++      "after": {
++        "bytes": 12140,
++        "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++      }
++    },
++    {
++      "path": "n4_return_reader.py",
++      "before": {
++        "bytes": 11208,
++        "sha256": "f57054a4c2aa1f073baa2e8a4377a2eee03d1a82e8621edafa191cd5e498b8e7"
++      },
++      "after": {
++        "bytes": 9391,
++        "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
++      }
++    },
++    {
++      "path": "n4_retention_cases.py",
++      "before": {
++        "bytes": 6627,
++        "sha256": "a681da329e1a900c60d5a7ce0c9a4265125263c7dc157fbdc0ccc64df1d84981"
++      },
++      "after": {
++        "bytes": 14033,
++        "sha256": "a18b53603740e3db6956df33b7e881cc570d6b056cd08c87041bd862eca426ad"
++      }
++    }
++  ],
++  "upstream_numerical_modules_modified": [],
++  "integration_meter_blob": "d76c5452d368c512bc47371ff945767ab2342ab4",
++  "actual_ast_compile": 0,
++  "actual_storage_or_model_execution": 0
++}
+--- a/science/SOURCE_MANIFEST.json
++++ b/science/SOURCE_MANIFEST.json
+@@ -1,125 +1,149 @@
+ {
+-  "schema": "hepta.natural400.fullchain-source.v1",
++  "schema": "hepta.natural400.fullchain-source.v2",
+   "files": {
+-    "natural400_common.py": {
+-      "bytes": 1156,
+-      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
++    "AGGREGATE_SOURCE_MANIFEST.json": {
++      "bytes": 1344,
++      "sha256": "425bdb0c553a8849fd6bb48908cffcfc241517fd698bb62cecd169db3eb1f08f"
+     },
+-    "natural400_input.py": {
+-      "bytes": 4190,
+-      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
++    "DERIVATIVES_AND_SCOPE_ZH.md": {
++      "bytes": 5474,
++      "sha256": "cdc3eb0cd65d71982cad267c1be580e90da03c8db74fce3bf9201d368a9539fe"
+     },
+-    "natural400_readout.py": {
+-      "bytes": 3691,
+-      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
++    "ENVIRONMENT_LOCK.json": {
++      "bytes": 1655,
++      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+     },
+-    "qvi_batch.py": {
+-      "bytes": 15187,
+-      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
++    "FORMAT_AND_SCOPE_ZH.md": {
++      "bytes": 7789,
++      "sha256": "c6bd636226604c598f7a71bf65ea61bb9414eb329ba790d601eb04910ffba19e"
+     },
+-    "natural400_heads.py": {
+-      "bytes": 4196,
+-      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
++    "PROTOCOL.json": {
++      "bytes": 11903,
++      "sha256": "a9da511938f778c1168f6c549b4b7c343df9b77ae0d7444ec21a07e280ee2abe"
+     },
+-    "natural400_media.py": {
+-      "bytes": 4464,
+-      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
++    "RETENTION_REVISION_ZH.md": {
++      "bytes": 3337,
++      "sha256": "6aa7124f6922923ba15eac3d034c2d3d3d1f291b05f33704e72523a951347ed4"
+     },
++    "RUN_FIRST_QUALIFICATION.md": {
++      "bytes": 5063,
++      "sha256": "0629c5315e371973dcd372687d95c2096e31537fb49cad572f8caa1c3b5b1a4a"
++    },
++    "SOURCE_CHANGE_MAP.json": {
++      "bytes": 1921,
++      "sha256": "47f30c262e8c14a1c76e025fead8d7eb9b1f7a35a2cb42de1df9791099d7cc0c"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 5645,
++      "sha256": "93affe2d1a0d2aad9ee9275cb80b8af16b508d412288c7856097ab87f4fb98a6"
++    },
++    "STORAGE_PLAN.json": {
++      "bytes": 2580,
++      "sha256": "7b36e999ca1e9d222d6a6189fbd425d20350a427c8d8563491125a82346c6fac"
++    },
++    "V1_FAILURE_PROVENANCE.json": {
++      "bytes": 2345,
++      "sha256": "5d0157247d346cb285c31576d699833f75c79ce8df9109af40622a6ff311d4e0"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
+     "memory_codec.py": {
+       "bytes": 5971,
+       "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+     },
+-    "neural_media_codecs.py": {
+-      "bytes": 7793,
+-      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
++    "n4_critic.py": {
++      "bytes": 3315,
++      "sha256": "8e139c0e79faabe389c7798edd7364ae3c8add0259ba33bbe8d3eabd160e1340"
+     },
+-    "natural400_kernel.py": {
+-      "bytes": 3442,
+-      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
++    "n4_fixtures.py": {
++      "bytes": 5319,
++      "sha256": "9322e658ecdfb6d8e7d2603761b9d572e08cc3d5f288f206da0043c396d58962"
+     },
+-    "natural400_core.py": {
+-      "bytes": 17327,
+-      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
++    "n4_fraction.py": {
++      "bytes": 1613,
++      "sha256": "8eb130654e92ad3012ccdb9572a9309fd3bbae7a99a70507e5f6a433fa137d76"
+     },
++    "n4_meter.py": {
++      "bytes": 7472,
++      "sha256": "664923016113d1c26f015944f2b34285da4dad76adaf8dacaa420a50d8e142a9"
++    },
++    "n4_retention.py": {
++      "bytes": 12140,
++      "sha256": "60b5286077a48423911509bfcd794163d6af18446bebdc8bf879cf1a939f123c"
++    },
++    "n4_retention_cases.py": {
++      "bytes": 14033,
++      "sha256": "a18b53603740e3db6956df33b7e881cc570d6b056cd08c87041bd862eca426ad"
++    },
++    "n4_return_pack.py": {
++      "bytes": 17404,
++      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++    },
++    "n4_return_reader.py": {
++      "bytes": 9391,
++      "sha256": "579744e745e5f47e319bd9bf42c03d38393c9267074f25cbb9b175ff14c49426"
++    },
+     "natural400_adjoint.py": {
+       "bytes": 4427,
+       "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
+     },
++    "natural400_common.py": {
++      "bytes": 1156,
++      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
++    },
+     "natural400_composed.py": {
+       "bytes": 3816,
+       "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
+     },
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    "natural400_core.py": {
++      "bytes": 17327,
++      "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+     },
++    "natural400_heads.py": {
++      "bytes": 4196,
++      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
++    },
+     "natural400_identity.py": {
+       "bytes": 2837,
+       "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+     },
+-    "ENVIRONMENT_LOCK.json": {
+-      "bytes": 1655,
+-      "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+-    },
+-    "n4_retention.py": {
+-      "bytes": 8059,
+-      "sha256": "24bdf52414828f3fed113e78527c555de75f78524093741c74b15e67cb921187"
+-    },
+-    "n4_return_pack.py": {
+-      "bytes": 5588,
+-      "sha256": "ae08a8c7cef6588941496f66835ae726832e67ea411df285c282abf608cf7463"
+-    },
+-    "n4_return_reader.py": {
+-      "bytes": 11208,
+-      "sha256": "f57054a4c2aa1f073baa2e8a4377a2eee03d1a82e8621edafa191cd5e498b8e7"
+-    },
+-    "n4_retention_cases.py": {
+-      "bytes": 6627,
+-      "sha256": "a681da329e1a900c60d5a7ce0c9a4265125263c7dc157fbdc0ccc64df1d84981"
+-    },
+-    "n4_meter.py": {
+-      "bytes": 7232,
+-      "sha256": "ba20ceb8b27926e7947a3c5337bcab2def1c8c8b8035cb5f28ed09ee295f7506"
+-    },
+-    "n4_fixtures.py": {
+-      "bytes": 5319,
+-      "sha256": "9322e658ecdfb6d8e7d2603761b9d572e08cc3d5f288f206da0043c396d58962"
++    "natural400_input.py": {
++      "bytes": 4190,
++      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+     },
+-    "n4_critic.py": {
+-      "bytes": 3315,
+-      "sha256": "8e139c0e79faabe389c7798edd7364ae3c8add0259ba33bbe8d3eabd160e1340"
++    "natural400_kernel.py": {
++      "bytes": 3442,
++      "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+     },
+-    "qualify_fullchain.py": {
+-      "bytes": 15737,
+-      "sha256": "437882f1ad0d81102c65ec60f537bdf342f6109d591fd8abeab7d51b849be72b"
++    "natural400_media.py": {
++      "bytes": 4464,
++      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+     },
+-    "outer_support.py": {
+-      "bytes": 4986,
+-      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
++    "natural400_readout.py": {
++      "bytes": 3691,
++      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+     },
+     "natural400_runtime.py": {
+       "bytes": 7450,
+       "sha256": "860a2b52090331176e5c2ee049f3ea592a870c0458c6002eb22eff4dc0a1f328"
+     },
+-    "run_first_qualification.py": {
+-      "bytes": 10894,
+-      "sha256": "0b0cc43d27c6fa7babef8e7f864400fb042ae1c4fb3f42b3ee235fd1db0fe17e"
+-    },
+-    "PROTOCOL.json": {
+-      "bytes": 8706,
+-      "sha256": "27f847e2952fbd1b9ccef7542a58acc12fed61e171369e756fcee2fd7a083a18"
++    "neural_media_codecs.py": {
++      "bytes": 7793,
++      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+     },
+-    "SOURCE_PROVENANCE.json": {
+-      "bytes": 4893,
+-      "sha256": "6c4a7db2faa8eea15f9a42ae2547ed729e2b4638f3717d9d6db6a15277e72abd"
++    "outer_support.py": {
++      "bytes": 4986,
++      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+-    "DERIVATIVES_AND_SCOPE_ZH.md": {
+-      "bytes": 5474,
+-      "sha256": "cdc3eb0cd65d71982cad267c1be580e90da03c8db74fce3bf9201d368a9539fe"
++    "qualify_fullchain.py": {
++      "bytes": 15737,
++      "sha256": "437882f1ad0d81102c65ec60f537bdf342f6109d591fd8abeab7d51b849be72b"
+     },
+-    "RUN_FIRST_QUALIFICATION.md": {
+-      "bytes": 4098,
+-      "sha256": "d04818e8b92aa75209e53a4518f6fc0e9d38067cfb4fb864f1a099555b1ef6db"
++    "qvi_batch.py": {
++      "bytes": 15187,
++      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+     },
+     "retained_memory_0.json": {
+       "bytes": 544,
+@@ -136,6 +160,10 @@
+     "retained_memory_3.json": {
+       "bytes": 94540,
+       "sha256": "806c9fdef12b839c923dc33e775dd82889c13fddc788cc745f3a08635ac57365"
++    },
++    "run_first_qualification.py": {
++      "bytes": 11652,
++      "sha256": "7ac03b166a5d69fc40bf7bf583cff8e1cfcbbf37b03a84b0539f227acb808d23"
+     }
+   }
+ }
+--- a/science/SOURCE_PROVENANCE.json
++++ b/science/SOURCE_PROVENANCE.json
+@@ -1,127 +1,136 @@
+ {
+-  "schema": "hepta.natural400.fullchain-source-provenance.v1",
+-  "scope": "Static exact dependency assembly; not a new qualification",
+-  "core": {
+-    "commit": "2a18da7501255a163d350199de221ad0628bad2e",
+-    "packet": "f7f2a0ffc2200f95d6ef98be2c5118af09bf9b99",
+-    "files": {
+-      "natural400_kernel.py": {
+-        "bytes": 3442,
+-        "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
+-      },
+-      "natural400_core.py": {
+-        "bytes": 17327,
+-        "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
++  "schema": "hepta.natural400.fullchain-source-provenance.v2",
++  "previous_v1_provenance": {
++    "schema": "hepta.natural400.fullchain-source-provenance.v1",
++    "scope": "Static exact dependency assembly; not a new qualification",
++    "core": {
++      "commit": "2a18da7501255a163d350199de221ad0628bad2e",
++      "packet": "f7f2a0ffc2200f95d6ef98be2c5118af09bf9b99",
++      "files": {
++        "natural400_kernel.py": {
++          "bytes": 3442,
++          "sha256": "f7171cf4b9306847ef5e479db904d18680c2fc1b74594a621b8ef496ed167422"
++        },
++        "natural400_core.py": {
++          "bytes": 17327,
++          "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
++        },
++        "natural400_adjoint.py": {
++          "bytes": 4427,
++          "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
++        },
++        "natural400_composed.py": {
++          "bytes": 3816,
++          "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
++        }
++      }
++    },
++    "composition_source_commit": "24635648e1e0159dff6485902199e8287e46d713",
++    "original_interface_commit": "7ac7f695e072f3b4f7a583205084f8b453cefdfd",
++    "original_heads_commit": "3b45bf90097e085fb57a4da39b944f645a5caf13",
++    "old_885_source_commit": "d8fcb268b3808063ef5a65f6ea039cef2dcfe999",
++    "old_885_packet": "4bd0bfe67c7838da13bb0dbf1cb83dc41e93fa45",
++    "retained_packet": {
++      "actual_codec_calls": 0,
++      "actual_model_calls": 0,
++      "actual_qualifications": 0,
++      "derived_files": {
++        "retained_memory_0.json": {
++          "bytes": 544,
++          "sha256": "ee07ccc8fbd5bd5a1e8ce1af8fd3478eee4ec3277b36216749de5d7dfb9c8fb6"
++        },
++        "retained_memory_1.json": {
++          "bytes": 19745,
++          "sha256": "81ea842768c6d9cc41c8af80670788c57dbf30e346cb31984b45b250aab512cf"
++        },
++        "retained_memory_2.json": {
++          "bytes": 150503,
++          "sha256": "ae5501605578cdb1b62f964f883fa37fa8953c9c6a07cb42149947d807f36aa9"
++        },
++        "retained_memory_3.json": {
++          "bytes": 94540,
++          "sha256": "806c9fdef12b839c923dc33e775dd82889c13fddc788cc745f3a08635ac57365"
++        }
+       },
+-      "natural400_adjoint.py": {
+-        "bytes": 4427,
+-        "sha256": "281c9bd295b0d010523c01c0b0c927263ad5ca50cbe2315fe6c98edd957af7df"
++      "operation": "Exact structured metadata and raw byte copy; no source imports, codecs, model or numerical evaluation",
++      "original_raw_bindings": [
++        {
++          "bytes": 11,
++          "path": "words_d7ed8d1a7ffd73f467e3e05c691828cf18b71ded2a6d759d74a32c394c5b081f.bin",
++          "sha256": "d7ed8d1a7ffd73f467e3e05c691828cf18b71ded2a6d759d74a32c394c5b081f"
++        },
++        {
++          "bytes": 3172,
++          "path": "words_d2273d9248292c8db47ec49d6a75ad78494983284f33833ba1d6b8224323a2dc.bin",
++          "sha256": "d2273d9248292c8db47ec49d6a75ad78494983284f33833ba1d6b8224323a2dc"
++        },
++        {
++          "bytes": 32044,
++          "path": "words_da4b413b68dc783ce1622f7ca6c7a64f2a4fc28e461a4d8f0f19cbb7f45e57a2.bin",
++          "sha256": "da4b413b68dc783ce1622f7ca6c7a64f2a4fc28e461a4d8f0f19cbb7f45e57a2"
++        },
++        {
++          "bytes": 12616,
++          "path": "words_ca96aa4ca6713e441f194fa80cce1326bb7a91b6ac1e5ba511deba9100567fe4.bin",
++          "sha256": "ca96aa4ca6713e441f194fa80cce1326bb7a91b6ac1e5ba511deba9100567fe4"
++        }
++      ],
++      "original_source_commit": "3b45bf90097e085fb57a4da39b944f645a5caf13",
++      "packet_identity": "7a0dcb1093a1a62164d0fef97666a3e079a7412bcc4f856825837913e223f88c",
++      "schema": "hepta.natural400.retained-input-source-preparation.v1",
++      "source_case": "admit_observed_packet",
++      "source_event": {
++        "bytes": 1724,
++        "sha256": "d4d8faeb48db488f22e876c6834b01ba6a2ef6776c39b8422c9ef3ad98e6e73a"
+       },
+-      "natural400_composed.py": {
+-        "bytes": 3816,
+-        "sha256": "c34dcd70e6db689f1ed36e57e634efb1a1693dc04e7efcf9d330ac1e9eaaf4d1"
++      "source_snapshot": {
++        "bytes": 619950,
++        "sha256": "58cc5b4735f0d52f48ba6e854a1bb2c68fc84ea8adc43f4f4bc71a2d1097ca0b"
+       }
+-    }
+-  },
+-  "composition_source_commit": "24635648e1e0159dff6485902199e8287e46d713",
+-  "original_interface_commit": "7ac7f695e072f3b4f7a583205084f8b453cefdfd",
+-  "original_heads_commit": "3b45bf90097e085fb57a4da39b944f645a5caf13",
+-  "old_885_source_commit": "d8fcb268b3808063ef5a65f6ea039cef2dcfe999",
+-  "old_885_packet": "4bd0bfe67c7838da13bb0dbf1cb83dc41e93fa45",
+-  "retained_packet": {
+-    "actual_codec_calls": 0,
+-    "actual_model_calls": 0,
+-    "actual_qualifications": 0,
+-    "derived_files": {
+-      "retained_memory_0.json": {
+-        "bytes": 544,
+-        "sha256": "ee07ccc8fbd5bd5a1e8ce1af8fd3478eee4ec3277b36216749de5d7dfb9c8fb6"
++    },
++    "new_source_only": true,
++    "actual_new_numerical_runs": 0,
++    "prior_arrays_are_not_rederived": true,
++    "old_media_serialization_or_decode_replayed": false,
++    "unchanged_module_hashes": {
++      "natural400_common.py": {
++        "bytes": 1156,
++        "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+       },
+-      "retained_memory_1.json": {
+-        "bytes": 19745,
+-        "sha256": "81ea842768c6d9cc41c8af80670788c57dbf30e346cb31984b45b250aab512cf"
++      "natural400_input.py": {
++        "bytes": 4190,
++        "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+       },
+-      "retained_memory_2.json": {
+-        "bytes": 150503,
+-        "sha256": "ae5501605578cdb1b62f964f883fa37fa8953c9c6a07cb42149947d807f36aa9"
++      "natural400_readout.py": {
++        "bytes": 3691,
++        "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+       },
+-      "retained_memory_3.json": {
+-        "bytes": 94540,
+-        "sha256": "806c9fdef12b839c923dc33e775dd82889c13fddc788cc745f3a08635ac57365"
+-      }
+-    },
+-    "operation": "Exact structured metadata and raw byte copy; no source imports, codecs, model or numerical evaluation",
+-    "original_raw_bindings": [
+-      {
+-        "bytes": 11,
+-        "path": "words_d7ed8d1a7ffd73f467e3e05c691828cf18b71ded2a6d759d74a32c394c5b081f.bin",
+-        "sha256": "d7ed8d1a7ffd73f467e3e05c691828cf18b71ded2a6d759d74a32c394c5b081f"
++      "qvi_batch.py": {
++        "bytes": 15187,
++        "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+       },
+-      {
+-        "bytes": 3172,
+-        "path": "words_d2273d9248292c8db47ec49d6a75ad78494983284f33833ba1d6b8224323a2dc.bin",
+-        "sha256": "d2273d9248292c8db47ec49d6a75ad78494983284f33833ba1d6b8224323a2dc"
++      "natural400_heads.py": {
++        "bytes": 4196,
++        "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+       },
+-      {
+-        "bytes": 32044,
+-        "path": "words_da4b413b68dc783ce1622f7ca6c7a64f2a4fc28e461a4d8f0f19cbb7f45e57a2.bin",
+-        "sha256": "da4b413b68dc783ce1622f7ca6c7a64f2a4fc28e461a4d8f0f19cbb7f45e57a2"
++      "natural400_media.py": {
++        "bytes": 4464,
++        "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+       },
+-      {
+-        "bytes": 12616,
+-        "path": "words_ca96aa4ca6713e441f194fa80cce1326bb7a91b6ac1e5ba511deba9100567fe4.bin",
+-        "sha256": "ca96aa4ca6713e441f194fa80cce1326bb7a91b6ac1e5ba511deba9100567fe4"
++      "memory_codec.py": {
++        "bytes": 5971,
++        "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
++      },
++      "neural_media_codecs.py": {
++        "bytes": 7793,
++        "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+       }
+-    ],
+-    "original_source_commit": "3b45bf90097e085fb57a4da39b944f645a5caf13",
+-    "packet_identity": "7a0dcb1093a1a62164d0fef97666a3e079a7412bcc4f856825837913e223f88c",
+-    "schema": "hepta.natural400.retained-input-source-preparation.v1",
+-    "source_case": "admit_observed_packet",
+-    "source_event": {
+-      "bytes": 1724,
+-      "sha256": "d4d8faeb48db488f22e876c6834b01ba6a2ef6776c39b8422c9ef3ad98e6e73a"
+-    },
+-    "source_snapshot": {
+-      "bytes": 619950,
+-      "sha256": "58cc5b4735f0d52f48ba6e854a1bb2c68fc84ea8adc43f4f4bc71a2d1097ca0b"
+     }
+   },
+-  "new_source_only": true,
+-  "actual_new_numerical_runs": 0,
+-  "prior_arrays_are_not_rederived": true,
+-  "old_media_serialization_or_decode_replayed": false,
+-  "unchanged_module_hashes": {
+-    "natural400_common.py": {
+-      "bytes": 1156,
+-      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+-    },
+-    "natural400_input.py": {
+-      "bytes": 4190,
+-      "sha256": "ced51b28683a7510bbb725cb944d7845c04cd1e3abe2d4807762acf5bb848cff"
+-    },
+-    "natural400_readout.py": {
+-      "bytes": 3691,
+-      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+-    },
+-    "qvi_batch.py": {
+-      "bytes": 15187,
+-      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+-    },
+-    "natural400_heads.py": {
+-      "bytes": 4196,
+-      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+-    },
+-    "natural400_media.py": {
+-      "bytes": 4464,
+-      "sha256": "6502f99ab3550cf5741b5cce79f2a2ea2744d27285554356bc39fec592a0a8fe"
+-    },
+-    "memory_codec.py": {
+-      "bytes": 5971,
+-      "sha256": "179c91f3ebc4d64deaa11659b01780238ab3d01087a3a339fae5cb3de2d93ca3"
+-    },
+-    "neural_media_codecs.py": {
+-      "bytes": 7793,
+-      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+-    }
+-  }
++  "previous_source_manifest_sha256": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
++  "numeric_qualifier_sha256": "437882f1ad0d81102c65ec60f537bdf342f6109d591fd8abeab7d51b849be72b",
++  "numeric_source_unchanged": true,
++  "shared_storage_packet_blob": "73c0fca9e803c12b3accc966d6fc679cd6ce7b8a",
++  "shared_meter_blob": "d76c5452d368c512bc47371ff945767ab2342ab4",
++  "source_only": true
+ }
+--- /dev/null
++++ b/science/STORAGE_PLAN.json
+@@ -0,0 +1,50 @@
++{
++  "schema": "hepta.natural400.aggregate-retention-plan.v2",
++  "status": "SOURCE_ONLY_UNEXECUTED",
++  "case_groups": 8,
++  "case_names": [
++    "typed_words_fraction_alias",
++    "cross_capture_fresh_reuse",
++    "fraction_canonical_refusals",
++    "logical_failure_prefix",
++    "frame_integrity_refusals",
++    "short_writes_single_sync",
++    "partial_write_and_fsync",
++    "acknowledgement_and_cap"
++  ],
++  "cases": {
++    "typed_words_fraction_alias": "Full immutable bytes/NPY including signed zero, infinity and NaN payload; dataclass, tuple-key-compatible graph, exact large Fraction, alias/cycle; Fraction event",
++    "cross_capture_fresh_reuse": "Same complete value gives zero new content but keeps new full return frame; mutating the same ndarray object produces new content and leaves prior words intact",
++    "fraction_canonical_refusals": "16 fixed encode/decode refusals: spelling/domain/gcd/zero/type/subclass/4096-bit boundary",
++    "logical_failure_prefix": "One written original bytes record then unsupported bytearray; failed frame and returned-call marker survive, normal readback rejects",
++    "frame_integrity_refusals": "8 fixed readback refusals: partial tail, unknown frame kind, begin hash, declared length, previous chain, bytes length, typed kind, future content reference",
++    "short_writes_single_sync": "Actual controlled short write loop; exact readback and exactly one frame fsync after initial header",
++    "partial_write_and_fsync": "Original partial bytes and full unacknowledged fsync-failed frame survive; no successful retained count, regular readback rejects",
++    "acknowledgement_and_cap": "Complete original returned value remains after post-retention cap refusal; next operation forbidden, caller acknowledgement stays distinct"
++  },
++  "scientific_counts_changed": false,
++  "unchanged_fullchain": {
++    "dynamic_trees": 39,
++    "static_trees": 3,
++    "fd_comparisons": 19,
++    "work_seconds": 1200
++  },
++  "actual_executions": {
++    "ast_compile": 0,
++    "storage_qualification": 0,
++    "model": 0,
++    "codec": 0,
++    "qp": 0,
++    "old_arrays": 0
++  },
++  "integration": "Same exact five module bytes for both fullchain v2 and 47-group new profile; root freezes each complete closure before execution",
++  "meter_packet": "d76c5452d368c512bc47371ff945767ab2342ab4",
++  "normal_success_requires": [
++    "actual outer exit0",
++    "complete archive/manifests",
++    "inner PROCESS and no failures/finalization errors",
++    "all fixed storage groups passed",
++    "all profile actual numerical gates and counts passed"
++  ],
++  "automatic_retry": false
++}
+--- /dev/null
++++ b/science/V1_FAILURE_PROVENANCE.json
+@@ -0,0 +1,55 @@
++{
++  "schema": "hepta.natural400.fullchain-retained-first-failure.v1",
++  "source_only_new_revision": true,
++  "kind": "retained first v1 failure; this v2 is a fresh complete matrix, not resume",
++  "v1_source_manifest": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
++  "v1_executor_manifest": "c55a00ae6f4e0fd1bc41370b9e3e0255ffa824a2827b23487d3e418c139c1163",
++  "v1_packet_blob": "8d61cde4c105563d39897bcae45199c583d93ed0",
++  "source_of_current_counts": "Root's readback of the original terminal/PROCESS/ACTUAL_COUNTS/FAILURE and complete ZIP; this source preparation does not reexecute or independently reread those large originals.",
++  "original_terminal": "FAILED",
++  "original_process_wall_seconds": 1228.015563,
++  "original_process_cpu_user_seconds": 33.11706,
++  "original_process_cpu_system_seconds": 11.030996,
++  "completed_dynamic_trees": 18,
++  "completed_fd_comparisons": 8,
++  "completed_full_vjps": 1,
++  "returned_forward_batched_ticks": 5905,
++  "partial_dynamic_tree_ordinal": 19,
++  "refused_before_next_call": 1,
++  "logging_errors": 0,
++  "open_call_ids": 0,
++  "old_originals_unchanged": true,
++  "original_source_commit": "a4b754976fa7d8f4276ff056fd8f6892b8532d06",
++  "original_normal_job_id": "1a2b106c0e4-d253-2cf44",
++  "normal_operator_exit_code": 1,
++  "normal_operator_timed_out": false,
++  "child_exit_code": 1,
++  "child_wait_seconds": 1525.3965,
++  "child_killed_by_wait_deadline": false,
++  "original_files": {
++    "PROCESS.json": {
++      "bytes": 14201,
++      "sha256": "2d9cb7e049932549c9342fdab316e414b74cc2e26b246823ad730d7b2a5f2716"
++    },
++    "ACTUAL_COUNTS.json": {
++      "bytes": 5048,
++      "sha256": "8069659d07b51cd371abaa56d51071325fbc15911ac32cfd0dba11a59f0f745d"
++    },
++    "FAILURE.json": {
++      "bytes": 8460,
++      "sha256": "64b9dd3ec230fd369a61411d12fca72db045f9ef29711d5f94e5972610cbedd0"
++    }
++  },
++  "original_science_zip": {
++    "bytes": 735190524,
++    "sha256": "f9324518459e6fc28071651c3d143afa5e1542c4516e808de518ca16c5ffca91"
++  },
++  "original_outer_zip": {
++    "bytes": 1481658293,
++    "sha256": "02320872d774a523b1a7184e6bbffb13fca82a80b435707ca6290a4049180893",
++    "members": 60557,
++    "root_observed_all_SHA_and_CRC": true,
++    "preservation_passed": true
++  },
++  "original_outer_root": "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1"
++}
+--- /dev/null
++++ b/science/n4_fraction.py
+@@ -0,0 +1,37 @@
++"""Canonical exact Fraction words for the independent aggregate profile."""
++from fractions import Fraction
++import math
++import re
++
++BITS = 4096
++NUM = re.compile(r"(?:0|-?[1-9][0-9]*)\Z")
++DEN = re.compile(r"[1-9][0-9]*\Z")
++FIELDS = {"fraction_numerator_decimal", "fraction_denominator_decimal"}
++
++
++def encode(value):
++    if type(value) is not Fraction:
++        raise TypeError("Only exact Fraction values, not subclasses")
++    n, d = value.numerator, value.denominator
++    if (d <= 0 or abs(n).bit_length() > BITS or d.bit_length() > BITS
++            or math.gcd(n, d) != 1 or (n == 0 and d != 1)):
++        raise ValueError("Fraction domain, bit bound or canonical form differs")
++    return {"fraction_numerator_decimal": str(n),
++            "fraction_denominator_decimal": str(d)}
++
++
++def decode(words):
++    if type(words) is not dict or set(words) != FIELDS:
++        raise ValueError("Complete exact Fraction words required")
++    ns, ds = words["fraction_numerator_decimal"], words["fraction_denominator_decimal"]
++    if (type(ns) is not str or type(ds) is not str or len(ns) > 1235 or len(ds) > 1234
++            or NUM.fullmatch(ns) is None or DEN.fullmatch(ds) is None):
++        raise ValueError("Canonical bounded decimal integers required")
++    n, d = int(ns), int(ds)
++    if (abs(n).bit_length() > BITS or d.bit_length() > BITS
++            or math.gcd(n, d) != 1 or (n == 0 and d != 1)):
++        raise ValueError("Fraction canonical or 4096-bit bound differs")
++    result = Fraction(n, d)
++    if encode(result) != words:
++        raise ValueError("Fraction words changed during reconstruction")
++    return result
+--- a/science/n4_meter.py
++++ b/science/n4_meter.py
+@@ -1,4 +1,4 @@
+-"""Actual call ledger and complete returned prefixes; no numerical kernel replacement."""
++"""Framed actual-call ledger; frozen numerical kernels and their call sequence are unchanged."""
+ import hashlib
+ import time
+ from contextlib import AbstractContextManager
+@@ -10,12 +10,14 @@
+     def __init__(self,store):
+         self.store=store;self.phase="setup";self.case="setup"
+         self.calls={};self.ops={};self.logging_errors=[]
+-        self.serial=0;self.stack=[];self.completed={}
++        self.serial=0;self.stack=[];self.completed={};self.retained_by_role={}
+     def record(self):
+         return {"calls":{k:dict(v) for k,v in sorted(self.calls.items())},
+             "arithmetic":dict(sorted(self.ops.items())),
+             "logging_errors":[dict(x) for x in self.logging_errors],
+-            "last_call_id":self.serial,"open_call_ids":list(self.stack)}
++            "last_call_id":self.serial,"open_call_ids":list(self.stack),
++            "retained_by_role":dict(sorted(self.retained_by_role.items())),
++            "retained_count_semantics":"Capture returned successfully; a failure may leave an unacknowledged complete frame."}
+     def arithmetic(self,name):
+         if name.endswith("_attempted"):self.store.gate()
+         self.ops[name]=self.ops.get(name,0)+1
+@@ -45,12 +47,12 @@
+                     "c_order_sha256":hashlib.sha256(a.tobytes(order="C")).hexdigest()}
+             bound={"parameters":words(args[0]),"state":[words(a) for a in args[1].arrays()],
+                    "inputs":words(args[2]),"parent_rollout_call":meta["parent"]}
+-            self.store.event("tick_request",{**meta,"words":bound})
+             request=None
+         else:
+             self.store.capture(request,{"args":args,"kwargs":kwargs},
+                                completed_call={**meta,"role":"before_actual_call"})
+-        self.store.event("call_intent",{**meta,"request":request,"counts":self.record()})
++        self.store.event("call_intent",{**meta,"request":request,"counts":self.record(),
++            **({"tick_request_words":bound} if label=="q_step" else {})})
+         counter["attempted"]+=1;self.stack.append(call_id)
+         start=time.monotonic()
+         try:value=function(*args,**kwargs)
+@@ -69,7 +71,7 @@
+             try:
+                 self.store.capture(name,value,completed_call=returned)
+                 self.completed[call_id]={"capture":name,"operation":label,"phase":self.phase,"case":self.case}
+-                self.store.event("call_returned",{**returned,"capture":name})
++                self.retained_by_role[key]=self.retained_by_role.get(key,0)+1
+             except BaseException as logging:
+                 self.logging_errors.append({"stage":"returned_value",**error_row(logging)})
+                 raise
+--- a/science/n4_retention.py
++++ b/science/n4_retention.py
+@@ -1,82 +1,138 @@
+-"""Create-only returned-object retention; failures never become successful rows."""
++"""Aggregate append retention: complete original words before caller assertions."""
+ from dataclasses import fields, is_dataclass
++from fractions import Fraction
+ import hashlib
+ import io
+-import json
+-import math
+ import os
+-import struct
+ from pathlib import Path
++import struct
+ import time
+ from types import ModuleType
+-from n4_return_pack import MAX_RECORDS, PackWriter, admit_name, compact, content_key
+ import numpy as np
++import n4_fraction
++from n4_return_pack import (
++    CAPTURE, EVENT, FILE, MAX_CAPTURES, MAX_RECORDS, MAX_TOTAL_RECORDS,
++    FrameLog, admit_name, compact, content_key)
+ 
++TAIL_EVENT_RESERVE = 1 << 20
++
++
+ def write_complete(path, raw):
+     path = Path(path)
+     path.parent.mkdir(parents=True, exist_ok=True)
+     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++    failure = None
+     try:
+         view = memoryview(raw)
+         while view:
+             n = os.write(fd, view)
+-            if n <= 0:
+-                raise OSError("Non-progressing write")
++            if type(n) is not int or not 0 < n <= len(view):
++                raise OSError("Non-progressing or invalid metadata write")
+             view = view[n:]
+         os.fsync(fd)
++    except BaseException as error:
++        failure = error
+     finally:
+-        os.close(fd)
++        try: os.close(fd)
++        except BaseException as error:
++            if failure is None: failure = error
++    if failure is not None:
++        raise failure
+     if path.read_bytes() != raw:
+-        raise OSError("Returned bytes failed readback")
++        raise OSError("Metadata bytes failed readback")
+ 
++
+ def encoded(value):
+-    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2,
+-                       allow_nan=False) + "\n").encode("utf-8")
++    return compact(value)
+ 
++
+ class Store:
+     def __init__(self, root, *, seconds=90.0, raw_cap=256 << 20):
++        if type(raw_cap) is not int or not 1 <= raw_cap <= 3 << 30:
++            raise ValueError("Declared raw cap must be between one byte and 3 GiB")
++        if type(seconds) not in (int, float) or not 0 < seconds <= 3600:
++            raise ValueError("Positive bounded cooperative seconds required")
+         self.root = Path(root)
+         self.root.mkdir(parents=True, exist_ok=False)
+         self.deadline = time.monotonic() + seconds
+         self.cap = raw_cap
+-        self.bytes = 0
+-        self.sequence = 0
+-        self.capture_sequence = 0
++        self.sequence = self.capture_sequence = self.captures_retained = 0
+         self.records = {}
++        self.names = set()
+         self.last_return_sha256 = None
++        self.failed = False
++        self.failure_retention_errors = []
++        self.writer = FrameLog(self.root / FILE)
++        self.bytes = self.writer.written
++        self.tail_event_bytes = 0
+ 
++    def _refresh(self):
++        self.bytes = max(self.writer.written, (self.root / FILE).stat().st_size)
++
+     def gate(self):
+-        if time.monotonic() >= self.deadline or self.bytes >= self.cap:
+-            raise RuntimeError("Cooperative boundary reached before next operation")
++        if (self.failed or self.writer.poisoned or self.writer.closed
++                or time.monotonic() >= self.deadline or self.bytes >= self.cap):
++            raise RuntimeError("Cooperative or failed-storage boundary before next operation")
+ 
++    def _failure(self, stage, name, completed_call, error):
++        self.failed = True
++        try: self._refresh()
++        except BaseException as secondary:
++            self.failure_retention_errors.append({"stage": "size", "error": repr(secondary)})
++        row = {"schema": "hepta.natural400.aggregate-storage-failure.v2",
++               "stage": stage, "name": name, "capture_sequence": self.capture_sequence,
++               "computation_returned": completed_call,
++               "capture_retained_acknowledged": self.captures_retained,
++               "error": {"type": type(error).__name__, "message": str(error)},
++               "frame_poisoned": self.writer.poisoned, "physical_bytes_observed": self.bytes,
++               "last_return_sha256": self.last_return_sha256,
++               "frame_fsync_attempted": self.writer.sync_attempts,
++               "frame_fsync_returned": self.writer.sync_returned,
++               "acknowledged_frames": self.writer.frames_acknowledged}
++        try:
++            path = self.root / "STORAGE_FAILURE.json"
++            if not path.exists():
++                write_complete(path, compact(row))
++        except BaseException as secondary:
++            self.failure_retention_errors.append({"stage": "failure_marker", "error": repr(secondary)})
++
+     def event(self, tag, data):
++        if type(tag) is not str or not tag or len(tag) > 256:
++            raise ValueError("Bounded event tag required")
+         self.sequence += 1
+-        raw = encoded({"sequence": self.sequence, "tag": tag, "data": data})
+-        write_complete(self.root / "events" / f"{self.sequence:07d}.json", raw)
+-        self.bytes += len(raw)
++        begin = {"event_sequence": self.sequence, "tag": tag, "data": data}
++        estimate = len(compact(begin)) + 4096
++        if self.bytes >= self.cap and self.tail_event_bytes + estimate > TAIL_EVENT_RESERVE:
++            raise RuntimeError("Post-cap event reserve exhausted")
++        before = self.writer.written
++        try:
++            self.writer.begin(EVENT, begin)
++            self.writer.finish({"schema": "hepta.natural400.event-commit.v2",
++                                "status": "complete", "event_sequence": self.sequence})
++        except BaseException as error:
++            self._failure("event", tag, None, error)
++            raise
++        finally:
++            self._refresh()
++        if self.bytes > self.cap:
++            self.tail_event_bytes += self.bytes - max(before, self.cap)
++            if before < self.cap:
++                self.failed = True
++                raise RuntimeError("Event retained but raw cap crossed before the next operation")
+ 
+     def capture(self, name, value, *, completed_call=None):
+         admit_name(name)
++        if self.failed or name in self.names or self.capture_sequence >= MAX_CAPTURES:
++            raise RuntimeError("Failed store, duplicate name or capture-count bound")
+         wall, cpu = time.monotonic(), time.process_time()
+         self.capture_sequence += 1
+-        directory = self.root / name
+-        directory.mkdir(parents=True, exist_ok=False)
+-        intent = compact({"capture_sequence": self.capture_sequence, "name": name,
+-                          "computation_returned": completed_call})
+-        intent_error = None
+-        try:
+-            write_complete(directory / "RETURNED.json", intent)
+-        except BaseException as error:
+-            # Still attempt the completed value; an intent-write error is fatal later.
+-            intent_error = error
+-        finally:
+-            if (directory / "RETURNED.json").is_file():
+-                self.bytes += (directory / "RETURNED.json").stat().st_size
+-        writer = PackWriter(directory / "PAYLOAD.pack")
++        self.names.add(name)
++        begin = {"capture_sequence": self.capture_sequence, "name": name,
++                 "computation_returned": completed_call,
++                 "role": "actual_capture_begin_not_a_success_ack"}
+         pending, seen, nodes = {}, {}, []
+-        array_count = 0
++        array_count = reused = 0
+         array_keys = set()
+-        reused = 0
+ 
+         def intern(kind, raw):
+             nonlocal reused
+@@ -87,9 +143,9 @@
+                     raise OSError("Content identity has inconsistent length")
+                 reused += 1
+             else:
+-                if len(self.records) + len(pending) >= 2000000:
++                if len(self.records) + len(pending) >= MAX_TOTAL_RECORDS:
+                     raise ValueError("Total content-index bound exceeded")
+-                writer.append(kind, raw)
++                self.writer.append(kind, raw)
+                 pending[key] = len(raw)
+             return key
+ 
+@@ -97,17 +153,25 @@
+             nonlocal array_count
+             if depth > 256:
+                 raise ValueError("Typed graph recursion bound")
++            if type(x) is Fraction:
++                return n4_fraction.encode(x)
++            if isinstance(x, Fraction):
++                raise TypeError("Fraction subclasses cannot be retained")
+             if x is None or type(x) in (str, bool, int):
+                 return x
+             if type(x) is bytes:
+                 return {"python_bytes": intern("bytes", x), "length": len(x)}
+             if type(x) is float:
+-                return {"python_float_hex": x.hex(), "ieee754_le_hex": struct.pack("<d", x).hex()}
++                return {"python_float_hex": x.hex(),
++                        "ieee754_le_hex": struct.pack("<d", x).hex()}
+             if isinstance(x, ModuleType):
+                 filename = getattr(x, "__file__", None)
+                 return {"module": x.__name__, "source_file": filename,
+-                        "sha256": None if filename is None else hashlib.sha256(Path(filename).read_bytes()).hexdigest()}
++                        "sha256": None if filename is None else
++                        hashlib.sha256(Path(filename).read_bytes()).hexdigest()}
+             if isinstance(x, np.generic):
++                if x.dtype.hasobject or x.dtype.fields is not None:
++                    raise TypeError("Object/structured NumPy scalar outside this profile")
+                 return {"numpy_scalar_dtype": x.dtype.str, "raw_hex": x.tobytes().hex()}
+             if isinstance(x, (np.ndarray, dict, tuple, list)) or is_dataclass(x) or hasattr(x, "__dict__"):
+                 identity = id(x)
+@@ -130,50 +194,58 @@
+                     row = {"kind": "array", "content": key, "bytes": len(raw),
+                            "dtype": x.dtype.str, "shape": list(x.shape)}
+                 elif type(x) is dict:
+-                    row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)] for k, v in x.items()]}
++                    row = {"kind": "dict", "items": [[walk(k, depth + 1), walk(v, depth + 1)]
++                                                    for k, v in x.items()]}
+                 elif type(x) in (tuple, list):
+                     row = {"kind": type(x).__name__, "items": [walk(v, depth + 1) for v in x]}
+                 else:
+-                    values = {f.name: getattr(x, f.name) for f in fields(x)} if is_dataclass(x) else vars(x)
+-                    row = {"kind": "class", "class": type(x).__module__ + "." + type(x).__qualname__,
++                    values = ({field.name: getattr(x, field.name) for field in fields(x)}
++                              if is_dataclass(x) else vars(x))
++                    row = {"kind": "class",
++                           "class": type(x).__module__ + "." + type(x).__qualname__,
+                            "fields": [[k, walk(v, depth + 1)] for k, v in values.items()]}
+                 nodes[token] = intern("node", compact(row))
+                 return {"object_ref": token}
+             raise TypeError("Unsupported returned value type: " + str(type(x)))
+ 
+-        failure = None
+         try:
++            self.writer.begin(CAPTURE, begin)
+             root = walk(value)
+             graph = intern("graph", compact({"root": root, "nodes": nodes}))
+-        except BaseException as error:
+-            failure = error
+-        try:
+-            pack = writer.finish()
++            manifest, receipt = self.writer.finish({
++                "schema": "hepta.natural400.return.v2", "status": "complete",
++                "name": name, "capture_sequence": self.capture_sequence, "graph": graph,
++                "reused_content_records": reused, "array_objects": array_count,
++                "unique_array_contents": len(array_keys),
++                "previous_return_sha256": self.last_return_sha256,
++                "capture_before_commit_wall_seconds": time.monotonic() - wall,
++                "capture_before_commit_process_cpu_seconds": time.process_time() - cpu})
+         except BaseException as error:
+-            if failure is None:
+-                failure = error
+-        finally:
+-            self.bytes += writer.written
+-        if failure is not None:
+-            raise failure
+-        if intent_error is not None:
+-            raise intent_error
+-        record = {"schema": "hepta.natural400.return.v1", "name": name,
+-                  "capture_sequence": self.capture_sequence, "graph": graph,
+-                  "returned_intent_sha256": hashlib.sha256(intent).hexdigest(),
+-                  "pack": {"path": "PAYLOAD.pack", **pack},
+-                  "new_content_records": len(pending), "reused_content_records": reused,
+-                  "array_objects": array_count, "unique_array_contents": len(array_keys),
+-                  "previous_return_sha256": self.last_return_sha256,
+-                  "capture_before_manifest_wall_seconds": time.monotonic() - wall,
+-                  "capture_before_manifest_process_cpu_seconds": time.process_time() - cpu}
+-        raw = compact(record)
+-        write_complete(directory / "RETURN.json", raw)
+-        self.bytes += len(raw)
++            # On logical failure retain already written content in a failed frame.
++            # On I/O failure preserve the actual unfinished tail without appending.
++            if self.writer.open_frame and not self.writer.poisoned:
++                try:
++                    self.writer.finish({"schema": "hepta.natural400.return.v2",
++                        "status": "failed", "name": name, "capture_sequence": self.capture_sequence,
++                        "previous_return_sha256": self.last_return_sha256,
++                        "error": {"type": type(error).__name__, "message": str(error)},
++                        "partial_nodes_seen": len(nodes), "array_objects_seen": array_count,
++                        "partial_raw_contents": len(pending), "complete_graph_available": False})
++                except BaseException as secondary:
++                    self.failure_retention_errors.append({"stage": "failed_frame",
++                                                         "error": repr(secondary)})
++            self._failure("capture", name, completed_call, error)
++            raise
+         self.records.update(pending)
+-        self.last_return_sha256 = hashlib.sha256(raw).hexdigest()
+-        self.event("return_retained", {"name": name, "arrays": array_count,
+-                                      "total_retained_bytes": self.bytes})
++        self.last_return_sha256 = receipt["manifest_sha256"]
++        self.captures_retained += 1
++        self._refresh()
++        # completed_call is already in this synchronized frame; no extra event.
+         if self.bytes > self.cap:
+-            self.event("cap_crossed_after_retention", {"name": name, "cap": self.cap})
++            self.event("cap_crossed_after_retention", {"name": name, "cap": self.cap,
++                "complete_return_retained": True, "capture_sequence": self.capture_sequence})
++            self.failed = True
+             raise RuntimeError("Completed return retained; next computation prohibited")
++
++    def close(self):
++        self.writer.close()
+--- a/science/n4_retention_cases.py
++++ b/science/n4_retention_cases.py
+@@ -1,131 +1,264 @@
+-"""Six fixed storage-only groups for the independent bytes extension."""
++"""Eight fixed storage-only groups; no model, codec, QP or retained dataset."""
+ from dataclasses import dataclass
++from fractions import Fraction as Q
+ import hashlib
+ import os
+ from pathlib import Path
++import struct
+ import numpy as np
++import n4_fraction
+ from n4_retention import Store, encoded, write_complete
+-from n4_return_pack import MAGIC, PackWriter, compact, content_key, scan_pack, read_record
+-from n4_return_reader import read_capture, read_captures
++from n4_return_pack import (
++    MAGIC, FRAME, FILE, CAPTURE, MAX_META, FrameLog, compact, content_key, scan_log)
++from n4_return_reader import read_capture, read_captures, read_events
+ 
+-CASE_NAMES=("bytes_exact","cross_capture_reuse","mutable_refusal",
+-            "length_and_kind_refusal","short_bytes_writes","partial_and_fsync")
++CASE_NAMES=("typed_words_fraction_alias", "cross_capture_fresh_reuse",
++            "fraction_canonical_refusals", "logical_failure_prefix",
++            "frame_integrity_refusals", "short_writes_single_sync",
++            "partial_write_and_fsync", "acknowledgement_and_cap")
+ 
++
+ @dataclass(frozen=True)
+ class MemoryFixture:
+-    mode:int
+-    raw:bytes
+-    values:tuple
+-    missing:tuple
++    mode: int
++    raw: bytes
++    values: tuple
++    missing: tuple
+ 
++
+ def qualify(output):
+-    output=Path(output);output.mkdir(parents=True,exist_ok=False)
+-    rows=[]
++    output = Path(output)
++    output.mkdir(parents=True, exist_ok=False)
++    rows = []
+     def before(name):
+-        write_complete(output/(name+".before.json"),encoded({"case":name}))
+-    def after(name,detail,passed):
+-        row={"case":name,"detail":detail,"passed":bool(passed)}
+-        write_complete(output/(name+".returned.json"),encoded(row));rows.append(row)
+-        if not passed:raise AssertionError("New storage qualification failed: "+name)
++        write_complete(output / (name + ".before.json"), encoded({"case": name}))
++    def after(name, detail, passed):
++        row = {"case": name, "detail": detail, "passed": bool(passed)}
++        write_complete(output / (name + ".returned.json"), encoded(row))
++        rows.append(row)
++        if not passed:
++            raise AssertionError("Aggregate storage qualification failed: " + name)
+     def refusal(function):
+-        try:function()
+-        except (ValueError,TypeError,OSError,FileNotFoundError) as error:
+-            return {"rejected":True,"type":type(error).__name__,"message":str(error)}
+-        return {"rejected":False}
+-    def digest(raw):return hashlib.sha256(raw).hexdigest()
++        try:
++            result = function()
++        except (ValueError, TypeError, OSError, RuntimeError, FileNotFoundError) as error:
++            return {"rejected": True, "type": type(error).__name__, "message": str(error)}
++        return {"rejected": False, "returned_type": type(result).__name__}
++    def sha(raw):
++        return hashlib.sha256(raw).hexdigest()
++    def fractions(value):
++        found = []
++        def walk(x):
++            if type(x) is dict:
++                if set(x) == n4_fraction.FIELDS:
++                    found.append(n4_fraction.decode(x))
++                for v in x.values(): walk(v)
++            elif type(x) is list:
++                for v in x: walk(v)
++        walk(value)
++        return found
+ 
+-    raw=bytes(range(256))*257+b"\x00\xff"
+-    def fixture():
+-        shared=np.array([0.0,-0.0],dtype="<f8")
+-        return {"empty":b"","memory":MemoryFixture(0,bytes(bytearray(raw)),(1,2),(1,)),
+-                "path_map":{((1,-1),):[shared,shared]},"duplicate":bytes(bytearray(raw))}
+-    expected={content_key("bytes",b""):b"",content_key("bytes",raw):raw}
+-    before("bytes_exact")
+-    store=Store(output/"typed",seconds=30.,raw_cap=8<<20)
+-    store.capture("first",fixture(),completed_call={"role":"storage_fixture","model_calls":0})
+-    one=read_capture(store.root,"first")
+-    after("bytes_exact",{"byte_records":{k:{"bytes":len(v),"sha256":digest(v)}
+-        for k,v in one["byte_values"].items()},"value":one["value"]},
+-        one["byte_values"]==expected and len(one["array_bytes"])==1)
++    before(CASE_NAMES[0])
++    raw = bytes(range(256)) * 257 + b"\x00\xff"
++    words = struct.pack("<5Q", 0, 1 << 63, 0x7ff0000000000000,
++                        0xfff0000000000000, 0x7ff8000000000001)
++    shared = np.frombuffer(words, dtype="<f8").copy()
++    cycle = []
++    cycle.append(cycle)
++    value = {"memory": MemoryFixture(0, raw, (1, 2), (1,)), "array": [shared, shared],
++             "cycle": cycle, "empty": b"", "fraction": (Q(-3, 7), Q(0), Q((1 << 4096) - 1, 2)),
++             "path_map": {((1, -1),): shared}}
++    store = Store(output / "typed", seconds=60., raw_cap=8 << 20)
++    store.event("fraction_event", {"exact": Q(-3, 7), "model_calls": 0})
++    store.capture("first", value, completed_call={"id": 1, "role": "storage_only_return"})
++    one = read_capture(store.root, "first")
++    events = list(read_events(store.root))
++    expected_bytes = {content_key("bytes", raw): raw, content_key("bytes", b""): b""}
++    fields = {key: item for key, item in one["value"]["dict_items"]}
++    array_items = fields["array"]["list"]
++    alias_preserved = array_items[1] == {"object_ref": array_items[0]["object_id"]}
++    cycle_preserved = fields["cycle"]["list"] == [{"object_ref": fields["cycle"]["object_id"]}]
++    after(CASE_NAMES[0], {"manifest": one["manifest"], "value": one["value"],
++        "array_sha256": {k: sha(v) for k, v in one["array_bytes"].items()},
++        "byte_sha256": {k: sha(v) for k, v in one["byte_values"].items()},
++        "events": events},
++        one["byte_values"] == expected_bytes and len(one["array_bytes"]) == 1
++        and next(iter(one["array_bytes"].values())).endswith(words)
++        and fractions(one["value"]) == [Q(-3, 7), Q(0), Q((1 << 4096) - 1, 2)]
++        and fractions(events) == [Q(-3, 7)] and alias_preserved and cycle_preserved)
+ 
+-    before("cross_capture_reuse")
+-    store.capture("second",fixture(),completed_call={"role":"storage_fixture","model_calls":0})
+-    many=list(read_captures(store.root,("first","second")))
+-    after("cross_capture_reuse",{"manifests":[x[1]["manifest"] for x in many]},
+-        [x[0] for x in many]==["first","second"]
+-        and all(x[1]["byte_values"]==expected for x in many)
+-        and many[1][1]["manifest"]["new_content_records"]==0
+-        and many[1][1]["manifest"]["pack"]["bytes"]==len(MAGIC)
+-        and many[0][1]["array_bytes"]==many[1][1]["array_bytes"])
++    before(CASE_NAMES[1])
++    store.capture("same", value, completed_call={"id": 2, "role": "storage_only_return"})
++    shared[0] = 1.0
++    store.capture("mutated_same_object", value, completed_call={"id": 3, "role": "storage_only_return"})
++    many = list(read_captures(store.root, ("first", "same", "mutated_same_object")))
++    after(CASE_NAMES[1], {"manifests": [item["manifest"] for _, item in many]},
++        many[1][1]["manifest"]["new_content_records"] == 0
++        and many[2][1]["manifest"]["new_content_records"] > 0
++        and many[0][1]["array_bytes"] == many[1][1]["array_bytes"]
++        and many[0][1]["array_bytes"] != many[2][1]["array_bytes"]
++        and store.captures_retained == 3)
++    store.close()
+ 
+-    before("mutable_refusal")
+-    bad=Store(output/"mutable",seconds=30.,raw_cap=1<<20)
+-    rejected=refusal(lambda:bad.capture("bytearray",bytearray(b"do not stringify"),
+-        completed_call={"role":"storage_fixture","model_calls":0}))
+-    prefix=(bad.root/"bytearray/PAYLOAD.pack").read_bytes()
+-    after("mutable_refusal",{**rejected,"prefix_hex":prefix.hex(),
+-        "return_exists":(bad.root/"bytearray/RETURN.json").exists()},
+-        rejected.get("type")=="TypeError" and prefix==MAGIC
+-        and (bad.root/"bytearray/RETURNED.json").is_file()
+-        and not (bad.root/"bytearray/RETURN.json").exists())
++    before(CASE_NAMES[2])
++    class FractionSubclass(Q):
++        pass
++    malformed = [
++        {"fraction_numerator_decimal": "00", "fraction_denominator_decimal": "1"},
++        {"fraction_numerator_decimal": "-0", "fraction_denominator_decimal": "1"},
++        {"fraction_numerator_decimal": "+1", "fraction_denominator_decimal": "1"},
++        {"fraction_numerator_decimal": "1", "fraction_denominator_decimal": "0"},
++        {"fraction_numerator_decimal": "1", "fraction_denominator_decimal": "-1"},
++        {"fraction_numerator_decimal": "1", "fraction_denominator_decimal": "01"},
++        {"fraction_numerator_decimal": "0", "fraction_denominator_decimal": "2"},
++        {"fraction_numerator_decimal": "2", "fraction_denominator_decimal": "4"},
++        {"fraction_numerator_decimal": str(1 << 4096), "fraction_denominator_decimal": "1"},
++        {"fraction_numerator_decimal": "1", "fraction_denominator_decimal": str(1 << 4096)},
++        {"fraction_numerator_decimal": "1", "fraction_denominator_decimal": "2", "extra": 0}]
++    bad = [refusal(lambda x=x: n4_fraction.decode(x)) for x in malformed]
++    bad += [refusal(lambda x=x: n4_fraction.encode(x))
++            for x in (True, 1, FractionSubclass(1, 2), Q(1 << 4096), Q(1, 1 << 4096))]
++    after(CASE_NAMES[2], {"refusals": bad, "count": len(bad)}, all(x["rejected"] for x in bad))
+ 
+-    def malformed(name,kind,length):
+-        directory=output/name/"capture";directory.mkdir(parents=True)
+-        intent=compact({"capture_sequence":1,"name":"capture","computation_returned":None})
+-        write_complete(directory/"RETURNED.json",intent)
+-        writer=PackWriter(directory/"PAYLOAD.pack")
+-        key=writer.append(kind,b"x")
+-        graph=writer.append("graph",compact({"root":{"python_bytes":key,"length":length},"nodes":[]}))
+-        pack=writer.finish()
+-        row={"schema":"hepta.natural400.return.v1","name":"capture","capture_sequence":1,
+-            "graph":graph,"pack":{"path":"PAYLOAD.pack",**pack},"new_content_records":2,
+-            "previous_return_sha256":None,"returned_intent_sha256":digest(intent)}
+-        write_complete(directory/"RETURN.json",compact(row))
+-        return refusal(lambda:read_capture(output/name,"capture"))
++    before(CASE_NAMES[3])
++    logical = Store(output / "logical", seconds=60., raw_cap=2 << 20)
++    returned = {"id": 4, "actual_function_returned": True}
++    rejected = refusal(lambda: logical.capture("bad", [b"already written original", bytearray(b"unsupported")],
++                                               completed_call=returned))
++    observed = scan_log(logical.root / FILE, allow_failed=True)
++    marker = (logical.root / "STORAGE_FAILURE.json").read_bytes()
++    regular_rejected = refusal(lambda: read_capture(logical.root, "bad"))
++    after(CASE_NAMES[3], {"error": rejected, "marker_hex": marker.hex(),
++        "failed_frame": observed["captures"]["bad"], "regular_reader": regular_rejected,
++        "retained_raw_keys": sorted(observed["records"])},
++        rejected["type"] == "TypeError" and regular_rejected["rejected"]
++        and logical.captures_retained == 0 and logical.capture_sequence == 1
++        and observed["captures"]["bad"]["status"] == "failed"
++        and content_key("bytes", b"already written original") in observed["records"])
++    logical.close()
+ 
+-    before("length_and_kind_refusal")
+-    length_bad=malformed("wrong_length","bytes",2)
+-    kind_bad=malformed("wrong_kind","npy",1)
+-    after("length_and_kind_refusal",{"length":length_bad,"kind":kind_bad},
+-        length_bad.get("type")=="ValueError" and kind_bad.get("type")=="ValueError")
++    def direct_capture(log, name, number, root, previous, raw_records=()):
++        log.begin(CAPTURE, {"capture_sequence": number, "name": name,
++            "computation_returned": {"role": "malformed_fixture"},
++            "role": "actual_capture_begin_not_a_success_ack"})
++        for kind, body in raw_records:
++            log.append(kind, body)
++        graph = log.append("graph", compact({"root": root, "nodes": []}))
++        return log.finish({"schema": "hepta.natural400.return.v2", "status": "complete",
++            "name": name, "capture_sequence": number, "graph": graph,
++            "previous_return_sha256": previous, "reused_content_records": 0,
++            "array_objects": 0, "unique_array_contents": 0})
+ 
+-    before("short_bytes_writes")
+-    writer=PackWriter(output/"short.pack");calls=[]
+-    def short(fd,value):
+-        calls.append(len(value));return os.write(fd,value[:1023])
+-    writer._write=short
+-    key=writer.append("bytes",raw);receipt=writer.finish()
+-    index=scan_pack(writer.path,receipt)
+-    after("short_bytes_writes",{"write_calls":len(calls),"receipt":receipt},
+-        len(calls)>1 and read_record(index[key],key)==raw)
++    before(CASE_NAMES[4])
++    good = (store.root / FILE).read_bytes()
++    altered = {}
++    altered["partial_tail"] = good + b"?"
++    changed = bytearray(good); changed[len(MAGIC) + 8] = 99
++    altered["unknown_frame_kind"] = bytes(changed)
++    changed = bytearray(good); changed[len(MAGIC) + FRAME.size] ^= 1
++    altered["begin_hash"] = bytes(changed)
++    header = list(FRAME.unpack(good[len(MAGIC):len(MAGIC) + FRAME.size]))
++    header[3] = MAX_META + 1
++    altered["declared_length"] = good[:len(MAGIC)] + FRAME.pack(*header) + good[len(MAGIC)+FRAME.size:]
++    header = list(FRAME.unpack(good[len(MAGIC):len(MAGIC) + FRAME.size]))
++    header[-1] = b"x" * 32
++    altered["previous_chain"] = good[:len(MAGIC)] + FRAME.pack(*header) + good[len(MAGIC)+FRAME.size:]
++    checks = []
++    for name, blob in altered.items():
++        path = output / ("integrity_" + name); path.mkdir()
++        write_complete(path / FILE, blob)
++        checks.append({"name": name, **refusal(lambda p=path: read_capture(p, "first"))})
++    for name, kind, length in (("byte_length", "bytes", 2), ("typed_kind", "npy", 1)):
++        path = output / ("integrity_" + name); path.mkdir()
++        log = FrameLog(path / FILE)
++        key = content_key(kind, b"x")
++        direct_capture(log, "one", 1, {"python_bytes": key, "length": length}, None, ((kind, b"x"),))
++        log.close()
++        checks.append({"name": name, **refusal(lambda p=path: read_capture(p, "one"))})
++    path = output / "integrity_future_reference"; path.mkdir()
++    log = FrameLog(path / FILE)
++    key = content_key("bytes", b"future")
++    _, first = direct_capture(log, "one", 1, {"python_bytes": key, "length": 6}, None)
++    direct_capture(log, "two", 2, None, first["manifest_sha256"], (("bytes", b"future"),))
++    log.close()
++    checks.append({"name": "future_reference", **refusal(lambda: read_capture(path, "one"))})
++    after(CASE_NAMES[4], {"refusals": checks, "count": len(checks)},
++          all(row["rejected"] for row in checks))
+ 
+-    before("partial_and_fsync")
+-    broken=PackWriter(output/"partial.pack");calls=[]
+-    def partial(fd,value):
++    before(CASE_NAMES[5])
++    short = Store(output / "short", seconds=60., raw_cap=2 << 20)
++    calls, syncs = [], []
++    def short_write(fd, value):
+         calls.append(len(value))
+-        if len(calls)==1:return os.write(fd,value[:7])
+-        raise OSError("Fixed bytes-record write failure")
+-    broken._write=partial
+-    append_error=refusal(lambda:broken.append("bytes",raw))
+-    close_error=refusal(broken.finish)
+-    prefix=broken.path.read_bytes()
+-    sync=PackWriter(output/"fsync.pack");sync_key=sync.append("bytes",b"fixed full bytes")
+-    original=os.fsync
+-    def fail_sync(fd):raise OSError("Fixed bytes-record fsync failure")
+-    os.fsync=fail_sync
+-    try:sync_error=refusal(sync.finish)
+-    finally:os.fsync=original
+-    sync_raw=sync.path.read_bytes()
+-    after("partial_and_fsync",{"append":append_error,"close":close_error,
+-        "partial_prefix_hex":prefix.hex(),"partial_write_calls":len(calls),
+-        "fsync":sync_error,"fsync_retained_sha256":digest(sync_raw),"fsync_retained_bytes":len(sync_raw)},
+-        append_error.get("type")=="OSError" and close_error.get("type")=="OSError"
+-        and prefix==MAGIC[:7] and len(calls)==2 and sync_error.get("type")=="OSError"
+-        and sync_raw==bytes(sync.raw) and sync.closed and sync_key.startswith("bytes:"))
++        return os.write(fd, value[:1023])
++    def counted_sync(fd):
++        syncs.append("frame_sync")
++        return os.fsync(fd)
++    short.writer._write = short_write
++    short.writer._sync = counted_sync
++    short.capture("one", raw, completed_call={"id": 5, "role": "storage_only_return"})
++    returned = read_capture(short.root, "one")
++    after(CASE_NAMES[5], {"write_calls": len(calls), "sync_calls_after_header": len(syncs),
++        "manifest": returned["manifest"], "acknowledged": short.captures_retained},
++        len(calls) > 1 and len(syncs) == 1 and short.writer.sync_attempts == 1
++        and short.writer.sync_returned == 1 and short.captures_retained == 1
++        and returned["byte_values"][content_key("bytes", raw)] == raw)
++    short.close()
+ 
+-    result={"schema":"hepta.natural400.bytes-retention-qualification.v1","passed":True,
+-        "case_groups":6,"case_names":list(CASE_NAMES),"cases":rows,
+-        "model_calls":0,"codec_calls":0,"qp_calls":0,"old_array_reads":0,
+-        "prior_v3_cases_replayed":0,"only_new_storage_fixture_words":True}
+-    write_complete(output/"RESULT.json",encoded(result))
++    before(CASE_NAMES[6])
++    partial = Store(output / "partial", seconds=60., raw_cap=2 << 20)
++    write_calls = []
++    def break_write(fd, value):
++        write_calls.append(len(value))
++        if len(write_calls) == 1:
++            return os.write(fd, value[:7])
++        raise OSError("Fixed frame write failure")
++    partial.writer._write = break_write
++    pe = refusal(lambda: partial.capture("one", raw, completed_call={"id": 6, "returned": True}))
++    pr = (partial.root / FILE).read_bytes()
++    pa = refusal(lambda: scan_log(partial.root / FILE))
++    pc = refusal(partial.close)
++    sync = Store(output / "fsync", seconds=60., raw_cap=2 << 20)
++    def break_sync(fd):
++        raise OSError("Fixed aggregate fsync failure")
++    sync.writer._sync = break_sync
++    se = refusal(lambda: sync.capture("one", b"returned value", completed_call={"id": 7, "returned": True}))
++    sr = (sync.root / FILE).read_bytes()
++    structural = scan_log(sync.root / FILE)
++    normal = refusal(lambda: read_capture(sync.root, "one"))
++    sc = refusal(sync.close)
++    after(CASE_NAMES[6], {"partial_error": pe, "partial_scan": pa, "partial_close": pc,
++        "partial_prefix_hex": pr.hex(), "write_calls": len(write_calls),
++        "fsync_error": se, "fsync_close": sc, "reader_refusal": normal,
++        "fsync_file_bytes": len(sr), "fsync_file_sha256": sha(sr),
++        "structural_frame_status": structural["captures"]["one"]["status"],
++        "sync_attempts": sync.writer.sync_attempts, "sync_returned": sync.writer.sync_returned,
++        "retained_acknowledged": sync.captures_retained},
++        pe.get("type") == "OSError" and pa["rejected"] and pc["rejected"]
++        and pr == MAGIC + b"N4FRAME" and len(write_calls) == 2
++        and se.get("type") == "OSError" and sc["rejected"] and normal["rejected"]
++        and sync.writer.sync_attempts == 1 and sync.writer.sync_returned == 0
++        and sync.captures_retained == 0)
++
++    before(CASE_NAMES[7])
++    cap = Store(output / "cap", seconds=60., raw_cap=64)
++    acknowledged_by_caller = 0
++    ce = refusal(lambda: cap.capture("one", b"already computed", completed_call={"id": 8, "returned": True}))
++    kept = read_capture(cap.root, "one")
++    gate = refusal(cap.gate)
++    after(CASE_NAMES[7], {"capture_error": ce, "next_gate": gate,
++        "capture_attempted": cap.capture_sequence, "store_retained": cap.captures_retained,
++        "caller_acknowledged": acknowledged_by_caller, "manifest": kept["manifest"],
++        "events": list(read_events(cap.root))},
++        ce.get("type") == "RuntimeError" and gate["rejected"] and cap.capture_sequence == 1
++        and cap.captures_retained == 1 and acknowledged_by_caller == 0
++        and kept["byte_values"][content_key("bytes", b"already computed")] == b"already computed")
++    cap.close()
++
++    result = {"schema": "hepta.natural400.aggregate-retention-qualification.v2",
++        "passed": True, "case_groups": len(CASE_NAMES), "case_names": list(CASE_NAMES), "cases": rows,
++        "model_calls": 0, "codec_calls": 0, "qp_calls": 0, "old_array_reads": 0,
++        "prior_storage_groups_replayed": 0, "only_new_storage_fixture_words": True,
++        "structurally_complete_frame_is_not_an_outer_success_receipt": True}
++    write_complete(output / "RESULT.json", encoded(result))
+     return result
+--- a/science/n4_return_pack.py
++++ b/science/n4_return_pack.py
+@@ -1,138 +1,368 @@
+-"""Independent full400 byte-aware packs; original v3 files are unchanged."""
++"""Append-only typed frames. A successful frame has one fsync and exact readback."""
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import re
+ import struct
++from fractions import Fraction
++import n4_fraction
+ 
+-MAGIC = b"HN4PK01\n"
+-HEADER = struct.Struct("<BQ32s")
++MAGIC = b"HN4AF02\n"
++FRAME_MAGIC = b"N4FRAME2"
++FRAME = struct.Struct("<8sBQQ32s32s")
++RECORD = struct.Struct("<BQ32s")
+ KINDS = {"npy": 1, "node": 2, "graph": 3, "bytes": 4}
+ NAMES = {value: key for key, value in KINDS.items()}
++COMMIT = 255
++EVENT, CAPTURE = 1, 2
+ MAX_PACK = (64 << 20) - 1
+ MAX_RECORDS = 250000
++MAX_TOTAL_RECORDS = 2000000
++MAX_CAPTURES = 32768
++MAX_FRAMES = 200000
++MAX_META = 8 << 20
++MAX_CAPTURE_META = 1 << 20
++MAX_LOG = (3 << 30) + (64 << 20) + (1 << 20)
++FILE = "RETURNS.frames"
+ NAME = re.compile(r"[A-Za-z0-9_]+\Z")
++HEX = re.compile(r"[0-9a-f]{64}\Z")
+ 
++
++def _plain(value, depth=0):
++    if depth > 256:
++        raise ValueError("Metadata recursion bound")
++    if type(value) is Fraction:
++        return n4_fraction.encode(value)
++    if isinstance(value, Fraction):
++        raise TypeError("Fraction subclasses are outside the profile")
++    if value is None or type(value) in (str, bool, int, float):
++        return value
++    if type(value) in (tuple, list):
++        return [_plain(x, depth + 1) for x in value]
++    if type(value) is dict and all(type(k) is str for k in value):
++        return {k: _plain(v, depth + 1) for k, v in value.items()}
++    raise TypeError("Unsupported frame metadata type")
++
++
+ def compact(value):
+-    return (json.dumps(value, ensure_ascii=False, sort_keys=True,
++    return (json.dumps(_plain(value), ensure_ascii=False, sort_keys=True,
+                        separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+ 
++
++def parse_json(raw):
++    def reject(value):
++        raise ValueError("Nonstandard JSON number: " + value)
++    def pairs(items):
++        out = {}
++        for key, value in items:
++            if key in out:
++                raise ValueError("Duplicate JSON field")
++            out[key] = value
++        return out
++    result = json.loads(raw, parse_constant=reject, object_pairs_hook=pairs)
++    def validate(value, depth=0):
++        if depth > 256:
++            raise ValueError("Decoded metadata recursion bound")
++        if type(value) is float and not math.isfinite(value):
++            raise ValueError("Nonfinite decoded JSON number")
++        if type(value) is dict:
++            if set(value) == n4_fraction.FIELDS:
++                n4_fraction.decode(value)
++            for item in value.values(): validate(item, depth + 1)
++        elif type(value) is list:
++            for item in value: validate(item, depth + 1)
++    validate(result)
++    return result
++
++
+ def content_key(kind, raw):
+     if kind not in KINDS or type(raw) is not bytes:
+-        raise TypeError("Typed immutable record bytes required")
++        raise TypeError("Exact immutable typed record bytes required")
+     return kind + ":" + hashlib.sha256(raw).hexdigest()
+ 
++
+ def admit_name(name):
+-    if type(name) is not str or NAME.fullmatch(name) is None:
+-        raise ValueError("One safe capture name is required")
++    if type(name) is not str or len(name) > 160 or NAME.fullmatch(name) is None:
++        raise ValueError("One bounded safe capture name is required")
+     return name
+ 
+-class PackWriter:
++
++def _read_exact(fd, size, offset):
++    out = bytearray()
++    while len(out) < size:
++        piece = os.pread(fd, min(1 << 20, size - len(out)), offset + len(out))
++        if not piece:
++            raise ValueError("Truncated retained bytes")
++        out.extend(piece)
++    return bytes(out)
++
++
++class FrameLog:
+     def __init__(self, path):
+         self.path = Path(path)
+-        self.fd = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+-        self.raw = bytearray(MAGIC)
++        self.fd = os.open(self.path, os.O_RDWR | os.O_APPEND | os.O_CREAT | os.O_EXCL, 0o600)
++        self._write, self._sync = os.write, os.fsync
+         self.written = 0
+-        self.records = 0
+-        self.failed = False
++        self.sequence = 0
++        self.previous = bytes(32)
++        self.open_frame = False
++        self.poisoned = False
+         self.closed = False
+-        self._write = os.write
++        self.sync_attempts = self.sync_returned = self.frames_acknowledged = 0
++        try:
++            self._write_all(MAGIC)
++            self._sync(self.fd)
++            if _read_exact(self.fd, len(MAGIC), 0) != MAGIC:
++                raise OSError("Aggregate header readback differs")
++        except BaseException:
++            self.poisoned = True
++            try: os.close(self.fd)
++            finally: self.closed = True
++            raise
+ 
+-    def _flush(self, final=False):
+-        while self.written < len(self.raw) and (final or len(self.raw) - self.written >= 65536):
+-            stop = min(len(self.raw), self.written + 65536)
+-            view = memoryview(self.raw)[self.written:stop]
+-            try:
+-                count = self._write(self.fd, view)
+-            except BaseException:
+-                self.failed = True
+-                raise
+-            finally:
+-                view.release()
+-            if type(count) is not int or count <= 0 or count > stop - self.written:
+-                self.failed = True
+-                raise OSError("Non-progressing or invalid pack write")
++    def _write_all(self, raw):
++        at = 0
++        while at < len(raw):
++            stop = min(len(raw), at + 65536)
++            count = self._write(self.fd, memoryview(raw)[at:stop])
++            if type(count) is not int or not 0 < count <= stop - at:
++                raise OSError("Invalid or non-progressing aggregate write")
++            at += count
+             self.written += count
+ 
++    def _push(self, raw):
++        if self.written - self.start + len(raw) > MAX_PACK:
++            raise ValueError("One aggregate frame exceeded its fixed bound")
++        try:
++            self._write_all(raw)
++        except BaseException:
++            self.poisoned = True
++            raise
++        self.digest.update(raw)
++
++    def begin(self, kind, metadata):
++        if self.closed or self.poisoned or self.open_frame:
++            raise RuntimeError("Closed, failed or unfinished aggregate log")
++        if kind not in (EVENT, CAPTURE) or self.sequence >= MAX_FRAMES:
++            raise ValueError("Aggregate kind/count bound")
++        if os.fstat(self.fd).st_size != self.written:
++            raise OSError("Aggregate log extent changed")
++        raw = compact(metadata)
++        if len(raw) > (MAX_CAPTURE_META if kind == CAPTURE else MAX_META):
++            raise ValueError("Begin metadata exceeds its bound")
++        self.sequence += 1
++        self.start = self.written
++        self.digest = hashlib.sha256()
++        self.new_records = 0
++        self.open_frame = True
++        self.kind = kind
++        self.begin_sha = hashlib.sha256(raw).hexdigest()
++        self._push(FRAME.pack(FRAME_MAGIC, kind, self.sequence, len(raw),
++                              bytes.fromhex(self.begin_sha), self.previous))
++        self._push(raw)
++        return self.sequence
++
+     def append(self, kind, raw):
+-        if self.closed or self.failed:
+-            raise RuntimeError("A failed or closed pack cannot receive records")
++        if self.closed or self.poisoned or not self.open_frame or self.kind != CAPTURE:
++            raise RuntimeError("An active capture frame is required")
+         key = content_key(kind, raw)
+-        if self.records >= MAX_RECORDS or len(self.raw) + HEADER.size + len(raw) > MAX_PACK:
+-            raise ValueError("Fixed pack record/byte bound exceeded")
+-        self.raw.extend(HEADER.pack(KINDS[kind], len(raw), bytes.fromhex(key.split(":")[1])))
+-        self.raw.extend(raw)
+-        self.records += 1
+-        self._flush()
++        if (self.new_records >= MAX_RECORDS
++                or self.written - self.start + RECORD.size + len(raw) > MAX_PACK - MAX_CAPTURE_META):
++            raise ValueError("Content count/bytes exceed the fixed commit reserve")
++        self._push(RECORD.pack(KINDS[kind], len(raw), bytes.fromhex(key.split(":")[1])))
++        self._push(raw)
++        self.new_records += 1
+         return key
+ 
+-    def finish(self):
+-        if self.closed:
+-            raise RuntimeError("Pack finalization is single-use")
+-        errors = []
+-        try:
+-            if not self.failed:
+-                self._flush(final=True)
+-        except BaseException as error:
+-            errors.append(repr(error))
+-        try:
+-            os.fsync(self.fd)
+-        except BaseException as error:
+-            errors.append(repr(error))
+-        try:
+-            os.close(self.fd)
+-        except BaseException as error:
+-            errors.append(repr(error))
+-        self.closed = True
++    def finish(self, metadata):
++        if self.closed or self.poisoned or not self.open_frame:
++            raise RuntimeError("Only a complete active frame may be finalized")
++        manifest = dict(metadata)
++        manifest.update(frame_sequence=self.sequence, begin_sha256=self.begin_sha,
++                        frame_prefix_bytes=self.written - self.start,
++                        frame_prefix_sha256=self.digest.hexdigest(),
++                        new_content_records=self.new_records)
++        raw = compact(manifest)
++        if len(raw) > MAX_CAPTURE_META:
++            raise ValueError("Commit metadata exceeds its bound")
+         try:
+-            actual = self.path.read_bytes()
+-            if actual != self.raw[:self.written]:
+-                raise OSError("Exact pack prefix readback differs")
+-        except BaseException as error:
+-            errors.append(repr(error))
+-        if self.failed or self.written != len(self.raw) or errors:
+-            raise OSError("Pack finalization failed: " + repr(errors))
+-        return {"bytes": self.written, "sha256": hashlib.sha256(self.raw).hexdigest(),
+-                "records": self.records}
++            self._push(RECORD.pack(COMMIT, len(raw), hashlib.sha256(raw).digest()))
++            self._push(raw)
++            self.sync_attempts += 1
++            self._sync(self.fd)
++            self.sync_returned += 1
++            length = self.written - self.start
++            actual = hashlib.sha256()
++            at = 0
++            while at < length:
++                piece = _read_exact(self.fd, min(1 << 20, length - at), self.start + at)
++                actual.update(piece)
++                at += len(piece)
++            if actual.digest() != self.digest.digest() or os.fstat(self.fd).st_size != self.written:
++                raise OSError("Current aggregate frame readback or extent differs")
++        except BaseException:
++            self.poisoned = True
++            raise
++        self.previous = self.digest.digest()
++        self.open_frame = False
++        self.frames_acknowledged += 1
++        return manifest, {"path": FILE, "offset": self.start, "bytes": length,
++            "sha256": self.previous.hex(), "manifest_sha256": hashlib.sha256(raw).hexdigest()}
+ 
+-def scan_pack(path, expected):
++    def close(self):
++        if self.closed:
++            return
++        bad = self.open_frame or self.poisoned
++        try: os.close(self.fd)
++        finally: self.closed = True
++        if bad:
++            raise OSError("Aggregate close retains an unfinished or failed frame")
++
++
++def scan_log(path, *, allow_failed=False):
++    """Validate one complete observed file snapshot; partial tails always reject."""
+     path = Path(path)
+     if path.is_symlink() or not path.is_file():
+-        raise ValueError("Pack must be a retained regular file")
+-    if (type(expected.get("records")) is not int or not 0 <= expected["records"] <= MAX_RECORDS
+-            or type(expected.get("bytes")) is not int or not len(MAGIC) <= expected["bytes"] <= MAX_PACK
+-            or path.stat().st_size != expected["bytes"]):
+-        raise ValueError("Pack length differs")
+-    with path.open("rb") as stream:
+-        raw = stream.read(MAX_PACK + 1)
+-    if len(raw) != expected["bytes"]:
+-        raise ValueError("Pack changed during bounded read")
+-    if hashlib.sha256(raw).hexdigest() != expected["sha256"] or not raw.startswith(MAGIC):
+-        raise ValueError("Pack identity or magic differs")
+-    result, offset = {}, len(MAGIC)
+-    while offset < len(raw):
+-        if len(result) >= MAX_RECORDS or len(raw) - offset < HEADER.size:
+-            raise ValueError("Incomplete or overfull record header")
+-        code, size, digest = HEADER.unpack_from(raw, offset)
+-        offset += HEADER.size
+-        if code not in NAMES or size > len(raw) - offset:
+-            raise ValueError("Unknown or truncated content record")
+-        value = raw[offset:offset + size]
+-        kind = NAMES[code]
+-        key = content_key(kind, value)
+-        if key.split(":")[1] != digest.hex() or key in result:
+-            raise ValueError("Record hash differs or duplicate new content")
+-        result[key] = {"path": path, "offset": offset, "bytes": size}
+-        offset += size
+-    if len(result) != expected["records"]:
+-        raise ValueError("Record count differs")
+-    return result
++        raise ValueError("Aggregate must be a regular retained file")
++    size = path.stat().st_size
++    if not len(MAGIC) <= size <= MAX_LOG:
++        raise ValueError("Aggregate total size bound")
++    fd = os.open(path, os.O_RDONLY)
++    records, captures, events = {}, {}, []
++    previous, offset, sequence, capseq, evseq = bytes(32), len(MAGIC), 0, 0, 0
++    previous_return = None
++    try:
++        before = os.fstat(fd)
++        if before.st_size != size:
++            raise ValueError("Aggregate extent changed before opening snapshot")
++        if _read_exact(fd, len(MAGIC), 0) != MAGIC:
++            raise ValueError("Wrong aggregate magic")
++        while offset < size:
++            start = offset
++            if sequence >= MAX_FRAMES or size - offset < FRAME.size:
++                raise ValueError("Partial or excessive frame header")
++            header = _read_exact(fd, FRAME.size, offset); offset += FRAME.size
++            magic, kind, number, begin_len, begin_hash, prior = FRAME.unpack(header)
++            if (magic != FRAME_MAGIC or kind not in (EVENT, CAPTURE) or number != sequence + 1
++                    or begin_len > (MAX_CAPTURE_META if kind == CAPTURE else MAX_META)
++                    or prior != previous or begin_len > size - offset):
++                raise ValueError("Frame header/kind/sequence/chain differs")
++            begin_offset = offset
++            raw = _read_exact(fd, begin_len, offset); offset += begin_len
++            if hashlib.sha256(raw).digest() != begin_hash:
++                raise ValueError("Begin metadata hash differs")
++            begin = parse_json(raw)
++            if type(begin) is not dict:
++                raise ValueError("Begin metadata must be an object")
++            digest = hashlib.sha256(header); digest.update(raw)
++            pending, count = {}, 0
++            while True:
++                if offset - start > MAX_PACK or size - offset < RECORD.size:
++                    raise ValueError("Partial or oversized frame content")
++                rh = _read_exact(fd, RECORD.size, offset); offset += RECORD.size
++                code, length, expected = RECORD.unpack(rh)
++                if (code not in NAMES and code != COMMIT) or (kind == EVENT and code != COMMIT):
++                    raise ValueError("Unknown record kind before payload read")
++                if (length > MAX_PACK or length > size - offset
++                        or offset - start + length > MAX_PACK or (code == COMMIT and length > MAX_CAPTURE_META)):
++                    raise ValueError("Record length exceeds frame/file bounds")
++                record_offset = offset
++                value = _read_exact(fd, length, offset); offset += length
++                if hashlib.sha256(value).digest() != expected:
++                    raise ValueError("Content record hash differs")
++                if code == COMMIT:
++                    if length > MAX_CAPTURE_META:
++                        raise ValueError("Commit metadata bound")
++                    end = parse_json(value)
++                    if (type(end) is not dict or type(end.get("frame_sequence")) is not int
++                            or end.get("frame_sequence") != number
++                            or end.get("begin_sha256") != begin_hash.hex()
++                            or type(end.get("frame_prefix_bytes")) is not int
++                            or end["frame_prefix_bytes"] != record_offset - RECORD.size - start
++                            or end.get("frame_prefix_sha256") != digest.hexdigest()
++                            or type(end.get("new_content_records")) is not int
++                            or end["new_content_records"] != count):
++                        raise ValueError("Commit prefix/record identity differs")
++                    digest.update(rh); digest.update(value)
++                    break
++                if code not in NAMES or kind != CAPTURE or count >= MAX_RECORDS:
++                    raise ValueError("Unknown content kind or content in an event")
++                key = content_key(NAMES[code], value)
++                if key in records or key in pending:
++                    raise ValueError("Duplicate supposedly new immutable content")
++                pending[key] = {"path": path, "offset": record_offset, "bytes": length,
++                                "frame_sequence": number}
++                count += 1
++                if len(records) + count > MAX_TOTAL_RECORDS:
++                    raise ValueError("Global immutable-record bound")
++                digest.update(rh); digest.update(value)
++            if end.get("status") not in ("complete", "failed"):
++                raise ValueError("Unknown commit status")
++            if end.get("status") != "complete" and not allow_failed:
++                raise ValueError("Failed capture frame cannot be successful input")
++            frame = {"path": FILE, "offset": start, "bytes": offset - start, "sha256": digest.hexdigest(),
++                     "manifest_sha256": hashlib.sha256(value).hexdigest()}
++            if kind == EVENT:
++                evseq += 1
++                if (count != 0 or set(begin) != {"event_sequence", "tag", "data"}
++                        or type(begin.get("event_sequence")) is not int
++                        or type(begin.get("tag")) is not str or not begin["tag"]
++                        or begin.get("event_sequence") != evseq
++                        or end.get("schema") != "hepta.natural400.event-commit.v2"
++                        or type(end.get("event_sequence")) is not int
++                        or end.get("event_sequence") != evseq or end.get("status") != "complete"):
++                    raise ValueError("Event commit/sequence differs")
++                events.append({"offset": begin_offset, "bytes": begin_len,
++                               "sha256": begin_hash.hex(), "frame": frame})
++            else:
++                capseq += 1
++                name = admit_name(begin.get("name"))
++                if (capseq > MAX_CAPTURES or name in captures
++                        or set(begin) != {"capture_sequence", "name", "computation_returned", "role"}
++                        or begin.get("role") != "actual_capture_begin_not_a_success_ack"
++                        or type(begin.get("capture_sequence")) is not int
++                        or begin["capture_sequence"] != capseq
++                        or type(end.get("capture_sequence")) is not int
++                        or end.get("capture_sequence") != capseq or end.get("name") != name
++                        or end.get("schema") != "hepta.natural400.return.v2"):
++                    raise ValueError("Capture name/sequence/schema differs")
++                if end.get("previous_return_sha256") != previous_return:
++                    raise ValueError("Returned-capture chain differs")
++                if end.get("status") == "complete":
++                    graph = end.get("graph")
++                    if (type(graph) is not str or not graph.startswith("graph:")
++                            or graph not in records and graph not in pending
++                            or any(type(end.get(k)) is not int or end[k] < 0 for k in
++                                   ("reused_content_records", "array_objects", "unique_array_contents"))
++                            or end["unique_array_contents"] > end["array_objects"]):
++                        raise ValueError("Complete graph/count declaration differs")
++                    previous_return = frame["manifest_sha256"]
++                captures[name] = {**end, "frame": frame,
++                    "begin_locator": {"offset": begin_offset, "bytes": begin_len,
++                                      "sha256": begin_hash.hex()}}
++            records.update(pending)
++            sequence += 1; previous = digest.digest()
++        after = os.fstat(fd)
++        if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (
++                after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
++            raise ValueError("Aggregate changed during complete snapshot scan")
++        return {"path": path, "records": records, "captures": captures, "events": events,
++                "bytes": size, "frame_count": sequence, "last_frame_sha256": previous.hex()}
++    finally:
++        os.close(fd)
+ 
+-def read_record(locator, key):
+-    with locator["path"].open("rb") as stream:
+-        stream.seek(locator["offset"])
+-        raw = stream.read(locator["bytes"])
+-    if len(raw) != locator["bytes"] or content_key(key.split(":")[0], raw) != key:
+-        raise ValueError("Referenced record changed")
+-    return raw
++
++class RecordReader:
++    def __init__(self, path):
++        self.fd = os.open(path, os.O_RDONLY)
++    def raw(self, locator, digest):
++        value = _read_exact(self.fd, locator["bytes"], locator["offset"])
++        if hashlib.sha256(value).hexdigest() != digest:
++            raise ValueError("Retained content changed after index validation")
++        return value
++    def content(self, locator, key):
++        return self.raw(locator, key.split(":")[1])
++    def close(self):
++        os.close(self.fd)
+--- a/science/n4_return_reader.py
++++ b/science/n4_return_reader.py
+@@ -1,29 +1,16 @@
+-"""Read retained typed snapshots without importing classes or unpickling objects."""
++"""Bounded aggregate snapshot reader; no class import, pickle or model replay."""
+ import ast
+ import hashlib
+-import json
+ from pathlib import Path
+ import re
+ import struct
+ import numpy as np
+-from n4_return_pack import MAX_RECORDS, admit_name, read_record, scan_pack
++import n4_fraction
++from n4_return_pack import (
++    FILE, HEX, MAX_CAPTURES, MAX_RECORDS, RecordReader, admit_name, parse_json, scan_log)
+ 
+ KEY = re.compile(r"(npy|node|graph|bytes):[0-9a-f]{64}\Z")
+ 
+-def parse_json(raw):
+-    def reject(value):
+-        raise ValueError("Nonstandard JSON number: " + value)
+-    return json.loads(raw, parse_constant=reject)
+-
+-def regular_bytes(path, limit):
+-    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+-        raise ValueError("Unsafe or overlarge retained metadata")
+-    with path.open("rb") as stream:
+-        raw = stream.read(limit + 1)
+-    if len(raw) > limit:
+-        raise ValueError("Retained metadata grew beyond its bound")
+-    return raw
+-
+ def check_npy(raw, row):
+     if (type(row.get("bytes")) is not int or row["bytes"] < 0
+             or type(row.get("dtype")) is not str or type(row.get("shape")) is not list
+@@ -56,77 +43,60 @@
+             or len(raw) != row["bytes"]):
+         raise ValueError("NPY shape/type/body differs from retained declaration")
+ 
+-def _index(root, name):
+-    root = Path(root).resolve(strict=True)
+-    admit_name(name)
+-    capture_dir = root / name
+-    if capture_dir.is_symlink() or capture_dir.resolve(strict=True).parent != root:
+-        raise ValueError("Requested capture escaped root")
+-    wanted = capture_dir / "RETURN.json"
+-    target_raw = regular_bytes(wanted, 65536)
+-    target = parse_json(target_raw)
+-    sequence = target["capture_sequence"]
+-    if type(sequence) is not int or sequence < 1:
+-        raise ValueError("Invalid requested capture sequence")
+-    records, captures = {}, []
+-    for metadata_count, path in enumerate(root.glob("*/RETURN.json"), 1):
+-        if metadata_count > 32768:
+-            raise ValueError("Capture metadata-count bound exceeded")
+-        if path.parent.is_symlink() or path.parent.resolve().parent != root:
+-            raise ValueError("Capture directory escaped root")
+-        raw = regular_bytes(path, 65536)
+-        row = parse_json(raw)
+-        number = row["capture_sequence"]
+-        if type(number) is not int or number < 1:
+-            raise ValueError("Invalid capture sequence")
+-        if number <= sequence:
+-            captures.append((number, path, raw, row))
+-    if len(captures) > 32768:
+-        raise ValueError("Capture-count bound exceeded")
+-    total_bytes, total_records = 0, 0
+-    for _, _, _, row in captures:
+-        size, count = row["pack"]["bytes"], row["pack"]["records"]
+-        if type(size) is not int or size < 0 or type(count) is not int or count < 0:
+-            raise ValueError("Invalid declared pack extent")
+-        total_bytes += size
+-        total_records += count
+-    if total_bytes > (3 << 30) + (64 << 20) or total_records > 2000000:
+-        raise ValueError("Total retained pack/index bound exceeded before scan")
+-    captures.sort(key=lambda row: row[0])
+-    previous, numbers = None, set()
+-    for number, path, raw, row in captures:
+-        if number in numbers or row["schema"] != "hepta.natural400.return.v1":
+-            raise ValueError("Duplicate capture or wrong schema")
+-        numbers.add(number)
+-        if (row["name"] != path.parent.name or row["pack"]["path"] != "PAYLOAD.pack"
+-                or row["previous_return_sha256"] != previous
+-                or row["new_content_records"] != row["pack"]["records"]):
+-            raise ValueError("Capture name/chain/count differs")
+-        intent_raw = regular_bytes(path.parent / "RETURNED.json", 65536)
+-        intent = parse_json(intent_raw)
+-        if (hashlib.sha256(intent_raw).hexdigest() != row["returned_intent_sha256"]
+-                or intent["capture_sequence"] != number or intent["name"] != row["name"]):
+-            raise ValueError("Returned-call intent identity differs")
+-        parsed = scan_pack(path.parent / "PAYLOAD.pack", row["pack"])
+-        if set(parsed) & set(records):
+-            raise ValueError("Committed immutable content was duplicated")
+-        records.update(parsed)
+-        previous = hashlib.sha256(raw).hexdigest()
+-    if not captures or captures[-1][1] != wanted:
+-        raise ValueError("Requested complete capture is absent")
+ 
+-    return target, records, {row["name"]: row for _, _, _, row in captures}
++def _index(root):
++    root = Path(root)
++    if root.is_symlink() or not root.is_dir():
++        raise ValueError("A retained regular store directory is required")
++    root = root.resolve(strict=True)
++    if (root / "STORAGE_FAILURE.json").exists():
++        raise ValueError("Storage failure marker forbids a successful readback claim")
++    return scan_log(root / FILE)
+ 
+-def _expand_capture(target, records):
++
++def _scalar(value):
++    if set(value) == n4_fraction.FIELDS:
++        n4_fraction.decode(value)
++        return value
++    if set(value) == {"python_float_hex", "ieee754_le_hex"}:
++        raw = value["ieee754_le_hex"]
++        if type(raw) is not str or len(raw) != 16 or re.fullmatch("[0-9a-f]{16}", raw) is None:
++            raise ValueError("Wrong F64 scalar words")
++        if struct.unpack("<d", bytes.fromhex(raw))[0].hex() != value["python_float_hex"]:
++            raise ValueError("F64 scalar display and original words differ")
++        return value
++    if set(value) == {"numpy_scalar_dtype", "raw_hex"}:
++        if type(value["numpy_scalar_dtype"]) is not str or type(value["raw_hex"]) is not str:
++            raise ValueError("Wrong NumPy scalar metadata")
++        dtype = np.dtype(value["numpy_scalar_dtype"])
++        raw = value["raw_hex"]
++        if (dtype.hasobject or dtype.fields is not None or len(raw) != 2 * dtype.itemsize
++                or re.fullmatch("[0-9a-f]*", raw) is None):
++            raise ValueError("Unsafe scalar dtype or length")
++        return value
++    if set(value) == {"module", "source_file", "sha256"}:
++        if type(value["module"]) is not str:
++            raise ValueError("Wrong retained module name")
++        filename, digest = value["source_file"], value["sha256"]
++        if not ((filename is None and digest is None) or
++                (type(filename) is str and type(digest) is str and HEX.fullmatch(digest))):
++            raise ValueError("Retained module source identity differs")
++        return value
++    raise ValueError("Unknown scalar encoding")
++
++
++def _expand_capture(target, index, reader):
++    records = index["records"]
+     def content(key, kind):
+-        if type(key) is not str or KEY.fullmatch(key) is None or not key.startswith(kind + ":"):
+-            raise ValueError("Wrong typed content reference")
+-        if key not in records:
+-            raise ValueError("Missing earlier committed content")
+-        return read_record(records[key], key)
++        if (type(key) is not str or KEY.fullmatch(key) is None
++                or not key.startswith(kind + ":") or key not in records
++                or records[key]["frame_sequence"] > target["frame_sequence"]):
++            raise ValueError("Wrong or missing typed content reference")
++        return reader.content(records[key], key)
+ 
+     graph = parse_json(content(target["graph"], "graph"))
+-    if set(graph) != {"root", "nodes"} or type(graph["nodes"]) is not list or len(graph["nodes"]) > MAX_RECORDS:
++    if (type(graph) is not dict or set(graph) != {"root", "nodes"}
++            or type(graph["nodes"]) is not list or len(graph["nodes"]) > MAX_RECORDS):
+         raise ValueError("Malformed or overlarge object graph")
+     seen, arrays, byte_values = set(), {}, {}
+     def expand(value, depth=0):
+@@ -142,15 +112,11 @@
+                 raise ValueError("Invalid immutable byte length")
+             raw = content(value["python_bytes"], "bytes")
+             if len(raw) != length:
+-                raise ValueError("Immutable byte payload length differs")
++                raise ValueError("Immutable bytes length differs")
+             byte_values[value["python_bytes"]] = raw
+             return value
+         if set(value) != {"object_ref"}:
+-            valid = ({"python_float_hex", "ieee754_le_hex"}, {"numpy_scalar_dtype", "raw_hex"},
+-                     {"module", "source_file", "sha256"})
+-            if set(value) not in valid:
+-                raise ValueError("Unknown scalar encoding")
+-            return value
++            return _scalar(value)
+         token = value["object_ref"]
+         if type(token) is not int or not 0 <= token < len(graph["nodes"]):
+             raise ValueError("Object reference outside graph")
+@@ -158,6 +124,8 @@
+             return {"object_ref": token}
+         seen.add(token)
+         node = parse_json(content(graph["nodes"][token], "node"))
++        if type(node) is not dict:
++            raise ValueError("Object node must be a mapping")
+         kind = node.get("kind")
+         if kind == "array":
+             if set(node) != {"kind", "content", "bytes", "dtype", "shape"}:
+@@ -172,8 +140,8 @@
+             if kind == "dict":
+                 if any(type(pair) is not list or len(pair) != 2 for pair in node["items"]):
+                     raise ValueError("Malformed dictionary pair")
+-                result = [[expand(k, depth + 1), expand(v, depth + 1)] for k, v in node["items"]]
+-                return {"object_id": token, "dict_items": result}
++                return {"object_id": token, "dict_items":
++                    [[expand(k, depth + 1), expand(v, depth + 1)] for k, v in node["items"]]}
+             return {"object_id": token, kind: [expand(v, depth + 1) for v in node["items"]]}
+         if kind == "class":
+             if (set(node) != {"kind", "class", "fields"} or type(node["class"]) is not str
+@@ -187,36 +155,44 @@
+     value = expand(graph["root"])
+     if len(seen) != len(graph["nodes"]):
+         raise ValueError("Unreachable object nodes in snapshot")
+-    return {"manifest": target, "value": value, "array_bytes": arrays, "byte_values": byte_values}
++    begin = parse_json(reader.raw(target["begin_locator"], target["begin_locator"]["sha256"]))
++    manifest = {**target, "computation_returned": begin["computation_returned"]}
++    return {"manifest": manifest, "value": value, "array_bytes": arrays, "byte_values": byte_values}
+ 
+-def read_capture(root, name):
+-    """Read one complete capture through its original committed prefix."""
+-    target, records, _ = _index(root, name)
+-    return _expand_capture(target, records)
+ 
+ def read_captures(root, names):
+-    """One validated prefix scan, then complete per-capture expansion.
+-
+-    No retained classes are imported and no model/codec operation is run.
+-    Each NPY/bytes record is reread and content-checked when consumed.
+-    """
+-    if type(names) not in (tuple, list) or not 1 <= len(names) <= 32768:
+-        raise ValueError("Bounded explicit capture-name sequence")
+-    if len(set(names)) != len(names):
+-        raise ValueError("Duplicate requested capture")
+-    root = Path(root).resolve(strict=True)
+-    wanted = []
++    """One whole-file snapshot scan; exact referenced words are reread per expansion."""
++    if type(names) not in (tuple, list) or not 1 <= len(names) <= MAX_CAPTURES:
++        raise ValueError("Bounded explicit capture names required")
+     for name in names:
+         admit_name(name)
+-        directory = root / name
+-        if directory.is_symlink() or directory.resolve(strict=True).parent != root:
+-            raise ValueError("Requested capture escaped root")
+-        row = parse_json(regular_bytes(directory / "RETURN.json", 65536))
+-        if type(row.get("capture_sequence")) is not int or row["capture_sequence"] < 1:
+-            raise ValueError("Invalid requested capture sequence")
+-        wanted.append((row["capture_sequence"], name))
+-    _, records, retained = _index(root, max(wanted)[1])
+-    for _, name in wanted:
+-        if name not in retained:
+-            raise ValueError("Requested complete capture missing from validated prefix")
+-        yield name, _expand_capture(retained[name], records)
++    if len(set(names)) != len(names):
++        raise ValueError("Duplicate requested capture")
++    index = _index(root)
++    if any(name not in index["captures"] for name in names):
++        raise ValueError("Requested complete capture is absent")
++    reader = RecordReader(index["path"])
++    try:
++        for name in names:
++            yield name, _expand_capture(index["captures"][name], index, reader)
++    finally:
++        reader.close()
++
++
++def read_capture(root, name):
++    iterator = read_captures(root, (name,))
++    try:
++        return next(iterator)[1]
++    finally:
++        iterator.close()
++
++
++def read_events(root):
++    """Whole-snapshot integrity first; later legitimate appends are outside this snapshot."""
++    index = _index(root)
++    reader = RecordReader(index["path"])
++    try:
++        for locator in index["events"]:
++            yield parse_json(reader.raw(locator, locator["sha256"]))
++    finally:
++        reader.close()
+--- a/science/run_first_qualification.py
++++ b/science/run_first_qualification.py
+@@ -1,4 +1,4 @@
+-"""First fixed fullchain continuous qualification, with new storage gates first."""
++"""New framed-retention attempt of the unchanged fullchain matrix; prior failure remains."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -20,7 +20,7 @@
+     "natural400_readout","natural400_heads","natural400_composed","natural400_media",
+     "memory_codec","neural_media_codecs","natural400_kernel","natural400_core",
+     "natural400_adjoint","n4_return_pack","n4_retention","n4_return_reader",
+-    "n4_retention_cases","n4_meter","n4_fixtures","n4_critic","qualify_fullchain")
++    "n4_retention_cases","n4_fraction","n4_meter","n4_fixtures","n4_critic","qualify_fullchain")
+ 
+ def main():
+     parser=argparse.ArgumentParser()
+@@ -43,7 +43,7 @@
+         hex_id(args.published_commit,40)
+         sf=sources(source,"SOURCE_MANIFEST.json",args.source_manifest)
+         protocol=json.loads((source/"PROTOCOL.json").read_bytes())
+-        if protocol.get("schema")!="hepta.natural400.fullchain-protocol.v1":
++        if protocol.get("schema")!="hepta.natural400.fullchain-protocol.v2":
+             raise ValueError("Fixed protocol required")
+         policy=protocol["resources"]
+         disk=shutil.disk_usage(out)
+@@ -89,11 +89,13 @@
+             raise ValueError("Actually imported frozen numerical module differs")
+         setup["storage_gate_attempted"]+=1
+         write_json(out/"STORAGE_GATE_INTENT.json",{"setup":dict(setup),
+-            "new_case_groups":6,"old_storage_cases_replayed":0})
++            "new_case_groups":len(protocol["storage_case_names"]),
++            "fresh_shared_framed_storage_qualification":True,
++            "old_numeric_matrix_scope":protocol["prior_execution_scope"]})
+         storage=modules["n4_retention_cases"].qualify(out/"storage_qualification")
+         setup["storage_gate_returned"]+=1
+         write_json(out/"STORAGE_GATE_RETURN_BEFORE_ASSERT.json",{"result":storage,"setup":dict(setup)})
+-        if (storage.get("passed") is not True or storage.get("case_groups")!=6
++        if (storage.get("passed") is not True or storage.get("case_groups")!=len(protocol["storage_case_names"])
+                 or storage.get("case_names")!=protocol["storage_case_names"]
+                 or any(row.get("passed") is not True for row in storage.get("cases",[]))):
+             raise ValueError("Actual new storage gate differs")
+@@ -107,6 +109,12 @@
+         setup["fixture_build_returned"]+=1
+         fixture_capture=meter.completed[meter.serial]["capture"]
+         result=modules["qualify_fullchain"].run(meter,fixture,fixture_capture)
++        write_json(out/"KERNEL_RESULT.original.json",result)
++        result=dict(result)
++        result["old_input_head_composition_qualifications_replayed"]=result.pop("old_qualification_replays")
++        result["execution_profile"]="hepta.natural400.fullchain.framed-retention.v2"
++        result["prior_execution_scope"]=protocol["prior_execution_scope"]
++        result["is_fresh_complete_matrix_attempt_not_resume"]=True
+         result.update(source_manifest=args.source_manifest,published_commit=args.published_commit,
+             environment_lock=record(source/"ENVIRONMENT_LOCK.json"),
+             setup_actual=dict(setup),work_wall_seconds=time.monotonic()-ENTERED,
+@@ -141,6 +149,9 @@
+         if meter is not None:
+             try:meter.finish()
+             except BaseException as e:report_error(errors,"recorder_finish",e)
++        if store is not None:
++            try:store.close()
++            except BaseException as e:report_error(errors,"recorder_close",e)
+         try:write_json(out/"ACTUAL_COUNTS.json",{"setup":dict(setup),"counts":counts,
+             "null_means_not_observed":True,"planned_counts_are_not_actual_counts":True})
+         except BaseException as e:report_error(errors,"final_count_retention",e)
+@@ -168,7 +179,7 @@
+             "actual_process_exit_is_authoritative":True}
+         try:write_json(out.parent/(out.name+".RECEIPT.json"),receipt)
+         except BaseException as e:report_error(errors,"receipt_retention",e);passed=False
+-        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.natural400.fullchain-first.v1",
++        try:write_all(1,(json.dumps({"passed":passed,"schema":"hepta.natural400.fullchain-first.v2",
+             "actual_counts":counts,"archive":archive,"errors":errors,
+             "total_wall_seconds":time.monotonic()-ENTERED},sort_keys=True)+"\n").encode())
+         except BaseException as e:report_error(errors,"completion_stdout",e);passed=False
+--- a/executor/EXECUTOR_MANIFEST.json
++++ b/executor/EXECUTOR_MANIFEST.json
+@@ -1,25 +1,25 @@
+ {
+-  "schema": "hepta.natural400.fullchain-executor.v1",
++  "schema": "hepta.natural400.fullchain-executor-source.v2",
+   "files": {
++    "PLAN_FIXED.json": {
++      "bytes": 9150,
++      "sha256": "66ef3324db8a9f74cb8b94828f10a7a6e1d67a132c6d5c4ca3a0b145c152aedd"
++    },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+-    "outer_support.py": {
+-      "bytes": 4986,
+-      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+-    },
+     "natural400_identity.py": {
+       "bytes": 2837,
+       "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+     },
+-    "supervise.py": {
+-      "bytes": 13597,
+-      "sha256": "93f9f419501906b1b50bcd4c6ef7bce3170720452a0efffc9a40b0aaff6ccf38"
++    "outer_support.py": {
++      "bytes": 4986,
++      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+-    "PLAN_FIXED.json": {
+-      "bytes": 6407,
+-      "sha256": "659f5949bb2dad2ced33df74c52dca1d19676fef56574321f7ac923c5eb5c67d"
++    "supervise.py": {
++      "bytes": 14820,
++      "sha256": "96e54ee1951ac722825092a508e2ee5f95980bef5df3435088ab54461cf74234"
+     }
+   }
+ }
+--- a/executor/PLAN_FIXED.json
++++ b/executor/PLAN_FIXED.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.natural400.fullchain-executor-plan.v1",
+-  "source_manifest": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
++  "schema": "hepta.natural400.fullchain-executor-plan.v2",
++  "source_manifest": "d06bed2ed7976776cbe74986e4e739073f826bc5f2897c0a07b3a2da1095f22d",
+   "python": "/usr/bin/python3.14",
+   "resources": {
+     "work_seconds": 1200,
+@@ -29,9 +29,7 @@
+       ]
+     },
+     "recorder_raw_cap_bytes": 3221225472,
+-    "one_completed_pack_cooperative_overshoot_bound_bytes": 67108863,
+     "recorder_content_record_cap": 2000000,
+-    "one_pack_cap_bytes": 67108863,
+     "storage_fixture_raw_cap_bytes": 33554432,
+     "science_zip_cap_bytes": 4294967296,
+     "outer_zip_cap_bytes": 8589934592,
+@@ -40,7 +38,14 @@
+     "complete_science_source_cap_bytes": 1048576,
+     "archive_compression": "ZIP_STORED",
+     "clock_scope": "1200s includes all imports, new storage tests, all numerical calls and retained-return readback; child CPU and outer deadlines additionally bound finalization; never an instruction to wait",
+-    "reader_capture_cap": 32768
++    "reader_capture_cap": 32768,
++    "one_completed_frame_cooperative_overshoot_bound_bytes": 67108863,
++    "one_frame_cap_bytes": 67108863,
++    "event_metadata_cap_bytes": 8388608,
++    "capture_begin_commit_cap_bytes": 1048576,
++    "post_cap_administrative_event_reserve_bytes": 1048576,
++    "frame_count_cap": 200000,
++    "reader_total_file_cap_bytes": 3289382912
+   },
+   "thread_variables": [
+     "OMP_NUM_THREADS",
+@@ -48,6 +53,16 @@
+     "MKL_NUM_THREADS",
+     "NUMEXPR_NUM_THREADS"
+   ],
++  "storage_case_names": [
++    "typed_words_fraction_alias",
++    "cross_capture_fresh_reuse",
++    "fraction_canonical_refusals",
++    "logical_failure_prefix",
++    "frame_integrity_refusals",
++    "short_writes_single_sync",
++    "partial_write_and_fsync",
++    "acknowledgement_and_cap"
++  ],
+   "fd_case_names": [
+     "stem_w",
+     "stem_b",
+@@ -85,14 +100,6 @@
+     "ledger",
+     "readout_state"
+   ],
+-  "storage_case_names": [
+-    "bytes_exact",
+-    "cross_capture_reuse",
+-    "mutable_refusal",
+-    "length_and_kind_refusal",
+-    "short_bytes_writes",
+-    "partial_and_fsync"
+-  ],
+   "expected_actual_call_totals": {
+     "fixture_build": {
+       "requested": 1,
+@@ -266,9 +273,62 @@
+     "central_difference_attempted": 19,
+     "central_difference_completed": 19
+   },
+-  "operator_key": "natural400-fullchain-39-first-29c21622-v1",
+-  "output_name": "first_qualification_v1",
++  "prior_execution_scope": {
++    "kind": "retained first v1 failure; this v2 is a fresh complete matrix, not resume",
++    "v1_source_manifest": "73d484c7931ff51096b921386df739057891aee4d78ae22b4d1e875fe4854cd1",
++    "v1_executor_manifest": "c55a00ae6f4e0fd1bc41370b9e3e0255ffa824a2827b23487d3e418c139c1163",
++    "v1_packet_blob": "8d61cde4c105563d39897bcae45199c583d93ed0",
++    "source_of_current_counts": "Root's readback of the original terminal/PROCESS/ACTUAL_COUNTS/FAILURE and complete ZIP; this source preparation does not reexecute or independently reread those large originals.",
++    "original_terminal": "FAILED",
++    "original_process_wall_seconds": 1228.015563,
++    "original_process_cpu_user_seconds": 33.11706,
++    "original_process_cpu_system_seconds": 11.030996,
++    "completed_dynamic_trees": 18,
++    "completed_fd_comparisons": 8,
++    "completed_full_vjps": 1,
++    "returned_forward_batched_ticks": 5905,
++    "partial_dynamic_tree_ordinal": 19,
++    "refused_before_next_call": 1,
++    "logging_errors": 0,
++    "open_call_ids": 0,
++    "old_originals_unchanged": true,
++    "original_source_commit": "a4b754976fa7d8f4276ff056fd8f6892b8532d06",
++    "original_normal_job_id": "1a2b106c0e4-d253-2cf44",
++    "normal_operator_exit_code": 1,
++    "normal_operator_timed_out": false,
++    "child_exit_code": 1,
++    "child_wait_seconds": 1525.3965,
++    "child_killed_by_wait_deadline": false,
++    "original_files": {
++      "PROCESS.json": {
++        "bytes": 14201,
++        "sha256": "2d9cb7e049932549c9342fdab316e414b74cc2e26b246823ad730d7b2a5f2716"
++      },
++      "ACTUAL_COUNTS.json": {
++        "bytes": 5048,
++        "sha256": "8069659d07b51cd371abaa56d51071325fbc15911ac32cfd0dba11a59f0f745d"
++      },
++      "FAILURE.json": {
++        "bytes": 8460,
++        "sha256": "64b9dd3ec230fd369a61411d12fca72db045f9ef29711d5f94e5972610cbedd0"
++      }
++    },
++    "original_science_zip": {
++      "bytes": 735190524,
++      "sha256": "f9324518459e6fc28071651c3d143afa5e1542c4516e808de518ca16c5ffca91"
++    },
++    "original_outer_zip": {
++      "bytes": 1481658293,
++      "sha256": "02320872d774a523b1a7184e6bbffb13fca82a80b435707ca6290a4049180893",
++      "members": 60557,
++      "root_observed_all_SHA_and_CRC": true,
++      "preservation_passed": true
++    },
++    "original_outer_root": "/home/qian-qi/work/ndu-natural400-fullchain-29c21622-20261225-v1/first_qualification_v1"
++  },
++  "operator_key": "natural400-fullchain-39-framed-first-29c21622-v2",
++  "output_name": "first_qualification_v2",
+   "input_paths_accepted": [],
+   "automatic_retry": false,
+-  "prerequisite": "Actual complete publication and first-run authorization"
++  "prerequisite": "Actual complete publication and root authorization; observe original job on unknown"
+ }
+--- a/executor/supervise.py
++++ b/executor/supervise.py
+@@ -1,4 +1,4 @@
+-"""One bounded fullchain child; same frozen sources, new complete GiB archive scope."""
++"""New framed-retention child; unchanged scientific matrix and bounded resources."""
+ import time
+ ENTERED=time.monotonic()
+ import argparse
+@@ -109,9 +109,9 @@
+         storage=result.get("storage_gate",{})
+         retained_storage=json.loads((root/"science/storage_qualification/RESULT.json").read_bytes())
+         if (storage!=retained_storage or storage.get("passed") is not True
+-                or storage.get("case_names")!=plan["storage_case_names"] or storage.get("case_groups")!=6
++                or storage.get("case_names")!=plan["storage_case_names"] or storage.get("case_groups")!=len(plan["storage_case_names"])
+                 or any(row.get("passed") is not True for row in storage.get("cases",[]))):
+-            raise ValueError("Actual new bytes/storage qualification is not complete")
++            raise ValueError("Actual shared framed/Fraction storage qualification is not complete")
+         if (admission.get("published_commit")!=args.commit
+                 or admission.get("source_manifest")!=plan["source_manifest"]
+                 or admission.get("limits",{}).get("requested_limits")!=policy["child_limits"]
+@@ -135,7 +135,7 @@
+             raise ValueError("Actual same-process environment continuity differs")
+         if any(result.get(k)!=0 for k in ("foundation_encoder_calls","old_bank_reads",
+                 "actual_supervised_target_reads","parameter_updates","actual_reward_calls",
+-                "rust_executions","hia_calls","codec_calls","old_qualification_replays")):
++                "rust_executions","hia_calls","codec_calls","old_input_head_composition_qualifications_replayed")):
+             raise ValueError("This frozen synthetic role cannot add external science")
+         if (process.get("actual_counts")!=result["actual_counts"]
+                 or receipt.get("process")!=process or process.get("setup_actual")!={
+@@ -152,6 +152,22 @@
+                 or result.get("fixed_linear_critic_is_not_the_recursive_NDU_objective") is not True
+                 or result.get("IEEE_global_or_natural_quality_claim") is not False):
+             raise ValueError("Returned complete fullchain scope differs")
++        kernel_original=json.loads((root/"science/KERNEL_RESULT.original.json").read_bytes())
++        relabelled=dict(kernel_original)
++        old_zero=relabelled.pop("old_qualification_replays")
++        for key,value in relabelled.items():
++            if result.get(key)!=value:
++                raise ValueError("Unchanged numerical qualifier result was altered")
++        if old_zero!=0:
++            raise ValueError("Original qualifier legacy replay field changed")
++        if (result.get("execution_profile")!="hepta.natural400.fullchain.framed-retention.v2"
++                or result.get("prior_execution_scope")!=plan["prior_execution_scope"]
++                or result.get("is_fresh_complete_matrix_attempt_not_resume") is not True
++                or "old_qualification_replays" in result):
++            raise ValueError("Retained first failure and fresh-attempt scope differ")
++        returned_by_role={k:v["returned"] for k,v in result["actual_counts"]["calls"].items() if v["returned"]}
++        if result["actual_counts"].get("retained_by_role")!=returned_by_role:
++            raise ValueError("Returned and acknowledged retained-role counts differ")
+         passed=True
+     except BaseException as caught:
+         passed=False
