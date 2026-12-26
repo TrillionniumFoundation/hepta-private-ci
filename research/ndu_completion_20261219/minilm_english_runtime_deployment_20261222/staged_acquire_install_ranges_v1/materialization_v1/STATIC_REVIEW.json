@@ -46,3 +46,103 @@
       "id": "request_budgets",
       "passed": true,
       "scope": "Materialization-only H limits, not acquisition limits."
+    },
+    {
+      "id": "script_preflight_first",
+      "passed": true,
+      "scope": "Whole configuration gates precede filesystem mutations."
+    },
+    {
+      "id": "only_create_flags",
+      "passed": true,
+      "scope": "Fixed new regular files; no overwrite."
+    },
+    {
+      "id": "no_delete_or_execute",
+      "passed": true,
+      "scope": "Text scan is limited to this materializer source, not an effect proof."
+    },
+    {
+      "id": "first_error_preserved",
+      "passed": true,
+      "scope": "Manual failure-flow review; first exception is not overwritten."
+    },
+    {
+      "id": "late_close_gated",
+      "passed": true,
+      "scope": "Close-only failure affects terminal success."
+    },
+    {
+      "id": "three_root_checks",
+      "passed": true,
+      "scope": "Old top-level metadata only; no recursive old-byte verification claim."
+    },
+    {
+      "id": "newdir_binding",
+      "passed": true,
+      "scope": "New directory device/inode/type/mode/owner identity checked."
+    },
+    {
+      "id": "outputs_absent",
+      "passed": true,
+      "scope": "acquire/install/wheelhouse/model/venv not materialized."
+    },
+    {
+      "id": "full_return_read_budget",
+      "passed": true,
+      "scope": "Read-request arithmetic; short reads remain separately hard-capped."
+    },
+    {
+      "id": "write_budget",
+      "passed": true,
+      "scope": "18 files including one bounded receipt."
+    },
+    {
+      "id": "patch_both_directions",
+      "passed": true,
+      "scope": "Exact UJI parent -> new script byte reconstruction, no candidate execution."
+    }
+  ],
+  "source": {
+    "name": "materialize_minilm_staged.py",
+    "blob": "73715cb94b17af0f07d998dfd78f150f7020c660",
+    "bytes": 16318,
+    "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745"
+  },
+  "config": {
+    "name": "CONFIG.template.json",
+    "blob": "3f862c8ebfbdd71790e7109e494fdd32e2c0038e",
+    "bytes": 169014,
+    "sha256": "4a4ca742aeb21f5d6936bb736edeb601faf4064c455724e19b0b46e2b62d68e7"
+  },
+  "parent": {
+    "request": {
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "ba36a7010234e2efea041bba66efa06269f624ef",
+      "path": "research/ndu_completion_20261219/pen_uji2_domain_shift_20261222/data_preparation_v1/materialization_v1/materialize.py"
+    },
+    "blob": "8df140351edd477292c5737d50a5e7f77ea6249a",
+    "bytes": 9915,
+    "sha256": "5d5b8614d71d0e79e6fb2767b36f2b3c0d76374c25f1ac3920dc73c563112a6f"
+  },
+  "patch": {
+    "hunks": 1,
+    "added": 321,
+    "removed": 159,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "notes": [
+    "Python source was read, not imported/parsed/executed. No H/host/ref/network acquisition occurred.",
+    "Receipt complete is pre-final-close evidence; only H0 plus successful final stdout and verified whole receipt permits acceptance.",
+    "No recursive preservation hash or exclusive-writer guarantee is inferred from old top-level metadata.",
+    "The materializer consumes Root's approved actual ORT binding but does not replace the original staged runner's full prior-output admission.",
+    "Normal source files are flat under the published prefix; index relative source/ is the package role, not the published directory layout."
+  ],
+  "actual": {
+    "H": null,
+    "receipt": null,
+    "approved_authority": null,
+    "Root_approval": null
+  }
+}
