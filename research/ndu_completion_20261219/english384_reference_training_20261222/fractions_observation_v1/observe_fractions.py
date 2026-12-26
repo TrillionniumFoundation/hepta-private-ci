@@ -245,3 +245,89 @@ def main():
                           "/usr/lib/python3.14/lib-dynload"], "fixed_stdlib_only_import_path")
         pieces, total = [], 0
         while True:
+            raw = read_call(0, min(65536, STDIN_CAP - total + 1), WORK)
+            total += len(raw)
+            need(total <= STDIN_CAP, "bounded_whole_binding_stdin")
+            if not raw:
+                break
+            pieces.append(raw)
+        raw = b"".join(pieces)
+        need(pin(raw) == BINDING_PIN, "original182_binding_exact_bytes")
+        binding = json.loads(raw, object_pairs_hook=unique,
+            parse_constant=lambda x: (_ for _ in ()).throw(ValueError("nonfinite_JSON")))
+        b = binding["runtime"]
+        p = b["python"]
+        need(binding["actual"] is True and b["actual"] is True and len(b["files"]) == 182
+             and sys.version == p["version"] and sys.executable == p["executable"]
+             and sys.prefix == p["prefix"] and sys.exec_prefix == p["exec_prefix"],
+             "same_actual_base_binding")
+        base = b["files"]
+        R["base_binding"] = BINDING_PIN
+        R["interpreter"] = dict(p)
+        before = snapshot("baseline", base, WORK)
+        need("fractions" not in before["modules"], "fresh_fractions_import")
+        tick(WORK)
+        R["import_attempts"] = 1
+        import fractions
+        R["import_returns"] = 1
+        need(fractions.Fraction.__module__ == "fractions", "original_fraction_type_origin")
+        after = snapshot("after_import", base, WORK)
+        need(all(after["modules"].get(name) == row for name, row in before["modules"].items()),
+             "preexisting_module_origins_unchanged")
+        for path, observation in before["files"].items():
+            need(after["files"].get(path) == observation, "baseline_file_identity_unchanged")
+        R["module_delta"] = {name: row for name, row in after["modules"].items()
+                             if name not in before["modules"]}
+        R["mapped_file_delta"] = sorted(set(after["maps"]["files"]) -
+                                       set(before["maps"]["files"]))
+        R["observed_extension"] = {path: after["files"][path]["pin"]
+                                  for path in after["extra_over_old_catalog"]}
+        R["extension_before_import_identity"] = {
+            path: before["files"].get(path) for path in after["extra_over_old_catalog"]}
+        final = snapshot("final", base, FINAL)
+        need(after["modules"] == final["modules"] and after["files"] == final["files"]
+             and after["maps"]["files"] == final["maps"]["files"]
+             and after["executable"] == final["executable"], "after_import_full_second_observation")
+        need(not CLEANUP and IO["opens"] == IO["closes"], "all_read_descriptors_closed")
+        R["complete"] = R["passed"] = True
+        status = 0
+    except BaseException as exc:
+        failure(exc)
+    R["io"] = dict(IO)
+    R["cleanup_errors"] = list(CLEANUP)
+    R["elapsed_seconds"] = time.monotonic() - START
+    if CLEANUP or IO["opens"] != IO["closes"]:
+        R["complete"] = R["passed"] = False
+        status = 1
+    try:
+        tick(FINAL)
+        raw = json.dumps(R, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                         allow_nan=False).encode("ascii") + b"\n"
+        need(len(raw) <= STDOUT_CAP, "bounded_full_stdout_record")
+        cursor = 0
+        while cursor < len(raw):
+            tick(FINAL)
+            n = os.write(1, raw[cursor:cursor + 65536])
+            need(0 < n <= min(65536, len(raw) - cursor), "stdout_write_progress")
+            cursor += n
+        sys.stdout.flush()
+    except BaseException as exc:
+        status = 1
+        failure(exc)
+        try:
+            fallback = json.dumps({"schema": R["schema"], "passed": False,
+                "complete": False, "first_error": R["first_error"],
+                "output_error": {"type": type(exc).__name__, "message": str(exc)[:1000]},
+                "import_attempts": R["import_attempts"], "import_returns": R["import_returns"],
+                "io": dict(IO), "cleanup_errors": list(CLEANUP),
+                "full_record_delivered": False}, sort_keys=True, separators=(",", ":")).encode("ascii") + b"\n"
+            if len(fallback) <= 16384:
+                os.write(1, fallback)
+                sys.stdout.flush()
+        except BaseException:
+            pass
+    return status
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

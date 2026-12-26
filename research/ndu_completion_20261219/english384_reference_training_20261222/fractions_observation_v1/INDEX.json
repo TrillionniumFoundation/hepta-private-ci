@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.english384.fractions-observation-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "title": "Only observe the added fractions stdlib/DSO closure in the original MiniLM venv",
+  "payload": [
+    {
+      "name": "observe_fractions.py",
+      "blob_sha": "415ed89b5cbf2189e45cb92c03d64ac24bad2155",
+      "bytes": 14453,
+      "sha256": "d4a2792ee4331345e298d09f0761c575c8633904871a862ac2f74a70467af2ac"
+    },
+    {
+      "name": "BASE_NUMERIC_BINDING.json",
+      "blob_sha": "a2e4a5192f5c7033ec1729e1a48820d92182042f",
+      "bytes": 47926,
+      "sha256": "10ad19597036d648b8cfca414bda258329c6842c55dfd26fb2f6ef91d1e3d47c"
+    },
+    {
+      "name": "FRACTIONS_REQUEST.json",
+      "blob_sha": "17aa9700601a2203c8bc3e7a3ad04fca8083570f",
+      "bytes": 67406,
+      "sha256": "3849ba250d980e702732a74b794d6aaa55cdc980ae746caaaf0362074d46892e"
+    },
+    {
+      "name": "FRACTIONS_CONTRACT.json",
+      "blob_sha": "000b7be9c68ce5a83863b733ed0766a6def6c599",
+      "bytes": 2935,
+      "sha256": "dbbba9924a91a3aaf2597d3771ef0faea635ce23f7d4b5382546da4526ad5864"
+    },
+    {
+      "name": "FRACTIONS_PRIOR_EVIDENCE.json",
+      "blob_sha": "b680830578027456babedbe54c84c0db8678b7d9",
+      "bytes": 1674,
+      "sha256": "fd2cb920836896c95f220337b6f411c8124c71dae2d4a30d00481578ded237c0"
+    },
+    {
+      "name": "FRACTIONS_STATIC.json",
+      "blob_sha": "1b14ca97fb9b64c04b30b00ead2ec238e40fb224",
+      "bytes": 1434,
+      "sha256": "220474e9954124300298bed4648afaf74869ec8f1dc7a72d8a905aa6a3fa0c71"
+    }
+  ],
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob_sha": "903965f03b23ab878374015c04b3ebded6703019",
+    "bytes": 1451,
+    "sha256": "01ef61049ddb0d7b27bd2e4ba72e5002d4662b88bd8da75012ad4f65e4b0325f"
+  },
+  "totals": {
+    "payload_objects": 6,
+    "payload_bytes": 135828
+  },
+  "prior_qualifier": {
+    "normal_publication": "efb2ad9f77ff39c1c3e81f0873e7c841e4d14cf4",
+    "prefix": "research/ndu_completion_20261219/english384_nonzero_recursive_20261222/v1/qualification_v1/actual/original_run_v1/",
+    "H": "1a2b45971f6-d253-34e55",
+    "request_digest": "9f95bff1d3d0c8d807704e748eb60955916f63f128e885199beb5e8f7639a6b2",
+    "finding": "Original 8/37 run and its three candidate sources are retained. It used /usr/bin/python3.14 and does not record the fractions/decimal/_decimal sys.modules/mapped-file closure or their complete pins. This run is not repeated."
+  },
+  "dispatch": {
+    "actor": "Root only after source review",
+    "request": "FRACTIONS_REQUEST.json",
+    "same_accepted_venv": true,
+    "inline_source": true,
+    "filesystem_writes": 0,
+    "scientific_H_or_model": false,
+    "candidate_compile": 0,
+    "source_import": 0,
+    "import_fractions_once": 1,
+    "fraction_arithmetic": 0,
+    "whole_old182_reread": false,
+    "only_loaded_union_hashed": true,
+    "H_seconds": 60,
+    "work_seconds": 45,
+    "final_seconds": 55,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100
+  },
+  "acceptance": "Full original H0/terminal/durable/both EOF plus exactly one complete bounded stdout record, three complete snapshots, no cleanup/late-output errors. Newly observed files remain candidates until Root explicitly binds them. No catalog mutation, no automatic admission, no numerical qualification.",
+  "immutable_readbacks": [
+    {
+      "name": "observe_fractions.py",
+      "bytes": 14453,
+      "sha256": "d4a2792ee4331345e298d09f0761c575c8633904871a862ac2f74a70467af2ac",
+      "match": true
+    },
+    {
+      "name": "BASE_NUMERIC_BINDING.json",
+      "bytes": 47926,
+      "sha256": "10ad19597036d648b8cfca414bda258329c6842c55dfd26fb2f6ef91d1e3d47c",
+      "match": true
+    },
+    {
+      "name": "FRACTIONS_REQUEST.json",
+      "bytes": 67406,
+      "sha256": "3849ba250d980e702732a74b794d6aaa55cdc980ae746caaaf0362074d46892e",
+      "match": true
+    },
+    {
+      "name": "FRACTIONS_CONTRACT.json",
+      "bytes": 2935,
+      "sha256": "dbbba9924a91a3aaf2597d3771ef0faea635ce23f7d4b5382546da4526ad5864",
+      "match": true
+    },
+    {
+      "name": "FRACTIONS_PRIOR_EVIDENCE.json",
+      "bytes": 1674,
+      "sha256": "fd2cb920836896c95f220337b6f411c8124c71dae2d4a30d00481578ded237c0",
+      "match": true
+    },
+    {
+      "name": "FRACTIONS_STATIC.json",
+      "bytes": 1434,
+      "sha256": "220474e9954124300298bed4648afaf74869ec8f1dc7a72d8a905aa6a3fa0c71",
+      "match": true
+    },
+    {
+      "name": "MANIFEST.json",
+      "bytes": 1451,
+      "sha256": "01ef61049ddb0d7b27bd2e4ba72e5002d4662b88bd8da75012ad4f65e4b0325f",
+      "match": true
+    }
+  ],
+  "author_scope": {
+    "source_and_static_only": true,
+    "H_calls": 0,
+    "host_reads": 0,
+    "models": 0,
+    "teachers": 0,
+    "fits": 0,
+    "normal_ref_writes": 0
+  },
+  "actual": {
+    "H": null,
+    "stdout": null,
+    "Root_review": null,
+    "approved_extension": null
+  }
+}
