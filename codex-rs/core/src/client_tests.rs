@@ -1567,3 +1567,92 @@ mod websocket_request_metadata;
 
 #[path = "client_metadata_boundary_tests.rs"]
 mod metadata_boundary;
+
+mod fixture_metadata_isolation {
+    use super::*;
+    use codex_model_provider_info::test_support::allow_internal_metadata_for_mock;
+
+    fn fixture_provider() -> ModelProviderInfo {
+        let mut provider = ModelProviderInfo::create_openai_provider(Some(
+            "http://127.0.0.1:47813/v1".to_string(),
+        ));
+        provider.supports_websockets = false;
+        provider
+    }
+
+    fn client(provider: ModelProviderInfo) -> ModelClient {
+        ModelClient::new(
+            /*auth_manager*/ None,
+            AgentIdentityAuthPolicy::JwtOnly,
+            ThreadId::new(),
+            provider,
+            SessionSource::Exec,
+            "test_originator".to_string(),
+            /*model_verbosity*/ None,
+            /*content_item_kinds_enabled*/ true,
+            /*enable_request_compression*/ false,
+            /*include_timing_metrics*/ false,
+            /*beta_features_header*/ None,
+            /*concurrent_reasoning_summaries_enabled*/ false,
+            /*attestation_provider*/ None,
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        )
+    }
+
+    fn wire_item(client: &ModelClient, endpoint: &str) -> serde_json::Value {
+        let mut item = ResponseItem::Message {
+            id: None,
+            role: "user".to_string(),
+            content: vec![ContentItem::InputText {
+                text: "fixture metadata".to_string(),
+            }],
+            phase: None,
+            internal_chat_message_metadata_passthrough: Some(
+                InternalChatMessageMetadataPassthrough {
+                    content_item_kinds: Some(vec![ContentItemKind("user.text".to_string())]),
+                    ..Default::default()
+                },
+            ),
+        };
+        let api_provider = ModelProviderInfo::create_openai_provider(Some(endpoint.to_string()))
+            .to_api_provider(Some(AuthMode::ApiKey))
+            .expect("test API provider");
+        client.prepare_response_items_for_request(std::slice::from_mut(&mut item), &api_provider);
+        serde_json::to_value(item).expect("response item should serialize")
+    }
+
+    #[test]
+    fn explicit_fixture_client_does_not_authorize_another_client_on_the_same_port() {
+        let provider = fixture_provider();
+        let ordinary = client(provider.clone());
+        let mut permitted_provider = provider.clone();
+        allow_internal_metadata_for_mock(&mut permitted_provider).expect("owned fixture");
+        let privileged = client(permitted_provider.clone());
+        let endpoint = provider.base_url.as_deref().expect("fixture endpoint");
+        assert!(
+            wire_item(&ordinary, endpoint)["internal_chat_message_metadata_passthrough"].is_null()
+        );
+        assert!(
+            wire_item(&privileged, endpoint)["internal_chat_message_metadata_passthrough"]
+                .is_object()
+        );
+        let clone = privileged.clone();
+        drop(privileged);
+        drop(permitted_provider);
+        assert!(
+            wire_item(&clone, endpoint)["internal_chat_message_metadata_passthrough"].is_object()
+        );
+        assert!(
+            wire_item(&ordinary, endpoint)["internal_chat_message_metadata_passthrough"].is_null()
+        );
+        assert!(
+            wire_item(&clone, "http://127.0.0.1:47814/v1")
+                ["internal_chat_message_metadata_passthrough"]
+                .is_null()
+        );
+        assert!(
+            wire_item(&clone, CHATGPT_CODEX_BASE_URL)["internal_chat_message_metadata_passthrough"]
+                .is_null()
+        );
+    }
+}

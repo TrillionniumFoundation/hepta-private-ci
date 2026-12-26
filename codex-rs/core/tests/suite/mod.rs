@@ -69,6 +69,7 @@ mod exec_policy;
 mod extension_sandbox;
 mod external_auth;
 mod first_party_transport;
+mod fixture_metadata;
 mod fork_thread;
 mod git_enrichment;
 mod guardian_mcp_elicitation;
