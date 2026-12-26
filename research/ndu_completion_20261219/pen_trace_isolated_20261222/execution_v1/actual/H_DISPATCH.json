@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.root.durable-H-dispatch.v1",
+  "intent_path": "/home/qian-qi/.cache/ndu-root-publications-282018167c22-v1/PEN_TRACE_RUN138_INTENT.json",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1/run_pen_trace.py",
+      "--source-freeze-sha256",
+      "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11",
+      "--authority-sha256",
+      "12d4aedf627b545d7b73d6d710fed46fc208e9206de096930ae3883bc43e485a"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-trace-isolated-282018167c22-v1"
+  },
+  "start_response": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1/run_pen_trace.py",
+        "--source-freeze-sha256",
+        "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11",
+        "--authority-sha256",
+        "12d4aedf627b545d7b73d6d710fed46fc208e9206de096930ae3883bc43e485a"
+      ],
+      "created_unix_ms": 1798260257063,
+      "cwd": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2b0a9f127-d253-2c47b",
+      "idempotency_key": "ndu-pen-trace-isolated-282018167c22-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b0a9f127-d253-2c47b",
+      "request_digest": "1c5163bfacc74f0b15e3e84ca7fa867075a18bcb7831b28b8dc0586d5545e730",
+      "request_fingerprint": "2040521781064191755",
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b0a9f127-d253-2c47b"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b0a9f127-d253-2c47b"
+    },
+    "local_record_pending": false,
+    "reused": false
+  }
+}

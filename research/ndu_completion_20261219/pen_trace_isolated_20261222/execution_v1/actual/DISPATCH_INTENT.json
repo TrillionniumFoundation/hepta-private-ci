@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.root.durable-H-intent.v1",
+  "user_date": "2026-12-22",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1/run_pen_trace.py",
+      "--source-freeze-sha256",
+      "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11",
+      "--authority-sha256",
+      "12d4aedf627b545d7b73d6d710fed46fc208e9206de096930ae3883bc43e485a"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-trace-isolated-282018167c22-v1"
+  },
+  "prerequisites": {
+    "source_publication": "3974ff942533e8f138482fa8d78a25db2a10e3ac",
+    "source_index": "73f4fd1e10ebc0a03f82d3335f80881612b79c96",
+    "freeze_sha256": "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11",
+    "authority": {
+      "bytes": 2008,
+      "sha256": "12d4aedf627b545d7b73d6d710fed46fc208e9206de096930ae3883bc43e485a"
+    },
+    "materialization_publication": "3389ad764730409d3a3aa7537f26bf700af5e90a",
+    "materialized_files": 10,
+    "materialized_bytes": 2136238,
+    "all_whole_bytes_equal": true,
+    "cases": [
+      "real_eight_rows_preserve_native_words_and_complete_state",
+      "invalid_input_preserves_original_error_and_zero_model_work",
+      "failed_decoder_keeps_completed_cells_and_attempted_logits"
+    ],
+    "one_Cargo": 1,
+    "original_Owner_commands": 5,
+    "cloud_priority_evidence": {
+      "qiqian_and_sunfo_not_ready": true,
+      "sunfo_original_evaluate_publication": "d684fc5d5002e1ab768292ddb4e20dfb88faeadf",
+      "Kaggle_or_Colab_scientific_allocation": false
+    },
+    "existing_Native35_trees_modified": false
+  },
+  "no_automatic_retry": true
+}
