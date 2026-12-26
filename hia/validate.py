@@ -175,6 +175,26 @@ def git_oracles(repo):
                 "original NDU workspace requires an exact historical lock")
         rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
                      "workspace": "ndu-fixed"})
+    confidence = repo / "hia/tests/fixtures/memory_engram_confidence/source.json"
+    if confidence.is_file():
+        manifest = json.loads(confidence.read_text())
+        require(manifest.get("schema") == "codex.hia.memory-engram-confidence-original-rust.v1",
+                "original confidence source manifest schema differs")
+        source = manifest["source_authority"]
+        revision = source["revision"]
+        require(re.fullmatch(r"[0-9a-f]{40}", revision),
+                "original confidence source requires an exact commit")
+        for authority, expected_path in (
+                (source, "codex-rs/hepta-memory-retrieval/src/engram.rs"),
+                (manifest["fixed_type_authority"], "codex-rs/hepta-types/src/fixed.rs")):
+            require(authority["path"] == expected_path
+                    and type(authority["bytes"]) is int and authority["bytes"] > 0
+                    and re.fullmatch(r"[0-9a-f]{64}", authority["sha256"])
+                    and re.fullmatch(r"[0-9a-f]{40}", authority["git_blob"]),
+                    "original confidence source requires exact file identities")
+            rows.append({"revision": revision, "path": authority["path"],
+                         "sha256": authority["sha256"], "bytes": authority["bytes"],
+                         "git_blob": authority["git_blob"], "ancestor": True})
     return rows
 
 
@@ -189,6 +209,16 @@ def admit_git_oracles(repo):
                 f"missing historical oracle {object_id}; explicitly fetch --list-oracles inputs first")
         require(hashlib.sha256(result.stdout).hexdigest() == row["sha256"],
                 f"historical oracle hash differs: {object_id}")
+        if "git_blob" in row:
+            require(len(result.stdout) == row["bytes"]
+                    and git(repo, "rev-parse", object_id) == row["git_blob"],
+                    "historical oracle file identity differs")
+        if row.get("ancestor"):
+            ancestry = subprocess.run(
+                ["git", "--no-replace-objects", "-c", "core.fsmonitor=false",
+                 "merge-base", "--is-ancestor", row["revision"], "HEAD"], cwd=repo,
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, capture_output=True)
+            require(ancestry.returncode == 0, "historical oracle ancestor is unavailable")
         if "tree" in row:
             require(git(repo, "rev-parse", row["revision"] + "^{tree}") == row["tree"],
                     "historical oracle workspace tree differs")

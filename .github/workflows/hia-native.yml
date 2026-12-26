@@ -122,15 +122,28 @@ jobs:
           sys.path.insert(0, str(Path("source/hia/tests").resolve()))
           import historical_privacy_workspace as privacy
           governance = privacy.authority()["governance"]
+          # Ancestry gates need the real parent graph, while historical blobs
+          # remain filtered until their declared paths are explicitly hydrated.
+          if any(row.get("ancestor") for row in rows):
+              shallow = subprocess.check_output(
+                  ["git", "-C", "source", "rev-parse", "--is-shallow-repository"],
+                  env=env, text=True).strip()
+              if shallow == "true":
+                  revision = subprocess.check_output(
+                      ["git", "-C", "source", "rev-parse", "--verify", "HEAD^{commit}"],
+                      env=env, text=True).strip()
+                  subprocess.run(["git", "-C", "source", "fetch", "--no-tags",
+                                  "--filter=blob:none", "--unshallow", "origin", revision],
+                                 check=True, env=env)
           privacy_revisions = [governance["commits"][0]["parent"]]
           privacy_revisions += [step["revision"] for step in governance["commits"]]
           for revision in privacy_revisions:
-              subprocess.run(["git", "-C", "source", "fetch", "--no-tags", "--depth=1",
+              subprocess.run(["git", "-C", "source", "fetch", "--no-tags",
                               "--filter=blob:none", "origin", revision], check=True, env=env)
           workspaces = {"operations-claim": "hia-native-original-operations-claim",
                         "ndu-fixed": "hia-native-original-ndu-fixed"}
           for row in rows:
-              subprocess.run(["git", "-C", "source", "fetch", "--no-tags", "--depth=1",
+              subprocess.run(["git", "-C", "source", "fetch", "--no-tags",
                               "--filter=blob:none", "origin", row["revision"]], check=True, env=env)
               raw = subprocess.check_output(["git", "-C", "source", "cat-file", "blob",
                                              row["revision"] + ":" + row["path"]], env=env)

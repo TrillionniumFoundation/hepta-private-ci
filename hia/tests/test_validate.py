@@ -689,5 +689,168 @@ class NduValidationTests(unittest.TestCase):
                     gate.assert_not_called()
 
 
+
+class ConfidenceOracleHistoryTests(unittest.TestCase):
+    def setUp(self):
+        import hashlib
+        self.temporary = tempfile.TemporaryDirectory(prefix="hia-confidence-history-")
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.repo = self.root / "origin"
+        self.repo.mkdir()
+        self.git("init", "-q")
+        self.git("config", "uploadpack.allowFilter", "true")
+        self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        files = {
+            "codex-rs/hepta-memory-retrieval/src/engram.rs": "original confidence function\n",
+            "codex-rs/hepta-types/src/fixed.rs": "original fixed type\n",
+            "codex-rs/example/original.rs": "original dispatch\n",
+            "codex-rs/Cargo.lock": "original lock\n",
+            "obsolete.bin": "unrequested historical blob\n" * 4096,
+        }
+        for name, body in files.items():
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(body)
+        self.commit("original")
+        self.revision = self.git("rev-parse", "HEAD")
+        self.tree = self.git("rev-parse", "HEAD^{tree}")
+        self.unrequested_blob = self.git("rev-parse", "HEAD:obsolete.bin")
+        self.manifest = {"schema": "codex.hia.memory-engram-confidence-original-rust.v1"}
+        for key, path in (
+                ("source_authority", "codex-rs/hepta-memory-retrieval/src/engram.rs"),
+                ("fixed_type_authority", "codex-rs/hepta-types/src/fixed.rs")):
+            raw = (self.repo / path).read_bytes()
+            self.manifest[key] = {
+                "path": path, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                "git_blob": self.git("rev-parse", self.revision + ":" + path)}
+        self.manifest["source_authority"]["revision"] = self.revision
+        tests = self.repo / "hia/tests"
+        tests.mkdir(parents=True)
+        (tests / "test_responses_dispatch_abi.py").write_text(
+            f"ORIGINAL = {self.revision!r}\nOWNER = 'codex-rs/example/original.rs'\n"
+            f"OWNER_SHA = {validate.sha(self.repo / 'codex-rs/example/original.rs')!r}\n")
+        for name in ("operations_claim_transition_oracle.py", "ndu_fixed_oracle.py"):
+            (tests / name).write_text(
+                f"REVISION = {self.revision!r}\nTREE = {self.tree!r}\n"
+                "LOCK_PATH = 'codex-rs/Cargo.lock'\n"
+                f"LOCK_SHA = {validate.sha(self.repo / 'codex-rs/Cargo.lock')!r}\n")
+        self.manifest_path = tests / "fixtures/memory_engram_confidence/source.json"
+        self.manifest_path.parent.mkdir(parents=True)
+        self.manifest_path.write_text(json.dumps(self.manifest))
+        (self.repo / "codex-rs/hepta-memory-retrieval/src/engram.rs").write_text(
+            "current implementation deliberately differs\n")
+        (self.repo / "obsolete.bin").unlink()
+        self.commit("current")
+
+    def git(self, *arguments):
+        return subprocess.check_output(
+            ["git", "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false",
+             "-C", str(self.repo), *arguments], text=True, stderr=subprocess.PIPE).strip()
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("-c", "user.name=History fixture", "-c", "user.email=history@example.invalid",
+                 "commit", "-qm", message)
+
+    def test_discovery_preserves_original_workspaces_and_declares_both_confidence_blobs(self):
+        rows = validate.git_oracles(self.repo)
+        self.assertEqual(len(rows), 5)
+        self.assertEqual([row.get("workspace") for row in rows[:3]],
+                         [None, "operations-claim", "ndu-fixed"])
+        for row, key in zip(rows[3:], ("source_authority", "fixed_type_authority")):
+            self.assertEqual(row, {**self.manifest[key], "revision": self.revision, "ancestor": True})
+        self.assertEqual(validate.admit_git_oracles(self.repo), rows)
+
+    def test_malformed_confidence_authorities_are_rejected(self):
+        import copy
+        for key, field, value in (
+                ("source_authority", "revision", "HEAD"),
+                ("source_authority", "path", "codex-rs/../outside.rs"),
+                ("source_authority", "bytes", True),
+                ("fixed_type_authority", "bytes", 0),
+                ("fixed_type_authority", "sha256", "bad"),
+                ("fixed_type_authority", "git_blob", "bad")):
+            with self.subTest(key=key, field=field):
+                changed = copy.deepcopy(self.manifest)
+                changed[key][field] = value
+                self.manifest_path.write_text(json.dumps(changed))
+                with self.assertRaises(ValueError):
+                    validate.git_oracles(self.repo)
+        self.manifest_path.write_text(json.dumps(self.manifest))
+
+    def test_complete_frozen_blob_identity_is_checked(self):
+        import copy
+        for field, value, reason in (
+                ("bytes", self.manifest["source_authority"]["bytes"] + 1, "file identity"),
+                ("git_blob", "b" * 40, "file identity"),
+                ("sha256", "b" * 64, "oracle hash")):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(self.manifest)
+                changed["source_authority"][field] = value
+                self.manifest_path.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, reason):
+                    validate.admit_git_oracles(self.repo)
+        self.manifest_path.write_text(json.dumps(self.manifest))
+
+    def test_available_blobs_without_authentic_ancestry_are_rejected(self):
+        self.git("checkout", "--orphan", "unrelated")
+        self.commit("unrelated")
+        with self.assertRaisesRegex(ValueError, "ancestor"):
+            validate.admit_git_oracles(self.repo)
+
+    def test_ci_fetch_restores_ancestry_and_only_hydrates_declared_blobs(self):
+        import ast
+        import hashlib
+        from unittest.mock import Mock
+        source = self.root / "source"
+        subprocess.run(["git", "clone", "--quiet", "--depth=1", "--no-local",
+                        self.repo.as_uri(), str(source)], check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        head = validate.git(source, "rev-parse", "HEAD")
+        self.assertEqual(validate.git(source, "rev-parse", "--is-shallow-repository"), "true")
+        with self.assertRaisesRegex(ValueError, "missing historical oracle"):
+            validate.admit_git_oracles(source)
+        workflow = (Path(__file__).resolve().parents[2] / ".github/workflows/hia-native.yml").read_text()
+        section = workflow.split("      - name: Fetch only the declared historical oracle\n", 1)[1]
+        section = section.split("      - uses: dtolnay/rust-toolchain@", 1)[0]
+        body = section.split("          python3 - <<'PY'\n", 1)[1].split("          PY\n", 1)[0]
+        body = "\n".join(line[10:] if line.startswith(" " * 10) else line
+                         for line in body.splitlines())
+        nodes = ast.parse(body).body
+        ancestry = [node for node in nodes if isinstance(node, ast.If)
+                    and "ancestor" in ast.dump(node.test)]
+        fetches = [node for node in nodes if isinstance(node, ast.For)
+                   and isinstance(node.target, ast.Name) and node.target.id in ("revision", "row")]
+        self.assertEqual((len(ancestry), len(fetches)), (1, 2))
+        selected = ast.Module(body=[*ancestry, *fetches], type_ignores=[])
+        self.assertNotIn("--depth=1", ast.unparse(selected))
+        privacy = Mock()
+        environment = {**os.environ, "GIT_CONFIG_COUNT": "2",
+                       "GIT_CONFIG_KEY_0": "remote.origin.promisor", "GIT_CONFIG_VALUE_0": "true",
+                       "GIT_CONFIG_KEY_1": "remote.origin.partialclonefilter",
+                       "GIT_CONFIG_VALUE_1": "blob:none"}
+        namespace = {"rows": validate.git_oracles(source), "env": environment,
+                     "subprocess": subprocess, "hashlib": hashlib, "Path": Path, "os": os,
+                     "privacy_revisions": [self.revision], "privacy": privacy,
+                     "workspaces": {"operations-claim": "operations", "ndu-fixed": "ndu"}}
+        previous = Path.cwd()
+        try:
+            os.chdir(self.root)
+            with patch.dict(os.environ, {"RUNNER_TEMP": str(self.root)}, clear=False):
+                exec(compile(selected, "<actual CI historical fetch blocks>", "exec"), namespace)
+        finally:
+            os.chdir(previous)
+        self.assertEqual(validate.git(source, "rev-parse", "HEAD"), head)
+        self.assertEqual(validate.git(source, "rev-parse", "--is-shallow-repository"), "false")
+        self.assertEqual(validate.admit_git_oracles(source), namespace["rows"])
+        self.assertEqual(privacy.prepare_projected_workspace.call_count, 2)
+        # Complete parent history must not eagerly materialize unrelated old bodies.
+        available = subprocess.check_output(
+            ["git", "-C", str(source), "cat-file", "--batch-all-objects",
+             "--batch-check=%(objectname)"], text=True)
+        self.assertNotIn(self.unrequested_blob, available.splitlines())
+
+
 if __name__ == "__main__":
     unittest.main()
