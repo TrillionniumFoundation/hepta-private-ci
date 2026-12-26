@@ -826,4 +826,24 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    fn whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch_original_limit() {
+        // Loaded model owns 1024 bytes. Two independent width-3 Q24 output
+        // pairs need at least 2 * 3 * 2 * 8 more bytes, not just one pair.
+        let maximum_memory_bytes = 1024 + (2 * 3 * 2 * 8) - 1;
+        let mut worker = worker_with_memory_budget(BatchMock::default(), maximum_memory_bytes);
+        assert_eq!(
+            worker.run_neuron_features_batch(
+                100,
+                "model.v2",
+                vec![feature("request.1", 'b'), feature("request.2", 'c')],
+            ),
+            Err(Error::ModelCapacity)
+        );
+        assert_eq!(worker.driver.batches, 0);
+        assert_eq!(worker.driver.single_calls, 0);
+        assert!(worker.active_requests.is_empty());
+        assert_eq!(worker.models["model.v2"].active_requests, 0);
+    }
 }

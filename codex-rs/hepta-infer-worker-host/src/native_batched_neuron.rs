@@ -25,18 +25,15 @@ fn native_live_current(frontier: &dyn LiveNeuronScopeFrontierV1, key: &Microbatc
     check_live_scope(frontier, key).is_ok()
 }
 
-/// Reconstruct only the bounded Current request to revalidate its V2 domain.
-/// This does not import the historical V1 signing domain or alter the sealed
-/// immutable queue payload; the Current backend separately accounts V1 Vecs.
+/// Revalidate the Current V2 domain directly from the sealed borrowed features.
+/// The Current backend separately accounts the owned V1 Vecs used for execution.
 fn native_binding_with_slice(
     worker_id: &str,
     key: &MicrobatchKeyV1,
     request: &NeuronFeatureRequest,
     features: &[i64],
 ) -> Result<FinalUseBinding, BatchWorkerErrorV1> {
-    let mut restored = request.clone();
-    restored.feature_vector_q24 = features.to_vec();
-    neuron_batch_final_use_binding_v1(worker_id, key, &restored)
+    neuron_batch_final_use_binding_with_slice_v1(worker_id, key, request, features)
 }
 
 impl<D: NeuronFeatureBatchDriver> NativeProductionNeuronMicrobatchWorkerV1<D> {

@@ -250,7 +250,14 @@ impl<D: ModelDriver> InferenceWorker<D> {
     ) -> Result<ModelLoadObservation, Error> {
         self.validate_current_grant(now_ms)?;
         validate_manifest(&manifest)?;
-        if self.models.contains_key(&manifest.model_id) {
+        // A live model digest must identify one resident physical handle.
+        // Unknown load/unload outcomes retain the Current generation-wide fence.
+        if self.models.contains_key(&manifest.model_id)
+            || self
+                .models
+                .values()
+                .any(|loaded| loaded.manifest.model_digest == manifest.model_digest)
+        {
             return Err(Error::ModelAlreadyLoaded);
         }
         let model_limit = self.grant.maximum_models.min(MAX_MODELS);
@@ -941,18 +948,36 @@ fn parse_digest32(value: &str) -> Result<Digest32, Error> {
 }
 
 pub fn canonical_neuron_feature_payload_digest(request: &NeuronFeatureRequest) -> String {
-    let mut bytes = b"hepta.infer-worker.neuron-feature-request.v1".to_vec();
-    bytes.extend_from_slice(request.authorization.model_digest.as_bytes());
-    bytes.extend_from_slice(request.encoder_digest.as_bytes());
-    bytes.extend_from_slice(request.head_digest.as_bytes());
-    bytes.extend_from_slice(request.weights_digest.as_bytes());
-    bytes.extend_from_slice(request.input_digest.as_bytes());
-    bytes.extend_from_slice(&(request.feature_vector_q24.len() as u64).to_be_bytes());
-    for value in &request.feature_vector_q24 {
-        bytes.extend_from_slice(&value.to_be_bytes());
+    canonical_neuron_feature_payload_digest_with_slice(request, &request.feature_vector_q24)
+}
+
+/// Recompute the exact v1 signed payload from an immutable borrowed feature
+/// buffer. The batched worker keeps only an Arc-backed feature vector while
+/// waiting for final-use, so it must not clone an owned request just to hash.
+pub(crate) fn canonical_neuron_feature_payload_digest_with_slice(
+    request: &NeuronFeatureRequest,
+    features: &[i64],
+) -> String {
+    use sha2::Digest as _;
+    use sha2::Sha256;
+
+    // Preserve the exact v1 byte stream without materializing another feature
+    // vector-sized allocation on every admission / final-use revalidation.
+    let mut hasher = Sha256::new();
+    hasher.update(b"hepta.infer-worker.neuron-feature-request.v1");
+    hasher.update(request.authorization.model_digest.as_bytes());
+    hasher.update(request.encoder_digest.as_bytes());
+    hasher.update(request.head_digest.as_bytes());
+    hasher.update(request.weights_digest.as_bytes());
+    hasher.update(request.input_digest.as_bytes());
+    hasher.update((features.len() as u64).to_be_bytes());
+    for value in features {
+        hasher.update(value.to_be_bytes());
     }
-    bytes.extend_from_slice(&(request.expected_output_width as u64).to_be_bytes());
-    Digest32::of_bytes(&bytes).to_string()
+    hasher.update((request.expected_output_width as u64).to_be_bytes());
+    let mut digest = [0_u8; 32];
+    digest.copy_from_slice(&hasher.finalize());
+    Digest32::from_array(digest).to_string()
 }
 
 fn validate_neuron_feature_request(value: &NeuronFeatureRequest) -> Result<(), Error> {

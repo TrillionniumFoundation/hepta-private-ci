@@ -278,7 +278,6 @@ impl PhaseMetricSinkV1 for CapturedMetrics {
     }
 }
 
-#[cfg(unix)]
 #[derive(Clone)]
 struct NativeTestDriver {
     invocations: Arc<std::sync::atomic::AtomicUsize>,
@@ -286,7 +285,6 @@ struct NativeTestDriver {
     reorder_outputs: bool,
 }
 
-#[cfg(unix)]
 impl ModelDriver for NativeTestDriver {
     fn load(&mut self, manifest: &ModelManifest) -> Result<DriverModelHandle, Error> {
         Driver.load(manifest)
@@ -305,7 +303,6 @@ impl ModelDriver for NativeTestDriver {
     }
 }
 
-#[cfg(unix)]
 impl NeuronFeatureDriver for NativeTestDriver {
     fn run_neuron_features(
         &mut self,
@@ -316,7 +313,6 @@ impl NeuronFeatureDriver for NativeTestDriver {
     }
 }
 
-#[cfg(unix)]
 impl NeuronFeatureBatchDriver for NativeTestDriver {
     fn run_neuron_features_batch(
         &mut self,
@@ -627,4 +623,413 @@ fn completed_signed_effect_cannot_switch_to_a_fresh_evidence_writer() {
     );
     drop(recorded);
     assert!(replacement.0.lock().unwrap().is_empty());
+}
+
+#[derive(Debug)]
+struct TwoScopeFixtureFrontier {
+    model_digest: Digest32,
+}
+
+impl LiveNeuronScopeFrontierV1 for TwoScopeFixtureFrontier {
+    fn latest(&self, scope: &StableId) -> Result<LiveNeuronScopeBindingV1, BatchWorkerErrorV1> {
+        let route_fence = match scope.as_str() {
+            "scope" => 2,
+            "different-scope" => 18,
+            _ => return Err(BatchWorkerErrorV1::ScopeFenced),
+        };
+        Ok(LiveNeuronScopeBindingV1 {
+            model_digest: self.model_digest,
+            generation: Generation::new(3).unwrap(),
+            route_fence,
+            authority_epoch: 9,
+        })
+    }
+}
+
+fn runner_with_two_scopes<D: NeuronFeatureBatchDriver>(
+    signing_key: &SigningKey,
+    directory: &std::path::Path,
+    model: ModelManifest,
+    driver: D,
+    max_batch_size: usize,
+) -> NativeProductionNeuronMicrobatchWorkerV1<D> {
+    let model_digest = Digest32::from_str(&model.model_digest).unwrap();
+    let mut owner = runner_with_driver(signing_key, directory, model, driver, max_batch_size);
+    // Both scope frontiers belong to the fixture before admission. They are
+    // independent of the caller's queued key and retain the live-reader gate.
+    owner.frontier = Arc::new(TwoScopeFixtureFrontier { model_digest });
+    owner
+        .fence_scope(
+            &StableId::new("different-scope").unwrap(),
+            Generation::new(3).unwrap(),
+            18,
+            9,
+        )
+        .unwrap();
+    owner
+}
+
+#[test]
+fn native_batch_dispatches_one_backend_call_with_two_signed_receipts_and_six_metrics() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[35; 32]);
+    let (model, first, key) = fixture_request();
+    let second = second_request(&first);
+    let calls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let metrics = Arc::new(CapturedMetrics::default());
+    let driver = NativeTestDriver {
+        invocations: calls.clone(),
+        truncate_outputs: false,
+        reorder_outputs: false,
+    };
+    let mut worker =
+        runner_with_driver(&signer, dir.path(), model, driver, 2).with_metric_sink(metrics.clone());
+    let one = neuron_batch_final_use_binding_v1("worker-one", &key, &first).unwrap();
+    let two = neuron_batch_final_use_binding_v1("worker-one", &key, &second).unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            first,
+            key.clone(),
+            signed_member(&signer, one, "grant-1", 41),
+        )
+        .unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            second,
+            key,
+            signed_member(&signer, two, "grant-2", 42),
+        )
+        .unwrap();
+    let observed = worker.poll_and_execute(101).unwrap();
+    assert_eq!(observed.outcomes.len(), 2);
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 1);
+    assert_eq!(worker.pending(), 0);
+    assert!(observed.outcomes.iter().all(|item| matches!(&item.result, Ok(receipt) if receipt.status == NeuronFeatureTerminalStatusV1::Succeeded)));
+    let events = metrics.0.lock().unwrap();
+    assert_eq!(events.len(), 6);
+    for phase in [
+        PhaseMetricKindV1::Admission,
+        PhaseMetricKindV1::Microbatch,
+        PhaseMetricKindV1::NeuronFeature,
+    ] {
+        assert_eq!(
+            events.iter().filter(|sample| sample.phase == phase).count(),
+            2
+        );
+    }
+}
+
+#[test]
+fn native_three_member_batch_preserves_distinct_signed_nonces_and_metrics() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[35; 32]);
+    let (model, first, key) = fixture_request();
+    let invocations = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let metrics = Arc::new(CapturedMetrics::default());
+    let driver = NativeTestDriver {
+        invocations: invocations.clone(),
+        truncate_outputs: false,
+        reorder_outputs: false,
+    };
+    let mut worker =
+        runner_with_driver(&signer, dir.path(), model, driver, 3).with_metric_sink(metrics.clone());
+    for index in 0_u8..3 {
+        let mut request = first.clone();
+        request.authorization.request_id = format!("batch-three-request-{index}");
+        request.authorization.reservation_id = format!("batch-three-reservation-{index}");
+        let binding = neuron_batch_final_use_binding_v1("worker-one", &key, &request).unwrap();
+        let grant = signed_member(
+            &signer,
+            binding,
+            &format!("batch-three-grant-{index}"),
+            index + 71,
+        );
+        assert_eq!(grant.grant.nonce, [index + 71; 32]);
+        worker
+            .enqueue(100, "model".into(), request, key.clone(), grant)
+            .unwrap();
+    }
+    let completed = worker.poll_and_execute(101).unwrap();
+    assert_eq!(completed.outcomes.len(), 3);
+    assert_eq!(completed.pending, 0);
+    assert_eq!(invocations.load(std::sync::atomic::Ordering::SeqCst), 1);
+    let unique = completed
+        .outcomes
+        .iter()
+        .map(|item| item.request_id.clone())
+        .collect::<BTreeSet<_>>();
+    assert_eq!(unique.len(), 3);
+    assert!(completed.outcomes.iter().all(|item| matches!(
+        &item.result,
+        Ok(receipt) if receipt.status == NeuronFeatureTerminalStatusV1::Succeeded
+    )));
+    let events = metrics.0.lock().unwrap();
+    assert_eq!(events.len(), 9);
+    for phase in [
+        PhaseMetricKindV1::Admission,
+        PhaseMetricKindV1::Microbatch,
+        PhaseMetricKindV1::NeuronFeature,
+    ] {
+        assert_eq!(
+            events
+                .iter()
+                .filter(|event| event.phase == phase && event.succeeded)
+                .count(),
+            3
+        );
+    }
+}
+
+#[test]
+fn native_batch_coalesces_distinct_scopes_without_crossing_authority() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[61; 32]);
+    let (model, first, first_key) = fixture_request();
+    let second = second_request(&first);
+    let mut other_key = first_key.clone();
+    other_key.scope_id = StableId::new("different-scope").unwrap();
+    other_key.route_fence = 18;
+    let invocations = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let backend = NativeTestDriver {
+        invocations: invocations.clone(),
+        truncate_outputs: false,
+        reorder_outputs: false,
+    };
+    let mut worker = runner_with_two_scopes(&signer, dir.path(), model, backend, 2)
+        .with_metric_sink(Arc::new(CapturedMetrics::default()));
+    let binding_a = neuron_batch_final_use_binding_v1("worker-one", &first_key, &first).unwrap();
+    let binding_b = neuron_batch_final_use_binding_v1("worker-one", &other_key, &second).unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            first,
+            first_key,
+            signed_member(&signer, binding_a, "grant-a", 62),
+        )
+        .unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            second,
+            other_key,
+            signed_member(&signer, binding_b, "grant-b", 63),
+        )
+        .unwrap();
+    let result = worker.poll_and_execute(106).unwrap();
+    assert_eq!(result.outcomes.len(), 2);
+    assert_eq!(invocations.load(std::sync::atomic::Ordering::SeqCst), 1);
+    assert!(result.outcomes.iter().all(|item| matches!(
+        &item.result,
+        Ok(receipt) if receipt.status == NeuronFeatureTerminalStatusV1::Succeeded
+    )));
+}
+
+#[test]
+fn native_batch_denies_all_effects_when_one_signature_is_invalid() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[37; 32]);
+    let (model, first, key) = fixture_request();
+    let second = second_request(&first);
+    let calls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let driver = NativeTestDriver {
+        invocations: calls.clone(),
+        truncate_outputs: false,
+        reorder_outputs: false,
+    };
+    let mut worker = runner_with_driver(&signer, dir.path(), model, driver, 2)
+        .with_metric_sink(Arc::new(CapturedMetrics::default()));
+    let one = neuron_batch_final_use_binding_v1("worker-one", &key, &first).unwrap();
+    let two = neuron_batch_final_use_binding_v1("worker-one", &key, &second).unwrap();
+    let mut malicious = signed_member(&signer, two, "grant-2", 44);
+    malicious.signature[0] ^= 0x80;
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            first,
+            key.clone(),
+            signed_member(&signer, one, "grant-1", 43),
+        )
+        .unwrap();
+    worker
+        .enqueue(100, "model".into(), second, key, malicious)
+        .unwrap();
+    let observed = worker.poll_and_execute(101).unwrap();
+    assert_eq!(observed.outcomes.len(), 2);
+    assert!(
+        observed
+            .outcomes
+            .iter()
+            .all(|item| matches!(item.result, Err(BatchWorkerErrorV1::Authority)))
+    );
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 0);
+    assert_eq!(worker.pending(), 0);
+}
+
+#[test]
+fn native_batch_malformed_result_count_cannot_be_partially_committed() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[40; 32]);
+    let (model, first, key) = fixture_request();
+    let second = second_request(&first);
+    let calls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let driver = NativeTestDriver {
+        invocations: calls.clone(),
+        truncate_outputs: true,
+        reorder_outputs: false,
+    };
+    let mut worker = runner_with_driver(&signer, dir.path(), model, driver, 2)
+        .with_metric_sink(Arc::new(CapturedMetrics::default()));
+    let one = neuron_batch_final_use_binding_v1("worker-one", &key, &first).unwrap();
+    let two = neuron_batch_final_use_binding_v1("worker-one", &key, &second).unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            first,
+            key.clone(),
+            signed_member(&signer, one, "grant-1", 47),
+        )
+        .unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            second,
+            key,
+            signed_member(&signer, two, "grant-2", 48),
+        )
+        .unwrap();
+    let observed = worker.poll_and_execute(101).unwrap();
+    assert_eq!(observed.outcomes.len(), 2);
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 1);
+    assert!(
+        observed
+            .outcomes
+            .iter()
+            .all(|item| matches!(item.result, Err(BatchWorkerErrorV1::Worker)))
+    );
+}
+
+#[test]
+fn native_batch_failed_backend_cannot_replay_consumed_grants_after_owner_reopen() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[51; 32]);
+    let (model, first, key) = fixture_request();
+    let second = second_request(&first);
+    let one = neuron_batch_final_use_binding_v1("worker-one", &key, &first).unwrap();
+    let two = neuron_batch_final_use_binding_v1("worker-one", &key, &second).unwrap();
+    let first_grant = signed_member(&signer, one, "grant-1", 52);
+    let second_grant = signed_member(&signer, two, "grant-2", 53);
+    {
+        let driver = NativeTestDriver {
+            invocations: Arc::new(std::sync::atomic::AtomicUsize::new(0)),
+            truncate_outputs: true,
+            reorder_outputs: false,
+        };
+        let mut initial = runner_with_driver(&signer, dir.path(), model.clone(), driver, 2)
+            .with_metric_sink(Arc::new(CapturedMetrics::default()));
+        initial
+            .enqueue(
+                100,
+                "model".into(),
+                first.clone(),
+                key.clone(),
+                first_grant.clone(),
+            )
+            .unwrap();
+        initial
+            .enqueue(
+                100,
+                "model".into(),
+                second.clone(),
+                key.clone(),
+                second_grant.clone(),
+            )
+            .unwrap();
+        let failed = initial.poll_and_execute(101).unwrap();
+        assert_eq!(failed.outcomes.len(), 2);
+        assert!(
+            failed
+                .outcomes
+                .iter()
+                .all(|x| matches!(x.result, Err(BatchWorkerErrorV1::Worker)))
+        );
+    }
+    // The authoritative nonce journal is reopened, not reset. Previously
+    // signed grants cannot trigger a duplicate external effect.
+    let calls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let driver = NativeTestDriver {
+        invocations: calls.clone(),
+        truncate_outputs: false,
+        reorder_outputs: false,
+    };
+    let mut recovered = runner_with_driver(&signer, dir.path(), model, driver, 2)
+        .with_metric_sink(Arc::new(CapturedMetrics::default()));
+    recovered
+        .enqueue(200, "model".into(), first, key.clone(), first_grant)
+        .unwrap();
+    recovered
+        .enqueue(200, "model".into(), second, key, second_grant)
+        .unwrap();
+    let denied = recovered.poll_and_execute(201).unwrap();
+    assert_eq!(denied.outcomes.len(), 2);
+    assert!(
+        denied
+            .outcomes
+            .iter()
+            .all(|x| matches!(x.result, Err(BatchWorkerErrorV1::Authority)))
+    );
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 0);
+}
+
+#[test]
+fn native_batch_reordered_backend_results_are_denied_without_partial_receipts() {
+    let dir = tempfile::tempdir().unwrap();
+    let signer = SigningKey::from_bytes(&[57; 32]);
+    let (model, first, key) = fixture_request();
+    let second = second_request(&first);
+    let calls = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let driver = NativeTestDriver {
+        invocations: calls.clone(),
+        truncate_outputs: false,
+        reorder_outputs: true,
+    };
+    let mut worker = runner_with_driver(&signer, dir.path(), model, driver, 2)
+        .with_metric_sink(Arc::new(CapturedMetrics::default()));
+    let one = neuron_batch_final_use_binding_v1("worker-one", &key, &first).unwrap();
+    let two = neuron_batch_final_use_binding_v1("worker-one", &key, &second).unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            first,
+            key.clone(),
+            signed_member(&signer, one, "grant-1", 58),
+        )
+        .unwrap();
+    worker
+        .enqueue(
+            100,
+            "model".into(),
+            second,
+            key,
+            signed_member(&signer, two, "grant-2", 59),
+        )
+        .unwrap();
+    let observed = worker.poll_and_execute(101).unwrap();
+    assert_eq!(observed.outcomes.len(), 2);
+    assert_eq!(calls.load(std::sync::atomic::Ordering::SeqCst), 1);
+    assert!(
+        observed
+            .outcomes
+            .iter()
+            .all(|x| matches!(x.result, Err(BatchWorkerErrorV1::Worker)))
+    );
 }

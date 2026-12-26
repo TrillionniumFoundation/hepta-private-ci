@@ -35,7 +35,9 @@ use crate::model_worker::InferenceWorker;
 use crate::model_worker::ModelDriver;
 use crate::model_worker::NeuronFeatureDriver;
 use crate::model_worker::NeuronFeatureRequest;
+#[cfg(test)]
 use crate::model_worker::canonical_neuron_feature_payload_digest;
+use crate::model_worker::canonical_neuron_feature_payload_digest_with_slice;
 use codex_hepta_infer_core::NeuronFeatureReceiptV1;
 use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
 
@@ -125,9 +127,26 @@ pub fn neuron_batch_final_use_binding_v1(
     key: &MicrobatchKeyV1,
     request: &NeuronFeatureRequest,
 ) -> Result<FinalUseBinding, BatchWorkerErrorV1> {
-    let payload_hex = canonical_neuron_feature_payload_digest(request);
+    neuron_batch_final_use_binding_with_slice_v1(
+        worker_id,
+        key,
+        request,
+        &request.feature_vector_q24,
+    )
+}
+
+/// Revalidate the sealed borrowed features without allocating a second Q24 vector.
+/// Keep the Current V2 signing domain and both execution ceilings.
+fn neuron_batch_final_use_binding_with_slice_v1(
+    worker_id: &str,
+    key: &MicrobatchKeyV1,
+    request: &NeuronFeatureRequest,
+    features: &[i64],
+) -> Result<FinalUseBinding, BatchWorkerErrorV1> {
+    let payload_hex = canonical_neuron_feature_payload_digest_with_slice(request, features);
     if request.authorization.payload_digest != payload_hex
         || request.authorization.lease_payload_digest != payload_hex
+        || request.authorization.reservation_model_digest != request.authorization.model_digest
         || Digest32::from_str(&request.authorization.model_digest).ok() != Some(key.model_digest)
     {
         return Err(BatchWorkerErrorV1::InvalidBinding);
@@ -308,6 +327,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> AuthenticatedNeuronMicrobatchWorkerV1
             || signed.grant.authority_epoch != key.authority_epoch
             || request.authorization.cancelled
             || !self.binding_current(&key)
+            || !self.worker.model_matches_digest(&model_id, key.model_digest)
         {
             return Err(BatchWorkerErrorV1::InvalidBinding);
         }
@@ -642,6 +662,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> ProductionNeuronMicrobatchWorkerV1<D>
             || signed.grant.authority_epoch != key.authority_epoch
             || request.authorization.cancelled
             || !self.inner.binding_current(&key)
+            || !self.inner.worker.model_matches_digest(&model_id, key.model_digest)
         {
             return Err(BatchWorkerErrorV1::InvalidBinding);
         }

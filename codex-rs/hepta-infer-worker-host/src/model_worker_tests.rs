@@ -8,6 +8,8 @@ struct Driver {
     indeterminate: bool,
     corrupt_neuron_head: bool,
     feature_transient_bytes: Option<u64>,
+    load_memory_bytes: Option<u64>,
+    feature_vector_ptr: Option<std::sync::Arc<std::sync::atomic::AtomicUsize>>,
     load_error: Option<Error>,
     run_observation: Option<DriverRunObservation>,
     reported_run_memory_bytes: Option<u64>,
@@ -48,7 +50,7 @@ impl ModelDriver for Driver {
             } else {
                 format!("handle.{}", manifest.model_id)
             },
-            observed_memory_bytes: 1_024,
+            observed_memory_bytes: self.load_memory_bytes.unwrap_or(1_024),
         })
     }
 
@@ -99,6 +101,12 @@ impl NeuronFeatureDriver for Driver {
         request: &NeuronFeatureRequest,
     ) -> Result<DriverNeuronFeatureObservation, Error> {
         self.neuron_calls += 1;
+        if let Some(observed_ptr) = &self.feature_vector_ptr {
+            observed_ptr.store(
+                request.feature_vector_q24.as_ptr() as usize,
+                std::sync::atomic::Ordering::SeqCst,
+            );
+        }
         if let Some(error) = &self.run_error {
             return Err(error.clone());
         }
@@ -1074,4 +1082,185 @@ fn generic_run_enforces_generation_wide_resident_peak_after_driver_dispatch() {
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(worker.driver.run_calls, 1);
+}
+
+#[test]
+fn duplicate_model_digest_cannot_create_alias_to_another_live_handle() {
+    let mut worker =
+        InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), Driver::default())
+            .expect("worker");
+    worker.load_model(100, manifest()).expect("load");
+    let mut alias = manifest();
+    alias.model_id = "another-model-id".to_string();
+    assert_eq!(
+        worker.load_model(100, alias),
+        Err(Error::ModelAlreadyLoaded)
+    );
+    assert!(worker.model_matches_digest(
+        "model.1",
+        Digest32::from_str(&manifest().model_digest).unwrap()
+    ));
+    assert!(!worker.model_matches_digest(
+        "another-model-id",
+        Digest32::from_str(&manifest().model_digest).unwrap()
+    ));
+}
+
+#[test]
+fn unloaded_model_digest_can_be_reloaded_but_failed_unload_remains_fenced() {
+    let digest = Digest32::from_str(&manifest().model_digest).expect("digest");
+    let mut worker =
+        InferenceWorker::new(100, "worker.1".to_string(), 3, grant(), Driver::default())
+            .expect("worker");
+    worker.load_model(100, manifest()).expect("load");
+    worker.unload_model(100, "model.1").expect("unload");
+    assert!(!worker.model_matches_digest("model.1", digest));
+    let mut replacement = manifest();
+    replacement.model_id = "model.2".to_owned();
+    worker
+        .load_model(100, replacement)
+        .expect("new live handle");
+    assert!(worker.model_matches_digest("model.2", digest));
+
+    let driver = Driver {
+        fail_unload: true,
+        ..Driver::default()
+    };
+    let mut failed =
+        InferenceWorker::new(100, "worker.2".to_string(), 3, grant(), driver).expect("worker");
+    failed.load_model(100, manifest()).expect("load");
+    assert!(matches!(
+        failed.unload_model(100, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    ));
+    assert!(!failed.model_matches_digest("model.1", digest));
+    assert_eq!(
+        failed.run(100, "model.1", request()),
+        Err(Error::IndeterminateLifecycle)
+    );
+    assert_eq!(
+        failed.unload_model(100, "model.1"),
+        Err(Error::IndeterminateLifecycle)
+    );
+    let mut alias = manifest();
+    alias.model_id = "alias".to_owned();
+    assert_eq!(
+        failed.load_model(100, alias),
+        Err(Error::IndeterminateLifecycle)
+    );
+}
+
+#[test]
+fn oversized_load_with_failed_unload_never_frees_unknown_physical_handle() {
+    let driver = Driver {
+        load_memory_bytes: Some(8_192),
+        fail_unload: true,
+        ..Driver::default()
+    };
+    let mut worker =
+        InferenceWorker::new(100, "worker.4".to_string(), 3, grant(), driver).expect("worker");
+    assert!(matches!(
+        worker.load_model(100, manifest()),
+        Err(Error::IndeterminateLifecycle)
+    ));
+    let mut alias = manifest();
+    alias.model_id = "another".to_owned();
+    assert_eq!(
+        worker.load_model(100, alias),
+        Err(Error::IndeterminateLifecycle)
+    );
+
+    // A *confirmed* backend cleanup, unlike an unknown ACK, frees the slot.
+    let driver = Driver {
+        load_memory_bytes: Some(8_192),
+        ..Driver::default()
+    };
+    let mut cleaned =
+        InferenceWorker::new(100, "worker.5".to_string(), 3, grant(), driver).expect("worker");
+    assert_eq!(
+        cleaned.load_model(100, manifest()),
+        Err(Error::ModelCapacity)
+    );
+    cleaned.driver.load_memory_bytes = Some(1_024);
+    let mut alias = manifest();
+    alias.model_id = "reloaded".to_owned();
+    cleaned
+        .load_model(100, alias)
+        .expect("confirmed cleanup permits retry");
+}
+
+#[test]
+fn streaming_neuron_feature_digest_preserves_exact_v1_wire_for_multiple_widths() {
+    for width in [1_usize, 2, 7, 64, 256, 512] {
+        let mut request = neuron_feature_request();
+        request.feature_vector_q24 = (0..width)
+            .map(|index| {
+                let value = i64::try_from(index % 9).expect("bounded feature index") << 20;
+                if index % 2 == 0 { value } else { -value }
+            })
+            .collect();
+        request.expected_output_width = 5;
+
+        // Deliberately reconstruct the old contiguous v1 byte stream
+        // independently: the new streaming path must be byte-for-byte
+        // compatible with already-issued signed payload digests.
+        let mut legacy = b"hepta.infer-worker.neuron-feature-request.v1".to_vec();
+        legacy.extend_from_slice(request.authorization.model_digest.as_bytes());
+        legacy.extend_from_slice(request.encoder_digest.as_bytes());
+        legacy.extend_from_slice(request.head_digest.as_bytes());
+        legacy.extend_from_slice(request.weights_digest.as_bytes());
+        legacy.extend_from_slice(request.input_digest.as_bytes());
+        legacy.extend_from_slice(&(width as u64).to_be_bytes());
+        for value in &request.feature_vector_q24 {
+            legacy.extend_from_slice(&value.to_be_bytes());
+        }
+        legacy.extend_from_slice(&(request.expected_output_width as u64).to_be_bytes());
+        assert_eq!(
+            canonical_neuron_feature_payload_digest(&request),
+            Digest32::of_bytes(&legacy).to_string(),
+            "digest compatibility for feature width {width}",
+        );
+        let mut detached = request.clone();
+        detached.feature_vector_q24.clear();
+        assert_eq!(
+            canonical_neuron_feature_payload_digest_with_slice(
+                &detached,
+                &request.feature_vector_q24,
+            ),
+            Digest32::of_bytes(&legacy).to_string(),
+            "immutable borrowed features preserve the signed v1 payload",
+        );
+
+        request.feature_vector_q24[0] += 1;
+        assert_ne!(
+            canonical_neuron_feature_payload_digest(&request),
+            Digest32::of_bytes(&legacy).to_string(),
+            "one changed Q24 sample must alter the signed payload digest",
+        );
+    }
+}
+
+#[test]
+fn typed_receipt_borrows_original_q24_allocation_for_driver_execution() {
+    let observed_ptr = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let driver = Driver {
+        feature_vector_ptr: Some(std::sync::Arc::clone(&observed_ptr)),
+        ..Driver::default()
+    };
+    let mut worker =
+        InferenceWorker::new(100, "worker.4".to_string(), 3, grant(), driver).expect("worker");
+    worker.load_model(100, manifest()).expect("load");
+    let request = neuron_feature_request();
+    let original_allocation = request.feature_vector_q24.as_ptr() as usize;
+    let receipt = worker
+        .run_neuron_features_receipt(100, "model.1", request)
+        .expect("typed feature receipt");
+    assert_eq!(
+        observed_ptr.load(std::sync::atomic::Ordering::SeqCst),
+        original_allocation
+    );
+    assert_eq!(
+        receipt.status,
+        codex_hepta_infer_core::NeuronFeatureTerminalStatusV1::Succeeded
+    );
 }
