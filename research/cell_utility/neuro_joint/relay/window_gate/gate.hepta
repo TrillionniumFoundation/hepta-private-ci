@@ -1,0 +1,68 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_research_teacher_window_v1
+fn guard(p:u64,lo:u64,hi:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(p:u64,lo:u64,hi:u64,b:u64)
+  q:u64 = const() {"value":16777216}
+  cap:u64 = const() {"value":281474976710656}
+  one:u64 = const() {"value":1}
+  within:bool = compare.le(p,q)
+  ordered:bool = compare.le(lo,hi)
+  covered:bool = compare.le(hi,q)
+  width:u64 = int.sub.wrap(hi,lo)
+  narrow:bool = compare.le(width,one)
+  funded:bool = compare.le(b,cap)
+  endpoints:bool = bool.and(ordered,covered)
+  bracket:bool = bool.and(endpoints,narrow)
+  args:bool = bool.and(within,funded)
+  valid:bool = bool.and(args,bracket)
+  branch valid amount(p,lo,hi,b,q) invalid()
+block amount(ap:u64,al:u64,ah:u64,ab:u64,aq:u64)
+  zero:u64 = const() {"value":0}
+  none:bool = compare.eq(ab,zero)
+  branch none fallback() region(ap,al,ah,ab,aq)
+block region(rp:u64,rl:u64,rh:u64,rb:u64,rq:u64)
+  diff:u64 = int.sub.wrap(rq,rh)
+  low2:u64 = int.mul.wrap(diff,diff)
+  high2:u64 = int.mul.wrap(rl,rl)
+  lower_arg:u64 = int.add.wrap(low2,rb)
+  upper_arg:u64 = int.add.wrap(high2,rb)
+  radius:u64 = call(lower_arg) {"function":"root24"}
+  bottom:u64 = int.sub.wrap(rq,radius)
+  top:u64 = call(upper_arg) {"function":"root24"}
+  ok:bool = compare.le(bottom,top)
+  branch ok clamp(rp,bottom,top) fallback()
+block clamp(cp:u64,cl:u64,ch:u64)
+  under:bool = compare.lt(cp,cl)
+  branch under finish(cl) above(cp,ch)
+block above(up:u64,uh:u64)
+  over:bool = compare.gt(up,uh)
+  branch over finish(uh) finish(up)
+block fallback()
+  unchanged:u64 = const() {"value":16777217}
+  ret(unchanged)
+block invalid()
+  error:u64 = const() {"value":16777218}
+  ret(error)
+block finish(value:u64)
+  ret(value)
+end
+
+fn root24(x:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64)
+  zero:u64 = const() {"value":0}
+  stop:u64 = const() {"value":16777217}
+  jump loop(x,zero,stop)
+block loop(n:u64,a:u64,b:u64)
+  gap:u64 = int.sub.wrap(b,a)
+  one:u64 = const() {"value":1}
+  done:bool = compare.eq(gap,one)
+  branch done finish(a) refine(n,a,b)
+block refine(y:u64,l:u64,h:u64)
+  sum:u64 = int.add.wrap(l,h)
+  shift:u64 = const() {"value":1}
+  mid:u64 = int.shr.checked(sum,shift)
+  square:u64 = int.mul.wrap(mid,mid)
+  fits:bool = compare.le(square,y)
+  branch fits loop(y,mid,h) loop(y,l,mid)
+block finish(result:u64)
+  ret(result)
+end
