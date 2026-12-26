@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.approximate-ndu.root-review.v1",
+  "source_index": "6339efb9395b5a7f2e16c829129783490d8f3e00",
+  "reviewed": [
+    "Full 289-line proof, two new JS modules, fixed check plan and both exact unchanged JS dependencies",
+    "Theorem 1 separates residual, backup defect and argmax gap on a feasible composable finite catalogue",
+    "Theorem 2 requires incumbent continuation witnesses at candidate-reachable augmented states; unchanged operator shortcut checks full operator identity",
+    "Covariance, designated noise, driver and machine-evaluation errors remain distinct",
+    "Resource upper bounds and true positive branches are required independently of utility accuracy",
+    "Nonrectangular root uncertainty and cross-weight model changes require additional consistency/lift bounds"
+  ],
+  "actual": {
+    "cases": 4,
+    "assertions": 74,
+    "all_passed": true,
+    "api_calls": 14,
+    "actions": 14,
+    "atoms": 21,
+    "new_model_evaluations": 0,
+    "training_updates": 0,
+    "prior_tests_replayed": false,
+    "elapsed_milliseconds": 13,
+    "work": {
+      "step": {
+        "integer_ops": 7745,
+        "gcd_steps": 1577,
+        "rational_ops": 1012,
+        "comparisons": 352,
+        "input_rationals": 182,
+        "states": 0,
+        "actions": 14,
+        "atoms": 21,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 14
+      },
+      "reduction": {
+        "integer_ops": 1665,
+        "gcd_steps": 545,
+        "rational_ops": 89,
+        "comparisons": 127,
+        "input_rationals": 196,
+        "states": 0,
+        "actions": 0,
+        "atoms": 0,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 14
+      },
+      "api_calls_started": 14,
+      "api_calls_returned": 14,
+      "assertions": 74
+    }
+  },
+  "limitations": [
+    "Finite exact-rational fixtures establish these four examples; they do not establish the premises for the production neural model.",
+    "No hard wall preemption was installed in the in-process V8 evaluator; recorded 13 ms elapsed is an observation. Source arithmetic/call/array limits enforce finite work.",
+    "No claim of neural global optimum, external-dataset generalization, physical-cost completeness or four-modal end-to-end completion."
+  ]
+}
