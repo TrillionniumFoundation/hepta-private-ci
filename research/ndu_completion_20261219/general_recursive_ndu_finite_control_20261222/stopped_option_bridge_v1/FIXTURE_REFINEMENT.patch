@@ -1,0 +1,97 @@
+--- a/fixed_stopped_option_checks.js
++++ b/fixed_stopped_option_checks.js
+@@ -91,14 +91,20 @@
+     const reverseEarly=al.expectation(ps,[phi1,phi0]);
+     const firstQuarter=al.quadratic(half,quarter);
+     const composed=al.quadratic(firstQuarter,quarter);
++    const boundary=al.quadratic(O,O);
++    const lateJumps=[sub(Z,terminalMean),sub(O,terminalMean)];
++    const earlyJumps=[sub(phi0,early),sub(phi1,early)];
++    const lateJumpMean=al.expectation(ps,lateJumps);
++    const earlyJumpMean=al.expectation(ps,earlyJumps);
+     const invalid=rejected("F2_flow_domain",()=>al.quadratic(two,half),
+       "quadratic_flow_leaves_clip_domain");
+     cq("F2_01",early,"2/3");cq("F2_02",late,"4/7");
+     cq("F2_03",sub(early,late),"2/21");cq("F2_04",phi0,"0");
+     cq("F2_05",phi1,"4/3");check("F2_06",eq(c0,phi0),true);
+     check("F2_07",eq(c1,phi1),true);cq("F2_08",reverseEarly,"2/3");
+-    cq("F2_09",late,"4/7");cq("F2_10",early,"2/3");
+-    cq("F2_11",late,"4/7");cq("F2_12",late,"4/7");
++    cq("F2_09",firstQuarter,"8/15");cq("F2_10",boundary,"2");
++    check("F2_11",[...lateJumps.map(T),T(lateJumpMean)],["-1/2","1/2","0"]);
++    check("F2_12",[...earlyJumps.map(T),T(earlyJumpMean)],["-2/3","2/3","0"]);
+     cq("F2_13",composed,"4/7");cq("F2_14",sub(composed,late),"0");
+     check("F2_15",invalid,"quadratic_flow_leaves_clip_domain");
+     cq("F2_16",terminalMean,"1/2");
+@@ -108,7 +114,9 @@
+       early:T(early),late:T(late),gap:T(sub(early,late)),
+       probes:{zero:[T(c0),T(phi0)],one:[T(c1),T(phi1)],
+         mixed:[T(early),T(late)],mixed_reversed:[T(reverseEarly),T(late)]},
+-      first_quarter:T(firstQuarter),composed:T(composed)});
++      first_quarter:T(firstQuarter),composed:T(composed),boundary:T(boundary),
++      late_terminal_jump:{values:lateJumps.map(T),physical_mean:T(lateJumpMean)},
++      early_reveal_jump:{values:earlyJumps.map(T),physical_mean:T(earlyJumpMean)}});
+ 
+     phase="F3_reset_augmented_state";
+     const budget=R("13/4"),deadline=three,reset=quarter;
+--- a/PLAN.json
++++ b/PLAN.json
+@@ -40,10 +40,10 @@
+     },
+     {
+       "name": "fixed_stopped_option_checks.js",
+-      "blob": "5cd9c45b295be11e8ac88a96a97ddcbfcf98f259",
+-      "bytes": 13459,
+-      "sha256": "d6b3d203d085e8c40dfa40a962f06b1817b4c8ef6fa69b8afb587c3fda24c0ed",
+-      "lines": 226
++      "blob": "a9f9869c98584f8b49da9eaf373d5017aa247f8a",
++      "bytes": 14025,
++      "sha256": "e01579de75887bda69f81b20b6906b14104f4704d560c0f9174541a05e800b41",
++      "lines": 234
+     }
+   ],
+   "load_order": [
+@@ -77,7 +77,11 @@
+         "early reveal=2/3",
+         "late reveal=4/7",
+         "gap=2/21",
++        "first quarter=8/15",
+         "quarter composition=half flow",
++        "quadratic(1,1)=2 reaches clip boundary",
++        "late terminal jump (-1/2,1/2) has physical mean 0",
++        "early reveal jump (-2/3,2/3) has physical mean 0",
+         "out-of-clip closed form rejected"
+       ],
+       "finite_calls": 0
+@@ -113,9 +117,9 @@
+   "expected_not_observed": {
+     "structural": {
+       "affine": 15,
+-      "quadratic": 6,
++      "quadratic": 7,
+       "clock_multiplications": 31,
+-      "weighted_atoms": 53,
++      "weighted_atoms": 57,
+       "branch_gates": 6,
+       "policy_maps": 4,
+       "root_vertices": 4,
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -271,5 +271,16 @@
+     "patch_exact_reverse": true
+   },
+   "independent_read_status": "repository peer supplied only symbolic flow/counterexample checks before this freeze; runtime peer final full read pending. No peer execution claimed.",
+-  "actual_new_fixed_cases": null
++  "actual_new_fixed_cases": null,
++  "fixture_refinement": {
++    "predecessor_index": "ff6709c555e2fe6c1e2313bcb20b8b644f0bca0e",
++    "predecessor_checks": "5cd9c45b295be11e8ac88a96a97ddcbfcf98f259",
++    "predecessor_executed": false,
++    "final_checks": "a9f9869c98584f8b49da9eaf373d5017aa247f8a",
++    "scope": "F2_09..12 replace repeated value assertions with firstQuarter=8/15, quadratic(1,1)=2, and both exact martingale jump vectors with zero physical mean. Existing 64 names/5 step calls/2 designated rejects and caps unchanged.",
++    "new_expected_structural": {
++      "quadratic": 7,
++      "weighted_atoms": 57
++    }
++  }
+ }
