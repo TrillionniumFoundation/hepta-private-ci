@@ -1,0 +1,35 @@
+hia-asm.v1 hepta.hia.program.v8 integer_set_payoff
+exports(integer_term)
+fn integer_term(k:u64,m:u64,h:u64,w:u64) -> (u64) effects(trap) entry(entry)
+block entry(k:u64,m:u64,h:u64,w:u64)
+  cap:u64 = const() {"value":100663296}
+  limit:u64 = const() {"value":12}
+  a:bool = compare.le(k,limit)
+  b:bool = compare.le(m,limit)
+  c:bool = compare.le(h,k)
+  d:bool = compare.le(h,m)
+  e:bool = compare.le(w,cap)
+  lengths:bool = bool.and(a,b)
+  hits_ok:bool = bool.and(c,d)
+  inputs:bool = bool.and(lengths,hits_ok)
+  valid:bool = bool.and(inputs,e)
+  branch valid measure(k,m,h,w) invalid()
+block measure(length:u64,truth:u64,hits:u64,weight:u64)
+  width:u64 = int.add.checked(length,truth)
+  zero:u64 = const() {"value":0}
+  ok:bool = compare.gt(width,zero)
+  branch ok positive(width,hits,weight) empty(weight)
+block empty(amt:u64)
+  unit:u64 = const() {"value":10000}
+  all:u64 = int.mul.checked(unit,amt)
+  ret(all)
+block positive(den:u64,common:u64,count:u64)
+  scale:u64 = const() {"value":20000}
+  numer:u64 = int.mul.checked(scale,common)
+  floor:u64 = int.div.checked(numer,den)
+  total:u64 = int.mul.checked(floor,count)
+  ret(total)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end

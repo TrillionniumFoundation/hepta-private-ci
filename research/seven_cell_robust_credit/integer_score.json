@@ -1,0 +1,172 @@
+{
+  "audit": "8c142c6d2cc840732fe9cd6d779b00ab3ad8fb430171f54eba2256e8a2e78157",
+  "changes": [
+    {
+      "actual": -6666,
+      "after": 1,
+      "arm": "row1",
+      "before": 2,
+      "expected": "106716183959623/316659348799488",
+      "group": "B",
+      "model": "915_extra"
+    },
+    {
+      "actual": -1666,
+      "after": 3,
+      "arm": "row1",
+      "before": 2,
+      "expected": "9981052547927/79164837199872",
+      "group": "C",
+      "model": "901_forest"
+    },
+    {
+      "actual": -6666,
+      "after": 1,
+      "arm": "pool",
+      "before": 2,
+      "expected": "3839431/16777216",
+      "group": "C",
+      "model": "905_forest"
+    },
+    {
+      "actual": -1666,
+      "after": 3,
+      "arm": "component",
+      "before": 2,
+      "expected": "385822532819/4947802324992",
+      "group": "C",
+      "model": "911_forest"
+    },
+    {
+      "actual": 10000,
+      "after": 0,
+      "arm": "component",
+      "before": 2,
+      "expected": "3727926364129/79164837199872",
+      "group": "C",
+      "model": "916_extra"
+    },
+    {
+      "actual": 3334,
+      "after": 1,
+      "arm": "pool",
+      "before": 2,
+      "expected": "5617591/16777216",
+      "group": "S",
+      "model": "904_extra"
+    },
+    {
+      "actual": -6666,
+      "after": 1,
+      "arm": "row0",
+      "before": 2,
+      "expected": "23913741603109/105553116266496",
+      "group": "S",
+      "model": "911_extra"
+    }
+  ],
+  "corrected": {
+    "B": {
+      "extra": {
+        "controls_ok": false,
+        "points": {
+          "full": "-39163/780",
+          "pool": "41749/312",
+          "row": "-11623/320",
+          "row0": "-31943/1040",
+          "row1": "-94579/1560",
+          "row2": "-11561/390",
+          "row3": "-12637/520",
+          "stream": "-32637/520"
+        },
+        "pool_ok": true
+      },
+      "forest": {
+        "controls_ok": true,
+        "points": {
+          "full": "18905/104",
+          "pool": "1040717/1560",
+          "row": "1265167/24960",
+          "row0": "107541/2080",
+          "row1": "147473/3120",
+          "row2": "43883/1040",
+          "row3": "6405/104",
+          "stream": "289909/1560"
+        },
+        "pool_ok": true
+      }
+    },
+    "C": {
+      "extra": {
+        "controls_ok": false,
+        "points": {
+          "full": "15629/872",
+          "pool": "322509/3488",
+          "row": "149203/13952",
+          "row0": "73341/3488",
+          "row1": "-21/8",
+          "row2": "66675/3488",
+          "row3": "18343/3488",
+          "stream": "-26649/3488"
+        },
+        "pool_ok": false
+      },
+      "forest": {
+        "controls_ok": true,
+        "points": {
+          "full": "124249/872",
+          "pool": "815309/3488",
+          "row": "54475/13952",
+          "row0": "12707/872",
+          "row1": "15831/1744",
+          "row2": "-3907/218",
+          "row3": "34497/3488",
+          "stream": "246415/1744"
+        },
+        "pool_ok": true
+      }
+    },
+    "S": {
+      "extra": {
+        "controls_ok": true,
+        "points": {
+          "full": "7589/2332",
+          "pool": "1210995/4664",
+          "row": "120221/18656",
+          "row0": "13679/4664",
+          "row1": "6681/4664",
+          "row2": "4731/583",
+          "row3": "62013/4664",
+          "stream": "132343/4664"
+        },
+        "pool_ok": true
+      },
+      "forest": {
+        "controls_ok": true,
+        "points": {
+          "full": "228163/2332",
+          "pool": "5823/8",
+          "row": "102809/18656",
+          "row0": "35493/4664",
+          "row1": "-36169/4664",
+          "row2": "-2377/1166",
+          "row3": "112993/4664",
+          "stream": "35151/424"
+        },
+        "pool_ok": true
+      }
+    }
+  },
+  "observed": {
+    "-1666": 2,
+    "-6666": 3,
+    "10000": 1,
+    "3334": 1
+  },
+  "passed_if_rescored": {
+    "extra": false,
+    "forest": true
+  },
+  "post_hoc": true,
+  "source": "e2167dba68c9cd37c012aa2e39bf228053f3cdced34cb0993efa44c171d48146"
+}
