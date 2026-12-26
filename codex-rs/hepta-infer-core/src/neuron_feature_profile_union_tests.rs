@@ -192,6 +192,11 @@ fn request_profile_replay_and_compaction_preserve_its_own_frame_size_limit() {
     checked(control.append(&"\n".repeat(8192)));
     checked(assign(&mut control, &req));
     checked(control.begin_neuron_feature(/*now_ms*/ 10, req.clone(), runtime()));
+    // Native-only maintenance refuses the independent dispatch profile.
+    // The canonical request is appended first and keeps its 64 KiB frame contract.
+    let dispatch = request("dispatch-frame-guard");
+    assign_legacy(&mut control, &dispatch);
+    checked(control.begin_neuron_feature_dispatch(legacy_dispatch(&dispatch)));
     let pending = checked(control.neuron_feature_request_record(&req)).cloned();
     let before_native_maintenance = held_bytes(&mut control);
     assert_eq!(
@@ -208,6 +213,15 @@ fn request_profile_replay_and_compaction_preserve_its_own_frame_size_limit() {
     // JSON whitespace is part of an existing valid frame, not a new schema.
     // This retained request profile allows 64 KiB while dispatch frames retain 32 KiB.
     let original = checked(fs::read_to_string(&fixture.0));
+    let first_feature = original
+        .lines()
+        .find_map(|line| line.strip_prefix(JOURNAL_PREFIX))
+        .expect("first retained feature frame");
+    let first_feature: serde_json::Value = checked(serde_json::from_str(first_feature));
+    assert_eq!(
+        first_feature["frozen"]["request_id"].as_str(),
+        Some(req.request_id.as_str())
+    );
     let padded = original.replacen(
         JOURNAL_PREFIX,
         &format!("{JOURNAL_PREFIX}{}", " ".repeat(32 * 1024)),
