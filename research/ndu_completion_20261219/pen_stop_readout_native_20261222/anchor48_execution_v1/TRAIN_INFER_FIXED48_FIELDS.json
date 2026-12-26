@@ -38,3 +38,191 @@
     "fit": "Original fit pairs [0,256), 512 digits, stop4/6/8; three 48-to-10 ridge readouts; lambda=1; intercept unpenalized.",
     "normalization": "Only the same decoder-fit subset; frozen with coefficients.",
     "labels": "Original admitted PenDigits labels, not eight-row fixture predictions. No labels in the native request.",
+    "artifact": {
+      "magic": "PNPSH001",
+      "bytes": 14168,
+      "header_bytes": 104,
+      "header": "magic8/modelSHA32/dataSHA32/contractSHA32",
+      "f64_words": 1758,
+      "scale_words": 144
+    },
+    "required_actual_fields": [
+      "HEADS original bytes/SHA256",
+      "original data receipt SHA256",
+      "decoder fit/source receipt identity",
+      "Actual original fit pair0 two raw inputs plus row identities",
+      "fixed original parity reference identity"
+    ],
+    "no_quality_or_cost_success_inferred_from_fit": true,
+    "no_new_training": true
+  },
+  "request": {
+    "binary_args": [
+      "--stdin-sha256",
+      "SHA_OF_EXACT_FIXED_STDIN_BYTES"
+    ],
+    "phase": "anchor48",
+    "input_schema": "hepta.pen-anchor48.input.v1",
+    "fields": {
+      "data_sha256": "Original DATA receipt SHA; exactly frozen stop_readout::DATA_SHA and HEADS data header.",
+      "model": "Original model Vec<u8>: 10664 bytes and model SHA in training.model_sha256.",
+      "inputs": "Actual fit pair0 [[u8;16];2], each coordinate 0..100; fixed original row join required outside the binary.",
+      "heads": "Normal trained request: complete 14168-byte PNPSH001. Native admit permits <=14168 for optional-load failure cases; only post-baseline HeadsOnlyV1::load validates the full artifact.",
+      "heads_sha256": "Canonical nonzero lowercase SHA of exact HEADS; no RISK artifact.",
+      "checkpoint_root": "Reviewed owned create-only absolute path, <=1024 bytes; original exclusive-namespace conditions remain.",
+      "deadline_ms": "u64, 1..600000, fixed before the call.",
+      "tail_reserve_ms": "u64, 0<reserve<deadline; no hard-kill or blocking-IO guarantee.",
+      "parity": "For the planned trained qualification, the exact object below; null is only non-parity mode."
+    },
+    "forbidden_inputs": [
+      "label",
+      "RISK",
+      "FIT",
+      "critic scores",
+      "learned action index"
+    ],
+    "output_files": [
+      "BASELINE.pending.json",
+      "BASELINE.json"
+    ],
+    "stdout": [
+      "original FENV before",
+      "original FENV after",
+      "hepta.pen-anchor48.result.v1"
+    ],
+    "input_cap_bytes": 262144,
+    "parity_fields": {
+      "saved_reference_sha256": "Canonical nonzero SHA of independently saved reference. Binary only checks its syntax: Root must join the complete original reference before forming stdin.",
+      "input_sha256": "SHA of 32 raw input bytes, left then right; not the whole-stdin SHA.",
+      "heads_sha256": "Exactly request.heads_sha256.",
+      "feature_words": "48 u32 expected F32 feature words from the fixed reference.",
+      "left_scores_f64_le": "10 lowercase 16-hex little-endian F64 words.",
+      "right_original_f32": "[u32;10] original right paid Emit words.",
+      "output_classes": "[u8;2] from the same reference."
+    },
+    "actual_parity_gate": "Requires new_stop4_left_original_stop8_right and exact equality of all 48/10/10 words and both classes; no allclose substitution."
+  },
+  "ordered_inference": {
+    "baseline": "Original Fixed(2): real left4/right8 + both old paid Emit; keep full receipt and left state.",
+    "checkpoint": "Only original persist yields private DurableBaselineV1 after complete no-overwrite write/fsync/readback/hardlink/dirfsync/readback. Two names retain one inode, nlink2.",
+    "head": "Only after that token: load all HEADS, call shared stop4 arithmetic once using F32(sum/8)+last; no Ready restore, new point, risk call or old-head refund.",
+    "result": "New left + original right on success; complete baseline on covered optional failure. Preserve errors/work. FENV/Owner/final output still required."
+  },
+  "work": {
+    "original_native15_upper": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "original_native_scope": "2 BEGIN + 12 worst POINT + 2 paid EMIT; retain the actual original receipt separately.",
+    "extra21_labels": [
+      "feature_calls",
+      "feature_F32_divisions",
+      "feature_F32_to_F64",
+      "head_predictions",
+      "head_prediction_returns",
+      "head_standardization_subtractions",
+      "head_standardization_divisions",
+      "head_multiplies",
+      "head_additions",
+      "head_class_comparisons",
+      "risk_predictions",
+      "risk_prediction_returns",
+      "risk_F32_to_F64",
+      "risk_standardization_subtractions",
+      "risk_standardization_divisions",
+      "risk_multiplies",
+      "risk_additions",
+      "controller_calls",
+      "controller_clip_bound_checks",
+      "controller_risk_comparisons",
+      "controller_moment_comparisons"
+    ],
+    "extra21_upper": [
+      1,
+      24,
+      48,
+      1,
+      1,
+      48,
+      48,
+      480,
+      480,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "normal_load": {
+      "head_bytes": 14168,
+      "head_hashes": 1,
+      "f64_decodes": 1758,
+      "finite_value_checks": 1758,
+      "scale_checks": 144
+    },
+    "additionally_accounted": [
+      "checkpoint write/readback/fsync/hardlink/directory operations",
+      "serialization and identity checks",
+      "original model loading",
+      "state views/copies",
+      "tail recovery and actual final output"
+    ],
+    "failure_rule": "Keep all real charged prefixes; unresolved work is not zero or automatically refunded.",
+    "physical_cost": "unknown until the required actual cost/price contract is established"
+  },
+  "results": {
+    "schema": "hepta.pen-anchor48.result.v1",
+    "selection_fields": [
+      "baseline_sha256",
+      "kind",
+      "output_classes",
+      "right_original_f32",
+      "left_original_f32",
+      "left_new_f64_le",
+      "delivery_committed"
+    ],
+    "kinds": [
+      "baseline_fallback",
+      "new_stop4_left_original_stop8_right"
+    ],
+    "external_completion": "accepted_by_call_and_fpenv is only call/FENV acceptance. Current delivery_committed/physical_cost/quality_certificate stay null; original Owner success/EOF and external completed delivery remain separate.",
+    "failure": "Hard kill, failed after-FENV or final-output failure is not successful fallback, even with retained baseline."
+  },
+  "acceptance": {
+    "parity": "Prior native8/synthetic success is not trained-HEADS parity. One real pair covers only that input/profile; wider retained-law use needs exact implementation equivalence or numerical/scorer error bounds.",
+    "root_quality": "Same fixed root law, external reward and per-output gates, complete failure-inclusive outcomes. Keep old exposed-cal 90/91 result conditional on its exact failure/return domain.",
+    "program": "Exact stdin/source/runtime, original full receipt, original right words, all counters and errors, FENV, original Owner and delivery.",
+    "resource_modes": {
+      "fixed_before": "Record mode, complete cap, units and objective before invocation; no result-dependent switch.",
+      "A": "Original complete no-more-cost gates against baseline must pass. Native15/EXTRA21 are insufficient; old work stays and optional work adds cost.",
+      "B": "Common preregistered complete cap for fixed-quality comparison. Both must fit; no lower-cost/net-cost claim follows.",
+      "cost_in_utility": "Resource API applies after common-C0 same-mu reweighting and all failure/delivery/numeric losses. Quality-only margin cannot pay unknown cost."
+    },
+    "scope_of_gain": "Right8 + left>=4 + total<=12 forces(4,8): matched-readout gain, not dynamic actor gain. A future dynamic actor needs distinct feasible actions at the same complete cap and this strong matched-head baseline."
+  },
+  "execution_status": {
+    "new_runs": 0,
+    "actual_acceptance": "not established by this binding",
+    "original_outcomes": "Failures and rejected quality gates remain unchanged."
+  }
+}
