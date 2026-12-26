@@ -1,0 +1,110 @@
+hia-asm.v1 hepta.hia.program.v9 hepta_paired_value_boost
+fn f0(model:readbuf,output:mutbuf,x:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(model:readbuf,output:mutbuf,x:mutbuf)
+  mn:usize = buffer.len(model)
+  on:usize = buffer.len(output)
+  xn:usize = buffer.len(x)
+  mb:usize = const() {"value":46416}
+  ob:usize = const() {"value":24}
+  xb:usize = const() {"value":120}
+  mc:bool = compare.eq(mn,mb)
+  oc:bool = compare.eq(on,ob)
+  xc:bool = compare.eq(xn,xb)
+  both:bool = bool.and(mc,oc)
+  ok:bool = bool.and(both,xc)
+  branch ok init(model,output,x) invalid()
+block init(im:readbuf,io:mutbuf,ix:mutbuf)
+  i0:usize = const() {"value":0}
+  i8:usize = const() {"value":8}
+  ih:u64 = buffer.load.u64.le(im,i0)
+  il:u64 = buffer.load.u64.le(im,i8)
+  ilimit:u64 = const() {"value":262144}
+  ibase:u64 = const() {"value":281474976710656}
+  ihok:bool = compare.le(ih,ilimit)
+  ilok:bool = compare.lt(il,ibase)
+  iboth:bool = bool.and(ihok,ilok)
+  iz:u64 = const() {"value":0}
+  istart:u64 = const() {"value":16}
+  branch iboth node(im,io,ix,istart,iz,ih,il) invalid()
+block node(nm:readbuf,no:mutbuf,nx:mutbuf,tree:u64,pos:u64,hi:u64,lo:u64)
+  stride:u64 = const() {"value":16}
+  off:u64 = int.mul.checked(pos,stride)
+  addr:u64 = int.add.checked(tree,off)
+  at:usize = int.cast(addr) {"mode":"checked"}
+  eight:usize = const() {"value":8}
+  tail:usize = int.add.checked(at,eight)
+  tag:u64 = buffer.load.u64.le(nm,at)
+  word:u64 = buffer.load.u64.le(nm,tail)
+  high:u64 = const() {"value":9223372036854775808}
+  leaf:bool = compare.ge(tag,high)
+  branch leaf add(nm,no,nx,tree,hi,lo,tag,word,high) split(nm,no,nx,tree,pos,hi,lo,tag,word)
+block split(sm:readbuf,so:mutbuf,sx:mutbuf,st:u64,sp:u64,sh:u64,sl:u64,code:u64,cut:u64)
+  four:u64 = const() {"value":4}
+  nine:u64 = const() {"value":9}
+  maxf:u64 = const() {"value":15}
+  mask:u64 = const() {"value":31}
+  endpos:u64 = const() {"value":29}
+  feature:u64 = bit.and(code,maxf)
+  leftbits:u64 = int.shr.checked(code,four)
+  left:u64 = bit.and(leftbits,mask)
+  right:u64 = int.shr.checked(code,nine)
+  fgood:bool = compare.lt(feature,maxf)
+  forward:bool = compare.gt(left,sp)
+  ordered:bool = compare.gt(right,left)
+  within:bool = compare.lt(right,endpos)
+  a:bool = bool.and(fgood,forward)
+  b:bool = bool.and(ordered,within)
+  ready:bool = bool.and(a,b)
+  branch ready descend(sm,so,sx,st,sh,sl,feature,left,right,cut) invalid()
+block descend(dm:readbuf,do:mutbuf,dx:mutbuf,dt:u64,dh:u64,dl:u64,df:u64,small:u64,large:u64,threshold:u64)
+  step:u64 = const() {"value":8}
+  index:u64 = int.mul.checked(df,step)
+  xat:usize = int.cast(index) {"mode":"checked"}
+  value:u64 = buffer.load.u64.le(dx,xat)
+  low:bool = compare.le(value,threshold)
+  child:u64 = select(low,small,large)
+  jump node(dm,do,dx,dt,child,dh,dl)
+block add(am:readbuf,ao:mutbuf,ax:mutbuf,astart:u64,ah:u64,al:u64,atag:u64,loword:u64,marker:u64)
+  hh:u64 = int.sub.checked(atag,marker)
+  limit:u64 = const() {"value":262144}
+  base:u64 = const() {"value":281474976710656}
+  hc:bool = compare.le(hh,limit)
+  lc:bool = compare.lt(loword,base)
+  good:bool = bool.and(hc,lc)
+  branch good advance(am,ao,ax,astart,ah,al,hh,loword) invalid()
+block advance(vm:readbuf,vo:mutbuf,vx:mutbuf,vt:u64,vh:u64,vl:u64,hadd:u64,ladd:u64)
+  nh:u64 = int.add.checked(vh,hadd)
+  nl:u64 = int.add.checked(vl,ladd)
+  width:u64 = const() {"value":464}
+  nexttree:u64 = int.add.checked(vt,width)
+  stop:u64 = const() {"value":46416}
+  zero:u64 = const() {"value":0}
+  more:bool = compare.lt(nexttree,stop)
+  branch more node(vm,vo,vx,nexttree,zero,nh,nl) finish(vo,nh,nl)
+block finish(fo:mutbuf,fh:u64,fl:u64)
+  bits:u64 = const() {"value":48}
+  remmask:u64 = const() {"value":281474976710655}
+  carry:u64 = int.shr.checked(fl,bits)
+  up:u64 = int.add.checked(fh,carry)
+  down:u64 = bit.and(fl,remmask)
+  shift:u64 = const() {"value":13238272}
+  equal:bool = compare.eq(up,shift)
+  above:bool = compare.gt(up,shift)
+  idle:u64 = const() {"value":0}
+  live:u64 = const() {"value":1}
+  fraction:bool = compare.gt(down,idle)
+  positive:bool = bool.and(equal,fraction)
+  pay:bool = bool.or(above,positive)
+  buy:u64 = select(pay,live,idle)
+  h0:usize = const() {"value":0}
+  h8:usize = const() {"value":8}
+  h16:usize = const() {"value":16}
+  _ = buffer.store.u64.le(fo,h0,up)
+  _ = buffer.store.u64.le(fo,h8,down)
+  _ = buffer.store.u64.le(fo,h16,buy)
+  bytes:u32 = const() {"value":24}
+  ret(bytes)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
