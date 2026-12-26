@@ -1,0 +1,59 @@
+{
+  "actual_counts_if_returned": null,
+  "automatic_retry": false,
+  "child_returncode": 1,
+  "child_started": true,
+  "child_terminal": true,
+  "child_wait_seconds": 1.9172882291022688,
+  "error": {
+    "message": "First pilot child failed/timed out; retained without retry",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/work/ndu-natural400-direct-head-pilot-29c21622-20261226-v1/source/execution/supervise.py\", line 82, in main\n    raise RuntimeError(\"First pilot child failed/timed out; retained without retry\")\nRuntimeError: First pilot child failed/timed out; retained without retry\n",
+    "type": "RuntimeError"
+  },
+  "launched_monotonic": 1799543.547170081,
+  "parent_IO_and_scheduling_not_hard_realtime": true,
+  "pid": 653212,
+  "retained_count_prefix": {
+    "file": {
+      "bytes": 1070,
+      "sha256": "194fcf45e90c06a69d1ab06e96a198b4c518b7b672f72b2dd77f0caf9fa556ab"
+    },
+    "prefix_is_not_success": true,
+    "raw_value": {
+      "counts": {
+        "arithmetic": {},
+        "calls": {},
+        "last_call_id": 14,
+        "logging_errors": [],
+        "measured_after_complete_retention": {
+          "actual_objective_exp_terms_returned": 0,
+          "c0_scalar_forwards_returned": 0,
+          "c0_scalar_reverses_returned": 0,
+          "complete_head_examples_returned": 0,
+          "complete_tree_examples_returned": 0,
+          "conditional_exp_terms_returned": 0,
+          "qvi_step_examples_returned": 0
+        },
+        "measured_prefix_may_lag_returned_counts_if_retention_failed": true,
+        "open_call_ids": [],
+        "retained_by_role": {},
+        "retained_count_semantics": "Capture returned successfully; a failure may leave an unacknowledged complete frame."
+      },
+      "null_means_not_observed": true,
+      "planned_counts_are_not_actual": true,
+      "setup": {
+        "numpy_import_attempted": true,
+        "numpy_import_returned": true,
+        "original_C_recovery_attempted": 1,
+        "original_C_recovery_returned": 0,
+        "pilot_attempted": 0,
+        "pilot_returned": 0,
+        "source_import_attempted": true,
+        "source_import_returned": true
+      }
+    }
+  },
+  "science_passed": false,
+  "timed_out": false,
+  "wall_before_archive_seconds": 2.0295600928366184
+}
