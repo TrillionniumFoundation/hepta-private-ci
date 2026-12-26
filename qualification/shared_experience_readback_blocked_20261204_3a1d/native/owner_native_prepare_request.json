@@ -1,0 +1,8 @@
+{
+  "host": "desktop",
+  "cwd": "/home/qian-qi",
+  "shell": "/bin/sh",
+  "idempotency_key": "hepta-owner-readback-7b43-3a1d-prepare-v1",
+  "timeout_seconds": 150,
+  "command": "systemd-run --user --unit=hepta-owner-readback-7b43-3a1d-prepare-v1 --wait --collect --pipe -p CPUQuota=100% -p CPUQuotaPeriodSec=100ms -p MemoryMax=4G -p Nice=10 -p RuntimeMaxSec=120 -p TimeoutStopSec=5 /usr/bin/python3 /home/qian-qi/hepta-shared-readback-7b43-3a1d-v1.runner.py prepare"
+}

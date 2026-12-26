@@ -1,0 +1,8 @@
+{
+  "host": "mac",
+  "cwd": "/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50",
+  "shell": "/bin/sh",
+  "timeout_seconds": 20,
+  "idempotency_key": "hepta-owner-readback-mac-known-cache-readonly-3a1d-v1",
+  "command": "python3 - <<'PY'\nimport json,os,subprocess\nfrom pathlib import Path\nroot=Path('/Users/qianqi/work/hepta-reviewed-publisher-20261203-3f50')\nresult={'root':str(root),'root_exists':root.is_dir(),'cargo_manifest_exists':(root/'codex-rs/Cargo.toml').is_file(),'toolchain_exists':(root/'codex-rs/rust-toolchain.toml').is_file(),'memory_cargo_exists':(root/'codex-rs/hepta-memory/Cargo.toml').is_file(),'cargo_target_env':os.environ.get('CARGO_TARGET_DIR'),'targets':{}}\nif root.is_dir():\n p=subprocess.run(['git','rev-parse','HEAD'],cwd=root,capture_output=True,text=True); result['head']={'exit_code':p.returncode,'stdout':p.stdout.strip(),'stderr':p.stderr.strip()}\n p=subprocess.run(['git','status','--porcelain','--untracked-files=no'],cwd=root,capture_output=True,text=True); result['tracked_worktree_status']={'exit_code':p.returncode,'stdout':p.stdout[:3000],'stderr':p.stderr[:1000]}\nfor target in (root/'target',root/'codex-rs/target'):\n deps=target/'debug/deps'\n result['targets'][str(target)]={'exists':target.is_dir(),'memory_rlibs':[{'name':p.name,'bytes':p.stat().st_size} for p in deps.glob('libcodex_hepta_memory-*.rlib')][:16] if deps.is_dir() else [],'memory_tests':[{'name':p.name,'bytes':p.stat().st_size} for p in deps.glob('codex_hepta_memory-*') if p.is_file() and p.suffix=='' and os.access(p,os.X_OK)][:16] if deps.is_dir() else []}\nprint(json.dumps(result,sort_keys=True))\nPY"
+}
