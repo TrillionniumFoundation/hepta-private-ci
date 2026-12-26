@@ -16,6 +16,10 @@ use codex_hepta_types::StableId;
 
 /// Concurrent selected modules, including draining/quarantined writer reservations.
 pub const MAX_RUNTIME_MODULES: usize = 128;
+/// Total distinct module identities retained by anti-resurrection generation fences.
+/// Payload history is compacted independently, but a retired identity keeps one
+/// bounded fence so an old generation can never be admitted after restart.
+pub const MAX_RUNTIME_MODULE_IDENTITIES: usize = 4096;
 /// Concurrent unselected candidates. Historical generations consume neither quota.
 const MAX_PENDING_RUNTIME_MODULES: usize = 128;
 pub const MAX_MODULE_PORTS: usize = 64;
@@ -181,6 +185,9 @@ pub enum RuntimeModuleRegistryError {
     AuthoritativeWriterConflict(StableId),
     ActiveGenerationConflict,
     RollbackGenerationNotAdvanced,
+    CheckpointDigestMismatch,
+    CheckpointDuplicate,
+    CheckpointInvalid,
 }
 
 impl fmt::Display for RuntimeModuleRegistryError {
@@ -191,7 +198,7 @@ impl fmt::Display for RuntimeModuleRegistryError {
 
 impl StdError for RuntimeModuleRegistryError {}
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct RuntimeModuleRegistryV1 {
     records: BTreeMap<(StableId, Generation), RuntimeModuleRecordV1>,
     active: BTreeMap<StableId, Generation>,
@@ -201,6 +208,12 @@ pub struct RuntimeModuleRegistryV1 {
     // dispatch-only RuntimeTopologySnapshotV1 is NOT a recovery checkpoint.
     generation_fences: BTreeMap<StableId, (Generation, Generation)>,
 }
+
+#[path = "module_runtime_checkpoint.rs"]
+mod checkpoint;
+pub use checkpoint::RuntimeModuleActiveReservationV1;
+pub use checkpoint::RuntimeModuleGenerationFenceV1;
+pub use checkpoint::RuntimeModuleRegistryCheckpointV1;
 
 impl RuntimeModuleRegistryV1 {
     pub fn new() -> Self {
@@ -242,7 +255,10 @@ impl RuntimeModuleRegistryV1 {
                 return Err(RuntimeModuleRegistryError::PredecessorDigestMismatch);
             }
         }
-        if self.pending_candidate_count() >= pending_limit {
+        if self.pending_candidate_count() >= pending_limit
+            || (!self.generation_fences.contains_key(&abi.module_id)
+                && self.generation_fences.len() >= MAX_RUNTIME_MODULE_IDENTITIES)
+        {
             return Err(RuntimeModuleRegistryError::Bounds);
         }
         self.generation_fences
