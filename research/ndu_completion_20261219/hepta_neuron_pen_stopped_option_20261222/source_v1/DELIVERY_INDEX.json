@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.pen-stopped-option.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_support_prefix": "research/ndu_completion_20261219/hepta_neuron_pen_stopped_option_20261222/source_v1",
+  "status": "source_only_uncompiled_unexecuted",
+  "manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "blob": "0a8ed5382f74669bba4e6426a4233f9c8362b659",
+    "bytes": 2864,
+    "sha256": "6691ae1783ad63ec735a4b7e354bb94d073b0acc252c826798e459c42dcd304b",
+    "lines": 95
+  },
+  "payloads": [
+    {
+      "name": "hcsn_pen_phase.rs",
+      "blob": "f9a036c86f0ab703979a9f076ac8b0a18f9348cd",
+      "bytes": 17032,
+      "sha256": "698751dc021457d282d2733070f03d65186bc0419ee5ce3aedeea03dbeed3675",
+      "lines": 469
+    },
+    {
+      "name": "lib.rs",
+      "blob": "5f33b90b3991e8b3667ec14b675d37d77a9b018d",
+      "bytes": 17330,
+      "sha256": "f45782bf8ba7d579495542c1c7c459757f31c23086f0cdf49b87a4c6f63d8364",
+      "lines": 461
+    },
+    {
+      "name": "TRACE_CORE.patch",
+      "blob": "12b553a9923f13d8f179442e7d83952b5330f7fd",
+      "bytes": 10161,
+      "sha256": "624d86a61fe0a3363bcc55c0db0ab5d1ff2f93b691e7333929f1570f2be58743",
+      "lines": 270
+    },
+    {
+      "name": "TRACE_SCOPE_ZH.md",
+      "blob": "ca52cdd8b586ed9e7ee8350e564ce1ba143e4dd9",
+      "bytes": 5004,
+      "sha256": "0e2860b6b5db4251563cee8fdc3cb50943e1b75c6f9a7b4d371bb7124e38b674",
+      "lines": 42
+    },
+    {
+      "name": "hcsn_pen_trace.rs",
+      "blob": "4d61ce61e8cbd80da7b3b8c7720d9fb1f2cb3a7e",
+      "bytes": 7672,
+      "sha256": "f9679706782ab747a6c7544b162371a6dffba983422e36d32aac6dfb0249c6b1",
+      "lines": 163
+    },
+    {
+      "name": "pen_stopped_affine.js",
+      "blob": "0fd1045be7a21cbd2e135701b90cac71a8e22e2c",
+      "bytes": 9202,
+      "sha256": "f03ee93dbc1b6597bb1b342d6f0a085e8f1146f359d37a429c63204e1304bd24",
+      "lines": 174
+    },
+    {
+      "name": "PEN_STOPPED_OPTION_ZH.md",
+      "blob": "7bda3f25cb63d1054b13317dfa4fb29b2062f294",
+      "bytes": 18697,
+      "sha256": "79c1d803eaf2614455766e7b388d71912493aedc79aaa1122f4531ce991202dc",
+      "lines": 156
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "8dbedf7738b85bdff8dd18b516ce9aea815df774",
+      "bytes": 7486,
+      "sha256": "d61e5b2d16874f63223ba268ec44407c387ed71a9fab08ae169a80fa47b3a087",
+      "lines": 216
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "b4a86094fde642d0a5eddef7963b8f36fc727ed6",
+      "bytes": 10077,
+      "sha256": "98d8bb632274385ce532ef12d574a2f41da09f5e3e7469b4aab1d58876cb5eb0",
+      "lines": 231
+    }
+  ],
+  "production_targets": [
+    {
+      "source": "hcsn_pen_phase.rs",
+      "target": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "parent_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "apply": "append 250 lines only; original 7863-byte prefix remains exact"
+    },
+    {
+      "source": "lib.rs",
+      "target": "codex-rs/hepta-neuron/src/lib.rs",
+      "parent_blob": "833bb5df9806311b591454f68d9612ceff8d728d",
+      "apply": "five export additions; preserve concurrent unrelated changes"
+    },
+    {
+      "source": "hcsn_pen_trace.rs",
+      "target": "codex-rs/hepta-neuron/tests/hcsn_pen_trace.rs",
+      "parent_blob": null,
+      "apply": "new integration test file, three exact names"
+    }
+  ],
+  "observed_source_identity": {
+    "discovery_ref": "918ad4a2ba1077d6bc90c16304ecc83d4fee0ef9",
+    "research_ref": "5831f971882a1abd851f056bb004de94cd2ea25a",
+    "main_ref": "e97eadd75d6da5222614c97b18b021cb025544c8",
+    "pen_blob_equal_at_all_three": "74946f3a54486a8d9f191001baa418d0e1bd1ea7"
+  },
+  "fixed_inputs": [
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  ],
+  "exact_arithmetic_dependency": {
+    "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+    "bytes": 5263,
+    "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+    "entry": "makeNduRationalV1"
+  },
