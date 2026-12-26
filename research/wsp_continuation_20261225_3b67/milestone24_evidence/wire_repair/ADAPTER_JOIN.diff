@@ -1,0 +1,21 @@
+--- original/adapter_join.py
++++ recovery_v2/adapter_join.py
+@@ -98,9 +98,15 @@
+              "ORDERED_THRESHOLD_GRAPH_AXIS")
+         tick = row["tick"]
+         need(type(tick) is int and tick == graph["ticks"][physical], "ORIGINAL_PHYSICAL_TICK")
+-        legal = row["legal"]
+-        need(type(legal) is list and len(legal) == 6 and all(type(x) is bool for x in legal)
+-             and tuple(legal) == graph["masks"][physical], "FULL_SIX_ACTION_MASK")
++        legal_actions = row["legal"]
++        legal = graph["masks"][physical]
++        need(type(legal) is tuple and len(legal) == 6 and all(type(x) is bool for x in legal),
++             "FULL_SIX_ACTION_GRAPH_MASK")
++        need(type(legal_actions) is list
++             and all(type(a) is int and 0 <= a < 6 for a in legal_actions)
++             and legal_actions == sorted(set(legal_actions))
++             and legal_actions == [a for a in range(6) if legal[a]],
++             "EXACT_LEGAL_ACTION_INDEX_LIST")
+         legal_q = row["legal_q"]
+         need(type(legal_q) is list and all(type(a) is int for a in legal_q)
+              and legal_q == [a for a in (1, 2, 3) if legal[a]], "COMPLETE_Q_MASK_PROJECTION")

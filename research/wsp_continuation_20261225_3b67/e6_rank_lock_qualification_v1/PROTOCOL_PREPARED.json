@@ -1,0 +1,89 @@
+{
+  "authority": {
+    "adoption_authorized": false,
+    "decision": null,
+    "production_eligible": false,
+    "quality_evaluated": false
+  },
+  "entrypoint": "test_rank_lock.run_fixed_menu",
+  "expected_future_artifacts": [
+    "RESULT.json",
+    "STATE_ON_FAILURE.json_if_failed",
+    "SOURCE_BEFORE.json",
+    "SOURCE_AFTER.json",
+    "ENVIRONMENT.json",
+    "stdout",
+    "stderr",
+    "TRUSTED_TERMINAL.json"
+  ],
+  "failure_contract": "One approved operation key, one menu invocation. Preserve first exception, partial STATE, raw stdout/stderr and original trusted terminal. Do not edit expectations or auto-retry. Metadata/source failures are NOT_EVALUATED.",
+  "frozen_expected_counts": {
+    "PMF_fit_threshold_calls": 0,
+    "RN_operations": 0,
+    "TRAIN_TEST_reads": 0,
+    "actual_rows": 0,
+    "api_requests": 32,
+    "expected_contract_refusals": 18,
+    "model_Core_native_calls": 0,
+    "pair_comparisons": 15,
+    "pair_proof_basis_counts": {
+      "componentwise_monotonicity": 4,
+      "not_proved": 5,
+      "uniform_rounding_margin": 6
+    },
+    "parameter_writes": 0,
+    "proved_supplied_program_cases": 9,
+    "returned": 14,
+    "unproved_supplied_program_cases": 5
+  },
+  "loading_contract": "The future reviewed runner must verify all frozen bytes and compile/import the exact verified bytes; no verified-then-reopen gap, no unbound import path. Only these four Python modules and the standard library.",
+  "numeric_scope": "Specified two-RN mathematical program only. The tested rank function executes zero RN operations; no actual BLAS/numeric environment is certified. Whole-domain result denotes the supplied winner versus all legal opponents, not a complete ranking.",
+  "proposed_operation_key": "wsp-3b67-e6-rank-lock-synthetic-v1-q1",
+  "proposed_resource_upper_bounds": {
+    "CPU_soft_hard_seconds": [
+      10,
+      12
+    ],
+    "address_space_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 19,
+    "outer_seconds": 15,
+    "output_bytes": 2097152
+  },
+  "qualification_approval": "Required from root after complete source/entry/resource review; this protocol is not execution approval.",
+  "runner_not_in_this_package": true,
+  "schema": "hepta.e6-rank-lock-synthetic.protocol.v1",
+  "scope": "Fixed hand-selected words and exact rational expectations only. No actual cache/parameter/world/TEST input. UNPROVED is a successful mathematical classification, not a model rejection.",
+  "sources": {
+    "FIXTURE_MENU.zh.md": {
+      "bytes": 2226,
+      "sha256": "e42e67b668dd3c89d42a326f1d2925c2beafd8d1a622838d8562ca68dcff1351"
+    },
+    "PROOF_AND_REVIEW.zh.md": {
+      "bytes": 3483,
+      "sha256": "40a1bfbf6bab65c9a3a32787db8186b04c98d4d1e0d6724419cd96434310cc25"
+    },
+    "UNIFORM_BOUND_PROOF.zh.md": {
+      "bytes": 6886,
+      "sha256": "8d86d042ddf65f146b7edd2e208849acb9d2f83dc40fd6d4783cfbf9028a4cbc"
+    },
+    "rank_lock.py": {
+      "bytes": 2926,
+      "sha256": "90c46d75828795753d52e151c45111bc41e838b8cce8ec3138b17c981f0a62c7"
+    },
+    "rn64_reference.py": {
+      "bytes": 17687,
+      "sha256": "34a6c733b746ba05168a89f25773230385d4aa899947ba15a9d61d61ed9563be"
+    },
+    "test_rank_lock.py": {
+      "bytes": 8670,
+      "sha256": "a1cf75876dea854209ed180a6f71e010b94eb02d29fbeebe295c0ff7492a4ae4"
+    },
+    "threshold.py": {
+      "bytes": 8251,
+      "sha256": "dcc684daa6b4b9198759cc0eb609fc3d20eca6895600128a32a58a093222ec01"
+    }
+  },
+  "state": "PREPARED_ONLY_NOT_EXECUTED"
+}

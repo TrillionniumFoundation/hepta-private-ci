@@ -1,0 +1,1 @@
+The first readback parser completed all 120 observation comparisons, then used an unprefixed inverse_of suffix as a complete case ID and raised KeyError. No result artifact or scientific call was produced. Version 2 prefixes the already saved function name, retaining the original parser and one-line diff; all original experiment data are unchanged.

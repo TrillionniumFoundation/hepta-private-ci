@@ -1,0 +1,111 @@
+{
+  "arithmetic": {
+    "RN_domain": "qualified finite RNE/gradual-underflow add and multiply; new finite nextdown/up enclosure",
+    "common_scale_bits": 1074,
+    "comparison_numerator_limbs_32bit": 264,
+    "denominator_limbs_32bit": 66,
+    "global_RN_calls_per_complete_residual": 26076,
+    "integer_MAC_design_upper_per_point": 204732,
+    "m_scaled": "2^1057",
+    "maximum_comparison_limbs_32bit": 528,
+    "neighbor_infinity": "certificate unavailable; no finite clipping",
+    "new_HIA_Core_instruction_bound": null,
+    "new_source_is_executable_Python_specification_not_native_implementation": true,
+    "norm_and_Q_upper": "exact squared words, not RN squared sums",
+    "norm_limbs_32bit": 132,
+    "residual": "sum original G_ij*x_j + separate lambda*x_i - b_i",
+    "squared_scale_bits": 2148
+  },
+  "control": {
+    "STRADDLE": "stop without bracket update unless an already valid predeclared precision certificate ends the task",
+    "adjacent_words": "INDETERMINATE if precision not certified",
+    "high_rule": "2^max(0,e_b+5-e_work), only if exponent<=1023",
+    "initial_point": "+0",
+    "lambda_domain": "finite, signbit=0; reject -0 before frozen identity",
+    "maximum_logical_fixed_lambda_points": 65,
+    "maximum_midpoints": 63,
+    "numeric_kernel_failure_or_unknown": "stop, preserve prefix, no new key or retry",
+    "retained_proposal": "minimum certified gap upper among completed actual-feasible points; earliest tie",
+    "update_rule": "only certified true INSIDE or strict OUTSIDE",
+    "width_recurrence": "next_width <= ceil(width/2)",
+    "without_epsilon": "feasible proposal and bound only, no epsilon optimization success",
+    "zero_RHS": "separate exact-identity branch, not a fabricated fixed-lambda invocation"
+  },
+  "execution_authorized": false,
+  "forbidden_in_this_preparation": [
+    "oracle evaluation",
+    "case construction",
+    "actual matrix load",
+    "solver or eigendecomposition",
+    "Core or native",
+    "model or backward",
+    "world or PMF",
+    "TEST",
+    "new business epsilon",
+    "old source/result modification"
+  ],
+  "future_authority_requirements": {
+    "actual_owned_intent_done_generation_and_all_buffers": true,
+    "adoption_authority": null,
+    "decision": null,
+    "immutable_state_sequence_and_problem_binding": true,
+    "no_external_asserted_classification_API": true,
+    "original_source_and_SPD_admission": true,
+    "quality_evaluated": false
+  },
+  "preserved_sources": {
+    "bytes": 6378,
+    "path": "SOURCE_MAP.json",
+    "sha256": "744229d27727889266603ff57b39173623cf6b6fdeeda5aed8750b45c47cb7e4"
+  },
+  "problem": {
+    "G_identity": "original stored finite F64 words, symmetric as exact numbers",
+    "blocks": 3,
+    "dimension_per_block": 53,
+    "epsilon_word": null,
+    "future_epsilon_encoding": "optional finite signbit-zero binary64 word frozen before observations",
+    "lower_bound_evidence": "exact positive LDL witness for each original G_a - (1/131072) I, bound to G identity",
+    "matrix_lower_bound": "1/131072",
+    "no_business_epsilon_selected": true,
+    "objective": "c + x^T G x - 2 b^T x",
+    "objective_has_half_factor": false,
+    "parameter_semantics": "159 stored residual delta words; not addition to a parent theta",
+    "radius": "708199901541993/1125899906842624",
+    "reservation": "1099511627775/1099511627776",
+    "total_dimension": 159,
+    "work_radius": "actual source-bound RN64(R*reservation) word; not computed in this preparation"
+  },
+  "proposed_independent_content_qualification": {
+    "actual_matrix_or_solver_calls": 0,
+    "alarm_seconds": 20,
+    "cpu_hard_seconds": 15,
+    "cpu_soft_seconds": 10,
+    "driver_present": false,
+    "entry_authorized": false,
+    "memory_bytes": 134217728,
+    "native_Core_calls": 0,
+    "outer_seconds": 25,
+    "parent_observation_only": "05:09Z tomas Colab CPU ready; not independently refreshed or occupied here",
+    "provider_preference": "available authorized Colab/Kaggle before local fallback",
+    "single_file_bytes": 8388608,
+    "total_artifact_bytes_including_final_result": 33554432
+  },
+  "purpose": "Original-matrix directed residual, exact actual-word norm and posterior gap; bounded multiplier control design",
+  "schema": "hepta.lsq159.controller-bounds.design-protocol.v1",
+  "status": "prepared_source_and_proof_only",
+  "synthetic_menu": {
+    "bytes": 9877,
+    "cases": 48,
+    "constructed": false,
+    "executed": false,
+    "expanded_call_counts_not_yet_frozen": true,
+    "families": {
+      "integer_bounds": 14,
+      "interval_and_row": 8,
+      "neighbors": 8,
+      "state_content": 18
+    },
+    "path": "SYNTHETIC_MENU.json",
+    "sha256": "bbe2c11bc93e6dc8e877afbeef5b81109ec433ee9347088e6bbc3f42b4b7ba08"
+  }
+}
