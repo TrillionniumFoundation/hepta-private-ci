@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.uji200.materializer-delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "state": "frozen_source_only; no H, host, Python import/compile, candidate/model execution or normal-ref mutation",
+  "purpose": "Minimal create-only preparation of the unchanged frozen UJI200 18-source adapter and one separately approved authority.",
+  "original_adapter_index": {
+    "blob_sha": "1219ee4c83a723a8d9beee1bcef0d0c0e92cd0e9",
+    "bytes": 16661,
+    "sha256": "dfc7ee3abab2d537a59504b4075d053fd9d3d767e946be0d1a7deaed94dcee46"
+  },
+  "payloads": {
+    "materialize_uji200.py": {
+      "blob_sha": "d8538d82fdfc38dd769ab78f51569d7692bac0f2",
+      "bytes": 17770,
+      "sha256": "ed8de11d0687d9631808f53a06e106ab9bc00be86d257314958921f3ed5fe9f0"
+    },
+    "CONFIG.template.json": {
+      "blob_sha": "ff3103eeef3a02bfb1b45c5fe738f4b9ab7601e2",
+      "bytes": 269230,
+      "sha256": "5e0670e33c2198a464ab3e337f0639bee4d55738f3da7d19fa5d4ddbac17d6d4"
+    },
+    "PARENT_DELTA.patch": {
+      "blob_sha": "790e3eef28977e10954fe4e8876ee5a2253579cd",
+      "bytes": 15646,
+      "sha256": "6f634243e988d04eb4d92c644a1d31a9116eabe102efd135052100ac84fc15e1"
+    },
+    "SOURCE_MAP.json": {
+      "blob_sha": "a490784bd80087c19f4441808612bf5c9cbe9b7c",
+      "bytes": 9518,
+      "sha256": "f416a2ee359abc5ece30805e9ecc259a8c9da2414479f0f76ac235d3681dc066"
+    },
+    "EXECUTION_PLAN.json": {
+      "blob_sha": "108fb283e3a371c709e97c71f439657f2b5f0645",
+      "bytes": 8173,
+      "sha256": "8d23377cde9fecb2094837f5bdbfe336cc2fc563446d9e9fe9797660bbe980f6"
+    },
+    "REQUEST.template.json": {
+      "blob_sha": "8982d4c33f27cef465cc8ab197d60e02dba43a94",
+      "bytes": 20560,
+      "sha256": "a9f2f4b5cfdbe435c098ff5ca753ac2f7778a30cf1d0e0263cc5d103a991569f"
+    },
+    "STATIC_REVIEW.json": {
+      "blob_sha": "f676e1a721deafa6a3b2874e0b069702ff63b60f",
+      "bytes": 11548,
+      "sha256": "8053c8f14d9f2cd543621254515c27f86fd6df59412389429b381f8fae0253ab"
+    }
+  },
+  "manifest": {
+    "blob_sha": "7416af18542af88e4aa0ae6676c562f5822649d7",
+    "bytes": 1606,
+    "sha256": "1fc004a95549d5830d6995d39c61a6bbe5761fb93e480166d9165cd9b2728082"
+  },
+  "delivery_counts": {
+    "payload_files": 7,
+    "payload_bytes": 352445,
+    "source_payload_files": 18,
+    "source_payload_bytes": 249435,
+    "materialized_source_plus_AUTH_files": 19,
+    "readback_passes": 2,
+    "readback_file_passes": 38,
+    "receipt_files": 1,
+    "new_source_directories": 1
+  },
+  "paths": {
+    "root": "/home/qian-qi/.cache/ndu-pen-uji2-domain-282018167c22-v1",
+    "source_name": "fixed48_source_v1",
+    "authority_name": "AUTH_fixed48_v1.json",
+    "receipt_name": "MATERIALIZATION_UJI200_v1.json",
+    "runner_output_must_remain_absent": "fixed48_run_v1",
+    "root_must_already_exist": true
+  },
+  "parent_delta": {
+    "parent_blob_sha": "73715cb94b17af0f07d998dfd78f150f7020c660",
+    "parent_pin": {
+      "bytes": 16318,
+      "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745"
+    },
+    "UJI_ancestor_blob_sha": "8df140351edd477292c5737d50a5e7f77ea6249a",
+    "UJI_ancestor_normal_ref": "ba36a7010234e2efea041bba66efa06269f624ef",
+    "hunks": 12,
+    "added": 83,
+    "removed": 65,
+    "forward_exact": true,
+    "reverse_exact": true,
+    "changed_scope": "Fixed UJI paths/18-source inventory/freeze; original UJI authority schema; existing root only; explicit live-FD cap/bounded diagnostics/final summary and 2MiB I/O envelope. Original candidate18 files are not edited."
+  },
+  "fixed_content": {
+    "source_freeze": {
+      "blob_sha": "9308ca81385eee9fce290a5efd49ea956ce22ef0",
+      "bytes": 2049,
+      "sha256": "7659a94995a21d2ae02af4e5a383fda542af02db38c0b831ede4e448d273024f"
+    },
+    "original_AUTH_template": {
+      "blob_sha": "68f11ffff5be905c1fb17cd48d966260c1559f0f",
+      "bytes": 702,
+      "sha256": "a9b809d373e22abbf5c57d2da2a03379fd4a673ed2f64f33bfd269c6d421ccbc"
+    },
+    "original_Owner": {
+      "blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+      "bytes": 10535,
+      "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"
+    },
+    "all_18_contents_embedded_exact": true,
+    "authority_template_embedded_exact": true
+  },
+  "Root_handoff": {
+    "approved_config_template": "CONFIG.template.json",
+    "fill_only": [
+      "materialization_approved",
+      "source_publication",
+      "approval_publication",
+      "authority.content",
+      "authority.pin"
+    ],
+    "approved_authority_rule": "Use the original AUTH schema. Preserve source/output/freeze/limits exactly; fill approved/review flags and both real data/parity publication+H0+RESULT+MANIFEST bindings. No source expectation is an actual result.",
+    "request_rule": "In REQUEST.template.json, args[4] is the full fixed source; set args[5] to approved configuration UTF8 length, args[6] to SHA256, stdin to the identical raw JSON. No cwd/env/shell or new source-file bootstrap is needed.",
+    "single_H": "One original h_process_start; fixed unique idempotency key ndu-uji200-source-materialize-282018167c22-v1.",
+    "acceptance": "Require full terminal H0/durable/dual EOF, final summary.complete=true and exact receipt. Reject any first/receipt/close error or missing final inventory, even if an earlier receipt says complete.",
+    "subsequent_science": "Root separately dispatches the original unchanged UJI200 runner only after materialization passes. It retains its original H600/work540/final580/8GiB CPU200 contract."
+  },
+  "budget_summary": {
+    "H_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "read_requested_cap": 2097152,
+    "normal_full_return_read_bound": 1219806,
+    "write_cap": 524288,
+    "maximum_payload_AUTH_receipt_write_bytes": 380507,
+    "live_tracked_FDs_cap": 16,
+    "opens_cap": 128,
+    "metadata_cap": 1024,
+    "directory_entries_cap": 512,
+    "fsync_cap": 128
+  },
+  "verification": {
+    "type": "author static review and immutable whole-byte verification only",
+    "exact_parent_patch": true,
+    "source_and_AUTH_schema_joins": true,
+    "final_full_reads": {
+      "objects": 28,
+      "bytes": 635561,
+      "all_complete_and_byte_equal": true,
+      "composition": "7 new payloads +18 original frozen source members + original AUTH template + exact parent + original adapter index"
+    },
+    "manifest_complete_readback": true,
+    "no_python_AST_import_compile_or_runtime_execution": true,
+    "independent_peer": null
+  },
+  "limits": [
+    "Old evidence is protected by exact top-level name/metadata checks, not a recursive content audit or global writer-exclusion proof.",
+    "Typed prior-H fields bind Root's reviewed actual records; the materializer does not independently fetch H history.",
+    "All writes are exclusive and no-follow; errors preserve the exact new prefix and never trigger deletion or rollback.",
+    "Only explicit payload I/O/FD operations are counted; interpreter and internal scandir descriptor overhead remain under outer H.",
+    "Deadlines are cooperative checks; no individual filesystem syscall latency bound is asserted."
+  ],
+  "actual": {
+    "source_publication": null,
+    "approval_publication": null,
+    "approved_AUTH": null,
+    "approved_config": null,
+    "materialization_H": null,
+    "receipt": null,
+    "summary": null,
+    "UJI200_science_H": null
+  }
+}

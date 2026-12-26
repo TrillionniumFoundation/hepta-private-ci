@@ -183,3 +183,151 @@
       "source_lines": [
         185,
         270
+      ],
+      "finding": "Whole content/config/freeze/authority gates precede all directory and file writes. Null publication/AUTH/prerequisite slots reject."
+    },
+    {
+      "id": "S02",
+      "source_lines": [
+        273,
+        296
+      ],
+      "finding": "Only the fixed existing root is opened. Exact new source/AUTH/receipt/output absence is checked. No root creation or old-output reuse."
+    },
+    {
+      "id": "S03",
+      "source_lines": [
+        57,
+        171
+      ],
+      "finding": "FD-relative no-follow, create-exclusive writes, ordinary single-link owned0600 readbacks, full hash/EOF and first/second metadata."
+    },
+    {
+      "id": "S04",
+      "source_lines": [
+        297,
+        317
+      ],
+      "finding": "18 sources plus approved AUTH yield 19 complete first and final records; source directory name inventory is exact."
+    },
+    {
+      "id": "S05",
+      "source_lines": [
+        173,
+        183
+      ],
+      "finding": "Old top-level names and metadata remain the same and only declared additions are allowed; this is not a recursive old-content assertion."
+    },
+    {
+      "id": "S06",
+      "source_lines": [
+        319,
+        373
+      ],
+      "finding": "First exception is preserved. Late receipt/write/read/fsync/close failures prevent final success; Root must join final stdout and H with receipt."
+    },
+    {
+      "id": "S07",
+      "source_lines": [
+        104,
+        110
+      ],
+      "finding": "Read requests are charged before calls; successful no-short-read upper bound is1219806B against2097152B hard cap."
+    },
+    {
+      "id": "S08",
+      "source_lines": [
+        144,
+        171
+      ],
+      "finding": "Write attempts retain exact prefix. Payload+maxAUTH+maxreceipt logical bytes≤380507 under524288B. No automatic retry, delete, move or rollback."
+    },
+    {
+      "id": "S09",
+      "source_lines": [
+        187,
+        198
+      ],
+      "finding": "Fixed /usr/bin/python3.14 with -I/-S/-B, exact stdin whole pin, duplicate JSON/nonfinite rejection. No payload import or subprocess."
+    },
+    {
+      "id": "S10",
+      "source_lines": [
+        251,
+        268
+      ],
+      "finding": "Prior H schema and RESULT/MANIFEST caps match the frozen pen_uji200_inputs.py consumer; actual prior success remains a Root-reviewed binding, not new evidence."
+    }
+  ],
+  "budget_arithmetic": {
+    "H_seconds": 60,
+    "work_deadline_seconds": 30,
+    "final_deadline_seconds": 50,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "configuration_bytes_max": 524288,
+    "authority_bytes_max": 65536,
+    "receipt_bytes_max": 65536,
+    "stdout_summary_bytes_max": 65536,
+    "requested_read_bytes_hard": 2097152,
+    "read_calls_hard": 4096,
+    "write_bytes_hard": 524288,
+    "write_calls_hard": 4096,
+    "tracked_live_FDs_hard": 16,
+    "os_open_calls_hard": 128,
+    "metadata_calls_hard": 1024,
+    "directory_entries_hard": 512,
+    "fsync_calls_hard": 128,
+    "old_top_level_members_max": 61,
+    "new_source_directory_members": 18,
+    "new_top_level_members": 3,
+    "full_readback": {
+      "files": 19,
+      "passes": 2,
+      "file_readbacks": 38,
+      "receipt_readbacks": 1,
+      "EOF_probes": 39,
+      "config_stdin_reads": 1
+    },
+    "normal_request_bound_without_short_reads": {
+      "formula": "C + 1 + 2 * (S + A) + 38 + R + 1",
+      "C": 524288,
+      "S": 249435,
+      "A": 65536,
+      "R": 65536,
+      "bytes": 1219806,
+      "returned_bytes_upper": 1219766
+    },
+    "payload_write_upper": {
+      "formula": "S + A + R",
+      "bytes": 380507,
+      "includes_receipt": true
+    },
+    "normal_full_return_counts": {
+      "os_open_calls": 65,
+      "tracked_peak_FDs": 7,
+      "fsync_calls": 24,
+      "read_calls": 79,
+      "write_calls": 20,
+      "metadata_calls_at_61_old_members": 348,
+      "directory_entries_at_61_old_members": 206
+    },
+    "counter_scope": "Counters cover explicit source calls. os.scandir may hold one internal iterator descriptor and stdio/interpreter have their own descriptors; no all-process FD or physical-disk claim.",
+    "limits": "Short reads add requested bytes and calls and can reject before completion. The Python deadlines are cooperative checks, not syscall-duration proofs; the original H provides the outer 60 s bound. Directory metadata/allocation and interpreter import/read overhead are not included in logical payload bytes."
+  },
+  "template_rejection_observation": "Not executed. Static gates require materialization_approved=true and filled authoritative fields; published template is false/null.",
+  "known_limits": [
+    "No candidate import, Python syntax/AST or runtime test was performed.",
+    "Original scientific18 files and originalOwner bytes are unchanged; no prior qualification is claimed for this new materializer.",
+    "No exclusive writer guarantee; old nested contents are not read.",
+    "Cooperative deadlines and socket-free filesystem calls do not prove per-syscall latency; outer H is separate.",
+    "Receipt.complete before final root/FD closure is insufficient on its own; exact final summary and actual H0 are mandatory."
+  ],
+  "actual": {
+    "H": null,
+    "host_reads": 0,
+    "candidate_execution": 0,
+    "model_calls": 0,
+    "normal_ref_writes": 0
+  }
+}
