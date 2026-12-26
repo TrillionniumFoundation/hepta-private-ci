@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.fixed-at-profile.root-actual-review.v1",
+  "job": "1a2afba61ea-d253-2a9cd",
+  "request_sha256": "acb0f78fd255946e0874eedb4721f6e41f2a335f5d659e6792b0befc522cc836",
+  "whole_outputs_bytes": 10818816,
+  "actual_calls": 1107,
+  "returned": 1102,
+  "expected_rejections": 5,
+  "qualifier": {
+    "calls": 27,
+    "completed": true,
+    "expected_rejections": 5,
+    "linear_mac": 258848,
+    "returned": 22,
+    "strict_equal": true
+  },
+  "network_linear_mac": 13392288,
+  "mismatches": 0,
+  "groups": [
+    {
+      "identity": 1059,
+      "mode": "keep_at",
+      "leaf_slots": 320,
+      "positive": 270,
+      "nodes": 141,
+      "mass_sum_equal": true
+    },
+    {
+      "identity": 1059,
+      "mode": "omit_at",
+      "leaf_slots": 320,
+      "positive": 270,
+      "nodes": 141,
+      "mass_sum_equal": true
+    },
+    {
+      "identity": 205,
+      "mode": "keep_at",
+      "leaf_slots": 320,
+      "positive": 270,
+      "nodes": 141,
+      "mass_sum_equal": true
+    },
+    {
+      "identity": 205,
+      "mode": "omit_at",
+      "leaf_slots": 320,
+      "positive": 270,
+      "nodes": 141,
+      "mass_sum_equal": true
+    }
+  ],
+  "positive_calls_uniquely_joined": 1080,
+  "paired_leaf_slots": 640,
+  "paired_image_words": 34560,
+  "factor_products_independently_recomputed": 300,
+  "new_certified_exp": 1,
+  "comparisons": [
+    {
+      "mode": "keep_at",
+      "error": null,
+      "passed": true,
+      "scope": "Only the predeclared saved context list, exact-formula/linear-MAC profile.",
+      "contexts": [
+        1059,
+        205
+      ],
+      "support_upper": {
+        "moment": -0.00003412772104789251,
+        "negative_quality": -0.000001736484848494978,
+        "normalized_linear_mac": -0.000008510442561294425,
+        "pixel": -3.740959635211839e-19,
+        "raw_linear_mac": -0.15318796610329963
+      },
+      "uniform_CE_gain": {
+        "lower": 0.0003760003302401481,
+        "upper": 0.0003767085429228645
+      },
+      "worst_same_mu_CE_gain": {
+        "lower": 0.0003757938776232915,
+        "upper": 0.000376501312063244
+      },
+      "physical_budget_pass": null
+    },
+    {
+      "mode": "omit_at",
+      "error": null,
+      "passed": true,
+      "scope": "Only the predeclared saved context list, exact-formula/linear-MAC profile.",
+      "contexts": [
+        1059,
+        205
+      ],
+      "support_upper": {
+        "moment": -0.00010528892453458771,
+        "negative_quality": -0.000001736484848494978,
+        "normalized_linear_mac": -0.003725030471701685,
+        "pixel": -3.740959635211839e-19,
+        "raw_linear_mac": -67.05054849063032
+      },
+      "uniform_CE_gain": {
+        "lower": 0.001160710345926984,
+        "upper": 0.0011674859108039548
+      },
+      "worst_same_mu_CE_gain": {
+        "lower": 0.0011604911699359488,
+        "upper": 0.0011672641687399757
+      },
+      "physical_budget_pass": null
+    }
+  ],
+  "source_input_epoch_after_checked_by_original_outer": true,
+  "training_updates": 0,
+  "reverse_calls": 0,
+  "random_draws": 0,
+  "full_physical_budget": null,
+  "full_dataset_or_global_optimum_claim": false,
+  "outer_wall_seconds": 8.489835743792355
+}
