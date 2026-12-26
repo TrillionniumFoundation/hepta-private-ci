@@ -958,3 +958,127 @@ def phases():
     need(STATE["bootstrap_before"] == STATE["bootstrap_resolution"],
          "same_actual_bootstrap_selection")
     consume_ort(resolved)
+    chosen = consume_failed_acquisition(resolved, model)
+    consume_redirect_observation(model)
+    disk.admit(DEADLINE)
+    STATE["phases"]["admission"] = "complete"
+    if STAGE == "acquire":
+        acquire_only(resolved, model, model_pin, chosen)
+    else:
+        expected = expected_artifacts(resolved, model, model_pin)
+        consume_acquired(resolved, expected)
+        wheels.verify_all(resolved, ROOT / "wheelhouse_v2", graph, DEADLINE, STATE["wheel_checks"])
+        pip = STATE["bootstrap_before"]["selected_pip"]
+        pip_record = wheels.inspect_archive(Path(pip["path"]), pip["pin"], DEADLINE,
+                                           STATE["wheel_checks"], bootstrap=True)
+        wheels.verify_bootstrap(pip_record, pip["version"], STATE["wheel_checks"])
+        io.write_json(OUTPUT / "WHEEL_CHECKS.json", STATE["wheel_checks"])
+        STATE["phases"]["wheel_metadata"] = "complete"
+        need(support.bootstrap_inventory(ABI, AUTH["bootstrap_roots"], DEADLINE)
+             == STATE["bootstrap_before"], "bootstrap_immediately_before_use")
+        venv = ROOT / "venv_v1"
+        need(not venv.exists() and not venv.is_symlink(), "new_private_venv_only")
+        invoke("bootstrap_private_venv", [sys.executable, "-I", "-S", "-B", "-m", "venv",
+               "--copies", "--without-scm-ignore-files", str(venv)],
+               120, stdout_cap=1 << 20, stderr_cap=4 << 20)
+        python = venv / "bin" / "python"
+        need(io.file_identity(python, DEADLINE, 32 << 20) == AUTH["python_pin"],
+             "exact_private_interpreter_copy")
+        invoke("offline_install_fixed_wheels", [str(python), "-I", "-B", "-m", "pip",
+               "--isolated", "--disable-pip-version-check", "install", "--no-index",
+               "--no-cache-dir", "--find-links", str(ROOT / "wheelhouse_v2"), "--no-deps",
+               "--only-binary=:all:", "--require-hashes", "--no-compile", "-r",
+               str(SOURCE / "requirements-cp314.lock")],
+               120, stdout_cap=4 << 20, stderr_cap=4 << 20)
+        invoke("offline_pip_check", [str(python), "-I", "-B", "-m", "pip", "--isolated",
+               "--disable-pip-version-check", "check"], 20)
+        versions = {x["name"]: x["version"] for x in resolved}
+        versions["pip"] = pip["version"]
+        inspected = invoke("installed_distribution_inventory", [str(python), "-I", "-B",
+                           str(SOURCE / "inspect_minilm_install.py")], 30,
+                           stdin=(json.dumps({"versions": versions}, sort_keys=True) + "\n").encode())
+        STATE["installed"] = json.loads(inspected["stdout"])
+        need(STATE["installed"]["complete"] is True
+             and STATE["installed"]["numeric_forward_calls"] == 0, "complete_no_forward_install")
+        STATE["phases"]["offline_install"] = "complete"
+        installed_tree = support.inventory(venv, DEADLINE)
+        io.write_json(OUTPUT / "INSTALLED_TREE.json", installed_tree)
+        STATE["artifacts_after"] = artifact_snapshot(expected, DEADLINE, STATE["artifacts_before"])
+    STATE["resolve_inputs_after"] = inspect_resolution_after(resolution_manifest)
+    STATE["prior_inputs_after"] = after_prior_inputs()
+    STATE["owner_runtime_after"] = owner_runtime(FINAL_DEADLINE)
+    need(STATE["owner_runtime_after"] == STATE["owner_runtime_before"], "same_Owner_runtime_after")
+    STATE["bootstrap_after"] = support.bootstrap_inventory(ABI, AUTH["bootstrap_roots"], FINAL_DEADLINE)
+    need(STATE["bootstrap_after"] == STATE["bootstrap_before"], "stable_bootstrap_after")
+    STATE["ABI_after"] = support.bound_abi(AUTH, FINAL_DEADLINE)
+    need(STATE["ABI_after"] == STATE["ABI_before"], "stable_interpreter_and_ABI_after")
+    STATE["source_after"] = source_after()
+    disk.sample(ROOT, FINAL_DEADLINE, strict=True)
+    need(not io.CLEANUP, "all_python_handles_closed")
+    need([x["name"] for x in STATE["commands"]] == EXPECTED_NAMES
+         and all(owner_closed(x["receipt"]) for x in STATE["commands"]),
+         "all_expected_original_owners_closed")
+    STATE["phases"]["after"] = "complete"
+    STATE["passed"] = True
+
+support.fresh(OUTPUT)
+for name in ("commands", "jobs", "home", "tmp"):
+    support.fresh(OUTPUT / name)
+try:
+    phases()
+except BaseException as exc:
+    STATE["first_error"] = {"type": type(exc).__name__, "message": str(exc)}
+    STATE["passed"] = False
+finally:
+    for field, function, before in (
+            ("ABI_after", lambda: support.bound_abi(AUTH, FINAL_DEADLINE), "ABI_before"),
+            ("bootstrap_after", lambda: support.bootstrap_inventory(
+                STATE["ABI_before"], AUTH["bootstrap_roots"], FINAL_DEADLINE), "bootstrap_before")):
+        if STATE[before] is not None and STATE[field] is None:
+            try:
+                STATE[field] = function()
+                need(STATE[field] == STATE[before], "failure_after_identity:" + field)
+            except BaseException as exc:
+                STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    if RESOLUTION_MANIFEST is not None and STATE["resolve_inputs_after"] is None:
+        try:
+            STATE["resolve_inputs_after"] = inspect_resolution_after(RESOLUTION_MANIFEST)
+        except BaseException as exc:
+            STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    for field, action, before in (
+            ("prior_inputs_after", after_prior_inputs, "prior_inputs_before"),
+            ("owner_runtime_after", lambda: owner_runtime(FINAL_DEADLINE), "owner_runtime_before")):
+        if STATE[before] is not None and STATE[field] is None:
+            try:
+                STATE[field] = action()
+                need(STATE[field] == STATE[before], "failure_after_identity:" + field)
+            except BaseException as exc:
+                STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    if STATE["source_after"] is None:
+        try:
+            STATE["source_after"] = source_after()
+        except BaseException as exc:
+            STATE["cleanup_errors"].append({"type": type(exc).__name__, "message": str(exc)})
+    STATE["python_cleanup"] = list(io.CLEANUP)
+    STATE["IO"] = dict(io.IO)
+    STATE["disk"] = disk.report()
+    STATE["elapsed_ns_before_result"] = int((time.monotonic() - STARTED) * 1e9)
+    STATE["passed"] = STATE["passed"] and not STATE["cleanup_errors"] and not io.CLEANUP
+    late = None
+    try:
+        io.write_json(OUTPUT / "RESULT.json", STATE)
+        outputs = support.inventory(OUTPUT, FINAL_DEADLINE, 128 << 20, 256)
+        manifest = {"schema": "hepta.minilm.continued-output-manifest.v1",
+                    "stage": STAGE, "files": {
+                        k: v["pin"] for k, v in outputs["files"].items() if v["kind"] == "file"}}
+        io.write_json(OUTPUT / "OUTPUT_MANIFEST.json", manifest)
+        need(not io.CLEANUP, "late_output_close_error")
+    except BaseException as exc:
+        late = {"type": type(exc).__name__, "message": str(exc)}
+    summary = {"stage": STAGE, "passed": bool(STATE["passed"] and late is None and not io.CLEANUP),
+               "first_error": STATE["first_error"], "late_output_error": late,
+               "python_cleanup": list(io.CLEANUP), "commands": len(STATE["commands"]),
+               "numeric_forward_calls": 0}
+    sys.stdout.write(json.dumps(summary, sort_keys=True, separators=(",", ":")) + "\n")
+    sys.stdout.flush()
+raise SystemExit(0 if summary["passed"] else 1)
