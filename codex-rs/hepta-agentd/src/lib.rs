@@ -460,6 +460,51 @@ mod intelligence_run_start;
 mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
+mod inventory_cell_bundle;
+#[cfg(test)]
+#[path = "inventory_cell_control_test_support.rs"]
+mod inventory_cell_control_test_support;
+mod inventory_cell_encoder_worker;
+mod inventory_cell_release;
+mod inventory_cell_router;
+mod inventory_cell_runtime;
+#[cfg(test)]
+#[path = "inventory_cell_runtime_tests.rs"]
+mod inventory_cell_runtime_tests;
+mod inventory_cell_semantic_head;
+mod inventory_cell_semantic_router;
+#[cfg(test)]
+#[path = "inventory_cell_test_support.rs"]
+mod inventory_cell_test_support;
+pub use codex_hepta_agent_protocol::InventoryCellSnapshotPageV1;
+pub use inventory_cell_bundle::InventoryCellBundleCandidateV1;
+pub use inventory_cell_bundle::InventoryCellFeatureBindingV1;
+pub use inventory_cell_bundle::LoadedInventoryCellBundleV1;
+pub use inventory_cell_encoder_worker::InventoryCellEncoderWorkerConfigV1;
+pub use inventory_cell_encoder_worker::InventoryCellEncoderWorkerMetricsV1;
+pub use inventory_cell_encoder_worker::InventoryCellEncoderWorkerV1;
+pub use inventory_cell_router::INVENTORY_CELL_TEXT_PROFILE_V1;
+pub use inventory_cell_router::InventoryCellTextRouterV1;
+pub use inventory_cell_runtime::AgentdInventoryCellRuntimeV1;
+pub use inventory_cell_runtime::InventoryCellAddressResolverV1;
+pub use inventory_cell_runtime::InventoryCellReleaseHostV1;
+pub use inventory_cell_runtime::InventoryCellResolvedAddressV1;
+pub use inventory_cell_semantic_head::INVENTORY_CELL_SEMANTIC_ENCODER_V1;
+pub use inventory_cell_semantic_head::INVENTORY_CELL_SEMANTIC_PROFILE_V1;
+pub use inventory_cell_semantic_head::InventoryCellSemanticHeadV1;
+pub use inventory_cell_semantic_router::InventoryCellSemanticRouterV1;
+#[cfg(test)]
+#[path = "inventory_cell_learning_tests.rs"]
+mod inventory_cell_learning_tests;
+#[cfg(test)]
+#[path = "inventory_cell_router_tests.rs"]
+mod inventory_cell_router_tests;
+#[cfg(test)]
+#[path = "inventory_cell_semantic_runtime_tests.rs"]
+mod inventory_cell_semantic_runtime_tests;
+#[cfg(test)]
+#[path = "inventory_cell_semantic_tests.rs"]
+mod inventory_cell_semantic_tests;
 mod lane_b_runtime;
 mod memory_cell_persistence;
 mod memory_process_custody;

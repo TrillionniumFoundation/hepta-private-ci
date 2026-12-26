@@ -259,6 +259,16 @@ impl AgentdState {
                             .map_err(AgentdError::Protocol)?,
                         );
                     }
+                    if self.inventory_cells.get().is_some() {
+                        capabilities.push(
+                            crate::AgentdCapability::new(
+                                codex_hepta_agent_protocol::INVENTORY_CELL_CONTROL_CAPABILITY_V1,
+                                /*major*/ 1,
+                                /*minor*/ 0,
+                            )
+                            .map_err(AgentdError::Protocol)?,
+                        );
+                    }
                     if self.ordinary_memory.get().is_some() {
                         capabilities.push(
                             crate::AgentdCapability::new(
@@ -528,6 +538,14 @@ impl AgentdState {
                 }
                 crate::AgentdMethod::EpisodicSnapshotImport { snapshot_json } => {
                     self.import_episodic_snapshot(&snapshot_json).await?
+                }
+                crate::AgentdMethod::InventoryCellSnapshot {
+                    after,
+                    expected_owner_cut,
+                    limit,
+                } => self.inventory_snapshot_response(after, expected_owner_cut, limit).await?,
+                crate::AgentdMethod::InventoryCellRead { request } => {
+                    self.inventory_read_response(&request).await?
                 }
                 crate::AgentdMethod::CognitiveContext { query, limit } => {
                     require_cognitive_control_ready(

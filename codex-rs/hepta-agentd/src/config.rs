@@ -203,6 +203,7 @@ pub struct AgentdConfig {
         Option<std::sync::Arc<crate::AgentdCellLearningObservationOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
+    inventory_cells: Option<std::sync::Arc<crate::AgentdInventoryCellRuntimeV1>>,
     episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
     compaction_recovery_runtime: Option<crate::AgentdCompactionRecoveryRuntimeConfigV1>,
@@ -408,6 +409,7 @@ impl AgentdConfig {
             cell_learning_observation_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
+            inventory_cells: None,
             episodic_snapshot_import: None,
             production_operations: None,
             compaction_recovery_runtime: None,
@@ -732,6 +734,38 @@ impl AgentdConfig {
         }
         self.production_writer_host = Some(host);
         Ok(self)
+    }
+
+    /// Bind inventory reads to the already configured, recovered production
+    /// writer. Neither the wire request nor this adapter creates writer authority.
+    pub fn with_inventory_cells(
+        mut self,
+        cells: std::sync::Arc<crate::AgentdInventoryCellRuntimeV1>,
+    ) -> Result<Self, AgentdError> {
+        let host = self.production_writer_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "inventory cells require the recovered production writer host".to_string(),
+            )
+        })?;
+        cells.require_identity(
+            &self.identity.agent_id,
+            self.identity.spawn_generation,
+            &self.identity.workspace,
+        )?;
+        if self.inventory_cells.is_some() || !cells.is_bound_to_writer(&host.writer()) {
+            return Err(AgentdError::Invalid(
+                "inventory owner differs from registered production host or is already configured"
+                    .to_string(),
+            ));
+        }
+        self.inventory_cells = Some(cells);
+        Ok(self)
+    }
+
+    pub(crate) fn inventory_cells(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdInventoryCellRuntimeV1>> {
+        self.inventory_cells.clone()
     }
 
     pub(crate) fn production_writer_host(

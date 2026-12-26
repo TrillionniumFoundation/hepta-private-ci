@@ -34,6 +34,7 @@ mod h7_runtime;
 mod h7_signed_artifact;
 mod h7_trajectory_store;
 mod intuition_shadow;
+mod inventory_cell_owner;
 mod lane_c_snapshot;
 mod local_atomic_witness;
 mod local_compact_executor;
@@ -160,6 +161,15 @@ pub use shared_experience::SharedReplayConsumerOutcomeV1;
 pub use shared_experience::SharedReplayOwnerV1;
 pub use shared_experience::SharedReplaySourceEvidenceV1;
 pub use shared_experience::with_shared_replay_sources_v1;
+
+pub use inventory_cell_owner::InventoryCellAddressV1;
+pub use inventory_cell_owner::InventoryCellOwnerRecordV1;
+pub use inventory_cell_owner::InventoryCellOwnerSnapshotV1;
+pub use inventory_cell_owner::InventoryCellOwnerV1;
+pub use inventory_cell_owner::InventoryCellReadBindingV1;
+pub use inventory_cell_owner::InventoryCellRecordV1;
+pub use inventory_cell_owner::InventoryCellWriteModeV1;
+pub use inventory_cell_owner::MAX_INVENTORY_CELL_OWNER_HEADS;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
 pub use lane_c_snapshot::DURABLE_SQLITE_MEMORY_KIND;

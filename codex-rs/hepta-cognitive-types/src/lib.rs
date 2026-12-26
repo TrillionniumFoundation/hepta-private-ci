@@ -10,6 +10,7 @@ pub mod consumer_adapters;
 pub mod contract;
 pub mod hnmf;
 pub mod hnmf_learning;
+mod inventory_cell;
 pub mod lane_c;
 // Keep the historical typed shadow API path while preserving root readout exports.
 pub mod memory_cell;
@@ -24,6 +25,17 @@ pub mod registry;
 pub mod strict;
 pub mod wire;
 pub mod write_receipt;
+
+pub use inventory_cell::INVENTORY_CELL_PROFILE_V1;
+pub use inventory_cell::InventoryCellKindV1;
+pub use inventory_cell::InventoryCellReadoutV1;
+pub use inventory_cell::InventoryCellRequestV1;
+pub use inventory_cell::InventoryCellRouteV1;
+pub use inventory_cell::InventoryHoldV1;
+pub use inventory_cell::InventoryPolicyV1;
+pub use inventory_cell::InventoryProgramV1;
+pub use inventory_cell::execute_inventory_program_v1;
+pub use inventory_cell::validate_inventory_cell_value_v1;
 
 pub use memory_cell::MemoryOperationV1;
 pub use memory_cell::MemoryPredictionKindV1;

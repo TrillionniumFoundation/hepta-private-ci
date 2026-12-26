@@ -49,6 +49,8 @@ mod generation_read;
 mod intelligence_observability;
 #[path = "state_intelligence_physical.rs"]
 mod intelligence_physical;
+#[path = "state_inventory_control.rs"]
+mod inventory_control;
 #[path = "state_current_objective.rs"]
 mod objective_current;
 
@@ -109,6 +111,7 @@ pub(crate) struct AgentdState {
         std::sync::OnceLock<crate::circuit_task_learning::RegisteredCircuitLearningSourcesV1>,
     circuit_task_admissions: Arc<std::sync::atomic::AtomicUsize>,
     pub(crate) cognitive_ranker: std::sync::OnceLock<Arc<crate::PinnedCognitiveRanker>>,
+    inventory_cells: std::sync::OnceLock<Arc<crate::AgentdInventoryCellRuntimeV1>>,
     pub(crate) cognitive_retrieval_mode: std::sync::OnceLock<crate::CognitiveRetrievalMode>,
     pub(crate) cognitive_retrieval_context:
         std::sync::OnceLock<Arc<dyn crate::CurrentMemoryRetrievalContext>>,
@@ -356,6 +359,7 @@ impl AgentdState {
             predecision_input_owner: std::sync::OnceLock::new(),
             cell_learning_observation_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
+            inventory_cells: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             ordinary_memory: std::sync::OnceLock::new(),
             cognitive_retrieval_mode: std::sync::OnceLock::new(),

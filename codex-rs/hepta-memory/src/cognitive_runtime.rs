@@ -1,6 +1,5 @@
 use std::collections::BTreeSet;
 use std::fmt;
-use std::path::Path;
 use std::str::FromStr;
 use std::sync::Arc;
 use std::sync::Mutex;
@@ -761,8 +760,7 @@ async fn retrieve_federated_product(
             let authority = ProductReaderAuthority {
                 owner_layout: &owner_layout,
                 consumer_agent_id,
-                expected_capability: reader.capability(),
-                expected_owner_database_path: reader.owner_database_path(),
+                reader: &reader,
                 logical_start_ms,
                 started_at,
             };
@@ -1215,8 +1213,7 @@ impl FederationTransportV2 for ProductReaderTransport<'_> {
 struct ProductReaderAuthority<'a> {
     owner_layout: &'a HeptaAgentLayout,
     consumer_agent_id: &'a AgentId,
-    expected_capability: &'a FederationCapability,
-    expected_owner_database_path: &'a Path,
+    reader: &'a FederatedMemoryReader,
     logical_start_ms: u64,
     started_at: Instant,
 }
@@ -1232,13 +1229,15 @@ impl FederationAuthorityV2 for ProductReaderAuthority<'_> {
                 elapsed_logical_ms(self.logical_start_ms, self.started_at);
             let discovery_unix_seconds = i64::try_from(observation_started_unix_ms / 1_000)
                 .map_err(|_| FederationV2Error::AuthorityRevalidationFailed)?;
-            let readers = FederatedMemoryReader::discover(
-                self.owner_layout,
-                self.consumer_agent_id,
-                discovery_unix_seconds,
-            )
-            .await
-            .map_err(|_| FederationV2Error::AuthorityRevalidationFailed)?;
+            let readers = self
+                .reader
+                .rediscover_current(
+                    self.owner_layout,
+                    self.consumer_agent_id,
+                    discovery_unix_seconds,
+                )
+                .await
+                .map_err(|_| FederationV2Error::AuthorityRevalidationFailed)?;
             // The authority observation is timestamped after the asynchronous
             // owner-store read completes. A pre-I/O timestamp must never be
             // reused as proof that authority was current at completion.
@@ -1248,19 +1247,19 @@ impl FederationAuthorityV2 for ProductReaderAuthority<'_> {
             }
             let current = readers
                 .iter()
-                .find(|reader| reader.capability().id() == self.expected_capability.id());
+                .find(|reader| reader.capability().id() == self.reader.capability().id());
             let state = match current {
                 None => FederationAuthorityStateV2::Revoked,
                 Some(reader)
-                    if reader.capability() == self.expected_capability
-                        && reader.owner_database_path() == self.expected_owner_database_path =>
+                    if reader.capability() == self.reader.capability()
+                        && reader.owner_database_path() == self.reader.owner_database_path() =>
                 {
                     FederationAuthorityStateV2::Current
                 }
                 Some(_) => FederationAuthorityStateV2::StaleGeneration,
             };
             let authority_capability =
-                current.map_or(self.expected_capability, |reader| reader.capability());
+                current.map_or(self.reader.capability(), |reader| reader.capability());
             let authority_expires_unix_ms = capability_expiry_ms(authority_capability)
                 .map_err(|_| FederationV2Error::AuthorityRevalidationFailed)?;
             Ok(FederationAuthorityObservationV2 {
@@ -1647,3 +1646,7 @@ mod product_nonce_tests {
         assert_ne!(first, second);
     }
 }
+
+#[cfg(test)]
+#[path = "cognitive_runtime_pool_tests.rs"]
+mod pool_tests;

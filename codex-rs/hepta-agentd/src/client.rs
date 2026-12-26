@@ -50,6 +50,9 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "inventory_cell_client.rs"]
+mod inventory_cells;
+
 #[path = "codex_effect_client.rs"]
 mod codex_effect;
 

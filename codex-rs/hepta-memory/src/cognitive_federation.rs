@@ -30,6 +30,12 @@ use crate::cognitive_store::resolve_active_database_path;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
 
+#[path = "cognitive_federation_file_identity.rs"]
+mod file_identity;
+use file_identity::FederationFileIdentity;
+use file_identity::capture_file_identity;
+use file_identity::require_file_identity;
+
 pub const MAX_FEDERATION_CAPABILITIES_PER_STORE: u64 = 128;
 pub const MAX_FEDERATION_CAPABILITY_REVISIONS: u64 = 1024;
 pub const MAX_FEDERATION_GRANT_LIFETIME_SECONDS: i64 = 31 * 24 * 60 * 60;
@@ -562,6 +568,7 @@ impl CognitiveStore {
 pub struct FederatedMemoryReader {
     owner: Arc<CognitiveStore>,
     owner_root: PathBuf,
+    file_identity: Option<FederationFileIdentity>,
     capability: FederationCapability,
 }
 
@@ -613,6 +620,7 @@ impl FederatedMemoryReader {
         database_path: PathBuf,
         require_current: bool,
     ) -> Result<Vec<Self>, CognitiveStoreError> {
+        let file_identity = capture_file_identity(&database_path)?;
         let pool = open_read_only_pool(&database_path).await?;
         verify_read_only_store(&pool, owner_layout.agent_id()).await?;
         if require_current {
@@ -631,6 +639,7 @@ impl FederatedMemoryReader {
         if require_current {
             ensure_discovery_generation_current(&owner_root, &database_path)?;
         }
+        require_file_identity(&database_path, file_identity)?;
         let owner = Arc::new(CognitiveStore::from_read_only_pool(
             pool,
             owner_layout.agent_id().clone(),
@@ -653,6 +662,7 @@ impl FederatedMemoryReader {
                 readers.push(Self {
                     owner: Arc::clone(&owner),
                     owner_root: owner_root.clone(),
+                    file_identity,
                     capability: event.capability,
                 });
             }
@@ -663,6 +673,22 @@ impl FederatedMemoryReader {
                     .to_string(),
             ));
         }
+        Ok(readers)
+    }
+
+    /// Observe current authority through a fresh query-only connection while
+    /// retaining the exact file identity used by the preceding read. A legitimate
+    /// active-generation switch is still returned to the caller for its existing
+    /// generation comparison; replacing the retained pathname is not accepted.
+    pub(crate) async fn rediscover_current(
+        &self,
+        owner_layout: &HeptaAgentLayout,
+        consumer_agent_id: &AgentId,
+        now_unix_seconds: i64,
+    ) -> Result<Vec<Self>, CognitiveStoreError> {
+        require_file_identity(self.owner.path(), self.file_identity)?;
+        let readers = Self::discover(owner_layout, consumer_agent_id, now_unix_seconds).await?;
+        require_file_identity(self.owner.path(), self.file_identity)?;
         Ok(readers)
     }
 
@@ -680,7 +706,8 @@ impl FederatedMemoryReader {
     }
 
     fn ensure_current_owner_generation(&self) -> Result<(), CognitiveStoreError> {
-        ensure_discovery_generation_current(&self.owner_root, self.owner.path())
+        ensure_discovery_generation_current(&self.owner_root, self.owner.path())?;
+        require_file_identity(self.owner.path(), self.file_identity)
     }
 
     pub async fn retrieve(
@@ -1314,3 +1341,7 @@ fn from_i64(value: i64, label: &str) -> Result<u64, CognitiveStoreError> {
     u64::try_from(value)
         .map_err(|_| CognitiveStoreError::Corrupt(format!("negative federation {label}")))
 }
+
+#[cfg(test)]
+#[path = "cognitive_federation_pool_tests.rs"]
+mod pool_tests;

@@ -12,6 +12,13 @@ pub use codex_effect::CodexEffectDecision;
 pub use codex_effect::CodexEffectReceipt;
 mod episodic;
 mod evidence;
+mod inventory_cells;
+pub use inventory_cells::INVENTORY_CELL_CONTROL_CAPABILITY_V1;
+pub use inventory_cells::InventoryCellSnapshotPageV1;
+pub use inventory_cells::InventoryCellSnapshotSourceV1;
+pub use inventory_cells::InventoryCellSnapshotValueV1;
+pub use inventory_cells::MAX_INVENTORY_CELL_PAGE_ROWS;
+pub use inventory_cells::MAX_INVENTORY_CELL_PAYLOAD_BYTES;
 mod ordinary_memory;
 pub use ordinary_memory::MAX_ORDINARY_MEMORY_QUERY_BYTES;
 pub use ordinary_memory::ORDINARY_MEMORY_CONTROL_CAPABILITY;
@@ -720,6 +727,14 @@ pub enum AgentdMethod {
         query: String,
         limit: u16,
     },
+    InventoryCellSnapshot {
+        after: Option<codex_hepta_cognitive_types::hnmf::ContractDigestV1>,
+        expected_owner_cut: Option<codex_hepta_cognitive_types::hnmf::ContractDigestV1>,
+        limit: u16,
+    },
+    InventoryCellRead {
+        request: codex_hepta_cognitive_types::InventoryCellRequestV1,
+    },
     CognitiveContextRevalidate {
         snapshot_digest: String,
         read_digest: String,
@@ -947,6 +962,10 @@ pub enum AgentdPayload {
     },
     EpisodicSnapshotImported(EpisodicSnapshotImportResult),
     CognitiveContext(CognitiveContextSnapshot),
+    InventoryCellSnapshot(InventoryCellSnapshotPageV1),
+    InventoryCellRead {
+        readout_json: String,
+    },
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     AuthBusTextStatus(AuthBusTextStatus),
     AuthBusTextLookup {

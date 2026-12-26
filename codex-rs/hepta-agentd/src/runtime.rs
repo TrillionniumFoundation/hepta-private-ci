@@ -195,6 +195,7 @@ async fn run_with_admitted_evidence_store(
         .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
+    let inventory_cells = config.inventory_cells();
     let episodic_snapshot_import = config.take_episodic_snapshot_import();
     let app_server_model_tools = if config.original_notes_seed_only() {
         crate::app_runtime::AppServerModelToolProfile::NotesSeedOnly
@@ -511,6 +512,12 @@ async fn run_with_admitted_evidence_store(
     let cognitive_runtime = require_cognitive_runtime_for_profile(cognitive_runtime)?;
     if let Some(store) = cognitive_runtime.available_store() {
         state.attach_cognitive_store(Arc::clone(store))?;
+    }
+    if let Some(cells) = inventory_cells {
+        let host = production_writer_host.as_ref().ok_or_else(|| {
+            AgentdError::Protocol("inventory cells require the recovered production writer".into())
+        })?;
+        state.attach_inventory_cells(cells, &host.writer())?;
     }
     let production_operations = match production_operations {
         Some(operations) => {

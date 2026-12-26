@@ -23,6 +23,8 @@ _HCSN_PEN_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
+_INVENTORY_CELL_FIXTURES = glob(["tests/fixtures/inventory/*.json"])
+
 _PRODUCTION_HOST_FIXTURES = [
     "//codex-rs/hepta-evidence:original_migrations",
     "tests/support/recovery.rs",
@@ -39,7 +41,7 @@ _PRODUCTION_HOST_FIXTURES = [
     "tests/fixtures/notes-target-v1.json",
     "tests/support/neuron_generation.rs",
     "tests/support/terminal_cell_owner.rs",
-]
+] + _INVENTORY_CELL_FIXTURES
 
 _NATIVE_MEMORY_TEST_DATA = [
     "//scripts/memory_cell_native:native_tick_interop",

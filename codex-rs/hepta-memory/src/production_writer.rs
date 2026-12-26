@@ -153,6 +153,9 @@ pub use cognitive_readback::ProductionCognitiveReadbackError;
 #[path = "production_cognitive_marker.rs"]
 mod cognitive_marker;
 
+#[path = "inventory_cell_provenance.rs"]
+mod inventory_cell_provenance;
+
 #[path = "production_episodic.rs"]
 mod episodic;
 
