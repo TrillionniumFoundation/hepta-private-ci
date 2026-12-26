@@ -1,0 +1,274 @@
+{
+  "schema": "hepta.encoder-recursive.independent-static-review.v1",
+  "reviewer": "runtime_hia",
+  "input_revision": "02",
+  "final_reviewed_revision": "04",
+  "input_index": {
+    "blob": "fd94f9a502e7ce2920fe48b08ff99323b9e5a9b4",
+    "bytes": 3032,
+    "sha256": "bb97d78cc420362ea885b412d4a630cc33b156f2688f5c09146e82b61d983bdd"
+  },
+  "final_index": {
+    "name": "V4_INDEX.json",
+    "blob": "f88ba939650a5a9679962a54c4c0f2e7bafedc95",
+    "bytes": 5017,
+    "sha256": "b732fe916e3911b6e4fcbd14c16c8c4a08e82f15164168af475e762d3b999055"
+  },
+  "findings_on_input_revision": [
+    {
+      "id": "F1",
+      "scope": "v2 deterministic continuous-limit shortcut E25",
+      "kind": "missing mathematical hypothesis",
+      "evidence": "ENCODER_RECURSIVE_ERROR_ZH.md lines 381-388",
+      "counterexample": {
+        "N": 1,
+        "h0": 1,
+        "T": 1,
+        "L": -1,
+        "Lambda": 1,
+        "k0": 0,
+        "terminal": 0,
+        "true_operator": "constant 1",
+        "model_operator": "constant 0",
+        "true_Lipschitz_bound": 0,
+        "d0": 1,
+        "Delta0": 1,
+        "claimed_rhs": "exp(-1) < 1"
+      },
+      "repair": "Require L>=0, or replace the shortcut by a valid positive-part/prefix-product envelope.",
+      "author_v3_status": "closed by explicit L>=0 in prose and deterministic_bound contract",
+      "final_v4_status": "closed; exact final document/contract patch independently reconstructed"
+    },
+    {
+      "id": "F2",
+      "scope": "literal PEN API name",
+      "kind": "interface documentation mismatch",
+      "evidence": "v2 theorem line 318 and contract adapter_calls.execute_one; actual S4 line 59/166",
+      "observed": "The actual exported struct is HcsnPenPortfolioV1, not HcsnPenPortfolioSessionV1.",
+      "repair": "Name original HcsnPenPortfolioV1::step; no Rust modification.",
+      "author_v3_status": "closed",
+      "final_v4_status": "closed; exact final document/contract patch independently reconstructed"
+    },
+    {
+      "id": "F3",
+      "scope": "reservation failure accounting",
+      "kind": "overbroad interface summary",
+      "evidence": "v2 theorem line 332 versus S4 lines 209-240",
+      "observed": "Delta-vector validation errors precede settlement and keep held; mode/result contract checks occur after settlement, so held is already released and used/remaining preserve the actual prefix.",
+      "repair": "State both phases explicitly; do not assert all contract failures retain held.",
+      "author_v3_status": "closed",
+      "final_v4_status": "closed; exact final document/contract patch independently reconstructed"
+    },
+    {
+      "id": "F4",
+      "scope": "y-only error formula E11 after a built-in failure/deadline assessment",
+      "kind": "missing transformed-branch defect",
+      "evidence": "v2 theorem lines 145-166",
+      "counterexample": {
+        "atoms": 1,
+        "p": [
+          1
+        ],
+        "q": [
+          1
+        ],
+        "branch": "failure",
+        "true_assessment": 1,
+        "model_assessment": 0,
+        "epsilon_J": 0,
+        "epsilon_f": 0,
+        "TV": 0,
+        "E11_rhs": 0,
+        "actual_operator_gap": 1
+      },
+      "repair": "Either require identical built-in terminal assessments or include a uniform epsilon_term bound in d. If failure is instead an explicit terminal child, use that child value and its e_N/Delta contribution without charging the same error again.",
+      "author_response": "confirmed; final v4 adds epsilon_term and terminal-error ownership, both fully read and independently checked",
+      "final_v4_status": "closed; exact final document/contract patch independently reconstructed"
+    }
+  ],
+  "mathematical_checks": [
+    {
+      "id": "M01",
+      "claim": "finite-horizon Delta recurrence",
+      "result": "valid under declared hypotheses",
+      "basis": "For each fixed compared action, add and subtract the true operator applied to the lifted model continuation. The two terms are bounded by L_t*Delta_(t+1) and d_t. Terminal error is e_N; finite N permits L_t>1."
+    },
+    {
+      "id": "M02",
+      "claim": "optimality and pasting",
+      "result": "conditional, not automatic for a neural model",
+      "basis": "Finite maxima and complete positive support, observed child branches, and pasting closure under the same budget/clock/risk promises give the true Bellman recursion. The stated augmented catalogue supplies these as hypotheses."
+    },
+    {
+      "id": "M03",
+      "claim": "one-sided action coverage",
+      "result": "directions correct",
+      "basis": "Sound abstract-to-real lifting gives executable-policy value comparison and a lower bound on the full true optimum. True-to-abstract coverage alone gives only an upper bound on the true optimum; an unexecutable abstract argmax is not licensed."
+    },
+    {
+      "id": "M04",
+      "claim": "covering-only proof within a bounded box",
+      "result": "no extension outside the box needed",
+      "basis": "If x<=y+Delta componentwise, let z=min(x,y). Then z remains in the same product box, x-z<=Delta, and comparison plus Lipschitz imply B(x)<=B(y)+L*Delta."
+    },
+    {
+      "id": "M05",
+      "claim": "2Delta regret",
+      "result": "valid and can be attained",
+      "basis": "Combine the model optimum/true optimum comparison with the value comparison of the executable selected lift. A one-stage example with true action values 1 and 0, model values both 1/2, and a fixed tie choosing the second action has d=1/2 and regret=1=2Delta."
+    },
+    {
+      "id": "M06",
+      "claim": "nonlinear y-only profile",
+      "result": "valid after explicit inline terminal-assessment correction",
+      "basis": "J is monotone; 1-h*L_f_minus>=0 ensures monotonicity of J+h*f(J). Its Lipschitz bound is L_J*(1+h*L_f). Same-atom boundary/driver replacement and the zero total probability difference yield the stated success error and span*TV term. Built-in failure/deadline assessment error needs the separate correction recorded as F4. Final v4 includes epsilon_term for built-in failure/deadline assessments and explicitly separates external terminal-child e_N."
+    },
+    {
+      "id": "M07",
+      "claim": "Bayes denominator",
+      "result": "valid conservative bound",
+      "basis": "Prediction TV is at most min(1,beta+epsilon_K). Both observation marginals at least kappa imply conditional TV at most min(1,2*delta/kappa), with projection error added afterward. The supplied rare-event table has joint TV=1/32 and posterior TV=1."
+    },
+    {
+      "id": "M08",
+      "claim": "deterministic transition and latent distance",
+      "result": "warning necessary",
+      "basis": "Distinct point masses have TV=1 regardless of small coordinate distance. Wasserstein substitution needs a uniform Lipschitz bound for every continuation used in the asserted theorem, not only one fitted critic."
+    },
+    {
+      "id": "M09",
+      "claim": "critic residual, actor gap, and initial perturbation",
+      "result": "recurrences and constants correct",
+      "basis": "Interval extrema bound the point residual and selected gap. The selected-policy residual is bounded by rho+alpha. Moving all action backups to an approximate initial feature and back gives alpha+2*K_Q*distance, provided the legal menu and permissions are unchanged."
+    },
+    {
+      "id": "M10",
+      "claim": "fixed-root risk budget",
+      "result": "valid for the declared linear hard metrics and common policy",
+      "basis": "All child capital promises are on the same true positive support. sum(q*c)+span(c)*TV(p,q) dominates sum(p*c); terminal domination and conditional expectation induction give the root gate. Fixed importance weights cover the convex hull only for metrics linear in root weights."
+    },
+    {
+      "id": "M11",
+      "claim": "general recursive worst-law value",
+      "result": "all-mu limitation correct",
+      "basis": "For a fixed policy, uniformly comparing every mu in U bounds the two infima. Vertex-only checking is not implied. With two observed groups of mass 1/2, terminal G=(1,0,1,0), root-law vertices (1/2,0,0,1/2) and (0,1/2,1/2,0), and a group continuation map psi(y)=(y+y*y)/2 applied after conditional expectation, each vertex value is 1/2 while the midpoint value is 3/8."
+    },
+    {
+      "id": "M12",
+      "claim": "PEN interface scope",
+      "result": "original step and paid semantics only",
+      "basis": "The two immutable Rust sources expose HcsnPenPortfolioV1::step and HcsnPenPointSessionV1. Both child modes must be Ready for admitted work; reservations precede child work; actual used deltas settle the ledger; only successful paid Emit populates portfolio output. Neither source implements a trained encoder/belief/critic, deadline law, restore API, or a general NDU optimizer."
+    },
+    {
+      "id": "M13",
+      "claim": "continuous extension",
+      "result": "conditional and not established by the fixed eight-point computation",
+      "basis": "The fixed finite proof does not supply a convergent h-family or a general jump/BSDE comparison theorem. Same-Gamma transport, full boundary/clock conditions, and per-step consistency are expressly additional. The deterministic shortcut needs L>=0, recorded as F1."
+    }
+  ],
+  "original_interface_text_checks": [
+    {
+      "id": "same_menu_two_sided",
+      "passed": true
+    },
+    {
+      "id": "sound_only_no_full_regret",
+      "passed": true
+    },
+    {
+      "id": "covering_only_no_argmax_deploy",
+      "passed": true
+    },
+    {
+      "id": "exact_protected_fields",
+      "passed": true
+    },
+    {
+      "id": "no_bayes_zero_denominator",
+      "passed": true
+    },
+    {
+      "id": "all_mu_value_warning",
+      "passed": true
+    },
+    {
+      "id": "pathwise_positive_support",
+      "passed": true
+    },
+    {
+      "id": "no_implemented_critic_claim",
+      "passed": true
+    },
+    {
+      "id": "source_has_real_portfolio_type",
+      "passed": true
+    },
+    {
+      "id": "source_lacks_claimed_session_type",
+      "passed": true
+    },
+    {
+      "id": "source_held_before_child",
+      "passed": true
+    },
+    {
+      "id": "source_delta_checked_before_settlement",
+      "passed": true
+    },
+    {
+      "id": "source_post_mode_checked_after_settlement",
+      "passed": true
+    },
+    {
+      "id": "source_paid_after_mode",
+      "passed": true
+    },
+    {
+      "id": "source_complete_paid_both",
+      "passed": true
+    },
+    {
+      "id": "source_point_one_head_reserved",
+      "passed": true
+    },
+    {
+      "id": "source_fixed_divisor",
+      "passed": true
+    },
+    {
+      "id": "source_emit_fma",
+      "passed": true
+    },
+    {
+      "id": "source_attempted_before_finite",
+      "passed": true
+    },
+    {
+      "id": "source_boundary_words",
+      "passed": true
+    },
+    {
+      "id": "source_no_restore_api",
+      "passed": true
+    }
+  ],
+  "final_revision_checks": [
+    {
+      "id": "theorem_content_pin",
+      "matched": true
+    },
+    {
+      "id": "theorem_revision",
+      "matched": true
+    },
+    {
+      "id": "contract_revision",
+      "matched": true
+    },
+    {
+      "id": "L_nonnegative",
+      "matched": true
+    },
+    {
+      "id": "real_step",
+      "matched": true
