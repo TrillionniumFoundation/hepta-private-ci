@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.agentd-neuron-install.root-source-review.v1",
+  "source_only": true,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "index_blob": "7d0238b04505feddf3b26cdbfefa3e393c360077",
+  "index_bytes": 12832,
+  "index_sha256": "85c2e26bf01244147576eba93ee90397b69148a15ac0359f5bc2414a282fe7f9",
+  "whole_payload_count": 15,
+  "patches": [
+    {
+      "patch": "01_production.patch",
+      "changes": [
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "added": 22,
+          "removed": 0,
+          "hunks": 3,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/runtime.rs",
+          "added": 18,
+          "removed": 0,
+          "hunks": 3,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/lib.rs",
+          "added": 3,
+          "removed": 0,
+          "hunks": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+          "added": 6,
+          "removed": 0,
+          "hunks": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime_task.rs",
+          "added": 204,
+          "removed": 0,
+          "old_empty": true,
+          "new_exact": true
+        }
+      ],
+      "added": 253,
+      "removed": 0
+    },
+    {
+      "patch": "02_fixture.patch",
+      "changes": [
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime_task_fixture.rs",
+          "added": 390,
+          "removed": 0,
+          "old_empty": true,
+          "new_exact": true
+        }
+      ],
+      "added": 390,
+      "removed": 0
+    },
+    {
+      "patch": "03_behavior_tests.patch",
+      "changes": [
+        {
+          "path": "codex-rs/hepta-agentd/src/neuron_runtime_task_tests.rs",
+          "added": 200,
+          "removed": 0,
+          "old_empty": true,
+          "new_exact": true
+        }
+      ],
+      "added": 200,
+      "removed": 0
+    }
+  ],
+  "production_commits": [
+    {
+      "commit": "1f09672d66135d0f5a34186936cf31381405e5a6",
+      "tree": "71864512b3da2964028380b5c8e20f2d52630fef",
+      "parent": "62fd8f0626b8fc87fd4f72062dde87f097058de2",
+      "files": 5,
+      "actual_stats": {
+        "total": 253,
+        "additions": 253,
+        "deletions": 0
+      },
+      "normal_ref_full_content_and_blob_equal": true
+    },
+    {
+      "commit": "0f92cc82441f3d0e6111325147932f711612a80b",
+      "tree": "39622394b809541eca6248c441916981e4db8f78",
+      "parent": "1f09672d66135d0f5a34186936cf31381405e5a6",
+      "files": 1,
+      "actual_stats": {
+        "total": 390,
+        "additions": 390,
+        "deletions": 0
+      },
+      "normal_ref_full_content_and_blob_equal": true
+    },
+    {
+      "commit": "7ca1f87d2a5aba38ed1d40656e7d381bd8533546",
+      "tree": "3d743ba6142db26434b1ea969c1c0fa9c9f97ffd",
+      "parent": "0f92cc82441f3d0e6111325147932f711612a80b",
+      "files": 1,
+      "actual_stats": {
+        "total": 200,
+        "additions": 200,
+        "deletions": 0
+      },
+      "normal_ref_full_content_and_blob_equal": true
+    }
+  ],
+  "reviewed": [
+    "Five-file production diff and complete new task",
+    "Complete 390-line integration fixture",
+    "Complete eight-case behavior tests",
+    "Installation review and exact test plan"
+  ],
+  "behavior": [
+    "Explicit one-use installation preserves default disabled configuration",
+    "Exact Agentd identity is checked at configuration and task start",
+    "Original RuntimeTasks supervises existing Neuron owner",
+    "Bounded queue uses try_send without implicit retry",
+    "Original readiness and cancellation checked before and after synchronous tick",
+    "Committed output retained when admission changes after execution",
+    "Dropped reply does not replay; completion may be unknown",
+    "Original exact-input witness reconciliation retained"
+  ],
+  "limits": [
+    "Synchronous backend cannot be preempted by this queue",
+    "Fixed test matrix is not a deployed encoder or multimodal model",
+    "App Server readiness fixture uses existing hook, not a real CLI handshake",
+    "No CPU/RSS measurement or end-to-end NDU improvement follows from source review"
+  ],
+  "actual_compilation": null,
+  "actual_tests": null,
+  "peer_review": null
+}
