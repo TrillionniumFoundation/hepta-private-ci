@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.head_only.recovery.root_finalize_authorization.v1",
+  "publication": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+  "science_manifest": "61bf61bad372a410534507ba4d9dab47a022e6b433700b27fe29303dc8004913",
+  "executor_manifest": "d7bdaf6eb629878855eae0eb50319f901d0168a3b385937152d2fdaa648699e1",
+  "logger": {
+    "job_id": "1a2afc427d2-d253-2aab3",
+    "actual_exit_code": 0,
+    "actual_full_terminal": {
+      "at_unix_ms": 1798245198601,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2afc427d2-d253-2aab3",
+      "launch_nonce": "5c47c056932d823998d5c786e3b7085f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 933,
+          "stored": 933
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "original_zip": {
+      "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_logger_q1.original.zip",
+      "bytes": 48605,
+      "sha256": "ea861dc2759205bbfcc50f078b6d0d6094b7d8d0a58d7929bbca82845e2d6d08"
+    },
+    "successful_archive_receipt": {
+      "archive": {
+        "archive": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_logger_q1.original.zip",
+        "archive_record": {
+          "bytes": 48605,
+          "sha256": "ea861dc2759205bbfcc50f078b6d0d6094b7d8d0a58d7929bbca82845e2d6d08"
+        },
+        "errors": [],
+        "manifest_members": 37,
+        "partial_files_are_retained": true,
+        "payload_files": 36,
+        "preservation_passed": true,
+        "within_fixed_cap": true
+      },
+      "claim_requires_authoritative_exit_code_zero": true,
+      "execution": {
+        "automatic_retry": false,
+        "child_returncode": 0,
+        "child_started": true,
+        "child_terminal": true,
+        "error": null,
+        "finalization_errors_at_execution_record": [],
+        "parent_io_and_scheduler_not_hard_realtime": true,
+        "role": "logger",
+        "science_passed": true,
+        "source_commit": "20f4db4dc6886d9387c70ee2f66569eec7a740dd",
+        "wall_before_archive_seconds": 0.2072298969142139
+      },
+      "finalization_errors": [],
+      "passed": true,
+      "total_wall_seconds": 0.21955946693196893
+    },
+    "science_manifest_sha256": "e933d25657980d3384641ea1623eaacf00a35ec071f1c348fec774e836c755cb",
+    "root_direct_read_members": [
+      {
+        "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_logger_q1/science/data/RESULT.json",
+        "bytes": 9094,
+        "sha256": "57fa2f6f985ea09e2bc91f1a09c7c3676b44576dbe60d08a5a8bdf8ac4d51b22"
+      },
+      {
+        "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_logger_q1/science/PROCESS.json",
+        "bytes": 130,
+        "sha256": "d55d2908814f67df0acf01b9e393f81ec560f5714de8436674397b14dea24f00"
+      },
+      {
+        "path": "/home/qian-qi/work/ndu-head-only-recovery-29c21622-20261225-v3/first_logger_q1/science/ADMISSION.json",
+        "bytes": 1105,
+        "sha256": "52be25d4655b8cf924262c8c041a2dae73f730cada46e7da27876c7a7b2fb970"
+      }
+    ],
+    "three_logger_cases_passed": true
+  },
+  "authorized": {
+    "role": "finalize",
+    "attempts": 1,
+    "fresh_output": true,
+    "automatic_retry": false,
+    "old_model_replay": 0,
+    "old_training_replay": 0,
+    "unchanged_plan": true
+  },
+  "original_failed_run_exit_code": 1
+}
