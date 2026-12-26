@@ -85,3 +85,180 @@
       "id": "1a2b44c649a-d253-34b2d",
       "request_digest": "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e",
       "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "manifest": {
+      "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+      "bytes": 232415,
+      "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+    },
+    "RESULT": {
+      "bytes": 1954816,
+      "sha256": "3b69728bdc001b3e2d92b5b421fd39103e886108f5cc8f1087e873250a35ddf5",
+      "source": "Original manifest; raw RESULT contents not fetched for this source task."
+    },
+    "scientific_quality_reassessed": false,
+    "source_or_output_modified": false
+  },
+  "exact_delta": {
+    "parent": {
+      "name": "pack_saved_pen.py",
+      "blob_sha": "ceb8caf54bb902ec7c6a876282fac09f49871672",
+      "bytes": 16906,
+      "sha256": "1c5af0e32ddd63ac88960019e59c3526e64fc789f015a6ae3480216fe228021f"
+    },
+    "target": {
+      "name": "transport_saved_english384.py",
+      "blob_sha": "d578995e8b5c092700ecb254d74968e5425dcb40",
+      "bytes": 30989,
+      "sha256": "2066556f922dc898294c19831bf6ac2f82655e2de0625b780b6a1434f1ca119b"
+    },
+    "hunks": 1,
+    "added": 669,
+    "removed": 262,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "fixed_roots": {
+    "original": "/dev/shm/ndu-english384-reference-282018167c22-v2",
+    "input": "/dev/shm/ndu-english384-reference-282018167c22-v2/run_v1",
+    "auxiliary": "/dev/shm/ndu-english384-reference-282018167c22-v2/transport_v1",
+    "new_create_only": "/dev/shm/ndu-english384-reference-282018167c22-v2/retained_transport_v1"
+  },
+  "observed_scope": {
+    "source_publication": "64cdeb5b5023c6ea96b1583662463299b5a081ca",
+    "terminal_evidence_publication": "c245b5465242fccd7151642a743280fd7be4c3b5",
+    "manifest": {
+      "blob_sha": "b87d19e662c59953ab24912671b9f0dc41b10876",
+      "bytes": 232415,
+      "sha256": "b35e931a5175dbf5afd7e5ff293fc23911045c115bfd3b5bad0bb3f221f5ca42"
+    },
+    "manifest_members": 1979,
+    "run_files_including_manifest": 1980,
+    "run_raw_bytes": 13364883,
+    "largest_member": [
+      "RESULT.json",
+      {
+        "bytes": 1954816,
+        "sha256": "3b69728bdc001b3e2d92b5b421fd39103e886108f5cc8f1087e873250a35ddf5"
+      }
+    ],
+    "auxiliary_files": 2,
+    "auxiliary_actual_pins": {
+      "AUTH.reference.json": {
+        "bytes": 2423,
+        "sha256": "d6fbc9d0e276ed3fcd92bda59aab9cae99d64a86b0e38646a35820699721a113"
+      },
+      "MATERIALIZATION_RECEIPT.json": {
+        "bytes": 21273,
+        "sha256": "bf5b37b1276236989aafde1d112bf8afdc92bc39b56d1df924280f8938fc4a41"
+      }
+    },
+    "auxiliary_bytes_upper": 131072,
+    "logical_transport_members": 1982,
+    "original_total_bytes_upper": 13495955,
+    "one_tar_bytes_upper": 14848000,
+    "one_gzip_bytes_upper": 15896576,
+    "one_tar_under_48MiB": true,
+    "no_raw_member_values_parsed_except_manifest": true,
+    "actual_transport": null,
+    "auxiliary_observation_scope": "Whole-byte/pin observations reported by Root; these two raw members were not separately fetched by this author.",
+    "auxiliary_publications": {
+      "AUTH": "579e6d8a3a014bcd5380f8151bcf7b1e4981aa9d",
+      "materialization_receipt": "c1c116bfc6de7bfdb64705688600adb75a4041aa"
+    },
+    "auxiliary_bytes": 23696,
+    "original_total_bytes": 13388579,
+    "exact_single_tar_bytes": 14735360,
+    "exact_single_gzip_cap": 15783936,
+    "single_tar_under_48MiB": true
+  },
+  "actual_archive_expectation": {
+    "original_members": 1982,
+    "original_bytes": 13388579,
+    "parts": 1,
+    "tar_bytes": 14735360,
+    "gzip_enforced_cap": 15783936,
+    "mapping_bytes_cap": 8388608,
+    "result_bytes_cap": 4194304,
+    "transport_manifest_bytes_cap": 65536,
+    "total_actual_profile_write_cap": 28432384,
+    "free_reservation_including_margin": 45209600
+  },
+  "limits": {
+    "H_seconds": 180,
+    "work_seconds": 140,
+    "final_seconds": 170,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "stdin_bytes": 65536,
+    "originals_bytes": 268435456,
+    "original_files": 4096,
+    "member_bytes": 16777216,
+    "original_manifest_bytes": 2097152,
+    "auxiliary_each_bytes": 65536,
+    "tar_part_bytes": 50331648,
+    "gzip_part_bytes": 51380224,
+    "parts": 9,
+    "gzip_total_bytes": 285212672,
+    "read_requested_bytes": 2147483648,
+    "read_calls": 32768,
+    "write_bytes": 301989888,
+    "write_calls": 32768,
+    "opens": 16384,
+    "stats": 100000,
+    "listings": 32,
+    "live_fds": 16,
+    "fsyncs": 64,
+    "gzip_feed_calls": 20000,
+    "inflate_calls": 32768,
+    "inflated_bytes": 285212672,
+    "map_bytes": 8388608,
+    "result_bytes": 4194304,
+    "manifest_bytes": 65536
+  },
+  "data_contract": [
+    "All run entries must exactly equal original MF members plus MF itself; all have expected full pins.",
+    "Two fixed retention auxiliaries are included and charged in global4096/256MiB cap.",
+    "Every original read three times in normal path: admission, compression, post-archive. Full metadata and bytes equal.",
+    "Streaming USTAR(level-independent) and gzip(level6,mtime0,filename empty), one member per gzip file; bounded gunzip returns exact tar bytes/SHA/CRC.",
+    "MAPPING preserves original names/pins/metadata plus numeric tar names and offsets. Root independently checks every restored original SHA.",
+    "Compression success is only a transport statement, never a new fit/forward or scientific quality acceptance."
+  ],
+  "author_scope": {
+    "full_script_and_parent_source_read": true,
+    "exact_patch_forward_reverse": true,
+    "manifest_arithmetic": true,
+    "immutable_payload_full_literal_readback": true,
+    "Python_compile_or_execution": 0,
+    "H": 0,
+    "host": 0,
+    "model": 0,
+    "fit": 0,
+    "Owner": 0,
+    "original_workload_replay": 0,
+    "ordinary_ref_writes": 0,
+    "independent_peer": null
+  },
+  "Root_binding_only": [
+    "CONFIG.approved=true",
+    "CONFIG.transport_source_publication=reviewed ordinary transport source commit; then exact stdin raw/SHA and request saved"
+  ],
+  "stable_operation_key": "ndu-english384-tmpfs-retained-transport-282018167c22-v1",
+  "final_acceptance": "New H0 plus final stdout/complete/durable/terminal/dual EOF, mapping/result/transport manifest and all gzip pins. Late-close/timeout/partial prefixes do not pass. Preserve tmpfs originals until independent full reconstruction and normal Git readback.",
+  "actual": {
+    "transport_source_publication": null,
+    "approved_config": null,
+    "request": null,
+    "H": null,
+    "gzip": null,
+    "mapping": null,
+    "result": null,
+    "manifest": null,
+    "normal_retention": null
+  }
+}
