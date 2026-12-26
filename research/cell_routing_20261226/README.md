@@ -1,5 +1,7 @@
 # 从智能体示范到可验证的 Cell 学习
 
+**[固定表示的精确上限](SCORE_BOUND.md)已核对。** 保持六版回路和候选不变，事后使用所有答案的任意共享标量打分器也最多完整命中 272 段，或按另一目标命中 4,169 次请求。需要单独改进表示和候选。
+
 **[完整请求评测](ARGUMENT.md)已逐条核对 60,064 个模拟 JSON。** BP 完整匹配 2,845 / 13,239 次调用，直接解匹配 1,812 次。整段全对分别为 164、122 / 4,201。候选缺失和排序错误各占参数损失约一半。
 
 [Chain 的 16 组分配证明](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/984ca2e160e8c002d99ba85ec9f43417a9bf3b1d/qualification/cell-routing-20261226/FUSION_VALUE.md)基于服务选择指标。允许任意群体保留原版免费退出时，即使共同收益为正也无法同时满足所有群体。
