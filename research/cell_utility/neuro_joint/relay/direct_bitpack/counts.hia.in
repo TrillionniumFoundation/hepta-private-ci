@@ -1,0 +1,84 @@
+fn @NAME@(table:readbuf,meta:readbuf,data:readbuf,out:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(table:readbuf,meta:readbuf,data:readbuf,out:mutbuf)
+  tl:usize = buffer.len(table)
+  ml:usize = buffer.len(meta)
+  dl:usize = buffer.len(data)
+  ol:usize = buffer.len(out)
+  t0:usize = const() {"value":5409}
+  m0:usize = const() {"value":8}
+  d0:usize = const() {"value":@INPUT@}
+  o0:usize = const() {"value":@OUTPUT@}
+  t1:bool = compare.eq(tl,t0)
+  m1:bool = compare.eq(ml,m0)
+  d1:bool = compare.eq(dl,d0)
+  o1:bool = compare.eq(ol,o0)
+  ctrl:bool = bool.and(t1,m1)
+  shape:bool = bool.and(d1,o1)
+  ok:bool = bool.and(ctrl,shape)
+  branch ok setup(table,meta,data,out) bad()
+block setup(st:readbuf,sm:readbuf,sd:readbuf,so:mutbuf)
+  nil:usize = const() {"value":0}
+  bottom:u64 = const() {"value":1}
+  top:u64 = const() {"value":512}
+  rows:u64 = buffer.load.u64.le(sm,nil)
+  valid1:bool = compare.ge(rows,bottom)
+  valid2:bool = compare.le(rows,top)
+  valid:bool = bool.and(valid1,valid2)
+@SETUP@
+  zero:u64 = const() {"value":0}
+  branch proceed step(st,sd,so,rows,nil,zero) bad()
+block step(tab:readbuf,inbuf:readbuf,dst:mutbuf,n:u64,i:usize,bits:u64)
+  k8:usize = const() {"value":8}
+  k16:usize = const() {"value":16}
+  k24:usize = const() {"value":24}
+  k32:usize = const() {"value":32}
+  firstpair:usize = const() {"value":544}
+  start_width:usize = const() {"value":4896}
+  margin:bool = compare.lt(i,firstpair)
+  ia:usize = int.add.wrap(i,k8)
+  ib:usize = int.add.wrap(i,k16)
+  ic:usize = int.add.wrap(i,k24)
+  index:u64 = buffer.load.u64.le(tab,i)
+  left:u64 = buffer.load.u64.le(tab,ia)
+  right:u64 = buffer.load.u64.le(tab,ib)
+  other:u64 = buffer.load.u64.le(tab,ic)
+  at:usize = int.cast(index) {"mode":"wrap"}
+  idx_a:usize = int.cast(left) {"mode":"wrap"}
+  idx_b:usize = int.cast(right) {"mode":"wrap"}
+  alias:usize = int.cast(other) {"mode":"wrap"}
+  a:u64 = buffer.load.u64.le(@STATE@,idx_a)
+  b:u64 = buffer.load.u64.le(@STATE@,idx_b)
+  sum:u64 = int.add.wrap(a,b)
+  diff:u64 = int.sub.wrap(sum,n)
+  above:bool = compare.gt(sum,n)
+  smaller:bool = compare.lt(a,b)
+  z:u64 = const() {"value":0}
+  floored:u64 = select(above,diff,z)
+  ceiling:u64 = select(smaller,a,b)
+  low:u64 = select(margin,z,floored)
+  high:u64 = select(margin,n,ceiling)
+  span:u64 = int.sub.wrap(high,low)
+  byte_count:usize = int.cast(span) {"mode":"wrap"}
+  lookup:usize = int.add.wrap(start_width,byte_count)
+  size:u8 = buffer.load(tab,lookup)
+  width:u64 = int.cast(size) {"mode":"wrap"}
+  three:u64 = const() {"value":3}
+  seven:u64 = const() {"value":7}
+  offset:u64 = int.shr.checked(bits,three)
+  pos:usize = int.cast(offset) {"mode":"wrap"}
+  shift:u64 = bit.and(bits,seven)
+@FIELD@
+  next:usize = int.add.wrap(i,k32)
+  total:u64 = int.add.wrap(bits,width)
+  branch accept done(tab,inbuf,dst,n,next,total) bad()
+block done(ut:readbuf,ud:readbuf,uo:mutbuf,un:u64,ui:usize,ub:u64)
+  last:usize = const() {"value":4896}
+  finished:bool = compare.eq(ui,last)
+  branch finished final(ub) step(ut,ud,uo,un,ui,ub)
+block final(count_bits:u64)
+  result:u32 = int.cast(count_bits) {"mode":"wrap"}
+  ret(result)
+block bad()
+  error:u32 = const() {"value":0}
+  ret(error)
+end
