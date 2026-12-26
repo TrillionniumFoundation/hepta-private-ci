@@ -25,6 +25,10 @@ def load(repo,name):
         check(sha1(b"blob %d\0"%len(data)+data).hexdigest()==oid,"input")
         raw.append(json.loads(data))
     split,tasks = raw
+    if name=="intake":
+        check(isinstance(tasks,dict) and set(tasks)=={"tasks"},"intake wrapper")
+        tasks = tasks["tasks"]
+    check(isinstance(tasks,list),"task array")
     by = {str(record["id"]):record for record in tasks}
     check(len(by)==len(tasks),"unique tasks")
     def order(x):
