@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.root.cli8.approval.v1",
+  "source_commit": "d91fdc6a0e6a5461a08ed452dd91063e00b76f7c",
+  "source_index": "0db25a68343142007b9d5b622c212cf96b93e8a8",
+  "source_review": {
+    "schema": "hepta.cli8.root-source-review.v1",
+    "source_index": "0db25a68343142007b9d5b622c212cf96b93e8a8",
+    "parent_index": "3ffc6a0390324f6bd5f3b3ae8fadc3b8c4c1087c",
+    "core_and_metadata": [
+      {
+        "patch": "CORE_DELTA.patch",
+        "files": [
+          {
+            "name": "b/run_native35.py",
+            "hunks": 11,
+            "adds": 277,
+            "dels": 12
+          },
+          {
+            "name": "b/native35_disk.py",
+            "hunks": 8,
+            "adds": 19,
+            "dels": 7
+          },
+          {
+            "name": "b/native_cli6.py",
+            "hunks": 1,
+            "adds": 1,
+            "dels": 1
+          },
+          {
+            "name": "b/TEST_PLAN.json",
+            "hunks": 1,
+            "adds": 1,
+            "dels": 1
+          }
+        ],
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "patch": "METADATA_DELTA.patch",
+        "files": [
+          {
+            "name": "b/SOURCE_FREEZE.json",
+            "hunks": 5,
+            "adds": 35,
+            "dels": 9
+          },
+          {
+            "name": "b/AUTH.cli6.template.json",
+            "hunks": 2,
+            "adds": 50,
+            "dels": 7
+          },
+          {
+            "name": "b/REQUESTS.json",
+            "hunks": 3,
+            "adds": 92,
+            "dels": 15
+          },
+          {
+            "name": "b/MATERIALIZATION_MAP.json",
+            "hunks": 13,
+            "adds": 157,
+            "dels": 52
+          },
+          {
+            "name": "b/BUDGET.json",
+            "hunks": 7,
+            "adds": 137,
+            "dels": 18
+          },
+          {
+            "name": "b/SOURCE_BINDINGS.json",
+            "hunks": 5,
+            "adds": 158,
+            "dels": 28
+          }
+        ],
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "full_core_delta_and_protocol_budget_map_bindings_read": true,
+    "six_reused_native_bytes_equal": true,
+    "eleven_native_pins_equal": true,
+    "actual_recovery_pending": true,
+    "source_only": true,
+    "tests_executed": 0,
+    "H": 0
+  },
+  "approved_authority": {
+    "bytes": 5768,
+    "sha256": "4b181fce3cadd786057ec4ffc812fa509c0d9cb624576ec7d52b55a5b5b36388"
+  },
+  "filled_from_actual_recovery": {
+    "result": {
+      "bytes": 1362656,
+      "sha256": "51564e01759d6475ea83e0c40980b005266971610e839dc3f63e05595598864c"
+    },
+    "manifest": {
+      "bytes": 1264,
+      "sha256": "16d05ef4f574695ec459f6a3208c869d2eb8fefe6bdc8ee858d8b0fb58ec8d5b"
+    },
+    "authority": {
+      "bytes": 5368,
+      "sha256": "755b1e2ec9b56cd0be036a2f4bf0af6bef32093317dad685e8039b2896980f76"
+    },
+    "H": {
+      "job_id": "1a2b07e5ced-d253-2be9b",
+      "request_digest": "fe16c53005657586f6e33c8aee7e02acf1dc56209274bfa4a043c782f44a61d7",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true
+    },
+    "root_review": {
+      "path": "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/transport_artifact_recovery_v1/ROOT_REVIEW.json",
+      "pin": {
+        "bytes": 6313,
+        "sha256": "5fc0a930355c9009ab96729c2b5ffbf5008884500ee2e53d29c7e16d0390529e"
+      }
+    },
+    "publication_commit": "193700a277ec8c86d48af9619fd306695288af5c",
+    "root_reviewed_success": true
+  },
+  "changes_from_template": [
+    "approved false to true",
+    "six actual artifact_recovery slots",
+    "root_reviewed_success true"
+  ],
+  "actual_cli_tests": null,
+  "original_six_cases_preserved": true,
+  "no_Cargo_or_overlay": true,
+  "no_automatic_retry": true
+}
