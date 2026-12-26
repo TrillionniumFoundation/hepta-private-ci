@@ -11,6 +11,7 @@ use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
 use crate::control::ControlProgress;
+use crate::control::pending;
 #[cfg(not(unix))]
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 #[cfg(not(unix))]
@@ -251,14 +252,16 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
         let mut observed_record = self.record(agent_id)?;
         let registry_generation = observed_record.lifecycle.generation;
-        if registry_generation != runtime.generation && !runtime.fenced {
-            self.kill_matrix_now(agent_id, slot)?;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
+        let needs_companion_fence = registry_generation != runtime.generation;
+        if needs_companion_fence && !runtime.fenced {
             runtime.fenced = true;
-            runtime.phase = RuntimePhase::Killing;
+            slot.pending_control = if matches!(runtime.phase, RuntimePhase::Killing) {
+                None
+            } else {
+                Some(pending::PendingControl::Kill {
+                    spawn_generation: runtime.spawn_generation,
+                })
+            };
             slot.event(
                 runtime.generation,
                 SupervisorEventKind::GenerationFenced {
@@ -267,20 +270,54 @@ impl<D: ProcessDriver> Supervisor<D> {
                 },
             );
         }
-        let control_result = self.retry_operator_control(agent_id, slot, runtime, now);
+        // Independent companion containment must not prevent exact main-exit settlement.
+        let companion_fault = if needs_companion_fence {
+            self.kill_matrix_now(agent_id, slot).err()
+        } else {
+            None
+        };
+        if let Some(error) = &companion_fault {
+            slot.event(
+                runtime.generation,
+                SupervisorEventKind::DriverFault(crate::runtime::bounded_message(error.to_string())),
+            );
+        }
+        // The fenced owner's exact Kill is applied after a live poll, or after
+        // a failed probe. An actual terminal observation must never be signaled again.
+        let control_result = if runtime.fenced {
+            Ok(ControlProgress::Unchanged)
+        } else {
+            self.retry_operator_control(agent_id, slot, runtime, now)
+        };
         // A successful termination CAS changed the exact exit pre-state.
         if observed_record.lifecycle.generation != runtime.generation {
             observed_record = self.record(agent_id)?;
         }
         let control_blocks_restart = !matches!(&control_result, Ok(ControlProgress::Unchanged));
-        let observation = runtime
-            .process
-            .poll(self.config.driver_poll_batch)
-            .map_err(|error| driver_error(agent_id, error))?;
+        let observation = match runtime.process.poll(self.config.driver_poll_batch) {
+            Ok(observation) => observation,
+            Err(error) => {
+                if runtime.fenced
+                    && let Ok(Some(event)) = pending::apply(
+                        agent_id,
+                        runtime,
+                        &mut slot.pending_control,
+                        now,
+                        self.config.stop_grace,
+                    )
+                {
+                    slot.events.push(event);
+                }
+                return Err(driver_error(agent_id, error));
+            }
+        };
         self.push_logs(slot, observation.logs);
         if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
             runtime.healthy = false;
             control_result?;
+            if let Some(error) = companion_fault {
+                return Err(error);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         if let ProcessState::Exited(exit) = observation.state {
@@ -310,6 +347,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             } else {
                 None
             };
+            let restart_fault = restart_fault.or(companion_fault);
             #[cfg(unix)]
             {
                 runtime.pending_exit = Some(crate::process_exit_settlement::PendingExit {
@@ -333,12 +371,25 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
         if runtime.fenced {
             if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
-                runtime
-                    .process
-                    .kill()
-                    .map_err(|error| driver_error(agent_id, error))?;
-                runtime.phase = RuntimePhase::Killing;
-                slot.event(runtime.generation, SupervisorEventKind::KillRequested);
+                pending::stage_runtime(
+                    runtime,
+                    &mut slot.pending_control,
+                    pending::PendingControl::Kill {
+                        spawn_generation: runtime.spawn_generation,
+                    },
+                )?;
+            }
+            if let Some(event) = pending::apply(
+                agent_id,
+                runtime,
+                &mut slot.pending_control,
+                now,
+                self.config.stop_grace,
+            )? {
+                slot.events.push(event);
+            }
+            if let Some(error) = companion_fault {
+                return Err(error);
             }
             return Ok(RuntimeTickOutcome::Keep);
         }

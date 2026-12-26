@@ -15,9 +15,11 @@ use crate::SpawnSpec;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+use crate::control_intent;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::read_lease;
+use crate::lease::read_matrix_lease;
 #[cfg(not(unix))]
 use crate::lease::remove_lease;
 use crate::lease::validate_lease;
@@ -28,6 +30,24 @@ use crate::runtime::RuntimePhase;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
 use crate::runtime::is_live_lifecycle;
+
+#[path = "recovery_ownership.rs"]
+mod ownership;
+
+#[cfg(any(unix, test))]
+pub(crate) use ownership::process_ownership_ready;
+
+#[cfg(test)]
+#[path = "recovery_ownership_tests.rs"]
+mod ownership_tests;
+
+#[cfg(test)]
+#[path = "recovery_admission_tests.rs"]
+mod admission_tests;
+
+#[cfg(test)]
+#[path = "recovery_control_tests.rs"]
+mod control_tests;
 
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn restore_release_state(
@@ -115,6 +135,12 @@ impl<D: ProcessDriver> Supervisor<D> {
             return Err(SupervisorError::AlreadyActive(agent_id.clone()));
         }
         let record = self.record(agent_id)?;
+        // A retained or rejected companion identity cannot authorize a new main generation.
+        if slot.matrix.runtime.is_some()
+            || read_matrix_lease(record.layout.matrixd_process_lease())?.is_some()
+        {
+            return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
+        }
         #[cfg(unix)]
         crate::process_exit_witness::acknowledge_startable(record.layout.run_root(), agent_id)?;
         #[cfg(unix)]
@@ -254,6 +280,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         record: &AgentRecord,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        // A retained handle remains the sole owner until its exact exit.
+        if slot.runtime.is_some() {
+            return Err(SupervisorError::AlreadyActive(agent_id.clone()));
+        }
         #[cfg(unix)]
         if self.recover_launch_attempt(agent_id, slot, record)? {
             return Ok(());
@@ -284,35 +314,34 @@ impl<D: ProcessDriver> Supervisor<D> {
             record.lifecycle.generation,
             record.lifecycle.lifecycle,
         )?;
-        // Disposition of an Unknown effect retires its already-observed
-        // lifecycle generations. A late lease cannot revive that worker even
-        // after the disposition itself or a later grant has been recovered.
-        let retired = crate::signed_intent::read_intent(record.layout.run_root())
-            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
-            .is_some_and(|intent| {
-                intent.unknown_effects.iter().any(|unknown| {
-                    lease.spawn_generation <= unknown.decision.expected_lifecycle_generation
+        // Parse semantic evidence without discarding a subsequently acquired owner.
+        // Invalid lifecycle/identity leases were rejected before reaching this point.
+        let control_evidence = control_intent::recover_pending(
+            record.layout.run_root(),
+            agent_id,
+            lease.spawn_generation,
+            &lease.identity,
+            now,
+        )
+        .map_err(|error| SupervisorError::Invalid(error.to_string()));
+        // A late lease cannot revive a generation retired by an Unknown disposition.
+        let retired_evidence = crate::signed_intent::read_intent(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))
+            .map(|intent| {
+                intent.is_some_and(|intent| {
+                    intent.unknown_effects.iter().any(|unknown| {
+                        lease.spawn_generation <= unknown.decision.expected_lifecycle_generation
+                    })
                 })
             });
         #[cfg(unix)]
-        let launch_recovery_fenced = crate::process_launch_witness::recovered_owner_is_fenced(
+        let launch_recovery_evidence = crate::process_launch_witness::recovered_owner_is_fenced(
             record.layout.run_root(),
             &lease,
-        )?;
+        );
         #[cfg(not(unix))]
-        let launch_recovery_fenced = false;
-        let fenced_recovery = retired || launch_recovery_fenced;
-        // Validate timing before adoption yields ownership of a live handle.
-        let recovery_deadline = if fenced_recovery {
-            now
-        } else {
-            match record.lifecycle.lifecycle {
-                AgentLifecycle::Starting => deadline(now, self.config.health_timeout)?,
-                AgentLifecycle::Draining => deadline(now, self.config.drain_timeout)?,
-                AgentLifecycle::Failed => deadline(now, self.config.stop_grace)?,
-                AgentLifecycle::Running | AgentLifecycle::Stopped => now,
-            }
-        };
+        let launch_recovery_evidence: Result<bool, SupervisorError> = Ok(false);
+        let mut control_fault = None;
         let spec = AdoptSpec {
             agent_id: agent_id.clone(),
             registry_generation: record.lifecycle.generation,
@@ -328,122 +357,160 @@ impl<D: ProcessDriver> Supervisor<D> {
             .adopt(&spec)
             .map_err(|error| driver_error(agent_id, error))?
         {
-            Adoption::Adopted(mut process) => {
-                if !fenced_recovery && lease.release_id.as_str() != "unversioned" {
-                    let needs_resolution = slot
-                        .active_release
-                        .as_ref()
-                        .is_none_or(|active| active.release_id() != &lease.release_id);
-                    if needs_resolution {
-                        let leased =
-                            match self.registry.resolve_release(agent_id, &lease.release_id) {
-                                Ok(release) => AgentRelease::try_from(release)?,
-                                Err(error) => {
-                                    // Exact process identity has already been proven by adoption.
-                                    // If the active release is no longer currently admitted (or
-                                    // its admission state cannot be verified), fail closed by
-                                    // fencing and killing the child before returning the fault.
-                                    // Keep the runtime handle until exit is observed so recovery
-                                    // never leaves a live unmanaged process behind.
-                                    let runtime_generation = record.lifecycle.generation;
-                                    let kill_requested = process.kill().is_ok();
-                                    slot.runtime = Some(AgentRuntime {
-                                        process,
-                                        identity: lease.identity.clone(),
-                                        spawn_generation: lease.spawn_generation,
-                                        release_id: lease.release_id.clone(),
-                                        generation: runtime_generation,
-                                        // Failed termination must remain retryable; it is
-                                        // not a successfully issued Killing transition.
-                                        phase: if kill_requested {
-                                            RuntimePhase::Killing
-                                        } else {
-                                            RuntimePhase::Stopping { deadline: now }
-                                        },
-                                        healthy: false,
-                                        fenced: true,
-                                        #[cfg(unix)]
-                                        pending_exit: None,
-                                        #[cfg(unix)]
-                                        pending_launch_ack: false,
-                                    });
-                                    if is_live_lifecycle(record.lifecycle.lifecycle) {
-                                        let failed = self.transition_without_runtime(
-                                            agent_id,
-                                            slot,
-                                            runtime_generation,
-                                            AgentLifecycle::Failed,
-                                        )?;
-                                        if let Some(runtime) = slot.runtime.as_mut() {
-                                            runtime.generation = failed;
-                                        }
-                                    }
-                                    return Err(error.into());
-                                }
-                            };
-                        slot.previous_release = slot.active_release.take();
-                        slot.last_command = Some(leased.command().clone());
-                        slot.active_release = Some(leased);
-                    }
-                }
-                let mut cleanup_error = if fenced_recovery {
-                    process.kill().err()
-                } else {
-                    None
-                };
-                let phase = if fenced_recovery {
-                    if cleanup_error.is_some() {
-                        RuntimePhase::Stopping { deadline: now }
-                    } else {
-                        RuntimePhase::Killing
-                    }
-                } else {
-                    match record.lifecycle.lifecycle {
-                        AgentLifecycle::Starting => RuntimePhase::AwaitingHealth {
-                            deadline: recovery_deadline,
-                        },
-                        AgentLifecycle::Running => RuntimePhase::Running,
-                        AgentLifecycle::Draining => RuntimePhase::Draining {
-                            deadline: recovery_deadline,
-                        },
-                        AgentLifecycle::Failed => {
-                            cleanup_error = process.request_stop().err();
-                            RuntimePhase::Stopping {
-                                deadline: if cleanup_error.is_some() {
-                                    now
-                                } else {
-                                    recovery_deadline
-                                },
-                            }
-                        }
-                        AgentLifecycle::Stopped => {
-                            cleanup_error = process.kill().err();
-                            if cleanup_error.is_some() {
-                                RuntimePhase::Stopping { deadline: now }
-                            } else {
-                                RuntimePhase::Killing
-                            }
-                        }
-                    }
-                };
+            Adoption::Adopted(process) => {
+                // Own the handle before fallible journal, release, deadline or signal work.
                 slot.runtime = Some(AgentRuntime {
                     process,
-                    identity: lease.identity,
+                    identity: lease.identity.clone(),
                     spawn_generation: lease.spawn_generation,
-                    release_id: lease.release_id,
+                    release_id: lease.release_id.clone(),
                     generation: record.lifecycle.generation,
-                    phase,
+                    phase: RuntimePhase::Stopping { deadline: now },
                     healthy: false,
-                    fenced: fenced_recovery || cleanup_error.is_some(),
+                    fenced: true,
                     #[cfg(unix)]
                     pending_exit: None,
                     #[cfg(unix)]
                     pending_launch_ack: false,
                 });
+                let mut recovered_control = None;
+                let mut recovered_lifecycle_control = None;
+                let mut launch_recovery_fenced = false;
+                let mut fenced_recovery = false;
+                let admission = (|| -> Result<RuntimePhase, SupervisorError> {
+                    let retired = retired_evidence?;
+                    launch_recovery_fenced = launch_recovery_evidence?;
+                    fenced_recovery = retired || launch_recovery_fenced;
+                    if fenced_recovery {
+                        recovered_lifecycle_control =
+                            Some(crate::control::pending::PendingControl::Kill {
+                                spawn_generation: lease.spawn_generation,
+                            });
+                        return Ok(RuntimePhase::Stopping { deadline: now });
+                    }
+                    if lease.release_id.as_str() != "unversioned"
+                        && slot
+                            .active_release
+                            .as_ref()
+                            .is_none_or(|active| active.release_id() != &lease.release_id)
+                    {
+                        let leased = AgentRelease::try_from(
+                            self.registry.resolve_release(agent_id, &lease.release_id)?,
+                        )?;
+                        slot.previous_release = slot.active_release.take();
+                        slot.last_command = Some(leased.command().clone());
+                        slot.active_release = Some(leased);
+                    }
+                    recovered_control = control_evidence?;
+                    if recovered_control.is_some() {
+                        // The durable request supplies its original deadline;
+                        // do not compute a fresh health/drain/stop grace here.
+                        return Ok(RuntimePhase::Running);
+                    }
+                    let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                        SupervisorError::Invalid(
+                            "adopted process owner was not retained".to_string(),
+                        )
+                    })?;
+                    Ok(match record.lifecycle.lifecycle {
+                        AgentLifecycle::Starting => RuntimePhase::AwaitingHealth {
+                            deadline: deadline(now, self.config.health_timeout)?,
+                        },
+                        AgentLifecycle::Running => RuntimePhase::Running,
+                        AgentLifecycle::Draining => {
+                            // Persisted lifecycle is not a Drain acknowledgement
+                            // from this exact adopted process.
+                            recovered_lifecycle_control =
+                                Some(crate::control::pending::PendingControl::Drain {
+                                    spawn_generation: lease.spawn_generation,
+                                    deadline: deadline(now, self.config.drain_timeout)?,
+                                });
+                            RuntimePhase::Running
+                        }
+                        AgentLifecycle::Failed => {
+                            runtime
+                                .process
+                                .request_stop()
+                                .map_err(|error| driver_error(agent_id, error))?;
+                            RuntimePhase::Stopping {
+                                deadline: deadline(now, self.config.stop_grace)?,
+                            }
+                        }
+                        AgentLifecycle::Stopped => {
+                            recovered_lifecycle_control =
+                                Some(crate::control::pending::PendingControl::Kill {
+                                    spawn_generation: lease.spawn_generation,
+                                });
+                            RuntimePhase::Stopping { deadline: now }
+                        }
+                    })
+                })();
+                let phase = match admission {
+                    Ok(phase) => phase,
+                    Err(error) => {
+                        let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                            SupervisorError::Invalid(
+                                "rejected process owner was not retained".to_string(),
+                            )
+                        })?;
+                        slot.pending_control = Some(crate::control::pending::PendingControl::Kill {
+                            spawn_generation: runtime.spawn_generation,
+                        });
+                        if runtime.process.kill().is_ok() {
+                            let generation = runtime.generation;
+                            runtime.phase = RuntimePhase::Killing;
+                            slot.pending_control = None;
+                            slot.event(generation, SupervisorEventKind::KillRequested);
+                        }
+                        if is_live_lifecycle(record.lifecycle.lifecycle) {
+                            let generation = self.transition_without_runtime(
+                                agent_id,
+                                slot,
+                                record.lifecycle.generation,
+                                AgentLifecycle::Failed,
+                            )?;
+                            slot.runtime
+                                .as_mut()
+                                .ok_or_else(|| {
+                                    SupervisorError::Invalid(
+                                        "rejected process owner was not retained".to_string(),
+                                    )
+                                })?
+                                .generation = generation;
+                        }
+                        return Err(error);
+                    }
+                };
+                let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                    SupervisorError::Invalid("admitted process owner was not retained".to_string())
+                })?;
+                runtime.phase = phase;
+                runtime.fenced = fenced_recovery || matches!(
+                    recovered_lifecycle_control,
+                    Some(crate::control::pending::PendingControl::Kill { .. })
+                );
+                if let Some(control) = recovered_lifecycle_control {
+                    // A failed Drain or Kill keeps its exact pending signal.
+                    // Only the existing ACK path may publish the next phase.
+                    control_fault = crate::control::pending::stage(agent_id, slot, control)
+                        .and_then(|()| {
+                            crate::control::pending::apply_to_slot(
+                                agent_id,
+                                slot,
+                                now,
+                                self.config.stop_grace,
+                            )
+                        })
+                        .err();
+                } else if let Some(control) = recovered_control {
+                    // Keep the durable deadline and exact owner without signaling
+                    // before independent companion adoption has completed. The
+                    // normal tick owns companion-first dispatch and its ACK.
+                    control_fault = crate::control::pending::stage(agent_id, slot, control).err();
+                }
                 let recovered_generation =
                     if launch_recovery_fenced && is_live_lifecycle(record.lifecycle.lifecycle) {
-                        // Keep the exact owned handle even if the lifecycle CAS or
-                        // its acknowledgement fails; the recovery fence is durable.
+                        // Retain the exact owner and pending Kill if the lifecycle ACK fails.
                         let failed = self.transition_without_runtime(
                             agent_id,
                             slot,
@@ -458,19 +525,16 @@ impl<D: ProcessDriver> Supervisor<D> {
                         record.lifecycle.generation
                     };
                 slot.event(recovered_generation, SupervisorEventKind::OrphanAdopted);
-                if let Some(error) = cleanup_error {
-                    // Adoption proved a real live child. Retain its fenced
-                    // handle even when termination failed, so ticks can retry.
-                    return Err(driver_error(agent_id, error));
-                }
                 if !fenced_recovery && record.lifecycle.lifecycle == AgentLifecycle::Running {
-                    // A daemon can die after committing the Running lifecycle but before
-                    // appending the matching release-state revision. The lease and exact
-                    // agentd handshake prove the live release; close that crash window now.
+                    // Exact adoption closes Running-before-release-state publication.
                     self.persist_release_state(agent_id, slot)?;
                 }
             }
             Adoption::Missing => {
+                // Semantic corruption never grants lease cleanup or replacement authority.
+                retired_evidence?;
+                launch_recovery_evidence?;
+                control_evidence?;
                 #[cfg(unix)]
                 self.settle_missing_process(agent_id, slot, record, lease)?;
                 #[cfg(not(unix))]
@@ -490,6 +554,10 @@ impl<D: ProcessDriver> Supervisor<D> {
                 }
             }
             Adoption::Rejected => {
+                // Semantic corruption never grants lease cleanup or replacement authority.
+                retired_evidence?;
+                launch_recovery_evidence?;
+                control_evidence?;
                 // A rejected identity is not proof of process absence. Keep
                 // the lease so ordinary start and Unknown disposal stay fenced.
                 let generation = if is_live_lifecycle(record.lifecycle.lifecycle) {
@@ -504,6 +572,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 };
                 slot.event(generation, SupervisorEventKind::OrphanRejected);
             }
+        }
+        if let Some(error) = control_fault {
+            return Err(error);
         }
         Ok(())
     }

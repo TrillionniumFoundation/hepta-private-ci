@@ -548,33 +548,23 @@ async fn handle_request<D: ProcessDriver>(
 ) -> SupervisordPayload {
     match method {
         SupervisordMethod::Health => {
-            let registered_agents = match state.registry.load() {
-                Ok(snapshot) => snapshot.agents.len(),
-                Err(error) => {
-                    return safe_rejection(
-                        error.into(),
-                        /*actual*/ None,
-                        /*mutation_started*/ false,
-                    );
-                }
-            };
-            let registered_agents = match u16::try_from(registered_agents) {
-                Ok(count) => count,
-                Err(_) => {
-                    return safe_rejection(
-                        SupervisorError::Invalid("registered agent count exceeds u16".to_string()),
-                        /*actual*/ None,
-                        /*mutation_started*/ false,
-                    );
-                }
-            };
-            let recovery_required = state
+            let (registered_agents, ready) = match state
                 .supervisor
                 .lock(SupervisorLockClass::Read)
                 .await
-                .any_production_recovery_required();
+                .health_ownership_state()
+            {
+                Ok(state) => state,
+                Err(error) => {
+                    return safe_rejection(
+                        error,
+                        /*actual*/ None,
+                        /*mutation_started*/ false,
+                    );
+                }
+            };
             SupervisordPayload::Health(SupervisordHealth {
-                ready: !recovery_required,
+                ready,
                 supervisor_epoch: state.supervisor_epoch.clone(),
                 process_id: std::process::id(),
                 registered_agents,

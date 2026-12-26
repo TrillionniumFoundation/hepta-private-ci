@@ -108,20 +108,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // reports a per-Agent fault. Otherwise an adoption error could
                 // hide a recovery-required signed intent or restart/release
                 // fence and incorrectly make the daemon appear ready.
-                supervisor.restore_release_state(&agent_id, slot, &record)?;
-                let mut process_faults = Vec::new();
-                if let Err(error) = supervisor.recover_slot(&agent_id, slot, &record, now) {
-                    process_faults.push(error);
-                }
-                // Restore the active release's Matrix budget before companion recovery.
-                supervisor.restore_matrix_restart_budget(&agent_id, slot, &record, now)?;
-                // A primary cleanup fault must not skip discovery of the
-                // companion's independent durable identity and owned handle.
-                if let Err(error) =
-                    supervisor.recover_matrix_companion(&agent_id, slot, &record, now)
-                {
-                    process_faults.push(error);
-                }
+                let mut process_faults =
+                    supervisor.recover_ownership_and_hydration(&agent_id, slot, &record, now)?;
                 supervisor.recover_restart_budget(&agent_id, slot, now)?;
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
                 match supervisor.recover_signed_intent(&agent_id, slot, &record) {

@@ -33,7 +33,8 @@ pub(crate) enum PendingControl {
 
 impl PendingControl {
     pub(crate) fn applies_to<P>(self, runtime: &AgentRuntime<P>) -> bool {
-        self.spawn_generation() == runtime.spawn_generation && !runtime.fenced
+        self.spawn_generation() == runtime.spawn_generation
+            && (!runtime.fenced || matches!(self, Self::Kill { .. }))
     }
 
     fn spawn_generation(self) -> u64 {
@@ -127,7 +128,7 @@ pub(crate) fn stage_runtime<P>(
     let spawn_generation = runtime.spawn_generation;
     if !requested.applies_to(runtime) {
         return Err(SupervisorError::Invalid(
-            "control intent does not name the current unfenced process".to_string(),
+            "control intent does not name the current process or is weaker than its fence".to_string(),
         ));
     }
     let current = match runtime.phase {
