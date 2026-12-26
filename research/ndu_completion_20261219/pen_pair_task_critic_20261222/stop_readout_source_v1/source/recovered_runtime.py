@@ -1,0 +1,46 @@
+"""Explicit new physical epoch: actual qualification plus current fixed runtime identities."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+from bootstrap import need
+
+RECOVERY=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1")
+VENV=RECOVERY/"venv"
+SITE=VENV/"lib/python3.14/site-packages"
+EPOCH=RECOVERY/"epoch_v3"
+EPOCH_SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/epoch_review_v3")
+EPOCH_SOURCE_PIN=dict(bytes=987,sha256="4463d4d1b3f53ac05c7b71fb767b550d0c371b78cd1a0a5417ca96d9ae82bf1b")
+VERIFICATION_SOURCE_PIN=dict(bytes=1532,sha256="1c2af379bf2f8c072080b5afac9d6afc8211b3730d523f629d0e34310cc5df03")
+INSTALL_SOURCE_PIN=dict(bytes=1213,sha256="52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208")
+CREATION_PIN=dict(bytes=1710,sha256="4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f")
+BOOT_PATHS=["/usr/lib/python314.zip","/usr/lib/python3.14","/usr/lib/python3.14/lib-dynload"]
+
+
+def same(a,b):
+    return json.dumps(a,sort_keys=True,allow_nan=False)==json.dumps(b,sort_keys=True,allow_nan=False)
+
+
+def metadata(path=None,fd=None):
+    s=os.fstat(fd) if fd is not None else path.lstat()
+    need(stat.S_ISREG(s.st_mode) and s.st_nlink==1,"single_link_runtime_file")
+    return dict(device=s.st_dev,inode=s.st_ino,bytes=s.st_size,mode=stat.S_IMODE(s.st_mode),
+                nlink=s.st_nlink,uid=s.st_uid,gid=s.st_gid,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns)
+
+
+class Reader:
+    def __init__(self):
+        self.obs=dict(opens=0,read_calls=0,reserved_bytes=0,returned_bytes=0,cleanup_errors=[])
+    def note(self,exc):
+        exc.add_note("epoch_gate_IO="+json.dumps(self.obs,sort_keys=True,separators=(",",":")))
+    def read(self,path,expected=None,cap=32<<20,keep=True):
+        need(path.is_absolute() and path.parent.resolve(strict=True)==path.parent,"canonical_runtime_parent")
+        stream=None; fd=None; primary=None; result=None
+        try:
+            self.obs["opens"]+=1
+            need(self.obs["opens"]<=1024,"epoch_gate_open_cap")
+            before=metadata(path)
+            need(0<=before["bytes"]<=cap and (expected is None or before["bytes"]==expected["bytes"]),
