@@ -18,7 +18,7 @@ from agentd_hia import ONE,PIN,check,decide,mapped
 
 def expected(outcomes):
     """Build a separate scalar trace. The protocol checks the real trace against each step."""
-    check(len(outcomes)==5 and all(type(y) is int and y in (0,1) for y in outcomes),"labels")
+    check(5<=len(outcomes)<=8 and all(type(y) is int and y in (0,1) for y in outcomes),"labels")
     stream,history,used,selection = [],[],[],[]
     def commit(slot,a,b=2):
         stream.append(("case",(1,slot,a,b),2))
@@ -42,17 +42,26 @@ def expected(outcomes):
     commit(0,1,0)
     record(0,0,1)
     record(0,1,0)
+    k = len(outcomes)-5
     current = None
     decisions = []
+    fit_lengths = []
     for j in range(2):
+        if j:
+            for i in range(k):
+                commit(5+i,1,0)
+                record(3+i,8+2*i,1)
+                record(3+i,9+2*i,0)
+        fit_lengths.append(len(history))
         previous = gate(1,current) if current else 0
         proposal = scores()
         action = gate(1,proposal)
         slot = 1+2*j
         offset = 2+3*j
         commit(slot,action,previous)
-        a = record(slot,offset,action)
-        b = record(slot,offset+1,previous)
+        label = slot+(k if j else 0)
+        a = record(label,offset,action)
+        b = record(label,offset+1,previous)
         accepted = gate(2,(b*ONE,a*ONE))
         selection.append(accepted)
         if accepted:
@@ -62,13 +71,13 @@ def expected(outcomes):
             use = previous
         used.append(use)
         commit(slot+1,use)
-        result = record(slot+1,offset+2,use)
+        result = record(label+1,offset+2,use)
         decisions.append([action,previous,a,b,accepted,use,result])
     next_index = 0
     for j,status in enumerate(selection):
         if status:
             prior = history
-            history = history[:2+3*j]
+            history = history[:fit_lengths[j]]
             next_index = gate(3,scores())
             history = prior
         check(next_index==used[j],"memory")
@@ -130,6 +139,7 @@ def exercise(crate,ops,labels,tag):
         path = Path(tmp)
         env = dict(os.environ)
         env.pop("HEPTA_TERMINAL_FIT_RESTART",None)
+        env["HEPTA_TEST_PAIR_COUNT"] = str(len(labels)-5)
         sockets = []
         for name,field in [("case","HEPTA_TEST_DELAYED_SCORE"),("gate","HEPTA_TEST_HIA_SCORE_SOCKET")]:
             listener = socket.socket(socket.AF_UNIX)
@@ -161,6 +171,10 @@ def inspect(crate,hia,source,output):
     check(not output.exists(),"immutable result")
     if str(source)=="grid":
         rows = [list(y) for y in product(range(2),repeat=5)]
+    elif str(source) in ("grid1","grid2","grid3"):
+        rows = [list(y) for y in product(range(2),repeat=5+int(str(source)[-1]))]
+    elif str(source)=="limits":
+        rows = [[1,1,r]+[0]*k+[0,0] for r in range(2) for k in range(4)]
     elif str(source)=="sample":
         rows = [[1,1,0,0,1],[0,0,1,1,0]]
     else:

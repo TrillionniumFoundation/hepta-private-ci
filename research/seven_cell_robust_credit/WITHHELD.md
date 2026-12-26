@@ -60,3 +60,16 @@ cmp "$RESULT" withheld_grid.json
 python3 -B -S withheld_verify.py "$RESULT" | cmp - withheld_replay.json
 python3 -B -S withheld_bounds.py | cmp - withheld_bounds.json
 ```
+
+## 在实机上试两侧最小样本
+
+[额外任务生成器](withheld_more.py) · [实测](withheld_gridlimits.json) · [扩展的计数核对](withheld_complete.py)
+
+保持 $a=b=1$ 和 $d=e=0$，让 $c$ 分别取 0、1。每次在首次使用后按登记再做 0、1、2、3 组支持动作 0 的新任务。每组两次物理运行的动作一起登记，依次签收各自的分数后才进入下一组。每种条件都从新实例开始，两轮运行之间保持原有选择与历史。第二次冻结的数据记录上限按 $10+4k$ 明确申请，未在执行中追加预算。评分端的后续标签不随模型改变。
+
+| 首轮使用的标签 | 无新对 | 1 对 | 2 对 | 3 对 |
+|---|---|---|---|---|
+| 0 | 保留 1 | 保留 1 | 采用 0 | 采用 0 |
+| 1 | 保留 1 | 保留 1 | 保留 1 | 采用 0 |
+
+8 次独立运行共完成 88 次取分与回执核对、16 次评估、8 次新进程重开。3 次连续采用均退回原动作。先用 39.926 秒执行边界组。扩大至全部标签组合时须把这些边界例计入对应组合，不能另加样本数。在新的隔离副本按上文命令将生成器改为 `withheld_more.py`，将 `grid` 改为 `limits`，与本节实测文件比对。运行 `python3 -B -S withheld_complete.py limits` 可复核计数。原无额外任务版本及其记录保留在[既有提交](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/875a5b9d86bdbb908e278cb1fdc041c57f438131/research/seven_cell_robust_credit)。
