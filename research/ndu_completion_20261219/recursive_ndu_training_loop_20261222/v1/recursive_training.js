@@ -131,3 +131,112 @@ function recursiveTrainingProfile(inputText) {
   need(JSON.stringify(feasible)===JSON.stringify(["L","R"]),"full_risk_feasible_menu");
   out.model.physical_menu=ps.map(p=>p.id);out.model.exact_risk_feasible_menu=feasible.slice();
   for(let ki=0;ki<laws.length;ki++){
+   const k=laws[ki],density=k.p.map(p=>mul(TWO,p)),b=cols[ki][0].risk;
+   const tail=density.map((l,w)=>[l,w===0?l:Z]);
+   for(let ai=0;ai<2;ai++){
+    for(let w=0;w<2;w++)for(let j=0;j<2;j++){
+     count("capital_checks");need(cmp(tail[w][j],mul(density[w],Q(String(ps[ai].errors[w][j]))))>=0,"terminal_risk_capital_dominance");
+    }
+    for(let j=0;j<2;j++){
+     count("capital_checks");need(cmp(mul(H,sum(tail.map(x=>x[j]))),b[j])===0,"same_reference_capital_tower");
+    }
+    out.capital.push({law:k.id,program:ps[ai].id,root:texts(b),before_terminal:texts(b),
+     density:texts(density),terminal:tail.map(texts)});
+   }
+  }
+  event("risk_capital_complete",{feasible:feasible.slice(),capital_checks:W.capital_checks});
+  if(input.mode==="evaluation_counterexample"){
+   out.phase="zero_evaluation_residual_counterexample";
+   for(let ki=0;ki<laws.length;ki++){
+    const c=cols[ki],u=[c[0].value,c[0].child,c[1].child];
+    const qL=phi(Z,u[1]),qR=phi(Z,u[2]);
+    const evaluation=[abs(sub(u[0],qL)),abs(sub(u[1],c[0].child)),abs(sub(u[2],c[1].child))];
+    const optimal=cmp(qR,qL)>0?qR:qL,gap=sub(optimal,u[0]);
+    need(evaluation.every(e=>cmp(e,Z)===0)&&cmp(gap,Z)>0,"evaluation_zero_not_optimal_counterexample");
+    out.counterexample.push({law:laws[ki].id,critic:texts(u),evaluated_policy:"L",
+     evaluation_residuals:texts(evaluation),optimality_residual:txt(abs(sub(u[0],optimal))),
+     actor_selector_gap:txt(sub(optimal,qL)),best_feasible_program:"R",
+     same_mu_regret:txt(sub(c[1].value,c[0].value))});
+   }
+   out.result={mode:input.mode,zero_evaluation_residual:true,optimal_policy:false,
+    baseline:"L",actor:"L",accepted:false,claim:"Exact evaluation of one policy does not establish optimality."};
+  }else{
+   out.phase="frozen_critic_targets";
+   const before=[Q("1/4"),Q("1/4"),Q("1/2")];
+   const targets=[phi(Z,before[1]),cols[0][0].child,cols[0][1].child];
+   const lossBefore=halfLoss(before,targets),gradient=before.map((x,i)=>sub(x,targets[i]));
+   event("critic_targets_frozen",{law:"mu0",baseline:"L",before:texts(before),targets:texts(targets)});
+   const rate=Q(input.critic_step),u=before.map((x,i)=>{count("critic_updates");return unit(sub(x,mul(rate,gradient[i])));});
+   const lossAfter=halfLoss(u,targets);
+   const rootBackup=phi(Z,u[1]),rho=abs(sub(u[0],rootBackup));
+   out.critic={tuple_order:["root","Lchild","Rchild"],training_law:"mu0",baseline:"L",
+    before:texts(before),frozen_targets:texts(targets),gradient:texts(gradient),step:input.critic_step,
+    after:texts(u),loss_before:txt(lossBefore),loss_on_frozen_targets_after:txt(lossAfter),
+    recomputed_evaluation_residuals:[txt(rho),txt(abs(sub(u[1],cols[0][0].child))),txt(abs(sub(u[2],cols[0][1].child)))],
+    fitting_loss_is_current_residual:false};
+   event("critic_updated_and_rechecked",{after:texts(u),current_root_residual:txt(rho)});
+   out.phase="frozen_actor_targets";
+   const qs=[phi(Z,u[1]),phi(Z,u[2])],mean=mul(H,sum(qs));
+   const actorTargets=qs.map(q=>sub(q,mean)),scoreBefore=[Z,Z];
+   const actorLossBefore=halfLoss(scoreBefore,actorTargets),actorRate=Q(input.actor_step);
+   event("actor_targets_frozen",{menu:feasible.slice(),Q:texts(qs),centered_targets:texts(actorTargets)});
+   let scores=scoreBefore.slice();
+   if(input.actor_step==="1")scores=scoreBefore.map((v,i)=>{count("actor_updates");return sub(v,mul(actorRate,sub(v,actorTargets[i])));});
+   const selected=cmp(scores[1],scores[0])>0?1:0;
+   const maxQ=cmp(qs[1],qs[0])>0?qs[1]:qs[0];
+   const alpha=sub(maxQ,qs[selected]),actorLossAfter=halfLoss(scores,actorTargets);
+   out.actor={menu:feasible.slice(),Q:texts(qs),centered_targets:texts(actorTargets),
+    score_before:texts(scoreBefore),score_after:texts(scores),step:input.actor_step,
+    loss_before:txt(actorLossBefore),loss_after:txt(actorLossAfter),
+    selector_before:"L",selector_after:ps[selected].id,
+    gap_before:txt(sub(maxQ,qs[0])),gap_after:txt(alpha),tie_order:["L","R"],
+    complete_optimality_residual_at_critic_root:txt(abs(sub(u[0],maxQ))),
+    surrogate:"Frozen centered-Q half-square distillation; not a general recursive policy-gradient identity."};
+   out.phase="same_mu_value_and_risk_gates";
+   let accept=true;const lowerBounds=[],trueGains=[];
+   for(let ki=0;ki<laws.length;ki++){
+    count("bound_rows");
+    const c=cols[ki],eA=abs(sub(u[1],c[0].child)),eB=abs(sub(u[2],c[1].child));
+    const eBaseline=add(rho,mul(LIP,eA)),eCandidate=mul(LIP,selected===0?eA:eB);
+    const candidatePrediction=qs[selected],baselinePrediction=u[0];
+    const lower=sub(sub(sub(candidatePrediction,baselinePrediction),eCandidate),eBaseline);
+    const truth=sub(c[selected].value,c[0].value);
+    const riskDiff=c[selected].risk.map((r,j)=>sub(r,c[0].risk[j]));
+    const riskPass=riskDiff.every(x=>cmp(x,Z)<=0),strict=cmp(lower,Z)>0;
+    need(cmp(truth,lower)>=0,"gain_lower_bound_valid");
+    const physical=out.programs[selected].final_state;
+    const resourcePass=physical.paid===3&&physical.done===3&&
+     JSON.stringify(physical.used)==="[1,2]"&&JSON.stringify(physical.held)==="[0,0]"&&
+     JSON.stringify(physical.remaining)==="[0,0]";
+    need(resourcePass,"selected_exact_paid_resource_state");
+    accept=accept&&strict&&riskPass&&resourcePass;
+    lowerBounds.push(lower);trueGains.push(truth);
+    out.comparison.push({law:laws[ki].id,baseline:"L",selected:ps[selected].id,
+     terminal_error:"0",model_defect:"0",child_errors:[txt(eA),txt(eB)],root_lipschitz:"3/2",
+     baseline_current_residual:txt(rho),baseline_error_bound:txt(eBaseline),candidate_error_bound:txt(eCandidate),
+     baseline_prediction:txt(baselinePrediction),candidate_prediction:txt(candidatePrediction),
+     lower_same_mu_gain:txt(lower),true_same_mu_gain:txt(truth),bound_valid:true,
+     risk_difference:texts(riskDiff),risk_pass:riskPass,resource_pass:resourcePass,strict_gain_gate:strict});
+   }
+   const min=a=>a.reduce((x,y)=>cmp(x,y)<=0?x:y);
+   out.result={mode:input.mode,baseline:"L",selected:ps[selected].id,accepted:accept,
+    lower_same_mu_gains:texts(lowerBounds),minimum_lower_same_mu_gain:txt(min(lowerBounds)),
+    true_same_mu_gains:texts(trueGains),minimum_true_same_mu_gain:txt(min(trueGains)),
+    policy_commit:accept?ps[selected].id:"baseline_L_retained",
+    new_model_or_utility_parameters:false,finite_law_catalogue_only:true,physical_price:null,
+    training_scope:"One exact tabular critic step and zero/one actor distillation step; fixed synthetic model only."};
+   out.accepted=accept;
+   event("same_mu_gates_complete",{accepted:accept,policy_commit:out.result.policy_commit});
+  }
+  need(out.prefix.length<=32&&W.programs===3&&W.refines===2&&W.emits===4,"fixed_structural_work");
+  need(W.terminal_atoms===12&&W.risk_terms===24&&W.capital_checks===24,"full_joint_and_risk_work");
+  out.structural_work={programs:W.programs,state_events:W.state_events,refines:W.refines,emits:W.emits,
+   terminal_atoms:W.terminal_atoms,risk_terms:W.risk_terms,capital_checks:W.capital_checks,phi_calls:W.phi_calls,
+   critic_updates:W.critic_updates,actor_updates:W.actor_updates,bound_rows:W.bound_rows};
+  out.phase="complete";out.complete=true;
+ }catch(e){
+  out.complete=false;out.accepted=false;
+  if(out.first_error===null)out.first_error={type:e&&e.name?e.name:"Error",message:String(e&&e.message?e.message:e),phase:out.phase};
+ }
+ return out;
+}
