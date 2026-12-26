@@ -2,10 +2,12 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
-最新结果见完整报告第21节：HIA受限三偏置修改通过30参考、60 Core与60 native，三组逆向恢复全部32字节；真实事件适配器14方法64 API、精确半径前沿10方法31 API通过。原U4捕获、阈值逆解、距离核与Direct/Adam结果保留。真实Colab阈值任务的官方状态已重新确认完成，正在回收原结果；Pocket4无新训练和有效报价，生产收益未闭合。
+最新结果见完整报告第22节：实际Colab阈值扫描已收齐128 world/1,386状态，886个continuation状态全域排名通过；HIA停止阈值60参考、120 Core与120 native通过。此前受限三偏置修改、事件适配器、精确半径前沿和Direct/Adam结果保留。完整事件与固定R=1实际候选继续接线；Pocket4仍缺新forward，生产收益未闭合。
 
 | 最新交付 | 实际结果 | 下一项约束 |
 | --- | --- | --- |
+| [真实Colab阈值与排名](e6_bias_threshold_colab_v1/RESULTS.zh.md) | 128 world/1,386状态；886继续状态全域排名成立，7原件收齐 | 原runtime释放仍对账；实际事件曲线待执行 |
+| [HIA原生停止阈值](native_stopping_threshold_v1/RESULTS.zh.md) | 60参考、120 Core、120 native；最大44,951步 | 有界二分；完整Actor与新质量另验 |
 | [HIA受限三偏置修改](native_bias3_patch_v1/RESULTS.zh.md) | 30参考、60Core、60native；3组32B恢复 | 实际候选与owned调用待绑定 |
 | [真实事件适配器](e6_event_sweep_adapter_v1/RESULTS.zh.md) | 14方法64API、4独立人工前向一致 | 644实际输入与完整曲线待执行 |
 | [精确半径前沿](e6_bias_radius_frontier_qualification_v1/RESULTS.zh.md) | 10方法31API；舍入平台和极端值通过 | 预固定R=1.0，真实曲线与候选待验 |
@@ -69,7 +71,7 @@
 | `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
 | `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
 | `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第21节 | 当前实现、合成资格与实际收益分别由证据支持 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第22节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
