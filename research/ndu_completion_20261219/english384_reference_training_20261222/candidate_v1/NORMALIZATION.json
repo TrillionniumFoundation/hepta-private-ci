@@ -14,3 +14,70 @@
     "adapter_digest": "ee9ab1c892cffa61926ba2f255350b728841e48473becfdda48876a94b8970b0"
   },
   "coefficient_quantization": "Exact F64.as_integer_ratio then RNE Q24 (heads) or Q32 (preference); original LE words and every exported Q24 error retained",
+  "preference": {
+    "dimension": 2,
+    "initial_q32": [
+      0,
+      0
+    ],
+    "bounds_q32": [
+      "-4294967296",
+      "4294967296"
+    ],
+    "logical_dt_us": 1000000,
+    "time_unit": "one declared second per refinement",
+    "drift_abs_max": "1/8",
+    "diffusion": "zero",
+    "inputs": "32 explicit current controls; separate from full384 X. This restricted learned drift summarizes public effort/history/P; it is not a newly observed preference label."
+  },
+  "critic": {
+    "utility_scale": "64",
+    "training_target_range": "[-1/16,1/16]; reject, never clip targets",
+    "prediction_clip": "[-1/16,1/16] normalized Q24; clips counted, physical J and true labels unchanged",
+    "tie": "explicit reference abstain",
+    "control_order": [
+      "one",
+      "Pleft",
+      "Pright",
+      "refinedLeft",
+      "refinedRight",
+      "historyLR",
+      "historyRL",
+      "lastLeft",
+      "lastRight",
+      "outputLeftPresent",
+      "outputRightPresent",
+      "paidLeft",
+      "paidRight",
+      "refinementDepth/2",
+      "criticDecisions/3",
+      "refinementDepth/4",
+      "encoderRemaining/4",
+      "encoderUsed/4",
+      "encoderHeld/4",
+      "taskRemaining/2",
+      "taskUsed/2",
+      "taskHeld/2",
+      "criticRemaining/24",
+      "criticUsed/24",
+      "criticHeld/24",
+      "legalEmit",
+      "legalRefineLeft",
+      "legalRefineRight",
+      "legalAbstain",
+      "declaredZero29",
+      "declaredZero30",
+      "declaredZero31"
+    ]
+  },
+  "fits": {
+    "iterations_each": 200,
+    "learning_rate": "1/8",
+    "ridge": "1/1024",
+    "projection_interior_factor": "65535/65536",
+    "projection": "Predeclared floating interior projection, followed by exact exporter bounds; any residual boundary failure rejects. No cross-platform bit-reproducibility proof."
+  },
+  "objective_immutable": true,
+  "production_objective_replaced": false,
+  "physical_time_energy_model_MAC": null
+}
