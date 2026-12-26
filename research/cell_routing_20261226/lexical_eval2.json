@@ -1,0 +1,842 @@
+{
+  "code": {
+    "dialogue_eval.py": "74e76c721ae441dfdb2bae1b684f6d1f5bb28d0557cafefeedc329b01fe63575",
+    "dialogue_results.json": "c8e0fc25264f07f7499a4140921e33f1c008380be2a14303f809d9d5e748c71b",
+    "host_eval.py": "ea43e5bcfd23d7064e29dad877dc560d009268a155094b174aeafcbf91fbee90",
+    "lexical_eval.py": "e8f07987c83c4a56d44197a277aca522e9a22199af037068ba348e04319f973b"
+  },
+  "fits": [
+    "18e561414f6638ac393c0d07901871dc6f3218bc9f4bf13edaf4594d5ac25445",
+    "e72745c3d71392af338dd07b29a481866142afa6b1c47144b1879f95a60de01d"
+  ],
+  "logistic60_prior": true,
+  "methods": {
+    "adam": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 223581912,
+        "step": 64,
+        "threshold": 39,
+        "true_call": 6618,
+        "true_skip": 14751
+      },
+      "parameters": 32769,
+      "readout": {
+        "all": {
+          "accuracy": 0.8603683476369482,
+          "balanced": 0.850799272704893,
+          "false_call": 3592,
+          "hit": 10925,
+          "miss": 2314,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7525659571536819,
+          "recall": 0.8252133846967293,
+          "skip": 25466
+        },
+        "digest": "83efe445d3822bd09ca637b638fbf6fc166906711a54f4f87d446845ed84e91b",
+        "episodes": {
+          "missed_some": 1841,
+          "perfect": 1066,
+          "prefix_average": 3.706022375624851,
+          "prefix_sum": 15569,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.9031910728269381,
+          "balanced": 0.9062123254357415,
+          "false_call": 690,
+          "hit": 3271,
+          "miss": 299,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8258015652612977,
+          "recall": 0.9162464985994397,
+          "skip": 5956
+        },
+        "unseen": {
+          "accuracy": 0.8467317103581559,
+          "balanced": 0.8310589111033351,
+          "false_call": 2902,
+          "hit": 7654,
+          "miss": 2015,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7250852595680182,
+          "recall": 0.7916020270969076,
+          "skip": 19510
+        }
+      }
+    },
+    "bp": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 230273851,
+        "step": 128,
+        "threshold": 34,
+        "true_call": 6949,
+        "true_skip": 14903
+      },
+      "parameters": 557089,
+      "readout": {
+        "all": {
+          "accuracy": 0.8812681750478757,
+          "balanced": 0.8758997043770823,
+          "false_call": 3189,
+          "hit": 11406,
+          "miss": 1833,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7815005138746146,
+          "recall": 0.861545433945162,
+          "skip": 25869
+        },
+        "digest": "49bdc614ab63e02fae77712477c37618ead94ad602c3025054b23458418a5d94",
+        "episodes": {
+          "missed_some": 1536,
+          "perfect": 1303,
+          "prefix_average": 4.160437990954534,
+          "prefix_sum": 17478,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.9268794048551292,
+          "balanced": 0.9309010453413986,
+          "false_call": 548,
+          "hit": 3371,
+          "miss": 199,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8601684103087522,
+          "recall": 0.9442577030812325,
+          "skip": 6098
+        },
+        "unseen": {
+          "accuracy": 0.8667435553754559,
+          "balanced": 0.8565838254800743,
+          "false_call": 2641,
+          "hit": 8035,
+          "miss": 1634,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7526227051330087,
+          "recall": 0.8310063088220084,
+          "skip": 19771
+        }
+      }
+    },
+    "diagonal": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 223506908,
+        "step": 16,
+        "threshold": 37,
+        "true_call": 6754,
+        "true_skip": 14445
+      },
+      "integer": {
+        "diagnostic": {
+          "claim": {
+            "code_digest": "3ec9f1496d53a4e9feb631f7cc3cec10cbf6da3092d7a6b08849919297c3187c",
+            "gap": "2388510585911/2251799813685248",
+            "limit": 211102300713080,
+            "objective": "2965306355104117811/562949953421312",
+            "percent": 2.0137135769946054e-05,
+            "relative": "2388510585911/11861223031905885333"
+          },
+          "different_from_selected": 1014,
+          "flip": 0,
+          "score": {
+            "all": {
+              "accuracy": 0.8545759746554129,
+              "balanced": 0.8523404327096761,
+              "false_call": 4117,
+              "hit": 11205,
+              "miss": 2034,
+              "n": 42297,
+              "positive": 13239,
+              "precision": 0.7313013966845059,
+              "recall": 0.8463630183548606,
+              "skip": 24941
+            },
+            "digest": "3cee9b5b5921f6d918e096d93fcbd62e3db5c0187d7f12c3f42abecdce5c057d",
+            "episodes": {
+              "missed_some": 1676,
+              "perfect": 1009,
+              "prefix_average": 3.552011425850988,
+              "prefix_sum": 14922,
+              "total": 4201
+            },
+            "seen": {
+              "accuracy": 0.898590446358653,
+              "balanced": 0.9048803391353533,
+              "false_call": 771,
+              "hit": 3305,
+              "miss": 265,
+              "n": 10216,
+              "positive": 3570,
+              "precision": 0.8108439646712463,
+              "recall": 0.9257703081232493,
+              "skip": 5875
+            },
+            "unseen": {
+              "accuracy": 0.8405598329229139,
+              "balanced": 0.8338745706146702,
+              "false_call": 3346,
+              "hit": 7900,
+              "miss": 1769,
+              "n": 32081,
+              "positive": 9669,
+              "precision": 0.7024719900409034,
+              "recall": 0.8170441617540594,
+              "skip": 19066
+            }
+          }
+        },
+        "picked": {
+          "claim": {
+            "code_digest": "974c93ccea12a789670ce867253d1d43dd09b8c46ed250d51edb6315e4d31abc",
+            "gap": "5756179516842871325/281474976710656",
+            "limit": 215235917142112,
+            "objective": "3008429212956895599/562949953421312",
+            "percent": null,
+            "relative": null
+          },
+          "different_from_selected": 0,
+          "flip": 0,
+          "score": {
+            "all": {
+              "accuracy": 0.8541976972362106,
+              "balanced": 0.8520651212636028,
+              "false_call": 4133,
+              "hit": 11205,
+              "miss": 2034,
+              "n": 42297,
+              "positive": 13239,
+              "precision": 0.7305385317512062,
+              "recall": 0.8463630183548606,
+              "skip": 24925
+            },
+            "digest": "6cc96cb28d3c2baf09da557dbd91d22637a2821e5315ef40687bbfe4ae9c35b4",
+            "episodes": {
+              "missed_some": 1664,
+              "perfect": 1018,
+              "prefix_average": 3.563913353963342,
+              "prefix_sum": 14972,
+              "total": 4201
+            },
+            "seen": {
+              "accuracy": 0.8981010180109632,
+              "balanced": 0.9044393502209792,
+              "false_call": 775,
+              "hit": 3304,
+              "miss": 266,
+              "n": 10216,
+              "positive": 3570,
+              "precision": 0.8100024515812699,
+              "recall": 0.9254901960784314,
+              "skip": 5871
+            },
+            "unseen": {
+              "accuracy": 0.8402169508431782,
+              "balanced": 0.8336585685456871,
+              "false_call": 3358,
+              "hit": 7901,
+              "miss": 1768,
+              "n": 32081,
+              "positive": 9669,
+              "precision": 0.7017497113420375,
+              "recall": 0.8171475850656738,
+              "skip": 19054
+            }
+          }
+        }
+      },
+      "parameters": 32769,
+      "readout": {
+        "all": {
+          "accuracy": 0.8541976972362106,
+          "balanced": 0.8520651212636028,
+          "false_call": 4133,
+          "hit": 11205,
+          "miss": 2034,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7305385317512062,
+          "recall": 0.8463630183548606,
+          "skip": 24925
+        },
+        "digest": "6cc96cb28d3c2baf09da557dbd91d22637a2821e5315ef40687bbfe4ae9c35b4",
+        "episodes": {
+          "missed_some": 1664,
+          "perfect": 1018,
+          "prefix_average": 3.563913353963342,
+          "prefix_sum": 14972,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.8981010180109632,
+          "balanced": 0.9044393502209792,
+          "false_call": 775,
+          "hit": 3304,
+          "miss": 266,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8100024515812699,
+          "recall": 0.9254901960784314,
+          "skip": 5871
+        },
+        "unseen": {
+          "accuracy": 0.8402169508431782,
+          "balanced": 0.8336585685456871,
+          "false_call": 3358,
+          "hit": 7901,
+          "miss": 1768,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7017497113420375,
+          "recall": 0.8171475850656738,
+          "skip": 19054
+        }
+      }
+    },
+    "global_mean": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 223435818,
+        "step": 128,
+        "threshold": 38,
+        "true_call": 6730,
+        "true_skip": 14488
+      },
+      "integer": {
+        "diagnostic": {
+          "claim": {
+            "code_digest": "464bc1d28ca64e528f8e7f748d5a8882725c34fd48395e866087552003a8ad03",
+            "gap": "673040746051/1125899906842624",
+            "limit": 211101385062832,
+            "objective": "2965306347921428521/562949953421312",
+            "percent": 1.1348588365977782e-05,
+            "relative": "673040746051/5930612022802110991"
+          },
+          "different_from_selected": 4,
+          "flip": 0,
+          "score": {
+            "all": {
+              "accuracy": 0.8563255077192236,
+              "balanced": 0.8517633267654429,
+              "false_call": 3953,
+              "hit": 11115,
+              "miss": 2124,
+              "n": 42297,
+              "positive": 13239,
+              "precision": 0.7376559596495885,
+              "recall": 0.8395649218218899,
+              "skip": 25105
+            },
+            "digest": "13d5a59ee990ebd5f0dbba3e78a805d2a599ece24a19e0540a850d82abab64dd",
+            "episodes": {
+              "missed_some": 1731,
+              "perfect": 1024,
+              "prefix_average": 3.603189716734111,
+              "prefix_sum": 15137,
+              "total": 4201
+            },
+            "seen": {
+              "accuracy": 0.9009397024275646,
+              "balanced": 0.905778417295296,
+              "false_call": 733,
+              "hit": 3291,
+              "miss": 279,
+              "n": 10216,
+              "positive": 3570,
+              "precision": 0.8178429423459245,
+              "recall": 0.9218487394957983,
+              "skip": 5913
+            },
+            "unseen": {
+              "accuracy": 0.8421183878308033,
+              "balanced": 0.8327554788836197,
+              "false_call": 3220,
+              "hit": 7824,
+              "miss": 1845,
+              "n": 32081,
+              "positive": 9669,
+              "precision": 0.7084389713871786,
+              "recall": 0.8091839900713621,
+              "skip": 19192
+            }
+          }
+        },
+        "picked": {
+          "claim": {
+            "code_digest": "eb30e1493dad98d3ca2c3d8bf1f46370e0a7c778ad690192c262df010b1623f9",
+            "gap": "395882119736063/1125899906842624",
+            "limit": 211083443267432,
+            "objective": "2965310253087063403/562949953421312",
+            "percent": 0.006675668205387561,
+            "relative": "395882119736063/5930224624054390743"
+          },
+          "different_from_selected": 0,
+          "flip": 0,
+          "score": {
+            "all": {
+              "accuracy": 0.8563255077192236,
+              "balanced": 0.8517633267654429,
+              "false_call": 3953,
+              "hit": 11115,
+              "miss": 2124,
+              "n": 42297,
+              "positive": 13239,
+              "precision": 0.7376559596495885,
+              "recall": 0.8395649218218899,
+              "skip": 25105
+            },
+            "digest": "253dae71003740e35cdcc8d008ee10243b1f8c1bbbe06b249decf60c2ce79598",
+            "episodes": {
+              "missed_some": 1731,
+              "perfect": 1024,
+              "prefix_average": 3.603903832420852,
+              "prefix_sum": 15140,
+              "total": 4201
+            },
+            "seen": {
+              "accuracy": 0.9009397024275646,
+              "balanced": 0.905778417295296,
+              "false_call": 733,
+              "hit": 3291,
+              "miss": 279,
+              "n": 10216,
+              "positive": 3570,
+              "precision": 0.8178429423459245,
+              "recall": 0.9218487394957983,
+              "skip": 5913
+            },
+            "unseen": {
+              "accuracy": 0.8421183878308033,
+              "balanced": 0.8327554788836197,
+              "false_call": 3220,
+              "hit": 7824,
+              "miss": 1845,
+              "n": 32081,
+              "positive": 9669,
+              "precision": 0.7084389713871786,
+              "recall": 0.8091839900713621,
+              "skip": 19192
+            }
+          }
+        }
+      },
+      "parameters": 32769,
+      "readout": {
+        "all": {
+          "accuracy": 0.8563255077192236,
+          "balanced": 0.8517633267654429,
+          "false_call": 3953,
+          "hit": 11115,
+          "miss": 2124,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7376559596495885,
+          "recall": 0.8395649218218899,
+          "skip": 25105
+        },
+        "digest": "253dae71003740e35cdcc8d008ee10243b1f8c1bbbe06b249decf60c2ce79598",
+        "episodes": {
+          "missed_some": 1731,
+          "perfect": 1024,
+          "prefix_average": 3.603903832420852,
+          "prefix_sum": 15140,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.9009397024275646,
+          "balanced": 0.905778417295296,
+          "false_call": 733,
+          "hit": 3291,
+          "miss": 279,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8178429423459245,
+          "recall": 0.9218487394957983,
+          "skip": 5913
+        },
+        "unseen": {
+          "accuracy": 0.8421183878308033,
+          "balanced": 0.8327554788836197,
+          "false_call": 3220,
+          "hit": 7824,
+          "miss": 1845,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7084389713871786,
+          "recall": 0.8091839900713621,
+          "skip": 19192
+        }
+      }
+    },
+    "logistic512": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 226513429,
+        "step": 250,
+        "threshold": 27,
+        "true_call": 6873,
+        "true_skip": 14578
+      },
+      "parameters": 32769,
+      "readout": {
+        "all": {
+          "accuracy": 0.8775563278719531,
+          "balanced": 0.8759121621732273,
+          "false_call": 3478,
+          "hit": 11538,
+          "miss": 1701,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7683803942461375,
+          "recall": 0.8715159755268524,
+          "skip": 25580
+        },
+        "digest": "5a6e6be3099fbd987c2c9867c07cadb0d137276acba3b78421040eb183528f7c",
+        "episodes": {
+          "missed_some": 1449,
+          "perfect": 1311,
+          "prefix_average": 4.0723637229231135,
+          "prefix_sum": 17108,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.9141542678151918,
+          "balanced": 0.9187222827740786,
+          "false_call": 641,
+          "hit": 3334,
+          "miss": 236,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8387421383647798,
+          "recall": 0.9338935574229692,
+          "skip": 6005
+        },
+        "unseen": {
+          "accuracy": 0.8659019357251956,
+          "balanced": 0.8609504378065864,
+          "false_call": 2837,
+          "hit": 8204,
+          "miss": 1465,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7430486368988316,
+          "recall": 0.8484848484848485,
+          "skip": 19575
+        }
+      }
+    },
+    "logistic60": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 226349396,
+        "step": 60,
+        "threshold": 26,
+        "true_call": 6882,
+        "true_skip": 14537
+      },
+      "parameters": 32769,
+      "readout": {
+        "all": {
+          "accuracy": 0.8766106343239474,
+          "balanced": 0.8755322871217643,
+          "false_call": 3533,
+          "hit": 11553,
+          "miss": 1686,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7658093596712183,
+          "recall": 0.872648991615681,
+          "skip": 25525
+        },
+        "digest": "6f951ea02b6bf2be3f37e7f64d68f4cf9685f2eabefc13dba7cf140d27607f16",
+        "episodes": {
+          "missed_some": 1441,
+          "perfect": 1310,
+          "prefix_average": 4.067840990240419,
+          "prefix_sum": 17089,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.9138606108065779,
+          "balanced": 0.9182372919074341,
+          "false_call": 640,
+          "hit": 3330,
+          "miss": 240,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8387909319899244,
+          "recall": 0.9327731092436975,
+          "skip": 6006
+        },
+        "unseen": {
+          "accuracy": 0.8647486050933575,
+          "balanced": 0.8606836285512355,
+          "false_call": 2893,
+          "hit": 8223,
+          "miss": 1446,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7397445124145376,
+          "recall": 0.8504498914055229,
+          "skip": 19519
+        }
+      }
+    },
+    "service_mean": {
+      "chosen": {
+        "denominator": 255998404,
+        "numerator": 223561424,
+        "step": 8,
+        "threshold": 39,
+        "true_call": 6676,
+        "true_skip": 14622
+      },
+      "integer": {
+        "diagnostic": {
+          "claim": {
+            "code_digest": "6c30792f6b9fe749e9c88a4bf449de2d2c12276c9ab20831415059c11b3893a4",
+            "gap": "158269830867/281474976710656",
+            "limit": 211100890116752,
+            "objective": "2965306340696832383/562949953421312",
+            "percent": 1.0674772153540885e-05,
+            "relative": "316539661734/2965306024157170649"
+          },
+          "different_from_selected": 1755,
+          "flip": 0,
+          "score": {
+            "all": {
+              "accuracy": 0.8579331867508334,
+              "balanced": 0.8508568164155369,
+              "false_call": 3784,
+              "hit": 11014,
+              "miss": 2225,
+              "n": 42297,
+              "positive": 13239,
+              "precision": 0.7442897688876875,
+              "recall": 0.8319359468237782,
+              "skip": 25274
+            },
+            "digest": "7b2af1333ba3b7675e4c0b7047b52b452e0bfd861707ec6c0d9a820b4d1bc6fd",
+            "episodes": {
+              "missed_some": 1798,
+              "perfect": 1041,
+              "prefix_average": 3.6586527017376813,
+              "prefix_sum": 15370,
+              "total": 4201
+            },
+            "seen": {
+              "accuracy": 0.9028974158183242,
+              "balanced": 0.9062459169644385,
+              "false_call": 697,
+              "hit": 3275,
+              "miss": 295,
+              "n": 10216,
+              "positive": 3570,
+              "precision": 0.8245216515609265,
+              "recall": 0.9173669467787114,
+              "skip": 5949
+            },
+            "unseen": {
+              "accuracy": 0.8436146005423771,
+              "balanced": 0.8313271485897651,
+              "false_call": 3087,
+              "hit": 7739,
+              "miss": 1930,
+              "n": 32081,
+              "positive": 9669,
+              "precision": 0.7148531313504526,
+              "recall": 0.8003930085841349,
+              "skip": 19325
+            }
+          }
+        },
+        "picked": {
+          "claim": {
+            "code_digest": "a3933d08779fee8d25d4ae6831bf41f458844bd7c99e3c63179b84efb507fdce",
+            "gap": "1500214913431013009167/2251799813685248",
+            "limit": 187649552932624,
+            "objective": "3115119720487428505/562949953421312",
+            "percent": null,
+            "relative": null
+          },
+          "different_from_selected": 0,
+          "flip": 0,
+          "score": {
+            "all": {
+              "accuracy": 0.8614086105397546,
+              "balanced": 0.8557712278857743,
+              "false_call": 3753,
+              "hit": 11130,
+              "miss": 2109,
+              "n": 42297,
+              "positive": 13239,
+              "precision": 0.7478330981656924,
+              "recall": 0.8406979379107183,
+              "skip": 25305
+            },
+            "digest": "05838f63bf21d4a23647930dcafcb1226535306fc9ebb638ffb7a78d1b33237b",
+            "episodes": {
+              "missed_some": 1725,
+              "perfect": 1085,
+              "prefix_average": 3.7274458462270887,
+              "prefix_sum": 15659,
+              "total": 4201
+            },
+            "seen": {
+              "accuracy": 0.9025058731401723,
+              "balanced": 0.9064635664678149,
+              "false_call": 709,
+              "hit": 3283,
+              "miss": 287,
+              "n": 10216,
+              "positive": 3570,
+              "precision": 0.8223947895791583,
+              "recall": 0.9196078431372549,
+              "skip": 5937
+            },
+            "unseen": {
+              "accuracy": 0.8483214363642031,
+              "balanced": 0.8378713149307766,
+              "false_call": 3044,
+              "hit": 7847,
+              "miss": 1822,
+              "n": 32081,
+              "positive": 9669,
+              "precision": 0.7205031677531907,
+              "recall": 0.8115627262384941,
+              "skip": 19368
+            }
+          }
+        }
+      },
+      "parameters": 32769,
+      "readout": {
+        "all": {
+          "accuracy": 0.8614086105397546,
+          "balanced": 0.8557712278857743,
+          "false_call": 3753,
+          "hit": 11130,
+          "miss": 2109,
+          "n": 42297,
+          "positive": 13239,
+          "precision": 0.7478330981656924,
+          "recall": 0.8406979379107183,
+          "skip": 25305
+        },
+        "digest": "05838f63bf21d4a23647930dcafcb1226535306fc9ebb638ffb7a78d1b33237b",
+        "episodes": {
+          "missed_some": 1725,
+          "perfect": 1085,
+          "prefix_average": 3.7274458462270887,
+          "prefix_sum": 15659,
+          "total": 4201
+        },
+        "seen": {
+          "accuracy": 0.9025058731401723,
+          "balanced": 0.9064635664678149,
+          "false_call": 709,
+          "hit": 3283,
+          "miss": 287,
+          "n": 10216,
+          "positive": 3570,
+          "precision": 0.8223947895791583,
+          "recall": 0.9196078431372549,
+          "skip": 5937
+        },
+        "unseen": {
+          "accuracy": 0.8483214363642031,
+          "balanced": 0.8378713149307766,
+          "false_call": 3044,
+          "hit": 7847,
+          "miss": 1822,
+          "n": 32081,
+          "positive": 9669,
+          "precision": 0.7205031677531907,
+          "recall": 0.8115627262384941,
+          "skip": 19368
+        }
+      }
+    }
+  },
+  "ns": {
+    "adam": [
+      6095777,
+      6095666
+    ],
+    "bp": [
+      195897458,
+      195902656
+    ],
+    "diagonal": [
+      2760211,
+      2762296
+    ],
+    "global_mean": [
+      2894720,
+      2894536
+    ],
+    "logistic512": [
+      4149175,
+      4148212
+    ],
+    "logistic60": [
+      8516884,
+      8517757
+    ],
+    "service_mean": [
+      7557969,
+      7557775
+    ]
+  },
+  "paired": {
+    "adam": {
+      "delta": 0.0009640540605498904,
+      "draws": 2000,
+      "lower": -0.000912771719760254,
+      "seed": 52828,
+      "upper": 0.0029085507152214717
+    },
+    "bp": {
+      "delta": -0.024136377611639448,
+      "draws": 2000,
+      "lower": -0.02670919455691696,
+      "seed": 52828,
+      "upper": -0.021414705823636762
+    },
+    "diagonal": {
+      "delta": -0.0003017944981599241,
+      "draws": 2000,
+      "lower": -0.0019634432967927354,
+      "seed": 52828,
+      "upper": 0.0013379411549855464
+    },
+    "logistic512": {
+      "delta": -0.024148835407784452,
+      "draws": 2000,
+      "lower": -0.026728487183783865,
+      "seed": 52828,
+      "upper": -0.021553040936855047
+    },
+    "logistic60": {
+      "delta": -0.023768960356321478,
+      "draws": 2000,
+      "lower": -0.0265910076658593,
+      "seed": 52828,
+      "upper": -0.02108580262830289
+    },
+    "service_mean": {
+      "delta": -0.004007901120331447,
+      "draws": 2000,
+      "lower": -0.006233141929547987,
+      "seed": 52828,
+      "upper": -0.0018168099267250255
+    }
+  }
+}
