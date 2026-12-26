@@ -958,3 +958,12 @@ if __name__ == "__main__":
     except BaseException as exc:
         late = {"type": type(exc).__name__, "message": str(exc)}
         failure = {"passed": False, "output_root_preserved": OUTPUT_CREATED,
+            "first_error": (LAST_RESULT or {}).get("first_error") or late, "late_error": late}
+        if OUTPUT_CREATED:
+            try:
+                put("FINALIZATION_FAILED.json", failure)
+            except BaseException:
+                pass
+        print(json.dumps(failure, sort_keys=True), flush=True)
+        code = 1
+    raise SystemExit(code)
