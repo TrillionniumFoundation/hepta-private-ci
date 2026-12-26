@@ -2,8 +2,7 @@ use std::error::Error;
 use std::fmt;
 
 #[cfg(feature = "hia-native")]
-#[path = "hia_native_frame.rs"]
-mod native;
+use crate::hia_native_frame as native;
 
 #[cfg(feature = "hia-native")]
 #[path = "hia_native_digest.rs"]
@@ -14,10 +13,12 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 use crate::MAX_WIRE_PAYLOAD_BYTES;
+use crate::frame::FrameHeader;
 
 const MAGIC: [u8; 4] = *b"HPTA";
 pub const WIRE_V2_VERSION: u16 = 2;
 const HEADER_FIXED_BYTES: usize = 4 + 2 + 2 + 2 + 8 + 32 + 4;
+#[cfg(any(not(feature = "hia-native"), test))]
 const MAX_ID_BYTES: usize = 128;
 #[cfg(any(not(feature = "hia-native"), test))]
 const FRAME_DIGEST_DOMAIN: &[u8] = b"HPTA-WIRE-V2\0";
@@ -128,14 +129,6 @@ impl WireEnvelopeV2 {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-struct FrameHeader {
-    schema_end: usize,
-    producer_end: usize,
-    payload_end: usize,
-    generation: Generation,
-}
-
 fn frame_header(encoded: &[u8]) -> Result<FrameHeader, WireV2Error> {
     #[cfg(feature = "hia-native")]
     {
@@ -148,7 +141,7 @@ fn frame_header(encoded: &[u8]) -> Result<FrameHeader, WireV2Error> {
 }
 
 #[cfg(any(not(feature = "hia-native"), test))]
-fn reference_frame_header(encoded: &[u8]) -> Result<FrameHeader, WireV2Error> {
+pub(crate) fn reference_frame_header(encoded: &[u8]) -> Result<FrameHeader, WireV2Error> {
     if encoded.len() < HEADER_FIXED_BYTES {
         return Err(WireV2Error::Truncated);
     }
@@ -258,6 +251,7 @@ fn validate_payload_length(length: usize) -> Result<(), WireV2Error> {
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u16(bytes: &[u8], start: usize) -> Result<u16, WireV2Error> {
     let end = start.checked_add(2).ok_or(WireV2Error::Truncated)?;
     let raw: [u8; 2] = bytes
@@ -268,6 +262,7 @@ fn read_u16(bytes: &[u8], start: usize) -> Result<u16, WireV2Error> {
     Ok(u16::from_be_bytes(raw))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u32(bytes: &[u8], start: usize) -> Result<u32, WireV2Error> {
     let end = start.checked_add(4).ok_or(WireV2Error::Truncated)?;
     let raw: [u8; 4] = bytes
@@ -278,6 +273,7 @@ fn read_u32(bytes: &[u8], start: usize) -> Result<u32, WireV2Error> {
     Ok(u32::from_be_bytes(raw))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn read_u64(bytes: &[u8], start: usize) -> Result<u64, WireV2Error> {
     let end = start.checked_add(8).ok_or(WireV2Error::Truncated)?;
     let raw: [u8; 8] = bytes

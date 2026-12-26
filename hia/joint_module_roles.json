@@ -704,7 +704,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "EnvelopeV2::decode header and exact frame boundaries before existing identity and digest validation",
+      "production_entry": "WireEnvelope::decode, WireEnvelopeV2::decode and StreamingDecoder/read_frame fixed-header admission before body allocation, identity and digest validation",
       "consumer_packages": [
         {
           "package": "codex-hepta-wire",

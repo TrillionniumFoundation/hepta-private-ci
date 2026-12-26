@@ -29,7 +29,9 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-wire/src/envelope_tests.rs",
-        "codex-rs/hepta-wire/src/boundary_tests.rs"
+        "codex-rs/hepta-wire/src/boundary_tests.rs",
+        "codex-rs/hepta-wire/src/hia_native_header_profile_tests.rs",
+        "hia/tests/test_wire_frame_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "wire_v1",
@@ -46,7 +48,9 @@
         "codex-rs/hepta-wire/src/envelope_v2_tests.rs",
         "codex-rs/hepta-native-gateway/src/lib.rs",
         "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-        "codex-rs/hepta-codex-adapter/src/wire_tests.rs"
+        "codex-rs/hepta-codex-adapter/src/wire_tests.rs",
+        "codex-rs/hepta-wire/src/hia_native_frame_tests.rs",
+        "hia/tests/test_wire_frame_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "wire_v2",
@@ -99,7 +103,9 @@
       "tests": [
         "codex-rs/hepta-wire/src/stream_tests.rs",
         "codex-rs/hepta-wire/src/property_tests.rs",
-        "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs"
+        "codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs",
+        "codex-rs/hepta-wire/src/hia_native_header_profile_tests.rs",
+        "hia/tests/test_wire_frame_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "stream_decode",

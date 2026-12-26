@@ -1,6 +1,6 @@
-use super::super::WireEnvelopeV2;
-use super::super::reference_frame_header;
 use super::*;
+use crate::WireEnvelopeV2;
+use crate::envelope_v2::reference_frame_header;
 use codex_hepta_types::StableId;
 
 fn valid_frame() -> Vec<u8> {

@@ -31,6 +31,7 @@ bind them to native source.
 | Multi-version frame dispatch | implemented | `src/frame.rs` |
 | Schema admission + typed payload codec boundary | implemented framework | `src/schema.rs`; registered port adapters additionally pin producer identity |
 | Bounded incremental stream decoder | implemented | `src/stream.rs` |
+| HIA V1/V2 and stream header admission | implemented source behind `hia-native`; qualification is candidate-specific | `hia/wire_frame.hepta`, `src/hia_native_frame.rs` |
 | Property tests + fuzz target | implemented source evidence | `src/property_tests.rs`, `fuzz/fuzz_targets/decode_frames.rs` |
 | Rust↔Python raw binary session | implemented qualification source | `hepta-shadow-qualification/tests/cross_runtime_wire_session.rs` |
 | Read-only runtime/gateway caller | source-composed | explicit V2 `Accept` on existing runtime status route |
@@ -62,6 +63,15 @@ Existing declared roots at this exact source snapshot:
 Source implementation evidence roots:
 
 - `codex-rs/hepta-wire`
+- `hia/wire_negotiation.hepta`
+- `codex-rs/utils/hia-native/src/wire.rs`
+- `hia/wire_frame.hepta`
+- `codex-rs/utils/hia-native/src/frame.rs`
+- `hia/wire_frame.buffer_contract.json`
+- `hia/tests/test_wire_frame_abi.py`
+- `hia/tests/wire_frame_oracle.py`
+- `hia/wire_digest.hepta`
+- `codex-rs/utils/hia-native/src/digest.rs`
 
 Declared roots not yet present:
 
@@ -71,7 +81,7 @@ None.
 
 ### Native source and scope
 
-The frozen V1 source remains [codex-rs/hepta-wire/src/envelope.rs](../../../codex-rs/hepta-wire/src/envelope.rs). Current versioned source additionally includes `envelope_v2.rs`, `version.rs`, `frame.rs`, `schema.rs` and `stream.rs`; public exports are collected in `src/lib.rs`. A named read-only caller is source-composed through `hepta-runtime` and `hepta-native-gateway`; registered `context.compiler` and `runtime.codex` adapters enforce schema plus canonical producer admission before domain decode, while production activation and acceptance remain separate gates. Read [CURRENT_IMPLEMENTATION.md](../../lane-a-foundation/platform.wire/CURRENT_IMPLEMENTATION.md) and the [current native implementation](../../../qualification/module-execution-dossiers/detail/platform.wire.md#8-current-native-implementation) alongside the target requirements in this guide.
+The frozen V1 protocol is implemented in [codex-rs/hepta-wire/src/envelope.rs](../../../codex-rs/hepta-wire/src/envelope.rs). Current versioned source additionally includes `envelope_v2.rs`, `version.rs`, `frame.rs`, `schema.rs` and `stream.rs`; public exports are collected in `src/lib.rs`. A named read-only caller is source-composed through `hepta-runtime` and `hepta-native-gateway`; registered `context.compiler` and `runtime.codex` adapters enforce schema plus canonical producer admission before domain decode, while production activation and acceptance remain separate gates. Read [CURRENT_IMPLEMENTATION.md](../../lane-a-foundation/platform.wire/CURRENT_IMPLEMENTATION.md) and the [current native implementation](../../../qualification/module-execution-dossiers/detail/platform.wire.md#8-current-native-implementation) alongside the target requirements in this guide.
 
 ## 3. Boundary, responsibilities and non-goals
 
@@ -101,6 +111,46 @@ The bounded components are:
 - `version negotiation`
 - `bounded decoder`
 - `transport-neutral error mapping`
+
+### HIA header admission
+
+With `hia-native`, `WireEnvelope::decode`, `WireEnvelopeV2::decode` and
+the stream header inspector call `hia/wire_frame.hepta` through
+`codex-rs/utils/hia-native/src/frame.rs` and the shared
+`codex-rs/hepta-wire/src/hia_native_frame.rs` boundary.
+
+| Request profile | Accepted wire version | Header result |
+|---|---|---|
+| `1` | V2 | Offsets and generation; the complete frame length must match |
+| `2` | V1 | Offsets and generation; the complete frame length must match |
+| `3` | V1 or V2 | Required frame length, before body bytes arrive or are allocated |
+
+The request contains two little-endian `u64` words followed by at most the
+original 54 header bytes. Its maximum size is 70 bytes. The reply retains
+protocol `1` and contains eight little-endian `u64` words in exactly 64 bytes.
+The native routine preserves the protocol's rejection order for truncation,
+magic, version, identity lengths, generation, payload length and complete-frame
+length. Profile `3` accepts an admitted header without requiring its body.
+
+The Rust boundary verifies reply extent, protocol, reserved words, admitted
+offsets and metadata against the original input before exposing slices or
+allowing a body allocation. A failed native invocation or an invalid reply
+returns `NativeBoundary`. The feature has no runtime fallback to the reference
+header decision. Reference header functions remain available in default builds
+and in tests.
+
+Envelope consumers retain body slicing, canonical identity construction, digest
+comparison and payload ownership. `StreamingDecoder` retains bounded buffering,
+and `read_frame` owns I/O and allocates only after header admission. These host
+responsibilities remain part of the migration inventory.
+
+The exact binary contract, frozen Rust source identities and source fixtures
+are recorded in
+[`wire_frame.buffer_contract.json`](../../../hia/wire_frame.buffer_contract.json).
+`hia/tests/wire_frame_oracle.py` builds the frozen V1/V2 and stream implementations
+for differential execution; the ABI gate also retains the original capacity,
+refusal and memory-boundary checks. Source presence and a successful single
+module compile do not grant complete native-build or product qualification.
 
 Ingress validates identity, version, size, scope and revision before domain logic. The deterministic core receives typed values and is testable without network, filesystem or process-global state unless the module owns that boundary. State-bearing components use one transaction boundary per logical mutation. Publication occurs only after invariants and lineage checks pass.
 
@@ -191,11 +241,13 @@ Current focused test sources (source references, not pass receipts):
 - `codex-rs/hepta-wire/src/schema_tests.rs`: registration, missing/unknown critical field rejection.
 - `codex-rs/hepta-wire/src/stream_tests.rs`: incremental completion and pre-body allocation bounds.
 - `codex-rs/hepta-wire/src/property_tests.rs` and `codex-rs/hepta-wire/fuzz/fuzz_targets/decode_frames.rs`: property/fuzz surfaces.
+- `codex-rs/hepta-wire/src/hia_native_frame_tests.rs` and `hia_native_header_profile_tests.rs`: native V2 boundary, V1/stream parity, partial headers and invalid-reply rejection.
+- `hia/tests/test_wire_frame_abi.py`: complete native ABI differential corpus against the pinned Rust implementations for all three profiles.
 - `codex-rs/hepta-shadow-qualification/tests/cross_runtime_wire_session.rs`: raw-binary Rust↔Python negotiation and typed V2 load.
 - `codex-rs/hepta-native-gateway/src/lib.rs`: explicit content-negotiated read-only product callsite tests.
 - `codex-rs/hepta-context-compiler/src/wire_tests.rs` and `codex-rs/hepta-codex-adapter/src/wire_tests.rs`: strict schema, payload and wrong-producer rejection at registered product ports.
 
-In `codex-rs`, run `just test -p codex-hepta-wire`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/platform.wire.md) separately labels target acceptance designs.
+In `codex-rs`, run `just test -p codex-hepta-wire` for the default consumer and `just test -p codex-hepta-wire --features hia-native` with the registered current native build for the native consumer. These commands are test invocations, not stored results. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/platform.wire.md) separately labels target acceptance designs.
 
 [Shared verification and qualification requirements](../README.md#shared-verification-and-qualification) retain the source/merge, failure, compilation and independent-evidence obligations.
 
