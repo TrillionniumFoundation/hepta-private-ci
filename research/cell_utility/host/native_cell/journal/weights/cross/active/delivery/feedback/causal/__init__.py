@@ -1,0 +1,1 @@
+"""Independent local receipt-only learning with finite scheduling and withdrawal."""
