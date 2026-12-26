@@ -1,0 +1,844 @@
+{
+  "augmentation_parameters": 792,
+  "calls": {
+    "initial_forward": 54,
+    "initial_pullback": 6,
+    "input_forward": 5,
+    "input_pullback": 1,
+    "physical_pullback": 2,
+    "physical_rollout16": 10
+  },
+  "checks": {
+    "endpoint_0": [
+      {
+        "analytic": 0.8176225699781094,
+        "base": -1.5675742336520062,
+        "changed": -1.567572598408955,
+        "error": 1.0443830513739982e-06,
+        "h": 2e-06,
+        "one_sided": 0.8176215255950581,
+        "tolerance": 2.6352451399562194e-05
+      },
+      {
+        "analytic": 0.8176225699781094,
+        "base": -1.5675742336520062,
+        "changed": -1.56757341602996,
+        "error": 5.236884528247998e-07,
+        "h": 1e-06,
+        "one_sided": 0.8176220462896566,
+        "tolerance": 2.6352451399562194e-05
+      }
+    ],
+    "endpoint_1": [
+      {
+        "analytic": -1.4469548455407673,
+        "base": 0.11282509969399565,
+        "changed": 0.11282220578521981,
+        "error": 4.576226804164918e-07,
+        "h": 2e-06,
+        "one_sided": -1.4469543879180868,
+        "tolerance": 3.8939096910815345e-05
+      },
+      {
+        "analytic": -1.4469548455407673,
+        "base": 0.11282509969399565,
+        "changed": 0.11282365273937885,
+        "error": 2.2873632610220795e-07,
+        "h": 1e-06,
+        "one_sided": -1.4469546168044412,
+        "tolerance": 3.8939096910815345e-05
+      }
+    ],
+    "fixed_missing_exact_rank": [
+      {
+        "expected_strict_positive": true,
+        "label": "anchor_rank",
+        "result": {
+          "bit_limit": 16384,
+          "domain": "four nonzero-radius embedding spheres; missing fixed",
+          "dyadic_denominator_exponents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure_interpretation": "nonpositive minor fails this declared margin; no global profile verdict",
+          "integer_gram": [
+            [
+              "392",
+              "120",
+              "392",
+              "120"
+            ],
+            [
+              "120",
+              "392",
+              "120",
+              "392"
+            ],
+            [
+              "392",
+              "120",
+              "392",
+              "120"
+            ],
+            [
+              "120",
+              "392",
+              "120",
+              "392"
+            ]
+          ],
+          "integer_margin_matrix": [
+            [
+              "2680",
+              "-120",
+              "-392",
+              "-120"
+            ],
+            [
+              "-120",
+              "2680",
+              "-120",
+              "-392"
+            ],
+            [
+              "-392",
+              "-120",
+              "2680",
+              "-120"
+            ],
+            [
+              "-120",
+              "-392",
+              "-120",
+              "2680"
+            ]
+          ],
+          "integer_operations": 38679,
+          "leading_principal_minors": [
+            "2680",
+            "7168000",
+            "18748538880",
+            "48859547959296"
+          ],
+          "local_rank392_proved": true,
+          "margin": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "natural_rows": [
+            0,
+            391
+          ],
+          "norm_numerators": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "operation_limit": 120000,
+          "peak_integer_bits": 69,
+          "positive_definite": true,
+          "quality_or_encoder_controllability_claim": false,
+          "resource_refusal_is_not_rank_verdict": true,
+          "schema": "hepta.walsh.fixed-missing.exact-rank.v1"
+        }
+      },
+      {
+        "expected_strict_positive": true,
+        "label": "anchor_margin_half",
+        "result": {
+          "bit_limit": 16384,
+          "domain": "four nonzero-radius embedding spheres; missing fixed",
+          "dyadic_denominator_exponents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure_interpretation": "nonpositive minor fails this declared margin; no global profile verdict",
+          "integer_gram": [
+            [
+              "392",
+              "120",
+              "392",
+              "120"
+            ],
+            [
+              "120",
+              "392",
+              "120",
+              "392"
+            ],
+            [
+              "392",
+              "120",
+              "392",
+              "120"
+            ],
+            [
+              "120",
+              "392",
+              "120",
+              "392"
+            ]
+          ],
+          "integer_margin_matrix": [
+            [
+              "2288",
+              "-240",
+              "-784",
+              "-240"
+            ],
+            [
+              "-240",
+              "2288",
+              "-240",
+              "-784"
+            ],
+            [
+              "-784",
+              "-240",
+              "2288",
+              "-240"
+            ],
+            [
+              "-240",
+              "-784",
+              "-240",
+              "2288"
+            ]
+          ],
+          "integer_operations": 38679,
+          "leading_principal_minors": [
+            "2288",
+            "5177344",
+            "10217324544",
+            "19172734009344"
+          ],
+          "local_rank392_proved": true,
+          "margin": {
+            "denominator": 2,
+            "numerator": 1
+          },
+          "natural_rows": [
+            0,
+            391
+          ],
+          "norm_numerators": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "operation_limit": 120000,
+          "peak_integer_bits": 67,
+          "positive_definite": true,
+          "quality_or_encoder_controllability_claim": false,
+          "resource_refusal_is_not_rank_verdict": true,
+          "schema": "hepta.walsh.fixed-missing.exact-rank.v1"
+        }
+      },
+      {
+        "expected_strict_positive": false,
+        "label": "anchor_strict_margin_two_thirds",
+        "result": {
+          "bit_limit": 16384,
+          "domain": "four nonzero-radius embedding spheres; missing fixed",
+          "dyadic_denominator_exponents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "failure_interpretation": "nonpositive minor fails this declared margin; no global profile verdict",
+          "integer_gram": [
+            [
+              "392",
+              "120",
+              "392",
+              "120"
+            ],
+            [
+              "120",
+              "392",
+              "120",
+              "392"
+            ],
+            [
+              "392",
+              "120",
+              "392",
+              "120"
+            ],
+            [
+              "120",
+              "392",
+              "120",
+              "392"
+            ]
+          ],
+          "integer_margin_matrix": [
+            [
+              "1896",
+              "-360",
+              "-1176",
+              "-360"
+            ],
+            [
+              "-360",
+              "1896",
+              "-360",
+              "-1176"
+            ],
+            [
+              "-1176",
+              "-360",
+              "1896",
+              "-360"
+            ],
+            [
+              "-360",
+              "-1176",
+              "-360",
+              "1896"
+            ]
+          ],
+          "integer_operations": 38679,
+          "leading_principal_minors": [
+            "1896",
+            "3465216",
+            "3397386240",
+            "0"
+          ],
+          "local_rank392_proved": false,
+          "margin": {
+            "denominator": 3,
+            "numerator": 2
+          },
+          "natural_rows": [
+            0,
+            391
+          ],
+          "norm_numerators": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "operation_limit": 120000,
+          "peak_integer_bits": 64,
+          "positive_definite": false,
+          "quality_or_encoder_controllability_claim": false,
+          "resource_refusal_is_not_rank_verdict": true,
+          "schema": "hepta.walsh.fixed-missing.exact-rank.v1"
+        }
+      },
+      {
+        "expected_strict_positive": false,
+        "label": "actual_word_counterexample",
+        "result": {
+          "bit_limit": 16384,
+          "domain": "four nonzero-radius embedding spheres; missing fixed",
+          "dyadic_denominator_exponents": [
+            57,
+            57,
+            57,
+            57
+          ],
+          "failure_interpretation": "nonpositive minor fails this declared margin; no global profile verdict",
+          "integer_gram": [
+            [
+              "17723039943798883200130688874279403520",
+              "14178431955039106560104551099423522816",
+              "17723039943798883200130688874279403520",
+              "14178431955039106560104551099423522816"
+            ],
+            [
+              "14178431955039106560104551099423522816",
+              "17723039943798883200130688874279403520",
+              "14178431955039106560104551099423522816",
+              "17723039943798883200130688874279403520"
+            ],
+            [
+              "17723039943798883200130688874279403520",
+              "14178431955039106560104551099423522816",
+              "17723039943798883200130688874279403520",
+              "14178431955039106560104551099423522816"
+            ],
+            [
+              "14178431955039106560104551099423522816",
+              "17723039943798883200130688874279403520",
+              "14178431955039106560104551099423522816",
+              "17723039943798883200130688874279403520"
+            ]
+          ],
+          "integer_margin_matrix": [
+            [
+              "46079903853877096320339791073126449152",
+              "-14178431955039106560104551099423522816",
+              "-17723039943798883200130688874279403520",
+              "-14178431955039106560104551099423522816"
+            ],
+            [
+              "-14178431955039106560104551099423522816",
+              "46079903853877096320339791073126449152",
+              "-14178431955039106560104551099423522816",
+              "-17723039943798883200130688874279403520"
+            ],
+            [
+              "-17723039943798883200130688874279403520",
+              "-14178431955039106560104551099423522816",
+              "46079903853877096320339791073126449152",
+              "-14178431955039106560104551099423522816"
+            ],
+            [
+              "-14178431955039106560104551099423522816",
+              "-17723039943798883200130688874279403520",
+              "-14178431955039106560104551099423522816",
+              "46079903853877096320339791073126449152"
+            ]
+          ],
+          "integer_operations": 38679,
+          "leading_principal_minors": [
+            "46079903853877096320339791073126449152",
+            "1922329606478883212404050099613665612656850096763927851922183908436368949248",
+            "57717782514249773230078222897427202243545687968917126193291793670326667507558541954256377314065387487005239148544",
+            "0"
+          ],
+          "local_rank392_proved": false,
+          "margin": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "natural_rows": [
+            0,
+            391
+          ],
+          "norm_numerators": [
+            "20769187434139316250153151024546176",
+            "20769187434139316250153151024546176",
+            "20769187434139316250153151024546176",
+            "20769187434139316250153151024546176"
+          ],
+          "operation_limit": 120000,
+          "peak_integer_bits": 750,
+          "positive_definite": false,
+          "quality_or_encoder_controllability_claim": false,
+          "resource_refusal_is_not_rank_verdict": true,
+          "schema": "hepta.walsh.fixed-missing.exact-rank.v1"
+        }
+      },
+      {
+        "expected_strict_positive": true,
+        "label": "synthetic_input_margin_quarter",
+        "result": {
+          "bit_limit": 16384,
+          "domain": "four nonzero-radius embedding spheres; missing fixed",
+          "dyadic_denominator_exponents": [
+            72,
+            69,
+            67,
+            67
+          ],
+          "failure_interpretation": "nonpositive minor fails this declared margin; no global profile verdict",
+          "integer_gram": [
+            [
+              "8626969032624686346798214496117493384667534536",
+              "11219736003306652393373078927000156580085760",
+              "-8164219424695970198297380821505324621649984",
+              "-3082121519681585434518352126760247874393984"
+            ],
+            [
+              "11219736003306652393373078927000156580085760",
+              "134281880162369842430010671132040629678470344",
+              "418311024150881709995609329471017580937048",
+              "-1496043938539266603372551494146203616539008"
+            ],
+            [
+              "-8164219424695970198297380821505324621649984",
+              "418311024150881709995609329471017580937048",
+              "7930822554330076569106789519738551905936264",
+              "-371830286472086145691146286009239406916992"
+            ],
+            [
+              "-3082121519681585434518352126760247874393984",
+              "-1496043938539266603372551494146203616539008",
+              "-371830286472086145691146286009239406916992",
+              "9002970323531558933183933005232336144571400"
+            ]
+          ],
+          "integer_margin_matrix": [
+            [
+              "171015791619159517811882036720195016419269439712",
+              "-44878944013226609573492315708000626320343040",
+              "32656877698783880793189523286021298486599936",
+              "12328486078726341738073408507040991497575936"
+            ],
+            [
+              "-44878944013226609573492315708000626320343040",
+              "2674179787938930579843510371731525005301117152",
+              "-1673244096603526839982437317884070323748192",
+              "5984175754157066413490205976584814466156032"
+            ],
+            [
+              "32656877698783880793189523286021298486599936",
+              "-1673244096603526839982437317884070323748192",
+              "168983416569455307014675947588518132203116000",
+              "1487321145888344582764585144036957627667968"
+            ],
+            [
+              "12328486078726341738073408507040991497575936",
+              "5984175754157066413490205976584814466156032",
+              "1487321145888344582764585144036957627667968",
+              "164694825492649377825391920549648087722324960"
+            ]
+          ],
+          "integer_operations": 38679,
+          "leading_principal_minors": [
+            "171015791619159517811882036720195016419269439712",
+            "457324959246716598520034906344403775912898725024919150076127869002579483140619544423436698624",
+            "77277008262925049167638240823556466478021003965146756629947446376026248092333935648158104572961955641655490598043189225476328534455091200",
+            "12725005229432021104195308321694414988092122317871878632586771254923757639336633902194918065115366401236312021342309571653979847096706460928219992937762441797611831251536615963623424"
+          ],
+          "local_rank392_proved": true,
+          "margin": {
+            "denominator": 4,
+            "numerator": 1
+          },
+          "natural_rows": [
+            0,
+            391
+          ],
+          "norm_numerators": [
+            "22300745198530627517260730762224933806200041",
+            "348449143727041010152295253500400121963433",
+            "21778071482940062206065875180932328540241",
+            "21778071482940062235039892857050502636785"
+          ],
+          "operation_limit": 120000,
+          "peak_integer_bits": 910,
+          "positive_definite": true,
+          "quality_or_encoder_controllability_claim": false,
+          "resource_refusal_is_not_rank_verdict": true,
+          "schema": "hepta.walsh.fixed-missing.exact-rank.v1"
+        }
+      }
+    ],
+    "input_bridge_physical16_joint": [
+      {
+        "absolute_error": 1.2376111246936716e-10,
+        "analytic": 0.08057097385275147,
+        "central": 0.08057097397651258,
+        "h": 0.0001,
+        "minus": -0.2606463773737965,
+        "plus": -0.2606302631790012,
+        "tolerance": 1.6164194770550295e-06
+      },
+      {
+        "absolute_error": 2.7726820839291122e-11,
+        "analytic": 0.08057097385275147,
+        "central": 0.08057097388047829,
+        "h": 5e-05,
+        "minus": -0.26064234865754876,
+        "plus": -0.2606342915601607,
+        "tolerance": 1.6164194770550295e-06
+      }
+    ],
+    "lambda_boundary_term": {
+      "correct": [
+        -0.9109563083110375,
+        -0.24147250391508002,
+        0.5181723306069336,
+        0.7923223871143426,
+        -0.5079690005494387,
+        0.4245087986008358,
+        0.5776265995962788,
+        0.29202206939022823
+      ],
+      "omitted_term_max": 1.0961181147677335,
+      "wrong_without_boundary": [
+        0.18516180645669605,
+        -0.1522168849429362,
+        0.4586979188608314,
+        0.7911083682219155,
+        -0.5036940151861963,
+        0.43693767220271623,
+        0.4481957211933319,
+        0.5474436831502921
+      ]
+    },
+    "legacy_exact": {
+      "new3_blocks_and_direct_inputs_zero": true,
+      "old3_cotangent_words_equal": true,
+      "state_words_equal": true
+    },
+    "local_adapter": [
+      {
+        "absolute_error": 1.7892731740687395e-10,
+        "analytic": -0.07961679573638514,
+        "central": -0.07961679555745782,
+        "h": 0.0001,
+        "minus": -0.9156265389221554,
+        "plus": -0.9156424622812669,
+        "tolerance": 1.597335914727703e-06
+      },
+      {
+        "absolute_error": 5.569256167348158e-11,
+        "analytic": -0.07961679573638514,
+        "central": -0.07961679568069258,
+        "h": 5e-05,
+        "minus": -0.915630520317068,
+        "plus": -0.9156384819966361,
+        "tolerance": 1.597335914727703e-06
+      }
+    ],
+    "local_bias": [
+      {
+        "absolute_error": 5.8594379348519965e-12,
+        "analytic": 0.0346004095244964,
+        "central": 0.034600409518636965,
+        "h": 0.0001,
+        "minus": -0.9156379613744128,
+        "plus": -0.915631041292509,
+        "tolerance": 6.970081904899281e-07
+      },
+      {
+        "absolute_error": 1.1904130459150508e-11,
+        "analytic": 0.0346004095244964,
+        "central": 0.034600409536400534,
+        "h": 5e-05,
+        "minus": -0.9156362313602656,
+        "plus": -0.915632771319312,
+        "tolerance": 6.970081904899281e-07
+      }
+    ],
+    "local_body": [
+      {
+        "absolute_error": 6.194356139133106e-11,
+        "analytic": -0.24503497990412826,
+        "central": -0.2450349798421847,
+        "h": 0.0001,
+        "minus": -0.915609997689931,
+        "plus": -0.9156590046858994,
+        "tolerance": 4.905699598082565e-06
+      },
+      {
+        "absolute_error": 1.3093748307824171e-11,
+        "analytic": -0.24503497990412826,
+        "central": -0.2450349798910345,
+        "h": 5e-05,
+        "minus": -0.9156222495544086,
+        "plus": -0.9156467530523977,
+        "tolerance": 4.905699598082565e-06
+      }
+    ],
+    "local_embedding": [
+      {
+        "absolute_error": 1.0192749422266445e-12,
+        "analytic": 0.008074744174504288,
+        "central": 0.008074744175523563,
+        "h": 0.0001,
+        "minus": -0.9156353088166679,
+        "plus": -0.9156336938678328,
+        "tolerance": 1.6649488349008578e-07
+      },
+      {
+        "absolute_error": 5.460167040727271e-12,
+        "analytic": 0.008074744174504288,
+        "central": 0.008074744179964455,
+        "h": 5e-05,
+        "minus": -0.9156349050791963,
+        "plus": -0.9156340976047783,
+        "tolerance": 1.6649488349008578e-07
+      }
+    ],
+    "local_encoded": [
+      {
+        "absolute_error": 2.9625524256005065e-11,
+        "analytic": 0.2594897547194378,
+        "central": 0.2594897546898123,
+        "h": 0.0001,
+        "minus": -0.915660450252103,
+        "plus": -0.915608552301165,
+        "tolerance": 5.194795094388757e-06
+      },
+      {
+        "absolute_error": 1.3527290398940295e-11,
+        "analytic": 0.2594897547194378,
+        "central": 0.2594897547059105,
+        "h": 5e-05,
+        "minus": -0.9156474758133177,
+        "plus": -0.9156215268378471,
+        "tolerance": 5.194795094388757e-06
+      }
+    ],
+    "local_gain": [
+      {
+        "absolute_error": 3.8202861013525435e-12,
+        "analytic": -0.00232152250374428,
+        "central": -0.0023215225075645662,
+        "h": 0.0001,
+        "minus": -0.9156342691896666,
+        "plus": -0.9156347334941681,
+        "tolerance": 5.14304500748856e-08
+      },
+      {
+        "absolute_error": 1.825318542147958e-11,
+        "analytic": -0.00232152250374428,
+        "central": -0.0023215225219974656,
+        "h": 5e-05,
+        "minus": -0.9156343852657767,
+        "plus": -0.9156346174180289,
+        "tolerance": 5.14304500748856e-08
+      }
+    ],
+    "local_joint": [
+      {
+        "absolute_error": 6.227602877828531e-10,
+        "analytic": 0.19324619548170285,
+        "central": 0.19324619485894257,
+        "h": 0.0001,
+        "minus": -0.9156538208517443,
+        "plus": -0.9156151716127725,
+        "tolerance": 3.869923909634058e-06
+      },
+      {
+        "absolute_error": 1.803364124697282e-10,
+        "analytic": 0.19324619548170285,
+        "central": 0.19324619530136644,
+        "h": 5e-05,
+        "minus": -0.9156441623742541,
+        "plus": -0.9156248377547239,
+        "tolerance": 3.869923909634058e-06
+      }
+    ],
+    "local_missing": [
+      {
+        "absolute_error": 5.202702851869745e-12,
+        "analytic": 0.008351869615135035,
+        "central": 0.008351869620337737,
+        "h": 0.0001,
+        "minus": -0.9156353365280093,
+        "plus": -0.9156336661540853,
+        "tolerance": 1.720373923027007e-07
+      },
+      {
+        "absolute_error": 6.3129258764949014e-12,
+        "analytic": 0.008351869615135035,
+        "central": 0.00835186962144796,
+        "h": 5e-05,
+        "minus": -0.9156349189351668,
+        "plus": -0.9156340837482047,
+        "tolerance": 1.720373923027007e-07
+      }
+    ],
+    "local_mix": [
+      {
+        "absolute_error": 4.9303838789427346e-11,
+        "analytic": 0.209702715592387,
+        "central": 0.20970271564169085,
+        "h": 0.0001,
+        "minus": -0.9156554717519297,
+        "plus": -0.9156135312088014,
+        "tolerance": 4.19905431184774e-06
+      },
+      {
+        "absolute_error": 2.0993151661485854e-11,
+        "analytic": 0.209702715592387,
+        "central": 0.20970271561338016,
+        "h": 5e-05,
+        "minus": -0.9156449865122965,
+        "plus": -0.9156240162407352,
+        "tolerance": 4.19905431184774e-06
+      }
+    ],
+    "mass": {
+      "error": 2.220446049250313e-16,
+      "free_logit_count": 48,
+      "minimum": 0.0028051067696369184,
+      "minimum_softmax": 0.018093695513766613,
+      "reference_logit_max_abs": 0.0,
+      "softmax_sum_error": 2.220446049250313e-16
+    },
+    "physical16_joint": [
+      {
+        "absolute_error": 8.437128773408631e-11,
+        "analytic": 0.08450155001588644,
+        "central": 0.08450155010025773,
+        "h": 0.0001,
+        "minus": -0.2575511228936154,
+        "plus": -0.2575342225835954,
+        "tolerance": 1.695031000317729e-06
+      },
+      {
+        "absolute_error": 2.4141688648171566e-11,
+        "analytic": 0.08450155001588644,
+        "central": 0.08450155004002813,
+        "h": 5e-05,
+        "minus": -0.25754689774885164,
+        "plus": -0.25753844759384764,
+        "tolerance": 1.695031000317729e-06
+      }
+    ],
+    "projection_exact_dyadic": {
+      "direct_forward_words_equal": true,
+      "direct_transpose_words_equal": true,
+      "inner_product_left": 2.1552791595458984,
+      "inner_product_right": 2.1552791595458984,
+      "integer_signed_sums_before_dyadic_scaling": true,
+      "natural_rows": [
+        0,
+        391
+      ]
+    },
+    "rank_construction": {
+      "analytic_local_rank_at_declared_anchor_lambda1": 392,
+      "boundary_diagonal": 0.1,
+      "cells": 8,
+      "mass_minor_dimension": 48,
+      "mass_minor_min_eigenvalue": 0.00041649312786336815,
+      "mass_minor_other_eigenvalue": 0.02040816326530612,
+      "scope": "Rank392 is conditional on the projection gate, nonzero gain and lambda1; no intermediate-lambda or task-performance claim"
+    }
+  },
+  "projection_add_sub_per_example": 7172,
+  "rows": 2,
+  "schema": "hepta.initial-law.walsh-numerical-qualification.v1",
+  "scope": {
+    "expanded21node_core_executed": false,
+    "extra_tariff_calibrated": false,
+    "mathematical_operator_qualification": true,
+    "native_C0_executed": false,
+    "new_bank_or_eval_reads": 0,
+    "new_encoder_forwards": 0,
+    "quality_advantage_claimed": false,
+    "real_natural_data": false,
+    "training_updates": 0
+  },
+  "seed": 20261226,
+  "source_manifest_sha256": "4ef3235b9b95ae93c5abbfec2f2749bb9bd7782cae548cb288a453731b765277",
+  "static_work": {
+    "extra_tariff_calibrated": false,
+    "fixed_projection_add_sub": 14344,
+    "fixed_projection_scale": 784,
+    "foundation_encoder_updated": false,
+    "initial_field_examples": 2,
+    "initial_field_parameters": 792,
+    "new_affine_additions": 784,
+    "new_affine_multiplications": 784,
+    "softmax_B3_old_raw_IO_and_memory_cost_included": false,
+    "transpose_add_sub_if_pulled_back": 9216,
+    "transpose_scale_if_pulled_back": 784,
+    "warm_initial_law": true
+  },
+  "status": "PASSED",
+  "wall_seconds": 7.7649098669644445,
+  "words": {
+    "arrays": 1178,
+    "bytes": 5515964,
+    "file": "NUMERICAL_WORDS.original.npz",
+    "sha256": "7feb6da80fb6c8a013c3eba32c601518152fc941793e97860819b360b59c53e2"
+  }
+}
