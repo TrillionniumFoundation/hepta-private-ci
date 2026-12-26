@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.root-reweight-radius.actual.v1",
+  "source_index": "0fac1ac899323ca0ad50756cedff5f4967e907b6",
+  "source_full_read": true,
+  "execution_count": 1,
+  "elapsed_wall_ms": 201,
+  "execution_environment": "functions JavaScript V8 isolate; no native H or external code execution",
+  "output": {
+    "bytes": 2734,
+    "sha256": "c7133e461ee9c750fc9dcb322a20732f11125b2f044be9dd5f1476b77db9f8fe"
+  },
+  "actual": {
+    "schema": "hepta.root-reweight-radius.tests.v1",
+    "passed": true,
+    "first_error": null,
+    "tests": [
+      {
+        "name": "radius01_uniform_already_failed",
+        "passed": true
+      },
+      {
+        "name": "radius02_closed_boundary_one_third",
+        "passed": true
+      },
+      {
+        "name": "radius03_strict_boundary_one_third",
+        "passed": true
+      },
+      {
+        "name": "radius04_only_uniform_epsilon_zero",
+        "passed": true
+      },
+      {
+        "name": "radius05_all_zero_strict_empty",
+        "passed": true
+      },
+      {
+        "name": "radius06_constant_negative_full_radius",
+        "passed": true
+      },
+      {
+        "name": "radius07_all_zero_nonstrict_full_radius",
+        "passed": true
+      },
+      {
+        "name": "radius08_zero_maximum_strict_open_at_one",
+        "passed": true
+      },
+      {
+        "name": "radius09_interval_uniform_unresolved",
+        "passed": true
+      },
+      {
+        "name": "radius10_interval_safe_possible_separated",
+        "passed": true
+      },
+      {
+        "name": "radius11_positive_margin_one_sixth",
+        "passed": true
+      },
+      {
+        "name": "radius12_hard_intersection_raw_units_and_two_candidates",
+        "passed": true
+      },
+      {
+        "name": "radius13_canonical_512_vertex_inversion",
+        "passed": true
+      },
+      {
+        "name": "radius14_reject_reversed_interval",
+        "passed": true
+      },
+      {
+        "name": "radius15_reject_negative_margin",
+        "passed": true
+      },
+      {
+        "name": "radius16_reject_identity_grid_or_arm_swap",
+        "passed": true
+      }
+    ],
+    "assertions": 156,
+    "expected_rejections": 5,
+    "candidate_data_used": false,
+    "model_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "expected_names": [
+      "radius01_uniform_already_failed",
+      "radius02_closed_boundary_one_third",
+      "radius03_strict_boundary_one_third",
+      "radius04_only_uniform_epsilon_zero",
+      "radius05_all_zero_strict_empty",
+      "radius06_constant_negative_full_radius",
+      "radius07_all_zero_nonstrict_full_radius",
+      "radius08_zero_maximum_strict_open_at_one",
+      "radius09_interval_uniform_unresolved",
+      "radius10_interval_safe_possible_separated",
+      "radius11_positive_margin_one_sixth",
+      "radius12_hard_intersection_raw_units_and_two_candidates",
+      "radius13_canonical_512_vertex_inversion",
+      "radius14_reject_reversed_interval",
+      "radius15_reject_negative_margin",
+      "radius16_reject_identity_grid_or_arm_swap"
+    ],
+    "core_work": {
+      "operations": 115092,
+      "gcd_steps": 92525,
+      "gates": 38,
+      "canonical_comparisons": 3
+    },
+    "reference_work": {
+      "rational_operations": 3837,
+      "gcd_steps": 6977,
+      "dot_products": 346
+    },
+    "expected_test_count": 16,
+    "expected_assertions": 156,
+    "expected_rejection_count": 5
+  }
+}
