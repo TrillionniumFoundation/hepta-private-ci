@@ -47,6 +47,7 @@ def run():
     y = torch.zeros(41, dtype=torch.float64, requires_grad=True)
     q = Q0 + DQ * torch.linspace(-1, 1, len(y), dtype=y.dtype)
     e, p, _, b = contract(y, q)
+    assert b.equal(boundary(q))
     de = torch.autograd.grad(e.sum(), y, retain_graph=True)[0]
     dp = torch.autograd.grad(p.sum(), y)[0]
     assert maximum(de) == 0 and maximum(dp + GAMMA * put_level(b)[0]) < 1e-12
