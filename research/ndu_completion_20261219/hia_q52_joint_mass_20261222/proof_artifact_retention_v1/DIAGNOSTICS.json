@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.ndu.hia-q52-retained-diagnostics.v1",
+  "independent_diagnostics_artifact_references": [],
+  "scope": "No JSON field named diagnostics and no independent diagnostics hia:// artifact was found in the complete three-root typed-reference closure. Original linker diagnostic streams are embedded in the original build and encoding evidence; retained validator outcomes are embedded in LOWERING_EVIDENCE.",
+  "embedded_linker_commands": [
+    {
+      "source": "original BUILD_RECEIPT.json",
+      "normal_ref": "1aa484805fa95b276aa2a3a3322f6c3b5644676f",
+      "path": "research/ndu_completion_20261219/hia_q52_joint_mass_20261222/actual_native_v1/BUILD_RECEIPT.json",
+      "commands": [
+        {
+          "argv": [
+            "/usr/bin/x86_64-linux-gnu-ld.bfd",
+            "--version"
+          ],
+          "process_guard": {
+            "capture_argv": [
+              "/home/qian/hepta-hia-release-321daf28-6d5c/venv/bin/python",
+              "-B",
+              "-E",
+              "-s",
+              "-m",
+              "hepta.hia_agent_exec",
+              "2362948",
+              "/usr/bin/x86_64-linux-gnu-ld.bfd",
+              "--version"
+            ],
+            "module": "hepta.hia_agent_exec",
+            "profile": "linux-pdeathsig-sigkill-exec-v1",
+            "role": "set parent-death SIGKILL then exec the recorded tool argv in the same PID",
+            "sha256": "05ff21ed82659d6830450e1d000dbbd7f72f5baf65b5d3b0725638fcb864b93b"
+          },
+          "returncode": 0,
+          "status": "completed",
