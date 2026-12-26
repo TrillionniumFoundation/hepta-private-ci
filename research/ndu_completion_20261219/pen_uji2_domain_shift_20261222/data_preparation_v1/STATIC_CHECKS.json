@@ -27,3 +27,118 @@
     },
     {
       "name": "acquisition_result_actual_pin",
+      "passed": true
+    },
+    {
+      "name": "actual_acquisition_identity_only",
+      "passed": true
+    },
+    {
+      "name": "original_PEN_receipt_whole_pin",
+      "passed": true
+    },
+    {
+      "name": "old_original_PEN_all_rows",
+      "passed": true
+    },
+    {
+      "name": "member_expansion_arithmetic",
+      "passed": true
+    },
+    {
+      "name": "one_transform_per_UJI_record_budget",
+      "passed": true
+    },
+    {
+      "name": "two_complete_input_passes",
+      "passed": true
+    },
+    {
+      "name": "output_per_file_caps_sum",
+      "passed": true
+    },
+    {
+      "name": "output_readback_inventory_bound",
+      "passed": true
+    },
+    {
+      "name": "ordinary_read_call_bound",
+      "passed": true
+    },
+    {
+      "name": "runtime_proc_cap",
+      "passed": true
+    },
+    {
+      "name": "raw_equality_bytes_bound",
+      "passed": true
+    },
+    {
+      "name": "only_two_source_additions",
+      "passed": true
+    },
+    {
+      "name": "source_does_not_import_model_or_subprocess",
+      "passed": true
+    },
+    {
+      "name": "qualification_source_unchanged",
+      "passed": true
+    },
+    {
+      "name": "unapproved_AUTH",
+      "passed": true
+    }
+  ],
+  "count": 22,
+  "patch": [
+    {
+      "name": "uji_data_audit.py",
+      "kind": "create_only_addition",
+      "lines": 269,
+      "body_byte_exact": true,
+      "existing_source_changes": 0
+    },
+    {
+      "name": "run_uji_data.py",
+      "kind": "create_only_addition",
+      "lines": 381,
+      "body_byte_exact": true,
+      "existing_source_changes": 0
+    }
+  ],
+  "executed_candidate_or_Python": 0,
+  "executed_tests": 0,
+  "models": 0,
+  "H": 0,
+  "host_operations": 0,
+  "ref_changes": 0,
+  "archives_fetched_or_inflated_by_author": 0,
+  "scope": "Static full source composition and exact immutable byte/hash/schema bookkeeping. Python was not imported, parsed, compiled or executed. Qualification/data actual remain null.",
+  "parent_coverage": [
+    {
+      "name": "byte_inputs.py",
+      "blob_sha": "389ef67adcc409a9b530bbafbed9be0b80ee73a5",
+      "bytes": 9535,
+      "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+    },
+    {
+      "name": "pen_pair_data.py",
+      "blob_sha": "3ebc2bf77ef5547b6a719f5e274731aa00453265",
+      "bytes": 6471,
+      "sha256": "d5880f22b60ac69efce5b1ef3bba325c18bf99efa1694611603b6d42a1fd8a37"
+    },
+    {
+      "name": "uji_pen_domain.py",
+      "blob_sha": "920ed0069c1c890adb8d58677a50b3503e0cca71",
+      "bytes": 12668,
+      "sha256": "bf79e0da5ce62814fa3468608152b40ffd3ff96310db473502f6d069cd54ce51"
+    },
+    {
+      "name": "test_uji_pen_domain.py",
+      "blob_sha": "d929b517e3bd79a20c38ec722906e171f4578020",
+      "bytes": 4293,
+      "sha256": "3fc269dd3f87e44ce1461273526dd755c138a9a59ba6cbb60d285197b3136a6d"
+    }
+  ]
+}
