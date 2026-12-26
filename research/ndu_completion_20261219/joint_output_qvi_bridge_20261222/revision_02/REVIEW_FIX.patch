@@ -1,0 +1,196 @@
+--- a/HJB_QVI_BRIDGE_ZH.md
++++ b/HJB_QVI_BRIDGE_ZH.md
+@@ -1,5 +1,5 @@
+ # 多输出 paused-clock NDU：含付费 Emit、共享噪声和 reset 的 HJB/QVI 桥接
+-版本：source-only v1。本文未运行模型、候选、H、宿主或HIA；没有修改旧32项科学实验、已发表理论或生产默认路径。
++版本：source-only revision 02；回应 paid-head 终端/误差独审。本文未运行模型、候选、H、宿主或HIA；没有修改旧32项科学实验、已发表理论或生产默认路径。
+ 
+ ## 0. 本次结论与尚未成立的结论
+ 
+@@ -48,7 +48,7 @@
+ 更新。encoder初值、共享prefix、controller、decoder/readout、切换、加载、失败和日志按实际位置计费；同一费用不得重复扣，未知不得填0。
+ 每个允许正支都须有可实施安全路径，包含最后必要的Emit储备；预算不足在规定动作前拒绝或进入已定义failure。现PEN的15槽操作预留尚不等于完整物理价格/墙钟界。[P]
+ 
+-给定有限T；所有paid Emit最多m次，其他可预测强制reset至多N次，或由额外有限计数n强制截断。截断有明确failure值。Poisson reset随机次数不预定，但有限总强度保证有限期内几乎必然有限；其后果通过下面BSDE处理。不能仅写“non-Zeno”就忽略无限零时干预。
++给定有限T；所有paid Emit最多m次，其他显式强制reset由有限计数截断。令N为全部显式边界/option-terminal J应用的预先次数上限，包括零时Emit、正或随机时长head成功结束以及forced reset；次数有界不表示各停止时刻必可预测。截断有明确failure值。内部自然Poisson reset随机次数不以N约束，但有限总强度保证有限期内几乎必然有限；其后果通过下面完整变换BSDE处理。不能仅写“non-Zeno”就忽略无限零时干预。
+ 
+ 同一时刻deadline、failure、hit/reset和Emit可能竞争，优先级必须固定。本文简单合同规定：强制终止优先；t=T不得新启动Emit；非终止reset完成后才重新决策。另一优先级产生另一边界方程。
+ 
+@@ -110,17 +110,21 @@
+ L_eff=L_y^+ +Σ_r λ_r(1+Γ_r)(L_{J,r}−1)_+。       (7)
+ 这是共同常数误差的上界；存在定理所需完整Lipschitz常数仍须单独提供。NF y-only是z/u不出现的子类，不需要假装其内部噪声是Brownian。
+ 
+-## 4. 付费Emit与可预测reset算子
++## 4. 付费Emit与显式reset算子
+ 
+-瞬时计算时钟profile下，合法Emit i把state变为Ψ_i(s)：执行真实head，保存输出、扣κ_i、关闭i且保留其他children。效用边界为
++在无额外失败分支的确定瞬时计算时钟profile下，合法Emit i把state变为Ψ_i(s)：执行真实head，保存输出、扣κ_i、关闭i且保留其他children。效用边界为
+ (M_i v)(t,s)=J_i^E(t,s,v(t,Ψ_i(s)))。              (8)
+ J_i^E保序、|J_i^E(0)|有界、Lipschitz≤L_E。κ是正资源，不要求J自动等于v−κ。mandatory输出完成后转真实G。
+ 
+-“瞬时”仅指声明的模型时钟。PEN head有480FMA+24division等真实操作；物理用时不由(8)变成0。
+-若decoder实际占用d>0或随机停止段，正确替代为
+-(M_i v)(t,s)=B_i^{head}[J_i^E(v(t+τ_i,S_{τ_i}))]。  (9)
+-head期间全部观察、冻结/并行动态、失败、支出和deadline均在B内。也可增加head-running mode再写局部方程；不能用(8)近似(9)却不给误差。跨deadline时进入预定failure，不能先做完head再忽略超时。
+-同一T内所有段时间之和受限，(9)继承引理A的单调/稳定界。
++“瞬时”仅指声明的模型时钟。PEN head有480FMA+24division等真实操作；物理用时不由(8)变成0。存在错误/失败可能时，即使模型耗时为0，也须采用下述互斥终端合同。
++设σ_i≤T为head完成或先遇强制结束的绝对停止时刻；E_i为“按优先级成功完成且无强制终止”，F_i/D_i/O_i分别为failure/deadline/其他强制终态，四事件在F_{σ_i}中两两互斥并完备。同刻deadline先于成功；t=T不能新启Emit。
++Ξ_i^v = 1_{E_i} J_i^E(σ_i,S_{σ_i},v(σ_i,Ψ_i(S_{σ_i})))
++      +1_{F_i}G_F(σ_i,S_{σ_i})+1_{D_i}G_D(σ_i,S_{σ_i})
++      +1_{O_i}G_O(σ_i,S_{σ_i})，
++(M_i v)(t,s)=B_{t,σ_i}^{head}[Ξ_i^v]。           (9)
++仅成功分支应用J_i^E；failure/deadline直接取原G，不再套成功J，也不按成功条件化。全部已花费用和partial state仍保存。内部非终止reset在B_head内处理，不冒充成功结束。J(0)/G有界保证Ξ有界。
++head期间观察、冻结/并行动态、支出及边界优先级均属于该固定B；也可增加head-running mode。不能用(8)近似(9)却不给误差。
++固定同一分支law时，终端continuation误差在成功分支先乘L_E，再经B_head的正误差运输；失败分支只运输G误差。总Lipschitz不能仅写head时长因子而漏L_E。事件分类或停止规则本身有误差时须另给整盒界β_head，不能置0。
+ 
+ 内生first-passage强制reset边界Γ_H用
+ v(t,s)=J_H(t,s,v(t,R_H(s)))。                     (10)
+@@ -148,7 +152,7 @@
+ 
+ 证明：固定合法policy，先在下一干预或forced boundary前停止。Itô(v(t,S_t))与(4)的跳关系给
+ dv=−F̃(v,z_v,q_v)dt−k_tdt+z_vdW+Σq_vdṄ，k=−H≥0。
+-因此v是比真实driver多了非负k的backward解；边界terminal按v≥G或v≥J(v_after)比较。引理A给本段上界。按有限可预测边界次数反向归纳，完整保序J和停止tower把上界接回根；自然Poisson事件已在本段方程处理。所有项可积，没有遗漏的可选停止余项。
++因此v是比真实driver多了非负k的backward解；成功option-terminal按v≥J(v_after)比较，failure/deadline按v≥G比较，不混用。引理A给本段上界。按显式J/强制终态的预先有限rank反向归纳，完整保序J和停止tower把上界接回根；head的实际停止时刻可随机，自然Poisson事件已在本段方程处理。所有项可积，没有遗漏的可选停止余项。
+ 若指定policy逐处相等，k=0且全部boundary equality；每段唯一性使v等于该policy值。上界全部policy与达到者相接即最优。□
+ 
+ 该定理没有证明存在这样的光滑v或达到者。一般值不光滑时只能讨论相应viscosity QVI；比较/边界正则性/可测选择和state-constraint条件需另证。有限动作、有限词的原PEN目录有最大值，不意味着连续可适应控制也自动取得sup。
+@@ -224,22 +228,36 @@
+ 
+ ## 9. 可验证误差范围与近似策略界
+ 
+-不预设未知smoothness rate。设真参考v为固定合同的值，离散目录与真实可行目录已经共同lift绑定。令B_a为同一目录的真实停止backup、Bhat_a为数值backup；对每个Refine及整个所需continuation域，提供
+-|B_a(y)−Bhat_a(y)|≤h ε_node。
+-这比较同一动作的两个算子，不要求最优v等于每个次优动作的值。terminal误差为ε_T，Emit/forced-map误差为δ_e，边界遗漏误差为β_e。若直接比较连续v与离散Bellman，则须另给|v−max_a Bhat_a(v_children)|的局部defect，涵盖动作hold/干预时机差，不能仅靠内部PDE截断项替代。模式有至多N个零时边界，实际段时间总长≤T。
+-数值算子保序、常数界≤1+hL_eff，边界Lipschitz≤L_J。单步误差为
+-E(node)≤max{
+- h ε_node+(1+hL_eff)max_child E,
+- δ_e+L_J max_child E,
+- ε_terminal }。                                  (17)
+-同层Emit必须降低未paid/rank，不能引入未解的代数环。实际正时长head也有其时间和单段稳定因子。
++不预设未知smoothness rate。真实停止backup B_a与数值backup Bhat_a必须是同一动作、同一可行菜单与合法state lift；对整continuation盒提供局部差，不要求最优v等于每个次优动作的值。连续v相对离散Bellman还须另给动作hold/干预时机的defect，不能由内部PDE截断项替代。
++把每个有限DAG动作分解为：时间推进B、显式J边界、强制terminal。正时长paid head包含“时间推进后成功J或forced G”的分支，不因耗时非零就删除其J节点；这是误差分析分解，不新增在线决策或免费运算。
++记η_e为同一动作算术/停止backup误差，δ_e为显式J近似误差，ε_terminal为真实G误差。β_e是另外已证的整盒边界/事件分类/运输缺陷，在所在节点输出值单位计量；若已含于η/δ就不重复计，不知则不能填0。令数值时间算子sup稳定因子κ_e≥0，显式J因子L_e≥0。反向定义的误差上界为
++E(node) = max{
++  η_e+β_e+κ_e max_child E                    (时间节点),
++  δ_e+β_e+L_e max_child E                    (显式J节点),
++  ε_terminal+β_terminal                     (强制terminal) }。 (17)
++外层max按同一节点的合法完整动作及其组成取值；单个式子的右端是需要计算的上界，不是预先假设真实误差递推成立。固定Euler步可用η_e=h ε_e、κ_e≤1+hL_eff。β_e在每类节点显列。
++对未展开的head，等价的安全一段界是
++E_head ≤ η_B+β_head+κ_B max{
++  δ_E+L_E max_success E_child,
++  max_{F/D/O} ε_G }，                         (17a)
++其中η_B只含head时间算子缺陷，β_head含其余分支/边界缺陷，δ_E在head terminal单位计。固定时长d可取κ_B≤exp(L_eff d)；未知/随机head只用实际可证κ_B，不能免费省掉该因子或L_E。其余terminal β若未并入β_head仍须相加。各max只取可达的正质量分支；无成功分支时没有δ_E/L_E项。
++N统一计所有有预先有限次数上限的显式J应用，包括正/随机时长head成功结束；内部自然Poisson J不计入N，其效应已在F̃/Leff中。每次Emit/rank必须推进，不能引入未解代数环。
+ 
+-**定理D。** 上述有限DAG上反向计算(17)，得到真实根误差上界。若ε_node≤ε，任一路的边界误差总和≤Nδ+β，统一L_eff≥0，则
++**定理D（有限DAG误差）。** 在共同合法目录和上述整盒缺陷/稳定条件下，反向计算(17)支配各节点真实误差。若每条分析路径上的时间因子满足κ_e≤exp(L_eff d_e)、Σd_e≤T，Ση_e≤Tε；显式J数≤N、L_e≤L_J、Σδ_e≤Nδ；所有β沿路径总和≤β，terminal误差≤ε_T，且L_eff≥0，则
+ E_root≤exp(L_eff T) max(1,L_J)^N
+              [ε_T+Tε+Nδ+β]。                    (18)
+-证明：插入真实子值，用算子sup稳定性得(17)，对时间/边界DAG归纳。沿任一路展开，乘积≤∏(1+hL_eff)L_J^{#边界}≤exp(L_eff T)max(1,L_J)^N；局部缺陷之和被括号包围，取max路径即得。□
+-实际优先用(17)而非较松的(18)。exp也须认证数值或保留符号，不能用F64近似冒精确界。
++证明：(同一动作)插入真实子值，三角不等式与sup稳定性分别给(17)三类右端；有限max的差不超过各动作差的max。按DAG反向归纳得到根界。展开任一分析路径，时间/边界系数乘积≤exp(L_effΣd_e)max(1,L_J)^N，局部非负缺陷总和被括号包围；取最大路径即得。success-only J的倍率只在对应分支出现，forced G不乘该成功J。□
+ 
++随机head不得只用各自最坏duration相乘后仍把它们的和当实际T。若只有标量κ_B与η_B，则保留(17a)及沿路径实际κ乘积的界；不能直接套(18)的exp(L_eff T)或Tε。
++随机段的另一充分条件必须是**联合**正误差运输：对于同一对算子及终端ξ/ξhat，要求
++|Bξ−Bhatξhat|≤sup_Γ E[Γ_{σ_i}|ξ−ξhat|+∫_t^{σ_i}Γ_s ε ds|F_t]。 (18a)
++同一Γ同时运输child误差与本段driver误差；不能拆成两个独立sup再声称Tε。该条件由同一BSDE的线性化、逐时driver扰动≤ε及其原伴随表示推出；任意数值backup不自动满足。
++证明时间部分：令Γtilde_s=Γ_s exp(−L_eff(s−t))，则a≤L_eff使其非负supermartingale。对Γtilde_s(T−s)分部积分并取条件期望：
++E[Γtilde_{σ_i}(T−σ_i)+∫_t^{σ_i}Γtilde_s ds|F_t]≤T−t；
++且E[Γtilde_{σ_i}|F_t]≤1。因此在(18a)中代入child包络exp(L_eff(T−σ_i))[C+(T−σ_i)ε]，同一Γ下两项之和≤exp(L_eff(T−t))[C+(T−t)ε]；对Γ取sup仍成立。按停止tower归纳，显式J的倍率与缺陷由总数N控制，得到(18)。未取得联合(18a)者只用一般(17a)；分别成立的局部误差sup与child稳定性sup不足。
++
++实际优先用(17)/(17a)而非较松(18)。exp须认证数值或保留符号，不能用F64近似冒精确界。
++
+ 该误差假设不由训练loss或若干sample残差自动成立。离散动作backup误差η须真实加入(17)；若连续控制能在point内部改动作而目录禁止，遗漏的菜单/控制时机差另记Δ_menu，不吞进已测算术误差。
+ 
+ 给定可执行actorπ，若完整菜单argmax缺口α_node、critic Bellman残差ρ_node及boundary误差均有有效界，沿[A]分别计算最优值误差E_*与该policy误差E_π，再加actor缺口的同样传播：
+@@ -288,7 +306,7 @@
+ 
+ ### 11.3 改进推出外部NDU改进的充分界
+ 
+-在同一forward/policy/状态及同一可行菜单上，若校准profile与J0之间整域terminal误差≤ε_G、完整变换driver F̃误差≤ε_f、总数≤N的可预测Emit/forced边界每次误差≤ε_J，比较/稳定条件成立，则引理A和(18)给
++在同一forward/policy/状态及同一可行菜单上，若校准profile与J0之间整域terminal误差≤ε_G、完整变换driver F̃误差≤ε_f、总数≤N的显式J应用（含正/随机时长paid-head成功结束）每次误差≤ε_J，比较与第9节时间加权/稳定条件成立，则引理A和(18)给
+ |U^{policy}_{calibrated}−U^{policy}_{J0}|
+ ≤exp(L_eff T)max(1,L_J)^N[ε_G+T ε_f+N ε_J]。       (20)
+ 自然Poisson reset误差不按确定N次计数：同λ/R且原f误差≤ε_raw、各自然J误差≤ε_r时，可把ε_raw+Σ_r λ_r(1+Γ_r)ε_r计入完整F̃误差。λ/R、forward或generator改变另记stopped-operator/lift误差；未知漂移不置0。
+--- a/TRAIN_INFER_CONTRACT.json
++++ b/TRAIN_INFER_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.ndu.joint-qvi-training-inference-contract.v1",
++  "schema": "hepta.ndu.joint-qvi-training-inference-contract.v2",
+   "status": "source_only_not_executed",
+   "scope": {
+     "fixed_generator": true,
+@@ -9,7 +9,7 @@
+     "new_candidate_execution": null,
+     "production_hjb_solution": null,
+     "global_neural_optimum": null,
+-    "proof_blob": "44250aa433a83a7a64934a793fa7daa4e71734cc",
++    "proof_blob": "1882887590b861696479db730d31b6d06d659adf",
+     "original_32_science_experiments": "unchanged",
+     "current_pen": "deterministic fixed F32 point operations, complete 16-byte input already known; no implemented internal Brownian or Poisson noise",
+     "continuous_limit": "a separately specified family; not obtained by renaming the current point duration h"
+@@ -95,7 +95,18 @@
+     "stability": "1+h*(Ly_plus+sum(lambda_r*(1+Gamma_r)*max(LJ_r-1,0)))",
+     "clip": "target-preserving only when inactive on the proved value range; otherwise a different projected problem",
+     "emit": "actual paid decoder evaluation; instantaneous model-clock semantics do not set physical duration or cost to zero",
+-    "failure": "complete unconditional law with explicit failure/deadline values; no conditioning on success"
++    "failure": "complete unconditional law with explicit failure/deadline values; no conditioning on success",
++    "emit_terminal": {
++      "absolute_stopping_time": "min(head completion, forced termination, deadline), with the fixed priority rule",
++      "success": "J_E(continuation at the paid/updated successor state)",
++      "failure": "G_failure directly, no success J_E",
++      "deadline": "G_deadline directly, no success J_E",
++      "other_forced_terminal": "its fixed G directly",
++      "branches": "mutually exclusive, exhaustive, measurable at the stopping time; no conditioning on success",
++      "same_time_priority": "forced deadline/failure before success",
++      "partial_costs": "all actual spent work survives failure",
++      "terminal_map_count": "N counts all explicit bounded-count J applications, including after positive/random-duration head; it is not a count of internal natural Poisson events or a claim that all completion times are predictable"
++    }
+   },
+   "resource_contract": {
+     "path_budget_vector": null,
+@@ -148,14 +159,19 @@
+     }
+   ],
+   "acceptance_formulae": {
+-    "node_error": "max(h*epsilon_node+(1+h*L_eff)*max(child_error), delta_edge+LJ*max(child_error), terminal_error)",
++    "node_error": "max(eta_e + beta_e + kappa_e*max(child_error), delta_e + beta_e + L_e*max(child_error), epsilon_terminal + beta_terminal), on the factorized common finite DAG",
+     "same_action_defect": "abs(B_a(y)-Bhat_a(y)) over the complete required continuation domain",
+     "continuous_discrete_gap": "add action-hold/intervention timing and feasible-menu gap; interior PDE consistency alone is insufficient",
+-    "external_calibration_error": "exp(L_eff*T)*max(1,LJ)^N*(epsilon_G+T*epsilon_f+N*epsilon_J), with epsilon_f for the complete transformed driver and N bounding predictable Emit/forced boundaries only",
++    "external_calibration_error": "exp(L_eff*T)*max(1,LJ)^N*(epsilon_G+T*epsilon_f+N*epsilon_J), only under the stated time conditions; N counts every explicit bounded-count J application, including at positive/random-duration paid-head completion",
+     "external_gain_lower": "reported_difference - E_new - E_old",
+     "decision": "strictly positive lower bound AND all exact/robust resource gates; unknown bounds mean unestablished, not zero",
+     "root_transport": "apply the actual monotone root aggregator and its proved sensitivity; do not average conditional CEs",
+-    "natural_jump_calibration_error": "for fixed lambda/R, raw-driver error epsilon_raw and natural reset-map errors epsilon_r contribute at most epsilon_raw+sum(lambda_r*(1+Gamma_r)*epsilon_r) to the complete transformed-driver error; changed lambda/R requires a separately bounded model/operator defect"
++    "natural_jump_calibration_error": "for fixed lambda/R, raw-driver error epsilon_raw and natural reset-map errors epsilon_r contribute at most epsilon_raw+sum(lambda_r*(1+Gamma_r)*epsilon_r) to the complete transformed-driver error; changed lambda/R requires a separately bounded model/operator defect",
++    "paid_head_error": "eta_B + beta_head + kappa_B*max(delta_E + L_E*max_success(child_error), max_forced(epsilon_G)); only reachable positive-mass branches are included, and any beta not already included must be added",
++    "error_units": "beta_e is a separately bounded whole-box boundary/event/transport defect in the node output-value units; do not double count errors already in eta or delta",
++    "head_time_factor": "for fixed duration d, kappa_B <= exp(L_eff*d); otherwise retain a proved kappa_B or the actual time-weighted positive transport",
++    "global_time_condition": "exp(L_eff*T) and T*epsilon require either additive pathwise edge-time bounds, or a joint same-Gamma inequality for the full operator difference: abs(B xi-Bhat xihat)<=sup_Gamma E[Gamma_tau*abs(xi-xihat)+integral(Gamma_s*epsilon ds)]; separate suprema for local and child errors are insufficient",
++    "random_head_joint_proof": "Gamma_tilde=Gamma*exp(-L_eff*(s-t)); integration by parts gives E[Gamma_tilde_tau*(T-tau)+integral(Gamma_tilde_s ds)]<=T-t, and E[Gamma_tilde_tau]<=1. Use the same Gamma for both terms before taking a supremum."
+   },
+   "actual_evidence_separation": {
+     "point_actual": {
+@@ -179,5 +195,20 @@
+     "document": "NEXT_PEN_EXPERIMENT_ZH.md",
+     "execution_authorized_by_this_contract": false,
+     "source_only": true
++  },
++  "review_revision": {
++    "parent_delivery_index": "cd53df9435bd7a275fada6b6766084e756e7fc85",
++    "parent_proof": "44250aa433a83a7a64934a793fa7daa4e71734cc",
++    "reviewer": "runtime_hia",
++    "implemented": [
++      "success-only terminal map; forced branches retain their G",
++      "explicit beta in all node-error cases",
++      "paid-head time factor times terminal J Lipschitz",
++      "finite N includes all explicit terminal J applications",
++      "actual-clock condition for global time factor",
++      "same-Gamma joint local/child error transport; rejects the independent-supremum substitution"
++    ],
++    "natural_jump_fix": "already present in parent and retained",
++    "new_candidate_execution": 0
+   }
+ }

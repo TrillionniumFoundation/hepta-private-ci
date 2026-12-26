@@ -71,3 +71,32 @@ function makeNduRationalV1(reduced) {
   function cmp(a, b) {
     tick("comparisons"); const x = I("*", a[0], b[1]), y = I("*", b[0], a[1]);
     return x < y ? -1 : x > y ? 1 : 0;
+  }
+  function abs(a) { return a[0] < 0n ? Object.freeze([-a[0], a[1]]) : a; }
+  function neg(a) { return Object.freeze([-a[0], a[1]]); }
+  function sum(a) { let v = zero; for (const x of a) v = add(v, x); return v; }
+  function clip(a, lo, hi) { return cmp(a, lo) < 0 ? lo : cmp(a, hi) > 0 ? hi : a; }
+  function exactObject(x, names) {
+    if (!x || Object.getPrototypeOf(x) !== Object.prototype) fail("plain_object");
+    const ks = Object.keys(x);
+    if (ks.length !== names.length || ks.some(k => !names.includes(k))) fail("object_fields");
+    for (const k of names) {
+      const d = Object.getOwnPropertyDescriptor(x, k);
+      if (!d || !Object.hasOwn(d, "value")) fail("data_fields_only");
+    }
+  }
+  function array(x, lo, hi) {
+    if (!Array.isArray(x) || x.length < lo || x.length > hi) fail("array_bound");
+    if (Object.keys(x).length !== x.length) fail("dense_array");
+    for (let i = 0; i < x.length; i++) {
+      const d = Object.getOwnPropertyDescriptor(x, String(i));
+      if (!d || !Object.hasOwn(d, "value")) fail("array_data_only");
+    }
+    return x;
+  }
+  function integer(x, lo, hi, code) { if (!Number.isSafeInteger(x) || x < lo || x > hi) fail(code); return x; }
+  function name(x) { if (typeof x !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(x)) fail("name"); return x; }
+  function bool(x) { if (typeof x !== "boolean") fail("boolean"); return x; }
+  return {maxima, caps, work, fail, tick, bits, I, Q, zero, one, text, read,
+    add, sub, mul, div, cmp, abs, neg, sum, clip, exactObject, array, integer, name, bool};
+}
