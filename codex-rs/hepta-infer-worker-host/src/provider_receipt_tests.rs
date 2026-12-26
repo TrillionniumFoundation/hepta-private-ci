@@ -52,6 +52,8 @@ fn record() -> NativeRunRecord {
         turn_id: Some("turn.1".to_string()),
         cancel_requested: false,
         pre_dispatch_stop: None,
+        owner_binding: None,
+        owner_abort: None,
         dispatch_rejection: None,
         execution_binding: None,
         protected_output: None,

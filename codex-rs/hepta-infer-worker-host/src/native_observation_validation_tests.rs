@@ -118,6 +118,8 @@ fn fixture() -> Result<(NativeRunRecord, CodexOperationIntent)> {
         turn_id: Some(TURN.to_string()),
         cancel_requested: false,
         pre_dispatch_stop: None,
+        owner_binding: None,
+        owner_abort: None,
         dispatch_rejection: None,
         observation: Some(previous),
         execution_binding: None,

@@ -466,6 +466,7 @@ fn maximum_retained_shape_leaves_room_for_durable_cancellation() {
             RunRecord {
                 snapshot: snapshot(&id),
                 incarnation: u64::try_from(index + 1).unwrap(),
+                pre_effect_aborted: false,
                 revision: if closed { 3 } else { 2 },
                 phase: if closed {
                     RunPhase::Cancelled
