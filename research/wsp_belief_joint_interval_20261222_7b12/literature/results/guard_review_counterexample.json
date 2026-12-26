@@ -1,0 +1,44 @@
+{
+  "evidence_kind": "analytic_guard_counterexample; not a model-quality experiment",
+  "reviewed_source": "/workspace/scratch/7b12a506fb38/research/belief_joint_interval/belief_intervals.py",
+  "reviewed_source_sha256": "87c8001cd8a780ca987f60eaef635a4c47073057776e0c191eaccbabfad9ce66",
+  "inputs": {
+    "parent": "2/5",
+    "posterior_lower": "12/25",
+    "posterior_upper": "12/25",
+    "requested": "11/20",
+    "fixed_q": [
+      0.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "legal": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "observed_guard": {
+    "probability": 0.55,
+    "action": 5,
+    "fallback": false
+  },
+  "parent_action": 4,
+  "expected_brier_parent": 0.256,
+  "expected_brier_candidate": 0.2545,
+  "expected_terminal_payoff_parent": 0.04,
+  "expected_terminal_payoff_candidate": -0.04,
+  "interpretation": "Brier non-regression and unchanged stop/continue class alone do not imply payoff non-regression. Flip 4->5 only when q_lower>=1/2; flip 5->4 only when q_upper<=1/2 for a robust terminal-payoff guard.",
+  "post_review_verification": {
+    "source_sha256": "d508643e20be33c4650f199d58aa5cfe4ca147481ea1fbd7bb816ea8fdfce4f6",
+    "action": 4,
+    "probability": 0.49999999999999994,
+    "expected_brier": 0.25,
+    "expected_terminal_payoff": 0.04,
+    "counterexample_closed": true
+  }
+}

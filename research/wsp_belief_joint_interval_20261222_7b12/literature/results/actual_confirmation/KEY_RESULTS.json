@@ -1,0 +1,1077 @@
+{
+  "cdf_summary": {
+    "learned/joint": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 8,
+      "covered_reachable": 128,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 128
+    },
+    "learned/joint_gradient": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 9,
+      "covered_reachable": 128,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 128
+    },
+    "learned/analytic_joint": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 24,
+      "covered_reachable": 128,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 128
+    },
+    "learned/unknown_joint": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 0,
+      "covered_reachable": 128,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 128
+    },
+    "learned/joint_no_sign": {
+      "worlds": 128,
+      "fosd": 126,
+      "strict_fosd": 8,
+      "covered_reachable": 128,
+      "covered_nonfosd": 2,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 128
+    },
+    "independent/joint": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 8,
+      "covered_reachable": 0,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 101
+    },
+    "independent/joint_gradient": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 9,
+      "covered_reachable": 0,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 100
+    },
+    "independent/analytic_joint": {
+      "worlds": 128,
+      "fosd": 126,
+      "strict_fosd": 22,
+      "covered_reachable": 0,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 81
+    },
+    "independent/unknown_joint": {
+      "worlds": 128,
+      "fosd": 128,
+      "strict_fosd": 0,
+      "covered_reachable": 0,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 128
+    },
+    "independent/joint_no_sign": {
+      "worlds": 128,
+      "fosd": 126,
+      "strict_fosd": 8,
+      "covered_reachable": 0,
+      "covered_nonfosd": 0,
+      "stopping_paths_preserved": 128,
+      "pointwise_brier_nonregression": 101
+    }
+  },
+  "negative_fosd_worlds": [
+    {
+      "world_id": "belief-joint-20261222/confirmation/b0/iid/11",
+      "law": "learned",
+      "split": "iid",
+      "arm": "joint_no_sign",
+      "candidate_mean_change": "-3784989829473387538310871872755424238069348275/5846006549323737099235728313306918531572147683328",
+      "candidate_cvar_change": "0",
+      "maximum_cdf_violation": "3784989829473387538310871872755424238069348275/11692013098647474198471456626613837063144295366656",
+      "violation_payoff": "-5111585577065513/4503599627370496",
+      "maximum_reachable_terminal_reward_decrease": "80527010117915/4503599627370496"
+    },
+    {
+      "world_id": "belief-joint-20261222/confirmation/b0/iid/11",
+      "law": "independent",
+      "split": "iid",
+      "arm": "joint_no_sign",
+      "candidate_mean_change": "-1077022024988970797779280618660160240513600795/974334424887265448079891718812872316918974906368",
+      "candidate_cvar_change": "0",
+      "maximum_cdf_violation": "1077022024988970797779280618660160240513600795/1948668849774530896159783437625744633837949812736",
+      "violation_payoff": "-5111585577065513/4503599627370496",
+      "maximum_reachable_terminal_reward_decrease": "137210731568773/4503599627370496"
+    },
+    {
+      "world_id": "belief-joint-20261222/confirmation/b1/iid/1",
+      "law": "independent",
+      "split": "iid",
+      "arm": "analytic_joint",
+      "candidate_mean_change": "-132328685935351381797302042007739755845725855/91343852333181460276043507065271714755565846528",
+      "candidate_cvar_change": "0",
+      "maximum_cdf_violation": "132328685935351381797302042007739755845725855/182687704666362920552087014130543429511131693056",
+      "violation_payoff": "-5865938514650071/4503599627370496",
+      "maximum_reachable_terminal_reward_decrease": "87428681229871/2251799813685248"
+    },
+    {
+      "world_id": "belief-joint-20261222/confirmation/b1/iid/2",
+      "law": "independent",
+      "split": "iid",
+      "arm": "analytic_joint",
+      "candidate_mean_change": "-39568743749789/1125899906842624",
+      "candidate_cvar_change": "0",
+      "maximum_cdf_violation": "39568743749789/2251799813685248",
+      "violation_payoff": "-151320947479648665/144115188075855872",
+      "maximum_reachable_terminal_reward_decrease": "39568743749789/1125899906842624"
+    },
+    {
+      "world_id": "belief-joint-20261222/confirmation/b1/iid/10",
+      "law": "learned",
+      "split": "iid",
+      "arm": "joint_no_sign",
+      "candidate_mean_change": "-90932431718632595819797602295/40564819207303905486697784147968",
+      "candidate_cvar_change": "491427918724712177460844148032010527750345525/730750818665461630730258647670859119374486208512",
+      "maximum_cdf_violation": "90932431718632595819797602295/81129638414607810973395568295936",
+      "violation_payoff": "-79983929382100009/72057594037927936",
+      "maximum_reachable_terminal_reward_decrease": "15774262402997/562949953421312"
+    },
+    {
+      "world_id": "belief-joint-20261222/confirmation/b1/iid/10",
+      "law": "independent",
+      "split": "iid",
+      "arm": "joint_no_sign",
+      "candidate_mean_change": "-3609828454004113875771434135/1163148937843820859204353130496",
+      "candidate_cvar_change": "19508666496389208370375665137767881933250325/20953428492199279338571714113319375769712984064",
+      "maximum_cdf_violation": "3609828454004113875771434135/2326297875687641718408706260992",
+      "violation_payoff": "-79983929382100009/72057594037927936",
+      "maximum_reachable_terminal_reward_decrease": "174711311159139/4503599627370496"
+    }
+  ],
+  "quality_all": {
+    "learned": {
+      "adam49": {
+        "mean_change": 0.0007881792315149876,
+        "pooled_cvar95_change": -0.004598209369428894,
+        "root_brier_change": -0.0004646198520349698,
+        "worst_world_mean_change": {
+          "value": "-111904809110346244009091662707202265716768283536662610684625/30472306617058627713553124985449502385884173183034535933116416",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/10"
+        }
+      },
+      "analytic_joint": {
+        "mean_change": 0.011950856557782235,
+        "pooled_cvar95_change": -0.0022990715598468197,
+        "root_brier_change": -0.00279376582708582,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "brier_only": {
+        "mean_change": 0.0012629689971896008,
+        "pooled_cvar95_change": -0.00013530720742400726,
+        "root_brier_change": -0.0010754062977061662,
+        "worst_world_mean_change": {
+          "value": "-542338506027190415542853759463073/1298074214633719409125189662801920",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/9"
+        }
+      },
+      "joint": {
+        "mean_change": 0.0057321956378038556,
+        "pooled_cvar95_change": -0.0005330230250556926,
+        "root_brier_change": -0.0010711023647164697,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "joint_gradient": {
+        "mean_change": 0.005886676783413309,
+        "pooled_cvar95_change": -0.0005330230250556926,
+        "root_brier_change": -0.0011412130207057447,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "joint_no_sign": {
+        "mean_change": 0.0057096244948654324,
+        "pooled_cvar95_change": -0.0005330230250556926,
+        "root_brier_change": -0.0010711023647164697,
+        "worst_world_mean_change": {
+          "value": "-90932431718632595819797602295/40564819207303905486697784147968",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/10"
+        }
+      },
+      "lp49": {
+        "mean_change": 0.0007680412983065458,
+        "pooled_cvar95_change": -0.004664196810549478,
+        "root_brier_change": -0.00039706435505160176,
+        "worst_world_mean_change": {
+          "value": "-3602879701896397/576460752303423488",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/5"
+        }
+      },
+      "old49": {
+        "mean_change": 0.002814650117181457,
+        "pooled_cvar95_change": -0.0011437629618550626,
+        "root_brier_change": -0.0009542300824411099,
+        "worst_world_mean_change": {
+          "value": "-542338506027190415542853759463073/1298074214633719409125189662801920",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/9"
+        }
+      },
+      "old_gradient49": {
+        "mean_change": 0.0029266999583187595,
+        "pooled_cvar95_change": -0.0011437629618550626,
+        "root_brier_change": -0.0010321459098396046,
+        "worst_world_mean_change": {
+          "value": "-542338506027190415542853759463073/1298074214633719409125189662801920",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/9"
+        }
+      },
+      "parent": {
+        "mean_change": 0.0,
+        "pooled_cvar95_change": 0.0,
+        "root_brier_change": 0.0,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "stopping_only": {
+        "mean_change": 0.005704337808595551,
+        "pooled_cvar95_change": -0.0005295205954018966,
+        "root_brier_change": -0.0009525885644719456,
+        "worst_world_mean_change": {
+          "value": "-90932431718632595819797602295/40564819207303905486697784147968",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/10"
+        }
+      },
+      "unknown_joint": {
+        "mean_change": 0.0,
+        "pooled_cvar95_change": 0.0,
+        "root_brier_change": 0.0,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      }
+    },
+    "independent": {
+      "adam49": {
+        "mean_change": 0.000788261500745737,
+        "pooled_cvar95_change": -0.004682563526425129,
+        "root_brier_change": -0.0005047384244108999,
+        "worst_world_mean_change": {
+          "value": "-297954679503585711379297131122695261646641633978255465828195/65820182292847026812962735996448133043773399396988767707332608",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/10"
+        }
+      },
+      "analytic_joint": {
+        "mean_change": 0.01603432892268361,
+        "pooled_cvar95_change": -0.0029479965654285035,
+        "root_brier_change": -0.0031328434770579727,
+        "worst_world_mean_change": {
+          "value": "-39568743749789/1125899906842624",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/2"
+        }
+      },
+      "brier_only": {
+        "mean_change": 0.00309876426720983,
+        "pooled_cvar95_change": -0.000916670286905545,
+        "root_brier_change": -0.0012420765046764204,
+        "worst_world_mean_change": {
+          "value": "-170208672383337542678404289811885/432691404877895108627736574296064",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/9"
+        }
+      },
+      "joint": {
+        "mean_change": 0.007186776486663355,
+        "pooled_cvar95_change": -0.0007415708539694686,
+        "root_brier_change": -0.0012369301279794576,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "joint_gradient": {
+        "mean_change": 0.007451564522502151,
+        "pooled_cvar95_change": -0.0007415708539694686,
+        "root_brier_change": -0.0013122451756197584,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "joint_no_sign": {
+        "mean_change": 0.007153894542243291,
+        "pooled_cvar95_change": -0.0007415708539694686,
+        "root_brier_change": -0.0012369301279794576,
+        "worst_world_mean_change": {
+          "value": "-3609828454004113875771434135/1163148937843820859204353130496",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/10"
+        }
+      },
+      "lp49": {
+        "mean_change": 0.0007747989863006433,
+        "pooled_cvar95_change": -0.004763904430701413,
+        "root_brier_change": -0.00042918446381373654,
+        "worst_world_mean_change": {
+          "value": "-3602879701896397/576460752303423488",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/5"
+        }
+      },
+      "old49": {
+        "mean_change": 0.004771514734420396,
+        "pooled_cvar95_change": -0.0018819034505727196,
+        "root_brier_change": -0.00113772722486008,
+        "worst_world_mean_change": {
+          "value": "-170208672383337542678404289811885/432691404877895108627736574296064",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/9"
+        }
+      },
+      "old_gradient49": {
+        "mean_change": 0.004993915217543637,
+        "pooled_cvar95_change": -0.0018819034505727196,
+        "root_brier_change": -0.0012204920789066487,
+        "worst_world_mean_change": {
+          "value": "-170208672383337542678404289811885/432691404877895108627736574296064",
+          "world_id": "belief-joint-20261222/confirmation/b2/ood/9"
+        }
+      },
+      "parent": {
+        "mean_change": 0.0,
+        "pooled_cvar95_change": 0.0,
+        "root_brier_change": 0.0,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      },
+      "stopping_only": {
+        "mean_change": 0.00714417225595565,
+        "pooled_cvar95_change": -0.0007351298393039062,
+        "root_brier_change": -0.001135255151543002,
+        "worst_world_mean_change": {
+          "value": "-3609828454004113875771434135/1163148937843820859204353130496",
+          "world_id": "belief-joint-20261222/confirmation/b1/iid/10"
+        }
+      },
+      "unknown_joint": {
+        "mean_change": 0.0,
+        "pooled_cvar95_change": 0.0,
+        "root_brier_change": 0.0,
+        "worst_world_mean_change": {
+          "value": "0",
+          "world_id": "belief-joint-20261222/confirmation/b0/iid/0"
+        }
+      }
+    }
+  },
+  "candidate_fit": {
+    "lp49": {
+      "objective": 0.054506802370900775,
+      "float_constraint_violations": 70,
+      "maximum_positive_logit_residual": 0.11997501187737196,
+      "actual_max_abs_change": 0.0625,
+      "actual_producer_validation": {
+        "cpu_seconds": 0.0899914870000007,
+        "failures": {
+          "action": 3,
+          "brier": 44,
+          "interval": 47
+        },
+        "full_original_Actor_forwards": 466,
+        "passed": false,
+        "wall_seconds": 0.09073115000001053,
+        "witnesses": [
+          {
+            "action": false,
+            "actual_action": 3,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5064326336620825,
+            "state_index": 145,
+            "target_action": 3,
+            "world_id": "belief-joint-20261222/development/b0/iid/1"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6336186023802207,
+            "state_index": 15,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.669186335447494,
+            "state_index": 251,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/6"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.38520842271745065,
+            "state_index": 452,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/7"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5531095081830466,
+            "state_index": 0,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 2,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5509827391242479,
+            "state_index": 54,
+            "target_action": 2,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5445457583856718,
+            "state_index": 123,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.812558542768935,
+            "state_index": 607,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/9"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.3472808258230538,
+            "state_index": 231,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/10"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.561548760175083,
+            "state_index": 2,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/13"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5637643440369859,
+            "state_index": 9,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/13"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5905020436137488,
+            "state_index": 318,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/14"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4131509574729371,
+            "state_index": 0,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.42572576130721346,
+            "state_index": 2,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.13072576473895156,
+            "state_index": 419,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/ood/0"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5339000194226736,
+            "state_index": 0,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/ood/4"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5600472256846781,
+            "state_index": 151,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/ood/4"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5560091241250072,
+            "state_index": 279,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/ood/4"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.494729237723255,
+            "state_index": 17,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b1/iid/0"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.49483365194319323,
+            "state_index": 226,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b1/iid/0"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4260923334328577,
+            "state_index": 75,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b1/iid/2"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5753843414580266,
+            "state_index": 17,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b1/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 3,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5823959839798188,
+            "state_index": 251,
+            "target_action": 3,
+            "world_id": "belief-joint-20261222/development/b1/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6690961420217107,
+            "state_index": 252,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b1/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5867250336993073,
+            "state_index": 592,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b1/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6429205142279328,
+            "state_index": 309,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b1/iid/4"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6476037657055508,
+            "state_index": 650,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b1/iid/4"
+          },
+          {
+            "action": false,
+            "actual_action": 2,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4558643992860632,
+            "state_index": 49,
+            "target_action": 2,
+            "world_id": "belief-joint-20261222/development/b1/iid/5"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4546975428347431,
+            "state_index": 113,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b1/iid/5"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.7148550282846007,
+            "state_index": 310,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b1/iid/5"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.45287618579082756,
+            "state_index": 319,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b1/iid/5"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6615089488473781,
+            "state_index": 324,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b1/iid/5"
+          }
+        ]
+      }
+    },
+    "adam49": {
+      "objective": 0.060251845761963685,
+      "float_constraint_violations": 71,
+      "maximum_positive_logit_residual": 0.11634909010718594,
+      "actual_max_abs_change": 0.0625,
+      "actual_producer_validation": {
+        "cpu_seconds": 0.09197642200000011,
+        "failures": {
+          "action": 3,
+          "brier": 68,
+          "interval": 71
+        },
+        "full_original_Actor_forwards": 466,
+        "passed": false,
+        "wall_seconds": 0.09213941099983458,
+        "witnesses": [
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6872965041200704,
+            "state_index": 330,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/0"
+          },
+          {
+            "action": false,
+            "actual_action": 3,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5065679809499402,
+            "state_index": 145,
+            "target_action": 3,
+            "world_id": "belief-joint-20261222/development/b0/iid/1"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.662139788088821,
+            "state_index": 413,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/2"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.38630192993601575,
+            "state_index": 414,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/2"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6335188862088482,
+            "state_index": 15,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 2,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5236060763930731,
+            "state_index": 58,
+            "target_action": 2,
+            "world_id": "belief-joint-20261222/development/b0/iid/3"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.45750144043809393,
+            "state_index": 45,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/5"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4601922874642098,
+            "state_index": 102,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/5"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5926395840036757,
+            "state_index": 2,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/6"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.273795051216519,
+            "state_index": 149,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/6"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.3898635092640605,
+            "state_index": 249,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/7"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.3854052069307989,
+            "state_index": 452,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/7"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5521709497971209,
+            "state_index": 0,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 2,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5505735911957015,
+            "state_index": 54,
+            "target_action": 2,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5440690875793178,
+            "state_index": 123,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5403839355117842,
+            "state_index": 305,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/8"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.8123467283197372,
+            "state_index": 607,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/9"
+          },
+          {
+            "action": false,
+            "actual_action": 2,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6241227452910748,
+            "state_index": 37,
+            "target_action": 2,
+            "world_id": "belief-joint-20261222/development/b0/iid/10"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.6265361219615573,
+            "state_index": 84,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/10"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.34712251668286725,
+            "state_index": 231,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/10"
+          },
+          {
+            "action": false,
+            "actual_action": 4,
+            "brier": true,
+            "interval": true,
+            "probability": 0.3970772853676426,
+            "state_index": 476,
+            "target_action": 4,
+            "world_id": "belief-joint-20261222/development/b0/iid/11"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5608012958757296,
+            "state_index": 4,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/12"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5611712439574386,
+            "state_index": 2,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/13"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5636091855786746,
+            "state_index": 9,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/13"
+          },
+          {
+            "action": false,
+            "actual_action": 2,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5514862397701755,
+            "state_index": 112,
+            "target_action": 2,
+            "world_id": "belief-joint-20261222/development/b0/iid/13"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5436870126475658,
+            "state_index": 562,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/13"
+          },
+          {
+            "action": false,
+            "actual_action": 5,
+            "brier": true,
+            "interval": true,
+            "probability": 0.5901271594590486,
+            "state_index": 318,
+            "target_action": 5,
+            "world_id": "belief-joint-20261222/development/b0/iid/14"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.41243097005554585,
+            "state_index": 0,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4248844398956255,
+            "state_index": 2,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.41742297944238715,
+            "state_index": 8,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.4049791893682391,
+            "state_index": 30,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          },
+          {
+            "action": false,
+            "actual_action": 1,
+            "brier": true,
+            "interval": true,
+            "probability": 0.39830177591821386,
+            "state_index": 172,
+            "target_action": 1,
+            "world_id": "belief-joint-20261222/development/b0/iid/15"
+          }
+        ]
+      }
+    }
+  },
+  "sampling": {
+    "worlds": 128,
+    "development_worlds": 64,
+    "historical_signatures": 6032,
+    "development_confirmation_semantic_overlap": 0,
+    "confirmation_history_overlap": 0,
+    "unique_confirmation_signatures": 128,
+    "max_mean_crosscheck_float_discrepancy": 1.734723475976807e-18
+  },
+  "posthoc_cost": {
+    "exact_cdf_cpu_seconds": 0.8670856570000001,
+    "exact_cdf_wall_seconds": 0.8693875630851835
+  }
+}

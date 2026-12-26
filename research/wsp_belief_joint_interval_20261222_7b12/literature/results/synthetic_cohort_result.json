@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.wsp.fixed_base_cohort.v1",
+  "n": 12,
+  "estimand": {
+    "name": "equally_weighted_input_row_mean",
+    "row_weight": 0.08333333333333333,
+    "block_weight_rule": "row_count_in_block / total_rows",
+    "block_sizes": {
+      "block_0": 2,
+      "block_1": 2,
+      "block_2": 2,
+      "block_3": 2,
+      "block_4": 2,
+      "block_5": 2
+    },
+    "equal_block_weighting": true,
+    "instruction": "Use one complete world/episode utility per row for equal world/episode weight. Block IDs control dependence only."
+  },
+  "cohort_rule": "frozen baseline validity, before observing candidate results",
+  "ndu_policy": "unconditional evaluator utility; invalid outcomes remain in the denominator",
+  "global_ndu": {
+    "n": 12,
+    "n_blocks": 6,
+    "n_resampling_blocks": 6,
+    "mean": 0.4000000000000001,
+    "ci95": [
+      3.700743415417188e-17,
+      0.7999999999999999
+    ],
+    "uncertainty_status": "paired_cluster_percentile_bootstrap",
+    "zero_cohort_bootstrap_draws": 0,
+    "few_blocks": true,
+    "base_mean": 0.0,
+    "candidate_mean": 0.4000000000000001
+  },
+  "base_valid_ndu": {
+    "n": 6,
+    "n_blocks": 3,
+    "n_resampling_blocks": 6,
+    "mean": -0.19999999999999996,
+    "ci95": null,
+    "uncertainty_status": "undefined_sparse_cohort_bootstrap_no_interval",
+    "zero_cohort_bootstrap_draws": 31,
+    "base_mean": 1.0,
+    "candidate_mean": 0.8000000000000002
+  },
+  "base_invalid_ndu": {
+    "n": 6,
+    "n_blocks": 3,
+    "n_resampling_blocks": 6,
+    "mean": 1.0,
+    "ci95": null,
+    "uncertainty_status": "undefined_sparse_cohort_bootstrap_no_interval",
+    "zero_cohort_bootstrap_draws": 35,
+    "base_mean": -1.0,
+    "candidate_mean": 0.0
+  },
+  "ndu_decomposition": {
+    "base_valid_weight": 0.5,
+    "base_valid_contribution": -0.09999999999999998,
+    "base_invalid_contribution": 0.5,
+    "identity_residual": 0.0
+  },
+  "validity_transitions": {
+    "base_0_candidate_0": 0,
+    "base_0_candidate_1": 6,
+    "base_1_candidate_0": 0,
+    "base_1_candidate_1": 6
+  },
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261222,
+    "assumption": "block IDs identify independent exchangeable episodes or predeclared time blocks; split different domains/laws before inference",
+    "sampling_rule": "uniformly resample all frozen full-panel blocks, then ratio of selected delta sums to selected row counts",
+    "cohort_rule": "use identical full-panel block draws, preserving blocks with zero cohort rows",
+    "interval_scope": "uncertainty across supplied blocks; not numerical error of exact world PMFs"
+  },
+  "promotion_decision": "not_made_by_diagnostic",
+  "evidence_kind": "synthetic_counterexample_of_metric_selection"
+}
