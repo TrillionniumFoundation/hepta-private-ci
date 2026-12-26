@@ -478,3 +478,13 @@ dX=[rX+\pi(\mu-r)-c]dt+\pi\sigma dW.
 - [S3] private main da9e4800954dba524804a4e5ad93ca60c29af66e，docs/learning/NDU_FBSDE_SPEC.md，blob d7ecc62df03eb1cf9456787b5cc7d916c414b258。
 - [S4] 同 HEAD codex-rs/hepta-ndu/src/recursive.rs，blob e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d；给定单路径、scalar/Q32/zero-noise 的实际范围。
 - [S5] hcsn_pen_point.rs b421c3b84f95dacabecfe573ca8bff83eb82b56d；hcsn_pen_portfolio.rs ac26a4f90343f55a19e6464cd8050efc78c16121；count-profile DP f9c5671c6a705e5f71a3a83cbf9b8b78639523d2。它们不提供一般任务 value。
+- [S6] 最终 QVI 主文 1882887590b861696479db730d31b6d06d659adf、合同 18c4972e2dfa8f724a73b081b69560d6e722ddd3；停止算子 cadfdbdbff148ae84c26b043cfb9eb3f1efcfb54；条件预算 1ae6f0c09df6af5d8196b511666b96aefee5d2fd。所有已修正 same-Γ/paid-head/terminal 边界保留。
+- [S7] 两步源 index 43e35b115639c13abd914d1c04557ef6cb887f60；Root 单次实际 normal 8f92c6cb685d750010020c83d7d64901bf984921，actual_v1/RESULT.json blob abef16e512d57d77f3b138c750ba97e10be3f414（7434B，SHA 3a187ee59042804f6e389f71af71bcc7d2742dd792499ca8226924c7b7e359fd）。本轮已完整只读原结果与 ROOT_REVIEW，没有重执行。
+- [S8] stop-readout 三头/九目标核 17510ca6f2fbea0499da40fd286ee8f97a16bfb0、保存数据核 976f06e895f1c72ef0c393eba28d6e83ebea25ca；只引用冻结接口，不据此假填新的科学收益。
+
+外部一级原文仅使用已实际阅读的部分：
+- [P1] Duffie, D. & Epstein, L. G. (1992), Stochastic Differential Utility, Econometrica 60(2):353–394。作者公开 PDF： https://www.darrellduffie.com/uploads/1/4/8/0/148007615/duffieepstein1992.pdf 。已核定义、§6 Proposition9 的假设/证明及 §7.1 的 Poisson 延伸范围。
+- [P2] Merton, R. C. (1971), Optimum Consumption and Portfolio Rules in a Continuous-Time Model, Journal of Economic Theory 3:373–413，DOI 10.1016/0022-0531(71)90038-X。原论文 PDF： https://www.sfu.ca/~kkasa/Merton_71.pdf 。已核 §§2–4 的财富约束、动态规划与 FOC；不是用摘要推导本文广义结论。
+- [P3] Azimzadeh, P., Bayraktar, E. & Labahn, G. (2018), Convergence of Implicit Schemes for Hamilton–Jacobi–Bellman Quasi-Variational Inequalities, SIAM J. Control Optim. 56(6):3994–4016，DOI 10.1137/18M1171965。作者公开 PDF： https://cs.uwaterloo.ca/~glabahn/Papers/HJB-Inequalities.pdf 。已核 §3 非局部一致性/比较条件与 Theorem4 证明、§4 具体范围；不将其 additive impulse 自动推广本文全部边界。
+
+本包不复制这些外部论文全文或长引文。尚未合法取得全文的 companion/跳 BSDE 文献只在来源记录中标为未读，不作隐含证明。正文定理的比较、预算与验证证明均在上述显式前件下给出。
