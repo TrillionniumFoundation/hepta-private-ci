@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.shared-TI.correlated-test-design.v1",
+  "status": "source_only_not_executed",
+  "actual_analysis_already_done": "Only JS BigInt/Fraction-equivalent algebra on the fixed saved STUDY; no Python tests, model, exp/log, H or host action.",
+  "candidate_api": {
+    "equal_reward_atoms": "Complete scope + ordered complete positive atom list; (leaf index, probability numerator/denominator, exponent-argument numerator/denominator). Exact equality is sufficient; false is not an inequality certificate. No intervals enter the gate.",
+    "analyze_fixed_study": "Accepts bytes only if length=2297708 and SHA256=3c06c5eee9a548eea1db38c5e50125b08404c9e894ae89e21b740c5415cdc1a8; fixed two-context consequences use the audited producer theorem, and explicitly do not claim an independent scan of old leaf counts."
+  },
+  "inputs": [
+    {
+      "name": "STUDY.json",
+      "ref": "54d62c5ea30401c4866f2b94a6f96ed4f5685018",
+      "transport_prefix": "research/ndu_completion_20261219/root_moment_eta5_training_20261222/shared_ti_v2/actual_v2/",
+      "transport_file": "OUTPUT_TRANSPORT.json",
+      "parts": 5,
+      "bytes": 2297708,
+      "sha256": "3c06c5eee9a548eea1db38c5e50125b08404c9e894ae89e21b740c5415cdc1a8"
+    }
+  ],
+  "qualification": {
+    "test_module": "test_correlated_shared_ti.py",
+    "case_count": 8,
+    "expected_names": [
+      "test_01_same_arguments_are_correlated_despite_interval_width",
+      "test_02_overlapping_enclosures_do_not_identify_arguments",
+      "test_03_equal_average_argument_is_not_atomwise_equality",
+      "test_04_changed_law_is_not_correlated_by_this_gate",
+      "test_05_changed_context_or_fee_scope_is_rejected",
+      "test_06_duplicate_or_partial_atoms_are_rejected",
+      "test_07_wrong_token_quality_zero_does_not_freeze_pixel",
+      "test_08_rare_factor_and_same_mu_support_are_exact"
+    ],
+    "expected_outcome": "All eight methods complete; designated ValueError cases remain local assertions. No runtime success is prefilled.",
+    "candidate_command": [
+      "python",
+      "-m",
+      "unittest",
+      "-v",
+      "test_correlated_shared_ti"
+    ],
+    "interpreter_and_Owner_binding": null,
+    "dispatch_authorized": false
+  },
+  "saved_analysis": {
+    "entry": "correlated_shared_ti.analyze_fixed_study(raw)",
+    "case_execution_required_before_dispatch_decision": true,
+    "bounded_actual_loop_shape": {
+      "contexts": 2,
+      "source_columns": 18,
+      "alternative_scores": 40,
+      "pixel_support_columns": 2
+    },
+    "original_input_read_once": true,
+    "old_law_rescans": 0,
+    "old_qualification_replays": 0,
+    "model_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "training_updates": 0,
+    "outputs": [
+      "new independent JSON supplement; original files remain byte-for-byte unchanged"
+    ],
+    "runtime_seconds": "unknown; no new request or performance claim"
+  },
+  "arithmetic_domain": {
+    "atom_count_max": 320,
+    "input_integer_bits_max": 3584,
+    "reduced_mass_sum_bits_max": 8192,
+    "largest_precheck_mass_add_integer_bits_bound": 11777,
+    "actual_input_hash_bounds_the_JSON_and_all_fixed_integer_records": true,
+    "generic_atom_gate_is_not_a_host_IO_authentication_API": true
+  },
+  "next_zero_forward_diagnostic": {
+    "inputs": "Two already saved original mean600 canonical Q52 laws, with exact pins in READS.json; optional old exact per-leaf rewards only if making new saved-table policies.",
+    "definition": {
+      "t": "P(A0=T), includes both terminal T and TI routes",
+      "rho": "P(A0=T,final_token=label)",
+      "tau": "P(A0=T,final_token=label,AT=I)"
+    },
+    "required_checks": [
+      "Recompute node-mass normalization and the ten-term tau sum from the old nodes",
+      "Compare that tau to this independently recovered exact coefficient",
+      "Only divide rho/t and tau/rho when denominators are positive; report zero cases separately",
+      "Do not infer which factor caused training behavior from the product alone"
+    ],
+    "forwards": 0,
+    "new_exp_log": 0,
+    "executed": false
+  },
+  "later_candidate_design": {
+    "implemented": false,
+    "executed": false,
+    "fixed_point": "single_path_generate.generate: after the true at actor computation, before last=choose(at/initial/refined)",
+    "observation": "Existing generated refined token partition j<5 versus j>=5; never label, target, context ID or an unseen output",
+    "finite_menu": [
+      "Emit",
+      "keep the original at Q52 law",
+      "perform the fixed image continuation"
+    ],
+    "law": "Effective at counts must be explicit; T/TI weights b_ij*(1-alpha'_ij), b_ij*alpha'_ij. Prefix and state/cache retained exactly.",
+    "costs": "Keep original at compute and global remaining budget. Charge the one chosen suffix plus all selector/ticket/loading/decoder costs; unknown physical prices remain unknown.",
+    "acceptance": "Full new complete law, same-mu moment/quality/pixel/raw+normalized MAC checks, and a later true-path execution match; rejection or zero benefit must be retained."
+  }
+}
