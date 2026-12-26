@@ -264,3 +264,5 @@ real semantic `sat` counterexamples in the independent checker.
 
 The binaries named `candidate.rejected.*` are negative-control evidence and must
 not be loaded. `original-files.json` binds every retained file. The qualification
+does not move the default release, alter a production task, or establish that
+the complete HIA language is sound.
