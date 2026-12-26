@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.cloud-blocker-existing-cli-followup.v1",
+  "executed": false,
+  "original_status": {
+    "origin": "Root-reported two original normal evaluate results; no new evaluation by this agent",
+    "colab": {
+      "code": "AUTH_KEYRING_LOCKED",
+      "authenticated": false,
+      "ready": false
+    },
+    "kaggle": {
+      "code": "HTTP_ERROR",
+      "authenticated": false,
+      "ready": false
+    }
+  },
+  "kaggle": {
+    "purpose": "Recover existing safe typed HTTP-error fields directly through current ordinary qiqian launcher",
+    "executable": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+    "args": [
+      "qiqian",
+      "batch",
+      "quota"
+    ],
+    "http_timeout_source": "hepta_kaggle.py --http-timeout default45; socket timeout is not a total command guarantee",
+    "suggested_outer": {
+      "timeout_seconds": 180,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 100,
+      "stdout_cap_bytes": 1048576,
+      "stderr_cap_bytes": 1048576
+    },
+    "identity_key": null,
+    "allowed_output_projection": [
+      "ok",
+      "error.code",
+      "error.details.rpc_action",
+      "error.details.http_status",
+      "error.details.api_error_code",
+      "error.details.api_error_status",
+      "error.details.required_permission",
+      "error.details.denied_permission",
+      "error.details.remote_effect_unknown",
+      "error.details.failure_diagnostic"
+    ],
+    "credential_effect": "May execute existing OAuth refresh and persist refreshed credentials under the configured account lock; no allocation/submit",
+    "automatic_retry": false,
+    "actual": null
+  },
+  "colab": {
+    "first_step": "User normally unlocks the existing SecretService collection in the original ROG desktop/login session. No bypass or script unlocking is proposed.",
+    "after_unlock_cached_probe": {
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "args": [
+        "qiqian",
+        "manage",
+        "inventory"
+      ],
+      "actual": null
+    },
+    "interactive_authorize_if_needed": {
+      "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+      "args": [
+        "qiqian",
+        "authorize"
+      ],
+      "user_session_required": true,
+      "configured_browser": "/usr/bin/google-chrome; fixed selected account chrome_profile and login_hint supplied by installed launcher; no profile values read",
+      "loopback": "127.0.0.1 dynamically assigned port; original helper 300s browser callback timeout",
+      "status_file": "Configured account's own auth-status.json; no override",
+      "credential_effect": "Existing official SDK flow refreshes or obtains consent and verifies persisted refresh token; local interactive operation only",
+      "actual": null
+    }
+  },
+  "no_provision_or_allocate": true,
+  "no_router_or_account_change": true
+}

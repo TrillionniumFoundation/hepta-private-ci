@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.cloud-blocker-installed-source-review-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "delivery": "immutable-source-observation-only",
+  "proposed_prefix": "research/ndu_completion_20261219/cloud_resource_readiness_20261222/installed_blocker_source_review_v1/",
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "d56f120da632aae74c5ca9ceff2049cc78141d2d",
+    "bytes": 1473,
+    "sha256": "92c4e26774f45158b8d392a8fd9a60af5e98a249dd8167f5748cff003ac95781"
+  },
+  "files": [
+    {
+      "name": "SOURCES_PUBLIC.json",
+      "blob": "a33979456312a098573463425c389eedaeb6f1b6",
+      "bytes": 382036,
+      "sha256": "b5a55a0c688856b32354fd83708173aafa486046e92831da746ef0961a67d511"
+    },
+    {
+      "name": "ROUTING_PROJECTION.json",
+      "blob": "ba4b78a06e79ccc24d58d41b3a9d5dceeb561070",
+      "bytes": 8968,
+      "sha256": "e25aabe8d8cd276008630d2726c2dc56c96e5bbcfbac13b94bec9eac70d9f370"
+    },
+    {
+      "name": "SOURCE_READS.json",
+      "blob": "0973dc61d239ed9168fd7dd1524e2c03f2a7e241",
+      "bytes": 18500,
+      "sha256": "9052480c6f860b897ad20d34313997fbffc900d29439ce76b9ef8cf769107867"
+    },
+    {
+      "name": "NEXT_EXISTING_OPERATIONS.json",
+      "blob": "287bfcc95b6eeced809254aa6539e920e189f2d1",
+      "bytes": 2840,
+      "sha256": "88d40b96548e4047d68b49721c88d37d9a38a54f8bd7f66496a574f3fec6459a"
+    },
+    {
+      "name": "REVIEW_ZH.md",
+      "blob": "236d4a2143a407a130550a1b38ba972262f3493f",
+      "bytes": 8212,
+      "sha256": "6d85e6147a7ef909a20376e5dec70098d1cd615ea43a0568f4af9c4376f273b7"
+    }
+  ],
+  "main_findings": [
+    "Colab current AUTH_KEYRING_LOCKED requires ordinary user session SecretService unlock before the existing authorize flow can continue; no bypass.",
+    "Kaggle HTTP_ERROR safe typed RPC/status fields are available through ordinary batch quota but discarded by evaluate's failure projection; current authenticated=false alone cannot establish invalid credentials."
+  ],
+  "current_account_state": "Root reported both original candidates not ready; not re-evaluated by this agent",
+  "source_readback": {
+    "files": 16,
+    "bytes": 384534,
+    "whole_sha_and_version_equal_at_final": true,
+    "cross_file_atomic": false
+  },
+  "execution": {
+    "future_followup_actual": null,
+    "host_commands": 0,
+    "auth_calls": 0,
+    "allocation": 0,
+    "submit": 0,
+    "model": 0,
+    "secrets_read": 0,
+    "normal_refs_written": 0
+  },
+  "limitations": [
+    "Scoped source reasoning only, no dynamic authentication or installed SDK full-closure qualification.",
+    "S10 trusted launcher is recorded only as retained source, not the current qiqian batch target.",
+    "release-map original full pin is bound; only non-secret routing projection is exported.",
+    "Root's original evaluate H IDs/original streams were not reacquired in this review."
+  ],
+  "peer_independent": null
+}
