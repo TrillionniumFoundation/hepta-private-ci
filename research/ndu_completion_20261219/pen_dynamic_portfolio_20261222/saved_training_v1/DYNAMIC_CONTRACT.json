@@ -1,0 +1,306 @@
+{
+  "schema": "hepta.pen-dynamic-two-stage.contract.v1",
+  "status": "source_only_unexecuted_new_epoch",
+  "scope": "PEN two-output computational allocation; does not replace pending UJI200 fixed48",
+  "retained_parent": {
+    "uji200_commit": "930bb7e1428a38840fbbf2835f97c146cc1ef243",
+    "comparison_commit": "654b36c94b0019d568becd2a21786ad44aa50bfb",
+    "old_results_unchanged": true
+  },
+  "fixed_identity": {
+    "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "heads_bytes": 14168,
+    "heads_sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+    "training_data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "original_FIT": {
+      "blob": "883596f7e9f2c6d9f8fb2eb9d8114c2ee9f26c2b",
+      "bytes": 13686,
+      "sha256": "1311fd2f1b8810d09f8b7096703b5cd370e895ee4e39ab10ac49ca5747c48bde",
+      "field": "fit.target_words",
+      "words": [
+        "000000000000f03f",
+        "25f494c08503b53f",
+        "76530de03f997b3f"
+      ]
+    }
+  },
+  "actions": {
+    "initial": "two fresh original sessions; four alternating Refine per child",
+    "decision_stages": [
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "side_order": [
+      "left",
+      "right"
+    ],
+    "macro": "two successive original step(Refine(side)); stop on the first error",
+    "edges": {
+      "s44": {
+        "left": "s64",
+        "right": "s46"
+      },
+      "s64": {
+        "left": "t84",
+        "right": "t66"
+      },
+      "s46": {
+        "left": "t66",
+        "right": "t48"
+      }
+    },
+    "terminals": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "emit": "original paid Emit(0), then Emit(1), each once; new readout only after actual paid evidence",
+    "early_emit_learned": false,
+    "session_restore": false,
+    "cloning": false,
+    "online_static_route_oracle": false
+  },
+  "decoder": {
+    "profile": "hybrid-stop46-PNPSH001-stop8-original-F32-v1",
+    "stop4": "original paid head retained, then frozen PNPSH001 stop4",
+    "stop6": "original paid head retained, then frozen PNPSH001 stop6",
+    "stop8": "original paid F32 scores/class only; no new stop8 head",
+    "feature": "binary32(sum/8) plus binary32 last, widened exactly to binary64",
+    "new_head_arithmetic": "original frozen PNPS separate multiply/add, fixed coordinate order; lowest-index argmax",
+    "head_retraining": 0,
+    "original_head_discounts": 0,
+    "change_from_old_risk_targets": "PNPSR001 assumed new heads at all three stops; its weights are not consumed"
+  },
+  "feature": {
+    "width": 224,
+    "order": [
+      "left raw 16 uint8 coordinates",
+      "right raw 16 uint8 coordinates",
+      "left voltage/filtered/sum/last: 4 arrays of 24 F32 words",
+      "right same 96 F32 words"
+    ],
+    "stage_binding": "44,64,46 have distinct weights; current counts are verified before selection",
+    "known_input_timing": "all 32 coordinates are already public at request admission",
+    "forbidden": [
+      "label",
+      "writer ID",
+      "row ID",
+      "future paid logits",
+      "unvisited branch feature",
+      "test or UJI aggregate scores"
+    ],
+    "protected_exact": "full original view/epoch/paid status/limit/used/remaining/held/mode/first-error/completion and actual input identity",
+    "sufficient_state_claim": false,
+    "uniform_representation_defect": null
+  },
+  "training": {
+    "decoder_A_pairs": [
+      0,
+      256
+    ],
+    "critic_B_pairs": [
+      256,
+      512
+    ],
+    "critic_pairs": 256,
+    "calibration_pairs": [
+      0,
+      128
+    ],
+    "legacy_test_read": false,
+    "source": "original paid teacher only; 16 shards of 80 rows; no model replay",
+    "stages_in_fit_order": [
+      "64",
+      "46",
+      "44"
+    ],
+    "regularizer": 1,
+    "intercept_penalized": false,
+    "mean_std_population_ddof": 0,
+    "scale_floor": 0.000001,
+    "targets": [
+      "joint terminal moment",
+      "left error",
+      "right error"
+    ],
+    "outputs_per_stage": 6,
+    "solves": 3,
+    "stage64_targets": [
+      "84",
+      "66"
+    ],
+    "stage46_targets": [
+      "66",
+      "48"
+    ],
+    "root_targets": "for each B row, outcome selected by already frozen suffix64 and suffix46 actors, respectively",
+    "reuse_B_for_suffix_and_root": true,
+    "reuse_B_is_confidence_certificate": false,
+    "no_new_exp_or_log": true
+  },
+  "controller": {
+    "clip": "moment to [original FIT atom exp(-5),1]; risks to [0,1]",
+    "reference_action": "right branch at each actual stage; at64 this is66, not48",
+    "left_rule": "choose left only if both clipped risks <= right risks and left clipped moment < right moment",
+    "ties": "right",
+    "arithmetic_failure": "record partial work and fail; no implicit right or fixed48 fallback",
+    "risk_scores_are_bounds": false,
+    "independent_clip_is_joint_law": false
+  },
+  "wire": {
+    "bundle_magic": "PNPDY001",
+    "stage_magic": "PNPDS001",
+    "bundle_bytes": 43312,
+    "stage_bytes": 14552,
+    "bundle_header_bytes": 160,
+    "stage_header_bytes": 168,
+    "digests": [
+      "model",
+      "HEADS",
+      "training data receipt",
+      "this contract"
+    ],
+    "target_words_bytes": 24,
+    "stage_code": "little-endian u64 44,64,46",
+    "stage_order": [
+      "44",
+      "64",
+      "46"
+    ],
+    "each_stage_f64": 1798,
+    "parameters": [
+      "224 means",
+      "224 scales",
+      "6 row-major rows of 225 values, last coordinate intercept"
+    ],
+    "dtype": "little-endian finite binary64",
+    "not_compatible_with": "PNPCR001 or PNPSR001"
+  },
+  "freeze_sequence": [
+    "source and this contract before any new fit",
+    "admit original teacher plus HEADS/FIT/data/reconciliation; reject changed identities",
+    "fit64 -> immutable STAGE64.bin -> full fsync/readback -> load those bytes",
+    "fit46 -> immutable STAGE46.bin -> full fsync/readback -> load those bytes",
+    "use these frozen suffix choices to form root targets; fit44",
+    "immutable STAGE44.bin and DYNAMIC.bin -> full readback and exact block joins",
+    "write FIT and sole candidate identity before cal-only assessment; fit callable receives only B labels; whole historically exposed original LABELS may be pinned earlier for provenance",
+    "cal-only comparator selection plus candidate gate; freeze ADOPTION",
+    "native protocol/trained parity qualification using PEN inputs only",
+    "complete all 200 UJI paired outputs and traces durably before UJI labels"
+  ],
+  "calibration": {
+    "static_family": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "static_decoder": "same hybrid decoder",
+    "anchor_static_index": 2,
+    "static_eligibility": "both same-mu output-error supports relative to hybrid48 <=0; anchor always eligible",
+    "comparator_selection": "minimum certified upper bound on robust terminal moment over eligible statics, then index; one fixed rule",
+    "candidate_adoption": "strict same-mu moment improvement and both error supports <=0 against selected comparator, AND the same unchanged gate against hybrid48",
+    "candidate_count": 1,
+    "threshold_search": false,
+    "strict_gate_equality": "not improvement",
+    "cal_already_exposed": true,
+    "no_formal_population_confidence": true,
+    "label_visibility": "Original combined LABELS was historically exposed and may be read whole for pin verification. Only B labels enter fit_dynamic; evaluate_cal is called after full candidate freeze. No claim that cal bytes were never read."
+  },
+  "evaluation": {
+    "dataset": "unchanged accepted UJI2 400 digits / 200 fixed pairs / 20 writers",
+    "training_or_selection_from_UJI": false,
+    "per_pair": "reference fresh portfolio first, then independent fresh dynamic portfolio under the same immutable model; no restore or reference output substitution",
+    "model_loads": 200,
+    "Owner_calls": 200,
+    "portfolios": 400,
+    "begins": 800,
+    "points": 4800,
+    "original_paid_Emit": 800,
+    "dynamic_decisions": 400,
+    "new_head_predictions_upper": 800,
+    "legacy_risk_calls": 0,
+    "new_fit_calls": 0,
+    "labels_after": "all 200 pair outputs (both policies), phase traces, full raw Owner records and fixed completion barrier",
+    "primary_reference": "single calibration-frozen static comparator",
+    "primary_gate": "same-mu epsilon=1/512; strict upper Delta M <0 and both error supports <=0",
+    "failure": "incomplete/missing/timeout/late error => not accepted; retain prefix, no rows dropped or replayed",
+    "unseen_domain_claim": "independent source domain-shift diagnostic only; no iid/population independence guarantee",
+    "writer_summary": "20 descriptive groups of 10 fixed pairs",
+    "new_reward_exp_calls": 0,
+    "original_model_math": "Original loader/transcendental/point/Emit work remains billed; zero new reward-exp calls is not zero model exp calls."
+  },
+  "cost": {
+    "mode": "new Mode B comparison under predeclared common absolute envelopes; not no-more-than-baseline Mode A",
+    "original_per_portfolio_upper": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "actual_original_work": "path dependent; 12 points alone does not imply equal full work",
+    "new_head_count": "84/48:1;66:2",
+    "new_decision_each": {
+      "raw_u8_to_F64": 32,
+      "state_F32_to_F64": 192,
+      "normalization_subtractions": 224,
+      "normalization_divisions": 224,
+      "multiplies": 1344,
+      "additions": 1344,
+      "clip_bound_slots": 12,
+      "risk_comparisons": 2,
+      "moment_comparisons": 1
+    },
+    "physical_prices": null,
+    "physical_runtime_caps": null,
+    "uniform_operator_error": null,
+    "hardware_sufficiency": null
+  },
+  "actual": {
+    "training": null,
+    "weights": null,
+    "calibration": null,
+    "native_integration": null,
+    "trained_word_parity": null,
+    "UJI_evaluation": null,
+    "complete_resource_acceptance": null
+  }
+}
