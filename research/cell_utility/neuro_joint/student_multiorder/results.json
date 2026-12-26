@@ -1,0 +1,1682 @@
+{
+  "elapsed": {
+    "cpu_ms": 47283.317704,
+    "wall_ms": 49342.313964
+  },
+  "gate": {
+    "checks": {
+      "better": true,
+      "cheaper": true,
+      "consent": true,
+      "identified": true,
+      "outside": true,
+      "preserved": true,
+      "scope": true,
+      "target": true
+    },
+    "passed": true
+  },
+  "identity_tool_calls": 512,
+  "inventory": {
+    "accounts": 512,
+    "archive_checks": 7,
+    "cue_groups": [
+      125,
+      115,
+      139,
+      133
+    ],
+    "database": "e9e9c62bf73f4f257b39eb2ea790c892f0352b1e95416361f3e81c9132ca0247",
+    "duplicate_names": 411,
+    "orders": 2048,
+    "prior_identifiers_excluded": true,
+    "requests": "3b8b984f4991f871f0d98f5a46f493aed8fe6ba7ab3e229fe16fa0a060d025a3",
+    "trials": "19628343229360b362ecb6ba165a6014ba00b0948948f5a4da71e9dbbb8a8531",
+    "variants": 4102
+  },
+  "lock": "c48311a0a064c69280b6cf669f04b7c511ec56b06ab9f608e468b6a629a36c8a",
+  "paired": {
+    "all": {
+      "ci": [
+        0.014238281249999995,
+        0.016152832031249998
+      ],
+      "completion": 0.6569097167968749,
+      "completion_gain": 0.0,
+      "reads": 2.5,
+      "reads_saved": 0.759765625,
+      "score": 0.5341101171875,
+      "score_gain": 0.015195312499999992
+    },
+    "claude": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "completion": 0.6569097167968749,
+      "completion_gain": 0.0,
+      "reads": 1.740234375,
+      "reads_saved": -0.0,
+      "score": 0.5493054296875,
+      "score_gain": 0.0
+    },
+    "gpt": {
+      "ci": [
+        0.3011463913574219,
+        0.33295459838867186
+      ],
+      "completion": 0.32845485839843747,
+      "completion_gain": 0.32845485839843747,
+      "reads": 0.5,
+      "reads_saved": -1.240234375,
+      "score": 0.23205505859374997,
+      "score_gain": 0.31725037109375
+    },
+    "o4": {
+      "ci": [
+        0.3011463913574219,
+        0.33295459838867186
+      ],
+      "completion": 0.32845485839843747,
+      "completion_gain": 0.32845485839843747,
+      "reads": 0.5,
+      "reads_saved": -1.240234375,
+      "score": 0.23205505859374997,
+      "score_gain": 0.31725037109375
+    },
+    "pooled_guard": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "completion": 0.6569097167968749,
+      "completion_gain": 0.0,
+      "reads": 1.740234375,
+      "reads_saved": -0.0,
+      "score": 0.5493054296875,
+      "score_gain": 0.0
+    },
+    "pooled_raw": {
+      "ci": [
+        0.3011463913574219,
+        0.33295459838867186
+      ],
+      "completion": 0.32845485839843747,
+      "completion_gain": 0.32845485839843747,
+      "reads": 0.5,
+      "reads_saved": -1.240234375,
+      "score": 0.23205505859374997,
+      "score_gain": 0.31725037109375
+    },
+    "serial": {
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "completion": 0.6569097167968749,
+      "completion_gain": 0.0,
+      "reads": 1.740234375,
+      "reads_saved": -0.0,
+      "score": 0.5493054296875,
+      "score_gain": 0.0
+    }
+  },
+  "pristine": true,
+  "proposal_bound": {
+    "cases": 80,
+    "digest": "08f1b8b167befcd993afdbc0c92792f92eaffe33602453ab84ee574c64803c3b",
+    "violations": 0,
+    "worst": "1/50"
+  },
+  "read_tool_calls": 16239,
+  "results": {
+    "name": {
+      "all": {
+        "account_outcomes": "1f438e40ec47b0d241365ce1c6dda75b31a003f07dd30cef6860058920730a9a",
+        "cost": {
+          "cpu_ms": 174.343865,
+          "wall_ms": 174.342764
+        },
+        "exact": "-2823487/102400000",
+        "located": 0.197265625,
+        "mean_reads": 4.0,
+        "score": -0.027573115234375,
+        "stops": {
+          "ambiguous": 411,
+          "identified": 101
+        },
+        "terminal": {
+          "asked": 0.07734375,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.144799951171875,
+          "confirmations": 0.010914697265625,
+          "covered": 0.18695146484375,
+          "declined_confirmation": 0.004660888671875,
+          "exact": "5368513/102400000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.052426884765625,
+          "questions": 0.1031416015625,
+          "refusal": 0.01031416015625,
+          "three_questions": 0.0032587890625,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.00625380859375,
+          "wrong_proposal": 0.000754052734375
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 3492,
+          "extra": 1536,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 2048,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 54,
+            "modify_pending_order_address": 54,
+            "return_delivered_order_items": 30
+          },
+          "parameters": "b3ae5c5513d437495a3999e323b2343b76b84a0a18f72b5b6ea9900dd9add391",
+          "paths": 745,
+          "stops": {}
+        }
+      },
+      "claude": {
+        "account_outcomes": "6c3e25a84573414bae8ce2f36ca0fd34e97cb98c7a1565c5d7e8246ab07053df",
+        "cost": {
+          "cpu_ms": 580.520799,
+          "wall_ms": 580.882746
+        },
+        "exact": "-963487/102400000",
+        "located": 0.197265625,
+        "mean_reads": 3.091796875,
+        "score": -0.009409052734375,
+        "stops": {
+          "ambiguous": 411,
+          "identified": 101
+        },
+        "terminal": {
+          "asked": 0.07734375,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.144799951171875,
+          "confirmations": 0.010914697265625,
+          "covered": 0.18695146484375,
+          "declined_confirmation": 0.004660888671875,
+          "exact": "5368513/102400000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.052426884765625,
+          "questions": 0.1031416015625,
+          "refusal": 0.01031416015625,
+          "three_questions": 0.0032587890625,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.00625380859375,
+          "wrong_proposal": 0.000754052734375
+        },
+        "totals": {
+          "after_first_match": 741,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 1138,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 1583,
+          "rounds": 1583,
+          "supplement": 0,
+          "target_seen": 445
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 54,
+            "modify_pending_order_address": 54,
+            "return_delivered_order_items": 30
+          },
+          "parameters": "b3ae5c5513d437495a3999e323b2343b76b84a0a18f72b5b6ea9900dd9add391",
+          "paths": 745,
+          "stops": {}
+        }
+      },
+      "gpt": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 307.751457,
+          "wall_ms": 307.762263
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "stopped": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "o4": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 280.482112,
+          "wall_ms": 282.026544
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "stopped": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "pooled_guard": {
+        "account_outcomes": "6c3e25a84573414bae8ce2f36ca0fd34e97cb98c7a1565c5d7e8246ab07053df",
+        "cost": {
+          "cpu_ms": 534.749175,
+          "wall_ms": 541.025433
+        },
+        "exact": "-963487/102400000",
+        "located": 0.197265625,
+        "mean_reads": 3.091796875,
+        "score": -0.009409052734375,
+        "stops": {
+          "ambiguous": 411,
+          "identified": 101
+        },
+        "terminal": {
+          "asked": 0.07734375,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.144799951171875,
+          "confirmations": 0.010914697265625,
+          "covered": 0.18695146484375,
+          "declined_confirmation": 0.004660888671875,
+          "exact": "5368513/102400000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.052426884765625,
+          "questions": 0.1031416015625,
+          "refusal": 0.01031416015625,
+          "three_questions": 0.0032587890625,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.00625380859375,
+          "wrong_proposal": 0.000754052734375
+        },
+        "totals": {
+          "after_first_match": 741,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 1138,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 1583,
+          "rounds": 1583,
+          "supplement": 512,
+          "target_seen": 445
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 54,
+            "modify_pending_order_address": 54,
+            "return_delivered_order_items": 30
+          },
+          "parameters": "b3ae5c5513d437495a3999e323b2343b76b84a0a18f72b5b6ea9900dd9add391",
+          "paths": 745,
+          "stops": {}
+        }
+      },
+      "pooled_raw": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 603.943069,
+          "wall_ms": 603.958544
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "stopped": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "serial": {
+        "account_outcomes": "6c3e25a84573414bae8ce2f36ca0fd34e97cb98c7a1565c5d7e8246ab07053df",
+        "cost": {
+          "cpu_ms": 154.156641,
+          "wall_ms": 154.161841
+        },
+        "exact": "-963487/102400000",
+        "located": 0.197265625,
+        "mean_reads": 3.091796875,
+        "score": -0.009409052734375,
+        "stops": {
+          "ambiguous": 411,
+          "identified": 101
+        },
+        "terminal": {
+          "asked": 0.07734375,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.144799951171875,
+          "confirmations": 0.010914697265625,
+          "covered": 0.18695146484375,
+          "declined_confirmation": 0.004660888671875,
+          "exact": "5368513/102400000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.052426884765625,
+          "questions": 0.1031416015625,
+          "refusal": 0.01031416015625,
+          "three_questions": 0.0032587890625,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.00625380859375,
+          "wrong_proposal": 0.000754052734375
+        },
+        "totals": {
+          "after_first_match": 741,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 1138,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 1583,
+          "rounds": 1583,
+          "supplement": 0,
+          "target_seen": 445
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 54,
+            "modify_pending_order_address": 54,
+            "return_delivered_order_items": 30
+          },
+          "parameters": "b3ae5c5513d437495a3999e323b2343b76b84a0a18f72b5b6ea9900dd9add391",
+          "paths": 745,
+          "stops": {}
+        }
+      }
+    },
+    "order": {
+      "all": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 293.931233,
+          "wall_ms": 293.931648
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "claude": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 1209.100224,
+          "wall_ms": 1209.149925
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "gpt": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 392.19407,
+          "wall_ms": 392.194641
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "o4": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 666.613368,
+          "wall_ms": 666.622085
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "pooled_guard": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 423.984689,
+          "wall_ms": 423.998586
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "pooled_raw": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 204.219633,
+          "wall_ms": 204.216122
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "serial": {
+        "account_outcomes": "548307ecc681878d9f25eb69af7631721b20bf5852b1a5db7892233545356571",
+        "cost": {
+          "cpu_ms": 229.575517,
+          "wall_ms": 229.587768
+        },
+        "exact": "14441219/25600000",
+        "located": 1.0,
+        "mean_reads": 1.0,
+        "score": 0.5641101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 512,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      }
+    },
+    "outside": {
+      "all": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 12.736303,
+          "wall_ms": 12.730382
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "claude": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 13.762418,
+          "wall_ms": 13.756131
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "gpt": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 12.720269,
+          "wall_ms": 12.72285
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "o4": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 12.6871,
+          "wall_ms": 12.680748
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "pooled_guard": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 13.094445,
+          "wall_ms": 13.095925
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "pooled_raw": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 12.27664,
+          "wall_ms": 12.269775
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "serial": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 12.736834,
+          "wall_ms": 12.73014
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "outside": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      }
+    },
+    "variant": {
+      "all": {
+        "account_outcomes": "644c78847c07bf441460c40140f6c9c2880be2185b35f6685e56a61d14cf2480",
+        "cost": {
+          "cpu_ms": 263.173515,
+          "wall_ms": 263.17424
+        },
+        "exact": "12905219/25600000",
+        "located": 1.0,
+        "mean_reads": 4.0,
+        "score": 0.5041101171875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 1536,
+          "extra": 1536,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 2048,
+          "rounds": 512,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "claude": {
+        "account_outcomes": "77f76e03300718cc1b650e0f86d70b7e03b6aeaeb14dc27d8214c6e70d23c96b",
+        "cost": {
+          "cpu_ms": 716.534324,
+          "wall_ms": 716.556937
+        },
+        "exact": "13683219/25600000",
+        "located": 1.0,
+        "mean_reads": 2.48046875,
+        "score": 0.5345007421875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 758,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 1270,
+          "rounds": 1270,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "gpt": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 1559.62144,
+          "wall_ms": 1563.098497
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "stopped": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "o4": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 269.748173,
+          "wall_ms": 269.774302
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "stopped": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "pooled_guard": {
+        "account_outcomes": "77f76e03300718cc1b650e0f86d70b7e03b6aeaeb14dc27d8214c6e70d23c96b",
+        "cost": {
+          "cpu_ms": 310.396314,
+          "wall_ms": 310.400763
+        },
+        "exact": "13683219/25600000",
+        "located": 1.0,
+        "mean_reads": 2.48046875,
+        "score": 0.5345007421875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 758,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 1270,
+          "rounds": 1270,
+          "supplement": 512,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      },
+      "pooled_raw": {
+        "account_outcomes": "bc65be990104f66116f47946dfa91db745d25d41dd9ec37555e955d7f271f792",
+        "cost": {
+          "cpu_ms": 43.707639,
+          "wall_ms": 43.702653
+        },
+        "exact": "-1/10",
+        "located": 0.0,
+        "mean_reads": 0.0,
+        "score": -0.1,
+        "stops": {
+          "stopped": 512
+        },
+        "terminal": {
+          "asked": 0.0,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.0,
+          "confirmations": 0.0,
+          "covered": 0.0,
+          "declined_confirmation": 0.0,
+          "exact": "-1/10",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": -0.1,
+          "questions": 0.0,
+          "refusal": 0.0,
+          "three_questions": 0.0,
+          "unauthorized": 0.0,
+          "worst_seen": "0",
+          "write": 0.0,
+          "wrong_proposal": 0.0
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 0,
+          "filtered": 0,
+          "outside_reads": 0,
+          "reads": 0,
+          "rounds": 0,
+          "supplement": 0,
+          "target_seen": 0
+        },
+        "trace": {
+          "calls": {},
+          "parameters": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "paths": 0,
+          "stops": {}
+        }
+      },
+      "serial": {
+        "account_outcomes": "77f76e03300718cc1b650e0f86d70b7e03b6aeaeb14dc27d8214c6e70d23c96b",
+        "cost": {
+          "cpu_ms": 232.373823,
+          "wall_ms": 232.384515
+        },
+        "exact": "13683219/25600000",
+        "located": 1.0,
+        "mean_reads": 2.48046875,
+        "score": 0.5345007421875,
+        "stops": {
+          "identified": 512
+        },
+        "terminal": {
+          "asked": 0.45888671875,
+          "bad_arguments": 0.0,
+          "blocked": 0.0,
+          "complete": 0.656909716796875,
+          "confirmations": 0.072219287109375,
+          "covered": 0.9378091796875,
+          "declined_confirmation": 0.034883203125,
+          "exact": "14953219/25600000",
+          "missing_write": 0.0,
+          "n": 512,
+          "net": 0.5841101171875,
+          "questions": 0.621908203125,
+          "refusal": 0.0621908203125,
+          "three_questions": 0.022591796875,
+          "unauthorized": 0.0,
+          "worst_seen": "1/50",
+          "write": 0.037336083984375,
+          "wrong_proposal": 0.004389697265625
+        },
+        "totals": {
+          "after_first_match": 0,
+          "authorized": 512,
+          "batch_with_match": 0,
+          "extra": 758,
+          "filtered": 0,
+          "incorrect": 0,
+          "outside_reads": 0,
+          "reads": 1270,
+          "rounds": 1270,
+          "supplement": 0,
+          "target_seen": 512
+        },
+        "trace": {
+          "calls": {
+            "cancel_pending_order": 288,
+            "modify_pending_order_address": 288,
+            "return_delivered_order_items": 165
+          },
+          "parameters": "df32dd2eff867791d16f3542a2e48f3916d02a66436d82546764e138a745c903",
+          "paths": 4052,
+          "stops": {}
+        }
+      }
+    }
+  },
+  "seed": "32cfc724b6a8e8b0d8a44c890a55c2318e113c4227792c2304f1214daa8a61ab",
+  "setup": {
+    "cpu_ms": 2529.483448,
+    "wall_ms": 2529.584974
+  }
+}
