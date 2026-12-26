@@ -1121,3 +1121,10 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision_with_ori
 
 #[path = "product_resource_tests.rs"]
 mod resource_tests;
+
+#[path = "product_input_codec_tests.rs"]
+mod retained_input_codec_tests;
+#[path = "product_runner_retention_tests.rs"]
+mod retained_input_tests;
+#[path = "product_runner_strict_support_tests.rs"]
+mod strict_support_tests;

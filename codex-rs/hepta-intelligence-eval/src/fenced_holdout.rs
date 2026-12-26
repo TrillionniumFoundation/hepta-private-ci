@@ -511,3 +511,7 @@ mod tests;
 
 #[path = "fenced_paired_holdout.rs"]
 mod paired;
+
+#[path = "fenced_holdout_readback.rs"]
+mod retained_readback;
+pub(crate) use retained_readback::ConfirmedHoldoutConsumptionV1;

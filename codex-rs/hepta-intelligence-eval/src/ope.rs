@@ -25,6 +25,11 @@ pub use confidence::ClusterConfidencePlan;
 pub use confidence::ClusterOpeEstimate;
 pub use confidence::OpeInterval;
 pub use confidence::estimate_cluster_intervals;
+pub use confidence::estimate_cluster_intervals_strict_support_v3;
+
+#[path = "ope_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_ope_strict_support_v3;
 
 const SCALE: i128 = 1_i128 << 32;
 const MAX_ROWS: usize = 1_000_000;

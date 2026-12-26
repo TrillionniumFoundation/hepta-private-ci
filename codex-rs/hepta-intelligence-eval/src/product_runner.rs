@@ -1447,3 +1447,16 @@ pub use paired::OnPolicyPairingContractV1;
 pub use paired::OnPolicyTemporalComparisonInputsV1;
 pub use paired::ProductComparisonModeV1;
 pub use paired::freeze_paired_on_policy_product_evaluation_plan_v1;
+
+#[path = "product_runner_retained_execution.rs"]
+mod retained_execution;
+#[path = "product_runner_retention.rs"]
+mod retained_inputs;
+pub use retained_inputs::ProductEvaluationInputOriginV1;
+pub use retained_inputs::ProductInputRetentionAnchorV1;
+pub use retained_inputs::ProductInputRetentionErrorV1;
+pub use retained_inputs::ProductInputRetentionLimitsV1;
+pub use retained_inputs::ProductInputRetentionPolicyV1;
+pub use retained_inputs::ProductInputRetentionStorageV1;
+pub use retained_inputs::RetainedProductEvaluationInputsV1;
+pub use retained_inputs::RetainedProductTemporalEvaluationV1;

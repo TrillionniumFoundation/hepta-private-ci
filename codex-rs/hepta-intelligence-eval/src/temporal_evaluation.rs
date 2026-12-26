@@ -297,3 +297,7 @@ fn bind_cluster<'a>(
 #[cfg(test)]
 #[path = "temporal_evaluation_tests.rs"]
 mod tests;
+
+#[path = "temporal_evaluation_strict_support.rs"]
+mod strict_support;
+pub(crate) use strict_support::evaluate_temporal_holdout_strict_support_v3;

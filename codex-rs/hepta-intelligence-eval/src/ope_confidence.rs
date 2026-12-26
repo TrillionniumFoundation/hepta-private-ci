@@ -319,3 +319,7 @@ fn interval(center: FixedQ32, radius: i128) -> Result<OpeInterval, ClusterConfid
 #[cfg(test)]
 #[path = "ope_confidence_tests.rs"]
 mod tests;
+
+#[path = "ope_confidence_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_cluster_intervals_strict_support_v3;

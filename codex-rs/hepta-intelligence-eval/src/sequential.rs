@@ -291,3 +291,7 @@ fn estimate_trajectory<'a>(
 #[cfg(test)]
 #[path = "sequential_tests.rs"]
 mod tests;
+
+#[path = "sequential_strict_support.rs"]
+mod strict_support;
+pub use strict_support::estimate_sequential_strict_support_v2;
