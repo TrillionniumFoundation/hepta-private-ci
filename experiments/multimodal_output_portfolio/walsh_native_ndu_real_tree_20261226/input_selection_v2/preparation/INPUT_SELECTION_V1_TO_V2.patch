@@ -1,0 +1,461 @@
+--- v1/source/INPUT_SELECTION_REPAIR_V2.json
++++ v2/source/INPUT_SELECTION_REPAIR_V2.json
+@@ -0,0 +1,227 @@
++{
++  "correction": "Change selected three member names from fwd_001_input_* to fwd_002_input_* within the identical whole-file-pinned successful original NPZ. Keep strict-interior guard.",
++  "original_executor_manifest_sha256": "f78a6fb3e4b3a62a69f6c84ce23d1f80266be9629edded957d2386c775e27d27",
++  "original_failed_source_commit": "a194696fee4a692ea9e92a408e82d79f5b8307a2",
++  "original_failure": {
++    "archive": {
++      "bytes": 24713367,
++      "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1.original.zip",
++      "sha256": "1c04d943bf2b8366d4882538d311d214f444d1ad6bd42e96db56f3041f2d4dea"
++    },
++    "child_exit_code": 1,
++    "failure_path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/first_qualification_q1/science/FAILURE.json",
++    "failure_sha256": "9cd10f13dd63981e4616821812a353ceffad9272e67b15b78f60c10e43220d0b",
++    "native_returns": 0,
++    "normal_exit_code": 1,
++    "normal_job": "1a2b401952a-d253-33be2",
++    "timed_out": false,
++    "trees_returned": 0
++  },
++  "original_qualifier": {
++    "bytes": 16095,
++    "causal_order": "First actual initial() is initial(cold, legacy_exact), cold mix=zeros(8); second actual initial(base) uses the original np.linspace(.15,.7,8) base. No later FD result selected.",
++    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-native-c0-integration-20261226-v1/qualify_walsh_initial_root_v1.py",
++    "sha256": "a884ac2643d66d32048d3604bc73c2019f8f181ded46bed7cc65e8690f040a31"
++  },
++  "original_source_manifest_sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580",
++  "readback": {
++    "all_six_original_member_records": [
++      {
++        "data_bytes": 3136,
++        "data_sha256": "c5e40c1fbfe5a3e389c6f61c2a337d2a2cc843420895a47bfaa9dcfb4244e84f",
++        "dtype": "<f8",
++        "maximum": 1,
++        "minimum": 1,
++        "name": "fwd_001_input_gain.npy",
++        "npy": {
++          "bytes": 3264,
++          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_001_input_gain.npy",
++          "sha256": "eb7f94eca83f63445f6931eef6babd60f1d2348863d1480385b7e6608a66297b"
++        },
++        "shape": [
++          8,
++          49
++        ]
++      },
++      {
++        "data_bytes": 3136,
++        "data_sha256": "bfd3db4a28f1786c40feb1e4d2b632746fe0e1bff5cde406862b276162dd13bf",
++        "dtype": "<f8",
++        "maximum": 0.05963094382752341,
++        "minimum": -0.04976415142069367,
++        "name": "fwd_001_input_bias.npy",
++        "npy": {
++          "bytes": 3264,
++          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_001_input_bias.npy",
++          "sha256": "461d20a1fb6b57e3dc1fcbccf4cdce3714241193cd6f8483f058add9df1743b1"
++        },
++        "shape": [
++          8,
++          49
++        ]
++      },
++      {
++        "all_zero": true,
++        "data_bytes": 64,
++        "data_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
++        "dtype": "<f8",
++        "f64_big_endian_words": [
++          "0000000000000000",
++          "0000000000000000",
++          "0000000000000000",
++          "0000000000000000",
++          "0000000000000000",
++          "0000000000000000",
++          "0000000000000000",
++          "0000000000000000"
++        ],
++        "float_hex": [
++          "0x0.0p+0",
++          "0x0.0p+0",
++          "0x0.0p+0",
++          "0x0.0p+0",
++          "0x0.0p+0",
++          "0x0.0p+0",
++          "0x0.0p+0",
++          "0x0.0p+0"
++        ],
++        "maximum": 0,
++        "minimum": 0,
++        "name": "fwd_001_input_mix.npy",
++        "npy": {
++          "bytes": 192,
++          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_001_input_mix.npy",
++          "sha256": "73379d1814b5c32537aba531a73cd69415e1d09e0c0a35eda7c8cb0527b62333"
++        },
++        "shape": [
++          8
++        ],
++        "strict_interior": false,
++        "values": [
++          0,
++          0,
++          0,
++          0,
++          0,
++          0,
++          0,
++          0
++        ]
++      },
++      {
++        "data_bytes": 3136,
++        "data_sha256": "c5e40c1fbfe5a3e389c6f61c2a337d2a2cc843420895a47bfaa9dcfb4244e84f",
++        "dtype": "<f8",
++        "maximum": 1,
++        "minimum": 1,
++        "name": "fwd_002_input_gain.npy",
++        "npy": {
++          "bytes": 3264,
++          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_002_input_gain.npy",
++          "sha256": "eb7f94eca83f63445f6931eef6babd60f1d2348863d1480385b7e6608a66297b"
++        },
++        "shape": [
++          8,
++          49
++        ]
++      },
++      {
++        "data_bytes": 3136,
++        "data_sha256": "bfd3db4a28f1786c40feb1e4d2b632746fe0e1bff5cde406862b276162dd13bf",
++        "dtype": "<f8",
++        "maximum": 0.05963094382752341,
++        "minimum": -0.04976415142069367,
++        "name": "fwd_002_input_bias.npy",
++        "npy": {
++          "bytes": 3264,
++          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_002_input_bias.npy",
++          "sha256": "461d20a1fb6b57e3dc1fcbccf4cdce3714241193cd6f8483f058add9df1743b1"
++        },
++        "shape": [
++          8,
++          49
++        ]
++      },
++      {
++        "all_zero": false,
++        "data_bytes": 64,
++        "data_sha256": "d5afd26688f980cff80a3e6f5f5ec44f5f0dd70b92d1264c9272d83b634884db",
++        "dtype": "<f8",
++        "f64_big_endian_words": [
++          "3fc3333333333333",
++          "3fcd41d41d41d41c",
++          "3fd3a83a83a83a83",
++          "3fd8af8af8af8af8",
++          "3fddb6db6db6db6c",
++          "3fe15f15f15f15f1",
++          "3fe3e2be2be2be2b",
++          "3fe6666666666666"
++        ],
++        "float_hex": [
++          "0x1.3333333333333p-3",
++          "0x1.d41d41d41d41cp-3",
++          "0x1.3a83a83a83a83p-2",
++          "0x1.8af8af8af8af8p-2",
++          "0x1.db6db6db6db6cp-2",
++          "0x1.15f15f15f15f1p-1",
++          "0x1.3e2be2be2be2bp-1",
++          "0x1.6666666666666p-1"
++        ],
++        "maximum": 0.7,
++        "minimum": 0.15,
++        "name": "fwd_002_input_mix.npy",
++        "npy": {
++          "bytes": 192,
++          "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/fwd_002_input_mix.npy",
++          "sha256": "d9872f7dde49c6b6678eacc11af6271f56d7adb0238b9a59905f4c1d9fe454d9"
++        },
++        "shape": [
++          8
++        ],
++        "strict_interior": true,
++        "values": [
++          0.15,
++          0.22857142857142854,
++          0.3071428571428571,
++          0.3857142857142857,
++          0.4642857142857142,
++          0.5428571428571428,
++          0.6214285714285713,
++          0.7
++        ]
++      }
++    ],
++    "bytes": 5651,
++    "gain_bias_equal": {
++      "bias": {
++        "data_words_equal": true,
++        "npy_words_equal": true
++      },
++      "gain": {
++        "data_words_equal": true,
++        "npy_words_equal": true
++      }
++    },
++    "model_initializer_native_or_target_calls": 0,
++    "normal_exit_code": 0,
++    "normal_job": "1a2b404f9f7-d253-33ca1",
++    "path": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1/mix_readback_v1/RESULT.json",
++    "sha256": "54d5df23fc6186d003854bb15a17bd19ccfc561060ed4c1a2186f9df647cc4fc"
++  },
++  "schema": "ndu.walsh-native-tree.input-selection-repair.v2",
++  "scientific_execution_authorized": false,
++  "source_only": true,
++  "unchanged": [
++    "21 nodes",
++    "same real N2/old17 owner/kernel/data",
++    "same successful NPZ whole bytes",
++    "5 trees/1 whole-NDU VJP",
++    "h and h/2",
++    "all tolerances",
++    "20 blocks/826119 words",
++    "2267 named calls/native122",
++    "all cost positions and numerical fees",
++    "all CPU/wall/memory/raw/archive limits",
++    "no old qualifications, random initialization, target/eval, compile or automatic retry"
++  ]
++}
+--- v1/source/MATHEMATICS_AND_SCOPE_ZH.md
++++ v2/source/MATHEMATICS_AND_SCOPE_ZH.md
+@@ -6,7 +6,7 @@
+ 
+ 本片的5棵树均有21节点、20条16tick边。它不是dense初值的线性critic资格，也不重放Walsh局部22中心/4单侧/5秩门或旧原生25/10测试。恰有一次全树递归NDU反传；中心差分使用原h=2^-13及h/2共同方向。
+ 
+-新20参数块共826119词：原17块825327词，加gain392、bias392、mix8。gain/bias/mix只从已成功Walsh NPZ的fwd_001_input_gain/bias/mix读取，绝不重抽样。每cell mix严格位于(0,1)，本次不新增端点数值测试。
++新20参数块共826119词：原17块825327词，加gain392、bias392、mix8。gain/bias/mix只从已成功Walsh NPZ的fwd_002_input_gain/bias/mix读取，绝不重抽样。每cell mix严格位于(0,1)，本次不新增端点数值测试。
+ 
+ ## 2. 连续终端函数，完整非线性递归目标
+ 
+@@ -63,3 +63,8 @@
+ ## 7. 根费用检查的独立入口
+ 
+ 冻结前主审指出，给已扣费的context值反加一次fee再核min/max，不能识别重复扣费。原草稿保留。本版直接从保存的obj.values[()]逐行扣原base_init/setup/copy与声明fee，独立重算净context、根CE和tilt；固定M支路从保存log path mass与M重建完整条件矩，只扣新增fee一次。另检查extra_initial cotangent逐字等于负的实际递归根tilt。该检查复用已返回词，不调用额外C0或新树，原矩阵与容差不变。
++
++
++## 8. v2保存成员选择修复
++
++v1首跑在输入恢复阶段失败，未执行任何树或C0。原局部资格先执行legacy_exact冷态，因此fwd_001的mix是八个+0；第二次fwd_002才是原trainable基点。v2仅改为读取同一完整SHA绑定NPZ的fwd_002_input_gain/bias/mix。正常只读原件证明两次gain/bias完全相同，第二次mix为原linspace(.15,.7,8)保存F64词。严格内点门保持，未改值、重抽样、挑后续FD输出或放宽检查。原失败与只读证据详见INPUT_SELECTION_REPAIR_V2.json。
+--- v1/source/PROTOCOL.json
++++ v2/source/PROTOCOL.json
+@@ -30,6 +30,7 @@
+     "scope": "Fixed qualification input only; not a measured hardware tariff.",
+     "static_reference_units": 15
+   },
++  "input_selection_revision": "INPUT_SELECTION_REPAIR_V2.json; immutable fwd_002 trainable base, preserved failed fwd_001 choice",
+   "inputs": {
+     "compact_source_commit": "6499e7e47052e0f1b1ea3f1eebc6dce7395df592",
+     "inputs": {
+@@ -57,12 +58,12 @@
+     ],
+     "schema": "ndu.walsh-tree.retained-input.v1",
+     "walsh_arrays": {
+-      "bias": "fwd_001_input_bias",
+-      "gain": "fwd_001_input_gain",
+-      "mix": "fwd_001_input_mix"
++      "bias": "fwd_002_input_bias",
++      "gain": "fwd_002_input_gain",
++      "mix": "fwd_002_input_mix"
+     },
+     "walsh_source_commit": "210fa06a542cf999cd12ea9327898397c383599a",
+-    "word_scope": "63 compact arrays plus three fwd_001 initializer arrays. All other saved initializer NPZ bytes are read only for whole-file identity."
++    "word_scope": "63 compact arrays plus three fwd_002 initializer arrays. All other saved initializer NPZ bytes are read only for whole-file identity."
+   },
+   "matrix": {
+     "all_actual_named_calls": 2267,
+@@ -145,7 +146,7 @@
+   "phase": "source-only; root publication and once authorization required",
+   "profile": {
+     "embedding_words": 6144,
+-    "initial_arrays": "Only fwd_001_input_gain/bias/mix from the exact successful Walsh NPZ; no random initialization.",
++    "initial_arrays": "Only fwd_002_input_gain/bias/mix from the exact successful Walsh NPZ; no random initialization.",
+     "missing_mask_unchanged": true,
+     "new_initial_words": 792,
+     "old_parameter_words": 825327,
+--- v1/source/REPRODUCE.md
++++ v2/source/REPRODUCE.md
+@@ -11,3 +11,7 @@
+ The child works on an executed source snapshot and a create-only copy of the original qualified native executable. It performs no Cargo build. The BUILD_BINDING compiled-source hash remains the original C0 59a99523... identity; the new Python source identity is reported separately. Success requires actual child exit0, all complete returned numerical gates, source-after identities, raw inventories, outer exit0 and complete SHA/CRC archive readback. Root directly reviews normal-h transport status.
+ 
+ The new initialization has no calibrated hardware tariff. A fixed (1,2)/2000 extra root fee is a numerical input, charged exactly once. G_saved defines the declared continuous leaf extension around the new base tree. Passing this qualification does not establish the quality or gradient of a new hard codec output.
++
++## v2 input member correction
++
++The v1 normal job and complete failure remain unchanged. The original local qualification's first forward is the all-zero-mixture legacy case; its second forward is the original interior trainable base. This independent v2 binds fwd_002_input_gain/bias/mix in the same previously successful NPZ. See INPUT_SELECTION_REPAIR_V2.json for exact six NPY identities and the read-only normal result. All numerical, resource and retention gates remain unchanged; a new output root/key must be separately published and authorized. Nothing here retries the old failed job.
+--- v1/source/SOURCE_MANIFEST.json
++++ v2/source/SOURCE_MANIFEST.json
+@@ -1,24 +1,28 @@
+ {
+   "files": {
++    "INPUT_SELECTION_REPAIR_V2.json": {
++      "bytes": 7849,
++      "sha256": "c3f6195eae93cf808732348b12df31ef96e99785a579cc277b46374a314963d5"
++    },
+     "MATHEMATICS_AND_SCOPE_ZH.md": {
+-      "bytes": 6938,
+-      "sha256": "de628464f8259b2107f65b95fbd36db213567f4bb4f167d26f27194441522820"
++      "bytes": 7485,
++      "sha256": "3fc54d38b1714f11eaaaf8ca4bb2affe8d90001444b0c2083575045744c6ef45"
+     },
+     "PREFREEZE_COST_CHECK_FIX.json": {
+       "bytes": 722,
+       "sha256": "cabf1b90d59272d309c2af54a0a40f933fd59e0660edbbc5cf34a308729ea373"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 7536,
+-      "sha256": "986c98fa7bdf8ee6a3c8d145fb729f39c030df0fdb2550831ce295bd61c0cff9"
++      "bytes": 7667,
++      "sha256": "a80c86c4f55163f3c42d63d766e24df1d2b6d58773101941c438c65cdedcdd05"
+     },
+     "REPRODUCE.md": {
+-      "bytes": 2057,
+-      "sha256": "c66cf78bd0d2bc3c28e9ef14e4156c55d2a7bd1b3422bcc119ebe1ba3c497cac"
++      "bytes": 2652,
++      "sha256": "4559a8167624b66557a4c7833df770a9420f55add02d31849bb8b9f897258238"
+     },
+     "SOURCE_PROVENANCE.json": {
+-      "bytes": 11723,
+-      "sha256": "f4b659056a0fe0ecdb0bea09cf9c6d467005d4cccd6fc71fc2ed67d7338888ec"
++      "bytes": 12101,
++      "sha256": "2b91fec9b89491d02fa4bf37833ef433c5358ff408c4bcf47e101dd2ecf53fee"
+     },
+     "bindings/ENVIRONMENT_LOCK.json": {
+       "bytes": 1655,
+@@ -26,7 +30,7 @@
+     },
+     "bindings/INPUT_BINDING.json": {
+       "bytes": 1500,
+-      "sha256": "4e1bfc103a2858f324154ffc4306de53cf1e363a3d8f9d4f40edb5a5c012af45"
++      "sha256": "5b9e07e647298995668029d70bef8b4e7faca5bca7a4a93694b7db2c6b0b0cf3"
+     },
+     "bindings/PRIOR_C0_SOURCE_MANIFEST.original.json": {
+       "bytes": 19680,
+@@ -73,8 +77,8 @@
+       "sha256": "6eee3c5f655cc0d19c7ed214d79d1867b3c0dafc71a563ea318b852ecb690bd8"
+     },
+     "research/walsh_tree_inputs.py": {
+-      "bytes": 8561,
+-      "sha256": "c110e2c9a533c5ef0b65de65ed77839fcaecaabdb8b69e7c1da762fe4df55366"
++      "bytes": 8577,
++      "sha256": "2d7b086f3e076533762bff2f59035afbe955bca9cc224774bb37f75fc4652e83"
+     },
+     "research/walsh_tree_math.py": {
+       "bytes": 7741,
+--- v1/source/SOURCE_PROVENANCE.json
++++ v2/source/SOURCE_PROVENANCE.json
+@@ -266,16 +266,19 @@
+       "sha256": "5ef75fa62cd7a5b3ac06e0a096a34dbaa3fa20632215803523139b5206d0cd92"
+     }
+   },
++  "input_selection_revision": "INPUT_SELECTION_REPAIR_V2.json",
+   "native_binary_compilation": {
+     "bytes": 593656,
+     "path": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/first_qualification_q1/ndu-finite-law-numeric",
+     "sha256": "45713b4fdfe2fdb8d786a70ab63fb60b18548be93d9fa88633789fcb79bb9972"
+   },
++  "predecessor_commit": "a194696fee4a692ea9e92a408e82d79f5b8307a2",
++  "predecessor_source_manifest_sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580",
+   "prior_manifest_sha256": "59a99523ad80dbe2b91271d73a80015d03085206b388800ed32bd77dc1d56551",
+   "prior_source_root": "/home/qian-qi/work/ndu-native-c0-real-tree-integration-29c21622-20261226-v2/source",
+   "review_diffs": "Exact unified source diffs are prepared separately under preparation; the original inputs and source packets remain immutable.",
+   "schema": "ndu.walsh-native-tree.source-provenance.v1",
+-  "scope": "No scientific import, worker compilation, numerical qualification or data read during preparation.",
++  "scope": "No scientific module import, worker compilation, initializer/model evaluation or new target/eval read during source preparation. The six original designated NPY arrays were independently inspected in the retained read-only metadata job.",
+   "unchanged_helper_names": [
+     "integration_io.py",
+     "integration_environment.py",
+--- v1/source/bindings/INPUT_BINDING.json
++++ v2/source/bindings/INPUT_BINDING.json
+@@ -25,10 +25,10 @@
+   ],
+   "schema": "ndu.walsh-tree.retained-input.v1",
+   "walsh_arrays": {
+-    "bias": "fwd_001_input_bias",
+-    "gain": "fwd_001_input_gain",
+-    "mix": "fwd_001_input_mix"
++    "bias": "fwd_002_input_bias",
++    "gain": "fwd_002_input_gain",
++    "mix": "fwd_002_input_mix"
+   },
+   "walsh_source_commit": "210fa06a542cf999cd12ea9327898397c383599a",
+-  "word_scope": "63 compact arrays plus three fwd_001 initializer arrays. All other saved initializer NPZ bytes are read only for whole-file identity."
++  "word_scope": "63 compact arrays plus three fwd_002 initializer arrays. All other saved initializer NPZ bytes are read only for whole-file identity."
+ }
+--- v1/source/research/walsh_tree_inputs.py
++++ v2/source/research/walsh_tree_inputs.py
+@@ -26,7 +26,7 @@
+   "bytes":6668430,"sha256":"baa9d39123bdfe3616d48a790cefd90408bba1343005a648997f5ec976c68fff"},
+  "walsh_words":{"path":WALSH_ROOT+"/first_qualification_q1/science/numerical/NUMERICAL_WORDS.original.npz",
+   "bytes":5515964,"sha256":"7feb6da80fb6c8a013c3eba32c601518152fc941793e97860819b360b59c53e2"}}
+-WALSH_ARRAYS={key:"fwd_001_input_"+key for key in ("gain","bias","mix")}
++WALSH_ARRAYS={key:"fwd_002_input_"+key for key in ("gain","bias","mix")}
+ 
+ def _array(value,shape,label):
+     if (type(value) is not np.ndarray or value.dtype.str!="<f8"
+@@ -53,7 +53,7 @@
+     if type(binding) is not dict or binding.get("schema")!="ndu.walsh-tree.retained-input.v1":
+         raise ValueError("Frozen compact input profile")
+     if binding.get("inputs")!=INPUTS or binding.get("walsh_arrays")!=WALSH_ARRAYS:
+-        raise ValueError("Exact original files and fwd_001 array names")
++        raise ValueError("Exact original files and fwd_002 array names")
+     if binding.get("original_owner")!=OWNER or binding.get("row_indices")!=[0,1]:
+         raise ValueError("Same admitted two training rows")
+     raw={}
+@@ -122,7 +122,7 @@
+             raise ValueError("Original bounded leaf quality and positive moment")
+     saved_names=_zip(raw["walsh_words"],members=1178,uncompressed_cap=32<<20)
+     if not set(WALSH_ARRAYS.values())<=set(saved_names):
+-        raise ValueError("The original first forward inputs are required")
++        raise ValueError("The original second forward trainable-base inputs are required")
+     first={}
+     with np.load(io.BytesIO(raw["walsh_words"]),allow_pickle=False,max_header_size=1024) as z:
+         for key,name in WALSH_ARRAYS.items():
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -1,8 +1,8 @@
+ {
+   "files": {
+     "PLAN.json": {
+-      "bytes": 1832,
+-      "sha256": "fdfde8857f6e444730a419e750a04c5b5cd106edc9947170ee91016e0d353d4e"
++      "bytes": 1835,
++      "sha256": "c22b6d9c902142b7377695ef8cf9e1cd0f7deb83b50c0c9530ad2d35a8ace29c"
+     },
+     "PRIOR_SUCCESS_BINDING.json": {
+       "bytes": 2245,
+--- v1/execution/PLAN.json
++++ v2/execution/PLAN.json
+@@ -2,7 +2,7 @@
+   "base_native_commit": "b066437990dae3b4950ac2711bcf3f7ac8f54d08",
+   "dynamic_trees": 5,
+   "host": "rog",
+-  "idempotency_key": "ndu-walsh-native-ndu-real-n2-first-qualification-29c216-20261226",
++  "idempotency_key": "ndu-walsh-native-ndu-real-n2-v2-first-qualification-29c216-20261226",
+   "new_compile_runs": 0,
+   "no_automatic_retry": true,
+   "output_name": "first_qualification_q1",
+@@ -44,10 +44,10 @@
+     "threads": 1
+   },
+   "role": "First integrated Walsh792 full recursive-native NDU qualification on the same retained real N2; no hard-score quality or new target reads.",
+-  "root": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v1",
++  "root": "/home/qian-qi/work/ndu-walsh-native-ndu-real-tree-29c21622-20261226-v2",
+   "schema": "ndu.walsh-native-tree.plan.v1",
+   "source_commit_base": "7fe55e7b930a38ed7f6db42b777b478fa428fa31",
+-  "source_manifest_sha256": "66877c170cba0f564ae0ef384ad55760e2d4ca2db21d494bbc14726b7bf42580",
++  "source_manifest_sha256": "8878b247575062ddb551f71a1d17c1fdf0045beb7040ba061538c953fd752724",
+   "test_commands": 0,
+   "whole_NDU_pullbacks": 1
+ }
