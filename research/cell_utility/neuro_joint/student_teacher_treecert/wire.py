@@ -250,6 +250,8 @@ def run(index,fd,others):
            for child,sock in zip(children(index),others,strict=True)}
     raw=sys.stdin.buffer.read()
     owner=Owner(index,raw)
+    for link in links.values():
+        check(readn(link.channel,1)==b"R")
     ready=process_time_ns()-start
     up.channel.sendall(b"R")
     cpu=Counter()
