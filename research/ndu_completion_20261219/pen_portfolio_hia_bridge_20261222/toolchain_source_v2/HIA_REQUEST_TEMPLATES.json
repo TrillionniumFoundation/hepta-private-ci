@@ -1,0 +1,286 @@
+{
+  "schema": "hepta.pen-portfolio.hia.toolchain-request-templates.v1",
+  "source_only": true,
+  "not_executable_until_bound": true,
+  "Root_only": true,
+  "original_request_evidence": {
+    "blob_sha": "6580e189cdc721c49d96f15fe8a0e6cf8aa07db2",
+    "bytes": 27443,
+    "sha256": "5a99d1a651443d2846f0d7e848e252acf3cfe4c0af1436f56805f78521e9545d"
+  },
+  "substitution_rules": [
+    "$full_utf8_blob is the exact entire stored UTF-8 source text; it is not sent to the API as a placeholder object.",
+    "$bind must be replaced by the complete actual server-issued artifact/context reference from the immediately preceding successful response. Never invent IDs, derive hia:// URIs or use the old program's references.",
+    "Fresh describe/read must first match these retained profile/catalog identities and admit the same schema. Any mismatch stops; no silent refresh or schema conversion.",
+    "Save each exact typed request before its one call. Uncertain transport is reconciled only under that identical key and arguments, never replaced with another emit/context."
+  ],
+  "requests": [
+    {
+      "sequence": 1,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.assembly",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-assembly",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "070a00ea4c37ce2c7ae642e5db5dd624e45f3999"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 2,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.authored_core",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-authored_core",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "b3b03db7ef66035cdee0ab911fd27262b0674bac"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.workload",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-workload",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "eaf77f09794df695d90fea1addcfe73bc8c4cbd7"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.objective",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-objective",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "cd144e8516357a8b302e090d1b7c9e652b2d5b68"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "tool": "h_hia_artifact",
+      "bind_response_as": "retained.cost_policy",
+      "args_template": {
+        "artifact_profile": {
+          "id": "hia-artifact-v1",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v1-artifact-cost_policy",
+        "source": {
+          "kind": "utf8",
+          "text": {
+            "$full_utf8_blob": "c123ab4db60c347fbbecb7bb6258eaac07a124a2"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "tool": "h_hia_context",
+      "bind_response_as": "context",
+      "args_template": {
+        "baseline_program": {
+          "$bind": "retained.authored_core"
+        },
+        "budget": {
+          "max_candidates": 1,
+          "max_memory_bytes": "268435456",
+          "max_model_tokens": 0,
+          "max_native_wall_ms": 60000,
+          "max_total_wall_ms": 1800000,
+          "cost_policy": {
+            "$bind": "retained.cost_policy"
+          }
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "compiler_profile": {
+          "id": "hia-compiler-v1",
+          "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+        },
+        "objective": {
+          "$bind": "retained.objective"
+        },
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-context",
+        "target_profile": {
+          "id": "hia-target-v1",
+          "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+        },
+        "workload": {
+          "$bind": "retained.workload"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "tool": "h_hia_candidate",
+      "bind_response_as": "candidate",
+      "args_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "change": {
+          "format": "hia-asm.v1",
+          "kind": "import",
+          "source": {
+            "$bind": "retained.assembly"
+          }
+        },
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-candidate"
+      }
+    },
+    {
+      "sequence": 8,
+      "tool": "h_hia_verify",
+      "bind_response_as": "core_verification",
+      "args_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-verify-core",
+        "candidate": {
+          "$bind": "candidate"
+        },
+        "base_program": {
+          "$bind": "retained.authored_core"
+        },
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission",
+          "behavior_equivalence"
+        ]
+      }
+    },
+    {
+      "sequence": 9,
+      "tool": "h_hia_emit",
+      "bind_response_as": "build",
+      "args_template": {
+        "backend_profile": {
+          "id": "hia-backend-v1",
+          "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+        },
+        "candidate": {
+          "$bind": "candidate"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": {
+            "id": "hia-lowering-v1",
+            "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+          }
+        },
+        "context": {
+          "$bind": "context"
+        },
+        "output_kind": "shared",
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-emit",
+        "verification_receipts": [
+          {
+            "$bind": "core_verification"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 10,
+      "tool": "h_hia_verify",
+      "bind_response_as": "native_verification",
+      "args_template": {
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "context": {
+          "$bind": "context"
+        },
+        "request_key": "ndu-pen-portfolio-hia-282018167c22-v2-verify-native",
+        "candidate": {
+          "$bind": "candidate"
+        },
+        "base_program": {
+          "$bind": "retained.authored_core"
+        },
+        "validation_profile": {
+          "id": "hia-validation-v1",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+        },
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": {
+            "id": "hia-backend-v1",
+            "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+          },
+          "native_artifact": {
+            "$bind": "build.native_artifact"
+          },
+          "build_receipt": {
+            "$bind": "build.receipt"
+          }
+        },
+        "claims": [
+          "encoding_check",
+          "lowering_refinement"
+        ]
+      }
+    }
+  ],
+  "evaluate_requested": false,
+  "native_call_count_in_this_build_plan": 0,
+  "old_618_replay": false,
+  "adopt_requested": false,
+  "rollback_requested": false,
+  "actual": {
+    "retained.assembly": null,
+    "retained.authored_core": null,
+    "retained.workload": null,
+    "retained.objective": null,
+    "retained.cost_policy": null,
+    "context": null,
+    "candidate": null,
+    "core_verification": null,
+    "build": null,
+    "native_verification": null
+  }
+}
