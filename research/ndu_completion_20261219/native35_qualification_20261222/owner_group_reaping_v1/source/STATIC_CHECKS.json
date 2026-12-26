@@ -1,0 +1,102 @@
+{
+  "candidate_executed": false,
+  "python_parse_or_compile": false,
+  "patch": {
+    "hunks": 7,
+    "added": 147,
+    "removed": 6
+  },
+  "original_success_gate_fragments": [
+    {
+      "text": "child.returncode == 0",
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "text": "all(eof.values())",
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "text": "waited and echild and absent and first is None and cleanup is None",
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "text": "start_new_session=True",
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "text": "stdout=subprocess.PIPE, stderr=subprocess.PIPE",
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "text": "os.killpg(child.pid, signal.SIGKILL)",
+      "parent": true,
+      "candidate": true
+    },
+    {
+      "text": "close_deadline = time.monotonic() + 5",
+      "parent": true,
+      "candidate": true
+    }
+  ],
+  "positive_scope_wait": true,
+  "no_wait_any_child": true,
+  "original_timing_api_same": true,
+  "case_names": [
+    "(\"direct_success\", \"direct\",",
+    "(\"adopt_waitable_zombie\", \"zombie\",",
+    "(\"adopt_natural_later_exit\", \"delayed\",",
+    "(\"live_descendant_stays_failure\", \"live\",",
+    "(\"nonzero_stays_failure\", \"nonzero\",",
+    "(\"pipe_timeout_stays_failure\", \"pipe\",",
+    "(\"unrelated_child_and_prior_one\", \"zombie\","
+  ],
+  "qualification_counts": {
+    "owner_commands": 7,
+    "expected_owner_passed": 4,
+    "expected_owner_failed": 3,
+    "created_owned_descendants": 6,
+    "created_unrelated_child": 1,
+    "total_process_creations": 14
+  },
+  "schema": "hepta.native35.owner-group-static-checks.v1",
+  "exact_delta": {
+    "owner": {
+      "hunks": 7,
+      "added": 147,
+      "removed": 6,
+      "forward": true,
+      "reverse": true
+    },
+    "fixtures": [
+      {
+        "hunks": 1,
+        "added": 55,
+        "removed": 0,
+        "forward": true,
+        "reverse": true
+      },
+      {
+        "hunks": 1,
+        "added": 259,
+        "removed": 0,
+        "forward": true,
+        "reverse": true
+      }
+    ],
+    "total": {
+      "hunks": 9,
+      "added": 461,
+      "removed": 6
+    }
+  },
+  "frozen_source_hashes": [
+    {
+      "relative": "research/ndu_completion_20261219/native35_qualification_20261222/owner_group_reaping_v1/owned_command.py",
+      "blob_sha": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
