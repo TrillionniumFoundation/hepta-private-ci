@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支公开代码、公开资料复算和私有研究检查点的验证摘要。模型原件留在原设备，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE105.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2d2f8c2f765df2f8be830514fe0566a336fe9bda/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE105.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -247,6 +247,8 @@
 [x86 与 ARM 复算](TALK_PEER.md)中 41 个分组方案均给出相同决定。迭代法两处正确总数相同而逐段决定不同。保留 ARM 警告及替代乘法复核。
 
 [无损统计传输](TALK_WIRE.md)在同一整数编码下将完整法降至 3,074,006 字节。最少上行未带来最少总流量。80 次单来源移除还原一致，前后差值会暴露贡献。
+
+[两端从原文独立重建](TALK_MACHINE.md)后，特征和标签相同，两个 zlib 版本在 42 个方案上的流量记录相同。另见 [Chain 的 677 种分组](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/d9579b6fdc74983d963a594329bf7bc88fcf2369/qualification/trajectory-useful-learning/circuit_transfer/RELAY_GAME.md)。
 
 ## 阻碍真实部署的证据缺口
 
