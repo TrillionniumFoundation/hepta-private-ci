@@ -1,0 +1,80 @@
+--- a/ENCODER_RECURSIVE_ERROR_ZH.md
++++ b/ENCODER_RECURSIVE_ERROR_ZH.md
+@@ -1,5 +1,5 @@
+ # Encoder 状态近似到递归 NDU：有限时域误差与可执行准入
+-版本 v4；源码／数学后继。v3 原件 798be56f7cbf27034042ccd9c331375de3eaeb52 保留。v2 原件 368390d833cb5918bbdf28eee123d8d81a20203e 保留。v1 原件 1657141d74a7d9117b67b8d621a4db251dc86dc3 保留。固定父文为 f891f02d4422a70e89d24d646443078cf38844cf 中 CONTINUOUS_NDU_BRIDGE_ZH.md（e6d37b013e1ab35a06231101e5a2eb99ed0a485f）。本稿没有运行模型、候选、H、宿主命令或修改 ref，也不改变当前 PEN、fixed48、UJI、split、decoder、α、菜单或已发表结果。
++版本 v5；仅相邻 rank 准入的源码／数学修订。v4 原件 47bacc96428650654610249396819bfd7adc8766 保留。v3 原件 798be56f7cbf27034042ccd9c331375de3eaeb52 保留。v2 原件 368390d833cb5918bbdf28eee123d8d81a20203e 保留。v1 原件 1657141d74a7d9117b67b8d621a4db251dc86dc3 保留。固定父文为 f891f02d4422a70e89d24d646443078cf38844cf 中 CONTINUOUS_NDU_BRIDGE_ZH.md（e6d37b013e1ab35a06231101e5a2eb99ed0a485f）。本稿没有运行模型、候选、H、宿主命令或修改 ref，也不改变当前 PEN、fixed48、UJI、split、decoder、α、菜单或已发表结果。
+ 
+ ## 1. 要闭合的接口
+ 父文命题 A 要求压缩状态保持完整停止段条件 law；定理 E 已说明给定算子缺陷怎样传播。本稿把“encoder／belief 缺陷”具体化：什么字段不能近似、什么条件核可以用有限表直接比较、belief 更新何时放大误差，以及 representation、transition、critic、action 四种误差如何分别进入根值。结论是固定任务／生成器／合法程序目录内的控制保证，不是神经编码器自动充分或非凸权重全局最优。
+@@ -38,7 +38,7 @@
+ 
+ 
+ ## 2. 可检查的单步合同
+-先固定有限历史 DAG。每条真实正概率边都在目录中，rank 严格增加；失败／deadline 是显式终端，不删去失败后再归一化。终端 assessment 如需真实标签，增加一个无控制的评估层：标签只在该层用于 payoff，不回流到在线 action 或 encoder。也可使用已正确折叠的完整终端条件算子，但不能擅自把一般递归 assessment 换成条件均值。
++先固定有限历史 DAG。本稿 E4／E16 的每条 continuation 边必须从 rank t 到相邻 rank t+1；每条真实正概率边都在目录中。任意严格前进但跳级的图须先显式补 identity 节点，并重算各层值盒、目录和 Lipschitz／误差 maxima，不能沿用补齐前的 L_t。提前 failure／deadline 若作为由 e_N 控制的 terminal child，先补 identity 吸收链到 N；若直接 inline assessment，则差归本步 epsilon_term，不再重复作为 child 终值误差。补齐仅为证明 bookkeeping，不新增观察、物理时间、paid Emit、driver flow、资源成本或 policy 自由度，原精确执行状态与费用保持。若不同深度复制同一原状态，必须验证原受限 policy class 的跨副本一致性，不以新层标签放宽策略。失败显式保留，不删去失败后再归一化。终端 assessment 如需真实标签，增加一个无控制的评估层：标签只在该层用于 payoff，不回流到在线 action 或 encoder。也可使用已正确折叠的完整终端条件算子，但不能擅自把一般递归 assessment 换成条件均值。
+ 
+ 在共同盒 I_t=[l_t,u_t] 上，真实动作给出
+ \[
+@@ -73,6 +73,8 @@
+ 
+ **Fiber 必要性。** 若 E(h)=E(\tilde h)，同一合法 a、同一 v 的两真实 backup 相差 c，则任何单值 abstract backup 对其中至少一个的误差≥c/2。证明由三角不等式直接得到。把网络训练得更精确并不能消除已丢弃的信息。
+ 
++**相邻层条件的必要性反例。** N=2，rank0 的 identity 直接到 rank2，L_0=1、d_0=0；rank1 的另一节点为常量，L_1=d_1=0，e_2=1。若只要求严格增加，E4 给 Delta_2=1、Delta_1=Delta_0=0，实际 root 误差却为 1。补 identity rank1 后该层最大 Lipschitz 至少为 1。该反例只澄清准入；已固定相邻 rank 的有理例原字、原实际结果不变，不重跑。
++
+ ## 3. 有限时域控制定理与完整证明
+ 定义
+ \[
+--- a/STATE_TRAIN_INFER_CONTRACT.json
++++ b/STATE_TRAIN_INFER_CONTRACT.json
+@@ -4,19 +4,21 @@
+   "purpose": "A finite-horizon encoder/belief/critic interface around existing authoritative sessions; no new runner or execution authorization.",
+   "theorem": {
+     "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+-    "bytes": 40610,
+-    "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f",
+-    "lines": 409
++    "bytes": 41814,
++    "sha256": "1942fd6443d3653afa6cfd66884a2ac8c204b6bf56d97924abda47aeb1a3dd03",
++    "lines": 411
+   },
+   "scope": {
+-    "decision_rank": "finite 0..N; early terminal nodes may be padded mathematically without executing additional actions",
++    "decision_rank": "finite 0..N; every continuation child is at rank t+1; early terminal child errors owned by e_N require explicit identity absorption to N",
+     "physical_deadline": "separate from decision rank",
+     "value_target": "one fixed external terminal/driver/boundary/unit/law contract",
+     "generator": "fixed weights, numerical operator profile and full filtered segment semantics",
+     "optimality": "relative to the declared executable, pasting-closed action/allocation catalogue",
+     "actual_runtime_results": "none in this delivery",
+     "mutable_refs_written": false,
+-    "new_H_or_host_or_models_or_candidate_runs": false
++    "new_H_or_host_or_models_or_candidate_runs": false,
++    "identity_padding": "proof-only: no new observation, physical time, paid Emit, driver flow, resource cost, policy freedom, or free runtime operation; preserve exact execution state and original fees",
++    "padding_policy_consistency": "Verify original restricted-policy consistency across any copied nodes at different depths; proof-layer labels grant no additional observation or policy freedom."
+   },
+   "exact_value_encoding": {
+     "operation_counters": "source-native checked integers; JSON decimal strings when not exactly representable as safe integers",
+@@ -162,6 +164,7 @@
+   },
+   "operator_contract": {
+     "required": [
++      "adjacent-rank continuation edges; explicitly unroll skip edges and recompute layerwise boxes/catalogue/L/error maxima before E4/E16",
+       "complete filtered segment or explicit finite microstep operator",
+       "fixed reference law",
+       "all true positive branches represented",
+@@ -209,7 +212,7 @@
+     },
+     "terminal_error_ownership": {
+       "inline_branch": "include failure/deadline G difference in epsilon_term within d_t",
+-      "terminal_child": "failure branch reads child value; put its G difference into e_N",
++      "terminal_child": "failure branch reads child value; identity-absorb early terminal children through adjacent layers to N and put G difference into e_N",
+       "no_double_count": "one terminal discrepancy has exactly one owner"
+     }
+   },
+@@ -385,5 +388,5 @@
+       "bound": "exp(L*T)*Lambda^K*(e_N+sum_t d_t)"
+     }
+   },
+-  "revision": "04"
++  "revision": "05: adjacent-layer domain only; v4 and its already executed adjacent-rank example preserved"
+ }
