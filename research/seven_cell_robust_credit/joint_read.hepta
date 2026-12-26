@@ -1,0 +1,58 @@
+hia-asm.v1 hepta.hia.program.v8 joint_read
+exports(joint_read)
+fn joint_read(base:u64,proposal:u64,reads:u64,loss:u64) -> (u64) effects(trap) entry(entry)
+block entry(base:u64,proposal:u64,reads:u64,loss:u64)
+  q:u64 = const() {"value":16777216}
+  maxcount:u64 = const() {"value":65535}
+  maxloss:u64 = const() {"value":4611686018427387904}
+  okbase:bool = compare.le(base,q)
+  okpred:bool = compare.le(proposal,q)
+  okread:bool = compare.le(reads,maxcount)
+  okloss:bool = compare.le(loss,maxloss)
+  probs:bool = bool.and(okbase,okpred)
+  budgets:bool = bool.and(okread,okloss)
+  ok:bool = bool.and(probs,budgets)
+  branch ok price(base,proposal,reads,loss,q) reject()
+block price(b:u64,p:u64,r:u64,m:u64,w:u64)
+  boundary:u64 = const() {"value":8388608}
+  lastlow:u64 = const() {"value":8388607}
+  zero:u64 = const() {"value":0}
+  high:bool = compare.ge(b,boundary)
+  left:bool = compare.lt(p,boundary)
+  lo:u64 = select(left,boundary,p)
+  hi:u64 = select(left,p,lastlow)
+  locked:u64 = select(high,lo,hi)
+  broke:bool = compare.eq(r,zero)
+  target:u64 = select(broke,locked,p)
+  reverse:bool = compare.lt(target,b)
+  mirror:u64 = int.sub.checked(w,b)
+  other:u64 = int.sub.checked(w,target)
+  start:u64 = select(reverse,mirror,b)
+  endpt:u64 = select(reverse,other,target)
+  square:u64 = int.mul.checked(start,start)
+  cap:u64 = int.add.checked(square,m)
+  jump scan(start,endpt,cap,reverse)
+block scan(low:u64,top:u64,s:u64,flip:bool)
+  more:bool = compare.lt(low,top)
+  branch more split(low,top,s,flip) emit(low,flip)
+block split(a:u64,z:u64,limit:u64,invert:bool)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  sum:u64 = int.add.checked(a,z)
+  up:u64 = int.add.checked(sum,one)
+  mid:u64 = int.div.checked(up,two)
+  prior:u64 = int.sub.checked(mid,one)
+  trial:u64 = int.mul.checked(mid,mid)
+  allowed:bool = compare.le(trial,limit)
+  nextlo:u64 = select(allowed,mid,a)
+  nexthi:u64 = select(allowed,z,prior)
+  jump scan(nextlo,nexthi,limit,invert)
+block emit(y:u64,reflect:bool)
+  unit:u64 = const() {"value":16777216}
+  opposite:u64 = int.sub.checked(unit,y)
+  out:u64 = select(reflect,opposite,y)
+  ret(out)
+block reject()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
