@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.encoder-recursive.fixed-example-plan.v1",
+  "status": "source_only_not_executed",
+  "theorem_index": {
+    "predecessor_v2_index": {
+      "name": "DELIVERY_INDEX.json",
+      "blob": "fd94f9a502e7ce2920fe48b08ff99323b9e5a9b4",
+      "bytes": 3032,
+      "sha256": "bb97d78cc420362ea885b412d4a630cc33b156f2688f5c09146e82b61d983bdd",
+      "lines": 84,
+      "readback_equal": true
+    },
+    "current_theorem": {
+      "name": "ENCODER_RECURSIVE_ERROR_ZH.md",
+      "bytes": 40610,
+      "sha256": "f968d43d6e9b9cb1155c656af06fb85bf73eb5f10837f918cf891afc697b6c1f",
+      "lines": 409
+    }
+  },
+  "source_name": "encoder_recursive_fixed_example.js",
+  "source_identity": {
+    "name": "encoder_recursive_fixed_example.js",
+    "blob": "f09eea7002f713a3002f41ead0a24e763995ce4d",
+    "bytes": 10530,
+    "sha256": "c22d48d119c8d8a439343c88d5ed26f2d89bd0f321ae070f0efeaa7ae9e8931b",
+    "lines": 243,
+    "readback_equal": true
+  },
+  "root_entry": "const run=Function(source+\"\\nreturn runFixedEncoderExampleV1;\")(); const result=run();",
+  "invocation": "one fixed call, no arguments; preserve complete returned result and any original exception",
+  "inputs": {
+    "public_contexts": [
+      0,
+      1
+    ],
+    "root_probabilities": [
+      "1/2",
+      "1/2"
+    ],
+    "refinement_outputs": [
+      0,
+      1
+    ],
+    "forced_paid_tail": [
+      "E0",
+      "E1"
+    ],
+    "initial_budget": {
+      "refinement_units": 1,
+      "paid_head_calls": 2
+    },
+    "clock": {
+      "initial": 0,
+      "deadline": 3,
+      "per_action_duration": 1
+    },
+    "terminal_if_matching": "3/4",
+    "terminal_otherwise": "1/4",
+    "operator": "psi(y)=(y+y^2)/2 at all three decisions",
+    "alias_terminal": "1/2",
+    "common_box": [
+      "0/1",
+      "1/1"
+    ],
+    "L": "3/2",
+    "Delta": [
+      "27/32",
+      "9/16",
+      "3/8",
+      "1/4"
+    ]
+  },
+  "input_descriptor_identity": {
+    "bytes": 621,
+    "sha256": "ff2b736eb3a844ba2940aa6d1e3dfa21131bff35e76860b5554f1e25310de6b4",
+    "lines": 42
+  },
+  "model": {
+    "real_state": "public X plus exact rank/clock/deadline, two cursors, paid mask/output existence, 2-D budget/used/remaining/held and mode",
+    "menu": "rank0 R0 or R1; rank1 only E0; rank2 only E1; Complete has none",
+    "cost": "R=[1,0]; E=[0,1]; reserve all future heads",
+    "no_peek": "terminal assessment only after both paid outputs; no model/data/decoder calls",
+    "driver": "f(y)=(y^2-y)/2, h=1; psi'=1/2+y in [1/2,3/2]",
+    "box": "psi([0,1]) subset [0,1]",
+    "alias": "erase X, retain all execution fields; corresponding deterministic child unchanged",
+    "defect": "d_t=0 for every abstract child function, e_N=1/4 from terminal representation",
+    "policies": "4 full deterministic maps, 2 constant alias maps; paid tail forced",
+    "randomization": "no continuous mixed-policy search claimed",
+    "sound_only": "retain X but permit only R0; exactly evaluated one-policy catalogue; full menu still better"
+  },
+  "expected": {
+    "policy_order": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "policy_root_values": [
+      "1965649/8388608",
+      "3518193/8388608",
+      "413105/8388608",
+      "1965649/8388608"
+    ],
+    "full_unique_best": [
+      0,
+      1
+    ],
+    "model_values": [
+      "5313/32768",
+      "33/128",
+      "3/8",
+      "1/2"
+    ],
+    "rho": [
+      "0/1",
+      "0/1",
+      "0/1",
+      "0/1"
+    ],
+    "alpha": [
+      "0/1",
+      "0/1",
+      "0/1"
+    ],
+    "alias_tie_choice": [
+      0,
+      0
+    ],
+    "alias_regret": "48517/262144",
+    "full_vs_model_value_gap": "2158065/8388608",
+    "nonlinear_information_gap": "605521/8388608",
+    "sound_only_model_error": "0/1",
+    "sound_only_omitted_gap": "48517/262144"
+  },
+  "derivation": [
+    "psi(3/4)=21/32; psi^2(3/4)=1113/2048; psi^3(3/4)=3518193/8388608.",
+    "psi(1/4)=5/32; psi^2(1/4)=185/2048; psi^3(1/4)=413105/8388608.",
+    "Constant policies average conditional recursive values at the explicitly linear prereveal root:1965649/8388608.",
+    "Aliased terminal1/2 gives psi^3(1/2)=5313/32768. Positive difference605521/8388608 exhibits the information/recursion distinction.",
+    "Full policy matches X and attains the good value twice; opposite policy attains bad twice.",
+    "Delta_N=1/4, d_t=0, L=3/2 yields [27/32,9/16,3/8,1/4], a conservative bound.",
+    "Exact-context left-only catalogue has zero error but positive full-menu regret.",
+    "Every path retains exact budget, cursor, mask, completion and clock."
+  ],
+  "work": {
+    "full_policies": 4,
+    "alias_policies": 2,
+    "sound_catalogue_policies": 1,
+    "paths": 8,
+    "actions": 24,
+    "snapshots": 32,
+    "full_nodes_excluding_root": 14,
+    "full_nodes_including_root": 15,
+    "alias_nodes_excluding_root": 7,
+    "alias_nodes_including_root": 8,
+    "expected_checks": 102,
+    "expected_comparisons": 117,
+    "expected_rational_constructions": 153,
+    "counts_basis": "6 initial checks + 8*(4 invariant+1 completed+4 error+1 box) +16 final",
+    "gcd": "not measured:cap16384; fixed intermediates<=47 bits, <=96 Euclidean steps/construction, 153*96=14688 static upper bound",
+    "caps": {
+      "rational_constructions": 256,
+      "gcd_steps": 16384,
+      "comparisons": 128,
+      "snapshots": 32,
+      "actions": 24,
+      "checks": 128,
+      "bits": 128
+    },
+    "cost_scope": "logical rational/comparison/Euclid counters, not physical instruction or MAC prices"
+  },
+  "acceptance": {
+    "require": [
+      "complete=true",
+      "first_error=null",
+      "fixed analytic rows match",
+      "exact state/budget/paid/terminal-clock invariants",
+      "fixed structural counters match",
+      "caps respected"
+    ],
+    "failure": "retain policies, active-path prefix, work and first_error; no automatic rerun",
+    "complete_order": "only after all arithmetic/checks/summary",
+    "runtime_identity": "Root records source/input identities and full V8 result; no new Owner or runner"
+  },
+  "scope": {
+    "pure_rational_mechanism": true,
+    "candidate_executed_by_author": false,
+    "new_H": 0,
+    "host": 0,
+    "network": 0,
+    "models": 0,
+    "fits": 0,
+    "exp_or_log": 0,
+    "old_26_replayed": false,
+    "real_PEN_or_domain_claim": false,
+    "full_physical_cost_claim": false,
+    "global_neural_optimality": false,
+    "original_datasets_splits_and_gates_unchanged": true
+  }
+}
