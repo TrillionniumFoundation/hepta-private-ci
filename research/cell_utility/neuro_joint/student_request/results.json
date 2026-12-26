@@ -1,0 +1,313 @@
+{
+  "aggregate": {
+    "base": {
+      "added": 0,
+      "avoided": 0,
+      "empty_false": 156,
+      "extra": 217,
+      "hit": 496,
+      "missing": 478,
+      "n": 5420,
+      "net": 279,
+      "nonempty": 792,
+      "triggered": 713
+    },
+    "joint": {
+      "added": 25,
+      "avoided": 37,
+      "empty_false": 132,
+      "extra": 205,
+      "hit": 503,
+      "missing": 400,
+      "n": 5420,
+      "net": 298,
+      "nonempty": 792,
+      "triggered": 694
+    },
+    "tool": {
+      "added": 0,
+      "avoided": 38,
+      "empty_false": 119,
+      "extra": 179,
+      "hit": 493,
+      "missing": 481,
+      "n": 5420,
+      "net": 314,
+      "nonempty": 792,
+      "triggered": 672
+    },
+    "user": {
+      "added": 25,
+      "avoided": 37,
+      "empty_false": 132,
+      "extra": 205,
+      "hit": 503,
+      "missing": 400,
+      "n": 5420,
+      "net": 298,
+      "nonempty": 792,
+      "triggered": 694
+    }
+  },
+  "disjoint": true,
+  "gate": {
+    "joint": false,
+    "tool": true,
+    "user": false
+  },
+  "paired": {
+    "joint": {
+      "fewer_extra": {
+        "ci": [
+          -0.0029327183427255476,
+          0.011042802779300772
+        ],
+        "exact": "461030957932870081/91044817928691026400",
+        "mean": 0.005063780327332447,
+        "negative": 2,
+        "positive": 15
+      },
+      "net_change": {
+        "ci": [
+          -0.0016778828570246887,
+          0.013849771624078851
+        ],
+        "exact": "326665727764140152243/51510165648843640939200",
+        "mean": 0.006341772029837639,
+        "negative": 4,
+        "positive": 16
+      },
+      "recall_change": {
+        "ci": [
+          -0.0069084000555417625,
+          0.0844961106615691
+        ],
+        "exact": "52711/1356264",
+        "mean": 0.03886485227064937,
+        "negative": 6,
+        "positive": 12
+      }
+    },
+    "tool": {
+      "fewer_extra": {
+        "ci": [
+          0.0038590807024048717,
+          0.012077211877693993
+        ],
+        "exact": "19834859379020947/2564642758554676800",
+        "mean": 0.007733965798105553,
+        "negative": 0,
+        "positive": 16
+      },
+      "net_change": {
+        "ci": [
+          0.0035805636159921906,
+          0.01190659241836489
+        ],
+        "exact": "19171131957034747/2564642758554676800",
+        "mean": 0.007475166626262903,
+        "negative": 0,
+        "positive": 16
+      },
+      "recall_change": {
+        "ci": [
+          -0.004528985507246376,
+          0.0
+        ],
+        "exact": "-1/1104",
+        "mean": -0.0009057971014492754,
+        "negative": 1,
+        "positive": 0
+      }
+    },
+    "user": {
+      "fewer_extra": {
+        "ci": [
+          -0.0029327183427255476,
+          0.011042802779300772
+        ],
+        "exact": "461030957932870081/91044817928691026400",
+        "mean": 0.005063780327332447,
+        "negative": 2,
+        "positive": 15
+      },
+      "net_change": {
+        "ci": [
+          -0.0016778828570246887,
+          0.013849771624078851
+        ],
+        "exact": "326665727764140152243/51510165648843640939200",
+        "mean": 0.006341772029837639,
+        "negative": 4,
+        "positive": 16
+      },
+      "recall_change": {
+        "ci": [
+          -0.0069084000555417625,
+          0.0844961106615691
+        ],
+        "exact": "52711/1356264",
+        "mean": 0.03886485227064937,
+        "negative": 6,
+        "positive": 12
+      }
+    }
+  },
+  "panels": {
+    "claude": {
+      "base": {
+        "added": 0,
+        "avoided": 0,
+        "empty_false": 69,
+        "extra": 112,
+        "hit": 277,
+        "missing": 70,
+        "n": 1928,
+        "net": 165,
+        "nonempty": 347,
+        "triggered": 389
+      },
+      "joint": {
+        "added": 0,
+        "avoided": 1,
+        "empty_false": 68,
+        "extra": 111,
+        "hit": 277,
+        "missing": 70,
+        "n": 1928,
+        "net": 166,
+        "nonempty": 347,
+        "triggered": 388
+      },
+      "tool": {
+        "added": 0,
+        "avoided": 1,
+        "empty_false": 68,
+        "extra": 111,
+        "hit": 277,
+        "missing": 70,
+        "n": 1928,
+        "net": 166,
+        "nonempty": 347,
+        "triggered": 388
+      },
+      "user": {
+        "added": 0,
+        "avoided": 1,
+        "empty_false": 68,
+        "extra": 111,
+        "hit": 277,
+        "missing": 70,
+        "n": 1928,
+        "net": 166,
+        "nonempty": 347,
+        "triggered": 388
+      }
+    },
+    "gpt": {
+      "base": {
+        "added": 0,
+        "avoided": 0,
+        "empty_false": 0,
+        "extra": 0,
+        "hit": 24,
+        "missing": 323,
+        "n": 1660,
+        "net": 24,
+        "nonempty": 165,
+        "triggered": 24
+      },
+      "joint": {
+        "added": 25,
+        "avoided": 0,
+        "empty_false": 11,
+        "extra": 25,
+        "hit": 58,
+        "missing": 218,
+        "n": 1660,
+        "net": 33,
+        "nonempty": 165,
+        "triggered": 69
+      },
+      "tool": {
+        "added": 0,
+        "avoided": 0,
+        "empty_false": 0,
+        "extra": 0,
+        "hit": 24,
+        "missing": 323,
+        "n": 1660,
+        "net": 24,
+        "nonempty": 165,
+        "triggered": 24
+      },
+      "user": {
+        "added": 25,
+        "avoided": 0,
+        "empty_false": 11,
+        "extra": 25,
+        "hit": 58,
+        "missing": 218,
+        "n": 1660,
+        "net": 33,
+        "nonempty": 165,
+        "triggered": 69
+      }
+    },
+    "o4": {
+      "base": {
+        "added": 0,
+        "avoided": 0,
+        "empty_false": 87,
+        "extra": 105,
+        "hit": 195,
+        "missing": 85,
+        "n": 1832,
+        "net": 90,
+        "nonempty": 280,
+        "triggered": 300
+      },
+      "joint": {
+        "added": 0,
+        "avoided": 36,
+        "empty_false": 53,
+        "extra": 69,
+        "hit": 168,
+        "missing": 112,
+        "n": 1832,
+        "net": 99,
+        "nonempty": 280,
+        "triggered": 237
+      },
+      "tool": {
+        "added": 0,
+        "avoided": 37,
+        "empty_false": 51,
+        "extra": 68,
+        "hit": 192,
+        "missing": 88,
+        "n": 1832,
+        "net": 124,
+        "nonempty": 280,
+        "triggered": 260
+      },
+      "user": {
+        "added": 0,
+        "avoided": 36,
+        "empty_false": 53,
+        "extra": 69,
+        "hit": 168,
+        "missing": 112,
+        "n": 1832,
+        "net": 99,
+        "nonempty": 280,
+        "triggered": 237
+      }
+    }
+  },
+  "sources": {
+    "../student_trigger/results.json": "1d2506067ced92b7d89bb4dea2f575111fb37c8797e9fbd5bfb0ec18047e53a3",
+    "live.py": "0d0c6605aca51b71dfbb27b1b211978b670ca7801d69b56acabcf379b0b3c2ab",
+    "lock.json": "fcbfe70641e219fca866b8517b2c129e2f78cc26c9a46d2794043d4b5385457d"
+  }
+}
