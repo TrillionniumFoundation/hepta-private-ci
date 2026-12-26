@@ -128,3 +128,60 @@ function runPenContinuationFixturesV1() {
       return {moment,failure,saved};
     }
     const k1=completedLaw([{p:half,duration:short,moment:quarter},{p:half,duration:long,moment:one}]);
+    const k2=completedLaw([{p:half,duration:short,moment:one},{p:half,duration:long,moment:quarter}]);
+    check("F3_04_joint_deadline_changes_value",text(k1.moment)==="5/8"&&text(k2.moment)==="1",
+      {K1:k1.saved,K2:k2.saved,values:[text(k1.moment),text(k2.moment)]});
+    check("F3_05_failure_mass_not_conditioned_away",text(k1.failure)==="1/2"
+      &&text(k2.failure)==="1/2",{K1:text(k1.failure),K2:text(k2.failure)});
+    result.fixtures.push({name:"F3_terminal_moment_and_marginals_do_not_identify_continuation",passed:true});
+
+    const costRisk=weighted([quarter,read("3/4")],[two,zero]);
+    const costPhysical=weighted([half,half],[two,zero]);
+    check("F4_01_physical_and_risk_weights",text(costRisk)==="1/2"&&text(costPhysical)==="1",
+      {wrong_risk_cost:text(costRisk),physical_cost:text(costPhysical)});
+    check("F4_02_two_distinct_resource_violations",algebra.cmp(costPhysical,read("3/4"))>0
+      &&algebra.cmp(two,read("3/2"))>0,
+      {expected_budget:"3/4",path_budget:"3/2",costs:["2","0"]});
+    const badResource=base(),br=badResource.states.find(x=>x.id==="Root");
+    br.candidate="right";
+    br.actions[1].atoms=[
+      {child:"R",p:"1/2",weight:"1/4",approx_weight:"1/4",duration:"1",cost:["3","0"]},
+      {child:"R",p:"1/2",weight:"3/4",approx_weight:"3/4",duration:"1",cost:["0","0"]}
+    ];
+    const f4a=call("F4_positive_branch_resource_rejection",badResource);
+    check("F4_03_positive_branch_gate",!f4a.complete
+      &&f4a.first_error.code==="candidate_resource_or_name"
+      &&f4a.menu_admissions[f4a.menu_admissions.length-1].rejected_resources.join(",")==="right",
+      {error:f4a.first_error,menus:f4a.menu_admissions});
+    check("F4_04_failure_prefix_preserved",f4a.records.length===5
+      &&f4a.resource_component_checks===14&&!Object.hasOwn(f4a,"summary"),
+      {records:f4a.records.map(x=>x.state),resources:f4a.resource_component_checks});
+    const badClock=base();
+    badClock.states.find(x=>x.id==="Root").actions[1].atoms[0].duration="1/2";
+    const f4b=call("F4_joint_clock_rejection",badClock);
+    check("F4_05_joint_clock_gate",!f4b.complete
+      &&f4b.first_error.code==="same_joint_duration_and_child_clock"
+      &&f4b.records.length===0&&f4b.resource_component_checks===0,
+      {error:f4b.first_error,records:f4b.records.length,resources:f4b.resource_component_checks});
+    const badSupport=base();
+    badSupport.states.find(x=>x.id==="Root").actions[1].atoms=[
+      {child:"R",p:"0",weight:"1/4",approx_weight:"1/4",duration:"1",cost:["0","0"]},
+      {child:"R",p:"1",weight:"3/4",approx_weight:"3/4",duration:"1",cost:["0","0"]}
+    ];
+    const f4c=call("F4_zero_mass_nonzero_transport_rejection",badSupport);
+    check("F4_06_support_binding",!f4c.complete
+      &&f4c.first_error.code==="zero_physical_mass_has_zero_transport"
+      &&f4c.records.length===0,{error:f4c.first_error,records:f4c.records.length});
+    result.fixtures.push({name:"F4_same_joint_support_clock_and_resources",passed:true});
+    result.passed=true;
+  } catch(error) {
+    result.first_error={code:typeof error.code==="string"?error.code:"unexpected_fixture_error",
+      message:String(error.message||error)};
+  }
+  result.summary={fixture_count:result.fixtures.length,check_count:result.checks.length,
+    checks_passed:result.checks.filter(x=>x.passed).length,api_calls:result.calls.length,
+    api_completed:result.calls.filter(x=>x.result.complete).length,
+    api_rejected:result.calls.filter(x=>!x.result.complete).length,
+    algebra_atoms:algebra.work.atoms};
+  return result;
+}

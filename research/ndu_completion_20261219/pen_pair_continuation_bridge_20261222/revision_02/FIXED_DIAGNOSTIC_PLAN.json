@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.pen-continuation.fixed-plan.v1",
+  "status": "source_only_no_execution",
+  "version": "source_v1",
+  "namespace": "pen_pair_continuation_bridge_20261222",
+  "authoritative_entry": "runPenContinuationFixturesV1()",
+  "scope": "Only fixed rational diagnostics of the explicit finite reference and identification counterexamples. No source imports, model/teacher access, exp/log, RNG, host/H/HIA/Cargo/Owner or Git-ref writes.",
+  "load_order": [
+    {
+      "filename": "ndu_rational_v1.js",
+      "blob": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102
+    },
+    {
+      "filename": "pen_continuation_reference_v1.js",
+      "blob_sha": "e7b441f29fd5fea4b29c52161eff146df3e5c66f",
+      "bytes": 10020,
+      "sha256": "f78fbf5a6a137eb87b8f6d9e298515f29a7ecac08d08f1a0a7ae64f0c1d6b214",
+      "lines": 189
+    },
+    {
+      "filename": "pen_continuation_cases_v1.js",
+      "blob_sha": "7faac08b071993937c5c29b672142d31c184f309",
+      "bytes": 11607,
+      "sha256": "c0920e39ec92eb43cc19d2dbb4a4722c8cc958122efa6d2168804d4fb4eb5f54",
+      "lines": 187
+    }
+  ],
+  "invocation": "Root reads and verifies these exact UTF-8 sources, concatenates them in this order and calls the named entry exactly once in its existing V8 session. Preserve the complete returned JSON, including failed prefix/counters; any unexpected error is a failed fixed run and is not retried silently.",
+  "expected": {
+    "fixtures": 4,
+    "checks": 26,
+    "check_names": [
+      "F1_01_complete",

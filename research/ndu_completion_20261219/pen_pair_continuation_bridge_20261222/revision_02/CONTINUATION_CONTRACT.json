@@ -1,0 +1,387 @@
+{
+  "schema": "hepta.pen-pair.continuation-contract.v1",
+  "status": "source_only",
+  "active_science_unchanged": {
+    "numpy_index": "3861f91b90e56acfbf389b4cbae24ef272b6fc5e",
+    "source_freeze": {
+      "blob_sha": "384175a775647310bb6fe5a9538efa5dcdffdc4c",
+      "bytes": 3375,
+      "sha256": "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf",
+      "lines": 98
+    },
+    "menu": [
+      [
+        8,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "fit_pairs": 512,
+    "calibration_pairs": 128,
+    "exposed_test_pairs": 256,
+    "ridge_lambda": 1,
+    "frozen_actor_alpha": "1/8",
+    "generator_updates": 0,
+    "published_data": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "new_science_actual": null,
+    "new_fit_actual": null,
+    "new_teacher_actual": null,
+    "frozen_actor_changed": false
+  },
+  "graph": {
+    "root": "44",
+    "first_actions": {
+      "left": "64",
+      "right": "46"
+    },
+    "children": {
+      "46": {
+        "left": "66_RL",
+        "right": "48"
+      },
+      "64": {
+        "left": "84",
+        "right": "66_LR"
+      }
+    },
+    "common_prefix": [
+      "Refine0",
+      "Refine1",
+      "Refine0",
+      "Refine1",
+      "Refine0",
+      "Refine1",
+      "Refine0",
+      "Refine1"
+    ],
+    "continuation_routes": {
+      "LL": {
+        "refines": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "endpoint": [
+          8,
+          4
+        ],
+        "original_menu_index": 0
+      },
+      "LR": {
+        "refines": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "endpoint": [
+          6,
+          6
+        ],
+        "original_menu_index": 1
+      },
+      "RL": {
+        "refines": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "endpoint": [
+          6,
+          6
+        ],
+        "original_menu_index": 1
+      },
+      "RR": {
+        "refines": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "endpoint": [
+          4,
+          8
+        ],
+        "original_menu_index": 2
+      }
+    },
+    "paid_terminal_actions": [
+      "Emit0",
+      "Emit1"
+    ],
+    "final_success": "Both paid outputs complete, paid_mask=3, held=0 and original operation balance is valid.",
+    "forced_terminal": "Every failed/deadline prefix is retained with its original mode, spent, held and paid output subset; never condition on success.",
+    "common_66_merge": "Not automatic. First preserve both histories; only the proved neural/operation projection may commute. Full stopped operators also require the same complete filtered timing/reset/failure law."
+  },
+  "state_contract": {
+    "complete_state": [
+      "fixed model, primitive, runtime, driver/terminal and price epoch",
+      "both full 16-byte visible inputs",
+      "both point indices and complete private numerical states",
+      "shared15 used/remaining/held",
+      "paid_mask and already paid output words",
+      "mode/stage/first error and action prefix",
+      "absolute time and remaining deadline when present",
+      "observed scheduler/completion/reset state and necessary hidden-state belief",
+      "same root input-measure commitment and conditional budgets"
+    ],
+    "critic_feature": "Only concatenated voltage[24], filtered[24], sum[24], last[24] for each child, left first: 192 F32 words. No label, unpaid output, future action outcome or teacher score.",
+    "teacher_64": "Left receipt.completed[1] must have stop=6; take its final_view four-array projection. Right stop=4 projection. The teacher session is post-Emit and cannot be restored.",
+    "teacher_46": "Left stop=4 projection plus right stop=6 projection, same row/model/input binding.",
+    "teacher_44": "Original common_four [96] per child, exactly bound to its source rows.",
+    "null_until_live": [
+      "actual64/46 vs teacher bit parity",
+      "both66 orders vs old paid outputs",
+      "complete state sufficient for general recursive driver",
+      "complete time/failure/physical-cost law"
+    ]
+  },
+  "utility_profiles": {
+    "current_terminal_entropic": {
+      "eta": 5,
+      "reward": "(correct_left+correct_right)/2",
+      "reward_values": [
+        "0",
+        "1/2",
+        "1"
+      ],
+      "terminal_moment": "1, exp(-5/2), exp(-5), each final value bounded by the unchanged interval implementation",
+      "general_recursive_claim": false,
+      "fit_targets": "Only original FIT target_words; ordinary F64 proposal values are not certified exponent intervals.",
+      "additional_cost_in_reward": null
+    },
+    "general_stopped_NDU": {
+      "fixed_driver": null,
+      "complete_filtered_option": null,
+      "forced_terminal_values": null,
+      "terminal_maps": null,
+      "physical_prices": null,
+      "uniform_operator_defect": null,
+      "requirement": "Supply the same complete B on the whole child continuation box. Endpoints/duration/cost marginals or a terminal moment do not identify it."
+    },
+    "exact_reference": {
+      "profile": "finite explicit positive affine joint table",
+      "value_direction": "maximize U; for a valid entropic coordinate transformation U=-M",
+      "true_and_surrogate_coefficients": "Both are explicit exact rationals in each joint atom, not obtained by treating F64 regression as truth.",
+      "transport": "weight and approx_weight are nonnegative, absolutely continuous with physical p; their sums need not be one.",
+      "clock_unit": "fixture_tick",
+      "measured_pen_time": false,
+      "unknown_scientific_values_are_zero": false
+    }
+  },
+  "training_proposal": {
+    "status": "independent later epoch; not executed or inserted into frozen current science",
+    "input_admission": "Root must accept the complete unchanged data/teacher/FIT/QUALITY/raw outputs and numeric epoch before any new fit. Require exact identities and row order; never use eight fixture predicted classes as labels.",
+    "fit_rows": "Original first512 pairs, in fixed DATA_RECEIPT order",
+    "calibration_rows": "Original next128 pairs; no refit or step-size/menu search",
+    "test_rows": "Original256 exposed pairs; not fresh holdout and not used to choose this design",
+    "solves": [
+      {
+        "phase": "64",
+        "feature_width": 192,
+        "design_width": 193,
+        "heads": 2,
+        "targets_menu_indices": [
+          0,
+          1
+        ],
+        "lambda": 1,
+        "intercept_penalized": false
+      },
+      {
+        "phase": "46",
+        "feature_width": 192,
+        "design_width": 193,
+        "heads": 2,
+        "targets_menu_indices": [
+          1,
+          2
+        ],
+        "lambda": 1,
+        "intercept_penalized": false
+      },
+      {
+        "phase": "44",
+        "feature_width": 192,
+        "design_width": 193,
+        "heads": 2,
+        "targets": "Original terminal target word selected by each frozen child policy on each fit row",
+        "lambda": 1,
+        "intercept_penalized": false
+      }
+    ],
+    "normalization": "For each phase use that phase's fit512 mean, population standard deviation with original1e-6 floor; no calibration/test normalization.",
+    "sequence": "Freeze both child fits and tie rules before forming root targets; freeze root and all numeric/utility identities before any new test use.",
+    "limitations": "This identifies sampled continuation returns only for the declared fixed terminal-entropic experiment under live route equivalence. It is not a fitted general y,z stopped operator and gives no uniform residual/model-error certificate.",
+    "tie_rules": {
+      "phase64": "menu0 before1",
+      "phase46": "menu1 before2",
+      "phase44": "left before right"
+    },
+    "fixed_references": [
+      "unchanged original7776-byte incumbent critic and its original root policy",
+      "unchanged calibration-frozen fixed-menu baseline"
+    ],
+    "accepts_new_utility_parameters": false
+  },
+  "live_interface": {
+    "minimal_adaptation": "Add a two-stage policy caller to the existing non-cloneable portfolio kernel; reuse its reserve/settle, paid Emit and original Owner. No restore, free readout, new scheduler or simulator.",
+    "qualification_input_choice": "The first two original critic_fit pairs, selected by fixed index without reading labels or predictions.",
+    "qualification_routes": 8,
+    "child_begins": 16,
+    "point_calls": 96,
+    "paid_emit_calls": 16,
+    "per_portfolio_limit15": [
+      24,
+      2,
+      288,
+      576,
+      576,
+      288,
+      288,
+      288,
+      288,
+      960,
+      48,
+      288,
+      288,
+      12,
+      1152
+    ],
+    "all8_limit15": [
+      192,
+      16,
+      2304,
+      4608,
+      4608,
+      2304,
+      2304,
+      2304,
+      2304,
+      7680,
+      384,
+      2304,
+      2304,
+      96,
+      9216
+    ],
+    "actual_hit_components": "Slots6/7/8 depend on real hits; retain actual operation increments and every failed prefix.",
+    "strict_checks": [
+      "192 visible word parity before first stage",
+      "64/46 private neural projection words vs paid teacher source",
+      "both66 route projections and declared operation balances",
+      "20 final paid logits words vs original chosen menu",
+      "mode/paid mask/held conservation; failure prefix retained"
+    ],
+    "no_word_tolerance": true,
+    "actual_result": null
+  },
+  "critic_costs": {
+    "order": [
+      "F32_to_F64",
+      "subtraction",
+      "division",
+      "multiplication",
+      "addition",
+      "comparison"
+    ],
+    "original_one_stage": [
+      192,
+      192,
+      192,
+      576,
+      576,
+      2
+    ],
+    "proposed_two_stage": [
+      384,
+      384,
+      384,
+      768,
+      768,
+      2
+    ],
+    "additional": [
+      192,
+      192,
+      192,
+      192,
+      192,
+      0
+    ],
+    "included_in_original15_model_units": false,
+    "complete_physical_cost": null,
+    "count_scope": "Successful sequential two-head evaluations in each of two phases. Partial errors count operations at occurrence. View copies/loading/selector bookkeeping have separate work/physical accounting."
+  },
+  "improvement_contract": {
+    "complete_feasible_menu": "Use the identical observable, budget-feasible, publicly pasteable menu for incumbent/candidate/argmax.",
+    "path_resource": "For every p>0 atom, actual branch cost plus declared child reserve <= current reserve, coordinatewise.",
+    "expected_promise": "Use physical p and the same joint law; risk weights are not probabilities for this gate.",
+    "model_defect": "sup_box |B-Bhat|<=eta; compute from explicit true and approximate affine coefficients or provide a separate proved bound. Unknown is not0.",
+    "terminal_error": "E_terminal=|u-G|",
+    "incumbent_error": "E=rho+eta_incumbent+sum(approx_weight_incumbent*E_child)",
+    "lower": "A=Bhat_candidate(u)-u-eta_candidate-E-sum(approx_weight_candidate*E_child); L=A+sum(approx_weight_candidate*L_child)",
+    "actor_error": "alpha=max_same_feasible_menu Bhat_action(u)-Bhat_candidate(u)",
+    "decision": "Resources valid and L_root>0 is a sufficient fixed-operator improvement; L<=0 means unestablished, not a claim of harm.",
+    "random_duration": "Whole-operator defects must use a joint same-Gamma transport or additive pathwise timing conditions; do not add separate worst-time suprema.",
+    "root_same_mu": "Keep epsilon=1/512 over original256 rows and both fixed reference laws. Do not take independent per-state infima.",
+    "quality_gate": "All256 moment-difference certified upper bounds strictly negative AND each of two output-error support values nonpositive, independently versus each fixed reference.",
+    "CE_gain_lower": "If the unchanged reward is in[0,1], M_old<=1, and U=max_vertex(delta_M_upper)<0, worst_mu_CE_gain>=-U/5.",
+    "operation_and_physical_gates": "Report15 model supports plus new critic/selector work separately; unknown physical prices/delays do not pass."
+  },
+  "artifacts_for_later_admission": {
+    "required": [
+      "DATA_RECEIPT.json",
+      "INFERENCE.json",
+      "LABELS.json (offline only)",
+      "accepted teacher_00..15.jsonl",
+      "original FIT.json",
+      "original critic.bin",
+      "original QUALITY.json",
+      "original test_00..07.jsonl",
+      "complete source/runtime/build/Owner manifests and terminal publication"
+    ],
+    "initial_data_pin": {
+      "name": "DATA_RECEIPT.json",
+      "bytes": 208980,
+      "sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85"
+    },
+    "teacher_actual": null,
+    "fit_actual": null,
+    "quality_actual": null,
+    "new_policy_actual": null,
+    "source_interface": {
+      "blob_sha": "ef04871072a713542ee724a34581b8805f72712e"
+    }
+  },
+  "sources": {
+    "proof": {
+      "blob_sha": "f39bcfd81b72707d5d0000c6baa8d53166c41db7",
+      "bytes": 15234,
+      "sha256": "4cf907bc1c363c80e71e9139d39f4f85bd5b64f2ad43ece1314e9602f41b1e14",
+      "lines": 161
+    },
+    "reference": {
+      "blob_sha": "e7b441f29fd5fea4b29c52161eff146df3e5c66f",
+      "bytes": 10020,
+      "sha256": "f78fbf5a6a137eb87b8f6d9e298515f29a7ecac08d08f1a0a7ae64f0c1d6b214",
+      "lines": 189
+    },
+    "cases": {
+      "blob_sha": "7faac08b071993937c5c29b672142d31c184f309",
+      "bytes": 11607,
+      "sha256": "c0920e39ec92eb43cc19d2dbb4a4722c8cc958122efa6d2168804d4fb4eb5f54",
+      "lines": 187
+    }
+  }
+}
