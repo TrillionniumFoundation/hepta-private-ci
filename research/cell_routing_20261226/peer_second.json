@@ -1,0 +1,555 @@
+{
+  "airline": {
+    "profile": "b9f3498042464ce4b9fbcd7f0c2688123b2ee93b187d8925f7fdfdcf50310b19",
+    "reference": {
+      "direct": {
+        "moments": "5f965a6c985571862aacc46fb258c57a1092da7ce6f0bce3ef2d735cded34b9c",
+        "q24": "50dff36bf032fba138c2d727bf573615ebe0e73fc49109e3e472747856e2e763",
+        "weights": "5e29e908be86916dab0d2ab25b0f05d3588e9712056b302d07b70e27f778d049"
+      },
+      "prior": {
+        "moments": "9b0ba6b0d2231f7ab4acb01af06dba24492b5a306c087635b9fd6b3746ab631a",
+        "q24": "300579960e7b3cc375dd316f553fa4a74d8101db623300bb45e9798e9ec9c564",
+        "weights": "560f26cc3291901cbd956ccbb34cb4e776fa967729cf89eccd035968ca65308b"
+      }
+    },
+    "rows": 1798,
+    "runs": [
+      {
+        "barrier_collect_exit_ns": 113694667,
+        "dense_bytes": 0,
+        "messages": 0,
+        "nodes": 1,
+        "per_rank": [
+          {
+            "count_ns": 14998879,
+            "exchange_ns": 11085802,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 14245429,
+            "rank": 0,
+            "rows": 1798,
+            "sent": []
+          }
+        ],
+        "prepare_and_spawn_ns": 469381694,
+        "star_rank0_estimate": 0,
+        "triangle_bytes": 0,
+        "wall_compute_ns": 40330110,
+        "wire_by_level": [],
+        "wire_bytes": 0
+      },
+      {
+        "barrier_collect_exit_ns": 53435246,
+        "dense_bytes": 62480,
+        "messages": 2,
+        "nodes": 2,
+        "per_rank": [
+          {
+            "count_ns": 47574601,
+            "exchange_ns": 15677535,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 97748049,
+            "rank": 0,
+            "rows": 877,
+            "sent": [
+              4860
+            ]
+          },
+          {
+            "count_ns": 6911881,
+            "exchange_ns": 74506427,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 9078247,
+            "rank": 1,
+            "rows": 921,
+            "sent": [
+              5144
+            ]
+          }
+        ],
+        "prepare_and_spawn_ns": 1010566051,
+        "star_rank0_estimate": 11120,
+        "triangle_bytes": 37520,
+        "wall_compute_ns": 186674291,
+        "wire_by_level": [
+          10004
+        ],
+        "wire_bytes": 10004
+      },
+      {
+        "barrier_collect_exit_ns": 131956450,
+        "dense_bytes": 249920,
+        "messages": 8,
+        "nodes": 4,
+        "per_rank": [
+          {
+            "count_ns": 2298135,
+            "exchange_ns": 31264934,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 14468196,
+            "rank": 0,
+            "rows": 439,
+            "sent": [
+              3694,
+              4912
+            ]
+          },
+          {
+            "count_ns": 3842831,
+            "exchange_ns": 13372780,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 16329992,
+            "rank": 1,
+            "rows": 342,
+            "sent": [
+              4095,
+              4912
+            ]
+          },
+          {
+            "count_ns": 2328240,
+            "exchange_ns": 23455496,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 9639436,
+            "rank": 2,
+            "rows": 438,
+            "sent": [
+              3905,
+              5088
+            ]
+          },
+          {
+            "count_ns": 10020041,
+            "exchange_ns": 16211273,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 15845729,
+            "rank": 3,
+            "rows": 579,
+            "sent": [
+              4250,
+              5088
+            ]
+          }
+        ],
+        "prepare_and_spawn_ns": 531885186,
+        "star_rank0_estimate": 30178,
+        "triangle_bytes": 150080,
+        "wall_compute_ns": 53659580,
+        "wire_by_level": [
+          15944,
+          20000
+        ],
+        "wire_bytes": 35944
+      },
+      {
+        "barrier_collect_exit_ns": 104431360,
+        "dense_bytes": 749760,
+        "messages": 24,
+        "nodes": 8,
+        "per_rank": [
+          {
+            "count_ns": 2358687,
+            "exchange_ns": 29797515,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 26429723,
+            "rank": 0,
+            "rows": 252,
+            "sent": [
+              3102,
+              4357,
+              5178
+            ]
+          },
+          {
+            "count_ns": 4040940,
+            "exchange_ns": 56213638,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 22190513,
+            "rank": 1,
+            "rows": 258,
+            "sent": [
+              3614,
+              4357,
+              5178
+            ]
+          },
+          {
+            "count_ns": 4122944,
+            "exchange_ns": 43777243,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 26828582,
+            "rank": 2,
+            "rows": 133,
+            "sent": [
+              2614,
+              3969,
+              5178
+            ]
+          },
+          {
+            "count_ns": 2128614,
+            "exchange_ns": 49956642,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 17390641,
+            "rank": 3,
+            "rows": 271,
+            "sent": [
+              3199,
+              3969,
+              5178
+            ]
+          },
+          {
+            "count_ns": 2067366,
+            "exchange_ns": 30657571,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 18854258,
+            "rank": 4,
+            "rows": 187,
+            "sent": [
+              2495,
+              3136,
+              4735
+            ]
+          },
+          {
+            "count_ns": 1448901,
+            "exchange_ns": 49949816,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 9796984,
+            "rank": 5,
+            "rows": 84,
+            "sent": [
+              2104,
+              3136,
+              4735
+            ]
+          },
+          {
+            "count_ns": 2564438,
+            "exchange_ns": 34078959,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 28281473,
+            "rank": 6,
+            "rows": 305,
+            "sent": [
+              3206,
+              3912,
+              4735
+            ]
+          },
+          {
+            "count_ns": 2690778,
+            "exchange_ns": 26385506,
+            "full_bytes": 5976,
+            "install_withdraw_solve_ns": 28880269,
+            "rank": 7,
+            "rows": 308,
+            "sent": [
+              3117,
+              3912,
+              4735
+            ]
+          }
+        ],
+        "prepare_and_spawn_ns": 811230490,
+        "star_rank0_estimate": 62181,
+        "triangle_bytes": 450240,
+        "wall_compute_ns": 86170464,
+        "wire_by_level": [
+          23451,
+          30748,
+          39652
+        ],
+        "wire_bytes": 93851
+      }
+    ],
+    "verified_replicas": 15
+  },
+  "build": {
+    "artifact_bytes": 17256,
+    "artifact_sha256": "d37eeaf1822e24a067145ff4768cd19ca3eb661aec3a0c2586eab3cc2f7357df",
+    "backend": "pinned-native-selfhost",
+    "compiler_wire_sha256": "37cea49e4871b586c99756e0324435d7f702b98440bad7881a0b5e80b333b537",
+    "core_sha256": "7d7f3d172659d92cf90de807df942827539e3c02f0740a683a665ded8529394a",
+    "fallback_used": false,
+    "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+    "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+    "object_sha256": "afabd870464f3ae3b20ad9333b06ffbf00ce646f44881fa1d0d26069885286a4",
+    "python_emitter_used": false
+  },
+  "code": {
+    "count_gate.py": "0830eecbad6fc09ef253d612042d855d7f272879488228c5d2e888f2fd41a812",
+    "peer_frames.py": "822af80520b2711f5fd9871e22f5d02871de0776626b36d55d996a78a34c9462",
+    "peer_run.py": "11979dbd106f69aa081116ad98d23fea621aa8e336dda7f353e090e9706cc7b0"
+  },
+  "hia_source": "3e4a2aaa0f7d35eb4d7217747336fbfd2edc4eb71c3ac72501755a7a83e82842",
+  "retail": {
+    "profile": "ae0922634edbdd2cf78c894eb35e8cd85b0c98e638a35341715a4f0870bcc1c3",
+    "reference": {
+      "direct": {
+        "moments": "06077adffb5d7348764817299e77dfcf2a2c28c27d3e5ff1b7285e0a64eaa9aa",
+        "q24": "480a4581f931e9b39b0ff0b664120edf7093d9b31effa994517f5682968a90d2",
+        "weights": "37eb5fafff426850a9c53f07f1c195b7fc98eec1209dc67e3786b0e4f3b57232"
+      },
+      "prior": {
+        "moments": "f40aeb2fafee2d4f6c4bf30a963671b772cbb0d8246bba43e37e18053ba05109",
+        "q24": "6cba602db64cd01536e4b83e75d1ac552abf65aedfb106f320b6939f0812d5b7",
+        "weights": "3fce5cc46918874c8c09c3a4f6e4e700bcb5cb28c7ab3e92966826ae330e529a"
+      }
+    },
+    "rows": 7405,
+    "runs": [
+      {
+        "barrier_collect_exit_ns": 51911951,
+        "dense_bytes": 0,
+        "messages": 0,
+        "nodes": 1,
+        "per_rank": [
+          {
+            "count_ns": 65533142,
+            "exchange_ns": 1212743,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 15654830,
+            "rank": 0,
+            "rows": 7405,
+            "sent": []
+          }
+        ],
+        "prepare_and_spawn_ns": 330081382,
+        "star_rank0_estimate": 0,
+        "triangle_bytes": 0,
+        "wall_compute_ns": 82400715,
+        "wire_by_level": [],
+        "wire_bytes": 0
+      },
+      {
+        "barrier_collect_exit_ns": 471815100,
+        "dense_bytes": 63260,
+        "messages": 2,
+        "nodes": 2,
+        "per_rank": [
+          {
+            "count_ns": 208206318,
+            "exchange_ns": 7090356,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 32506318,
+            "rank": 0,
+            "rows": 3772,
+            "sent": [
+              6514
+            ]
+          },
+          {
+            "count_ns": 133970478,
+            "exchange_ns": 87632602,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 37403079,
+            "rank": 1,
+            "rows": 3633,
+            "sent": [
+              6963
+            ]
+          }
+        ],
+        "prepare_and_spawn_ns": 1240519445,
+        "star_rank0_estimate": 14742,
+        "triangle_bytes": 38300,
+        "wall_compute_ns": 259567842,
+        "wire_by_level": [
+          13477
+        ],
+        "wire_bytes": 13477
+      },
+      {
+        "barrier_collect_exit_ns": 186715370,
+        "dense_bytes": 253040,
+        "messages": 8,
+        "nodes": 4,
+        "per_rank": [
+          {
+            "count_ns": 18104592,
+            "exchange_ns": 98671295,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 14024926,
+            "rank": 0,
+            "rows": 1899,
+            "sent": [
+              5762,
+              6859
+            ]
+          },
+          {
+            "count_ns": 26839644,
+            "exchange_ns": 7070125,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 33309942,
+            "rank": 1,
+            "rows": 1714,
+            "sent": [
+              5676,
+              6859
+            ]
+          },
+          {
+            "count_ns": 24176749,
+            "exchange_ns": 44316026,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 72768216,
+            "rank": 2,
+            "rows": 1873,
+            "sent": [
+              5465,
+              6834
+            ]
+          },
+          {
+            "count_ns": 19942801,
+            "exchange_ns": 10347769,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 12302763,
+            "rank": 3,
+            "rows": 1919,
+            "sent": [
+              6065,
+              6834
+            ]
+          }
+        ],
+        "prepare_and_spawn_ns": 1708305814,
+        "star_rank0_estimate": 40543,
+        "triangle_bytes": 153200,
+        "wall_compute_ns": 141260991,
+        "wire_by_level": [
+          22968,
+          27386
+        ],
+        "wire_bytes": 50354
+      },
+      {
+        "barrier_collect_exit_ns": 205242693,
+        "dense_bytes": 759120,
+        "messages": 24,
+        "nodes": 8,
+        "per_rank": [
+          {
+            "count_ns": 191267383,
+            "exchange_ns": 79601914,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 25950118,
+            "rank": 0,
+            "rows": 1036,
+            "sent": [
+              4963,
+              5860,
+              6791
+            ]
+          },
+          {
+            "count_ns": 18077614,
+            "exchange_ns": 244213594,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 117353093,
+            "rank": 1,
+            "rows": 948,
+            "sent": [
+              4541,
+              5860,
+              6791
+            ]
+          },
+          {
+            "count_ns": 208118911,
+            "exchange_ns": 81835129,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 39331131,
+            "rank": 2,
+            "rows": 981,
+            "sent": [
+              4626,
+              5898,
+              6791
+            ]
+          },
+          {
+            "count_ns": 150080834,
+            "exchange_ns": 98730999,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 48165341,
+            "rank": 3,
+            "rows": 1084,
+            "sent": [
+              5052,
+              5898,
+              6791
+            ]
+          },
+          {
+            "count_ns": 19243432,
+            "exchange_ns": 255260689,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 73451806,
+            "rank": 4,
+            "rows": 863,
+            "sent": [
+              4371,
+              5703,
+              6763
+            ]
+          },
+          {
+            "count_ns": 132638694,
+            "exchange_ns": 116910173,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 73198724,
+            "rank": 5,
+            "rows": 766,
+            "sent": [
+              4651,
+              5703,
+              6763
+            ]
+          },
+          {
+            "count_ns": 170927289,
+            "exchange_ns": 117311960,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 78745937,
+            "rank": 6,
+            "rows": 892,
+            "sent": [
+              4662,
+              5761,
+              6763
+            ]
+          },
+          {
+            "count_ns": 5361793,
+            "exchange_ns": 242867049,
+            "full_bytes": 7779,
+            "install_withdraw_solve_ns": 24681861,
+            "rank": 7,
+            "rows": 835,
+            "sent": [
+              5033,
+              5761,
+              6763
+            ]
+          }
+        ],
+        "prepare_and_spawn_ns": 5003530765,
+        "star_rank0_estimate": 87389,
+        "triangle_bytes": 459600,
+        "wall_compute_ns": 380089520,
+        "wire_by_level": [
+          37899,
+          46444,
+          54216
+        ],
+        "wire_bytes": 138559
+      }
+    ],
+    "verified_replicas": 15
+  },
+  "zlib": "1.4"
+}
