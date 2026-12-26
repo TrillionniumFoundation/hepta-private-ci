@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.risk-f64-endpoint.root-source-review.v1",
+  "status": "SOURCE_REVIEWED_EXECUTOR_AND_ACTUAL_QUALIFICATION_PENDING",
+  "packet": "6c88ebf8f6762b9620020d8b5e4619d8b078bbf0",
+  "source_manifest": "5560aa6acc709481645ee7dd4ef59403336152104d723e8e7e6d384fd3cc50fd",
+  "full_read_files": [
+    "probability_words.py",
+    "risk_exact_records.py",
+    "risk_upper_gate.py",
+    "qualification_reference.py",
+    "qualification_cases.py",
+    "THEORY_ZH.md",
+    "INTERFACE_ZH.md",
+    "PROTOCOL.json",
+    "SOURCE_PINS.json",
+    "SOURCE_MANIFEST.json"
+  ],
+  "source_hashes": [
+    {
+      "name": "probability_words.py",
+      "bytes": 4040,
+      "sha256": "7f996b1f5ee97855fee8347860f94d2aba3707d13c5d99ebabc74069706497f8",
+      "equal": true
+    },
+    {
+      "name": "risk_exact_records.py",
+      "bytes": 4858,
+      "sha256": "4fc043561a404ac273193f180e22a8b6ddad9f9122b1158d6ed7bbbaa450bf99",
+      "equal": true
+    },
+    {
+      "name": "risk_upper_gate.py",
+      "bytes": 11206,
+      "sha256": "6b902021e6c939b1f83367b1e902ab61e7f08f38b7ff225ec4ee886830619c7c",
+      "equal": true
+    },
+    {
+      "name": "qualification_reference.py",
+      "bytes": 2900,
+      "sha256": "8fd2fc75533aac2aaf9df29f64138f610dad5a3f5d18b4e39bcbac7a14841d96",
+      "equal": true
+    },
+    {
+      "name": "qualification_cases.py",
+      "bytes": 13624,
+      "sha256": "7f2f63a7cdb89fae64f961b7ce0d8aa563c22979cab8c2b70c5881f0a67c6867",
+      "equal": true
+    },
+    {
+      "name": "THEORY_ZH.md",
+      "bytes": 11126,
+      "sha256": "366b43719adab9934cc914e1d8935e228f55b2c22963369a096bcc6f54874345",
+      "equal": true
+    },
+    {
+      "name": "INTERFACE_ZH.md",
+      "bytes": 4142,
+      "sha256": "e2a4e837fca7ca6fa050c449bbf7d0e017a58bd51fcde063e21382bc4a99a110",
+      "equal": true
+    },
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 6241,
+      "sha256": "d1f2bfb0336882f7bc774740644a50412aefd23cf9811dcb30c2dd1db346c195",
+      "equal": true
+    },
+    {
+      "name": "SOURCE_PINS.json",
+      "bytes": 2552,
+      "sha256": "e7afd5a24006b13321d85824a55f148539b2df3b961db4ecf6d5a0c79717ec58",
+      "equal": true
+    },
+    {
+      "name": "AUTHOR_STATIC_REVIEW.json",
+      "bytes": 3360,
+      "sha256": "fb9e9283e5c312942323dda3e7529addaed72b4b0d8443a2cfea1e858bd0792c",
+      "equal": true
+    }
+  ],
+  "record_codec_exact_declared_delta": true,
+  "reviewed_properties": [
+    "Exact binary64 bit decoding preserves signed zero and the 1075-bit minimum-subnormal denominator.",
+    "Choose ceil/floor of256p using the sign of quantized q1-q0; retain the original law probability unchanged.",
+    "The five-word gate proves only a sufficient original-p risk upper bound, conditional on authenticated child moments, fee evidence and parent promise.",
+    "Full loss is F(Cq+D)+(F-E)A+eP, with correctly oriented EL/EU endpoints and envelope width in the coarse bound.",
+    "The minimum-subnormal fixture is genuinely feasible for the original moment and rejected by the conservative endpoint.",
+    "Independent reference uses struct/as_integer_ratio and all257 grid points, with margins recomputed from endpoint values.",
+    "Returned producer/reference/wrapper values precede correctness assertions; callback failure remains failure."
+  ],
+  "planned_qualification": {
+    "groups": 32,
+    "wrapper_calls": 60,
+    "returns": 40,
+    "expected_exceptions": 20,
+    "grid_completions": 14,
+    "grid_points": 3598,
+    "records": 325
+  },
+  "actual_new_qualification_calls": 0,
+  "actual_native_calls": 0,
+  "actual_probability_source_authenticated": false,
+  "required_next": "Freeze a normal bounded executor with source publication, original-return retention, actual terminal and complete archive gates before the first qualification.",
+  "scope": [
+    "Risk endpoint never replaces p in sampling, Bayes or C0.",
+    "Rejected conservative gate does not prove original infeasibility.",
+    "Caller-provided source fields alone do not authenticate the model or law.",
+    "Old HIA50/28 source and actual success remain unchanged."
+  ]
+}
