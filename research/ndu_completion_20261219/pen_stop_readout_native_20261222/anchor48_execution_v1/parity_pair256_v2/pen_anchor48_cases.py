@@ -82,3 +82,199 @@ def capture(raw,index,row,deadline,*,complete):
         actual=re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$",text)
         bio.require(actual==[row["name"]] and re.search(r"(?m)^running 1 test$",text)
             and re.search(r"(?m)^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out;",text),
+            "one_actual_new_test_no_empty_filter")
+        row["actual_names"]=actual
+        for item in row["records"]: item["accepted"]=True
+
+def directory(path):
+    bio.require(path.resolve(strict=True)==path,"canonical_owned_checkpoint_directory")
+    st=path.lstat()
+    bio.require(stat.S_ISDIR(st.st_mode) and st.st_uid==os.getuid() and st.st_mode&0o7777==0o700,
+        "owned_mode0700_checkpoint_directory")
+    return list(bio.stamp(st))
+
+def checkpoint_files(output,deadline):
+    """Read only five fixed directories and their two fixed names; preserve failure prefixes."""
+    files={};roots=[]
+    cases=output/"anchor48_cases"
+    if os.path.lexists(cases):
+        directory(cases);seen=set()
+        with os.scandir(cases) as entries:
+            for item in entries:
+                bio.check_time(deadline)
+                bio.require(item.name in CHILDREN and item.name not in seen,"only_four_case_directories")
+                seen.add(item.name);roots.append(cases/item.name)
+    parity=output/"anchor48_parity"
+    if os.path.lexists(parity): roots.append(parity)
+    for root in roots:
+        before=directory(root);names={}
+        with os.scandir(root) as entries:
+            for item in entries:
+                bio.check_time(deadline)
+                bio.require(item.name in ("BASELINE.pending.json","BASELINE.json")
+                    and item.name not in names,"only_fixed_baseline_names")
+                st=(root/item.name).lstat();meta=list(bio.stamp(st))
+                bio.require(stat.S_ISREG(st.st_mode) and st.st_uid==os.getuid()
+                    and st.st_mode&0o7777==0o600 and 0<st.st_size<=32768 and st.st_nlink in (1,2),
+                    "bounded_regular_private_baseline")
+                names[item.name]=meta
+        paired=len(names)==2 and all(m[5]==2 for m in names.values())
+        if paired:
+            bio.require(names["BASELINE.pending.json"]==names["BASELINE.json"],
+                "exact_retained_two_name_inode_contract")
+        else:
+            bio.require(all(m[5]==1 for m in names.values()),"partial_baseline_independent_single_names")
+            bio.require("BASELINE.json" not in names or
+                root==cases/"persistence_failure","no_single_published_baseline_outside_collision_fixture")
+        for name,meta in names.items():
+            path=root/name;p,raw,opened=bio.read_file(path,deadline,32768,keep=True,single=not paired)
+            bio.require(opened==meta,"checkpoint_opened_same_observed_inode")
+            if name=="BASELINE.json" and not paired:
+                bio.require(raw==COLLISION,"exact_collision_fixture_retained")
+            files[path.relative_to(output).as_posix()]=dict(path=str(path),pin=p,metadata=meta)
+        for name,meta in names.items():
+            bio.require(list(bio.stamp((root/name).lstat()))==meta,"checkpoint_names_stable_after_full_reads")
+        bio.require(directory(root)==before,"checkpoint_directory_unchanged_during_reads")
+    return files
+
+def parity_packet(workspace,output,spec,reference_raw,deadline,inputs_before):
+    bio.require(pin(reference_raw)==REF_PIN and spec["reference_pin"]==REF_PIN
+        and spec["heads"]==dict(path=HEAD_PATH,pin=HEAD_PIN)
+        and spec["fit_pair_index"]==256 and spec["deadline_ms"]==60000
+        and spec["tail_reserve_ms"]==1000,"frozen_root_pair256_parity_contract")
+    reference=parse(reference_raw)
+    bio.require(set(reference)=={"schema","fit_pair_index","inputs","input_sha256","heads_sha256",
+        "feature_words","left_scores_f64_le","right_original_f32","output_classes","source_pins","extraction","index_binding"}
+        and reference["schema"]=="hepta.pen-anchor48.saved-parity.v2"
+        and reference["fit_pair_index"]==256 and reference["heads_sha256"]==HEAD_PIN["sha256"]
+        and reference["output_classes"]==[0,6],"original_left_new_head_and_original_right_classes")
+    bio.require(reference["index_binding"]["producer_global_digit_slice"]==[512,1024]
+        and reference["index_binding"]["fit_output_local_digit"]==0
+        and reference["index_binding"]["global_digit_of_left_score"]==512
+        and reference["index_binding"]["original_teacher_global_digits"]==[512,513],
+        "explicit_same_producer_local_global_identity")
+    points=reference["inputs"]
+    bio.require(type(points) is list and len(points)==2 and
+        all(type(row) is list and len(row)==16 and all(type(v) is int and 0<=v<=100 for v in row) for row in points)
+        and sha256(bytes(v for row in points for v in row)).hexdigest()==reference["input_sha256"],
+        "full_original_pair256_input_words")
+    values={}
+    for key,path,wanted in (("model",workspace/"codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",MODEL_PIN),
+                            ("heads",Path(HEAD_PATH),HEAD_PIN)):
+        p,raw,meta=bio.read_file(path,deadline,wanted["bytes"],keep=True)
+        bio.require(p==wanted,"fixed_actual_model_or_trained_HEADS")
+        inputs_before[str(path)]=dict(pin=p,metadata=meta);values[key]=raw
+    parity={k:reference[k] for k in ("input_sha256","heads_sha256","feature_words",
+        "left_scores_f64_le","right_original_f32","output_classes")}
+    parity["saved_reference_sha256"]=REF_PIN["sha256"]
+    packet=dict(schema="hepta.pen-anchor48.input.v1",phase="anchor48",data_sha256=DATA_SHA,
+        model=list(values["model"]),inputs=points,heads=list(values["heads"]),
+        heads_sha256=HEAD_PIN["sha256"],checkpoint_root=str(output/"anchor48_parity"),
+        deadline_ms=60000,tail_reserve_ms=1000,parity=parity)
+    raw=(json.dumps(packet,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+    bio.require(len(raw)<=262144,"fixed_actual_parity_stdin_bound")
+    return raw,reference
+
+def parity_result(raw,stdin,reference,output,deadline,row):
+    bio.require(len(raw)<=STREAM_CAP,"actual_parity_stdout_cap")
+    lines=raw.decode("utf-8").splitlines()
+    bio.require(len(lines)==3 and all(len(line.encode())<=65536 for line in lines),
+        "two_environment_records_and_one_complete_native_record")
+    records=[parse(line) for line in lines]
+    row["records"]=[dict(pin=pin(line.encode()),record=r,accepted=False) for line,r in zip(lines,records)]
+    envelope(records[:2],"anchor48_post_baseline")
+    r=records[2];core=r["core"];selection=r["selection"]
+    bio.require(r["schema"]=="hepta.pen-anchor48.result.v1"
+        and r["invocation_sha256"]==pin(stdin)["sha256"]
+        and r["accepted_by_call_and_fpenv"] is r["parity_requested"] is True
+        and r["first_error"] is r["delivery_committed"] is r["physical_cost"] is r["quality_certificate"] is None,
+        "current_native_parity_accepted_without_delivery_or_quality_claim")
+    bio.require(r["original_model_load_attempts"]==1 and r["model_load_returned"] is True
+        and r["extra_loader_branch_checks"]==r["original_loader_gain_predicates"]==48
+        and type(r["model_load_softplus_branch_upper"]) is int and 0<=r["model_load_softplus_branch_upper"]<=48
+        and r["model_load_softplus_exp_if_returned"]==r["model_load_softplus_ln1p_if_returned"]==
+            r["model_load_softplus_branch_upper"],"original_loader_nonzero_work_retained")
+    bio.require(core["started"] is core["prepared"] is core["baseline_complete"] is
+        core["optional_started"] is core["in_memory_complete"] is True
+        and core["first_error"] is core["optional_error"] is core["physical_cost"] is None
+        and core["checkpoint_root"]==str(output/"anchor48_parity"),"complete_current_fixed48_core")
+    load=core["load"]
+    bio.require(load["started"] is load["wire_headers_complete"] is load["complete"] is True
+        and load["first_error"] is None and load["artifact_hash_calls"]==1
+        and load["artifact_hash_bytes"]==14168 and load["f64_decodes"]==load["finite_checks"]==1758
+        and load["scale_checks"]==144 and load["fit_json_bytes"]==load["fit_target_word_comparisons"]==0,
+        "full_HEADS_only_loading_work_no_FIT_or_RISK")
+    bio.require(core["work"]==dict(limit=EXTRA,reserved=EXTRA)
+        and core["head"]["complete"] is True and core["head"]["first_error"] is None
+        and core["head"]["stop"]==4 and core["head"]["finite_rows"]==10
+        and core["head"]["feature_words"]==reference["feature_words"]
+        and core["head"]["score_words"]==reference["left_scores_f64_le"]
+        and core["head"]["predicted_class"]==reference["output_classes"][0],
+        "actual_trained_F64_head_words_and_full_one_head_budget")
+    old=core["original"];v=old["latest"]
+    bio.require(old["done"] is True and old["first_error"] is None and
+        old["admission"]["selected"]==2 and old["critic_work"]==[0]*6 and old["class_comparisons"]==18
+        and v["mode"]=="Complete" and v["paid_mask"]==3 and v["held"]==[0]*15 and v["limit"]==ORIGINAL
+        and v["used"][13]==12 and v["used"][9]==960 and v["used"][10]==48
+        and all(v["used"][i]+v["remaining"][i]==ORIGINAL[i] and
+            v["children"][0]["used"][i]+v["children"][1]["used"][i]==v["used"][i] for i in range(15))
+        and [c["state"]["completed_points"] for c in v["children"]]==[4,8]
+        and all(c["state"]["mode"]=="Emitted" for c in v["children"]),
+        "same_complete_paid_pair_and_all_15_conservation_coordinates")
+    bio.require(selection==core["selection"] and selection["kind"]=="new_stop4_left_original_stop8_right"
+        and selection["right_original_f32"]==reference["right_original_f32"]==v["output_words"][1]
+        and selection["output_classes"]==reference["output_classes"]
+        and selection["left_new_f64_le"]==reference["left_scores_f64_le"]
+        and selection["left_original_f32"] is selection["delivery_committed"] is None,
+        "only_left_replaced_original_paid_right_retained")
+    cp=core["checkpoint"]
+    bio.require(all(cp[k] is True for k in ("attempted","created_pending","file_fsync","pending_full_readback",
+        "pending_directory_fsync","publish_attempted","published","published_directory_fsync",
+        "committed_full_readback","complete")) and cp["first_error"] is cp["close_status"] is None
+        and cp["sha256"]==selection["baseline_sha256"],"actual_durable_token_before_optional_head")
+    files=checkpoint_files(output,deadline)
+    a,b=(files["anchor48_parity/"+n] for n in ("BASELINE.pending.json","BASELINE.json"))
+    bio.require(a["pin"]==b["pin"]==dict(bytes=cp["bytes"],sha256=cp["sha256"])
+        and [a["metadata"],b["metadata"]]==
+            [x[:7]+[x[7]*1000000000+x[8],x[9]*1000000000+x[10]] for x in cp["final_stamps"]],
+        "actual_retained_baseline_and_native_token")
+    for saved in row["records"]: saved["accepted"]=True
+    row.update(complete=True,first_error=None,checkpoint_files=files,
+        comparison=dict(feature_words=48,new_left_F64_words=10,old_right_F32_words=10,classes=2),
+        actual_original_used=v["used"],actual_extra_reserved=core["work"]["reserved"],
+        physical_cost=None,quality_certificate=None,delivery_committed=None)
+
+def run(artifacts,workspace,env,output,deadline,meter,state,spec,reference_raw,inputs_before):
+    state.update(complete=False,parity=dict(status="not_run",complete=False,first_error=None,records=[]),
+        setup_directories=[],checkpoint_files=None,old_tests_run=0,new_cases_run=0,compile_commands=0)
+    bio.require(not checks.OBSERVED and not checks.RESERVATIONS,"one_fresh_parity_command")
+    parity=state["parity"];parity["status"]="started";returned=False
+    try:
+        root=output/"anchor48_parity"
+        bio.require(not os.path.lexists(root),"new_actual_pair256_checkpoint_root")
+        root.mkdir(mode=0o700);pen_prepare.sync_dir(output)
+        state["setup_directories"].append(dict(path=str(root),metadata=directory(root),parent_fsync=True))
+        stdin,reference=parity_packet(workspace,output,spec,reference_raw,deadline,inputs_before)
+        parity["stdin_pin"]=pin(stdin);parity["reference_pin"]=REF_PIN;parity["HEADS_pin"]=HEAD_PIN
+        binary=artifacts["inference"]["execution_artifact"]
+        streams,item=checks.command([binary["path"],"--stdin-sha256",pin(stdin)["sha256"]],
+            workspace/"codex-rs",env,output,"anchor48_parity",deadline,90,STREAM_CAP,meter,stdin=stdin)
+        returned=True
+        parity_result(streams["stdout"],stdin,reference,output,deadline,parity)
+        bio.require(streams["stderr"]==b"","no_actual_parity_stderr")
+        parity.update(status="completed",stdout_pin=item["stdout_pin"])
+    except BaseException as exc:
+        parity.update(status="incomplete",complete=False,
+            first_error=dict(type=type(exc).__name__,message=str(exc)[:2000]))
+        if not returned:
+            try:
+                raw=bio.raw_file(output/"anchor48_parity.stdout.bin",deadline,STREAM_CAP)
+                parity["partial_stdout_pin"]=pin(raw)
+            except BaseException as tail:
+                parity["partial_scan_error"]=dict(type=type(tail).__name__,message=str(tail)[:2000])
+        raise
+    bio.require(len(checks.OBSERVED)==1 and checks.OBSERVED[0]["complete"] is True
+        and parity["complete"] is True,"one_original_Owner_and_corrected_parity_closed")
+    state["checkpoint_files"]=parity["checkpoint_files"]
+    bio.require(len(state["checkpoint_files"])==2,"two_actual_baseline_names_only")
+    state["complete"]=True
