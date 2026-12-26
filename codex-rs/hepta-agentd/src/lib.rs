@@ -909,6 +909,8 @@ mod notes_thread_execution;
 #[cfg(target_os = "linux")]
 mod notes_thread_seed;
 #[cfg(target_os = "linux")]
+mod human_learning_consent;
+#[cfg(target_os = "linux")]
 mod notes_thread_tool;
 #[cfg(target_os = "linux")]
 mod notes_ui_endpoint;
@@ -971,6 +973,8 @@ pub use notes_thread_seed::NotesThreadSeedReceipt;
 pub use notes_thread_seed::seed_original_notes_thread;
 #[cfg(target_os = "linux")]
 pub use notes_thread_seed::verify_original_notes_thread_seed;
+#[cfg(target_os = "linux")]
+pub use human_learning_consent::PairedLearningDataUse;
 #[cfg(target_os = "linux")]
 pub use notes_thread_tool::AgentdNotesThreadToolRuntime;
 #[cfg(target_os = "linux")]
