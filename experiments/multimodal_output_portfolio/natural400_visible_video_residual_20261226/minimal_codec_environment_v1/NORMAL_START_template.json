@@ -1,0 +1,35 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source/build_codec_environment.py",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/frozen_source",
+    "--source-manifest-sha256",
+    "bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d",
+    "--publication",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/ROOT_ACTUAL_PUBLICATION.json",
+    "--publication-sha256",
+    "ACTUAL_ROOT_PUBLICATION_SHA256",
+    "--published-commit",
+    "ACTUAL_PUBLISHED_COMMIT",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/first_build_v1"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1",
+  "idempotency_key": "ndu-minimal-offline-codec-build-29c21622-20261226-v1",
+  "timeout_seconds": 420,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "nice": 15,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

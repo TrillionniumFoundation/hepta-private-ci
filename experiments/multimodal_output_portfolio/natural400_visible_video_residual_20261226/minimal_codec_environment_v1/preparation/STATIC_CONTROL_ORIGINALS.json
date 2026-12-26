@@ -1,0 +1,124 @@
+{
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.STATIC_PREPARE.py",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.EXECUTION_PACKET.json",
+      "319854b61fbe1deda68ce46ec3935c7d2f63ecd095d89035d471a32fe758ede6",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "idempotency_key": "ndu-minimal-codec-source-static-29c21622-20261226-v1",
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 536870912,
+    "nice": 15
+  },
+  "start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-S\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.STATIC_PREPARE.py\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.EXECUTION_PACKET.json\",\n      \"319854b61fbe1deda68ce46ec3935c7d2f63ecd095d89035d471a32fe758ede6\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1\"\n    ],\n    \"created_unix_ms\": 1798298562591,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2b2f2701f-d253-30935\",\n    \"idempotency_key\": \"ndu-minimal-codec-source-static-29c21622-20261226-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b2f2701f-d253-30935\",\n    \"request_digest\": \"7980296939de80f8a59f10d09d544b314229dae6f29f7da5cb041cfef5a4bff4\",\n    \"request_fingerprint\": 8755043207527432440,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2b2f2701f-d253-30935\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2b2f2701f-d253-30935\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1798298563932,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2b2f2701f-d253-30935\",\n  \"launch_nonce\": \"9cc27ed7bdcd2043c2fb9fd9131d2157\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 463,\n      \"stored\": 463\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "logs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2b2f2701f-d253-30935\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b224153545f66696c6573223a20332c202261726368697665223a207b22616c6c5f6d656d6265725f5348415f4352435f454f46223a20747275652c20226279746573223a2033303134382c20226d656d62657273223a2031312c202270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d6d696e696d616c2d636f6465632d656e7669726f6e6d656e742d32396332313632322d32303236313232362d76312e7374617469632e6f726967696e616c2e7a6970222c2022736861323536223a202237643862643731333561306130363064343032326130613031376235336261396634643130373034333139373931633230333835386333623264643430653733227d2c202263616e6469646174655f696d706f727473223a20302c2022696e7374616c6c6174696f6e73223a20302c2022736f757263655f66696c6573223a20362c2022736f757263655f6d616e69666573745f736861323536223a202262623836613136363631393637316465616434386134643539313934316233303236396230353736303565636134656137333330383935343130303832623864222c2022736f757263655f6f6e6c79223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 463,\n    \"offset\": 0,\n    \"size\": 463,\n    \"text\": \"{\\\"AST_files\\\": 3, \\\"archive\\\": {\\\"all_member_SHA_CRC_EOF\\\": true, \\\"bytes\\\": 30148, \\\"members\\\": 11, \\\"path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1.static.original.zip\\\", \\\"sha256\\\": \\\"7d8bd7135a0a060d4022a0a017b53ba9f4d10704319791c203858c3b2dd40e73\\\"}, \\\"candidate_imports\\\": 0, \\\"installations\\\": 0, \\\"source_files\\\": 6, \\\"source_manifest_sha256\\\": \\\"bb86a166619671dead48a4d591941b30269b057605eca4ea7330895410082b8d\\\", \\\"source_only\\\": true}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "packet_write_first": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.binary_write`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "packet_reconcile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'ndu-minimal-codec-environment-29c21622-20261226-v1.SOURCE_PACKET.json'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "execution_packet_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"319854b61fbe1deda68ce46ec3935c7d2f63ecd095d89035d471a32fe758ede6\",\"size\":42166,\"version\":\"2050:56762935:42166:1798298517476864985:1798298517516863418\",\"written\":42166}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "static_script_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"b992c484636c5daf2d1727bdff4b7edfc1c457ddfed623f90d8f5103ca54b3c5\",\"size\":4839,\"version\":\"2050:56762945:4839:1798298558165437101:1798298558169707821\",\"written\":4839}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "result_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"chunk_sha256\":\"97eac9747d10f8a1b75e9a61367296804d87cf0d6fc22c539616627215cc852c\",\"data_base64\":\"eyJBU1RfY29tcGlsZV9vbmx5IjpbeyJBU1RfY29tcGlsZV9vbmx5Ijp0cnVlLCJieXRlcyI6MTU0NjIsIm5hbWUiOiJidWlsZF9jb2RlY19lbnZpcm9ubWVudC5weSIsInNoYTI1NiI6IjNiMjdhZTVjYWNiMzAyNzdhZjBkMTIzZmRkOGU2OTI3YzJiMTNkNDQyM2MwZDk1OWEwNzI5N2RlYThkNjFkNjQifSx7IkFTVF9jb21waWxlX29ubHkiOnRydWUsImJ5dGVzIjo3OTE3LCJuYW1lIjoiY29kZWNfcHJvYmUucHkiLCJzaGEyNTYiOiI5NzQwMDVhZjcyMDI2ZTVmZWE1ZGU0ZjUyOGQxZTM4MWQ5ZDBkYmQyNDlhM2M4OTM4MmQ5MjIyNzQ4ZjIyZWI4In0seyJBU1RfY29tcGlsZV9vbmx5Ijp0cnVlLCJieXRlcyI6NTc5MCwibmFtZSI6ImZyZXNoX2lvLnB5Iiwic2hhMjU2IjoiY2VhMWVhYTI4MzEzOGE3YzlhYjQ4NDczMGIxYjFjMGI3MWZkZDc5YTQ4YmViODhlMWRhYzYwNzJkZDI3MmNhNCJ9XSwiY2FuZGlkYXRlX2ltcG9ydHMiOjAsImNvZGVjX2NhbGxzIjowLCJpbnN0YWxsYXRpb25zIjowLCJtb2RlbF9jYWxscyI6MCwibmV0d29ya19jYWxscyI6MCwicGFja2V0Ijp7ImJ5dGVzIjo0MjE2Niwic2hhMjU2IjoiMzE5ODU0YjYxZmJlMWRlZGE2OGNlNDZlYzM5MzVjN2QyZjYzZWNkMDk1ZDg5MDM1ZDQ3MWEzMmZlNzU4ZWRlNiJ9LCJwYXNzZWQiOnRydWUsInNjaGVtYSI6Im5hdHVyYWw0MDAuY29kZWMtc3RhdGljLW1hdGVyaWFsaXphdGlvbi52MSIsInNvdXJjZV9tYW5pZmVzdF9zaGEyNTYiOiJiYjg2YTE2NjYxOTY3MWRlYWQ0OGE0ZDU5MTk0MWIzMDI2OWIwNTc2MDVlY2E0ZWE3MzMwODk1NDEwMDgyYjhkIiwic291cmNlX21lbWJlcnMiOnsiQ09ERUNfSU5TVEFMTF9QTEFOLmpzb24iOnsiYnl0ZXMiOjI2NTEsInNoYTI1NiI6ImYyZmExYjM5MzM5M2EwYWE4ZDdiYThmOTA1NjNiN2ExMmE4OTVjMWU3YzkxZGNjMTQ4NmVhYTg1ODZlZGIxN2IifSwiUlVOX0ZJUlNUX0JVSUxELm1kIjp7ImJ5dGVzIjozNTg0LCJzaGEyNTYiOiI1Yjc0N2E0ZWM4NzlmNmFlZmI2MzhlNjFlMTYzODE4ZDdjOTJmOGVkNzliMGExMjIzZTNhNTY0OGM3ZGRlZDUzIn0sIlNPVVJDRV9NQU5JRkVTVC5qc29uIjp7ImJ5dGVzIjo5MTQsInNoYTI1NiI6ImJiODZhMTY2NjE5NjcxZGVhZDQ4YTRkNTkxOTQxYjMwMjY5YjA1NzYwNWVjYTRlYTczMzA4OTU0MTAwODJiOGQifSwiYnVpbGRfY29kZWNfZW52aXJvbm1lbnQucHkiOnsiYnl0ZXMiOjE1NDYyLCJzaGEyNTYiOiIzYjI3YWU1Y2FjYjMwMjc3YWYwZDEyM2ZkZDhlNjkyN2MyYjEzZDQ0MjNjMGQ5NTlhMDcyOTdkZWE4ZDYxZDY0In0sImNvZGVjX3Byb2JlLnB5Ijp7ImJ5dGVzIjo3OTE3LCJzaGEyNTYiOiI5NzQwMDVhZjcyMDI2ZTVmZWE1ZGU0ZjUyOGQxZTM4MWQ5ZDBkYmQyNDlhM2M4OTM4MmQ5MjIyNzQ4ZjIyZWI4In0sImZyZXNoX2lvLnB5Ijp7ImJ5dGVzIjo1NzkwLCJzaGEyNTYiOiJjZWExZWFhMjgzMTM4YTdjOWFiNDg0NzMwYjFiMWMwYjcxZmRkNzlhNDhiZWI4OGUxZGFjNjA3MmRkMjcyY2E0In19fQo=\",\"eof\":true,\"next_offset\":1496,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/STATIC_RESULT.json\",\"size\":1496,\"version\":\"2050:60170819:1496:1798298563710047198:1798298563710047198\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "archive_receipt_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"chunk_sha256\":\"9b14e3cd71e06f36e8697247f553026a6bc1b6c7cd854d0e9ef349b06b2285ec\",\"data_base64\":\"eyJhbGxfbWVtYmVyX1NIQV9DUkNfRU9GIjp0cnVlLCJieXRlcyI6MzAxNDgsIm1lbWJlcnMiOjExLCJwYXRoIjoiL2hvbWUvcWlhbi1xaS9IZXB0YVJ1bnRpbWVUYXNrcy9uZHUtbWluaW1hbC1jb2RlYy1lbnZpcm9ubWVudC0yOWMyMTYyMi0yMDI2MTIyNi12MS5zdGF0aWMub3JpZ2luYWwuemlwIiwic2hhMjU2IjoiN2Q4YmQ3MTM1YTBhMDYwZDQwMjJhMGEwMTdiNTNiYTlmNGQxMDcwNDMxOTc5MWMyMDM4NThjM2IyZGQ0MGU3MyJ9Cg==\",\"eof\":true,\"next_offset\":247,\"offset\":0,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-minimal-codec-environment-29c21622-20261226-v1/STATIC_ARCHIVE_RECEIPT.json\",\"size\":247,\"version\":\"2050:60170821:247:1798298563779044476:1798298563779044476\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}
