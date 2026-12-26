@@ -478,3 +478,87 @@ def main():
             result["comparisons"][kind] = differences(snapshots[kind + "_BEFORE"],
                                                        snapshots[kind + "_AFTER"])
         active = sum(snapshots[k + "_AFTER"]["logical_bytes"] for k in ("SOURCE", "CACHE", "TARGET", "TMP"))
+        active += result["historical"]["retained_output_bytes"]
+        free = result["free_after"]["available_bytes"]
+        result["sequential_headroom_observation"] = {
+            "active_logical_bytes": active, "active_limit": 12884901888,
+            "remaining_growth_bytes": max(0, 12884901888 - active), "free_bytes": free,
+            "reserve_bytes": 2147483648, "atomic_full_root_snapshot": False,
+            "condition_observed": active <= 12884901888 and free >= 12884901888 - active + 2147483648,
+            "fresh_warm_full_root_scan_still_required": True}
+        result["bounded_warm_prerequisites_observed"] = (
+            result["old_run_top_equal"] and
+            result["sequential_headroom_observation"]["condition_observed"] and
+            all(row["equal"] for row in result["comparisons"].values()) and
+            all(snapshots[k]["bounded_scope_clear"] for k in ("PROCESS_BEFORE", "PROCESS_AFTER")) and
+            bool(snapshots["TARGET_AFTER"]["files"]) and
+            result["free_after"]["available_bytes"] >= 2147483648)
+        result["observation_complete"] = True
+    except BaseException as exc:
+        result["first_error"] = io.error(exc)
+        result["last_file"] = io.LAST_FILE
+    io.DEADLINE = io.START + io.LIMITS["final_seconds"]
+    for path, wanted in sorted(expected.items()):
+        try:
+            _, row = observed(path, wanted)
+            after[path] = row
+            io.need(row == before[path], "input_full_before_after:" + path)
+        except BaseException as exc:
+            result["cleanup_errors"].append(io.error(exc))
+            result["first_error"] = result["first_error"] or io.error(exc)
+            result["observation_complete"] = False
+            break
+    if io.CLEANUP:
+        result["cleanup_errors"].extend(io.CLEANUP)
+        result["first_error"] = result["first_error"] or io.CLEANUP[0]
+        result["observation_complete"] = False
+    result["inputs_complete_before_after"] = len(after) == len(expected) and after == before
+    result["observation_complete"] = result["observation_complete"] and result["inputs_complete_before_after"]
+    result["bounded_warm_prerequisites_observed"] = (result["observation_complete"] and
+        result.get("bounded_warm_prerequisites_observed", False))
+    result["scope_limits"] = [
+        "Original process_group_absent=false remains unchanged. Current unit not-found is a separate observation.",
+        "The old receipt contains no PID/PGID. No guessed PID, start time, cgroup or launcher identity is used.",
+        "Only current cwd-derived processes, their current groups and observed descendants are detailed.",
+        "Processes with unresolved relevance, access gaps, PID races and events between samples prevent a global writer proof.",
+        "Source and declared cache bytes are fully hashed twice; target/generated-cache extras receive metadata only.",
+        "Metadata equality does not prove unchanged target contents or absence of open/mapped users.",
+        "No compiler is executed or freshly content-profiled. Warm use needs a new immediately checked contract.",
+        "Free space is observed twice, not reserved; no per-second or continuous sampling claim is made.",
+        "The approved observation never grants compile, deletion, recovery, adoption or automatic retry.",
+    ]
+    for name, state in snapshots.items():
+        result["snapshots"][name] = io.put(OUTPUT, name + ".json", state)
+    result["inputs_before"] = io.put(OUTPUT, "INPUTS_BEFORE.json", before)
+    result["inputs_after"] = io.put(OUTPUT, "INPUTS_AFTER.json", after)
+    result["IO_before_RESULT"] = dict(io.COUNTS)
+    result["bootstrap"] = {"actual_read_bytes": BOOT_BYTES, "actual_read_calls": BOOT_CALLS,
+                           "metadata_reservation": 8192, "open_reservation": 4096}
+    result["wall_ns_before_RESULT"] = int((time.monotonic() - io.START) * 1000000000)
+    result_pin = io.put(OUTPUT, "RESULT.json", result)
+    manifest = io.put(OUTPUT, "OUTPUT_MANIFEST.json", {"files": dict(io.OUTPUTS),
+        "schema": "hepta.agentd-warm.readonly-output-manifest.v1", "warm_permission": False})
+    io.need(not io.CLEANUP, "all_output_and_readback_closes_complete")
+    print(json.dumps({"observation_complete": result["observation_complete"],
+                      "warm_permission": False, "RESULT": result_pin, "manifest": manifest,
+                      "first_error": result["first_error"]}, sort_keys=True), flush=True)
+    return 0 if result["observation_complete"] else 1
+
+
+if __name__ == "__main__":
+    try:
+        status = main()
+    except BaseException as exc:
+        print(json.dumps({"observation_complete": False, "warm_permission": False,
+                          "first_error": (LAST_RESULT or {}).get("first_error") or
+                              (io.CLEANUP[0] if io is not None and io.CLEANUP and
+                               type(exc) is RuntimeError and str(exc) in
+                               ("output_complete_without_new_close_error",
+                                "all_output_and_readback_closes_complete") else
+                               {"type": type(exc).__name__, "message": str(exc)}),
+                          "cleanup_errors": [] if io is None else list(io.CLEANUP),
+                          "late_error": {"type": type(exc).__name__, "message": str(exc)},
+                          "retained_output_prefix": None if io is None else io.OUTPUTS},
+                         sort_keys=True), flush=True)
+        status = 1
+    raise SystemExit(status)
