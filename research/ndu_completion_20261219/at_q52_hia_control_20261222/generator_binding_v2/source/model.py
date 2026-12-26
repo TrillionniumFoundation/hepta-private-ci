@@ -148,3 +148,46 @@ class JointLowCost(nn.Module):
         return correct.to(image.dtype) * (1.0 - error)
 
     def flat_rewards(self, tree, target, label):
+        g = self.reward
+        image0, image_i = tree["image0"], tree["image_i"]
+        token0, token1 = tree["token0"], tree["token1"]
+        parts = (g(image0, token0, target, label),
+                 g(image0[:, :, None, :], token1, target, label),
+                 g(tree["image_ti"], token1, target, label),
+                 g(image_i, token0, target, label),
+                 g(image_i[:, :, None, :], token1, target, label))
+        return torch.cat([part.reshape(len(target), -1) for part in parts], -1)
+
+    def objective(self, inputs, target, label, static=False, greedy=False,
+                  *, objective_mode="mean_utility"):
+        if objective_mode not in ("mean_utility", "root_moment_eta5"):
+            raise ValueError("Unknown training objective mode")
+        if objective_mode == "root_moment_eta5" and (static or greedy):
+            raise ValueError("root_moment_eta5 requires the stochastic 320-leaf dynamic tree")
+        if static:
+            h, tl, _, token0, p0, image0 = self.draft(inputs)
+            pt = (tl[:, None, :] + self.mlp("text_refiner", self.context(h, token0, image0))).softmax(-1)
+            token1 = torch.arange(10, device=inputs.device).expand(len(inputs), 10, 10)
+            rewards = self.reward(image0[:, :, None, :], token1, target, label)
+            quality = (p0[..., None] * pt * rewards).sum((-1, -2))
+            cost = quality.new_full(quality.shape, BASE + TEXT)
+            return dict(utility=quality - FEE * cost, quality=quality, macs=cost)
+        tree = self.tree(inputs)
+        mass = self.terminal_mass(tree, self.action_probabilities(tree, greedy=greedy))
+        rewards = self.flat_rewards(tree, target, label)
+        quality = (mass * rewards).sum(-1)
+        cost = (mass * self.costs).sum(-1)
+        outcome = dict(utility=quality - FEE * cost, quality=quality, macs=cost,
+                       mass=mass, route_mass=torch.stack([part.sum(-1) for part in mass.split(WIDTHS, -1)], -1))
+        if objective_mode == "root_moment_eta5":
+            outcome["root_moment_eta5"] = _root_moment_eta5(mass, rewards, self.costs)
+        return outcome
+
+    def exported(self):
+        generator = {name: self.theta[key(name)].detach().cpu().numpy().copy() for name in GENERATOR_SHAPES}
+        mean, scale = [v.detach().cpu().numpy().copy() for v in (self.mean, self.scale)]
+        alpha, beta = [v.detach().cpu().numpy().copy() for v in (self.alpha, self.beta)]
+        weight = alpha / scale[:, None]
+        actor = dict(standard_weight=alpha, standard_bias=beta, mean=mean, scale=scale,
+                     weight=weight, bias=beta - mean @ weight)
+        return generator, actor
