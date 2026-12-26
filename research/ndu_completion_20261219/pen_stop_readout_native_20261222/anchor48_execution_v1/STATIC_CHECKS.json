@@ -1,0 +1,240 @@
+{
+  "schema": "hepta.pen-anchor48.static-checks.v1",
+  "method": "Literal text/hash/field/difference verification; no Python/Rust/Cargo/test/model execution",
+  "checks": [
+    {
+      "name": "19_unique_payloads",
+      "passed": true
+    },
+    {
+      "name": "20_unique_mapped_files",
+      "passed": true
+    },
+    {
+      "name": "source_names_freeze_equal",
+      "passed": true
+    },
+    {
+      "name": "freeze:byte_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:build_profile.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:worker_checks.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:owned_command.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:pen_checks.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:BASE_PEN_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:SOURCE_BUNDLE_01.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:SOURCE_BUNDLE_02.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:SOURCE_BUNDLE_03.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:SOURCE_BUNDLE_04.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:pen_prepare.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:pen_readout_build.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:pen_readout_cases.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:run_anchor48.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:WORKSPACE_OVERLAY.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:pen_anchor48_cases.py",
+      "passed": true
+    },
+    {
+      "name": "freeze:ANCHOR48_OVERLAY.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:SAVED_PARITY.json",
+      "passed": true
+    },
+    {
+      "name": "freeze:EXECUTION_PLAN.json",
+      "passed": true
+    },
+    {
+      "name": "source_core_all18_except_plan",
+      "passed": true
+    },
+    {
+      "name": "source_output_AUTH_roots",
+      "passed": true
+    },
+    {
+      "name": "AUTH_false",
+      "passed": true
+    },
+    {
+      "name": "AUTH_parent_parity_equal",
+      "passed": true
+    },
+    {
+      "name": "anchor48_saved_parity_text",
+      "passed": true
+    },
+    {
+      "name": "anchor48_parent_actual_RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "anchor48_parent_actual_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "overlay_parent:codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_text:codex-rs/hepta-neuron/src/bin/pen_pair_support/stop_readout.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_parent:codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_text:codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_parent:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_text:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_parent:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48_checkpoint.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_text:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48_checkpoint.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_parent:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48_entry.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_text:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48_entry.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_parent:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "overlay_text:codex-rs/hepta-neuron/src/bin/pen_pair_support/anchor48_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "whole196_exactmap",
+      "passed": true
+    },
+    {
+      "name": "FIX01_bound",
+      "passed": true
+    },
+    {
+      "name": "original_Owner",
+      "passed": true
+    },
+    {
+      "name": "four_functions_labels",
+      "passed": true
+    },
+    {
+      "name": "fit0_input_pin",
+      "passed": true
+    },
+    {
+      "name": "reference_widths",
+      "passed": true
+    }
+  ],
+  "count": 47,
+  "parent_patch": [
+    {
+      "name": "pen_prepare.py",
+      "hunks": 2,
+      "add": 34,
+      "remove": 1,
+      "parent": "anchor48_parent_pen_prepare.py",
+      "successor": "anchor48_outer_prepare_source"
+    },
+    {
+      "name": "pen_readout_build.py",
+      "hunks": 9,
+      "add": 51,
+      "remove": 31,
+      "parent": "anchor48_parent_pen_readout_build.py",
+      "successor": "anchor48_outer_build_source"
+    },
+    {
+      "name": "run_anchor48.py",
+      "hunks": 8,
+      "add": 102,
+      "remove": 89,
+      "parent": "anchor48_parent_run_pnps8.py",
+      "successor": "anchor48_outer_entry_source"
+    }
+  ],
+  "entry_parent_mapping": "run_anchor48.py successor is compared with immutable original run_pnps8.py 197e2d768a12abc87ea235da42dded8139dbce81; patch is an exact blob-pair reconstruction, not permission to overwrite the old tree.",
+  "semantic_scope": [
+    "Full four new Python bodies, parser and failure/finalization paths",
+    "Exact three parent deltas reconstructed forwards and backwards",
+    "Whole saved parent RESULT/MANIFEST and exact reference schema/pins",
+    "Six frozen Rust targets embedded exactly; compilation and test execution pending"
+  ],
+  "inventory_scope": "Complete196 map joins accepted192 map. No claim of freshly rereading all196 source bodies; original4 bundles and24 archive identities reused.",
+  "limits": [
+    "Global budget caps may reject; not demonstrated sufficient",
+    "Old16 only list; new4 +onefit0 planned",
+    "Internal durable baseline is not external delivery",
+    "All current H/compile/test/parity actuals null"
+  ],
+  "executions": {
+    "H": 0,
+    "host": 0,
+    "Cargo": 0,
+    "Rust_tests": 0,
+    "Python_candidate": 0,

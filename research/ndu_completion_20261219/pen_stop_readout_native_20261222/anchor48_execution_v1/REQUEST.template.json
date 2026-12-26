@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.pen-anchor48.request-template.v1",
+  "dispatch_ready": false,
+  "authority_template": {
+    "blob": "db9413fbd504bf5cd4c8e396d783bd25d8debbd1",
+    "bytes": 2004,
+    "sha256": "fd67d6ec01788752b328d651137dd90a35b55b307e9fd2552a8579c294deeaa5"
+  },
+  "required_before_dispatch": [
+    "Root complete source/difference/plan/budget review and normal source publication",
+    "Create-only20 source files, separate approved AUTH; exact full readback",
+    "Root changes only approved=true and source_publication in AUTH; records complete approved AUTH pin",
+    "Current exact qualified parent RESULT/MANIFEST, actual HEADS, original31 external inputs and compiler epoch must pass; no waiver"
+  ],
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-anchor48-qualification-282018167c22-v1/source_v1/run_anchor48.py",
+      "--phase",
+      "qualification",
+      "--source-freeze-sha256",
+      "bfa3e62914c5ae18a4269d41654e07322647f1f47265e55f972153ef207c2369",
+      "--authority-sha256",
+      "<Root-approved AUTH.json SHA256>"
+    ],
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-anchor48-qualification-282018167c22-v1"
+  },
+  "actual_request_digest": null,
+  "actual_job_id": null,
+  "automatic_replay_allowed": false,
+  "unknown_launch_rule": "Reconcile only the identical original request/key under the runtime durable identity contract; never issue another key or replay a terminal job.",
+  "source_mutation_authorized_by_template": false
+}
