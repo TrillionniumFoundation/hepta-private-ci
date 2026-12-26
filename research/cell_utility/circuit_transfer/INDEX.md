@@ -2,7 +2,7 @@
 
 **目前可以做本机授权回放、小型可撤回学习、条件回路编译和独立计价复算。尚无依据启动真实用户训练、跨设备自动合并、正式 PoN 支付或宣称已经形成基础模型。** 两仓均为公开仓库。本分支仅使用公开模拟资料及汇总，未写主线。
 
-[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd12716ad04b36fa55e3c40d823bc944653d89f/qualification/trajectory-useful-learning/circuit_transfer/README.md)
+[两仓审计](AUDIT.md) · [主线与并行研究更新](UPDATE26.md) · [Chain 独立索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a213e3f9a52eadcb970b9b68b7422d3dd21b8d0e/qualification/trajectory-useful-learning/circuit_transfer/README.md)
 
 | 问题 | 直接证据 | 当前处置 |
 |---|---|---|
@@ -67,6 +67,12 @@
 | 谁应得到贡献分 | [Chain 独立复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd12716ad04b36fa55e3c40d823bc944653d89f/qualification/trajectory-useful-learning/circuit_transfer/MARKET.md)逐项重放 112 条路径。[按发送方枚举](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/6cd12716ad04b36fa55e3c40d823bc944653d89f/qualification/trajectory-useful-learning/circuit_transfer/SUPPLIERS.md)显示平均边际与最后加入贡献有 25/64 个符号不一致 |
 
 2026-12-26 12:14 UTC 再查两仓主线未变。Hepta 的 e814 研究线增加了[有延迟的原生学生选择](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/89368d5295baaee35787b1f35f71e09a2c26f649)和[十项拟合锁定](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/84f0d72dcf345c6f44efce40607761ec590bef7b)。本次只据文件变动和提交说明标记进度。Chain 对[431 个引用的更新](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/428c912e5ef95f53b3475158be56f861d7c8c4a1/qualification/trajectory-useful-learning/public_fit_next.md)报告 304,988 个路径与对象组合，原面板最大独立匹配仍为 31/60。本分支当前目录 245 项本地测试、Chain 对应目录 85 项和上一级门控 22 项通过。
+
+## 预训练语言模型的内部写入
+
+[模型校验](TINY.md) · [主比较](PROJECTION.md) · [精确搜索](RAY.md) · [四台设备](TRANSFER16.md) · [接收方重算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/a213e3f9a52eadcb970b9b68b7422d3dd21b8d0e/qualification/trajectory-useful-learning/circuit_transfer/SELF_CHECK.md)
+
+五层 260,032 参数模型的末层直接编辑，缓存后快约 34–37 倍，加入公共前向只快约 1.19 倍。调整写入幅度后仍只命中 2.01% 的工具真值，分角色岭头为 33.99%。7 种更新在 C 模型上的 27,398 次首选均与计算结果相同。压缩到 16 维的 3,712 个联合更新系数跨端一致，但八轮质量都低于未压缩直接解。12:44 UTC 两仓主线不变，Hepta 并行线另有[学生恢复条件重算](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d3517927a7969f6c47ce14855207f581db219cc5)，此处未计作语言模型的测试。
 
 ## 阻碍真实部署的证据缺口
 
