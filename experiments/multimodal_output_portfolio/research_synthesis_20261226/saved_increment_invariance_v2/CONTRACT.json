@@ -1,0 +1,74 @@
+{
+  "schema": "ndu.saved-increment.invariance-contraction.contract.v2",
+  "status": "CONDITIONAL_THEORY_CROSS_REVIEWED_NO_NEW_EXECUTION",
+  "source_commit": "e139aa0fad580285bd70b843691b594236b22029",
+  "value_scope": "Pre-entry node values after per-action fee, before separate root base/setup/copy/extra charges",
+  "domain": {
+    "child_lower": "-7/20",
+    "child_upper": "1",
+    "width": "27/20",
+    "rho_min": "1/20",
+    "kappa_min": "0",
+    "A_max": "1/4"
+  },
+  "exact_sufficient_monotonicity_gate": "min(w_minus,w_plus)/(w_minus+w_plus) * (x_plus-x_minus)^2 > 2*(1/4)*(27/20)",
+  "refine_fee": "9/1000",
+  "emit_fee": "9/2000",
+  "emit_gross_required": [
+    "0",
+    "1"
+  ],
+  "action_envelope": [
+    "-1027/3000",
+    "1991/2000"
+  ],
+  "domain_margins": [
+    "23/3000",
+    "9/2000"
+  ],
+  "optional_real_exp_mass_box": [
+    "99/100",
+    "101/100"
+  ],
+  "raw_mass_shift_bound": [
+    "-1/400",
+    "1/396"
+  ],
+  "remaining_domain_margins": [
+    "31/6000",
+    "391/198000"
+  ],
+  "continuation_Lipschitz": "20/21",
+  "fixed_reference_Lipschitz": "32/35",
+  "new_scientific_operations": 0,
+  "native_floating_point_enclosure_proved": false,
+  "parameter_global_convergence_proved": false,
+  "hard_quality_improvement_proved": false,
+  "review": "ndu_theory independently reviewed the conditional chain and required pre-entry and real exponential-mass qualifiers; fee-word correction independently cross-checked by ndu_theory using exact RN-even arithmetic",
+  "nominal_fee_scope": "Existing rational fee fields describe nominal tariffs; actual saved F64 fee words use explicit below correction.",
+  "saved_fee_words": {
+    "price": 0.0005,
+    "fee_emit": 0.0045000000000000005,
+    "fee_refine": 0.009000000000000001,
+    "fee_emit_exact": "1297036692682703/288230376151711744",
+    "fee_refine_exact": "1297036692682703/144115188075855872",
+    "delta_emit": "19/36028797018963968000",
+    "delta_refine": "19/18014398509481984000",
+    "uniform_epsilon": "1/576460752303423488",
+    "deltaE_nonnegative": true,
+    "deltaR_nonnegative": true,
+    "deltaE_lt_epsilon": true,
+    "deltaR_lt_epsilon": true,
+    "lower_normalized_margin": "1657324662872342153/216172782113783808000",
+    "lower_raw_mass_margin": "1116892707587882633/216172782113783808000"
+  },
+  "saved_word_action_envelope": [
+    "-1027/3000-2^-59",
+    "1991/2000"
+  ],
+  "saved_word_remaining_margins": [
+    "31/6000-2^-59",
+    "391/198000"
+  ],
+  "fee_rounding_scope": "Exact retained-fee words in the conditional real analysis; not a floating-point cubic/exp graph enclosure."
+}

@@ -1,0 +1,186 @@
+{
+  "box_gate": {
+    "actual_admission_bounds": [
+      "-0.35 stored F64",
+      "1.0 stored F64"
+    ],
+    "amplitude_all_profile_max": [
+      1,
+      4
+    ],
+    "bounds": [
+      "-7/20 exact rational comparison bound",
+      "1 exact rational comparison bound"
+    ],
+    "comparison_covers_entire_box": true,
+    "condition": "min(pbar,qbar) > 2*A*(upper-lower)/(xp-xm)^2",
+    "false_only_unproved_not_infeasible": true,
+    "no_covariance_forced_to_one": true,
+    "no_outward_IEEE_claim": true,
+    "normalization": "Exact Fraction raw p/(p+q)",
+    "raw_CE_mass_condition": "Real mass sum exp(saved log weights) in [99/100,101/100] suffices for pre-entry box invariance; not certified by an ordinary F64 sum.",
+    "reference_and_original_reported_separately": true,
+    "width": [
+      27,
+      20
+    ]
+  },
+  "exclusions": {
+    "authority": "DENY_ALL",
+    "automatic_retry": false,
+    "new_FD": 0,
+    "new_QVI": 0,
+    "new_VJP": 0,
+    "new_codec": 0,
+    "new_compile": 0,
+    "new_encoder": 0,
+    "new_eval": 0,
+    "new_head": 0,
+    "new_owner_or_policy_selection": 0,
+    "new_target": 0,
+    "new_training_update": 0,
+    "production_adoption": false
+  },
+  "fees": {
+    "base_init": 7,
+    "cost_location": "Stored child values already net; each current18-unit fee follows its cubic once. Base/setup/copy and extra initial each at root once. M already contains original path fees: only extra initial is subtracted from its new mixture.",
+    "emit": 9,
+    "extra_initial": [
+      [
+        1,
+        2000
+      ],
+      [
+        2,
+        2000
+      ]
+    ],
+    "hardware_calibration": false,
+    "recomputation_cost": "The 160 native/cubic calls and all readback/CE work are newly paid diagnostic computation, recorded separately; not added to old runtime utility or relabelled zero work.",
+    "refine": 18,
+    "unit_price": [
+      1,
+      2000
+    ]
+  },
+  "fixed_matrix": {
+    "CE_reductions": {
+      "context": 12,
+      "node_action": 168,
+      "physical_moment_path": 4,
+      "total": 184
+    },
+    "complete_capture_decoding_scope": "Entire selected captures include inert owner/physical arrays; projection does not claim those bytes were not read.",
+    "complete_input_frame_files": 2,
+    "contexts": 2,
+    "general_real_word_box_gates": 80,
+    "internal_nodes_per_tree": 5,
+    "named_wrappers": 445,
+    "new_cubic_calls": 160,
+    "new_native": {
+      "HELLO": 1,
+      "LINEARIZE": 160,
+      "QUIT": 1
+    },
+    "nodes_per_tree": 21,
+    "original_comparison_records_per_tree": 109,
+    "original_comparison_records_total": 436,
+    "original_named_wrapped_calls_not_replayed": 3602,
+    "profiles_per_tree": 2,
+    "retained_objective_returns_decoded": 4,
+    "scalar_per_tree_profile": 20
+  },
+  "named_roles": {
+    "action_ce": 168,
+    "coefficient_gate": 80,
+    "context_ce": 12,
+    "input_admission": 1,
+    "moment_ce": 4,
+    "original_numeric_comparison": 4,
+    "paired_diagnostic": 4,
+    "profile_replay": 8,
+    "retained_table": 4,
+    "scalar_c0": 160
+  },
+  "order": [
+    "Admit the two passed original runs and the complete stored aggregates",
+    "Project exact base and three endpoint Objective returns as inert data",
+    "Save 80 original/reference general-delta-x box gates",
+    "One native HELLO",
+    "Reevaluate all four original coefficient profiles; all complete original comparisons must pass 2e-12 before reference work",
+    "Reevaluate all four reference coefficient profiles",
+    "One native QUIT and actual exit0",
+    "Save paired and cross-endpoint diagnostics; preserve original menu verbatim"
+  ],
+  "original_sources": {
+    "baseline": "96918b6537ec8251308bec2578cca77eeae5a943",
+    "complete_results_and_theory": "099f1a6410d4b04d7535d02dd65da89828c4e5a9",
+    "endpoints": "e139aa0fad580285bd70b843691b594236b22029"
+  },
+  "output": "first_reference_q1",
+  "prior_failures": "Original endpoint disk failure, Walsh input-selection failure, and prior native outer failures are preserved unchanged.",
+  "reference_coefficients": {
+    "amplitude": [
+      3,
+      16
+    ],
+    "choice_fixed_before_new_evaluation": true,
+    "cubic": [
+      1,
+      32
+    ],
+    "rho": [
+      3,
+      32
+    ]
+  },
+  "resources": {
+    "archive_bytes": 268435456,
+    "child_AS": 1610612736,
+    "child_CPU": [
+      110,
+      115
+    ],
+    "child_FSIZE": 1073741824,
+    "child_cooperative_seconds": 120,
+    "child_wait_seconds": 128,
+    "metadata_each_cap": 1048576,
+    "native_AS": 134217728,
+    "native_CPU": [
+      20,
+      25
+    ],
+    "native_command_seconds": 5,
+    "native_total_IO_seconds": 60,
+    "nice": 15,
+    "normal_CPU_quota_percent": 100,
+    "normal_host": "rog",
+    "normal_memory_bytes": 2147483648,
+    "normal_seconds": 240,
+    "original_frames_each_cap": 536870912,
+    "outer_min_free_disk_bytes": 1073741824,
+    "profiles_note": "This is a new compact diagnostic profile; it does not change the endpoint 3 GiB admission or its historical failures.",
+    "raw_record_bytes": 134217728
+  },
+  "role": "once_retained_base_plus_three_fixed_reference",
+  "root": "/home/qian-qi/work/ndu-walsh-retained-reference-29c21622-20261226-v1",
+  "schema": "ndu.retained-reference.protocol.v1",
+  "source_law": {
+    "coefficient_map_new_calls": 0,
+    "increments": "Saved native Increment words; do not regenerate square roots, force covariance to1, or replace delta_x by ideal probability formula",
+    "log_weight_rounding": "Preserve original unnormalized F64 log weights; report physical mass and do not silently renormalize",
+    "node_aggregation": "Original log-sum-exp CE, not policy-weighted arithmetic mean",
+    "original_coefficient_triples": "Saved NativeScalarStep.coefficients only",
+    "physical_moments": "Same originally saved independent net M; separate diagnostic; not new hard generation",
+    "policy": "Each retained owner's complete original policy/log_policy; unchanged within its original/reference pair",
+    "raw_probabilities": "Saved true target-free signal p and stored F64 complement q; native population estimator normalizes its raw weights"
+  },
+  "success": "Actual child/native/outer exit0 plus all original coefficient comparisons, exact matrix, unchanged sources, full records and full archive verification. Reference values and box guard booleans are results, not preselected pass thresholds.",
+  "tolerances": {
+    "native_cubic_residual": "32*sys.float_info.epsilon*(1+abs(rhs))",
+    "no_tolerance_retuning": true,
+    "original_reproduction_absolute": 2e-12,
+    "relative": 0,
+    "word_equality_reported_separately": true
+  }
+}
