@@ -1,0 +1,49 @@
+--- a/observe_io.py
++++ b/observe_io.py
+@@ -286,6 +286,7 @@
+ 
+ def put(output, name, value):
+     global ACTIVE
++    cleanup_before = len(CLEANUP)
+     rel(name)
+     need("/" not in name and name not in OUTPUTS and len(OUTPUTS) < LIMITS["output_files"],
+          "unique_output_name")
+@@ -312,4 +313,5 @@
+     actual, reread, _ = read(output + "/" + name, pin(raw), True, LIMITS["one_output_bytes"])
+     need(reread == raw, "output_full_readback")
+     OUTPUTS[name] = actual
++    need(len(CLEANUP) == cleanup_before, "output_complete_without_new_close_error")
+     return actual
+--- a/observe_agentd.py
++++ b/observe_agentd.py
+@@ -22,7 +22,7 @@
+ RESULT_PIN = {"bytes": 1301346, "sha256": "fb4e0ee1657fe99d65e4d44c6ad7ad21179c667b3786e67538b8017ca5773962"}
+ OLD_FREEZE_PIN = {"bytes": 5378, "sha256": "31fc7ee2b5952fd2de72d6ecec189f25d777eceeafb55735629765f49ba1b490"}
+ SUPPORT = {
+-    "observe_io.py": {"bytes": 11785, "sha256": "380081680859ebf6fc84437671bc7297a9fe170f8e425be5546a064ecf93508e"},
++    "observe_io.py": {"bytes": 11903, "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d"},
+     "observe_process.py": {"bytes": 8028, "sha256": "65c2138c26407b6c414f6aa61ba7b96c1218d06796867a9afb2db458a934566b"},
+ }
+ PATHS = {"root": ROOT, "source": SOURCE, "output": OUTPUT, "authority": AUTH,
+@@ -538,6 +538,7 @@
+     result_pin = io.put(OUTPUT, "RESULT.json", result)
+     manifest = io.put(OUTPUT, "OUTPUT_MANIFEST.json", {"files": dict(io.OUTPUTS),
+         "schema": "hepta.agentd-warm.readonly-output-manifest.v1", "warm_permission": False})
++    io.need(not io.CLEANUP, "all_output_and_readback_closes_complete")
+     print(json.dumps({"observation_complete": result["observation_complete"],
+                       "warm_permission": False, "RESULT": result_pin, "manifest": manifest,
+                       "first_error": result["first_error"]}, sort_keys=True), flush=True)
+@@ -550,7 +551,12 @@
+     except BaseException as exc:
+         print(json.dumps({"observation_complete": False, "warm_permission": False,
+                           "first_error": (LAST_RESULT or {}).get("first_error") or
+-                              {"type": type(exc).__name__, "message": str(exc)},
++                              (io.CLEANUP[0] if io is not None and io.CLEANUP and
++                               type(exc) is RuntimeError and str(exc) in
++                               ("output_complete_without_new_close_error",
++                                "all_output_and_readback_closes_complete") else
++                               {"type": type(exc).__name__, "message": str(exc)}),
++                          "cleanup_errors": [] if io is None else list(io.CLEANUP),
+                           "late_error": {"type": type(exc).__name__, "message": str(exc)},
+                           "retained_output_prefix": None if io is None else io.OUTPUTS},
+                          sort_keys=True), flush=True)

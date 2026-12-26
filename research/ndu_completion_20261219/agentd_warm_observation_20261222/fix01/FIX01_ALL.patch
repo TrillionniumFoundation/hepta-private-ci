@@ -1,0 +1,260 @@
+--- a/observe_agentd.py
++++ b/observe_agentd.py
+@@ -22,7 +22,7 @@
+ RESULT_PIN = {"bytes": 1301346, "sha256": "fb4e0ee1657fe99d65e4d44c6ad7ad21179c667b3786e67538b8017ca5773962"}
+ OLD_FREEZE_PIN = {"bytes": 5378, "sha256": "31fc7ee2b5952fd2de72d6ecec189f25d777eceeafb55735629765f49ba1b490"}
+ SUPPORT = {
+-    "observe_io.py": {"bytes": 11785, "sha256": "380081680859ebf6fc84437671bc7297a9fe170f8e425be5546a064ecf93508e"},
++    "observe_io.py": {"bytes": 11903, "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d"},
+     "observe_process.py": {"bytes": 8028, "sha256": "65c2138c26407b6c414f6aa61ba7b96c1218d06796867a9afb2db458a934566b"},
+ }
+ PATHS = {"root": ROOT, "source": SOURCE, "output": OUTPUT, "authority": AUTH,
+@@ -538,6 +538,7 @@
+     result_pin = io.put(OUTPUT, "RESULT.json", result)
+     manifest = io.put(OUTPUT, "OUTPUT_MANIFEST.json", {"files": dict(io.OUTPUTS),
+         "schema": "hepta.agentd-warm.readonly-output-manifest.v1", "warm_permission": False})
++    io.need(not io.CLEANUP, "all_output_and_readback_closes_complete")
+     print(json.dumps({"observation_complete": result["observation_complete"],
+                       "warm_permission": False, "RESULT": result_pin, "manifest": manifest,
+                       "first_error": result["first_error"]}, sort_keys=True), flush=True)
+@@ -550,7 +551,12 @@
+     except BaseException as exc:
+         print(json.dumps({"observation_complete": False, "warm_permission": False,
+                           "first_error": (LAST_RESULT or {}).get("first_error") or
+-                              {"type": type(exc).__name__, "message": str(exc)},
++                              (io.CLEANUP[0] if io is not None and io.CLEANUP and
++                               type(exc) is RuntimeError and str(exc) in
++                               ("output_complete_without_new_close_error",
++                                "all_output_and_readback_closes_complete") else
++                               {"type": type(exc).__name__, "message": str(exc)}),
++                          "cleanup_errors": [] if io is None else list(io.CLEANUP),
+                           "late_error": {"type": type(exc).__name__, "message": str(exc)},
+                           "retained_output_prefix": None if io is None else io.OUTPUTS},
+                          sort_keys=True), flush=True)
+--- a/observe_io.py
++++ b/observe_io.py
+@@ -286,6 +286,7 @@
+ 
+ def put(output, name, value):
+     global ACTIVE
++    cleanup_before = len(CLEANUP)
+     rel(name)
+     need("/" not in name and name not in OUTPUTS and len(OUTPUTS) < LIMITS["output_files"],
+          "unique_output_name")
+@@ -312,4 +313,5 @@
+     actual, reread, _ = read(output + "/" + name, pin(raw), True, LIMITS["one_output_bytes"])
+     need(reread == raw, "output_full_readback")
+     OUTPUTS[name] = actual
++    need(len(CLEANUP) == cleanup_before, "output_complete_without_new_close_error")
+     return actual
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -17,12 +17,12 @@
+   },
+   "files": {
+     "observe_agentd.py": {
+-      "bytes": 33577,
+-      "sha256": "2e5d5901bffd9cb7b9aedc41e0b81893575a2e02c44086f12108adf67262ba3b"
++      "bytes": 34044,
++      "sha256": "d087fcc49114cff02d483ddd25529f02a67e53af85e0fd6e3b808a304dd1abb9"
+     },
+     "observe_io.py": {
+-      "bytes": 11785,
+-      "sha256": "380081680859ebf6fc84437671bc7297a9fe170f8e425be5546a064ecf93508e"
++      "bytes": 11903,
++      "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d"
+     },
+     "observe_process.py": {
+       "bytes": 8028,
+--- a/AUTH.template.json
++++ b/AUTH.template.json
+@@ -42,7 +42,7 @@
+     "proc_fdinfo_bytes": 4096,
+     "proc_maps_bytes": 262144
+   },
+-  "source_freeze_sha256": "8172e0202206d712f8c22beb0ca9933eaf031914ef580cd1395de7c674f8c696",
++  "source_freeze_sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea",
+   "source_publication": null,
+   "failed_actual_publication": null,
+   "old_manifest_pin": null,
+--- a/REQUEST.template.json
++++ b/REQUEST.template.json
+@@ -11,7 +11,7 @@
+       "-B",
+       "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_agentd.py",
+       "--source-freeze-sha256",
+-      "8172e0202206d712f8c22beb0ca9933eaf031914ef580cd1395de7c674f8c696",
++      "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea",
+       "--authority-sha256",
+       null
+     ],
+--- a/CORE_INDEX.json
++++ b/CORE_INDEX.json
+@@ -5,17 +5,17 @@
+   "files": [
+     {
+       "name": "observe_agentd.py",
+-      "blob_sha": "e9d42b891927b38902a721a1a67de90f5fdd6a50",
+-      "bytes": 33577,
+-      "sha256": "2e5d5901bffd9cb7b9aedc41e0b81893575a2e02c44086f12108adf67262ba3b",
+-      "lines": 558
++      "blob_sha": "ed67e7f5480399018c399fb8a31609960d8e8694",
++      "bytes": 34044,
++      "sha256": "d087fcc49114cff02d483ddd25529f02a67e53af85e0fd6e3b808a304dd1abb9",
++      "lines": 564
+     },
+     {
+       "name": "observe_io.py",
+-      "blob_sha": "046870569d25e5e828123382861c8acda1c793ac",
+-      "bytes": 11785,
+-      "sha256": "380081680859ebf6fc84437671bc7297a9fe170f8e425be5546a064ecf93508e",
+-      "lines": 315
++      "blob_sha": "5ac4e58a8302d461edabb4958f5219207481776a",
++      "bytes": 11903,
++      "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d",
++      "lines": 317
+     },
+     {
+       "name": "observe_process.py",
+@@ -32,9 +32,9 @@
+     },
+     {
+       "name": "SOURCE_FREEZE.json",
+-      "blob_sha": "9e2aa88c43904cddc0dab62fadbe64a39aa646e1",
++      "blob_sha": "cd87dce151062f4721f4754200989c818173b0ef",
+       "bytes": 2710,
+-      "sha256": "8172e0202206d712f8c22beb0ca9933eaf031914ef580cd1395de7c674f8c696"
++      "sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea"
+     },
+     {
+       "name": "BUDGET.json",
+@@ -55,5 +55,7 @@
+   },
+   "runtime_payloads": 4,
+   "materialized_frozen_sources": 5,
+-  "actual_Root_inputs": "approved AUTH and complete normalized/raw UNIT_OBSERVATION, both future until Root fills exact pins"
++  "actual_Root_inputs": "approved AUTH and complete normalized/raw UNIT_OBSERVATION, both future until Root fills exact pins",
++  "revision": "FIX01_late_output_close",
++  "predecessor_index": "4f877bf35b3966d31b3a0ecf8581314c0a5eee84"
+ }
+--- a/SOURCE_MAP.json
++++ b/SOURCE_MAP.json
+@@ -4,49 +4,49 @@
+   "fixed_files": [
+     {
+       "name": "observe_agentd.py",
+-      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_agentd.py",
+-      "blob_sha": "e9d42b891927b38902a721a1a67de90f5fdd6a50",
+-      "bytes": 33577,
+-      "sha256": "2e5d5901bffd9cb7b9aedc41e0b81893575a2e02c44086f12108adf67262ba3b",
+-      "lines": 558
++      "blob_sha": "ed67e7f5480399018c399fb8a31609960d8e8694",
++      "bytes": 34044,
++      "sha256": "d087fcc49114cff02d483ddd25529f02a67e53af85e0fd6e3b808a304dd1abb9",
++      "lines": 564,
++      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_agentd.py"
+     },
+     {
+       "name": "observe_io.py",
+-      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_io.py",
+-      "blob_sha": "046870569d25e5e828123382861c8acda1c793ac",
+-      "bytes": 11785,
+-      "sha256": "380081680859ebf6fc84437671bc7297a9fe170f8e425be5546a064ecf93508e",
+-      "lines": 315
++      "blob_sha": "5ac4e58a8302d461edabb4958f5219207481776a",
++      "bytes": 11903,
++      "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d",
++      "lines": 317,
++      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_io.py"
+     },
+     {
+       "name": "observe_process.py",
+-      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_process.py",
+       "blob_sha": "463144a81e5b96a01b18d7cc77d84c9b35eb9372",
+       "bytes": 8028,
+       "sha256": "65c2138c26407b6c414f6aa61ba7b96c1218d06796867a9afb2db458a934566b",
+-      "lines": 170
++      "lines": 170,
++      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/observe_process.py"
+     },
+     {
+       "name": "OBSERVATION_PLAN.json",
+-      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/OBSERVATION_PLAN.json",
+       "blob_sha": "b98ef63dccc2039ca289d99bd90e75254818ae3e",
+       "bytes": 7617,
+-      "sha256": "0f788d0bd3a5250a81f45fa2788f9004445565327f904f6d2cd4b0b40c279b13"
++      "sha256": "0f788d0bd3a5250a81f45fa2788f9004445565327f904f6d2cd4b0b40c279b13",
++      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/OBSERVATION_PLAN.json"
+     },
+     {
+       "name": "SOURCE_FREEZE.json",
+-      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/SOURCE_FREEZE.json",
+-      "blob_sha": "9e2aa88c43904cddc0dab62fadbe64a39aa646e1",
++      "blob_sha": "cd87dce151062f4721f4754200989c818173b0ef",
+       "bytes": 2710,
+-      "sha256": "8172e0202206d712f8c22beb0ca9933eaf031914ef580cd1395de7c674f8c696"
++      "sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea",
++      "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/source_v1/SOURCE_FREEZE.json"
+     }
+   ],
+   "fixed_file_count": 5,
+-  "fixed_bytes": 63717,
++  "fixed_bytes": 64302,
+   "root_filled_inputs": [
+     {
+       "path": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/transport_v1/AUTH.json",
+-      "template_blob": "238466cc10244078a02961eef92a8e0844957e3e",
++      "template_blob": "46f34ea962253c6f84fb47e40a1b95d56207a7f0",
+       "approved_pin": null,
+       "max_bytes": 262144
+     },
+@@ -62,9 +62,9 @@
+   "output": "/home/qian-qi/.cache/ndu-agentd-warm-observation-282018167c22-v1/run_v1",
+   "materialization": "Root create-only; complete raw readback for five fixed files and two actual seed files. No existing old task path is created, replaced, deleted or renamed.",
+   "freeze_binding": {
+-    "blob_sha": "9e2aa88c43904cddc0dab62fadbe64a39aa646e1",
++    "blob_sha": "cd87dce151062f4721f4754200989c818173b0ef",
+     "bytes": 2710,
+-    "sha256": "8172e0202206d712f8c22beb0ca9933eaf031914ef580cd1395de7c674f8c696",
++    "sha256": "28850211d385484898dff4c057a67fd0d1107746393c5ff3cf9b3157673270ea",
+     "files_equal_complete_fixed_payload_set": true
+   },
+   "future_actual": {
+--- a/STATIC.json
++++ b/STATIC.json
+@@ -33,6 +33,21 @@
+     {
+       "name": "no_subprocess_Cargo_model_or_signal_import",
+       "pass": true
++    },
++    {
++      "name": "output_close_error_forces_failure",
++      "pass": true,
++      "kind": "source_path_review_not_execution"
++    },
++    {
++      "name": "primary_exception_precedes_secondary_close_error",
++      "pass": true,
++      "kind": "source_path_review_not_execution"
++    },
++    {
++      "name": "final_stdout_checks_all_cleanup",
++      "pass": true,
++      "kind": "source_path_review_not_execution"
+     }
+   ],
+   "manual_scope": [
+--- a/README_ZH.md
++++ b/README_ZH.md
+@@ -33,6 +33,10 @@
+ 
+ ## Root 唯一待填内容
+ 
+-固定源码为 4 payload＋freeze，共 63,717 B。另有两个实际输入：approved AUTH、UNIT_OBSERVATION。AUTH.template 的批准与实际 publication/MF/unit pin 均未填；UNIT 模板只有 Root 已报告的投影，时间及三份 raw 原记录为空。Root 补齐真实原件、正常发表身份并全字节物化回读之后，才能把完整批准 SHA 填入唯一请求。不能把模板中的空值当实际，也不能复用旧输出根。
++固定源码为 4 payload＋freeze，共 64,302 B。另有两个实际输入：approved AUTH、UNIT_OBSERVATION。AUTH.template 的批准与实际 publication/MF/unit pin 均未填；UNIT 模板只有 Root 已报告的投影，时间及三份 raw 原记录为空。Root 补齐真实原件、正常发表身份并全字节物化回读之后，才能把完整批准 SHA 填入唯一请求。不能把模板中的空值当实际，也不能复用旧输出根。
+ 
+ 旧 v1 合同的 commands 路径笔误和不存在的 PID/PGID 前提已在 OBSERVATION_PLAN.contract_revision 显式更正；旧不可变原件保留。本包的程序尚未执行，也没有制造新的资格案例或环境成功声明。
++
++## 执行前 FIX01：晚期输出关闭错误
++
++旧索引 4f877bf35b3966d31b3a0ecf8581314c0a5eee84 保留，尚未执行。独立静审发现输出前检查 CLEANUP 不能覆盖随后 put/readback 的关闭异常。本修订在每次 put 完整收尾后检查新增关闭错误，且成功 stdout 前再核全部 CLEANUP；任一异常都使退出失败。已有首错优先；若原始写入或读取先失败，随后关闭错误另存，不能覆盖原首错。已完成写入的原件和前缀 pin 保留，不覆写先前 RESULT。所有路径和数值帽不变，本修改没有运行故障注入或候选程序。

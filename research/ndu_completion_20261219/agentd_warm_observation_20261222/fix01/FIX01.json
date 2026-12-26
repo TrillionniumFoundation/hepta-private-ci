@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.agentd-warm.observation-FIX01.v1",
+  "predecessor": {
+    "index": "4f877bf35b3966d31b3a0ecf8581314c0a5eee84",
+    "executed": false
+  },
+  "finding": "CLEANUP collected before outputs did not cover close errors appended by put/readback.",
+  "fix": [
+    "put records initial CLEANUP length; after create/fsync/close/full readback and saving the complete output pin, a newly appended close error raises.",
+    "Before a successful stdout/exit, main rejects any remaining cleanup error.",
+    "Outer error reporting keeps prior first_error; for the two explicit cleanup guards it reports the first cleanup error. A different primary write/read exception remains first and cleanup errors are retained separately.",
+    "Already-created output prefixes and prior complete RESULT remain immutable; a late failure is a failed H, not a pass inferred from an earlier RESULT."
+  ],
+  "scope_unchanged": [
+    "3 observer modules",
+    "5 fixed native files plus 2 Root-filled inputs",
+    "all paths, old source/cache checks, no compile/signals/old writes",
+    "all numeric caps and 1,925,385,728 B conservative read bound",
+    "actual and approval slots remain empty"
+  ],
+  "source_delta": {
+    "parents": [
+      {
+        "name": "observe_agentd.py",
+        "blob_sha": "e9d42b891927b38902a721a1a67de90f5fdd6a50",
+        "bytes": 33577,
+        "sha256": "2e5d5901bffd9cb7b9aedc41e0b81893575a2e02c44086f12108adf67262ba3b",
+        "lines": 558
+      },
+      {
+        "name": "observe_io.py",
+        "blob_sha": "046870569d25e5e828123382861c8acda1c793ac",
+        "bytes": 11785,
+        "sha256": "380081680859ebf6fc84437671bc7297a9fe170f8e425be5546a064ecf93508e",
+        "lines": 315
+      }
+    ],
+    "new": [
+      {
+        "name": "observe_agentd.py",
+        "blob_sha": "ed67e7f5480399018c399fb8a31609960d8e8694",
+        "bytes": 34044,
+        "sha256": "d087fcc49114cff02d483ddd25529f02a67e53af85e0fd6e3b808a304dd1abb9",
+        "lines": 564
+      },
+      {
+        "name": "observe_io.py",
+        "blob_sha": "5ac4e58a8302d461edabb4958f5219207481776a",
+        "bytes": 11903,
+        "sha256": "9cd52c543183da1f318a1aa70b124cd444c090af0eba813b230dfab9b98f689d",
+        "lines": 317
+      }
+    ]
+  },
+  "not_executed": true
+}
