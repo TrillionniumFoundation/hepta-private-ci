@@ -392,10 +392,25 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
 
 // Independent fixture head authority computes the declared genesis projection.
 // The real service must verify this request against its own durable registry.
-fn publication_request(
+pub(super) fn publication_request(
     candidate: &SharedTerminalCandidateV1,
     now: u64,
 ) -> artifacts::LearningArtifactPublishRequestV1 {
+    publication_request_until(candidate, now, now + 10_000)
+}
+
+// A cold-recovery fixture may use the original signed credentials' common
+// deadline. The caller supplies that fixed bound before publication; no
+// credential or stored head is renewed while recovering its original bytes.
+pub(super) fn publication_request_until(
+    candidate: &SharedTerminalCandidateV1,
+    now: u64,
+    expires_at: u64,
+) -> artifacts::LearningArtifactPublishRequestV1 {
+    assert!(
+        now < expires_at,
+        "original fixture credentials must still be current"
+    );
     let artifact = candidate.artifact();
     let payload = encode_tabular_payload_v1(artifact).expect("payload");
     let withdrawals =
@@ -434,7 +449,7 @@ fn publication_request(
             normalization_digest: digest("q32-units"),
             producer_id: artifact.producer_id.clone(),
             created_at: now,
-            expires_at: now + 10_000,
+            expires_at,
         },
         now,
     )
@@ -484,7 +499,7 @@ fn publication_request(
             signer_id: id("native-artifact-authority"),
             signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
             issued_at: now,
-            expires_at: now + 10_000,
+            expires_at,
         },
         signature: [0; 64],
     };

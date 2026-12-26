@@ -27,8 +27,12 @@ use crate::EventBuffer;
 use crate::RunReceipt;
 use crate::RuntimeComposition;
 
+#[path = "state_cognitive_owner.rs"]
+mod cognitive_owner;
 #[path = "state_control.rs"]
 mod control;
+
+use cognitive_owner::AttachedCognitive;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -44,6 +48,7 @@ pub(crate) struct AgentdState {
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
     pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
+    pub(crate) production_writer: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
     pub(crate) automation_effect:
@@ -59,7 +64,7 @@ pub(crate) struct AgentdState {
     runtime: Mutex<RuntimeState>,
     events: Mutex<EventBuffer>,
     automation: Mutex<Option<AutomationStore>>,
-    cognitive: Mutex<Option<Arc<CognitiveStore>>>,
+    cognitive: Mutex<Option<AttachedCognitive>>,
     runs: Mutex<AgentRunCoordinator>,
     app_server_drain: AppServerDrainHandle,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
@@ -200,6 +205,7 @@ impl AgentdState {
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
+            production_writer: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
@@ -289,7 +295,7 @@ impl AgentdState {
                 "cognitive store was attached more than once".to_string(),
             ));
         }
-        *cognitive = Some(store);
+        *cognitive = Some(AttachedCognitive::from(store));
         Ok(())
     }
 

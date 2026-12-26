@@ -1,0 +1,9 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Reservation {
+    pub reservation_id: StableId,
+    pub request_id: StableId,
+    pub model_digest: Digest32,
+    pub maximum_tokens: u32,
+    pub valid_until_ms: u64,
+    pub cancelled: bool,
+}

@@ -23,12 +23,15 @@ use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
 use crate::SharedTerminalRuntimeBootstrapV1;
 use crate::SharedTerminalRuntimeHandleV1;
+use crate::cognitive_retrieval_learning::tests::LedgerFileProbes;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
 #[path = "native_terminal_owners_test_support.rs"]
 mod owners;
 pub(crate) use owners::WitnessMode;
+pub(crate) use owners::artifact_owner_config;
 pub(crate) use owners::digest;
+pub(crate) use owners::reopen_artifact_owner;
 
 // The unit suite retains its established assertion boundary. Shared setup
 // itself returns errors so the public integration can propagate every failure.
@@ -90,6 +93,7 @@ pub(super) fn learning(
 }
 
 pub(crate) struct Fixture {
+    pub learning_file_probes: LedgerFileProbes,
     pub root: tempfile::TempDir,
     pub registry: FleetRegistry,
     pub identity: AgentdIdentity,
@@ -138,7 +142,17 @@ impl Fixture {
         .expect("real config");
         let identity = config.identity().clone();
         let now = crate::authbus_ingress::now_ms().expect("native millisecond clock");
-        let (learning, signing) = learning(&canonical.join("learning"), mode, now);
+        let (writer, signing, [ledger, witness]) = owners::learning_with_objective_and_file_probes(
+            &canonical.join("learning"),
+            mode,
+            now,
+            digest("native-ledger-binding"),
+            digest("native-objective"),
+        )
+        .expect("fixture learning owner");
+        let learning_file_probes = LedgerFileProbes { ledger, witness };
+        let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
+        let signing = Signing(signing);
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("native-policy-profile"),
             policy_digest: digest("native-policy"),
@@ -164,8 +178,21 @@ impl Fixture {
         );
         let source_id =
             AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source owner");
+        let source_workspace = canonical.join("source-workspace");
+        std::fs::create_dir(&source_workspace).expect("source workspace");
+        let source_record = registry
+            .register(
+                AgentManifest::new(
+                    source_id,
+                    WorkspaceBinding::new(&source_workspace, &fleet)
+                        .expect("source workspace binding"),
+                    ResourceBudget::local_default(),
+                )
+                .expect("source manifest"),
+            )
+            .expect("register the source Memory owner in the original Fleet");
         let source = Arc::new(
-            CognitiveStore::open(&fleet.layout().agent(&source_id))
+            CognitiveStore::open(&source_record.layout)
                 .await
                 .expect("source Memory"),
         );
@@ -221,6 +248,7 @@ impl Fixture {
             .expect("running");
         state.refresh_generation().expect("current generation");
         Self {
+            learning_file_probes,
             root,
             registry,
             identity,

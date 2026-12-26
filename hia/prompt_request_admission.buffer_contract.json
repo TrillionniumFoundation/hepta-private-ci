@@ -1,0 +1,401 @@
+{
+  "canonical_call_chain": {
+    "continuation": "codex-rs/hepta-intelligence/src/canonical_continuation.rs::prepare_intelligence_run -> finish -> p.stage(PromptPortfolioBuilt, P::build_prompt_portfolio)",
+    "export": "codex-rs/hepta-intelligence/src/canonical.rs",
+    "port": "codex-rs/hepta-agentd/src/intelligence_product.rs::AgentdOwnerPortsV1::build_prompt_portfolio",
+    "scope": "The graph library entry does reach this validator after its original outer checks. Current Agentd uses optimize, not the graph entry. Other Prompt Optimizer APIs and default CLI configuration are not claimed as consumers of these five checks. No additional Intelligence feature forwarding is introduced."
+  },
+  "decision_placement": [
+    "Keep the original validate_request position at the start of optimize_with_factor_graph_constraints, before its candidate sorting and candidate checks.",
+    "Choose the first original error in this order: candidates.len()>4096; maximum_selected==0 or >128; budget>1000000; objective Digest32::is_zero(); registry Digest32::is_zero().",
+    "The public optimize path remains a call to optimize_with_factor_graph_constraints with empty conflict/substitute sets.",
+    "The graph entry retains its prior factor-graph validation, registry binding, candidate-factor scan and KG queries before it reaches the original constraints entry. No header check is moved earlier across those operations.",
+    "AgentdOwnerPortsV1 retains its outer objective binding and request-slot ownership, then calls the same optimize function. Its original error mapping, timing limit, authority check and receipt binding remain unchanged."
+  ],
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "integer_semantics": {
+    "budget": "Full u64 comparison, including u64::MAX; no rounding, signed reinterpretation or saturation.",
+    "counts": "Unsigned comparisons retain the full original usize domain on the locked 64-bit native profile; no u32 narrowing.",
+    "digests": "Original equality with all-zero Digest32 compares all 32 bytes of each digest."
+  },
+  "native_error_mapping": {
+    "business_errors": "Decode only the original five enum values and their exact string fields, or success. The HIA kernel owns every domain comparison.",
+    "existing_boundary": "This follows the adjacent KG typed adapter's internal-failure convention. In the existing configured Agentd blocking-worker path, an unwind is observed as WorkerCrashed; no successful portfolio receipt is fabricated. This module adds no panic catch or runtime installation.",
+    "protocol_failure": "A bridge failure, wrong return size, wrong version/opcode, unknown status, nonzero reserved bytes or request-echo mismatch panics; it is never mapped to one of the five ordinary request errors and never falls back to Rust validation."
+  },
+  "ownership": {
+    "output": "A canonical call writes exactly the first 192 bytes and leaves all following bytes unchanged.",
+    "source": "Borrowed read-only scalars and raw digest bytes. Rust does not compute a business decision on the native feature path.",
+    "workspace": "Unused and unchanged for any length accepted by the shared borrowed-buffer profile, including zero and 1048576. Source, output and workspace are disjoint loans."
+  },
+  "planned_qualification": {
+    "native_symbols": [
+      "f0",
+      "codex_hia_prompt_request_admission"
+    ],
+    "raw_count_supplements": 8,
+    "raw_scope": "Counts4098,2^32,2^63,u64::MAX separately exercise the native scalar contract and original first-branch priority; no Vec of these lengths is constructed or reported as an oracle execution.",
+    "real_vec_cases": 1355,
+    "real_vec_lengths": [
+      0,
+      1,
+      4095,
+      4096,
+      4097
+    ],
+    "rust_oracle": "Exact original validator, constants, request/candidate definitions and Digest32 comparison in independently compiled checked opt0/overflow=yes and optimized opt2/overflow=no Rust. Every original case constructs a real Vec; only unused ID/gain storage is standalone scaffolding.",
+    "typed_consumers": "Original full Prompt Optimizer package and applicable original Agentd profiles, with exact inventory/JUnit/runtime binding. New Agentd tests call the original port; they do not claim full ObjectiveStart activation."
+  },
+  "production_consumers": [
+    {
+      "entry_kind": "existing_public_library_and_production_port_call",
+      "function": "optimize / optimize_with_factor_graph_constraints",
+      "package": "codex-hepta-prompt-optimizer",
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+    },
+    {
+      "calls": "Canonical continuation requests the prompt stage through the original owner trait. Agentd hia-native now forwards Prompt Optimizer hia-native. The existing runner/provider configuration prerequisites remain required.",
+      "entry_kind": "existing_port_used_by_configured_objective_runner",
+      "function": "AgentdOwnerPortsV1::build_prompt_portfolio",
+      "package": "codex-hepta-agentd",
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs"
+    },
+    {
+      "calls": "Reaches the unchanged constraints entry after its original graph/KG checks. Current Agentd uses optimize rather than this graph entry.",
+      "entry_kind": "existing_library_and_test_entry",
+      "function": "optimize_with_factor_graph",
+      "package": "codex-hepta-prompt-optimizer",
+      "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs"
+    }
+  ],
+  "qualification_binding_scope": "Bind this module's exact frozen original source, source slices, oracle, cases, raw gate, dedicated typed adapter/tests and bridge, plus the new Agentd port tests. Shared registration/Cargo/roles/BUILD/validation and production call sites are bound by the complete candidate source manifest and original whole-package consumer gates.",
+  "qualification_inputs": [
+    {
+      "bytes": 3075,
+      "git_blob": "2ebbcf6341ce1242e20c307352b6c36c36664baf",
+      "path": "codex-rs/hepta-prompt-optimizer/src/request_admission.rs",
+      "sha256": "a5325fe4698fb3814221b9f19fef12243aa99ad474cf8f826784ae801ee5dc32"
+    },
+    {
+      "bytes": 8745,
+      "git_blob": "5d7979feee4cac836bf5960de0504ea7591a3edd",
+      "path": "codex-rs/hepta-prompt-optimizer/src/request_admission_tests.rs",
+      "sha256": "f274e95cd2a35bde8bebd4e4be94e502b01ee3e288baa918ea865c73fca98def"
+    },
+    {
+      "bytes": 679,
+      "git_blob": "fabf0cbe4d47303320edd97d7bfcc951f385b8ab",
+      "path": "codex-rs/utils/hia-native/src/prompt_request_admission.rs",
+      "sha256": "360ab7af3352be7c5cf9d2bb60d918a1353459def59ccac7a9a16147daf8c8da"
+    },
+    {
+      "bytes": 3255,
+      "git_blob": "4a88ae70b8751fac6de0b6a3a82ac2e7de7288d1",
+      "path": "codex-rs/hepta-agentd/src/intelligence_prompt_request_tests.rs",
+      "sha256": "868e7daf0ae2be233e7b387291fd821c31be09f4352fa8f09d50b2062f587339"
+    },
+    {
+      "bytes": 2622,
+      "git_blob": "fbbc5d6bb3f64150d4ca1c1513c7c3fb40e0de8a",
+      "path": "hia/tests/prompt_request_admission_cases.py",
+      "sha256": "a1c6f6888dd8367cf68d211e9728972a7ca59dc0c934e893c51911e76248fcdb"
+    },
+    {
+      "bytes": 6746,
+      "git_blob": "8d4106e8cab00b46f53ced79f2095f7e760fd137",
+      "path": "hia/tests/prompt_request_admission_oracle.py",
+      "sha256": "a925ff82937719752529f769951397458545e495162f9bc0988e86b39fa2a1a6"
+    },
+    {
+      "bytes": 12121,
+      "git_blob": "5d40c3b2ec4de0972dc46ad1c26b74785a77c318",
+      "path": "hia/tests/test_prompt_request_admission_abi.py",
+      "sha256": "df16aab8c7e8abad0685dabd4c42137fb008428163e2718806386e3c6b751578"
+    },
+    {
+      "bytes": 705,
+      "git_blob": "8d883a62455b22afcef74bac9f217db184eb2654",
+      "path": "hia/tests/fixtures/prompt_request_admission/main.rs.txt",
+      "sha256": "8cee349ed4e4292cf76de762730b6d465b164ca0e79608566c09f00a0082d715"
+    },
+    {
+      "bytes": 7221,
+      "git_blob": "13980bd903d112a9f95fc3d2be80bc8a7216ff55",
+      "path": "hia/tests/fixtures/prompt_request_admission/manifest.json",
+      "sha256": "6dab846541c2e023d71411aa3d2f2734e3633581ab21243b3e4ed33c62f9a696"
+    },
+    {
+      "bytes": 11030,
+      "git_blob": "3b97c8d141246be91fbf2c45c8843b4728bd9024",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_lib.rs.txt",
+      "sha256": "9bcf90ff3c0a69de56c7772c32eba5b2ab9c910ac3108edf0688f3bce9b41b95"
+    },
+    {
+      "bytes": 4681,
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_digest.rs.txt",
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    {
+      "bytes": 105,
+      "git_blob": "0ef4eed4a3015e0660fe02f055995ff4be224eab",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_constants.rs.txt",
+      "sha256": "413cb415678a70fb5d266663743c3c7385f3dcbc716449697bd46800f8896094"
+    },
+    {
+      "bytes": 647,
+      "git_blob": "2659e2a4d7d25d01db1a584c5aee550208d40773",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_validator.rs.txt",
+      "sha256": "4f94fe9845c24ab3325e361a959c7f75df9a2cdab25d99576e2eb0a763de75d3"
+    },
+    {
+      "bytes": 7478,
+      "git_blob": "b46c8e9d1e6719bcad94830cef8f0268870f8069",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_optimizer.rs.txt",
+      "sha256": "959dbc47f7f4fef0c5a3b5ec423cb932fe0ac3f630f1bead2d3c65d8c8be3b49"
+    },
+    {
+      "bytes": 4445,
+      "git_blob": "8c0a002754bdb59c88ecba603d921cd8e4bba74f",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_functions.rs.txt",
+      "sha256": "b9811c746c1ad7c439ea4e2a7273b7dd04fc2746aae5ebd579cc9242f8701cd1"
+    }
+  ],
+  "refusal": {
+    "invalid_request": 4294967295,
+    "precedence": "Require source extent exactly128, schema1, opcode1 and all reserved bytes zero before checking output capacity. Invalid frames return invalid_request even if output is short. A canonical frame with output capacity below192 returns short_output. Both refusals leave all output bytes unchanged.",
+    "short_output": 4294967294
+  },
+  "reply": {
+    "bytes": 192,
+    "header_words": [
+      "schema=1",
+      "opcode=1",
+      "status",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "request_echo": {
+      "byte_end": 176,
+      "byte_start": 48,
+      "description": "Exact complete 128-byte request, including both full digests."
+    },
+    "statuses": {
+      "0": "Original Ok(())",
+      "1": "Original Error::CandidateLimitExceeded",
+      "2": "Original Error::SelectionLimitExceeded",
+      "3": "Original Error::BudgetLimitExceeded",
+      "4": "Original Error::EmptyDigest(\"objective\")",
+      "5": "Original Error::EmptyDigest(\"registry snapshot\")"
+    },
+    "zero_trailer": {
+      "byte_end": 192,
+      "byte_start": 176
+    }
+  },
+  "request": {
+    "bytes": 128,
+    "original_limits": {
+      "budget_maximum_inclusive": 1000000,
+      "candidate_count_maximum_inclusive": 4096,
+      "maximum_selected_maximum_inclusive": 128,
+      "maximum_selected_minimum_inclusive": 1
+    },
+    "word_encoding": "Sixteen little-endian u64 words. Actual usize lengths and selected limits are encoded by checked u64 conversion on the locked Linux x86_64 profile. Digest bytes are copied in full without precomputing zero/nonzero.",
+    "words": {
+      "0": "schema=1",
+      "1": "opcode=1",
+      "10..13": "registry_snapshot_digest:32 raw bytes",
+      "14..15": "reserved=0",
+      "2": "candidate_count_u64",
+      "3": "maximum_selected_u64",
+      "4": "budget_u64",
+      "5": "reserved=0",
+      "6..9": "objective_digest:32 raw bytes"
+    },
+    "zero_semantics": "Zero candidates and zero budget are valid header values. Only a zero maximum_selected is invalid. No candidate collection allocation or length cap is introduced by the native kernel."
+  },
+  "schema": "codex.hia.prompt-request-admission-buffer-contract.v1",
+  "scope": "The five ordered checks of the original validate_request only. Candidate contents, sorting, graph admission, selection, portfolio arithmetic, receipt hashing, runtime scheduling, activation, persistence and all existing writers remain at their existing Rust call sites.",
+  "source_authority": {
+    "blocks": {
+      "candidate_type": {
+        "byte_end": 1980,
+        "byte_start": 1649,
+        "bytes": 331,
+        "file": "lib",
+        "git_blob": "0011ee730f6a5b45956140cb975d19eb00c4afa7",
+        "sha256": "76cae9691832a771debc7a4f4638954eb2ba16304f69b9550ed60ea705d1f46d",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      },
+      "constants": {
+        "byte_end": 1648,
+        "byte_start": 1543,
+        "bytes": 105,
+        "file": "lib",
+        "git_blob": "0ef4eed4a3015e0660fe02f055995ff4be224eab",
+        "sha256": "413cb415678a70fb5d266663743c3c7385f3dcbc716449697bd46800f8896094",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      },
+      "digest_debug": {
+        "byte_end": 2988,
+        "byte_start": 2763,
+        "bytes": 225,
+        "file": "digest",
+        "git_blob": "3a512a4da0e5512642a3a557f24f78f8ca3f07cc",
+        "sha256": "e96aaffa5ade10795fd8857ea32e49ac5440d60bc490b7467a6f309b3e642630",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_display": {
+        "byte_end": 3201,
+        "byte_start": 2989,
+        "bytes": 212,
+        "file": "digest",
+        "git_blob": "80d6d89448d9efacdc36df018a8869c2ac06f118",
+        "sha256": "415318d9da059cc1abbc27f7285e5ede304e469ac042740846ff4e1c14de2d78",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_from_array": {
+        "byte_end": 882,
+        "byte_start": 801,
+        "bytes": 81,
+        "file": "digest",
+        "git_blob": "4ecbb655b34265d16dc99bc7edca0de1444a50e0",
+        "sha256": "242042bca99781248221d07dc11575b40c62808638b99db0644ea4648b820e78",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_is_zero": {
+        "byte_end": 2760,
+        "byte_start": 2692,
+        "bytes": 68,
+        "file": "digest",
+        "git_blob": "5694bddc0abc8f11d75e9f0d3efd5883635a5780",
+        "sha256": "8576f007e440ec5787f29865db318e89ba88608fc67497bcca217e96cdef7feb",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_type": {
+        "byte_end": 318,
+        "byte_start": 226,
+        "bytes": 92,
+        "file": "digest",
+        "git_blob": "935b254144be267a7505221b88bc2b75164ddec0",
+        "sha256": "71bf1dca11db8e188ea6170565cacb9485101b337b05bb29876cca9ec057e98f",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_zero": {
+        "byte_end": 800,
+        "byte_start": 758,
+        "bytes": 42,
+        "file": "digest",
+        "git_blob": "0e3726ad37185bbaa3e9867035978689b721163b",
+        "sha256": "c91a16a7c62a18adc45d82ac45ee9c95ed8db1a9dba1cad2284f869d658376e5",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "error_type": {
+        "byte_end": 3326,
+        "byte_start": 3023,
+        "bytes": 303,
+        "file": "lib",
+        "git_blob": "c8b01c9b208de515d3d111b42d770cdac7b87aad",
+        "sha256": "6e450e2f81aefe1ed6f3b276228e38d8249e7e91dc4b0f6a40331bb8d2c3b538",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      },
+      "request_type": {
+        "byte_end": 2262,
+        "byte_start": 1981,
+        "bytes": 281,
+        "file": "lib",
+        "git_blob": "a69338467f1d184eb1fd1cfb0cebc764837593ac",
+        "sha256": "e3b2b9a7b793851c2c08cf3cc8476c274a077e944c2410d2f540d504419b4365",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      },
+      "validator": {
+        "byte_end": 8315,
+        "byte_start": 7668,
+        "bytes": 647,
+        "file": "lib",
+        "git_blob": "2659e2a4d7d25d01db1a584c5aee550208d40773",
+        "sha256": "4f94fe9845c24ab3325e361a959c7f75df9a2cdab25d99576e2eb0a763de75d3",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      }
+    },
+    "derived_original": {
+      "bytes": 4445,
+      "git_blob": "8c0a002754bdb59c88ecba603d921cd8e4bba74f",
+      "mode": "100644",
+      "path": "hia/tests/fixtures/prompt_request_admission/original_functions.rs.txt",
+      "sha256": "b9811c746c1ad7c439ea4e2a7273b7dd04fc2746aae5ebd579cc9242f8701cd1"
+    },
+    "files": {
+      "digest": {
+        "bytes": 4681,
+        "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/prompt_request_admission/original_digest.rs.txt",
+        "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "lib": {
+        "bytes": 11030,
+        "git_blob": "3b97c8d141246be91fbf2c45c8843b4728bd9024",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/prompt_request_admission/original_lib.rs.txt",
+        "sha256": "9bcf90ff3c0a69de56c7772c32eba5b2ab9c910ac3108edf0688f3bce9b41b95",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      }
+    },
+    "new_durable_owner": false,
+    "oracle_main": {
+      "bytes": 705,
+      "git_blob": "8d883a62455b22afcef74bac9f217db184eb2654",
+      "mode": "100644",
+      "path": "hia/tests/fixtures/prompt_request_admission/main.rs.txt",
+      "sha256": "8cee349ed4e4292cf76de762730b6d465b164ca0e79608566c09f00a0082d715"
+    },
+    "original_usize_bits": 64,
+    "real_vec_corpus_bound": 4097,
+    "revision": "feea324da4e46b22af16614e10872a248b11800a",
+    "scaffolding": "Every executed original validator comparison, its constants, candidate/request/error declarations, and Digest32 representation/derive/zero/from_array/is_zero/debug/display are verbatim frozen source slices. Only candidate identifier/gain storage, which validate_request never reads, is substituted by String/i64. Every oracle case constructs a real Vec of exactly the encoded length in 0,1,4095,4096,4097. The standalone wrapper maps actual original errors to ABI tags. Typed crate tests separately use the real crate types and the exact full original optimizer, including complete receipts. Raw scalar count supplements above4097 do not execute a Vec oracle and are reported separately.",
+    "schema": "codex.hia.prompt-request-admission-original.v1",
+    "tree": "bef9c475d7cd8b5412109e5d3779c7e67c0e12fc",
+    "typed_fixtures": [
+      {
+        "byte_end": 1648,
+        "byte_start": 1543,
+        "bytes": 105,
+        "file": "lib",
+        "git_blob": "0ef4eed4a3015e0660fe02f055995ff4be224eab",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/prompt_request_admission/original_constants.rs.txt",
+        "sha256": "413cb415678a70fb5d266663743c3c7385f3dcbc716449697bd46800f8896094",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      },
+      {
+        "byte_end": 8315,
+        "byte_start": 7668,
+        "bytes": 647,
+        "file": "lib",
+        "git_blob": "2659e2a4d7d25d01db1a584c5aee550208d40773",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/prompt_request_admission/original_validator.rs.txt",
+        "sha256": "4f94fe9845c24ab3325e361a959c7f75df9a2cdab25d99576e2eb0a763de75d3",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      },
+      {
+        "byte_end": 10981,
+        "byte_start": 3503,
+        "bytes": 7478,
+        "file": "lib",
+        "git_blob": "b46c8e9d1e6719bcad94830cef8f0268870f8069",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/prompt_request_admission/original_optimizer.rs.txt",
+        "sha256": "959dbc47f7f4fef0c5a3b5ec423cb932fe0ac3f630f1bead2d3c65d8c8be3b49",
+        "source_path": "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      }
+    ]
+  },
+  "source_bytes": 6658,
+  "source_sha256": "582151bc504e543ffc2fde2d4530129093921c7bccca11fca86c1c3b2ce96c4f",
+  "symbol": "codex_hia_prompt_request_admission"
+}

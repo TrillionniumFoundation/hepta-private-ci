@@ -1,0 +1,66 @@
+{
+  "schema": "codex.hia.native-reserve-admission-original.v1",
+  "revision": "900844e7d4873149ca658c6e90bf9ebdf608511e",
+  "tree": "b5b520122b9d717818b57b59cefa256d7b500836",
+  "sources": {
+    "codex-rs/hepta-infer-core/src/native_control.rs": {
+      "bytes": 33550,
+      "git_blob": "de71aa4a4b75b46cff0f95a9adfd69dd6704bab6",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sha256": "eba55c1ef36ccfa0d8c283033df8b7c763fec817e501af653819820d3c8d6e58"
+    },
+    "codex-rs/hepta-infer-core/src/durable_control.rs": {
+      "bytes": 30872,
+      "git_blob": "ded28965e4c2420fb7847560858a609df7e8d9dc",
+      "mode": "100644",
+      "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "sha256": "0656908208fe50d3fedebf9040583fc884c58c9fecdad45898efacf866cc927a"
+    }
+  },
+  "blocks": {
+    "predicate": {
+      "path": "hia/tests/fixtures/native_reserve_admission/original_predicate.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 17663,
+      "byte_end": 18244,
+      "bytes": 581,
+      "sha256": "fe520a18cbd9ac2579e3ace0bd75fff5ca7173d958222889ac01c5706c576cea",
+      "git_blob": "b9b74ac984ee1c851f478832ecb089f819518492"
+    },
+    "helpers": {
+      "path": "hia/tests/fixtures/native_reserve_admission/original_helpers.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "byte_start": 23665,
+      "byte_end": 24336,
+      "bytes": 671,
+      "sha256": "9d23a16e2dbcf93b23ad61e95e686d75e307d4d1e6e8c54f07ff62eff58ffb58",
+      "git_blob": "51501a981e034b18546358bc14755826260c7f79"
+    },
+    "request": {
+      "path": "hia/tests/fixtures/native_reserve_admission/original_request.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "byte_start": 573,
+      "byte_end": 824,
+      "bytes": 251,
+      "sha256": "91452df2e0fe7d71f603551166da3bd8c68ce8de41ad85ad1f7d4ab1cdff2678",
+      "git_blob": "bbfbf08fd31c3778bc410782a8e02a9c6535972b"
+    },
+    "error": {
+      "path": "hia/tests/fixtures/native_reserve_admission/original_error.rs.txt",
+      "source_path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+      "byte_start": 3595,
+      "byte_end": 4013,
+      "bytes": 418,
+      "sha256": "7b8b0284b46831214ebf45e3250a707edbad763c9235def18bee78028ab16628",
+      "git_blob": "9047c02c425eca785f9f98e5f48d3ddaebe6227e"
+    }
+  },
+  "derived_validator": {
+    "path": "hia/tests/fixtures/native_reserve_admission/original_validator.rs.txt",
+    "bytes": 588,
+    "sha256": "a30ae8226165745ef2325283df12d394dd71fe59fe7bd312e6c8d01b125fd0c9",
+    "git_blob": "c91f23c791bdf6bc8573ffc858bac67a8aab23e6",
+    "derivation": "Wrap the exact predicate block in the displayed validate signature, remove exactly eight leading spaces from each predicate line, and append Ok(()). The two shared helper functions are copied as one exact contiguous source block. No predicate tokens are changed."
+  }
+}

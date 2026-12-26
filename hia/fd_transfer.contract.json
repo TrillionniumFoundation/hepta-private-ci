@@ -1,0 +1,50 @@
+{
+  "schema": "codex.hia.fd-transfer.v1",
+  "profile": "inherited-fd-transfer-v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "entry": "codex_hia_fd_transfer",
+  "policy": "codex_hia_fd_transfer_policy_v1",
+  "state_bytes": 80,
+  "signature": "u32(state80*, u32 action, u32 mode, i32 fd, void* buffer, u64 length)",
+  "actions": {
+    "init": 0,
+    "advance": 1,
+    "resume": 2,
+    "cancel": 3
+  },
+  "modes": {
+    "read_exact": 0,
+    "write_all": 1
+  },
+  "statuses": {
+    "active": 1,
+    "complete": 2,
+    "eof": 3,
+    "again": 4,
+    "cancelled": 5,
+    "error": 6,
+    "pending_internal": 7,
+    "zero_write": 8,
+    "invalid": 4294967295
+  },
+  "state_words": [
+    "magic_HIAFDS01_le",
+    "version_1",
+    "mode",
+    "descriptor_u32_bits",
+    "base_pointer",
+    "total",
+    "completed",
+    "status",
+    "positive_errno",
+    "pending_count"
+  ],
+  "maximum_syscalls_per_step": 1,
+  "max_bytes_per_syscall": 65536,
+  "max_length": "9223372036854775807",
+  "ownership": "Live exclusive state, disjoint valid buffer, stable live open-file description and offset custody; write input remains immutable.",
+  "resume": "AGAIN and CANCELLED require explicit RESUME; terminal states never replay. PENDING cannot be resumed.",
+  "effects": "Uses inherited descriptor and existing offset. No open, close, seek, fsync or crash recovery.",
+  "error": "A successful prefix remains visible; uncertain I/O errors are terminal. No fallback or automatic resubmission.",
+  "rust_write_all": "Synchronous INIT/ADVANCE driver. HIA owns progress and EINTR; WouldBlock returns to caller. WriteZero preserves Rust 1.96 message."
+}

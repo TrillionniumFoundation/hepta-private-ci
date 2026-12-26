@@ -23,6 +23,18 @@ type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 mod effect;
 #[path = "support/native_capture_driver_host.rs"]
 mod host;
+#[path = "support/native_objective_product_evaluation.rs"]
+mod objective_evaluation;
+#[path = "support/native_objective_product_inputs.rs"]
+mod objective_inputs;
+#[path = "support/native_objective_product_memory.rs"]
+mod objective_memory;
+#[path = "support/native_objective_product_owner.rs"]
+mod objective_owner;
+#[path = "support/native_objective_product_policy.rs"]
+mod objective_policy;
+#[path = "support/native_objective_product_source.rs"]
+mod objective_source;
 #[path = "support/native_capture_observer.rs"]
 mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
@@ -156,7 +168,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable record")
+            .ok_or("durable record")?
             .observation
             .as_ref(),
         Some(&result.output)
@@ -275,7 +287,11 @@ async fn run_fixture() -> TestResult<()> {
         _ => return Err("admitted capture lost its known-or-unknown signed intent".into()),
     };
     assert_eq!(
-        observed.intent.lock().expect("fixture intent").as_ref(),
+        observed
+            .intent
+            .lock()
+            .map_err(|error| format!("fixture intent: {error}"))?
+            .as_ref(),
         Some(&intent)
     );
     let SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt)) = tokio::time::timeout(
@@ -298,7 +314,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable physical record")
+            .ok_or("durable physical record")?
             .observation
             .as_ref(),
         Some(&result.output)

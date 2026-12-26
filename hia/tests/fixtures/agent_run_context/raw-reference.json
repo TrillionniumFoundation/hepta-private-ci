@@ -1,0 +1,56 @@
+{
+  "schema": "codex.hia.agent-run-context.raw-original-reference.v1",
+  "original_reference": {
+    "bytes": 5113,
+    "sha256": "99e97838db6072cb9aabcef81c23991fe63a51230cdf154dfbd05dbda1a97e6f"
+  },
+  "generated_original_fragments": {
+    "types": {
+      "bytes": 2616,
+      "sha256": "e7cf5651ab72cb6713af36d20d432dd5c8c159165ae2a7c74da32526ca52512d",
+      "git_blob": "eb5224df0b2d94f1ed572739970e68f6d1d5fb5b"
+    },
+    "owner": {
+      "bytes": 4877,
+      "sha256": "0fa385147682a413f87df73a8c3ab5e63710cf9d8f920754b0d3f5086e7597f4",
+      "git_blob": "1a613f2dc7de3d40db2b340cafef9132e5c32368"
+    }
+  },
+  "framing": {
+    "bytes": 6106,
+    "sha256": "30c39db2b4c9245acb0b5e6a5ab6ccbfdebc83f5e529385e5cb37ce072448678"
+  },
+  "combined_source": {
+    "bytes": 13601,
+    "sha256": "dfe1fb00b6e51427d2c14fc5fc6a4653b60ed29732ff5099927446860508e897",
+    "git_blob": "69e6bb2608b272c0e7d4403dee9f53ad3a05a76f"
+  },
+  "original_types_methods_helpers_byte_unchanged": true,
+  "scaffold_or_framing_is_original_git_blob": false,
+  "historical_qualification_transferred": false,
+  "expected_original_commands": [
+    "rust-sysroot",
+    "rust-compile",
+    "rust-execute"
+  ],
+  "per_command_wall_seconds": 60,
+  "compiler_opt_level": 2,
+  "compiler_overflow_checks": "yes",
+  "compile_edition": "2024",
+  "whole_product_qualification": false,
+  "actual_execution": "NOT_RUN",
+  "input_observation_revision": 2,
+  "reap_timeout_seconds": 5,
+  "toolchain_observation_limits": {
+    "entries": 4096,
+    "entries_per_directory": 1024,
+    "total_file_bytes": 2147483648,
+    "single_file_bytes": 536870912,
+    "relative_path_bytes": 1024,
+    "depth": 16,
+    "wall_seconds": 30
+  },
+  "evidence_single_file_bytes": 67108864,
+  "input_observation_timer_policy": "Each before/after/current Rust lib scan uses its own 30-second SIGALRM and monotonic checks; an existing ITIMER_REAL or non-main-thread reader is rejected; the prior handler and idle timer are restored",
+  "whole_system_sdk_loader_linker_admitted": false
+}

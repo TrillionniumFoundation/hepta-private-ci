@@ -18,6 +18,7 @@ EXPECTED_JOBS = frozenset(
     {
         "scope",
         "hepta-contract-gate",
+        "hia-native",
         "bazel",
         "blob-size-policy",
         "cargo-deny",
@@ -54,7 +55,7 @@ def allowed_skipped(
 
     allowed: set[str] = set()
     if not has_native:
-        allowed.add("hepta-contract-gate")
+        allowed.update({"hepta-contract-gate", "hia-native"})
     if not is_full:
         allowed.update(FULL_REPO_ONLY)
     if not has_native:

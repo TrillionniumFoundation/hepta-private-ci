@@ -1,0 +1,267 @@
+
+use std::io::{self, Read, Write};
+
+fn read_word(input: &[u8], at: &mut usize) -> u64 {
+    let value = u64::from_le_bytes(input[*at..*at + 8].try_into().unwrap());
+    *at += 8;
+    value
+}
+fn read_text(input: &[u8], at: &mut usize) -> String {
+    let length: usize = read_word(input, at).try_into().unwrap();
+    assert!(length <= 2 * 1024 * 1024);
+    let value = String::from_utf8(input[*at..*at + length].to_vec()).unwrap();
+    *at += length;
+    value
+}
+fn flag(value: u64) -> bool {
+    assert!(value <= 1);
+    value == 1
+}
+fn run_status(value: u64) -> NativeRunStatus {
+    match value {
+        0 => NativeRunStatus::Completed,
+        1 => NativeRunStatus::Failed,
+        2 => NativeRunStatus::Interrupted,
+        3 => NativeRunStatus::Indeterminate,
+        _ => panic!("invalid original run status"),
+    }
+}
+fn status_tag(value: &NativeRunStatus) -> u64 {
+    match value {
+        NativeRunStatus::Completed => 0,
+        NativeRunStatus::Failed => 1,
+        NativeRunStatus::Interrupted => 2,
+        NativeRunStatus::Indeterminate => 3,
+    }
+}
+fn boundary(value: u64) -> NativeBoundaryStatus {
+    match value {
+        0 => NativeBoundaryStatus::Succeeded,
+        1 => NativeBoundaryStatus::Failed,
+        2 => NativeBoundaryStatus::Interrupted,
+        3 => NativeBoundaryStatus::Cancelled,
+        4 => NativeBoundaryStatus::TimedOut,
+        5 => NativeBoundaryStatus::Quarantined,
+        6 => NativeBoundaryStatus::Indeterminate,
+        _ => panic!("invalid original boundary"),
+    }
+}
+fn boundary_tag(value: &NativeBoundaryStatus) -> u64 {
+    match value {
+        NativeBoundaryStatus::Succeeded => 0,
+        NativeBoundaryStatus::Failed => 1,
+        NativeBoundaryStatus::Interrupted => 2,
+        NativeBoundaryStatus::Cancelled => 3,
+        NativeBoundaryStatus::TimedOut => 4,
+        NativeBoundaryStatus::Quarantined => 5,
+        NativeBoundaryStatus::Indeterminate => 6,
+    }
+}
+fn authority(value: u64, reason: &str) -> NativeOwnerAuthority {
+    match value {
+        0 => NativeOwnerAuthority::Unverified,
+        1 => NativeOwnerAuthority::ObservedReady,
+        2 => NativeOwnerAuthority::Lost { reason: reason.to_string() },
+        _ => panic!("invalid original authority"),
+    }
+}
+fn authority_tag(value: &NativeOwnerAuthority) -> u64 {
+    match value {
+        NativeOwnerAuthority::Unverified => 0,
+        NativeOwnerAuthority::ObservedReady => 1,
+        NativeOwnerAuthority::Lost { .. } => 2,
+    }
+}
+fn reservation_state(value: u64) -> NativeReservationState {
+    match value {
+        0 => NativeReservationState::Reserved,
+        1 => NativeReservationState::Dispatching,
+        2 => NativeReservationState::Running,
+        3 => NativeReservationState::Cancelling,
+        4 => NativeReservationState::Indeterminate,
+        5 => NativeReservationState::Released,
+        _ => panic!("invalid original reservation state"),
+    }
+}
+fn state_tag(value: &NativeReservationState) -> u64 {
+    match value {
+        NativeReservationState::Reserved => 0,
+        NativeReservationState::Dispatching => 1,
+        NativeReservationState::Running => 2,
+        NativeReservationState::Cancelling => 3,
+        NativeReservationState::Indeterminate => 4,
+        NativeReservationState::Released => 5,
+    }
+}
+fn emit_word(output: &mut impl Write, value: u64) {
+    output.write_all(&value.to_le_bytes()).unwrap();
+}
+fn emit_text(output: &mut impl Write, value: &str) {
+    emit_word(output, value.len() as u64);
+    output.write_all(value.as_bytes()).unwrap();
+}
+fn emit_output(output: &mut impl Write, value: &NativeRunOutput) {
+    for word in [
+        status_tag(&value.status), boundary_tag(&value.boundary_status),
+        u64::from(value.terminal_observed), u64::from(value.observed_output_tokens.is_some()),
+        value.observed_output_tokens.unwrap_or(0), authority_tag(&value.owner_authority),
+        u64::from(value.stop_reason.is_some()),
+        u64::from(value.codex_terminal_correlation_digest.is_some()),
+    ] {
+        emit_word(output, word);
+    }
+    let reason = match &value.owner_authority {
+        NativeOwnerAuthority::Lost { reason } => reason.as_str(),
+        _ => "",
+    };
+    for text in [
+        value.thread_id.as_str(), value.turn_id.as_str(), value.model.as_str(),
+        value.model_provider.as_str(), value.output.as_str(),
+        value.stop_reason.as_deref().unwrap_or(""), reason,
+        value.codex_terminal_correlation_digest.as_deref().unwrap_or(""),
+    ] {
+        emit_text(output, text);
+    }
+}
+fn decision_from_original_effect(before: &NativeRunOutput, after: &NativeRunOutput) -> u64 {
+    // Serialize the effect of the unchanged original function, never decide its predicates.
+    if after.boundary_status == before.boundary_status && after.stop_reason == before.stop_reason {
+        return 0;
+    }
+    if after.boundary_status == NativeBoundaryStatus::Quarantined
+        && after.stop_reason.as_deref() == Some("historical runtime.codex dispatch lacks claim-time authority frontier; terminal truth retained but success qualification denied")
+    {
+        return 256;
+    }
+    if after.boundary_status == NativeBoundaryStatus::Cancelled
+        && before.stop_reason.is_none()
+        && after.stop_reason.as_deref() == Some("durable cancellation was requested before terminal observation")
+    {
+        return 512;
+    }
+    if after.boundary_status == NativeBoundaryStatus::Cancelled && after.stop_reason == before.stop_reason {
+        return 768;
+    }
+    panic!("original normalization escaped its existing effects");
+}
+fn main() {
+    let mut input = Vec::new();
+    io::stdin().lock().read_to_end(&mut input).unwrap();
+    let mut at = 0_usize;
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    while at < input.len() {
+        let words: [u64; 25] = std::array::from_fn(|_| read_word(&input, &mut at));
+        let texts: [String; 15] = std::array::from_fn(|_| read_text(&input, &mut at));
+        let dispatch = flag(words[0]).then(|| NativeDispatch {
+            thread_id: texts[0].clone(),
+            model_provider: texts[1].clone(),
+            context_digest: "b".repeat(64),
+            owner_context_digest: None,
+            codex_payload_digest: flag(words[1]).then(|| "c".repeat(64)),
+            codex_request_digest: flag(words[1]).then(|| "d".repeat(64)),
+            app_server_version: flag(words[1]).then(|| "v1".to_string()),
+            protocol_id: flag(words[1]).then(|| "codex.app-server.v2".to_string()),
+            codex_source_admission_digest: None,
+            codex_home_digest: None,
+            codex_connection_id: None,
+            codex_session_id: None,
+            codex_deadline_ms: None,
+            codex_authority_epoch: flag(words[2]).then_some(1),
+            codex_revocation_revision: flag(words[3]).then_some(1),
+            codex_revocation_head_sha256: flag(words[4]).then(|| "e".repeat(64)),
+            codex_authority_witness_sha256: None,
+        });
+        let previous = flag(words[7]).then(|| NativeRunOutput {
+            thread_id: "previous-thread-ignored".to_string(),
+            turn_id: "previous-turn-ignored".to_string(),
+            model: "previous-model-ignored".to_string(),
+            model_provider: "previous-provider-ignored".to_string(),
+            status: run_status(words[16]),
+            boundary_status: boundary(words[17]),
+            output: texts[12].clone(),
+            observed_output_tokens: flag(words[19]).then_some(words[20]),
+            terminal_observed: flag(words[18]),
+            stop_reason: Some("previous-stop-ignored".to_string()),
+            owner_authority: authority(words[21], &texts[14]),
+            codex_terminal_correlation_digest: flag(words[22]).then(|| texts[13].clone()),
+        });
+        let mut record = NativeRunRecord {
+            request: NativeRequest {
+                request_id: "request-unchanged".to_string(),
+                principal_id: "principal-unchanged".to_string(),
+                worker_generation: 17,
+                model: texts[2].clone(),
+                payload_digest: "c".repeat(64),
+            },
+            revision: words[24],
+            state: reservation_state(words[23]),
+            dispatch,
+            turn_id: flag(words[5]).then(|| texts[3].clone()),
+            cancel_requested: flag(words[6]),
+            pre_dispatch_stop: Some("pre-stop-unchanged".to_string()),
+            dispatch_rejection: None,
+            observation: previous,
+        };
+        let observed = NativeRunOutput {
+            thread_id: texts[4].clone(),
+            turn_id: texts[7].clone(),
+            model: texts[6].clone(),
+            model_provider: texts[5].clone(),
+            status: run_status(words[8]),
+            boundary_status: boundary(words[9]),
+            output: texts[8].clone(),
+            observed_output_tokens: flag(words[11]).then_some(words[12]),
+            terminal_observed: flag(words[10]),
+            stop_reason: flag(words[15]).then(|| texts[9].clone()),
+            owner_authority: authority(words[13], &texts[11]),
+            codex_terminal_correlation_digest: flag(words[14]).then(|| texts[10].clone()),
+        };
+        let before_record = record.clone();
+        let before_output = observed.clone();
+        let result = apply_observation(&mut record, observed);
+        let status = match result {
+            Ok(()) => 0,
+            Err(Error::AssignmentMismatch) => 1,
+            Err(Error::CapacityExceeded) => 2,
+            Err(Error::InvalidDigest("native codex terminal correlation")) => 3,
+            Err(Error::TerminalObservationMissing) => 4,
+            Err(Error::InvalidIdentity("owner authority loss reason")) => 5,
+            Err(Error::Conflict) => 6,
+            Err(Error::InvalidIdentity("native turn")) => 7,
+            Err(error) => panic!("unexpected original error: {error:?}"),
+        };
+        assert_eq!(record.request, before_record.request);
+        assert_eq!(record.revision, before_record.revision);
+        assert_eq!(record.dispatch, before_record.dispatch);
+        assert_eq!(record.cancel_requested, before_record.cancel_requested);
+        assert_eq!(record.pre_dispatch_stop, before_record.pre_dispatch_stop);
+        assert_eq!(record.dispatch_rejection, before_record.dispatch_rejection);
+        let decision = if status == 0 {
+            let after_output = record.observation.as_ref().unwrap();
+            assert_eq!(after_output.thread_id, before_output.thread_id);
+            assert_eq!(after_output.turn_id, before_output.turn_id);
+            assert_eq!(after_output.model, before_output.model);
+            assert_eq!(after_output.model_provider, before_output.model_provider);
+            assert_eq!(after_output.status, before_output.status);
+            assert_eq!(after_output.output, before_output.output);
+            assert_eq!(after_output.observed_output_tokens, before_output.observed_output_tokens);
+            assert_eq!(after_output.terminal_observed, before_output.terminal_observed);
+            assert_eq!(after_output.owner_authority, before_output.owner_authority);
+            assert_eq!(after_output.codex_terminal_correlation_digest, before_output.codex_terminal_correlation_digest);
+            decision_from_original_effect(&before_output, after_output)
+        } else {
+            assert_eq!(record, before_record, "error must leave the entire original record unchanged");
+            status
+        };
+        for word in [decision, status, state_tag(&record.state), record.revision] {
+            emit_word(&mut output, word);
+        }
+        emit_word(&mut output, u64::from(record.turn_id.is_some()));
+        emit_text(&mut output, record.turn_id.as_deref().unwrap_or(""));
+        emit_word(&mut output, u64::from(record.observation.is_some()));
+        if let Some(value) = &record.observation {
+            emit_output(&mut output, value);
+        }
+    }
+    assert_eq!(at, input.len());
+}

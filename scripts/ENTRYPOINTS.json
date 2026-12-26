@@ -148,6 +148,26 @@
       "status": "active"
     },
     {
+      "script": "scripts/check_artifact_budget.py",
+      "callers": [
+        ".github/workflows/blob-size-policy.yml"
+      ],
+      "entrypointKinds": [
+        "CI"
+      ],
+      "status": "active"
+    },
+    {
+      "script": "scripts/test_artifact_budget.py",
+      "callers": [
+        ".github/workflows/blob-size-policy.yml"
+      ],
+      "entrypointKinds": [
+        "CI"
+      ],
+      "status": "active"
+    },
+    {
       "script": "scripts/hepta-install-live-gateway",
       "callers": [],
       "entrypointKinds": [

@@ -1,0 +1,318 @@
+hia-asm.v1 hepta.hia.program.v9 codex_ndu_candidate_admission
+fn f0(entry_source:readbuf,entry_output:mutbuf,entry_workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_source:readbuf,entry_output:mutbuf,entry_workspace:mutbuf)
+  entry_valid:bool = call(entry_source) {"function":"valid_frame"}
+  branch entry_valid capacity(entry_source,entry_output) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf)
+  capacity_needed:usize = const() {"value":32}
+  capacity_actual:usize = buffer.len(capacity_o)
+  capacity_enough:bool = compare.ge(capacity_actual,capacity_needed)
+  branch capacity_enough execute(capacity_s,capacity_o) short()
+block execute(execute_s:readbuf,execute_o:mutbuf)
+  execute_status:u64,execute_index:u64,execute_reasons:u64 = call(execute_s) {"function":"decide"}
+  execute_version:u64 = const() {"value":1}
+  execute_at0:usize = const() {"value":0}
+  execute_at8:usize = const() {"value":8}
+  execute_at16:usize = const() {"value":16}
+  execute_at24:usize = const() {"value":24}
+  _ = buffer.store.u64.le(execute_o,execute_at0,execute_version)
+  _ = buffer.store.u64.le(execute_o,execute_at8,execute_status)
+  _ = buffer.store.u64.le(execute_o,execute_at16,execute_index)
+  _ = buffer.store.u64.le(execute_o,execute_at24,execute_reasons)
+  execute_written:u32 = const() {"value":32}
+  ret(execute_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn word(entry_source:readbuf,entry_offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_offset:usize)
+  entry_value:u64 = buffer.load.u64.le(entry_source,entry_offset)
+  ret(entry_value)
+end
+fn valid_frame(entry_source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf)
+  entry_length:usize = buffer.len(entry_source)
+  entry_header:usize = const() {"value":56}
+  entry_enough:bool = compare.ge(entry_length,entry_header)
+  branch entry_enough fields(entry_source,entry_length) no()
+block fields(fields_s:readbuf,fields_length:usize)
+  fields_p0:usize = const() {"value":0}
+  fields_p8:usize = const() {"value":8}
+  fields_p16:usize = const() {"value":16}
+  fields_p24:usize = const() {"value":24}
+  fields_p32:usize = const() {"value":32}
+  fields_p40:usize = const() {"value":40}
+  fields_p48:usize = const() {"value":48}
+  fields_v:u64 = call(fields_s,fields_p0) {"function":"word"}
+  fields_organs:u64 = call(fields_s,fields_p8) {"function":"word"}
+  fields_risk:u64 = call(fields_s,fields_p16) {"function":"word"}
+  fields_resource:u64 = call(fields_s,fields_p24) {"function":"word"}
+  fields_dimensions:u64 = call(fields_s,fields_p32) {"function":"word"}
+  fields_hard:u64 = call(fields_s,fields_p40) {"function":"word"}
+  fields_reserved:u64 = call(fields_s,fields_p48) {"function":"word"}
+  fields_zero:u64 = const() {"value":0}
+  fields_one:u64 = const() {"value":1}
+  fields_max32:u64 = const() {"value":32}
+  fields_max8:u64 = const() {"value":8}
+  fields_version_ok:bool = compare.eq(fields_v,fields_one)
+  fields_organ_ok:bool = compare.le(fields_organs,fields_max32)
+  fields_risk_ok:bool = compare.le(fields_risk,fields_max32)
+  fields_resource_ok:bool = compare.le(fields_resource,fields_max32)
+  fields_dimensions_low:bool = compare.ge(fields_dimensions,fields_one)
+  fields_dimensions_high:bool = compare.le(fields_dimensions,fields_max8)
+  fields_hard_ok:bool = compare.le(fields_hard,fields_one)
+  fields_reserved_ok:bool = compare.eq(fields_reserved,fields_zero)
+  fields_a:bool = bool.and(fields_version_ok,fields_organ_ok)
+  fields_b:bool = bool.and(fields_risk_ok,fields_resource_ok)
+  fields_c:bool = bool.and(fields_dimensions_low,fields_dimensions_high)
+  fields_d:bool = bool.and(fields_hard_ok,fields_reserved_ok)
+  fields_ab:bool = bool.and(fields_a,fields_b)
+  fields_cd:bool = bool.and(fields_c,fields_d)
+  fields_valid:bool = bool.and(fields_ab,fields_cd)
+  branch fields_valid extent(fields_s,fields_length,fields_organs,fields_risk,fields_resource,fields_dimensions) no()
+block extent(extent_s:readbuf,extent_length:usize,extent_organ64:u64,extent_risk64:u64,extent_resource64:u64,extent_dimension64:u64)
+  extent_organs:usize = int.cast(extent_organ64) {"mode":"checked"}
+  extent_risk:usize = int.cast(extent_risk64) {"mode":"checked"}
+  extent_resource:usize = int.cast(extent_resource64) {"mode":"checked"}
+  extent_dimensions:usize = int.cast(extent_dimension64) {"mode":"checked"}
+  extent_header:usize = const() {"value":56}
+  extent_eight:usize = const() {"value":8}
+  extent_sixteen:usize = const() {"value":16}
+  extent_twenty_four:usize = const() {"value":24}
+  extent_organ_bytes:usize = int.mul.checked(extent_organs,extent_eight)
+  extent_start:usize = int.add.checked(extent_header,extent_organ_bytes)
+  extent_ceilings:usize = int.add.checked(extent_risk,extent_resource)
+  extent_ceiling_bytes:usize = int.mul.checked(extent_ceilings,extent_twenty_four)
+  extent_dimensions_at:usize = int.add.checked(extent_start,extent_ceiling_bytes)
+  extent_dimension_bytes:usize = int.mul.checked(extent_dimensions,extent_sixteen)
+  extent_expected:usize = int.add.checked(extent_dimensions_at,extent_dimension_bytes)
+  extent_exact:bool = compare.eq(extent_length,extent_expected)
+  branch extent_exact payload(extent_s,extent_organs,extent_start,extent_ceilings,extent_dimensions_at,extent_dimensions) no()
+block payload(payload_s:readbuf,payload_organs:usize,payload_ceilings_at:usize,payload_ceilings:usize,payload_dimensions_at:usize,payload_dimensions:usize)
+  payload_header:usize = const() {"value":56}
+  payload_two:usize = const() {"value":2}
+  payload_dimension_flags:usize = int.mul.checked(payload_dimensions,payload_two)
+  payload_organ_valid:bool = call(payload_s,payload_header,payload_organs) {"function":"valid_flags"}
+  payload_ceilings_valid:bool = call(payload_s,payload_ceilings_at,payload_ceilings) {"function":"valid_ceilings"}
+  payload_dimensions_valid:bool = call(payload_s,payload_dimensions_at,payload_dimension_flags) {"function":"valid_flags"}
+  payload_a:bool = bool.and(payload_organ_valid,payload_ceilings_valid)
+  payload_valid:bool = bool.and(payload_a,payload_dimensions_valid)
+  ret(payload_valid)
+block no()
+  no_invalid:bool = const() {"value":false}
+  ret(no_invalid)
+end
+fn valid_flags(entry_source:readbuf,entry_start:usize,entry_count:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_start:usize,entry_count:usize)
+  entry_zero:usize = const() {"value":0}
+  jump loop(entry_source,entry_start,entry_count,entry_zero)
+block loop(loop_s:readbuf,loop_start:usize,loop_count:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_count)
+  branch loop_more row(loop_s,loop_start,loop_count,loop_index) yes()
+block row(row_s:readbuf,row_start:usize,row_count:usize,row_index:usize)
+  row_stride:usize = const() {"value":8}
+  row_offset:usize = int.mul.checked(row_index,row_stride)
+  row_at:usize = int.add.checked(row_start,row_offset)
+  row_value:u64 = call(row_s,row_at) {"function":"word"}
+  row_one:u64 = const() {"value":1}
+  row_valid:bool = compare.le(row_value,row_one)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_index,row_step)
+  branch row_valid loop(row_s,row_start,row_count,row_next) no()
+block yes()
+  yes_valid:bool = const() {"value":true}
+  ret(yes_valid)
+block no()
+  no_valid:bool = const() {"value":false}
+  ret(no_valid)
+end
+fn valid_ceilings(entry_source:readbuf,entry_start:usize,entry_count:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_start:usize,entry_count:usize)
+  entry_zero:usize = const() {"value":0}
+  jump loop(entry_source,entry_start,entry_count,entry_zero)
+block loop(loop_s:readbuf,loop_start:usize,loop_count:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_count)
+  branch loop_more row(loop_s,loop_start,loop_count,loop_index) yes()
+block row(row_s:readbuf,row_start:usize,row_count:usize,row_index:usize)
+  row_stride:usize = const() {"value":24}
+  row_eight:usize = const() {"value":8}
+  row_sixteen:usize = const() {"value":16}
+  row_offset:usize = int.mul.checked(row_index,row_stride)
+  row_at:usize = int.add.checked(row_start,row_offset)
+  row_value_at:usize = int.add.checked(row_at,row_eight)
+  row_limit_at:usize = int.add.checked(row_at,row_sixteen)
+  row_present:u64 = call(row_s,row_at) {"function":"word"}
+  row_value:u64 = call(row_s,row_value_at) {"function":"word"}
+  row_limit:u64 = call(row_s,row_limit_at) {"function":"word"}
+  row_zero:u64 = const() {"value":0}
+  row_one:u64 = const() {"value":1}
+  row_sign:u64 = const() {"value":9223372036854775808}
+  row_present_valid:bool = compare.le(row_present,row_one)
+  row_has_value:bool = compare.eq(row_present,row_one)
+  row_empty_value:bool = compare.eq(row_value,row_zero)
+  row_canonical:bool = bool.or(row_has_value,row_empty_value)
+  row_nonnegative:bool = compare.lt(row_limit,row_sign)
+  row_a:bool = bool.and(row_present_valid,row_canonical)
+  row_valid:bool = bool.and(row_a,row_nonnegative)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_index,row_step)
+  branch row_valid loop(row_s,row_start,row_count,row_next) no()
+block yes()
+  yes_valid:bool = const() {"value":true}
+  ret(yes_valid)
+block no()
+  no_valid:bool = const() {"value":false}
+  ret(no_valid)
+end
+fn first_missing(entry_source:readbuf,entry_start:usize,entry_count:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_start:usize,entry_count:usize)
+  entry_zero:usize = const() {"value":0}
+  jump loop(entry_source,entry_start,entry_count,entry_zero)
+block loop(loop_s:readbuf,loop_start:usize,loop_count:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_count)
+  branch loop_more row(loop_s,loop_start,loop_count,loop_index) complete()
+block row(row_s:readbuf,row_start:usize,row_count:usize,row_index:usize)
+  row_eight:usize = const() {"value":8}
+  row_offset:usize = int.mul.checked(row_index,row_eight)
+  row_at:usize = int.add.checked(row_start,row_offset)
+  row_present:u64 = call(row_s,row_at) {"function":"word"}
+  row_zero:u64 = const() {"value":0}
+  row_missing:bool = compare.eq(row_present,row_zero)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_index,row_step)
+  branch row_missing found(row_index) loop(row_s,row_start,row_count,row_next)
+block found(found_index:usize)
+  found_result:u64 = int.cast(found_index) {"mode":"checked"}
+  ret(found_result)
+block complete()
+  complete_sentinel:u64 = const() {"value":18446744073709551615}
+  ret(complete_sentinel)
+end
+fn ceiling_result(entry_source:readbuf,entry_start:usize,entry_count:usize) -> (u64,u64) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf,entry_start:usize,entry_count:usize)
+  entry_zero:usize = const() {"value":0}
+  jump loop(entry_source,entry_start,entry_count,entry_zero)
+block loop(loop_s:readbuf,loop_start:usize,loop_count:usize,loop_index:usize)
+  loop_more:bool = compare.lt(loop_index,loop_count)
+  branch loop_more row(loop_s,loop_start,loop_count,loop_index) complete()
+block row(row_s:readbuf,row_start:usize,row_count:usize,row_index:usize)
+  row_stride:usize = const() {"value":24}
+  row_offset:usize = int.mul.checked(row_index,row_stride)
+  row_at:usize = int.add.checked(row_start,row_offset)
+  row_present:u64 = call(row_s,row_at) {"function":"word"}
+  row_zero:u64 = const() {"value":0}
+  row_missing:bool = compare.eq(row_present,row_zero)
+  branch row_missing absent(row_index) compare(row_s,row_start,row_count,row_index,row_at)
+block compare(compare_s:readbuf,compare_start:usize,compare_count:usize,compare_index:usize,compare_at:usize)
+  compare_eight:usize = const() {"value":8}
+  compare_sixteen:usize = const() {"value":16}
+  compare_value_at:usize = int.add.checked(compare_at,compare_eight)
+  compare_limit_at:usize = int.add.checked(compare_at,compare_sixteen)
+  compare_value:u64 = call(compare_s,compare_value_at) {"function":"word"}
+  compare_limit:u64 = call(compare_s,compare_limit_at) {"function":"word"}
+  compare_sign:u64 = const() {"value":9223372036854775808}
+  compare_value_key:u64 = bit.xor(compare_value,compare_sign)
+  compare_limit_key:u64 = bit.xor(compare_limit,compare_sign)
+  compare_exceeds:bool = compare.gt(compare_value_key,compare_limit_key)
+  compare_step:usize = const() {"value":1}
+  compare_next:usize = int.add.checked(compare_index,compare_step)
+  branch compare_exceeds exceeded(compare_index) loop(compare_s,compare_start,compare_count,compare_next)
+block absent(absent_index:usize)
+  absent_status:u64 = const() {"value":2}
+  absent_at:u64 = int.cast(absent_index) {"mode":"checked"}
+  ret(absent_status,absent_at)
+block exceeded(exceeded_index:usize)
+  exceeded_status:u64 = const() {"value":1}
+  exceeded_at:u64 = int.cast(exceeded_index) {"mode":"checked"}
+  ret(exceeded_status,exceeded_at)
+block complete()
+  complete_status:u64 = const() {"value":0}
+  complete_at:u64 = const() {"value":18446744073709551615}
+  ret(complete_status,complete_at)
+end
+fn decide(entry_source:readbuf) -> (u64,u64,u64) effects(read,trap) entry(entry)
+block entry(entry_source:readbuf)
+  entry_p8:usize = const() {"value":8}
+  entry_header:usize = const() {"value":56}
+  entry_organs64:u64 = call(entry_source,entry_p8) {"function":"word"}
+  entry_organs:usize = int.cast(entry_organs64) {"mode":"checked"}
+  entry_missing:u64 = call(entry_source,entry_header,entry_organs) {"function":"first_missing"}
+  entry_sentinel:u64 = const() {"value":18446744073709551615}
+  entry_complete:bool = compare.eq(entry_missing,entry_sentinel)
+  entry_organ_status:u64 = const() {"value":2}
+  branch entry_complete risk(entry_source,entry_organs) error(entry_organ_status,entry_missing)
+block risk(risk_s:readbuf,risk_organs:usize)
+  risk_p16:usize = const() {"value":16}
+  risk_p40:usize = const() {"value":40}
+  risk_header:usize = const() {"value":56}
+  risk_eight:usize = const() {"value":8}
+  risk_risk64:u64 = call(risk_s,risk_p16) {"function":"word"}
+  risk_risk_count:usize = int.cast(risk_risk64) {"mode":"checked"}
+  risk_hard:u64 = call(risk_s,risk_p40) {"function":"word"}
+  risk_organ_bytes:usize = int.mul.checked(risk_organs,risk_eight)
+  risk_risk_at:usize = int.add.checked(risk_header,risk_organ_bytes)
+  risk_status:u64,risk_index:u64 = call(risk_s,risk_risk_at,risk_risk_count) {"function":"ceiling_result"}
+  risk_absent:u64 = const() {"value":2}
+  risk_missing:bool = compare.eq(risk_status,risk_absent)
+  risk_error_status:u64 = const() {"value":3}
+  branch risk_missing error(risk_error_status,risk_index) resource(risk_s,risk_risk_at,risk_risk_count,risk_hard,risk_status)
+block resource(resource_s:readbuf,resource_risk_at:usize,resource_risk_count:usize,resource_hard:u64,resource_risk_status:u64)
+  resource_p24:usize = const() {"value":24}
+  resource_stride:usize = const() {"value":24}
+  resource_resource64:u64 = call(resource_s,resource_p24) {"function":"word"}
+  resource_resource_count:usize = int.cast(resource_resource64) {"mode":"checked"}
+  resource_risk_bytes:usize = int.mul.checked(resource_risk_count,resource_stride)
+  resource_resource_at:usize = int.add.checked(resource_risk_at,resource_risk_bytes)
+  resource_risk_bit:u64 = const() {"value":2}
+  resource_risk_reason:u64 = int.mul.checked(resource_risk_status,resource_risk_bit)
+  resource_prefix:u64 = bit.or(resource_hard,resource_risk_reason)
+  resource_status:u64,resource_index:u64 = call(resource_s,resource_resource_at,resource_resource_count) {"function":"ceiling_result"}
+  resource_absent:u64 = const() {"value":2}
+  resource_missing:bool = compare.eq(resource_status,resource_absent)
+  resource_error_status:u64 = const() {"value":4}
+  branch resource_missing error(resource_error_status,resource_index) disposition(resource_s,resource_resource_at,resource_resource_count,resource_prefix,resource_status)
+block disposition(disposition_s:readbuf,disposition_resource_at:usize,disposition_resource_count:usize,disposition_prefix:u64,disposition_resource_status:u64)
+  disposition_resource_bit:u64 = const() {"value":4}
+  disposition_resource_reason:u64 = int.mul.checked(disposition_resource_status,disposition_resource_bit)
+  disposition_reasons:u64 = bit.or(disposition_prefix,disposition_resource_reason)
+  disposition_zero:u64 = const() {"value":0}
+  disposition_rejected:bool = compare.ne(disposition_reasons,disposition_zero)
+  branch disposition_rejected reject(disposition_reasons) dimensions(disposition_s,disposition_resource_at,disposition_resource_count)
+block dimensions(dimensions_s:readbuf,dimensions_resource_at:usize,dimensions_resource_count:usize)
+  dimensions_p32:usize = const() {"value":32}
+  dimensions_stride:usize = const() {"value":24}
+  dimensions_two:usize = const() {"value":2}
+  dimensions_dimension64:u64 = call(dimensions_s,dimensions_p32) {"function":"word"}
+  dimensions_dimension_count:usize = int.cast(dimensions_dimension64) {"mode":"checked"}
+  dimensions_flag_count:usize = int.mul.checked(dimensions_dimension_count,dimensions_two)
+  dimensions_resource_bytes:usize = int.mul.checked(dimensions_resource_count,dimensions_stride)
+  dimensions_dimensions_at:usize = int.add.checked(dimensions_resource_at,dimensions_resource_bytes)
+  dimensions_missing:u64 = call(dimensions_s,dimensions_dimensions_at,dimensions_flag_count) {"function":"first_missing"}
+  dimensions_sentinel:u64 = const() {"value":18446744073709551615}
+  dimensions_complete:bool = compare.eq(dimensions_missing,dimensions_sentinel)
+  branch dimensions_complete accept() dimension_error(dimensions_missing)
+block dimension_error(dimension_error_flat:u64)
+  dimension_error_one:u64 = const() {"value":1}
+  dimension_error_two:u64 = const() {"value":2}
+  dimension_error_first:u64 = const() {"value":5}
+  dimension_error_kind:u64 = bit.and(dimension_error_flat,dimension_error_one)
+  dimension_error_status:u64 = int.add.checked(dimension_error_first,dimension_error_kind)
+  dimension_error_index:u64 = int.div.checked(dimension_error_flat,dimension_error_two)
+  jump error(dimension_error_status,dimension_error_index)
+block error(error_status:u64,error_index:u64)
+  error_reasons:u64 = const() {"value":0}
+  ret(error_status,error_index,error_reasons)
+block reject(reject_reasons:u64)
+  reject_status:u64 = const() {"value":1}
+  reject_index:u64 = const() {"value":18446744073709551615}
+  ret(reject_status,reject_index,reject_reasons)
+block accept()
+  accept_status:u64 = const() {"value":0}
+  accept_index:u64 = const() {"value":18446744073709551615}
+  accept_reasons:u64 = const() {"value":0}
+  ret(accept_status,accept_index,accept_reasons)
+end

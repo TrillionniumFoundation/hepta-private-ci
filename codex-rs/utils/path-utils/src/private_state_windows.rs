@@ -84,6 +84,12 @@ pub(crate) use creation_security::with_private_security;
 #[path = "private_state_windows_directory.rs"]
 mod directory;
 
+#[path = "private_state_windows_owned.rs"]
+mod owned;
+pub use owned::discard_owned_private_state_child;
+pub use owned::private_state_handle_identity;
+pub use owned::replace_owned_private_state_child;
+
 const ACCESS_ALLOWED_ACE_TYPE: u8 = 0;
 const ACCESS_DENIED_ACE_TYPE: u8 = 1;
 const INHERIT_ONLY_ACE: u8 = 0x08;

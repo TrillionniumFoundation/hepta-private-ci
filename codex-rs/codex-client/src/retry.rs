@@ -19,19 +19,37 @@ pub struct RetryOn {
 }
 
 impl RetryOn {
-    pub fn should_retry(&self, err: &TransportError, attempt: u64, max_attempts: u64) -> bool {
-        if attempt >= max_attempts {
-            return false;
+    /// Selects the next retry index, or stops when the error or budget forbids it.
+    ///
+    /// The maximum is a retry index: zero still permits the initial request.
+    /// Native boundary failures are errors and must not be converted into a
+    /// normal stop or another transport attempt.
+    pub fn next_retry_attempt(
+        &self,
+        err: &TransportError,
+        attempt: u64,
+        max_attempts: u64,
+    ) -> Result<Option<u64>, TransportError> {
+        #[cfg(feature = "hia-native")]
+        {
+            crate::hia_request_retry::next_attempt(self, err, attempt, max_attempts)
         }
-        match err {
-            TransportError::Http { status, .. } => {
-                (self.retry_429 && status.as_u16() == 429)
-                    || (self.retry_5xx && status.is_server_error())
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if attempt >= max_attempts {
+                return Ok(None);
             }
-            TransportError::Timeout
-            | TransportError::Connection(_)
-            | TransportError::Network(_) => self.retry_transport,
-            _ => false,
+            let retry = match err {
+                TransportError::Http { status, .. } => {
+                    (self.retry_429 && status.as_u16() == 429)
+                        || (self.retry_5xx && status.is_server_error())
+                }
+                TransportError::Timeout
+                | TransportError::Connection(_)
+                | TransportError::Network(_) => self.retry_transport,
+                TransportError::Build(_) | TransportError::RetryLimit => false,
+            };
+            Ok(retry.then_some(attempt + 1))
         }
     }
 }
@@ -86,22 +104,24 @@ where
     F: Fn(Request, u64) -> Fut,
     Fut: Future<Output = Result<T, TransportError>>,
 {
-    for attempt in 0..=policy.max_attempts {
+    let mut attempt = 0;
+    loop {
         let req = make_req();
         match op(req, attempt).await {
             Ok(resp) => return Ok(resp),
-            Err(err)
-                if policy
-                    .retry_on
-                    .should_retry(&err, attempt, policy.max_attempts) =>
-            {
-                let retry_attempt = attempt + 1;
+            Err(err) => {
+                let Some(retry_attempt) =
+                    policy
+                        .retry_on
+                        .next_retry_attempt(&err, attempt, policy.max_attempts)?
+                else {
+                    return Err(err);
+                };
                 let delay = backoff(policy.base_delay, retry_attempt);
                 crate::record_retry!(retry_attempt, delay, RetryOperation::HttpRequest);
                 tokio::time::sleep(delay).await;
+                attempt = retry_attempt;
             }
-            Err(err) => return Err(err),
         }
     }
-    Err(TransportError::RetryLimit)
 }

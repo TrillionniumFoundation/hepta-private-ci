@@ -1,0 +1,27 @@
+    let checkpoint_bytes = checkpoint.bounded_encoded_bytes() as u64;
+    let journal_bytes_written = u64::try_from(304_usize + 16 * config.state_width)
+        .map_err(|_| NeuronRuntimeError::Arithmetic)?;
+    let numerator = u128::from(journal_bytes_written)
+        .checked_mul(1_000_000)
+        .ok_or(NeuronRuntimeError::Arithmetic)?;
+    let denominator = u128::from(checkpoint_bytes);
+    let rounded_up = numerator
+        .checked_add(denominator.saturating_sub(1))
+        .ok_or(NeuronRuntimeError::Arithmetic)?
+        / denominator;
+    let write_amplification_ppm =
+        u32::try_from(rounded_up).map_err(|_| NeuronRuntimeError::Arithmetic)?;
+    if execution_micros > config.resource_envelope.p99_latency_micros
+        || model.transient_allocation_bytes > config.resource_envelope.transient_allocation_bytes
+        || checkpoint_bytes > config.resource_envelope.checkpoint_bytes
+        || write_amplification_ppm > config.resource_envelope.write_amplification_ppm
+    {
+        abstain = true;
+    }
+    let active_indices = checkpoint
+        .activation_q24()
+        .iter()
+        .enumerate()
+        .filter(|(_, value)| **value > 0)
+        .map(|(index, _)| u32::try_from(index).map_err(|_| NeuronRuntimeError::Arithmetic))
+        .collect::<Result<Vec<_>, _>>()?;

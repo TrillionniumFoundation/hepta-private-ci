@@ -41,6 +41,11 @@ code-mode-host *args:
 assemble-codex-package *args:
     {{ python }} {{ justfile_directory() }}/scripts/build_codex_package.py {args}
 
+# Assemble the existing Hepta CLI with the shared package layout.
+[no-cd]
+assemble-hepta-package *args:
+    {{ python }} {{ justfile_directory() }}/scripts/build_codex_package.py --variant hepta {args}
+
 # Build the CLI and run the app-server test client
 app-server-test-client *args:
     cargo build -p codex-cli
@@ -173,6 +178,9 @@ bazel-argument-comment-lint:
 
 build-for-release:
     bazel build //codex-rs/cli:release_binaries
+
+build-hepta-for-release:
+    bazel build //codex-rs/cli:hepta_release_binaries
 
 # Run the MCP server
 mcp-server-run *args:

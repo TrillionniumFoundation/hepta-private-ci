@@ -1,3 +1,5 @@
+#[cfg(feature = "hia-native")]
+mod hia_request_retry;
 mod retry;
 mod sse;
 mod telemetry;

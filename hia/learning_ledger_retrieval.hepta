@@ -1,0 +1,222 @@
+hia-asm.v1 hepta.hia.program.v9 codex_learning_ledger_retrieval
+fn f0(s:readbuf,o:mutbuf,c:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(s:readbuf,o:mutbuf,c:mutbuf)
+  en:usize = buffer.len(s)
+  eo:usize = buffer.len(o)
+  ec:usize = buffer.len(c)
+  cap:usize = const() {"value":1048576}
+  header:usize = const() {"value":64}
+  control_bytes:usize = const() {"value":32}
+  emin:bool = compare.ge(en,header)
+  emax:bool = compare.le(en,cap)
+  omax:bool = compare.le(eo,cap)
+  cexact:bool = compare.eq(ec,control_bytes)
+  es:bool = bool.and(emin,emax)
+  esoc:bool = bool.and(omax,cexact)
+  egood:bool = bool.and(es,esoc)
+  branch egood control(s,o,c) invalid()
+block control(cs:readbuf,co:mutbuf,cc:mutbuf)
+  c0:usize = const() {"value":0}
+  c8:usize = const() {"value":8}
+  c16:usize = const() {"value":16}
+  c24:usize = const() {"value":24}
+  version:u64 = buffer.load.u64.le(cc,c0)
+  operation:u64 = buffer.load.u64.le(cc,c8)
+  reserved0:u64 = buffer.load.u64.le(cc,c16)
+  reserved1:u64 = buffer.load.u64.le(cc,c24)
+  c_one:u64 = const() {"value":1}
+  c_zero:u64 = const() {"value":0}
+  cv:bool = compare.eq(version,c_one)
+  cop:bool = compare.eq(operation,c_zero)
+  cr0:bool = compare.eq(reserved0,c_zero)
+  cr1:bool = compare.eq(reserved1,c_zero)
+  cp0:bool = bool.and(cv,cop)
+  cp1:bool = bool.and(cr0,cr1)
+  cgood:bool = bool.and(cp0,cp1)
+  branch cgood fields(cs,co) invalid()
+block fields(fs:readbuf,field_output:mutbuf)
+  f0:usize = const() {"value":0}
+  f8:usize = const() {"value":8}
+  f16:usize = const() {"value":16}
+  f24:usize = const() {"value":24}
+  f32:usize = const() {"value":32}
+  f40:usize = const() {"value":40}
+  f48:usize = const() {"value":48}
+  f56:usize = const() {"value":56}
+  fnc:u64 = buffer.load.u64.le(fs,f0)
+  fnl:u64 = buffer.load.u64.le(fs,f8)
+  fns:u64 = buffer.load.u64.le(fs,f16)
+  fnd:u64 = buffer.load.u64.le(fs,f24)
+  fpa:u64 = buffer.load.u64.le(fs,f32)
+  fpd:u64 = buffer.load.u64.le(fs,f40)
+  fex:u64 = buffer.load.u64.le(fs,f48)
+  fpub:u64 = buffer.load.u64.le(fs,f56)
+  fone:u64 = const() {"value":1}
+  fprob:u64 = const() {"value":4294967296}
+  fap:bool = compare.le(fpa,fprob)
+  fdp:bool = compare.le(fpd,fprob)
+  fexok:bool = compare.le(fex,fone)
+  fpubok:bool = compare.le(fpub,fone)
+  fps:bool = bool.and(fap,fdp)
+  fflags:bool = bool.and(fexok,fpubok)
+  fgood:bool = bool.and(fps,fflags)
+  branch fgood lengths(fs,field_output,fnc,fnl,fns,fnd,fpa,fpd,fex,fpub) invalid()
+block lengths(ls:readbuf,lo:mutbuf,lnc:u64,lnl:u64,lns:u64,lnd:u64,lpa:u64,lpd:u64,lex:u64,lpub:u64)
+  llen:usize = buffer.len(ls)
+  lheader:usize = const() {"value":64}
+  ltail:usize = int.sub.checked(llen,lheader)
+  lbound:u64 = int.cast(ltail) {"mode":"checked"}
+  ll:bool = compare.le(lnl,lbound)
+  lsel:bool = compare.le(lns,lbound)
+  ld:bool = compare.le(lnd,lbound)
+  ll0:bool = bool.and(ll,lsel)
+  lgood:bool = bool.and(ll0,ld)
+  branch lgood extent(ls,lo,lnc,lnl,lns,lnd,lpa,lpd,lex,lpub,lbound) invalid()
+block extent(xs:readbuf,xo:mutbuf,xnc:u64,xnl:u64,xns:u64,xnd:u64,xpa:u64,xpd:u64,xex:u64,xpub:u64,xtail:u64)
+  xls:u64 = int.add.checked(xnl,xns)
+  xtotal:u64 = int.add.checked(xls,xnd)
+  xword:u64 = const() {"value":8}
+  xbytes:u64 = int.mul.checked(xtotal,xword)
+  xgood:bool = compare.eq(xbytes,xtail)
+  branch xgood canonical_indices(xs,xo,xnc,xnl,xns,xnd,xpa,xpd,xex,xpub) invalid()
+block canonical_indices(ks:readbuf,ko:mutbuf,knc:u64,knl:u64,kns:u64,knd:u64,kpa:u64,kpd:u64,kex:u64,kpub:u64)
+  kmax:u64 = const() {"value":4294967296}
+  kok:bool = call(ks,kmax) {"function":"all_below"}
+  branch kok capacity(ks,ko,knc,knl,kns,knd,kpa,kpd,kex,kpub) invalid()
+block capacity(qs:readbuf,qo:mutbuf,qnc:u64,qnl:u64,qns:u64,qnd:u64,qpa:u64,qpd:u64,qex:u64,qpub:u64)
+  qlen:usize = buffer.len(qo)
+  qneed:usize = const() {"value":8}
+  qgood:bool = compare.ge(qlen,qneed)
+  branch qgood limits(qs,qo,qnc,qnl,qns,qnd,qpa,qpd,qex,qpub) small()
+block limits(bs:readbuf,bo:mutbuf,bnc:u64,bnl:u64,bns:u64,bnd:u64,bpa:u64,bpd:u64,bex:u64,bpub:u64)
+  bcand:u64 = const() {"value":512}
+  bsel:u64 = const() {"value":16}
+  bc:bool = compare.le(bnc,bcand)
+  bsok:bool = compare.le(bns,bsel)
+  bdok:bool = compare.le(bnd,bsel)
+  bcs:bool = bool.and(bc,bsok)
+  bgood:bool = bool.and(bcs,bdok)
+  berr:u64 = const() {"value":1}
+  branch bgood assignment_probability(bs,bo,bnc,bnl,bns,bnd,bpa,bpd,bex,bpub) finish(bo,berr)
+block assignment_probability(as:readbuf,ao:mutbuf,assignment_candidate_count:u64,anl:u64,ans:u64,and:u64,apa:u64,apd:u64,aex:u64,apub:u64)
+  azero:u64 = const() {"value":0}
+  aok:bool = compare.ne(apa,azero)
+  aerr:u64 = const() {"value":2}
+  branch aok delivery_probability(as,ao,assignment_candidate_count,anl,ans,and,apd,aex,apub) finish(ao,aerr)
+block delivery_probability(ds:readbuf,do:mutbuf,dnc:u64,dnl:u64,dns:u64,dnd:u64,dpd:u64,dex:u64,dpub:u64)
+  dzero:u64 = const() {"value":0}
+  dok:bool = compare.ne(dpd,dzero)
+  derr:u64 = const() {"value":3}
+  branch dok range(ds,do,dnc,dnl,dns,dnd,dex,dpub) finish(do,derr)
+block range(rs:readbuf,ro:mutbuf,rnc:u64,rnl:u64,rns:u64,rnd:u64,rex:u64,rpub:u64)
+  rok:bool = call(rs,rnc) {"function":"all_below"}
+  rerr:u64 = const() {"value":4}
+  branch rok selected(rs,ro,rnl,rns,rnd,rex,rpub) finish(ro,rerr)
+block selected(ss:readbuf,so:mutbuf,snl:u64,sns:u64,snd:u64,sex:u64,spub:u64)
+  slegal:usize = const() {"value":64}
+  sword:usize = const() {"value":8}
+  slc:usize = int.cast(snl) {"mode":"checked"}
+  ssc:usize = int.cast(sns) {"mode":"checked"}
+  sdc:usize = int.cast(snd) {"mode":"checked"}
+  slbytes:usize = int.mul.checked(slc,sword)
+  sselect:usize = int.add.checked(slegal,slbytes)
+  ssbytes:usize = int.mul.checked(ssc,sword)
+  sdeliver:usize = int.add.checked(sselect,ssbytes)
+  sok:bool = call(ss,sselect,ssc,slegal,slc) {"function":"subset"}
+  serr:u64 = const() {"value":5}
+  branch sok delivered(ss,so,sselect,ssc,sdeliver,sdc,sex,spub) finish(so,serr)
+block delivered(vs:readbuf,vo:mutbuf,vselect:usize,vsc:usize,vdeliver:usize,vdc:usize,vex:u64,vpub:u64)
+  vok:bool = call(vs,vdeliver,vdc,vselect,vsc) {"function":"subset"}
+  verr:u64 = const() {"value":6}
+  branch vok exposure(vo,vdc,vex,vpub) finish(vo,verr)
+block exposure(zo:mutbuf,zdc:usize,zex:u64,zpub:u64)
+  zzero:usize = const() {"value":0}
+  zone:u64 = const() {"value":1}
+  zexposed:bool = compare.eq(zex,zone)
+  zempty:bool = compare.eq(zdc,zzero)
+  zcontext:bool = compare.ne(zexposed,zempty)
+  zpublished:bool = compare.eq(zex,zpub)
+  zok:bool = bool.and(zcontext,zpublished)
+  zsuccess:u64 = const() {"value":0}
+  zerror:u64 = const() {"value":7}
+  zresult:u64 = select(zok,zsuccess,zerror)
+  jump finish(zo,zresult)
+block finish(wo:mutbuf,result:u64)
+  wzero:usize = const() {"value":0}
+  _ = buffer.store.u64.le(wo,wzero,result)
+  written:u32 = const() {"value":8}
+  ret(written)
+block invalid()
+  invalid_result:u32 = const() {"value":4294967295}
+  ret(invalid_result)
+block small()
+  small_result:u32 = const() {"value":4294967294}
+  ret(small_result)
+end
+fn all_below(s:readbuf,limit:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(s:readbuf,limit:u64)
+  start:usize = const() {"value":64}
+  end:usize = buffer.len(s)
+  jump next(s,limit,start,end)
+block next(ns:readbuf,nlimit:u64,ni:usize,nend:usize)
+  ndone:bool = compare.eq(ni,nend)
+  branch ndone yes() read(ns,nlimit,ni,nend)
+block read(rs:readbuf,rlimit:u64,ri:usize,rend:usize)
+  value:u64 = buffer.load.u64.le(rs,ri)
+  valid:bool = compare.lt(value,rlimit)
+  width:usize = const() {"value":8}
+  advance:usize = int.add.checked(ri,width)
+  branch valid next(rs,rlimit,advance,rend) no()
+block yes()
+  good:bool = const() {"value":true}
+  ret(good)
+block no()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end
+fn subset(s:readbuf,left:usize,left_count:usize,right:usize,right_count:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(s:readbuf,left:usize,left_count:usize,right:usize,right_count:usize)
+  zero:usize = const() {"value":0}
+  jump next(s,left,left_count,right,right_count,zero)
+block next(ns:readbuf,nleft:usize,nlc:usize,nright:usize,nrc:usize,ni:usize)
+  done:bool = compare.eq(ni,nlc)
+  branch done yes() read(ns,nleft,nlc,nright,nrc,ni)
+block read(rs:readbuf,rleft:usize,rlc:usize,rright:usize,rrc:usize,ri:usize)
+  width:usize = const() {"value":8}
+  relative:usize = int.mul.checked(ri,width)
+  position:usize = int.add.checked(rleft,relative)
+  needle:u64 = buffer.load.u64.le(rs,position)
+  present:bool = call(rs,rright,rrc,needle) {"function":"contains"}
+  one:usize = const() {"value":1}
+  advance:usize = int.add.checked(ri,one)
+  branch present next(rs,rleft,rlc,rright,rrc,advance) no()
+block yes()
+  good:bool = const() {"value":true}
+  ret(good)
+block no()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end
+fn contains(s:readbuf,start:usize,count:usize,needle:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(s:readbuf,start:usize,count:usize,needle:u64)
+  zero:usize = const() {"value":0}
+  jump next(s,start,count,needle,zero)
+block next(ns:readbuf,nstart:usize,ncount:usize,nneedle:u64,ni:usize)
+  done:bool = compare.eq(ni,ncount)
+  branch done no() read(ns,nstart,ncount,nneedle,ni)
+block read(rs:readbuf,rstart:usize,rcount:usize,rneedle:u64,ri:usize)
+  width:usize = const() {"value":8}
+  relative:usize = int.mul.checked(ri,width)
+  position:usize = int.add.checked(rstart,relative)
+  value:u64 = buffer.load.u64.le(rs,position)
+  equal:bool = compare.eq(value,rneedle)
+  one:usize = const() {"value":1}
+  advance:usize = int.add.checked(ri,one)
+  branch equal yes() next(rs,rstart,rcount,rneedle,advance)
+block yes()
+  good:bool = const() {"value":true}
+  ret(good)
+block no()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end

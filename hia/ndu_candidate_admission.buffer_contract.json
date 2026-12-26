@@ -1,0 +1,204 @@
+{
+  "schema": "codex.hia.ndu-candidate-admission-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_ndu_candidate_admission",
+  "source_bytes": 18735,
+  "source_sha256": "5ed5a90be3328bf55fd879a3cb96d2fc3aeb369fd2a279a90b8923acaeccd590",
+  "input": {
+    "exact_bytes": "56 + 8 * organs + 24 * (risk + resource) + 16 * utility",
+    "encoding": "Little-endian u64; values and maxima carry two-complement i64 raw FixedQ32 bits. No floating-point or NaN representation.",
+    "header": [
+      "version=1",
+      "organs in 0..=32",
+      "risk in 0..=32",
+      "resource in 0..=32",
+      "utility in 1..=8",
+      "hard_violation in {0,1}",
+      "reserved=0"
+    ],
+    "organs": "One presence flag in {0,1} for each complete required-organ identity in the original sorted profile order.",
+    "ceilings": "Risk rows then resource rows in original sorted profile order; each is [present in {0,1}, signed raw value, signed nonnegative maximum]. Absent values must be zero; present values may use every i64 bit pattern.",
+    "utility": "One [utility_present,uncertainty_present] pair of flags in {0,1} per original sorted utility axis.",
+    "maximum_required_bytes": 1976
+  },
+  "output": {
+    "exact_written_bytes": 32,
+    "words": [
+      "version=1",
+      "status",
+      "ordinal or u64::MAX",
+      "rejection_mask"
+    ],
+    "statuses": {
+      "0": "Candidate is feasible and all utility/uncertainty axes are present; ordinal=MAX, mask=0.",
+      "1": "Candidate is rejected; ordinal=MAX, mask in 1..=7.",
+      "2": "Missing required organ; original profile ordinal, mask=0.",
+      "3": "Missing risk axis; original risk profile ordinal, mask=0.",
+      "4": "Missing resource axis; original resource profile ordinal, mask=0.",
+      "5": "Missing utility axis; original utility profile ordinal, mask=0.",
+      "6": "Missing uncertainty axis; original utility profile ordinal, mask=0."
+    },
+    "rejection_bits": {
+      "1": "HardConstraintViolation",
+      "2": "RiskCeilingExceeded",
+      "4": "ResourceCeilingExceeded"
+    },
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "minimum_capacity": 0,
+    "empty_required": false,
+    "maximum_required_bytes": 0,
+    "state": "The HIA entry does not read or write workspace. Any valid borrowed workspace capacity is accepted, including nonempty buffers. The safe Rust bridge independently caps all buffers at 1 MiB.",
+    "all_bytes_unchanged": true
+  },
+  "return_values": {
+    "32": "Complete domain reply; status determines acceptance, reasons or original typed missing-value error.",
+    "4294967294": "Valid complete frame but output capacity below 32; no writes.",
+    "4294967295": "Invalid complete frame, including later rows; no writes."
+  },
+  "mutation": "Validate every input byte and exact frame length before capacity checks or any write. The source is immutable. ABI refusals leave output and workspace entirely unchanged; domain replies change only the first 32 output bytes.",
+  "decision_order": [
+    "Required organs in original profile order; first missing organ returns before hard/risk/resource evaluation.",
+    "Record the hard violation, then traverse risk ceilings. A missing axis returns immediately; first exceed records the risk reason and stops only the risk group.",
+    "Traverse resource ceilings even after a hard/risk rejection. First missing resource returns; first exceed records the resource reason and stops only that group.",
+    "If any rejection reason exists, return every recorded reason in hard, risk, resource order without visiting utility or uncertainty.",
+    "Only a feasible candidate visits utility then uncertainty for each dimension in original profile order. Return the first missing value, otherwise accept."
+  ],
+  "typed_host": "One invocation at each original BTreeMap candidate iteration. Full StableId lookups produce ordinals; returned ordinals are mapped back to complete original strings. The host validates reply shape and absent target identity but does not recompute the admission result. Only an accepted candidate reaches original materialization and support digest calculation. Native refusal or malformed reply is NativeBoundary at this exact position with no fallback.",
+  "unchanged_public_order": [
+    "Original profile/envelope/policy validation and complete contribution aggregation precede candidate admission.",
+    "Global CandidateLimitExceeded and MissingAbstainCandidate remain before the ordered candidate loop.",
+    "A later candidate missing-axis error still precedes final AbstainInfeasible for an already rejected abstain.",
+    "Original candidate sorting, final AbstainInfeasible, Pareto/scalarization and complete receipt digest construction retain their positions."
+  ],
+  "original_reference": {
+    "source_revision": "1f68ac4ac23b8b7a0b292f3a8f0a730066bd3bea",
+    "source_manifest": "hia/tests/fixtures/ndu_original_reference/source-manifest.json",
+    "manifest_sha256": "bcaaa965394c47b4ed9988b58a4b86940716dd5750070abf1d48ba6d2ea66cdb",
+    "source": "hia/tests/fixtures/ndu_original_reference/frozen/codex-rs/hepta-ndu/src/evaluator.rs.txt",
+    "source_sha256": "f6dd21bf5825e4d50cc73a92376ef9f87264fa7abaf71e0092b58768cf0eb462",
+    "kind": "Verbatim required-organ/ceiling functions and ordered reason/dimension blocks over String/i64 transport wrappers; an explicit gate projection, not a whole-crate oracle.",
+    "optimizations": [
+      0,
+      3
+    ],
+    "complete_typed_original_gate": "hia/tests/test_ndu_pareto_abi.py with the retained original consumer and newly linked complete current evaluator. Frozen original files remain unchanged."
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 966,
+      "sha256": "4053df77bdb1d7a271bb4f1d48680fbdb7592215bc9beda2b3c64fec1752aa1e"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "bytes": 28743,
+      "sha256": "45e86a374f9f3ea96651dff352505f6bd77bc6fe0169ef6848f4b03f3a015cc5"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "bytes": 14970,
+      "sha256": "7d18dc52ad72e901b32cd2d6adeb8688fcf1e9cb464ad45652d8b321e22bc110"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/candidate_admission_native.rs",
+      "bytes": 6729,
+      "sha256": "43918ec726664b21ebbfda2d847f6dde01dff5943d535803ec8f0d91a4db13f8"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/candidate_admission_native_tests.rs",
+      "bytes": 11367,
+      "sha256": "37a82d1bc2aaded45cdd1b3ab193ca71748f7e661a8cc11f77bfd3b172e4651b"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/model.rs",
+      "bytes": 5862,
+      "sha256": "591fffc141af50e5a4e7a184484603545c0208f2f075277b5ce204244f333cd8"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 3771,
+      "sha256": "59101900d4695d9594910d37a516bbd030190b0d74f0d29c08bef5322bedbec6"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 11294,
+      "sha256": "1dfe719e6e5ac1356fe96c9306576f8f8aec47bd4e513cb667c772d17f2921be"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 19610,
+      "sha256": "ea4d9d58f6456e1e448a0ecd9a1b5b7a2610aff27fd2a21d53fca61c30b0dce3"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_candidate_admission.rs",
+      "bytes": 707,
+      "sha256": "39dfbba23cc3d5784e8e07fa5d55306cb669974520e22e9459f57906e440f5fa"
+    },
+    {
+      "path": "hia/tests/test_ndu_candidate_admission_abi.py",
+      "bytes": 7659,
+      "sha256": "a71f0bd186ce98f1bf33e7aedba1b5b3980656eb101888e0df4d1c59476135b4"
+    },
+    {
+      "path": "hia/tests/ndu_candidate_admission_cases.py",
+      "bytes": 5288,
+      "sha256": "300e0381f2ae8773e1a5a466eb83356303e9c8fb4d40ec4e1cfd5e161baef8d4"
+    },
+    {
+      "path": "hia/tests/ndu_candidate_admission_original.py",
+      "bytes": 5534,
+      "sha256": "29532c6dc2fbdc2309d8950e9d24b365f9f126e9e9adc9dad994acabd933ae0a"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_candidate_admission/original_driver.rs.txt",
+      "bytes": 4806,
+      "sha256": "8fb47d112e70a77a08aa62b4f07ee9a3bc3e28a6b050cd6751a5b76a47b0e9db"
+    },
+    {
+      "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+      "bytes": 9832,
+      "sha256": "44fa43e7abfcb3c6851c65173aa5ae236b38bb43c8ccf7d19408498162453a95"
+    },
+    {
+      "path": "hia/tests/ndu_fixed_consumer_oracle.py",
+      "bytes": 10517,
+      "sha256": "9b0e0941e83abca21d9b23518e493b2296b2fdb8e879b772fec40896fda54c3f"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 4178,
+      "sha256": "bd62c8ff635021b2fe0c8a483abfc3dcdbb50091dca6554fb7f5397347b749a3"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 198887,
+      "sha256": "16b810ca41c50f0b1119c7026d55ddfaa25e47cab1407841b42fde6d2da21ed2"
+    }
+  ],
+  "acceptance": {
+    "current_complete_build": "NOT_RUN",
+    "current_raw_abi": "NOT_RUN",
+    "current_default_full_ndu_owner": "NOT_RUN",
+    "current_native_full_ndu_owner": "NOT_RUN",
+    "current_original_typed_consumer": "NOT_RUN",
+    "owner_selection": "Existing manifest-derived full codex-hepta-ndu owner inventory and exact execution in both modes; no new test filter or removed obligation.",
+    "historical_qualification_transferred": false,
+    "whole_product_qualified": false,
+    "state_owner_migrated": false,
+    "production_invocation_provider_supplied": false,
+    "p3_complete": false
+  },
+  "build_routes": {
+    "cargo": "The existing opt-in NDU hia-native feature forwards the dedicated optional bridge feature; bridge build.rs links exactly the locked module.",
+    "bazel": "The ordinary source glob includes new Rust modules and //hia:build_inputs includes the new .hepta source. No new include_str/include_bytes is introduced into a Rust crate. The explicit Retrieval-only GNU bridge feature graph is unchanged; no native GNU NDU target is claimed.",
+    "lockfile": "No dependency version or package is changed. The normal just bazel-lock-update gate must run against the final integrated candidate."
+  },
+  "known_remaining_product_boundary": "No non-test AgentdIntelligenceInvocationProviderV1 implementation currently composes authorized Memory/KG evidence into the normal Objective invocation. This module closes only NDU candidate admission semantics inside the existing opted-in evaluator."
+}

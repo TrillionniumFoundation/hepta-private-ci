@@ -5,7 +5,7 @@ usage() {
   cat <<'EOF'
 Usage: build-codex-package-archive.sh \
   --target <rust-target> \
-  --bundle <primary|app-server> \
+  --bundle <primary|hepta|app-server> \
   --entrypoint-dir <dir> \
   --archive-dir <dir> \
   [--bwrap-bin <path>] \
@@ -120,6 +120,11 @@ case "$bundle" in
     entrypoint="codex"
     archive_stem="codex-package"
     ;;
+  hepta)
+    variant="hepta"
+    entrypoint="hepta"
+    archive_stem="hepta-package"
+    ;;
   app-server)
     variant="codex-app-server"
     entrypoint="codex-app-server"
@@ -207,4 +212,5 @@ if ((${#resource_args[@]} > 0)); then
 fi
 python_args+=(--force)
 
-"$python_bin" "${python_args[@]}"
+# Bind version and resource discovery to the repository used by this helper.
+CODEX_REPO_ROOT="$repo_root" "$python_bin" "${python_args[@]}"

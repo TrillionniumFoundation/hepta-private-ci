@@ -1,0 +1,417 @@
+{
+  "borrowed_buffer_capacity": 1048576,
+  "decision_placement": [
+    "The original horizon, bounds, five context digests, forward sequence, event/preference digests, duplicate event, discount and instant validations remain at their original positions.",
+    "The HIA replaces only the backward numerical loop after validated event framing.",
+    "The caller appends the returned complete values and projection count to the same original canonical byte stream, computes the existing Digest32 and returns the same AuthorityPosture::DENY_ALL."
+  ],
+  "entry": "f0(source:readbuf,output:mutbuf,workspace:mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "module": "ndu_recursive",
+  "numeric_semantics": {
+    "continuation": "Signed Q32 round-to-nearest, ties-to-even of discount * U[k+1], using six exact types_fixed helpers.",
+    "direction": "Original reverse event order from n-1 down to 0.",
+    "projection_count": "Increment exactly when the unprojected i128 sum differs from its projected value.",
+    "resource_budget": "Original horizon 1..512. Linear bounded computation and copying; no dynamic relaxation of the shared 1 MiB loan limit.",
+    "sum_and_projection": "Mathematically add both signed i64 operands as i128 and clamp to [lower,upper]. The HIA uses an unsigned wrapped sum and a signed overflow predicate to select the same bound; it never treats the wrapped result as an admitted signed sum."
+  },
+  "original_source_authority": {
+    "blocks": {
+      "backward": {
+        "byte_end": 4823,
+        "byte_start": 4078,
+        "bytes": 745,
+        "file": "recursive",
+        "git_blob": "eb1d9b128241021873de7457054e8de10f393dc6",
+        "path": "hia/tests/fixtures/ndu_recursive/original_backward.rs.txt",
+        "sha256": "e9835bc2b31287cd01bfeb7a321dedc5d3311f791a48de98694aa8546a1a0a0e",
+        "source_path": "codex-rs/hepta-ndu/src/recursive.rs"
+      },
+      "error": {
+        "byte_end": 1385,
+        "byte_start": 1183,
+        "bytes": 202,
+        "file": "recursive",
+        "git_blob": "bc0353fdf870f927c6a20882de03c54a7854fd5b",
+        "path": "hia/tests/fixtures/ndu_recursive/original_recursive_error.rs.txt",
+        "sha256": "fe262746300a432b771db6ad8703a86b019176632d59582996ca71082cfe350b",
+        "source_path": "codex-rs/hepta-ndu/src/recursive.rs"
+      },
+      "evaluate": {
+        "byte_end": 5163,
+        "byte_start": 1881,
+        "bytes": 3282,
+        "file": "recursive",
+        "git_blob": "b19a18acb0cf0fcef0bd3f36139fe941d5f952fc",
+        "path": "hia/tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+        "sha256": "c5346209000c62127f3d3637235ba58ba80c90167e37cbbca2d74607b5fb7d1f",
+        "source_path": "codex-rs/hepta-ndu/src/recursive.rs"
+      },
+      "half_scale": {
+        "byte_end": 198,
+        "byte_start": 162,
+        "bytes": 36,
+        "file": "fixed",
+        "git_blob": "c5ad9f08ddbf634b6cc5282b4c22e0a46a97f3e1",
+        "path": "hia/tests/fixtures/ndu_recursive/original_half_scale.rs.txt",
+        "sha256": "45eb59cf923745a5221a584ae776a5591e6afff36422a59fdb72ddaecf3db6a0",
+        "source_path": "codex-rs/hepta-ndu/src/fixed.rs"
+      },
+      "multiply": {
+        "byte_end": 991,
+        "byte_start": 309,
+        "bytes": 682,
+        "file": "fixed",
+        "git_blob": "e22d62af825069f4447c936a08a6382da2bb7d12",
+        "path": "hia/tests/fixtures/ndu_recursive/original_mul.rs.txt",
+        "sha256": "a7d924df1a23cb584ad0ce4ee50f2c1c75bd9acd29a692e9e89c60cd86b82c4e",
+        "source_path": "codex-rs/hepta-ndu/src/fixed.rs"
+      },
+      "scale": {
+        "byte_end": 126,
+        "byte_start": 92,
+        "bytes": 34,
+        "file": "fixed",
+        "git_blob": "6810917abb52c7a28e6c2d0c0dd6ac38e19b4267",
+        "path": "hia/tests/fixtures/ndu_recursive/original_scale.rs.txt",
+        "sha256": "adb1fb1c1a33380dbd788187b5edf18c0c22052f0a19bc111b7229f54cfc28d0",
+        "source_path": "codex-rs/hepta-ndu/src/fixed.rs"
+      }
+    },
+    "files": {
+      "error": {
+        "bytes": 9832,
+        "git_blob": "7762f9b9820a16ea5cdb8b17b5531b71de6ac294",
+        "path": "hia/tests/fixtures/ndu_recursive/original_ndu_error.rs.txt",
+        "sha256": "50a142b1ea19ff5edb0b2780ccec30c2f9231afc43a4cad09dc6480ebbdb4beb",
+        "source_mode": "100644",
+        "source_path": "codex-rs/hepta-ndu/src/error.rs"
+      },
+      "fixed": {
+        "bytes": 1354,
+        "git_blob": "3111b64a669a64527d115c08def12b9d25f0d6b1",
+        "path": "hia/tests/fixtures/ndu_recursive/original_ndu_fixed.rs.txt",
+        "sha256": "007836841eef7c7ddc6bf2a5d0aff56648e5c617431aa2e04c40e708caaf3aa7",
+        "source_mode": "100644",
+        "source_path": "codex-rs/hepta-ndu/src/fixed.rs"
+      },
+      "recursive": {
+        "bytes": 5219,
+        "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+        "path": "hia/tests/fixtures/ndu_recursive/original_recursive.rs.txt",
+        "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+        "source_mode": "100644",
+        "source_path": "codex-rs/hepta-ndu/src/recursive.rs"
+      },
+      "tests": {
+        "bytes": 6118,
+        "git_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+        "path": "hia/tests/fixtures/ndu_recursive/original_recursive_tests.rs.txt",
+        "sha256": "485d0ffd50141e69e656d584270a626a562c876e9e1d52e22f98be8a1df73187",
+        "source_mode": "100644",
+        "source_path": "codex-rs/hepta-ndu/src/recursive_tests.rs"
+      },
+      "types": {
+        "bytes": 5451,
+        "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e",
+        "path": "hia/tests/fixtures/ndu_recursive/original_types_fixed.rs.txt",
+        "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc",
+        "source_mode": "100644",
+        "source_path": "codex-rs/hepta-types/src/fixed.rs"
+      }
+    },
+    "fixture_manifest": {
+      "bytes": 5093,
+      "path": "hia/tests/fixtures/ndu_recursive/manifest.json",
+      "sha256": "1c83a490331bf32d964d416f486e032049c374ae52c4394abd3842d47bac8a99"
+    },
+    "numeric_oracle_scope": {
+      "arithmetic_failure_examples": 0,
+      "arithmetic_failure_reason": "Canonical discounts are in [0,2^32], values are i64, the addition is i128, and projection is into valid i64 bounds.",
+      "numeric_standalone": "Exact original backward numeric block and original ties-even multiply; actual original FixedQ32 and NduError source. NumericPath and NumericEvent omit provenance and expose only fields used by the original block. Only values/projection_count are compared.",
+      "replacement_digest": false,
+      "typed_receipt": "original_evaluate.rs.txt is the complete unchanged public function for tests with the real product RecursiveUtilityPath, RecursiveUtilityReceipt, Digest32 and AuthorityPosture types."
+    },
+    "original_public_behavior": "Keep the complete original validation and canonical receipt construction in recursive.rs. The independent full original evaluate function is compiled with the product's actual types in the consumer tests.",
+    "revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+    "tree": "76c3b956dfa9bd8e39963c2acf8c01ea7b18b49e"
+  },
+  "ownership": {
+    "output": "Every semantic reply writes exactly its declared extent and leaves all remaining output bytes unchanged.",
+    "source": "Read-only and unchanged.",
+    "workspace": "Only the required prefix is mutable on a canonical call with adequate capacities. A semantic arithmetic failure may leave a partial numerical workspace; it returns no successful receipt."
+  },
+  "production_scope": {
+    "actual_callers": [
+      "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs"
+    ],
+    "caller_behavior": "Both actual binaries are bounded offline research/control evaluations and return deny-all receipts. This module does not introduce a runtime Agentd recurrence path.",
+    "feature": "hia-native",
+    "new_durable_owner": false,
+    "owner_package": "codex-hepta-ndu",
+    "persistent_io": false
+  },
+  "qualification_inputs": [
+    {
+      "bytes": 8744,
+      "git_blob": "5131aa8155846acaa848fadbb985afeddaf9216a",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "sha256": "8cc8cf199cba3004c52aa156138f4b3d9c85b025b0b6d29b078d145940a674e7"
+    },
+    {
+      "bytes": 4915,
+      "git_blob": "2a4eb100ac0b362735e20f1afac3dbea98be55b2",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "sha256": "4936dd8d2cda927500d43b3280a799faddb8feb34c6c63d06a3be48f6d7877bd"
+    },
+    {
+      "bytes": 16876,
+      "git_blob": "5eaafc466fa5f761e17fb416adb3f188974393a3",
+      "path": "codex-rs/hepta-ndu/src/recursive_native_tests.rs",
+      "sha256": "bc93e13bf10e9782d3b5c58b7242f47249e9e38a9b8458daa64211983bb6a478"
+    },
+    {
+      "bytes": 3740,
+      "git_blob": "402e79d58b6c0f446047b9d43e46ac214ddde9ac",
+      "path": "codex-rs/hepta-ndu/src/recursive_native.rs",
+      "sha256": "6f5a7e8474c8af23e479f5a8425317ef5f0ae113cc645dc33dfa326c7af035a6"
+    },
+    {
+      "bytes": 5608,
+      "git_blob": "f1f6a1011060ce3bdf66bc71989fe11b3bfbc259",
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "sha256": "d29241ba99af583e0084722a99976ba869010df7b8b25d286435d26059863628"
+    },
+    {
+      "bytes": 566,
+      "git_blob": "d24f7c576e8089c61c2c92cf33686aa479d9685a",
+      "path": "codex-rs/utils/hia-native/src/ndu_recursive.rs",
+      "sha256": "b77b455a3d2b103a515a6a76309e06945b34d6141a678ea59b94b2780b203a1a"
+    },
+    {
+      "bytes": 5093,
+      "git_blob": "5b989c9a9787d28c8ca08eb973eacf2302a76bf5",
+      "path": "hia/tests/fixtures/ndu_recursive/manifest.json",
+      "sha256": "1c83a490331bf32d964d416f486e032049c374ae52c4394abd3842d47bac8a99"
+    },
+    {
+      "bytes": 745,
+      "git_blob": "eb1d9b128241021873de7457054e8de10f393dc6",
+      "path": "hia/tests/fixtures/ndu_recursive/original_backward.rs.txt",
+      "sha256": "e9835bc2b31287cd01bfeb7a321dedc5d3311f791a48de98694aa8546a1a0a0e"
+    },
+    {
+      "bytes": 3282,
+      "git_blob": "b19a18acb0cf0fcef0bd3f36139fe941d5f952fc",
+      "path": "hia/tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+      "sha256": "c5346209000c62127f3d3637235ba58ba80c90167e37cbbca2d74607b5fb7d1f"
+    },
+    {
+      "bytes": 36,
+      "git_blob": "c5ad9f08ddbf634b6cc5282b4c22e0a46a97f3e1",
+      "path": "hia/tests/fixtures/ndu_recursive/original_half_scale.rs.txt",
+      "sha256": "45eb59cf923745a5221a584ae776a5591e6afff36422a59fdb72ddaecf3db6a0"
+    },
+    {
+      "bytes": 682,
+      "git_blob": "e22d62af825069f4447c936a08a6382da2bb7d12",
+      "path": "hia/tests/fixtures/ndu_recursive/original_mul.rs.txt",
+      "sha256": "a7d924df1a23cb584ad0ce4ee50f2c1c75bd9acd29a692e9e89c60cd86b82c4e"
+    },
+    {
+      "bytes": 9832,
+      "git_blob": "7762f9b9820a16ea5cdb8b17b5531b71de6ac294",
+      "path": "hia/tests/fixtures/ndu_recursive/original_ndu_error.rs.txt",
+      "sha256": "50a142b1ea19ff5edb0b2780ccec30c2f9231afc43a4cad09dc6480ebbdb4beb"
+    },
+    {
+      "bytes": 1354,
+      "git_blob": "3111b64a669a64527d115c08def12b9d25f0d6b1",
+      "path": "hia/tests/fixtures/ndu_recursive/original_ndu_fixed.rs.txt",
+      "sha256": "007836841eef7c7ddc6bf2a5d0aff56648e5c617431aa2e04c40e708caaf3aa7"
+    },
+    {
+      "bytes": 202,
+      "git_blob": "bc0353fdf870f927c6a20882de03c54a7854fd5b",
+      "path": "hia/tests/fixtures/ndu_recursive/original_recursive_error.rs.txt",
+      "sha256": "fe262746300a432b771db6ad8703a86b019176632d59582996ca71082cfe350b"
+    },
+    {
+      "bytes": 6118,
+      "git_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+      "path": "hia/tests/fixtures/ndu_recursive/original_recursive_tests.rs.txt",
+      "sha256": "485d0ffd50141e69e656d584270a626a562c876e9e1d52e22f98be8a1df73187"
+    },
+    {
+      "bytes": 5219,
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "path": "hia/tests/fixtures/ndu_recursive/original_recursive.rs.txt",
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    },
+    {
+      "bytes": 34,
+      "git_blob": "6810917abb52c7a28e6c2d0c0dd6ac38e19b4267",
+      "path": "hia/tests/fixtures/ndu_recursive/original_scale.rs.txt",
+      "sha256": "adb1fb1c1a33380dbd788187b5edf18c0c22052f0a19bc111b7229f54cfc28d0"
+    },
+    {
+      "bytes": 5451,
+      "git_blob": "b5cf0de5e013e4f6d4416609de0f293d7865203e",
+      "path": "hia/tests/fixtures/ndu_recursive/original_types_fixed.rs.txt",
+      "sha256": "f779edacd5aea64356628e9bb23d51ae13b0f163f0e1b211044b3a37a20cb3bc"
+    },
+    {
+      "bytes": 5765,
+      "git_blob": "a4a729e9a7d303f02eaf2cb97d4c3e5749843f9e",
+      "path": "hia/tests/ndu_recursive_cases.py",
+      "sha256": "4fb94f2e831e244faa5c05aed56d2546c9e4c2a3e2eadbbe5e9d18ed91a07de6"
+    },
+    {
+      "bytes": 7479,
+      "git_blob": "5dbb0c9194948221f78bf60d7746f45dfec1aee8",
+      "path": "hia/tests/ndu_recursive_oracle.py",
+      "sha256": "f1e538b915684f0a3a8da3653d88938b9e92d11a56525d2178d5716dc4024ba2"
+    },
+    {
+      "bytes": 15261,
+      "git_blob": "433716f50a34741f595d8c68d282c2e96cd39864",
+      "path": "hia/tests/test_ndu_recursive_abi.py",
+      "sha256": "350acfc7feb8daf3b7a2cd7a56b713d6699fe9c3ec0ffaffa131a8fbf5eea869"
+    },
+    {
+      "bytes": 14399,
+      "git_blob": "5bf090bed27c7b4d8d634da2c412a11210fa5d68",
+      "path": "hia/types_fixed.hepta",
+      "sha256": "4419e6abbbfa3cd92ffa19e70fde4d64cedc935d965220f9f0d0f2d36adc35f8"
+    }
+  ],
+  "qualification_scope": {
+    "completion_rule": "Authoring, syntax and original Rust reference execution do not by themselves qualify native execution or the actual merge candidate.",
+    "original_numeric_paths": 1873,
+    "original_numeric_profiles": [
+      "checked",
+      "optimized"
+    ],
+    "raw_abi": "Both current native symbols, full original numerical results, exact request echo, result bounds, capacities, malformed precedence, source/output/workspace canaries, deterministic replay and concurrency.",
+    "shared_registration": "Cargo features, build/link registrations, module tables and applicable original gates are bound by the final complete source manifest; no recursive content hash dependency on these shared tables.",
+    "typed_receipt": "Complete original public function with real Digest32 and AuthorityPosture; includes original validation ordering, all context/event fields, projections and concurrent independent calls."
+  },
+  "refusal": {
+    "invalid_request": 4294967295,
+    "precedence": "Validate the entire canonical source before checking either output or workspace capacity. Both ABI refusals leave source, output and workspace unchanged.",
+    "short_buffer": 4294967294
+  },
+  "reply": {
+    "bytes_formula": "136 + 24 * n",
+    "header_bytes": 48,
+    "header_words": [
+      "schema=1",
+      "status",
+      "event count n",
+      "projection_count",
+      "values byte count=8*(n+1)",
+      "source byte count"
+    ],
+    "maximum_bytes": 12424,
+    "minimum_bytes": 160,
+    "source_echo_offset": 48,
+    "statuses": {
+      "0": "Complete numerical result; projection_count <= n, every value remains in [lower,upper], U[n] equals terminal.",
+      "1": "Arithmetic failure; projection_count=0 and every returned value is zero. The canonical original domain has no such arithmetic-failure example: discount <=1, addition uses i128 semantics and the projection is into i64 bounds."
+    },
+    "trailer_zero_bytes": 16,
+    "values": "n+1 little-endian i64 raw utility values U[0] through independently supplied U[n].",
+    "values_offset": "48 + source byte count"
+  },
+  "request": {
+    "bytes_formula": "64 + 16 * n",
+    "canonical_domain": "Exact request extent; lower < upper; terminal and every instant in the inclusive [lower,upper] interval; every discount in [0,2^32]. Original provenance, sequence and duplicate checks run before the typed caller submits this numeric frame.",
+    "events": {
+      "offset": 64,
+      "record_bytes": 16,
+      "words": [
+        "instant i64 bits",
+        "discount Q32 i64 bits"
+      ]
+    },
+    "header_bytes": 64,
+    "header_words": [
+      "schema=1",
+      "event count n in 1..512",
+      "terminal i64 bits",
+      "lower i64 bits",
+      "upper i64 bits",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "maximum_bytes": 8256,
+    "minimum_bytes": 80,
+    "word_encoding": "Little-endian u64; signed i64 values retain their exact two's-complement bits."
+  },
+  "reused_hia_helpers": {
+    "functions": [
+      {
+        "bytes": 301,
+        "end": 5006,
+        "name": "magnitude",
+        "sha256": "5b008e14d59c06ea745fd956ea34a6a1e270134441e2913b455c0d9fb8533224",
+        "start": 4705
+      },
+      {
+        "bytes": 305,
+        "end": 5311,
+        "name": "different_sign",
+        "sha256": "a7366af13fb71754cf565caaee2ce323a6998a3584c5aac690d03ef6ffd4c692",
+        "start": 5006
+      },
+      {
+        "bytes": 726,
+        "end": 6037,
+        "name": "signed_result",
+        "sha256": "a621a1036939bbcab12a957c385cdb48276cc827536a4a4b535bdd944f761c4e",
+        "start": 5311
+      },
+      {
+        "bytes": 2066,
+        "end": 8103,
+        "name": "multiply",
+        "sha256": "527b7518bbdd8f683c4c3cd195c4e99130b70b30c45941b538f6eef297164487",
+        "start": 6037
+      },
+      {
+        "bytes": 479,
+        "end": 12137,
+        "name": "write_result",
+        "sha256": "299c3b0b675d50b2df4fed326e76b79aa6318a70fde7a9f20d2f82b502dfc986",
+        "start": 11658
+      },
+      {
+        "bytes": 1029,
+        "end": 14399,
+        "name": "write_word",
+        "sha256": "6e09a8be30240f8902a8b9a1ce7f604247e3810a4f93f325bce4d98a8f8dc14d",
+        "start": 13370
+      }
+    ],
+    "source_bytes": 14399,
+    "source_path": "hia/types_fixed.hepta",
+    "source_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+    "source_sha256": "4419e6abbbfa3cd92ffa19e70fde4d64cedc935d965220f9f0d0f2d36adc35f8"
+  },
+  "schema": "codex.hia.ndu-recursive-buffer-contract.v1",
+  "source_bytes": 15943,
+  "source_sha256": "34b158a890276972a1479af7d060ff2e14705cabcb81a9ddc19bf4d42e1d21b7",
+  "symbol": "codex_hia_ndu_recursive",
+  "typed_error_mapping": "Existing public validation order and error variants remain before numeric admission. Any invocation, framing, unknown status, noncanonical counts, out-of-bounds value or mismatched terminal yields RecursiveUtilityError::Arithmetic, as the previous feature path mapped multiply errors. No Rust numerical fallback or partial receipt is published.",
+  "workspace": {
+    "first_24_bytes": "Reused types_fixed multiply scratch: schema, arithmetic tag, result bits.",
+    "maximum_used_bytes": 4128,
+    "minimum_formula": "24 + 8 * (n + 1)",
+    "minimum_used_bytes": 40,
+    "tail": "Unchanged beyond the required prefix. Original caller owns this ephemeral scratch; it is never a persistent state or authority.",
+    "values_bytes_formula": "8 * (n + 1)",
+    "values_offset": 24
+  }
+}

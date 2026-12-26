@@ -1,0 +1,253 @@
+//! Frozen original request oracle. No hia-native feature or live Intuition link.
+include!("original_core.rs.txt");
+
+use original::*;
+use std::io::{self, BufRead};
+
+const HEADER: usize = 768;
+const ROW: usize = 216;
+const REPLY_OVERHEAD: usize = 80;
+const LABELS: [&str; 17] = [
+    "objective", "objective class", "state", "policy", "completeness receipt",
+    "generator", "grammar", "hard filter", "truncation", "candidate set",
+    "candidate order", "calibration artifact", "calibration subgroup audit",
+    "ood artifact", "ood detector", "ood support", "candidate support",
+];
+
+fn word(bytes: &[u8], index: usize) -> u64 {
+    u64::from_le_bytes(bytes[index * 8..index * 8 + 8].try_into()
+        .unwrap_or_else(|_| panic!("oracle fixed word")))
+}
+
+fn put(bytes: &mut [u8], index: usize, value: u64) {
+    bytes[index * 8..index * 8 + 8].copy_from_slice(&value.to_le_bytes());
+}
+
+fn dummy_candidate() -> CalibratedActionCandidateV1 {
+    CalibratedActionCandidateV1 {
+        candidate_id: StableId::new("count-only").unwrap_or_else(|e| panic!("{e}")),
+        legal: false,
+        hard_veto: false,
+        utility: FixedQ32::ZERO,
+        calibrated_confidence: ProbabilityQ32::ZERO,
+        ood_score: ProbabilityQ32::ZERO,
+        assignment_probability: ProbabilityQ32::ZERO,
+        support_digest: Digest32::ZERO,
+    }
+}
+
+fn request(source: &[u8]) -> CalibratedDecisionRequestV1 {
+    assert!(source.len() >= HEADER);
+    assert_eq!(word(source, 0), 1);
+    let declared = word(source, 1);
+    let rows = if (1..=128).contains(&declared) {
+        usize::try_from(declared).unwrap_or_else(|_| panic!("bounded count"))
+    } else {
+        0
+    };
+    assert_eq!(source.len(), HEADER + ROW * rows);
+    assert_eq!(word(source, 15), 0);
+    assert_eq!(&source[736..768], &[0; 32]);
+    for index in [2, 5, 6, 10, 14] {
+        assert!(word(source, index) <= u64::from(u32::MAX));
+    }
+    let mut digests = Vec::new();
+    for raw in source[128..736].chunks_exact(32) {
+        digests.push(Digest32::from_array(raw.try_into()
+            .unwrap_or_else(|_| panic!("oracle digest width"))));
+    }
+    assert_eq!(digests.len(), 19);
+    let mut candidates = Vec::new();
+    for row in source[HEADER..].chunks_exact(ROW) {
+        let id_len = usize::try_from(word(row, 0))
+            .unwrap_or_else(|_| panic!("oracle ID width"));
+        assert!((1..=128).contains(&id_len));
+        assert!(word(row, 1) <= 1 && word(row, 2) <= 1);
+        assert!(row[88 + id_len..].iter().all(|byte| *byte == 0));
+        let id = std::str::from_utf8(&row[88..88 + id_len])
+            .unwrap_or_else(|e| panic!("{e}"));
+        candidates.push(CalibratedActionCandidateV1 {
+            candidate_id: StableId::new(id).unwrap_or_else(|e| panic!("{e}")),
+            legal: word(row, 1) == 1,
+            hard_veto: word(row, 2) == 1,
+            utility: FixedQ32::from_raw(word(row, 3) as i64),
+            calibrated_confidence: ProbabilityQ32::from_raw(word(row, 4))
+                .unwrap_or_else(|e| panic!("{e}")),
+            ood_score: ProbabilityQ32::from_raw(word(row, 5))
+                .unwrap_or_else(|e| panic!("{e}")),
+            assignment_probability: ProbabilityQ32::from_raw(word(row, 6))
+                .unwrap_or_else(|e| panic!("{e}")),
+            support_digest: Digest32::from_array(row[56..88].try_into()
+                .unwrap_or_else(|_| panic!("oracle support digest"))),
+        });
+    }
+    if rows == 0 {
+        // Full request cases use real Vecs of length 0 or 129. Extremely large
+        // raw counts use the explicitly separate original-count-helper mode.
+        assert!(declared == 0 || declared == 129);
+        candidates.resize_with(declared as usize, dummy_candidate);
+    }
+    CalibratedDecisionRequestV1 {
+        decision_id: StableId::new("oracle.request").unwrap_or_else(|e| panic!("{e}")),
+        objective_digest: digests[0],
+        objective_class_digest: digests[1],
+        state_digest: digests[2],
+        policy_digest: digests[3],
+        policy_generation: word(source, 3),
+        sequence: word(source, 4),
+        minimum_confidence: ProbabilityQ32::ZERO,
+        maximum_ece_ppm: word(source, 5) as u32,
+        maximum_ood_false_acceptance_ppm: word(source, 6) as u32,
+        risk_class: RiskClass::Low,
+        completeness: CandidateSetCompletenessBindingV1 {
+            receipt_digest: digests[4],
+            generator_digest: digests[5],
+            grammar_digest: digests[6],
+            hard_filter_digest: digests[7],
+            truncation_digest: digests[8],
+            candidate_set_digest: digests[9],
+            canonical_order_digest: digests[10],
+            candidate_count: word(source, 2) as u32,
+            omitted_count_bound: 0,
+        },
+        calibration: CalibrationArtifactV1 {
+            artifact_digest: digests[11],
+            policy_digest: digests[16],
+            objective_class_digest: digests[18],
+            generation: word(source, 7),
+            valid_from_sequence: word(source, 8),
+            expires_after_sequence: word(source, 9),
+            measured_ece_ppm: word(source, 10) as u32,
+            subgroup_audit_digest: digests[12],
+        },
+        ood: OodArtifactV1 {
+            artifact_digest: digests[13],
+            policy_digest: digests[17],
+            detector_digest: digests[14],
+            support_digest: digests[15],
+            generation: word(source, 11),
+            valid_from_sequence: word(source, 12),
+            expires_after_sequence: word(source, 13),
+            maximum_in_domain_score: ProbabilityQ32::ONE,
+            measured_false_acceptance_ppm: word(source, 14) as u32,
+        },
+        assignment: AssignmentModeV1::Deterministic,
+        candidates,
+    }
+}
+
+fn result_words(result: Result<(), CalibratedError>) -> [u64; 2] {
+    let status = match result {
+        Ok(()) => 0,
+        Err(CalibratedError::CandidateCountOutOfRange) => 1,
+        Err(CalibratedError::EmptyDigest(label)) => {
+            let index = LABELS.iter().position(|expected| *expected == label)
+                .unwrap_or_else(|| panic!("unexpected original digest label: {label}"));
+            return [2, index as u64];
+        }
+        Err(CalibratedError::CandidateSetMismatch) => 3,
+        Err(CalibratedError::CandidateOrderDigestMismatch) => 4,
+        Err(CalibratedError::CandidateCountMismatch) => 5,
+        Err(CalibratedError::ArtifactPolicyMismatch) => 6,
+        Err(CalibratedError::ArtifactObjectiveMismatch) => 7,
+        Err(CalibratedError::ArtifactGenerationMismatch) => 8,
+        Err(CalibratedError::ArtifactWindowInvalid) => 9,
+        Err(CalibratedError::ArtifactExpired) => 10,
+        Err(CalibratedError::CalibrationQualityInsufficient) => 11,
+        Err(CalibratedError::OodQualityInsufficient) => 12,
+        Err(CalibratedError::NonCanonicalCandidateOrder) => 13,
+        Err(error) => panic!("unexpected original request result: {error:?}"),
+    };
+    [status, u64::MAX]
+}
+
+fn reply(source: &[u8], result: Result<(), CalibratedError>) -> Vec<u8> {
+    let [status, detail] = result_words(result);
+    let mut output = vec![0; source.len() + REPLY_OVERHEAD];
+    for (index, value) in [1, word(source, 1), status, detail, source.len() as u64]
+        .into_iter().enumerate()
+    {
+        put(&mut output, index, value);
+    }
+    output[64..64 + source.len()].copy_from_slice(source);
+    output
+}
+
+fn validate(source: &[u8], ignored_fields_variant: bool) -> Vec<u8> {
+    let mut value = request(source);
+    if ignored_fields_variant {
+        value.decision_id = StableId::new("Z".repeat(128))
+            .unwrap_or_else(|e| panic!("{e}"));
+        value.minimum_confidence = ProbabilityQ32::ONE;
+        value.risk_class = RiskClass::High;
+        value.completeness.omitted_count_bound = u32::MAX;
+        value.ood.maximum_in_domain_score = ProbabilityQ32::ZERO;
+        value.assignment = AssignmentModeV1::CounterBased {
+            random_stream_digest: Digest32::ZERO,
+            draw: ProbabilityQ32::ONE,
+            abstain_probability: ProbabilityQ32::ONE,
+        };
+    }
+    reply(source, original_result(&value))
+}
+
+fn bind(source: &[u8]) -> Vec<u8> {
+    let value = request(source);
+    let set = canonical_candidate_set_digest_v1(&value.candidates)
+        .unwrap_or_else(|e| panic!("{e}"));
+    let order = canonical_candidate_order_digest_v1(&value.candidates)
+        .unwrap_or_else(|e| panic!("{e}"));
+    let mut output = source.to_vec();
+    output[128 + 9 * 32..128 + 10 * 32].copy_from_slice(set.as_array());
+    output[128 + 10 * 32..128 + 11 * 32].copy_from_slice(order.as_array());
+    output
+}
+
+fn decode_hex(text: &str) -> Vec<u8> {
+    assert_eq!(text.len() % 2, 0);
+    text.as_bytes().chunks_exact(2).map(|pair| {
+        fn nibble(value: u8) -> u8 {
+            match value {
+                b'0'..=b'9' => value - b'0',
+                b'a'..=b'f' => value - b'a' + 10,
+                _ => panic!("oracle accepts lowercase hexadecimal"),
+            }
+        }
+        (nibble(pair[0]) << 4) | nibble(pair[1])
+    }).collect()
+}
+
+fn encode_hex(bytes: &[u8]) -> String {
+    use std::fmt::Write as _;
+    let mut output = String::with_capacity(bytes.len() * 2);
+    for byte in bytes {
+        write!(&mut output, "{byte:02x}").unwrap_or_else(|e| panic!("{e}"));
+    }
+    output
+}
+
+fn main() {
+    for line in io::stdin().lock().lines() {
+        let line = line.unwrap_or_else(|e| panic!("{e}"));
+        let mut pieces = line.split_whitespace();
+        let mode = pieces.next().unwrap_or_else(|| panic!("oracle mode missing"));
+        let argument = pieces.next().unwrap_or_else(|| panic!("oracle argument missing"));
+        assert!(pieces.next().is_none());
+        if mode == "count-helper" {
+            let raw = argument.parse::<u64>().unwrap_or_else(|e| panic!("{e}"));
+            let count = usize::try_from(raw)
+                .unwrap_or_else(|_| panic!("raw count is outside this original host usize"));
+            let [status, detail] = result_words(original_count_result(count));
+            println!("{status} {detail}");
+            continue;
+        }
+        let source = decode_hex(argument);
+        let output = match mode {
+            "bind" => bind(&source),
+            "validate" => validate(&source, false),
+            "validate-ignored" => validate(&source, true),
+            _ => panic!("unknown frozen request oracle mode"),
+        };
+        println!("{}", encode_hex(&output));
+    }
+}

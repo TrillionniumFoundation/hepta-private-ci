@@ -15,10 +15,17 @@ import re
 import tomllib
 
 
-def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
+def inspect_workspace(workspace: Path) -> tuple[int, list[str], dict[Path, str]]:
+    """Validate the local graph and identify packages owned by this workspace.
+
+    The mapping includes reachable automatic members, but excludes independent
+    workspaces and excluded path dependencies. It is not dependency resolution
+    or an ownership assignment to any Hepta product module.
+    """
     workspace = workspace.resolve()
     errors: list[str] = []
     manifests: dict[Path, dict | None] = {}
+    members: dict[Path, str] = {}
 
     def load(path: Path) -> dict | None:
         path = path.resolve()
@@ -35,10 +42,10 @@ def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
 
     document = load(workspace / "Cargo.toml")
     if document is None:
-        return 0, errors
+        return 0, errors, members
     settings = document.get("workspace")
     if not isinstance(settings, dict):
-        return 0, [f"{workspace}: missing [workspace]"]
+        return 0, [f"{workspace}: missing [workspace]"], members
 
     def owner_settings(path: Path, manifest: dict) -> tuple[Path, dict]:
         # A reachable path dependency may own a different workspace. Never
@@ -89,6 +96,9 @@ def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
         )
     if "package" in document:
         queue.append(workspace / "Cargo.toml")
+    declared_members = {path.resolve() for path in queue}
+    member_candidates: dict[Path, str] = {}
+    member_edges: dict[Path, list[Path]] = {}
     seen: set[Path] = set()
     package_paths: dict[tuple[Path, str], Path] = {}
     package_names: dict[Path, str] = {}
@@ -135,7 +145,14 @@ def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
             package_paths[owner, name] = path
         if isinstance(name, str):
             package_names[path] = name
+            if (
+                name
+                and owner == workspace
+                and (path.parent == workspace or path.parent not in excluded)
+            ):
+                member_candidates[path] = name
         runtime_edges[path] = []
+        member_edges[path] = []
         uses_sqlx = False
         edition = package.get("edition", "2015")
         if isinstance(edition, dict):
@@ -219,6 +236,8 @@ def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
                                 )
                                 errors.append(f"{path}: {message}")
                             queue.append(target)
+                        if not patched:
+                            member_edges[path].append(target)
                     if kind != "dev-dependencies":
                         runtime_edges[path].append((kind, expected, target))
         if uses_sqlx:
@@ -241,6 +260,20 @@ def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
                     )
                 else:
                     versions[key] = migration.name
+    # Cargo includes declared members and their direct path-dependency closure.
+    # Registry patches are still checked above, but neither a patch nor its
+    # dependencies becomes a member merely by sharing the root directory.
+    pending_members = deque(sorted(declared_members))
+    visited_members: set[Path] = set()
+    while pending_members:
+        path = pending_members.popleft()
+        if path in visited_members:
+            continue
+        visited_members.add(path)
+        if path not in member_candidates:
+            continue
+        members[path.parent] = member_candidates[path]
+        pending_members.extend(member_edges.get(path, []))
     # Trace actual package paths, not names: independent workspaces may carry
     # two versions of the same execution boundary. Test-only edges stay local.
     shared_contracts = {
@@ -273,7 +306,13 @@ def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
                     )
                 elif target is not None:
                     pending.append((target, next_route))
-    return len(seen), sorted(set(errors))
+    return len(seen), sorted(set(errors)), members
+
+
+def verify_workspace(workspace: Path) -> tuple[int, list[str]]:
+    """Return the existing structural preflight count and errors."""
+    count, errors, _ = inspect_workspace(workspace)
+    return count, errors
 
 
 def main() -> int:

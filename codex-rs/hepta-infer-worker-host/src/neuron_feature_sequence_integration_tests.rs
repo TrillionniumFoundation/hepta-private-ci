@@ -214,10 +214,10 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
         drop(control);
         drop(authority);
         let authority = fixture.authority();
-        let mut worker = fixture.worker(&authority);
-        let mut control = fixture.control();
+        let (mut worker, metrics_file) = fixture.worker_and_metrics(&authority);
         let before = fs::read(fixture.root.path().join("control")).expect("control bytes");
-        let metric_before = fs::read(fixture.root.path().join("metrics")).expect("metrics bytes");
+        let metric_before = metrics_bytes(&metrics_file);
+        let mut control = fixture.control();
         assert_eq!(
             recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("joint readback"),
             Some(receipt)
@@ -227,13 +227,11 @@ fn existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensit
             Err(NeuronFeatureControlErrorV2::ReconcileOnly)
         );
         assert_eq!(backend.calls, 1);
+        drop(control);
         assert_eq!(
             fs::read(fixture.root.path().join("control")).expect("control bytes"),
             before
         );
-        assert_eq!(
-            fs::read(fixture.root.path().join("metrics")).expect("metrics bytes"),
-            metric_before
-        );
+        assert_eq!(metrics_bytes(&metrics_file), metric_before);
     }
 }

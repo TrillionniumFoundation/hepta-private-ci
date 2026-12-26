@@ -29,10 +29,20 @@ Plane `presentation`, kind `native`, state model `ephemeral` and architecture ro
 Declared exclusive target roots:
 
 - `apps/hepta-native`
+- `codex-rs/ansi-escape`
+- `codex-rs/cloud-tasks-mock-client`
+- `codex-rs/utils/elapsed`
+- `codex-rs/utils/fuzzy-match`
+- `codex-rs/utils/sleep-inhibitor`
 
 Existing declared roots at this exact source snapshot:
 
 - `apps/hepta-native`
+- `codex-rs/ansi-escape`
+- `codex-rs/cloud-tasks-mock-client`
+- `codex-rs/utils/elapsed`
+- `codex-rs/utils/fuzzy-match`
+- `codex-rs/utils/sleep-inhibitor`
 
 Non-authoritative implementation evidence roots:
 
@@ -47,6 +57,20 @@ None.
 ### Native source and scope
 
 The registered primary source is [apps/hepta-native/src/native.js](../../../apps/hepta-native/src/native.js); observed identifiers include `buildNativeIntent`, `observeNativeOutcome`. This is a source navigation binding, not proof that every target operation or production consumer exists. Read the [current native implementation](../../../qualification/module-execution-dossiers/detail/ui.native.md#8-current-native-implementation) alongside the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/ui.native.md) for the implemented subset and remaining product work.
+
+### Shared library source maintenance and migration scope
+
+These exact roots are maintenance assignments in the existing registry. They do not change durable write domains, effect owners, production composition, default policy or historical qualification. The separate `HIA-DELIVERY-*` work packages remain planned, with `sourceMutationAllowed=false` and no allowed source-write paths. Co-owners coordinate compatibility and eventual qualification; registration does not authorize an implementation change or certify a HIA replacement.
+
+| Exact package root | Existing responsibility | Preserved boundary and remaining work |
+|---|---|---|
+| `codex-rs/ansi-escape` | Terminal ANSI conversion and text presentation helpers. | Maintain UI output compatibility with runtime co-review; no authority, execution or persistent owner is added. |
+| `codex-rs/cloud-tasks-mock-client` | CloudBackend simulation used by cloud-task tests and explicit debug-assertions mock mode in the real cloud UI entry. | Mock apply returns simulated success and does not prove real file or backend effects. Retain the existing debug-only selection guard, mock semantics and caller environment boundaries. |
+| `codex-rs/utils/elapsed` | Elapsed-duration presentation shared by existing UI/runtime consumers. | Preserve display rounding and unit behavior; this is not a source of time, deadline or scheduling authority. |
+| `codex-rs/utils/fuzzy-match` | Existing user-facing fuzzy matching and ranking utility. | Preserve exact ranking, tie ordering and real consumers; ownership does not certify the optional HIA path or alter learning/retrieval algorithms. |
+| `codex-rs/utils/sleep-inhibitor` | TUI active-turn OS sleep-prevention acquire/release lifecycle. | Runtime co-review preserves caller turn state and enablement; keep Linux helper process, macOS IOKit and Windows power-request behavior, and explicit unsupported-target no-op. |
+
+The original shell operations and `apps/hepta-native` receipts retain their original scope. Added Rust presentation helpers do not establish a selected native application, accessibility qualification or HIA completion. Aggregate implementation-map completeness remains false until these roots have their own operation and consumer evidence.
 
 ## 3. Boundary, responsibilities and non-goals
 

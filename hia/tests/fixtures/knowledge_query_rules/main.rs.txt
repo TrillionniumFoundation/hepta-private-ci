@@ -1,0 +1,17 @@
+use std::io::{self, Read, Write};
+fn main() {
+    assert_eq!(usize::BITS, 64, "full-width original scalar oracle requires a 64-bit host");
+    let mut input = Vec::new();
+    io::stdin().lock().read_to_end(&mut input).unwrap();
+    assert_eq!(input.len() % 128, 0);
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    for request in input.chunks_exact(128) {
+        let mut words = [0; 16];
+        for (slot, bytes) in words.iter_mut().zip(request.chunks_exact(8)) {
+            *slot = u64::from_le_bytes(bytes.try_into().unwrap());
+        }
+        for word in original::evaluate(words) {
+            output.write_all(&word.to_le_bytes()).unwrap();
+        }
+    }
+}

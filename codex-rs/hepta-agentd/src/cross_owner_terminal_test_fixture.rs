@@ -5,6 +5,7 @@ use super::super::CrossOwnerTerminalReuseBindingV1;
 use super::super::CrossOwnerTerminalReuseRequestV1;
 use super::super::SignedCrossOwnerTerminalReuseV1;
 use super::super::cross_owner_terminal_reuse_payload_v1;
+use super::TestResult;
 use super::evaluation;
 use super::owners::Signing;
 use super::owners::digest;
@@ -122,7 +123,7 @@ fn populate(
 }
 
 impl Fixture {
-    pub async fn new() -> Self {
+    pub async fn new() -> TestResult<Self> {
         let temp_root = std::env::temp_dir()
             .canonicalize()
             .expect("canonical temporary root");
@@ -349,7 +350,7 @@ impl Fixture {
             .with_writer(|writer| writer.snapshot().expect("B snapshot"))
             .expect("B owner");
         let (qualification, selection) =
-            evaluation::qualify(root.path(), &candidate, &dataset_b, &snapshot_b, &sign_b);
+            evaluation::qualify(root.path(), &candidate, &dataset_b, &snapshot_b, &sign_b)?;
         let policy =
             CrossOwnerTerminalRecipientPolicyV1::new(consumer_b, id("selector"), Arc::clone(&b));
         let final_use_binding = FinalUseBinding {
@@ -391,7 +392,7 @@ impl Fixture {
             selection,
             relation,
         };
-        Self {
+        Ok(Self {
             root,
             source,
             access,
@@ -408,7 +409,7 @@ impl Fixture {
             request,
             publication,
             ledger_bytes_before,
-        }
+        })
     }
 
     /// Consume the fixture only after every preview/prepared object is dropped.

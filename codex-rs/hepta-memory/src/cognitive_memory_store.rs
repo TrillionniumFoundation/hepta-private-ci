@@ -11,6 +11,7 @@ use crate::cognitive_intelligence_writer::LEGACY_ZERO_FACT_CONTRACT;
 use crate::cognitive_model::CognitiveAccess;
 use crate::cognitive_model::CognitiveScope;
 use crate::cognitive_model::KgFactSetDraft;
+#[cfg(not(feature = "hia-native"))]
 use crate::cognitive_model::MAX_MEMORY_BYTES;
 use crate::cognitive_model::MemoryDraft;
 use crate::cognitive_model::MemoryLifecycleState;
@@ -80,18 +81,17 @@ impl CognitiveStore {
         access: &CognitiveAccess,
         draft: &MemoryDraft,
     ) -> Result<MemoryRevisionRecord, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let record = self
-            .create_memory_revision_tx(&mut transaction, access, draft)
-            .await?;
-        self.publish_legacy_zero_fact_projection_tx(&mut transaction, &record)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(record)
+        let mut transaction = self.begin_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let record = self
+                .create_memory_revision_tx(transaction.transaction(), access, draft)
+                .await?;
+            self.publish_legacy_zero_fact_projection_tx(transaction.transaction(), &record)
+                .await?;
+            Ok(record)
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     pub(crate) async fn create_memory_revision_tx(
@@ -144,24 +144,23 @@ impl CognitiveStore {
         expected_revision: u64,
         draft: &MemoryRevisionDraft,
     ) -> Result<MemoryRevisionRecord, CognitiveStoreError> {
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
-        let record = self
-            .revise_memory_revision_tx(
-                &mut transaction,
-                access,
-                memory_id,
-                expected_revision,
-                draft,
-            )
-            .await?;
-        self.publish_legacy_zero_fact_projection_tx(&mut transaction, &record)
-            .await?;
-        transaction.commit().await.map_err(unavailable)?;
-        Ok(record)
+        let mut transaction = self.begin_write_transaction().await?;
+        let result: Result<_, CognitiveStoreError> = async {
+            let record = self
+                .revise_memory_revision_tx(
+                    transaction.transaction(),
+                    access,
+                    memory_id,
+                    expected_revision,
+                    draft,
+                )
+                .await?;
+            self.publish_legacy_zero_fact_projection_tx(transaction.transaction(), &record)
+                .await?;
+            Ok(record)
+        }
+        .await;
+        transaction.finish(result).await
     }
 
     pub(crate) async fn revise_memory_revision_tx(
@@ -188,26 +187,39 @@ impl CognitiveStore {
         let current_scope = decode_scope(&row)?;
         let current_lifecycle: String = row.try_get("lifecycle").map_err(unavailable)?;
         self.authorize(access, &current_scope)?;
-        if &current_scope != draft.scope_ref() {
-            return Err(CognitiveStoreError::AccessDenied(
-                "memory scope cannot change across revisions".to_string(),
-            ));
-        }
-        let expected_revision = i64::try_from(expected_revision)
-            .map_err(|_| CognitiveStoreError::Invalid("revision exceeds i64".to_string()))?;
-        if current_revision != expected_revision {
-            return Err(CognitiveStoreError::Conflict(format!(
-                "expected memory revision {expected_revision}, found {current_revision}"
-            )));
-        }
-        if current_lifecycle == "tombstoned" && draft.lifecycle == MemoryLifecycleState::Active {
-            return Err(CognitiveStoreError::Conflict(
-                "a tombstoned memory cannot be resurrected by correction".to_string(),
-            ));
-        }
-        let next_revision = current_revision
-            .checked_add(1)
-            .ok_or_else(|| CognitiveStoreError::Corrupt("memory revision overflow".to_string()))?;
+        #[cfg(feature = "hia-native")]
+        let next_revision = crate::cognitive_revision_native::next_revision(
+            current_revision,
+            expected_revision,
+            &current_scope,
+            &current_lifecycle,
+            draft,
+        )?;
+        #[cfg(not(feature = "hia-native"))]
+        let next_revision = {
+            if &current_scope != draft.scope_ref() {
+                return Err(CognitiveStoreError::AccessDenied(
+                    "memory scope cannot change across revisions".to_string(),
+                ));
+            }
+            let expected_revision = i64::try_from(expected_revision)
+                .map_err(|_| CognitiveStoreError::Invalid("revision exceeds i64".to_string()))?;
+            if current_revision != expected_revision {
+                return Err(CognitiveStoreError::Conflict(format!(
+                    "expected memory revision {expected_revision}, found {current_revision}"
+                )));
+            }
+            if current_lifecycle == "tombstoned" && draft.lifecycle == MemoryLifecycleState::Active
+            {
+                return Err(CognitiveStoreError::Conflict(
+                    "a tombstoned memory cannot be resurrected by correction".to_string(),
+                ));
+            }
+
+            current_revision.checked_add(1).ok_or_else(|| {
+                CognitiveStoreError::Corrupt("memory revision overflow".to_string())
+            })?
+        };
         insert_revision(
             transaction,
             &self.owner_agent_id,
@@ -292,6 +304,7 @@ impl CognitiveStore {
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 impl MemoryRevisionDraft {
     fn scope_ref(&self) -> &CognitiveScope {
         &self.scope
@@ -404,6 +417,14 @@ async fn verify_citations(
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+pub(crate) fn validate_revision_draft(
+    draft: &MemoryRevisionDraft,
+) -> Result<(), CognitiveStoreError> {
+    crate::cognitive_revision_native::validate_revision_draft(draft)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn validate_revision_draft(
     draft: &MemoryRevisionDraft,
 ) -> Result<(), CognitiveStoreError> {

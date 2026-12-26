@@ -8,6 +8,9 @@ use serde::Deserialize;
 use serde::Serialize;
 use thiserror::Error;
 
+#[path = "restart_calculation.rs"]
+mod calculation;
+
 pub const RESTART_BUDGET_SCHEMA_VERSION: u32 = 1;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -55,39 +58,24 @@ pub fn claim_restart(
         pending: false,
         next_eligible_unix_ms: now_ms,
     });
-    if state.schema_version != RESTART_BUDGET_SCHEMA_VERSION
-        || state.window_started_unix_ms == 0
-        || state.attempts > maximum_attempts
-    {
-        return Err(RestartBudgetError::Invalid(
-            "restart budget state is outside configured bounds".to_string(),
-        ));
+    match calculation::claim_plan(&state, maximum_attempts, now_ms, window_ms)? {
+        calculation::ClaimPlan::Replay {
+            attempt,
+            remaining_ms,
+        } => {
+            return Ok(RestartClaim {
+                attempt,
+                backoff: Duration::from_millis(remaining_ms),
+            });
+        }
+        calculation::ClaimPlan::Start {
+            attempt,
+            window_started,
+        } => {
+            state.attempts = attempt;
+            state.window_started_unix_ms = window_started;
+        }
     }
-    if now_ms < state.window_started_unix_ms {
-        return Err(RestartBudgetError::Invalid(
-            "clock rollback cannot replenish restart budget".to_string(),
-        ));
-    }
-    if now_ms.saturating_sub(state.window_started_unix_ms) >= window_ms {
-        state.window_started_unix_ms = now_ms;
-        state.attempts = 0;
-        state.pending = false;
-        state.next_eligible_unix_ms = now_ms;
-    }
-    if state.pending {
-        // Exact replay of a pending restart does not consume another attempt.
-        return Ok(RestartClaim {
-            attempt: state.attempts,
-            backoff: Duration::from_millis(state.next_eligible_unix_ms.saturating_sub(now_ms)),
-        });
-    }
-    if state.attempts >= maximum_attempts {
-        return Err(RestartBudgetError::Exhausted);
-    }
-    state.attempts = state
-        .attempts
-        .checked_add(1)
-        .ok_or_else(|| RestartBudgetError::Invalid("restart attempts overflow".to_string()))?;
     state.pending = true;
     let backoff = backoff_for(state.attempts, base_backoff)?;
     let backoff_ms = u64::try_from(backoff.as_millis())
@@ -169,7 +157,13 @@ pub(crate) fn recover_restart_budget(
     }))
 }
 
-fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
+#[cfg(feature = "hia-native")]
+pub(crate) fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
+    calculation::backoff(attempt, base)
+}
+
+#[cfg(not(feature = "hia-native"))]
+pub(crate) fn backoff_for(attempt: u32, base: Duration) -> Result<Duration, RestartBudgetError> {
     if attempt == 0 {
         return Ok(Duration::ZERO);
     }
@@ -244,3 +238,7 @@ mod tests {
 #[cfg(test)]
 #[path = "restart_budget_recovery_tests.rs"]
 mod recovery_tests;
+
+#[cfg(test)]
+#[path = "restart_budget_calculation_tests.rs"]
+mod calculation_tests;

@@ -12,6 +12,8 @@ pub use private_state_windows::create_private_state_child;
 #[cfg(windows)]
 pub use private_state_windows::create_private_state_directory;
 #[cfg(windows)]
+pub use private_state_windows::discard_owned_private_state_child;
+#[cfg(windows)]
 pub use private_state_windows::open_existing_private_state_directory;
 #[cfg(windows)]
 pub use private_state_windows::open_private_state_child;
@@ -19,6 +21,10 @@ pub use private_state_windows::open_private_state_child;
 pub use private_state_windows::open_private_state_directory;
 #[cfg(windows)]
 pub use private_state_windows::private_state_child_exists;
+#[cfg(windows)]
+pub use private_state_windows::private_state_handle_identity;
+#[cfg(windows)]
+pub use private_state_windows::replace_owned_private_state_child;
 #[cfg(windows)]
 pub use private_state_windows::replace_private_state_child;
 #[cfg(windows)]

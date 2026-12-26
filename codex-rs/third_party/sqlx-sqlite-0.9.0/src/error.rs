@@ -31,6 +31,24 @@ pub struct SqliteError {
 }
 
 impl SqliteError {
+    /// Rebuild the original error type from an already owned error-point snapshot.
+    ///
+    /// Transitional effect adapters must capture both values from the same
+    /// connection before another SQLite call changes its error storage. This
+    /// function performs no SQLite call and grants no connection authority.
+    /// It uses the same zero-code predicate and lossy conversion as `try_new`.
+    #[doc(hidden)]
+    pub fn from_external_error_snapshot(code: c_int, message_bytes: &[u8]) -> Option<Self> {
+        if code == 0 {
+            return None;
+        }
+        let message = String::from_utf8_lossy(message_bytes).into_owned();
+        Some(Self {
+            code,
+            message: message.into(),
+        })
+    }
+
     pub(crate) unsafe fn new(handle: *mut sqlite3) -> Self {
         Self::try_new(handle).expect("There should be an error")
     }
@@ -146,3 +164,7 @@ impl DatabaseError for SqliteError {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "error_snapshot_tests.rs"]
+mod error_snapshot_tests;

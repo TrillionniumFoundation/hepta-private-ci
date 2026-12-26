@@ -41,6 +41,7 @@ jobs:
       - name: Verify source and emit receipts
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          CODEX_REPO_ROOT: ${{ github.workspace }}
         shell: bash
         run: |
           set -euo pipefail

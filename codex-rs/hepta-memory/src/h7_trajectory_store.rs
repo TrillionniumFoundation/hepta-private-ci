@@ -427,118 +427,111 @@ pub async fn append_h7_trajectory_event_bound(
     }
     binding.verify_current(lease, executor).await?;
     let store = executor.store();
-    let mut transaction = store
-        .pool
-        .begin_with("BEGIN IMMEDIATE")
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    let current = lease
-        .verify_current_in_transaction(&mut transaction)
-        .await
-        .map_err(|error| H7TrajectoryStoreError::Lease(error.to_string()))?;
-    verify_current_binding(binding, lease, executor, &current)?;
-    let existing = load_trajectory_rows(&mut transaction, store, &record.trajectory_id).await?;
-    let binding_tuple = binding_tuple(binding);
-    if existing
-        .iter()
-        .any(|row| row.binding_tuple() != binding_tuple)
-    {
-        return Err(corrupt(
-            "trajectory binding does not match the current lifecycle binding",
-        ));
-    }
-    let payload_json = record.payload_json()?;
-    if payload_json.len() > MAX_PAYLOAD_BYTES || payload_json.as_bytes().contains(&0) {
-        return Err(invalid("trajectory payload exceeds the bounded size"));
-    }
-    let payload_sha256 = Sha256Digest::for_bytes(payload_json.as_bytes());
-    if let Some(previous) = existing.last()
-        && previous.record.event_seq == record.event_seq
-    {
-        let expected = event_digest(
+    let mut transaction = store.begin_write_transaction().await?;
+    let result: Result<_, H7TrajectoryStoreError> = async {
+        let current = lease
+            .verify_current_in_transaction(transaction.transaction())
+            .await
+            .map_err(|error| H7TrajectoryStoreError::Lease(error.to_string()))?;
+        verify_current_binding(binding, lease, executor, &current)?;
+        let existing =
+            load_trajectory_rows(transaction.transaction(), store, &record.trajectory_id).await?;
+        let binding_tuple = binding_tuple(binding);
+        if existing
+            .iter()
+            .any(|row| row.binding_tuple() != binding_tuple)
+        {
+            return Err(corrupt(
+                "trajectory binding does not match the current lifecycle binding",
+            ));
+        }
+        let payload_json = record.payload_json()?;
+        if payload_json.len() > MAX_PAYLOAD_BYTES || payload_json.as_bytes().contains(&0) {
+            return Err(invalid("trajectory payload exceeds the bounded size"));
+        }
+        let payload_sha256 = Sha256Digest::for_bytes(payload_json.as_bytes());
+        if let Some(previous) = existing.last()
+            && previous.record.event_seq == record.event_seq
+        {
+            let expected = event_digest(
+                store.owner_agent_id().as_str(),
+                &record.trajectory_id,
+                record,
+                &payload_sha256,
+                &previous.previous_sha256,
+                &binding_tuple,
+            );
+            if previous.record == *record
+                && previous.payload_sha256 == payload_sha256
+                && previous.event_sha256 == expected
+                && previous.lease_id == binding.lease_id
+                && previous.lease_head_sha256 == binding.lease_head_sha256
+            {
+                return Ok(H7TrajectoryAppend::Replay {
+                    event_seq: record.event_seq,
+                    event_sha256: previous.event_sha256.clone(),
+                });
+            }
+            return Err(H7TrajectoryStoreError::CasConflict(
+                "trajectory event replay changed its payload or binding".to_string(),
+            ));
+        }
+        let expected_seq = existing
+            .last()
+            .map_or(1, |row| row.record.event_seq.saturating_add(1));
+        if record.event_seq != expected_seq {
+            return Err(H7TrajectoryStoreError::CasConflict(format!(
+                "trajectory event sequence is not contiguous (expected {expected_seq}, got {})",
+                record.event_seq
+            )));
+        }
+        if let Some(previous) = existing.last() {
+            if previous.record.terminal {
+                return Err(H7TrajectoryStoreError::CasConflict(
+                    "trajectory is already terminal".to_string(),
+                ));
+            }
+            if record.causal_parent_sha256.as_ref() != Some(&previous.event_sha256)
+                || record.causal_parent_seq != Some(previous.record.event_seq)
+                || previous.record.turn_id != record.turn_id
+            {
+                return Err(H7TrajectoryStoreError::CasConflict(
+                    "trajectory causal parent does not match the durable head".to_string(),
+                ));
+            }
+        }
+        let previous_sha256 = existing
+            .last()
+            .map(|row| row.event_sha256.clone())
+            .unwrap_or_else(genesis_digest);
+        let event_sha256 = event_digest(
             store.owner_agent_id().as_str(),
             &record.trajectory_id,
             record,
             &payload_sha256,
-            &previous.previous_sha256,
+            &previous_sha256,
             &binding_tuple,
         );
-        if previous.record == *record
-            && previous.payload_sha256 == payload_sha256
-            && previous.event_sha256 == expected
-            && previous.lease_id == binding.lease_id
-            && previous.lease_head_sha256 == binding.lease_head_sha256
-        {
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(H7TrajectoryAppend::Replay {
-                event_seq: record.event_seq,
-                event_sha256: previous.event_sha256.clone(),
-            });
-        }
-        return Err(H7TrajectoryStoreError::CasConflict(
-            "trajectory event replay changed its payload or binding".to_string(),
-        ));
+        let recorded_at = now_unix_seconds()?;
+        insert_row(
+            transaction.transaction(),
+            store,
+            record,
+            &binding_tuple,
+            &payload_json,
+            &payload_sha256,
+            &previous_sha256,
+            &event_sha256,
+            recorded_at,
+        )
+        .await?;
+        Ok(H7TrajectoryAppend::Inserted {
+            event_seq: record.event_seq,
+            event_sha256,
+        })
     }
-    let expected_seq = existing
-        .last()
-        .map_or(1, |row| row.record.event_seq.saturating_add(1));
-    if record.event_seq != expected_seq {
-        return Err(H7TrajectoryStoreError::CasConflict(format!(
-            "trajectory event sequence is not contiguous (expected {expected_seq}, got {})",
-            record.event_seq
-        )));
-    }
-    if let Some(previous) = existing.last() {
-        if previous.record.terminal {
-            return Err(H7TrajectoryStoreError::CasConflict(
-                "trajectory is already terminal".to_string(),
-            ));
-        }
-        if record.causal_parent_sha256.as_ref() != Some(&previous.event_sha256)
-            || record.causal_parent_seq != Some(previous.record.event_seq)
-            || previous.record.turn_id != record.turn_id
-        {
-            return Err(H7TrajectoryStoreError::CasConflict(
-                "trajectory causal parent does not match the durable head".to_string(),
-            ));
-        }
-    }
-    let previous_sha256 = existing
-        .last()
-        .map(|row| row.event_sha256.clone())
-        .unwrap_or_else(genesis_digest);
-    let event_sha256 = event_digest(
-        store.owner_agent_id().as_str(),
-        &record.trajectory_id,
-        record,
-        &payload_sha256,
-        &previous_sha256,
-        &binding_tuple,
-    );
-    let recorded_at = now_unix_seconds()?;
-    insert_row(
-        &mut transaction,
-        store,
-        record,
-        &binding_tuple,
-        &payload_json,
-        &payload_sha256,
-        &previous_sha256,
-        &event_sha256,
-        recorded_at,
-    )
-    .await?;
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(H7TrajectoryAppend::Inserted {
-        event_seq: record.event_seq,
-        event_sha256,
-    })
+    .await;
+    transaction.finish(result).await
 }
 
 /// Digest the exact local event/outbox admission receipt that a qualification

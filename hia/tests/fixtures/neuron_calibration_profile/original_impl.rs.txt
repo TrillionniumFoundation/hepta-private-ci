@@ -1,0 +1,27 @@
+impl NeuronCalibrationProfileV1 {
+    fn validate(&self, generation: Generation) -> Result<(), NeuronRuntimeError> {
+        if self.calibration_artifact_digest.is_zero() {
+            return Err(NeuronRuntimeError::EmptyDigest("calibration artifact"));
+        }
+        if self.ood_artifact_digest.is_zero() {
+            return Err(NeuronRuntimeError::EmptyDigest("ood artifact"));
+        }
+        if self.generation != generation
+            || self.valid_from_sequence == 0
+            || self.valid_from_sequence > self.expires_after_sequence
+            || !(1..=MAX_PREDICTION_ERROR_Q24).contains(&self.zero_confidence_error_q24)
+            || !(1..=MAX_PREDICTION_ERROR_Q24).contains(&self.maximum_in_domain_error_q24)
+            || self.minimum_confidence_ppm > PPM as u32
+            || self.maximum_ood_ppm > PPM as u32
+            || self.minimum_active_ppm > self.maximum_active_ppm
+            || self.maximum_active_ppm > PPM as u32
+            || self.maximum_ece_ppm > PPM as u32
+            || self.maximum_false_acceptance_ppm > PPM as u32
+            || self.measured_ece_ppm > self.maximum_ece_ppm
+            || self.measured_false_acceptance_ppm > self.maximum_false_acceptance_ppm
+        {
+            return Err(NeuronRuntimeError::InvalidCalibration);
+        }
+        Ok(())
+    }
+}

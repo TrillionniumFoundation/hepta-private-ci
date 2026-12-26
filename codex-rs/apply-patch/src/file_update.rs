@@ -2,14 +2,26 @@ use codex_exec_server::ExecutorFileSystem;
 use codex_exec_server::FileSystemSandboxContext;
 use codex_exec_server::ReadFileOptions;
 use codex_utils_path_uri::PathUri;
+// BEGIN HIA_NATIVE unified_diff_import
+#[cfg(not(feature = "hia-native"))]
+// END HIA_NATIVE unified_diff_import
 use similar::TextDiff;
 
 use crate::ApplyPatchError;
 use crate::ApplyPatchFileUpdateMode;
 use crate::IoError;
 use crate::UpdateFileChunk;
+// BEGIN HIA_NATIVE file_update_seek_import
+#[cfg(not(feature = "hia-native"))]
+// END HIA_NATIVE file_update_seek_import
 use crate::seek_sequence;
+// BEGIN HIA_NATIVE file_update_replacement_import
+#[cfg(not(feature = "hia-native"))]
+// END HIA_NATIVE file_update_replacement_import
 use crate::text_file::Replacement;
+// BEGIN HIA_NATIVE file_update_source_file_import
+#[cfg(not(feature = "hia-native"))]
+// END HIA_NATIVE file_update_source_file_import
 use crate::text_file::SourceFile;
 
 #[cfg(test)]
@@ -45,6 +57,9 @@ pub(crate) async fn derive_new_contents_from_chunks(
         })?;
 
     let path_text = path.inferred_native_path_string();
+    // BEGIN HIA_NATIVE file_update_legacy_contents
+    #[cfg(not(feature = "hia-native"))]
+    // END HIA_NATIVE file_update_legacy_contents
     let new_contents = match update_file_mode {
         ApplyPatchFileUpdateMode::NormalizeToLf => {
             let mut original_lines = original_contents
@@ -75,6 +90,15 @@ pub(crate) async fn derive_new_contents_from_chunks(
             source_file.into_contents()
         }
     };
+    // BEGIN HIA_NATIVE file_update_native_contents
+    #[cfg(feature = "hia-native")]
+    let new_contents = crate::hia_native_file_update::new_contents(
+        &original_contents,
+        &path_text,
+        chunks,
+        update_file_mode,
+    )?;
+    // END HIA_NATIVE file_update_native_contents
     Ok(AppliedPatch {
         original_contents,
         new_contents,
@@ -84,6 +108,9 @@ pub(crate) async fn derive_new_contents_from_chunks(
 /// Compute a list of replacements needed to transform `original_lines` into the
 /// new lines, given the patch `chunks`. Each replacement is returned as
 /// `(start_index, old_len, new_lines)`.
+// BEGIN HIA_NATIVE file_update_legacy_plan
+#[cfg(not(feature = "hia-native"))]
+// END HIA_NATIVE file_update_legacy_plan
 fn compute_replacements(
     original_lines: &[String],
     path: &str,
@@ -97,13 +124,13 @@ fn compute_replacements(
         // If a chunk has a `change_context`, we use seek_sequence to find it, then
         // adjust our `line_index` to continue from there.
         if let Some(ctx_line) = &chunk.change_context {
-            if let Some(idx) = seek_sequence::seek_sequence(
+            if let Some(idx) = seek_sequence::seek_sequence_checked(
                 original_lines,
                 std::slice::from_ref(ctx_line),
                 line_index,
                 /*eof*/ false,
                 update_file_mode,
-            ) {
+            )? {
                 line_index = idx + 1;
             } else {
                 return Err(ApplyPatchError::ComputeReplacements(format!(
@@ -142,13 +169,13 @@ fn compute_replacements(
         // touching the end‑of‑file can be located reliably.
 
         let mut pattern: &[String] = &chunk.old_lines;
-        let mut found = seek_sequence::seek_sequence(
+        let mut found = seek_sequence::seek_sequence_checked(
             original_lines,
             pattern,
             line_index,
             chunk.is_end_of_file,
             update_file_mode,
-        );
+        )?;
 
         let mut new_slice: &[String] = &chunk.new_lines;
 
@@ -160,13 +187,13 @@ fn compute_replacements(
                 new_slice = &new_slice[..new_slice.len() - 1];
             }
 
-            found = seek_sequence::seek_sequence(
+            found = seek_sequence::seek_sequence_checked(
                 original_lines,
                 pattern,
                 line_index,
                 chunk.is_end_of_file,
                 update_file_mode,
-            );
+            )?;
         }
 
         if let Some(start_idx) = found {
@@ -222,6 +249,9 @@ fn compute_replacements(
 
 /// Apply the `(start_index, old_len, new_lines)` replacements to `original_lines`,
 /// returning the modified file contents as a vector of lines.
+// BEGIN HIA_NATIVE file_update_legacy_apply
+#[cfg(not(feature = "hia-native"))]
+// END HIA_NATIVE file_update_legacy_apply
 fn apply_replacements(mut lines: Vec<String>, replacements: &[Replacement]) -> Vec<String> {
     // We must apply replacements in descending order so that earlier replacements
     // don't shift the positions of later ones.
@@ -325,8 +355,23 @@ async fn unified_diff_from_chunks_with_context_and_mode(
         sandbox,
     )
     .await?;
+    // BEGIN HIA_NATIVE unified_diff_text
+    #[cfg(not(feature = "hia-native"))]
+    // END HIA_NATIVE unified_diff_text
     let text_diff = TextDiff::from_lines(&original_contents, &new_contents);
+    // BEGIN HIA_NATIVE unified_diff_render
+    #[cfg(not(feature = "hia-native"))]
+    // END HIA_NATIVE unified_diff_render
     let unified_diff = text_diff.unified_diff().context_radius(context).to_string();
+    // BEGIN HIA_NATIVE unified_diff_native
+    #[cfg(feature = "hia-native")]
+    let unified_diff = crate::hia_native_unified_diff::unified_diff(
+        &original_contents,
+        &new_contents,
+        context,
+        crate::hia_native_unified_diff_policy::ARITHMETIC_POLICY,
+    );
+    // END HIA_NATIVE unified_diff_native
     Ok(ApplyPatchFileUpdate {
         unified_diff,
         original_content: original_contents,

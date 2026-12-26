@@ -372,6 +372,32 @@ impl MemoryCheckpointCoordinatorV2 {
         Ok(receipt)
     }
 
+    /// Read the verified CURRENT checkpoint without recovering claims or admissions.
+    /// A reserved admission must be completed by an explicit recovery operation.
+    pub async fn read_current_checkpoint(
+        &self,
+        scope_id: &str,
+        purpose_id: &str,
+        now_unix_seconds: u64,
+    ) -> Result<Option<VerifiedCompactionSelectionV2>, CompactionCoordinatorErrorV2> {
+        self.verify_fence(now_unix_seconds).await?;
+        let selection = self
+            .inner
+            .read_current_checkpoint(scope_id, purpose_id, now_unix_seconds)
+            .await?;
+        if let Some(current) = &selection {
+            verify_committed_admission(
+                &self.metadata,
+                self.owner_id(),
+                current,
+                &self.publication_fence(now_unix_seconds),
+            )
+            .await?;
+        }
+        self.verify_fence(now_unix_seconds).await?;
+        Ok(selection)
+    }
+
     pub async fn recover_current_checkpoint(
         &self,
         scope_id: &str,
@@ -990,6 +1016,49 @@ async fn finalize_publication_tx(
     Ok(())
 }
 
+async fn verify_committed_admission(
+    pool: &SqlitePool,
+    owner_id: &str,
+    selection: &VerifiedCompactionSelectionV2,
+    fence: &PublicationFenceV2,
+) -> Result<(), CompactionCoordinatorErrorV2> {
+    let mut connection = pool.acquire().await.map_err(sql_error)?;
+    verify_publication_fence(&mut connection, owner_id, fence).await?;
+    let row = sqlx::query(
+        "SELECT publication_digest, state, root_key_digest, manifest_digest
+         FROM compaction_publication_admissions_v2
+         WHERE owner_id = ? AND checkpoint_digest = ?",
+    )
+    .bind(owner_id)
+    .bind(selection.checkpoint_digest().to_string())
+    .fetch_optional(&mut *connection)
+    .await
+    .map_err(sql_error)?
+    .ok_or_else(|| corrupt("checkpoint has no root-bound publication admission"))?;
+    let stored: Option<String> = row.try_get("publication_digest").map_err(sql_error)?;
+    let state: String = row.try_get("state").map_err(sql_error)?;
+    let root: String = row.try_get("root_key_digest").map_err(sql_error)?;
+    let manifest: String = row.try_get("manifest_digest").map_err(sql_error)?;
+    if state == "reserved" {
+        return Err(fenced(
+            "current checkpoint requires explicit admission recovery",
+        ));
+    }
+    if state != "committed" {
+        return Err(corrupt("unknown publication admission state"));
+    }
+    if stored.as_deref() != Some(selection.publication_digest().to_string().as_str())
+        || root != fence.root_key_digest.to_string()
+        || manifest != selection.publication().registry_digest().to_string()
+    {
+        return Err(corrupt(
+            "committed publication admission differs from the verified checkpoint",
+        ));
+    }
+    verify_publication_fence(&mut connection, owner_id, fence).await?;
+    Ok(())
+}
+
 async fn reconcile_admission(
     pool: &SqlitePool,
     owner_id: &str,
@@ -1173,3 +1242,7 @@ fn corrupt(message: &'static str) -> CompactionCoordinatorErrorV2 {
 #[cfg(test)]
 #[path = "fenced_coordinator_tests.rs"]
 mod concurrency_tests;
+
+#[cfg(test)]
+#[path = "current_checkpoint_read_tests.rs"]
+mod current_read_tests;

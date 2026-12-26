@@ -1,0 +1,375 @@
+hia-asm.v1 hepta.hia.program.v9 codex_tabular_grid_lookup
+fn f0(grid_entry_s:readbuf,grid_entry_o:mutbuf,grid_entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(grid_entry)
+block grid_entry(grid_entry_s:readbuf,grid_entry_o:mutbuf,grid_entry_w:mutbuf)
+  grid_entry_source_bytes:usize = buffer.len(grid_entry_s)
+  grid_entry_output_bytes:usize = buffer.len(grid_entry_o)
+  grid_entry_source_minimum:usize = const() {"value":32}
+  grid_entry_request_minimum:usize = const() {"value":160}
+  grid_entry_source_ok:bool = compare.ge(grid_entry_source_bytes,grid_entry_source_minimum)
+  grid_entry_request_ok:bool = compare.ge(grid_entry_output_bytes,grid_entry_request_minimum)
+  grid_entry_valid_0:bool = bool.and(grid_entry_source_ok,grid_entry_request_ok)
+  branch grid_entry_valid_0 grid_header(grid_entry_s,grid_entry_o) grid_invalid()
+block grid_header(grid_header_s:readbuf,grid_header_o:mutbuf)
+  grid_header_version_at:usize = const() {"value":0}
+  grid_header_version:u64 = buffer.load.u64.le(grid_header_s,grid_header_version_at)
+  grid_header_sensors_at:usize = const() {"value":8}
+  grid_header_sensors:u64 = buffer.load.u64.le(grid_header_s,grid_header_sensors_at)
+  grid_header_actions_at:usize = const() {"value":16}
+  grid_header_actions:u64 = buffer.load.u64.le(grid_header_s,grid_header_actions_at)
+  grid_header_cells_at:usize = const() {"value":24}
+  grid_header_cells:u64 = buffer.load.u64.le(grid_header_s,grid_header_cells_at)
+  grid_header_qversion_at:usize = const() {"value":0}
+  grid_header_qversion:u64 = buffer.load.u64.le(grid_header_o,grid_header_qversion_at)
+  grid_header_n_at:usize = const() {"value":8}
+  grid_header_n:u64 = buffer.load.u64.le(grid_header_o,grid_header_n_at)
+  grid_header_qlength_at:usize = const() {"value":16}
+  grid_header_qlength:u64 = buffer.load.u64.le(grid_header_o,grid_header_qlength_at)
+  grid_header_stop_at:usize = const() {"value":24}
+  grid_header_stop:u64 = buffer.load.u64.le(grid_header_o,grid_header_stop_at)
+  grid_header_one:u64 = const() {"value":1}
+  grid_header_sensor_max:u64 = const() {"value":4096}
+  grid_header_action_max:u64 = const() {"value":128}
+  grid_header_cell_max:u64 = const() {"value":262144}
+  grid_header_window:u64 = const() {"value":512}
+  grid_header_version_ok:bool = compare.eq(grid_header_version,grid_header_one)
+  grid_header_qversion_ok:bool = compare.eq(grid_header_qversion,grid_header_one)
+  grid_header_sensors_nonzero:bool = compare.ge(grid_header_sensors,grid_header_one)
+  grid_header_sensors_bounded:bool = compare.le(grid_header_sensors,grid_header_sensor_max)
+  grid_header_actions_nonzero:bool = compare.ge(grid_header_actions,grid_header_one)
+  grid_header_actions_bounded:bool = compare.le(grid_header_actions,grid_header_action_max)
+  grid_header_qlength_nonzero:bool = compare.ge(grid_header_qlength,grid_header_one)
+  grid_header_qlength_bounded:bool = compare.le(grid_header_qlength,grid_header_action_max)
+  grid_header_cells_ok:bool = compare.le(grid_header_cells,grid_header_cell_max)
+  grid_header_count_ok:bool = compare.le(grid_header_n,grid_header_window)
+  grid_header_stop_ok:bool = compare.le(grid_header_stop,grid_header_one)
+  grid_header_valid_0:bool = bool.and(grid_header_version_ok,grid_header_qversion_ok)
+  grid_header_valid_1:bool = bool.and(grid_header_valid_0,grid_header_sensors_nonzero)
+  grid_header_valid_2:bool = bool.and(grid_header_valid_1,grid_header_sensors_bounded)
+  grid_header_valid_3:bool = bool.and(grid_header_valid_2,grid_header_actions_nonzero)
+  grid_header_valid_4:bool = bool.and(grid_header_valid_3,grid_header_actions_bounded)
+  grid_header_valid_5:bool = bool.and(grid_header_valid_4,grid_header_qlength_nonzero)
+  grid_header_valid_6:bool = bool.and(grid_header_valid_5,grid_header_qlength_bounded)
+  grid_header_valid_7:bool = bool.and(grid_header_valid_6,grid_header_cells_ok)
+  grid_header_valid_8:bool = bool.and(grid_header_valid_7,grid_header_count_ok)
+  grid_header_valid_9:bool = bool.and(grid_header_valid_8,grid_header_stop_ok)
+  branch grid_header_valid_9 grid_extent(grid_header_s,grid_header_o,grid_header_sensors,grid_header_actions,grid_header_cells,grid_header_n,grid_header_qlength,grid_header_stop) grid_invalid()
+block grid_extent(grid_extent_s:readbuf,grid_extent_o:mutbuf,grid_extent_sensors:u64,grid_extent_actions:u64,grid_extent_cells:u64,grid_extent_n:u64,grid_extent_qlength:u64,grid_extent_stop:u64)
+  grid_extent_stride:u64 = const() {"value":144}
+  grid_extent_header:u64 = const() {"value":32}
+  grid_extent_entries:u64 = int.add.checked(grid_extent_sensors,grid_extent_actions)
+  grid_extent_body:u64 = int.mul.checked(grid_extent_entries,grid_extent_stride)
+  grid_extent_extent:u64 = int.add.checked(grid_extent_header,grid_extent_body)
+  grid_extent_source_size:usize = buffer.len(grid_extent_s)
+  grid_extent_source_size64:u64 = int.cast(grid_extent_source_size) {"mode":"checked"}
+  grid_extent_product:u64 = int.mul.checked(grid_extent_sensors,grid_extent_actions)
+  grid_extent_extent_ok:bool = compare.eq(grid_extent_extent,grid_extent_source_size64)
+  grid_extent_grid_ok:bool = compare.eq(grid_extent_product,grid_extent_cells)
+  grid_extent_valid_0:bool = bool.and(grid_extent_extent_ok,grid_extent_grid_ok)
+  branch grid_extent_valid_0 grid_capacity(grid_extent_s,grid_extent_o,grid_extent_sensors,grid_extent_actions,grid_extent_n,grid_extent_qlength,grid_extent_stop) grid_invalid()
+block grid_capacity(grid_capacity_s:readbuf,grid_capacity_o:mutbuf,grid_capacity_sensors:u64,grid_capacity_actions:u64,grid_capacity_n:u64,grid_capacity_qlength:u64,grid_capacity_stop:u64)
+  grid_capacity_stride:u64 = const() {"value":144}
+  grid_capacity_request_header:u64 = const() {"value":160}
+  grid_capacity_request_body:u64 = int.mul.checked(grid_capacity_n,grid_capacity_stride)
+  grid_capacity_reply:u64 = int.add.checked(grid_capacity_request_header,grid_capacity_request_body)
+  grid_capacity_reply_stride:u64 = const() {"value":24}
+  grid_capacity_reply_header:u64 = const() {"value":16}
+  grid_capacity_reply_body:u64 = int.mul.checked(grid_capacity_n,grid_capacity_reply_stride)
+  grid_capacity_reply_extent:u64 = int.add.checked(grid_capacity_reply_header,grid_capacity_reply_body)
+  grid_capacity_total:u64 = int.add.checked(grid_capacity_reply,grid_capacity_reply_extent)
+  grid_capacity_capacity:usize = buffer.len(grid_capacity_o)
+  grid_capacity_capacity64:u64 = int.cast(grid_capacity_capacity) {"mode":"checked"}
+  grid_capacity_valid:bool = compare.ge(grid_capacity_capacity64,grid_capacity_total)
+  branch grid_capacity_valid grid_ready(grid_capacity_s,grid_capacity_o,grid_capacity_sensors,grid_capacity_actions,grid_capacity_n,grid_capacity_qlength,grid_capacity_stop,grid_capacity_reply) grid_short()
+block grid_ready(grid_ready_s:readbuf,grid_ready_o:mutbuf,grid_ready_sensors:u64,grid_ready_actions:u64,grid_ready_n:u64,grid_ready_qlength:u64,grid_ready_stop:u64,grid_ready_reply:u64)
+  grid_ready_zero:u64 = const() {"value":0}
+  grid_ready_empty:bool = compare.eq(grid_ready_n,grid_ready_zero)
+  branch grid_ready_empty grid_finish(grid_ready_o,grid_ready_reply,grid_ready_zero) grid_sensor(grid_ready_s,grid_ready_o,grid_ready_sensors,grid_ready_actions,grid_ready_n,grid_ready_qlength,grid_ready_stop,grid_ready_reply)
+block grid_sensor(grid_sensor_s:readbuf,grid_sensor_o:mutbuf,grid_sensor_sensors:u64,grid_sensor_actions:u64,grid_sensor_n:u64,grid_sensor_qlength:u64,grid_sensor_stop:u64,grid_sensor_reply:u64)
+  grid_sensor_base:u64 = const() {"value":32}
+  grid_sensor_query:u64 = const() {"value":32}
+  grid_sensor_row:u64 = call(grid_sensor_s,grid_sensor_o,grid_sensor_base,grid_sensor_sensors,grid_sensor_query,grid_sensor_qlength) {"function":"search_keys"}
+  grid_sensor_zero:u64 = const() {"value":0}
+  jump grid_loop(grid_sensor_s,grid_sensor_o,grid_sensor_sensors,grid_sensor_actions,grid_sensor_n,grid_sensor_stop,grid_sensor_reply,grid_sensor_row,grid_sensor_zero)
+block grid_loop(grid_loop_s:readbuf,grid_loop_o:mutbuf,grid_loop_sensors:u64,grid_loop_actions:u64,grid_loop_n:u64,grid_loop_stop:u64,grid_loop_reply:u64,grid_loop_row:u64,grid_loop_i:u64)
+  grid_loop_done:bool = compare.eq(grid_loop_i,grid_loop_n)
+  branch grid_loop_done grid_finish(grid_loop_o,grid_loop_reply,grid_loop_i) grid_action(grid_loop_s,grid_loop_o,grid_loop_sensors,grid_loop_actions,grid_loop_n,grid_loop_stop,grid_loop_reply,grid_loop_row,grid_loop_i)
+block grid_action(grid_action_s:readbuf,grid_action_o:mutbuf,grid_action_sensors:u64,grid_action_actions:u64,grid_action_n:u64,grid_action_stop:u64,grid_action_reply:u64,grid_action_row:u64,grid_action_i:u64)
+  grid_action_stride:u64 = const() {"value":144}
+  grid_action_head:u64 = const() {"value":160}
+  grid_action_relative:u64 = int.mul.checked(grid_action_i,grid_action_stride)
+  grid_action_offset:u64 = int.add.checked(grid_action_head,grid_action_relative)
+  grid_action_address:usize = int.cast(grid_action_offset) {"mode":"checked"}
+  grid_action_length:u64 = buffer.load.u64.le(grid_action_o,grid_action_address)
+  grid_action_eight:u64 = const() {"value":8}
+  grid_action_sixteen:u64 = const() {"value":16}
+  grid_action_reserved_at64:u64 = int.add.checked(grid_action_offset,grid_action_eight)
+  grid_action_reserved_at:usize = int.cast(grid_action_reserved_at64) {"mode":"checked"}
+  grid_action_reserved:u64 = buffer.load.u64.le(grid_action_o,grid_action_reserved_at)
+  grid_action_query:u64 = int.add.checked(grid_action_offset,grid_action_sixteen)
+  grid_action_one:u64 = const() {"value":1}
+  grid_action_maximum:u64 = const() {"value":128}
+  grid_action_zero:u64 = const() {"value":0}
+  grid_action_nonzero:bool = compare.ge(grid_action_length,grid_action_one)
+  grid_action_bounded:bool = compare.le(grid_action_length,grid_action_maximum)
+  grid_action_reserved_ok:bool = compare.eq(grid_action_reserved,grid_action_zero)
+  grid_action_valid_0:bool = bool.and(grid_action_nonzero,grid_action_bounded)
+  grid_action_valid_1:bool = bool.and(grid_action_valid_0,grid_action_reserved_ok)
+  branch grid_action_valid_1 grid_action_search(grid_action_s,grid_action_o,grid_action_sensors,grid_action_actions,grid_action_n,grid_action_stop,grid_action_reply,grid_action_row,grid_action_i,grid_action_query,grid_action_length) grid_bad_action(grid_action_s,grid_action_o,grid_action_sensors,grid_action_actions,grid_action_n,grid_action_stop,grid_action_reply,grid_action_row,grid_action_i)
+block grid_bad_action(grid_bad_action_s:readbuf,grid_bad_action_o:mutbuf,grid_bad_action_sensors:u64,grid_bad_action_actions:u64,grid_bad_action_n:u64,grid_bad_action_stop:u64,grid_bad_action_reply:u64,grid_bad_action_row:u64,grid_bad_action_i:u64)
+  grid_bad_action_code:u64 = const() {"value":2}
+  grid_bad_action_index:u64 = const() {"value":0}
+  jump grid_write(grid_bad_action_s,grid_bad_action_o,grid_bad_action_sensors,grid_bad_action_actions,grid_bad_action_n,grid_bad_action_stop,grid_bad_action_reply,grid_bad_action_row,grid_bad_action_i,grid_bad_action_code,grid_bad_action_index)
+block grid_action_search(grid_action_search_s:readbuf,grid_action_search_o:mutbuf,grid_action_search_sensors:u64,grid_action_search_actions:u64,grid_action_search_n:u64,grid_action_search_stop:u64,grid_action_search_reply:u64,grid_action_search_row:u64,grid_action_search_i:u64,grid_action_search_query:u64,grid_action_search_length:u64)
+  grid_action_search_sensor_found:bool = compare.lt(grid_action_search_row,grid_action_search_sensors)
+  branch grid_action_search_sensor_found grid_search_column(grid_action_search_s,grid_action_search_o,grid_action_search_sensors,grid_action_search_actions,grid_action_search_n,grid_action_search_stop,grid_action_search_reply,grid_action_search_row,grid_action_search_i,grid_action_search_query,grid_action_search_length) grid_sensor_error(grid_action_search_s,grid_action_search_o,grid_action_search_sensors,grid_action_search_actions,grid_action_search_n,grid_action_search_stop,grid_action_search_reply,grid_action_search_row,grid_action_search_i)
+block grid_sensor_error(grid_sensor_error_s:readbuf,grid_sensor_error_o:mutbuf,grid_sensor_error_sensors:u64,grid_sensor_error_actions:u64,grid_sensor_error_n:u64,grid_sensor_error_stop:u64,grid_sensor_error_reply:u64,grid_sensor_error_row:u64,grid_sensor_error_i:u64)
+  grid_sensor_error_missing:u64 = const() {"value":18446744073709551615}
+  grid_sensor_error_absent:u64 = const() {"value":1}
+  grid_sensor_error_invalid:u64 = const() {"value":2}
+  grid_sensor_error_is_missing:bool = compare.eq(grid_sensor_error_row,grid_sensor_error_missing)
+  grid_sensor_error_code:u64 = select(grid_sensor_error_is_missing,grid_sensor_error_absent,grid_sensor_error_invalid)
+  grid_sensor_error_index:u64 = const() {"value":0}
+  jump grid_write(grid_sensor_error_s,grid_sensor_error_o,grid_sensor_error_sensors,grid_sensor_error_actions,grid_sensor_error_n,grid_sensor_error_stop,grid_sensor_error_reply,grid_sensor_error_row,grid_sensor_error_i,grid_sensor_error_code,grid_sensor_error_index)
+block grid_search_column(grid_search_column_s:readbuf,grid_search_column_o:mutbuf,grid_search_column_sensors:u64,grid_search_column_actions:u64,grid_search_column_n:u64,grid_search_column_stop:u64,grid_search_column_reply:u64,grid_search_column_row:u64,grid_search_column_i:u64,grid_search_column_query:u64,grid_search_column_length:u64)
+  grid_search_column_stride:u64 = const() {"value":144}
+  grid_search_column_header:u64 = const() {"value":32}
+  grid_search_column_sensor_bytes:u64 = int.mul.checked(grid_search_column_sensors,grid_search_column_stride)
+  grid_search_column_base:u64 = int.add.checked(grid_search_column_header,grid_search_column_sensor_bytes)
+  grid_search_column_column:u64 = call(grid_search_column_s,grid_search_column_o,grid_search_column_base,grid_search_column_actions,grid_search_column_query,grid_search_column_length) {"function":"search_keys"}
+  grid_search_column_found:bool = compare.lt(grid_search_column_column,grid_search_column_actions)
+  branch grid_search_column_found grid_found(grid_search_column_s,grid_search_column_o,grid_search_column_sensors,grid_search_column_actions,grid_search_column_n,grid_search_column_stop,grid_search_column_reply,grid_search_column_row,grid_search_column_i,grid_search_column_column) grid_column_error(grid_search_column_s,grid_search_column_o,grid_search_column_sensors,grid_search_column_actions,grid_search_column_n,grid_search_column_stop,grid_search_column_reply,grid_search_column_row,grid_search_column_i,grid_search_column_column)
+block grid_found(grid_found_s:readbuf,grid_found_o:mutbuf,grid_found_sensors:u64,grid_found_actions:u64,grid_found_n:u64,grid_found_stop:u64,grid_found_reply:u64,grid_found_row:u64,grid_found_i:u64,grid_found_column:u64)
+  grid_found_row_base:u64 = int.mul.checked(grid_found_row,grid_found_actions)
+  grid_found_index:u64 = int.add.checked(grid_found_row_base,grid_found_column)
+  grid_found_code:u64 = const() {"value":0}
+  jump grid_write(grid_found_s,grid_found_o,grid_found_sensors,grid_found_actions,grid_found_n,grid_found_stop,grid_found_reply,grid_found_row,grid_found_i,grid_found_code,grid_found_index)
+block grid_column_error(grid_column_error_s:readbuf,grid_column_error_o:mutbuf,grid_column_error_sensors:u64,grid_column_error_actions:u64,grid_column_error_n:u64,grid_column_error_stop:u64,grid_column_error_reply:u64,grid_column_error_row:u64,grid_column_error_i:u64,grid_column_error_column:u64)
+  grid_column_error_missing:u64 = const() {"value":18446744073709551615}
+  grid_column_error_absent:u64 = const() {"value":1}
+  grid_column_error_invalid:u64 = const() {"value":2}
+  grid_column_error_is_missing:bool = compare.eq(grid_column_error_column,grid_column_error_missing)
+  grid_column_error_code:u64 = select(grid_column_error_is_missing,grid_column_error_absent,grid_column_error_invalid)
+  grid_column_error_index:u64 = const() {"value":0}
+  jump grid_write(grid_column_error_s,grid_column_error_o,grid_column_error_sensors,grid_column_error_actions,grid_column_error_n,grid_column_error_stop,grid_column_error_reply,grid_column_error_row,grid_column_error_i,grid_column_error_code,grid_column_error_index)
+block grid_write(grid_write_s:readbuf,grid_write_o:mutbuf,grid_write_sensors:u64,grid_write_actions:u64,grid_write_n:u64,grid_write_stop:u64,grid_write_reply:u64,grid_write_row:u64,grid_write_i:u64,grid_write_code:u64,grid_write_index:u64)
+  grid_write_stride:u64 = const() {"value":24}
+  grid_write_header:u64 = const() {"value":16}
+  grid_write_relative:u64 = int.mul.checked(grid_write_i,grid_write_stride)
+  grid_write_reply_body:u64 = int.add.checked(grid_write_reply,grid_write_header)
+  grid_write_record:u64 = int.add.checked(grid_write_reply_body,grid_write_relative)
+  grid_write_i_displacement:u64 = const() {"value":0}
+  grid_write_i_at64:u64 = int.add.checked(grid_write_record,grid_write_i_displacement)
+  grid_write_i_at:usize = int.cast(grid_write_i_at64) {"mode":"checked"}
+  _ = buffer.store.u64.le(grid_write_o,grid_write_i_at,grid_write_i)
+  grid_write_code_displacement:u64 = const() {"value":8}
+  grid_write_code_at64:u64 = int.add.checked(grid_write_record,grid_write_code_displacement)
+  grid_write_code_at:usize = int.cast(grid_write_code_at64) {"mode":"checked"}
+  _ = buffer.store.u64.le(grid_write_o,grid_write_code_at,grid_write_code)
+  grid_write_index_displacement:u64 = const() {"value":16}
+  grid_write_index_at64:u64 = int.add.checked(grid_write_record,grid_write_index_displacement)
+  grid_write_index_at:usize = int.cast(grid_write_index_at64) {"mode":"checked"}
+  _ = buffer.store.u64.le(grid_write_o,grid_write_index_at,grid_write_index)
+  grid_write_one:u64 = const() {"value":1}
+  grid_write_zero:u64 = const() {"value":0}
+  grid_write_next_i:u64 = int.add.checked(grid_write_i,grid_write_one)
+  grid_write_stop_enabled:bool = compare.eq(grid_write_stop,grid_write_one)
+  grid_write_failed:bool = compare.ne(grid_write_code,grid_write_zero)
+  grid_write_should_stop_0:bool = bool.and(grid_write_stop_enabled,grid_write_failed)
+  branch grid_write_should_stop_0 grid_finish(grid_write_o,grid_write_reply,grid_write_next_i) grid_loop(grid_write_s,grid_write_o,grid_write_sensors,grid_write_actions,grid_write_n,grid_write_stop,grid_write_reply,grid_write_row,grid_write_next_i)
+block grid_finish(grid_finish_o:mutbuf,grid_finish_reply:u64,grid_finish_completed:u64)
+  grid_finish_at:usize = int.cast(grid_finish_reply) {"mode":"checked"}
+  grid_finish_version:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(grid_finish_o,grid_finish_at,grid_finish_version)
+  grid_finish_eight:u64 = const() {"value":8}
+  grid_finish_count_at64:u64 = int.add.checked(grid_finish_reply,grid_finish_eight)
+  grid_finish_count_at:usize = int.cast(grid_finish_count_at64) {"mode":"checked"}
+  _ = buffer.store.u64.le(grid_finish_o,grid_finish_count_at,grid_finish_completed)
+  grid_finish_stride:u64 = const() {"value":24}
+  grid_finish_header:u64 = const() {"value":16}
+  grid_finish_body:u64 = int.mul.checked(grid_finish_completed,grid_finish_stride)
+  grid_finish_reply_extent:u64 = int.add.checked(grid_finish_header,grid_finish_body)
+  grid_finish_extent:u64 = int.add.checked(grid_finish_reply,grid_finish_reply_extent)
+  grid_finish_written:u32 = int.cast(grid_finish_extent) {"mode":"checked"}
+  ret(grid_finish_written)
+block grid_invalid()
+  grid_invalid_code:u32 = const() {"value":4294967295}
+  ret(grid_invalid_code)
+block grid_short()
+  grid_short_code:u32 = const() {"value":4294967294}
+  ret(grid_short_code)
+end
+fn search_keys(search_entry_s:readbuf,search_entry_o:mutbuf,search_entry_base:u64,search_entry_count:u64,search_entry_query:u64,search_entry_length:u64) -> (u64) effects(read,trap) entry(search_entry)
+block search_entry(search_entry_s:readbuf,search_entry_o:mutbuf,search_entry_base:u64,search_entry_count:u64,search_entry_query:u64,search_entry_length:u64)
+  search_entry_zero:u64 = const() {"value":0}
+  jump search_loop(search_entry_s,search_entry_o,search_entry_base,search_entry_query,search_entry_length,search_entry_zero,search_entry_count,search_entry_zero)
+block search_loop(search_loop_s:readbuf,search_loop_o:mutbuf,search_loop_base:u64,search_loop_query:u64,search_loop_length:u64,search_loop_left:u64,search_loop_right:u64,search_loop_steps:u64)
+  search_loop_has_interval:bool = compare.lt(search_loop_left,search_loop_right)
+  branch search_loop_has_interval search_budget(search_loop_s,search_loop_o,search_loop_base,search_loop_query,search_loop_length,search_loop_left,search_loop_right,search_loop_steps) search_missing()
+block search_budget(search_budget_s:readbuf,search_budget_o:mutbuf,search_budget_base:u64,search_budget_query:u64,search_budget_length:u64,search_budget_left:u64,search_budget_right:u64,search_budget_steps:u64)
+  search_budget_limit:u64 = const() {"value":13}
+  search_budget_within_budget:bool = compare.lt(search_budget_steps,search_budget_limit)
+  branch search_budget_within_budget search_probe(search_budget_s,search_budget_o,search_budget_base,search_budget_query,search_budget_length,search_budget_left,search_budget_right,search_budget_steps) search_invalid()
+block search_probe(search_probe_s:readbuf,search_probe_o:mutbuf,search_probe_base:u64,search_probe_query:u64,search_probe_length:u64,search_probe_left:u64,search_probe_right:u64,search_probe_steps:u64)
+  search_probe_one_shift:u64 = const() {"value":1}
+  search_probe_width:u64 = int.sub.checked(search_probe_right,search_probe_left)
+  search_probe_half:u64 = int.shr.checked(search_probe_width,search_probe_one_shift)
+  search_probe_mid:u64 = int.add.checked(search_probe_left,search_probe_half)
+  search_probe_stride:u64 = const() {"value":144}
+  search_probe_relative:u64 = int.mul.checked(search_probe_mid,search_probe_stride)
+  search_probe_slot:u64 = int.add.checked(search_probe_base,search_probe_relative)
+  search_probe_at:usize = int.cast(search_probe_slot) {"mode":"checked"}
+  search_probe_probe_length:u64 = buffer.load.u64.le(search_probe_s,search_probe_at)
+  search_probe_eight:u64 = const() {"value":8}
+  search_probe_sixteen:u64 = const() {"value":16}
+  search_probe_reserved_at64:u64 = int.add.checked(search_probe_slot,search_probe_eight)
+  search_probe_reserved_at:usize = int.cast(search_probe_reserved_at64) {"mode":"checked"}
+  search_probe_reserved:u64 = buffer.load.u64.le(search_probe_s,search_probe_reserved_at)
+  search_probe_key:u64 = int.add.checked(search_probe_slot,search_probe_sixteen)
+  search_probe_one:u64 = const() {"value":1}
+  search_probe_maximum:u64 = const() {"value":128}
+  search_probe_zero:u64 = const() {"value":0}
+  search_probe_nonzero:bool = compare.ge(search_probe_probe_length,search_probe_one)
+  search_probe_bounded:bool = compare.le(search_probe_probe_length,search_probe_maximum)
+  search_probe_reserved_ok:bool = compare.eq(search_probe_reserved,search_probe_zero)
+  search_probe_valid_0:bool = bool.and(search_probe_nonzero,search_probe_bounded)
+  search_probe_valid_1:bool = bool.and(search_probe_valid_0,search_probe_reserved_ok)
+  branch search_probe_valid_1 search_compare(search_probe_s,search_probe_o,search_probe_base,search_probe_query,search_probe_length,search_probe_left,search_probe_right,search_probe_steps,search_probe_mid,search_probe_key,search_probe_probe_length) search_invalid()
+block search_compare(search_compare_s:readbuf,search_compare_o:mutbuf,search_compare_base:u64,search_compare_query:u64,search_compare_length:u64,search_compare_left:u64,search_compare_right:u64,search_compare_steps:u64,search_compare_mid:u64,search_compare_key:u64,search_compare_probe_length:u64)
+  search_compare_shorter:bool = compare.lt(search_compare_length,search_compare_probe_length)
+  search_compare_common:u64 = select(search_compare_shorter,search_compare_length,search_compare_probe_length)
+  search_compare_prefix_order:u64 = call(search_compare_s,search_compare_o,search_compare_query,search_compare_key,search_compare_common) {"function":"compare_index_query"}
+  search_compare_zero:u64 = const() {"value":0}
+  search_compare_one:u64 = const() {"value":1}
+  search_compare_two:u64 = const() {"value":2}
+  search_compare_lengths_equal:bool = compare.eq(search_compare_probe_length,search_compare_length)
+  search_compare_probe_shorter:bool = compare.lt(search_compare_probe_length,search_compare_length)
+  search_compare_length_order_not_equal:u64 = select(search_compare_probe_shorter,search_compare_one,search_compare_two)
+  search_compare_length_order:u64 = select(search_compare_lengths_equal,search_compare_zero,search_compare_length_order_not_equal)
+  search_compare_prefix_equal:bool = compare.eq(search_compare_prefix_order,search_compare_zero)
+  search_compare_order:u64 = select(search_compare_prefix_equal,search_compare_length_order,search_compare_prefix_order)
+  search_compare_equal:bool = compare.eq(search_compare_order,search_compare_zero)
+  branch search_compare_equal search_found(search_compare_mid) search_advance(search_compare_s,search_compare_o,search_compare_base,search_compare_query,search_compare_length,search_compare_left,search_compare_right,search_compare_steps,search_compare_mid,search_compare_order)
+block search_advance(search_advance_s:readbuf,search_advance_o:mutbuf,search_advance_base:u64,search_advance_query:u64,search_advance_length:u64,search_advance_left:u64,search_advance_right:u64,search_advance_steps:u64,search_advance_mid:u64,search_advance_order:u64)
+  search_advance_one:u64 = const() {"value":1}
+  search_advance_less:bool = compare.eq(search_advance_order,search_advance_one)
+  search_advance_next_mid:u64 = int.add.checked(search_advance_mid,search_advance_one)
+  search_advance_new_left:u64 = select(search_advance_less,search_advance_next_mid,search_advance_left)
+  search_advance_new_right:u64 = select(search_advance_less,search_advance_right,search_advance_mid)
+  search_advance_new_steps:u64 = int.add.checked(search_advance_steps,search_advance_one)
+  jump search_loop(search_advance_s,search_advance_o,search_advance_base,search_advance_query,search_advance_length,search_advance_new_left,search_advance_new_right,search_advance_new_steps)
+block search_found(search_found_mid:u64)
+  ret(search_found_mid)
+block search_missing()
+  search_missing_code:u64 = const() {"value":18446744073709551615}
+  ret(search_missing_code)
+block search_invalid()
+  search_invalid_code:u64 = const() {"value":18446744073709551614}
+  ret(search_invalid_code)
+end
+fn compare_index_query(prefix_entry_s:readbuf,prefix_entry_q:mutbuf,prefix_entry_qo:u64,prefix_entry_po:u64,prefix_entry_n:u64) -> (u64) effects(read,trap) entry(prefix_entry)
+block prefix_entry(prefix_entry_s:readbuf,prefix_entry_q:mutbuf,prefix_entry_qo:u64,prefix_entry_po:u64,prefix_entry_n:u64)
+  prefix_entry_width:u64 = const() {"value":32}
+  prefix_entry_full_group:bool = compare.ge(prefix_entry_n,prefix_entry_width)
+  branch prefix_entry_full_group prefix_quad(prefix_entry_s,prefix_entry_q,prefix_entry_qo,prefix_entry_po,prefix_entry_n) prefix_small_entry(prefix_entry_s,prefix_entry_q,prefix_entry_qo,prefix_entry_po,prefix_entry_n)
+block prefix_small_entry(prefix_small_entry_s:readbuf,prefix_small_entry_q:mutbuf,prefix_small_entry_qo:u64,prefix_small_entry_po:u64,prefix_small_entry_n:u64)
+  prefix_small_entry_eight:u64 = const() {"value":8}
+  prefix_small_entry_full_word:bool = compare.ge(prefix_small_entry_n,prefix_small_entry_eight)
+  branch prefix_small_entry_full_word prefix_word(prefix_small_entry_s,prefix_small_entry_q,prefix_small_entry_qo,prefix_small_entry_po,prefix_small_entry_n) prefix_tail(prefix_small_entry_s,prefix_small_entry_q,prefix_small_entry_qo,prefix_small_entry_po,prefix_small_entry_n)
+block prefix_quad(prefix_quad_s:readbuf,prefix_quad_q:mutbuf,prefix_quad_qo:u64,prefix_quad_po:u64,prefix_quad_n:u64)
+  prefix_quad_zero:u64 = const() {"value":0}
+  prefix_quad_one:u64 = const() {"value":1}
+  prefix_quad_two:u64 = const() {"value":2}
+  prefix_quad_qa0:usize = int.cast(prefix_quad_qo) {"mode":"checked"}
+  prefix_quad_pa0:usize = int.cast(prefix_quad_po) {"mode":"checked"}
+  prefix_quad_query0:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa0)
+  prefix_quad_probe0:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa0)
+  prefix_quad_same0:bool = compare.eq(prefix_quad_query0,prefix_quad_probe0)
+  prefix_quad_offset1:u64 = const() {"value":8}
+  prefix_quad_qo1:u64 = int.add.checked(prefix_quad_qo,prefix_quad_offset1)
+  prefix_quad_po1:u64 = int.add.checked(prefix_quad_po,prefix_quad_offset1)
+  prefix_quad_qa1:usize = int.cast(prefix_quad_qo1) {"mode":"checked"}
+  prefix_quad_pa1:usize = int.cast(prefix_quad_po1) {"mode":"checked"}
+  prefix_quad_query1:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa1)
+  prefix_quad_probe1:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa1)
+  prefix_quad_same1:bool = compare.eq(prefix_quad_query1,prefix_quad_probe1)
+  prefix_quad_offset2:u64 = const() {"value":16}
+  prefix_quad_qo2:u64 = int.add.checked(prefix_quad_qo,prefix_quad_offset2)
+  prefix_quad_po2:u64 = int.add.checked(prefix_quad_po,prefix_quad_offset2)
+  prefix_quad_qa2:usize = int.cast(prefix_quad_qo2) {"mode":"checked"}
+  prefix_quad_pa2:usize = int.cast(prefix_quad_po2) {"mode":"checked"}
+  prefix_quad_query2:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa2)
+  prefix_quad_probe2:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa2)
+  prefix_quad_same2:bool = compare.eq(prefix_quad_query2,prefix_quad_probe2)
+  prefix_quad_offset3:u64 = const() {"value":24}
+  prefix_quad_qo3:u64 = int.add.checked(prefix_quad_qo,prefix_quad_offset3)
+  prefix_quad_po3:u64 = int.add.checked(prefix_quad_po,prefix_quad_offset3)
+  prefix_quad_qa3:usize = int.cast(prefix_quad_qo3) {"mode":"checked"}
+  prefix_quad_pa3:usize = int.cast(prefix_quad_po3) {"mode":"checked"}
+  prefix_quad_query3:u64 = buffer.load.u64.be(prefix_quad_q,prefix_quad_qa3)
+  prefix_quad_probe3:u64 = buffer.load.u64.be(prefix_quad_s,prefix_quad_pa3)
+  prefix_quad_selected_query2:u64 = select(prefix_quad_same2,prefix_quad_query3,prefix_quad_query2)
+  prefix_quad_selected_query1:u64 = select(prefix_quad_same1,prefix_quad_selected_query2,prefix_quad_query1)
+  prefix_quad_selected_query0:u64 = select(prefix_quad_same0,prefix_quad_selected_query1,prefix_quad_query0)
+  prefix_quad_selected_probe2:u64 = select(prefix_quad_same2,prefix_quad_probe3,prefix_quad_probe2)
+  prefix_quad_selected_probe1:u64 = select(prefix_quad_same1,prefix_quad_selected_probe2,prefix_quad_probe1)
+  prefix_quad_selected_probe0:u64 = select(prefix_quad_same0,prefix_quad_selected_probe1,prefix_quad_probe0)
+  prefix_quad_selected_equal:bool = compare.eq(prefix_quad_selected_query0,prefix_quad_selected_probe0)
+  prefix_quad_selected_less:bool = compare.lt(prefix_quad_selected_probe0,prefix_quad_selected_query0)
+  prefix_quad_selected_order:u64 = select(prefix_quad_selected_less,prefix_quad_one,prefix_quad_two)
+  prefix_quad_first0:u64 = select(prefix_quad_selected_equal,prefix_quad_zero,prefix_quad_selected_order)
+  prefix_quad_width:u64 = const() {"value":32}
+  prefix_quad_next_qo:u64 = int.add.checked(prefix_quad_qo,prefix_quad_width)
+  prefix_quad_next_po:u64 = int.add.checked(prefix_quad_po,prefix_quad_width)
+  prefix_quad_remaining:u64 = int.sub.checked(prefix_quad_n,prefix_quad_width)
+  prefix_quad_same_group:bool = compare.eq(prefix_quad_first0,prefix_quad_zero)
+  prefix_quad_full_group:bool = compare.ge(prefix_quad_remaining,prefix_quad_width)
+  prefix_quad_again:bool = bool.and(prefix_quad_same_group,prefix_quad_full_group)
+  branch prefix_quad_again prefix_quad(prefix_quad_s,prefix_quad_q,prefix_quad_next_qo,prefix_quad_next_po,prefix_quad_remaining) prefix_quad_exit(prefix_quad_s,prefix_quad_q,prefix_quad_next_qo,prefix_quad_next_po,prefix_quad_remaining,prefix_quad_first0)
+block prefix_quad_exit(prefix_quad_exit_s:readbuf,prefix_quad_exit_q:mutbuf,prefix_quad_exit_qo:u64,prefix_quad_exit_po:u64,prefix_quad_exit_n:u64,prefix_quad_exit_order:u64)
+  prefix_quad_exit_zero:u64 = const() {"value":0}
+  prefix_quad_exit_same:bool = compare.eq(prefix_quad_exit_order,prefix_quad_exit_zero)
+  branch prefix_quad_exit_same prefix_small_entry(prefix_quad_exit_s,prefix_quad_exit_q,prefix_quad_exit_qo,prefix_quad_exit_po,prefix_quad_exit_n) prefix_result(prefix_quad_exit_order)
+block prefix_word(prefix_word_s:readbuf,prefix_word_q:mutbuf,prefix_word_qo:u64,prefix_word_po:u64,prefix_word_n:u64)
+  prefix_word_qa:usize = int.cast(prefix_word_qo) {"mode":"checked"}
+  prefix_word_pa:usize = int.cast(prefix_word_po) {"mode":"checked"}
+  prefix_word_query:u64 = buffer.load.u64.be(prefix_word_q,prefix_word_qa)
+  prefix_word_probe:u64 = buffer.load.u64.be(prefix_word_s,prefix_word_pa)
+  prefix_word_equal:bool = compare.eq(prefix_word_query,prefix_word_probe)
+  prefix_word_less:bool = compare.lt(prefix_word_probe,prefix_word_query)
+  prefix_word_one:u64 = const() {"value":1}
+  prefix_word_two:u64 = const() {"value":2}
+  prefix_word_eight:u64 = const() {"value":8}
+  prefix_word_order:u64 = select(prefix_word_less,prefix_word_one,prefix_word_two)
+  prefix_word_next_qo:u64 = int.add.checked(prefix_word_qo,prefix_word_eight)
+  prefix_word_next_po:u64 = int.add.checked(prefix_word_po,prefix_word_eight)
+  prefix_word_remaining:u64 = int.sub.checked(prefix_word_n,prefix_word_eight)
+  prefix_word_full_word:bool = compare.ge(prefix_word_remaining,prefix_word_eight)
+  prefix_word_again:bool = bool.and(prefix_word_equal,prefix_word_full_word)
+  branch prefix_word_again prefix_word(prefix_word_s,prefix_word_q,prefix_word_next_qo,prefix_word_next_po,prefix_word_remaining) prefix_word_exit(prefix_word_s,prefix_word_q,prefix_word_next_qo,prefix_word_next_po,prefix_word_remaining,prefix_word_equal,prefix_word_order)
+block prefix_word_exit(prefix_word_exit_s:readbuf,prefix_word_exit_q:mutbuf,prefix_word_exit_qo:u64,prefix_word_exit_po:u64,prefix_word_exit_n:u64,prefix_word_exit_equal:bool,prefix_word_exit_order:u64)
+  branch prefix_word_exit_equal prefix_tail(prefix_word_exit_s,prefix_word_exit_q,prefix_word_exit_qo,prefix_word_exit_po,prefix_word_exit_n) prefix_result(prefix_word_exit_order)
+block prefix_tail(prefix_tail_s:readbuf,prefix_tail_q:mutbuf,prefix_tail_qo:u64,prefix_tail_po:u64,prefix_tail_n:u64)
+  prefix_tail_zero:u64 = const() {"value":0}
+  prefix_tail_empty:bool = compare.eq(prefix_tail_n,prefix_tail_zero)
+  branch prefix_tail_empty prefix_result(prefix_tail_zero) prefix_byte(prefix_tail_s,prefix_tail_q,prefix_tail_qo,prefix_tail_po,prefix_tail_n)
+block prefix_byte(prefix_byte_s:readbuf,prefix_byte_q:mutbuf,prefix_byte_qo:u64,prefix_byte_po:u64,prefix_byte_n:u64)
+  prefix_byte_qa:usize = int.cast(prefix_byte_qo) {"mode":"checked"}
+  prefix_byte_pa:usize = int.cast(prefix_byte_po) {"mode":"checked"}
+  prefix_byte_query_word:u64 = buffer.load.u64.be(prefix_byte_q,prefix_byte_qa)
+  prefix_byte_probe_word:u64 = buffer.load.u64.be(prefix_byte_s,prefix_byte_pa)
+  prefix_byte_eight:u64 = const() {"value":8}
+  prefix_byte_unused:u64 = int.sub.checked(prefix_byte_eight,prefix_byte_n)
+  prefix_byte_shift:u64 = int.mul.checked(prefix_byte_unused,prefix_byte_eight)
+  prefix_byte_query:u64 = int.shr.checked(prefix_byte_query_word,prefix_byte_shift)
+  prefix_byte_probe:u64 = int.shr.checked(prefix_byte_probe_word,prefix_byte_shift)
+  prefix_byte_equal:bool = compare.eq(prefix_byte_query,prefix_byte_probe)
+  prefix_byte_less:bool = compare.lt(prefix_byte_probe,prefix_byte_query)
+  prefix_byte_zero:u64 = const() {"value":0}
+  prefix_byte_one:u64 = const() {"value":1}
+  prefix_byte_two:u64 = const() {"value":2}
+  prefix_byte_order:u64 = select(prefix_byte_less,prefix_byte_one,prefix_byte_two)
+  prefix_byte_result:u64 = select(prefix_byte_equal,prefix_byte_zero,prefix_byte_order)
+  ret(prefix_byte_result)
+block prefix_result(prefix_result_order:u64)
+  ret(prefix_result_order)
+end

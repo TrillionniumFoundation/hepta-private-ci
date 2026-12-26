@@ -4,13 +4,13 @@ use super::*;
 fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_success() {
     let fixture = Fixture::new();
     let authority = fixture.authority();
-    let mut worker = fixture.worker(&authority);
+    let (mut worker, metrics_file) = fixture.worker_and_metrics(&authority);
     let mut control = fixture.control();
     fixture.assign(&mut control);
     let signed = fixture.signed(fixture.plan.final_use_binding());
     let mut backend = MatrixBackend {
         calls: 0,
-        fault: Fault::MetricsTail(fixture.root.path().join("metrics")),
+        fault: Fault::MetricsTail(metrics_file),
     };
     assert!(matches!(
         fixture.run(&mut control, &mut worker, &mut backend, &signed),
@@ -35,11 +35,12 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
     );
     drop(worker);
     drop(control);
-    let mut worker = fixture.worker(&authority);
-    let mut control = fixture.control();
+    drop(backend);
+    let (mut worker, metrics_file) = fixture.worker_and_metrics(&authority);
     assert_eq!(worker.metrics.recorded_sequence(), 1);
-    let metrics_bytes = fs::read(fixture.root.path().join("metrics")).expect("recovered metrics");
+    let recovered_metrics = metrics_bytes(&metrics_file);
     let control_bytes = fs::read(fixture.root.path().join("control")).expect("complete control");
+    let mut control = fixture.control();
     assert_eq!(
         recover_neuron_feature_v2(&control, &worker, &fixture.plan).expect("unresolved"),
         None
@@ -50,10 +51,8 @@ fn complete_control_fact_without_terminal_worker_metric_never_recovers_as_succes
         Err(NeuronFeatureControlErrorV2::ReconcileOnly)
     );
     assert_eq!(after.calls, 0);
-    assert_eq!(
-        fs::read(fixture.root.path().join("metrics")).expect("metrics"),
-        metrics_bytes
-    );
+    assert_eq!(metrics_bytes(&metrics_file), recovered_metrics);
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("control"),
         control_bytes
@@ -82,6 +81,7 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
         .create_new(true)
         .open(fixture.root.path().join("other-metrics"))
         .expect("distinct owner file");
+    let readback = file.try_clone().expect("other owner metrics handle");
     let mut metrics = NeuronMetricsGroupCommitWriterV1::open(file, d("scope"), generation())
         .expect("other writer");
     metrics
@@ -109,15 +109,12 @@ fn worker_completion_with_different_numeric_digest_cannot_qualify_a_control_rece
         authority,
     )
     .expect("other worker");
-    let before = fs::read(fixture.root.path().join("other-metrics")).expect("bytes");
+    let before = metrics_bytes(&readback);
     assert_eq!(
         recover_neuron_feature_v2(&control, &other, &fixture.plan),
         Err(NeuronFeatureControlErrorV2::BindingMismatch)
     );
-    assert_eq!(
-        fs::read(fixture.root.path().join("other-metrics")).expect("bytes"),
-        before
-    );
+    assert_eq!(metrics_bytes(&readback), before);
 }
 
 #[test]
@@ -135,7 +132,11 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
     )
     .expect("legacy plan");
     let mut backend = MatrixBackend::default();
+    // Inspect at an explicit owner boundary, then keep the reopened owner live
+    // through both rejected calls and their original state assertions.
+    drop(control);
     let bytes = fs::read(fixture.root.path().join("control")).expect("bytes");
+    let mut control = fixture.control();
     assert!(
         fixture
             .run(
@@ -171,6 +172,7 @@ fn legacy_grant_and_current_revocation_fail_before_intent_or_computation() {
             .expect("lookup"),
         None
     );
+    drop(control);
     assert_eq!(
         fs::read(fixture.root.path().join("control")).expect("bytes"),
         bytes

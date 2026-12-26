@@ -11,6 +11,15 @@ _UNIT_TEST_DEPENDENCIES = {
     "//codex-rs/hepta-prompt-optimizer": "//codex-rs/hepta-prompt-optimizer:hepta-prompt-optimizer-test-lib",
 }
 
+# These integration roots compile the shared legacy-ledger fault fixture and
+# exchange Agentd types with Infer Worker. Keep one test-only crate identity
+# across both normal and development dependencies, without enabling new features.
+_NATIVE_TERMINAL_TEST_DEPENDENCIES = _UNIT_TEST_DEPENDENCIES | {
+    "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
+    "//codex-rs/hepta-infer-worker-host": "//codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-agentd-test-lib",
+    "//codex-rs/hepta-supervisor": "//codex-rs/hepta-supervisor:hepta-supervisor-agentd-test-lib",
+}
+
 _HCSN_PEN_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1.bin",
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
@@ -18,10 +27,19 @@ _HCSN_PEN_FIXTURES = [
 
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + [
+        "//hia:agent_run_deadline_original_fixture",
+        "//hia:agent_run_transition_original_fixture",
+        "src/lane_b_context_original.rs.txt",
+    ],
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"],
+    integration_test_dependency_replacements = {
+        "hepta-agentd-native_terminal_capture_driver-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+        "hepta-agentd-native_terminal_capture_durable_driver-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+        "hepta-agentd-native_terminal_capture_durable_history-test": _NATIVE_TERMINAL_TEST_DEPENDENCIES,
+    },
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
@@ -41,7 +59,11 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + [
+        "//hia:agent_run_deadline_original_fixture",
+        "//hia:agent_run_transition_original_fixture",
+        "src/lane_b_context_original.rs.txt",
+    ],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",

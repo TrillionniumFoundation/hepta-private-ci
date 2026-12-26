@@ -98,6 +98,50 @@ class FormatterScopeTests(unittest.TestCase):
             (),
         )
 
+    def test_real_build_json_evidence_never_enters_starlark_formatter(self):
+        starlark = [
+            "BUILD",
+            "owner/BUILD.bazel",
+            "WORKSPACE",
+            "owner/WORKSPACE.bazel",
+            "MODULE.bazel",
+            "rules/dependency.BUILD.bazel",
+            "rules/dependency.MODULE.bazel",
+            "rules/defs.bzl",
+            "rules/query.sky",
+        ]
+        evidence = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/BUILD.yaml",
+            "qualification/BUILD.bazel.lock",
+            "qualification/observed.bzl.json",
+            "qualification/observed.sky.json",
+        ]
+        for name in starlark:
+            self.write(name, 'filegroup(name = "fixture")\n')
+        before = {
+            name: self.write(name, '{"retained":true,"calls":0}\n').read_bytes()
+            for name in evidence
+        }
+        self.git("add", ".")
+        self.git("commit", "-qm", "real build files and retained evidence")
+        changed = FMT.changed_paths(self.base)
+        self.assertEqual(changed, sorted([*starlark, *evidence]))
+
+        for check in (False, True):
+            with self.subTest(check=check):
+                (scoped,) = FMT.scoped_formatter_groups(changed, check=check)
+                full = FMT.buildifier_formatter_group(check=check)
+                for group in (scoped, full):
+                    (command,) = group.commands
+                    self.assertEqual(group.name, "Bazel/Starlark")
+                    self.assertEqual(list(command.args[4:]), sorted(starlark))
+                self.assertEqual(
+                    {name: (self.root / name).read_bytes() for name in evidence},
+                    before,
+                )
+
     def test_explicit_full_python_scope_includes_github_helpers(self):
         group = FMT.python_scripts_formatter_group(check=True)
         self.assertEqual(group.commands[0].args[-2:], ("scripts", ".github"))
@@ -541,6 +585,53 @@ class FormatterScopeTests(unittest.TestCase):
         )
         command = FMT.rust_file_command("codex-rs/explicit/src/lib.rs", check=False)
         self.assertEqual(command.args[command.args.index("--edition") + 1], "2021")
+
+    def test_build_json_is_not_treated_as_starlark(self):
+        self.assertFalse(FMT.is_starlark_file("tools/hcsn/qualification/BUILD.json"))
+        self.assertTrue(FMT.is_starlark_file("codex-rs/core/BUILD.bazel"))
+        self.assertTrue(FMT.is_starlark_file("BUILD.bazel"))
+        groups = FMT.scoped_formatter_groups(
+            ["tools/hcsn/qualification/BUILD.json"], check=True
+        )
+        self.assertEqual(groups, ())
+
+    def test_full_and_scoped_buildifier_keep_starlark_inputs(self):
+        starlark = [
+            "BUILD",
+            "BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "tools/example.BUILD.bazel",
+            "tools/example.MODULE.bazel",
+            "tools/example.bzl",
+            "tools/example.sky",
+            "tools/example.bzl.in",
+            "tools/example.sky.in",
+            "tools/BUILD.custom.bazel",
+            "tools/WORKSPACE.custom.bazel",
+            "tools/BUILD.foo.bzl",
+            "tools/WORKSPACE.foo.sky",
+        ]
+        non_starlark = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "tools/WORKSPACE.json",
+            "tools/BUILD.md",
+            "tools/WORKSPACE.txt",
+        ]
+        for path in starlark + non_starlark:
+            self.write(path)
+        expected = sorted(starlark)
+        for check in (True, False):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                self.assertEqual(list(full.commands[0].args[4:]), expected)
+                scoped = FMT.scoped_formatter_groups(
+                    starlark + non_starlark, check=check
+                )
+                bazel = [group for group in scoped if group.name == "Bazel/Starlark"]
+                self.assertEqual(len(bazel), 1)
+                self.assertEqual(list(bazel[0].commands[0].args[4:]), expected)
 
     def test_rust_does_not_guess_an_inherited_edition_without_its_owner(self):
         self.write("codex-rs/Cargo.toml", "[workspace]\nmembers=[]\n")

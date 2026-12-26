@@ -3,6 +3,9 @@ use super::*;
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -604,4 +607,107 @@ fn multiple_action_conflicts_replay_legacy_and_minimal_records_after_reopen() {
         fs::read(fixture.root.join("run-start")).expect("unchanged journal"),
         file_before
     );
+}
+
+#[test]
+fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
+    let fixture = Fixture::new();
+    let domain = digest("principal-run-start-scope");
+    let file = fixture.file();
+    // A second open cannot read a Windows exclusive byte-range lock. Retain a
+    // duplicate of this same open file and restore its shared cursor after reads.
+    let mut observer = file.try_clone().expect("clone journal handle");
+    let mut journal =
+        DurableRunStartJournal::create(file, domain, /*max_records*/ 16).expect("journal");
+    let mut journal_bytes = || {
+        let position = observer.stream_position().expect("journal position");
+        observer.seek(SeekFrom::Start(0)).expect("rewind journal");
+        let mut bytes = Vec::new();
+        observer.read_to_end(&mut bytes).expect("journal bytes");
+        observer
+            .seek(SeekFrom::Start(position))
+            .expect("restore journal position");
+        bytes
+    };
+    let profile = profile();
+    let original = envelope();
+    let before = journal_bytes();
+    for (index, (observed, deadline, expected_field)) in [
+        ("2100-02-29T10:00:00Z", "2026-09-08T10:05:00Z", "observedAt"),
+        ("2026-09-08T10:00:60Z", "2026-09-08T10:05:00Z", "observedAt"),
+        ("2026-09-08T10:00:00Z", "2100-02-29T10:05:00Z", "deadline"),
+        (
+            "2026-09-08T10:00:00Z",
+            "2026-09-08T10:05:00.1234567Z",
+            "deadline",
+        ),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let mut invalid = original.clone();
+        invalid.observed_at = observed.to_string();
+        invalid.deadline = Some(deadline.to_string());
+        let admission_context = context(&profile, &invalid);
+        let run = format!("invalid-timestamp-{index}");
+        let result = compile_and_publish_objective_run_v1(
+            &invalid,
+            &profile,
+            &admission_context,
+            bindings(&run, Digest32::ZERO),
+            &mut journal,
+        );
+        let Err(ObjectiveRunError::Admission(error)) = result else {
+            panic!("expected timestamp admission error, got {result:?}");
+        };
+        pretty_assertions::assert_eq!(
+            error,
+            ObjectiveAdmissionError::InvalidTimestamp(expected_field)
+        );
+        pretty_assertions::assert_eq!(error.code(), "OBJ-E001");
+        assert!(journal.records().expect("records").is_empty());
+        assert!(
+            journal
+                .get_conflict(&id(&run))
+                .expect("conflict query")
+                .is_none()
+        );
+        pretty_assertions::assert_eq!(journal_bytes(), before);
+    }
+
+    // The same real owner can still append and recover a valid request.
+    let admission_context = context(&profile, &original);
+    let published = compile_and_publish_objective_run_v1(
+        &original,
+        &profile,
+        &admission_context,
+        bindings("valid-after-timestamp-rejection", Digest32::ZERO),
+        &mut journal,
+    )
+    .expect("valid publication after rejected timestamps");
+    pretty_assertions::assert_eq!(journal.records().expect("records").len(), 1);
+    let anchor = RunStartAnchor {
+        sequence: published.publication.sequence,
+        chain_digest: published.publication.chain_digest,
+    };
+    drop(observer);
+    drop(journal);
+    let reopened = DurableRunStartJournal::recover(
+        fixture.file(),
+        domain,
+        /*max_records*/ 16,
+        RunStartRecovery::Acknowledged(anchor),
+    )
+    .expect("recover valid publication after rejected timestamps");
+    pretty_assertions::assert_eq!(reopened.records().expect("recovered records").len(), 1);
+    for index in 0..4 {
+        let run = id(&format!("invalid-timestamp-{index}"));
+        assert!(reopened.get(&run).expect("rejected run query").is_none());
+        assert!(
+            reopened
+                .get_conflict(&run)
+                .expect("rejected conflict query")
+                .is_none()
+        );
+    }
 }

@@ -1,0 +1,115 @@
+pub fn evaluate(source: &[u8]) -> Vec<u8> {
+    fn word(source: &[u8], offset: usize) -> u64 {
+        u64::from_le_bytes(source[offset..offset + 8].try_into().unwrap())
+    }
+    fn id(source: &[u8], offset: usize, length: usize) -> StableId {
+        assert!((1..=128).contains(&length));
+        assert!(source[offset + length..offset + 128].iter().all(|byte| *byte == 0));
+        StableId::new(std::str::from_utf8(&source[offset..offset + length]).unwrap()).unwrap()
+    }
+    assert!(source.len() >= 336 && source.len() <= 18624);
+    assert_eq!(word(source, 0), 1);
+    let mode = word(source, 8);
+    assert!(mode <= 1);
+    let count = usize::try_from(word(source, 16)).unwrap();
+    assert!((1..=MAX_CANDIDATES).contains(&count));
+    assert_eq!(source.len(), 192 + 144 * count);
+    let tag = word(source, 24);
+    let reason = word(source, 32);
+    let abstain = ProbabilityQ32::from_raw(word(source, 40)).unwrap();
+    assert_eq!(word(source, 56), 0);
+    if mode == 0 {
+        assert_eq!(abstain, ProbabilityQ32::ZERO);
+    }
+    let disposition = match tag {
+        0 => {
+            assert_eq!(reason, 0);
+            CalibratedDispositionV1::Selected(id(source, 64, usize::try_from(word(source, 48)).unwrap()))
+        }
+        1 | 2 => {
+            assert_eq!(word(source, 48), 0);
+            assert!(source[64..192].iter().all(|byte| *byte == 0));
+            if tag == 1 {
+                CalibratedDispositionV1::SlowPath(match reason {
+                    0 => SlowPathReasonV1::HighRisk,
+                    1 => SlowPathReasonV1::OutOfDistribution,
+                    2 => SlowPathReasonV1::LowConfidence,
+                    3 => SlowPathReasonV1::Unsupported,
+                    _ => panic!("invalid slow path reason"),
+                })
+            } else {
+                CalibratedDispositionV1::Abstained(match reason {
+                    0 => AbstentionReasonV1::NoLegalCandidate,
+                    1 => AbstentionReasonV1::RandomizedAbstain,
+                    _ => panic!("invalid abstention reason"),
+                })
+            }
+        }
+        _ => panic!("invalid disposition"),
+    };
+    let digest = Digest32::from_array([1; 32]);
+    let mut candidates = Vec::with_capacity(count);
+    for row in source[192..].chunks_exact(144) {
+        candidates.push(CalibratedActionCandidateV1 {
+            candidate_id: id(row, 16, usize::try_from(word(row, 0)).unwrap()),
+            legal: true,
+            hard_veto: false,
+            utility: FixedQ32::from_raw(0),
+            calibrated_confidence: ProbabilityQ32::ONE,
+            ood_score: ProbabilityQ32::ZERO,
+            assignment_probability: ProbabilityQ32::from_raw(word(row, 8)).unwrap(),
+            support_digest: digest,
+        });
+    }
+    let assignment = if mode == 0 {
+        AssignmentModeV1::Deterministic
+    } else {
+        AssignmentModeV1::CounterBased {
+            random_stream_digest: digest,
+            draw: ProbabilityQ32::ZERO,
+            abstain_probability: abstain,
+        }
+    };
+    // The frozen function reads only assignment, disposition and the original IDs/masses.
+    let request = CalibratedDecisionRequestV1 {
+        decision_id: StableId::new("oracle.decision").unwrap(),
+        objective_digest: digest, objective_class_digest: digest,
+        state_digest: digest, policy_digest: digest, policy_generation: 1, sequence: 1,
+        minimum_confidence: ProbabilityQ32::ZERO,
+        maximum_ece_ppm: 0, maximum_ood_false_acceptance_ppm: 0,
+        risk_class: RiskClass::Low,
+        completeness: CandidateSetCompletenessBindingV1 {
+            receipt_digest: digest, generator_digest: digest, grammar_digest: digest,
+            hard_filter_digest: digest, truncation_digest: digest,
+            candidate_set_digest: digest, canonical_order_digest: digest,
+            candidate_count: count as u32, omitted_count_bound: 0,
+        },
+        calibration: CalibrationArtifactV1 {
+            artifact_digest: digest, policy_digest: digest, objective_class_digest: digest,
+            generation: 1, valid_from_sequence: 0, expires_after_sequence: 1,
+            measured_ece_ppm: 0, subgroup_audit_digest: digest,
+        },
+        ood: OodArtifactV1 {
+            artifact_digest: digest, policy_digest: digest, detector_digest: digest,
+            support_digest: digest, generation: 1,
+            valid_from_sequence: 0, expires_after_sequence: 1,
+            maximum_in_domain_score: ProbabilityQ32::ONE,
+            measured_false_acceptance_ppm: 0,
+        },
+        assignment, candidates,
+    };
+    let (propensities, abstain, slow) = output_distribution(&request, &disposition).unwrap();
+    assert_eq!(propensities.len(), count);
+    let mut reply = Vec::with_capacity(24 + 144 * count);
+    for value in [count as u64, abstain.raw(), slow.raw()] {
+        reply.extend_from_slice(&value.to_le_bytes());
+    }
+    for propensity in propensities {
+        let identifier = propensity.candidate_id.as_str().as_bytes();
+        reply.extend_from_slice(&(identifier.len() as u64).to_le_bytes());
+        reply.extend_from_slice(&propensity.probability.raw().to_le_bytes());
+        reply.extend_from_slice(identifier);
+        reply.resize(reply.len() + 128 - identifier.len(), 0);
+    }
+    reply
+}

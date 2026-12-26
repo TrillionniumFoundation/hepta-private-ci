@@ -33,6 +33,22 @@ use codex_hepta_types::StableId;
 
 use crate::engram::EngramRecallReceiptV1;
 
+#[path = "generation_bound_support_lookup.rs"]
+mod support_lookup;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "generation_bound_channel_order.rs"]
+mod channel_order;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "generation_bound_order_native.rs"]
+mod order_native;
+
+#[cfg(feature = "hia-native")]
+pub(crate) use order_native::order_admitted_scores;
+#[cfg(test)]
+pub(crate) use order_native::order_admitted_scores_with;
+
 pub const MAX_GENERATION_BOUND_CANDIDATES: usize = 512;
 pub const MAX_GENERATION_BOUND_RESULTS: usize = 16;
 const CUE_DOMAIN: &[u8] = b"hepta.memory-cue.v1";
@@ -423,6 +439,37 @@ pub struct RecallPacketV1 {
 
 impl RecallPacketV1 {
     pub fn validate(&self) -> Result<(), RecallErrorV1> {
+        self.validate_with_engram(EngramRecallReceiptV1::validate)
+    }
+
+    pub(crate) fn validate_with_engram(
+        &self,
+        validate_engram: impl FnOnce(&EngramRecallReceiptV1) -> Result<(), crate::EngramErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
+        self.validate_with_dependencies(support_lookup::maximum, validate_engram)
+    }
+
+    #[cfg(test)]
+    fn validate_with_support_lookup(
+        &self,
+        lookup: impl FnMut(
+            &EngramRecallReceiptV1,
+            &StableId,
+            Revision,
+        ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
+        self.validate_with_dependencies(lookup, EngramRecallReceiptV1::validate)
+    }
+
+    fn validate_with_dependencies(
+        &self,
+        mut lookup: impl FnMut(
+            &EngramRecallReceiptV1,
+            &StableId,
+            Revision,
+        ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+        validate_engram: impl FnOnce(&EngramRecallReceiptV1) -> Result<(), crate::EngramErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
         for (name, digest) in [
             ("cue", self.cue_digest),
             ("policy", self.policy_digest),
@@ -477,9 +524,12 @@ impl RecallPacketV1 {
             return Err(RecallErrorV1::AuthorityGranted);
         }
         if let Some(engram) = &self.engram {
-            engram
-                .validate()
-                .map_err(|error| RecallErrorV1::InvalidEngram(error.to_string()))?;
+            validate_engram(engram).map_err(|error| match error {
+                crate::EngramErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+                    RecallErrorV1::NativeBoundary
+                }
+                error => RecallErrorV1::InvalidEngram(error.to_string()),
+            })?;
             if engram.generation_vector_digest != self.generation_vector_digest {
                 return Err(RecallErrorV1::InvalidEngram(
                     "engram generation differs from recall packet".to_string(),
@@ -537,20 +587,19 @@ impl RecallPacketV1 {
             }
             if let Some(left) = previous {
                 let ordered = if let Some(engram) = &self.engram {
-                    let left_activation = engram
-                        .support_strength(&left.record_id, left.record_revision)
+                    let left_activation = lookup(engram, &left.record_id, left.record_revision)?
                         .ok_or_else(|| {
                             RecallErrorV1::InvalidEngram(
                                 "selected record has no active engram support".to_string(),
                             )
                         })?;
-                    let right_activation = engram
-                        .support_strength(&selection.record_id, selection.record_revision)
-                        .ok_or_else(|| {
-                            RecallErrorV1::InvalidEngram(
-                                "selected record has no active engram support".to_string(),
-                            )
-                        })?;
+                    let right_activation =
+                        lookup(engram, &selection.record_id, selection.record_revision)?
+                            .ok_or_else(|| {
+                                RecallErrorV1::InvalidEngram(
+                                    "selected record has no active engram support".to_string(),
+                                )
+                            })?;
                     left_activation > right_activation
                         || (left_activation == right_activation
                             && (left.weighted_score > selection.weighted_score
@@ -569,9 +618,7 @@ impl RecallPacketV1 {
                     return Err(RecallErrorV1::NonCanonicalCollection("recall_selections"));
                 }
             } else if let Some(engram) = &self.engram
-                && engram
-                    .support_strength(&selection.record_id, selection.record_revision)
-                    .is_none()
+                && lookup(engram, &selection.record_id, selection.record_revision)?.is_none()
             {
                 return Err(RecallErrorV1::InvalidEngram(
                     "selected record has no active engram support".to_string(),
@@ -792,6 +839,34 @@ pub fn build_candidate_union(
     policy: &RetrievalPolicyV1,
     candidates: Vec<RetrievalChannelCandidateV1>,
 ) -> Result<CandidateUnionV1, RecallErrorV1> {
+    #[cfg(feature = "hia-native")]
+    {
+        build_candidate_union_with_channel_order(cue, policy, candidates, channel_order::order)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        build_candidate_union_with_channel_order(cue, policy, candidates, |candidates, _| {
+            candidates.sort_by(|left, right| {
+                left.channel
+                    .cmp(&right.channel)
+                    .then_with(|| left.channel_rank.cmp(&right.channel_rank))
+                    .then_with(|| left.record.record_id.cmp(&right.record.record_id))
+                    .then_with(|| left.record.revision.cmp(&right.record.revision))
+            });
+            Ok(())
+        })
+    }
+}
+
+fn build_candidate_union_with_channel_order(
+    cue: &MemoryCueV1,
+    policy: &RetrievalPolicyV1,
+    candidates: Vec<RetrievalChannelCandidateV1>,
+    order_channels: impl FnOnce(
+        &mut [RetrievalChannelCandidateV1],
+        &BTreeMap<(StableId, Revision), Digest32>,
+    ) -> Result<(), RecallErrorV1>,
+) -> Result<CandidateUnionV1, RecallErrorV1> {
     cue.validate()?;
     policy.validate()?;
     if candidates.len() > MAX_GENERATION_BOUND_CANDIDATES {
@@ -830,13 +905,7 @@ pub fn build_candidate_union(
     let mut union = BTreeMap::<(StableId, Revision), UnionBuilder>::new();
 
     let mut candidates = candidates;
-    candidates.sort_by(|left, right| {
-        left.channel
-            .cmp(&right.channel)
-            .then_with(|| left.channel_rank.cmp(&right.channel_rank))
-            .then_with(|| left.record.record_id.cmp(&right.record.record_id))
-            .then_with(|| left.record.revision.cmp(&right.record.revision))
-    });
+    order_channels(&mut candidates, &records)?;
 
     for candidate in candidates {
         let Some(policy_row) = policy_rows.get(&candidate.channel) else {
@@ -866,7 +935,7 @@ pub fn build_candidate_union(
         let weighted = candidate
             .normalized_score
             .checked_mul(policy_row.weight)
-            .map_err(|_| RecallErrorV1::Arithmetic)?;
+            .map_err(fixed_error)?;
         let builder = union.entry(identity).or_insert_with(|| UnionBuilder {
             record: candidate.record.clone(),
             channels: BTreeSet::new(),
@@ -884,9 +953,9 @@ pub fn build_candidate_union(
         builder.weighted_score = builder
             .weighted_score
             .checked_add(weighted)
-            .map_err(|_| RecallErrorV1::Arithmetic)?
+            .map_err(fixed_error)?
             .clamp(FixedQ32::ZERO, FixedQ32::ONE)
-            .map_err(|_| RecallErrorV1::Arithmetic)?;
+            .map_err(fixed_error)?;
         if candidate.ood > builder.maximum_ood {
             builder.maximum_ood = candidate.ood;
         }
@@ -900,6 +969,9 @@ pub fn build_candidate_union(
         .into_values()
         .map(UnionBuilder::finish)
         .collect::<Vec<_>>();
+    #[cfg(feature = "hia-native")]
+    order_native::order(&mut entries)?;
+    #[cfg(not(feature = "hia-native"))]
     entries.sort_by(|left, right| {
         right
             .weighted_score
@@ -920,6 +992,31 @@ pub fn build_candidate_union(
     result.union_digest = result.compute_union_digest();
     result.validate()?;
     Ok(result)
+}
+
+pub(crate) type AdmittedEntries<'a> = (
+    Vec<&'a CandidateUnionEntryV1>,
+    Vec<&'a CandidateUnionEntryV1>,
+);
+
+// This boundary receives the original validated, ordered candidate union.
+// Native mode supplies inclusion only; identities, ordering and reasons stay
+// with the original owner. The default and independent verification predicates
+// below remain available without a native fallback.
+pub(crate) fn admit_entries<'a>(
+    entries: &'a [CandidateUnionEntryV1],
+    policy: &RetrievalPolicyV1,
+) -> Result<AdmittedEntries<'a>, RecallErrorV1> {
+    #[cfg(feature = "hia-native-admission")]
+    {
+        crate::candidate_admission_native::admit(entries, policy)
+    }
+    #[cfg(not(feature = "hia-native-admission"))]
+    {
+        let score_admitted = score_admitted_entries(entries, policy);
+        let admitted = risk_admitted_entries(&score_admitted, policy);
+        Ok((score_admitted, admitted))
+    }
 }
 
 pub(crate) fn score_admitted_entries<'a>(
@@ -957,8 +1054,7 @@ pub fn recall(
     candidates: Vec<RetrievalChannelCandidateV1>,
 ) -> Result<RecallPacketV1, RecallErrorV1> {
     let union = build_candidate_union(cue, policy, candidates)?;
-    let score_admitted = score_admitted_entries(&union.entries, policy);
-    let admitted = risk_admitted_entries(&score_admitted, policy);
+    let (score_admitted, admitted) = admit_entries(&union.entries, policy)?;
     let minimum_channels = usize::try_from(policy.minimum_distinct_channels).unwrap_or(usize::MAX);
     let admitted_channels = admitted_distinct_channel_count(&admitted);
     let contradiction_count = contradiction_population_count(&admitted);
@@ -1088,6 +1184,7 @@ pub enum RecallErrorV1 {
     DigestMismatch(&'static str),
     AuthorityGranted,
     Arithmetic,
+    NativeBoundary,
 }
 
 impl fmt::Display for RecallErrorV1 {
@@ -1127,6 +1224,16 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 fn push_digest(bytes: &mut Vec<u8>, value: Digest32) {
     bytes.extend_from_slice(value.as_array());
+}
+
+fn fixed_error(error: codex_hepta_types::FixedQ32Error) -> RecallErrorV1 {
+    match error {
+        codex_hepta_types::FixedQ32Error::NativeBoundary => RecallErrorV1::NativeBoundary,
+        codex_hepta_types::FixedQ32Error::Overflow
+        | codex_hepta_types::FixedQ32Error::DivisionByZero
+        | codex_hepta_types::FixedQ32Error::InvalidRange
+        | codex_hepta_types::FixedQ32Error::ProbabilityOutOfRange(_) => RecallErrorV1::Arithmetic,
+    }
 }
 
 fn push_len(bytes: &mut Vec<u8>, value: usize) {

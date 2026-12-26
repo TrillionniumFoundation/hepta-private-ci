@@ -59,6 +59,11 @@ PACKAGE_VARIANTS: dict[str, PackageVariant] = {
         cargo_bin="codex",
         executable_stem="codex",
     ),
+    "hepta": PackageVariant(
+        name="hepta",
+        cargo_bin="hepta",
+        executable_stem="hepta",
+    ),
     "codex-app-server": PackageVariant(
         name="codex-app-server",
         cargo_bin="codex-app-server",

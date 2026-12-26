@@ -1,14 +1,20 @@
 use crate::StreamTextChunk;
 use crate::StreamTextParser;
+#[cfg(not(feature = "hia-native"))]
 use crate::tagged_line_parser::TagSpec;
+#[cfg(not(feature = "hia-native"))]
 use crate::tagged_line_parser::TaggedLineParser;
 use crate::tagged_line_parser::TaggedLineSegment;
+
+#[cfg(feature = "hia-native")]
+#[path = "hia_native_proposed_plan_parser.rs"]
+mod hia_native;
 
 const OPEN_TAG: &str = "<proposed_plan>";
 const CLOSE_TAG: &str = "</proposed_plan>";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum PlanTag {
+pub(super) enum PlanTag {
     ProposedPlan,
 }
 
@@ -27,10 +33,21 @@ pub enum ProposedPlanSegment {
 /// - `extracted`: ordered plan segments (includes `Normal(...)` segments for ordering fidelity)
 #[derive(Debug)]
 pub struct ProposedPlanParser {
+    #[cfg(not(feature = "hia-native"))]
     parser: TaggedLineParser<PlanTag>,
+    #[cfg(feature = "hia-native")]
+    parser: hia_native::NativeProposedPlanParser,
 }
 
 impl ProposedPlanParser {
+    #[cfg(feature = "hia-native")]
+    pub fn new() -> Self {
+        Self {
+            parser: hia_native::NativeProposedPlanParser::new(),
+        }
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn new() -> Self {
         Self {
             parser: TaggedLineParser::new(vec![TagSpec {
@@ -60,6 +77,12 @@ impl StreamTextParser for ProposedPlanParser {
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn map_segments(segments: Vec<TaggedLineSegment<PlanTag>>) -> StreamTextChunk<ProposedPlanSegment> {
+    crate::hia_native_stream_text_helpers::map_segments(segments)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn map_segments(segments: Vec<TaggedLineSegment<PlanTag>>) -> StreamTextChunk<ProposedPlanSegment> {
     let mut out = StreamTextChunk::default();
     for segment in segments {
@@ -83,6 +106,12 @@ fn map_segments(segments: Vec<TaggedLineSegment<PlanTag>>) -> StreamTextChunk<Pr
     out
 }
 
+#[cfg(feature = "hia-native")]
+pub fn strip_proposed_plan_blocks(text: &str) -> String {
+    crate::hia_native_stream_text_helpers::strip_proposed_plan_blocks(text)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn strip_proposed_plan_blocks(text: &str) -> String {
     let mut parser = ProposedPlanParser::new();
     let mut out = parser.push_str(text).visible_text;
@@ -90,6 +119,12 @@ pub fn strip_proposed_plan_blocks(text: &str) -> String {
     out
 }
 
+#[cfg(feature = "hia-native")]
+pub fn extract_proposed_plan_text(text: &str) -> Option<String> {
+    crate::hia_native_stream_text_helpers::extract_proposed_plan_text(text)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub fn extract_proposed_plan_text(text: &str) -> Option<String> {
     let mut parser = ProposedPlanParser::new();
     let mut plan_text = String::new();
@@ -210,3 +245,11 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "proposed_plan_additional_tests.rs"]
+mod additional_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "proposed_plan_large_native_tests.rs"]
+mod large_native_tests;

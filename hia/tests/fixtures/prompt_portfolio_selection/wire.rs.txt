@@ -1,0 +1,107 @@
+//! Fixture codec only. It contains no optimizer or graph selection decisions.
+use std::collections::BTreeSet;
+use codex_hepta_types::{Digest32, FixedQ32, StableId};
+use crate::{CandidateDisposition, Error, OptimizationRequest, PromptCandidate, PromptPortfolioReceipt};
+
+pub struct Case {
+    pub request: OptimizationRequest,
+    pub conflicts: BTreeSet<(StableId, StableId)>,
+    pub substitutes: BTreeSet<(StableId, StableId)>,
+}
+struct Cursor<'a> { raw: &'a [u8], at: usize }
+impl<'a> Cursor<'a> {
+    fn bytes(&mut self, count: usize) -> &'a [u8] {
+        let end = self.at.checked_add(count).expect("fixture offset overflow");
+        let value = self.raw.get(self.at..end).expect("fixture short input");
+        self.at = end;
+        value
+    }
+    fn u8(&mut self) -> u8 { self.bytes(1)[0] }
+    fn u32(&mut self) -> u32 { u32::from_le_bytes(self.bytes(4).try_into().unwrap()) }
+    fn u64(&mut self) -> u64 { u64::from_le_bytes(self.bytes(8).try_into().unwrap()) }
+    fn id(&mut self) -> StableId {
+        let count = self.u32() as usize;
+        StableId::new(String::from_utf8(self.bytes(count).to_vec()).expect("fixture UTF-8"))
+            .expect("fixture StableId")
+    }
+    fn digest(&mut self) -> Digest32 { Digest32::from_array(self.bytes(32).try_into().unwrap()) }
+    fn pairs(&mut self) -> BTreeSet<(StableId, StableId)> {
+        let count = self.u32() as usize;
+        let values = (0..count).map(|_| (self.id(), self.id())).collect::<BTreeSet<_>>();
+        assert_eq!(count, values.len(), "duplicate fixture set entry");
+        values
+    }
+}
+pub fn decode(raw: &[u8]) -> Case {
+    let mut cursor = Cursor { raw, at: 0 };
+    assert_eq!(cursor.u64(), 1, "fixture schema");
+    let decision_id = cursor.id();
+    let objective_digest = cursor.digest();
+    let registry_snapshot_digest = cursor.digest();
+    let budget = cursor.u64();
+    let maximum_selected = usize::try_from(cursor.u64()).expect("fixture usize");
+    let count = cursor.u32() as usize;
+    let mut candidates = Vec::with_capacity(count);
+    for _ in 0..count {
+        let candidate_id = cursor.id();
+        let factor_id = cursor.id();
+        let realization_id = cursor.id();
+        let admitted = cursor.u8(); let legal = cursor.u8();
+        assert!(admitted <= 1 && legal <= 1, "fixture bool");
+        let expected_gain = FixedQ32::from_raw(cursor.u64() as i64);
+        let cost = cursor.u64();
+        let registry_digest = cursor.digest(); let support_digest = cursor.digest();
+        candidates.push(PromptCandidate { candidate_id, factor_id, realization_id,
+            admitted: admitted != 0, legal: legal != 0, expected_gain, cost,
+            registry_digest, support_digest });
+    }
+    let conflicts = cursor.pairs(); let substitutes = cursor.pairs();
+    assert_eq!(cursor.at, raw.len(), "fixture trailing bytes");
+    Case { request: OptimizationRequest { decision_id, objective_digest, registry_snapshot_digest,
+        budget, maximum_selected, candidates }, conflicts, substitutes }
+}
+fn id(out: &mut Vec<u8>, value: &str) {
+    out.extend_from_slice(&(value.len() as u32).to_le_bytes()); out.extend_from_slice(value.as_bytes());
+}
+pub fn encode(answer: Result<PromptPortfolioReceipt, Error>) -> Vec<u8> {
+    let mut out = 1_u64.to_le_bytes().to_vec();
+    match answer {
+        Ok(receipt) => {
+            out.extend_from_slice(&0_u32.to_le_bytes());
+            id(&mut out, receipt.decision_id.as_str());
+            out.extend_from_slice(&(receipt.selected.len() as u32).to_le_bytes());
+            for value in receipt.selected { id(&mut out, value.as_str()); }
+            out.extend_from_slice(&(receipt.decisions.len() as u32).to_le_bytes());
+            for value in receipt.decisions {
+                id(&mut out, value.candidate_id.as_str());
+                out.push(match value.disposition {
+                    CandidateDisposition::Selected => 0, CandidateDisposition::NotAdmitted => 1,
+                    CandidateDisposition::Illegal => 2, CandidateDisposition::NonPositiveGain => 3,
+                    CandidateDisposition::OverBudget => 4, CandidateDisposition::SelectionLimit => 5,
+                    CandidateDisposition::GraphConflict => 6, CandidateDisposition::GraphSubstitute => 7,
+                });
+            }
+            out.extend_from_slice(&receipt.total_cost.to_le_bytes());
+            out.extend_from_slice(&receipt.total_expected_gain.raw().to_le_bytes());
+            out.extend_from_slice(&receipt.unspent_budget.to_le_bytes());
+            out.extend_from_slice(&receipt.marginal_excluded_gain.raw().to_le_bytes());
+            out.extend_from_slice(receipt.receipt_digest.as_array());
+            out.push(u8::from(receipt.authority.grants_any()));
+        }
+        Err(error) => {
+            let (code, detail) = match error {
+                Error::CandidateLimitExceeded => (1_u32, String::new()),
+                Error::SelectionLimitExceeded => (2, String::new()),
+                Error::BudgetLimitExceeded => (3, String::new()),
+                Error::DuplicateCandidate(value) => (4, value),
+                Error::EmptyDigest(value) => (5, value.to_owned()),
+                Error::ZeroCost(value) => (6, value),
+                Error::RegistrySnapshotMismatch(value) => (7, value),
+                Error::Arithmetic => (8, String::new()),
+                Error::FactorGraph(value) => (9, value),
+            };
+            out.extend_from_slice(&code.to_le_bytes()); id(&mut out, &detail);
+        }
+    }
+    out
+}

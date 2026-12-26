@@ -392,11 +392,17 @@ impl ExternalAgentConfigService {
         }
 
         if scope.is_home() {
-            let sessions = self.source.recent_sessions(
-                &self.external_agent_home,
-                &self.codex_home,
-                self.session_import_limits,
-            )?;
+            // Session parsing performs blocking filesystem I/O. Keep it off runtime
+            // workers so unrelated requests remain responsive while a source is slow.
+            let source = self.source;
+            let external_agent_home = self.external_agent_home.clone();
+            let codex_home = self.codex_home.clone();
+            let limits = self.session_import_limits;
+            let sessions = tokio::task::spawn_blocking(move || {
+                source.recent_sessions(&external_agent_home, &codex_home, limits)
+            })
+            .await
+            .map_err(io::Error::other)??;
             if !sessions.is_empty() {
                 items.push(ExternalAgentConfigMigrationItem {
                     item_type: ExternalAgentConfigMigrationItemType::Sessions,

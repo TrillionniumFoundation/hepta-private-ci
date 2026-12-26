@@ -1,0 +1,29 @@
+// Exact original selection is included unchanged in this independent binary.
+include!("original_selection.rs");
+mod wire;
+use std::io::{self, Read, Write};
+
+fn main() {
+    let mut input = io::stdin().lock();
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    loop {
+        let mut prefix = [0_u8; 8];
+        match input.read(&mut prefix[..1]) {
+            Ok(0) => break,
+            Ok(1) => (),
+            Ok(_) => unreachable!(),
+            Err(error) => panic!("oracle input: {error}"),
+        }
+        input.read_exact(&mut prefix[1..]).expect("oracle prefix");
+        let length = usize::try_from(u64::from_le_bytes(prefix)).expect("oracle usize");
+        assert!(length <= 80 * 1024 * 1024, "fixture transport ceiling");
+        let mut raw = vec![0; length];
+        input.read_exact(&mut raw).expect("oracle case");
+        let case = wire::decode(&raw);
+        let answer = optimize_with_factor_graph_constraints(case.request, &case.conflicts, &case.substitutes);
+        let result = wire::encode(answer);
+        output.write_all(&(result.len() as u64).to_le_bytes()).unwrap();
+        output.write_all(&result).unwrap();
+        output.flush().unwrap();
+    }
+}

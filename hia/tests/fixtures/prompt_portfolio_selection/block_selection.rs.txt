@@ -1,0 +1,106 @@
+pub(crate) fn optimize_with_factor_graph_constraints(
+    mut request: OptimizationRequest,
+    conflicts: &BTreeSet<(StableId, StableId)>,
+    substitutes: &BTreeSet<(StableId, StableId)>,
+) -> Result<PromptPortfolioReceipt, Error> {
+    validate_request(&request)?;
+    request.candidates.sort_by(|left, right| {
+        right
+            .expected_gain
+            .cmp(&left.expected_gain)
+            .then_with(|| left.cost.cmp(&right.cost))
+            .then_with(|| left.candidate_id.cmp(&right.candidate_id))
+    });
+
+    let mut seen = BTreeSet::new();
+    for candidate in &request.candidates {
+        if !seen.insert(candidate.candidate_id.clone()) {
+            return Err(Error::DuplicateCandidate(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        if candidate.registry_digest != request.registry_snapshot_digest {
+            return Err(Error::RegistrySnapshotMismatch(
+                candidate.candidate_id.to_string(),
+            ));
+        }
+        if candidate.support_digest.is_zero() {
+            return Err(Error::EmptyDigest("candidate support"));
+        }
+        if candidate.cost == 0 {
+            return Err(Error::ZeroCost(candidate.candidate_id.to_string()));
+        }
+    }
+
+    let mut selected = Vec::new();
+    let mut selected_factor_ids = BTreeSet::new();
+    let mut decisions = Vec::with_capacity(request.candidates.len());
+    let mut remaining = request.budget;
+    let mut total_gain = FixedQ32::ZERO;
+    let mut marginal_excluded_gain = FixedQ32::ZERO;
+
+    for candidate in &request.candidates {
+        let disposition = if !candidate.admitted {
+            CandidateDisposition::NotAdmitted
+        } else if !candidate.legal {
+            CandidateDisposition::Illegal
+        } else if candidate.expected_gain <= FixedQ32::ZERO {
+            CandidateDisposition::NonPositiveGain
+        } else if selected_factor_ids.iter().any(|selected_factor| {
+            let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);
+            conflicts.contains(&pair)
+        }) {
+            CandidateDisposition::GraphConflict
+        } else if selected_factor_ids.iter().any(|selected_factor| {
+            let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);
+            substitutes.contains(&pair)
+        }) {
+            CandidateDisposition::GraphSubstitute
+        } else if selected.len() >= request.maximum_selected {
+            marginal_excluded_gain = marginal_excluded_gain.max(candidate.expected_gain);
+            CandidateDisposition::SelectionLimit
+        } else if candidate.cost > remaining {
+            marginal_excluded_gain = marginal_excluded_gain.max(candidate.expected_gain);
+            CandidateDisposition::OverBudget
+        } else {
+            remaining = remaining
+                .checked_sub(candidate.cost)
+                .ok_or(Error::Arithmetic)?;
+            total_gain = total_gain
+                .checked_add(candidate.expected_gain)
+                .map_err(|_| Error::Arithmetic)?;
+            selected.push(candidate.candidate_id.clone());
+            selected_factor_ids.insert(candidate.factor_id.clone());
+            CandidateDisposition::Selected
+        };
+        decisions.push(CandidateDecision {
+            candidate_id: candidate.candidate_id.clone(),
+            disposition,
+        });
+    }
+
+    let total_cost = request
+        .budget
+        .checked_sub(remaining)
+        .ok_or(Error::Arithmetic)?;
+    let receipt_digest = digest_receipt(
+        &request,
+        &selected,
+        &decisions,
+        total_cost,
+        total_gain,
+        marginal_excluded_gain,
+    );
+
+    Ok(PromptPortfolioReceipt {
+        decision_id: request.decision_id,
+        selected,
+        decisions,
+        total_cost,
+        total_expected_gain: total_gain,
+        unspent_budget: remaining,
+        marginal_excluded_gain,
+        receipt_digest,
+        authority: AuthorityPosture::DENY_ALL,
+    })
+}

@@ -1513,31 +1513,53 @@ impl ThreadRequestProcessor {
         Ok(())
     }
 
-    pub(crate) async fn drain_background_tasks(&self) {
+    pub(crate) async fn drain_background_tasks(&self) -> bool {
         self.background_tasks.close();
         if tokio::time::timeout(Duration::from_secs(10), self.background_tasks.wait())
             .await
             .is_err()
         {
             warn!("timed out waiting for background tasks to shut down; proceeding");
+            false
+        } else {
+            true
         }
     }
 
-    pub(crate) async fn clear_all_thread_listeners(&self) {
-        self.thread_state_manager.clear_all_listeners().await;
+    pub(crate) async fn clear_all_thread_listeners(&self) -> bool {
+        self.thread_state_manager.clear_all_listeners().await
     }
 
-    pub(crate) async fn shutdown_threads(&self) {
+    pub(crate) async fn shutdown_threads(&self) -> bool {
+        let deadline = tokio::time::Instant::now() + Duration::from_secs(10);
         let report = self
             .thread_manager
             .shutdown_all_threads_bounded(Duration::from_secs(10))
             .await;
+        let threads_drained = report.submit_failed.is_empty() && report.timed_out.is_empty();
         for thread_id in report.submit_failed {
             warn!("failed to submit Shutdown to thread {thread_id}");
         }
         for thread_id in report.timed_out {
             warn!("timed out waiting for thread {thread_id} to shut down");
         }
+        // A listener retains both its CodexThread and the extension owners.
+        // Settle it inside the original thread-shutdown budget, not by waiting
+        // for the unrelated idle-unload timer or detaching its JoinHandle.
+        let listeners_drained = tokio::time::timeout_at(deadline, async {
+            let notified = self.clear_all_thread_listeners().await;
+            let joined = self.thread_state_manager.drain_listener_tasks().await;
+            notified && joined
+        })
+        .await
+        .unwrap_or(false);
+        if !listeners_drained {
+            // A cancelled wait is not cancellation of the owned tasks. Keep
+            // admission closed and request disposal without claiming an ACK.
+            self.thread_state_manager.abort_listener_tasks();
+            warn!("thread listener shutdown was not acknowledged");
+        }
+        threads_drained && listeners_drained
     }
 
     async fn request_trace_context(
@@ -5785,7 +5807,7 @@ fn thread_backwards_cursor_for_sort_key(
         SortDirection::Asc => timestamp.checked_add(TimeDuration::milliseconds(1))?,
         SortDirection::Desc => timestamp.checked_sub(TimeDuration::milliseconds(1))?,
     };
-    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, true))
+    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true))
 }
 
 struct ThreadTurnsPage {
@@ -6339,12 +6361,12 @@ fn summary_from_stored_thread(
         timestamp: Some(
             thread
                 .created_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         updated_at: Some(
             thread
                 .updated_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         model_provider: if thread.model_provider.is_empty() {
             fallback_provider.to_string()

@@ -256,3 +256,151 @@ fn distinct_process_load_changes_prediction_and_rolls_back_without_retraining() 
     }
     fs::remove_dir_all(root).expect("cleanup");
 }
+
+// R18 cases use the real pinned public loader and an independent Rust oracle.
+type ValueTestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+fn values_key_name(prefix: char, bytes: usize, ordinal: usize) -> String {
+    assert!((8..=128).contains(&bytes));
+    format!("{}{:07}", prefix.to_string().repeat(bytes - 7), ordinal)
+}
+
+fn values_fixture(
+    sensors: usize,
+    actions: usize,
+    sensor_bytes: usize,
+    action_bytes: usize,
+) -> ValueTestResult<(LoadedTabularOperatorV1, TabularOperatorArtifactV1)> {
+    let mut cells = Vec::with_capacity(sensors * actions);
+    let values = [i64::MIN, i64::MIN + 1, -1, 0, 1, i64::MAX - 1, i64::MAX];
+    for sensor in 0..sensors {
+        for action in 0..actions {
+            let ordinal = cells.len();
+            let value = FixedQ32::from_raw(values[ordinal % values.len()]);
+            let mut evidence = [0_u8; 32];
+            evidence[..8].copy_from_slice(&(ordinal as u64 + 1).to_be_bytes());
+            evidence[8..16].copy_from_slice(&(value.raw() as u64).to_be_bytes());
+            cells.push(TabularOperatorCellV1 {
+                sensor_id: StableId::new(values_key_name('s', sensor_bytes, sensor))?,
+                action_id: StableId::new(values_key_name('a', action_bytes, action))?,
+                sample_count: 1,
+                mean_target: value,
+                minimum_target: value,
+                maximum_target: value,
+                evidence_digest: Digest32::from_array(evidence),
+            });
+        }
+    }
+    let digest = Digest32::from_array([7; 32]);
+    let artifact = TabularOperatorArtifactV1 {
+        artifact_id: StableId::new("artifact:lookup-projection")?,
+        producer_id: StableId::new("producer:lookup-projection")?,
+        generation: Generation::new(/*value*/ 1)?,
+        objective_digest: digest,
+        dataset_digest: digest,
+        sensor_core_digest: digest,
+        training_profile_digest: digest,
+        cells,
+        artifact_digest: digest,
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    // Use the repository's complete public admission, including payload pin.
+    // The executed projection used these same cells and full original encoder.
+    let bytes = encode_tabular_payload_v1(&artifact)?;
+    let pin = TabularPayloadPinV1 {
+        payload_digest: Digest32::of_bytes(&bytes),
+        artifact_digest: artifact.artifact_digest,
+        objective_digest: artifact.objective_digest,
+        dataset_digest: artifact.dataset_digest,
+        sensor_core_digest: artifact.sensor_core_digest,
+        training_profile_digest: artifact.training_profile_digest,
+        generation: artifact.generation,
+    };
+    let model = LoadedTabularOperatorV1::from_pinned_payload(&bytes, &pin)?;
+    Ok((model, artifact))
+}
+
+fn values_original(
+    artifact: &TabularOperatorArtifactV1,
+    sensor: &StableId,
+    action: &StableId,
+) -> Result<FixedQ32, TabularPayloadError> {
+    // Independent original Rust lookup, used only as this test's oracle.
+    artifact
+        .cells
+        .binary_search_by(|cell| (&cell.sensor_id, &cell.action_id).cmp(&(sensor, action)))
+        .map(|index| artifact.cells[index].mean_target)
+        .map_err(|_| TabularPayloadError::UnsupportedCell)
+}
+
+#[test]
+fn values_equal_full_predictions_and_original_q32_in_input_order() -> ValueTestResult<()> {
+    for (sensors, actions, sensor_len, action_len) in
+        [(1, 1, 8, 8), (2, 128, 128, 128), (17, 31, 15, 11)]
+    {
+        let (model, artifact) = values_fixture(sensors, actions, sensor_len, action_len)?;
+        for ordinal in 0..sensors {
+            let sensor = StableId::new(values_key_name('s', sensor_len, ordinal))?;
+            let actions = (0..512)
+                .map(|i| StableId::new(values_key_name('a', action_len, (i * 37) % actions)))
+                .collect::<Result<Vec<_>, _>>()?;
+            let original = actions
+                .iter()
+                .map(|action| values_original(&artifact, &sensor, action))
+                .collect::<Result<Vec<_>, _>>()?;
+            let full = model
+                .predict_batch(&sensor, &actions)?
+                .into_iter()
+                .map(|p| p.value)
+                .collect::<Vec<_>>();
+            assert_eq!(full, original);
+            assert_eq!(model.predict_batch_values(&sensor, &actions)?, original);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn values_empty_and_over512_do_not_enter_native() -> ValueTestResult<()> {
+    let (model, _) = values_fixture(
+        /*sensors*/ 1, /*actions*/ 1, /*sensor_bytes*/ 8, /*action_bytes*/ 8,
+    )?;
+    let sensor = StableId::new("missing-sensor")?;
+    let action = StableId::new("missing-action")?;
+    assert_eq!(
+        model.predict_batch_values(&sensor, &[])?,
+        Vec::<FixedQ32>::new()
+    );
+    assert_eq!(
+        model.predict_batch_values(&sensor, &vec![action; 513]),
+        Err(TabularPayloadError::Bounds)
+    );
+    Ok(())
+}
+
+#[test]
+fn values_first_missing_matches_full_prediction_errors() -> ValueTestResult<()> {
+    let (model, _) = values_fixture(
+        /*sensors*/ 2, /*actions*/ 128, /*sensor_bytes*/ 128,
+        /*action_bytes*/ 128,
+    )?;
+    let sensor = StableId::new(values_key_name('s', /*bytes*/ 128, /*ordinal*/ 1))?;
+    let hit = StableId::new(values_key_name('a', /*bytes*/ 128, /*ordinal*/ 0))?;
+    let missing = StableId::new("missing-action")?;
+    for actions in [
+        vec![missing.clone(), hit.clone()],
+        vec![hit.clone(), missing],
+    ] {
+        let full = model
+            .predict_batch(&sensor, &actions)
+            .map(|predictions| predictions.into_iter().map(|p| p.value).collect::<Vec<_>>());
+        assert_eq!(full, Err(TabularPayloadError::UnsupportedCell));
+        assert_eq!(model.predict_batch_values(&sensor, &actions), full);
+    }
+    let sensor = StableId::new("missing-sensor")?;
+    assert_eq!(
+        model.predict_batch_values(&sensor, &[hit]),
+        Err(TabularPayloadError::UnsupportedCell)
+    );
+    Ok(())
+}

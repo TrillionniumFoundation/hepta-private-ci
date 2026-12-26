@@ -1,0 +1,14 @@
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct NeuronTickInputV1 {
+    pub tick_id: StableId,
+    pub subject_id: StableId,
+    pub logical_sequence: u64,
+    pub monotonic_time_micros: u64,
+    pub checkpoint_digest: Digest32,
+    pub input_feature_digest: Digest32,
+    pub feature_vector_q24: Vec<i64>,
+    pub objective_digest: Digest32,
+    pub ndu_snapshot_digest: Digest32,
+    pub body_generation: Option<u64>,
+    pub modulator_digest: Option<Digest32>,
+}

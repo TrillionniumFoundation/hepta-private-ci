@@ -1,0 +1,10 @@
+pub enum NativeBoundaryStatus {
+    Succeeded,
+    Failed,
+    Interrupted,
+    Cancelled,
+    TimedOut,
+    Quarantined,
+    #[default]
+    Indeterminate,
+}

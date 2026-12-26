@@ -19,6 +19,8 @@ This generated index maps every repository script to workflow, just/make or manu
 | `scripts/lane_a_foundation_lib.py` | `candidate-archive` | manual/indirect | — |
 | `scripts/uv.lock` | `candidate-archive` | manual/indirect | — |
 | `scripts/check_blob_size.py` | `active` | CI | `.github/workflows/blob-size-policy.yml` |
+| `scripts/check_artifact_budget.py` | `active` | CI | `.github/workflows/blob-size-policy.yml` |
+| `scripts/test_artifact_budget.py` | `active` | CI | `.github/workflows/blob-size-policy.yml` |
 | `scripts/hepta-install-live-gateway` | `candidate-archive` | manual/indirect | — |
 | `scripts/verify_hepta_callers.py` | `active` | CI | `.github/workflows/lane-a-foundation.yml`, `.github/workflows/repo-checks.yml` |
 | `scripts/test_hepta_paper_evidence.py` | `active` | CI | `.github/workflows/hepta-cns-embodiment.yml` |

@@ -1,0 +1,62 @@
+hia-asm.v1 hepta.hia.program.v9 codex_cognitive_context_delivery
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_expected:usize = const() {"value":40}
+  entry_exact:bool = compare.eq(entry_size,entry_expected)
+  branch entry_exact header(entry_s,entry_o) invalid()
+block header(header_s:readbuf,header_o:mutbuf)
+  header_p0:usize = const() {"value":0}
+  header_p8:usize = const() {"value":8}
+  header_p16:usize = const() {"value":16}
+  header_p24:usize = const() {"value":24}
+  header_p32:usize = const() {"value":32}
+  header_version:u64 = buffer.load.u64.le(header_s,header_p0)
+  header_encoded:u64 = buffer.load.u64.le(header_s,header_p8)
+  header_count:u64 = buffer.load.u64.le(header_s,header_p16)
+  header_limit:u64 = buffer.load.u64.le(header_s,header_p24)
+  header_budget:u64 = buffer.load.u64.le(header_s,header_p32)
+  header_one:u64 = const() {"value":1}
+  header_four:u64 = const() {"value":4}
+  header_reserve:u64 = const() {"value":1024}
+  header_vok:bool = compare.eq(header_version,header_one)
+  header_cmin:bool = compare.ge(header_count,header_one)
+  header_cmax:bool = compare.le(header_count,header_limit)
+  header_lmin:bool = compare.ge(header_limit,header_one)
+  header_lmax:bool = compare.le(header_limit,header_four)
+  header_bok:bool = compare.ge(header_budget,header_reserve)
+  header_count_ok:bool = bool.and(header_cmin,header_cmax)
+  header_limit_ok:bool = bool.and(header_lmin,header_lmax)
+  header_shape_ok:bool = bool.and(header_vok,header_bok)
+  header_bounds_ok:bool = bool.and(header_count_ok,header_limit_ok)
+  header_ok:bool = bool.and(header_shape_ok,header_bounds_ok)
+  branch header_ok capacity(header_o,header_encoded,header_count,header_limit,header_budget) invalid()
+block capacity(capacity_o:mutbuf,capacity_encoded:u64,capacity_count:u64,capacity_limit:u64,capacity_budget:u64)
+  capacity_size:usize = buffer.len(capacity_o)
+  capacity_required:usize = const() {"value":16}
+  capacity_ok:bool = compare.ge(capacity_size,capacity_required)
+  branch capacity_ok choose(capacity_o,capacity_encoded,capacity_count,capacity_limit,capacity_budget) short()
+block choose(choose_o:mutbuf,choose_encoded:u64,choose_count:u64,choose_limit:u64,choose_budget:u64)
+  choose_reserve:u64 = const() {"value":1024}
+  choose_ceiling:u64 = int.sub.checked(choose_budget,choose_reserve)
+  choose_oversized:bool = compare.gt(choose_encoded,choose_ceiling)
+  choose_full:bool = compare.eq(choose_count,choose_limit)
+  choose_drop:u64 = const() {"value":0}
+  choose_keep:u64 = const() {"value":1}
+  choose_finish:u64 = const() {"value":2}
+  choose_fitting:u64 = select(choose_full,choose_finish,choose_keep)
+  choose_action:u64 = select(choose_oversized,choose_drop,choose_fitting)
+  choose_version:u64 = const() {"value":1}
+  choose_p0:usize = const() {"value":0}
+  choose_p8:usize = const() {"value":8}
+  _ = buffer.store.u64.le(choose_o,choose_p0,choose_version)
+  _ = buffer.store.u64.le(choose_o,choose_p8,choose_action)
+  choose_written:u32 = const() {"value":16}
+  ret(choose_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end

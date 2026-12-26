@@ -14,11 +14,13 @@ use crate::AggregationOperator;
 use crate::AxisDirection;
 use crate::AxisLimit;
 use crate::AxisValue;
+use crate::CandidateRejectionReason;
 use crate::ContributionSet;
 use crate::EvaluationDisposition;
 use crate::FeasibilityPosture;
 use crate::NduError;
 use crate::NduEvaluationReceipt;
+use crate::RejectedCandidate;
 use crate::RequiredOrganSet;
 use crate::ScalarizationProfile;
 use crate::UtilityContribution;
@@ -409,6 +411,67 @@ fn missing_uncertainty_axis_is_unavailable() {
         None,
     ));
     assert_eq!(error.code(), "NDU-E004");
+}
+
+#[test]
+fn missing_abstain_precedes_candidate_admission_errors() {
+    let mut work = contribution("work", /*success*/ 1, /*latency*/ 1);
+    work.feasibility = FeasibilityPosture::HardConstraintViolation;
+    work.utility.clear();
+    work.uncertainty.clear();
+    let error = must_err(evaluate_candidates(
+        set(vec![work]),
+        profile(),
+        /*scalarization*/ None,
+    ));
+    assert_eq!(error, NduError::MissingAbstainCandidate);
+}
+
+#[test]
+fn later_candidate_axis_error_precedes_final_infeasible_abstain() {
+    let mut abstain = contribution("abstain", /*success*/ 0, /*latency*/ 0);
+    abstain.feasibility = FeasibilityPosture::HardConstraintViolation;
+    let mut work = contribution("work", /*success*/ 1, /*latency*/ 1);
+    work.uncertainty.clear();
+    let error = must_err(evaluate_candidates(
+        set(vec![abstain, work]),
+        profile(),
+        /*scalarization*/ None,
+    ));
+    assert_eq!(
+        error,
+        NduError::MissingAxis {
+            candidate: "work".to_owned(),
+            axis: "uncertainty:latency".to_owned(),
+        }
+    );
+}
+
+#[test]
+fn all_candidate_rejection_reasons_survive_missing_utility_and_uncertainty() {
+    let abstain = contribution("abstain", /*success*/ 0, /*latency*/ 0);
+    let mut work = contribution("work", /*success*/ 1, /*latency*/ 1);
+    work.feasibility = FeasibilityPosture::HardConstraintViolation;
+    work.risk[0].value = q32(/*value*/ 1);
+    work.resource[0].value = q32(/*value*/ 11);
+    work.utility.clear();
+    work.uncertainty.clear();
+    let receipt = must(evaluate_candidates(
+        set(vec![abstain, work]),
+        profile(),
+        /*scalarization*/ None,
+    ));
+    assert_eq!(
+        receipt.rejected_candidates,
+        vec![RejectedCandidate {
+            candidate_id: id("work"),
+            reasons: vec![
+                CandidateRejectionReason::HardConstraintViolation,
+                CandidateRejectionReason::RiskCeilingExceeded,
+                CandidateRejectionReason::ResourceCeilingExceeded
+            ],
+        }]
+    );
 }
 
 #[test]

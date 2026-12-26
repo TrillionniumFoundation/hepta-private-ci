@@ -1,0 +1,473 @@
+{
+  "schema": "codex.hia.sqlite-durable-session-package.v6",
+  "target": "x86_64-unknown-linux-gnu",
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "frozen_c_sha256": "4bf85cf9ce4a769b6d0332db18353a05f60d86509e5fe95da3dd74324932437b",
+  "tools": {
+    "gcc": {
+      "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88",
+      "bytes": 1305304,
+      "version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+    },
+    "ld": {
+      "sha256": "0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad",
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.46"
+    }
+  },
+  "sqlite": {
+    "name": "libsqlite3-sys",
+    "version": "0.39.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "checksum": "14a5f01b87b92705d07b433c06f96cbc764637d81a0bffb5734ce17cf0f9a2b3",
+    "member_sha256": {
+      ".cargo_vcs_info.json": "f410bda919d68f688b35fb4fe324b8a506dfcfebcc4b5b6a31a1885d806485b7",
+      ".gitignore": "d89b7a44f37a816f5b0ca8297e0d17067ca5f41e45d1455b0a56d072679a00a6",
+      "Cargo.lock": "2d92ba6eb01ec3fd049051d66dbe040062139e380b475ccb7d5ee62e89c2e5b2",
+      "Cargo.toml": "3fb7e11b7b71251e7e360511000befe692e5aee8d31415d477774f060577bb15",
+      "Cargo.toml.orig": "be5ec76809a60444ceccf8fc823d2c0a660f549f270f664ba0a8256b574bedcb",
+      "LICENSE": "c10c1f27337546471e5f7e4e97fdd398b35b9d4e126115dcd22de8d8e65abf6f",
+      "README.md": "37bc68dfc68170cb60f5dad7cfa64a6bc74893947e9d466575ca2c4c00ad6061",
+      "Upgrade.md": "d151a67d4bbb1a5a300d084d210d6cd238d833a6d4bd5d958ae7469a9deccb36",
+      "bindgen-bindings/bindgen_3.45.3.rs": "2633a8b90cded7bc2c8464fc423891a6dda7f68a72fcf433b3a5408aaa8f37ce",
+      "bindgen-bindings/bindgen_3.45.3_ext.rs": "35d3d3f2388bfeb6d950242f0efa217541d2eb0d686195f41eb9ce9cef86f99d",
+      "build.rs": "769b31370a41aa722e1d5a530012432c985bb142eab34d095481ffd1a3436e1b",
+      "sqlcipher/bindgen_bundled_version.rs": "4ce4a6519255f9d1c22c9f894b7f0452f1ae11d54dc9bf3205265ec9142f1da3",
+      "sqlite3/bindgen_bundled_version.rs": "a25057a06d8cb5053a61c8f0ff746cc3d81b3bd778fbd3199ba12c8a6ee2945d",
+      "sqlite3/bindgen_bundled_version_ext.rs": "b4757194d9f463c9c9168d38f943eedfd2a06d7c402374a75062e6fda8d4ff2c",
+      "sqlite3/sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+      "sqlite3/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+      "sqlite3/sqlite3ext.h": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b",
+      "sqlite3/wasm32-wasi-vfs.c": "b95842044da2b8777876b7d3fef8c9711e8c201fb4a4255dbac98729a456bb5d",
+      "src/error.rs": "eea43c9e7e05a58002a406ce1bf518299284798a64158a2114516c2fcc7df524",
+      "src/lib.rs": "f61d8e306e11357479e20999f7b7adc5f3dbaea40cd17361853574001cf79360",
+      "wrapper.h": "b78f576f7eeabf316e183d476b0f16344b6897680b4df47628d3ce38c0aa979a",
+      "wrapper_ext.h": "fa7a53fea99318ee29d75e6d5fab4d7ed26e9599803268e6a24396265f2a6f3a"
+    },
+    "retained_optional_members": [],
+    "compile_flags": [
+      "-DSQLITE_CORE",
+      "-DSQLITE_DEFAULT_FOREIGN_KEYS=1",
+      "-DSQLITE_ENABLE_API_ARMOR",
+      "-DSQLITE_ENABLE_COLUMN_METADATA",
+      "-DSQLITE_ENABLE_DBSTAT_VTAB",
+      "-DSQLITE_ENABLE_FTS3",
+      "-DSQLITE_ENABLE_FTS3_PARENTHESIS",
+      "-DSQLITE_ENABLE_FTS5",
+      "-DSQLITE_ENABLE_JSON1",
+      "-DSQLITE_ENABLE_LOAD_EXTENSION=1",
+      "-DSQLITE_ENABLE_RTREE",
+      "-DSQLITE_ENABLE_STAT4",
+      "-DSQLITE_SOUNDEX",
+      "-DSQLITE_THREADSAFE=1",
+      "-DSQLITE_USE_URI",
+      "-DHAVE_USLEEP=1",
+      "-DHAVE_ISNAN",
+      "-D_POSIX_THREAD_SAFE_FUNCTIONS",
+      "-DHAVE_LOCALTIME_R"
+    ],
+    "library_bytes": 1675432,
+    "library_sha256": "be040e540bd8ce74ec3d976834e98a2d7d0eed4b703b0cf3c0db964e92a35239",
+    "header_sha256": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+    "original_product_feature_union": "UNKNOWN"
+  },
+  "policy": {
+    "library_bytes": 63176,
+    "library_sha256": "b1bd8223c97059789e7cc7ac0920f5d22ede6eced07cb8d2108142b827121c67",
+    "source_sha256": "3f868d5235c14c741668462255d4b7a3cc0466988e66c88e959a5d6bde4a19b7",
+    "byte_abi_extent": 4096,
+    "compiler_files": [
+      {
+        "module": "hepta",
+        "path": "hepta/__init__.py",
+        "bytes": 93,
+        "sha256": "43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec"
+      },
+      {
+        "module": "hepta.artifact_publication",
+        "path": "hepta/artifact_publication.py",
+        "bytes": 6374,
+        "sha256": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d"
+      },
+      {
+        "module": "hepta.clang_capture",
+        "path": "hepta/clang_capture.py",
+        "bytes": 17604,
+        "sha256": "6934e8a2f2dc0c53c135f590dce48811d14482d4c1b9c30cd5083505bd93ea6a"
+      },
+      {
+        "module": "hepta.elf_shared_abi",
+        "path": "hepta/elf_shared_abi.py",
+        "bytes": 11420,
+        "sha256": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02"
+      },
+      {
+        "module": "hepta.hia_byte_wrapper_native",
+        "path": "hepta/hia_byte_wrapper_native.py",
+        "bytes": 1314,
+        "sha256": "a090a59b49296aa5ab94cc90a2e61f01e91d452350c3cb6a08c66480d1dc3368"
+      },
+      {
+        "module": "hepta.hia_byte_wrapper_selection",
+        "path": "hepta/hia_byte_wrapper_selection.py",
+        "bytes": 9742,
+        "sha256": "b126f85c0d8ffd05fd10754c502efdf341a2f4235754fdc6f1536bd98bdcd29f"
+      },
+      {
+        "module": "hepta.hia_capability_flow",
+        "path": "hepta/hia_capability_flow.py",
+        "bytes": 3064,
+        "sha256": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587"
+      },
+      {
+        "module": "hepta.hia_core_admission_native",
+        "path": "hepta/hia_core_admission_native.py",
+        "bytes": 6418,
+        "sha256": "e0d795bda755a5b4895ccfb37eec1de19a6db9b5077432c04660bb8162e71f82"
+      },
+      {
+        "module": "hepta.hia_core_emitter_native",
+        "path": "hepta/hia_core_emitter_native.py",
+        "bytes": 2698,
+        "sha256": "7823b44924666a31ddc60fc8fa67da10ac98bc5ea575863dc9b8c53f63bd0a1a"
+      },
+      {
+        "module": "hepta.hia_core_emitter_selection",
+        "path": "hepta/hia_core_emitter_selection.py",
+        "bytes": 9835,
+        "sha256": "de87f0103c4d8f462cb1053e3f2fddfca0c65b787b918549f2e692ab46081644"
+      },
+      {
+        "module": "hepta.hia_core_lowering_native",
+        "path": "hepta/hia_core_lowering_native.py",
+        "bytes": 21280,
+        "sha256": "1318348b9c435dd8481281f7616ca5f33b498ddcd59f864e8beea1c07d9712d6"
+      },
+      {
+        "module": "hepta.hia_core_lowering_selection",
+        "path": "hepta/hia_core_lowering_selection.py",
+        "bytes": 10433,
+        "sha256": "8684ba2008a44efadf20ec0736b98a0f8848a509bfe5854c7a072de645834c8d"
+      },
+      {
+        "module": "hepta.hia_function_shape_native",
+        "path": "hepta/hia_function_shape_native.py",
+        "bytes": 3974,
+        "sha256": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed"
+      },
+      {
+        "module": "hepta.hia_host_import",
+        "path": "hepta/hia_host_import.py",
+        "bytes": 2641,
+        "sha256": "f58b477c044929b8228fc7dc30f66ba33c377654c521098c2f2bdbfe9a93af93"
+      },
+      {
+        "module": "hepta.hia_instruction_policy_native",
+        "path": "hepta/hia_instruction_policy_native.py",
+        "bytes": 3257,
+        "sha256": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23"
+      },
+      {
+        "module": "hepta.hia_json_canonical_native",
+        "path": "hepta/hia_json_canonical_native.py",
+        "bytes": 3780,
+        "sha256": "002480a3af657bc6d28668d742a2f94425686db294b724ccbd9fe283b503357d"
+      },
+      {
+        "module": "hepta.hia_json_decode",
+        "path": "hepta/hia_json_decode.py",
+        "bytes": 2842,
+        "sha256": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e"
+      },
+      {
+        "module": "hepta.hia_json_decode_native",
+        "path": "hepta/hia_json_decode_native.py",
+        "bytes": 6764,
+        "sha256": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca"
+      },
+      {
+        "module": "hepta.hia_json_preflight",
+        "path": "hepta/hia_json_preflight.py",
+        "bytes": 9696,
+        "sha256": "a416fd10b755bbc0ae106e57076a940ee9c4732bd6a156ccf6bd50872d7b6f30"
+      },
+      {
+        "module": "hepta.hia_json_preflight_native",
+        "path": "hepta/hia_json_preflight_native.py",
+        "bytes": 9406,
+        "sha256": "18fb7c914eee26f24a0a8600e75a15e91a95469ca5bfc3e9793e2246b48932ea"
+      },
+      {
+        "module": "hepta.hia_machine_elf",
+        "path": "hepta/hia_machine_elf.py",
+        "bytes": 8088,
+        "sha256": "c577ec1ef6cb1fb1e0bf58db2df66ae1b29c0685d40477c7d6d1a0ff37b09e31"
+      },
+      {
+        "module": "hepta.hia_machine_object_native",
+        "path": "hepta/hia_machine_object_native.py",
+        "bytes": 2028,
+        "sha256": "3dbde86e89e1fd3202d209cca9cb0e3c07b9fd0e55c43cf0bfc2178e5d742d59"
+      },
+      {
+        "module": "hepta.hia_machine_object_selection",
+        "path": "hepta/hia_machine_object_selection.py",
+        "bytes": 9957,
+        "sha256": "25672cb6ea4ca6ecb5615888abf89ee2eb75c729e9e2a0139d6c53cade9497fe"
+      },
+      {
+        "module": "hepta.hia_machine_plan",
+        "path": "hepta/hia_machine_plan.py",
+        "bytes": 14956,
+        "sha256": "663c05402e25e5e2f114b32001240f31d12dd0893f8e3f8e901b2f4adc9cf794"
+      },
+      {
+        "module": "hepta.hia_machine_x64",
+        "path": "hepta/hia_machine_x64.py",
+        "bytes": 15167,
+        "sha256": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121"
+      },
+      {
+        "module": "hepta.hia_native_byte_abi",
+        "path": "hepta/hia_native_byte_abi.py",
+        "bytes": 6602,
+        "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+      },
+      {
+        "module": "hepta.hia_native_helpers",
+        "path": "hepta/hia_native_helpers.py",
+        "bytes": 50665,
+        "sha256": "d572d24de6c49e4d3ee62b07a5929fd25988480663e8f9cec3148e001d01e089"
+      },
+      {
+        "module": "hepta.hia_opcodes",
+        "path": "hepta/hia_opcodes.py",
+        "bytes": 21931,
+        "sha256": "529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f"
+      },
+      {
+        "module": "hepta.hia_program",
+        "path": "hepta/hia_program.py",
+        "bytes": 45270,
+        "sha256": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"
+      },
+      {
+        "module": "hepta.hia_program_native",
+        "path": "hepta/hia_program_native.py",
+        "bytes": 53423,
+        "sha256": "5bac6e889e87b82a1b5169908357e4fe582b3bdd76e8cae0f6bde70db3211066"
+      },
+      {
+        "module": "hepta.hia_program_shape_native",
+        "path": "hepta/hia_program_shape_native.py",
+        "bytes": 2704,
+        "sha256": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a"
+      },
+      {
+        "module": "hepta.hia_schema",
+        "path": "hepta/hia_schema.py",
+        "bytes": 5793,
+        "sha256": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d"
+      },
+      {
+        "module": "hepta.hia_sha256_native",
+        "path": "hepta/hia_sha256_native.py",
+        "bytes": 2312,
+        "sha256": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013"
+      },
+      {
+        "module": "hepta.native_tool_identity",
+        "path": "hepta/native_tool_identity.py",
+        "bytes": 3742,
+        "sha256": "0a67117d44d32154c0743a7111fd96170891386d0bd0164ae2955cc793846810"
+      },
+      {
+        "module": "hepta.object_structure",
+        "path": "hepta/object_structure.py",
+        "bytes": 6155,
+        "sha256": "4fb0b3d962e4b7f6ba508257bf605f4403d402e4f3d7e05cffa084b91651f5a8"
+      },
+      {
+        "module": "hepta.object_symbols",
+        "path": "hepta/object_symbols.py",
+        "bytes": 14652,
+        "sha256": "aff81d724d08ed4a8c3189e3370f75e234daa010ec9e9855aedc1019d55a693f"
+      }
+    ]
+  },
+  "original_c34_result": {
+    "qualification": "DURABLE_OPEN_V5_C_BRIDGE_WITH_ACTUAL_HIA_POLICY_AND_ISOLATED_SQLITE_FIXTURES_ONLY",
+    "policy_sha256": "b1bd8223c97059789e7cc7ac0920f5d22ede6eced07cb8d2108142b827121c67",
+    "provider_sha256": "be040e540bd8ce74ec3d976834e98a2d7d0eed4b703b0cf3c0db964e92a35239",
+    "actual_c_compiler_used": true,
+    "actual_hia_policy_executed": true,
+    "same_actual_bridge_object_linked_into_all_ten_fixtures": true,
+    "actual_intermediate_objects_retained": true,
+    "deterministic_foreign_fault_fixture_passed": true,
+    "real_sqlite_fixture_passed": true,
+    "typed_foreign_data_fault_fixture_passed": true,
+    "typed_actual_sqlite_fixture_passed": true,
+    "error_point_foreign_fault_fixture_passed": true,
+    "error_point_actual_sqlite_fixture_passed": true,
+    "insert_observation_foreign_fault_fixture_passed": true,
+    "insert_observation_actual_sqlite_fixture_passed": true,
+    "durable_open_foreign_fault_fixture_passed": true,
+    "durable_open_actual_sqlite_fixture_passed": true,
+    "actual_stage_count": 34,
+    "existing_only_open_omits_original_pool_create_flag": true,
+    "configuration_failure_separate_from_actual_open_return": true,
+    "profile_applied_on_every_explicit_session_reopen": true,
+    "original_opening_cancel_refusal_preserved": true,
+    "automatic_open_or_business_retry_implemented": false,
+    "original_sqlx_worker_pool_and_cache_parity": false,
+    "original_sqlx_pragma_virtual_statement_lifecycle_parity": false,
+    "effective_synchronous_setting_independently_attested": false,
+    "historical_execution_append_preservation_proved": false,
+    "original_durable_pool_create_missing_supported": false,
+    "zero_changes_never_added_as_write_failure_predicate": true,
+    "original_negative_changes_panic_behavior_matched": false,
+    "durable_precommit_observation_retention_installed": false,
+    "production_database_accessed": false,
+    "product_dispatch_installed": false,
+    "full_original_reconcile_transaction_implemented": false,
+    "business_unknown_commit_readback_implemented": false,
+    "full_sqlite_native_dependency_closure_admitted": false,
+    "full_sqlx_error_display_and_store_wrapper_parity": false,
+    "sqlx_allocation_panic_behavior_parity": false,
+    "full_fetch_all_business_consumer_integrated": false,
+    "rust_sqlx_error_reconstruction_compiled_or_executed": false,
+    "original_cached_statement_reset_lifecycle_matched": false,
+    "original_unlock_notify_retry_semantics_implemented": false,
+    "source_and_native_inputs_unchanged": true
+  },
+  "public_exports": [
+    "hsb_call",
+    "hsb_call_captured",
+    "hsb_cancel",
+    "hsb_create",
+    "hsb_create_reconcile",
+    "hsb_create_reconcile_durable_existing",
+    "hsb_destroy",
+    "hsb_dispose_quarantine",
+    "hsb_dispose_quarantine_captured",
+    "hsb_error_frame_read",
+    "hsb_error_frame_release",
+    "hsb_expected_from_result",
+    "hsb_open_reconcile_durable_existing",
+    "hsb_prepare_reconcile",
+    "hsb_prepare_reconcile_captured",
+    "hsb_reconcile_column_name",
+    "hsb_row_column_count",
+    "hsb_row_read_i64",
+    "hsb_row_read_optional_i64",
+    "hsb_row_read_text",
+    "hsb_row_read_text_bytes",
+    "hsb_row_release",
+    "hsb_row_statement_id",
+    "hsb_row_storage_type",
+    "hsb_rust_consumer_abi",
+    "hsb_rust_consumer_import",
+    "hsb_snapshot",
+    "hsb_step_reconcile",
+    "hsb_step_reconcile_captured",
+    "hsb_step_reconcile_observed",
+    "hsb_step_reconcile_observed_captured"
+  ],
+  "sqlite_imports": [
+    "sqlite3_bind_int64",
+    "sqlite3_bind_parameter_count",
+    "sqlite3_bind_text64",
+    "sqlite3_busy_timeout",
+    "sqlite3_changes",
+    "sqlite3_close",
+    "sqlite3_column_count",
+    "sqlite3_column_value",
+    "sqlite3_errmsg",
+    "sqlite3_exec",
+    "sqlite3_extended_errcode",
+    "sqlite3_extended_result_codes",
+    "sqlite3_finalize",
+    "sqlite3_get_autocommit",
+    "sqlite3_last_insert_rowid",
+    "sqlite3_open_v2",
+    "sqlite3_prepare_v2",
+    "sqlite3_step",
+    "sqlite3_value_blob",
+    "sqlite3_value_bytes",
+    "sqlite3_value_dup",
+    "sqlite3_value_free",
+    "sqlite3_value_int64",
+    "sqlite3_value_type"
+  ],
+  "required_symbols": [
+    "hsb_create_reconcile_durable_existing",
+    "hsb_open_reconcile_durable_existing",
+    "hsb_step_reconcile_observed_captured",
+    "hsb_create_reconcile",
+    "hsb_snapshot",
+    "hsb_expected_from_result",
+    "hsb_call_captured",
+    "hsb_prepare_reconcile_captured",
+    "hsb_step_reconcile_captured",
+    "hsb_cancel",
+    "hsb_dispose_quarantine_captured",
+    "hsb_destroy",
+    "hsb_error_frame_read",
+    "hsb_error_frame_release",
+    "hsb_row_column_count",
+    "hsb_row_statement_id",
+    "hsb_row_storage_type",
+    "hsb_row_read_i64",
+    "hsb_row_read_text_bytes",
+    "hsb_row_release",
+    "hsb_rust_consumer_abi",
+    "hsb_rust_consumer_import"
+  ],
+  "qualification_scope": {
+    "policy_original_methods": 3,
+    "c_original_commands": 34,
+    "pic_original_commands": 3,
+    "rust_consumer_qualified": false,
+    "product_writer_migrated": false,
+    "original_case_timeout_seconds": 60,
+    "original_case_cleanup_wait_seconds": [
+      2,
+      3
+    ],
+    "feature_selection_budget_seconds": 60,
+    "fixed_dependency_hashes_may_not_change": true,
+    "repository_binary_payload": false,
+    "package_relocation": "Rebuild at final package path; original policy DT_NEEDED is absolute."
+  },
+  "original_rust_references": [
+    {
+      "stored": "candidate/product/codex-rs/hepta-memory/src/local_sqlite_error_capture.rs.original",
+      "materialized": "candidate/product/codex-rs/hepta-memory/src/local_sqlite_error_capture.rs",
+      "bytes": 5389,
+      "sha256": "80bbdaf71ae12080ef95544a559617b551e4bbf57f98b8637d12f1bf98d312d7"
+    },
+    {
+      "stored": "candidate/product/codex-rs/hepta-memory/src/local_sqlite_error_capture_tests.rs.original",
+      "materialized": "candidate/product/codex-rs/hepta-memory/src/local_sqlite_error_capture_tests.rs",
+      "bytes": 6886,
+      "sha256": "f746ecd85ccfcd2e4b9aed42d377c298a55d5cd09d788b22003cfb602c011277"
+    },
+    {
+      "stored": "candidate/product/codex-rs/third_party/sqlx-sqlite-0.9.0/src/error.rs.original",
+      "materialized": "candidate/product/codex-rs/third_party/sqlx-sqlite-0.9.0/src/error.rs",
+      "bytes": 5268,
+      "sha256": "4b7b7f8b0800e33e4d9d74d08068f7b6803d81596a0d32ee99e5aac31ce00475"
+    },
+    {
+      "stored": "candidate/product/codex-rs/third_party/sqlx-sqlite-0.9.0/src/error_snapshot_tests.rs.original",
+      "materialized": "candidate/product/codex-rs/third_party/sqlx-sqlite-0.9.0/src/error_snapshot_tests.rs",
+      "bytes": 1473,
+      "sha256": "5c29092a926d42638e6aae103592a9a1e94474629658280a608cfa1f5cee57b0"
+    },
+    {
+      "stored": "candidate/product/codex-rs/third_party/sqlx-sqlite-0.9.0/src/type_info.rs.original",
+      "materialized": "candidate/product/codex-rs/third_party/sqlx-sqlite-0.9.0/src/type_info.rs",
+      "bytes": 5989,
+      "sha256": "55a0436fd8113d87708801cbbd55a3d7e9b89b2db44b8670ad05f58cb86779af"
+    }
+  ]
+}

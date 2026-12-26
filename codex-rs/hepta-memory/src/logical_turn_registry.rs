@@ -369,6 +369,11 @@ impl LogicalTurnReservation {
     }
 }
 
+enum LogicalTurnSettlement {
+    Commit(LogicalTurnReservation),
+    Rollback(LogicalTurnReservation),
+}
+
 impl CognitiveStore {
     /// Reserve one stable logical turn or return the exact durable winner.
     ///
@@ -388,11 +393,31 @@ impl CognitiveStore {
         request.validate()?;
         attempt.validate()?;
 
-        let mut transaction = self
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.begin_write_transaction().await?;
+        let result = self
+            .reserve_or_replay_logical_turn_tx(transaction.transaction(), request, attempt)
+            .await;
+        match result {
+            Ok(LogicalTurnSettlement::Commit(reservation)) => {
+                transaction.finish(Ok(reservation)).await
+            }
+            Ok(LogicalTurnSettlement::Rollback(reservation)) => {
+                transaction
+                    .rollback()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                Ok(reservation)
+            }
+            Err(error) => transaction.finish(Err(error)).await,
+        }
+    }
+
+    async fn reserve_or_replay_logical_turn_tx(
+        &self,
+        transaction: &mut Transaction<'_, Sqlite>,
+        request: LogicalTurnRequest,
+        attempt: LogicalTurnAttemptRequest,
+    ) -> Result<LogicalTurnSettlement, LogicalTurnRegistryError> {
         let identity_sha256 = logical_identity_digest(
             self.owner_agent_id(),
             &request.logical_turn_id,
@@ -400,23 +425,21 @@ impl CognitiveStore {
             &request.logical_binding_sha256,
         );
         let identity_disposition = ensure_identity(
-            &mut transaction,
+            transaction,
             self.owner_agent_id(),
             &request,
             &identity_sha256,
         )
         .await?;
         if identity_disposition == IdentityDisposition::Conflict {
-            return commit_reservation(
-                transaction,
+            return Ok(LogicalTurnSettlement::Commit(
                 LogicalTurnReservation::Conflict {
                     reason: "logical identity differs from the durable registry row".to_string(),
                 },
-            )
-            .await;
+            ));
         }
         let rows = load_attempt_chain(
-            &mut transaction,
+            transaction,
             self.owner_agent_id(),
             &request.logical_turn_id,
             &request.logical_binding_sha256,
@@ -436,39 +459,33 @@ impl CognitiveStore {
                 persisted_attempt.lease_expires_at_unix_seconds =
                     head.lease_expires_at_unix_seconds;
                 let lease = verify_or_load_requested_lease(
-                    &mut transaction,
+                    transaction,
                     self,
                     &persisted_attempt,
                     /*allow_expired*/ false,
                 )
                 .await?;
                 if lease.is_none() {
-                    return commit_reservation(
-                        transaction,
+                    return Ok(LogicalTurnSettlement::Commit(
                         LogicalTurnReservation::Conflict {
                             reason: "exact logical attempt is missing its local lease witness"
                                 .to_string(),
                         },
-                    )
-                    .await;
+                    ));
                 }
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Replayed {
                         attempt: head.clone(),
                     },
-                )
-                .await;
+                ));
             }
 
             if head.logical_binding_sha256 != request.logical_binding_sha256 {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "logical binding differs from the durable identity".to_string(),
                     },
-                )
-                .await;
+                ));
             }
 
             // The physical lease may have reached a terminal state after the
@@ -478,95 +495,79 @@ impl CognitiveStore {
             // otherwise a future caller could misclassify it as in-flight or
             // attempt a takeover, and a clean reopen would reject the store.
             let (latest_lease, _) =
-                load_lease_chain(&mut transaction, &head.lease_id, self.owner_agent_id()).await?;
+                load_lease_chain(transaction, &head.lease_id, self.owner_agent_id()).await?;
             let Some(latest_lease) = latest_lease else {
                 return Err(corrupt("logical attempt lease journal is missing"));
             };
             if latest_lease.state != LocalLeaseState::Active {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "logical turn already has a terminal physical lease".to_string(),
                     },
-                )
-                .await;
+                ));
             }
 
             if !head.is_expired_at(now) {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::ExistingInFlight {
                         attempt: head.clone(),
                     },
-                )
-                .await;
+                ));
             }
 
-            verify_attempt_lease_witness(&mut transaction, head).await?;
+            verify_attempt_lease_witness(transaction, head).await?;
 
-            let evidence = evidence_for_attempt(&mut transaction, head).await?;
+            let evidence = evidence_for_attempt(transaction, head).await?;
             if !evidence.is_empty() {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::BlockedByEvidence {
                         attempt: head.clone(),
                         evidence,
                     },
-                )
-                .await;
+                ));
             }
             if attempt.lease_id == head.lease_id {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "takeover must present a distinct attempt-scoped lease".to_string(),
                     },
-                )
-                .await;
+                ));
             }
             if attempt.attempt_id == head.attempt_id
                 || attempt.journal_id == head.journal_id
                 || attempt.trajectory_id == head.trajectory_id
                 || attempt.occurrence_key == head.occurrence_key
             {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "takeover must present fresh attempt-scoped journal, trajectory, and occurrence identities".to_string(),
                     },
-                )
-                .await;
+                ));
             }
             if attempt.generation != 1 {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "a takeover attempt must start a fresh lease generation one"
                             .to_string(),
                     },
-                )
-                .await;
+                ));
             }
             if attempt.authority_epoch != head.authority_epoch {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason:
                             "takeover authority epoch must match the historical local authority"
                                 .to_string(),
                     },
-                )
-                .await;
+                ));
             }
             if attempt.owner_epoch < head.owner_epoch {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "takeover owner epoch must not regress below the expired attempt"
                             .to_string(),
                     },
-                )
-                .await;
+                ));
             }
             // Equality is intentional: a same-generation retry may have no
             // stronger lifecycle epoch to present.  It is safe only because
@@ -574,27 +575,23 @@ impl CognitiveStore {
             // evidence, and a fresh physical identity; lower epochs remain
             // fenced as stale callers.
             if attempt.lease_expires_at_unix_seconds <= now {
-                return commit_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "takeover lease must have a future expiry".to_string(),
                     },
-                )
-                .await;
+                ));
             }
-            if physical_identity_is_reused(&mut transaction, &attempt).await? {
-                return commit_reservation(
-                    transaction,
+            if physical_identity_is_reused(transaction, &attempt).await? {
+                return Ok(LogicalTurnSettlement::Commit(
                     LogicalTurnReservation::Conflict {
                         reason: "takeover attempt-scoped identity is already bound elsewhere"
                             .to_string(),
                     },
-                )
-                .await;
+                ));
             }
-            let _lease = ensure_requested_lease(&mut transaction, self, &attempt).await?;
+            let _lease = ensure_requested_lease(transaction, self, &attempt).await?;
             let superseded = append_attempt(
-                &mut transaction,
+                transaction,
                 self.owner_agent_id(),
                 &request,
                 &attempt_from_existing_for_supersede(head),
@@ -612,7 +609,7 @@ impl CognitiveStore {
             // fail the ordinary lease-head fence instead of lingering as an
             // apparently active row.
             let (old_lease, _) =
-                load_lease_chain(&mut transaction, &head.lease_id, self.owner_agent_id()).await?;
+                load_lease_chain(transaction, &head.lease_id, self.owner_agent_id()).await?;
             let old_lease = old_lease.ok_or_else(|| {
                 corrupt("expired logical attempt lease disappeared during takeover")
             })?;
@@ -622,7 +619,7 @@ impl CognitiveStore {
                 head.lease_expires_at_unix_seconds,
             )?;
             append_lease(
-                &mut transaction,
+                transaction,
                 &head.lease_id,
                 self.owner_agent_id(),
                 head.generation,
@@ -633,7 +630,7 @@ impl CognitiveStore {
             )
             .await?;
             let active = append_attempt(
-                &mut transaction,
+                transaction,
                 self.owner_agent_id(),
                 &request,
                 &attempt,
@@ -645,41 +642,35 @@ impl CognitiveStore {
                 now_unix_i64()?,
             )
             .await?;
-            return commit_reservation(
-                transaction,
+            return Ok(LogicalTurnSettlement::Commit(
                 LogicalTurnReservation::Takeover {
                     superseded,
                     attempt: active,
                 },
-            )
-            .await;
+            ));
         }
 
-        if physical_identity_is_reused(&mut transaction, &attempt).await? {
+        if physical_identity_is_reused(transaction, &attempt).await? {
             if identity_disposition == IdentityDisposition::Inserted {
                 // Do not commit an orphan immutable identity when the first
                 // physical reservation is rejected by a legacy/cross-logical
                 // collision.  Roll back the whole transaction, then preserve
                 // the typed conflict result for the caller.
-                return rollback_reservation(
-                    transaction,
+                return Ok(LogicalTurnSettlement::Rollback(
                     LogicalTurnReservation::Conflict {
                         reason: "attempt-scoped identity is already bound elsewhere".to_string(),
                     },
-                )
-                .await;
+                ));
             }
-            return commit_reservation(
-                transaction,
+            return Ok(LogicalTurnSettlement::Commit(
                 LogicalTurnReservation::Conflict {
                     reason: "attempt-scoped identity is already bound elsewhere".to_string(),
                 },
-            )
-            .await;
+            ));
         }
-        let _lease = ensure_requested_lease(&mut transaction, self, &attempt).await?;
+        let _lease = ensure_requested_lease(transaction, self, &attempt).await?;
         let active = append_attempt(
-            &mut transaction,
+            transaction,
             self.owner_agent_id(),
             &request,
             &attempt,
@@ -691,11 +682,9 @@ impl CognitiveStore {
             now_unix_i64()?,
         )
         .await?;
-        commit_reservation(
-            transaction,
+        Ok(LogicalTurnSettlement::Commit(
             LogicalTurnReservation::Acquired { attempt: active },
-        )
-        .await
+        ))
     }
 
     /// Inspect one stable logical turn without inserting or changing any
@@ -868,28 +857,6 @@ fn empty_logical_turn_evidence() -> LogicalTurnEvidence {
         compact_rows: 0,
         trajectory_rows: 0,
     }
-}
-
-async fn commit_reservation(
-    transaction: Transaction<'_, Sqlite>,
-    reservation: LogicalTurnReservation,
-) -> Result<LogicalTurnReservation, LogicalTurnRegistryError> {
-    transaction
-        .commit()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(reservation)
-}
-
-async fn rollback_reservation(
-    transaction: Transaction<'_, Sqlite>,
-    reservation: LogicalTurnReservation,
-) -> Result<LogicalTurnReservation, LogicalTurnRegistryError> {
-    transaction
-        .rollback()
-        .await
-        .map_err(crate::cognitive_store::unavailable)?;
-    Ok(reservation)
 }
 
 async fn ensure_identity(

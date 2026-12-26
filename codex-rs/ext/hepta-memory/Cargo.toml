@@ -9,6 +9,9 @@ name = "codex_hepta_memory_extension"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+hia-native = ["codex-hepta-memory/hia-native"]
+
 [lints]
 workspace = true
 
@@ -28,6 +31,7 @@ sha2 = { workspace = true }
 tokio = { workspace = true, features = ["time"] }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-utils-time = { workspace = true }
 codex-hepta-paths = { workspace = true }
 codex-utils-absolute-path = { workspace = true }

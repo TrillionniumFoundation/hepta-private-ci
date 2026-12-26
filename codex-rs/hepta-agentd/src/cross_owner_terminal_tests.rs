@@ -11,6 +11,8 @@ use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_types::FixedQ32;
 use std::sync::Arc;
 
+type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
 #[path = "cross_owner_terminal_test_evaluation.rs"]
 mod evaluation;
 #[path = "cross_owner_terminal_test_fixture.rs"]
@@ -33,8 +35,9 @@ fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
 }
 
 #[tokio::test]
-async fn two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes() {
-    let f = Fixture::new().await;
+async fn two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes()
+-> TestResult<()> {
+    let f = Fixture::new().await?;
     let bytes = f.ledger_bytes_before.clone();
     let admitted = f
         .prepare(f.request.clone())
@@ -113,11 +116,13 @@ async fn two_actual_owners_use_immutable_model_after_separate_grants_then_b_revo
         bytes,
         "reuse never appends, renews, or repairs either ledger"
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not_revive() {
-    let f = Fixture::new().await;
+async fn receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not_revive()
+-> TestResult<()> {
+    let f = Fixture::new().await?;
     let wrong_selector = CrossOwnerTerminalRecipientPolicyV1::new(
         f.grant_b.consumer().clone(),
         id("evaluator"),
@@ -212,11 +217,13 @@ async fn receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not
             codex_hepta_learning_artifacts::PinnedCandidateLoadError::Unavailable
         ))
     ));
+    Ok(())
 }
 
 #[tokio::test]
-async fn valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity() {
-    let f = Fixture::new().await;
+async fn valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity()
+-> TestResult<()> {
+    let f = Fixture::new().await?;
     let before = f.ledger_bytes_before.clone();
     for change in 0..9 {
         let mut request = f.request.clone();
@@ -261,11 +268,12 @@ async fn valid_signatures_cannot_replace_model_provenance_publication_or_evaluat
         "full current evaluation dataset is required"
     );
     assert_eq!(f.into_ledger_bytes(), before);
+    Ok(())
 }
 
 #[tokio::test]
-async fn corrected_b_evaluation_closes_selection_that_alone_is_still_live() {
-    let f = Fixture::new().await;
+async fn corrected_b_evaluation_closes_selection_that_alone_is_still_live() -> TestResult<()> {
+    let f = Fixture::new().await?;
     let admitted = f
         .prepare(f.request.clone())
         .await
@@ -340,11 +348,13 @@ async fn corrected_b_evaluation_closes_selection_that_alone_is_still_live() {
             .expect("historical publication fact"),
         Some(f.publication.clone())
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn separate_clocks_expiry_and_cross_trust_signature_substitution_fail_closed() {
-    let f = Fixture::new().await;
+async fn separate_clocks_expiry_and_cross_trust_signature_substitution_fail_closed()
+-> TestResult<()> {
+    let f = Fixture::new().await?;
     f.prepare(f.request.clone())
         .await
         .expect("ms training and us evaluation both live");
@@ -380,11 +390,12 @@ async fn separate_clocks_expiry_and_cross_trust_signature_substitution_fail_clos
             SignedEvidenceError::ContextMismatch
         ))
     ));
+    Ok(())
 }
 
 #[tokio::test]
-async fn preview_reads_actual_pinned_bytes_without_candidate_fallback() {
-    let f = Fixture::new().await;
+async fn preview_reads_actual_pinned_bytes_without_candidate_fallback() -> TestResult<()> {
+    let f = Fixture::new().await?;
     let admitted = f.prepare(f.request.clone()).await.expect("admission");
     let (snapshot, _) = f.files();
     let wrong = f.root.path().join("wrong-payload");
@@ -402,11 +413,12 @@ async fn preview_reads_actual_pinned_bytes_without_candidate_fallback() {
             .await
             .is_err()
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
-    let f = Fixture::new().await;
+async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() -> TestResult<()> {
+    let f = Fixture::new().await?;
     for microseconds in [false, true] {
         let mut request = f.request.clone();
         let payload = cross_owner_terminal_reuse_payload_v1(&request.relation.binding).unwrap();
@@ -479,11 +491,13 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
     f.prepare(f.request.clone())
         .await
         .expect("unchanged current authority");
+    Ok(())
 }
 
 #[tokio::test]
-async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain() {
-    let mut f = Fixture::new().await;
+async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain()
+-> TestResult<()> {
+    let mut f = Fixture::new().await?;
     let before = f.ledger_bytes_before.clone();
     let admitted = f
         .prepare(f.request.clone())
@@ -569,4 +583,5 @@ async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_histo
     );
     drop(preview);
     assert_eq!(f.into_ledger_bytes(), before);
+    Ok(())
 }

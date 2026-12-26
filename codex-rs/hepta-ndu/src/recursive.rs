@@ -8,7 +8,12 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 
+#[cfg(not(feature = "hia-native"))]
 use crate::mul_q32_ties_even;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "recursive_native.rs"]
+mod native;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct UtilityEvent {
@@ -114,18 +119,24 @@ pub fn evaluate_recursive_utility(
         bytes.extend_from_slice(&event.instant.raw().to_be_bytes());
         bytes.extend_from_slice(&event.discount.raw().to_be_bytes());
     }
-    let mut values = vec![FixedQ32::ZERO; path.events.len() + 1];
-    values[path.events.len()] = path.terminal;
-    let mut projection_count = 0_u32;
-    for (index, event) in path.events.iter().enumerate().rev() {
-        let continuation = mul_q32_ties_even(event.discount, values[index + 1])
-            .map_err(|_| RecursiveUtilityError::Arithmetic)?;
-        let raw = i128::from(event.instant.raw()) + i128::from(continuation.raw());
-        let projected = raw.clamp(i128::from(path.lower.raw()), i128::from(path.upper.raw()));
-        projection_count += u32::from(raw != projected);
-        let value = i64::try_from(projected).map_err(|_| RecursiveUtilityError::Arithmetic)?;
-        values[index] = FixedQ32::from_raw(value);
-    }
+    #[cfg(not(feature = "hia-native"))]
+    let (values, projection_count) = {
+        let mut values = vec![FixedQ32::ZERO; path.events.len() + 1];
+        values[path.events.len()] = path.terminal;
+        let mut projection_count = 0_u32;
+        for (index, event) in path.events.iter().enumerate().rev() {
+            let continuation = mul_q32_ties_even(event.discount, values[index + 1])
+                .map_err(|_| RecursiveUtilityError::Arithmetic)?;
+            let raw = i128::from(event.instant.raw()) + i128::from(continuation.raw());
+            let projected = raw.clamp(i128::from(path.lower.raw()), i128::from(path.upper.raw()));
+            projection_count += u32::from(raw != projected);
+            let value = i64::try_from(projected).map_err(|_| RecursiveUtilityError::Arithmetic)?;
+            values[index] = FixedQ32::from_raw(value);
+        }
+        (values, projection_count)
+    };
+    #[cfg(feature = "hia-native")]
+    let (values, projection_count) = native::evaluate(path)?;
     for value in &values {
         bytes.extend_from_slice(&value.raw().to_be_bytes());
     }

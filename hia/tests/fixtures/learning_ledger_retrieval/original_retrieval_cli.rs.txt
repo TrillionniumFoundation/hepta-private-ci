@@ -1,0 +1,141 @@
+//! Retained typed retrieval validator. No candidate library is linked or loaded.
+
+use std::io;
+use std::io::Read;
+use std::io::Write;
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::ProbabilityQ32;
+use codex_hepta_types::StableId;
+
+#[path = "original_error.rs"]
+mod error;
+#[path = "original_expression.rs"]
+mod original_expression;
+#[path = "original_model.rs"]
+mod model;
+
+pub use error::LedgerError;
+pub use model::*;
+
+const INVALID: u64 = u32::MAX as u64;
+const SHORT: u64 = u32::MAX as u64 - 1;
+const PROFILE: usize = 1_048_576;
+
+fn word(bytes: &[u8], offset: usize) -> u64 {
+    u64::from_le_bytes(bytes[offset..offset + 8].try_into().expect("admitted word"))
+}
+
+// New transport admission is distinct from the unchanged old semantic validator.
+fn canonical(operation: u64, source: &[u8], control: &[u8], capacity: usize) -> bool {
+    if operation != 0
+        || source.len() < 64
+        || source.len() > PROFILE
+        || capacity > PROFILE
+        || control.len() != 32
+        || word(control, 0) != 1
+        || word(control, 8) != 0
+        || word(control, 16) != 0
+        || word(control, 24) != 0
+        || word(source, 32) > ProbabilityQ32::ONE.raw()
+        || word(source, 40) > ProbabilityQ32::ONE.raw()
+        || word(source, 48) > 1
+        || word(source, 56) > 1
+    {
+        return false;
+    }
+    let extent = word(source, 8)
+        .checked_add(word(source, 16))
+        .and_then(|count| count.checked_add(word(source, 24)))
+        .and_then(|count| count.checked_mul(8));
+    extent == Some((source.len() - 64) as u64)
+        && source[64..]
+            .chunks_exact(8)
+            .all(|bytes| word(bytes, 0) <= u64::from(u32::MAX))
+}
+
+fn original(source: &[u8]) -> Result<(), LedgerError> {
+    let count = usize::try_from(word(source, 0)).expect("64-bit typed candidate count");
+    assert!(count <= 1_000_000, "test oracle allocation bound; not a semantic limit");
+    let legal_count = usize::try_from(word(source, 8)).expect("bounded legal count");
+    let selected_count = usize::try_from(word(source, 16)).expect("bounded selected count");
+    let delivered_count = usize::try_from(word(source, 24)).expect("bounded delivered count");
+    let indices: Vec<u32> = source[64..]
+        .chunks_exact(8)
+        .map(|bytes| u32::try_from(word(bytes, 0)).expect("admitted u32 index"))
+        .collect();
+    assert_eq!(indices.len(), legal_count + selected_count + delivered_count);
+    let digest = Digest32::from_array([1; 32]);
+    let assignment = RetrievalAssignmentFact {
+        record_id: StableId::new("retrieval-oracle-record").expect("fixed original identity"),
+        episode_id: StableId::new("retrieval-oracle-episode").expect("fixed original identity"),
+        cue_digest: digest,
+        policy_digest: digest,
+        source_completeness_digest: digest,
+        candidate_union_digest: digest,
+        recall_packet_digest: digest,
+        enumerated_candidate_digests: vec![digest; count],
+        legal_candidate_indices: indices[..legal_count].to_vec(),
+        selected_candidate_indices: indices[legal_count..legal_count + selected_count].to_vec(),
+        delivered_candidate_indices: indices[legal_count + selected_count..].to_vec(),
+        context_exposed: word(source, 48) != 0,
+        published_context_digest: (word(source, 56) != 0).then_some(digest),
+        omitted_by_policy_limits: 0,
+        assignment_propensity: ProbabilityQ32::from_raw(word(source, 32)).expect("typed probability"),
+        downstream_policy_digest: None,
+        delivery_propensity: ProbabilityQ32::from_raw(word(source, 40)).expect("typed probability"),
+        completeness: CandidateSetCompleteness::Complete,
+        support_digest: digest,
+    };
+    original_expression::evaluate(&assignment)
+}
+
+fn main() -> io::Result<()> {
+    assert_eq!(usize::BITS, 64, "the current locked target is x86-64");
+    assert_eq!(std::env::args().skip(1).collect::<Vec<_>>(), ["--batch"]);
+    let mut input = io::stdin().lock();
+    let mut output = io::stdout().lock();
+    loop {
+        let mut header = [0_u8; 32];
+        match input.read(&mut header[..1])? {
+            0 => break,
+            1 => input.read_exact(&mut header[1..])?,
+            _ => unreachable!("one-byte read"),
+        }
+        let operation = word(&header, 0);
+        let source_len = usize::try_from(word(&header, 8)).expect("bounded source length");
+        let control_len = usize::try_from(word(&header, 16)).expect("bounded control length");
+        let capacity = usize::try_from(word(&header, 24)).expect("bounded output length");
+        if source_len > PROFILE + 1 || control_len > 128 || capacity > PROFILE + 1 {
+            return Err(io::Error::new(io::ErrorKind::InvalidInput, "oracle fixture frame bound"));
+        }
+        let mut source = vec![0; source_len];
+        let mut control = vec![0; control_len];
+        input.read_exact(&mut source)?;
+        input.read_exact(&mut control)?;
+        let mut bytes = vec![0xa5; capacity];
+        let returned = if !canonical(operation, &source, &control, capacity) {
+            INVALID
+        } else if capacity < 8 {
+            SHORT
+        } else {
+            let decision: u64 = match original(&source) {
+                Ok(()) => 0,
+                Err(LedgerError::RetrievalCandidateLimitExceeded) => 1,
+                Err(LedgerError::ZeroSelectedPropensity) => 2,
+                Err(LedgerError::ZeroDeliveryPropensity) => 3,
+                Err(LedgerError::RetrievalIndexOutOfRange) => 4,
+                Err(LedgerError::RetrievalSelectionOutsideLegal) => 5,
+                Err(LedgerError::RetrievalDeliveryOutsideSelection) => 6,
+                Err(LedgerError::RetrievalExposureStateMismatch) => 7,
+                Err(error) => panic!("unexpected original validation result: {error:?}"),
+            };
+            bytes[..8].copy_from_slice(&decision.to_le_bytes());
+            8
+        };
+        output.write_all(&returned.to_le_bytes())?;
+        output.write_all(&(bytes.len() as u64).to_le_bytes())?;
+        output.write_all(&bytes)?;
+    }
+    output.flush()
+}

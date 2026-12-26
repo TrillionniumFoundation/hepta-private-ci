@@ -1,0 +1,18 @@
+pub fn canonical_candidate_set_digest_v1(
+    candidates: &[CalibratedActionCandidateV1],
+) -> Result<Digest32, CalibratedError> {
+    validate_candidate_count(candidates.len())?;
+    let mut bytes = b"hepta.intuition.calibrated-candidate-set.v1".to_vec();
+    push_len(&mut bytes, candidates.len())?;
+    for candidate in candidates {
+        push_id(&mut bytes, &candidate.candidate_id)?;
+        bytes.push(u8::from(candidate.legal));
+        bytes.push(u8::from(candidate.hard_veto));
+        bytes.extend_from_slice(&candidate.utility.raw().to_be_bytes());
+        bytes.extend_from_slice(&candidate.calibrated_confidence.raw().to_be_bytes());
+        bytes.extend_from_slice(&candidate.ood_score.raw().to_be_bytes());
+        bytes.extend_from_slice(&candidate.assignment_probability.raw().to_be_bytes());
+        bytes.extend_from_slice(candidate.support_digest.as_array());
+    }
+    Ok(Digest32::of_bytes(&bytes))
+}

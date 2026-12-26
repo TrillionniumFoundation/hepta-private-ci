@@ -1,0 +1,72 @@
+{
+  "files": [
+    {
+      "bytes": 14388,
+      "materialize": "Cargo.lock",
+      "path": "Cargo.lock.txt",
+      "sha256": "cda5ecdced98b8d8b2dfb3ca0dccd0492765054d74081c460e7e126684c85fd7"
+    },
+    {
+      "bytes": 105,
+      "materialize": "Cargo.toml",
+      "path": "Cargo.toml.txt",
+      "sha256": "abe877357b3ebaf489dd0fc217f4ca7f5eb8d09900cadc07f34cfa29c92e1759"
+    },
+    {
+      "bytes": 513,
+      "materialize": "contracts/Cargo.toml",
+      "path": "contracts/Cargo.toml.txt",
+      "sha256": "b8f4825633850e37a2f8f7a2394bdc0ff17a1f99df353846c8b4ad59ced9fac0"
+    },
+    {
+      "bytes": 78,
+      "materialize": "contracts/src/lib.rs",
+      "path": "contracts/src/lib.rs.txt",
+      "sha256": "f4ffbc1fe51b94865e76df8a3ae112d6d578f74ba639605ebd7b6767a4a4861f"
+    },
+    {
+      "bytes": 225,
+      "materialize": "objective/Cargo.toml",
+      "path": "objective/Cargo.toml.txt",
+      "sha256": "8d48ce8870e11c5bd7e6643285cffe6b7f46ca5c9067659c995be3aae7c97b91"
+    },
+    {
+      "bytes": 78,
+      "materialize": "objective/src/lib.rs",
+      "path": "objective/src/lib.rs.txt",
+      "sha256": "f4ffbc1fe51b94865e76df8a3ae112d6d578f74ba639605ebd7b6767a4a4861f"
+    },
+    {
+      "bytes": 134,
+      "materialize": "sha2/Cargo.toml",
+      "path": "sha2/Cargo.toml.txt",
+      "sha256": "7ca5fcac036aea89c7386aed948f7f644de3ff7458221afbefd5cd67d9e5b9ed"
+    },
+    {
+      "bytes": 78,
+      "materialize": "sha2/src/lib.rs",
+      "path": "sha2/src/lib.rs.txt",
+      "sha256": "f4ffbc1fe51b94865e76df8a3ae112d6d578f74ba639605ebd7b6767a4a4861f"
+    }
+  ],
+  "profiles": {
+    "contracts": [
+      "ed25519_dalek",
+      "rustix",
+      "serde",
+      "serde_json",
+      "sha2",
+      "zeroize"
+    ],
+    "objective": [
+      "sha2",
+      "serde",
+      "serde_json"
+    ],
+    "sha2": [
+      "sha2"
+    ]
+  },
+  "purpose": "Build third-party libraries from exact original lock identities; original product sources are compiled separately and unchanged.",
+  "schema": "codex.hia.original-oracle-dependency-project.v1"
+}
