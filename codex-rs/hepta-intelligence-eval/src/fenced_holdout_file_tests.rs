@@ -562,3 +562,6 @@ fn failed_recover_unlocks_while_a_duplicate_file_remains_open() {
     );
     drop(store);
 }
+
+#[path = "fenced_holdout_file_readback_tests.rs"]
+mod readback_tests;
