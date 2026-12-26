@@ -251,3 +251,219 @@
         "sha256": "22c9706f79db6f03ffcb16efcb2993e33ca5ca4b558a6544bb19b7fad3b73bc9",
         "destination": "<original work>/science_sources/single_path_cases.py"
       },
+      {
+        "name": "capture_internal_law.py",
+        "blob": "5017147a80349f361d67674d7fce6258cf93577e",
+        "bytes": 8093,
+        "sha256": "30eb7d7a472e51d5942e7913344a9dd1b07234b3d8f1febeddcc66fe31870aa9",
+        "destination": "<original work>/science_sources/capture_internal_law.py"
+      },
+      {
+        "name": "law_full_metrics.py",
+        "blob": "c6da8542057b65368436d019d9bb540c3ff04d60",
+        "bytes": 6095,
+        "sha256": "3ab0890cb191f3a61379547238afe6caaeb7bab3fd8c591cc456ca9031f90bfb",
+        "destination": "<original work>/science_sources/law_full_metrics.py"
+      },
+      {
+        "name": "selected_metrics.py",
+        "blob": "f4ce93dd92e653436860943a5d4b86250ab9f9c8",
+        "bytes": 17415,
+        "sha256": "1a7ac9f223fccba13d3cc7b7014f79994243c47a9876d9f5435e5ac2459069e9",
+        "destination": "<original work>/science_sources/selected_metrics.py"
+      },
+      {
+        "name": "train.py",
+        "blob": "2a953759ed032f5443c8afad7938b97fc77ef81e",
+        "bytes": 15367,
+        "sha256": "53d3622879177e38958c963c80ee84292b8449aeb22516974d114cf8c027b808",
+        "destination": "<original work>/science_sources/train.py"
+      },
+      {
+        "name": "common.py",
+        "blob": "1a8104b54f489ba08e613c5337a436985082496d",
+        "bytes": 7157,
+        "sha256": "17515a801cef2f56fb6a0d97f2ec737b732f335399d718314c5a836c53be5952",
+        "destination": "<original work>/science_sources/common.py"
+      },
+      {
+        "name": "rescore_arrays.py",
+        "blob": "6727eb0f2a2bbd30d944bc8afab583dc73bd4ff6",
+        "bytes": 7697,
+        "sha256": "571eaa2fb0031dbb345e66c9d36ef90c558278e0c4b6a5d2849bdd002108b16c",
+        "destination": "<original work>/science_sources/rescore_arrays.py"
+      },
+      {
+        "name": "exact_law.py",
+        "blob": "181c8b77f6c2b889bd6bce76a14d86c0140bbf47",
+        "bytes": 5502,
+        "sha256": "7d55d8a2905880359ae0d736a65183cb523162fd457b22ea8fe03d79cd3fe436",
+        "destination": "<original work>/science_sources/exact_law.py"
+      },
+      {
+        "name": "usps_holdout_prepare.py",
+        "blob": "07785be3ded396539c2d3f9fda738491ff245fef",
+        "bytes": 5063,
+        "sha256": "853cb64d3115cd1894737a85093ad35527e44e77dcbbb8e4c217928b85a846a6",
+        "destination": "<original work>/science_sources/usps_holdout_prepare.py"
+      }
+    ],
+    "load_order": [
+      "model",
+      "training_shape",
+      "positive_midpoint",
+      "at_q52_control",
+      "single_path_support",
+      "at_profile_control",
+      "shared_ti_state",
+      "single_path_generate",
+      "single_law_graph",
+      "holdout_at_nodes",
+      "single_law_complete",
+      "interval_math",
+      "canonical_reward_math",
+      "canonical_reward_fold",
+      "canonical_reward_compare",
+      "holdout_at_reward",
+      "holdout_at_budget",
+      "holdout_at_storage",
+      "holdout_at_study",
+      "holdout_at_restore",
+      "holdout_at_cases",
+      "common",
+      "train",
+      "selected_metrics",
+      "law_full_metrics",
+      "rescore_arrays",
+      "capture_internal_law",
+      "exact_law",
+      "single_path_cases",
+      "path_comparison_reference",
+      "path_comparison_study",
+      "usps_holdout_prepare"
+    ]
+  },
+  "root_side_only": {
+    "files": [
+      "cloud_receive.py"
+    ],
+    "dependencies": [
+      "cloud_bytes.py",
+      "cloud_packet.py",
+      "cloud_admission.py",
+      "cloud_epoch.py",
+      "cloud_work.py"
+    ],
+    "candidate_model_imports": 0,
+    "entry_not_run_by_receiver": true,
+    "functions": [
+      "cloud_packet.original_plan_command",
+      "cloud_packet.original_commands",
+      "cloud_packet.context_from_router (validation only)",
+      "cloud_receive.from_key_observation"
+    ]
+  },
+  "cloud_uploaded_code_files": 1,
+  "cloud_private_inputs_qualification": 3,
+  "cloud_private_inputs_group_or_fold": [
+    5,
+    6
+  ],
+  "all_delivery_sources": [
+    {
+      "name": "cloud_bytes.py",
+      "blob": "81b61d4498322cbf7fe3358f0d65d2de8469b334",
+      "bytes": 13623,
+      "sha256": "37e546a6169cfb66105584a69b52cb8cc93418b3c204773d49a7d8c35d4372ee",
+      "lines": 317
+    },
+    {
+      "name": "cloud_packet.py",
+      "blob": "0b5f26c4bfa1b49ab76227ec921f9cafbf4b370a",
+      "bytes": 17101,
+      "sha256": "a75d52631a2e011cd79677cf7c831a6b50c60bcc5be22e0fa346fd03475b8a2a",
+      "lines": 296
+    },
+    {
+      "name": "cloud_admission.py",
+      "blob": "b08737e5a813b2856d17033499ddbce64bb32852",
+      "bytes": 10812,
+      "sha256": "5d6a25cd1eac6d75e7692275e607e88340c2dfff1fabbfec4acb9ce28b72632f",
+      "lines": 180
+    },
+    {
+      "name": "cloud_epoch.py",
+      "blob": "b4c86ee6ab294b9f595092c8f1723ae3bee5f589",
+      "bytes": 12938,
+      "sha256": "fb87e6e3b1f8ced5f00df94303e83d7928767268108f8c65131d2206e622b39c",
+      "lines": 251
+    },
+    {
+      "name": "cloud_cases.py",
+      "blob": "3dbd0dc1890b8233f860e59550b053bd29d882dc",
+      "bytes": 4377,
+      "sha256": "8d7ef59bb15cdbd4fd847e9a4afda6b1e87c797d9502918c7c67ca7558705188",
+      "lines": 84
+    },
+    {
+      "name": "cloud_work.py",
+      "blob": "51773f24e41a9ca94f38d3343c3bde3a2301a791",
+      "bytes": 14597,
+      "sha256": "0cc5a8567c80e27f140f63947fa90b5042cbde32ac7e8d32a90cfbf0bb5421ad",
+      "lines": 243
+    },
+    {
+      "name": "cloud_receive.py",
+      "blob": "64d96d24813e725ffb8eb021413f3a1847a20270",
+      "bytes": 14995,
+      "sha256": "44c2c3aed3ca5ebba970edef0e139b5c014c5acd05bc0865b036318bbb057a67",
+      "lines": 230
+    },
+    {
+      "name": "run_cloud.py",
+      "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
+      "bytes": 80517,
+      "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+      "lines": 64
+    },
+    {
+      "name": "SCIENCE_SOURCES.json",
+      "blob": "548b4a8e008e19919d7af492620918b35d5e8110",
+      "bytes": 316832,
+      "sha256": "f2ae560b2600dce08ab074010699667d58ac2f45850ff7488b0bde5cdbb4ef81"
+    }
+  ],
+  "actual_materialization": null,
+  "actual_cloud_calls": null,
+  "unchanged_original_owner": {
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "runner_blob": "f4ebc60200a783d33832bcfda1840b44554db640"
+  },
+  "local_preparation_path_proposal": "/home/qian-qi/.cache/ndu-usps-next512-cloud-private600-282018167c22-v3",
+  "not_created_by_agent": true,
+  "original_router": {
+    "wrapper": {
+      "name": "hepta-compute",
+      "bytes": 464,
+      "sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+      "manifest_bound": false,
+      "blob": "d0a463b8990256fc2776a5f5a76855fba3afda63"
+    },
+    "bootstrap": {
+      "name": "bootstrap_fixed.py",
+      "bytes": 4517,
+      "sha256": "5035bd700e3517a0aade4b3045640e8e232074de0c387051cfdd5f570d8d8d9f",
+      "manifest_bound": false,
+      "blob": "1640cb33da54851adc5329787018d729f8c4340e"
+    },
+    "installed_reads": {
+      "name": "INSTALLED_ROUTER_READS.json",
+      "blob": "920565c062a3f7e2709a8afa80b968ff0e4567ab",
+      "bytes": 20426,
+      "sha256": "ae065ad26f6d0510933414b949e2c8cfff8e74125beda627df7bd99bd24a5053",
+      "lines": 524
+    },
+    "provider_effect_owner": "unchanged Router.execute; no direct submit/run path",
+    "context_writer": "unchanged original Router.execute"
+  }
+}

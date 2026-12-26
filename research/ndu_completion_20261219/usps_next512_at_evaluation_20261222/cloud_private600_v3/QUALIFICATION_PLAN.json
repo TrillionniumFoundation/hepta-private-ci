@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.usps-cloud.qualification-plan.v1",
+  "state": "SOURCE_ONLY",
+  "entry": {
+    "name": "run_cloud.py",
+    "blob": "f5c689cd1c658d67fce6b1753b1056d4be9d4862",
+    "bytes": 80517,
+    "sha256": "f73399464d79e065351915d50d3eaa6b2d7035098271accff1c09fedeb1531b2",
+    "lines": 64
+  },
+  "source_freeze": {
+    "bytes": 4585,
+    "sha256": "b507379e103b01673541177728b5eb6ce09fcd61d466d3f36ce3954dd91aa3ef"
+  },
+  "fixed_order": [
+    "outer_bytes",
+    "numeric",
+    "science"
+  ],
+  "total_cases": 40,
+  "groups": {
+    "outer_bytes": {
+      "source": {
+        "name": "cloud_cases.py",
+        "blob": "3dbd0dc1890b8233f860e59550b053bd29d882dc",
+        "bytes": 4377,
+        "sha256": "8d7ef59bb15cdbd4fd847e9a4afda6b1e87c797d9502918c7c67ca7558705188",
+        "lines": 84
+      },
+      "names": [
+        "B01_empty_prefix_roundtrip",
+        "B02_duplicate_JSON_key",
+        "B03_changed_compressed_piece",
+        "B04_trailing_zlib_stream_byte",
+        "B05_wrong_group_declaration",
+        "B06_actual_cross_file_write",
+        "B07_duplicate_logical_name",
+        "B08_complete_file_hash_mismatch"
+      ],
+      "cases": 8,
+      "ordinary_success": 2,
+      "specified_rejections": 6,
+      "model_calls": 0,
+      "exp_calls": 0,
+      "log_calls": 0,
+      "actual_cross_file_bytes": 4190225,
+      "partial_IO_record_retained": true
+    },
+    "numeric": {
+      "source": {
+        "name": "single_path_cases.py",
+        "blob_sha": "50bbb4f85bf66ddd3e81068893d860b68227f1d2",
+        "bytes": 17303,
+        "sha256": "22c9706f79db6f03ffcb16efcb2993e33ca5ca4b558a6544bb19b7fad3b73bc9",
+        "role": "unchanged scientific or original preparation import",
+        "relative": "single_path_cases.py"
+      },
+      "names": [
+        "P01_STOP",
+        "P02_T",
+        "P03_TI",
+        "P04_I",
+        "P05_IT",
+        "P06_root_boundaries_and_whole_model",
+        "P07_unused_ticket_and_no_full_tree",
+        "P08_paid_full_tree_reference",
+        "P09_bad_root_counts",
+        "P10_bad_uint32",
+        "P11_bool_uint52",
+        "P12_wrong_public_shape",
+        "P13_changed_parameter_shape",
+        "P14_nonfinite_public",
+        "P15_zero_mac_cap",
+        "P16_partial_mac_cap"
+      ],
+      "cases": 16,
