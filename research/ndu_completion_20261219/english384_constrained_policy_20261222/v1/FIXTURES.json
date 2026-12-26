@@ -1,0 +1,240 @@
+{
+  "schema": "hepta.english384.constrained-family.fixtures.v1",
+  "status": "source_only_not_executed",
+  "cases": [
+    {
+      "id": "C01_feasible_candidate",
+      "reason": "One complete candidate passes all same-law gain, paired-risk and absolute-resource gates.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"cheap_LR_v1\",\"required_baseline_program_id\":\"cheap_LR_v1\",\"baseline_role\":\"original_cheap\",\"required_baseline_role\":\"original_cheap\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"cheap_LR_v1\",\"candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"1/8\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"-1/16\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"4\",\"2\",\"0\",\"0\",\"0\"],[\"4\",\"2\",\"24\",\"12\",\"2\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "selected_index"
+          ],
+          "expected": 1
+        },
+        {
+          "path": [
+            "result",
+            "worst_same_law_gain_lower"
+          ],
+          "expected": "1/8"
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "eligible"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "credible_parent_request",
+            "weights"
+          ],
+          "expected": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "path": [
+            "result",
+            "production_adopted"
+          ],
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "C02_gain_does_not_imply_right_risk",
+      "reason": "Same fixed Phi has positive utility gain but right risk increases by 1/2.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"phi_one_refine_baseline_v1\",\"required_baseline_program_id\":\"phi_one_refine_baseline_v1\",\"baseline_role\":\"common_paid\",\"required_baseline_role\":\"common_paid\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"phi_one_refine_baseline_v1\",\"phi_one_refine_candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"136821/262144\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"-1\",\"1/2\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"3\",\"2\",\"16\",\"8\",\"1\"],[\"3\",\"2\",\"16\",\"8\",\"1\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "selected_index"
+          ],
+          "expected": 0
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "gain_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "risk_pass"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "result",
+            "conditional_arithmetic_quality"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "result",
+            "credible_parent_request"
+          ],
+          "expected": null
+        }
+      ]
+    },
+    {
+      "id": "C03_constrained_finite_optimization",
+      "reason": "Maximize the certified lower bound over feasible complete policies, not over gain alone.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_three_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"cheap_LR_v1\",\"required_baseline_program_id\":\"cheap_LR_v1\",\"baseline_role\":\"original_cheap\",\"required_baseline_role\":\"original_cheap\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"higher_gain_harmful\",\"safe_candidate\"],\"policy_program_ids\":[\"cheap_LR_v1\",\"higher_gain_harmful_v1\",\"safe_candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"1/8\",\"1/16\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"0\",\"1/32\"],[\"-1/32\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"4\",\"2\",\"0\",\"0\",\"0\"],[\"4\",\"2\",\"24\",\"12\",\"2\"],[\"4\",\"2\",\"24\",\"12\",\"2\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "selected_index"
+          ],
+          "expected": 2
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "gain_pass"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "risk_pass"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "result",
+            "worst_same_law_gain_lower"
+          ],
+          "expected": "1/16"
+        },
+        {
+          "path": [
+            "result",
+            "credible_parent_request",
+            "policy_ids"
+          ],
+          "expected": [
+            "baseline",
+            "safe_candidate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C04_baseline_role_mismatch",
+      "reason": "A common-paid comparison cannot be relabeled as an original-cheap comparison.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"cheap_LR_v1\",\"required_baseline_program_id\":\"cheap_LR_v1\",\"baseline_role\":\"common_paid\",\"required_baseline_role\":\"original_cheap\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"cheap_LR_v1\",\"candidate_v1\"],\"law_ids\":[\"mu_uniform\"],\"gain_lower\":[[\"0\",\"1/8\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"-1/16\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"4\",\"2\",\"0\",\"0\",\"0\"],[\"4\",\"2\",\"24\",\"12\",\"2\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": false
+        },
+        {
+          "path": [
+            "first_error",
+            "message"
+          ],
+          "expected": "same_baseline_role"
+        },
+        {
+          "path": [
+            "phase"
+          ],
+          "expected": "admission"
+        },
+        {
+          "path": [
+            "result"
+          ],
+          "expected": null
+        },
+        {
+          "path": [
+            "prefix",
+            "length"
+          ],
+          "expected": 0
+        },
+        {
+          "path": [
+            "work",
+            "resource_cells"
+          ],
+          "expected": 0
+        }
+      ]
+    },
+    {
+      "id": "C05_same_law_not_difference_of_worsts",
+      "reason": "Baseline (-1,0), candidate (-3/4,-1/4): separate worst values differ by +1/4 but one same-law gain is negative.",
+      "input": "{\"schema\":\"hepta.english384.constrained-family.input.v1\",\"mode\":\"deterministic_complete_family\",\"scope\":\"exact_finite_law\",\"family_id\":\"frozen_two_policy_family\",\"objective_id\":\"recursive_phi_fixed_v1\",\"required_objective_id\":\"recursive_phi_fixed_v1\",\"baseline_program_id\":\"cheap_LR_v1\",\"required_baseline_program_id\":\"cheap_LR_v1\",\"baseline_role\":\"original_cheap\",\"required_baseline_role\":\"original_cheap\",\"execution_scope\":\"closed_nominal\",\"information_profile\":\"complete_observable_history_programs\",\"gain_profile\":\"same_law_complete_episode_lower_bounds\",\"complete_bounds\":true,\"calibration_profile\":\"not_claimed\",\"risk_profile\":\"exact_paired_full_law\",\"policy_ids\":[\"baseline\",\"candidate\"],\"policy_program_ids\":[\"cheap_LR_v1\",\"candidate_v1\"],\"law_ids\":[\"mu_A\",\"mu_B\"],\"gain_lower\":[[\"0\",\"1/4\"],[\"0\",\"-1/4\"]],\"risk_upper\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"0\",\"0\"],[\"0\",\"0\"]]],\"resource\":{\"mode\":\"absolute_cap_B\",\"complete_structural_support\":true,\"coordinates\":[\"encoder\",\"task_reader\",\"critic_reader\",\"control\",\"preference\"],\"cap\":[\"4\",\"2\",\"24\",\"12\",\"2\"],\"upper_by_policy\":[[\"4\",\"2\",\"0\",\"0\",\"0\"],[\"4\",\"2\",\"24\",\"12\",\"2\"]]}}",
+      "checks": [
+        {
+          "path": [
+            "complete"
+          ],
+          "expected": true
+        },
+        {
+          "path": [
+            "result",
+            "selected_index"
+          ],
+          "expected": 0
+        },
+        {
+          "path": [
+            "result",
+            "reports",
+            1,
+            "worst_same_law_gain_lower"
+          ],
+          "expected": "-1/4"
+        },
+        {

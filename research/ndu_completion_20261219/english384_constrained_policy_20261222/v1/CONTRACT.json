@@ -1,0 +1,172 @@
+{
+  "schema": "hepta.english384.constrained-family.contract.v1",
+  "status": "source_only_not_executed",
+  "entry": "constrainedEnglishFamily(boundedASCIIJSON)",
+  "task": "Deterministic choice among at most eight frozen complete Episode policies, with separate same-law gain, paired output risk and absolute resource gates.",
+  "source_profile": {
+    "policy_count": [
+      1,
+      8
+    ],
+    "laws": [
+      1,
+      4
+    ],
+    "outputs": 2,
+    "resource_coordinates": [
+      1,
+      16
+    ],
+    "value_box": [
+      -4,
+      0
+    ],
+    "gain_lower_range": [
+      -4,
+      4
+    ],
+    "risk_upper_range": [
+      -1,
+      1
+    ],
+    "mode": "deterministic_complete_family",
+    "risk_weights": "No randomized mixing is optimized or executed.",
+    "exact_law": "Finite named root laws, each held fixed along the whole trajectory.",
+    "not_inferred": "No infinite convex-U recursive optimum, Markov sufficiency, global neural optimum or physical deployment."
+  },
+  "input_schema": "hepta.english384.constrained-family.input.v1",
+  "fields": {
+    "identity": [
+      "family_id",
+      "objective_id",
+      "required_objective_id",
+      "baseline_program_id",
+      "required_baseline_program_id",
+      "baseline_role",
+      "required_baseline_role"
+    ],
+    "family": [
+      "policy_ids",
+      "policy_program_ids",
+      "law_ids"
+    ],
+    "matrix": "gain_lower[K][M], risk_upper[K][M][2], exact rational strings; column0 structural zero.",
+    "information_profile": "complete_observable_history_programs",
+    "gain_profile": "same_law_complete_episode_lower_bounds",
+    "baseline_roles": [
+      "original_cheap",
+      "common_paid"
+    ],
+    "scopes": {
+      "exact_finite_law": {
+        "calibration_profile": "not_claimed",
+        "risk_profile": [
+          "exact_paired_full_law",
+          "uniform_paired_full_law_upper"
+        ],
+        "execution_scope": [
+          "closed_nominal",
+          "failure_inclusive"
+        ]
+      },
+      "independent_population": {
+        "calibration_profile": "fresh_independent_complete_vectors",
+        "risk_profile": "simultaneous_paired_risk_upper",
+        "execution_scope": "failure_inclusive",
+        "premise": "Original simultaneous event on the full frozen family; field strings are not evidence."
+      }
+    },
+    "resource": {
+      "mode": "absolute_cap_B",
+      "complete_structural_support": true,
+      "cap": "one u64 string per coordinate",
+      "upper_by_policy": "M x D u64 strings; independently valid full-path bounds required"
+    }
+  },
+  "algorithm": {
+    "feasible": "m>0; all G_km>0; all U_kmj<=0; all structural resource upper bounds <=common cap.",
+    "objective": "max_m min_k G_km among feasible complete policies; smallest original index breaks ties.",
+    "no_candidate": "Return original baseline only after its identity and absolute-cap premise pass. No strict improvement claim.",
+    "malformed": "complete=false, first_error, retained prefix, result=null. No false feasibility/infeasibility claim.",
+    "mode_A": "Not implemented or inferred. Absolute caps can allow more cost than baseline.",
+    "same_mu": "Never subtract independently worst baseline/candidate values; never select a separate policy per root law.",
+    "conditional_quality": "An arithmetic result conditioned on data, bound and resource provenance. production_adopted stays false."
+  },
+  "external_evidence_required": {
+    "frozen_programs": "Full code/model/selector/paid/failure/order identities established before calibration.",
+    "baseline": "Complete actual baseline under the same objective and law; common-paid is not interchangeable with original-cheap.",
+    "physical": "Action and paid/completion/budget legality for every structural branch, including zero-frequency branches.",
+    "utility": "Same external G/Phi/P dynamics/clock/cost units; certified complete recursive gain bound.",
+    "risk": "Paired complete outcome differences, or original simultaneous paired-risk event.",
+    "scores": "Actual exported Q32 reader words and full feature joins, not only F64 fitter predictions.",
+    "population": "Fixed family, fresh independent complete vectors, correct cluster units/densities, and simultaneous event; old exposed cal/test is diagnostic only."
+  },
+  "credible_parent": {
+    "source_blob": "a5d07537e86e4f2d376cbd003c2a844a68f9b47a",
+    "entry": "crediblePortfolioRule",
+    "kind": "mixture",
+    "execution": "Not imported or called by this package.",
+    "request": "Only for a selected candidate: baseline+selected, weights[0,1], identity entry; no random seed cost.",
+    "gain": "min(positive G,1) is a weakened same-unit lower bound; no rescaling.",
+    "confidence": "Preserve the original full-family event and its delta, never recalibrate a smaller derived family.",
+    "statistical_rule_reused": "No new concentration inequality, calibration optimizer or confidence estimator."
+  },
+  "error_bridge": {
+    "policy_value": "E_h=terminal_error or residual_h+uniform_joint_operator_defect_h+L_h*max_actual_child E_c.",
+    "gain": "u_candidate-u_baseline-E_candidate-E_baseline for each same law.",
+    "actor": "2*delta_h+alpha_h plus selected-child monotone/Lipschitz propagation.",
+    "risk": "Independent conditional expectations/capital; no Phi applied to error probabilities.",
+    "stable_fit": "Objective descent is not a uniform prediction bound or output-risk gate."
+  },
+  "work_limits": {
+    "input_ascii_bytes": 65536,
+    "input_rational_bits": 256,
+    "intermediate_bits": 1024,
+    "guards": 50000,
+    "rational": 10000,
+    "integer": 50000,
+    "gcd": 50000,
+    "comparisons": 10000,
+    "prefix": 128
+  },
+  "work_definition": "Count explicit rational normalization, quotient, gcd remainder and comparison helper calls, plus enumerated gain/risk/resource cells. Not a full V8 instruction, physical cost or wall-time account.",
+  "fixed_qualification": {
+    "cases": 8,
+    "calls": 8,
+    "case_checks": 48,
+    "accounting_checks": 1,
+    "total_checks": 49,
+    "expected_complete": 6,
+    "expected_admission_reject": 2,
+    "expected_selected": 3,
+    "expected_baseline_retained": 3,
+    "order": "C01..C08, stop on first unexpected return/check/counter; original result stored before checks.",
+    "actual": null,
+    "old_credible_calls": 0,
+    "model_calls": 0,
+    "fits": 0,
+    "policy_execution": 0
+  },
+  "immutable_boundaries": {
+    "saved_bridge": "bd8f753d3b902b207b325c30b69b569484ddbb18",
+    "stable_numeric_core": "88fea676f01da443eaa4f05d80158474e028b721",
+    "stable_adapter_fix_index": "6854225c84aaaae44f990d3aa7b5f9cef0ffa023",
+    "old_results_modified": false,
+    "old_qualifications_replayed": false
+  },
+  "syntax_only": [
+    {
+      "key": "module",
+      "syntax_parsed": true,
+      "wrapper_invoked": false,
+      "candidate_calls": 0
+    },
+    {
+      "key": "driver",
+      "syntax_parsed": true,
+      "wrapper_invoked": false,
+      "candidate_calls": 0
+    }
+  ],
+  "actual": null
+}
