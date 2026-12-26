@@ -163,6 +163,14 @@ pub struct KnowledgeGenerationV2 {
 
 impl KnowledgeGenerationV2 {
     pub fn validate(&self) -> Result<(), KnowledgeGenerationErrorV2> {
+        self.validate_fields_and_authority()?;
+        if self.generation_digest != compute_generation_digest(self) {
+            return Err(KnowledgeGenerationErrorV2::DigestMismatch("generation"));
+        }
+        Ok(())
+    }
+
+    fn validate_fields_and_authority(&self) -> Result<(), KnowledgeGenerationErrorV2> {
         validate_generation_fields(
             self.source_snapshot_digest,
             self.generation_vector_digest,
@@ -172,9 +180,6 @@ impl KnowledgeGenerationV2 {
         )?;
         if self.authority.grants_any() {
             return Err(KnowledgeGenerationErrorV2::AuthorityGranted);
-        }
-        if self.generation_digest != compute_generation_digest(self) {
-            return Err(KnowledgeGenerationErrorV2::DigestMismatch("generation"));
         }
         Ok(())
     }
@@ -878,7 +883,9 @@ fn canonicalize_generation(
         authority: AuthorityPosture::DENY_ALL,
     };
     result.generation_digest = compute_generation_digest(&result);
-    result.validate()?;
+    // This private value has not escaped or changed since its digest was computed.
+    // Retain every structural and authority check; external values still use validate().
+    result.validate_fields_and_authority()?;
     Ok(result)
 }
 
