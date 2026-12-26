@@ -1,0 +1,211 @@
+{
+  "schema": "hepta.pen-pair.numpy-science-artifact-interface.v1",
+  "actual": null,
+  "acceptance": "Root accepts the original closed v4 build/data and the new closed NumPy probe/science H, complete outputs and source/runtime first-last identities. The successful compile_run_v3 is bound to its ORIGINAL source_v3 freeze. The new source_numpy_v1 freeze is distinct and is never required to equal that build freeze. No Rust or data replay. Completion and quality improvement remain separate.",
+  "source": {
+    "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_numpy_v1",
+    "freeze": {
+      "blob_sha": "384175a775647310bb6fe5a9538efa5dcdffdc4c",
+      "bytes": 3375,
+      "sha256": "b4f02b0a14b4f713d2644601a4d805cc6d400fa4c0ae086b077aa99d797c21cf",
+      "lines": 98
+    },
+    "previous_build_source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3",
+    "previous_build_freeze": {
+      "blob_sha": "f464cadfebe78bfd5c5da766a7fa2510a08deaa9",
+      "bytes": 4511,
+      "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c"
+    },
+    "science_core_unchanged": true
+  },
+  "data": {
+    "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+    "manifest": "DATA_MANIFEST.json",
+    "entry_result": "ENTRY_RESULT.json",
+    "entry_manifest": "ENTRY_MANIFEST.json",
+    "receipt": "DATA_RECEIPT.json",
+    "data_sha256": "SHA256 of full original DATA_RECEIPT.json bytes; embeds exact split/member provenance",
+    "labels": "LABELS.json, never serialized into native inference stdin",
+    "inference": "INFERENCE.json: critic_fit[512][2][16], baseline_calibration[128][2][16], exposed_test[256][2][16]",
+    "actual_pins": {
+      "DATA_MANIFEST.json": {
+        "bytes": 678,
+        "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75"
+      },
+      "DATA_RECEIPT.json": {
+        "bytes": 208980,
+        "sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85"
+      },
+      "DATA_RESULT.json": {
+        "bytes": 1180,
+        "sha256": "d4cb46200d6752483ae096f6f0c33cb00f5896d117bad542401484e27c39fb65"
+      },
+      "ENTRY_RESULT.json": {
+        "bytes": 21475,
+        "sha256": "523a4f978449d07f1225c01a8e156aa9343cacf627665bccef18d313fb063ee3"
+      },
+      "INFERENCE.json": {
+        "bytes": 89831,
+        "sha256": "e1bc03bfca52b5fdbc0b468490214cd9e1d56f760f4fc08ef9146fbbbe53d96b"
+      },
+      "LABELS.json": {
+        "bytes": 5435,
+        "sha256": "4a19ff6b2399afd865ac4f300840012f49933b213271ff4d171e6fd92817b687"
+      },
+      "ENTRY_MANIFEST.json": {
+        "bytes": 735,
+        "sha256": "3b676d038ee9dc0aef071b838bf8c5f9e99049bad7aa81b507bc5395512adffb"
+      }
+    },
+    "actual_publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "H": {
+      "job_id": "1a2b13457a7-d253-2d53f",
+      "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "replayed": false
+  },
+  "teacher": {
+    "names": [
+      "teacher_00.jsonl",
+      "teacher_01.jsonl",
+      "teacher_02.jsonl",
+      "teacher_03.jsonl",
+      "teacher_04.jsonl",
+      "teacher_05.jsonl",
+      "teacher_06.jsonl",
+      "teacher_07.jsonl",
+      "teacher_08.jsonl",
+      "teacher_09.jsonl",
+      "teacher_10.jsonl",
+      "teacher_11.jsonl",
+      "teacher_12.jsonl",
+      "teacher_13.jsonl",
+      "teacher_14.jsonl",
+      "teacher_15.jsonl"
+    ],
+    "rows_per_shard": 80,
+    "rows_total": 1280,
+    "global_digit_order": "flatten fit512 pairs then calibration128 pairs, pair-left then pair-right",
+    "schema": "hepta.pen-pair.native-row.v1",
+    "fields": [
+      "phase",
+      "index",
+      "input",
+      "receipt"
+    ],
+    "features": "receipt.completed[k].common_four: 96 u32 F32 bit patterns; k order 4,6,8, all equal",
+    "outputs": "receipt.completed[k].logits[10] u32 F32 bits; predicted_class and final_view with original paid operation receipts",
+    "pair_features": "rows[2*i].common_four concatenated with rows[2*i+1].common_four, shape [640,192] little-endian u32",
+    "pair_menu_classes": "menu(8,4)/(6,6)/(4,8) maps prefix indices (2,0)/(1,1)/(0,2)",
+    "actual_pins": null
+  },
+  "FIT": {
+    "name": "FIT.json",
+    "fields": [
+      "fit",
+      "artifact",
+      "calibration_baseline",
+      "calibration_fixed_sums",
+      "calibration_critic_proposals",
+      "calibration_proposals_used_to_refit",
+      "test_model_calls_before_freeze"
+    ],
+    "target_words": "fit.target_words: 3 little-endian binary64 words in hex for 1,fit exp(-2.5),fit exp(-5)",
+    "calibration_proposals": "128 pair/selected/score_words records; no refit",
+    "actual_pin": null
+  },
+  "critic": {
+    "name": "critic.bin",
+    "bytes": 7776,
+    "header": "8-byte PNPCR001 + modelSHA32 + dataReceiptSHA32",
+    "payload": "963 little-endian F64: mean192,scale192,three weights193",
+    "intercept_byte_offsets": [
+      4680,
+      6224,
+      7768
+    ],
+    "fit_attempts": 1,
+    "actual_pin": null
+  },
+  "test": {
+    "names": [
+      "test_00.jsonl",
+      "test_01.jsonl",
+      "test_02.jsonl",
+      "test_03.jsonl",
+      "test_04.jsonl",
+      "test_05.jsonl",
+      "test_06.jsonl",
+      "test_07.jsonl"
+    ],
+    "rows_per_shard": 128,
+    "rows_total": 1024,
+    "order": "for pair0..255, fixed arm0/1/2 then learned arm3",
+    "fields": [
+      "phase",
+      "index",
+      "arm",
+      "input",
+      "receipt"
+    ],
+    "receipt": "common_words[192],selected,estimated_moment_words[3] u64 F64 bits,critic_work[6],latest full original two-child portfolio,output_classes,class_comparisons,first_error,done",
+    "actual_pins": null
+  },
+  "QUALITY": {
+    "name": "QUALITY.json",
+    "schema": "hepta.pen-pair.saved-quality-gate.v1",
+    "fraction_wire": "{numerator: decimal integer string, denominator: positive decimal integer string}",
+    "fields": [
+      "fixed_baseline",
+      "learned_policy",
+      "contexts",
+      "epsilon",
+      "moment_vertices",
+      "worst_moment_delta_upper",
+      "per_output_error_support",
+      "baseline_root_moment",
+      "learned_root_moment",
+      "root_ratio",
+      "root_CE_gain_zero_log_bounds",
+      "quality_passed",
+      "actual_terminal_counts",
+      "actual_test_operations",
+      "per_operation_same_mu_support",
+      "certified_atoms",
+      "learned_choices",
+      "sequential_reference"
+    ],
+    "certified_atoms": "same original Account two calls (-5,2),(-5,1); full counter receipt in RESULT.exp_work",
+    "strict_quality": "all 256 moment upper bounds <0 and both output-error supports <=0 versus the frozen calibration baseline",
+    "cost_fields": "15 operation supports are reported independently; complete_physical_cost_passed stays null",
+    "actual_pin": null
+  },
+  "RESULT": {
+    "schema": "hepta.pen-pair.science-result.v1",
+    "manifest_schema": "hepta.pen-pair.science-manifest.v1",
+    "fields": [
+      "completed",
+      "first_error",
+      "cleanup_errors",
+      "qualification",
+      "teacher",
+      "test",
+      "fit_work",
+      "exp_work",
+      "numerical_epoch",
+      "inputs_before",
+      "inputs_after",
+      "output_work",
+      "work_summary",
+      "quality_passed",
+      "entry"
+    ],
+    "partial_scope": "parsed receipt prefix plus retained failed raw row; original Owner observations may include further drained stdout",
