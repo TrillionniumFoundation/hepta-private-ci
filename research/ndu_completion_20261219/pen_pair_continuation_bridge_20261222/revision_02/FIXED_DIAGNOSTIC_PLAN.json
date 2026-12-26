@@ -34,3 +34,178 @@
     "checks": 26,
     "check_names": [
       "F1_01_complete",
+      "F1_02_root_true_gain",
+      "F1_03_actor_gap_and_local_gain",
+      "F1_04_left_continuation",
+      "F1_05_right_continuation",
+      "F1_06_critic_max_is_not_true_DP_max",
+      "F1_07_full_box_exact_model",
+      "F1_08_structural_work",
+      "F2_01_complete",
+      "F2_02_misleading_surrogate",
+      "F2_03_uniform_defect",
+      "F2_04_true_harm_rejected",
+      "F2_05_model_error_not_TD_or_argmax_error",
+      "F2_06_true_and_surrogate_order",
+      "F2_07_no_hidden_work",
+      "F3_01_equal_eta5_moments",
+      "F3_02_different_affine_utility",
+      "F3_03_equal_marginals",
+      "F3_04_joint_deadline_changes_value",
+      "F3_05_failure_mass_not_conditioned_away",
+      "F4_01_physical_and_risk_weights",
+      "F4_02_two_distinct_resource_violations",
+      "F4_03_positive_branch_gate",
+      "F4_04_failure_prefix_preserved",
+      "F4_05_joint_clock_gate",
+      "F4_06_support_binding"
+    ],
+    "API_calls": 5,
+    "API_completed": 2,
+    "API_specified_rejections": 3,
+    "core_parse_totals": {
+      "states": 30,
+      "actions": 30,
+      "atoms": 31
+    },
+    "core_resource_component_checks": 38,
+    "algebra_weighted_atoms": 18,
+    "menu_admission_records": 9,
+    "completed_or_partial_value_records": 17,
+    "ordinary_oracle_equations": {
+      "F1": {
+        "root_old": "-3/4",
+        "root_candidate": "-1/4",
+        "root_optimum": "-1/4",
+        "actual_gain": "1/2",
+        "certified_gain_lower": "1/2",
+        "root_alpha": "1/4",
+        "root_local_A": "0",
+        "left_gain": "1/2",
+        "right_gain": "1/4",
+        "accept": true,
+        "meaning": "Child improvement can certify a non-greedy first-stage candidate; the actor gap is not hidden."
+      },
+      "F2": {
+        "root_old": "-1/4",
+        "root_candidate": "-1/2",
+        "root_optimum": "-1/4",
+        "actual_gain": "-1/4",
+        "certified_gain_lower": "-1/4",
+        "critic_error": "0",
+        "actor_gap": "0",
+        "bad_action_uniform_defect": "1/2",
+        "accept": false,
+        "meaning": "Perfect incumbent critic and a surrogate argmax do not imply improvement under model drift."
+      },
+      "F3": {
+        "equal_eta5_moments": [
+          "1/2",
+          "1/2"
+        ],
+        "expected_reward_in_units_ln2_over5": [
+          "1",
+          "4/3"
+        ],
+        "duration_mean": "1",
+        "original_moments": [
+          "5/8",
+          "5/8"
+        ],
+        "deadline_moments": [
+          "5/8",
+          "1"
+        ],
+        "failure_mass": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      "F4": {
+        "risk_weighted_cost": "1/2",
+        "physical_expected_cost": "1",
+        "expected_budget": "3/4",
+        "path_budget": "3/2",
+        "specified_errors": [
+          "candidate_resource_or_name",
+          "same_joint_duration_and_child_clock",
+          "zero_physical_mass_has_zero_transport"
+        ]
+      }
+    },
+    "expected_does_not_mean_already_observed": true
+  },
+  "hard_profile": {
+    "reference_invocations_max": 5,
+    "states_each": 16,
+    "actions_each": 48,
+    "atoms_each": 192,
+    "resource_dimensions": 15,
+    "resource_component_checks_each_max": 2880,
+    "rank_max": 8,
+    "input_rational_chars": 96,
+    "input_integer_bits": 256,
+    "intermediate_integer_bits": 4096,
+    "each_reference_caps": {
+      "integer_ops": 250000,
+      "gcd_steps": 150000,
+      "rational_ops": 30000,
+      "comparisons": 20000,
+      "input_rationals": 4096,
+      "states": 16,
+      "actions": 48,
+      "atoms": 192,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "algebra_caps": {
+      "integer_ops": 25000,
+      "gcd_steps": 15000,
+      "rational_ops": 5000,
+      "comparisons": 1000,
+      "input_rationals": 256,
+      "states": 0,
+      "actions": 0,
+      "atoms": 64,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 0
+    },
+    "aggregate_counter_upper": {
+      "integer_ops": 1275000,
+      "gcd_steps": 765000,
+      "rational_ops": 155000,
+      "comparisons": 101000,
+      "input_rationals": 20736,
+      "states": 80,
+      "actions": 240,
+      "atoms": 1024
+    },
+    "output_json_utf8_budget": 524288,
+    "wall_time_guarantee": null,
+    "wall_scope": "Observed V8 elapsed time may be reported by Root. No hard wall timer or scientific CPU/physical claim is implemented by these pure sources."
+  },
+  "per_case_boundary": {
+    "F1": "Fixed 6 states/6 actions/6 atoms; two continuing stages; both paid-head resource units are charged on the final abstract edge.",
+    "F2": "Same graph; only explicit surrogate bias/critic-incumbent/candidate state declared in the fixed source. No learned model or selected test input.",
+    "F3": "Closed rational identities using the definition a=ln(2)/5. No numerical exp/log is invoked.",
+    "F4": "Positive physical-branch resource check runs before candidate value acceptance; independent exact clock and absolute-continuity refusals preserve parsed/solved prefixes.",
+    "physical_interpretation": "fixture_tick/continuation_units/paid_heads are explicit abstract counters, not the actual15 PEN slots or a measured completion-time model."
+  },
+  "result_policy": {
+    "expected_rejection_is_success_only_when_exact_error_matches": true,
+    "unknown_rejection_or_assertion_failure": "Preserve first_error, all previous checks, all five-or-fewer raw calls, counters and original return; do not proceed to a real scientific candidate.",
+    "actual": null,
+    "root_review": null,
+    "actual_publication": null
+  },
+  "prospective_real_experiment": {
+    "current_frozen_science_modified": false,
+    "implementation_in_this_package": false,
+    "separate_contract": "CONTINUATION_CONTRACT.json",
+    "first_minimal_live_gate": "First two fixed critic_fit pairs, four predetermined continuation routes each; compare actual ready-state projection and paid output words using the existing portfolio.",
+    "requires_new_source_epoch_and_Root_execution": true,
+    "fit_critic_or_real_law_run_now": false
+  }
+}

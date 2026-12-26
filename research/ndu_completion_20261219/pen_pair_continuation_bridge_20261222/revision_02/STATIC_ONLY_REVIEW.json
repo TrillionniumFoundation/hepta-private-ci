@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.pen-continuation.static-source-review.v1",
+  "scope": "Author static source, fixed byte identity and plan arithmetic only; not an independent peer review and not candidate execution.",
+  "operations": {
+    "Git_immutable_blob_reads": true,
+    "Git_immutable_blob_creates": true,
+    "Git_ref_writes": 0,
+    "host_operations": 0,
+    "H_operations": 0,
+    "model_calls": 0,
+    "new_candidate_calls": 0
+  },
+  "checks": [
+    {
+      "name": "fixed26_unique_literal_checks",
+      "passed": true,
+      "detail": [
+        "F1_01_complete",
+        "F1_02_root_true_gain",
+        "F1_03_actor_gap_and_local_gain",
+        "F1_04_left_continuation",
+        "F1_05_right_continuation",
+        "F1_06_critic_max_is_not_true_DP_max",
+        "F1_07_full_box_exact_model",
+        "F1_08_structural_work",
+        "F2_01_complete",
+        "F2_02_misleading_surrogate",
+        "F2_03_uniform_defect",
+        "F2_04_true_harm_rejected",
+        "F2_05_model_error_not_TD_or_argmax_error",
+        "F2_06_true_and_surrogate_order",
+        "F2_07_no_hidden_work",
+        "F3_01_equal_eta5_moments",
+        "F3_02_different_affine_utility",
+        "F3_03_equal_marginals",
+        "F3_04_joint_deadline_changes_value",
+        "F3_05_failure_mass_not_conditioned_away",
+        "F4_01_physical_and_risk_weights",
+        "F4_02_two_distinct_resource_violations",
+        "F4_03_positive_branch_gate",
+        "F4_04_failure_prefix_preserved",
+        "F4_05_joint_clock_gate",
+        "F4_06_support_binding"
+      ]
+    },
+    {
