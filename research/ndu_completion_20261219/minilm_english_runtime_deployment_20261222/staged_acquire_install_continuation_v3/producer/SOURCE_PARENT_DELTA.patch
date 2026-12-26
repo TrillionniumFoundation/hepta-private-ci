@@ -615,3 +615,160 @@
 +        "redirect_observation_binding": STATE["redirect_observation_binding"],
 +        "reused_objects": STATE["copied_objects"]})
      STATE["phases"]["acquisition"] = "complete"
+ 
+ def phases():
+@@ -595,15 +957,17 @@
+     resolved, resolution_manifest = consume_resolution()
+     need(STATE["bootstrap_before"] == STATE["bootstrap_resolution"],
+          "same_actual_bootstrap_selection")
+-    ort_raw = consume_ort(resolved)
++    consume_ort(resolved)
++    chosen = consume_failed_acquisition(resolved, model)
++    consume_redirect_observation(model)
+     disk.admit(DEADLINE)
+     STATE["phases"]["admission"] = "complete"
+     if STAGE == "acquire":
+-        acquire_only(resolved, model, model_pin, ort_raw)
++        acquire_only(resolved, model, model_pin, chosen)
+     else:
+         expected = expected_artifacts(resolved, model, model_pin)
+         consume_acquired(resolved, expected)
+-        wheels.verify_all(resolved, ROOT / "wheelhouse_v1", graph, DEADLINE, STATE["wheel_checks"])
++        wheels.verify_all(resolved, ROOT / "wheelhouse_v2", graph, DEADLINE, STATE["wheel_checks"])
+         pip = STATE["bootstrap_before"]["selected_pip"]
+         pip_record = wheels.inspect_archive(Path(pip["path"]), pip["pin"], DEADLINE,
+                                            STATE["wheel_checks"], bootstrap=True)
+@@ -622,7 +986,7 @@
+              "exact_private_interpreter_copy")
+         invoke("offline_install_fixed_wheels", [str(python), "-I", "-B", "-m", "pip",
+                "--isolated", "--disable-pip-version-check", "install", "--no-index",
+-               "--no-cache-dir", "--find-links", str(ROOT / "wheelhouse_v1"), "--no-deps",
++               "--no-cache-dir", "--find-links", str(ROOT / "wheelhouse_v2"), "--no-deps",
+                "--only-binary=:all:", "--require-hashes", "--no-compile", "-r",
+                str(SOURCE / "requirements-cp314.lock")],
+                120, stdout_cap=4 << 20, stderr_cap=4 << 20)
+@@ -704,7 +1068,7 @@
+     try:
+         io.write_json(OUTPUT / "RESULT.json", STATE)
+         outputs = support.inventory(OUTPUT, FINAL_DEADLINE, 128 << 20, 256)
+-        manifest = {"schema": "hepta.minilm.staged-output-manifest.v3",
++        manifest = {"schema": "hepta.minilm.continued-output-manifest.v1",
+                     "stage": STAGE, "files": {
+                         k: v["pin"] for k, v in outputs["files"].items() if v["kind"] == "file"}}
+         io.write_json(OUTPUT / "OUTPUT_MANIFEST.json", manifest)
+--- a/deploy_network.py
++++ b/deploy_network.py
+@@ -1,4 +1,4 @@
+-"""Fixed remaining inputs; bounded 512KiB ranges for eight large frozen objects."""
++"""Four original pending model objects; fixed 512KiB ranges for the one ONNX object."""
+ from hashlib import sha256
+ from pathlib import Path
+ import json
+@@ -11,6 +11,7 @@
+ import urllib.request
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
++CONFIRMED_MODEL_REDIRECT_HOST = "us.aws.cdn.hf.co"  # Actual one302 observation; only index22 gains this host.
+ SEGMENT_BYTES = 524288
+ SEGMENT_SECONDS = 60
+ ALLOW = {
+@@ -22,11 +23,20 @@
+     if not ok:
+         raise RuntimeError(rule)
+ 
+-def checked_url(url, kind):
+-    need(type(url) is str and len(url.encode("utf-8")) <= 8192, "bounded_https_url")
++def parsed_url(url):
++    need(type(url) is str and len(url.encode("utf-8")) <= 8192
++         and not any(ord(c) < 32 or ord(c) == 127 for c in url), "bounded_https_url")
+     p = urllib.parse.urlsplit(url)
+-    need(p.scheme == "https" and p.hostname in ALLOW[kind] and p.port in (None, 443)
+-         and p.username is None and p.password is None and not p.fragment,
++    need(type(p.hostname) is str and p.hostname.isascii() and len(p.hostname) <= 253,
++         "bounded_redirect_hostname")
++    return p
++
++def checked_url(url, kind, index):
++    p = parsed_url(url)
++    allowed = ALLOW[kind] | ({CONFIRMED_MODEL_REDIRECT_HOST}
++                            if kind == "model" and index == 22 else set())
++    need(p.scheme == "https" and p.hostname in allowed and p.port in (None, 443)
++         and p.username is None and p.password is None and not p.fragment and "#" not in url,
+          "fixed_https_origin")
+     return p
+ 
+@@ -44,7 +54,7 @@
+     path = Path(sys.argv[1])
+     need(path.is_absolute() and path.resolve(strict=True) == path
+          and path.parent.name == "jobs" and path.parent.parent.parent == ROOT
+-         and path.parent.parent.name == "acquire_v2", "fixed_job_path")
++         and path.parent.parent.name == "acquire_v3", "fixed_job_path")
+     st = path.stat()
+     need(path.is_file() and st.st_nlink == 1 and st.st_size <= 65536, "job_regular_cap")
+     raw = path.read_bytes()
+@@ -54,11 +64,12 @@
+                      "byte_cap", "deadline", "socket_timeout"} and
+          job["schema"] == "hepta.minilm.single-acquisition.v1", "fixed_job_schema")
+     kind = job["kind"]
+-    need(type(job["index"]) is int and (kind == "wheel" and 1 <= job["index"] < 20
+-         or kind == "model" and 20 <= job["index"] < 26), "fixed_acquisition_kind_index")
++    need(type(job["index"]) is int and kind == "model" and 22 <= job["index"] < 26
++         and type(CONFIRMED_MODEL_REDIRECT_HOST) is str and CONFIRMED_MODEL_REDIRECT_HOST,
++         "four_original_model_objects_and_frozen_observed_host")
+     target = Path(job["output"])
+     relative = target.relative_to(ROOT)
+-    need(relative.parts[0] == ("wheelhouse_v1" if kind == "wheel" else "model_v1")
++    need(relative.parts[0] == "model_v2"
+          and all(p not in ("", ".", "..") for p in relative.parts)
+          and target.parent.resolve(strict=True) == target.parent
+          and not target.exists() and not target.is_symlink(), "create_only_download_target")
+@@ -68,7 +79,7 @@
+          and type(job["bytes"]) is int and job["bytes"] == job["byte_cap"]
+          and type(job["sha256"]) is str and len(job["sha256"]) == 64,
+          "fixed_payload_length_hash_and_time")
+-    checked_url(job["url"], kind)
++    checked_url(job["url"], kind, job["index"])
+     large = job["bytes"] > SEGMENT_BYTES
+     spans = [(start, min(start + SEGMENT_BYTES, job["bytes"]) - 1)
+              for start in range(0, job["bytes"], SEGMENT_BYTES)] if large else [(0, job["bytes"] - 1)]
+@@ -94,7 +105,7 @@
+         url = job["url"]
+         for hop in range(5):
+             need(time.monotonic() < deadline, "segment_or_file_deadline")
+-            checked_url(url, kind)
++            checked_url(url, kind, job["index"])
+             headers = {"Accept-Encoding": "identity", "User-Agent": "hepta-fixed-minilm-inputs/2"}
+             if range_header is not None:
+                 headers["Range"] = range_header
+@@ -118,9 +129,10 @@
+                 locations = received.headers.get_all("Location", [])
+                 need(len(locations) == 1, "one_redirect_location")
+                 next_url = urllib.parse.urljoin(url, locations[0])
+-                parsed = checked_url(next_url, kind)
++                parsed = parsed_url(next_url)
+                 item[1:4] = [parsed.hostname, sha256(parsed.path.encode()).hexdigest(),
+                              sha256(parsed.query.encode()).hexdigest() if parsed.query else None]
++                checked_url(next_url, kind, job["index"])
+                 record["redirects_followed"] += 1
+             except BaseException as error:
+                 redirect_error = error
+@@ -163,7 +175,7 @@
+                 response = open_response(row, deadline, range_header)
+                 row["response_status"] = response.status
+                 need(response.status == (206 if large else 200), "exact_range_or_small_status")
+-                checked_url(response.url, kind)
++                checked_url(response.url, kind, job["index"])
+                 encodings = response.headers.get_all("Content-Encoding", [])
+                 need(not encodings or encodings == ["identity"], "identity_encoding_only")
+                 lengths = response.headers.get_all("Content-Length", [])
+--- a/byte_inputs.py
++++ b/byte_inputs.py
+@@ -8,7 +8,7 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
+-SOURCE = ROOT / "source_v2"
++SOURCE = ROOT / "source_v3"
+ PYTHON = Path("/usr/bin/python3.14")
+ GIT = Path("/usr/bin/git")
+ TREE_LIMIT = 128 * 1024 ** 2
