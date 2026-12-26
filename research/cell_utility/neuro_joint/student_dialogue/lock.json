@@ -1,0 +1,682 @@
+{
+  "bounds": {
+    "cancelled": {
+      "classes": 2,
+      "depth": 1,
+      "mean": "1"
+    },
+    "delivered": {
+      "classes": 3,
+      "depth": 2,
+      "mean": "10/7"
+    },
+    "pending": {
+      "classes": 4,
+      "depth": 2,
+      "mean": "2"
+    },
+    "processed": {
+      "classes": 2,
+      "depth": 1,
+      "mean": "1"
+    }
+  },
+  "feedback": 1078,
+  "reader": "9d7072c894a46aad88d21d6f53af71c7312b75e91f228b55d66eeb5934663118",
+  "sources": {
+    "../student_selective/live.py": "80b2d9eb0cb6c33855bc3111977b7f0bf2dcc95de018dbb8f0f8fa289d8da05a",
+    "../student_selective/lock.json": "2f935e0d7e1e7f2ffa4c7859a45bac98c95322c4716972b5ebedc6859bea8fda",
+    "../student_selective/results.json": "7158650421b553fcaf5dc00744775bd6bdd1430391c6a15ffbdcc9614a77be19",
+    "PLAN.md": "8ec921426a361548f014db114c3856337ad655fc957931705fc12f5ce652ff56",
+    "control.py": "ba4b5d10559693dbd3a39f6df96eecdbdab42d727dce04461be522c34881aa8d",
+    "train.py": "425adcd280ae967be394a0d04f638b06867e7e36369378be9ff1be45dd98d651"
+  },
+  "stats": "2edf5657f594ba9ec671e110de272ec977357ee6eaf10988b0a8302073c7c0be",
+  "trees": {
+    "clean": {
+      "cancelled": {
+        "fixed": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "transfer": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "zero": {
+          "fit_value": "6/7",
+          "tree": 4
+        }
+      },
+      "delivered": {
+        "fixed": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              7,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "53/70",
+          "tree": [
+            7,
+            7,
+            4,
+            -1
+          ]
+        },
+        "transfer": {
+          "fit_value": "6/7",
+          "tree": [
+            9,
+            4,
+            [
+              1,
+              7,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "6/7",
+          "tree": [
+            9,
+            4,
+            [
+              1,
+              7,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "zero": {
+          "fit_value": "4/7",
+          "tree": 4
+        }
+      },
+      "pending": {
+        "fixed": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              5,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "33/70",
+          "tree": [
+            11,
+            6,
+            4,
+            -1
+          ]
+        },
+        "transfer": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              1,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              1,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "zero": {
+          "fit_value": "2/7",
+          "tree": 4
+        }
+      },
+      "processed": {
+        "fixed": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "transfer": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "zero": {
+          "fit_value": "6/7",
+          "tree": 4
+        }
+      }
+    },
+    "mild": {
+      "cancelled": {
+        "fixed": {
+          "fit_value": "1127/2000",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "transfer": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "zero": {
+          "fit_value": "6/7",
+          "tree": 4
+        }
+      },
+      "delivered": {
+        "fixed": {
+          "fit_value": "429/875",
+          "tree": [
+            3,
+            [
+              5,
+              7,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "102/175",
+          "tree": [
+            7,
+            7,
+            4,
+            -1
+          ]
+        },
+        "transfer": {
+          "fit_value": "6/7",
+          "tree": [
+            9,
+            4,
+            [
+              1,
+              7,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "1777/2800",
+          "tree": [
+            9,
+            4,
+            [
+              7,
+              7,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "zero": {
+          "fit_value": "4/7",
+          "tree": 4
+        }
+      },
+      "pending": {
+        "fixed": {
+          "fit_value": "6659/14000",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              5,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "17/50",
+          "tree": [
+            11,
+            6,
+            4,
+            -1
+          ]
+        },
+        "transfer": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              1,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "6899/14000",
+          "tree": [
+            3,
+            [
+              11,
+              6,
+              4,
+              -1
+            ],
+            [
+              13,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "zero": {
+          "fit_value": "2/7",
+          "tree": 4
+        }
+      },
+      "processed": {
+        "fixed": {
+          "fit_value": "1127/2000",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "transfer": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "zero": {
+          "fit_value": "6/7",
+          "tree": 4
+        }
+      }
+    },
+    "stress": {
+      "cancelled": {
+        "fixed": {
+          "fit_value": "6929/14000",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "transfer": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "zero": {
+          "fit_value": "6/7",
+          "tree": 4
+        }
+      },
+      "delivered": {
+        "fixed": {
+          "fit_value": "523/1750",
+          "tree": [
+            3,
+            [
+              5,
+              7,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "4/7",
+          "tree": 4
+        },
+        "transfer": {
+          "fit_value": "6/7",
+          "tree": [
+            9,
+            4,
+            [
+              1,
+              7,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "4/7",
+          "tree": 4
+        },
+        "zero": {
+          "fit_value": "4/7",
+          "tree": 4
+        }
+      },
+      "pending": {
+        "fixed": {
+          "fit_value": "3419/14000",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              5,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "2/7",
+          "tree": 4
+        },
+        "transfer": {
+          "fit_value": "4/5",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              6,
+              -1
+            ],
+            [
+              1,
+              5,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "2/7",
+          "tree": 4
+        },
+        "zero": {
+          "fit_value": "2/7",
+          "tree": 4
+        }
+      },
+      "processed": {
+        "fixed": {
+          "fit_value": "6929/14000",
+          "tree": [
+            3,
+            [
+              5,
+              4,
+              4,
+              -1
+            ],
+            [
+              5,
+              4,
+              3,
+              -1
+            ],
+            -1
+          ]
+        },
+        "one": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "transfer": {
+          "fit_value": "9/10",
+          "tree": [
+            1,
+            4,
+            3,
+            -1
+          ]
+        },
+        "two": {
+          "fit_value": "6/7",
+          "tree": 4
+        },
+        "zero": {
+          "fit_value": "6/7",
+          "tree": 4
+        }
+      }
+    }
+  }
+}
