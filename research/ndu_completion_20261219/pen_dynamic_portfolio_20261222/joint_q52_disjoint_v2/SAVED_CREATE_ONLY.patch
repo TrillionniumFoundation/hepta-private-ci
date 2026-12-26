@@ -212,3 +212,96 @@
 +        need(pin(allowed_projection_raw)==PROJECTION_PIN
 +             and pin(head_raw)==dict(bytes=14168,sha256=core.HEAD_SHA),"fixed_allowed_projection_and_HEADS")
 +        heads.StopHeads(head_raw,core.DATA_SHA) # full parameter validation, zero predictions
++        allowed=loads(allowed_projection_raw)
++        need(allowed["schema"]=="hepta.root.pen-dynamic.diagnostic-allowed-projection.v1"
++             and allowed["source_actual_commit"]=="302516f78b3cc9cb4deabade12fa734b3e8a6047"
++             and len(allowed["B"])==256 and len(allowed["cal"])==128,"Root_allowed_B_CAL_projection")
++        need(all(input_pins[n]==p for n,p in PARENT_PINS.items()),"original_parent_exact_inputs")
++        write(write_once,"FAMILY.json",dict(contract_sha256=core.CONTRACT_SHA,
++            selected_profile="exact-F64-Fraction-simplex-Hamilton-Q52",suffix=[256,384],
++            root=[384,448],internal=[448,512],one_CAL_if_internal_pass=True,
++            head=pin(head_raw),allowed_projection=PROJECTION_PIN,
++            labels_physically_in_source=True,labels_used_in_fit_only_B_first192=True,
++            original_failure_preserved=True,UJI_actual=None),work,checkpoint)
++        work["phase"]="accepted_parent_inputs"
++        parent_result=loads(read("parent/RESULT.json"));fit=loads(read("parent/FIT.json"))
++        need(parent_result["schema"]=="hepta.pen-dynamic.saved-execution-result.v1"
++             and parent_result["execution_passed"] is True and parent_result["first_error"] is None
++             and not parent_result["cleanup_errors"]
++             and parent_result["consumer"]["status"]=="cal_rejected_parked"
++             and parent_result["consumer"]["calibration_adopted"] is False
++             and parent_result["consumer"]["fit"]==PARENT_PINS["parent/FIT.json"]
++             and parent_result["consumer"]["calibration"]==PARENT_PINS["parent/CALIBRATION.json"],
++             "original_H0_negative_CAL_preserved")
++        c=parent_result["consumer"]
++        need(c["inherited_exp_atoms"]==EXPECTED_ATOMS and c["inherited_exp_work"]["completed"] is True
++             and c["inherited_exp_work"]["reward_moment_exp_returned"]==2,"two_actual_exp160_atoms")
++        lower=[Fraction(1)]+[Fraction(int(a["interval"]["lo"]),1<<160) for a in EXPECTED_ATOMS]
++        upper=[Fraction(1)]+[Fraction(int(a["interval"]["hi"]),1<<160) for a in EXPECTED_ATOMS]
++        report["inherited_exp_atoms"]=EXPECTED_ATOMS;report["parent_RESULT"]=PARENT_PINS["parent/RESULT.json"]
++        need(fit["schema"]=="hepta.pen-dynamic.fit-bundle.v1" and fit["global_pair_offset"]==256
++             and fit["global_digit_offset"]==512 and fit["HEADS"]==pin(head_raw)
++             and fit["fit"]["target_words"]==list(core.TARGET_WORDS)
++             and fit["work"]["completed"] is True,"same_final_HEADS_original_B")
++        work["phase"]="fixed_B_saved_projection";cache={}
++        raw,states,old,features=project_range(512,512,read,cache,checkpoint,work["B_projection"])
++        need(pin(raw.tobytes())==fit["fit"]["raw_inputs_payload"]
++             and pin(states.tobytes())==fit["fit"]["states_payload"],"complete_original_B_state_identity")
++        classes=head_classes(fit["work"]["head_records"],256,old,work["head_words"])
++        need(classes.tolist()==fit["fit"]["classes"],"saved_hybrid_classes_to_actual_FIT")
++        core.check_features(features)
++        labels=labels_from(allowed["B"],256,256)
++        need(pin(labels.tobytes())==fit["fit"]["labels_payload"],"whole_B_labels_to_actual_FIT")
++        projection=dict(B=dict(raw=array_pin(raw),states=array_pin(states),classes=array_pin(classes),
++                               features={str(k):array_pin(v) for k,v in features.items()}),
++            selected_digits=[512,1024],full_shards=[6,7,8,9,10,11,12],
++            unselected_rows_not_used=True,source_label_projection_contains_historical_CAL=True,
++            no_post_Emit_restore=True,new_HEADS_predictions=0)
++        report["projection"]=write(write_once,"PROJECTION.json",projection,work,checkpoint)
++        work["phase"]="three_disjoint_fits"
++        bundle,fit_report=core.fit_once(features,classes[:192].copy(order="C"),
++            labels[:192].copy(order="C"),checkpoint,freeze,work["fit_work"])
++        report["fit"]=write(write_once,"FIT.json",dict(fit=fit_report,work=work["fit_work"]),work,checkpoint)
++        work["phase"]="internal64"
++        internal=core.screen_internal(features,classes[192:].copy(order="C"),
++            lambda:labels[192:].copy(order="C"),bundle,pin(bundle),lower,upper,
++            checkpoint,freeze,work["internal_work"])
++        report["internal"]=[r["pin"] for r in work["writes"] if r["name"]=="INTERNAL_VALIDATION.json"][0]
++        report["internal_passed"]=internal["passed"]
++        if internal["passed"]:
++            work["phase"]="one_historical_CAL_admission"
++            cal=loads(read("parent/CALIBRATION.json"))
++            need(cal["schema"]=="hepta.pen-dynamic.cal-bundle.v1" and cal["calibration"]["adopted"] is False
++                 and cal["work"]["completed"] is True,"preserved_original_negative_CAL")
++            source_rows=[r for pair in allowed["cal"] for r in pair["source_rows"]]
++            cr,cs,co,cf=project_range(1024,256,read,cache,checkpoint,work["CAL_projection"],source_rows)
++            need(co[:,:,2].tolist()==[r["old_stop8_classes"] for r in allowed["cal"]],
++                 "Root_original_CAL_stop8_classes")
++            cc=head_classes(cal["work"]["head_records"],128,co,work["head_words"])
++            work["phase"]="frozen_one_CAL_evaluation"
++            q=evaluate_cal(cf,cc,lambda:labels_from(allowed["cal"],512,128),bundle,
++                           lower,upper,checkpoint,work["cal_work"])
++            report["calibration"]=write(write_once,"CALIBRATION.json",
++                dict(calibration=q,work=work["cal_work"]),work,checkpoint)
++            report["calibration_adopted"]=q["adopted"]
++            report["status"]="CAL_adopted_native_pending" if q["adopted"] else "CAL_rejected_parked"
++        else:
++            report["status"]="internal_rejected_parked"
++            need(not any(r["name"]=="parent/CALIBRATION.json" or r["name"] in
++                 [f"science/teacher_{k:02}.jsonl" for k in (13,14,15)] for r in work["reads"]),
++                 "internal_rejection_stops_additional_CAL_file_reads")
++        report["adoption"]=write(write_once,"ADOPTION.json",dict(candidate=pin(bundle),
++            internal_passed=report["internal_passed"],calibration_adopted=report["calibration_adopted"],
++            status=report["status"],candidate_count=1,refit=False,new_native_format_required=True,
++            UJI_actual=None,original_negative_CAL_unchanged=True),work,checkpoint)
++        expected=13 if internal["passed"] else 9
++        need(len(work["reads"])==expected and all(r["returned"] for r in work["reads"])
++             and len(work["fit_work"]["fits"])==3 and all(x["ridge"]["completed"] for x in work["fit_work"]["fits"])
++             and work["fit_work"]["arithmetic"]["predictions"]==128
++             and work["internal_work"]["arithmetic"]["predictions"]==128,
++             "exact_finite_saved_joint_completion")
++        report["core_completed"]=True;work["completed"]=True;return report
++    except BaseException as exc:
++        if work["first_error"] is None:
++            work["first_error"]=dict(phase=work["phase"],type=type(exc).__name__,message=str(exc)[:2000])
++        report["status"]="failed";raise
