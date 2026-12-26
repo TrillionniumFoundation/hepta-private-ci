@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.agentd-neuron-install.source-evidence.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base": {
+    "ref": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+    "root_tree": "2a8b69bec64137b35115ae456e12d4ae47ae7238",
+    "codex_tree": "3e70d91482da8ebefe6caf4b76e50629636523c0",
+    "baseline_codex_tree": "3e70d91482da8ebefe6caf4b76e50629636523c0",
+    "same": true
+  },
+  "main_observed": "e97eadd75d6da5222614c97b18b021cb025544c8",
+  "production_parent_checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "head": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+      "parent_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "full_content_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "head": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+      "parent_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "full_content_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "head": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+      "parent_blob": "4cdc074bf8d5a820c03c245322388742c8e15529",
+      "full_content_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "head": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+      "parent_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "full_content_equal": true
+    }
+  ],
+  "new_paths_absent_at_same_codex_tree": [
+    "codex-rs/hepta-agentd/src/neuron_runtime_task.rs",
+    "codex-rs/hepta-agentd/src/neuron_runtime_task_fixture.rs",
+    "codex-rs/hepta-agentd/src/neuron_runtime_task_tests.rs"
+  ],
+  "semantics": "Function-limited source audit; full-byte availability is not whole-file or whole-repository semantic coverage.",
+  "read_sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "blob_sha": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "semantic_scope": "load/from_process_environment/into_parts and existing optional bootstraps; original has no Neuron slot"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "blob_sha": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "semantic_scope": "run startup, owner take/insert, required RuntimeTasks, failure shutdown, original drain"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "blob_sha": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "semantic_scope": "complete 70-line original owner; tick adapter/rollover/recover unchanged"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+      "blob_sha": "8d083db1da3d9473e67012b2f661e3ea4b3d0ee6",
+      "semantic_scope": "spawn_required, spawn, observe, run_until, shutdown; no new supervisor"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/state.rs",
+      "blob_sha": "5753e77eca9fca3ba8c5ecbac35bf5b57c844c3e",
+      "semantic_scope": "identity, attach_cognitive_store, refresh_generation, readiness and draining functions only; no whole-file semantic claim"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "blob_sha": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "semantic_scope": "existing bounded actor/lifecycle pattern; not copied as another authority owner"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "blob_sha": "aea6daddda42f88fdc6953d50d0420339e09c7b4",
+      "semantic_scope": "real Fleet/Config/State/CognitiveStore fixture construction pattern"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "blob_sha": "8e6a2589e754d1daf2df7572ff2b7ca96a0b95a0",
+      "semantic_scope": "complete manifest: required dependencies already present, worker dev dependency default-features=false"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "blob_sha": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "semantic_scope": "complete adapter and owned/view request mapping; exact selected tuple and terminal receipt verification"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "blob_sha": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "semantic_scope": "bootstrap/recover/model_request/tick_with_inference_control and pending reconciliation call"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+      "blob_sha": "108f8ba75c2ed18ff796aac36a2448db46676bec",
+      "semantic_scope": "complete preparation/commit/pending/preflight functions: subject/objective/body/frontier and witness"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "blob_sha": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "semantic_scope": "typed contracts, validation, exact subject scope wire domain, calibration and resource limits"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/witness.rs",
+      "blob_sha": "e9e4e7301a7a244c54afc681befd8796b23e496b",
+      "semantic_scope": "complete file witness open/current/CAS and durable record format"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "blob_sha": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "semantic_scope": "SparseConfig validation and original tick dependencies; width>=5 retained"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/journal.rs",
+      "blob_sha": "37222cef754551cd0434effbeb86feaba460e708",
+      "semantic_scope": "JournalScope/JournalAnchor and original bootstrap/recovery public signatures; persistence not reimplemented"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2.rs",
+      "blob_sha": "5c9d45924ffa8696f64413b750213ce3d37c0068",
+      "semantic_scope": "complete original feature dispatch, original control/worker journals, recovery verification"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_plan_v2.rs",
+      "blob_sha": "e1c5431eb1f8a18ea827578d2463bb05fea0e089",
+      "semantic_scope": "complete frozen request/selected runtime/FinalUse binding"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "blob_sha": "e974530a68185bbf689bb3ca3b861a487254c27f",
+      "semantic_scope": "public feature types plus new_authorized/run_authorized and resource None semantics"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_control_v2_tests.rs",
+      "blob_sha": "48bcff908ced989ab29e875470db44ac20b8bcad",
+      "semantic_scope": "complete actual signed matrix, durable assignment, original WAL and receipt fixture; new fixture extends output to five legal sparse rows"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_feature_sequence_integration_tests.rs",
+      "blob_sha": "5e9f989b2bb964e8139a0e58ae90c2d448d19455",
+      "semantic_scope": "complete source reference of original sequence backend integration; not rerun/relabelled as new test"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+      "blob_sha": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+      "semantic_scope": "request/runtime/observation/receipt typed API and equality semantics"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/src/durable.rs",
+      "blob_sha": "6ace80385bed98c5306a00b63898214887e435bb",
+      "semantic_scope": "complete alias to original memory physical SQLite owner; fixture uses canonical API"
+    }
+  ],
+  "no_h": true,
+  "no_host_write": true,
+  "no_ref_change": true,
+  "no_compiler_or_test_run": true
+}

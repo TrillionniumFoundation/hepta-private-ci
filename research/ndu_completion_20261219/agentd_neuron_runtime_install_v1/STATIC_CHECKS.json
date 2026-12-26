@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.agentd-neuron-install.static-checks.v1",
+  "base": {
+    "ref": "ab0e5f0b1184fed10df2858c9070d4396510317c",
+    "root_tree": "2a8b69bec64137b35115ae456e12d4ae47ae7238",
+    "codex_tree": "3e70d91482da8ebefe6caf4b76e50629636523c0",
+    "baseline_codex_tree": "3e70d91482da8ebefe6caf4b76e50629636523c0",
+    "same": true
+  },
+  "source_file_count": 7,
+  "source_bytes": 105845,
+  "production_new_lines": 253,
+  "all_changed_lines": 843,
+  "parent_files_untouched_except_insertions": true,
+  "patches": [
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "parent_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "new_blob": "197c27dc87cd9436cf0cda5734e10931737696e0",
+      "hunks": 3,
+      "added": 22,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "parent_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "new_blob": "2192003f4a52f69d6b2e3f16d9ffb3ce7d24c96f",
+      "hunks": 3,
+      "added": 18,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "parent_blob": "4cdc074bf8d5a820c03c245322388742c8e15529",
+      "new_blob": "4f3060160bd7dfdfb41d15a4a30920f435b8f03a",
+      "hunks": 1,
+      "added": 3,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "parent_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "new_blob": "765c405666b54a111bd5cb59426c625ff1ae0fc1",
+      "hunks": 1,
+      "added": 6,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime_task.rs",
+      "parent_blob": null,
+      "new_blob": "2ae23422a569ed3a20abfb96714d5005dce832ac",
+      "hunks": 1,
+      "added": 204,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime_task_fixture.rs",
+      "parent_blob": null,
+      "new_blob": "6b9a259c38f6942522c95171c42478b1f3d93b9a",
+      "hunks": 1,
+      "added": 390,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime_task_tests.rs",
+      "parent_blob": null,
+      "new_blob": "b7ec185ccca99cc51166c485d1e50cfc7489508f",
+      "hunks": 1,
+      "added": 200,
+      "removed": 0,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "groups": [
+    {
+      "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/01_production.patch",
+      "hunks": 9,
+      "added": 253,
+      "removed": 0,
+      "max499": true
+    },
+    {
+      "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/02_fixture.patch",
+      "hunks": 1,
+      "added": 390,
+      "removed": 0,
+      "max499": true
+    },
+    {
+      "relative": "research/ndu_completion_20261219/agentd_neuron_runtime_install_v1/03_behavior_tests.patch",
+      "hunks": 1,
+      "added": 200,
+      "removed": 0,
+      "max499": true
+    }
+  ],
+  "test_names_count": 8,
+  "normal_scope": [
+    "Explicit owner and identity construction; no environment/CLI synthetic default",
+    "Only original owner.tick calls inference; no direct drive/prediction injection route",
+    "One-time bootstrap take, required original task lifetime",
+    "Original sparse lower width and original FinalUse/PendingWitness contracts retained"
+  ],
+  "validation": "Static source and exact byte transformations only. No Rust parsing, rustfmt, Cargo, H, model, or test execution.",
+  "peer_review": null
+}

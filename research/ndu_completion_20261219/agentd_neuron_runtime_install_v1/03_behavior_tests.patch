@@ -185,3 +185,22 @@ index 0000000000000000000000000000000000000000..b7ec185ccca99cc51166c485d1e50cfc
 +}
 +
 +#[tokio::test]
++async fn neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins() {
++    let mut host = Host::new().await;
++    host.ready();
++    let mut model = Model::new(&host, Fault::None);
++    let handle = host.install(&mut model);
++    started(&handle).await;
++    // Current-thread runtime: fill the bounded queue before yielding to the owner.
++    let (reply, receive) = oneshot::channel();
++    handle.sender.try_send(TickCommand { input: model.input.clone(), reply })
++        .unwrap_or_else(|_| panic!("one queue slot"));
++    assert!(matches!(handle.tick(model.input.clone()).await, Err(AgentdNeuronRuntimeErrorV1::Busy)));
++    let output = receive.await.expect("original response").expect("one executed tick");
++    assert_eq!(model.count(), (1, 1));
++    host.stop().await;
++    assert!(!handle.active.load(Ordering::Acquire));
++    assert!(matches!(handle.tick(model.input.clone()).await, Err(AgentdNeuronRuntimeErrorV1::Unavailable)));
++    assert_eq!(model.count(), (1, 1));
++    model.assert_recovered(&output);
++}

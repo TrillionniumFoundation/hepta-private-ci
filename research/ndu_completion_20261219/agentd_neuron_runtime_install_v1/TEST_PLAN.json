@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.agentd-neuron-install.behavior-plan.v1",
+  "source_only": true,
+  "actual_compilation": null,
+  "actual_test_results": null,
+  "scope": {
+    "package": "codex-hepta-agentd",
+    "target": "lib",
+    "platform": "cfg(all(test, unix))",
+    "module_filter": "neuron_runtime::task::tests::",
+    "expected_count": 8,
+    "no_cli_or_encoder_execution": true,
+    "no_deployed_model_claim": true
+  },
+  "expected_tests": [
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_config_default_disabled_and_explicit_identity_is_exact",
+      "obligation": "Default configuration inserts no task; exact full identity mismatch rejects before execution."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_config_rejects_duplicate_and_out_of_range_queue",
+      "obligation": "Cap 0/65 and duplicate installation reject; no inference call; original owner state is not replayed."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_installed_tick_crosses_final_use_control_runtime_and_witness",
+      "obligation": "Original config transfer + actual RuntimeTasks insertion + signed FinalUse/control/worker → runtime journal and file witness; recovery from all original journals; duplicate input rejected without another model call."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_readiness_shape_and_fleet_drain_reject_before_model",
+      "obligation": "Starting readiness, invalid feature digest, and actual Fleet Running→Draining transition reject before inference."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_invalid_final_use_reaches_original_rejection_without_a_tick",
+      "obligation": "One original port call reaches FinalUse invalid-signature rejection; zero matrix executions and zero Neuron commits."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_pending_witness_reconciles_exact_input_without_second_dispatch",
+      "obligation": "First original witness CAS is deliberately failed after durable journal commit; different input rejected; exact original input reconciles with no second inference or journal append."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_post_execution_drain_keeps_the_completed_fact_and_blocks_next",
+      "obligation": "Actual backend triggers the original drain hook; post-return admission failure retains completed original output; subsequent input blocked; persisted result recovers."
+    },
+    {
+      "name": "neuron_runtime::task::tests::neuron_owner_full_queue_has_no_hidden_retry_and_shutdown_joins",
+      "obligation": "Capacity-one queue rejects the second request with Busy; no implicit retry; original task shutdown joins and handle becomes unavailable."
+    }
+  ],
+  "fixed_fixture": {
+    "real_components": [
+      "FleetRegistry and Agentd writer lock",
+      "canonical DurableCognitiveStore alias",
+      "AgentdConfig and original RuntimeTasks spawn helper",
+      "original FinalUseAuthority with finite test signing input",
+      "DurableInferenceControl submit/reserve/assign and complete feature receipt journal",
+      "NeuronMicrobatchWorkerV1 run_authorized_feature_v2 with original worker WAL",
+      "NeuronRuntime tick_with_inference_control and original journal",
+      "FileAnchorWitnessStore plus one injected pre-CAS failure"
+    ],
+    "not_deployment_evidence": [
+      "App Server readiness is invoked through its existing state hook, not a real CLI handshake",
+      "Matrix backend uses fixed test weights; no pretrained encoder/model or multimodal output is exercised",
+      "OS CPU/RSS resource observations are None; model payload counts are labelled as fixture payload",
+      "No complete NDU control/output selection or training update is executed"
+    ],
+    "matrix_weights_q24": [
+      16777216,
+      8388608,
+      -4194304,
+      16777216,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "feature_q24": [
+      16777216,
+      -8388608
+    ],
+    "expected_drive_q24": [
+      12582912,
+      -12582912,
+      0,
+      0,
+      0
+    ],
+    "original_sparse_width": 5,
+    "original_sparse_top_k": 1,
+    "body_generation": 7,
+    "spawn_generation": 1,
+    "model_generation": 1
+  },
+  "expected_source_counts": {
+    "cases": 8,
+    "total_successful_matrix_calls": 4,
+    "total_original_port_calls": 5,
+    "matrix_scalar_products_per_call": 10,
+    "no_new_training_or_model_download": true
+  },
+  "execution_gate": "Root must compile the actual joined crate and list all eight exact names before running. Empty or partial filters do not pass. Preserve all compiler/test failures. Existing tests are not reclassified as these results.",
+  "runtime_budget": null,
+  "host_request": null
+}
