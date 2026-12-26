@@ -117,3 +117,206 @@
         "policies": 0,
         "max_integer_bits": 4
       },
+      "resources": 6,
+      "backup_attempts": 16,
+      "backup_returns": 16,
+      "summary": {
+        "old": "3",
+        "candidate": "5/4",
+        "optimum": "3",
+        "critic_error_bound": "0",
+        "improvement_lower": "-2",
+        "gain": "-7/4",
+        "accept_in_explicit_finite_model": false
+      }
+    },
+    {
+      "name": "F3_same_terminal_law_distinct_recursive_values",
+      "complete": true,
+      "first_error": null,
+      "work": {
+        "integer_ops": 4258,
+        "gcd_steps": 1018,
+        "rational_ops": 465,
+        "comparisons": 267,
+        "input_rationals": 118,
+        "states": 8,
+        "actions": 6,
+        "atoms": 12,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 19
+      },
+      "resources": 24,
+      "backup_attempts": 34,
+      "backup_returns": 34,
+      "summary": {
+        "old": "9/16",
+        "candidate": "289/512",
+        "optimum": "289/512",
+        "critic_error_bound": "0",
+        "improvement_lower": "1/512",
+        "gain": "1/512",
+        "accept_in_explicit_finite_model": true
+      }
+    },
+    {
+      "name": "F4_reject_nonmonotone_box",
+      "complete": false,
+      "first_error": {
+        "code": "nonnegative_Jacobian_interval",
+        "message": "nonnegative_Jacobian_interval"
+      },
+      "work": {
+        "integer_ops": 633,
+        "gcd_steps": 123,
+        "rational_ops": 45,
+        "comparisons": 83,
+        "input_rationals": 45,
+        "states": 3,
+        "actions": 3,
+        "atoms": 4,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 13
+      },
+      "resources": 8,
+      "backup_attempts": 10,
+      "backup_returns": 10,
+      "summary": null
+    },
+    {
+      "name": "F4_reject_noninvariant_box",
+      "complete": false,
+      "first_error": {
+        "code": "true_value_box_closed",
+        "message": "true_value_box_closed"
+      },
+      "work": {
+        "integer_ops": 738,
+        "gcd_steps": 146,
+        "rational_ops": 59,
+        "comparisons": 88,
+        "input_rationals": 45,
+        "states": 3,
+        "actions": 3,
+        "atoms": 4,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 13
+      },
+      "resources": 8,
+      "backup_attempts": 12,
+      "backup_returns": 12,
+      "summary": null
+    },
+    {
+      "name": "F4_reject_positive_branch_budget",
+      "complete": false,
+      "first_error": {
+        "code": "nonempty_feasible_menu",
+        "message": "nonempty_feasible_menu"
+      },
+      "work": {
+        "integer_ops": 561,
+        "gcd_steps": 109,
+        "rational_ops": 34,
+        "comparisons": 82,
+        "input_rationals": 45,
+        "states": 3,
+        "actions": 3,
+        "atoms": 4,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 13
+      },
+      "resources": 8,
+      "backup_attempts": 10,
+      "backup_returns": 10,
+      "summary": null
+    },
+    {
+      "name": "F4_reject_joint_clock",
+      "complete": false,
+      "first_error": {
+        "code": "same_joint_duration_and_child_clock",
+        "message": "same_joint_duration_and_child_clock"
+      },
+      "work": {
+        "integer_ops": 276,
+        "gcd_steps": 64,
+        "rational_ops": 3,
+        "comparisons": 50,
+        "input_rationals": 45,
+        "states": 3,
+        "actions": 3,
+        "atoms": 4,
+        "neural_units": 0,
+        "q32_products": 0,
+        "policies": 0,
+        "max_integer_bits": 12
+      },
+      "resources": 0,
+      "backup_attempts": 0,
+      "backup_returns": 0,
+      "summary": null
+    }
+  ],
+  "terminal_measures": {
+    "A": {
+      "histogram": {
+        "0": "1/4",
+        "1": "1/4",
+        "1/2": "1/2"
+      },
+      "mean": "1/2"
+    },
+    "B": {
+      "histogram": {
+        "0": "1/4",
+        "1": "1/4",
+        "1/2": "1/2"
+      },
+      "mean": "1/2"
+    }
+  },
+  "interpretation": [
+    "F1 has nonzero residual and model discrepancy, yet its certified positive lower gain 7/64 is below the exact actual gain 5/8.",
+    "F2 is a completed valid nonlinear model with harm -7/4. The candidate is rejected; using m times the negative child lower bound would falsely give -1.",
+    "F3 has identical physical terminal probabilities and mean 1/2, but conditional grouping gives recursive values 9/16 and 289/512.",
+    "The four specified invalid common-box/resource/clock inputs reject with original errors and completed prefixes.",
+    "True finite DP uses the same admitted menu and anchored objective. This is not learned-F validation or global neural optimality."
+  ],
+  "preserved_boundaries": {
+    "PEN_calls": 0,
+    "critic_fit": 0,
+    "exp": 0,
+    "log": 0,
+    "H": 0,
+    "host": 0,
+    "HIA": 0,
+    "ref_writes": 0,
+    "old_r2_calls": 0,
+    "current_scientific_thresholds_changed": false,
+    "current_actor_alpha_changed": false,
+    "physical_price": null,
+    "real_P_C_or_test_gain": null
+  },
+  "integrity": {
+    "sources_unchanged": true,
+    "input_object_unchanged": true,
+    "full_result_bytes": 31853,
+    "full_result_within_declared_cap": true
+  },
+  "timing": {
+    "observed_ms": 13,
+    "hard_wall_timer": false,
+    "benchmark": false
+  },
+  "root_review": null,
+  "normal_publication": null
+}
