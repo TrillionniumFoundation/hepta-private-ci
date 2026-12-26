@@ -68,3 +68,483 @@
       "sha256": "d5880f22b60ac69efce5b1ef3bba325c18bf99efa1694611603b6d42a1fd8a37"
     },
     "pen_pair_science.py": {
+      "bytes": 12311,
+      "sha256": "d86175e781be896a91eba3fd48daf623ebee64470fc56b39da2ca86813f30953"
+    },
+    "pen_pair_verify.py": {
+      "bytes": 7123,
+      "sha256": "8494f5faad4d4d9f37526ccbc4368d877ac67b311866ac5967e7d269591e31ca"
+    },
+    "pen_prepare.py": {
+      "bytes": 11856,
+      "sha256": "328f43403a1136d1883e026b9d0bc5f68d50f395455154115cdc36ab47b7bee8"
+    },
+    "recovered_runtime.py": {
+      "bytes": 11678,
+      "sha256": "93abf140d802ba69e19d37690175f7b171811b0acb3b37582ec8f97004bf4ef6"
+    },
+    "test_pen_pair_core.py": {
+      "bytes": 3869,
+      "sha256": "7e372f26ab3cae605571d0eeac94748553b4f1a13ed18905246135bd5fd80989"
+    },
+    "worker_checks.py": {
+      "bytes": 15909,
+      "sha256": "0cebf7d0c59fdc612c4f9961044eeb140657eb3ba4f1832f64427535589534d1"
+    },
+    "pen_pair_transport.py": {
+      "bytes": 10110,
+      "sha256": "ad9cadc83964396e2c737737ae1cbc695ba608ddff59b3c710de928399987588"
+    },
+    "run_pen_pair.py": {
+      "bytes": 15853,
+      "sha256": "68d62c20f92b3ebb4eec12629cea243a2a29afacddb507a5f30ce6a7a21c1510"
+    },
+    "pen_numpy_epoch.py": {
+      "bytes": 22698,
+      "sha256": "c250a2f6bba00796cd41cbd29c4e4a49df873f49d82c29f515d32a0ffb6926cd"
+    },
+    "run_numpy_probe.py": {
+      "bytes": 16208,
+      "sha256": "92f73d3580cf0a968b8b1373a9e9665b610d58dd4a86b5fa6edb748e11e6948a"
+    },
+    "BUILD_SOURCE_FREEZE.json": {
+      "bytes": 4511,
+      "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c"
+    },
+    "SYSTEM_NUMPY_DISCOVERY.json": {
+      "bytes": 4081,
+      "sha256": "5df9223b9f7828590652bce4611fb954122008677ebdecf9c13428c5a48fa8d2"
+    }
+  },
+  "profiles": {
+    "science": {
+      "H_seconds": 600,
+      "work_seconds": 480,
+      "final_seconds": 540,
+      "memory_bytes": 2147483648,
+      "cpu_percent": 100
+    }
+  },
+  "probe": {
+    "H_seconds": 120,
+    "work_seconds": 90,
+    "final_seconds": 110,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100,
+    "model_calls": 0,
+    "qualification_cases": 0,
+    "Owner_calls": 0
+  },
+  "paths": {
+    "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1",
+    "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_numpy_v1",
+    "probe": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/numpy_epoch_v1",
+    "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1",
+    "retained_compile": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3",
+    "retained_data": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+    "authorities": {
+      "probe": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_numpy_probe_v1.json",
+      "science": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/AUTH_science_numpy_v1.json"
+    }
+  },
+  "portfolio_parent": {
+    "H": {
+      "job_id": "1a2b0e0b026-d253-2caaf",
+      "request_digest": "5260172846255333c14972c751584ad78ceb84ea5fc0637c9d978f34f4d15f71",
+      "exit_code": 0,
+      "complete": true,
+      "durable": true,
+      "terminal_confirmed": true,
+      "stdout_eof": true,
+      "stderr_eof": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    "actual_publication": "b39bae672901ccbba7d6d90ac995ca77436e88e1",
+    "source_publication": "3fe0e865bbd7952da4d19cd51f2780c2e852303d",
+    "result": {
+      "bytes": 80833,
+      "sha256": "989a88a7f7773b0ca8f24b83f5dba4dfcdadc44fe1f6681613e947af1acb8a22"
+    },
+    "manifest": {
+      "bytes": 3903,
+      "sha256": "bd96e2718a26c929f935869de71c72a8c0d3843fc38305e1bcb1f048cda25515"
+    },
+    "Root_review": {
+      "blob_sha": "e67abd73eb9c5c1bd3a43a95765f085fa8203da6",
+      "bytes": 6644,
+      "sha256": "72e552de59f522948979ffb9f686ccd6e92ed391896eddb93eabc2e1edf0d830"
+    },
+    "accepted_scope": "3 original tests; 40 rows/280 field groups/320 scalars. Task utility and physical price were null.",
+    "replayed": false
+  },
+  "original_owner": {
+    "blob_sha": "6b52886a069e834bb7a76ec6302da90ab971b423",
+    "bytes": 10535,
+    "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e",
+    "logic_unchanged": true,
+    "subreaper_added": false
+  },
+  "actual": {
+    "data": {
+      "actual_publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
+      "source_publication": "f7636a691c149631770135ddf218d6087c093566",
+      "source_freeze": {
+        "bytes": 4511,
+        "sha256": "28c4cbbb1a486abedbfba7ceb4e1a9f2cced46539d4905a0285fc92655d44a5e"
+      },
+      "H": {
+        "job_id": "1a2b13457a7-d253-2d53f",
+        "request_digest": "d921e67a1f02e74b27d97f391f453a45b39ec0a3964c39213b3a9d3d42cd445e",
+        "exit_code": 0,
+        "complete": true,
+        "durable": true,
+        "terminal_confirmed": true,
+        "stdout_eof": true,
+        "stderr_eof": true,
+        "cancelled": false,
+        "timed_out": false
+      },
+      "source_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v1",
+      "output_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+      "manifest": {
+        "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1/DATA_MANIFEST.json",
+        "pin": {
+          "bytes": 678,
+          "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75"
+        }
+      },
+      "files": {
+        "DATA_RECEIPT.json": {
+          "bytes": 208980,
+          "sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85"
+        },
+        "DATA_RESULT.json": {
+          "bytes": 1180,
+          "sha256": "d4cb46200d6752483ae096f6f0c33cb00f5896d117bad542401484e27c39fb65"
+        },
+        "INFERENCE.json": {
+          "bytes": 89831,
+          "sha256": "e1bc03bfca52b5fdbc0b468490214cd9e1d56f760f4fc08ef9146fbbbe53d96b"
+        },
+        "LABELS.json": {
+          "bytes": 5435,
+          "sha256": "4a19ff6b2399afd865ac4f300840012f49933b213271ff4d171e6fd92817b687"
+        }
+      },
+      "Root_review": {
+        "blob_sha": "d3bf5b7a21759a135563628b2f471e60f8d0ffdb",
+        "bytes": 5825,
+        "sha256": "fdd74c13469cbfcffe12cc43a22c9cf7f500d84b17d60688918cb604f69a2747",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/data_actual_v1/ROOT_REVIEW.json",
+        "ref": "4859a5202773a46abf2224fa6bfa193d5556d764",
+        "read_full": true
+      },
+      "H_STATUS": {
+        "blob_sha": "b39607b78e62888db2951d9ae97a67644bb01a09",
+        "bytes": 564,
+        "sha256": "892946f85dc1de7dabc688b9011c24ab27448ee353e996c7f821932a975b2ccf",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/data_actual_v1/H_STATUS.json",
+        "ref": "4859a5202773a46abf2224fa6bfa193d5556d764",
+        "read_full": true
+      },
+      "DATA_MANIFEST": {
+        "blob_sha": "2aa99893ecb92a85e8154f3d904cd83d4db9d1e9",
+        "bytes": 678,
+        "sha256": "ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75",
+        "path": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/data_actual_v1/DATA_MANIFEST.json",
+        "ref": "4859a5202773a46abf2224fa6bfa193d5556d764",
+        "read_full": true
+      },
+      "scope": "Original fixed archive admission, label/input joins and immutable split only. No model, fit or output-portfolio quality evaluation.",
+      "model_calls": 0,
+      "replayed": false,
+      "full_data_arrays_read_in_this_revision": false,
+      "all_arrays_were_accepted_by_Root": true
+    },
+    "build": {
+      "accepted_publication": "16e8545ee1f0c6daf5579c4169d5e187571d1d94",
+      "H": null,
+      "RESULT": null,
+      "MANIFEST": null,
+      "retained_inference": null,
+      "source_freeze": {
+        "bytes": 4511,
+        "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c"
+      },
+      "note": "Root fills accepted raw prerequisites in the separate science AUTH; no build request or compiler call exists here."
+    },
+    "probe": null,
+    "science": null
+  },
+  "loaded_science_modules": [
+    "bootstrap",
+    "byte_inputs",
+    "owned_command",
+    "worker_checks",
+    "build_profile",
+    "pen_prepare",
+    "pen_checks",
+    "pen_pair_data",
+    "pen_pair_transport",
+    "pen_pair_verify",
+    "pen_pair_critic",
+    "test_pen_pair_core",
+    "pen_pair_science",
+    "pen_pair_build",
+    "interval_math",
+    "canonical_reward_math",
+    "recovered_runtime",
+    "pen_numpy_epoch"
+  ],
+  "scientific_parent_index": "7e267a3e14ff93340a11ce8571700fda6cd3938d",
+  "original_scientific_package": {
+    "index": "fe14af323eb54e43d86aa2058db774abcc13e4f8",
+    "manifest": "0235a8e6b3d946ff70c3bb4683175515c1477b00",
+    "original_plan": "c8e3da0f0855b933a344f763c3276f9503fced51",
+    "unchanged": false,
+    "change_v3": "Only pen_pair_policy.rs closure error types are explicit Result<(), String>; its complete body otherwise unchanged. Other scientific kernel bytes and all mathematical operations remain unchanged."
+  },
+  "unchanged_sections": {
+    "science": {
+      "fixed_python_cases": [
+        "test_01_identical_atoms_cancel_exactly_despite_interval_width",
+        "test_02_signed_candidate_minus_baseline_interval",
+        "test_03_constant_improvement_strict_with_all_vertices",
+        "test_04_joint_correlation_is_not_product_of_marginals",
+        "test_05_baseline_choice_only_fixed_calibration_rows",
+        "test_06_predict_reference_wire_shape_and_first_tie",
+        "test_07_invalid_scale_and_nonfinite_state_rejected",
+        "test_08_wrong_count_atom_or_baseline_rejected"
+      ],
+      "pure_case_count": 8,
+      "teacher_digit_rows": 1280,
+      "teacher_prefixes": [
+        4,
+        6,
+        8
+      ],
+      "teacher_records": 1280,
+      "teacher_sessions": 3840,
+      "teacher_points": 23040,
+      "teacher_heads": 3840,
+      "test_pairs": 256,
+      "test_arms": [
+        0,
+        1,
+        2,
+        "learned"
+      ],
+      "menu": [
+        [
+          8,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "common_prefix": [
+        4,
+        4
+      ],
+      "test_records": 1024,
+      "test_sessions": 2048,
+      "test_points": 12288,
+      "test_heads": 2048,
+      "native_invocations": 2,
+      "teacher_shards": 16,
+      "teacher_rows_per_shard": 80,
+      "test_shards": 8,
+      "test_rows_per_shard": 128,
+      "stdin_each": 262144,
+      "stdout_row_cap": 16384,
+      "teacher_stdout_cap": 20987904,
+      "test_stdout_cap": 16793600,
+      "stderr_each": 65536,
+      "maximum_original_owner_files": 8,
+      "complete_source_first_last": true,
+      "complete_input_first_last": true,
+      "baseline_frozen_before_test": true,
+      "automatic_replay": false
+    },
+    "learning": {
+      "design": [
+        512,
+        193
+      ],
+      "feature_width": 192,
+      "lambda": 1,
+      "intercept_penalized": false,
+      "fit_attempts": 1,
+      "fit_returns_required": 1,
+      "calibration_pairs": 128,
+      "calibration_baseline": "minimum exact sum of saved F64 fit target words; first tie",
+      "critic_wire_bytes": 7776,
+      "critic_wire_magic": "PNPCR001",
+      "critic_native_calls": 256,
+      "critic_reference_calls": 384,
+      "reference_policy": "sequential F64 words must equal actual Rust scores and choice",
+      "fit_exp_calls": 2,
+      "fit_exp_arguments": [
+        -2.5,
+        -5
+      ],
+      "fit_numerics_certified_as_exact_moments": false,
+      "generator_updates": 0,
+      "backward_calls": 0,
+      "Gram_dot_terms": 19071488,
+      "RHS_dot_terms": 296448,
+      "residual_dot_terms": 111747
+    },
+    "certified_scoring": {
+      "interval_source": "e602cbbee55e7abc69d06f7057bfe49cd2abddd1",
+      "account_source": "1b926e1f14bbcb2d86b2a1bdf468bc0bcb640aaa",
+      "peer_binding": "c3936f9a39b0290f3d695c2e77fcc88741b370e9",
+      "arguments": [
+        [
+          -5,
+          2
+        ],
+        [
+          -5,
+          1
+        ]
+      ],
+      "calls": 2,
+      "expression_reservations": 4096,
+      "per_call": {
+        "ratio_calls": 1,
+        "exp_interval_calls": 1,
+        "integer_divide_calls": 49,
+        "interval_multiply_calls": 58,
+        "interval_add_calls": 49,
+        "exp_nonconstant_terms": 48,
+        "exp_squarings": 10
+      },
+      "joint_correctness_atoms": [
+        0,
+        1,
+        2
+      ],
+      "utility": "(correct_output_0+correct_output_1)/2",
+      "eta": 5,
+      "epsilon": [
+        1,
+        512
+      ],
+      "vertices": 256,
+      "same_mu": true,
+      "identical_exponents_merge_before_interval": true,
+      "strict_moment_upper_negative": true,
+      "each_output_error_support_nonpositive": true,
+      "physical_price": null,
+      "operation_costs_reported_independently": true,
+      "quality_pass_does_not_certify_physical_budget_or_generalization": true
+    },
+    "work": {
+      "sessions": 5888,
+      "points": 35328,
+      "paid_heads": 5888,
+      "native_model_loads": 2,
+      "native_class_comparisons": 52992,
+      "reference_class_comparisons": 52992,
+      "point_upper": [
+        70656,
+        5888,
+        847872,
+        1695744,
+        1695744,
+        847872,
+        847872,
+        847872,
+        847872,
+        2826240,
+        141312,
+        847872,
+        847872,
+        35328,
+        3391488
+      ],
+      "hit_dependent_slots": [
+        6,
+        7,
+        8
+      ],
+      "critic_per_call": [
+        192,
+        192,
+        192,
+        576,
+        576,
+        2
+      ],
+      "loader_gain_audits_per_native": 48,
+      "original_loader_gain_checks_per_native": 48,
+      "physical_cost": null
+    }
+  },
+  "numerical": {
+    "old_epoch": false,
+    "Torch_import": false,
+    "Torch_forward": 0,
+    "Python": "/usr/bin/python3.14",
+    "NumPy_version": "2.3.5",
+    "explicit_site_packages": "/usr/lib/python3/dist-packages",
+    "same_version_is_not_same_binary_epoch": true,
+    "profile_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/numpy_epoch_v1/RUNTIME_PROFILE.json",
+    "prospective_profile_pin": null,
+    "Reader": "recovered_runtime.py",
+    "Reader_blob": "14bc62ea36985ae392dfb1c02967837b8a44ed7e",
+    "epoch": "pen_numpy_epoch.py",
+    "separate_reserved_bytes": 2147483648,
+    "calls": 16384,
+    "opens": 4100,
+    "loaded_files": 2048,
+    "modules": 4096,
+    "reader_shards": 8,
+    "files_per_shard": 512,
+    "thread_queries_per_settings": [
+      1,
+      4
+    ],
+    "settings_phases": 2,
+    "extra_rounding_calls": 2,
+    "Root_native_backend_review_required": true
+  },
+  "IO": {
+    "science_ordinary_reader_bytes": 8589934592,
+    "science_read_calls": 200000,
+    "science_original_python_write_bytes": 1073741824,
+    "science_payload_write_cap": 50331648,
+    "science_disk_cap": 54525952,
+    "science_result_cap": 6291456,
+    "science_write_attempts": 32,
+    "science_owner_output_bytes_cap": 4194304,
+    "science_normal_max_cap_sum": 47259232,
+    "probe_ordinary_reader_bytes": 33554432,
+    "probe_read_calls": 1024,
+    "probe_write_bytes": 16777216,
+    "probe_result_cap": 8388608,
+    "probe_profile_cap": 262144,
+    "probe_manifest_cap": 65536,
+    "probe_stdout_summary_cap": 131072,
+    "bootstrap_files": 3,
+    "source_each_cap": 1048576,
+    "freeze_cap": 65536,
+    "AUTH_cap": 262144
+  },
+  "workflow": [
+    "Root publishes and create-only materializes the fixed source and approved probe AUTH.",
+    "Root dispatches one NumPy-only probe and completely collects its terminal H/EOF, profile, result and manifest.",
+    "Root validates current backend/ABI and all runtime pins; unsupported query is not accepted as single-thread.",
+    "Root binds the original accepted build/data and the new accepted runtime profile/H/publication in a distinct science AUTH.",
+    "Root dispatches the unchanged science once under the new epoch. No build/data replay or actor update."
+  ],
+  "closure": {
+    "every_source_full_before_after": true,
