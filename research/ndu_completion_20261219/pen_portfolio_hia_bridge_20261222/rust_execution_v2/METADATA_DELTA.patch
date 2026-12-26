@@ -586,3 +586,243 @@
          "bytes": 1936,
 @@ -171,21 +171,21 @@
        },
+       "actual_pin": null,
+       "maximum_bytes": 1048576,
+-      "requires": "Ten complete original reports and actual references, exact request bodies, original operation identities and Root terminal/origin projections."
++      "requires": "Five exact old retention reports/operations from ab190cee plus five new v2 completed operations, one final publication containing all raw origins, actual references and Root terminal normalization. Old rejection is preserved; no replay."
+     },
+     {
+       "name": "libpen_portfolio_select_v1.so",
+       "path": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/libpen_portfolio_select_v1.so",
+       "actual_pin": null,
+       "maximum_bytes": 262144,
+-      "requires": "Exact newly emitted ELF. The new original native verify must prove its subject; no old at_q52 or unverified library substitution."
++      "requires": "Exact newly emitted and proved second-context ELF at the unchanged Rust compiled-in source_v1 pathname. Create only if absent; do not replace an old artifact or move this path to source_v2."
+     }
+   ],
+   "counts": {
+     "static_files": 11,
+-    "static_bytes": 2284803,
++    "static_bytes": 2298764,
+     "source_payload_files": 10,
+-    "source_payload_bytes": 2272047,
++    "source_payload_bytes": 2286008,
+     "dynamic_new_files": 3,
+     "total_staged_files": 14,
+     "external_original": 31,
+@@ -340,12 +340,20 @@
+     },
+     "dynamic_loader": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+   },
+-  "materialization": "Root publishes exact source, creates only the eleven absent static files and three separately approved actual files, then reads each entire file at a fixed version and compares full bytes/SHA. No candidate execution is needed for source materialization; no old source/target/cache changes.",
+-  "runtime_writes": "Only this new run_v1 is created by the runner. Private workspace/vendor/cargo_home/target/tmp and evidence remain there; preserve partial outputs on failure. No cleanup or replay of a prior run.",
++  "materialization": "Root publishes exact source_v2, creates only eleven absent static files and three approved actual files at explicit map paths, then reads each whole file at a fixed version and compares full bytes/SHA. The ELF alone retains its frozen source_v1 path. No candidate executes during materialization and no old file is overwritten.",
++  "runtime_writes": "Only new run_v2 workspace/vendor/cargo_home/target/tmp/evidence. The original source_v1/transport_v1/run_v1 and old HIA failure remain immutable; no automatic cleanup or replay.",
+   "actual": {
+     "H": null,
+     "result": null,
+     "manifest": null,
+     "publication": null
++  },
++  "context_epoch": {
++    "epoch": 2,
++    "retained_publication": "ab190cee0c95786a977a15b23a99777ebe32984a",
++    "previous_rejection_publication": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1",
++    "reused_retention_count": 5,
++    "new_HIA_call_count": 5,
++    "new_actual": null
+   }
+ }
+--- a/REQUEST.root.json
++++ b/REQUEST.root.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.pen-hia.isolated-root-request.v1",
+   "dispatchable": false,
+-  "reason": "Actual new HIA reports, emitted ELF, native verification and fresh fixed loader identity remain unknown. Root must finish the original ten operations, publish full provenance, fill AUTH.hia and source_publication, approve and fully materialize all14 inputs before dispatching once.",
++  "reason": "Five exact original retentions are fixed; the five new v2 context-chain completions, newly proved ELF and fresh loader identity remain unknown. Root must preserve the old E_HIA_BUDGET rejection, accept the second-context full provenance, fill all four AUTH.hia slots and source_publication, approve and materialize all fourteen explicit map files before this one Rust stage.",
+   "request": {
+     "host": "rog",
+     "executable": "/usr/bin/python3.14",
+@@ -9,22 +9,22 @@
+       "-I",
+       "-S",
+       "-B",
+-      "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1/run_pen_hia.py",
++      "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2/run_pen_hia.py",
+       "--source-freeze-sha256",
+-      "145e2c0fe3b2771d4b74379d90be2c09ee06dafc97965389e33e9b0ec1d227cd",
++      "707c8bfa916500f0727f7bd34dabdb91b8724167d346d5e859f3d7b556bce20c",
+       "--authority-sha256",
+       "ROOT_APPROVED_AUTH_SHA256"
+     ],
+-    "cwd": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v1",
++    "cwd": "/home/qian-qi/.cache/ndu-pen-portfolio-hia-282018167c22-v1/source_v2",
+     "timeout_seconds": 600,
+     "memory_max_bytes": 8589934592,
+     "cpu_quota_percent": 200,
+-    "idempotency_key": "ndu-pen-portfolio-hia-282018167c22-v1"
++    "idempotency_key": "ndu-pen-portfolio-hia-282018167c22-v2"
+   },
+   "source_freeze": {
+-    "blob_sha": "97c315dc4ce364c4f80a67449b1bb67ccbe89b37",
++    "blob_sha": "cf9ef602fbd51013231f9c78881a74bbc7720c85",
+     "bytes": 12756,
+-    "sha256": "145e2c0fe3b2771d4b74379d90be2c09ee06dafc97965389e33e9b0ec1d227cd"
++    "sha256": "707c8bfa916500f0727f7bd34dabdb91b8724167d346d5e859f3d7b556bce20c"
+   },
+   "limits": {
+     "H_seconds": 600,
+@@ -62,5 +62,13 @@
+     "publication": null
+   },
+   "unknown_launch_rule": "Retain the exact request/key and unknown receipt. Use only the original runtime's documented reconciliation for that exact operation; never choose a replacement key or replay terminal execution.",
+-  "successful_scope": "Only four named new tests plus80 new FFI calls under this accepted ELF/runtime. All six Owner closes and complete final source/compiler/artifact/MF/terminal evidence must pass. Old qualifications are not replayed or relabeled."
++  "successful_scope": "Only four named new tests plus80 new FFI calls under this accepted ELF/runtime. All six Owner closes and complete final source/compiler/artifact/MF/terminal evidence must pass. Old qualifications are not replayed or relabeled.",
++  "HIA_context_budget": {
++    "max_total_wall_ms": 1800000,
++    "max_candidates": 1,
++    "max_memory_bytes": "268435456",
++    "max_model_tokens": 0,
++    "max_native_wall_ms": 60000,
++    "scope": "Separate HIA orchestration allowance, not this600s Rust Owner stage or a native execution budget increase."
++  }
+ }
+--- a/SOURCE_BINDINGS.json
++++ b/SOURCE_BINDINGS.json
+@@ -247,5 +247,134 @@
+     "no_continuous_optimum_claim": true,
+     "physical_price": null
+   },
+-  "source_only": true
++  "source_only": true,
++  "context_epoch_successor": {
++    "parent_outer": {
++      "blob_sha": "5af4b7b50b503d8eb01ead54d92449a39113e863",
++      "bytes": 27086,
++      "sha256": "f782ea493e31015a1248632507d41286844ee8291099b50725f7fbe22858d7a4"
++    },
++    "current_source_files": {
++      "run_pen_hia.py": {
++        "blob_sha": "df88567cd182677f75c9f5876ea39787530f1b8b",
++        "bytes": 28596,
++        "sha256": "2c5b1f8b0ae8eb5318e106b4442c79bf4eecd5d09a8c5a8bdbf1cdf6fabdcee3"
++      },
++      "hia_binding.py": {
++        "blob_sha": "5c6fdc9d0196a28323dc42425e5c6eba474d8bd5",
++        "bytes": 14154,
++        "sha256": "b019623cb29f5f4276bdb9b7362981d2ba1ea1b355b90f5f07f761fa8aeab892"
++      },
++      "PEN_PLAN.json": {
++        "blob_sha": "73d7c9848567318cfa28c4b14eabfc81fe56dc5e",
++        "bytes": 84854,
++        "sha256": "e7381898d8d53cfe133416b43087d1c38a584e64ffb059c6aeb04e3603994abd"
++      },
++      "HIA_REQUEST_TEMPLATES.json": {
++        "blob_sha": "c65f7213aa62335accfaecddba381859e9827470",
++        "bytes": 9488,
++        "sha256": "37e37b29042606ae127af2e4687b83ecdcafc555521cf1a5e249da5f9b319dea"
++      }
++    },
++    "full_parent_delta": {
++      "blob_sha": "f48fc32bf28803750e6b22bac0cd54be47911d9b",
++      "bytes": 23519,
++      "sha256": "80c8fbad17437a1abfa23362de327ba0ff2f085249a9cd582b5bc218a8bbcbd8"
++    },
++    "retained_source_publication": "1158b505db83059133196e350e6059c22dc5afd0",
++    "retained_actual_publication": "ab190cee0c95786a977a15b23a99777ebe32984a",
++    "retained_report_pins": [
++      {
++        "blob_sha": "8280f1a1a6a17f712d7bdadb0f3b4962873e0ae2",
++        "bytes": 952,
++        "sha256": "c3964946abaee051d93d6d1200cf35af15e26cbe6528cf921c8860c6feebab43",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_01/WORKER_REPORT.json",
++        "ref": "ab190cee0c95786a977a15b23a99777ebe32984a"
++      },
++      {
++        "blob_sha": "2b64ee5b2c152408a7d8c55e485ce8eea21437c4",
++        "bytes": 952,
++        "sha256": "73fd844b05c970090c3cca038f0b15be8506af087ed931dc447a4468fd6a939f",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_02/WORKER_REPORT.json",
++        "ref": "ab190cee0c95786a977a15b23a99777ebe32984a"
++      },
++      {
++        "blob_sha": "a5d82158468376b98006cafd7b9427a521030ccf",
++        "bytes": 952,
++        "sha256": "d187ee06d1f5b8493ec0930ad9492078671b13e6aaa5e0a63e2130f667b76dd8",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_03/WORKER_REPORT.json",
++        "ref": "ab190cee0c95786a977a15b23a99777ebe32984a"
++      },
++      {
++        "blob_sha": "d495a2c3746c6d7fcb5ece825fe15060b8d6529b",
++        "bytes": 951,
++        "sha256": "8b0331aa73771c835bacaa3959511a1431f359a6b4f4be2f75124350afb28e89",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_04/WORKER_REPORT.json",
++        "ref": "ab190cee0c95786a977a15b23a99777ebe32984a"
++      },
++      {
++        "blob_sha": "22df19aa7f943d2af6f54cb65b5103b7c0e27938",
++        "bytes": 951,
++        "sha256": "247b44b4e73c1043bf00eaf4dc04a3e47b4d8472403543e90f98d98cae88ea05",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_05/WORKER_REPORT.json",
++        "ref": "ab190cee0c95786a977a15b23a99777ebe32984a"
++      }
++    ],
++    "failed_actual_publication": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1",
++    "failure_files": {
++      "operation_08_async_origins.json": {
++        "blob_sha": "201a5774bd2b42fabad0974ee65908535674eba2",
++        "bytes": 1520,
++        "sha256": "aaf173afd57f01d25747976d5c9f41999d053126dabb309e378e902536cdd6e6",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_async_origins.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "operation_08_read_async_original.json": {
++        "blob_sha": "749688814280b7f9c95cfa25d4624e5feced1b3a",
++        "bytes": 3093,
++        "sha256": "126cd2a888d7c336c1d569410373c1423f01964a0155be093774ef8674d8cf82",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_read_async_original.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "operation_08_rejection_ROOT.json": {
++        "blob_sha": "3089972a0aab0f6a872073552e650899f7e7de82",
++        "bytes": 2070,
++        "sha256": "eed82effef0ca42a27d07adbd219038ae4d619d8fc26e9926670bdcaafc2db5e",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_rejection_ROOT.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "operation_08_report.json": {
++        "blob_sha": "49adfc80b193027a9d8ed106f7fc78968fa02d57",
++        "bytes": 812,
++        "sha256": "6e0ea69ac933deeced4c0ef1074876694ef0c9ce58a78866720ef6b0b5ba155f",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_report.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "operation_08_status_async_original.json": {
++        "blob_sha": "60d7604a13e1fe416bec8df058b31e6ffaac0abb",
++        "bytes": 910,
++        "sha256": "5a2893864d16bdbc1b95eeb72d1848fa46883c7a7ab31a84e18e0462bbd774ae",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_status_async_original.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      },
++      "operation_08_transport.json": {
++        "blob_sha": "5cac29c14e4371d66823e77c52163ae396381c3b",
++        "bytes": 3638,
++        "sha256": "2368d13effe9c3330269913e7fff8e8ac2f6f55d885e0951bef25c7ac8922099",
++        "path": "research/ndu_completion_20261219/pen_portfolio_hia_bridge_20261222/toolchain_actual_v1/operation_08_transport.json",
++        "ref": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1"
++      }
++    },
++    "new_actual": null,
++    "unchanged": [
++      "all four source bundles",
++      "pen_prepare.py",
++      "pen_checks.py",
++      "all 186 Rust/workspace source bytes",
++      "all 24 locked archives and 31 original external inputs",
++      "all 80 FFI counts and 15-coordinate operation definitions",
++      "all six original Owner command gates and numerical caps"
++    ],
++    "scope": "Source-only; no HIA/host/model/Rust/Python execution, no normal-ref update. Git immutable creates and full readback only."
++  }
+ }
