@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.pen-point.isolated-root-request.v1",
+  "dispatchable": false,
+  "reason": "Original trace parent is now accepted at 0f44a28f6d6950f3432618eebb99ee1b3cf1f86e and bound in AUTH.template. Root must approve the separate point root/caps, publish exact source, set AUTH.approved and AUTH.source_publication, materialize/verify nine source files and AUTH, then fill the complete approved AUTH SHA.",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/source_v1/run_pen_point.py",
+      "--source-freeze-sha256",
+      "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7",
+      "--authority-sha256",
+      "ROOT_APPROVED_AUTH_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-point-isolated-282018167c22-v1/source_v1",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 8589934592,
+    "cpu_quota_percent": 200,
+    "idempotency_key": "ndu-pen-point-isolated-282018167c22-v1"
+  },
+  "source_freeze": {
+    "blob_sha": "fe43f1558fd20b52f2bae685453c88633a4773db",
+    "bytes": 10449,
+    "sha256": "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7"
+  },
+  "actual": {
+    "job_id": null,
+    "request_digest": null,
+    "result": null,
+    "output_manifest": null,
+    "publication": null
+  },
+  "unknown_launch_rule": "Retain exact request/key and unknown receipt; reconcile only the original operation. Do not create a replacement key or replay a terminal execution."
+}
