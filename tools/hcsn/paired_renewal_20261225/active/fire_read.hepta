@@ -1,0 +1,148 @@
+hia-asm.v1 hepta.hia.program.v9 marker_fire_read
+fn fire_read(e_x:readbuf,e_m:readbuf,e_y:mutbuf) -> (u32) effects(read,write,trap) entry(e)
+block e(e_x:readbuf,e_m:readbuf,e_y:mutbuf)
+  e_v0:usize = buffer.len(e_x)
+  e_v1:i64 = int.cast(e_v0) {"mode":"wrap"}
+  e_v2:i64 = const() {"value":1}
+  e_v3:i64 = int.shr.checked(e_v1,e_v2)
+  e_v4:i64 = const() {"value":32}
+  e_v5:bool = compare.ge(e_v1,e_v4)
+  e_v6:i64 = const() {"value":1048576}
+  e_v7:bool = compare.ge(e_v6,e_v1)
+  e_v8:usize = buffer.len(e_y)
+  e_v9:i64 = int.cast(e_v8) {"mode":"wrap"}
+  e_v10:bool = compare.eq(e_v9,e_v1)
+  e_v11:usize = buffer.len(e_m)
+  e_v12:i64 = int.cast(e_v11) {"mode":"wrap"}
+  e_v13:i64 = const() {"value":28672}
+  e_v14:bool = compare.eq(e_v12,e_v13)
+  e_v15:i64 = const() {"value":31}
+  e_v16:i64 = bit.and(e_v1,e_v15)
+  e_v17:i64 = const() {"value":0}
+  e_v18:bool = compare.eq(e_v16,e_v17)
+  e_v19:bool = bool.and(e_v5,e_v7)
+  e_v20:bool = bool.and(e_v19,e_v10)
+  e_v21:bool = bool.and(e_v20,e_v14)
+  e_v22:bool = bool.and(e_v21,e_v18)
+  branch e_v22 frame(e_x,e_m,e_y,e_v17,e_v3,e_v17,e_v17) reject(e_x,e_m,e_y)
+block reject(reject_x:readbuf,reject_m:readbuf,reject_y:mutbuf)
+  reject_v0:u32 = const() {"value":255}
+  ret(reject_v0)
+block frame(frame_x:readbuf,frame_m:readbuf,frame_y:mutbuf,frame_i:i64,frame_n:i64,frame_u:i64,frame_v:i64)
+  frame_v0:i64 = const() {"value":2}
+  frame_v1:i64 = int.mul.checked(frame_v0,frame_i)
+  frame_v2:usize = int.cast(frame_v1) {"mode":"wrap"}
+  frame_v3:u8 = buffer.load(frame_x,frame_v2)
+  frame_v4:i64 = int.cast(frame_v3) {"mode":"wrap"}
+  frame_v5:i64 = const() {"value":1}
+  frame_v6:i64 = int.add.checked(frame_v1,frame_v5)
+  frame_v7:usize = int.cast(frame_v6) {"mode":"wrap"}
+  frame_v8:u8 = buffer.load(frame_x,frame_v7)
+  frame_v9:i64 = int.cast(frame_v8) {"mode":"wrap"}
+  frame_v10:i64 = const() {"value":256}
+  frame_v11:i64 = int.mul.checked(frame_v10,frame_v9)
+  frame_v12:i64 = int.add.checked(frame_v4,frame_v11)
+  frame_v13:i64 = const() {"value":0}
+  frame_v14:i64 = const() {"value":1023}
+  jump bisect(frame_x,frame_m,frame_y,frame_i,frame_n,frame_u,frame_v,frame_v12,frame_v13,frame_v14)
+block bisect(bisect_x:readbuf,bisect_m:readbuf,bisect_y:mutbuf,bisect_i:i64,bisect_n:i64,bisect_u:i64,bisect_v:i64,bisect_word:i64,bisect_lo:i64,bisect_hi:i64)
+  bisect_v0:i64 = int.add.checked(bisect_lo,bisect_hi)
+  bisect_v1:i64 = const() {"value":1}
+  bisect_v2:i64 = int.shr.checked(bisect_v0,bisect_v1)
+  bisect_v3:i64 = int.add.checked(bisect_u,bisect_v)
+  bisect_v4:i64 = const() {"value":8}
+  bisect_v5:i64 = int.mul.checked(bisect_v2,bisect_v4)
+  bisect_v6:usize = int.cast(bisect_v5) {"mode":"wrap"}
+  bisect_v7:u64 = buffer.load.u64.le(bisect_m,bisect_v6)
+  bisect_v8:i64 = int.cast(bisect_v7) {"mode":"wrap"}
+  bisect_v9:i64 = int.add.checked(bisect_v,bisect_v2)
+  bisect_v10:i64 = int.mul.checked(bisect_v9,bisect_v4)
+  bisect_v11:usize = int.cast(bisect_v10) {"mode":"wrap"}
+  bisect_v12:u64 = buffer.load.u64.le(bisect_m,bisect_v11)
+  bisect_v13:i64 = int.cast(bisect_v12) {"mode":"wrap"}
+  bisect_v14:i64 = int.mul.checked(bisect_v,bisect_v4)
+  bisect_v15:usize = int.cast(bisect_v14) {"mode":"wrap"}
+  bisect_v16:u64 = buffer.load.u64.le(bisect_m,bisect_v15)
+  bisect_v17:i64 = int.cast(bisect_v16) {"mode":"wrap"}
+  bisect_v18:i64 = int.sub.checked(bisect_v13,bisect_v17)
+  bisect_v19:i64 = int.add.checked(bisect_v3,bisect_v2)
+  bisect_v20:i64 = int.mul.checked(bisect_v19,bisect_v4)
+  bisect_v21:usize = int.cast(bisect_v20) {"mode":"wrap"}
+  bisect_v22:u64 = buffer.load.u64.le(bisect_m,bisect_v21)
+  bisect_v23:i64 = int.cast(bisect_v22) {"mode":"wrap"}
+  bisect_v24:i64 = int.mul.checked(bisect_v3,bisect_v4)
+  bisect_v25:usize = int.cast(bisect_v24) {"mode":"wrap"}
+  bisect_v26:u64 = buffer.load.u64.le(bisect_m,bisect_v25)
+  bisect_v27:i64 = int.cast(bisect_v26) {"mode":"wrap"}
+  bisect_v28:i64 = int.sub.checked(bisect_v23,bisect_v27)
+  bisect_v29:i64 = int.add.checked(bisect_v8,bisect_v18)
+  bisect_v30:i64 = int.add.checked(bisect_v29,bisect_v28)
+  bisect_v31:i64 = const() {"value":1073741824}
+  bisect_v32:bool = compare.ge(bisect_v30,bisect_v31)
+  bisect_v33:i64 = select(bisect_v32,bisect_v31,bisect_v30)
+  bisect_v34:i64 = const() {"value":21}
+  bisect_v35:i64 = int.shr.checked(bisect_v33,bisect_v34)
+  bisect_v36:i64 = const() {"value":3070}
+  bisect_v37:i64 = int.add.checked(bisect_v36,bisect_v35)
+  bisect_v38:i64 = int.mul.checked(bisect_v37,bisect_v4)
+  bisect_v39:usize = int.cast(bisect_v38) {"mode":"wrap"}
+  bisect_v40:u64 = buffer.load.u64.le(bisect_m,bisect_v39)
+  bisect_v41:i64 = int.cast(bisect_v40) {"mode":"wrap"}
+  bisect_v42:i64 = int.add.checked(bisect_v37,bisect_v1)
+  bisect_v43:i64 = int.mul.checked(bisect_v42,bisect_v4)
+  bisect_v44:usize = int.cast(bisect_v43) {"mode":"wrap"}
+  bisect_v45:u64 = buffer.load.u64.le(bisect_m,bisect_v44)
+  bisect_v46:i64 = int.cast(bisect_v45) {"mode":"wrap"}
+  bisect_v47:i64 = const() {"value":2097151}
+  bisect_v48:i64 = bit.and(bisect_v33,bisect_v47)
+  bisect_v49:i64 = int.sub.checked(bisect_v46,bisect_v41)
+  bisect_v50:i64 = int.mul.checked(bisect_v49,bisect_v48)
+  bisect_v51:i64 = const() {"value":1048576}
+  bisect_v52:i64 = int.add.checked(bisect_v50,bisect_v51)
+  bisect_v53:i64 = int.shr.checked(bisect_v52,bisect_v34)
+  bisect_v54:i64 = int.add.checked(bisect_v41,bisect_v53)
+  bisect_v55:i64 = const() {"value":32768}
+  bisect_v56:i64 = int.mul.checked(bisect_word,bisect_v55)
+  bisect_v57:i64 = int.sub.checked(bisect_v54,bisect_v56)
+  bisect_v58:i64 = const() {"value":16390}
+  bisect_v59:bool = compare.ge(bisect_v58,bisect_v57)
+  bisect_v60:i64 = const() {"value":-16390}
+  bisect_v61:bool = compare.ge(bisect_v57,bisect_v60)
+  bisect_v62:bool = bool.and(bisect_v59,bisect_v61)
+  bisect_v63:i64 = const() {"value":0}
+  bisect_v64:bool = compare.ge(bisect_v57,bisect_v63)
+  bisect_v65:i64 = int.add.checked(bisect_v2,bisect_v1)
+  bisect_v66:i64 = select(bisect_v64,bisect_lo,bisect_v65)
+  bisect_v67:i64 = int.sub.checked(bisect_v2,bisect_v1)
+  bisect_v68:i64 = select(bisect_v64,bisect_v67,bisect_hi)
+  branch bisect_v62 store(bisect_x,bisect_m,bisect_y,bisect_i,bisect_n,bisect_v,bisect_v2,bisect_v2) again(bisect_x,bisect_m,bisect_y,bisect_i,bisect_n,bisect_u,bisect_v,bisect_word,bisect_v66,bisect_v68)
+block again(again_x:readbuf,again_m:readbuf,again_y:mutbuf,again_i:i64,again_n:i64,again_u:i64,again_v:i64,again_word:i64,again_lo:i64,again_hi:i64)
+  again_v0:bool = compare.ge(again_hi,again_lo)
+  branch again_v0 bisect(again_x,again_m,again_y,again_i,again_n,again_u,again_v,again_word,again_lo,again_hi) reject(again_x,again_m,again_y)
+block store(store_x:readbuf,store_m:readbuf,store_y:mutbuf,store_i:i64,store_n:i64,store_v:i64,store_w:i64,store_send:i64)
+  store_v0:i64 = const() {"value":2}
+  store_v1:i64 = int.mul.checked(store_v0,store_i)
+  store_v2:i64 = const() {"value":8}
+  store_v3:i64 = int.shr.checked(store_send,store_v2)
+  store_v4:i64 = const() {"value":0}
+  store_v5:i64 = int.add.checked(store_v1,store_v4)
+  store_v6:usize = int.cast(store_v5) {"mode":"wrap"}
+  store_v7:u8 = int.cast(store_send) {"mode":"wrap"}
+  _ = buffer.store(store_y,store_v6,store_v7)
+  store_v8:i64 = const() {"value":1}
+  store_v9:i64 = int.add.checked(store_v1,store_v8)
+  store_v10:usize = int.cast(store_v9) {"mode":"wrap"}
+  store_v11:u8 = int.cast(store_v3) {"mode":"wrap"}
+  _ = buffer.store(store_y,store_v10,store_v11)
+  store_v12:i64 = int.add.checked(store_i,store_v8)
+  store_v13:i64 = const() {"value":15}
+  store_v14:i64 = bit.and(store_v12,store_v13)
+  store_v15:bool = compare.eq(store_v14,store_v4)
+  store_v16:bool = compare.ge(store_v12,store_n)
+  store_v17:i64 = select(store_v15,store_v4,store_v)
+  store_v18:i64 = select(store_v15,store_v4,store_w)
+  branch store_v16 done(store_x,store_m,store_y) frame(store_x,store_m,store_y,store_v12,store_n,store_v17,store_v18)
+block done(done_x:readbuf,done_m:readbuf,done_y:mutbuf)
+  done_v0:u32 = const() {"value":0}
+  ret(done_v0)
+end
