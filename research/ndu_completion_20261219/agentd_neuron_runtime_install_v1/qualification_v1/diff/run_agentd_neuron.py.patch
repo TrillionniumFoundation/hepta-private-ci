@@ -1,0 +1,110 @@
+diff --git a/run_agentd_neuron.py b/run_agentd_neuron.py
+index 45228897b1d708385d473528ed3279152293247e..e8de2fad11faba791253890148e7c8dd5a8b5af7 100644
+--- a/run_agentd_neuron.py
++++ b/run_agentd_neuron.py
+@@ -1,4 +1,4 @@
++"""One original Owner build and eight actual Agentd lib cases in a private full workspace."""
+-"""PEN trace: complete real three-crate source, fixed local lock/vendor and three exact tests."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -8,62 +8,98 @@
+ import sys
+ import time
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-agentd-neuron-install-qualification-282018167c22-v1")
+-ROOT = Path("/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1")
+ SOURCE = ROOT / "source_v1"
+ OUTPUT = ROOT / "run_v1"
+ AUTH_PATH = ROOT / "transport_v1/AUTH.json"
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
++TREE_MANIFEST = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/SOURCE_TREE.json")
++CACHE_MANIFEST = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v1/dependency_run_v1/CACHE_MANIFEST.json")
++SOURCE_COMMIT = "eed3f9e1e63c775135294da4c539c4361befa3c0"
+ LIMITS = {
++    "H_seconds": 1800,
++    "work_seconds": 1680,
++    "final_seconds": 1760,
+-    "H_seconds": 600,
+-    "work_seconds": 540,
+-    "final_seconds": 580,
+     "memory_bytes": 8589934592,
+     "cpu_percent": 200,
++    "compile_seconds": 1500,
+-    "compile_seconds": 420,
+     "list_seconds": 10,
+     "test_seconds_each": 30,
+     "compile_stream_bytes_each": 16777216,
+     "test_stream_bytes_each": 1048576,
++    "owner_commands": 10,
+-    "owner_commands": 5,
+     "read_bytes": 8589934592,
+     "read_calls": 200000,
+     "python_write_bytes": 1073741824,
++    "controlled_metadata_bytes": 33554432,
++    "new_owned_disk_bytes": 12884901888,
++    "free_reserve_bytes": 2147483648,
+-    "controlled_metadata_bytes": 8388608,
+-    "new_owned_disk_bytes": 2147483648,
+     "artifact_bytes": 536870912,
++    "evidence_files": 64,
++    "evidence_bytes": 100663296,
++    "source_copy_files": 10492,
++    "source_copy_bytes": 110705193,
++    "cache_copy_files": 2268,
++    "cache_copy_bytes": 343508292
+-    "archive_inflated_bytes": 134217728,
+-    "archive_member_bytes": 16777216,
+-    "archive_files": 10000
+ }
++EXTERNAL = {
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/byte_inputs.py": {
+-SOURCE_NAMES = {"run_pen_trace.py", "pen_prepare.py", "pen_checks.py", "PEN_PLAN.json",
+-                "SOURCE_BUNDLE_01.json", "SOURCE_BUNDLE_02.json",
+-                "SOURCE_BUNDLE_03.json", "SOURCE_BUNDLE_04.json"}
+-OLD_PY = ("byte_inputs.py", "build_profile.py", "worker_checks.py", "owned_command.py")
+-OLD_PINS = {
+-    "byte_inputs.py": {
+         "bytes": 9535,
+         "sha256": "f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757"
+     },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/build_profile.py": {
+-    "build_profile.py": {
+         "bytes": 1778,
+         "sha256": "a07a42939ba5567781128bdc78e203e4fb4a9544d0966b24521e2f2b2b38515e"
+     },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_checks.py": {
+-    "worker_checks.py": {
+         "bytes": 15909,
+         "sha256": "0cebf7d0c59fdc612c4f9961044eeb140657eb3ba4f1832f64427535589534d1"
+     },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/owned_command.py": {
+-    "owned_command.py": {
+         "bytes": 10535,
+         "sha256": "3c367989a3344b7870ff00065ca9ae222977f16e5e3ffac1fce3787bf2302c1e"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/TOOL_PLAN.json": {
++        "bytes": 13780,
++        "sha256": "208aaae1a26fe569cfcc4760d8608958a13c2c426e58e59d22ada812c2cc6473"
++    },
++    "/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json": {
++        "bytes": 64682,
++        "sha256": "76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"
++    },
++    "/home/qian-qi/.cache/ndu-generation-owner-rust-build-282018167c22-v2/empty_git_config": {
++        "bytes": 0,
++        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/worker_inputs.py": {
++        "bytes": 74347,
++        "sha256": "f09b86c5bb9860e64a0da44023495d819b3b772957c2d1dedaefd8d5e9e62b61"
++    },
++    "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1/CACHE_LINK_PAIRS.json": {
++        "bytes": 6302,
++        "sha256": "d0286372e5ae848d68ae12ee8c8604b171b2f6beeea8fd0aff70ec6294f8af1a"
++    },
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/unit29_v5/SOURCE_TREE.json": {
++        "bytes": 1788354,
++        "sha256": "733e7c83579c490bc589dd2b8a2f1024b59db03d7da0559bf89d7bcbaafa0a60"
++    },
