@@ -1,0 +1,237 @@
+{
+  "schema": "hepta.pen-anchor48.saved-parity.v2",
+  "fit_pair_index": 256,
+  "inputs": [
+    [
+      60,
+      82,
+      21,
+      74,
+      0,
+      25,
+      34,
+      0,
+      82,
+      27,
+      100,
+      75,
+      54,
+      100,
+      14,
+      75
+    ],
+    [
+      100,
+      97,
+      76,
+      100,
+      29,
+      72,
+      0,
+      39,
+      15,
+      8,
+      95,
+      0,
+      78,
+      22,
+      0,
+      16
+    ]
+  ],
+  "input_sha256": "1b9e8923bb3109f2d5b10961a5cbc02149519450a513f84516e42eefed4a649c",
+  "heads_sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+  "feature_words": [
+    1051876000,
+    1053602536,
+    1053324036,
+    1051459733,
+    1051080493,
+    1053693524,
+    1052808132,
+    1051226305,
+    1052209291,
+    1054968670,
+    1054847236,
+    1051812416,
+    1051724456,
+    1051119389,
+    1053222574,
+    1053125036,
+    1052244244,
+    1051081318,
+    1050783877,
+    1052020464,
+    1052433030,
+    1052070503,
+    1051756990,
+    1050824491,
+    1063610496,
+    1065639843,
+    1066808681,
+    1062377929,
+    1062120771,
+    1065843127,
+    1065177319,
+    1062614545,
+    1065310972,
+    1067812739,
+    1068807897,
+    1063943644,
+    1062099884,
+    1062348605,
+    1066146265,
+    1065538508,
+    1063396941,
+    1062290716,
+    1062785056,
+    1063321221,
+    1066030706,
+    1063694463,
+    1064644819,
+    1062180284
+  ],
+  "left_scores_f64_le": [
+    "fb9f3f00c61de13f",
+    "243b83d03fb0a63f",
+    "6fc8a2ba454eb63f",
+    "1e59895189dc913f",
+    "e44da1fb5ab8a6bf",
+    "ce720c8d99d3d53f",
+    "6e1664aed542b53f",
+    "9d94304ae604cdbf",
+    "afa3d3e22ce9b63f",
+    "d48e8453d9dfb23f"
+  ],
+  "right_original_f32": [
+    1062158336,
+    3156213760,
+    3201236992,
+    3197108224,
+    1061175296,
+    1053229056,
+    1084548608,
+    3128950784,
+    1061715968,
+    1074513920
+  ],
+  "output_classes": [
+    0,
+    6
+  ],
+  "index_binding": {
+    "original_teacher_global_digits": [
+      512,
+      513
+    ],
+    "fit_output_field": "risk_training_head_outputs",
+    "fit_output_record_index": 0,
+    "fit_output_local_digit": 0,
+    "producer_global_digit_slice": [
+      512,
+      1024
+    ],
+    "global_digit_of_left_score": 512,
+    "local_digit_plus_slice_start_equals_global_digit": true,
+    "teacher_shard": "teacher_06.jsonl",
+    "teacher_shard_global_digit_range": [
+      480,
+      560
+    ],
+    "teacher_shard_zero_based_rows": [
+      32,
+      33
+    ],
+    "right_score_source": "teacher global digit 513, original paid stop8 logits"
+  },
+  "source_pins": {
+    "data_publication": "4859a5202773a46abf2224fa6bfa193d5556d764",
+    "inference": {
+      "blob_sha": "3dcb8153339e54226fd6b71327cc2c686832f3b9",
+      "bytes": 89831,
+      "sha256": "e1bc03bfca52b5fdbc0b468490214cd9e1d56f760f4fc08ef9146fbbbe53d96b"
+    },
+    "data_receipt_sha256": "8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85",
+    "original_model": {
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    "trained_heads": {
+      "bytes": 14168,
+      "sha256": "6a04cd7f1d4b4084f0b4bf687ee8cec529e2e6266b4ab2c94b9fb424c4946a27",
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/HEADS.bin",
+      "blob_sha": "47485a8a0aa21bb7af26b384b573da802ffba0bc",
+      "publication": "3dccf5415221f79b20fbbce00cbce46f3dd4dbda"
+    },
+    "trained_fit": {
+      "bytes": 379893,
+      "sha256": "72e876896c07dedd6768fe16150ffa3ef6c9cf46fd27d3c7ca5bff845508168d",
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/stop_readout_run_v1/FIT.json",
+      "publication": "3dccf5415221f79b20fbbce00cbce46f3dd4dbda",
+      "blob_sha": "35e231658b93a43ed579542cc68a61c352472cd9"
+    },
+    "saved_producer": {
+      "path": "pen_stop_readout_saved.py",
+      "blob_sha": "976f06e895f1c72ef0c393eba28d6e83ebea25ca",
+      "bytes": 17910,
+      "sha256": "e3975111be8bf9a2f03fe4a8ca3f2a36a29f3cc9611a78130c2e3b6a76294eff",
+      "actual_source_publication": "3c56ddf5d3421588d82f18b994b111e80787e9b3"
+    },
+    "training_core": {
+      "path": "pen_stop_readout.py",
+      "blob_sha": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+      "bytes": 15341,
+      "sha256": "4dd9cf9667c6950813cdf0d2b105cca1222dec04dbe626283ce4fde663fa41ea"
+    },
+    "stop_readout_actual_result": {
+      "blob_sha": "3c15512087049d075b793ad664ae9f7286f0fb2c",
+      "bytes": 673693,
+      "sha256": "9587d392acbe46a3a2c12d9dff249b725857bacf1c9d1c6c76ec167ad9ddf6bd",
+      "publication": "3dccf5415221f79b20fbbce00cbce46f3dd4dbda"
+    },
+    "teacher_extraction_publication": "24c2468aaa0e48d4fc2a6689f9e4c94301588a8c",
+    "teacher_shard": {
+      "path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_numpy_v1/teacher_06.jsonl",
+      "blob_sha": "4d2bbc2c067265c6ac46569a0465cb2a161ef2ba",
+      "bytes": 767790,
+      "sha256": "dd7b4d8acbae313e2b34f3048b0e7813d386a2ef70ba781c3833609649ec32a0"
+    },
+    "teacher_rows": [
+      {
+        "global_digit_index": 512,
+        "shard_zero_based_row": 32,
+        "blob_sha": "b14851a1f7e15e7f8d966987254b4d641f795baf",
+        "bytes": 9693,
+        "sha256": "73772a6d911733cf08be95de4a3c6ea82ae9e5285270811b547ebd5786564227"
+      },
+      {
+        "global_digit_index": 513,
+        "shard_zero_based_row": 33,
+        "blob_sha": "9bc8550215d04d3eec8e804fecb04b271cc52589",
+        "bytes": 9577,
+        "sha256": "4591c45ca1aedafdb25e5c058cd06b39d255549bd28a3e8c16e9352844ccf87c"
+      }
+    ],
+    "old_reference": {
+      "blob_sha": "fd4bfd86ccc386c82b7b4b5f215dc5c84276ee90",
+      "bytes": 3958,
+      "sha256": "79b62c80cf69928f3bcccf3d9f5ff9f223824a50e481fb1c338d50154e9003c0",
+      "publication": "fc287bbc26a10812e0480c031c6fb27908c61fea"
+    },
+    "failed_actual_publication": "a7e334f447bd28407181782083f82fdbb6dc918e"
+  },
+  "extraction": {
+    "new_model_calls": 0,
+    "new_head_predictions": 0,
+    "new_training": 0,
+    "new_exp_or_log": 0,
+    "selection_reason": "Correct the existing FIT local digit 0 record by its producer's fixed global offset 512. This is a post-failure reference identity correction, not a prospective sample selection or a quality experiment.",
+    "left_scores": "Copy the same retained FIT record and all ten unchanged words. No failed native score is used.",
+    "right_scores": "Copy the original paid stop8 output for teacher global digit 513. No new right-head score is substituted.",
+    "features": "All 24 retained sum words are finite normal binary32 with exponent at least 4; divide by 8 by subtracting 3 from the exponent, then append the 24 unchanged last words. No head or model is evaluated.",
+    "original_failed_pair0_preserved": true,
+    "native_code_change_required_by_this_finding": false,
+    "new_native_parity_passed": null,
+    "quality_or_generalization_claim": false
+  }
+}
