@@ -1,0 +1,98 @@
+--- a/run_native35.py
++++ b/run_native35.py
+@@ -9,17 +9,19 @@
+ import time
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v6")
++SOURCE = Path("/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/source_cli6_v7")
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ TREE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/checkout_v1")
+ TARGET = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/target_v1")
+ CACHE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6/dependency_run_v1/cargo_home")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+ UNIT_OUTPUT = ROOT / "unit29_v5"
+-CLI_OUTPUT = ROOT / "cli6_v6"
++CLI_OUTPUT = ROOT / "cli6_v7"
++CACHE_FAILURE_OUTPUT = ROOT / "cli6_v6"
++RETAINED_SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
+ FAILED_CLI_OUTPUT = ROOT / "cli6_v5"
+ V5_FREEZE_SHA256 = "c6bdbc3a4edde8864c4da9d4cf143db28a3677d503c45a66d9ad4c0133795dd7"
+-SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v1")
++SHORT_TMP = Path("/home/qian-qi/.cache/n35c6-282018167c22-v2")
+ FAILED_OUTPUT = ROOT / "unit29_v3"
+ V16_OUTPUT = OLD_SOURCE.parent / "validation_run_v1"
+ C01_OUTPUT = Path("/home/qian-qi/.cache/ndu-worker-v16-borrow-hostdeps-282018167c22-v1/probe_run_v1")
+@@ -101,7 +103,11 @@
+     "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/RESULT.json": {"bytes":1383931,"sha256":"c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"},
+     "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.stdout.bin": {"bytes":3984,"sha256":"ddd259e50ee05968d9ac83143d26800d28418f03a489a371ccf5b06b56fcd271"},
+     "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.receipt.json": {"bytes":25966,"sha256":"480ff6ca2813331b4f81f9ad7f7e5fa2ba041b669bb7f96ba2a82395af153e46"},
+-    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.argv.json": {"bytes":654,"sha256":"caf3d210be724dfe6156692ac7bb372ae6cf8bb35a22cc83d0f16e4d5a523681"}
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v5/commands/worker_original_cli3_run.argv.json": {"bytes":654,"sha256":"caf3d210be724dfe6156692ac7bb372ae6cf8bb35a22cc83d0f16e4d5a523681"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/RESULT.json": {"bytes":49350,"sha256":"817aa1b86c3fa98d51b856ad7c5f806bc934b89af9f52f102061987bd9035fa8"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/COMPILER_BEFORE.json": {"bytes":64682,"sha256":"76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/COMPILER_AFTER.json": {"bytes":64682,"sha256":"76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"},
++    "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1/cli6_v6/OUTPUT_MANIFEST.json": {"bytes":527,"sha256":"c54c6106935ac28c55754ed96eaab950e60ab2b1d7fc20a1565d62123256802d"},
+ }
+ RUNTIME_NAMES = {"run_native35.py", "native35_install.py", "native35_tests.py", "native35_disk.py",
+                  "native35_proc.py", "owned_command.py", "SOURCE_TARGET_MAP.json",
+@@ -113,7 +119,7 @@
+ WORK = START + (1680 if STAGE == "unit29" else 540)
+ FINAL = START + (1760 if STAGE == "unit29" else 580)
+ OUTPUT = UNIT_OUTPUT if STAGE == "unit29" else CLI_OUTPUT
+-AUTH_PATH = ROOT / "transport_cli6_v6" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_cli6_v7" / ("AUTH." + STAGE + ".json")
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+ BOOT_SEEN = {}
+ META_WRITTEN = 0
+@@ -207,7 +213,7 @@
+          set(h["request_digest"]) <= set("0123456789abcdef") and
+          type(h["exit_code"]) is int and h["exit_code"] == 0 and
+          all(h[k] is True for k in ("complete", "durable", "terminal_confirmed",
+-                                  "stdout_eof", "stderr_eof")), "closed_actual_unit29_H")
++                                  "stdout_eof", "stderr_eof")), "closed_actual_parent_H")
+ 
+ def saved_parents(raw, profile):
+     parent = json.loads(raw[str(V16_OUTPUT / "RESULT.json")])
+@@ -398,6 +404,106 @@
+             "exit_code": 1, "historical_failure_preserved": True}}
+ 
+ 
++def retained_cli6_cache_failure(raw, profile, cache_manifest):
++    failed = json.loads(raw[str(CACHE_FAILURE_OUTPUT / "RESULT.json")])
++    manifest = json.loads(raw[str(CACHE_FAILURE_OUTPUT / "OUTPUT_MANIFEST.json")])
++    need(failed["schema"] == "hepta.native35.stage.v1" and failed["stage"] == "cli6" and
++         failed["passed"] is False and failed["passed_cases"] == 0 and
++         failed["source_freeze_sha256"] == "41c01dcf0b3c0923f900070d3476a4a8e0af9766036adfd9a2919f005f2dd0bf" and
++         failed["first_error"] == {"type": "RuntimeError", "message": "single_new_cache_file"} and
++         failed["Cargo_calls"] == failed["actual_owner_attempts"] == failed["actual_started_count"] == 0 and
++         failed["commands"] == [] and failed["source_before"] == failed["source_after"] and
++         failed["inputs_before"] == failed["inputs_after"] and failed["python_cleanup"] == [] and
++         failed["phases"] == {"admission": "incomplete", "install": "not_run",
++                              "compile": "not_run", "tests": "not_run"} and
++         failed["cleanup_errors"] == [{"phase": "owned_cache_after", "type": "RuntimeError",
++                                      "message": "new_cache_first_pass_complete"}],
++         "retained_cli6_v6_zero_Owner_cache_admission_failure")
++    expected = {name: EXTERNAL[str(CACHE_FAILURE_OUTPUT / name)]
++                for name in ("RESULT.json", "COMPILER_BEFORE.json", "COMPILER_AFTER.json")}
++    need(manifest["files"] == expected and
++         manifest["metadata_bytes_before_manifest"] == manifest["output_bytes_before_manifest"] == 178714,
++         "retained_cli6_v6_complete_three_payload_manifest")
++    for side in ("before", "after"):
++        name = "COMPILER_" + side.upper() + ".json"
++        need(failed["compiler_snapshots"][side] == expected[name] == EXTERNAL[str(PROFILE)] and
++             json.loads(raw[str(CACHE_FAILURE_OUTPUT / name)]) == profile,
++             "retained_cli6_v6_compiler_full_bytes")
++    first, last = failed["cache_snapshots"]
++    need(first["complete"] is False and first["bytes"] == 266708 and len(first["files"]) == 3 and
++         all(row["pin"] == cache_manifest["files"][rel] for rel, row in first["files"].items()) and
++         last == {"complete": False, "files": {}, "bytes": 0},
++         "retained_cli6_v6_partial_cache_not_completed")
++    short = failed["short_tmp"]
++    need(short["created"] is True and short["path"] == str(RETAINED_SHORT_TMP) and
++         short["identity"] == list(disk.RETAINED_CLI6_SHORT_IDENTITY) and
++         len(short["observations"]) == 2 and
++         [r["label"] for r in short["observations"]] == ["created_empty", "final_empty"] and
++         all(r["complete"] is True and r["first_error"] is None and not r["remaining_entries"]
++             and r["metadata_before"] == r["metadata_after"] for r in short["observations"]),
++         "retained_cli6_v6_created_empty_short_root")

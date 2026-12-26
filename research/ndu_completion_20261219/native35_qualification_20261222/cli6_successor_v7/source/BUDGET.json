@@ -166,3 +166,87 @@
       "strict_scan_allows_socket": false,
       "metadata_records_saved": true,
       "metadata_or_external_writer_upper_bound_proved": false
+    }
+  },
+  "disk": {
+    "roots_before": 22,
+    "roots_after": 23,
+    "active_roots_before": 3,
+    "active_roots_after": 3,
+    "active_limit_L_bytes": 12884901888,
+    "aggregate_limit_bytes": 21474836480,
+    "minimum_free_reserve_bytes": 2147483648,
+    "admission": "Fresh full strict sample includes the same prior roots, old empty short v1 retained, and new empty short v2 active: 1 old-assets +19 retained +3 active=23. Active A and F >= (12GiB-A)+2GiB rule are unchanged.",
+    "cheap_free_interval_ns": 1000000000,
+    "full_scan_interval_ns": 10000000000,
+    "full_scan_attempt_cap": 600,
+    "free_sample_cap": 4096,
+    "hard_realtime_latency_guarantee": false,
+    "exclusive_free_reservation": false,
+    "retained_roots_before": 18,
+    "retained_roots_after": 19,
+    "old_assets_roots": 1,
+    "retained_old_short": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+      "original_identity": [
+        66306,
+        47633450,
+        16832,
+        1000,
+        1000
+      ],
+      "entries": 0,
+      "regular_bytes": 0,
+      "directories": 1,
+      "strict": true,
+      "metadata_epoch": "fresh first strict scan, then exact same within this run",
+      "per_full_scan_extra_directory": true
+    }
+  },
+  "output": {
+    "normal_command_files": 40,
+    "compiler_snapshots": 2,
+    "result": 1,
+    "manifest": 1,
+    "normal_total_regular_files": 44,
+    "command_files_per_owner": [
+      "argv.json",
+      "stdin.bin",
+      "stdout.bin",
+      "stderr.bin",
+      "receipt.json"
+    ],
+    "cap_regular_files": 256,
+    "cap_payload_bytes": 1073741824,
+    "cap_json_metadata_bytes": 8388608,
+    "short_tmp_in_output_inventory": false,
+    "short_tmp_separately_counted_and_must_be_empty": true,
+    "additional_failure": "Original FINALIZATION_FAILED.json best-effort path retained under the same aggregate metadata/write caps. It does not overwrite RESULT or clear previous files."
+  },
+  "accounting_scope": "8GiB/200000 reads and 1GiB writes are original Python byte_inputs/metadata bounds; they are not all child filesystem IO or physical MAC. File payload limits and disk/Owner limits remain separate.",
+  "prior_failed_CLI_observation": {
+    "python_read_bytes": 5216977050,
+    "python_read_calls": 59130,
+    "scope": "One actual failed v5 run. This is evidence, not an upper bound for six successful AppServer tests.",
+    "wall_ns_before_result": 25933416391
+  },
+  "source_only_qualification": {
+    "H": 0,
+    "Cargo": 0,
+    "models": 0,
+    "tests_executed": 0,
+    "host_writes": 0,
+    "ref_writes": 0
+  },
+  "completion_guaranteed": false,
+  "actual_successor": null,
+  "prior_failed_cli6_v6_observation": {
+    "read_bytes": 2583013911,
+    "read_calls": 2992,
+    "scope": "Saved OUTPUT_MANIFEST.IO_before_manifest; one failed admission, not an upper bound for a successful CLI7.",
+    "Owner": 0,
+    "Cargo": 0,
+    "tests": 0
+  },
+  "cache_repair_and_inventory_work": "Separate Root-authorized requests, not executed by this runner and not claimed free; their original evidence is fully read twice here."
+}
