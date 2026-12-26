@@ -1201,3 +1201,14 @@ mod remote_memory_tests;
 mod replay_physical_tests;
 #[path = "native_turn_replay_tests.rs"]
 mod replay_tests;
+
+#[path = "native_lexical_input_tests.rs"]
+mod lexical_input_tests;
+#[path = "native_plain_replay_tests.rs"]
+mod plain_replay_tests;
+#[path = "native_cell_sample_tests.rs"]
+mod cell_sample_tests;
+#[path = "native_passive_source_tests.rs"]
+mod passive_source_tests;
+#[path = "native_original_material_tests.rs"]
+mod original_material_tests;
