@@ -1,0 +1,254 @@
+{
+  "schema": "hepta.q52-native.static-source-record.v1",
+  "scope": "metadata/word-table/source/diff inspection only; no candidate, Python checker, Rust compiler or harness execution",
+  "checks": [
+    {
+      "name": "18 materialization files /17 frozen payloads",
+      "checked": true
+    },
+    {
+      "name": "8 Python sources compile-only declared",
+      "checked": true
+    },
+    {
+      "name": "all map pins join final freeze",
+      "checked": true
+    },
+    {
+      "name": "AUTH false and actuals null",
+      "checked": true
+    },
+    {
+      "name": "exact request final freeze binding",
+      "checked": true
+    },
+    {
+      "name": "request resource caps join AUTH",
+      "checked": true
+    },
+    {
+      "name": "two explicit commands only",
+      "checked": true
+    },
+    {
+      "name": "one native core call site",
+      "checked": true
+    },
+    {
+      "name": "24 fixed native table entries",
+      "checked": true
+    },
+    {
+      "name": "wire-only cases excluded native table",
+      "checked": true
+    },
+    {
+      "name": "original26/275 result is not recomputed",
+      "checked": true
+    },
+    {
+      "name": "original candidate status mapping",
+      "checked": true
+    },
+    {
+      "name": "19 complete typed /5 typed rejects",
+      "checked": true
+    },
+    {
+      "name": "C11 active-set boundary preserved",
+      "checked": true
+    },
+    {
+      "name": "C26 first native visit rejection mapping",
+      "checked": true
+    },
+    {
+      "name": "normal output list16 /MFmembers15",
+      "checked": true
+    },
+    {
+      "name": "compiler profile original raw unchanged",
+      "checked": true
+    },
+    {
+      "name": "original Rust bytes unchanged",
+      "checked": true
+    },
+    {
+      "name": "original Owner7 and profile implementation unchanged",
+      "checked": true
+    },
+    {
+      "name": "complete source readbacks",
+      "checked": true
+    },
+    {
+      "name": "full parent/new-file patch exact both directions",
+      "checked": true
+    },
+    {
+      "name": "finalization two-hunk delta exact",
+      "checked": true
+    }
+  ],
+  "patches": [
+    {
+      "parent": "byte_inputs.py",
+      "parent_pin": {
+        "name": "source/byte_inputs.py",
+        "blob": "b856e743fecbbd44efefabc91c91bb2e593d21df",
+        "bytes": 9423,
+        "sha256": "3debf6972beace72e0cdb663067ab259c01b40addefb86e2d4c871a24ef53a03"
+      },
+      "name": "byte_inputs.py",
+      "blob": "9584e798c5291d6568656c158c4713c5f74c9f16",
+      "bytes": 9459,
+      "sha256": "7a156ac1477024e0336016e5c8e9595d9740b6fbc28a3ab4a16ed5339045871a",
+      "hunks": 3,
+      "additions": 5,
+      "deletions": 5,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": "worker_checks.py",
+      "parent_pin": {
+        "name": "source/worker_checks.py",
+        "blob": "b0e94e140fd023632d6ade1e73d9dd7a0a57b812",
+        "bytes": 15924,
+        "sha256": "d3f4b0e2efc8d9e42272e89673a18fe7e7d3e3cca66b702354afdc0f5fc79967"
+      },
+      "name": "worker_checks.py",
+      "blob": "2b0f8e47959d103a447870617065c793a73535dc",
+      "bytes": 15923,
+      "sha256": "ff3833f4d0a8a3ea1f814ff42ead796e0fb0f27f34fdb078b19af2a295d19701",
+      "hunks": 2,
+      "additions": 2,
+      "deletions": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": "minilm_disk.py",
+      "parent_pin": {
+        "name": "source/minilm_disk.py",
+        "blob": "eadbc8ad6eaa5ba3d42ba6cbd81c6af8d003363c",
+        "bytes": 11455,
+        "sha256": "79294d3a60c2118b8f5a2c99b9d28424cb6d46bf482ffdea90804289cc26dac0"
+      },
+      "name": "q52_disk.py",
+      "blob": "81bdf0894354ca47aa20298ebd2c149420294996",
+      "bytes": 8441,
+      "sha256": "88674afe517f13f6979f6203a0d64fdb63f3efb5bfad9b9eccc143efc7664b8d",
+      "hunks": 9,
+      "additions": 19,
+      "deletions": 63,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": "minilm_start.py",
+      "parent_pin": {
+        "name": "source/minilm_start.py",
+        "blob": "6e766782b873179db365ec00781660e709826a0d",
+        "bytes": 3182,
+        "sha256": "cf4d8606a42698908a009e7429219ff544a4feb1da16989a7a224cb42dcd2feb"
+      },
+      "name": "q52_start.py",
+      "blob": "f9087c563c47e6400a37a4d5bb87e627ac584ef0",
+      "bytes": 3635,
+      "sha256": "cdf2946098d95c7ef6778b4a777ff400301262eb9beadabf0b00c5c6419457cb",
+      "hunks": 2,
+      "additions": 27,
+      "deletions": 16,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": null,
+      "parent_pin": null,
+      "name": "native_cases.rs",
+      "blob": "efe491466f67e3a94e58fb703811c42258e250f7",
+      "bytes": 9844,
+      "sha256": "f2ffc402465cc033c47b7463dfb8e6ac254bfbc0f3bebdc829163d3636ce82b2",
+      "hunks": 1,
+      "additions": 28,
+      "deletions": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": null,
+      "parent_pin": null,
+      "name": "q52_harness.rs",
+      "blob": "accb8a6501f1f27bfcc9f1ace3ad66ae7acfa1b8",
+      "bytes": 6565,
+      "sha256": "07768ee817e3741a522051cb209aeda5b5a5439f23aa068aeaf0068ac258fe34",
+      "hunks": 1,
+      "additions": 124,
+      "deletions": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": null,
+      "parent_pin": null,
+      "name": "q52_checks.py",
+      "blob": "f22fe658b74f8da0413e301fff89d18f37f63442",
+      "bytes": 13663,
+      "sha256": "f6074263d87fae64377a646cfeed689c467ac94a996fe930af559bb9b94e071b",
+      "hunks": 1,
+      "additions": 239,
+      "deletions": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "parent": null,
+      "parent_pin": null,
+      "name": "run_q52_native.py",
+      "blob": "7c0d0f2a982134c3d3b4dd677c88c6a6b71466f4",
+      "bytes": 16192,
+      "sha256": "63630dffed8af4b8ea120d7d32766bf3b3b81b940c8264b8400480e3fbf506d3",
+      "hunks": 1,
+      "additions": 311,
+      "deletions": 0,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "finalization": {
+    "hunks": 2,
+    "additions": 3,
+    "deletions": 1,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "manual_semantic_review": [
+    "Rust input admissibility and 18-limb prefix exposure",
+    "C26 limb budget failure preserves shifts1 and four None decoded fields",
+    "harness flush-before-call plus complete return accounting and panic prefix",
+    "saved-result comparison does not call either old projection or oracle",
+    "Owner success requires all original wait/ECHILD/group/EOF and receipt equality gates",
+    "current compiler/profile exact raw integer comparison",
+    "create-only ELF copy and source/runtime/artifact first-last checks",
+    "late output failure requires original H/terminal+full manifest, not early RESULT alone"
+  ],
+  "syntax": {
+    "new_Python": "manually read; exact compile-only is planned before materialization and import, not performed here",
+    "new_Rust": "manually read; rustc has not been called"
+  },
+  "execution": {
+    "H": 0,
+    "host_commands": 0,
+    "rustc": 0,
+    "Cargo": 0,
+    "Python_candidate": 0,
+    "JS_candidate": 0,
+    "old_oracle": 0,
+    "models": 0,
+    "training": 0,
+    "ordinary_ref_writes": 0
+  },
+  "qualified": null
+}
