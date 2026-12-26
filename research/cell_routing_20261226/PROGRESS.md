@@ -223,3 +223,19 @@ python3 -B main18.py "$HEPTA_d4f35325" | cmp - main18_results.json
 ~~~sh
 node main19.mjs "$HEPTA_01bc80c8" | cmp - main19_results.json
 ~~~
+
+## 16:22 UTC 旧 48 个环境的目标复算
+
+[Hepta 主线](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/01bc80c8ef7d4fb28a38fddcfe5f33ec4b907d6e...26eb2d635916be55600fdd1c47cc4d07d24e2805)新增两次提交、46 个文件、463,744 字节，累计 20,586 个文件。Chain 主线仍为 660e56dd。逐项核对 [Git 对象](main_files20.json)。[程序](main20.py)比对物理状态审计、执行回执与独立概率分布审计，复算 8 组目标值与价格条件。[精确分数](main20_results.json)保留原始精度。没有重新运行原 Actor、私有模型或生成新世界。
+
+- P641 注册事务准备版本包含 13 个源绑定和一个 HIA 内核，全部相符。其来源清单登记零次资格执行。[另一研究分支](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/10bfbef986e16d227553178469e5506ec6406fa7)报告两份真实登记 E6 的原生正逆补丁与回滚。两组证据的范围有别，不能推导出生产权限和质量改善。
+- 旧 32 个训练与 16 个选型世界共 24,760 个物理状态和 74,280 项偏移比较。沿用原训练阈值的偏移程序改变了训练域 2,434 项物理决定，原策略正访问量上有 19 项变化。选型域改变 1,524 项物理决定，但两策略正访问量上的变化均为零。按原目标，训练 J 增加约 0.00375968，选型恰好不变。没有新增拟合和权重修改。
+- 设收益为均值减 λ 倍损失 CVaR 再减 c 倍调用次数。固定 λ=1/4，原训练阈值程序在训练域的调用费盈亏点约 0.1163522，η=1 约 0.0029757，η=0 即使免费也低于原模型。选型域 η=0 即使免费仍低 0.0861283，另两项与原模型持平。三项调用数都不低于原值。因此固定 λ=1/4 后，对每个 c≥0，这三种指定程序都不能严格改善选型目标。若另改风险偏好，固定 c=1/100，选型域 η=0 须 λ 大于约 0.4429156 才能严格改善。调整目标不算在原指标上成功。
+- 对事前固定、与世界无关的抽签组合，上述不可严格改善结论仍成立。损失 CVaR 是一族关于分布的仿射函数的逐点下确界，因而对分布凹。混合策略的 J 不超过成员 J 的加权平均。观察任务后再选不同政策不在这个论证内。
+- [相邻 HIA 工作](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/66032b1404f720fb0d959890394ae2cf75b68a3f)报告两机 39,095 次精确终端比较，批处理仍慢于主机整数参考。[机票协作](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d697289a67558a90196fe3e6064bbe2715251b1e)在交换角色后收益转负。[Chain 相邻复查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/cec8bd5db5d8138f245823c134f3b298605e62a2)覆盖 434 个头，扣除旧来源后可匹配证据仍为 31/60，未获得新增信用。以上为分支报告，不计为本项的独立重复。
+
+[16:04 UTC 六条 PR 的提交与检查](checks20.json)按检查和工作流分开。Hepta #8811、#8795 分别有 5、4 项失败，#8806、#8809 分别 9、87 项排队。Chain #1107 有 33 项失败，#1118 有一项 CodeQL 失败、150 项排队。待执行、取消、跳过、不同基线均不能计作通过。没有改动这些 PR 的来源分支。
+
+~~~sh
+python3 -B main20.py "$HEPTA_26eb2d63" | cmp - main20_results.json
+~~~

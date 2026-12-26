@@ -31,3 +31,5 @@
 node redo.mjs "$SGD" | cmp - redo_first.json
 node redo.mjs "$SGD" 1 | cmp - redo_all.json
 ~~~
+
+完整单故障枚举在独立 JavaScript 执行环境和 Node.js 24.24.0 中分别跑完，包含全部 1,924 个位置与方向的输出也逐字节相等。较大的原生训练另见[实际进程与帧记录](NATIVE_RETRY.md)。
