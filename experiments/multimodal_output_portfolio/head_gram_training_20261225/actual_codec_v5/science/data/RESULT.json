@@ -1,0 +1,2460 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "artifact_equal": true,
+          "budget": {
+            "actual_physical_bytes_observed": 540,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 540,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 2,
+                "logical_bytes_admitted": 158,
+                "logical_bytes_completed": 158,
+                "logical_bytes_generated": 158,
+                "physical_bytes_generated": 540,
+                "physical_bytes_reserved": 540,
+                "physical_bytes_verified": 540,
+                "records": 1,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 540
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 2,
+              "encode_attempts": 2,
+              "frames_encoded": 2,
+              "fsync_calls": 3,
+              "logical_bytes_admitted": 158,
+              "logical_bytes_completed": 158,
+              "logical_bytes_generated": 158,
+              "physical_bytes_generated": 540,
+              "physical_bytes_reserved": 540,
+              "physical_bytes_verified": 540,
+              "pread_calls": 2,
+              "records_attempted": 2,
+              "records_completed": 2,
+              "write_bytes_returned": 540,
+              "write_calls": 2
+            },
+            "first_failure": null,
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": true,
+              "frame_encoded": true,
+              "frame_sha256": "79f08fce89e6aed136ff43672fea36b4ca140e19902e6da3b1b2db915580f41f",
+              "fsync_returned": true,
+              "global_sequence": 1,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 1,
+                "kind": "artifact",
+                "name": "A.json",
+                "record_index": 1
+              },
+              "physical_bytes": 264,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": true,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": true,
+              "write_complete": true
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": false,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "event_equal": true,
+          "restored": {
+            "channels": [
+              {
+                "actual_file_bytes": 540,
+                "channel": "request",
+                "complete": true,
+                "error": null,
+                "last_global_sequence": 1,
+                "logical_bytes": 158,
+                "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/roundtrip_events_artifacts/qp/request/records.hqf",
+                "verified_events": 1,
+                "verified_frames": 2,
+                "verified_physical_bytes": 540
+              }
+            ],
+            "complete": true,
+            "global_sequence_contiguous": true,
+            "logical_bytes": 158,
+            "reconstruction_complete": true,
+            "restore_errors": [],
+            "scope": "stored prefix only, not an execution-success claim",
+            "verified_frames": 2,
+            "verified_physical_bytes": 540
+          }
+        }
+      },
+      "case": "roundtrip_events_artifacts",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 13062,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 13062,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 2,
+                "logical_bytes_admitted": 2160000,
+                "logical_bytes_completed": 2160000,
+                "logical_bytes_generated": 2160000,
+                "physical_bytes_generated": 13062,
+                "physical_bytes_reserved": 13062,
+                "physical_bytes_verified": 13062,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 13062
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 2,
+              "encode_attempts": 2,
+              "frames_encoded": 2,
+              "fsync_calls": 3,
+              "logical_bytes_admitted": 2160000,
+              "logical_bytes_completed": 2160000,
+              "logical_bytes_generated": 2160000,
+              "physical_bytes_generated": 13062,
+              "physical_bytes_reserved": 13062,
+              "physical_bytes_verified": 13062,
+              "pread_calls": 2,
+              "records_attempted": 2,
+              "records_completed": 2,
+              "write_bytes_returned": 13062,
+              "write_calls": 2
+            },
+            "first_failure": null,
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": true,
+              "frame_encoded": true,
+              "frame_sha256": "cd40dd8faceb76a18db6f1f250cfa0d020b71fbdfda6b81af8ce58ccfd6212d4",
+              "fsync_returned": true,
+              "global_sequence": 1,
+              "logical_admitted": true,
+              "logical_bytes": 1080000,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "B.json",
+                "record_index": 1
+              },
+              "physical_bytes": 6531,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": true,
+              "raw_sha256": "99a0f6f71551679829d54741ce1d739093c6baef00f8d94f8a9b9f5041695cd4",
+              "readback_equal": true,
+              "write_complete": true
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": false,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "first_codec": 1,
+          "second_codec": 1,
+          "second_equal": true,
+          "second_sequence": 1
+        }
+      },
+      "case": "independent_repeated_records",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "equal": true,
+          "info": {
+            "codec": 0,
+            "logical_bytes": 1,
+            "payload_bytes": 1,
+            "physical_bytes": 197,
+            "raw_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          }
+        }
+      },
+      "case": "raw_fallback",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 798,
+            "channels": {
+              "request_a": {
+                "actual_file_bytes_observed": 532,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request_a",
+                "frames": 2,
+                "logical_bytes_admitted": 146,
+                "logical_bytes_completed": 146,
+                "logical_bytes_generated": 146,
+                "physical_bytes_generated": 532,
+                "physical_bytes_reserved": 532,
+                "physical_bytes_verified": 532,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 532
+              },
+              "request_b": {
+                "actual_file_bytes_observed": 266,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request_b",
+                "frames": 1,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 73,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 266,
+                "physical_bytes_reserved": 266,
+                "physical_bytes_verified": 266,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 266
+              }
+            },
+            "counts": {
+              "close_calls": 2,
+              "codec_roundtrip_checks": 3,
+              "encode_attempts": 3,
+              "frames_encoded": 3,
+              "fsync_calls": 5,
+              "logical_bytes_admitted": 219,
+              "logical_bytes_completed": 219,
+              "logical_bytes_generated": 219,
+              "physical_bytes_generated": 798,
+              "physical_bytes_reserved": 798,
+              "physical_bytes_verified": 798,
+              "pread_calls": 3,
+              "records_attempted": 3,
+              "records_completed": 3,
+              "write_bytes_returned": 798,
+              "write_calls": 3
+            },
+            "first_failure": null,
+            "last_attempt": {
+              "channel": "request_a",
+              "codec": 1,
+              "completed": true,
+              "frame_encoded": true,
+              "frame_sha256": "4859fa29f3e7c006d2ff519273325db14838d53ecf24429524383ee721a59b85",
+              "fsync_returned": true,
+              "global_sequence": 2,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request_a",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "B.json",
+                "record_index": 1
+              },
+              "physical_bytes": 266,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": true,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": true,
+              "write_complete": true
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": false,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "closures": [
+            {
+              "error": null,
+              "returned": null
+            },
+            {
+              "error": null,
+              "returned": null
+            }
+          ],
+          "observed_in_channel_scan_order": [
+            [
+              0,
+              "request_a"
+            ],
+            [
+              2,
+              "request_a"
+            ],
+            [
+              1,
+              "request_b"
+            ]
+          ],
+          "summary": {
+            "channels": [
+              {
+                "actual_file_bytes": 532,
+                "channel": "request_a",
+                "complete": true,
+                "error": null,
+                "last_global_sequence": 2,
+                "logical_bytes": 146,
+                "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/global_channel_order/qp/request_a/records.hqf",
+                "verified_events": 0,
+                "verified_frames": 2,
+                "verified_physical_bytes": 532
+              },
+              {
+                "actual_file_bytes": 266,
+                "channel": "request_b",
+                "complete": true,
+                "error": null,
+                "last_global_sequence": 1,
+                "logical_bytes": 73,
+                "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/global_channel_order/qp/request_b/records.hqf",
+                "verified_events": 0,
+                "verified_frames": 1,
+                "verified_physical_bytes": 266
+              }
+            ],
+            "complete": true,
+            "global_sequence_contiguous": true,
+            "logical_bytes": 219,
+            "scope": "stored prefix only, not an execution-success claim",
+            "verified_frames": 3,
+            "verified_physical_bytes": 798
+          }
+        }
+      },
+      "case": "global_channel_order",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "complete_reference_info": {
+            "codec": 1,
+            "logical_bytes": 73,
+            "payload_bytes": 68,
+            "physical_bytes": 264,
+            "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9"
+          },
+          "scan": {
+            "actual_file_bytes": 17,
+            "channel": "request",
+            "complete": false,
+            "error": {
+              "message": "The stored tail ends before its declared frame length",
+              "type": "IncompleteFrame"
+            },
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/truncated_header/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          },
+          "stored_bad_bytes": 17
+        }
+      },
+      "case": "truncated_header",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "complete_reference_info": {
+            "codec": 1,
+            "logical_bytes": 73,
+            "payload_bytes": 68,
+            "physical_bytes": 264,
+            "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9"
+          },
+          "scan": {
+            "actual_file_bytes": 263,
+            "channel": "request",
+            "complete": false,
+            "error": {
+              "message": "The stored tail ends before its declared frame length",
+              "type": "IncompleteFrame"
+            },
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/truncated_payload/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          },
+          "stored_bad_bytes": 263
+        }
+      },
+      "case": "truncated_payload",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "complete_reference_info": {
+            "codec": 1,
+            "logical_bytes": 73,
+            "payload_bytes": 68,
+            "physical_bytes": 264,
+            "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9"
+          },
+          "scan": {
+            "actual_file_bytes": 264,
+            "channel": "request",
+            "complete": false,
+            "error": {
+              "message": "Invalid independent zlib stream",
+              "type": "FrameError"
+            },
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/corrupted_payload/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          },
+          "stored_bad_bytes": 264
+        }
+      },
+      "case": "corrupted_payload",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "actual": {
+            "error": {
+              "message": "Invalid bounded frame declaration",
+              "type": "FrameError"
+            },
+            "returned": null
+          },
+          "available_bytes": 104,
+          "read_requests": [
+            104
+          ]
+        }
+      },
+      "case": "oversized_declaration",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "actual": {
+            "error": {
+              "message": "Compressed stream exceeds/does not equal its declared record",
+              "type": "FrameError"
+            },
+            "returned": null
+          },
+          "bounded_api_max_length": 4599,
+          "declared_raw_limit": 4598,
+          "true_raw_bytes": 1048576
+        }
+      },
+      "case": "bounded_decompression",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 0,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 0,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 0,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 0,
+                "physical_bytes_reserved": 0,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 0
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 0,
+              "encode_attempts": 0,
+              "frames_encoded": 0,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 0,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 0,
+              "physical_bytes_reserved": 0,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 0,
+              "write_calls": 0
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "New logical/raw/frame-count cap; no sampling or refund",
+              "stage": "raw_admission",
+              "type": "StorageLimited"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "stage": "raw_admission",
+                "type": "StorageLimited"
+              },
+              "failed_stage": "raw_admission",
+              "frame_encoded": false,
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": false,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 72,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "type": "StorageLimited"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 0,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/logical_role_refusal/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "logical_role_refusal",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 0,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 0,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 0,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 0,
+                "physical_bytes_reserved": 0,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 0
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 0,
+              "encode_attempts": 0,
+              "frames_encoded": 0,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 0,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 0,
+              "physical_bytes_reserved": 0,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 0,
+              "write_calls": 0
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "New logical/raw/frame-count cap; no sampling or refund",
+              "stage": "raw_admission",
+              "type": "StorageLimited"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "stage": "raw_admission",
+                "type": "StorageLimited"
+              },
+              "failed_stage": "raw_admission",
+              "frame_encoded": false,
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": false,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 72,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "type": "StorageLimited"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 0,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/logical_channel_refusal/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "logical_channel_refusal",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 0,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 0,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 265,
+                "physical_bytes_reserved": 0,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 0
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 73,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 265,
+              "physical_bytes_reserved": 0,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 0,
+              "write_calls": 0
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "Unchanged physical role/request cap; no partial admission",
+              "stage": "physical_admission",
+              "type": "StorageLimited"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "Unchanged physical role/request cap; no partial admission",
+                "stage": "physical_admission",
+                "type": "StorageLimited"
+              },
+              "failed_stage": "physical_admission",
+              "frame_encoded": true,
+              "frame_sha256": "70bd1f9f124e4f56afbce73f87fe790f5122b982395056f8073fdc7ed1a23f57",
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_bytes": 265,
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 1,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "Unchanged physical role/request cap; no partial admission",
+                "type": "StorageLimited"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 0,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/physical_role_refusal/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "physical_role_refusal",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 0,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 0,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 265,
+                "physical_bytes_reserved": 0,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 0
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 73,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 265,
+              "physical_bytes_reserved": 0,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 0,
+              "write_calls": 0
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "Unchanged physical role/request cap; no partial admission",
+              "stage": "physical_admission",
+              "type": "StorageLimited"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "Unchanged physical role/request cap; no partial admission",
+                "stage": "physical_admission",
+                "type": "StorageLimited"
+              },
+              "failed_stage": "physical_admission",
+              "frame_encoded": true,
+              "frame_sha256": "70bd1f9f124e4f56afbce73f87fe790f5122b982395056f8073fdc7ed1a23f57",
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_bytes": 265,
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 1,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "Unchanged physical role/request cap; no partial admission",
+                "type": "StorageLimited"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 0,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/physical_channel_refusal/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "physical_channel_refusal",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 265,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 265,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 1,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 73,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 265,
+                "physical_bytes_reserved": 265,
+                "physical_bytes_verified": 265,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 265
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 2,
+              "logical_bytes_admitted": 73,
+              "logical_bytes_completed": 73,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 265,
+              "physical_bytes_reserved": 265,
+              "physical_bytes_verified": 265,
+              "pread_calls": 1,
+              "records_attempted": 1,
+              "records_completed": 1,
+              "write_bytes_returned": 265,
+              "write_calls": 16
+            },
+            "first_failure": null,
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": true,
+              "frame_encoded": true,
+              "frame_sha256": "70bd1f9f124e4f56afbce73f87fe790f5122b982395056f8073fdc7ed1a23f57",
+              "fsync_returned": true,
+              "global_sequence": 0,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_bytes": 265,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": true,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": true,
+              "write_complete": true
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": false,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "fault_calls": {
+            "close_calls": 1,
+            "fsync_calls": 2,
+            "write_calls": 16
+          },
+          "operations": [
+            {
+              "error": null,
+              "returned": {
+                "codec": 1,
+                "logical_bytes": 73,
+                "payload_bytes": 68,
+                "physical_bytes": 265,
+                "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9"
+              }
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 265,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": 0,
+            "logical_bytes": 73,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/partial_write_completion/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 1,
+            "verified_physical_bytes": 265
+          }
+        }
+      },
+      "case": "partial_write_completion",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 17,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 17,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 265,
+                "physical_bytes_reserved": 265,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 17
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 73,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 265,
+              "physical_bytes_reserved": 265,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 17,
+              "write_calls": 2
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "Zero/None/invalid progress on a frame write",
+              "stage": "write",
+              "type": "OSError"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "Zero/None/invalid progress on a frame write",
+                "stage": "write",
+                "type": "OSError"
+              },
+              "failed_stage": "write",
+              "frame_encoded": true,
+              "frame_sha256": "70bd1f9f124e4f56afbce73f87fe790f5122b982395056f8073fdc7ed1a23f57",
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_bytes": 265,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "fault_calls": {
+            "close_calls": 1,
+            "fsync_calls": 1,
+            "write_calls": 2
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "Zero/None/invalid progress on a frame write",
+                "type": "OSError"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 17,
+            "channel": "request",
+            "complete": false,
+            "error": {
+              "message": "The stored tail ends before its declared frame length",
+              "type": "IncompleteFrame"
+            },
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/zero_write_tail/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "zero_write_tail",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 17,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 17,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 265,
+                "physical_bytes_reserved": 265,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 17
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 73,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 265,
+              "physical_bytes_reserved": 265,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 17,
+              "write_calls": 2
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "fixed raised-write fixture after 17 physical bytes",
+              "stage": "write",
+              "type": "OSError"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "codec": 1,
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "fixed raised-write fixture after 17 physical bytes",
+                "stage": "write",
+                "type": "OSError"
+              },
+              "failed_stage": "write",
+              "frame_encoded": true,
+              "frame_sha256": "70bd1f9f124e4f56afbce73f87fe790f5122b982395056f8073fdc7ed1a23f57",
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": true,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_bytes": 265,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "fault_calls": {
+            "close_calls": 1,
+            "fsync_calls": 1,
+            "write_calls": 2
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "fixed raised-write fixture after 17 physical bytes",
+                "type": "OSError"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 17,
+            "channel": "request",
+            "complete": false,
+            "error": {
+              "message": "The stored tail ends before its declared frame length",
+              "type": "IncompleteFrame"
+            },
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/raised_write_tail/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "raised_write_tail",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "faults": {
+            "request": {
+              "close_calls": 1,
+              "fsync_calls": 2,
+              "write_calls": 1
+            },
+            "role_events": {
+              "close_calls": 1,
+              "fsync_calls": 2,
+              "write_calls": 1
+            }
+          },
+          "final": {
+            "active_column": null,
+            "active_head": null,
+            "actual_qp_log_bytes_attempted": 526,
+            "actual_qp_log_bytes_attempted_unit": "logical generated bytes; not physical storage",
+            "all_producer_and_consumer_calls_share_one_Work": true,
+            "close_errors": [
+              {
+                "directory": "request",
+                "message": "[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]",
+                "stage": "request_close",
+                "type": "FrameCloseError"
+              },
+              {
+                "directory": "request",
+                "message": "No append after finalization or a failed frame attempt",
+                "stage": "request_close_failure_retention",
+                "type": "StorageLimited"
+              },
+              {
+                "directory": "role_events",
+                "message": "[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]",
+                "stage": "role_close",
+                "type": "FrameCloseError"
+              }
+            ],
+            "completed_head_consumers": 0,
+            "completed_head_solves": 0,
+            "last_work_refusal_attempt": null,
+            "log_cap": 268435456,
+            "log_cap_unit": "reserved physical frame bytes",
+            "logical_log_cap": 1073741824,
+            "qp_frame_storage": {
+              "actual_physical_bytes_observed": 704,
+              "channels": {
+                "request": {
+                  "actual_file_bytes_observed": 446,
+                  "close_attempted": true,
+                  "close_errors": [
+                    {
+                      "message": "fixed close fsync fixture",
+                      "stage": "fsync",
+                      "type": "OSError"
+                    },
+                    {
+                      "message": "fixed close return fixture",
+                      "stage": "close",
+                      "type": "OSError"
+                    }
+                  ],
+                  "close_succeeded": false,
+                  "directory": "request",
+                  "frames": 1,
+                  "logical_bytes_admitted": 472,
+                  "logical_bytes_completed": 472,
+                  "logical_bytes_generated": 472,
+                  "physical_bytes_generated": 446,
+                  "physical_bytes_reserved": 446,
+                  "physical_bytes_verified": 446,
+                  "records": 1,
+                  "size_observation_error": null,
+                  "size_observation_errors": [],
+                  "write_bytes_returned": 446
+                },
+                "role_events": {
+                  "actual_file_bytes_observed": 258,
+                  "close_attempted": true,
+                  "close_errors": [
+                    {
+                      "message": "fixed close fsync fixture",
+                      "stage": "fsync",
+                      "type": "OSError"
+                    },
+                    {
+                      "message": "fixed close return fixture",
+                      "stage": "close",
+                      "type": "OSError"
+                    }
+                  ],
+                  "close_succeeded": false,
+                  "directory": "role_events",
+                  "frames": 1,
+                  "logical_bytes_admitted": 54,
+                  "logical_bytes_completed": 54,
+                  "logical_bytes_generated": 54,
+                  "physical_bytes_generated": 258,
+                  "physical_bytes_reserved": 258,
+                  "physical_bytes_verified": 258,
+                  "records": 1,
+                  "size_observation_error": null,
+                  "size_observation_errors": [],
+                  "write_bytes_returned": 258
+                }
+              },
+              "counts": {
+                "close_calls": 2,
+                "codec_roundtrip_checks": 2,
+                "encode_attempts": 2,
+                "frames_encoded": 2,
+                "fsync_calls": 4,
+                "logical_bytes_admitted": 526,
+                "logical_bytes_completed": 526,
+                "logical_bytes_generated": 526,
+                "physical_bytes_generated": 704,
+                "physical_bytes_reserved": 704,
+                "physical_bytes_verified": 704,
+                "pread_calls": 2,
+                "records_attempted": 2,
+                "records_completed": 2,
+                "write_bytes_returned": 704,
+                "write_calls": 2
+              },
+              "first_failure": {
+                "channel": "request",
+                "message": "[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]",
+                "stage": "close",
+                "type": "FrameCloseError"
+              },
+              "last_attempt": {
+                "channel": "request",
+                "codec": 1,
+                "completed": true,
+                "error": {
+                  "channel": "role_events",
+                  "message": "[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]",
+                  "stage": "close",
+                  "type": "FrameCloseError"
+                },
+                "failed_stage": "close",
+                "frame_encoded": true,
+                "frame_sha256": "1990a0464629baa8cf5e9a853774186b460f32104cecd00dc93fab40e8818398",
+                "fsync_returned": true,
+                "global_sequence": 1,
+                "logical_admitted": true,
+                "logical_bytes": 472,
+                "metadata": {
+                  "channel": "request",
+                  "event_sequence": 0,
+                  "kind": "event",
+                  "name": "journal.jsonl",
+                  "record_index": 0
+                },
+                "physical_bytes": 446,
+                "physical_reserved": true,
+                "raw_bytes_durably_verified": true,
+                "raw_sha256": "1ffb494452124ea00fdfbbda15556c4a72871bd57f411be5a3f9ea894437af45",
+                "readback_equal": true,
+                "write_complete": true
+              },
+              "limits": {
+                "frames": 1048576,
+                "logical_channel": 67108864,
+                "logical_role": 1073741824,
+                "physical_channel": 67108864,
+                "physical_role": 268435456,
+                "raw_record": 67108864
+              },
+              "logical_generated_is_not_a_durable_bytes_claim": true,
+              "poisoned": true,
+              "reserved_physical_bytes_are_never_refunded": true
+            },
+            "request_logs": [
+              {
+                "actual_file_bytes_observed": 446,
+                "bytes": 472,
+                "bytes_unit": "logical completed original bytes",
+                "close_attempted": true,
+                "close_errors": [
+                  {
+                    "message": "fixed close fsync fixture",
+                    "stage": "fsync",
+                    "type": "OSError"
+                  },
+                  {
+                    "message": "fixed close return fixture",
+                    "stage": "close",
+                    "type": "OSError"
+                  }
+                ],
+                "close_succeeded": false,
+                "directory": "request",
+                "frames": 1,
+                "logical_bytes_admitted": 472,
+                "logical_bytes_completed": 472,
+                "logical_bytes_generated": 472,
+                "physical_bytes_generated": 446,
+                "physical_bytes_reserved": 446,
+                "physical_bytes_verified": 446,
+                "records": 1,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 446
+              }
+            ],
+            "role_log": {
+              "bytes": 54,
+              "bytes_unit": "logical completed original bytes",
+              "close_attempted": true,
+              "close_succeeded": false,
+              "directory": "role_events",
+              "physical_bytes": 258,
+              "records": 1
+            },
+            "storage_integrity_success": false,
+            "work_counts": {
+              "arithmetic_attempts": 0,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 0,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+          },
+          "request_close": {
+            "error": {
+              "message": "[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]",
+              "type": "FrameCloseError"
+            },
+            "returned": null
+          },
+          "role_close": {
+            "error": {
+              "message": "[{\"directory\": \"request\", \"message\": \"[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]\", \"stage\": \"request_close\", \"type\": \"FrameCloseError\"}, {\"directory\": \"request\", \"message\": \"No append after finalization or a failed frame attempt\", \"stage\": \"request_close_failure_retention\", \"type\": \"StorageLimited\"}, {\"directory\": \"role_events\", \"message\": \"[{'stage': 'fsync', 'type': 'OSError', 'message': 'fixed close fsync fixture'}, {'stage': 'close', 'type': 'OSError', 'message': 'fixed close return fixture'}]\", \"stage\": \"role_close\", \"type\": \"FrameCloseError\"}]",
+              "type": "LogFinalizationError"
+            },
+            "returned": null
+          }
+        }
+      },
+      "case": "independent_close_failures",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "decoded": [
+            {
+              "event": "work_refused",
+              "fields": {
+                "column": null,
+                "column_arithmetic": 0,
+                "counts": {
+                  "arithmetic_attempts": 1,
+                  "candidate_coordinates": 0,
+                  "candidate_trust_rows": 0,
+                  "columns_completed": 0,
+                  "columns_failed": 0,
+                  "columns_started": 0,
+                  "direction_float_conversions": 0,
+                  "dot_products": 0,
+                  "float_parses": 0,
+                  "iterations": 0,
+                  "kkt_checks": 0,
+                  "ldl_factorizations": 0,
+                  "linear_solves": 0,
+                  "max_integer_bits_seen": 0,
+                  "pivots": 0,
+                  "rank_tests": 0,
+                  "rational_checks": 0
+                },
+                "reason": "arithmetic_cap"
+              },
+              "sequence": 0
+            }
+          ],
+          "error": {
+            "message": "Exact arithmetic work cap exhausted",
+            "type": "Limited"
+          },
+          "is_original_Limited": true,
+          "result": {
+            "active_column": null,
+            "active_head": null,
+            "actual_qp_log_bytes_attempted": 512,
+            "actual_qp_log_bytes_attempted_unit": "logical generated bytes; not physical storage",
+            "all_producer_and_consumer_calls_share_one_Work": true,
+            "close_errors": [],
+            "completed_head_consumers": 0,
+            "completed_head_solves": 0,
+            "last_work_refusal_attempt": {
+              "event": "work_refused",
+              "fields": {
+                "column": null,
+                "column_arithmetic": 0,
+                "counts": {
+                  "arithmetic_attempts": 1,
+                  "candidate_coordinates": 0,
+                  "candidate_trust_rows": 0,
+                  "columns_completed": 0,
+                  "columns_failed": 0,
+                  "columns_started": 0,
+                  "direction_float_conversions": 0,
+                  "dot_products": 0,
+                  "float_parses": 0,
+                  "iterations": 0,
+                  "kkt_checks": 0,
+                  "ldl_factorizations": 0,
+                  "linear_solves": 0,
+                  "max_integer_bits_seen": 0,
+                  "pivots": 0,
+                  "rank_tests": 0,
+                  "rational_checks": 0
+                },
+                "reason": "arithmetic_cap"
+              },
+              "sequence": 0
+            },
+            "log_cap": 268435456,
+            "log_cap_unit": "reserved physical frame bytes",
+            "logical_log_cap": 1073741824,
+            "qp_frame_storage": {
+              "actual_physical_bytes_observed": 467,
+              "channels": {
+                "role_events": {
+                  "actual_file_bytes_observed": 467,
+                  "close_attempted": true,
+                  "close_errors": [],
+                  "close_succeeded": true,
+                  "directory": "role_events",
+                  "frames": 1,
+                  "logical_bytes_admitted": 512,
+                  "logical_bytes_completed": 512,
+                  "logical_bytes_generated": 512,
+                  "physical_bytes_generated": 467,
+                  "physical_bytes_reserved": 467,
+                  "physical_bytes_verified": 467,
+                  "records": 1,
+                  "size_observation_error": null,
+                  "size_observation_errors": [],
+                  "write_bytes_returned": 467
+                }
+              },
+              "counts": {
+                "close_calls": 1,
+                "codec_roundtrip_checks": 1,
+                "encode_attempts": 1,
+                "frames_encoded": 1,
+                "fsync_calls": 2,
+                "logical_bytes_admitted": 512,
+                "logical_bytes_completed": 512,
+                "logical_bytes_generated": 512,
+                "physical_bytes_generated": 467,
+                "physical_bytes_reserved": 467,
+                "physical_bytes_verified": 467,
+                "pread_calls": 1,
+                "records_attempted": 1,
+                "records_completed": 1,
+                "write_bytes_returned": 467,
+                "write_calls": 1
+              },
+              "first_failure": null,
+              "last_attempt": {
+                "channel": "role_events",
+                "codec": 1,
+                "completed": true,
+                "frame_encoded": true,
+                "frame_sha256": "35e781b6f57c30f3ed06df003950873e56f7c450ad1a5feda59b4f82431307ce",
+                "fsync_returned": true,
+                "global_sequence": 0,
+                "logical_admitted": true,
+                "logical_bytes": 512,
+                "metadata": {
+                  "channel": "role_events",
+                  "event_sequence": 0,
+                  "kind": "event",
+                  "name": "journal.jsonl",
+                  "record_index": 0
+                },
+                "physical_bytes": 467,
+                "physical_reserved": true,
+                "raw_bytes_durably_verified": true,
+                "raw_sha256": "ada99dd942b2291a58a08fcf5eddf9a1a36c753ea36e981c8abd0883285ba390",
+                "readback_equal": true,
+                "write_complete": true
+              },
+              "limits": {
+                "frames": 1048576,
+                "logical_channel": 67108864,
+                "logical_role": 1073741824,
+                "physical_channel": 67108864,
+                "physical_role": 268435456,
+                "raw_record": 67108864
+              },
+              "logical_generated_is_not_a_durable_bytes_claim": true,
+              "poisoned": false,
+              "reserved_physical_bytes_are_never_refunded": true
+            },
+            "request_logs": [],
+            "role_log": {
+              "bytes": 512,
+              "bytes_unit": "logical completed original bytes",
+              "close_attempted": true,
+              "close_succeeded": true,
+              "directory": "role_events",
+              "physical_bytes": 467,
+              "records": 1
+            },
+            "storage_integrity_success": true,
+            "work_counts": {
+              "arithmetic_attempts": 1,
+              "candidate_coordinates": 0,
+              "candidate_trust_rows": 0,
+              "columns_completed": 0,
+              "columns_failed": 0,
+              "columns_started": 0,
+              "direction_float_conversions": 0,
+              "dot_products": 0,
+              "float_parses": 0,
+              "iterations": 0,
+              "kkt_checks": 0,
+              "ldl_factorizations": 0,
+              "linear_solves": 0,
+              "max_integer_bits_seen": 0,
+              "pivots": 0,
+              "rank_tests": 0,
+              "rational_checks": 0
+            },
+            "wrapper_counts_exclude_python_model_arrays_serialization_and_unwrapped_bookkeeping": true
+          },
+          "scan": {
+            "channels": [
+              {
+                "actual_file_bytes": 467,
+                "channel": "role_events",
+                "complete": true,
+                "error": null,
+                "last_global_sequence": 0,
+                "logical_bytes": 512,
+                "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/outside_work_refusal/qp/role_events/records.hqf",
+                "verified_events": 1,
+                "verified_frames": 1,
+                "verified_physical_bytes": 467
+              }
+            ],
+            "complete": true,
+            "global_sequence_contiguous": true,
+            "logical_bytes": 512,
+            "scope": "stored prefix only, not an execution-success claim",
+            "verified_frames": 1,
+            "verified_physical_bytes": 467
+          }
+        }
+      },
+      "case": "outside_work_refusal",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 264,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 264,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 1,
+                "logical_bytes_admitted": 73,
+                "logical_bytes_completed": 73,
+                "logical_bytes_generated": 146,
+                "physical_bytes_generated": 264,
+                "physical_bytes_reserved": 264,
+                "physical_bytes_verified": 264,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 264
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 2,
+              "logical_bytes_admitted": 73,
+              "logical_bytes_completed": 73,
+              "logical_bytes_generated": 146,
+              "physical_bytes_generated": 264,
+              "physical_bytes_reserved": 264,
+              "physical_bytes_verified": 264,
+              "pread_calls": 1,
+              "records_attempted": 2,
+              "records_completed": 1,
+              "write_bytes_returned": 264,
+              "write_calls": 1
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "Logical artifact namespace already exists: A.json",
+              "stage": "record_validation",
+              "type": "FileExistsError"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "Logical artifact namespace already exists: A.json",
+                "stage": "record_validation",
+                "type": "FileExistsError"
+              },
+              "failed_stage": "record_validation",
+              "frame_encoded": false,
+              "fsync_returned": false,
+              "global_sequence": 1,
+              "logical_admitted": false,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A.json",
+                "record_index": 1
+              },
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": null,
+              "returned": {
+                "codec": 1,
+                "logical_bytes": 73,
+                "payload_bytes": 68,
+                "physical_bytes": 264,
+                "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9"
+              }
+            },
+            {
+              "error": {
+                "message": "Logical artifact namespace already exists: A.json",
+                "type": "FileExistsError"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 264,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": 0,
+            "logical_bytes": 73,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/duplicate_artifact/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 1,
+            "verified_physical_bytes": 264
+          }
+        }
+      },
+      "case": "duplicate_artifact",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 268,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 268,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 1,
+                "logical_bytes_admitted": 68,
+                "logical_bytes_completed": 68,
+                "logical_bytes_generated": 68,
+                "physical_bytes_generated": 268,
+                "physical_bytes_reserved": 268,
+                "physical_bytes_verified": 268,
+                "records": 1,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 268
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 1,
+              "encode_attempts": 1,
+              "frames_encoded": 1,
+              "fsync_calls": 2,
+              "logical_bytes_admitted": 68,
+              "logical_bytes_completed": 68,
+              "logical_bytes_generated": 68,
+              "physical_bytes_generated": 268,
+              "physical_bytes_reserved": 268,
+              "physical_bytes_verified": 268,
+              "pread_calls": 1,
+              "records_attempted": 1,
+              "records_completed": 1,
+              "write_bytes_returned": 268,
+              "write_calls": 1
+            },
+            "first_failure": null,
+            "last_attempt": {
+              "channel": "request",
+              "codec": 0,
+              "completed": true,
+              "frame_encoded": true,
+              "frame_sha256": "0d69e2fc82de09618d94b145296a2f23940e8071f12bc81358759edb65102d98",
+              "fsync_returned": true,
+              "global_sequence": 0,
+              "logical_admitted": true,
+              "logical_bytes": 68,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "event",
+                "name": "journal.jsonl",
+                "record_index": 0
+              },
+              "physical_bytes": 268,
+              "physical_reserved": true,
+              "raw_bytes_durably_verified": true,
+              "raw_sha256": "eb2c57a634a7e6388329ec945fffbcaf832297bd6991cc1e20ab58ade630785d",
+              "readback_equal": true,
+              "write_complete": true
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": false,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "mutated_value": {
+            "event": "return",
+            "fields": {
+              "words": [
+                "changed_after_return"
+              ]
+            },
+            "sequence": 0
+          },
+          "restored": {
+            "channels": [
+              {
+                "actual_file_bytes": 268,
+                "channel": "request",
+                "complete": true,
+                "error": null,
+                "last_global_sequence": 0,
+                "logical_bytes": 68,
+                "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/immutable_original/qp/request/records.hqf",
+                "verified_events": 1,
+                "verified_frames": 1,
+                "verified_physical_bytes": 268
+              }
+            ],
+            "complete": true,
+            "global_sequence_contiguous": true,
+            "logical_bytes": 68,
+            "reconstruction_complete": true,
+            "restore_errors": [],
+            "scope": "stored prefix only, not an execution-success claim",
+            "verified_frames": 1,
+            "verified_physical_bytes": 268
+          },
+          "same_original": true
+        }
+      },
+      "case": "immutable_original",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 0,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 0,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 0,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 0,
+                "physical_bytes_reserved": 0,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 0
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 0,
+              "encode_attempts": 0,
+              "frames_encoded": 0,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 0,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 0,
+              "physical_bytes_reserved": 0,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 0,
+              "write_calls": 0
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "New logical/raw/frame-count cap; no sampling or refund",
+              "stage": "raw_admission",
+              "type": "StorageLimited"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "stage": "raw_admission",
+                "type": "StorageLimited"
+              },
+              "failed_stage": "raw_admission",
+              "frame_encoded": false,
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": false,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 1048576,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 72
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "type": "StorageLimited"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 0,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/raw_record_refusal/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "raw_record_refusal",
+      "returned_before_assert": true
+    },
+    {
+      "actual": {
+        "error": null,
+        "returned": {
+          "budget": {
+            "actual_physical_bytes_observed": 0,
+            "channels": {
+              "request": {
+                "actual_file_bytes_observed": 0,
+                "close_attempted": true,
+                "close_errors": [],
+                "close_succeeded": true,
+                "directory": "request",
+                "frames": 0,
+                "logical_bytes_admitted": 0,
+                "logical_bytes_completed": 0,
+                "logical_bytes_generated": 73,
+                "physical_bytes_generated": 0,
+                "physical_bytes_reserved": 0,
+                "physical_bytes_verified": 0,
+                "records": 0,
+                "size_observation_error": null,
+                "size_observation_errors": [],
+                "write_bytes_returned": 0
+              }
+            },
+            "counts": {
+              "close_calls": 1,
+              "codec_roundtrip_checks": 0,
+              "encode_attempts": 0,
+              "frames_encoded": 0,
+              "fsync_calls": 1,
+              "logical_bytes_admitted": 0,
+              "logical_bytes_completed": 0,
+              "logical_bytes_generated": 73,
+              "physical_bytes_generated": 0,
+              "physical_bytes_reserved": 0,
+              "physical_bytes_verified": 0,
+              "pread_calls": 0,
+              "records_attempted": 1,
+              "records_completed": 0,
+              "write_bytes_returned": 0,
+              "write_calls": 0
+            },
+            "first_failure": {
+              "channel": "request",
+              "message": "New logical/raw/frame-count cap; no sampling or refund",
+              "stage": "raw_admission",
+              "type": "StorageLimited"
+            },
+            "last_attempt": {
+              "channel": "request",
+              "completed": false,
+              "error": {
+                "channel": "request",
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "stage": "raw_admission",
+                "type": "StorageLimited"
+              },
+              "failed_stage": "raw_admission",
+              "frame_encoded": false,
+              "fsync_returned": false,
+              "global_sequence": 0,
+              "logical_admitted": false,
+              "logical_bytes": 73,
+              "metadata": {
+                "channel": "request",
+                "event_sequence": 0,
+                "kind": "artifact",
+                "name": "A0.json",
+                "record_index": 0
+              },
+              "physical_reserved": false,
+              "raw_bytes_durably_verified": false,
+              "raw_sha256": "a0419543cd7d987388c3a34f7dbd24875af5afa0f9eeb952a64dc78f844cddb9",
+              "readback_equal": false,
+              "write_complete": false
+            },
+            "limits": {
+              "frames": 0,
+              "logical_channel": 67108864,
+              "logical_role": 1073741824,
+              "physical_channel": 67108864,
+              "physical_role": 268435456,
+              "raw_record": 67108864
+            },
+            "logical_generated_is_not_a_durable_bytes_claim": true,
+            "poisoned": true,
+            "reserved_physical_bytes_are_never_refunded": true
+          },
+          "close": {
+            "error": null,
+            "returned": null
+          },
+          "operations": [
+            {
+              "error": {
+                "message": "New logical/raw/frame-count cap; no sampling or refund",
+                "type": "StorageLimited"
+              },
+              "returned": null
+            }
+          ],
+          "scan": {
+            "actual_file_bytes": 0,
+            "channel": "request",
+            "complete": true,
+            "error": null,
+            "last_global_sequence": null,
+            "logical_bytes": 0,
+            "path": "/home/qian-qi/work/ndu-head-gram-training-29c21622-20261225-v5/first_codec_q1/science/data/frame_count_refusal/request/records.hqf",
+            "verified_events": 0,
+            "verified_frames": 0,
+            "verified_physical_bytes": 0
+          }
+        }
+      },
+      "case": "frame_count_refusal",
+      "returned_before_assert": true
+    }
+  ],
+  "codec_and_IO_costs_are_not_zero_work": true,
+  "codec_environment": {
+    "cross_record_dictionary": false,
+    "empty_mapping_does_not_prove_static_linking": true,
+    "executable": {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "mapped_named_libz": [
+      {
+        "bytes": 121272,
+        "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+        "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de"
+      }
+    ],
+    "mapped_named_libz_observation": "present",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "raw_fallback_if_compressed_not_smaller": true,
+    "wire_schema": "hepta.qp-record-frame.v4",
+    "zlib_extension_path": null,
+    "zlib_extension_sha256": null,
+    "zlib_level": 1,
+    "zlib_module": {
+      "executable": {
+        "bytes": 7477160,
+        "path": "/usr/bin/python3.14",
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "has_location": false,
+      "in_builtin_module_names": true,
+      "kind": "built-in",
+      "loader_module": "_frozen_importlib",
+      "loader_name": "BuiltinImporter",
+      "module": "zlib",
+      "origin": "built-in"
+    },
+    "zlib_runtime_version": "1.3.1",
+    "zlib_version": "1.3.1",
+    "zlib_wbits": 15
+  },
+  "completed_QP_arithmetic_operations": 0,
+  "environment": {
+    "dont_write_bytecode": true,
+    "executable": "/usr/bin/python3.14",
+    "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "implementation": "CPython",
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "fixed_cases": 22,
+  "new_QP_solves": 0,
+  "new_model_calls": 0,
+  "new_parameter_updates": 0,
+  "old_input_reads": 0,
+  "old_qualification_replays": 0,
+  "passed": true,
+  "passed_names": [
+    "roundtrip_events_artifacts",
+    "independent_repeated_records",
+    "raw_fallback",
+    "global_channel_order",
+    "truncated_header",
+    "truncated_payload",
+    "corrupted_payload",
+    "oversized_declaration",
+    "bounded_decompression",
+    "logical_role_refusal",
+    "logical_channel_refusal",
+    "physical_role_refusal",
+    "physical_channel_refusal",
+    "partial_write_completion",
+    "zero_write_tail",
+    "raised_write_tail",
+    "independent_close_failures",
+    "outside_work_refusal",
+    "duplicate_artifact",
+    "immutable_original",
+    "raw_record_refusal",
+    "frame_count_refusal"
+  ],
+  "role": "codec",
+  "source_commit": "bc7f36941ebe8a88064d1452a32eeacc0b08a8c8",
+  "source_manifest": "a2c03c179a305aa602fb6d48f5c5e99d8920f1eba8b682c7e571af494674a079",
+  "synthetic_Work_refusal_attempts": 1,
+  "wall_seconds": 0.335538640152663
+}
