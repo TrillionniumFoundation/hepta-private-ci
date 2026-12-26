@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.pen-trace.isolated-build-plan.v1",
+  "status": "plan_only_not_dispatchable",
+  "paths_proposed": {
+    "root": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1",
+    "source": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/source_v1",
+    "output": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1",
+    "workspace": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/workspace/codex-rs",
+    "target": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/target",
+    "vendor": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/vendor",
+    "cargo_home": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/cargo_home",
+    "authority": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/transport_v1/AUTH.json"
+  },
+  "actual": {
+    "authority": null,
+    "H": null,
+    "compiler_profile_before": null,
+    "compiler_profile_after": null,
+    "artifact": null,
+    "result": null
+  },
+  "source_map": {
+    "files": 178,
+    "bytes": 1930018
+  },
+  "compile": {
+    "argv": [
+      "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/workspace/codex-rs/Cargo.toml",
+      "-p",
+      "codex-hepta-neuron",
+      "--test",
+      "hcsn_pen_trace",
+      "--no-run",
+      "--profile",
+      "ci-test",
+      "--target",
+      "x86_64-unknown-linux-gnu",
+      "-j",
+      "1",
+      "--message-format=json"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/workspace/codex-rs",
+    "environment": "Fresh isolated Cargo home/target/temp. RUSTC is the exact same pinned toolchain. Original fixed environment allowlist and compiler-profile before/after; no inherited Cargo config or RUSTFLAGS; no new network.",
+    "artifact_selection": {
+      "package": "codex-hepta-neuron",
+      "target_name": "hcsn_pen_trace",
+      "target_kind": [
+        "test"
+      ],
+      "src_path": "/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1/run_v1/workspace/codex-rs/hepta-neuron/tests/hcsn_pen_trace.rs",
+      "profile_test": true,
+      "unique_executable_required": true,
+      "new_target_only": true
+    }
+  },
+  "list": {
+    "argv": [
+      "<actual unique test executable>",
+      "--list"
+    ],
+    "exact_inventory": [
+      "real_eight_rows_preserve_native_words_and_complete_state",
+      "invalid_input_preserves_original_error_and_zero_model_work",
+      "failed_decoder_keeps_completed_cells_and_attempted_logits"
+    ],
+    "expected_tests": 3,
+    "zero_or_extra_tests_rejected": true
+  },
+  "runs": [
+    {
+      "name": "real_eight_rows_preserve_native_words_and_complete_state",
+      "owner_command": "pen_trace_case1",
+      "argv": [
+        "<same executable>",
+        "real_eight_rows_preserve_native_words_and_complete_state",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "expected_exit": 0,
+      "expected_tests": 1
+    },
+    {
+      "name": "invalid_input_preserves_original_error_and_zero_model_work",
+      "owner_command": "pen_trace_case2",
+      "argv": [
+        "<same executable>",
+        "invalid_input_preserves_original_error_and_zero_model_work",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "expected_exit": 0,
+      "expected_tests": 1
+    },
+    {
+      "name": "failed_decoder_keeps_completed_cells_and_attempted_logits",
+      "owner_command": "pen_trace_case3",
+      "argv": [
+        "<same executable>",
+        "failed_decoder_keeps_completed_cells_and_attempted_logits",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "expected_exit": 0,
+      "expected_tests": 1
+    }
+  ],
+  "caps_proposed": {
+    "H_seconds": 600,
+    "work_seconds": 540,
+    "final_seconds": 580,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "compile_seconds": 420,
+    "list_seconds": 10,
+    "test_seconds_each": 30,
+    "owner_commands": 5,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "python_write_bytes": 1073741824,
+    "controlled_metadata_bytes": 8388608,
+    "new_owned_disk_bytes": 2147483648,
+    "artifact_bytes": 536870912,
+    "archive_inflated_bytes": 134217728,
+    "archive_member_bytes": 16777216,
+    "archive_files": 10000
+  },
+  "owner": "Reuse the existing Golden/original owned-command implementation; no new spawn/kill owner. Same wait/ECHILD/group absence/drained stdout+stderr/receipt bytes gates. Each step gets min(its cap, remaining work deadline); retain first error and completed prefix. No retry/replay of failed Owner.",
+  "required_before_any_dispatch": [
+    "Root approves isolated paths and finite caps, supplies source map/freeze/AUTH and exact original Owner/support pins.",
+    "Materialize every 178 source member and 24 pinned archives from authorized exact bytes; verify complete sets and no symlinks/hardlinks before first build.",
+    "Original compiler profile must match whole saved 64682-byte pin before/after; mismatch requires an explicit epoch successor.",
+    "Actual --locked --offline compile validates this proposed lock projection. Never silently regenerate the lock or fetch dependencies.",
+    "Full original source/fixture/archives and new compile artifact before/after; complete Owner receipts and exact listed/executed test names; failures remain failures."
+  ],
+  "scope": {
+    "compiled": false,
+    "tests_executed": 0,
+    "models_executed": 0,
+    "original_Native35_tree_target_cache_modified": false,
+    "original_Golden_outputs_modified": false,
+    "trace_is_interruptible": false,
+    "trace_computational_saving": false,
+    "does_not_certify_physical_resource_price": true
+  },
+  "output": {
+    "raw_compile_jsonl": true,
+    "all_owner_argv_stdin_stdout_stderr_receipts": true,
+    "compiler_profiles_full": true,
+    "source_and_archive_pin_sets_before_after": true,
+    "artifact_pin_before_after": true,
+    "trace_json_records": 9,
+    "trace_f32_word_upper_bound": 23228,
+    "trace_record_byte_bound": 65536,
+    "all_tests_and_cost_counts_source": "PEN final TEST_PLAN 8dbedf7738b85bdff8dd18b516ce9aea815df774"
+  }
+}
