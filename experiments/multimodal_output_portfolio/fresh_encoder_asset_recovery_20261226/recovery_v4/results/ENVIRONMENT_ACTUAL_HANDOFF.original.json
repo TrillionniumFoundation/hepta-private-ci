@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.encoder-recovery.v4-actual-controls-handoff.v1",
+  "host": "desktop",
+  "original_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4",
+  "actual_source_commit": "6b430486434a8ed21b4817a257b54056b7a03f9e",
+  "source_manifest_sha256": "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+  "normal_start_original": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source/restore_once.py",
+        "--role",
+        "environment",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source",
+        "--source-manifest",
+        "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+        "--authorization",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_AUTHORIZATION.root.json"
+      ],
+      "created_unix_ms": 1798300924806,
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3.12",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2b3167b86-d253-30f55",
+      "idempotency_key": "ndu-fresh-encoder-recovery-environment-first-29c21622-20261226-v4",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3167b86-d253-30f55",
+      "request_digest": "2dcad9d8e74c4f3772b552bb71eaea8e33e07ed9b9388adcfdb652753060ac3f",
+      "request_fingerprint": 3299689202619011000,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b3167b86-d253-30f55"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b3167b86-d253-30f55"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "normal_terminal_original": {
+    "at_unix_ms": 1798301636918,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b3167b86-d253-30f55",
+    "launch_nonce": "2ff876f40b15d7b550f1b508048d7224",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 227,
+        "stored": 227
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "normal_streams_original": {
+    "audit_recorded": true,
+    "job_id": "1a2b3167b86-d253-30f55",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226572726f72223a206e756c6c2c202266696e616c697a6174696f6e5f6572726f7273223a205b5d2c20226d6f64656c5f696d706f727473223a20302c20226f7574707574223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d7265636f766572792d32303236313232362d76342f656e7669726f6e6d656e745f7634222c2022726f6c65223a2022656e7669726f6e6d656e74222c2022736369656e63655f63616c6c73223a20302c2022737461747573223a2022504153534544227d0a",
+      "eof": true,
+      "next_offset": 227,
+      "offset": 0,
+      "size": 227,
+      "text": "{\"error\": null, \"finalization_errors\": [], \"model_imports\": 0, \"output\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4\", \"role\": \"environment\", \"science_calls\": 0, \"status\": \"PASSED\"}\n"
+    }
+  },
+  "actual_operator_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source/restore_once.py",
+      "--role",
+      "environment",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source",
+      "--source-manifest",
+      "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+      "--authorization",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_AUTHORIZATION.root.json"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "timeout_seconds": 3780,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "nice": 15,
+    "idempotency_key": "ndu-fresh-encoder-recovery-environment-first-29c21622-20261226-v4"
+  },
+  "actual_authorization": {
+    "schema": "hepta.encoder-recovery.authorization.v4",
+    "role": "environment",
+    "host": "desktop",
+    "source_manifest_sha256": "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+    "actual_source_commit": "6b430486434a8ed21b4817a257b54056b7a03f9e",
+    "execution_authorized": true,
+    "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4",
+    "prior_success": {
+      "normal_exit0_full_controls_verified": true,
+      "RESULT.json": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2/RESULT.json",
+        "bytes": 775,
+        "sha256": "33bf7d2ad8cdd1429926bb1754787f37ab4c96fdb90208665b9bbacfdfa8034a"
+      },
+      "PROCESS.json": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2/PROCESS.json",
+        "bytes": 306,
+        "sha256": "16fa10d5ffaa77334fb263da15e7e72fc1c9543227c03d894d568886055c44bd"
+      },
+      "CONTROL_MANIFEST.json": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2/CONTROL_MANIFEST.json",
+        "bytes": 7785,
+        "sha256": "a16148e033176626ddb32d237ec7f2867477296be95487867bcb3e1a3be51eb3"
+      },
+      "RESOLVED_WHEELS.json": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v2/resolve_v2/RESOLVED_WHEELS.json",
+        "bytes": 43919,
+        "sha256": "5ed3824e226a1954e533edab18c82fdc06fe04a2661ce5469891240a066c6e78"
+      }
+    }
+  },
+  "original_files": {
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/RESULT.json": {
+      "text": "{\n  \"actual_source_commit\": \"6b430486434a8ed21b4817a257b54056b7a03f9e\",\n  \"model_imports\": 0,\n  \"result\": {\n    \"authorized_transient_retry_decisions\": 2,\n    \"complete_declared_old_lock_and_ten_transformer_sources_match\": true,\n    \"declared_wheel_expansion_bytes\": 1050801795,\n    \"encoder_model_imports\": 0,\n    \"environment\": {\n      \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/venv/bin/python\",\n      \"executable_sha256\": \"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a\",\n      \"model_imports\": 0,\n      \"packages\": {\n        \"anyio\": \"4.10.0\",\n        \"av\": \"19.1.0\",\n        \"certifi\": \"2025.11.12\",\n        \"click\": \"8.4.2\",\n        \"einops\": \"0.8.2\",\n        \"filelock\": \"3.20.3\",\n        \"fsspec\": \"2025.9.0\",\n        \"h11\": \"0.16.0\",\n        \"hf-xet\": \"1.5.2\",\n        \"httpcore\": \"1.0.9\",\n        \"httpx\": \"0.28.1\",\n        \"huggingface-hub\": \"1.31.0\",\n        \"idna\": \"3.11\",\n        \"jinja2\": \"3.1.6\",\n        \"markdown-it-py\": \"4.0.0\",\n        \"markupsafe\": \"3.0.3\",\n        \"mdurl\": \"0.1.2\",\n        \"mpmath\": \"1.3.0\",\n        \"networkx\": \"3.5\",\n        \"numpy\": \"2.4.6\",\n        \"packaging\": \"25.0\",\n        \"pillow\": \"13.0.0\",\n        \"pip\": \"24.0\",\n        \"pygments\": \"2.19.2\",\n        \"pyyaml\": \"6.0.3\",\n        \"regex\": \"2025.10.23\",\n        \"rich\": \"14.2.0\",\n        \"safetensors\": \"0.8.0\",\n        \"setuptools\": \"80.9.0\",\n        \"shellingham\": \"1.5.4\",\n        \"sniffio\": \"1.3.1\",\n        \"sympy\": \"1.14.0\",\n        \"tokenizers\": \"0.23.1\",\n        \"torch\": \"2.14.1+cpu\",\n        \"torchvision\": \"0.29.2+cpu\",\n        \"tqdm\": \"4.67.1\",\n        \"transformers\": \"5.19.0\",\n        \"typer\": \"0.16.0\",\n        \"typing-extensions\": \"4.15.0\"\n      },\n      \"python\": \"3.12.3\",\n      \"schema\": \"hepta.restored-encoder.environment.v1\",\n      \"science_calls\": 0,\n      \"transformers_sources\": {\n        \"__init__.py\": {\n          \"bytes\": 42112,\n          \"git\": \"49fb16f2b49313c6a11e1795ec14718e7b6707ae\",\n          \"sha256\": \"af7867325306501e495acaca93c1c4d603849cca6614ed23510bb17c2da63ac6\"\n        },\n        \"audio_utils.py\": {\n          \"bytes\": 66954,\n          \"git\": \"4f4cfdd6e41f151e1e0c9a122c79b6d33a310558\",\n          \"sha256\": \"eaf95e79c399cadaaa951b5984803bf1931c08e78ee112cbe5f7750306d474d4\"\n        },\n        \"models/auto/feature_extraction_auto.py\": {\n          \"bytes\": 19517,\n          \"git\": \"4634829adcbcae6d2c988020ec55e9644d746e2c\",\n          \"sha256\": \"2f404179e039e490e15aa0026ac43d0217bbc4c3ca2bf443943bc0f1b17508ff\"\n        },\n        \"models/embedding_gemma2/modeling_embedding_gemma2.py\": {\n          \"bytes\": 43805,\n          \"git\": \"0a3a1b0ddfd79b8945a803484f438647774e7c9a\",\n          \"sha256\": \"132d8714852fa8f0c376af797229e7b48fe94e0cf6cae6f6640681e934062923\"\n        },\n        \"models/embedding_gemma2/processing_embedding_gemma2.py\": {\n          \"bytes\": 20321,\n          \"git\": \"bb8e30a10de574acd6f34f4fdd7b95f9d4f84866\",\n          \"sha256\": \"6bc770072c6c1df02c3cde4f79c65720c84e1d7f76ca4092baa0dbd217151b52\"\n        },\n        \"models/embedding_gemma2/video_processing_embedding_gemma2.py\": {\n          \"bytes\": 15288,\n          \"git\": \"edd2c4011842e683ca8a1eab86bb7f3d40fd7f46\",\n          \"sha256\": \"77e0866c0fbcc61476a4601ad6cddceb90f70cb4cb6aae3b7aed7f0ea56ac864\"\n        },\n        \"models/gemma4/feature_extraction_gemma4.py\": {\n          \"bytes\": 13988,\n          \"git\": \"e1259fea2cc92e6052491ef376717c34ef3792ce\",\n          \"sha256\": \"40545340a144aad4d74c6cedb4eae5daa4efd54ae432649583e19b5d756c02c7\"\n        },\n        \"processing_utils.py\": {\n          \"bytes\": 121199,\n          \"git\": \"56bc8bb06fbc3b9f8bdd5508bae9e09e647e5268\",\n          \"sha256\": \"a6289fc280765c492fc9cc4fbbe84a062e596a062f9b2bce6bf43eae680d6010\"\n        },\n        \"video_processing_utils.py\": {\n          \"bytes\": 33580,\n          \"git\": \"578cad3a0c2803892b7e3813805098ba96cb1e4d\",\n          \"sha256\": \"7d51b751f7813250f277e29dc4cb3659d9e44f1068c754a7795ec62246f8b82a\"\n        },\n        \"video_utils.py\": {\n          \"bytes\": 36199,\n          \"git\": \"c35a534eb47f4f9eb68a656b98900f8a609b6e30\",\n          \"sha256\": \"b45526df20f3cf6cc9080a67136b52984a69b9d3280e2d14f1a0013137662fa4\"\n        }\n      }\n    },\n    \"historical_full_filesystem_identity_claim\": false,\n    \"installed_tree\": {\n      \"bytes\": 4118409,\n      \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/VENV_FILE_MANIFEST.json\",\n      \"sha256\": \"f03bd67901f5049cea5a051671a4dc4b091c91e392542acb0f8ced5e4fc1097f\"\n    },\n    \"new_metadata_requests\": 0,\n    \"new_small_full_get_attempts\": 1,\n    \"old_partial_bytes_reused\": 148963328,\n    \"old_wheels_reused\": 2,\n    \"prior_complete_wheels_reused\": 33,\n    \"python\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/venv/bin/python\",\n    \"range_get_attempts\": 33,\n    \"range_head_attempts\": 3,\n    \"ranged_wheels\": 3,\n    \"resolver_reruns\": 0,\n    \"schema\": \"hepta.restored-encoder-environment.v4\",\n    \"science_calls\": 0,\n    \"wheel_members\": {\n      \"anyio\": {\n        \"bytes\": 107213,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/anyio-4.10.0-py3-none-any.whl\",\n        \"sha256\": \"60e474ac86736bbfd6f210f7a61218939c318f43f9972497381f1c5e930ed3d1\"\n      },\n      \"av\": {\n        \"bytes\": 29627860,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/av-19.1.0-cp312-abi3-manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"11b038fd6a842030fb7d2bc9bb43c1fe3fe57009f98fe7c9ac9a5c26e1c4c190\"\n      },\n      \"certifi\": {\n        \"bytes\": 159438,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/certifi-2025.11.12-py3-none-any.whl\",\n        \"sha256\": \"97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b\"\n      },\n      \"click\": {\n        \"bytes\": 119243,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/click-8.4.2-py3-none-any.whl\",\n        \"sha256\": \"e6f9f66136c816745b9d65817da91d61d957fb16e02e4dcd0552553c5a197b76\"\n      },\n      \"einops\": {\n        \"bytes\": 65638,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/einops-0.8.2-py3-none-any.whl\",\n        \"sha256\": \"54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193\"\n      },\n      \"filelock\": {\n        \"bytes\": 16701,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/filelock-3.20.3-py3-none-any.whl\",\n        \"sha256\": \"4b0dda527ee31078689fc205ec4f1c1bf7d56cf88b6dc9426c4f230e46c2dce1\"\n      },\n      \"fsspec\": {\n        \"bytes\": 199289,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/fsspec-2025.9.0-py3-none-any.whl\",\n        \"sha256\": \"530dc2a2af60a414a832059574df4a6e10cce927f6f4a78209390fe38955cfb7\"\n      },\n      \"h11\": {\n        \"bytes\": 37515,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/h11-0.16.0-py3-none-any.whl\",\n        \"sha256\": \"63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86\"\n      },\n      \"hf-xet\": {\n        \"bytes\": 4428006,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/hf_xet-1.5.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl\",\n        \"sha256\": \"db78c39c83d6279daddc98e2238f373ab8980685556d42472b4ec51abcf03e8c\"\n      },\n      \"httpcore\": {\n        \"bytes\": 78784,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/httpcore-1.0.9-py3-none-any.whl\",\n        \"sha256\": \"2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55\"\n      },\n      \"httpx\": {\n        \"bytes\": 73517,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/httpx-0.28.1-py3-none-any.whl\",\n        \"sha256\": \"d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad\"\n      },\n      \"huggingface-hub\": {\n        \"bytes\": 798313,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/huggingface_hub-1.31.0-py3-none-any.whl\",\n        \"sha256\": \"9dbb6a503cbe2494ea666695207e7262d410659e09134059deb83e5480864667\"\n      },\n      \"idna\": {\n        \"bytes\": 71008,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/idna-3.11-py3-none-any.whl\",\n        \"sha256\": \"771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea\"\n      },\n      \"jinja2\": {\n        \"bytes\": 134899,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/jinja2-3.1.6-py3-none-any.whl\",\n        \"sha256\": \"85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67\"\n      },\n      \"markdown-it-py\": {\n        \"bytes\": 87321,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/markdown_it_py-4.0.0-py3-none-any.whl\",\n        \"sha256\": \"87327c59b172c5011896038353a81343b6754500a08cd7a4973bb48c6d578147\"\n      },\n      \"markupsafe\": {\n        \"bytes\": 22947,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d\"\n      },\n      \"mdurl\": {\n        \"bytes\": 9979,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/mdurl-0.1.2-py3-none-any.whl\",\n        \"sha256\": \"84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8\"\n      },\n      \"mpmath\": {\n        \"bytes\": 536198,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/mpmath-1.3.0-py3-none-any.whl\",\n        \"sha256\": \"a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c\"\n      },\n      \"networkx\": {\n        \"bytes\": 2034406,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/networkx-3.5-py3-none-any.whl\",\n        \"sha256\": \"0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec\"\n      },\n      \"numpy\": {\n        \"bytes\": 16645538,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853\"\n      },\n      \"packaging\": {\n        \"bytes\": 66469,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/packaging-25.0-py3-none-any.whl\",\n        \"sha256\": \"29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484\"\n      },\n      \"pillow\": {\n        \"bytes\": 7144542,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca\"\n      },\n      \"pip\": {\n        \"bytes\": 2110226,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/pip-24.0-py3-none-any.whl\",\n        \"sha256\": \"ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc\"\n      },\n      \"pygments\": {\n        \"bytes\": 1225217,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/pygments-2.19.2-py3-none-any.whl\",\n        \"sha256\": \"86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b\"\n      },\n      \"pyyaml\": {\n        \"bytes\": 807870,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc\"\n      },\n      \"regex\": {\n        \"bytes\": 803374,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/regex-2025.10.23-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"d97d73818c642c938db14c0668167f8d39520ca9d983604575ade3fda193afcc\"\n      },\n      \"rich\": {\n        \"bytes\": 243393,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/rich-14.2.0-py3-none-any.whl\",\n        \"sha256\": \"76bc51fe2e57d2b1be1f96c524b890b816e334ab4c1e45888799bfaab0021edd\"\n      },\n      \"safetensors\": {\n        \"bytes\": 516040,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\",\n        \"sha256\": \"fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774\"\n      },\n      \"setuptools\": {\n        \"bytes\": 1201486,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/setuptools-80.9.0-py3-none-any.whl\",\n        \"sha256\": \"062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922\"\n      },\n      \"shellingham\": {\n        \"bytes\": 9755,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/shellingham-1.5.4-py2.py3-none-any.whl\",\n        \"sha256\": \"7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686\"\n      },\n      \"sniffio\": {\n        \"bytes\": 10235,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/sniffio-1.3.1-py3-none-any.whl\",\n        \"sha256\": \"2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2\"\n      },\n      \"sympy\": {\n        \"bytes\": 6299353,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/sympy-1.14.0-py3-none-any.whl\",\n        \"sha256\": \"e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5\"\n      },\n      \"tokenizers\": {\n        \"bytes\": 3346235,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/tokenizers-0.23.1-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl\",\n        \"sha256\": \"5075b405006415ea148a992d093699c66eb01952bf59f4d5727089a98bda45a4\"\n      },\n      \"torch\": {\n        \"bytes\": 196253677,\n        \"etag\": \"\\\"bdd6f76380be8f7d86fdd482e1e68605-3\\\"\",\n        \"git_blob_sha1\": \"1bcdadbeac403e06f1f836cd6b575b278d526ef8\",\n        \"logical_windows\": 23,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f\"\n      },\n      \"torchvision\": {\n        \"bytes\": 1715515,\n        \"etag\": \"\\\"6abfd1e3c5c915579b975ffde811dc77\\\"\",\n        \"git_blob_sha1\": \"736cd0533ffabc4922ea54243db6944202e089b7\",\n        \"logical_windows\": 1,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/torchvision-0.29.2+cpu-py3-none-manylinux_2_28_x86_64.whl\",\n        \"sha256\": \"87631236a47be98ab21301e8cb4fc1cbb9325fe0aa7a022e18d2f894087b68c3\"\n      },\n      \"tqdm\": {\n        \"bytes\": 78540,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/tqdm-4.67.1-py3-none-any.whl\",\n        \"sha256\": \"26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2\"\n      },\n      \"transformers\": {\n        \"bytes\": 12599123,\n        \"etag\": \"\\\"e73d08652143ca62691601040733e501\\\"\",\n        \"git_blob_sha1\": \"529e8e8346cae310d00322449f09f6ebe89730e5\",\n        \"logical_windows\": 7,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/transformers-5.19.0-py3-none-any.whl\",\n        \"sha256\": \"afcd2dd5f603ed28c1e1fcb00a338ccbb4ef5f878ed289635df8b58187afb518\"\n      },\n      \"typer\": {\n        \"bytes\": 46317,\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/typer-0.16.0-py3-none-any.whl\",\n        \"sha256\": \"1f79bed11d4d02d4310e3c1b7ba594183bcedb0ac73b27a9e5f28f6fb5b98855\"\n      },\n      \"typing-extensions\": {\n        \"bytes\": 44614,\n        \"git_blob_sha1\": \"5fec9ca64e9670b3f6280fe65e9600c3b36fd67c\",\n        \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/wheelhouse/typing_extensions-4.15.0-py3-none-any.whl\",\n        \"sha256\": \"f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548\"\n      }\n    }\n  },\n  \"role\": \"environment\",\n  \"schema\": \"hepta.encoder-recovery.result.v1\",\n  \"science_calls\": 0,\n  \"source_manifest_sha256\": \"e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38\",\n  \"status\": \"PASSED\"\n}\n",
+      "bytes": 17528,
+      "sha256": "3dbb017e0f464a82824ec245031aac8235c8734e800700f934158e8b34b04b95",
+      "version": "2050:12632760:17528:1798301630340908510:1798301630340908510"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/PROCESS.json": {
+      "text": "{\n  \"error\": null,\n  \"finalization_errors\": [],\n  \"job_after\": \"1a2b3167b86-d253-30f55\",\n  \"job_before\": \"1a2b3167b86-d253-30f55\",\n  \"model_imports\": 0,\n  \"role\": \"environment\",\n  \"schema\": \"hepta.encoder-recovery.process.v1\",\n  \"science_calls\": 0,\n  \"status\": \"PASSED\",\n  \"wall_seconds\": 704.4632689529972\n}\n",
+      "bytes": 309,
+      "sha256": "3dc82fc431a7d469dcc53528ad5bc56dafb4122337c578fa74987c0488d8af1a",
+      "version": "2050:12632761:309:1798301631329880938:1798301631329880938"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/RECEIPT.json": {
+      "text": "{\n  \"archive\": {\n    \"bytes\": 5178705,\n    \"sha256\": \"5ade0dfa5b47f978e2632dc656f895e9ef349b561cd8683b03e01bb554ecfcf2\"\n  },\n  \"error\": null,\n  \"finalization_errors\": [],\n  \"large_assets_remain_in_single_original_host_directory\": true,\n  \"model_imports\": 0,\n  \"role\": \"environment\",\n  \"schema\": \"hepta.encoder-recovery.receipt.v1\",\n  \"science_calls\": 0,\n  \"status\": \"PASSED\"\n}\n",
+      "bytes": 377,
+      "sha256": "a3490e6c1c4d2378ef7f59e3bb2e7f2303feb9c0e55b3e32769a940c3e95e418",
+      "version": "2050:12632773:377:1798301636791728492:1798301636791728492"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/ADMISSION.json": {
+      "text": "{\n  \"actual_rlimits\": {\n    \"0\": [\n      900,\n      930\n    ],\n    \"1\": [\n      2147483648,\n      2147483648\n    ],\n    \"9\": [\n      2147483648,\n      2147483648\n    ]\n  },\n  \"affinity\": [\n    0\n  ],\n  \"job_identity\": \"1a2b3167b86-d253-30f55\",\n  \"model_imports\": 0,\n  \"plan\": {\n    \"cpu_seconds\": 900,\n    \"file_size_bytes\": 2147483648,\n    \"free_bytes\": 17179869184,\n    \"memory_bytes\": 2147483648,\n    \"operator_seconds\": 3780,\n    \"output_cap_bytes\": 8589934592,\n    \"work_seconds\": 3600\n  },\n  \"python\": {\n    \"bytes\": 8014048,\n    \"sha256\": \"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a\"\n  },\n  \"requested_rlimits\": {\n    \"0\": [\n      900,\n      930\n    ],\n    \"1\": [\n      2147483648,\n      2147483648\n    ],\n    \"9\": [\n      2147483648,\n      2147483648\n    ]\n  },\n  \"role\": \"environment\",\n  \"science_calls\": 0,\n  \"version\": \"3.12.3\"\n}\n",
+      "bytes": 863,
+      "sha256": "25fe77865a6b7ec14b3a623f01c83e6fe1305018cc0b28156042373943bb3e09",
+      "version": "2050:12627565:863:1798300934388465583:1798300934388465583"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/ACTUAL_ENVIRONMENT.json": {
+      "text": "{\n  \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/venv/bin/python\",\n  \"executable_sha256\": \"665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a\",\n  \"model_imports\": 0,\n  \"packages\": {\n    \"anyio\": \"4.10.0\",\n    \"av\": \"19.1.0\",\n    \"certifi\": \"2025.11.12\",\n    \"click\": \"8.4.2\",\n    \"einops\": \"0.8.2\",\n    \"filelock\": \"3.20.3\",\n    \"fsspec\": \"2025.9.0\",\n    \"h11\": \"0.16.0\",\n    \"hf-xet\": \"1.5.2\",\n    \"httpcore\": \"1.0.9\",\n    \"httpx\": \"0.28.1\",\n    \"huggingface-hub\": \"1.31.0\",\n    \"idna\": \"3.11\",\n    \"jinja2\": \"3.1.6\",\n    \"markdown-it-py\": \"4.0.0\",\n    \"markupsafe\": \"3.0.3\",\n    \"mdurl\": \"0.1.2\",\n    \"mpmath\": \"1.3.0\",\n    \"networkx\": \"3.5\",\n    \"numpy\": \"2.4.6\",\n    \"packaging\": \"25.0\",\n    \"pillow\": \"13.0.0\",\n    \"pip\": \"24.0\",\n    \"pygments\": \"2.19.2\",\n    \"pyyaml\": \"6.0.3\",\n    \"regex\": \"2025.10.23\",\n    \"rich\": \"14.2.0\",\n    \"safetensors\": \"0.8.0\",\n    \"setuptools\": \"80.9.0\",\n    \"shellingham\": \"1.5.4\",\n    \"sniffio\": \"1.3.1\",\n    \"sympy\": \"1.14.0\",\n    \"tokenizers\": \"0.23.1\",\n    \"torch\": \"2.14.1+cpu\",\n    \"torchvision\": \"0.29.2+cpu\",\n    \"tqdm\": \"4.67.1\",\n    \"transformers\": \"5.19.0\",\n    \"typer\": \"0.16.0\",\n    \"typing-extensions\": \"4.15.0\"\n  },\n  \"python\": \"3.12.3\",\n  \"schema\": \"hepta.restored-encoder.environment.v1\",\n  \"science_calls\": 0,\n  \"transformers_sources\": {\n    \"__init__.py\": {\n      \"bytes\": 42112,\n      \"git\": \"49fb16f2b49313c6a11e1795ec14718e7b6707ae\",\n      \"sha256\": \"af7867325306501e495acaca93c1c4d603849cca6614ed23510bb17c2da63ac6\"\n    },\n    \"audio_utils.py\": {\n      \"bytes\": 66954,\n      \"git\": \"4f4cfdd6e41f151e1e0c9a122c79b6d33a310558\",\n      \"sha256\": \"eaf95e79c399cadaaa951b5984803bf1931c08e78ee112cbe5f7750306d474d4\"\n    },\n    \"models/auto/feature_extraction_auto.py\": {\n      \"bytes\": 19517,\n      \"git\": \"4634829adcbcae6d2c988020ec55e9644d746e2c\",\n      \"sha256\": \"2f404179e039e490e15aa0026ac43d0217bbc4c3ca2bf443943bc0f1b17508ff\"\n    },\n    \"models/embedding_gemma2/modeling_embedding_gemma2.py\": {\n      \"bytes\": 43805,\n      \"git\": \"0a3a1b0ddfd79b8945a803484f438647774e7c9a\",\n      \"sha256\": \"132d8714852fa8f0c376af797229e7b48fe94e0cf6cae6f6640681e934062923\"\n    },\n    \"models/embedding_gemma2/processing_embedding_gemma2.py\": {\n      \"bytes\": 20321,\n      \"git\": \"bb8e30a10de574acd6f34f4fdd7b95f9d4f84866\",\n      \"sha256\": \"6bc770072c6c1df02c3cde4f79c65720c84e1d7f76ca4092baa0dbd217151b52\"\n    },\n    \"models/embedding_gemma2/video_processing_embedding_gemma2.py\": {\n      \"bytes\": 15288,\n      \"git\": \"edd2c4011842e683ca8a1eab86bb7f3d40fd7f46\",\n      \"sha256\": \"77e0866c0fbcc61476a4601ad6cddceb90f70cb4cb6aae3b7aed7f0ea56ac864\"\n    },\n    \"models/gemma4/feature_extraction_gemma4.py\": {\n      \"bytes\": 13988,\n      \"git\": \"e1259fea2cc92e6052491ef376717c34ef3792ce\",\n      \"sha256\": \"40545340a144aad4d74c6cedb4eae5daa4efd54ae432649583e19b5d756c02c7\"\n    },\n    \"processing_utils.py\": {\n      \"bytes\": 121199,\n      \"git\": \"56bc8bb06fbc3b9f8bdd5508bae9e09e647e5268\",\n      \"sha256\": \"a6289fc280765c492fc9cc4fbbe84a062e596a062f9b2bce6bf43eae680d6010\"\n    },\n    \"video_processing_utils.py\": {\n      \"bytes\": 33580,\n      \"git\": \"578cad3a0c2803892b7e3813805098ba96cb1e4d\",\n      \"sha256\": \"7d51b751f7813250f277e29dc4cb3659d9e44f1068c754a7795ec62246f8b82a\"\n    },\n    \"video_utils.py\": {\n      \"bytes\": 36199,\n      \"git\": \"c35a534eb47f4f9eb68a656b98900f8a609b6e30\",\n      \"sha256\": \"b45526df20f3cf6cc9080a67136b52984a69b9d3280e2d14f1a0013137662fa4\"\n    }\n  }\n}\n",
+      "bytes": 3488,
+      "sha256": "9f2fdd4d064382689a6b5f8da476c5b46a015c0c6052338cea853ac36b776018",
+      "version": "2050:12632747:3488:1798301611863421842:1798301611863421842"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/01_create_venv.PROCESS.json": {
+      "text": "{\n  \"cleanup_errors\": [],\n  \"exit_code\": 0,\n  \"failure\": null,\n  \"name\": \"01_create_venv\",\n  \"pid\": 1347122,\n  \"reason\": null,\n  \"stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  }\n}\n",
+      "bytes": 360,
+      "sha256": "0c8bf9757c691a3dadd854ce19d61e8d64b74d0aeb5b9da8ad3735244db8ef4f",
+      "version": "2050:12631513:360:1798301502392386357:1798301502392386357"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/02_install_all.PROCESS.json": {
+      "text": "{\n  \"cleanup_errors\": [],\n  \"exit_code\": 0,\n  \"failure\": null,\n  \"name\": \"02_install_all\",\n  \"pid\": 1347131,\n  \"reason\": null,\n  \"stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 8795,\n    \"sha256\": \"5e96457baafea533fa22d9b2aa1a97484f7b4bb07f86a8abd9af69db0465187c\"\n  }\n}\n",
+      "bytes": 363,
+      "sha256": "a2fd83b2437598ff34f2e7efc13a7dcfc13c53688b40d1acfa2e369a6c13e9ab",
+      "version": "2050:12632726:363:1798301606413572579:1798301606413572579"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/03_check.PROCESS.json": {
+      "text": "{\n  \"cleanup_errors\": [],\n  \"exit_code\": 0,\n  \"failure\": null,\n  \"name\": \"03_check\",\n  \"pid\": 1360662,\n  \"reason\": null,\n  \"stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 30,\n    \"sha256\": \"9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09\"\n  }\n}\n",
+      "bytes": 355,
+      "sha256": "45f2b4bae50aadc0a79ae124618d747763598792d0dbbb63857afe6f3ab6de1a",
+      "version": "2050:12632733:355:1798301610513459209:1798301610513459209"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/04_inventory.PROCESS.json": {
+      "text": "{\n  \"cleanup_errors\": [],\n  \"exit_code\": 0,\n  \"failure\": null,\n  \"name\": \"04_inventory\",\n  \"pid\": 1361134,\n  \"reason\": null,\n  \"stderr\": {\n    \"bytes\": 0,\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 3026,\n    \"sha256\": \"74052921bd8e4e30748dc4dc547abb8f09f25cbef5f866595fc0f1300679d571\"\n  }\n}\n",
+      "bytes": 361,
+      "sha256": "d22b949de9033c555470c763f7d8024f6eb3cb3c7e47ab9ccb0729908a77fd55",
+      "version": "2050:12632746:361:1798301611826422866:1798301611826422866"
+    },
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/CONTROL_MANIFEST.json": {
+      "text": "{\n  \"finalization_errors\": [],\n  \"members\": {\n    \"01_create_venv.PROCESS.json\": {\n      \"bytes\": 360,\n      \"sha256\": \"0c8bf9757c691a3dadd854ce19d61e8d64b74d0aeb5b9da8ad3735244db8ef4f\"\n    },\n    \"01_create_venv.stderr\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    \"01_create_venv.stdout\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    \"02_install_all.PROCESS.json\": {\n      \"bytes\": 363,\n      \"sha256\": \"a2fd83b2437598ff34f2e7efc13a7dcfc13c53688b40d1acfa2e369a6c13e9ab\"\n    },\n    \"02_install_all.stderr\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    \"02_install_all.stdout\": {\n      \"bytes\": 8795,\n      \"sha256\": \"5e96457baafea533fa22d9b2aa1a97484f7b4bb07f86a8abd9af69db0465187c\"\n    },\n    \"03_check.PROCESS.json\": {\n      \"bytes\": 355,\n      \"sha256\": \"45f2b4bae50aadc0a79ae124618d747763598792d0dbbb63857afe6f3ab6de1a\"\n    },\n    \"03_check.stderr\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    \"03_check.stdout\": {\n      \"bytes\": 30,\n      \"sha256\": \"9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09\"\n    },\n    \"04_inventory.PROCESS.json\": {\n      \"bytes\": 361,\n      \"sha256\": \"d22b949de9033c555470c763f7d8024f6eb3cb3c7e47ab9ccb0729908a77fd55\"\n    },\n    \"04_inventory.stderr\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    \"04_inventory.stdout\": {\n      \"bytes\": 3026,\n      \"sha256\": \"74052921bd8e4e30748dc4dc547abb8f09f25cbef5f866595fc0f1300679d571\"\n    },\n    \"ACTUAL_ENVIRONMENT.json\": {\n      \"bytes\": 3488,\n      \"sha256\": \"9f2fdd4d064382689a6b5f8da476c5b46a015c0c6052338cea853ac36b776018\"\n    },\n    \"ADMISSION.json\": {\n      \"bytes\": 863,\n      \"sha256\": \"25fe77865a6b7ec14b3a623f01c83e6fe1305018cc0b28156042373943bb3e09\"\n    },\n    \"AUTHORIZATION.original.json\": {\n      \"bytes\": 1498,\n      \"sha256\": \"c15215efb3d1172e6d80688e95af7f4b99c553c9454f09392bf1c41b098a0a4a\"\n    },\n    \"ENVIRONMENT_INSPECTOR.py\": {\n      \"bytes\": 1256,\n      \"sha256\": \"e82f6730779a96d789b687c05af1a5fbc939028bf1b3efa4c58f5581c0bb061e\"\n    },\n    \"INSTALLATION.original.json\": {\n      \"bytes\": 452779,\n      \"sha256\": \"6a1b7aaa083751cd196b797daa26932c7938fbfa8353c592e6bca821b656755a\"\n    },\n    \"JOURNAL.jsonl\": {\n      \"bytes\": 81647,\n      \"sha256\": \"622a722395a4a6fc626194984973a84afb1ac648e725ff01ad1e19bed9c52375\"\n    },\n    \"OUTPUT_CAP_CHECK.json\": {\n      \"bytes\": 67,\n      \"sha256\": \"86b50679669d7142d51e226f80487acdeb1b10545888423e8901eb1ce23ac1c6\"\n    },\n    \"PROCESS.json\": {\n      \"bytes\": 309,\n      \"sha256\": \"3dc82fc431a7d469dcc53528ad5bc56dafb4122337c578fa74987c0488d8af1a\"\n    },\n    \"RESULT.json\": {\n      \"bytes\": 17528,\n      \"sha256\": \"3dbb017e0f464a82824ec245031aac8235c8734e800700f934158e8b34b04b95\"\n    },\n    \"RETURNED_ROLE_RESULT.json\": {\n      \"bytes\": 16545,\n      \"sha256\": \"0d2eb5a23bc52bc9e4d8ed71d3caf4ebb719b3fbda14229b37492d0506f017c0\"\n    },\n    \"VENV_FILE_MANIFEST.json\": {\n      \"bytes\": 4118409,\n      \"sha256\": \"f03bd67901f5049cea5a051671a4dc4b091c91e392542acb0f8ced5e4fc1097f\"\n    },\n    \"prior/CONTROL_MANIFEST.json\": {\n      \"bytes\": 7785,\n      \"sha256\": \"a16148e033176626ddb32d237ec7f2867477296be95487867bcb3e1a3be51eb3\"\n    },\n    \"prior/PROCESS.json\": {\n      \"bytes\": 306,\n      \"sha256\": \"16fa10d5ffaa77334fb263da15e7e72fc1c9543227c03d894d568886055c44bd\"\n    },\n    \"prior/RESOLVED_WHEELS.json\": {\n      \"bytes\": 43919,\n      \"sha256\": \"5ed3824e226a1954e533edab18c82fdc06fe04a2661ce5469891240a066c6e78\"\n    },\n    \"prior/RESULT.json\": {\n      \"bytes\": 775,\n      \"sha256\": \"33bf7d2ad8cdd1429926bb1754787f37ab4c96fdb90208665b9bbacfdfa8034a\"\n    },\n    \"prior_environment/ADMISSION.json\": {\n      \"bytes\": 863,\n      \"sha256\": \"ae2a729be144515f701331ebb66e392dd7c882cc3f6c2ea33f40b21634ef4a7d\"\n    },\n    \"prior_environment/CONTROL_MANIFEST.json\": {\n      \"bytes\": 19181,\n      \"sha256\": \"13eb5653dab9cfe7e63ea1a5ca72f04913783349573c464f8d4a8164f8c628c5\"\n    },\n    \"prior_environment/FAILURE.json\": {\n      \"bytes\": 905,\n      \"sha256\": \"e04c10ca8992f2b632b8a452f888e7239cc153133f135eb433859ebf4227a3af\"\n    },\n    \"prior_environment/JOURNAL.jsonl\": {\n      \"bytes\": 174768,\n      \"sha256\": \"445aa044b554addf5e0c6ca3133b263171af848c2f2801e38c13bcca82a3c6ab\"\n    },\n    \"prior_environment/NORMAL_TERMINAL.original.json\": {\n      \"bytes\": 950,\n      \"sha256\": \"786eae4fb47b07457a6edd09d7237fbc7b7c671bdbe902be08a2ae791397fdcc\"\n    },\n    \"prior_environment/PROCESS.json\": {\n      \"bytes\": 1121,\n      \"sha256\": \"4eb3806d4e7d3d68b18c9fd5a7a4a4c2859cc0ba62e091e7483b210890ff71cd\"\n    },\n    \"prior_environment/RECEIPT.json\": {\n      \"bytes\": 1192,\n      \"sha256\": \"3b409f61b4dfd29c2d7d85606852b53d480063f450da1538245a261f055d0ac9\"\n    },\n    \"range_headers/000001.json\": {\n      \"bytes\": 519,\n      \"sha256\": \"f703d30eb3ed2dc35d04a8633d56ea2447ea91dbb233cc9251ee68810baf362a\"\n    },\n    \"range_headers/000002.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"a84fa4a8337fe6bc6b0f19496a27c8f53fed4edc041ffcbb4c5cf4f37c618fee\"\n    },\n    \"range_headers/000003.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"e3cc6fa9553aabe7abf3268c8a8afe12c37183449b0e043ea5c8d6523df9905f\"\n    },\n    \"range_headers/000004.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"64997e76b6fd3b90fc46f563740db944dd059544cf510199e72c47d035810818\"\n    },\n    \"range_headers/000005.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"95dc0dca6978d03ee82e77be347fdf496648cc4ed8770f18a0b558d2cc1c2833\"\n    },\n    \"range_headers/000006.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"9f3236033fbc911520af732682d40bf27c2199fea7fe1ea7c2c8175a0a730db8\"\n    },\n    \"range_headers/000007.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"2da40430aa3dacc0d9a4bc123db95e1a2a48a13d1da161a5bf45026f0be0914b\"\n    },\n    \"range_headers/000008.json\": {\n      \"bytes\": 546,\n      \"sha256\": \"7286a148be2376156b7feaa434d7c6142141eaaa3d976c717795fa099c6ac6d7\"\n    },\n    \"range_headers/000009.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"6c50e33949a88759d597f357c660c3b715ea515bd34b4652b4c8f8405c05307d\"\n    },\n    \"range_headers/000010.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"f55e62985e0e3df121e651bef7166d1903dcecdd0848c67df3a1e82fd4491adf\"\n    },\n    \"range_headers/000011.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"0f4d789b7ebb3e78c720f58040415bada1feb4e1fa7379edf21b34868105a44a\"\n    },\n    \"range_headers/000012.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"2c3ada65184a05d5606612237d756a326433a3392b5c87f298f9bba99bbe8f67\"\n    },\n    \"range_headers/000013.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"7ae66e1cab51665b601886947f5648e3c76fb0c979db07477104a40199374f3d\"\n    },\n    \"range_headers/000014.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"d286d3951aef7f803292153f79d746869110a876b479ca7a2727c012cc4e5dad\"\n    },\n    \"range_headers/000015.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"680996bda97ed19cb139eedb95e975e9adec0c4e275dbd4fa18688a5367e0664\"\n    },\n    \"range_headers/000016.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"cb0610cf8974f6ebd4ca358910563bc93dfd37260c6bf353a86d756c267bc6d1\"\n    },\n    \"range_headers/000017.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"2b582391f2c869e9444cd0377998a62f9ea0474a1686248c0e37b53c16054ec5\"\n    },\n    \"range_headers/000018.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"0f0e9f028ff086362f9500171b69cfe84f33695b469c8b70e83ba7dc5c1af38f\"\n    },\n    \"range_headers/000019.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"affe1aa65a28cc86bee2ee5fe7ca2bbf8a109ecc38d7d6726bbb59c3390f8f1d\"\n    },\n    \"range_headers/000020.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"8d709c826ced799695f2f64f6b37debc7ebd4b018072cffadd4d71314a470d8b\"\n    },\n    \"range_headers/000021.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"198956c70675cb2c1e97bec7659dc4fc73237de4f0489176dfc0a6d47cc49015\"\n    },\n    \"range_headers/000022.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"f19240f6c759bf10afc6505b8778ccce0db6dbc041dd515146d2bfbe18d2f956\"\n    },\n    \"range_headers/000023.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"786f008b5ca959f2da0ba3e851607f579925aaeaf8fb1e62c90d7277b182863a\"\n    },\n    \"range_headers/000024.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"69ea7563e8fe1e2a56c6ee6afb4280c21e99ad105b02508f9806f9a57e261db5\"\n    },\n    \"range_headers/000025.json\": {\n      \"bytes\": 547,\n      \"sha256\": \"3fbbbc19c54e4493b638e0c7ae126bb19f264bca0f00a27ccff0a94fdebce8fb\"\n    },\n    \"range_headers/000026.json\": {\n      \"bytes\": 518,\n      \"sha256\": \"4810756f1167638210718f4212ca5449c56a4362812d9667ac69330ce6db7f58\"\n    },\n    \"range_headers/000027.json\": {\n      \"bytes\": 536,\n      \"sha256\": \"4722ee5b7d2b229b6e3b841ed55172337795c62116d0c5522db7edcfa6276931\"\n    },\n    \"range_headers/000028.json\": {\n      \"bytes\": 563,\n      \"sha256\": \"e7fa8aceafb0ec934008f66337c4580777c5ade709ed5ba1988f2bb933a37722\"\n    },\n    \"range_headers/000029.json\": {\n      \"bytes\": 600,\n      \"sha256\": \"ba90516b8ccde86681e83748a82dedcb4ec88e51aad830240d1ad069b69ca57e\"\n    },\n    \"range_headers/000030.json\": {\n      \"bytes\": 606,\n      \"sha256\": \"1141e1920d98a5ef408a51270a527f79793acf751e3d72d4471e231702e53a69\"\n    },\n    \"range_headers/000031.json\": {\n      \"bytes\": 605,\n      \"sha256\": \"165d4c19b6c309c28d2308f808c9c65ca6efea4d476bd60f419bf7b3aaa53fa1\"\n    },\n    \"range_headers/000032.json\": {\n      \"bytes\": 606,\n      \"sha256\": \"e04a5e82fa380de100dd6a16dc421b0f8ddf4e75e3a23bb19c1b1439fa5701e0\"\n    },\n    \"range_headers/000033.json\": {\n      \"bytes\": 606,\n      \"sha256\": \"e21904c474a4f1bf531b33ce6ecd087f39b8c4006440017a86c1e3d44dc5cae8\"\n    },\n    \"range_headers/000034.json\": {\n      \"bytes\": 607,\n      \"sha256\": \"1a20324120548bde5d5d4d54d88ec24aefccd25f56ada5224fbf14fea2af312a\"\n    },\n    \"range_headers/000035.json\": {\n      \"bytes\": 608,\n      \"sha256\": \"8ca79bcab5c3f53144c8db3c4287a824fe0d8c5e87cc02cf92666d2e526d6c41\"\n    },\n    \"range_headers/000036.json\": {\n      \"bytes\": 606,\n      \"sha256\": \"57e0d18565413a06ba2bd2e0b00856187b1555f0d15ec6b7008cb0b00b1b0348\"\n    },\n    \"requirements.local.lock\": {\n      \"bytes\": 8658,\n      \"sha256\": \"5aaf6c052714649c1ce459cd69d889874a21b1ca9d2f1ea3e5b1f66300d90859\"\n    },\n    \"source/ASSET_RECEIPT.previous_failed.original.json\": {\n      \"bytes\": 7696,\n      \"sha256\": \"a196f5f75f76b41c97443fe617361a88816967f87503679d19506c5120568b7c\"\n    },\n    \"source/AUTHOR_REVIEW.json\": {\n      \"bytes\": 1907,\n      \"sha256\": \"867c97a98f456e4ea83378bcb00678bceb7d598957bac3f3398dc56dde220128\"\n    },\n    \"source/DESKTOP_ASSET_CHECK.original.json\": {\n      \"bytes\": 5922,\n      \"sha256\": \"45dc399c442616c191701b152245a328eb2178eb72fe3746d4f4a35a1524dfe1\"\n    },\n    \"source/ENVIRONMENT_NORMAL_TERMINAL.original.json\": {\n      \"bytes\": 950,\n      \"sha256\": \"786eae4fb47b07457a6edd09d7237fbc7b7c671bdbe902be08a2ae791397fdcc\"\n    },\n    \"source/MODEL_API.original.json\": {\n      \"bytes\": 6684,\n      \"sha256\": \"b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b\"\n    },\n    \"source/MODEL_NORMAL_TERMINAL.original.json\": {\n      \"bytes\": 950,\n      \"sha256\": \"1a2dc75ea2d329d1d804d7ac7960954d9005fa13f7dcacae83764ececb2c5c0e\"\n    },\n    \"source/PLAN_FIXED.json\": {\n      \"bytes\": 7877,\n      \"sha256\": \"294396588d4c51903ac9faeabdf183e96cbe3e65ad9a2494ae64f0bbacd2b6da\"\n    },\n    \"source/PRIOR_FAILURE_BINDING.json\": {\n      \"bytes\": 4298,\n      \"sha256\": \"b4157c6602bc2e40a9f827cda6bc439f762b6c6fd97221677c140f27d61c5736\"\n    },\n    \"source/README_ZH.md\": {\n      \"bytes\": 4229,\n      \"sha256\": \"812952e6d7d36a622d3180857f6923b1bb4d2964e06ac79968c2832ffb4e4b0d\"\n    },\n    \"source/RUNTIME_LOCK.original.json\": {\n      \"bytes\": 2971,\n      \"sha256\": \"d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623\"\n    },\n    \"source/SOURCE_MANIFEST.json\": {\n      \"bytes\": 3227,\n      \"sha256\": \"e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38\"\n    },\n    \"source/SOURCE_ONLY_NOTICE.json\": {\n      \"bytes\": 357,\n      \"sha256\": \"5d98033445d7d0d5e95a610fcf03de53344115fe5e136589c1779a1f00fd9e4b\"\n    },\n    \"source/WHEEL_LOCK.original.json\": {\n      \"bytes\": 53917,\n      \"sha256\": \"c772eb3e27f65dac718c10edf74c2b89447ad17f47587f6845bc30db8b015621\"\n    },\n    \"source/prior_inputs.py\": {\n      \"bytes\": 8233,\n      \"sha256\": \"5879eb1f6d866cfcf5d9ce54dd1fafc40c3fb1d85e950827b6435b6c5b0b7c20\"\n    },\n    \"source/range_assets.py\": {\n      \"bytes\": 11411,\n      \"sha256\": \"65cd355fc1345dfcde97cf635ccc1001a9c84d7ef8ccbbf17346fd142d458c71\"\n    },\n    \"source/range_transport.py\": {\n      \"bytes\": 4145,\n      \"sha256\": \"94bbc1213b0149dc77cfc69d31e0b563c291250bbb846a2a8469f7da7ce037b3\"\n    },\n    \"source/recovery_common.py\": {\n      \"bytes\": 20522,\n      \"sha256\": \"ae867a9f16cf358655560ce25a4e4f777b941fc7a24ae7e52c9b28a8c9f9ad8f\"\n    },\n    \"source/restore_environment.py\": {\n      \"bytes\": 13621,\n      \"sha256\": \"7a1c6cce4f3efa701f150ea25908c1e9b796b0140de652db6fbdddab4d43160c\"\n    },\n    \"source/restore_model.py\": {\n      \"bytes\": 4325,\n      \"sha256\": \"40f711a34e3d8598f06ad5da74278929ddadb747fd28f8d804e98d03d3183e2e\"\n    },\n    \"source/restore_once.py\": {\n      \"bytes\": 2232,\n      \"sha256\": \"3a75eb072f9472e22fa3497a435ea0274b6c0072055152aec38b5aaac054c901\"\n    }\n  }\n}\n",
+      "bytes": 13328,
+      "sha256": "100197d3832a68210aafa77f7db71658fe09d34a52b633376edaf1a94b3d2db3",
+      "version": "2050:12632771:13328:1798301635249771559:1798301635249771559"
+    }
+  },
+  "findings": {
+    "actual_status": "PASSED",
+    "wall_seconds": 704.4632689529972,
+    "packages_exactly_match_declared_lock": 39,
+    "transformers_sources_exactly_match": 10,
+    "complete_wheels": 39,
+    "complete_wheel_bytes": 289775794,
+    "installed_tree_manifest": {
+      "bytes": 4118409,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/VENV_FILE_MANIFEST.json",
+      "sha256": "f03bd67901f5049cea5a051671a4dc4b091c91e392542acb0f8ced5e4fc1097f"
+    },
+    "original_archive": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4/CONTROL_ARCHIVE.original.zip",
+      "bytes": 5178705,
+      "sha256": "5ade0dfa5b47f978e2632dc656f895e9ef349b561cd8683b03e01bb554ecfcf2"
+    },
+    "normal_stdout_bytes": 227,
+    "normal_stderr_bytes": 0,
+    "model_imports": 0,
+    "science_calls": 0,
+    "not_claimed": "Historical entire host filesystem identity or encoder numerical qualification; model V3 still separate and unfinished."
+  },
+  "independent_full_readback": {
+    "job_id": "1a2b3250d56-d253-31261",
+    "status_at_handoff": "RUNNING",
+    "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4_readback_v1",
+    "source": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_V4_READBACK.py",
+    "source_sha256": "e6f0fd7860ccc09ca446a77231793c9ec0ff911dab81e3a9b256cda83bc6a7ac",
+    "scope": "Original 91 control members, complete 92-member ZIP CRC/bytes, 20 source files, all 39 wheels and complete installed tree words; no imports from restored environment, no network."
+  }
+}

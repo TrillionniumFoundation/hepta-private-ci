@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/run_range_window.py", line 411, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/run_range_window.py", line 410, in main
+    return child(args,originals,io,pub_raw,pub,binding_raw) if args.child else outer(args,originals,io,pub_raw,pub,binding_raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/run_range_window.py", line 148, in child
+    if primary is not None:raise primary
+                           ^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/run_range_window.py", line 111, in child
+    result=run(originals["SELECTED_METADATA.json"],originals["PRIOR_HEAD_original.json"],
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_window_once.py", line 192, in run
+    if failed is not None:raise failed
+                          ^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_window_once.py", line 136, in run
+    returned=extract_retained("range-pinned:P25_05",row,proxy,np,recorded_codec,output.check,keep)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_window_once.py", line 82, in extract_retained
+    returned=extraction.video_pixels(path,row,av,np,check)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/epic_media_windows.py", line 57, in video_pixels
+    with av.open(str(path), mode="r") as container:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_file.py", line 272, in open
+    container=self.av.open(file,mode="r",format="mp4",buffer_size=32768,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "generated/av/container/core.py", line 573, in av.container.core.open
+  File "generated/av/container/core.py", line 341, in av.container.core.Container.__cinit__
+  File "generated/av/container/core.py", line 455, in av.container.core.checkError
+  File "generated/av/error.py", line 401, in av.error.err_check
+  File "generated/av/container/pyio.py", line 79, in av.container.pyio.pyio_read_gil
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_file.py", line 211, in read
+    try:return self._read(size)
+               ^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_file.py", line 221, in _read
+    raw,spans=self.cache.read_at(start,size);self.cache.io_reads_computed+=1
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_file.py", line 193, in read_at
+    raw,item=self.block(cursor//BLOCK)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_file.py", line 177, in block
+    self.failed=error(failure);raise failure
+                               ^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1/source/range_file.py", line 106, in block
+    chunk=response.read(want)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 493, in read
+    s = self.fp.read(amt)
+        ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1265, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1117, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+Additional output finalization: RuntimeError('Phase did not finish successfully')

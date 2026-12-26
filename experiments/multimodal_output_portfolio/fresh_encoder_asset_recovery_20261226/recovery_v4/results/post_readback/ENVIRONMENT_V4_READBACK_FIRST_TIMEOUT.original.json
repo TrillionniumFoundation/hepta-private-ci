@@ -1,0 +1,247 @@
+{
+  "schema": "hepta.encoder-recovery.v4-readback-first-timeout.v1",
+  "scope": "Independent post-run readback only; original environment job and files remain PASSED and unchanged. No role retry or module import.",
+  "original_environment_job": "1a2b3167b86-d253-30f55",
+  "readback_job": "1a2b3250d56-d253-31261",
+  "readback_source": "\"\"\"Read-only successful V4 originals, ZIP and installed bytes; no environment imports or network.\"\"\"\nfrom pathlib import Path,PurePosixPath\nimport hashlib,json,os,stat,sys,time,traceback,zipfile\nCONFIG=json.loads(Path(sys.argv[1]).read_bytes())\nSTART=time.monotonic();OUT=Path(CONFIG[\"out\"]);OUT.mkdir(mode=0o700)\ndef digest(b):return hashlib.sha256(b).hexdigest()\ndef write(name,value):\n    data=value if isinstance(value,bytes) else (json.dumps(value,sort_keys=True,indent=2,ensure_ascii=False)+\"\\n\").encode()\n    p=OUT/name;p.parent.mkdir(parents=True,exist_ok=True)\n    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)\n    try:\n        v=memoryview(data)\n        while v:\n            n=os.write(fd,v)\n            if not 0<n<=len(v):raise OSError(\"no progress\")\n            v=v[n:]\n        os.fsync(fd)\n    finally:os.close(fd)\n    if p.read_bytes()!=data:raise OSError(\"readback differs\")\n    return {\"bytes\":len(data),\"sha256\":digest(data)}\ndef stamp(s):return(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)\ndef identity(p,cap):\n    p=Path(p);s=p.lstat()\n    if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1 or s.st_size>cap:raise ValueError(\"regular bounded original required\")\n    h=hashlib.sha256();count=0\n    with p.open(\"rb\") as f:\n        if stamp(os.fstat(f.fileno()))!=stamp(s):raise ValueError(\"open identity changed\")\n        while True:\n            chunk=f.read(1048576)\n            if not chunk:break\n            h.update(chunk);count+=len(chunk)\n        if stamp(os.fstat(f.fileno()))!=stamp(s):raise ValueError(\"read identity changed\")\n    if stamp(p.lstat())!=stamp(s) or count!=s.st_size:raise ValueError(\"post identity changed\")\n    return {\"bytes\":count,\"sha256\":h.hexdigest()}\ndef original(p,cap):\n    r=identity(p,cap)\n    with Path(p).open(\"rb\") as f:b=f.read(r[\"bytes\"]+1)\n    if len(b)!=r[\"bytes\"] or digest(b)!=r[\"sha256\"]:raise ValueError(\"original changed\")\n    return b\ndef need(v,msg):\n    if not v:raise ValueError(msg)\nerror=None;result=None;finalization=[]\ntry:\n    write(\"INPUT.original.json\",Path(sys.argv[1]).read_bytes())\n    write(\"READER.original.py\",Path(__file__).read_bytes())\n    terminal=CONFIG[\"normal_terminal\"]\n    need(terminal[\"state\"]==\"succeeded\" and terminal[\"exit_code\"]==0 and not terminal[\"timed_out\"]\n         and terminal[\"output_complete\"] and terminal[\"output_durable\"],\"authoritative original terminal\")\n    for name,key in ((\"NORMAL_START.original.json\",\"normal_start\"),(\"NORMAL_TERMINAL.original.json\",\"normal_terminal\"),(\"NORMAL_STREAMS.original.json\",\"normal_streams\")):\n        write(name,CONFIG[key])\n    root=Path(CONFIG[\"original\"]);source=Path(CONFIG[\"source\"])\n    mfraw=original(root/\"CONTROL_MANIFEST.json\",1048576)\n    need(digest(mfraw)==CONFIG[\"control_manifest_sha256\"],\"fixed control manifest\")\n    mf=json.loads(mfraw);members=mf[\"members\"]\n    need(len(members)==91 and not mf[\"finalization_errors\"],\"complete original manifest\")\n    for name,row in members.items():\n        pp=PurePosixPath(name)\n        need(not pp.is_absolute() and pp.parts and all(x not in (\"\",\".\",\"..\") for x in pp.parts) and \"\\\\\" not in name,\"safe member\")\n        need(identity(root/name,16777216)==row,\"original member differs: \"+name)\n    parsed={}\n    for name in (\"RESULT.json\",\"PROCESS.json\",\"RECEIPT.json\",\"ADMISSION.json\",\"ACTUAL_ENVIRONMENT.json\"):\n        raw=original(root/name,1048576)\n        need(digest(raw)==CONFIG[\"controls\"][name],\"fixed control: \"+name)\n        write(name.replace(\".json\",\".original.json\"),raw)\n        parsed[name]=json.loads(raw)\n    need(not (root/\"FAILURE.json\").exists(),\"no original failure\")\n    result0=parsed[\"RESULT.json\"];process=parsed[\"PROCESS.json\"];receipt=parsed[\"RECEIPT.json\"]\n    need(all(x[\"status\"]==\"PASSED\" for x in (result0,process,receipt)),\"original success\")\n    need(process[\"error\"] is None and receipt[\"error\"] is None and not process[\"finalization_errors\"] and not receipt[\"finalization_errors\"],\"original complete finalization\")\n    need(process[\"job_before\"]==process[\"job_after\"]==terminal[\"job_id\"],\"original owner job\")\n    need(result0[\"actual_source_commit\"]==CONFIG[\"commit\"] and result0[\"source_manifest_sha256\"]==CONFIG[\"source_manifest_sha256\"],\"original source binding\")\n    source_raw=original(source/\"SOURCE_MANIFEST.json\",1048576)\n    need(digest(source_raw)==CONFIG[\"source_manifest_sha256\"],\"source manifest\")\n    smf=json.loads(source_raw)\n    need(type(smf[\"members\"]) is list and len(smf[\"members\"])==19 and len({r[\"path\"] for r in smf[\"members\"]})==19,\"source closed list\")\n    for row in smf[\"members\"]:\n        name=row[\"path\"];expected={k:row[k] for k in (\"bytes\",\"sha256\")}\n        need(identity(source/name,16777216)==expected,\"source member changed\")\n        need(original(root/\"source\"/name,16777216)==original(source/name,16777216),\"retained source changed\")\n    need(original(root/\"source/SOURCE_MANIFEST.json\",1048576)==source_raw,\"retained source manifest\")\n    archive=root/\"CONTROL_ARCHIVE.original.zip\"\n    need(identity(archive,16777216)==receipt[\"archive\"]==CONFIG[\"archive\"],\"archive bytes identity\")\n    with zipfile.ZipFile(archive) as z:\n        infos=z.infolist();names=[i.filename for i in infos]\n        need(len(names)==len(set(names))==92 and set(names)==set(members)|{\"CONTROL_MANIFEST.json\"},\"complete archive membership\")\n        need(sum(i.file_size for i in infos)<=16777216,\"archive expansion\")\n        need(z.testzip() is None,\"all archive CRC\")\n        for name in names:\n            need(z.read(name)==original(root/name,16777216),\"archive member bytes\")\n    need(identity(archive,16777216)==CONFIG[\"archive\"],\"archive postidentity\")\n    lock=json.loads(original(source/\"RUNTIME_LOCK.original.json\",1048576))\n    actual=parsed[\"ACTUAL_ENVIRONMENT.json\"]\n    need(actual[\"packages\"]==lock[\"packages\"] and actual[\"transformers_sources\"]==lock[\"transformers_sources\"]\n         and actual[\"python\"]==lock[\"python\"],\"39 distributions and 10 source words\")\n    need(len(actual[\"packages\"])==39 and len(actual[\"transformers_sources\"])==10,\"complete declared environment\")\n    inner=result0[\"result\"];wheel_records={}\n    for name,row in inner[\"wheel_members\"].items():\n        expected={k:row[k] for k in (\"bytes\",\"sha256\")}\n        need(identity(row[\"path\"],536870912)==expected,\"whole wheel differs\")\n        wheel_records[name]={\"path\":row[\"path\"],**expected}\n    need(len(wheel_records)==39 and sum(x[\"bytes\"] for x in wheel_records.values())==289775794,\"complete original wheel inventory\")\n    tree_raw=original(root/\"VENV_FILE_MANIFEST.json\",8388608)\n    need(digest(tree_raw)==inner[\"installed_tree\"][\"sha256\"] and len(tree_raw)==inner[\"installed_tree\"][\"bytes\"],\"installed tree manifest identity\")\n    tree=json.loads(tree_raw);venv=root/\"venv\";file_count=link_count=byte_count=0\n    for name,row in tree[\"members\"].items():\n        pp=PurePosixPath(name)\n        need(not pp.is_absolute() and pp.parts and all(x not in (\"\",\".\",\"..\") for x in pp.parts) and \"\\\\\" not in name,\"safe installed name\")\n        path=venv/name\n        if \"symlink\" in row:\n            need(set(row)=={\"symlink\"} and path.is_symlink() and os.readlink(path)==row[\"symlink\"],\"installed symlink\")\n            link_count+=1\n        else:\n            need(identity(path,1073741824)==row,\"installed file differs: \"+name)\n            byte_count+=row[\"bytes\"];file_count+=1\n    need(byte_count==tree[\"bytes\"],\"installed complete bytes\")\n    need(identity(actual[\"executable\"],67108864)[\"sha256\"]==actual[\"executable_sha256\"],\"actual Python\")\n    stage_controls={}\n    for name in (\"01_create_venv\",\"02_install_all\",\"03_check\",\"04_inventory\"):\n        p=json.loads(original(root/(name+\".PROCESS.json\"),1048576))\n        need(p[\"exit_code\"]==0 and p[\"failure\"] is None and p[\"reason\"] is None and not p[\"cleanup_errors\"],\"actual installer stage\")\n        for stream in (\"stdout\",\"stderr\"):\n            need(identity(root/(name+\".\"+stream),16777216)==p[stream],\"actual stage stream\")\n        stage_controls[name]=p\n    journal=original(root/\"JOURNAL.jsonl\",1048576)\n    events=[json.loads(line) for line in journal.splitlines()]\n    need([e[\"sequence\"] for e in events]==list(range(1,len(events)+1)),\"original ordered journal\")\n    write(\"JOURNAL.original.jsonl\",journal)\n    write(\"CONTROL_MANIFEST.original.json\",mfraw)\n    result={\"schema\":CONFIG[\"schema\"],\"status\":\"PASSED\",\"original_job_status\":\"PASSED\",\"original_job_id\":terminal[\"job_id\"],\n      \"original_commit\":CONFIG[\"commit\"],\"original_source_manifest_sha256\":CONFIG[\"source_manifest_sha256\"],\n      \"source_members_checked\":20,\"control_members_checked\":91,\"archive\":CONFIG[\"archive\"],\"archive_members_checked\":92,\n      \"all_archive_crc_and_bytes_checked\":True,\"original_controls\":CONFIG[\"controls\"],\"stages\":stage_controls,\n      \"wheel_members\":wheel_records,\"wheel_count\":39,\"wheel_bytes\":289775794,\n      \"installed_manifest\":{\"bytes\":len(tree_raw),\"sha256\":digest(tree_raw)},\"installed_files_rehashed\":file_count,\n      \"installed_symlinks_checked\":link_count,\"installed_bytes\":byte_count,\n      \"environment\":actual,\"journal_events\":len(events),\"model_imports\":0,\"environment_imports\":0,\"science_calls\":0,\"network_calls\":0}\n    write(\"READONLY_RESULT.json\",result)\nexcept BaseException as exc:\n    error={\"type\":type(exc).__module__+\".\"+type(exc).__qualname__,\"message\":str(exc),\"traceback\":traceback.format_exc()}\n    try:write(\"FAILURE.json\",error)\n    except BaseException as other:finalization.append({\"where\":\"failure_write\",\"error\":str(other)})\nfinally:\n    process={\"status\":\"PASSED\" if error is None and not finalization else \"FAILED\",\"error\":error,\"finalization_errors\":list(finalization),\"wall_seconds\":time.monotonic()-START,\"model_imports\":0,\"science_calls\":0,\"network_calls\":0}\n    try:write(\"READER_PROCESS.json\",process)\n    except BaseException as exc:finalization.append({\"where\":\"process_write\",\"error\":str(exc)})\n    try:\n        files={}\n        for p in sorted(OUT.rglob(\"*\")):\n            if p.is_file():files[p.relative_to(OUT).as_posix()]=identity(p,16777216)\n        write(\"FILE_MANIFEST.json\",{\"members\":files,\"finalization_errors\":list(finalization)})\n    except BaseException as exc:finalization.append({\"where\":\"manifest_write\",\"error\":str(exc)})\n    print(json.dumps({\"status\":\"PASSED\" if error is None and not finalization else \"FAILED\",\"output\":str(OUT),\"wall_seconds\":time.monotonic()-START,\"error\":error,\"finalization_errors\":finalization},sort_keys=True))\nsys.exit(0 if error is None and not finalization else 1)\n",
+  "input_original": {
+    "schema": "hepta.encoder-recovery.v4-independent-readback.v1",
+    "out": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4_readback_v1",
+    "original": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4",
+    "source": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source",
+    "commit": "6b430486434a8ed21b4817a257b54056b7a03f9e",
+    "source_manifest_sha256": "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+    "control_manifest_sha256": "100197d3832a68210aafa77f7db71658fe09d34a52b633376edaf1a94b3d2db3",
+    "archive": {
+      "bytes": 5178705,
+      "sha256": "5ade0dfa5b47f978e2632dc656f895e9ef349b561cd8683b03e01bb554ecfcf2"
+    },
+    "controls": {
+      "RESULT.json": "3dbb017e0f464a82824ec245031aac8235c8734e800700f934158e8b34b04b95",
+      "PROCESS.json": "3dc82fc431a7d469dcc53528ad5bc56dafb4122337c578fa74987c0488d8af1a",
+      "RECEIPT.json": "a3490e6c1c4d2378ef7f59e3bb2e7f2303feb9c0e55b3e32769a940c3e95e418",
+      "ADMISSION.json": "25fe77865a6b7ec14b3a623f01c83e6fe1305018cc0b28156042373943bb3e09",
+      "ACTUAL_ENVIRONMENT.json": "9f2fdd4d064382689a6b5f8da476c5b46a015c0c6052338cea853ac36b776018"
+    },
+    "normal_start": {
+      "audit_recorded": true,
+      "job": {
+        "args": [
+          "-I",
+          "-S",
+          "-B",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source/restore_once.py",
+          "--role",
+          "environment",
+          "--source",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/source",
+          "--source-manifest",
+          "e1a9d43e1fb20d83d1f18b9523bf8a223b82116d771c05ebce130b59ea5b1d38",
+          "--authorization",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_AUTHORIZATION.root.json"
+        ],
+        "created_unix_ms": 1798300924806,
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+        "env_keys": [
+          "PYTHONDONTWRITEBYTECODE"
+        ],
+        "executable": "/usr/bin/python3.12",
+        "execution_mode": "operator",
+        "host": "desktop",
+        "id": "1a2b3167b86-d253-30f55",
+        "idempotency_key": "ndu-fresh-encoder-recovery-environment-first-29c21622-20261226-v4",
+        "launch_error": null,
+        "launch_state": "launched",
+        "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3167b86-d253-30f55",
+        "request_digest": "2dcad9d8e74c4f3772b552bb71eaea8e33e07ed9b9388adcfdb652753060ac3f",
+        "request_fingerprint": 3299689202619011000,
+        "ssh_target": "desktop-ts",
+        "system_jobctl": false,
+        "unit": "hepta-runtime-job-1a2b3167b86-d253-30f55"
+      },
+      "launch": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "ok": true,
+        "unit": "hepta-runtime-job-1a2b3167b86-d253-30f55"
+      },
+      "local_record_pending": false,
+      "reused": false
+    },
+    "normal_terminal": {
+      "at_unix_ms": 1798301636918,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2b3167b86-d253-30f55",
+      "launch_nonce": "2ff876f40b15d7b550f1b508048d7224",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 227,
+          "stored": 227
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "normal_streams": {
+      "audit_recorded": true,
+      "job_id": "1a2b3167b86-d253-30f55",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b226572726f72223a206e756c6c2c202266696e616c697a6174696f6e5f6572726f7273223a205b5d2c20226d6f64656c5f696d706f727473223a20302c20226f7574707574223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d656d62656464696e6767656d6d61322d7265636f766572792d32303236313232362d76342f656e7669726f6e6d656e745f7634222c2022726f6c65223a2022656e7669726f6e6d656e74222c2022736369656e63655f63616c6c73223a20302c2022737461747573223a2022504153534544227d0a",
+        "eof": true,
+        "next_offset": 227,
+        "offset": 0,
+        "size": 227,
+        "text": "{\"error\": null, \"finalization_errors\": [], \"model_imports\": 0, \"output\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4\", \"role\": \"environment\", \"science_calls\": 0, \"status\": \"PASSED\"}\n"
+      }
+    }
+  },
+  "request_original": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_V4_READBACK.py",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_V4_READBACK_INPUT.original.json"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "timeout_seconds": 90,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "idempotency_key": "ndu-fresh-encoder-environment-v4-original-readback-first-29c21622-20261226"
+  },
+  "normal_start_original": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-S",
+        "-B",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_V4_READBACK.py",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/ENVIRONMENT_V4_READBACK_INPUT.original.json"
+      ],
+      "created_unix_ms": 1798301879638,
+      "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4",
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3.12",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2b3250d56-d253-31261",
+      "idempotency_key": "ndu-fresh-encoder-environment-v4-original-readback-first-29c21622-20261226",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2b3250d56-d253-31261",
+      "request_digest": "45855ce5af70afb4a38b5add32ef961f5dfb55cc02f14605e67c1b9ac6e6b579",
+      "request_fingerprint": 5009512302080209000,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2b3250d56-d253-31261"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2b3250d56-d253-31261"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "normal_terminal_original": {
+    "at_unix_ms": 1798301975094,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 124,
+    "job_id": "1a2b3250d56-d253-31261",
+    "launch_nonce": "2c2ebe626ea1f11af7c2dc319a6416c8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "timed_out",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": true
+  },
+  "normal_streams_original": {
+    "audit_recorded": true,
+    "job_id": "1a2b3250d56-d253-31261",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "output_prefix": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-recovery-20261226-v4/environment_v4_readback_v1",
+  "observed_result": "Timed out at original 90-second normal limit, exit124, 0 stdout/0 stderr, complete/durable. No READONLY_RESULT was received, so no independent full archive or installed-tree completion is claimed.",
+  "retry_performed": false
+}

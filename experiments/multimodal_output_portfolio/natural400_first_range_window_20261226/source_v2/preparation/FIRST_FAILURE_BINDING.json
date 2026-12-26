@@ -1,0 +1,76 @@
+{
+  "handoff": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/WINDOW_FIRST_FAILURE_HANDOFF.json",
+    "bytes": 58197,
+    "sha256": "d6d786bbef955c8431d180b584077e5abc930480e4d1d2feec76ef3c81c959e4"
+  },
+  "source": {
+    "commit": "6a1745fecd9b44b43baa4b29d175f61155b7fa1e",
+    "manifest_sha256": "deeebcadb62d9009af82e11f3e16ec932bede45458d5b6de14f79c0888d49ff1",
+    "publication_sha256": "129ffa339e23601e09cfe2e13e48e2a7fc3ea59967bc6dd897128ad8b64bee42",
+    "input_binding_sha256": "540048617e8dc256175511aa0bbeac78b85c6de9831c860eb63368d60461cf21"
+  },
+  "normal_job": "1a2b3159d52-d253-30f29",
+  "actual_summary": {
+    "overall": "FAILED",
+    "primary": "TimeoutError during fourth 206 Range response body read while first PyAV container was opening",
+    "child_wall_seconds": 93.16962290300216,
+    "window_wall_seconds": 88.46367031699992,
+    "normal_timeout": false,
+    "pure8": {
+      "passed": true,
+      "cases": 8,
+      "fake_GETs": 8,
+      "network_calls": 0,
+      "codec_calls": 0
+    },
+    "actual_GETs": 4,
+    "statuses": [
+      206,
+      206,
+      206,
+      206
+    ],
+    "GET_wall_seconds": [
+      10.963766553999449,
+      8.711217437001324,
+      7.091008651001175,
+      39.25750388400047
+    ],
+    "body_reads_attempted": 63,
+    "body_reads_returned": 62,
+    "body_bytes_observed": 3866624,
+    "body_bytes_written": 3866624,
+    "committed_bytes": 3145728,
+    "complete_blocks": 3,
+    "partial_prefix": {
+      "bytes": 720896,
+      "name": "ranges/block_00005354.partial",
+      "sha256": "ac1bf27e02ec671ab62d17621248774956205ed56283e666796997ada689952c"
+    },
+    "container_opens_attempted": 1,
+    "container_opens_returned": 0,
+    "codec_calls": 0,
+    "encoder_model_training_calls": 0,
+    "partial_decoder_packet_frame_counts": null,
+    "window_process": {
+      "status": "FAILED",
+      "error": {
+        "class": "TimeoutError",
+        "message": "The read operation timed out"
+      },
+      "pending": null,
+      "finalization_errors": [],
+      "files": 72
+    },
+    "archive": {
+      "all_member_SHA_CRC_EOF": true,
+      "bytes": 7489410,
+      "members": 175,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first-range-window-29c21622-20261226-v1/first_window_v1.original.zip",
+      "private_originals_included": true,
+      "sha256": "5f24311f8c6349172d72aed4cd225a6d0aca3d02b74759d8e43be25bbf1dd537"
+    }
+  },
+  "scope": "Original failed window not rerun or relabelled; new transport consumes only independently verified retained bytes."
+}
