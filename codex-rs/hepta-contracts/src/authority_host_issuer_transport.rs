@@ -23,8 +23,8 @@ pub(crate) mod channel;
 mod peer;
 pub use peer::HostAuthorityPeerChannel;
 pub use peer::HostAuthorityPeerCurrent;
-pub use peer::HostAuthorityPeerResponse;
 pub use peer::HostAuthorityPeerPolicy;
+pub use peer::HostAuthorityPeerResponse;
 
 const OPERATION: &str = "runtime.agentd.production_operation";
 const MAX_REQUEST: usize = 16 * 1024;

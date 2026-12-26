@@ -92,8 +92,12 @@ fn end() -> tokio::time::Instant {
 
 #[tokio::test]
 async fn record_only_opaque_observation_cannot_enter_the_existing_terminal_signature_domain() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let before = fixture.ledger.lock().unwrap().snapshot().unwrap();
     let (mut delivery, mut plan) = inputs(&fixture);
     plan.original.manifest.correction_sha256 = Digest32::of_bytes(OPAQUE_CORRECTION);
@@ -146,8 +150,12 @@ fn late_signature(
 
 #[tokio::test]
 async fn preparation_retains_exact_records_and_current_dataset_without_a_fit() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let before = fixture.ledger.lock().unwrap().snapshot().unwrap();
     let (delivery, plan) = inputs(&fixture);
     let prepared = owner
@@ -176,8 +184,12 @@ async fn preparation_retains_exact_records_and_current_dataset_without_a_fit() {
 
 #[tokio::test]
 async fn late_owner_signature_fits_existing_events_and_retains_original_bytes() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let before = fixture.ledger.lock().unwrap().snapshot().unwrap();
     let (delivery, plan) = inputs(&fixture);
     let prepared = owner
@@ -252,8 +264,12 @@ async fn late_owner_signature_fits_existing_events_and_retains_original_bytes() 
 
 #[tokio::test]
 async fn original_request_unknown_retained_raw_and_canonical_mismatches_refuse() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     for case in 0..6 {
         let (mut delivery, mut plan) = inputs(&fixture);
         match case {
@@ -291,8 +307,12 @@ async fn original_request_unknown_retained_raw_and_canonical_mismatches_refuse()
 
 #[tokio::test]
 async fn exact_four_event_digests_and_episode_roles_refuse_relabelled_links() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     for case in 0..5 {
         let (delivery, mut plan) = inputs(&fixture);
         match case {
@@ -314,8 +334,12 @@ async fn exact_four_event_digests_and_episode_roles_refuse_relabelled_links() {
 
 #[tokio::test]
 async fn evaluator_signature_old_time_role_and_changed_job_are_not_authority() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     for case in 0..5 {
         let (delivery, plan) = inputs(&fixture);
         let prepared = owner
@@ -372,8 +396,12 @@ async fn evaluator_signature_old_time_role_and_changed_job_are_not_authority() {
 
 #[tokio::test]
 async fn extra_real_episode_is_refused_even_with_valid_current_dataset_signature() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let (delivery, mut plan) = inputs(&fixture);
     {
         let mut ledger = fixture.ledger.lock().unwrap();
@@ -383,7 +411,8 @@ async fn extra_real_episode_is_refused_even_with_valid_current_dataset_signature
             "read",
             FixedQ32::ONE.raw(),
             fixture.request.expected_source_support_digest,
-        ).expect("append original fixture episode");
+        )
+        .expect("append original fixture episode");
         plan.training.dataset_evidence = sign(
             ledger.verifier(),
             "evaluator",
@@ -437,8 +466,12 @@ async fn extra_real_episode_is_refused_even_with_valid_current_dataset_signature
 
 #[tokio::test]
 async fn memory_replay_revocation_between_prepare_and_consume_refuses() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let (delivery, plan) = inputs(&fixture);
     let prepared = owner
         .prepare_paired_original_v1(delivery, plan, FIXTURE_NOW, end())
@@ -461,8 +494,12 @@ async fn memory_replay_revocation_between_prepare_and_consume_refuses() {
 
 #[tokio::test]
 async fn actual_ledger_append_after_prepare_invalidates_the_frozen_cut() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     let (delivery, plan) = inputs(&fixture);
     let prepared = owner
         .prepare_paired_original_v1(delivery, plan, FIXTURE_NOW, end())
@@ -476,7 +513,8 @@ async fn actual_ledger_append_after_prepare_invalidates_the_frozen_cut() {
         "read",
         /*value*/ 0,
         fixture.request.expected_source_support_digest,
-    ).expect("append original fixture episode");
+    )
+    .expect("append original fixture episode");
     assert!(
         owner
             .consume_paired_original_v1(prepared, signature, consume_now)
@@ -498,8 +536,12 @@ async fn actual_ledger_append_after_prepare_invalidates_the_frozen_cut() {
 
 #[tokio::test]
 async fn original_deadline_and_actual_owner_custody_cannot_be_replaced() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
-    let owner = fixture.native_owner().expect("current original terminal owner");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
+    let owner = fixture
+        .native_owner()
+        .expect("current original terminal owner");
     assert!(matches!(
         owner
             .train_until(
@@ -528,7 +570,8 @@ async fn original_deadline_and_actual_owner_custody_cannot_be_replaced() {
     // compute state. It cannot take custody of the prepared original operation.
     assert!(matches!(
         fixture
-            .native_owner().expect("current original terminal owner")
+            .native_owner()
+            .expect("current original terminal owner")
             .consume_paired_original_v1(prepared, signature, consume_now)
             .await,
         Err(TerminalLearningErrorV1::WrongScope)
@@ -540,10 +583,13 @@ async fn original_deadline_and_actual_owner_custody_cannot_be_replaced() {
         .unwrap();
     let signature = late_signature(&fixture, &prepared);
     let consume_now = signature.issued_at;
-    let other = FixtureOwners::new().await.expect("current original terminal fixture");
+    let other = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
     assert!(matches!(
         other
-            .native_owner().expect("current original terminal owner")
+            .native_owner()
+            .expect("current original terminal owner")
             .consume_paired_original_v1(prepared, signature, consume_now)
             .await,
         Err(TerminalLearningErrorV1::WrongScope)

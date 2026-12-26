@@ -323,7 +323,9 @@ impl AgentdTerminalLearningOwnerV1 {
                         authorization
                             .recv_timeout(remaining)
                             .map_err(|error| match error {
-                                RecvTimeoutError::Timeout => TerminalLearningErrorV1::DeadlineExceeded,
+                                RecvTimeoutError::Timeout => {
+                                    TerminalLearningErrorV1::DeadlineExceeded
+                                }
                                 RecvTimeoutError::Disconnected => {
                                     TerminalLearningErrorV1::CommitUncertain
                                 }

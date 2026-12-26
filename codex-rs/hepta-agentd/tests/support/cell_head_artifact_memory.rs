@@ -2,11 +2,11 @@
 //! This synthetic same-operator scope is not independent usefulness evidence.
 use super::TestResult;
 use super::d;
-use super::numeric::id;
 use super::new_file;
 use super::numeric::AGENT;
 use super::numeric::FROZEN;
 use super::numeric::Numerical;
+use super::numeric::id;
 use super::private_dir;
 use super::save;
 use codex_hepta_agentd::*;

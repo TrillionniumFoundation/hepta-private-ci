@@ -469,13 +469,12 @@ fn register_agents(
                 WorkspaceBinding::new(workspace, fleet_root)?,
                 ResourceBudget::local_default(),
             )?)?;
-            let (recovery_frontier_file, recovery_frontier_trust_file) =
-                recovery::stage_initial(
-                    root,
-                    fleet_root.as_path(),
-                    &agent_id,
-                    record.lifecycle.generation,
-                )?;
+            let (recovery_frontier_file, recovery_frontier_trust_file) = recovery::stage_initial(
+                root,
+                fleet_root.as_path(),
+                &agent_id,
+                record.lifecycle.generation,
+            )?;
             Ok(AgentFixture {
                 agent_id,
                 layout: record.layout,

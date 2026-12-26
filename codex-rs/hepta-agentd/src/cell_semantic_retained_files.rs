@@ -526,7 +526,8 @@ fn require_named(
     }
     // SAFETY: a successful fstatat initialized the complete stat object.
     let stat = unsafe { stat.assume_init() };
-    if Identity::from_stat_values(stat.st_dev, stat.st_ino, stat.st_uid, stat.st_mode) != *identity {
+    if Identity::from_stat_values(stat.st_dev, stat.st_ino, stat.st_uid, stat.st_mode) != *identity
+    {
         return Err("named entry differs from its retained descriptor".into());
     }
     Ok(())

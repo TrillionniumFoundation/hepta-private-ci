@@ -22,7 +22,11 @@ fn paired_four_records_hold_enrollment_revocation_until_actual_boundary_returns(
     let f = Fixture::new().unwrap();
     let parent = issuer(&f, 3_000).unwrap();
     let enrolled = enrollment(&f);
-    let tokens = (f.token(&f.old).unwrap(), f.token(&f.new).unwrap(), f.token(&enrolled).unwrap());
+    let tokens = (
+        f.token(&f.old).unwrap(),
+        f.token(&f.new).unwrap(),
+        f.token(&enrolled).unwrap(),
+    );
     let revision = f.registry.frontier().unwrap().store_revision;
     let (started_tx, started_rx) = mpsc::channel();
     let (done_tx, done_rx) = mpsc::channel();
@@ -96,7 +100,10 @@ fn paired_four_records_reject_foreign_tokens_role_aliases_and_stale_enrollment()
             (&parent.lease_id, 1),
             (f.token(&f.old).unwrap(), &f.old.binding),
             (f.token(&f.new).unwrap(), &f.new.binding),
-            (foreign.token(&foreign_enrollment).unwrap(), &enrolled.binding),
+            (
+                foreign.token(&foreign_enrollment).unwrap(),
+                &enrolled.binding
+            ),
             rejected,
         ),
         Err(AuthorityLeaseError::BindingMismatch)
@@ -159,7 +166,11 @@ fn paired_four_records_revalidate_each_role_after_tokens_were_issued() {
                     .unwrap();
             }
             let [parent, writer, effect, enrolled] = &records;
-            let tokens = (f.token(writer).unwrap(), f.token(effect).unwrap(), f.token(enrolled).unwrap());
+            let tokens = (
+                f.token(writer).unwrap(),
+                f.token(effect).unwrap(),
+                f.token(enrolled).unwrap(),
+            );
             let changed = &records[role];
             if revoke {
                 f.registry

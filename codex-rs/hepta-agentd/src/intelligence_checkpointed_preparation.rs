@@ -5,7 +5,9 @@ use crate::intelligence_run_start::RunStartProvenance;
 use codex_hepta_learning_ledger::checkpointed_run_start::RunStartRecordV1;
 
 pub(super) enum CheckpointedObjectiveValidationV1 {
-    CurrentAdmission(Box<crate::objective_publication_validation::ObjectivePublicationValidationV1>),
+    CurrentAdmission(
+        Box<crate::objective_publication_validation::ObjectivePublicationValidationV1>,
+    ),
     #[cfg(unix)]
     AuthenticatedReplay {
         run_id: StableId,
@@ -107,7 +109,8 @@ impl AgentdIntelligenceProductRunnerV1 {
             CheckpointedObjectiveValidationV1::CurrentAdmission(Box::new(publication))
         };
         #[cfg(not(unix))]
-        let publication = CheckpointedObjectiveValidationV1::CurrentAdmission(Box::new(publication));
+        let publication =
+            CheckpointedObjectiveValidationV1::CurrentAdmission(Box::new(publication));
         mode.objective_publication = Some(publication);
         self.prepare_with_run_fence(
             request,

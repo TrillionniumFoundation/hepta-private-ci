@@ -12,13 +12,17 @@ use tokio::sync::oneshot;
 
 #[tokio::test]
 async fn late_evaluator_returns_native_receipt_and_scopes_followup_commands() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
     let (delivery, plan) = inputs(&fixture);
     let (evaluator, mut inbox) = paired_terminal_evaluator_channel_v1();
     let (handle, bootstrap) = terminal_learning_channel_v1(
         fixture.daemon.identity.agent_id.clone(),
         /*spawn_generation*/ 1,
-        fixture.native_owner().expect("current original terminal owner"),
+        fixture
+            .native_owner()
+            .expect("current original terminal owner"),
         /*capacity*/ 1,
     )
     .unwrap();
@@ -114,14 +118,18 @@ async fn late_evaluator_returns_native_receipt_and_scopes_followup_commands() {
 
 #[tokio::test]
 async fn missing_evaluator_and_foreign_pins_refuse_before_intake_attachment() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
     let (_, plan) = inputs(&fixture);
     let (evaluator, inbox) = paired_terminal_evaluator_channel_v1();
     drop(inbox);
     let (_, bootstrap) = terminal_learning_channel_v1(
         fixture.daemon.identity.agent_id.clone(),
         /*spawn_generation*/ 1,
-        fixture.native_owner().expect("current original terminal owner"),
+        fixture
+            .native_owner()
+            .expect("current original terminal owner"),
         /*capacity*/ 1,
     )
     .unwrap();
@@ -134,7 +142,9 @@ async fn missing_evaluator_and_foreign_pins_refuse_before_intake_attachment() {
     let (_, bootstrap) = terminal_learning_channel_v1(
         fixture.daemon.identity.agent_id.clone(),
         /*spawn_generation*/ 1,
-        fixture.native_owner().expect("current original terminal owner"),
+        fixture
+            .native_owner()
+            .expect("current original terminal owner"),
         /*capacity*/ 1,
     )
     .unwrap();
@@ -163,13 +173,17 @@ async fn missing_evaluator_and_foreign_pins_refuse_before_intake_attachment() {
 #[tokio::test]
 async fn original_deadline_and_cancellation_end_pending_delivery_without_a_read() {
     for cancel in [false, true] {
-        let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
+        let fixture = FixtureOwners::new()
+            .await
+            .expect("current original terminal fixture");
         let (_, plan) = inputs(&fixture);
         let (evaluator, _inbox) = paired_terminal_evaluator_channel_v1();
         let (_, bootstrap) = terminal_learning_channel_v1(
             fixture.daemon.identity.agent_id.clone(),
             /*spawn_generation*/ 1,
-            fixture.native_owner().expect("current original terminal owner"),
+            fixture
+                .native_owner()
+                .expect("current original terminal owner"),
             /*capacity*/ 1,
         )
         .unwrap();
@@ -208,13 +222,17 @@ async fn original_deadline_and_cancellation_end_pending_delivery_without_a_read(
 
 #[tokio::test]
 async fn dropped_late_signature_is_required_failure_without_a_success_reply() {
-    let fixture = FixtureOwners::new().await.expect("current original terminal fixture");
+    let fixture = FixtureOwners::new()
+        .await
+        .expect("current original terminal fixture");
     let (delivery, plan) = inputs(&fixture);
     let (evaluator, mut inbox) = paired_terminal_evaluator_channel_v1();
     let (_, bootstrap) = terminal_learning_channel_v1(
         fixture.daemon.identity.agent_id.clone(),
         /*spawn_generation*/ 1,
-        fixture.native_owner().expect("current original terminal owner"),
+        fixture
+            .native_owner()
+            .expect("current original terminal owner"),
         /*capacity*/ 1,
     )
     .unwrap();

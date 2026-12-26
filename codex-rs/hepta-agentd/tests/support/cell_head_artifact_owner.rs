@@ -2,10 +2,10 @@
 //! Keys are sampled from the host OS and never exported.
 use super::TestResult;
 use super::d;
-use super::numeric::id;
 use super::memory::PRODUCER;
 use super::numeric::Numerical;
 use super::numeric::PARENT;
+use super::numeric::id;
 use super::private_dir;
 use super::save;
 use codex_hepta_agentd::CellHeadPublicationPinsV1;

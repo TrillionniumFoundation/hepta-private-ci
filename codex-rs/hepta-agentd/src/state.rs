@@ -43,8 +43,6 @@ mod notes_organ;
 
 #[path = "state_control.rs"]
 mod control;
-#[path = "state_terminal_learning.rs"]
-mod terminal_learning;
 #[path = "state_generation_read.rs"]
 mod generation_read;
 #[path = "state_intelligence_observability.rs"]
@@ -56,6 +54,8 @@ mod objective_current;
 #[cfg(unix)]
 #[path = "registered_software_runtime.rs"]
 mod registered_software;
+#[path = "state_terminal_learning.rs"]
+mod terminal_learning;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
