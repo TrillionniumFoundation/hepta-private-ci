@@ -717,3 +717,483 @@
 +    "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c",
      "lines": 130,
      "full_readback": true
+   },
+@@ -14,10 +14,10 @@
+       "dispatch_ready": false,
+       "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+       "template": {
+-        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/AUTH_build.template.json",
+-        "blob_sha": "98764d188c37c85ba4e76664541d05b3da7a3525",
++        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/AUTH_build.template.json",
++        "blob_sha": "c61dc74a42aad9ebb4de7b38dad6c3e45a3c74e7",
+         "bytes": 994,
+-        "sha256": "d7fd5b7af45ab11f7b47998440e44b02d938108f2be0f648c706ea04a2f92abc",
++        "sha256": "3bdedeac01bf4d381db1d30cbf2330536463bd9b3a8cef41bc5fdefd71a77aee",
+         "lines": 34,
+         "full_readback": true
+       },
+@@ -28,11 +28,11 @@
+           "-I",
+           "-S",
+           "-B",
+-          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/run_pen_pair.py",
++          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3/run_pen_pair.py",
+           "--phase",
+           "build",
+           "--source-freeze-sha256",
+-          "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
++          "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c",
+           "--authority-sha256",
+           "ROOT_APPROVED_AUTH_SHA256"
+         ],
+@@ -41,7 +41,7 @@
+           "LANG": "C.UTF-8",
+           "LC_ALL": "C.UTF-8"
+         },
+-        "idempotency_key": "ndu-pen-pair-compile-282018167c22-v3",
++        "idempotency_key": "ndu-pen-pair-compile-282018167c22-v4",
+         "timeout_seconds": 600,
+         "memory_max_bytes": 8589934592,
+         "cpu_quota_percent": 200
+@@ -51,10 +51,10 @@
+       "dispatch_ready": false,
+       "root_fills_only_approved_AUTH_SHA256_after_freezing_AUTH": true,
+       "template": {
+-        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/AUTH_science.template.json",
+-        "blob_sha": "62fadd72b2e8cc022b131630f03689e2a73e1150",
++        "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/AUTH_science.template.json",
++        "blob_sha": "87dedc7f6840119e0613d69617b8a0e4eb6ab85c",
+         "bytes": 2338,
+-        "sha256": "96ac584fa8aca6c3dcf0534f4a865cd19e121f94f35576059126632f17f1d76c",
++        "sha256": "b44224c98b5a5a572a3b59776b23e46ab4b17ffa75c26053ec540333858ee325",
+         "lines": 73,
+         "full_readback": true
+       },
+@@ -66,12 +66,12 @@
+           "-S",
+           "-B",
+           "-X",
+-          "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2/pycache",
+-          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v2/run_pen_pair.py",
++          "pycache_prefix=/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v3/pycache",
++          "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/source_v3/run_pen_pair.py",
+           "--phase",
+           "science",
+           "--source-freeze-sha256",
+-          "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
++          "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c",
+           "--authority-sha256",
+           "ROOT_APPROVED_AUTH_SHA256"
+         ],
+@@ -85,7 +85,7 @@
+           "NUMEXPR_NUM_THREADS": "1",
+           "VECLIB_MAXIMUM_THREADS": "1"
+         },
+-        "idempotency_key": "ndu-pen-pair-science-282018167c22-v3",
++        "idempotency_key": "ndu-pen-pair-science-282018167c22-v4",
+         "timeout_seconds": 600,
+         "memory_max_bytes": 2147483648,
+         "cpu_quota_percent": 100
+--- a/IO_CONTRACT_ZH.md
++++ b/IO_CONTRACT_ZH.md
+@@ -4,9 +4,9 @@
+ 
+ ## 两个新阶段与已接受的数据阶段
+ 
+-根为 /home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1。32 个物化文件 create-only 放在 source_v2；新 build/science 分别创建 compile_run_v2、science_run_v2，使用 AUTH_build_v2.json / AUTH_science_v2.json。原 source_v1、compile_run_v1 失败原件保留；data_run_v1 已被 Root 接受，后继只读复用，不发新的 data AUTH 或 request。已有新目标一律拒绝，不覆盖、不自动重试、不扩大预算。
++根为 /home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1。32 个物化文件 create-only 放在 source_v3；新 build/science 分别创建 compile_run_v3、science_run_v3，使用 AUTH_build_v3.json / AUTH_science_v3.json。原 source_v1/source_v2、compile_run_v1/compile_run_v2 失败原件全部保留；data_run_v1 已被 Root 接受，后继只读复用，不发新的 data AUTH 或 request。已有新目标一律拒绝，不覆盖、不自动重试、不扩大预算。
+ 
+-data 原 H 1a2b13457a7-d253-2d53f 已实际完成，正常提交 4859a5202773a46abf2224fa6bfa193d5556d764。DATA_MANIFEST 为678 B / ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75，DATA_RECEIPT 为208980 B / 8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85。新 science 还须等 Root 接受新 build H、全部 source/Owner/产物闭合；其 compile 输入必须属于本次新 freeze。模板空槽不是派发许可。build/science 使用 v3 新逻辑 key，原终态任务不重放。
++data 原 H 1a2b13457a7-d253-2d53f 已实际完成，正常提交 4859a5202773a46abf2224fa6bfa193d5556d764。DATA_MANIFEST 为678 B / ea34edc31fd2bbbb89d48427603f379c896d0922f089dfd57ad50cab8f6ead75，DATA_RECEIPT 为208980 B / 8f6569b68329e2540a22d519b27245fe597f337d5a79379ba7d0d07711eb0c85。新 science 还须等 Root 接受新 build H、全部 source/Owner/产物闭合；其 compile 输入必须属于本次新 freeze。模板空槽不是派发许可。build/science 使用 v4 新逻辑 key，原终态任务不重放。
+ 
+ ### build
+ 
+@@ -14,7 +14,7 @@
+ 
+ 两次原 Cargo --offline --locked、ci-test、x86_64-unknown-linux-gnu、-j1，分别产生真实 inference bin 与该 bin 的 test executable。另一次完整 list 和一次运行全部恰好8名：8 passed/0 filtered。合计4原 Owner；20原 argv/stdin/stdout/stderr/receipt 保存。不写旧 target/cache/source，不运行旧 portfolio 测试或模型。
+ 
+-RESULT schema=hepta.pen-pair.compile-result.v1；artifacts 与 artifacts_after 保留原 Cargo 路径、完整 pin 和 metadata。每件产物第一次完整读取时，原 create-only materialize 把原字节保全到 compile_run_v2/execution_artifacts/inference 或 wire_tests，mode0755、nlink1、不同 inode，完整读回及 file/parent fsync。两件合计≤16 MiB，原目标仍做末次完整核验；副本另做首末完整 pin/metadata 门。list 与8例直接执行 wire_tests 副本。
++RESULT schema=hepta.pen-pair.compile-result.v1；artifacts 与 artifacts_after 保留原 Cargo 路径、完整 pin 和 metadata。每件产物第一次完整读取时，原 create-only materialize 把原字节保全到 compile_run_v3/execution_artifacts/inference 或 wire_tests，mode0755、nlink1、不同 inode，完整读回及 file/parent fsync。两件合计≤16 MiB，原目标仍做末次完整核验；副本另做首末完整 pin/metadata 门。list 与8例直接执行 wire_tests 副本。
+ 
+ MANIFEST schema=hepta.pen-pair.compile-manifest.v1，新纳入 execution_artifacts/inference 与 execution_artifacts/wire_tests。execution_artifacts_after 给后续 science 的唯一 executable 路径；science 要求它逐字等于原 Cargo pin、保存记录、MANIFEST和实际 metadata，并绑定本次新freeze。必须 Root 接受完整 source/compiler/vendor/原产物/副本与全部 Owner closure，不能只看 Cargo exit0。
+ 
+@@ -59,8 +59,22 @@
+ 
+ 后续science只依赖受保全的inference副本、原固定model和成功build原件，不需继续存在Cargo target中的binary。compile内仍要求原产物从选择到最后核查不变；本修复不允许故意删除target、改任何旧证据或跳过原门。
+ 
+-## 本次 v3：两个 E0282 与独立新目录
++## 历史 v3：两个 E0282 与独立新目录
+ 
+ 原 build H 1a2b13405b6-d253-2d539 仅执行第一 Cargo，返回101，两个 E0282 位于 policy 的54/190行；0 wire test、0 model。原件正常提交 e193f18d8da0b858c665580c44e91712baa233ce，保留为失败。仅这两处闭包声明增加 Result<(), String>，共40 B；闭包体、错误保留、操作顺序、三菜单、固定fit和两个认证exp原字不改。entry 路径变更73 B，transport仅 science 根替换；build helper、Owner和原24锁包不改。
+ 
+ 新运行源32件合计2480344 B，较cd87 v2多7822 B；全部首末完整读增15644 B。新185文件源码多40 B，保守Python写上界261105068 B，仍在1 GiB原帽。二产物保全16 MiB、正常96 MiB证据、48/52 MiB科学写、所有case/调用/时间/内存帽不变。15.911532480秒是原失败Cargo的实际耗时，不保证后继成功时限。没有新的执行结果或收益声明。
++
++## 本次 v4：原 Cargo 产物的有界 exact2 准入
++
++正常发布 cd92ece2f1fa83d928751f674a9d30569bcdae9a 保存 v3 原失败。H 1a2b14d6f3c-d253-2d85f 第一 Cargo 实际成功并由原 Owner 完全关闭，耗时13.531520471秒；其后 ordinary_file_link_contract 拒绝，0 wire/0 model。失败 attempt 的 source_pin/source_metadata 为 null；另一次 post-run file_info 才记录 nlink2 / inode51567594 /1620192 B / d7cd2999ab3d34891c0f98376724d5895afaccf9733be8f13535ddd221c0d949。原 Cargo JSON 只列主 executable，不能将第二名称或后测 metadata 倒填到失败瞬间。
++
++本次仅在新的 compile_run_v3/target 中，对原 Cargo JSON 精确选中的两个可执行文件调用局部门。nlink1 仍走原 bio.read_file(single=True)。nlink2 必须在固定 ci-test 主名称和其直接 deps 子目录中实际找到两个不同、canonical、regular、同 dev/inode 且完整 stamp 相等的名称；两者 nlink 都必须2。完整扫描不递归，不读其他 deps payload。只有该门成立才局部使用原已有 single=False。全读后两名称与两个目录 stamp 再核同；artifact_after 重新执行同门，要求首次保存的 exact names/stamp，再核原 bytes/SHA 不变。>2、缺第二名、symlink、超目录帽、身份或内容改变均拒绝。原 bio 模块不改。
++
++最多4个 retain/after 槽、4次 scandir，每次最多4096合法目录项；最多16388次 next（含EOF或被拒绝的第4097项）、16432次显式lstat、16次显式canonical调用，逐请求检查deadline与计数。正常显式lstat上界为4×(4096+8)=16416。Path.resolve内部系统调用、原Reader内部fstat/lstat及原size预读仍属原调用路径，不能把这些上界称全系统调用数。每项只保存匹配名称、完整metadata、计数及首错，额外JSON进入原6 MiB RESULT，不保存整个目录inventory。
++
++新helper共增加5865 B，plan增加7758 B，32源合计2493967 B；源首末完整读比v3多27246 B。原4遍产物payload读被复用，无额外alias内容读、无额外full disk walk、无额外科学/exp/测试调用。16 MiB副本/96 MiB证据/2 GiB目录/8 GiB读/200000读调用/1 GiB写以及48/52 MiB science与全部时限、内存帽不变。原6 MiB RESULT预留已覆盖新增计数；实际JSON和资源消耗仍记录，不把metadata或scan成本写为0。
++
++副本沿原 materialize create-only，固定 inference/wire_tests，独立inode、nlink1、mode0755、完整SHA/读回/file及parent fsync。science只使用已被Root接受的新build副本；原target首末单名或双名契约也必须通过。统计检查并非atomic rename/CAS，不证明排除了所有外部writer。原新target由同一闭合Cargo工作流拥有是运行前提，若观察到变化就保留失败，不重试、不松门。
++
++source_v3、compile_run_v3、science_run_v3与两个v4逻辑key属于新运行；data_run_v1/H/manifest保持只读复用。旧E0282、旧保全F1和本次Cargo成功但qualification失败均保留。Root另行负责固定32文件材料化；本包没有新installer，也未执行Python、Cargo、模型或H。
+--- a/BUDGET_DELTA.json
++++ b/BUDGET_DELTA.json
+@@ -143,5 +143,53 @@
+     "prior_Cargo_failure_seconds": 15.91153248,
+     "prior_duration_is_not_a_new_time_guarantee": true,
+     "original_failed_source_output_unchanged": true
++  },
++  "Cargo_link_successor_v4": {
++    "parent_index": "187d48dfdceb4cfbfddfef66f3b73b7dab4e2a29",
++    "reason": "Observed post-Cargo link count 2; local exact same-target alias gate at retain and artifact_after. Original Reader/Owner/scientific Rust remain byte-identical.",
++    "runtime_source_bytes_delta": 5865,
++    "plan_bytes_delta": 7758,
++    "native_payload_bytes_delta": 13623,
++    "source_first_last_full_read_delta_bytes": 27246,
++    "native_members": 32,
++    "native_bytes": 2493967,
++    "joined_workspace_files": 185,
++    "joined_workspace_bytes": 2008492,
++    "new_checks_cap": 4,
++    "new_scandir_attempts_cap": 4,
++    "direct_deps_entries_per_scan": 4096,
++    "next_attempts_including_EOF_or_overflow_sentinel_cap": 16388,
++    "explicit_lstat_attempts_cap": 16432,
++    "explicit_canonical_calls_cap": 16,
++    "accepted_normal_explicit_lstat_upper": 16416,
++    "explicit_metadata_derivation": "Per check <=4096 entry lstats +3 initial selected/directories +1 fixed-main probe +2 final names +2 final directories =4104; four <=16416. The enforced cap is4*(4096+12)=16432. Path.resolve internal syscalls and old Reader metadata calls are not included in this explicit helper count.",
++    "entry_iteration_derivation": "Four scans each have <=4096 admissible entries and at most one next() for EOF or rejected overflow; failed returned overflow is counted before its lstat, so <=16388 next calls. Single-link checks do not scan.",
++    "original_full_read_passes": 4,
++    "additional_original_artifact_payload_reads": 0,
++    "additional_source_payload_files": 0,
++    "additional_full_disk_walks": 0,
++    "additional_directory_writes": 0,
++    "additional_model_or_exp_calls": 0,
++    "preserved_read_write_caps": {
++      "read_bytes": 8589934592,
++      "read_calls": 200000,
++      "python_write_bytes": 1073741824
++    },
++    "preserved_output_caps": {
++      "artifact_copies": 16777216,
++      "RESULT": 6291456,
++      "evidence": 100663296,
++      "whole_build_root": 2147483648
++    },
++    "diagnostic_bytes": "Counters, at most two names, full inode stamps and first error are retained per check; no complete deps inventory is retained. Actual JSON growth is charged under the existing6 MiB RESULT. The normal98,664,448 B evidence upper already reserves the full6 MiB RESULT, so it and the1,998,848 B margin stay unchanged.",
++    "build_python_write_upper": 261105068,
++    "build_python_write_margin": 812636756,
++    "helper_syscalls_are_not_free": true,
++    "additional_physical_time_or_RSS": null,
++    "profile_limits_unchanged": true,
++    "old_data_replay": false,
++    "actual_new_build": null,
++    "actual_new_science": null,
++    "no_bound_claim": "The previous successful Cargo13.531520471 s occurred in a failed qualification H. It neither proves the new cold build fits its cap nor proves a completed qualified artifact pair."
+   }
+ }
+--- a/ARTIFACT_INTERFACE.json
++++ b/ARTIFACT_INTERFACE.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.pen-pair.artifact-interface.v1",
+   "actual": null,
+-  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and source/runtime first/last pins. Revision v3 reuses accepted original data_run_v1 and requires a new same-v3-freeze successful build in compile_run_v2. Its two independent executable copies and original/copy/manifest joins remain mandatory. Old failed build is retained and cannot satisfy this gate. Execution completion and quality gain remain separate.",
++  "acceptance": "Only Root-accepted closed build/data/science H plus complete RESULT/MANIFEST and source/runtime first/last pins. Revision v4 reuses accepted original data_run_v1 and requires a new same-v4-freeze successful build in compile_run_v3. Its original exact single/two-name Cargo contract, independent executable copies, original/copy/manifest joins and eight tests remain mandatory. Previous successful Cargo with failed retention is not a qualified build. Completion and quality gain remain separate.",
+   "source": "run_pen_pair.py / pen_pair_science.py / pen_pair_verify.py / original pen_pair_critic.py",
+   "data": {
+     "root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/data_run_v1",
+@@ -200,17 +200,17 @@
+   "scope": "Fixed existing experiment artifacts only; a future rank update requires its own source review and actual execution. No consumer may change this frozen policy/split/acceptance.",
+   "compile": {
+     "schema": "hepta.pen-pair.compile-result.v1",
+-    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/RESULT.json",
+-    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/MANIFEST.json",
+-    "original_artifacts": "artifacts[name] preserves Cargo path, full pin, metadata, compiler_artifact and build_finished; artifacts_after[name] rechecks those originals.",
++    "result_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/RESULT.json",
++    "manifest_path": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/MANIFEST.json",
++    "original_artifacts": "artifacts[name] preserves Cargo-selected path/pin/metadata/compiler_artifact/build_finished. execution_artifact.source_links records the first names/stamp; artifacts_after[name].source_links repeats the same admission and exact first names/stamp, with original SHA/bytes equality.",
+     "retained_artifacts": "artifacts[name].execution_artifact and execution_artifacts_after[name] identify the separate copy and exact full pin/metadata; artifact_retention retains reservations, attempts and partial failures.",
+     "names": [
+       "inference",
+       "wire_tests"
+     ],
+     "paths": {
+-      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/inference",
+-      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v2/execution_artifacts/wire_tests"
++      "inference": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/execution_artifacts/inference",
++      "wire_tests": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v3/execution_artifacts/wire_tests"
+     },
+     "manifest_members": [
+       "execution_artifacts/inference",
+@@ -219,16 +219,31 @@
+     "aggregate_bytes_cap": 16777216,
+     "required": "passed=true, complete source/compiler/vendor/original/copy first-last checks, two complete retained attempts, all four original Owner commands closed and all eight tests passed. Root still accepts the full H/EOF/RESULT/MANIFEST independently.",
+     "science_source": "Only the retained inference path/pin from the same new source-freeze build; the native target path is evidence, not the execution dependency.",
+-    "actual_pins": null
++    "actual_pins": null,
++    "original_Cargo_link_contract": {
++      "schema": "hepta.pen-pair.Cargo-link-observations.v1",
++      "scope": "Only the two original Cargo-selected executable files in this new target.",
++      "accepted_nlink": [
++        1,
++        2
++      ],
++      "single": "Original bio.read_file single=True; no alias scan.",
++      "exact_two": "Observe both regular canonical names in the fixed main/direct deps set; full stamp equality with nlink2 before the full read, and both exact names and full stamps after. The second name is observed by the bounded new-target scan, not asserted by the previous Cargo JSON.",
++      "final": "The original artifact_after repeats this same admission and requires the exact first names and metadata before the full read; original SHA/bytes and metadata still match after.",
++      "no_general_reader_change": true,
++      "copy_contract_unchanged": true,
++      "no_global_exclusion_claim": true
++    },
++    "link_work": "artifact_retention.Cargo_links: four uniquely named retain/after check slots, full first/after name and directory stamps, per-check complete/first_error/pin, plus bounded reserved explicit lstat/canonical/scandir/next counts. A failed check cannot authorize a copy or successful build."
+   },
+   "current_source_freeze": {
+-    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v3/SOURCE_FREEZE.json",
+-    "blob_sha": "d0dc3b1d68791c7db93c9ef832eb80ecf56d10d3",
++    "relative": "research/ndu_completion_20261219/pen_pair_task_critic_20261222/execution_source_v4/SOURCE_FREEZE.json",
++    "blob_sha": "f464cadfebe78bfd5c5da766a7fa2510a08deaa9",
+     "bytes": 4511,
+-    "sha256": "1b13a1b1d2c803f248c7399664c5e2e9053b0cf7f4d296f0b408821f41c329cb",
++    "sha256": "31b1d074cdf975938dffb994583d8ca6351a19fb811384a14a92f318b64a912c",
+     "lines": 130,
+     "full_readback": true
+   },
+-  "science_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v2",
+-  "native_type_annotation_change": "The two existing error-returning policy closures now explicitly return Result<(), String>; serialized scientific field names and operation/order contracts are unchanged."
++  "science_root": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/science_run_v3",
++  "native_type_annotation_change": "Retained unchanged from v3: the two policy closures explicitly return Result<(), String>. v4 changes no Rust or scientific fields."
+ }
+--- a/STATIC_CHECKS.json
++++ b/STATIC_CHECKS.json
+@@ -1,627 +1,832 @@
+ {
+-  "schema": "hepta.pen-pair.static-source-checks.v3",
++  "schema": "hepta.pen-pair.source-static.v4",
+   "candidate_executed": false,
+-  "Python_imports": false,
++  "Python_imports": 0,
+   "Rust_compiled": false,
+   "model_calls": 0,
+   "H_calls": 0,
+   "refs_written": 0,
+   "checks": [
+     {
+-      "name": "32_flat_unique_deploy_members",
++      "name": "complete_source_text_pin:pen_pair_data.py",
+       "passed": true
+     },
+     {
+-      "name": "native_source_root_exact_string",
++      "name": "one_fixed_source_destination:pen_pair_data.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:pen_pair_data.py",
++      "name": "unchanged_native_blob:pen_pair_data.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:pen_pair_data.py",
++      "name": "source_freeze_member:pen_pair_data.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:pen_pair_policy.rs",
++      "name": "complete_source_text_pin:pen_pair_policy.rs",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:pen_pair_policy.rs",
++      "name": "one_fixed_source_destination:pen_pair_policy.rs",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:pen_pair_critic.py",
++      "name": "unchanged_native_blob:pen_pair_policy.rs",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:pen_pair_critic.py",
++      "name": "source_freeze_member:pen_pair_policy.rs",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:test_pen_pair_core.py",
++      "name": "complete_source_text_pin:pen_pair_critic.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:test_pen_pair_core.py",
++      "name": "one_fixed_source_destination:pen_pair_critic.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:byte_inputs.py",
++      "name": "unchanged_native_blob:pen_pair_critic.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:byte_inputs.py",
++      "name": "source_freeze_member:pen_pair_critic.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:owned_command.py",
++      "name": "complete_source_text_pin:test_pen_pair_core.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:owned_command.py",
++      "name": "one_fixed_source_destination:test_pen_pair_core.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:worker_checks.py",
++      "name": "unchanged_native_blob:test_pen_pair_core.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:worker_checks.py",
++      "name": "source_freeze_member:test_pen_pair_core.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:build_profile.py",
++      "name": "complete_source_text_pin:byte_inputs.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:build_profile.py",
++      "name": "one_fixed_source_destination:byte_inputs.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:pen_prepare.py",
++      "name": "unchanged_native_blob:byte_inputs.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:pen_prepare.py",
++      "name": "source_freeze_member:byte_inputs.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:pen_checks.py",
++      "name": "complete_source_text_pin:owned_command.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:pen_checks.py",
++      "name": "one_fixed_source_destination:owned_command.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:bootstrap.py",
++      "name": "unchanged_native_blob:owned_command.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:bootstrap.py",
++      "name": "source_freeze_member:owned_command.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:recovered_runtime.py",
++      "name": "complete_source_text_pin:worker_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:recovered_runtime.py",
++      "name": "one_fixed_source_destination:worker_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:rescore_runtime.py",
++      "name": "unchanged_native_blob:worker_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:rescore_runtime.py",
++      "name": "source_freeze_member:worker_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:RUNTIME.json",
++      "name": "complete_source_text_pin:build_profile.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:RUNTIME.json",
++      "name": "one_fixed_source_destination:build_profile.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:EPOCH_BINDINGS.json",
++      "name": "unchanged_native_blob:build_profile.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:EPOCH_BINDINGS.json",
++      "name": "source_freeze_member:build_profile.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:CURRENT_PROFILE_1.json",
++      "name": "complete_source_text_pin:pen_prepare.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:CURRENT_PROFILE_1.json",
++      "name": "one_fixed_source_destination:pen_prepare.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:CURRENT_RUNTIME_ROOT_REVIEW.json",
++      "name": "unchanged_native_blob:pen_prepare.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:CURRENT_RUNTIME_ROOT_REVIEW.json",
++      "name": "source_freeze_member:pen_prepare.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:interval_math.py",
++      "name": "complete_source_text_pin:pen_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:interval_math.py",
++      "name": "one_fixed_source_destination:pen_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:canonical_reward_math.py",
++      "name": "unchanged_native_blob:pen_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:canonical_reward_math.py",
++      "name": "source_freeze_member:pen_checks.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:SOURCE_BUNDLE_01.json",
++      "name": "complete_source_text_pin:bootstrap.py",
+       "passed": true
+     },
+     {
+-      "name": "freeze_member:SOURCE_BUNDLE_01.json",
++      "name": "one_fixed_source_destination:bootstrap.py",
+       "passed": true
+     },
+     {
+-      "name": "full_payload:SOURCE_BUNDLE_02.json",
++      "name": "unchanged_native_blob:bootstrap.py",
+       "passed": true
