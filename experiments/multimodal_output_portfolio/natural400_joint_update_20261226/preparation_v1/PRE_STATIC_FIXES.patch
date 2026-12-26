@@ -1,0 +1,404 @@
+--- /dev/null
++++ b/science/CAPTURE_LIMIT_MINIMAL.patch
+@@ -0,0 +1,11 @@
++--- a/n4_return_pack.py
+++++ b/n4_return_pack.py
++@@ -20,7 +20,7 @@
++ MAX_PACK = (64 << 20) - 1
++ MAX_RECORDS = 250000
++ MAX_TOTAL_RECORDS = 2000000
++-MAX_CAPTURES = 32768
+++MAX_CAPTURES = 65536
++ MAX_FRAMES = 200000
++ MAX_META = 8 << 20
++ MAX_CAPTURE_META = 1 << 20
+--- /dev/null
++++ b/science/CAPTURE_LIMIT_REVISION.json
+@@ -0,0 +1,52 @@
++{
++  "schema": "natural400.joint-training.capture-capacity-revision.v1",
++  "status": "Source-only private profile change; no qualification or training execution claimed",
++  "original_source": {
++    "packet": "987f1dccd86d9f7c2b358da915047f4ee52c4960",
++    "commit": "2f9a47404ce8076a1ac7924a3a02bbf9fb8a98e7",
++    "file": "n4_return_pack.py",
++    "bytes": 17404,
++    "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++  },
++  "new_source": {
++    "file": "n4_return_pack.py",
++    "bytes": 17404,
++    "sha256": "8f4400536f34616907b887f296ab47abde0b8c7d47d9c44b60a9c4b0587f5f82"
++  },
++  "exact_code_change": {
++    "old": "MAX_CAPTURES = 32768",
++    "new": "MAX_CAPTURES = 65536"
++  },
++  "required_capture_lower_bounds": {
++    "explanation": "Every successful Meter.call preserves one complete return and one complete request, except q_step whose request words are bound in call_intent and parent rollout. This lower bound excludes all callback/snapshot captures.",
++    "phase_I": {
++      "planned_actual_calls": 28569,
++      "q_step_request_captures_omitted": 6400,
++      "request_return_captures": 50738
++    },
++    "phase_II": {
++      "additional_C0_reverse_calls": 40,
++      "additional_request_return_captures": 80,
++      "request_return_captures": 50818
++    },
++    "strict_old_cap_insufficiency": true
++  },
++  "new_limit": 65536,
++  "additional_captures": "All actual C0/bank/recovery callback snapshots, six new scalar-case returns, aggregate evidence, and checkpoints remain fully retained. The finite profile limit is still enforced; this arithmetic does not claim a universal capture upper bound.",
++  "unchanged": {
++    "writer_reader_format": true,
++    "raw_cap_bytes": 3221225472,
++    "one_frame_cap_bytes": 67108863,
++    "frame_count_cap": 200000,
++    "total_content_record_cap": 2000000,
++    "reader_total_file_cap_bytes": 3289382912,
++    "work_seconds": 1200,
++    "child_wait_seconds": 1560,
++    "outer_deadline_seconds": 1800,
++    "mathematical_kernels": true,
++    "training_matrix": true
++  },
++  "old_evidence": "Original 47/fullchain/pilot bytes and their limited qualifications remain unchanged. Their stored success is not a direct qualification of the new capture cardinality.",
++  "first_refusal": "Any new actual capacity or deadline refusal terminates this version with its paid prefix; no automatic widening or retry.",
++  "unexecuted_predecessor_packet": "91a152a23cab5e40b85e92ceaaa4e910bcb8f5c2"
++}
+--- a/science/DERIVATION_AND_SCOPE_ZH.md
++++ b/science/DERIVATION_AND_SCOPE_ZH.md
+@@ -2,7 +2,7 @@
+ 
+ ## 1. 原件、范围和参数
+ 
+-初值只能从已成功的 47 组资格 C 段恢复。恢复器的四个 Python 文件沿用 stage343 原字；普通哈希/只读 validator 恢复 17 块 825327 个 F64 参数及冻结 innovation kernel 的 32 词。没有重新运行 sine 初始化器，没有恢复并不存在的 Adam 状态。历史静态 B 取原 train N8 的实际 CE 返回字，而不是文档显示数或旧 full885/Gram 数值。
++初值只能从已成功的 47 组资格 C 段恢复。恢复器的三个 helper 沿用 stage343 原字；natural400_frozen_c 仅修复已实际失败的 snapshot 后缀碰撞，改为原完整名称语法 fullmatch，唯一性条件不变；普通哈希/只读 validator 恢复 17 块 825327 个 F64 参数及冻结 innovation kernel 的 32 词。没有重新运行 sine 初始化器，没有恢复并不存在的 Adam 状态。历史静态 B 取原 train N8 的实际 CE 返回字，而不是文档显示数或旧 full885/Gram 数值。
+ 
+ 旧 fullchain v2 的整体 FAILED 永久保留。新训练准入同时要求其独立只读数值审计的实际 RESULT、独立 finalizer4 的实际 RESULT，以及 47 原件完整成功门。数值审计不等于重跑或修好旧外层。恢复器新核 source/executor/science 和选定 outer 文件；完整旧 ZIP 的 CRC/SHA 检查继承固定 root 原回执，不冒称本程序新遍历整包。
+ 
+@@ -56,3 +56,5 @@
+ 静态路径费15；动态16/34/52，floor训练部署均1/16，单位价1/2000，setup/copy沿原模块。离线展开整树所付的全部物理、codec、评分和拒绝费用另计，不当作只执行所选路径的硬件成本。没有 lazy 或 native 加速宣称。
+ 
+ 1200秒工作上限覆盖导入、新纯门、实际恢复、所有模型、原件保全和读回。child/outer 另有原硬上限。源码不延时、不自重试；首次算术、兼容、身份、保存、预算异常均停止此版本，保留已完成 prefix、原失败与实际计数。完整 returned capture先保全才作后续断言；聚合清单引用已保存的真实返回，不再次序列化四棵整树。最终完整 index 使用已通过四组资格的一行 str(call_id) 修复，不能把旧失败改为成功。
++
++新训练行政 capture 上限为65536。原32768小于固定28569次call产生的至少50738个请求/返回capture，尚未计算回调；因此本新profile仅将n4_return_pack的该常量改为65536，原四个其余共享模块、原字格式、3GiB raw、64MiB frame、200000 frame数、1200秒工作界均不变。旧格式资格与旧原件不改写；此项不增加任何模型/试步，也不将旧存储资格称作新界的运行证明。
+--- a/science/PROTOCOL.json
++++ b/science/PROTOCOL.json
+@@ -25,7 +25,14 @@
+       "source_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7",
+       "source_manifest": "11672238f759cd5c443443d92ead6bcf1b66005a7a368e18ce63f5811fd1319a",
+       "actual_recovery_performed_at_candidate_creation": false,
+-      "original_four_Python_members_unchanged": true
++      "original_four_Python_members_unchanged": false,
++      "original_three_helpers_unchanged": true,
++      "capture_name_revision": {
++        "packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++        "new_source_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
++        "actual_first_failure_preserved": true,
++        "root_must_verify_separate_pure_name_gate_before_training": true
++      }
+     },
+     "historical_static": {
+       "construction": "Exactly restore successful C owner/kernel and train record. No initializer/old885/Gram baseline substitution.",
+@@ -237,7 +244,7 @@
+     "complete_science_source_cap_bytes": 1048576,
+     "archive_compression": "ZIP_STORED",
+     "clock_scope": "1200s includes imports, six new pure gates, baseline recovery, all numerical calls and retained-return readback; child CPU and outer deadlines separately bound finalization. No old storage/model replay.",
+-    "reader_capture_cap": 32768,
++    "reader_capture_cap": 65536,
+     "one_completed_frame_cooperative_overshoot_bound_bytes": 67108863,
+     "one_frame_cap_bytes": 67108863,
+     "event_metadata_cap_bytes": 8388608,
+@@ -262,7 +269,10 @@
+     "model_calls": 0,
+     "bank_reads": 0,
+     "repeat_old_storage_groups": 0,
+-    "scope": "New scalar assembly/report/selection, followed by new paid N8/N2 compatibility before update."
++    "scope": "New scalar assembly/report/selection, followed by new paid N8/N2 compatibility before update.",
++    "menu_attempted": 3,
++    "menu_returned": 2,
++    "menu_refusals": 1
+   },
+   "expected_calls": {
+     "c0_adapter_construct": 1,
+@@ -369,12 +379,22 @@
+   "scope_costs": "All physical branches/codec attempts and failures are real computational work. Path tariffs are separate. No lazy speed, generalization, unbiasedness, or globally optimal feasibility claim.",
+   "retention": {
+     "new_capture_format": false,
+-    "shared_five_modules": "Exact published aggregate/Fraction modules; no old8 storage replay",
++    "shared_five_modules": "Four exact published aggregate/Fraction modules; n4_return_pack changes only capture count cap 32768 to 65536 in this new training profile. Old format/byte/time limits unchanged.",
+     "meter_finish": "Exact qualified canonical decimal ID fix",
+     "returned_before_assert": true,
+     "group_summaries": "Reference complete individual original return captures rather than repeat aggregate entire trees.",
+     "raw_arrays": "C-order original words, no rounding/dedup by object id",
+-    "prior_archive_scope": "Recovery verifies source/executor/science and selected outer originals; full prior ZIP checks inherited from fixed root receipt, not repeated here."
++    "prior_archive_scope": "Recovery verifies source/executor/science and selected outer originals; full prior ZIP checks inherited from fixed root receipt, not repeated here.",
++    "capture_cap_revision": {
++      "old": 32768,
++      "new": 65536,
++      "planned_actual_calls_phase1": 28569,
++      "minimum_request_return_captures_phase1": 50738,
++      "phase2_additional_C0_reverse_calls": 40,
++      "additional_complete_C0_request_return_capture_lower_bound": 80,
++      "reason": "Existing cap is below fixed required retained calls, even before callbacks/snapshots.",
++      "raw_bytes_and_frame_bytes_and_time_unchanged": true
++    }
+   },
+   "operator_key": "ndu-natural400-joint-one-update-first-29c21622-20261226-v1",
+   "output_name": "first_training_v1",
+--- a/science/RUN_FIRST_TRAINING.md
++++ b/science/RUN_FIRST_TRAINING.md
+@@ -23,7 +23,7 @@
+ run_first_training.py --source-manifest <实际MF> --published-commit <实际commit>
+  --output <outer-root>/science --bank-root <原Bank目录>。
+ 1200s cooperative work，CPU1470/1500，AS3GiB、FSIZE4GiB；child_wait1560s、outer1800s。
+-Store raw3GiB/单帧64MiB；science ZIP4GiB，outer ZIP8GiB；空闲磁盘至少20GiB。
++Store raw3GiB/单帧64MiB/最多65536 captures；science ZIP4GiB，outer ZIP8GiB；空闲磁盘至少20GiB。
+ 所有预算先冻结；失败不提高预算、不自动重试。outer 的同步保全和操作系统调度并非实时性证明。
+ 
+ 顺序：固定实际 fullchain只读审计/独立finalizer4小原件 → frozen runtime/source → 新6纯组 → 原47 C恢复/Bank train → 新初值N8/N2兼容 → 1提案+3完整试步 → train选择完整落盘 → 开发eval → counts/完整typed读回 → 独立finish/close → source/environment_after → science及outer完整原ZIP逐成员SHA/CRC。
+@@ -32,3 +32,5 @@
+ 最初仅加载train五capture；完整原文件hash和公开RESULT摘要可能包含eval字节，不能称从未读eval字节。新eval typed展开/目标读取严格在choice之后，0重选。
+ 
+ 六个NPZ是 initial_checkpoint、trial_checkpoint0/1/2、accepted_training_checkpoint、deployment_checkpoint。每个完整17块+kernel32；已保存bytes/sha及逐数组读回，无optimizer state。所有私有bank/目标/媒体和完整返回仅进原始受控存档。公共发布只由root审阅匿名结果/locator，不能把私有训练ZIP直接当公开payload。
++
++发布前需另验共享capture-name六组纯资格；旧pilot首败原件保持FAILED。此joint不重跑该独立资格，也不复用pilot可能产生的新owner。
+--- a/science/SOURCE_MANIFEST.json
++++ b/science/SOURCE_MANIFEST.json
+@@ -1,13 +1,17 @@
+ {
+   "schema": "hepta.natural400.bounded-training-source.v1",
+   "files": {
+-    "checked_io.py": {
+-      "bytes": 1306,
+-      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    "CAPTURE_LIMIT_MINIMAL.patch": {
++      "bytes": 257,
++      "sha256": "fb0456a518f20bc235bb6b50b87e3c2d10874bd590d3151fd2c08a507f8bc77e"
+     },
++    "CAPTURE_LIMIT_REVISION.json": {
++      "bytes": 2438,
++      "sha256": "aba15bc3f8fb602804f85a8cdd452c3a503ba456126b258a71af39aba0d67bdf"
++    },
+     "DERIVATION_AND_SCOPE_ZH.md": {
+-      "bytes": 7810,
+-      "sha256": "8d1c563fea6c6e319f13c5b3236774cb06d391d4f42ff193b92e4b81ef7758f9"
++      "bytes": 8393,
++      "sha256": "7f07c8f0457d0ebabf2046e764335e35e477c36ad26b6e04071eec0e0f2afd15"
+     },
+     "ENVIRONMENT_LOCK.json": {
+       "bytes": 1655,
+@@ -17,6 +21,22 @@
+       "bytes": 2637,
+       "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+     },
++    "PROTOCOL.json": {
++      "bytes": 15803,
++      "sha256": "30dd8708123345cae6d95dcf737aa7db1367fdee7eda75e4e6b33ac4e7322f75"
++    },
++    "RUN_FIRST_TRAINING.md": {
++      "bytes": 3344,
++      "sha256": "eb01963b0c058bb46ea4dac68342ea71da16a9252aae5e9c335e978976e8ef6e"
++    },
++    "SOURCE_PROVENANCE.json": {
++      "bytes": 2615,
++      "sha256": "bae8b700476a629c3f96b4f74f02cf8c298f267227894a1e8a14cc1c5e4a680f"
++    },
++    "checked_io.py": {
++      "bytes": 1306,
++      "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
++    },
+     "hard_acceptance.py": {
+       "bytes": 5142,
+       "sha256": "922b5a24a5777ca690b2a76aebcc2db21b7e1b7c533028b20e241634c3cbcf12"
+@@ -43,7 +63,7 @@
+     },
+     "n4_return_pack.py": {
+       "bytes": 17404,
+-      "sha256": "546e9e7c333390ac4178df550b032c7be82546d32452e1465b17107370a05467"
++      "sha256": "8f4400536f34616907b887f296ab47abde0b8c7d47d9c44b60a9c4b0587f5f82"
+     },
+     "n4_return_reader.py": {
+       "bytes": 9391,
+@@ -70,8 +90,8 @@
+       "sha256": "b9274cfb390e58426f4cb7bda9012594b5d14a2a401f7ce8abe72c250188a327"
+     },
+     "natural400_frozen_c.py": {
+-      "bytes": 11554,
+-      "sha256": "614b1dcba04b54fb34a437698688056d6b8ea42362d0b43218d60521f7d30dd5"
++      "bytes": 11558,
++      "sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6"
+     },
+     "natural400_heads.py": {
+       "bytes": 4196,
+@@ -166,8 +186,8 @@
+       "sha256": "0cc4cd75afad3e03eadcdb47c5eec12cdfde6f2f2560b6f0c990c75a2eb90d9a"
+     },
+     "ntrain_qualification.py": {
+-      "bytes": 4281,
+-      "sha256": "d330255a55f52727a4275dc55346055492f7b7610a220f8eec19ab7cc1e519df"
++      "bytes": 4296,
++      "sha256": "4cc353fc903ae06a7273ab38ade0515b4a2143e927b553a89b923817df06536b"
+     },
+     "ntrain_receipts.py": {
+       "bytes": 2267,
+@@ -181,25 +201,13 @@
+       "bytes": 4986,
+       "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+     },
+-    "PROTOCOL.json": {
+-      "bytes": 14788,
+-      "sha256": "a51a42a424dde6e9bb99aa5c52d5db132b058027bbff0d095f00a63d2f9a57e9"
+-    },
+     "qvi_batch.py": {
+       "bytes": 15187,
+       "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+     },
+-    "RUN_FIRST_TRAINING.md": {
+-      "bytes": 3154,
+-      "sha256": "a18b629ff461533fe50c47ebd15f6cbbeab779686ba8cc8b29c3fd27222d0862"
+-    },
+     "run_first_training.py": {
+       "bytes": 11613,
+       "sha256": "8d49c3f42ccbd837be458b48c5ca4287c11f5e2b6a8f51642f2cbac1bf5ef629"
+-    },
+-    "SOURCE_PROVENANCE.json": {
+-      "bytes": 1631,
+-      "sha256": "85155c73dd22d3168b7c365b1188a1c979de35153f70fade0776c5deb91d4979"
+     }
+   }
+ }
+--- a/science/SOURCE_PROVENANCE.json
++++ b/science/SOURCE_PROVENANCE.json
+@@ -29,7 +29,6 @@
+     "nobj_support.py",
+     "n4_meter.py",
+     "n4_fraction.py",
+-    "n4_return_pack.py",
+     "n4_retention.py",
+     "n4_return_reader.py"
+   ],
+@@ -37,7 +36,6 @@
+   "recovery_commit": "d65466c308c0ac6b51b25a77b68bda334c6ff2b7",
+   "unchanged_recovery_files": [
+     "natural400_retained_words.py",
+-    "natural400_frozen_c.py",
+     "ntrain_baseline_gate.py",
+     "ntrain_parameters.py"
+   ],
+@@ -45,5 +43,24 @@
+   "all_new_numerical_execution": false,
+   "private_input_in_source": false,
+   "original_methods_not_replaced": true,
+-  "scientific_scope": "One bounded proposal round and three actual hard-mode comparisons; no prior experiment replay or online native inference."
++  "scientific_scope": "One bounded proposal round and three actual hard-mode comparisons; no prior experiment replay or online native inference.",
++  "capture_selector_revision": {
++    "packet": "3da2a274d35cb3afe21443f7f4583dd1ca5800c9",
++    "new_source_sha256": "cdf7668c4cca4aed2c6d712c1fb79e869308eb4ec640d0485a9ca895ce67eaa6",
++    "actual_first_failure_preserved": true,
++    "root_must_verify_separate_pure_name_gate_before_training": true
++  },
++  "capture_limit_revision": {
++    "old": 32768,
++    "new": 65536,
++    "planned_actual_calls_phase1": 28569,
++    "minimum_request_return_captures_phase1": 50738,
++    "phase2_additional_C0_reverse_calls": 40,
++    "additional_complete_C0_request_return_capture_lower_bound": 80,
++    "reason": "Existing cap is below fixed required retained calls, even before callbacks/snapshots.",
++    "raw_bytes_and_frame_bytes_and_time_unchanged": true
++  },
++  "unexecuted_predecessor_packet": "91a152a23cab5e40b85e92ceaaa4e910bcb8f5c2",
++  "capture_limit_revision_record": "CAPTURE_LIMIT_REVISION.json",
++  "qualification_bookkeeping_clarification": "Six groups unchanged; record 3 actual planned menu attempts, 2 returns, 1 expected refusal separately."
+ }
+--- a/science/n4_return_pack.py
++++ b/science/n4_return_pack.py
+@@ -20,7 +20,7 @@
+ MAX_PACK = (64 << 20) - 1
+ MAX_RECORDS = 250000
+ MAX_TOTAL_RECORDS = 2000000
+-MAX_CAPTURES = 32768
++MAX_CAPTURES = 65536
+ MAX_FRAMES = 200000
+ MAX_META = 8 << 20
+ MAX_CAPTURE_META = 1 << 20
+--- a/science/natural400_frozen_c.py
++++ b/science/natural400_frozen_c.py
+@@ -181,7 +181,7 @@
+         values={};captures={}
+         for label in labels:
+             suffix="_"+split+"_"+label
+-            matches=[name for name in self.index["captures"] if name.endswith(suffix) and name.startswith("snapshot_")]
++            matches=[name for name in self.index["captures"] if re.fullmatch(r"snapshot_[0-9]{6,}"+re.escape(suffix),name)]
+             if len(matches)!=1:raise ValueError("Unique original C snapshot required: "+suffix)
+             name=matches[0];target=self.index["captures"][name]
+             returned=_expand_capture(target,self.index,self.reader)
+--- a/science/ntrain_qualification.py
++++ b/science/ntrain_qualification.py
+@@ -69,6 +69,6 @@
+         (np.zeros(2,dtype="<f8"),{():Q(1)},float("inf"),Q(1<<4096)))
+     retain(NAMES[5],{"errors":errors,"attempts":4},all(x is not None for x in errors))
+     return {"passed":True,"case_names":list(NAMES),"cases":cases,"groups":6,
+-        "actual_context_calls":6,"actual_menu_calls":3,"menu_refusal_attempts":1,
++        "actual_context_calls":6,"menu_attempted":3,"menu_returned":2,"menu_refusal_attempts":1,
+         "report_refusal_attempts":5,"models":0,"bank_reads":0,"Gaussian_draws":0,
+         "old_storage_qualification_replays":0}
+--- a/execution/EXECUTOR_MANIFEST.json
++++ b/execution/EXECUTOR_MANIFEST.json
+@@ -1,25 +1,25 @@
+ {
+   "schema": "hepta.natural400.bounded-training-executor.v1",
+   "files": {
++    "PLAN_FIXED.json": {
++      "bytes": 4300,
++      "sha256": "b813f9ab457b31307c6e65c66a149c720f8c9e67cf28422cd43232a6a0458b0e"
++    },
+     "checked_io.py": {
+       "bytes": 1306,
+       "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+     },
+-    "outer_support.py": {
+-      "bytes": 4986,
+-      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
+-    },
+     "natural400_identity.py": {
+       "bytes": 2837,
+       "sha256": "67cf67bf0fef38f951a7c7c4ee0d20649b8fb4c2f03926dbbcb260dfdfc8b00a"
+     },
++    "outer_support.py": {
++      "bytes": 4986,
++      "sha256": "605b7d68c39c11e649be7ccf805d03ff5065a862b9657f8c4103df5abd9d9e3f"
++    },
+     "supervise.py": {
+       "bytes": 15307,
+       "sha256": "02e5f64b5a6bc7f4b6ec5a27238e52b61990bdfef7f08dba17f0616c285a31c3"
+-    },
+-    "PLAN_FIXED.json": {
+-      "bytes": 4300,
+-      "sha256": "8a0c6930ef1f480d223de0f9a57150dcd39619d8e3db9e7a83ecb1ca2aea3e0c"
+     }
+   }
+ }
+--- a/execution/PLAN_FIXED.json
++++ b/execution/PLAN_FIXED.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "hepta.natural400.bounded-training-executor-plan.v1",
+   "python": "/usr/bin/python3.14",
+-  "source_manifest": "71796c51f3c1f252b1c41d3cb90624aaba68e6baf1a5d974c8ecadb41ef8bddc",
++  "source_manifest": "53bc2826bb9ed8f0eb13dd98e74acb7ce85742f6aebacc190cdf593186944141",
+   "thread_variables": [
+     "OMP_NUM_THREADS",
+     "OPENBLAS_NUM_THREADS",
+@@ -43,7 +43,7 @@
+     "complete_science_source_cap_bytes": 1048576,
+     "archive_compression": "ZIP_STORED",
+     "clock_scope": "1200s includes imports, six new pure gates, baseline recovery, all numerical calls and retained-return readback; child CPU and outer deadlines separately bound finalization. No old storage/model replay.",
+-    "reader_capture_cap": 32768,
++    "reader_capture_cap": 65536,
+     "one_completed_frame_cooperative_overshoot_bound_bytes": 67108863,
+     "one_frame_cap_bytes": 67108863,
+     "event_metadata_cap_bytes": 8388608,
