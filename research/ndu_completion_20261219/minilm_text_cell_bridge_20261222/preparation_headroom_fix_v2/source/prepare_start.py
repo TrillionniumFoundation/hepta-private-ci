@@ -478,3 +478,8 @@ def main():
         need(len(raw) <= 65536, "bounded_terminal_summary")
         need(sys.stdout.buffer.write(raw) == len(raw), "complete_terminal_stdout")
         sys.stdout.buffer.flush()
+        return 0 if success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

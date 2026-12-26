@@ -1,0 +1,23 @@
+--- a/source/prepare_start.py
++++ b/source/prepare_start.py
+@@ -218,6 +218,11 @@
+-    def check_free():
+-        bio.check_time(FINAL)
+-        st = os.statvfs(ROOT if os.path.lexists(ROOT) else ROOT.parent)
+-        amount = st.f_bavail * st.f_frsize
+-        record.setdefault("free_observations", []).append(amount)
+-        need(amount >= 12 << 30, "unchanged_qualification_free_floor")
++    def check_free(reserve_remaining_writes=False):
++        bio.check_time(FINAL)
++        st = os.statvfs(ROOT if os.path.lexists(ROOT) else ROOT.parent)
++        amount = st.f_bavail * st.f_frsize
++        remaining = bio.WRITE_CAP - bio.IO["write_bytes"] if reserve_remaining_writes else 0
++        need(0 <= remaining <= bio.WRITE_CAP, "remaining_write_bound")
++        required = (12 << 30) + remaining
++        record.setdefault("free_observations", []).append(amount)
++        record.setdefault("required_free_observations", []).append(required)
++        need(amount >= required, "preparation_free_including_remaining_writes"
++             if reserve_remaining_writes else "unchanged_qualification_free_floor")
+@@ -348,1 +353,1 @@
+-        check_free()
++        check_free(reserve_remaining_writes=True)
