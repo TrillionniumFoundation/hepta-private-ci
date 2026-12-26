@@ -53,3 +53,406 @@
 +        Digest32::of_bytes(model) != digest(policy::MODEL_SHA)? {
 +        return Err("fixed_phase_shape_model_and_coordinate_domain".into());
 +    }
++    Ok(r)
++}
++fn point(v: &HcsnPenPointViewV1) -> Value {
++    let state = json!({"raw_points":v.raw_points, "completed_points":v.completed_points,
++        "mode":format!("{:?}",v.mode), "stage":format!("{:?}",v.stage),
++        "active_cell":v.active_cell, "voltage":v.voltage, "filtered":v.filtered,
++        "sum":v.sum, "last":v.last});
++    json!({"state":state,"decay_word":v.decay_word,"model_delta_word":v.model_delta_word,
++        "spike_count":v.spike_count,"used":v.used.units,"remaining":v.remaining.units,
++        "attempted_logits":v.attempted_logits,
++        "last_error":v.last_error.map(|e|format!("{e}"))})
++}
++fn portfolio(v: &HcsnPenPortfolioViewV1) -> Value {
++    let c = &v.control;
++    let control = json!({"attempts":c.attempts,"admitted":c.admitted,"settled":c.settled,
++        "child_begins":c.child_begins,"child_refines":c.child_refines,
++        "child_emits":c.child_emits,"child_views":c.child_views,"position_reads":c.position_reads});
++    let actions: Vec<_> = v.admitted_actions.iter().map(|a|a.map(|x|format!("{x:?}"))).collect();
++    json!({"children":[point(&v.children[0]),point(&v.children[1])],"paid_mask":v.paid_mask,
++        "admitted_actions":actions,"output_words":v.output_words,"output_spikes":v.output_spikes,
++        "mode":format!("{:?}",v.mode),"limit":v.limit.units,"used":v.used.units,
++        "remaining":v.remaining.units,"held":v.held.units,"control":control,
++        "last_error":v.last_error.map(|e|format!("{e}"))})
++}
++fn teacher(r: &PrefixReceiptV1) -> Value {
++    let rows: Vec<_> = r.completed.iter().map(|p|json!({"stop":p.stop,
++        "common_four":p.common_four.as_slice(),"logits":p.logits,
++        "predicted_class":p.predicted_class,"final_view":point(&p.final_view)})).collect();
++    json!({"begin_attempts":r.begin_attempts,"class_comparisons":r.class_comparisons,
++        "completed":rows,"current":r.current.as_ref().map(point),
++        "first_error":r.first_error,"done":r.done})
++}
++fn paired(r: &PairReceiptV1) -> Value {
++    json!({"started":r.started,"start_failure":r.start_failure,
++        "start_used":r.start_used,"start_held":r.start_held,
++        "common_words":r.common_words.as_ref().map(|x|x.as_slice()),
++        "selected":r.selected,"estimated_moment_words":r.estimated_moments.map(|x|x.map(f64::to_bits)),
++        "critic_work":r.critic_work,"latest":r.latest.as_ref().map(portfolio),
++        "output_classes":r.output_classes,"class_comparisons":r.class_comparisons,
++        "first_error":r.first_error,"done":r.done})
++}
++fn line(out: &mut impl Write, row: Value) -> Result<(), String> {
++    let mut raw = serde_json::to_vec(&row).map_err(|e|format!("serialize:{e}"))?;
++    raw.push(b'\n');
++    if raw.len() > LINE_CAP { return Err("record_16384_byte_cap".into()); }
++    out.write_all(&raw).map_err(|e|format!("stdout:{e}"))?;
++    out.flush().map_err(|e|format!("stdout_flush:{e}"))
++}
++fn plus<const N: usize>(total: &mut [u64; N], row: &[u64; N]) -> Result<(), String> {
++    for i in 0..N { total[i] = total[i].checked_add(row[i]).ok_or("counter_overflow")?; }
++    Ok(())
++}
++fn execute(request: Request, request_sha: &str, out: &mut impl Write) -> Result<(), String> {
++    let (model_bytes, data_sha) = match &request {
++        Request::Teacher { model, data_sha256, .. } | Request::Test { model, data_sha256, .. } =>
++            (model, data_sha256.clone())
++    };
++    // Original loader includes gain softplus; never count loading as zero work.
++    let mut softplus = 0_u64;
++    for i in 0..48 {
++        let offset = 8 + 4 * (4 + 2050 + 48 + 24 + i);
++        let x = f32::from_le_bytes(model_bytes[offset..offset+4].try_into().map_err(|_|"gain_shape")?);
++        if x <= 20.0 { softplus += 1; }
++    }
++    let model = FixedPenV1::load(model_bytes)?;
++    let mut used = [0_u64; 15];
++    let mut critic_work = [0_u64; 6];
++    let mut class_comparisons = 0_u64;
++    let (phase, records) = match request {
++        Request::Teacher { inputs, .. } => {
++            for (index, input) in inputs.into_iter().enumerate() {
++                let mut r = PrefixReceiptV1::default();
++                let answer = policy::collect_prefixes(&model, input, &mut r);
++                // Failure record precedes nonzero exit. Current/complete fields are retained verbatim.
++                line(out,json!({"schema":"hepta.pen-pair.native-row.v1","phase":"teacher",
++                    "index":index,"input":input,"receipt":teacher(&r)}))?;
++                answer?;
++                for row in &r.completed { plus(&mut used,&row.final_view.used.units)?; }
++                class_comparisons += u64::from(r.class_comparisons);
++            }
++            ("teacher",1280)
++        }
++        Request::Test { inputs, critic, critic_sha256, .. } => {
++            let c = PairCriticV1::load(&critic,digest(&critic_sha256)?,digest(&data_sha)?)?;
++            for (index,input) in inputs.into_iter().enumerate() {
++                for arm in 0..4 {
++                    let mut r = PairReceiptV1::default();
++                    let p = if arm < 3 { PairPolicyV1::Fixed(arm) } else { PairPolicyV1::Learned(&c) };
++                    let answer = policy::run_pair(&model,input,p,&mut r);
++                    line(out,json!({"schema":"hepta.pen-pair.native-row.v1","phase":"test",
++                        "index":index,"arm":arm,"input":input,"receipt":paired(&r)}))?;
++                    answer?;
++                    plus(&mut used,&r.latest.as_ref().ok_or("complete_portfolio_receipt")?.used.units)?;
++                    plus(&mut critic_work,&r.critic_work)?;
++                    class_comparisons += u64::from(r.class_comparisons);
++                }
++            }
++            ("test",1024)
++        }
++    };
++    line(out,json!({"schema":"hepta.pen-pair.native-complete.v1","phase":phase,
++        "request_sha256":request_sha,"data_sha256":data_sha,"model_sha256":policy::MODEL_SHA,
++        "records":records,"used":used,"critic_work":critic_work,"class_comparisons":class_comparisons,
++        "model_load_calls":1,"model_load_gain_checks":48,
++        "original_loader_gain_predicates":48,"extra_loader_branch_audit_predicates":48,
++        "model_load_softplus_exp":softplus,"model_load_softplus_ln1p":softplus,
++        "model_loading_other_work_priced":false,"physical_price":Value::Null,
++        "no_label_fields_in_request":true}))
++}
++fn main() {
++    let result = (|| {
++        let args: Vec<_> = std::env::args().collect();
++        if args.len() != 3 || args[1] != "--stdin-sha256" { return Err("fixed_cli".to_string()); }
++        let mut raw = Vec::new();
++        std::io::stdin().lock().take((INPUT_CAP+1) as u64).read_to_end(&mut raw)
++            .map_err(|e|format!("stdin:{e}"))?;
++        let r = parse(&raw,&args[2])?;
++        execute(r,&args[2],&mut std::io::stdout().lock())
++    })();
++    if let Err(e) = result {
++        eprintln!("{}",json!({"schema":"hepta.pen-pair.native-error.v1","error":e,
++            "stdout_prefix_preserved":true,"automatic_replay_allowed":false}));
++        std::process::exit(1);
++    }
++}
++
++#[cfg(test)]
++mod wire_tests {
++    use super::*;
++    fn request() -> Value {
++        json!({"schema":SCHEMA,"phase":"teacher","data_sha256":"11".repeat(32),
++            "model":include_bytes!("../../fixtures/hcsn-pen-phase-v1.bin").to_vec(),
++            "inputs":vec![[0_u8;16];1280]})
++    }
++    fn accept(v: Value) -> bool {
++        let bytes=serde_json::to_vec(&v).expect("fixture JSON");
++        parse(&bytes,&Digest32::of_bytes(&bytes).to_string()).is_ok()
++    }
++    #[test] fn fixed_teacher_shape_is_admitted_without_forward() { assert!(accept(request())); }
++    #[test] fn label_field_is_not_an_inference_input() {
++        let mut v=request();v["labels"]=json!([1,2]);assert!(!accept(v));
++    }
++    #[test] fn missing_teacher_row_is_rejected() {
++        let mut v=request();v["inputs"].as_array_mut().expect("rows").pop();assert!(!accept(v));
++    }
++    #[test] fn outside_raw_coordinate_domain_is_rejected() {
++        let mut v=request();v["inputs"][1279][15]=json!(101);assert!(!accept(v));
++    }
++    #[test] fn alternative_model_bytes_are_rejected() {
++        let mut v=request();let old=v["model"][8].as_u64().expect("byte");
++        v["model"][8]=json!(old ^ 1);assert!(!accept(v));
++    }
++    #[test] fn zero_data_identity_is_rejected() {
++        let mut v=request();v["data_sha256"]=json!("00".repeat(32));assert!(!accept(v));
++    }
++    #[test] fn request_pin_is_not_self_declared() {
++        let raw=serde_json::to_vec(&request()).expect("fixture");
++        assert!(parse(&raw,&"22".repeat(32)).is_err());
++    }
++    #[test] fn failed_prefix_serialization_keeps_the_first_error() {
++        let r=PrefixReceiptV1 { begin_attempts:1,first_error:Some("failure".into()),
++            ..PrefixReceiptV1::default() };
++        let v=teacher(&r);
++        assert_eq!(v["begin_attempts"],1);
++        assert_eq!(v["first_error"],"failure");
++        assert_eq!(v["done"],false);assert!(v["current"].is_null());
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs
+@@ -0,0 +1,232 @@
++//! Thin fixed PEN experiment caller. No files, labels, process owner or hidden readout.
++use codex_hepta_neuron::{
++    HcsnPenPhaseV1, HcsnPenPointViewV1, HcsnPenPointWorkV1,
++    HcsnPenPortfolioActionV1 as Action, HcsnPenPortfolioModeV1,
++    HcsnPenPortfolioV1, HcsnPenPortfolioViewV1,
++};
++use codex_hepta_types::Digest32;
++
++pub const MODEL_SHA: &str = "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74";
++pub const MENU: [[u8; 2]; 3] = [[8, 4], [6, 6], [4, 8]];
++pub const CRITIC_BYTES: usize = 7776;
++
++pub struct FixedPenV1 { model: HcsnPenPhaseV1 }
++impl FixedPenV1 {
++    pub fn load(bytes: &[u8]) -> Result<Self, String> {
++        let pin: Digest32 = MODEL_SHA.parse().map_err(|e| format!("{e}"))?;
++        HcsnPenPhaseV1::load(bytes, pin).map(|model| Self { model })
++            .map_err(|e| format!("{e}"))
++    }
++}
++
++#[derive(Clone, Debug)]
++pub struct PrefixRowV1 {
++    pub stop: u8,
++    pub common_four: [u32; 96],
++    pub logits: [u32; 10],
++    pub predicted_class: u8,
++    pub final_view: HcsnPenPointViewV1,
++}
++#[derive(Default, Debug)]
++pub struct PrefixReceiptV1 {
++    pub begin_attempts: u8,
++    pub class_comparisons: u16,
++    pub completed: Vec<PrefixRowV1>,
++    pub current: Option<HcsnPenPointViewV1>,
++    pub first_error: Option<String>,
++    pub done: bool,
++}
++fn state_words(v: &HcsnPenPointViewV1) -> [u32; 96] {
++    let mut out = [0; 96];
++    for (k, part) in [&v.voltage, &v.filtered, &v.sum, &v.last].iter().enumerate() {
++        out[24*k..24*(k+1)].copy_from_slice(*part);
++    }
++    out
++}
++/// Three FRESH, fully paid sessions. Emit closes; no clone/restore/free prefix head.
++pub fn collect_prefixes(model: &FixedPenV1, input: [u8; 16], r: &mut PrefixReceiptV1)
++    -> Result<(), String>
++{
++    if r.begin_attempts != 0 || !r.completed.is_empty() || r.current.is_some()
++        || r.first_error.is_some() || r.class_comparisons != 0 || r.done {
++        return Err("fresh_prefix_receipt".into());
++    }
++    let answer = (|| {
++        for stop in [4, 6, 8] {
++            r.begin_attempts += 1;
++            let mut s = model.model.start_point_session_v1(&input,
++                HcsnPenPointWorkV1::full_pass_limit()).map_err(|e| format!("{e}"))?;
++            r.current = Some(s.view());
++            let mut common = [0; 96];
++            for k in 1..=stop {
++                let attempt = s.refine();
++                r.current = Some(s.view());
++                attempt.map_err(|e| format!("{e}"))?;
++                if k == 4 { common = state_words(&s.view()); }
++            }
++            if r.completed.iter().any(|row| row.common_four != common) {
++                return Err("fresh_sessions_common_prefix_words".into());
++            }
++            let attempt = s.emit();
++            r.current = Some(s.view());
++            let output = attempt.map_err(|e| format!("{e}"))?;
++            r.class_comparisons += 9;
++            r.completed.push(PrefixRowV1 { stop, common_four: common,
++                logits: output.logits.map(f32::to_bits), predicted_class: output.class(),
++                final_view: s.view() });
++        }
++        r.done = true;
++        Ok(())
++    })();
++    if let Err(ref e) = answer { r.first_error = Some(e.clone()); }
++    answer
++}
++
++/// Values are a learned conditional terminal-moment estimate, not production NDU Q.
++pub struct PairCriticV1 { mean: [f64; 192], scale: [f64; 192], weights: [[f64; 193]; 3] }
++impl PairCriticV1 {
++    /// The external owner authenticates both expected digests. No label field is accepted.
++    pub fn load(bytes: &[u8], expected: Digest32, expected_data: Digest32)
++        -> Result<Self, String>
++    {
++        let mp: Digest32 = MODEL_SHA.parse().map_err(|e| format!("{e}"))?;
++        if bytes.len() != CRITIC_BYTES || expected.is_zero() || expected_data.is_zero()
++            || Digest32::of_bytes(bytes) != expected || &bytes[..8] != b"PNPCR001"
++            || bytes[8..40] != mp.into_array() || bytes[40..72] != expected_data.into_array() {
++            return Err("critic_exact_format_model_data_identity".into());
++        }
++        let mut p = 72;
++        let mut take = || {
++            let value = f64::from_le_bytes(bytes[p..p+8].try_into().expect("fixed checked size"));
++            p += 8; value
++        };
++        let mean = std::array::from_fn(|_| take());
++        let scale = std::array::from_fn(|_| take());
++        let weights = std::array::from_fn(|_| std::array::from_fn(|_| take()));
++        let value = Self { mean, scale, weights };
++        if value.mean.iter().chain(value.scale.iter()).chain(value.weights.iter().flatten())
++            .any(|v| !v.is_finite()) || value.scale.iter().any(|v| *v < 1e-6) {
++            return Err("finite_critic_and_fixed_scale_floor".into());
++        }
++        Ok(value)
++    }
++    fn choose(&self, words: [u32; 192], work: &mut [u64; 6])
++        -> Result<(usize, [f64; 3]), String>
++    {
++        // work: f32->f64, subtraction, division, multiplication, addition, comparison.
++        let mut z = [0.0; 192];
++        for i in 0..192 {
++            work[0] += 1;
++            let x = f64::from(f32::from_bits(words[i]));
++            if !x.is_finite() { return Err("finite_observed_state".into()); }
++            work[1] += 1; let centered = x - self.mean[i];
++            work[2] += 1; z[i] = centered / self.scale[i];
++            if !z[i].is_finite() { return Err("finite_standardized_state".into()); }
++        }
++        let mut scores = [0.0; 3];
++        for a in 0..3 {
++            let mut value = self.weights[a][192];
++            for (j, feature) in z.iter().enumerate() {
++                work[3] += 1; let term = self.weights[a][j] * feature;
++                work[4] += 1; value += term;
++            }
++            if !value.is_finite() { return Err("finite_moment_estimate".into()); }
++            scores[a] = value;
++        }
++        let mut best = 0;
++        for a in 1..3 { work[5] += 1; if scores[a] < scores[best] { best = a; } }
++        Ok((best, scores))
++    }
++}
++#[derive(Clone, Copy)]
++pub enum PairPolicyV1<'a> { Fixed(usize), Learned(&'a PairCriticV1) }
++#[derive(Default, Debug)]
++pub struct PairReceiptV1 {
++    pub started: bool,
++    pub start_failure: Option<String>,
++    pub start_used: Option<[u64; 15]>,
++    pub start_held: Option<[u64; 15]>,
++    pub common_words: Option<[u32; 192]>,
++    pub selected: Option<usize>,
++    pub estimated_moments: Option<[f64; 3]>,
++    pub critic_work: [u64; 6],
++    pub latest: Option<HcsnPenPortfolioViewV1>,
++    pub output_classes: Option<[u8; 2]>,
++    pub class_comparisons: u8,
++    pub first_error: Option<String>,
++    pub done: bool,
++}
++fn step(s: &mut HcsnPenPortfolioV1<'_>, a: Action, r: &mut PairReceiptV1)
++    -> Result<(), String>
++{
++    let result = s.step(a);
++    r.latest = Some(s.view());
++    result.map_err(|e| format!("{e}"))
++}
++/// Inputs have no label or ID. One shared 12-point budget; two actual paid Emits.
++pub fn run_pair(model: &FixedPenV1, inputs: [[u8; 16]; 2], policy: PairPolicyV1<'_>,
++                r: &mut PairReceiptV1) -> Result<(), String>
++{
++    if r.started || r.first_error.is_some() || r.done || r.start_failure.is_some()
++        || r.start_used.is_some() || r.start_held.is_some() || r.common_words.is_some()
++        || r.selected.is_some() || r.estimated_moments.is_some() || r.critic_work != [0; 6]
++        || r.latest.is_some() || r.output_classes.is_some() || r.class_comparisons != 0 {
++        return Err("fresh_pair_receipt".into());
++    }
++    if matches!(policy, PairPolicyV1::Fixed(a) if a >= MENU.len()) {
++        return Err("fixed_three_actions_only".into());
++    }
++    r.started = true;
++    let limit = HcsnPenPortfolioV1::limit_for_points(12).expect("fixed twelve");
++    let mut s = match HcsnPenPortfolioV1::start([&model.model, &model.model], inputs, limit) {
++        Ok(s) => s,
++        Err(e) => {
++            r.start_used = Some(e.used.units); r.start_held = Some(e.held.units);
++            r.start_failure = Some(format!("{e}")); r.first_error = Some(format!("{e}"));
++            return Err(format!("{e}"));
++        }
++    };
++    r.latest = Some(s.view());
++    let answer = (|| {
++        for _ in 0..4 { step(&mut s, Action::Refine(0), r)?; step(&mut s, Action::Refine(1), r)?; }
++        let v = s.view();
++        let mut words = [0; 192];
++        words[..96].copy_from_slice(&state_words(&v.children[0]));
++        words[96..].copy_from_slice(&state_words(&v.children[1]));
++        if v.children.iter().any(|c| c.completed_points != 4 || c.attempted_logits.is_some())
++            || v.paid_mask != 0 { return Err("common_state_before_any_readout".into()); }
++        r.common_words = Some(words);
++        let choice = match policy {
++            PairPolicyV1::Fixed(a) => a,
++            PairPolicyV1::Learned(c) => {
++                let (a, values) = c.choose(words, &mut r.critic_work)?;
++                r.estimated_moments = Some(values); a
++            }
++        };
++        r.selected = Some(choice);
++        for output in 0..2 {
++            for _ in 4..MENU[choice][output] { step(&mut s, Action::Refine(output as u8), r)?; }
++        }
++        for output in 0..2 { step(&mut s, Action::Emit(output), r)?; }
++        let v = s.view();
++        if v.mode != HcsnPenPortfolioModeV1::Complete || v.paid_mask != 3
++            || v.used.units[13] != 12 || v.used.units[9] != 960
++            || v.used.units[10] != 48 || v.held.units != [0; 15] {
++            return Err("complete_actual_twelve_points_two_heads".into());
++        }
++        let mut classes = [0; 2];
++        for output in 0..2 {
++            let logits = v.output_words[output].ok_or("paid_output_words")?;
++            let mut best = 0;
++            for k in 1..10 {
++                r.class_comparisons += 1;
++                if f32::from_bits(logits[k]) > f32::from_bits(logits[best]) { best = k; }
++            }
++            classes[output] = best as u8;
++        }
++        r.latest = Some(v); r.output_classes = Some(classes); r.done = true;
++        Ok(())
++    })();
++    if let Err(ref e) = answer { r.first_error = Some(e.clone()); }
++    answer
++}
