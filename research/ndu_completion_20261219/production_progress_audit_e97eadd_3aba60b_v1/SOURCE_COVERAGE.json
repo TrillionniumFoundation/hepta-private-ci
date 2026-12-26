@@ -1,0 +1,351 @@
+{
+  "schema": "hepta.production-progress.source-coverage.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "refs": {
+    "main": {
+      "commit": "e97eadd75d6da5222614c97b18b021cb025544c8",
+      "root_tree": "829a43f9b2034c3ff828d84d842964a12a0eb2d7"
+    },
+    "research_start": {
+      "commit": "5831f971882a1abd851f056bb004de94cd2ea25a",
+      "root_tree": "7e08ed6493f20fd006a0deb22fff9d7a7ea2141c"
+    },
+    "research_end": {
+      "commit": "3aba60be3354d55f194799ace99cd9d326815ab2",
+      "root_tree": "8e01e2815475e8fc777bca5483d717615c0398ab"
+    }
+  },
+  "source_tree_join": [
+    {
+      "path": "codex-rs",
+      "research_start_tree": "3e70d91482da8ebefe6caf4b76e50629636523c0",
+      "research_end_tree": "3e70d91482da8ebefe6caf4b76e50629636523c0",
+      "equal": true
+    },
+    {
+      "path": "docs",
+      "research_start_tree": "e62e67c05f974597b4081273ef6831c84295979b",
+      "research_end_tree": "e62e67c05f974597b4081273ef6831c84295979b",
+      "equal": true
+    },
+    {
+      "path": "experiments",
+      "research_start_tree": "671d06db2c1197a01ea6dbda57da05e8f3b8db23",
+      "research_end_tree": "671d06db2c1197a01ea6dbda57da05e8f3b8db23",
+      "equal": true
+    },
+    {
+      "path": "scripts",
+      "research_start_tree": "d8901e5b0ffec42d3392da5767a1f290f9373c6d",
+      "research_end_tree": "d8901e5b0ffec42d3392da5767a1f290f9373c6d",
+      "equal": true
+    },
+    {
+      "path": "tools",
+      "research_start_tree": "fc590b867404bd4f137253219aa446ff59c98566",
+      "research_end_tree": "fc590b867404bd4f137253219aa446ff59c98566",
+      "equal": true
+    }
+  ],
+  "operation_scope": {
+    "git_read": true,
+    "immutable_blob_delivery": true,
+    "host_operations": 0,
+    "H": 0,
+    "compiler_invocations": 0,
+    "model_invocations": 0,
+    "training_updates": 0,
+    "test_executions": 0,
+    "ref_mutations": 0
+  },
+  "counts": {
+    "blob_versions": 54,
+    "distinct_paths": 49,
+    "bytes": 656344,
+    "semantic_status": {
+      "full": 43,
+      "partial": 6,
+      "full_via_exact_one_line_visibility_delta": 1,
+      "symbol_scan_only": 2,
+      "fetched_no_semantic_review": 2
+    }
+  },
+  "coverage_semantics": {
+    "full": "Complete textual source was read and semantically reviewed in this audit.",
+    "full_via_exact_one_line_visibility_delta": "Same full body reviewed on research; main differs only by the recorded visibility line. This is not a compiled test.",
+    "partial": "Only listed inclusive source ranges semantically reviewed.",
+    "symbol_scan_only": "Symbol/path search used for navigation; not semantic review.",
+    "fetched_no_semantic_review": "Bytes fetched and pinned, but no implementation conclusion drawn from this file body."
+  },
+  "search_limits": [
+    "GitHub search was default-branch scoped and bounded by topn.",
+    "No negative search is treated as repository-wide absence proof.",
+    "Research absence claims use the complete non-truncated scoped tree, not default-branch search."
+  ],
+  "exclusions": [
+    "No vendor/third_party/generated semantic expansion.",
+    "No semantic reading of binary fixture payloads in this audit.",
+    "Repeated cloud/local_fallback experiment blobs counted once.",
+    "Research execution-receipt histories not requalified; this is not a complete repo semantic audit."
+  ],
+  "peer_scope": {
+    "agent": "ndu_theory_v2",
+    "kernel_path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+    "kernel_blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+    "trace_delivery_index": "86df2dac556e6298e643fffca46bd7e63fbfbefc",
+    "status": "Peer reports/source development; kernel not added to this audit's semantic coverage. Original predictor remains unchanged in that reported trace successor."
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "blob_sha": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+      "lines": 361,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            361
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "research_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "blob_sha": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "bytes": 8921,
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+      "lines": 248,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            248
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "research_blob": "591b360f9a251b9a7965cecd6afcc26879241e76"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "blob_sha": "98450a43ac2306f79dfe309628be23108f020094",
+      "bytes": 5895,
+      "sha256": "046d541e513435ed010194920a25cba8919d1862562361776ce2eacb7dd1349a",
+      "lines": 148,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            148
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "research_blob": "98450a43ac2306f79dfe309628be23108f020094"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+      "blob_sha": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+      "bytes": 10700,
+      "sha256": "2f93b90f5c104e25e2333ab1338c7068412811fe2057c1de384ce19a0e3ba767",
+      "lines": 319,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            319
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "67bdf0779194abe5e56d394a61fb02a584bfc402",
+      "research_blob": "67bdf0779194abe5e56d394a61fb02a584bfc402"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "blob_sha": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "bytes": 21603,
+      "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+      "lines": 638,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            638
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "research_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+      "blob_sha": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "bytes": 12910,
+      "sha256": "a75cdad0fbcb4e99141e1b35d6525f595b06a1759e56e32fe0f4df7f3986c227",
+      "lines": 376,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            376
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "research_blob": "de86c6716dc495f257f16b3f17fea66d13f7b232"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "blob_sha": "50621d381ddb58eb795039694fb776761f164855",
+      "bytes": 5128,
+      "sha256": "5eb7176389c41cfee63c6ffc41c8cf2dfe712b31e6a226fc10d3f21110c53fd7",
+      "lines": 139,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            139
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "50621d381ddb58eb795039694fb776761f164855",
+      "research_blob": "50621d381ddb58eb795039694fb776761f164855"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+      "blob_sha": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+      "bytes": 8804,
+      "sha256": "6ed338bf71d1ece130f35ab7e318dc1dbaaba8adb9bc5c629ae01285c7548de6",
+      "lines": 237,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            237
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+      "research_blob": "5ac7195eb033144fefe013e6c6d788d5e92cf01c"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "blob_sha": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+      "bytes": 19595,
+      "sha256": "e413a96119b8006ee6ee2adc9b8ec95e08fd89e4d19da09e939375ba376ece0c",
+      "lines": 485,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            485
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+      "research_blob": "6c8d0a6970c1fc17a95b8392f41988db108339e4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+      "blob_sha": "bfcfb952621d4603b6853455ffb329663b501336",
+      "bytes": 11145,
+      "sha256": "7dce795f6054ac0813b7e4ed5e851093f17732ad01da9ad9e423085963d26041",
+      "lines": 269,
+      "branch": "both",
+      "read": "full",
+      "semantic": {
+        "status": "full",
+        "ranges": [
+          [
+            1,
+            269
+          ]
+        ],
+        "note": "Full file content read; source-only review, no execution."
+      },
+      "branches_matching_blob": [
+        "main",
+        "research"
+      ],
+      "main_blob": "bfcfb952621d4603b6853455ffb329663b501336",
+      "research_blob": "bfcfb952621d4603b6853455ffb329663b501336"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+      "blob_sha": "386c54de16c9e6f07522199755b71b60f5386fd5",
