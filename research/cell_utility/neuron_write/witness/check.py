@@ -3,13 +3,14 @@ from hashlib import sha256
 from pathlib import Path
 import torch
 from ..ceil.direct import intervene
-from ..context.train import HERE as PARENT,read,args,sample
-from ..directory.panel import dataset,evidence
+from ..context.train import HERE as PARENT,read,args,sample,Clause
+from ..directory.panel import evidence
+from ..scope.evaluate import examples,held
 from ..directory.population import enrolled
 from ..directory.routing import FULL,Directory,encode,entry,EMPTY
 from ..joint.bank import observe
 from ..replay import timed,save
-from ..scope.score import tally
+from ..scope.score import tally,POS
 from ..solve import batch,need
 from ..source import load
 from .lower import propose,certificate,SCALE
@@ -29,7 +30,21 @@ def relaxed(costs):
 
 @torch.no_grad()
 def check(folder,model,repo):
-    queries,gates = dataset(folder,model,repo)
+    net,tok,*_ = load(model,repo)
+    last = read(PARENT/"sealed.json")
+    banks,history,patterns,table,stats = sample(folder,tok,last["seed"])
+    need(stats==last["pool"])
+    all_banks = [b for group,s in history for b in group]+banks
+    new = torch.tensor([c.new for b in all_banks for c in b])
+    ext,sig = held(folder)
+    need(sig==read(PARENT/"results.json")["examples"])
+    queries,gates = [],[]
+    for group,seed in history+[(banks,last["seed"])]:
+        for bank in group:
+            i = len(gates)
+            gates.append(Clause(bank,table))
+            for k,part in examples(bank,ext,patterns,table,seed).items():
+                queries.extend((i,k,s,32*i+j if k in POS else -1) for s,j in part)
     idx = Directory(FULL,[encode(FULL,i,1,g) for i,g in enumerate(gates)])
     scope = dict.fromkeys(range(54),1)
     choices = []
@@ -37,13 +52,7 @@ def check(folder,model,repo):
         peers = idx.peers(i,text,scope)|{i}
         choices.append({j:z for j in sorted(peers) if (z:=entry(gates[j],j,text))!=EMPTY})
     need(evidence(queries,choices)==read(PARENT.parent/"directory"/"panel.json"))
-    net,tok,*_ = load(model,repo)
-    last = read(PARENT/"sealed.json")
-    banks,history,_,_,stats = sample(folder,tok,last["seed"])
-    need(stats==last["pool"])
-    all_banks = [b for group,s in history for b in group]+banks
-    new = torch.tensor([c.new for b in all_banks for c in b])
-    old = read(PARENT.parent/"ceil","results.json")["banks"]["all"]["projection"]
+    old = read(PARENT.parent/"ceil"/"results.json")["banks"]["all"]["projection"]
     reproduced = [dict(active=0,changed=0,kl=0.) for _ in gates]
     stats = [[] for _ in gates]
     batches = 0
