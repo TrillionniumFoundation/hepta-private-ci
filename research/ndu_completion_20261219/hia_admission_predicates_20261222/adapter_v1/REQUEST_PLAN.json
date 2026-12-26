@@ -640,3 +640,367 @@
         "request_key": "ndu-admission-fixed40-20261222-v1/budget/candidate"
       },
       "bind": [
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/change/source",
+          "from": "A02.completed.result.artifact"
+        },
+        {
+          "pointer": "/context",
+          "from": "B01.completed.result.context"
+        }
+      ],
+      "required_before_next": [
+        "core_admitted=true; no behavior or machine claim is inferred",
+        "read whole returned canonical Core and candidate diagnostics; compare schema v6, module/export, 6 u64 parameters, one u64 result, ordered operations, constants, SSA/block arguments and every edge/return against the unchanged assembly",
+        "record actual Core SHA from returned bytes; never substitute an authored predicted Core digest",
+        "retain source import request plus source artifact; if a source-map index is returned, read its pages and bind source/Core hashes; do not equate Core input_sha256 with assembly source SHA"
+      ]
+    },
+    {
+      "id": "B03",
+      "tool": "mcp__codex_apps__h_hia_verify",
+      "args": {
+        "catalog_sha256": null,
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/budget/core-admission",
+        "candidate": null,
+        "base_program": null,
+        "validation_profile": null,
+        "subject": {
+          "kind": "core"
+        },
+        "claims": [
+          "core_admission"
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/context",
+          "from": "B01.completed.result.context"
+        },
+        {
+          "pointer": "/candidate",
+          "from": "B02.completed.result.candidate"
+        },
+        {
+          "pointer": "/validation_profile",
+          "from": "selected.profiles.validation"
+        }
+      ],
+      "required_before_next": [
+        "result.verification_receipt is the only admission receipt alias",
+        "whole receipt read: exact context/candidate/Core/installation/validation profile, one core_admission check with status proved and its explicit limited scope"
+      ]
+    },
+    {
+      "id": "B04",
+      "tool": "mcp__codex_apps__h_hia_emit",
+      "args": {
+        "backend_profile": null,
+        "candidate": null,
+        "catalog_sha256": null,
+        "codegen": {
+          "kind": "canonical",
+          "lowering_profile": null
+        },
+        "context": null,
+        "output_kind": "shared",
+        "request_key": "ndu-admission-fixed40-20261222-v1/budget/emit",
+        "verification_receipts": [
+          null
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/backend_profile",
+          "from": "selected.profiles.backend"
+        },
+        {
+          "pointer": "/candidate",
+          "from": "B02.completed.result.candidate"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/codegen/lowering_profile",
+          "from": "selected.profiles.lowering"
+        },
+        {
+          "pointer": "/context",
+          "from": "B01.completed.result.context"
+        },
+        {
+          "pointer": "/verification_receipts/0",
+          "from": "B03.completed.result.verification_receipt"
+        }
+      ],
+      "required_before_next": [
+        "one canonical emit only; returned result.native_artifact and result.build_receipt remain distinct",
+        "read full build receipt and retained object/final ELF; exact context, candidate/Core, installation, backend, target, codegen, one export ndu_budget_coordinate and scalar ABI",
+        "output_kind=shared; codegen_backend=hia-direct; no foreign buffers; no native entry invocation inferred from emit",
+        "object_artifact comes from the actual build receipt, never from a guessed URI or an inspection re-emission"
+      ]
+    },
+    {
+      "id": "B05",
+      "tool": "mcp__codex_apps__h_hia_verify",
+      "args": {
+        "catalog_sha256": null,
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/budget/supplied-native-refinement",
+        "candidate": null,
+        "base_program": null,
+        "validation_profile": null,
+        "subject": {
+          "kind": "native_artifact",
+          "backend_profile": null,
+          "native_artifact": null,
+          "build_receipt": null
+        },
+        "claims": [
+          "lowering_refinement"
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/context",
+          "from": "B01.completed.result.context"
+        },
+        {
+          "pointer": "/candidate",
+          "from": "B02.completed.result.candidate"
+        },
+        {
+          "pointer": "/validation_profile",
+          "from": "selected.profiles.validation"
+        },
+        {
+          "pointer": "/subject/backend_profile",
+          "from": "selected.profiles.backend"
+        },
+        {
+          "pointer": "/subject/native_artifact",
+          "from": "B04.completed.result.native_artifact"
+        },
+        {
+          "pointer": "/subject/build_receipt",
+          "from": "B04.completed.result.build_receipt"
+        }
+      ],
+      "required_before_next": [
+        "require exact supplied-byte Safe Core proof, status proved and deadline_met=true; unsupported/unknown/refuted stops this sequence",
+        "bind original canonical Core, retained object, final ELF, build receipt, entry symbol, checker closure, solver identity, all five ordered obligations and every retained query digest",
+        "one caller nonvacuity SAT and all four violation obligations UNSAT; raw validation complete/ok, full subject and explicit assumptions/unproved obligations retained",
+        "encoding_check and canonical_lowering are not substitutes; this plan does not request encoding_check because it re-emits"
+      ]
+    },
+    {
+      "id": "B06",
+      "tool": "mcp__codex_apps__h_hia_evaluate",
+      "args": {
+        "baseline_artifact": null,
+        "build_receipt": null,
+        "candidate_artifact": null,
+        "catalog_sha256": null,
+        "context": null,
+        "request_key": "ndu-admission-fixed40-20261222-v1/budget/fixed-table",
+        "verification_receipts": [
+          null,
+          null
+        ]
+      },
+      "bind": [
+        {
+          "pointer": "/baseline_artifact",
+          "from": "B04.completed.result.native_artifact"
+        },
+        {
+          "pointer": "/build_receipt",
+          "from": "B04.completed.result.build_receipt"
+        },
+        {
+          "pointer": "/candidate_artifact",
+          "from": "B04.completed.result.native_artifact"
+        },
+        {
+          "pointer": "/catalog_sha256",
+          "from": "selected.catalog_sha256"
+        },
+        {
+          "pointer": "/context",
+          "from": "B01.completed.result.context"
+        },
+        {
+          "pointer": "/verification_receipts/0",
+          "from": "B03.completed.result.verification_receipt"
+        },
+        {
+          "pointer": "/verification_receipts/1",
+          "from": "B05.completed.result.verification_receipt"
+        }
+      ],
+      "required_before_next": [
+        "both baseline and candidate are the same exact emitted image and Core; no second candidate or emit",
+        "one evaluate; 16 distinct cases, baseline and candidate each execute them once in reference and once in native, warmup=0/repetitions=1",
+        "require unchanged, report_complete=true, planned_workload_complete=true, termination_confirmed=true, adopted=false",
+        "read measurements, both full reference reports and both full native reports, evaluation receipt and cost ledger; verify all ordered inputs and expected ordinary u64 returns, native mismatch=false, no traps",
+        "this unchanged self-comparison is qualification against independent frozen expected words, not an optimization or cost-improvement result"
+      ]
+    }
+  ],
+  "counts": {
+    "distinct_cases": 40,
+    "expected_zero_per_single_pass": 10,
+    "expected_designated_nonzero_per_single_pass": 30,
+    "artifact_capture_requests": 6,
+    "contexts": 2,
+    "candidates": 2,
+    "core_verification_requests": 2,
+    "canonical_emits": 2,
+    "supplied_byte_refinement_requests": 2,
+    "evaluate_requests": 2,
+    "total_effect_requests": 18,
+    "describe_requests": 3,
+    "reference_calls": 80,
+    "native_entry_calls": 80,
+    "reference_process_batches": 4,
+    "native_process_batches": 4,
+    "per_component": [
+      {
+        "component": "s7",
+        "distinct_cases": 24,
+        "reference_calls": 48,
+        "native_entry_calls": 48,
+        "reference_vm_ticks": 1116
+      },
+      {
+        "component": "budget",
+        "distinct_cases": 16,
+        "reference_calls": 32,
+        "native_entry_calls": 32,
+        "reference_vm_ticks": 628
+      }
+    ],
+    "reference_vm_ticks": 1744,
+    "all_return_observations": 160,
+    "per_engine_zero": 20,
+    "per_engine_designated_nonzero": 60,
+    "traps": 0,
+    "warmups": 0,
+    "extra_model_calls": 0,
+    "generated_samples": 0,
+    "utility_exp_calls": 0,
+    "utility_log_calls": 0,
+    "no_claim_that_worker_compiler_proof_or_loader_has_zero_work": true
+  },
+  "predecessor_budget_delta": {
+    "old_reference_calls": 40,
+    "new_reference_calls": 80,
+    "delta_reference_calls": 40,
+    "old_native_calls": 40,
+    "new_native_calls": 80,
+    "delta_native_calls": 40,
+    "old_vm_ticks": 872,
+    "new_vm_ticks": 1744,
+    "delta_vm_ticks": 872,
+    "reason": "The original evaluate implementation always runs baseline then candidate, including two reference runs. Same artifact does not collapse these passes.",
+    "original_40_inputs_outputs_unchanged": true,
+    "old_plan_preserved": true,
+    "not_authorized_to_hide_extra_calls": true,
+    "no_encoding_reemission": true,
+    "no_lowering_inspection_reemission": true,
+    "no_added_harness": true,
+    "context_budget_each": {
+      "old_max_total_wall_ms": 120000,
+      "new_max_total_wall_ms": 1800000,
+      "delta_max_total_wall_ms": 1680000,
+      "unchanged": {
+        "max_candidates": 1,
+        "max_memory_bytes": "268435456",
+        "max_model_tokens": 0,
+        "max_native_wall_ms": 10000
+      },
+      "reason": "The original context deadline covers orchestration and review as well as compute. Allow a bounded 30-minute context per component for exact dependent tool/read steps; this does not increase native wall, case count, candidate count or introduce a retry. Root must review this explicit source-plan change before dispatch.",
+      "related_history": {
+        "source": "runtime_hia retained-record message; no new actual lookup by this author",
+        "failed_context_publication": "cfdfbab5e43bfd94efdf7587527d9d2f63cc41c1",
+        "failed_total_wall_ms": 300000,
+        "successor_publication": "12906f6872577b43f5710cb33dc250bef36c7d20",
+        "successor_total_wall_ms": 1800000,
+        "claim_limit": "Different earlier portfolio workflow, not a timing measurement or qualification of these two new components."
+      }
+    }
+  },
+  "collection_limits": {
+    "raw_page_bytes": 65536,
+    "max_hia_read_calls": 1024,
+    "max_single_artifact_bytes": 8388608,
+    "max_total_returned_artifact_bytes": 33554432,
+    "max_process_read_calls": 2048,
+    "process_read_limit_per_stream": 16384,
+    "max_raw_worker_stdout_bytes_each": 524288,
+    "max_total_raw_process_stream_bytes": 33554432,
+    "rule": "These are collection ceilings, not a measured need or a substitute for the original process Owner. Reaching a ceiling leaves collection/qualification incomplete; never truncate into a success. Store each returned page/cursor and observed failed prefix.",
+    "asynchronous_observation": {
+      "status_tool": "mcp__codex_apps__h_process_status",
+      "wait_tool": "mcp__codex_apps__h_process_wait",
+      "read_tool": "mcp__codex_apps__h_process_read",
+      "host": null,
+      "job_id": null,
+      "host_job_rule": "Only exact operation.host/job_id returned by this request. Preserve request_sha256, original runtime request digest and complete terminal record. Do not start/cancel a process, replay an unknown operation, change key, guess a path or allocate a replacement.",
+      "wait_seconds_each": 30,
+      "require_terminal_and_dual_eof": true,
+      "closure_cap_is_not_permission_to_relaunch": true,
+      "failure_prefix_scope": "Retain every completed original request/response, raw stream range and any batch report. The original reference/native runners emit their report after a batch: a killed/crashed batch may have no durable per-call prefix. Missing actual invocation/return counts remain null with the known plan ceiling, never zero or reconstructed success."
+    },
+    "max_process_status_calls": 256,
+    "max_process_wait_calls": 256
+  },
+  "final_acceptance": {
+    "original40_gate": "Each of the original 40 ordered inputs has exactly the declared ordinary u64 return in both baseline/candidate reference and both baseline/candidate native observations. Count all160 observations and all80 native entry calls.",
+    "proof_gate": "Both distinct Core/object/final-image triples have complete exact supplied-byte refinement, not merely finite test agreement.",
+    "scope": "Qualification of two pure scalar local arithmetic predicates only. No full rational kernel/HIA translation, protected state mutation, iid/lift/structural-support witness, NDU gain, physical cost advantage or deployment adoption.",
+    "complete": false,
+    "actual": null,
+    "cost_scope": "The original cost ledger records its actual scoped/unscoped prefix and entries_truncated flag; do not label it complete physical cost or a net-benefit certificate. Request-level records supplement, but do not invent unmeasured parent/compiler/solver/loader/FFI cost. expected_invocations=0 in COST_POLICY means no future adoption workload, not zero qualification calls.",
+    "no_empirical_sampling_guarantee": true,
+    "no_u128_or_full_rational_claim": true
+  },
+  "actual": {
+    "discovery": null,
+    "profile_acceptance": null,
+    "requests": null,
+    "cores": null,
+    "objects": null,
+    "elfs": null,
+    "refinement": null,
+    "evaluation": null,
+    "owner_closure": null,
+    "root_review": null
+  },
+  "present_task_executions": {
+    "HIA_tools": 0,
+    "compiler": 0,
+    "SMT": 0,
+    "VM": 0,
+    "native": 0,
+    "H": 0,
+    "host": 0,
+    "models": 0,
+    "ref_updates": 0
+  }
+}
