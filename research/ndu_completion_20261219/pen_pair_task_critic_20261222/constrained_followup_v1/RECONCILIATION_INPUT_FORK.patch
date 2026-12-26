@@ -149,3 +149,59 @@
 +         "support_success_preserves_original_negative_science")
 +    need(m["schema"]=="hepta.pen-pair.receipt-pack-manifest.v1" and m["passed"] is True and
 +         m["original_H_exit_code"]==1 and m["original_quality_passed"] is False and
++         m["files"]=={"ORIGINALS.tar.gz":r["archive"],
++                     "RESULT.json":reader.expected["reconciliation/RESULT.json"]},
++         "support_manifest_result_and_archive_join")
++    q=r["qualification"]
++    names=["empty_snapshot_survives_later_append","persisted_completed_sample_survives_final_append",
++        "partial_sample_and_nested_error_are_detached","returned_snapshot_cannot_mutate_meter",
++        "two_Owner_receipts_keep_their_original_prefix","all_ninety_six_sample_records_are_detached"]
++    need(q["passed"] is True and q["attempted"]==q["complete"]==names and
++         q["report_started"]==q["report_calls"]==8 and q["first_error"] is None,
++         "six_snapshot_cases_already_completed_not_replayed")
++    original={name.split("/",1)[1] for name in CAPS if name.startswith("science/")}
++    original.update("commands/"+phase+"."+suffix for phase in ("teacher","test")
++                    for suffix in ("argv.json","stdin.bin","stderr.bin","receipt.json"))
++    need(len(original)==38 and set(r["original_before"])==set(r["original_after"])==original and
++         r["original_before"]==r["original_after"] and
++         len(r["source_before"])==13 and r["source_before"]==r["source_after"] and
++         r["runtime_before"] is not None and r["runtime_before"]==r["runtime_after"] and
++         r["original_directory_before"]==r["original_directory_after"],
++         "complete_source_runtime_original_first_last")
++    for name in CAPS:
++        if name.startswith("science/"):
++            short=name.split("/",1)[1]
++            need(r["original_before"][short]["pin"]==reader.expected[name],
++                 "reconciled_original_full_pin:"+short)
++    archive=set(original)|{"_provenance/ORIGINAL_H_STATUS.json",
++                           "_provenance/ORIGINAL_ROOT_PREFIX_SCOPE.json"}
++    need(len(archive)==40 and set(r["archive_members"])==archive and
++         all(r["archive_members"][n]==r["original_before"][n]["pin"] for n in original) and
++         r["archive_uncompressed"]["bytes"]==19599360 and
++         r["compression"]==dict(format="gzip",compresslevel=6,mtime=0,
++                                compress_calls=1,decompress_calls=1),
++         "raw_original_members_remain_unchanged")
++    c=r["reconciliation"]
++    need(c["schema"]=="hepta.pen-pair.saved-reconciliation.v1" and c["reconciled"] is True and
++         c["complete_files"]==sorted(original) and c["original_H_exit_code"]==1 and
++         c["original_quality_passed"] is False and c["whole_experiment_accepted"] is False and
++         c["automatic_model_replay"] is False and
++         all(c[k]==0 for k in ("model_calls","Owner_calls","fit_calls","exp_calls")) and
++         c["original_work_summary"]==result["work_summary"],
++         "accepted_original_bytes_and_work_only")
++    need(len(c["complete_phases"])==len(c["receipt_differences"])==2,
++         "both_original_stdout_and_receipt_pairs")
++    for i,(phase,rows) in enumerate((("teacher",1280),("test",1024))):
++        receipt=result[phase]["receipt"]
++        observed=dict(bytes=receipt["observed_bytes"]["stdout"],
++                      sha256=receipt["observed_sha256"]["stdout"])
++        need(c["complete_phases"][i]==dict(phase=phase,rows=rows,reconstructed_stdout=observed),
++             "reconciled_original_stream:"+phase)
++        d=c["receipt_differences"][i]
++        need(d==dict(phase=phase,path=".disk_measurement.samples.length",original=1,
++             in_RESULT=2,appended_sample=result["disk"]["samples"][1]),
++             "only_known_live_list_difference:"+phase)
++
+ def saved_rows(reader, phase, result, checker):
+     """Hash raw saved shards plus original raw footer; no JSON reserialization
+     substitutes for the original Owner stream identity.
