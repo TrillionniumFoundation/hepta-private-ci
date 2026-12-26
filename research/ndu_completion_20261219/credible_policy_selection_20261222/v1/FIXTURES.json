@@ -1,0 +1,319 @@
+{
+  "schema": "hepta.credible-policy-rule.fixed-fixtures.v1",
+  "source_only": true,
+  "actual": null,
+  "construction": "Explicit synthetic hand-derived data; no random draw or scientific data.",
+  "fixed": {
+    "calls": 16,
+    "complete": 12,
+    "rejected": 4,
+    "checks": 111,
+    "internal_formula_passes": 17
+  },
+  "cases": [
+    {
+      "id": "C01_integrated_negative_margin",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "calibrated_selection",
+        "calibration": {
+          "schema": "hepta.credible-policy-rule.input.v1",
+          "kind": "risk",
+          "observation_profile": "independent_complete_iid_vectors",
+          "family_scope": "frozen_complete_policies",
+          "law_profile": "fixed_bounded_density_catalogue",
+          "policy_ids": [
+            "baseline",
+            "A"
+          ],
+          "law_ids": [
+            "mu0"
+          ],
+          "outputs": 1,
+          "tail_bits": 5,
+          "radius_grid_bits": 2,
+          "delta_budget": "1/16",
+          "density_bounds": [
+            "1"
+          ],
+          "records": [
+            {
+              "multiplicity": "28",
+              "density": [
+                "1"
+              ],
+              "errors": [
+                [
+                  1
+                ],
+                [
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "selection": {
+          "seed_profile": "early_public_independent_affine_zero_flow",
+          "gain_profile": "same_law_complete_episode_lower_bounds",
+          "weights": [
+            "0",
+            "1"
+          ],
+          "gain_lower": [
+            [
+              "0",
+              "1/4"
+            ]
+          ],
+          "gain_failure_bound": "0"
+        }
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.calibration.n": 28,
+        "result.calibration.upper_by_law_policy_output": [
+          [
+            [
+              "0"
+            ],
+            [
+              "-1/2"
+            ]
+          ]
+        ],
+        "result.calibration.radius_by_law": [
+          "1/2"
+        ],
+        "result.calibration.union_failure_bound": "1/32",
+        "result.calibration.baseline_exact_zero": true,
+        "result.selection.risk_upper_by_law_output": [
+          [
+            "-1/2"
+          ]
+        ],
+        "result.selection.gain_lower_by_law": [
+          "1/4"
+        ],
+        "result.conditional_quality": true,
+        "result.combined_failure_bound": "1/32",
+        "result.external_gain_certificate_and_data_contract_verified": false
+      },
+      "hand_derivation": "5*28*(1/2)^2=35=7*5; mean=-1, upper=-1/2. Baseline is the identical policy, hence exact zero. The integrated branch derives the bound matrix from these exact calibration records; it cannot be replaced by a caller-supplied matrix. The gain is an exact synthetic external bound, delta_V=0."
+    },
+    {
+      "id": "C02_observed_zero_not_identity",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "risk",
+        "observation_profile": "independent_complete_iid_vectors",
+        "family_scope": "frozen_complete_policies",
+        "law_profile": "fixed_bounded_density_catalogue",
+        "policy_ids": [
+          "baseline",
+          "A"
+        ],
+        "law_ids": [
+          "mu0"
+        ],
+        "outputs": 1,
+        "tail_bits": 5,
+        "radius_grid_bits": 2,
+        "delta_budget": "1/16",
+        "density_bounds": [
+          "1"
+        ],
+        "records": [
+          {
+            "multiplicity": "28",
+            "density": [
+              "1"
+            ],
+            "errors": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "complete": true,
+        "first_error": null,
+        "result.mean_by_law_policy_output": [
+          [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ]
+        ],
+        "result.upper_by_law_policy_output": [
+          [
+            [
+              "0"
+            ],
+            [
+              "1/2"
+            ]
+          ]
+        ],
+        "result.radius_by_law": [
+          "1/2"
+        ],
+        "result.observed_zero_is_structural_zero": false
+      },
+      "hand_derivation": "The same radius applies when every observed difference is zero. This does not establish population identity."
+    },
+    {
+      "id": "C03_missing_outcome",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "risk",
+        "observation_profile": "independent_complete_iid_vectors",
+        "family_scope": "frozen_complete_policies",
+        "law_profile": "fixed_bounded_density_catalogue",
+        "policy_ids": [
+          "baseline",
+          "A"
+        ],
+        "law_ids": [
+          "mu0"
+        ],
+        "outputs": 1,
+        "tail_bits": 5,
+        "radius_grid_bits": 2,
+        "delta_budget": "1/16",
+        "density_bounds": [
+          "1"
+        ],
+        "records": [
+          {
+            "multiplicity": "28",
+            "density": [
+              "1"
+            ],
+            "errors": [
+              [
+                1
+              ],
+              null
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "complete": false,
+        "first_error.message": "complete_output_outcomes",
+        "first_error.phase": "risk",
+        "work.records": 0,
+        "result": null
+      },
+      "hand_derivation": "An absent candidate output is not an error bit, and cannot be filled from another policy or discarded."
+    },
+    {
+      "id": "C04_logged_partial_not_complete",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "risk",
+        "observation_profile": "logged_partial",
+        "family_scope": "frozen_complete_policies",
+        "law_profile": "fixed_bounded_density_catalogue",
+        "policy_ids": [
+          "baseline",
+          "A"
+        ],
+        "law_ids": [
+          "mu0"
+        ],
+        "outputs": 1,
+        "tail_bits": 5,
+        "radius_grid_bits": 2,
+        "delta_budget": "1/16",
+        "density_bounds": [
+          "1"
+        ],
+        "records": [
+          {
+            "multiplicity": "28",
+            "density": [
+              "1"
+            ],
+            "errors": [
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "complete": false,
+        "first_error.message": "complete_iid_profile_required",
+        "first_error.phase": "risk",
+        "work.records": 0,
+        "result": null
+      },
+      "hand_derivation": "The complete-vector Hoeffding rule does not implement off-policy identification or propensity weighting."
+    },
+    {
+      "id": "C05_union_budget",
+      "input": {
+        "schema": "hepta.credible-policy-rule.input.v1",
+        "kind": "risk",
+        "observation_profile": "independent_complete_iid_vectors",
+        "family_scope": "frozen_complete_policies",
+        "law_profile": "fixed_bounded_density_catalogue",
+        "policy_ids": [
+          "baseline",
+          "A",
+          "B"
+        ],
+        "law_ids": [
+          "mu0",
+          "mu1"
+        ],
+        "outputs": 2,
+        "tail_bits": 2,
+        "radius_grid_bits": 2,
+        "delta_budget": "1/16",
+        "density_bounds": [
+          "1",
+          "1"
+        ],
+        "records": [
+          {
+            "multiplicity": "28",
+            "density": [
+              "1",
+              "1"
+            ],
+            "errors": [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "complete": false,
+        "first_error.message": "simultaneous_failure_budget",

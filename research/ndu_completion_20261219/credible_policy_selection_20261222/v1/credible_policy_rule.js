@@ -155,3 +155,164 @@ function crediblePortfolioRule(inputText) {
 
   function mixture(x) {
     phase="mixture";
+    need(x.seed_profile==="early_public_independent_affine_zero_flow","seed_profile");
+    need(x.gain_profile==="same_law_complete_episode_lower_bounds","same_law_gain_profile");
+    const p=ids(x.policy_ids,1,8,"policy_count").length;
+    need(x.policy_ids[0]==="baseline","baseline_column_zero");
+    const k=ids(x.law_ids,1,4,"law_count").length;
+    const j=nat(x.outputs,1,4,"output_count");
+    need(Array.isArray(x.weights)&&x.weights.length===p&&
+      x.weights.every(v=>typeof v==="string"),"one_shared_weight_vector");
+    const w=x.weights.map(v=>bounded(parse(v),Z,O,"weight_range"));
+    need(cmp(w.reduce(add,Z),O)===0,"simplex_sum");
+    const U=parseShape(x.risk_upper,k,p,j,"risk_upper_shape");
+    need(Array.isArray(x.gain_lower)&&x.gain_lower.length===k,"gain_shape");
+    const G=x.gain_lower.map(a=>{need(Array.isArray(a)&&a.length===p,"gain_shape");
+      return a.map(v=>bounded(parse(v),neg(O),O,"unit_value_gain_range"));});
+    for(let a=0;a<k;a++){
+      need(U[a][0].every(v=>cmp(v,Z)===0)&&cmp(G[a][0],Z)===0,"baseline_structural_zero");
+    }
+    const R=Array.from({length:k},(_,a)=>Array.from({length:j},(_,b)=>
+      w.reduce((s,wm,m)=>add(s,mul(wm,U[a][m][b])),Z)));
+    const gain=G.map(row=>w.reduce((s,wm,m)=>add(s,mul(wm,row[m])),Z));
+    const riskPass=R.every(a=>a.every(v=>cmp(v,Z)<=0));
+    const gainPass=gain.every(v=>cmp(v,Z)>0);
+    const forbidden=[];
+    for(let a=0;a<k;a++)for(let b=0;b<j;b++){
+      if(U[a].every(m=>cmp(m[b],Z)>=0)){
+        for(let m=1;m<p;m++)if(cmp(U[a][m][b],Z)>0)
+          forbidden.push({law:a,output:b,policy:m});
+      }
+    }
+    note({stage:"one_weight_vector",laws:k,policies:p});
+    return {
+      risk_upper_by_law_output:R.map(a=>a.map(put)),gain_lower_by_law:gain.map(put),
+      risk_pass:riskPass,strict_gain_pass:gainPass,
+      certified_quality_conditional:riskPass&&gainPass,
+      forced_zero_weight_columns:forbidden,
+      optimization_performed:false,physical_admission_checked:false,
+      seed_or_policy_executed:false,gain_event_and_data_provenance_checked:false
+    };
+  }
+
+  function calibratedSelection(x) {
+    phase="calibrated_selection";
+    need(x.calibration&&typeof x.calibration==="object","calibration_input");
+    const s=x.selection;
+    need(s&&typeof s==="object"&&!Array.isArray(s),"selection_input");
+    const keys=Object.keys(s).sort();
+    need(JSON.stringify(keys)===JSON.stringify([
+      "gain_failure_bound","gain_lower","gain_profile","seed_profile","weights"
+    ]),"selection_fields_no_bound_override");
+    const r=risk(x.calibration);
+    const gainDelta=bounded(parse(s.gain_failure_bound),Z,O,"gain_failure_bound");
+    const m=mixture({seed_profile:s.seed_profile,gain_profile:s.gain_profile,
+      weights:s.weights,gain_lower:s.gain_lower,policy_ids:r.policy_ids,
+      law_ids:r.law_ids,outputs:r.outputs,risk_upper:r.upper_by_law_policy_output});
+    return {calibration:r,selection:m,
+      combined_failure_bound:put(min(O,add(parse(r.union_failure_bound),gainDelta))),
+      conditional_quality:m.certified_quality_conditional,
+      external_gain_certificate_and_data_contract_verified:false};
+  }
+
+  function tv(x) {
+    phase="kernel_tv";
+    need(Array.isArray(x.counts)&&x.counts.length>=1&&x.counts.length<=64,"complete_structural_atom_counts");
+    const counts=x.counts.map(count),d=counts.length,n=counts.reduce((a,b)=>a+b,0);
+    need(n<=65536,"sample_count_cap");
+    const q=nat(x.tail_bits,1,64,"tail_bits"),g=nat(x.radius_grid_bits,0,24,"radius_grid_bits");
+    let r;
+    if(d===1)r=Z;
+    else if(n===0)r=O;
+    else r=min(O,gridRadius(7n*BigInt(d+q),20n*BigInt(n),g));
+    if(d>1&&n>0&&cmp(r,O)<0)
+      need(cmp(mul(rat(20n*BigInt(n)),mul(r,r)),rat(7n*BigInt(d+q)))>=0,"exact_tv_sufficient_inequality");
+    return {atoms:d,n,epsilon:put(r),row_failure_bound:put(rat(1n,1n<<BigInt(q))),
+      zero_frequency_atoms_retained:true,
+      zero_count_uses_full_simplex:d>1&&n===0,
+      row_iid_and_joint_support_are_external_premises:true};
+  }
+
+  function value(x) {
+    phase="value";
+    id(x.law_id);
+    need(x.operator_profile==="fixed_law_monotone_uniform_box_defect","operator_profile");
+    need(Array.isArray(x.nodes)&&x.nodes.length>=1&&x.nodes.length<=64,"node_count");
+    const n=x.nodes.length,E=Array(n),ranks=x.nodes.map(v=>nat(v.rank,0,64,"rank"));
+    for(let i=n-1;i>=0;i--){
+      const v=x.nodes[i];need(Array.isArray(v.children)&&v.children.length<=64,"children");
+      need(new Set(v.children).size===v.children.length,"unique_children");
+      if(v.children.length===0){
+        E[i]=bounded(parse(v.terminal_error),Z,rat(16n),"terminal_error");
+      }else{
+        let child=Z;
+        for(const c of v.children){
+          nat(c,i+1,n-1,"topological_child");need(ranks[c]>ranks[i],"strict_rank");
+          child=max(child,E[c]);work.edges++;
+        }
+        const defect=bounded(parse(v.defect),Z,rat(16n),"full_box_defect");
+        const residual=bounded(parse(v.residual),Z,rat(16n),"residual");
+        const L=bounded(parse(v.lipschitz),Z,rat(16n),"lipschitz");
+        E[i]=add(add(defect,residual),mul(L,child));
+      }
+      work.nodes++;
+    }
+    const u=bounded(parse(x.estimate_root),Z,O,"unit_value_estimate");
+    return {law_id:x.law_id,error_by_node:E.map(put),root_error:put(E[0]),
+      root_interval:[put(max(Z,sub(u,E[0]))),put(min(O,add(u,E[0])))],
+      nodewise_max_child:true,adjacent_rank_assumed:false,
+      joint_defect_and_box_certificates_checked:false,mu_changed_at_nodes:false};
+  }
+
+  function capital(x) {
+    phase="capital";
+    id(x.law_id);
+    need(x.reference_profile==="one_reference_law_with_terminal_density","reference_profile");
+    const B=bounded(parse(x.density_bound),O,rat(16n),"density_bound_range");
+    need(Array.isArray(x.nodes)&&x.nodes.length>=1&&x.nodes.length<=64,"node_count");
+    const n=x.nodes.length,C=Array(n),ranks=x.nodes.map(v=>nat(v.rank,0,64,"rank"));
+    for(let i=n-1;i>=0;i--){
+      const v=x.nodes[i];need(Array.isArray(v.edges)&&v.edges.length<=64,"edges");
+      if(v.edges.length===0)C[i]=bounded(parse(v.terminal_upper),Z,B,"terminal_upper");
+      else{
+        need(new Set(v.edges.map(e=>e.to)).size===v.edges.length,"unique_children");
+        let sum=Z,ps=Z,lo=B,hi=Z;
+        for(const e of v.edges){
+          const c=nat(e.to,i+1,n-1,"topological_child");need(ranks[c]>ranks[i],"strict_rank");
+          const p=bounded(parse(e.p),Z,O,"probability");
+          ps=add(ps,p);sum=add(sum,mul(p,C[c]));lo=min(lo,C[c]);hi=max(hi,C[c]);
+          work.edges++;
+        }
+        need(cmp(ps,O)===0,"probability_sum");
+        const eps=bounded(parse(v.tv_radius),Z,O,"tv_radius");
+        C[i]=min(B,add(sum,mul(sub(hi,lo),eps)));
+      }
+      work.nodes++;
+    }
+    return {law_id:x.law_id,capital_by_node:C.map(put),root_capital:put(C[0]),
+      robust_conditional_envelope:true,root_risk_comparison_not_inferred:true,
+      true_kernel_event_and_terminal_domination_are_external_premises:true,
+      physical_zero_mass_branches_not_certified_by_statistics:true};
+  }
+
+  try {
+    need(typeof inputText==="string"&&inputText.length<=limits.input_bytes,"input_size");
+    need(!/[^\x00-\x7f]/.test(inputText),"ascii_json");
+    const x=JSON.parse(inputText);
+    need(x&&typeof x==="object"&&!Array.isArray(x),"input_object");
+    need(x.schema==="hepta.credible-policy-rule.input.v1","schema");
+    let result;
+    if(x.kind==="risk")result=risk(x);
+    else if(x.kind==="calibrated_selection")result=calibratedSelection(x);
+    else if(x.kind==="mixture")result=mixture(x);
+    else if(x.kind==="kernel_tv")result=tv(x);
+    else if(x.kind==="value")result=value(x);
+    else if(x.kind==="capital")result=capital(x);
+    else throw new Error("unknown_kind");
+    phase="complete";
+    return {schema:"hepta.credible-policy-rule.result.v1",complete:true,first_error:null,phase,work,prefix,result};
+  } catch(e) {
+    return {schema:"hepta.credible-policy-rule.result.v1",complete:false,
+      first_error:{message:String(e&&e.message||e),phase},phase,work,prefix,result:null};
+  }
+}
