@@ -112,7 +112,9 @@ fn sign(message: &str, private_key: &SecretKey) -> Result<String, LoginTokenErro
     let signing_key = SigningKey::from(private_key);
     let mut rng = rand::rngs::StdRng::try_from_rng(&mut rand::rngs::SysRng)
         .map_err(|err| LoginTokenError::other("DPoP random seed failed", Some(err.into())))?;
-    let signature: Signature = signing_key.sign_with_rng(&mut rng, message.as_bytes());
+    let signature: Signature = signing_key
+        .try_sign_with_rng(&mut rng, message.as_bytes())
+        .map_err(|e| LoginTokenError::other("failed to sign DPoP proof", Some(e.into())))?;
     let signature_b64 = base64_simd::URL_SAFE_NO_PAD.encode_to_string(signature.to_bytes());
     Ok(format!("{message}.{signature_b64}"))
 }
