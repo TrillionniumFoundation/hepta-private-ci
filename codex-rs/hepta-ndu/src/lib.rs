@@ -35,6 +35,7 @@ mod scoring;
 mod shadow_system2;
 mod sngr_affine_shadow;
 mod sngr_graph_shadow;
+mod weighted_conditional_moments;
 mod z_conversion;
 
 pub use coefficient_profile::AdmittedNduCoefficientProfileV1;
@@ -212,6 +213,10 @@ pub use sngr_graph_shadow::SngrGraphReceiptShadowV1;
 pub use sngr_graph_shadow::SngrGraphShadowError;
 pub use sngr_graph_shadow::SngrGraphShadowV1;
 pub use sngr_graph_shadow::evaluate_sngr_graph_shadow;
+pub use weighted_conditional_moments::FiniteConditionalLawAtomV1;
+pub use weighted_conditional_moments::FiniteConditionalLawErrorV1;
+pub use weighted_conditional_moments::FiniteConditionalLawReceiptV1;
+pub use weighted_conditional_moments::estimate_finite_conditional_law_moments_v1;
 pub use z_conversion::AdmittedZConversionProfileV1;
 pub use z_conversion::NduZConversionProfileV1;
 pub use z_conversion::ZConversionError;

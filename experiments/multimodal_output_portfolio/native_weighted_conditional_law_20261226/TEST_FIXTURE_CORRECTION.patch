@@ -1,0 +1,31 @@
+--- before/weighted_conditional_moments_tests.rs
++++ after/weighted_conditional_moments_tests.rs
+@@ -153,10 +153,24 @@
+         }
+     }
+     let (m, receipt) = estimate(&atoms, &p);
+-    assert_eq!(m.mean_increment, vec![1024.5, -2047.0]);
+-    assert_eq!(m.mean_utility, vec![5.0, 0.5]);
+-    assert_eq!(m.covariance, vec![vec![3.75, 3.0], vec![3.0, 3.0]]);
+-    assert_eq!(m.cross_moment, vec![vec![4.5, 3.0], vec![0.75, 3.0]]);
++    // Scaling masses by 9 introduces non-dyadic ratios; use the existing
++    // numerical tolerance for these independent exact population goldens.
++    for (actual, expected) in [
++        (m.mean_increment[0], 1024.5),
++        (m.mean_increment[1], -2047.0),
++        (m.mean_utility[0], 5.0),
++        (m.mean_utility[1], 0.5),
++        (m.covariance[0][0], 3.75),
++        (m.covariance[0][1], 3.0),
++        (m.covariance[1][0], 3.0),
++        (m.covariance[1][1], 3.0),
++        (m.cross_moment[0][0], 4.5),
++        (m.cross_moment[0][1], 3.0),
++        (m.cross_moment[1][0], 0.75),
++        (m.cross_moment[1][1], 3.0),
++    ] {
++        close(actual, expected);
++    }
+     let z = checked(solve_backward_regression(&m, &p));
+     for (row, expected) in z.z.iter().zip([[2.0, -1.0], [-3.0, 4.0]]) {
+         for (value, want) in row.iter().zip(expected) {

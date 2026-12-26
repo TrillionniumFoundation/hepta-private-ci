@@ -1,0 +1,122 @@
+{
+  "schema": "ndu.root-native-weighted-law-review.v1",
+  "base_commit": "0813f18ef9b5b9929edfc97b0e08728abe59d86e",
+  "base_lib_git_blob": "79110fd9454264f22998c25578483c294e5d1037",
+  "three_proposed_native_files": {
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 9948,
+      "git_blob_sha": "4e8607802c685a7932c933615db6eb52ea2e3046",
+      "sha256": "329737415998cb52b72749894b67371b60647df12d66a023c40432c79fd30913"
+    },
+    "codex-rs/hepta-ndu/src/weighted_conditional_moments.rs": {
+      "bytes": 11804,
+      "git_blob_sha": "f27a94c0daec57964126c9f691b30e5947f0a3ee",
+      "sha256": "49b28d3041c99690f4a6c289840ac4be1026522dcade2b1b42e27537991999f2"
+    },
+    "codex-rs/hepta-ndu/src/weighted_conditional_moments_tests.rs": {
+      "bytes": 14006,
+      "git_blob_sha": "7c859a625272f225324c4d464edaba3dc709c94b",
+      "sha256": "9341e6f3e1a2e0bc16cd9d68990363c2a1c30eb5d33894dc467ecd8bcec14d20"
+    }
+  },
+  "source_read_complete": true,
+  "eight_new_tests_read_complete": true,
+  "old_equal_weight_api_and_solver_unchanged": true,
+  "lib_change": "one private module and four re-exports; modality_portfolio retained",
+  "Cargo_dependency_change": false,
+  "Bazel_source_registration": "existing codex_rust_crate defaults to src/**/*.rs; no explicit source list",
+  "actual_normal_status": {
+    "at_unix_ms": 1798300723926,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2b312f916-d253-30e99",
+    "launch_nonce": "0ec7a010df881499b4cf2759bc8e5c3b",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 813,
+        "stored": 813
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "actual_test_log": {
+    "bytes": 10739,
+    "sha256": "b4e1bb7fa6ea2ad3f6b1789e135e76e0ceb6e7bfdc54695c95c1dd4ed055a373",
+    "distinct_passed_names": [
+      "codex-hepta-ndu-weighted-law-check coefficient_profile::tests::coefficient_profile_binds_covariance_conversion_units_and_dimensions",
+      "codex-hepta-ndu-weighted-law-check coefficient_profile::tests::expired_coefficient_profile_rejects_projection",
+      "codex-hepta-ndu-weighted-law-check coefficient_profile::tests::q24_projection_requires_exact_covariance_provenance",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::admission_binds_units_convention_and_bounds_without_silent_migration",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::centers_both_terms_and_recovers_correlated_goldens",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::external_moments_are_revalidated_and_actual_values_are_digest_bound",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::full_pilot_dimensions_solve_multiple_utilities",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::identity_covariance_reduces_to_cross_moment_over_dt",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::sample_preflight_rejects_nonfinite_shape_overflow_and_mixed_conditioning",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::scaled_covariance_recovers_three_instead_of_six_and_converts_microseconds",
+      "codex-hepta-ndu-weighted-law-check covariance::tests::zero_cross_moment_returns_zero_sensitivity",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::asymmetric_two_point_unit_law_and_rate_keep_actual_probability",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::correlated_multiple_utilities_reuse_regression_and_q24_projection",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::invalid_weights_and_source_domains_fail_without_clipping",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::mass_scaling_avoids_overflow_and_rejects_positive_mass_loss",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::raw_law_and_source_identity_are_bound_even_when_moments_agree",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::support_cap_is_not_iid_count_and_translation_is_centered",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::weighted_non_linear_law_matches_independent_population_fractions",
+      "codex-hepta-ndu-weighted-law-check weighted_conditional_moments::tests::zero_mass_is_validated_and_degeneracy_reaches_existing_solver_gate",
+      "codex-hepta-ndu-weighted-law-check z_conversion::tests::conversion_rejects_wrong_shape_nonfinite_bound_and_missing_source_identity",
+      "codex-hepta-ndu-weighted-law-check z_conversion::tests::coordinate_profile_digest_binds_transform_and_convention",
+      "codex-hepta-ndu-weighted-law-check z_conversion::tests::original_coordinates_quantize_q24_with_nearest_ties_even",
+      "codex-hepta-ndu-weighted-law-check z_conversion::tests::profile_admission_rejects_ambiguous_or_singular_coordinate_conventions",
+      "codex-hepta-ndu-weighted-law-check z_conversion::tests::whitened_head_is_converted_back_to_original_increment_coordinates"
+    ],
+    "skipped": 0
+  },
+  "functional_build_scope": "Isolated Cargo numeric projection with real whole non-test hepta-types source closure, five unchanged native numeric modules, three original test files, actual sha2/pretty_assertions dependencies. Not full hepta-ndu, Bazel, workspace or production-consumer CI.",
+  "prior_development_failures": {
+    "total_test_invocations": 50,
+    "v1_compiler_failure_tests_run": 0,
+    "v2_failed": 1,
+    "v2_passed": 24,
+    "v2_tests_run": 25,
+    "v3_tests_run": 25
+  },
+  "fixture_change": "correlated nondyadic weighted means/covariances use existing close(2e-12); analytic goldens, algorithm and exact Q24 gate unchanged",
+  "mathematical_checks": [
+    "Uses centered population covariance and cross moment of raw nonnegative masses normalized by their total.",
+    "RatePerSecond stores C/dt, with B in increment units; original solver uses B/dt, so the same Z C=B is solved.",
+    "Nonlinear weights (1,2,1), increments (-1,0,2), utilities (1,0,4) yield C=19/16, B=23/16, Z=23/19; equal weights yield 8/7.",
+    "The correlated two-utility fixture has C=[[15/4,3],[3,3]], B=[[9/2,3],[3/4,3]], hence Z=[[2,-1],[-3,4]] and the actual Q24 path tests those exact fixed-point outputs.",
+    "A finite law with n positive atoms has rank(C)<=n-1; full-rank admission is still required. Two atoms do not supply a general d>1 covariance."
+  ],
+  "limitations": [
+    "Ordinary F64 population-moment approximation, no directed numerical error enclosure.",
+    "Support count is not iid sample count or a statistical effective sample size.",
+    "No production consumer, RunStart, admission authority or full workspace/Bazel CI activation.",
+    "Normal isolated build passed; full crate integration remains a separate CI gate.",
+    "Root has not downloaded the full 115-member ZIP again."
+  ],
+  "authority": "DENY_ALL"
+}
