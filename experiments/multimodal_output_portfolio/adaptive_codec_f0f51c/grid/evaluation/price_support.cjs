@@ -177,7 +177,7 @@ function certify(tables,policies) {
 }
 
 if (typeof module!=="undefined") {
-  module.exports={certify};
+  module.exports={certify,check,integer,exact,zero,one,two,add,sub,mul,div,scale,sum,lt,min,max,T,slope,nonnegative,bracket,menu};
   if (require.main===module) {
     const read=name=>JSON.parse(require("node:fs").readFileSync(__dirname+"/"+name,"utf8"));
     console.log(JSON.stringify(certify(read("tables_v1.json"),read("policies_v1.json"))));
