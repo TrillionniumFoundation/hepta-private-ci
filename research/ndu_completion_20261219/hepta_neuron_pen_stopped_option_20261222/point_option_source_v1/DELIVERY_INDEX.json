@@ -1,0 +1,192 @@
+{
+  "schema": "hepta.pen-point-option.delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_support_prefix": "research/ndu_completion_20261219/hepta_neuron_pen_stopped_option_20261222/point_option_source_v1",
+  "status": "source_only_uncompiled_unexecuted",
+  "base_ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+  "manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "blob": "b7d1001f1c94ae115f80fd34311d206b5742138d",
+    "bytes": 2663,
+    "sha256": "34ccd74576121b2d49e3580df1194ed3dc8df7d328790fd2306edc074becafd7",
+    "lines": 89
+  },
+  "payloads": [
+    {
+      "name": "hcsn_pen_point.rs",
+      "blob": "b421c3b84f95dacabecfe573ca8bff83eb82b56d",
+      "bytes": 12984,
+      "sha256": "b1c35601c01eb891b5c7f8c92aff9681a73ff6498086d9c960d126b43dffc17b",
+      "lines": 318
+    },
+    {
+      "name": "hcsn_pen_phase.rs",
+      "blob": "45fc2cc0a7a87c0fb432924fc91db4d07f08f9de",
+      "bytes": 17085,
+      "sha256": "119da84cb602480b789043c3df5db4834f80ec1211dfe100fcc6d28c0241a2aa",
+      "lines": 472
+    },
+    {
+      "name": "lib.rs",
+      "blob": "e8cd197961006115d9cda369e1e65c130534013f",
+      "bytes": 17755,
+      "sha256": "d4db15da07868e148c13172b79d119ad3a3a4b0b4a88af9675b0b70683bb4377",
+      "lines": 469
+    },
+    {
+      "name": "POINT_HOOKS.patch",
+      "blob": "127d23a407219f4a732934a88791e64ae8055ecd",
+      "bytes": 995,
+      "sha256": "765175619bfec62a29f577f9e995b11c047b4c78775b582b73e57f8335933646",
+      "lines": 26
+    },
+    {
+      "name": "hcsn_pen_point_tests.rs",
+      "blob": "a8ff85ed511d6511b8e33a97b3ba5a97f481ad75",
+      "bytes": 11179,
+      "sha256": "9c608ddeceed42c8341360d2983e188a4822596a44a2ff95b153dabb22dee831",
+      "lines": 243
+    },
+    {
+      "name": "PEN_POINT_OPTION_ZH.md",
+      "blob": "d10d59cbdf217693f335be79ee103a490681ed30",
+      "bytes": 15724,
+      "sha256": "29927c8bf9c24e30bfd9505c8222b752595585ef75cbd5b9c5146d9feae7c5d8",
+      "lines": 112
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "9b45393462fd5a879bde71c18a69134a0105299b",
+      "bytes": 9666,
+      "sha256": "664a7d55bc39727653fcbf2519791195b7d5875d27b8b2140a46eb95ee2276e6",
+      "lines": 336
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "c354cf6af145434247ee7781d2c7ba7e7f0a0bba",
+      "bytes": 5545,
+      "sha256": "6270969b562bd3eaa11ba45de476b523f4055dcb86820e7dda694ab1e50e8f6b",
+      "lines": 143
+    }
+  ],
+  "production_map": [
+    {
+      "source": "hcsn_pen_point.rs",
+      "target": "codex-rs/hepta-neuron/src/hcsn_pen_point.rs",
+      "parent": null
+    },
+    {
+      "source": "hcsn_pen_phase.rs",
+      "target": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "parent": "f9a036c86f0ab703979a9f076ac8b0a18f9348cd",
+      "apply": "append 3-line module hook only"
+    },
+    {
+      "source": "lib.rs",
+      "target": "codex-rs/hepta-neuron/src/lib.rs",
+      "parent": "5f33b90b3991e8b3667ec14b675d37d77a9b018d",
+      "apply": "8 export additions only; retain 5 trace exports and concurrent unrelated changes"
+    },
+    {
+      "source": "hcsn_pen_point_tests.rs",
+      "target": "codex-rs/hepta-neuron/tests/hcsn_pen_point.rs",
+      "parent": null
+    }
+  ],
+  "fixed_inputs": [
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  ],
+  "exact_names": [
+    "point_full_eight_rows_preserve_words",
+    "point_early_emit_retains_prefix_and_stops_work",
+    "point_budget_rejections_and_failed_head_preserve_account"
+  ],
+  "source_checks": {
+    "hunks": 2,
+    "added": 11,
+    "removed": 0,
+    "forward_reverse_exact": true,
+    "new_kernel_lines": 318,
+    "new_tests_lines": 243,
+    "parent_six_files_full_read_at_exact_commit": true
+  },
+  "semantics": {
+    "fixed_model_borrow": true,
+    "complete_input_known": true,
+    "early_features": "sum/8 and last; k0 zero",
+    "refine": "one real point, worst24hit plus future Emit preflight",
+    "emit": "24 divisions plus 480 FMA then closes; no free peek",
+    "resources_never_reset": true,
+    "default_predict_and_trace_unchanged": true,
+    "new_boundary_guard": "96 finite words; earlier nonfinite failure explicitly allowed",
+    "physical_prices": null,
+    "quality": null,
+    "source_only": true
+  },
+  "planned_work": {
+    "api_counts": {
+      "start": 19,
+      "start_complete": 16,
+      "start_rejected": 3,
+      "refine": 103,
+      "refine_complete": 85,
+      "refine_closed": 14,
+      "refine_budget": 2,
+      "refine_horizon": 1,
+      "refine_arithmetic": 1,
+      "emit": 29,
+      "emit_complete": 14,
+      "emit_closed": 14,
+      "emit_arithmetic": 1,
+      "total": 151
+    },
+    "external_reference": {
+      "old_predict": 8,
+      "full_trace": 1,
+      "raw_artifact_head": 4
+    },
+    "complete_points": 157,
+    "new_session_complete_points": 85,
+    "old_predict_points": 64,
+    "trace_points": 8,
+    "partial_projection_failures": 1,
+    "normalized_coordinates": 316,
+    "decay_f64_exp": 25,
+    "projection_fma": 3769,
+    "table_fma": 7536,
+    "sigmoid_exp": 7536,
+    "shape_exp": 3768,
+    "cells_started": 3769,
+    "cells_completed": 3768,
+    "readout_fma": 13440,
+    "feature_divisions": 672,
+    "new_boundary_finite_words": 8160,
+    "hit_ln_exp_expm1_each": "actual hit count across the executed paths, <= 3768",
+    "model_loads": 5,
+    "softplus_entries": 240,
+    "softplus_exp_upper": 240,
+    "softplus_ln1p_upper": 240,
+    "class_calls": 16,
+    "class_comparisons": 144,
+    "raw_model_reference_fields_decoded": 1960,
+    "model_byte_hashes_in_tests": 10,
+    "row_byte_hashes_in_tests": 3,
+    "failure_mutants": [
+      "original first-head-row 48 weights replaced with f32::MAX",
+      "mean[0]=0, sd[0]=f32::MIN_POSITIVE, all raw coordinates100; first projection must be nonfinite"
+    ],
+    "other_work": "all copies, scalar arithmetic, validation/view/event exports, counters, allocation, test framework, Owner, compile/I/O and physical time remain additional; not claimed zero",
+    "mutant_byte_pins": {
+      "head": {
+        "bytes": 10664,

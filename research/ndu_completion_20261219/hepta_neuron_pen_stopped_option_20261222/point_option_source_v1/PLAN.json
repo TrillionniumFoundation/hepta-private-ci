@@ -278,3 +278,59 @@
     "cells_completed": 3768,
     "readout_fma": 13440,
     "feature_divisions": 672,
+    "new_boundary_finite_words": 8160,
+    "hit_ln_exp_expm1_each": "actual hit count across the executed paths, <= 3768",
+    "model_loads": 5,
+    "softplus_entries": 240,
+    "softplus_exp_upper": 240,
+    "softplus_ln1p_upper": 240,
+    "class_calls": 16,
+    "class_comparisons": 144,
+    "raw_model_reference_fields_decoded": 1960,
+    "model_byte_hashes_in_tests": 10,
+    "row_byte_hashes_in_tests": 3,
+    "failure_mutants": [
+      "original first-head-row 48 weights replaced with f32::MAX",
+      "mean[0]=0, sd[0]=f32::MIN_POSITIVE, all raw coordinates100; first projection must be nonfinite"
+    ],
+    "other_work": "all copies, scalar arithmetic, validation/view/event exports, counters, allocation, test framework, Owner, compile/I/O and physical time remain additional; not claimed zero",
+    "mutant_byte_pins": {
+      "head": {
+        "bytes": 10664,
+        "sha256": "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1"
+      },
+      "projection": {
+        "bytes": 10664,
+        "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b"
+      }
+    }
+  },
+  "continuation": {
+    "affine_success": "-a_R + r*(1-d) - kappa*sum(exp(-local_tau)) + d*continuation, d=exp(-delta_m)",
+    "emit": "bounded conditional task utility of paid readout, minus explicitly timed payment",
+    "event_clock_admission": "0 <= remainder <= delta_m, not implied by Rust finite boundary guard",
+    "delta_m": "13421773/67108864",
+    "payment_parameters": null,
+    "physical_price": null,
+    "physical_clock_conversion": null,
+    "failure_clock_and_utility": null,
+    "root_mu_rectangular": false,
+    "internal_Brownian": false
+  },
+  "execution_constraints": [
+    "Root selects independent isolated crate/target or new explicitly admitted epoch.",
+    "Do not touch active Native35 source/tree/artifacts.",
+    "No new physical cost or unknown utility is filled with zero.",
+    "These sources and plans are not an H request; actual compiler/Owner caps remain null.",
+    "No automatic retry, allclose, row replacement, relabeling or resetting used resources.",
+    "Stop on first unexpected compile/inventory/test failure and preserve actual partial output/work; unrun cases are not passes."
+  ],
+  "authors_execution": {
+    "H": false,
+    "host": false,
+    "Cargo": false,
+    "model": false,
+    "JS_candidate": false,
+    "refs": false
+  }
+}

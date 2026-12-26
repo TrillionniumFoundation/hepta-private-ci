@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.pen-point-option.source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+  "fetched_at_exact_parent": [
+    {
+      "name": "hcsn_pen_phase.rs",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "blob": "f9a036c86f0ab703979a9f076ac8b0a18f9348cd",
+      "bytes": 17032,
+      "sha256": "698751dc021457d282d2733070f03d65186bc0419ee5ce3aedeea03dbeed3675",
+      "lines": 469
+    },
+    {
+      "name": "lib.rs",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "5f33b90b3991e8b3667ec14b675d37d77a9b018d",
+      "bytes": 17330,
+      "sha256": "f45782bf8ba7d579495542c1c7c459757f31c23086f0cdf49b87a4c6f63d8364",
+      "lines": 461
+    },
+    {
+      "name": "hcsn_pen_trace.rs",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_trace.rs",
+      "blob": "4d61ce61e8cbd80da7b3b8c7720d9fb1f2cb3a7e",
+      "bytes": 7672,
+      "sha256": "f9679706782ab747a6c7544b162371a6dffba983422e36d32aac6dfb0249c6b1",
+      "lines": 163
+    },
+    {
+      "name": "Cargo.toml",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "lines": 23
+    },
+    {
+      "name": "hcsn-pen-phase-v1.bin",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "blob": "e75366b67a654351bd60cf94fa97cd354c2aaf4c",
+      "bytes": 10664,
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "name": "hcsn-pen-phase-v1-rows.bin",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "d1c91705aead6a68ed77806f51ce77954ab93ed9",
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "blob": "361bf740aecac3d2cac2cb0a875ad314fe7c86ed",
+      "bytes": 500,
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    }
+  ],
+  "dependencies": [
+    {
+      "role": "unchanged original numerical source before opt-in trace",
+      "blob": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "bytes": 7863,
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "semantic_scope": "whole original predictor, loader, head and errors"
+    },
+    {
+      "role": "parent trace package",
+      "blob": "cde669c0d5c14de42d472e9f0344520db825a55e",
+      "bytes": 7522,
+      "sha256": "7f1c84f3d0979980566b7f51a0fa9f9876e1effa75fd58e96636dcb85b2a5d8f"
+    },
+    {
+      "role": "parent stopped-PEN proof",
+      "blob": "7bda3f25cb63d1054b13317dfa4fb29b2062f294",
+      "bytes": 18697,
+      "sha256": "79c1d803eaf2614455766e7b388d71912493aedc79aaa1122f4531ce991202dc",
+      "semantic_scope": "native schedule lift distinct from ideal held-drive ODE and physical time"
+    },
+    {
+      "role": "parent source provenance",
+      "blob": "b4a86094fde642d0a5eddef7963b8f36fc727ed6",
+      "bytes": 10077,
+      "sha256": "98d8bb632274385ce532ef12d574a2f41da09f5e3e7469b4aab1d58876cb5eb0",
+      "semantic_scope": "eighteen original definitions/proofs/input pins; no new broad source claim"
+    }
+  ],
+  "hook_checks": {
+    "hunks": 2,
+    "added": 11,
+    "removed": 0,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "numeric_source_mapping": {
+    "initialization": "same zero arrays, one (-0.2_f64).exp() as f32",
+    "iteration": "same input order; same 24 cells; same scalar expressions and explicit FMA order",
+    "head": "fixed sum / 8 and last; k0..9, j0..47 FMA reduction and one intercept addition",
+    "changes": "count/debit/observations and 96 finite boundary checks; the boundary check can explicitly reject earlier on a nonfinite path",
+    "compiled_word_equivalence": "not assumed; eight-row original/point parity remains unexecuted"
+  },
+  "mutation_scope": {
+    "base_model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "negative_pins": {
+      "head": {
+        "bytes": 10664,
+        "sha256": "6929994db7f8053cb5a9abd579968c3646acf6edf991ae54aa4d6a079e8848e1"
+      },
+      "projection": {
+        "bytes": 10664,
+        "sha256": "e986f7a304a38b757172042d6a727d13170f107df199e388c32a1ef33d230c8b"
+      }
+    },
+    "how_checked": "byte-only copy/field substitution and SHA256; no inference/loader execution"
+  },
+  "physical_scope": {
+    "prices": null,
+    "clock_conversion": null,
+    "decoder_utility": null,
+    "classification_quality": null,
+    "new_policy_training": null,
+    "owner_authority": false,
+    "restore_authority": false
+  },
+  "authors_actions": {
+    "source_reads": true,
+    "immutable_blob_writes": true,
+    "patch_forward_reverse": true,
+    "byte_identity_hashes": true,
+    "H": false,
+    "host": false,
+    "model": false,
+    "Cargo": false,
+    "JS_candidate": false,
+    "git_refs": false
+  }
+}
