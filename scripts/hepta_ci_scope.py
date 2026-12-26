@@ -197,6 +197,18 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             selected.update(FILE_GROUPS[path])
             continue
 
+        if (
+            len(parts) > 2
+            and parts[0] == "codex-rs"
+            and (parts[-1] in {"BUILD", "BUILD.bazel"} or path.endswith(".bzl"))
+        ):
+            # Changing Bazel targets, test execution tags, or repository macros
+            # must run Bazel itself. The Cargo-only scoped lane cannot test
+            # these declarations even when they belong to a Hepta package.
+            full_repo = True
+            selected.update(GROUPS)
+            continue
+
         if path in BAZEL_SENSITIVE_TESTS:
             # Exercise the Bazel product dependency boundary as well as native
             # owner tests; this fixture has a known Cargo/Bazel feature split.
