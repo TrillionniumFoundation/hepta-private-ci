@@ -1,0 +1,400 @@
+--- a/transport_saved_english384.py
++++ b/transport_saved_q52_bridge.py
+@@ -1,4 +1,4 @@
+-"""Read-only saved English384 outputs -> bounded create-only streaming tar/gzip.
++"""Read-only 17 saved Q52 bridge outputs -> bounded create-only streaming tar/gzip.
+ No application import, model, fit, subprocess, deletion or science rerun.
+ Original H closure, application quality and transport success remain distinct.
+ """
+@@ -12,27 +12,66 @@
+ import time
+ import zlib
+ 
+-ROOT = "/dev/shm/ndu-english384-reference-282018167c22-v2"
+-LEAF = "ndu-english384-reference-282018167c22-v2"
++ROOT = "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1"
++LEAF = "ndu-q52-projection-hia-282018167c22-v1"
+ INPUT = ROOT + "/run_v1"
+ OUTPUT_NAME = "retained_transport_v1"
+ OUTPUT = ROOT + "/" + OUTPUT_NAME
+-MANIFEST_NAME = "OUTPUT_MANIFEST.json"
+-SCIENCE_SOURCE = "64cdeb5b5023c6ea96b1583662463299b5a081ca"
+-SCIENCE_H = "1a2b44c649a-d253-34b2d"
+-SCIENCE_DIGEST = "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e"
+-AUX = ("AUTH.reference.json", "MATERIALIZATION_RECEIPT.json")
++MANIFEST_NAME = "MANIFEST.json"
++MANIFEST_PIN = {"bytes": 3700, "sha256": "c47ada5d2eb977cf3aeda0e360e6a0a654c20a017e3812ab8ea40a834f493704"}
++SCIENCE_SOURCE = "f8cb944bfd7ab3d63b00652407281935a36c6422"
++TERMINAL_SOURCE = "44d0868670fc72e60115245077822a18f31d27ef"
++SCIENCE_H = "1a2b45b6229-d253-34ec9"
++SCIENCE_DIGEST = "9876eb30723bd1940e72d43340ef72c32a57037fc66c39f7fc98de6e105318c2"
++RUN_DIRS = ("build_inputs", "commands", "compiled", "execution_artifacts", "tmp")
++MEMBER_NAMES = (
++    "ADAPTER.json",
++    "COMPARISON.json",
++    "RESULT.json",
++    "build_inputs/libq52_four_mass.so",
++    "commands/connect24.argv.json",
++    "commands/connect24.receipt.json",
++    "commands/connect24.stderr.bin",
++    "commands/connect24.stdin.bin",
++    "commands/connect24.stdout.bin",
++    "commands/rustc_q52_connection.argv.json",
++    "commands/rustc_q52_connection.receipt.json",
++    "commands/rustc_q52_connection.stderr.bin",
++    "commands/rustc_q52_connection.stdin.bin",
++    "commands/rustc_q52_connection.stdout.bin",
++    "compiled/q52_connection",
++    "execution_artifacts/q52_connection",
++)
+ PYTHON_PIN = {"bytes": 7477160, "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
+-LIMITS = dict(H_seconds=180, work_seconds=140, final_seconds=170,
+-    memory_bytes=536870912, cpu_percent=100, stdin_bytes=65536,
+-    originals_bytes=268435456, original_files=4096, member_bytes=16777216,
+-    original_manifest_bytes=2097152, auxiliary_each_bytes=65536,
+-    tar_part_bytes=50331648, gzip_part_bytes=51380224, parts=9,
+-    gzip_total_bytes=285212672, read_requested_bytes=2147483648,
+-    read_calls=32768, write_bytes=301989888, write_calls=32768,
+-    opens=16384, stats=100000, listings=32, live_fds=16, fsyncs=64,
+-    gzip_feed_calls=20000, inflate_calls=32768, inflated_bytes=285212672,
+-    map_bytes=8388608, result_bytes=4194304, manifest_bytes=65536)
++LIMITS = dict(H_seconds=120,
++    work_seconds=100,
++    final_seconds=115,
++    memory_bytes=536870912,
++    cpu_percent=100,
++    stdin_bytes=16384,
++    originals_bytes=9976411,
++    original_files=17,
++    member_bytes=8388608,
++    original_manifest_bytes=3700,
++    tar_part_bytes=16777216,
++    gzip_part_bytes=12582912,
++    parts=1,
++    gzip_total_bytes=12582912,
++    read_requested_bytes=134217728,
++    read_calls=4096,
++    write_bytes=16777216,
++    write_calls=4096,
++    opens=512,
++    stats=1024,
++    listings=64,
++    live_fds=16,
++    fsyncs=16,
++    gzip_feed_calls=256,
++    inflate_calls=1024,
++    inflated_bytes=16777216,
++    map_bytes=262144,
++    result_bytes=262144,
++    manifest_bytes=65536)
+ START = time.monotonic()
+ WORK, FINAL = START + LIMITS["work_seconds"], START + LIMITS["final_seconds"]
+ IO = dict(read_calls=0, read_requested_bytes=0, read_returned_bytes=0,
+@@ -42,13 +81,15 @@
+     gzip_close_attempts=0, gzip_close_returns=0,
+     inflate_calls=0, inflated_bytes=0)
+ LIVE, DIRS, CLEANUP, CREATED, ORIGINALS, PARTS = {}, {}, [], {}, [], []
+-STATE = dict(schema="hepta.english384.saved-transport-result.v1",
++STATE = dict(schema="hepta.q52-bridge.saved-transport-result.v1",
+     passed=False, first_error=None, errors=[], stage="bootstrap",
+     original_H=None, original_source_publication=SCIENCE_SOURCE,
++    original_terminal_publication=TERMINAL_SOURCE,
+     original_manifest=None, original_directories_before=None,
+     original_directories_after=None, original_files_unchanged=False,
+     original_quality_reassessed=False, model_calls=0, fit_calls=0,
+-    Owner_calls=0, subprocesses=0, network=0, deletes=0,
++    Owner_calls=0, compiler_calls=0, adapter_calls=0, FFI_calls=0,
++    projection_calls=0, subprocesses=0, network=0, deletes=0,
+     transport_root_created=False, runtime=None, input_stdin=None)
+ CONFIG = None
+ GZIP_TOTAL = 0
+@@ -189,11 +230,13 @@
+     return raw
+ 
+ 
+-def read_file(parent, name, expected, deadline, keep=False, consume=None):
++def read_file(parent, name, expected, deadline, keep=False, consume=None, expected_metadata=None):
+     clock(deadline)
+     before = stated(name, parent)
+     need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+          and before.st_size == expected["bytes"], "exact_single_link_original")
++    if expected_metadata is not None:
++        need(same(stamp(before), expected_metadata), "original_manifest_metadata_before_read")
+     fd, primary, total = None, None, 0
+     digest, crc, pieces = hashlib.sha256(), 0, []
+     try:
+@@ -241,10 +284,12 @@
+     need(STATE["input_stdin"]["sha256"] == sys.argv[1], "exact_request_config_SHA")
+     c = decode(raw)
+     need(type(c) is dict and set(c) == {"schema", "approved", "transport_source_publication",
+-         "original_source_publication", "original_H", "output_manifest", "auxiliary", "limits"}
+-         and c["schema"] == "hepta.english384.saved-transport-authority.v1"
++         "original_source_publication", "original_terminal_publication", "original_H",
++         "output_manifest", "limits"}
++         and c["schema"] == "hepta.q52-bridge.saved-transport-authority.v1"
+          and c["approved"] is True and hexval(c["transport_source_publication"], 40)
+-         and c["original_source_publication"] == SCIENCE_SOURCE and same(c["limits"], LIMITS),
++         and c["original_source_publication"] == SCIENCE_SOURCE
++         and c["original_terminal_publication"] == TERMINAL_SOURCE and same(c["limits"], LIMITS),
+          "fixed_transport_authority")
+     h = c["original_H"]
+     need(type(h) is dict and set(h) == {"host", "id", "request_digest", "exit_code",
+@@ -256,26 +301,41 @@
+            ("complete", "durable", "terminal", "stdout_eof", "stderr_eof", "terminal_reviewed"))
+          and h["cancelled"] is h["timed_out"] is False, "Root_reviewed_original_terminal_H0")
+     expected_pin(c["output_manifest"], LIMITS["original_manifest_bytes"])
+-    need(type(c["auxiliary"]) is dict and set(c["auxiliary"]) == set(AUX),
+-         "two_fixed_original_retention_files")
+-    for value in c["auxiliary"].values():
+-        expected_pin(value, LIMITS["auxiliary_each_bytes"])
++    need(same(c["output_manifest"], MANIFEST_PIN), "fixed_original_manifest_whole_pin")
+     STATE["original_H"] = h
+     return c
+ 
+ 
+-def open_originals():
++def open_root_path():
+     fd = opened("/", os.O_RDONLY | os.O_DIRECTORY)
+     ordinary(fd)
+-    for name in ("dev", "shm", LEAF):
++    for name in ("home", "qian-qi", ".cache", LEAF):
++        before = stated(name, fd)
++        need(stat.S_ISDIR(before.st_mode), "ordinary_fixed_root_component")
+         nxt = opened(name, os.O_RDONLY | os.O_DIRECTORY, fd)
+         ordinary(nxt)
++        need(stamp(os.fstat(nxt)) == stamp(before), "root_component_path_fd_identity")
+         primary = close(fd)
+         fd = nxt
+         if primary is not None:
+             raise primary
++    return fd
++
++
++def open_child(parent, name):
++    need(type(name) is str and "/" not in name and name not in ("", ".", ".."),
++         "one_fixed_directory_component")
++    before = stated(name, parent)
++    need(stat.S_ISDIR(before.st_mode), "ordinary_fixed_child_directory")
++    child = opened(name, os.O_RDONLY | os.O_DIRECTORY, parent)
++    ordinary(child)
++    need(stamp(os.fstat(child)) == stamp(before), "child_directory_path_fd_identity")
++    return child
++
++
++def open_originals():
++    fd = open_root_path()
+     DIRS["root"] = fd
+-    need(stamp(stated(ROOT)) == stamp(os.fstat(fd)), "fixed_root_path_fd")
+     absent(OUTPUT_NAME, fd)
+     old = {}
+     for name in names(fd, 16):
+@@ -284,50 +344,84 @@
+              "ordinary_preserved_root_entry")
+         old[name] = stamp(st)
+     STATE["old_root_members"] = old
+-    for name, key in (("run_v1", "run"), ("transport_v1", "aux")):
+-        child = opened(name, os.O_RDONLY | os.O_DIRECTORY, fd)
+-        DIRS[key] = child
+-        ordinary(child)
+-        need(stamp(stated(name, fd)) == stamp(os.fstat(child)), "original_directory_fd")
++    DIRS["run"] = open_child(fd, "run_v1")
++    for name in RUN_DIRS:
++        DIRS[name] = open_child(DIRS["run"], name)
+ 
+ 
++def expected_directory_names():
++    wanted = {"run": set(RUN_DIRS) | {MANIFEST_NAME}}
++    wanted.update({name: set() for name in RUN_DIRS})
++    for name in MEMBER_NAMES:
++        pieces = name.split("/")
++        if len(pieces) == 1:
++            wanted["run"].add(pieces[0])
++        else:
++            need(len(pieces) == 2 and pieces[0] in RUN_DIRS, "fixed_member_components")
++            wanted[pieces[0]].add(pieces[1])
++    return wanted
++
++
+ def directory_snapshot():
+-    for name, key in (("run_v1", "run"), ("transport_v1", "aux")):
+-        need(stamp(stated(name, DIRS["root"])) == stamp(os.fstat(DIRS[key])),
+-             "original_directory_path_fd")
+-    return dict(run=stamp(os.fstat(DIRS["run"])), auxiliary=stamp(os.fstat(DIRS["aux"])),
+-                run_names=names(DIRS["run"], LIMITS["original_files"]))
++    wanted, out = expected_directory_names(), {}
++    for key in ("run",) + RUN_DIRS:
++        parent = DIRS["root"] if key == "run" else DIRS["run"]
++        name = "run_v1" if key == "run" else key
++        need(stamp(stated(name, parent)) == stamp(os.fstat(DIRS[key])),
++             "original_directory_component_path_fd")
++        current = names(DIRS[key], 16)
++        need(set(current) == wanted[key], "complete_fixed_original_directory_set:" + key)
++        for entry in current:
++            st = stated(entry, DIRS[key])
++            is_dir = key == "run" and entry in RUN_DIRS
++            need(stat.S_ISDIR(st.st_mode) if is_dir else stat.S_ISREG(st.st_mode),
++                 "original_entry_type_without_symlink")
++        out[key] = dict(metadata=stamp(os.fstat(DIRS[key])), names=current)
++    return out
+ 
+ 
++def read_original(row, deadline, consume=None):
++    return read_file(DIRS[row["namespace"]], row["basename"], row["pin"], deadline,
++                     consume=consume, expected_metadata=row["manifest_metadata"])
++
++
+ def validate_manifest():
+-    observed, raw = read_file(DIRS["run"], MANIFEST_NAME, CONFIG["output_manifest"], WORK, True)
++    observed, raw = read_file(DIRS["run"], MANIFEST_NAME, MANIFEST_PIN, WORK, True)
+     mf = decode(raw)
+-    need(type(mf) is dict and set(mf) == {"schema", "members", "incomplete_names",
+-         "unobserved_names", "result_requires_terminal_H0_and_stdout"}
+-         and mf["schema"] == "hepta.english384.reference-outputs.v1"
+-         and mf["incomplete_names"] == [] and mf["unobserved_names"] == []
+-         and mf["result_requires_terminal_H0_and_stdout"] is True
+-         and type(mf["members"]) is dict and "RESULT.json" in mf["members"]
+-         and MANIFEST_NAME not in mf["members"], "complete_original_manifest_schema")
+-    members = dict(mf["members"])
+-    members[MANIFEST_NAME] = CONFIG["output_manifest"]
+-    need(1 <= len(members) <= LIMITS["original_files"], "bounded_manifest_member_count")
+-    for name, p in members.items():
+-        need(type(name) is str and 1 <= len(name) <= 120 and ".." not in name
+-             and set(name) <= set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"),
+-             "original_flat_member_name")
+-        expected_pin(p, LIMITS["member_bytes"])
++    need(type(mf) is dict and set(mf) == {"schema", "members",
++         "H_terminal_and_all_members_required", "result_passed_before_manifest"}
++         and mf["schema"] == "hepta.q52-connect.output-manifest.v1"
++         and mf["H_terminal_and_all_members_required"] is True
++         and mf["result_passed_before_manifest"] is True
++         and type(mf["members"]) is dict and set(mf["members"]) == set(MEMBER_NAMES),
++         "complete_original_bridge_manifest_schema")
++    members = {}
++    for name in MEMBER_NAMES:
++        item = mf["members"][name]
++        need(type(item) is dict and set(item) == {"pin", "metadata"},
++             "original_manifest_member_schema")
++        expected_pin(item["pin"], LIMITS["member_bytes"])
++        meta = item["metadata"]
++        need(type(meta) is list and len(meta) == 9 and
++             all(type(x) is int and x >= 0 for x in meta) and
++             stat.S_ISREG(meta[2]) and meta[5] == 1 and meta[6] == item["pin"]["bytes"],
++             "exact_original_integer_metadata")
++        members[name] = item
++    need(sum(r["pin"]["bytes"] for r in members.values()) == 9972711,
++         "exact_sixteen_original_member_bytes")
++    members[MANIFEST_NAME] = dict(pin=MANIFEST_PIN, metadata=observed["metadata"])
+     before = directory_snapshot()
+-    need(set(before["run_names"]) == set(members), "entire_original_run_matches_manifest")
+     STATE["original_directories_before"] = before
+     STATE["original_manifest"] = observed
+-    records = [(f"run_v1/{name}", "run", name, p) for name, p in members.items()]
+-    records += [(f"transport_v1/{name}", "aux", name, CONFIG["auxiliary"][name]) for name in AUX]
+-    need(len(records) <= LIMITS["original_files"] and
+-         sum(r[3]["bytes"] for r in records) <= LIMITS["originals_bytes"],
+-         "all_retained_originals_in_total_count_and_byte_caps")
+-    for index, (logical, namespace, name, p) in enumerate(sorted(records)):
+-        ORIGINALS.append(dict(logical_name=logical, namespace=namespace, basename=name, pin=p,
++    need(len(members) == LIMITS["original_files"] and
++         sum(r["pin"]["bytes"] for r in members.values()) == LIMITS["originals_bytes"],
++         "exact_seventeen_originals_and_total_bytes")
++    for index, name in enumerate(sorted(members)):
++        pieces = name.split("/")
++        namespace, basename = ("run", pieces[0]) if len(pieces) == 1 else tuple(pieces)
++        item = members[name]
++        ORIGINALS.append(dict(logical_name="run_v1/" + name, namespace=namespace,
++            basename=basename, pin=item["pin"], manifest_metadata=item["metadata"],
+             tar_name=f"members/{index:04d}.bin", before=None, compression_read=None, after=None))
+     need(not CREATED and not STATE["transport_root_created"], "no_writes_before_manifest_admission")
+ 
+@@ -360,7 +454,15 @@
+ 
+ 
+ def preserve_root():
+-    need(stamp(stated(ROOT)) == stamp(os.fstat(DIRS["root"])), "same_root_path_fd")
++    checked, primary = None, None
++    try:
++        checked = open_root_path()
++        need(stamp(os.fstat(checked)) == stamp(os.fstat(DIRS["root"])), "same_fixed_root_path_fd")
++    except BaseException as exc:
++        primary = exc
++    primary = close(checked, primary)
++    if primary is not None:
++        raise primary
+     old = STATE["old_root_members"]
+     wanted = set(old) | ({OUTPUT_NAME} if STATE["transport_root_created"] else set())
+     need(set(names(DIRS["root"], 17)) == wanted, "only_one_new_transport_root_entry")
+@@ -467,8 +569,7 @@
+         for member in members:
+             need(total == member["header_offset"], "fixed_tar_header_offset")
+             feed(make_header(member))
+-            observed = read_file(DIRS[member["namespace"]], member["basename"],
+-                                 member["pin"], WORK, consume=feed)
++            observed = read_original(member, WORK, consume=feed)
+             member["compression_read"] = observed
+             need(same(observed, member["before"]), "compression_reads_same_original")
+             padding = (-member["pin"]["bytes"]) % 512
+@@ -574,12 +675,12 @@
+ def check_originals_after():
+     STATE["stage"] = "originals_after"
+     for row in ORIGINALS:
+-        observed = read_file(DIRS[row["namespace"]], row["basename"], row["pin"], FINAL)
++        observed = read_original(row, FINAL)
+         row["after"] = observed
+         need(same(observed, row["before"]), "original_full_bytes_and_metadata_first_last")
+     STATE["original_directories_after"] = directory_snapshot()
+     need(same(STATE["original_directories_before"], STATE["original_directories_after"]),
+-         "original_run_and_aux_directories_unchanged")
++         "original_run_and_five_nested_directories_unchanged")
+     preserve_root()
+     STATE["original_files_unchanged"] = True
+ 
+@@ -612,8 +713,7 @@
+             nonlocal aggregate_crc
+             aggregate_crc = zlib.crc32(raw, aggregate_crc)
+         for row in ORIGINALS:
+-            row["before"] = read_file(DIRS[row["namespace"]], row["basename"], row["pin"],
+-                                      WORK, consume=concat_crc)
++            row["before"] = read_original(row, WORK, consume=concat_crc)
+         manifest_row = next(r for r in ORIGINALS if r["logical_name"] == "run_v1/"+MANIFEST_NAME)
+         need(same(manifest_row["before"], STATE["original_manifest"]),
+              "original_manifest_repeated_full_identity")
+@@ -647,9 +747,10 @@
+             and STATE["original_files_unchanged"] and PARTS and all(p["complete"] for p in PARTS))
+         if "out" in DIRS:
+             try:
+-                mapping = dict(schema="hepta.english384.saved-transport-map.v1",
++                mapping = dict(schema="hepta.q52-bridge.saved-transport-map.v1",
+                     original_root=ROOT, input_root=INPUT, transport_root=OUTPUT,
+-                    original_source_publication=SCIENCE_SOURCE, original_H=STATE["original_H"],
++                    original_source_publication=SCIENCE_SOURCE,
++                    original_terminal_publication=TERMINAL_SOURCE, original_H=STATE["original_H"],
+                     original_files_unchanged=STATE["original_files_unchanged"],
+                     original_manifest=STATE["original_manifest"],
+                     logical_order=[r["logical_name"] for r in ORIGINALS], members=ORIGINALS,
+@@ -670,7 +771,7 @@
+                 STATE["elapsed_before_terminal"] = time.monotonic()-START
+                 result = put("RESULT.json", STATE, LIMITS["result_bytes"])
+                 manifest = put("TRANSPORT_MANIFEST.json", dict(
+-                    schema="hepta.english384.saved-transport-manifest.v1",
++                    schema="hepta.q52-bridge.saved-transport-manifest.v1",
+                     passed=STATE["passed"], original_H=STATE["original_H"],
+                     members={n:r["pin"] for n,r in CREATED.items() if r["complete"]},
+                     incomplete_names=[n for n,r in CREATED.items() if not r["complete"]],
+@@ -695,7 +796,7 @@
+         passed = bool(STATE["passed"] and STATE["first_error"] is None and not CLEANUP
+             and not LIVE and IO["opens"] == IO["closes"]
+             and result is not None and manifest is not None)
+-        summary = dict(schema="hepta.english384.saved-transport-summary.v1", passed=passed,
++        summary = dict(schema="hepta.q52-bridge.saved-transport-summary.v1", passed=passed,
+             first_error=STATE["first_error"], cleanup_errors=CLEANUP,
+             original_H=STATE["original_H"], original_file_count=len(ORIGINALS),
+             original_total_bytes=STATE.get("original_total_bytes"),
+@@ -704,6 +805,7 @@
+                         tar=p["tar_pin"],tar_crc32=p["tar_crc32"]) for p in PARTS],
+             MAPPING=output_map, RESULT=result, MANIFEST=manifest, IO=dict(IO),
+             elapsed_seconds=time.monotonic()-START, model_calls=0, fit_calls=0,
++            compiler_calls=0, Owner_calls=0, adapter_calls=0, FFI_calls=0, projection_calls=0,
+             original_quality_reassessed=False, deletes=0, automatic_retry=False)
+         print(json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False), flush=True)
+     return 0 if passed else 1

@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.q52-bridge.saved-transport-request-template.v1",
+  "dispatch_allowed": false,
+  "script": {
+    "name": "transport_saved_q52_bridge.py",
+    "bytes": 34026,
+    "sha256": "112b5774ae32ccf5c4b63043d0c841fd4195d5933910afa1701e438fd16a05cf",
+    "blob_sha": "cc18564819134d3a7af79719f128508ebb9793ad",
+    "full_readback": true
+  },
+  "tool": "h.process_start",
+  "fixed_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/dev/null",
+      "-c",
+      "<EXACT_TRANSPORT_SCRIPT_UTF8>",
+      "<SHA256_OF_EXACT_CONFIG_STDIN>"
+    ],
+    "cwd": "/home/qian-qi",
+    "env": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8"
+    },
+    "stdin": "<EXACT_ROOT_APPROVED_CONFIG_UTF8>",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 0,
+    "idempotency_key": "ndu-q52-projection-hia-retained-transport-282018167c22-v1"
+  },
+  "Root_fill_only": [
+    "CONFIG.approved=true",
+    "CONFIG.transport_source_publication=actual reviewed ordinary transport source commit"
+  ],
+  "required_before_dispatch": [
+    "Root reads and publishes this exact source/delta/contract",
+    "Original terminal H0/dual EOF and exact MF pin already bound to 44d0868670fc72e60115245077822a18f31d27ef",
+    "Persist exact approved CONFIG raw/SHA and resolved exact request before one logical dispatch",
+    "Output retained_transport_v1 must be absent; any existing prefix is retained and refused"
+  ],
+  "output_root": "/home/qian-qi/.cache/ndu-q52-projection-hia-282018167c22-v1/retained_transport_v1",
+  "resolved_args_source": "Use the exact UTF-8 script blob above; no shell interpolation or command substitution.",
+  "unknown_policy": "Keep the original operation key and all partial files; no automatic second start or new-key retry. Any reconciliation is Root-managed.",
+  "actual": {
+    "config": null,
+    "request": null,
+    "H": null,
+    "outputs": null
+  }
+}
