@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.at-hia.generator-binding.root-failure-review.v1",
+  "state": "closed_failed_before_model_preparation",
+  "H": {
+    "host": "rog",
+    "id": "1a2b020e2b5-d253-2b40b",
+    "request_digest": "8f6bfe177f1a72efdeb4e8c3b4d8774530ca68df53695c0ad2adccaa164d39dd",
+    "exit_code": 1,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_bytes": 415,
+    "stderr_bytes": 0,
+    "both_EOF": true,
+    "reused": false
+  },
+  "result": {
+    "bytes": 159142,
+    "sha256": "fddbb5aa7ce45e7e1fa9f5b268ea5fb81c615072e2422e6b8489521c53c46b71"
+  },
+  "first_error": "Traceback (most recent call last):\n  File \"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v1/run_at_hia.py\", line 254, in main\n    importlib.import_module(name)\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/lib/python3.14/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1406, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1371, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1342, in _find_and_load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 924, in _load_unlocked\n  File \"<frozen importlib._bootstrap>\", line 816, in module_from_spec\n  File \"<frozen importlib._bootstrap_external>\", line 1053, in create_module\n  File \"<frozen importlib._bootstrap>\", line 491, in _call_with_frames_removed\nImportError: dynamic module does not define module export function (PyInit_at_q52_control)\n",
+  "final_errors": [],
+  "diagnosis": {
+    "module": "at_q52_control",
+    "Python_module": "at_q52_control.py",
+    "native_library": "at_q52_control.so",
+    "observed_import_error": "dynamic module does not define module export function (PyInit_at_q52_control)",
+    "entry_import_line": 254,
+    "native_library_is_C_ABI_not_Python_extension": true,
+    "planned_fix": "Deploy unchanged ELF as libat_q52_control.so and update its two current references in a fresh v2 source/output namespace.",
+    "original_ELF_bytes": 13720,
+    "original_ELF_sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5"
+  },
+  "actual": {
+    "source_payloads": 42,
+    "source_pins_first_last_equal": true,
+    "scientific_inputs": 15,
+    "input_pins_first_last_equal": true,
+    "runtime_preflight_complete": true,
+    "model_preparation_started": false,
+    "study_started": false,
+    "reward_started": false,
+    "AtHiaBinding_constructed": false,
+    "planned_HIA_export_calls": 0,
+    "qualification_pass_claim": false,
+    "model_gain_claim": false,
+    "physical_speed_claim": false,
+    "wall_before_stdout_seconds": 4.900812403066084,
+    "named_read_calls": 120,
+    "named_read_bytes": 30793028,
+    "whole_output_bytes": 159255
+  },
+  "transport": {
+    "first_direct_status_request_timed_out": true,
+    "original_status_recovered_by_one_readonly_background_operation": true,
+    "no_job_restart": true,
+    "no_original_outputs_overwritten": true
+  }
+}
