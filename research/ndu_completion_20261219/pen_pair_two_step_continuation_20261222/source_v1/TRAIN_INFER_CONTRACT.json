@@ -1,0 +1,317 @@
+{
+  "schema": "hepta.pen-two-step-continuation-contract.v1",
+  "status": "SOURCE_ONLY",
+  "original_experiments_unchanged": true,
+  "exclusions": [
+    "No H/host/model/import/candidate execution",
+    "No ref writes",
+    "No replay of old diagnostics",
+    "No change to stop-readout, lambda=1, alpha=1/8, 16 old fallback rules or original split",
+    "No physical-price or full-modality/global-neural-optimality claim"
+  ],
+  "task_epoch": {
+    "current_generator": "fixed original PEN model; exact source/model pins required before future execution",
+    "current_decoder": "Future input: accepted frozen stop-conditioned HEADS.bin, unchanged after decoder training",
+    "decoder_actual": null,
+    "terminal_reward": "quality-only r=1-(left_error+right_error)/2 after two valid paid outputs",
+    "eta": "5",
+    "fixed_terminal_or_driver_identity": null,
+    "failure_terminal": null,
+    "deadline_terminal": null,
+    "physical_prices": null,
+    "random_completion_joint_law": null,
+    "critic_is_estimator_of_fixed_target_not_utility_parameter": true,
+    "changed_generator_decoder_driver_or_terminal_requires_new_epoch": true
+  },
+  "source_scope": {
+    "graph": [
+      "44 --L(two real Refines on left)--> 64",
+      "44 --R(two real Refines on right)--> 46",
+      "64 --L--> 84",
+      "64 --R--> 66_LR",
+      "46 --L--> 66_RL",
+      "46 --R--> 48",
+      "84/66_LR/66_RL/48 --paid Emit left and right--> terminal"
+    ],
+    "no_early_emit_in_this_followup": true,
+    "unreachable_fallback_at64": "48",
+    "no_resurrection_of_teacher_Emitted_state": true,
+    "original_session_is_only_mutator": true,
+    "branch_table_program_cost_included_in_pasting_condition": true
+  },
+  "state": {
+    "physical_computation": [
+      "input16[2]",
+      "generator identity",
+      "two point cursors",
+      "each voltage/filtered/sum/last[24] raw F32 words",
+      "each decay/model_delta/spikes",
+      "Ready/Emitted/Failed and active_cell/attempted_logits",
+      "paid_mask and paid outputs",
+      "admitted history including LR versus RL",
+      "15-dimensional limit/used/remaining/held and failure prefix"
+    ],
+    "program": [
+      "encoder context if present",
+      "fixed critic/decoder/source identities",
+      "controller memory",
+      "per-operation feature/critic/selector/precompute costs",
+      "time/completion observation and deadline",
+      "conditional risk commitments"
+    ],
+    "conditional_model": [
+      "physical-reference posterior Pi_h over initial I, unknown labels and other latent variables",
+      "same action joint kernel for observations, utility, resources, delay and success/failure",
+      "zero-probability observation branch never divided",
+      "If a hidden cumulative multiplicative payoff is added, retain joint posterior or physical pi plus risk-weighted sigma, with the exact stated conditional-kernel independence"
+    ],
+    "online_forbidden": [
+      "labels",
+      "offline per-row best terminal action",
+      "unpaid new-head logits",
+      "uncomputed suffix state",
+      "hidden sample identifier as a newly added feature"
+    ],
+    "full_x_initially_known": true,
+    "adaptation_alone_not_computational_budget_enforcement": true,
+    "limited_program_fields_must_be_enforced_and_costed": true,
+    "PEN_internal_diffusion": "sigma=0 for current deterministic computation",
+    "compressed_encoder_state_sufficiency": null
+  },
+  "joint_errors": {
+    "cell_order": [
+      "00",
+      "10",
+      "01",
+      "11"
+    ],
+    "cell_probabilities_nonnegative_sum_one": true,
+    "exact_quality_atoms": [
+      "exp(-5)",
+      "exp(-5/2)",
+      "exp(-5/2)",
+      "1"
+    ],
+    "t": "exp(-5/2)",
+    "formula": "M=t^2+t*(1-t)*(qL+qR)+(1-t)^2*p11",
+    "p11_range": "max(0,qL+qR-1) <= p11 <= min(qL,qR)",
+    "saved_float_atom_formula": "M=c2+(c1-c2)*(qL+qR)+(1-2*c1+c2)*p11",
+    "do_not_assume_float_c2_equals_c1_squared": true,
+    "current_9_independently_clipped_predictions_are_not_joint_law": true,
+    "failures_with_no_valid_output_require_explicit_terminal_atom_or_mapping": true,
+    "target_change_not_applied_to_current_9_score_experiment": true
+  },
+  "continuation": {
+    "freeze_suffix_policy_before_root_targets": true,
+    "four_cell_bootstrap": "p44,a(e)=sum_observation P_rho(observation|44,a)*p_observation,pi1(observation)(e)",
+    "label_use": "Offline target/scoring only; same public observation selects one common action",
+    "fixed_eta_terminal": "M_h=E[M_child|G_h] for the same fixed terminal quality target",
+    "general_recursive": "Requires full stopped-segment filtration and fixed driver/terminal; endpoint or 4-cell table alone does not identify it",
+    "delay_cost_output_are_joint_not_independent": true,
+    "continuation_critic_is_not_renamed_terminal_menu_critic": true,
+    "increment_condition": "E[exp(-5*d)*M_child|G_h] requires next-information measurable d or proved conditional independence/sufficient risk state; otherwise retain the joint payoff, not a product of conditional averages",
+    "hidden_multiplier_update": "ell_o=sum_z pi(z) K(o|z); sigma'(z')=sum_z sigma(z) integral exp(-5*d) K(z',o,dd|z)/ell_o, only when kernel is conditionally independent of earlier D given Z"
+  },
+  "resource_contract": {
+    "original_account_order_source": "HcsnPenPointWorkV1, unchanged original 15-dimensional order",
+    "BEGIN": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "POINT": [
+      2,
+      0,
+      24,
+      48,
+      48,
+      24,
+      24,
+      24,
+      24,
+      0,
+      0,
+      24,
+      24,
+      1,
+      96
+    ],
+    "EMIT": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      480,
+      24,
+      0,
+      0,
+      0,
+      0
+    ],
+    "full_upper": "2 BEGIN + 12 POINT + 2 EMIT",
+    "at64_or46_reserve": "2 POINT + 2 EMIT before further work; actual smaller costs retained without resetting spent",
+    "paid_old_F32_emit_retained": true,
+    "new_F64_D_head_cost_is_additional": true,
+    "features": "F32-rounded sum/8 concatenated with last; then frozen F64 normalization and specified multiply/add order",
+    "reference_control_account": [
+      "feature_words",
+      "normalization_operations",
+      "multiply_add_operations",
+      "scalar_decisions"
+    ],
+    "reference_control_values_are_declared_toy_bounds_not_measured_pipeline_cost": true,
+    "failure_prefix_spend_not_refunded_to_zero": true,
+    "unknown_costs": null
+  },
+  "same_root_mu": {
+    "reference": "rho_i=1/n; rho is the same underlying task law at all nodes",
+    "epsilon": "1/512",
+    "vertices": "w_i^nu=511/(512*n)+1[nu=i]/512",
+    "initial_weights_never_reselected_at_child": true,
+    "resource_marks": [
+      "(w_I^nu/rho_I)*exp(-5*r)",
+      "(w_I^nu/rho_I)*left_error",
+      "(w_I^nu/rho_I)*right_error"
+    ],
+    "terminal_marks_are_evaluation_not_policy_features": true,
+    "root_bounds": "corresponding old fixed-baseline expectations; moment strict margin declared separately",
+    "child_budget_constraint": "sum_observation p_rho(observation|h,a)*b_child <= b_h coordinatewise",
+    "all_hidden_atoms_in_one_public_observation_share_policy_and_budget": true,
+    "pathwise_model_resources": "Checked separately on every positive branch with physical probabilities, not NDU-tilted weights",
+    "optional_physical_cost_mark": "Only if actual cumulative cost and prices are bound; unknown does not produce a zero coordinate",
+    "scalar_DP": "One fixed scalar NDU objective plus this augmented resource vector, assuming a finite admissible pasting-closed directory",
+    "robust_terminal_objective": "min_policy max_nu E_rho[Z_nu,0], preserve common policy; use common epigraph t or joint attainable vector frontier",
+    "general_recursive_mu_vertices_suffice": false,
+    "general_recursive_finite_prior_interface": "Keep common-policy attainable vectors and apply root criterion only after backward set recursion",
+    "conditionwise_independent_worst_mu_is_a_different_problem": true
+  },
+  "comparison_conditions": {
+    "fixed_program_generator_decoder_utility_model_epoch": true,
+    "common_invariant_convex_value_box_required": true,
+    "same_budget_clock_and_pasting_closed_feasible_menu_required": true,
+    "scalar_comparison": "0 <= m_j <= derivative_j F <= M_j for all relevant line segments/generalized pieces",
+    "critic_error": "E_s=|u_s-Fhat_pi(u_child)|+delta_pi+sum_j M_pi,j E_j",
+    "improvement_constant": "a_s=Fhat_sigma(u_child)-u_s-delta_sigma-E_s-sum_j M_sigma,j E_j",
+    "improvement_lower": "L_s=a_s+sum_j(m_sigma,j*max(L_j,0)+M_sigma,j*min(L_j,0))",
+    "terminal_error_is_zero_only_if_proved_equal": true,
+    "actor_argmax_error_distinct_from_alpha": "epsilon_act is the same feasible-menu backup max gap; alpha remains original 1/8 elsewhere",
+    "resource_error_gate": "Ehat[b_child]+zeta <= b_current; unknown zeta cannot be zero",
+    "all_box_transition_error_not_inferred_from_fit_loss": true,
+    "random_duration_errors": "Use same positive transport Gamma for child and integral perturbation; mutually exclusive success/failure boundaries",
+    "general_whole_network_optimality": false
+  },
+  "independent_future_algorithm": {
+    "execution_authorized": false,
+    "actual": null,
+    "decoder_partition": "A=first 256 original fit pairs; 512 digits; original stop heads permanently frozen",
+    "controller_partition": "B=last 256 original fit pairs; no calibration/test fitting",
+    "stages": [
+      {
+        "stage": 1,
+        "fit": "64 state [stop6-left,stop4-right] and 46 state [stop4-left,stop6-right]",
+        "matrices": "two fixed 256x192 to 8-output ridges; four cells per two legal actions",
+        "lambda": "1",
+        "intercept_penalty": "0",
+        "target": "one-hot terminal error cell using same frozen D"
+      },
+      {
+        "stage": 2,
+        "freeze": "both suffix critics and the exact proposer before root targets",
+        "simplex": "coordinate-order nonnegative clamp then normalization; all-zero uniform; finite/rounding profile must be fixed before execution",
+        "proposer": "default R; among charged/reachable/time-admitted actions whose predicted left and right errors do not exceed default predictions, take smallest predicted moment, L first on tie",
+        "risk_claim": "heuristic candidate only; no confidence or conditional resource guarantee"
+      },
+      {
+        "stage": 3,
+        "fit": "44 common-state fixed 256x192 to 8-output ridge; lambda1, intercept unpenalized",
+        "target": "execute both already frozen suffix proposers on their own observations, then use labels to score only their selected terminal result",
+        "forbidden": "per-row label-optimal suffix targets"
+      },
+      {
+        "stage": 4,
+        "online": "44 critic once, two real Refines, selected 64/46 critic once, two real Refines, two paid original Emits and two new D heads",
+        "no_unselected_future_forward": true
+      },
+      {
+        "stage": 5,
+        "control": "one new frozen program; cal128 same-mu strict moment and both-output gates against original old-head static48 baseline",
+        "cal_reject": "baseline fallback and no test reads",
+        "test256": "exposed diagnostic only after one frozen cal-accepted program"
+      }
+    ],
+    "same_B_target_model_selection_optimism_explicit": true,
+    "final_decoder_refit_on_all_fit": false,
+    "new_stage_fit_science_not_implemented_by_reference_kernel": true,
+    "planned_mechanism": {
+      "selected_pairs": [
+        256,
+        257
+      ],
+      "choice_reason": "first two B fit pairs by index only, before label/performance consultation",
+      "route_references_per_pair": 4,
+      "online_selected_runs_per_pair": 1,
+      "portfolios": 10,
+      "child_begins": 20,
+      "point_refines": 120,
+      "paid_original_emits": 20,
+      "new_D_heads": 20,
+      "online_critic_calls": 4,
+      "paid_reference_work_separate_from_online": true,
+      "actual_head_source_runtime_teacher_and_execution_pins": null
+    }
+  },
+  "final_empirical_acceptance": {
+    "n": [
+      "128 calibration",
+      "256 exposed diagnostic"
+    ],
+    "same_mu_support": "(511*sum_i d_i+n*d_nu)/(512*n)",
+    "strict_joint_upper": "U=max_nu upper(delta M_nu) < 0",
+    "each_output_error_upper": "max_nu delta q_output_nu <= 0",
+    "shared_exp_intervals_with_signed_argument_coefficients": true,
+    "worst_same_mu_CE_lower": "-U/5 if quality-only r in {0,1/2,1} and both moments valid with M_old<=1",
+    "net_fee_case": "Requires B>=M_old, then -U/(5*B); B unknown means no such certification",
+    "uniform_root_CE_not_relabelled_worst_case": true,
+    "additional_physical_acceptance": null
+  },
+  "mathematical_diagnostics": {
+    "source_only": true,
+    "new_cases": 5,
+    "assertions": 25,
+    "API_calls": 18,
+    "complete_API": 12,
+    "expected_rejections": 6,
+    "rational_witness_t": "1/2, not exp(-5/2)",
+    "root_nonrectangular_example": {
+      "samples": 4,
+      "loss": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "root_worst": "513/1024",
+      "independent_conditionals": "515/1026",
+      "excess": "511/525312"
+    },
+    "actual_result": null,
+    "old_qualifications_replayed": 0
+  }
+}

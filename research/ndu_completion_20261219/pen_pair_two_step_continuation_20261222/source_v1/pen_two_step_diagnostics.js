@@ -97,3 +97,26 @@ function runPenTwoStepDiagnosticsV1() {
       vertices.push({weights:w,root,aa,bb});
     }
     check(c,"F5_01",vertices.every(v=>R.cmp(R.sum(v.weights),R.one)===0),
+      vertices.map(v=>v.weights.map(R.text)));
+    check(c,"F5_02",R.text(rootSup)==="513/1024",R.text(rootSup));
+    check(c,"F5_03",R.text(aSup)==="515/1026"&&R.text(bSup)==="515/1026",
+      [R.text(aSup),R.text(bSup)]);
+    const excess=R.sub(aSup,rootSup);
+    check(c,"F5_04",R.text(excess)==="511/525312",R.text(excess));
+    check(c,"F5_05",!vertices.some(v=>R.cmp(v.aa,aSup)===0&&R.cmp(v.bb,bSup)===0),
+      vertices.map(v=>({A:R.text(v.aa),B:R.text(v.bb)})));c.passed=true;
+
+    if(result.cases.length!==5||result.checks!==25||result.api.length!==18
+      ||K.work.calls!==18||K.work.returned!==12||K.work.rejected!==6
+      ||K.work.cell_rows!==16||K.work.observation_rows!==7||K.work.joint_atoms!==8
+      ||K.work.model_vector_words!==75||K.work.control_vector_words!==32)
+      R.fail("fixed_structural_counts");
+    result.reference_work={...K.work};result.arithmetic_work={...R.work};
+    result.caps={reference:{...K.limits},arithmetic:{...R.caps},integer_bits:4096};
+    result.complete=true;
+  }catch(e){
+    result.complete=false;result.first_error=String(e.code||e.message);
+    result.reference_work={...K.work};result.arithmetic_work={...R.work};
+  }
+  return result;
+}

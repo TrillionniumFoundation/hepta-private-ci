@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.pen-two-step-joint-diagnostics-plan.v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "executor": "Root functions V8 only after source review; no H/host/model/IO calls inside the candidate",
+  "input_sources_in_order": [
+    {
+      "name": "ndu_exact_arithmetic.js",
+      "blob_sha": "8a735bd822d2e6f08fecffc31048d6222daf7d9f",
+      "bytes": 5263,
+      "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
+      "lines": 102
+    },
+    {
+      "name": "pen_two_step_joint_reference.js",
+      "blob_sha": "726f22fcabf8ddee07e4b53003948584c40b6bf0",
+      "bytes": 5935,
+      "sha256": "8256c90ebce7ab033a2a88f2242d555b82808470e0b92b940d187d9736f5f9b3",
+      "lines": 117
+    },
+    {
+      "name": "pen_two_step_diagnostics.js",
+      "blob_sha": "409d5df268c3c5864ff65fa5fe166f5bf2d1e874",
+      "bytes": 6915,
+      "sha256": "8178814ef14123929081e1d6bcad79d52ea2eea6299a35e532ae3f5fd200a23c",
+      "lines": 122
+    }
+  ],
+  "entry": "runPenTwoStepDiagnosticsV1()",
+  "construction": "Concatenate the three verified complete UTF-8 source texts in listed order and invoke the entry exactly once. The parent arithmetic text is unmodified.",
+  "test_inputs": "All fixed rational inputs are literal data in the frozen diagnostics source; no external inputs, actual PEN bytes, labels or generated random numbers are read.",
+  "no_retries_no_parameter_changes": true,
+  "expected": {
+    "complete": true,
+    "first_error": null,
+    "cases": 5,
+    "checks": 25,
+    "api_rows": 18,
+    "api_returned": 12,
+    "api_rejected": 6,
+    "reference_work": {
+      "calls": 18,
+      "cell_rows": 16,
+      "observation_rows": 7,
+      "joint_atoms": 8,
+      "model_vector_words": 75,
+      "control_vector_words": 32,
+      "returned": 12,
+      "rejected": 6
+    },
+    "arithmetic_structural": {
+      "actions": 18,
+      "atoms": 31,
+      "states": 0,
+      "policies": 0,
+      "neural_units": 0,
+      "q32_products": 0
+    },
+    "expected_rejections": [
+      "incompatible_joint_triple",
+      "unreachable_suffix",
+      "post_emit_not_ready",
+      "model_reserve",
+      "clock_reserve",
+      "program_reserve"
+    ],
+    "check_ids": [
+      "F1_01",
+      "F1_02",
+      "F1_03",
+      "F1_04",
+      "F2_01",
+      "F2_02",
+      "F2_03",
+      "F2_04",
+      "F2_05",
+      "F3_01",
+      "F3_02",
+      "F3_03",
+      "F3_04",
+      "F4_01",
+      "F4_02",
+      "F4_03",
+      "F4_04",
+      "F4_05",
+      "F4_06",
+      "F4_07",
+      "F5_01",
+      "F5_02",
+      "F5_03",
+      "F5_04",
+      "F5_05"
+    ],
+    "exact_witnesses": {
+      "coherent_cells": [
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ],
+      "equal_marginals_different_moment": "1/8",
+      "reveal_moment": "1/4",
+      "no_reveal_moment": "5/8",
+      "information_gap": "3/8",
+      "correlated_multiplier_moment": "9/8",
+      "independent_multiplier_moment": "15/16",
+      "opposite_multiplier_moment": "3/4",
+      "root_nonrectangular": "513/1024",
+      "separate_conditionals": "515/1026",
+      "excess": "511/525312"
+    }
+  },
+  "caps": {
+    "arithmetic": {
+      "integer_ops": 120000,
+      "gcd_steps": 60000,
+      "rational_ops": 12000,
+      "comparisons": 12000,
+      "input_rationals": 2048,
+      "states": 64,
+      "actions": 128,
+      "atoms": 256,
+      "neural_units": 0,
+      "q32_products": 0,
+      "policies": 16
+    },
+    "integers": {
+      "intermediate_bits": 4096,
+      "input_bits": 256,
+      "input_string_characters": 96
+    },
+    "reference": {
+      "calls": 24,
+      "cell_rows": 64,
+      "observation_rows": 16,
+      "joint_atoms": 16,
+      "model_vector_words": 120,
+      "control_vector_words": 64
+    },
+    "arrays": {
+      "four_cell": 4,
