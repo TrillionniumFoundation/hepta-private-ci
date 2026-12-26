@@ -1,0 +1,4511 @@
+{
+  "schema": "hcsn.persistent_peer_review.v2_checks.v1",
+  "original_em_equivalence": [
+    {
+      "parameter_max_error": 0.0,
+      "full_original_audit_equal": true,
+      "expected_q_calls": 12,
+      "recorded_q_calls": 12
+    },
+    {
+      "parameter_max_error": 0.0,
+      "full_original_audit_equal": true,
+      "expected_q_calls": 12,
+      "recorded_q_calls": 12
+    },
+    {
+      "parameter_max_error": 0.0,
+      "full_original_audit_equal": true,
+      "expected_q_calls": 12,
+      "recorded_q_calls": 12
+    }
+  ],
+  "successful_real_models": {
+    "analytic": {
+      "method": "analytic",
+      "training_status": "optimizer_returned",
+      "training_error": null,
+      "optimizer_success": false,
+      "selection": "last optimizer or accepted GEM output",
+      "excluded_cost": "construction of supplied training and validation models",
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "outer_iterations": 3,
+      "weights": [
+        0.7,
+        0.10276420413977577,
+        -0.4187997643564685
+      ],
+      "step_history": [],
+      "training_seconds": 0.027978625999821816,
+      "training_cpu_seconds": 0.027980405000000097,
+      "training_wall_cap_overrun": false,
+      "training_accounting": {
+        "counts": {
+          "training/sensitivity": {
+            "attempted": 4,
+            "computed": 4,
+            "completed": 4,
+            "failed": 0,
+            "wall_seconds": 0.02726130200062471,
+            "cpu_seconds": 0.027269190999999804
+          }
+        },
+        "full_pass_attempts": 4,
+        "full_pass_completed": 4,
+        "elapsed_seconds": 0.028039955999702215,
+        "cpu_seconds": 0.028039893000000315,
+        "best_completed_weights": [
+          0.7,
+          0.10276420413977577,
+          -0.4187997643564685
+        ],
+        "best_completed_objective": 0.5112290418121254,
+        "call_history": [
+          {
+            "attempt": 1,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "objective": 1.1131502304207896,
+            "wall_seconds": 0.008669820000250184,
+            "cpu_seconds": 0.008672601999999863,
+            "elapsed_seconds": 0.008874290999301593
+          },
+          {
+            "attempt": 2,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.12000596257464126,
+              -0.25830569862457065
+            ],
+            "objective": 0.5150840122510347,
+            "wall_seconds": 0.006437947999984317,
+            "cpu_seconds": 0.006440153999999865,
+            "elapsed_seconds": 0.015452163999725599
+          },
+          {
+            "attempt": 3,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.11764093822325004,
+              -0.30813155128454867
+            ],
+            "objective": 0.5130756303269967,
+            "wall_seconds": 0.0059965589998682844,
+            "cpu_seconds": 0.005998029000000127,
+            "elapsed_seconds": 0.021543030999964685
+          },
+          {
+            "attempt": 4,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977577,
+              -0.4187997643564685
+            ],
+            "objective": 0.5112290418121254,
+            "wall_seconds": 0.006156975000521925,
+            "cpu_seconds": 0.00615840599999995,
+            "elapsed_seconds": 0.027793452999503643
+          }
+        ],
+        "budget_events": []
+      },
+      "status": "optimizer_returned",
+      "validation_status": "completed",
+      "validation_error": null,
+      "training_objective": 0.5112290418121254,
+      "observed_projected_gradient": 0.0003215716748680153,
+      "held_out_nll": 0.4667133158620316,
+      "held_out_brier": 0.14374982328635924,
+      "held_out_accuracy": 0.8333333333333334,
+      "validation_seconds": 0.008402806999583845,
+      "validation_cpu_seconds": 0.008403714000000395,
+      "all_accounting": {
+        "counts": {
+          "training/sensitivity": {
+            "attempted": 4,
+            "computed": 4,
+            "completed": 4,
+            "failed": 0,
+            "wall_seconds": 0.02726130200062471,
+            "cpu_seconds": 0.027269190999999804
+          },
+          "validation/sensitivity": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.0061009409992038854,
+            "cpu_seconds": 0.006103475000000191
+          },
+          "validation/evidence": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.002142229999662959,
+            "cpu_seconds": 0.0021431260000004393
+          }
+        },
+        "full_pass_attempts": 4,
+        "full_pass_completed": 4,
+        "elapsed_seconds": 0.036472666999543435,
+        "cpu_seconds": 0.036472689,
+        "best_completed_weights": [
+          0.7,
+          0.10276420413977577,
+          -0.4187997643564685
+        ],
+        "best_completed_objective": 0.5112290418121254,
+        "call_history": [
+          {
+            "attempt": 1,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "objective": 1.1131502304207896,
+            "wall_seconds": 0.008669820000250184,
+            "cpu_seconds": 0.008672601999999863,
+            "elapsed_seconds": 0.008874290999301593
+          },
+          {
+            "attempt": 2,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.12000596257464126,
+              -0.25830569862457065
+            ],
+            "objective": 0.5150840122510347,
+            "wall_seconds": 0.006437947999984317,
+            "cpu_seconds": 0.006440153999999865,
+            "elapsed_seconds": 0.015452163999725599
+          },
+          {
+            "attempt": 3,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.11764093822325004,
+              -0.30813155128454867
+            ],
+            "objective": 0.5130756303269967,
+            "wall_seconds": 0.0059965589998682844,
+            "cpu_seconds": 0.005998029000000127,
+            "elapsed_seconds": 0.021543030999964685
+          },
+          {
+            "attempt": 4,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977577,
+              -0.4187997643564685
+            ],
+            "objective": 0.5112290418121254,
+            "wall_seconds": 0.006156975000521925,
+            "cpu_seconds": 0.00615840599999995,
+            "elapsed_seconds": 0.027793452999503643
+          },
+          {
+            "attempt": 5,
+            "phase": "validation",
+            "kind": "sensitivity",
+            "role": "final_training_check",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977577,
+              -0.4187997643564685
+            ],
+            "objective": 0.5112290418121254,
+            "wall_seconds": 0.0061009409992038854,
+            "cpu_seconds": 0.006103475000000191,
+            "elapsed_seconds": 0.03416176799964887
+          },
+          {
+            "attempt": 6,
+            "phase": "validation",
+            "kind": "evidence",
+            "role": "held_out_score",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977577,
+              -0.4187997643564685
+            ],
+            "wall_seconds": 0.002142229999662959,
+            "cpu_seconds": 0.0021431260000004393,
+            "elapsed_seconds": 0.036312010000074224
+          }
+        ],
+        "budget_events": []
+      }
+    },
+    "torch_ad": {
+      "method": "torch_ad",
+      "training_status": "optimizer_returned",
+      "training_error": null,
+      "optimizer_success": false,
+      "selection": "last optimizer or accepted GEM output",
+      "excluded_cost": "construction of supplied training and validation models",
+      "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "outer_iterations": 3,
+      "weights": [
+        0.7,
+        0.10276420413977742,
+        -0.41879976435646804
+      ],
+      "step_history": [],
+      "training_seconds": 0.16334463099974528,
+      "training_cpu_seconds": 0.1556948079999998,
+      "training_wall_cap_overrun": false,
+      "training_accounting": {
+        "counts": {
+          "training/setup": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.004006993000075454,
+            "cpu_seconds": 0.003784828000000129
+          },
+          "training/sensitivity": {
+            "attempted": 4,
+            "computed": 4,
+            "completed": 4,
+            "failed": 0,
+            "wall_seconds": 0.15774828999929014,
+            "cpu_seconds": 0.15033760900000015
+          }
+        },
+        "full_pass_attempts": 4,
+        "full_pass_completed": 4,
+        "elapsed_seconds": 0.1633644000003187,
+        "cpu_seconds": 0.15571287499999986,
+        "best_completed_weights": [
+          0.7,
+          0.10276420413977742,
+          -0.41879976435646804
+        ],
+        "best_completed_objective": 0.5112290418121255,
+        "call_history": [
+          {
+            "attempt": 1,
+            "phase": "training",
+            "kind": "setup",
+            "role": "torch_objects",
+            "status": "completed",
+            "computation_returned": true,
+            "wall_seconds": 0.004006993000075454,
+            "cpu_seconds": 0.003784828000000129,
+            "elapsed_seconds": 0.004025569999612344
+          },
+          {
+            "attempt": 2,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "objective": 1.1131502304207896,
+            "wall_seconds": 0.06139545400037605,
+            "cpu_seconds": 0.05397119100000003,
+            "elapsed_seconds": 0.06578918600007455
+          },
+          {
+            "attempt": 3,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.12000596257464097,
+              -0.2583056986245704
+            ],
+            "objective": 0.5150840122510343,
+            "wall_seconds": 0.03607662399917899,
+            "cpu_seconds": 0.036081260000000004,
+            "elapsed_seconds": 0.10239493799963384
+          },
+          {
+            "attempt": 4,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.11764093822325003,
+              -0.3081315512845488
+            ],
+            "objective": 0.5130756303269977,
+            "wall_seconds": 0.03530015199976333,
+            "cpu_seconds": 0.03530667199999993,
+            "elapsed_seconds": 0.13792567000018607
+          },
+          {
+            "attempt": 5,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977742,
+              -0.41879976435646804
+            ],
+            "objective": 0.5112290418121255,
+            "wall_seconds": 0.024976059999971767,
+            "cpu_seconds": 0.02497848600000019,
+            "elapsed_seconds": 0.1631559229999766
+          }
+        ],
+        "budget_events": []
+      },
+      "status": "optimizer_returned",
+      "validation_status": "completed",
+      "validation_error": null,
+      "training_objective": 0.5112290418121249,
+      "observed_projected_gradient": 0.00032157167486823734,
+      "held_out_nll": 0.4667133158620316,
+      "held_out_brier": 0.14374982328635924,
+      "held_out_accuracy": 0.8333333333333334,
+      "validation_seconds": 0.009373875000164844,
+      "validation_cpu_seconds": 0.009374883,
+      "all_accounting": {
+        "counts": {
+          "training/setup": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.004006993000075454,
+            "cpu_seconds": 0.003784828000000129
+          },
+          "training/sensitivity": {
+            "attempted": 4,
+            "computed": 4,
+            "completed": 4,
+            "failed": 0,
+            "wall_seconds": 0.15774828999929014,
+            "cpu_seconds": 0.15033760900000015
+          },
+          "validation/sensitivity": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.006597831999897608,
+            "cpu_seconds": 0.006600181000000038
+          },
+          "validation/evidence": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.0025811659997998504,
+            "cpu_seconds": 0.0025826970000002447
+          }
+        },
+        "full_pass_attempts": 4,
+        "full_pass_completed": 4,
+        "elapsed_seconds": 0.17277941500015004,
+        "cpu_seconds": 0.16512803799999975,
+        "best_completed_weights": [
+          0.7,
+          0.10276420413977742,
+          -0.41879976435646804
+        ],
+        "best_completed_objective": 0.5112290418121255,
+        "call_history": [
+          {
+            "attempt": 1,
+            "phase": "training",
+            "kind": "setup",
+            "role": "torch_objects",
+            "status": "completed",
+            "computation_returned": true,
+            "wall_seconds": 0.004006993000075454,
+            "cpu_seconds": 0.003784828000000129,
+            "elapsed_seconds": 0.004025569999612344
+          },
+          {
+            "attempt": 2,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "objective": 1.1131502304207896,
+            "wall_seconds": 0.06139545400037605,
+            "cpu_seconds": 0.05397119100000003,
+            "elapsed_seconds": 0.06578918600007455
+          },
+          {
+            "attempt": 3,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.12000596257464097,
+              -0.2583056986245704
+            ],
+            "objective": 0.5150840122510343,
+            "wall_seconds": 0.03607662399917899,
+            "cpu_seconds": 0.036081260000000004,
+            "elapsed_seconds": 0.10239493799963384
+          },
+          {
+            "attempt": 4,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.11764093822325003,
+              -0.3081315512845488
+            ],
+            "objective": 0.5130756303269977,
+            "wall_seconds": 0.03530015199976333,
+            "cpu_seconds": 0.03530667199999993,
+            "elapsed_seconds": 0.13792567000018607
+          },
+          {
+            "attempt": 5,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "direct_optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977742,
+              -0.41879976435646804
+            ],
+            "objective": 0.5112290418121255,
+            "wall_seconds": 0.024976059999971767,
+            "cpu_seconds": 0.02497848600000019,
+            "elapsed_seconds": 0.1631559229999766
+          },
+          {
+            "attempt": 6,
+            "phase": "validation",
+            "kind": "sensitivity",
+            "role": "final_training_check",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977742,
+              -0.41879976435646804
+            ],
+            "objective": 0.5112290418121249,
+            "wall_seconds": 0.006597831999897608,
+            "cpu_seconds": 0.006600181000000038,
+            "elapsed_seconds": 0.16999097499956406
+          },
+          {
+            "attempt": 7,
+            "phase": "validation",
+            "kind": "evidence",
+            "role": "held_out_score",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.10276420413977742,
+              -0.41879976435646804
+            ],
+            "wall_seconds": 0.0025811659997998504,
+            "cpu_seconds": 0.0025826970000002447,
+            "elapsed_seconds": 0.17258314700029587
+          }
+        ],
+        "budget_events": []
+      }
+    },
+    "marked_em": {
+      "method": "marked_em",
+      "training_status": "outer_iteration_budget",
+      "training_error": null,
+      "optimizer_success": false,
+      "selection": "last optimizer or accepted GEM output",
+      "excluded_cost": "construction of supplied training and validation models",
+      "weights": [
+        0.39134864294549376,
+        -0.0014071004604991003,
+        -0.25085482086908817
+      ],
+      "step_history": [
+        {
+          "iteration": 0,
+          "weights": [
+            0.15378806332827175,
+            -0.003592071689266204,
+            -0.11239749906712908
+          ],
+          "before": 1.1131502304207896,
+          "after": 0.9238455987283896,
+          "q_before": 104.68138697137601,
+          "q_after": 104.57781875654184,
+          "q_proposed": 104.57781875654184,
+          "accepted": true,
+          "step_alpha": 1.0,
+          "step_norm": 0.19051737243051256,
+          "m_step_solver_success": true,
+          "m_step_converged": true,
+          "m_step_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "m_step_iterations": 7,
+          "m_step_projected_gradient": 1.7070692359677508e-09,
+          "surrogate_optimizer_calls": 9,
+          "conditional_q_attempts": 12,
+          "conditional_q_completed": 12,
+          "observed_objective_calls": 2,
+          "backtracking_trials": 1,
+          "posterior_event_total": 96.06314948573149,
+          "finite_event_cap": 87,
+          "update_kind": "conditional_M_step",
+          "sensitivity_status": "completed",
+          "loss": 0.9238455987283896,
+          "observed_projected_gradient": 0.5462119366717282
+        },
+        {
+          "iteration": 1,
+          "weights": [
+            0.28254579669531676,
+            -0.0036421972834958924,
+            -0.19318707007206584
+          ],
+          "before": 0.9238455987283896,
+          "after": 0.7933263983631207,
+          "q_before": 104.60913528520378,
+          "q_after": 104.53810516529784,
+          "q_proposed": 104.53810516529784,
+          "accepted": true,
+          "step_alpha": 1.0,
+          "step_norm": 0.15200497096330756,
+          "m_step_solver_success": true,
+          "m_step_converged": true,
+          "m_step_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "m_step_iterations": 7,
+          "m_step_projected_gradient": 3.783826030279158e-10,
+          "surrogate_optimizer_calls": 9,
+          "conditional_q_attempts": 12,
+          "conditional_q_completed": 12,
+          "observed_objective_calls": 2,
+          "backtracking_trials": 1,
+          "posterior_event_total": 96.28599561287012,
+          "finite_event_cap": 87,
+          "update_kind": "conditional_M_step",
+          "sensitivity_status": "completed",
+          "loss": 0.7933263983631207,
+          "observed_projected_gradient": 0.4174542033046832
+        },
+        {
+          "iteration": 2,
+          "weights": [
+            0.39134864294549376,
+            -0.0014071004604991003,
+            -0.25085482086908817
+          ],
+          "before": 0.7933263983631207,
+          "after": 0.700890406723643,
+          "q_before": 104.38759806814213,
+          "q_after": 104.33759938921689,
+          "q_proposed": 104.33759938921689,
+          "accepted": true,
+          "step_alpha": 1.0,
+          "step_norm": 0.12316096984002398,
+          "m_step_solver_success": true,
+          "m_step_converged": true,
+          "m_step_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "m_step_iterations": 6,
+          "m_step_projected_gradient": 2.6297288790999573e-09,
+          "surrogate_optimizer_calls": 9,
+          "conditional_q_attempts": 12,
+          "conditional_q_completed": 12,
+          "observed_objective_calls": 2,
+          "backtracking_trials": 1,
+          "posterior_event_total": 96.44581304907857,
+          "finite_event_cap": 87,
+          "update_kind": "conditional_M_step",
+          "sensitivity_status": "completed",
+          "loss": 0.700890406723643,
+          "observed_projected_gradient": 0.3086513570545062
+        }
+      ],
+      "training_seconds": 0.06861670300077094,
+      "training_cpu_seconds": 0.0686178420000001,
+      "training_wall_cap_overrun": false,
+      "training_accounting": {
+        "counts": {
+          "training/posterior": {
+            "attempted": 3,
+            "computed": 3,
+            "completed": 3,
+            "failed": 0,
+            "wall_seconds": 0.027654001998598687,
+            "cpu_seconds": 0.02766081699999967
+          },
+          "training/observed": {
+            "attempted": 6,
+            "computed": 6,
+            "completed": 6,
+            "failed": 0,
+            "wall_seconds": 0.012391632997605484,
+            "cpu_seconds": 0.012388798000000367
+          },
+          "training/surrogate": {
+            "attempted": 36,
+            "computed": 36,
+            "completed": 36,
+            "failed": 0,
+            "wall_seconds": 0.004624470993803698,
+            "cpu_seconds": 0.004631033999999534
+          },
+          "training/sensitivity": {
+            "attempted": 3,
+            "computed": 3,
+            "completed": 3,
+            "failed": 0,
+            "wall_seconds": 0.02120328100045299,
+            "cpu_seconds": 0.021209010999999833
+          }
+        },
+        "full_pass_attempts": 12,
+        "full_pass_completed": 12,
+        "elapsed_seconds": 0.06868807800037757,
+        "cpu_seconds": 0.0686890680000003,
+        "best_completed_weights": [
+          0.39134864294549376,
+          -0.0014071004604991003,
+          -0.25085482086908817
+        ],
+        "best_completed_objective": 0.700890406723643,
+        "call_history": [
+          {
+            "attempt": 1,
+            "phase": "training",
+            "kind": "posterior",
+            "role": "E",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.008384910999666317,
+            "cpu_seconds": 0.008387218999999835,
+            "elapsed_seconds": 0.008468003000416502
+          },
+          {
+            "attempt": 2,
+            "phase": "training",
+            "kind": "observed",
+            "role": "before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "objective": 1.1131502304207896,
+            "wall_seconds": 0.0019705179993252386,
+            "cpu_seconds": 0.0019618369999996332,
+            "elapsed_seconds": 0.010454785000547417
+          },
+          {
+            "attempt": 3,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.00015999499919416849,
+            "cpu_seconds": 0.00016049800000006442,
+            "elapsed_seconds": 0.01062316300067323
+          },
+          {
+            "attempt": 4,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.000145474000419199,
+            "cpu_seconds": 0.00014518600000013038,
+            "elapsed_seconds": 0.011035429000003205
+          },
+          {
+            "attempt": 5,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.12000596257464102,
+              -0.25830569862457115
+            ],
+            "wall_seconds": 0.00011839400031021796,
+            "cpu_seconds": 0.00011857500000012067,
+            "elapsed_seconds": 0.011251747000642354
+          },
+          {
+            "attempt": 6,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15559851395812185,
+              0.026675356346754477,
+              -0.05741711836128251
+            ],
+            "wall_seconds": 0.00011526900016178843,
+            "cpu_seconds": 0.00011523100000010444,
+            "elapsed_seconds": 0.011418312000387232
+          },
+          {
+            "attempt": 7,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15474810419630022,
+              0.022125375654686686,
+              -0.07506749399006402
+            ],
+            "wall_seconds": 0.00011519899999257177,
+            "cpu_seconds": 0.00011531100000006234,
+            "elapsed_seconds": 0.01157580400013103
+          },
+          {
+            "attempt": 8,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15450922549649562,
+              -0.0075521948456754185,
+              -0.1129535689181881
+            ],
+            "wall_seconds": 0.00011523999910423299,
+            "cpu_seconds": 0.00011537100000014178,
+            "elapsed_seconds": 0.011719035000169242
+          },
+          {
+            "attempt": 9,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15346204957830703,
+              -0.002329280884423755,
+              -0.11326554353929676
+            ],
+            "wall_seconds": 0.0001136069995482103,
+            "cpu_seconds": 0.00011376900000037438,
+            "elapsed_seconds": 0.011857759000122314
+          },
+          {
+            "attempt": 10,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15379052767395202,
+              -0.003595511593602965,
+              -0.11240919912587512
+            ],
+            "wall_seconds": 0.00011226500009797746,
+            "cpu_seconds": 0.0001125469999996298,
+            "elapsed_seconds": 0.011995281000054092
+          },
+          {
+            "attempt": 11,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.1537881099405799,
+              -0.0035922236312236665,
+              -0.11239772833686618
+            ],
+            "wall_seconds": 0.00011025200001313351,
+            "cpu_seconds": 0.00011036400000019597,
+            "elapsed_seconds": 0.01213133100009145
+          },
+          {
+            "attempt": 12,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00010783899961097632,
+            "cpu_seconds": 0.00010796999999973522,
+            "elapsed_seconds": 0.012263015000826272
+          },
+          {
+            "attempt": 13,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_proposed",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00012056699961249251,
+            "cpu_seconds": 0.00012034899999990856,
+            "elapsed_seconds": 0.012475357000766962
+          },
+          {
+            "attempt": 14,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.0001086490001398488,
+            "cpu_seconds": 0.00010879100000016351,
+            "elapsed_seconds": 0.012605398000232526
+          },
+          {
+            "attempt": 15,
+            "phase": "training",
+            "kind": "observed",
+            "role": "trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "objective": 0.9238455987283896,
+            "wall_seconds": 0.0019845979995807284,
+            "cpu_seconds": 0.001985252000000326,
+            "elapsed_seconds": 0.014596987000004447
+          },
+          {
+            "attempt": 16,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "post_gem",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "objective": 0.9238455987283896,
+            "wall_seconds": 0.005772309000349196,
+            "cpu_seconds": 0.005773635999999804,
+            "elapsed_seconds": 0.020417076000740053
+          },
+          {
+            "attempt": 17,
+            "phase": "training",
+            "kind": "posterior",
+            "role": "E",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00833267399957549,
+            "cpu_seconds": 0.008334631999999953,
+            "elapsed_seconds": 0.028823338000620424
+          },
+          {
+            "attempt": 18,
+            "phase": "training",
+            "kind": "observed",
+            "role": "before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "objective": 0.9238455987283896,
+            "wall_seconds": 0.0019630669994512573,
+            "cpu_seconds": 0.0019637000000001237,
+            "elapsed_seconds": 0.03080017500087706
+          },
+          {
+            "attempt": 19,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00015397600054711802,
+            "cpu_seconds": 0.00015416799999989905,
+            "elapsed_seconds": 0.03096046100017702
+          },
+          {
+            "attempt": 20,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00017847199978859862,
+            "cpu_seconds": 0.000178634999999705,
+            "elapsed_seconds": 0.03137346800031082
+          },
+          {
+            "attempt": 21,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.09443208850744716,
+              -0.2993678653149856
+            ],
+            "wall_seconds": 0.00011633099984464934,
+            "cpu_seconds": 0.00011636300000006372,
+            "elapsed_seconds": 0.03158341700054734
+          },
+          {
+            "attempt": 22,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2826908836994796,
+              0.019541056434715827,
+              -0.15652141126509891
+            ],
+            "wall_seconds": 0.00010374300018156646,
+            "cpu_seconds": 0.0001039039999999325,
+            "elapsed_seconds": 0.031711435000033816
+          },
+          {
+            "attempt": 23,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2828920213958227,
+              0.015239346184477656,
+              -0.16768571199475255
+            ],
+            "wall_seconds": 0.00010438299977977294,
+            "cpu_seconds": 0.00010447500000010379,
+            "elapsed_seconds": 0.03185076000045228
+          },
+          {
+            "attempt": 24,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28355436052097077,
+              -0.008627382617810833,
+              -0.19290377323747257
+            ],
+            "wall_seconds": 9.838499954639701e-05,
+            "cpu_seconds": 9.840599999977329e-05,
+            "elapsed_seconds": 0.0319771660006154
+          },
+          {
+            "attempt": 25,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2819110199903009,
+              -0.0017577865630758367,
+              -0.1952215549352579
+            ],
+            "wall_seconds": 9.69319999057916e-05,
+            "cpu_seconds": 9.708400000008055e-05,
+            "elapsed_seconds": 0.03210016700086271
+          },
+          {
+            "attempt": 26,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28255161169735615,
+              -0.003646253008208954,
+              -0.19319961558795498
+            ],
+            "wall_seconds": 9.751399920787662e-05,
+            "cpu_seconds": 9.761399999996812e-05,
+            "elapsed_seconds": 0.032222146000094654
+          },
+          {
+            "attempt": 27,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2825458927470016,
+              -0.003642334508487461,
+              -0.19318728029512358
+            ],
+            "wall_seconds": 0.00012860999959229957,
+            "cpu_seconds": 0.00012904099999966334,
+            "elapsed_seconds": 0.032376834000388044
+          },
+          {
+            "attempt": 28,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00010374299927207176,
+            "cpu_seconds": 0.0001038640000001756,
+            "elapsed_seconds": 0.03251339500002359
+          },
+          {
+            "attempt": 29,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_proposed",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00010456400013936218,
+            "cpu_seconds": 0.00010462499999963626,
+            "elapsed_seconds": 0.03268133200072043
+          },
+          {
+            "attempt": 30,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 9.922599929268472e-05,
+            "cpu_seconds": 9.956799999999433e-05,
+            "elapsed_seconds": 0.032801518000269425
+          },
+          {
+            "attempt": 31,
+            "phase": "training",
+            "kind": "observed",
+            "role": "trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "objective": 0.7933263983631207,
+            "wall_seconds": 0.002118114999575482,
+            "cpu_seconds": 0.0021196709999999896,
+            "elapsed_seconds": 0.03492940800060751
+          },
+          {
+            "attempt": 32,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "post_gem",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "objective": 0.7933263983631207,
+            "wall_seconds": 0.008210052999856998,
+            "cpu_seconds": 0.008212050000000026,
+            "elapsed_seconds": 0.043193201000576664
+          },
+          {
+            "attempt": 33,
+            "phase": "training",
+            "kind": "posterior",
+            "role": "E",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.01093641699935688,
+            "cpu_seconds": 0.010938965999999883,
+            "elapsed_seconds": 0.0542717280004581
+          },
+          {
+            "attempt": 34,
+            "phase": "training",
+            "kind": "observed",
+            "role": "before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "objective": 0.7933263983631207,
+            "wall_seconds": 0.0021290209997459897,
+            "cpu_seconds": 0.002130506999999948,
+            "elapsed_seconds": 0.0564737860004243
+          },
+          {
+            "attempt": 35,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00018560300031822408,
+            "cpu_seconds": 0.00018590600000001345,
+            "elapsed_seconds": 0.05667049500061694
+          },
+          {
+            "attempt": 36,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00014417199963645544,
+            "cpu_seconds": 0.00014378299999995292,
+            "elapsed_seconds": 0.0570932670007096
+          },
+          {
+            "attempt": 37,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.07743235929367699,
+              -0.3284032761823095
+            ],
+            "wall_seconds": 0.00023408400011248887,
+            "cpu_seconds": 0.0002349379999997403,
+            "elapsed_seconds": 0.057429812000009406
+          },
+          {
+            "attempt": 38,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.3904921006606379,
+              0.017322255005766632,
+              -0.22815159928333545
+            ],
+            "wall_seconds": 0.00011158399956912035,
+            "cpu_seconds": 0.00011164500000004907,
+            "elapsed_seconds": 0.057585861000006844
+          },
+          {
+            "attempt": 39,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39122421476910596,
+              0.012797542410014427,
+              -0.23430042634738013
+            ],
+            "wall_seconds": 0.00012327200056461152,
+            "cpu_seconds": 0.000123533000000009,
+            "elapsed_seconds": 0.05775058400013222
+          },
+          {
+            "attempt": 40,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39153199678646255,
+              -0.0022342904610226965,
+              -0.25026896091458345
+            ],
+            "wall_seconds": 0.00010054799986392027,
+            "cpu_seconds": 0.00010064899999973065,
+            "elapsed_seconds": 0.05788341900006344
+          },
+          {
+            "attempt": 41,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.3911235418491848,
+              -0.0005756807986878443,
+              -0.25174061833513317
+            ],
+            "wall_seconds": 9.733299975778209e-05,
+            "cpu_seconds": 9.744400000011311e-05,
+            "elapsed_seconds": 0.05800818200077629
+          },
+          {
+            "attempt": 42,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134638135522465,
+              -0.0014805633796916712,
+              -0.2509377307146753
+            ],
+            "wall_seconds": 9.801499982131645e-05,
+            "cpu_seconds": 9.81349999999992e-05,
+            "elapsed_seconds": 0.05812495400004991
+          },
+          {
+            "attempt": 43,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.3913485898713596,
+              -0.0014071103783694662,
+              -0.25085480166396695
+            ],
+            "wall_seconds": 0.0003466299995125155,
+            "cpu_seconds": 0.00034764500000017406,
+            "elapsed_seconds": 0.05849654100074986
+          },
+          {
+            "attempt": 44,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.0001139070000135689,
+            "cpu_seconds": 0.00011398899999992551,
+            "elapsed_seconds": 0.058665589000156615
+          },
+          {
+            "attempt": 45,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_proposed",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.00013276499976200284,
+            "cpu_seconds": 0.00013323700000000827,
+            "elapsed_seconds": 0.058872814000096696
+          },
+          {
+            "attempt": 46,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.00010792899956868496,
+            "cpu_seconds": 0.00010842100000019173,
+            "elapsed_seconds": 0.05900760200074728
+          },
+          {
+            "attempt": 47,
+            "phase": "training",
+            "kind": "observed",
+            "role": "trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "objective": 0.700890406723643,
+            "wall_seconds": 0.002226313999926788,
+            "cpu_seconds": 0.0022278310000003465,
+            "elapsed_seconds": 0.061250571000528
+          },
+          {
+            "attempt": 48,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "post_gem",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "objective": 0.700890406723643,
+            "wall_seconds": 0.007220919000246795,
+            "cpu_seconds": 0.007223325000000003,
+            "elapsed_seconds": 0.0685665600003631
+          }
+        ],
+        "budget_events": []
+      },
+      "status": "outer_iteration_budget",
+      "validation_status": "completed",
+      "validation_error": null,
+      "training_objective": 0.700890406723643,
+      "observed_projected_gradient": 0.3086513570545062,
+      "held_out_nll": 0.4267365901262499,
+      "held_out_brier": 0.13608909029492464,
+      "held_out_accuracy": 0.8333333333333334,
+      "validation_seconds": 0.011426484000367054,
+      "validation_cpu_seconds": 0.011426503000000032,
+      "all_accounting": {
+        "counts": {
+          "training/posterior": {
+            "attempted": 3,
+            "computed": 3,
+            "completed": 3,
+            "failed": 0,
+            "wall_seconds": 0.027654001998598687,
+            "cpu_seconds": 0.02766081699999967
+          },
+          "training/observed": {
+            "attempted": 6,
+            "computed": 6,
+            "completed": 6,
+            "failed": 0,
+            "wall_seconds": 0.012391632997605484,
+            "cpu_seconds": 0.012388798000000367
+          },
+          "training/surrogate": {
+            "attempted": 36,
+            "computed": 36,
+            "completed": 36,
+            "failed": 0,
+            "wall_seconds": 0.004624470993803698,
+            "cpu_seconds": 0.004631033999999534
+          },
+          "training/sensitivity": {
+            "attempted": 3,
+            "computed": 3,
+            "completed": 3,
+            "failed": 0,
+            "wall_seconds": 0.02120328100045299,
+            "cpu_seconds": 0.021209010999999833
+          },
+          "validation/sensitivity": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.008672553999531374,
+            "cpu_seconds": 0.008675395999999669
+          },
+          "validation/evidence": {
+            "attempted": 1,
+            "computed": 1,
+            "completed": 1,
+            "failed": 0,
+            "wall_seconds": 0.0026302480000595096,
+            "cpu_seconds": 0.002632532000000243
+          }
+        },
+        "full_pass_attempts": 12,
+        "full_pass_completed": 12,
+        "elapsed_seconds": 0.0802157010002702,
+        "cpu_seconds": 0.08021666100000013,
+        "best_completed_weights": [
+          0.39134864294549376,
+          -0.0014071004604991003,
+          -0.25085482086908817
+        ],
+        "best_completed_objective": 0.700890406723643,
+        "call_history": [
+          {
+            "attempt": 1,
+            "phase": "training",
+            "kind": "posterior",
+            "role": "E",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.008384910999666317,
+            "cpu_seconds": 0.008387218999999835,
+            "elapsed_seconds": 0.008468003000416502
+          },
+          {
+            "attempt": 2,
+            "phase": "training",
+            "kind": "observed",
+            "role": "before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "objective": 1.1131502304207896,
+            "wall_seconds": 0.0019705179993252386,
+            "cpu_seconds": 0.0019618369999996332,
+            "elapsed_seconds": 0.010454785000547417
+          },
+          {
+            "attempt": 3,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.00015999499919416849,
+            "cpu_seconds": 0.00016049800000006442,
+            "elapsed_seconds": 0.01062316300067323
+          },
+          {
+            "attempt": 4,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "wall_seconds": 0.000145474000419199,
+            "cpu_seconds": 0.00014518600000013038,
+            "elapsed_seconds": 0.011035429000003205
+          },
+          {
+            "attempt": 5,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.12000596257464102,
+              -0.25830569862457115
+            ],
+            "wall_seconds": 0.00011839400031021796,
+            "cpu_seconds": 0.00011857500000012067,
+            "elapsed_seconds": 0.011251747000642354
+          },
+          {
+            "attempt": 6,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15559851395812185,
+              0.026675356346754477,
+              -0.05741711836128251
+            ],
+            "wall_seconds": 0.00011526900016178843,
+            "cpu_seconds": 0.00011523100000010444,
+            "elapsed_seconds": 0.011418312000387232
+          },
+          {
+            "attempt": 7,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15474810419630022,
+              0.022125375654686686,
+              -0.07506749399006402
+            ],
+            "wall_seconds": 0.00011519899999257177,
+            "cpu_seconds": 0.00011531100000006234,
+            "elapsed_seconds": 0.01157580400013103
+          },
+          {
+            "attempt": 8,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15450922549649562,
+              -0.0075521948456754185,
+              -0.1129535689181881
+            ],
+            "wall_seconds": 0.00011523999910423299,
+            "cpu_seconds": 0.00011537100000014178,
+            "elapsed_seconds": 0.011719035000169242
+          },
+          {
+            "attempt": 9,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15346204957830703,
+              -0.002329280884423755,
+              -0.11326554353929676
+            ],
+            "wall_seconds": 0.0001136069995482103,
+            "cpu_seconds": 0.00011376900000037438,
+            "elapsed_seconds": 0.011857759000122314
+          },
+          {
+            "attempt": 10,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15379052767395202,
+              -0.003595511593602965,
+              -0.11240919912587512
+            ],
+            "wall_seconds": 0.00011226500009797746,
+            "cpu_seconds": 0.0001125469999996298,
+            "elapsed_seconds": 0.011995281000054092
+          },
+          {
+            "attempt": 11,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.1537881099405799,
+              -0.0035922236312236665,
+              -0.11239772833686618
+            ],
+            "wall_seconds": 0.00011025200001313351,
+            "cpu_seconds": 0.00011036400000019597,
+            "elapsed_seconds": 0.01213133100009145
+          },
+          {
+            "attempt": 12,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00010783899961097632,
+            "cpu_seconds": 0.00010796999999973522,
+            "elapsed_seconds": 0.012263015000826272
+          },
+          {
+            "attempt": 13,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_proposed",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00012056699961249251,
+            "cpu_seconds": 0.00012034899999990856,
+            "elapsed_seconds": 0.012475357000766962
+          },
+          {
+            "attempt": 14,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.0001086490001398488,
+            "cpu_seconds": 0.00010879100000016351,
+            "elapsed_seconds": 0.012605398000232526
+          },
+          {
+            "attempt": 15,
+            "phase": "training",
+            "kind": "observed",
+            "role": "trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "objective": 0.9238455987283896,
+            "wall_seconds": 0.0019845979995807284,
+            "cpu_seconds": 0.001985252000000326,
+            "elapsed_seconds": 0.014596987000004447
+          },
+          {
+            "attempt": 16,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "post_gem",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "objective": 0.9238455987283896,
+            "wall_seconds": 0.005772309000349196,
+            "cpu_seconds": 0.005773635999999804,
+            "elapsed_seconds": 0.020417076000740053
+          },
+          {
+            "attempt": 17,
+            "phase": "training",
+            "kind": "posterior",
+            "role": "E",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00833267399957549,
+            "cpu_seconds": 0.008334631999999953,
+            "elapsed_seconds": 0.028823338000620424
+          },
+          {
+            "attempt": 18,
+            "phase": "training",
+            "kind": "observed",
+            "role": "before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "objective": 0.9238455987283896,
+            "wall_seconds": 0.0019630669994512573,
+            "cpu_seconds": 0.0019637000000001237,
+            "elapsed_seconds": 0.03080017500087706
+          },
+          {
+            "attempt": 19,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00015397600054711802,
+            "cpu_seconds": 0.00015416799999989905,
+            "elapsed_seconds": 0.03096046100017702
+          },
+          {
+            "attempt": 20,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "wall_seconds": 0.00017847199978859862,
+            "cpu_seconds": 0.000178634999999705,
+            "elapsed_seconds": 0.03137346800031082
+          },
+          {
+            "attempt": 21,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.09443208850744716,
+              -0.2993678653149856
+            ],
+            "wall_seconds": 0.00011633099984464934,
+            "cpu_seconds": 0.00011636300000006372,
+            "elapsed_seconds": 0.03158341700054734
+          },
+          {
+            "attempt": 22,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2826908836994796,
+              0.019541056434715827,
+              -0.15652141126509891
+            ],
+            "wall_seconds": 0.00010374300018156646,
+            "cpu_seconds": 0.0001039039999999325,
+            "elapsed_seconds": 0.031711435000033816
+          },
+          {
+            "attempt": 23,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2828920213958227,
+              0.015239346184477656,
+              -0.16768571199475255
+            ],
+            "wall_seconds": 0.00010438299977977294,
+            "cpu_seconds": 0.00010447500000010379,
+            "elapsed_seconds": 0.03185076000045228
+          },
+          {
+            "attempt": 24,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28355436052097077,
+              -0.008627382617810833,
+              -0.19290377323747257
+            ],
+            "wall_seconds": 9.838499954639701e-05,
+            "cpu_seconds": 9.840599999977329e-05,
+            "elapsed_seconds": 0.0319771660006154
+          },
+          {
+            "attempt": 25,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2819110199903009,
+              -0.0017577865630758367,
+              -0.1952215549352579
+            ],
+            "wall_seconds": 9.69319999057916e-05,
+            "cpu_seconds": 9.708400000008055e-05,
+            "elapsed_seconds": 0.03210016700086271
+          },
+          {
+            "attempt": 26,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28255161169735615,
+              -0.003646253008208954,
+              -0.19319961558795498
+            ],
+            "wall_seconds": 9.751399920787662e-05,
+            "cpu_seconds": 9.761399999996812e-05,
+            "elapsed_seconds": 0.032222146000094654
+          },
+          {
+            "attempt": 27,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.2825458927470016,
+              -0.003642334508487461,
+              -0.19318728029512358
+            ],
+            "wall_seconds": 0.00012860999959229957,
+            "cpu_seconds": 0.00012904099999966334,
+            "elapsed_seconds": 0.032376834000388044
+          },
+          {
+            "attempt": 28,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00010374299927207176,
+            "cpu_seconds": 0.0001038640000001756,
+            "elapsed_seconds": 0.03251339500002359
+          },
+          {
+            "attempt": 29,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_proposed",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00010456400013936218,
+            "cpu_seconds": 0.00010462499999963626,
+            "elapsed_seconds": 0.03268133200072043
+          },
+          {
+            "attempt": 30,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 9.922599929268472e-05,
+            "cpu_seconds": 9.956799999999433e-05,
+            "elapsed_seconds": 0.032801518000269425
+          },
+          {
+            "attempt": 31,
+            "phase": "training",
+            "kind": "observed",
+            "role": "trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "objective": 0.7933263983631207,
+            "wall_seconds": 0.002118114999575482,
+            "cpu_seconds": 0.0021196709999999896,
+            "elapsed_seconds": 0.03492940800060751
+          },
+          {
+            "attempt": 32,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "post_gem",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "objective": 0.7933263983631207,
+            "wall_seconds": 0.008210052999856998,
+            "cpu_seconds": 0.008212050000000026,
+            "elapsed_seconds": 0.043193201000576664
+          },
+          {
+            "attempt": 33,
+            "phase": "training",
+            "kind": "posterior",
+            "role": "E",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.01093641699935688,
+            "cpu_seconds": 0.010938965999999883,
+            "elapsed_seconds": 0.0542717280004581
+          },
+          {
+            "attempt": 34,
+            "phase": "training",
+            "kind": "observed",
+            "role": "before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "objective": 0.7933263983631207,
+            "wall_seconds": 0.0021290209997459897,
+            "cpu_seconds": 0.002130506999999948,
+            "elapsed_seconds": 0.0564737860004243
+          },
+          {
+            "attempt": 35,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_before",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00018560300031822408,
+            "cpu_seconds": 0.00018590600000001345,
+            "elapsed_seconds": 0.05667049500061694
+          },
+          {
+            "attempt": 36,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.28254579669531676,
+              -0.0036421972834958924,
+              -0.19318707007206584
+            ],
+            "wall_seconds": 0.00014417199963645544,
+            "cpu_seconds": 0.00014378299999995292,
+            "elapsed_seconds": 0.0570932670007096
+          },
+          {
+            "attempt": 37,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.7,
+              0.07743235929367699,
+              -0.3284032761823095
+            ],
+            "wall_seconds": 0.00023408400011248887,
+            "cpu_seconds": 0.0002349379999997403,
+            "elapsed_seconds": 0.057429812000009406
+          },
+          {
+            "attempt": 38,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.3904921006606379,
+              0.017322255005766632,
+              -0.22815159928333545
+            ],
+            "wall_seconds": 0.00011158399956912035,
+            "cpu_seconds": 0.00011164500000004907,
+            "elapsed_seconds": 0.057585861000006844
+          },
+          {
+            "attempt": 39,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39122421476910596,
+              0.012797542410014427,
+              -0.23430042634738013
+            ],
+            "wall_seconds": 0.00012327200056461152,
+            "cpu_seconds": 0.000123533000000009,
+            "elapsed_seconds": 0.05775058400013222
+          },
+          {
+            "attempt": 40,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39153199678646255,
+              -0.0022342904610226965,
+              -0.25026896091458345
+            ],
+            "wall_seconds": 0.00010054799986392027,
+            "cpu_seconds": 0.00010064899999973065,
+            "elapsed_seconds": 0.05788341900006344
+          },
+          {
+            "attempt": 41,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.3911235418491848,
+              -0.0005756807986878443,
+              -0.25174061833513317
+            ],
+            "wall_seconds": 9.733299975778209e-05,
+            "cpu_seconds": 9.744400000011311e-05,
+            "elapsed_seconds": 0.05800818200077629
+          },
+          {
+            "attempt": 42,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134638135522465,
+              -0.0014805633796916712,
+              -0.2509377307146753
+            ],
+            "wall_seconds": 9.801499982131645e-05,
+            "cpu_seconds": 9.81349999999992e-05,
+            "elapsed_seconds": 0.05812495400004991
+          },
+          {
+            "attempt": 43,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.3913485898713596,
+              -0.0014071103783694662,
+              -0.25085480166396695
+            ],
+            "wall_seconds": 0.0003466299995125155,
+            "cpu_seconds": 0.00034764500000017406,
+            "elapsed_seconds": 0.05849654100074986
+          },
+          {
+            "attempt": 44,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "optimizer",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.0001139070000135689,
+            "cpu_seconds": 0.00011398899999992551,
+            "elapsed_seconds": 0.058665589000156615
+          },
+          {
+            "attempt": 45,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_proposed",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.00013276499976200284,
+            "cpu_seconds": 0.00013323700000000827,
+            "elapsed_seconds": 0.058872814000096696
+          },
+          {
+            "attempt": 46,
+            "phase": "training",
+            "kind": "surrogate",
+            "role": "q_trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.00010792899956868496,
+            "cpu_seconds": 0.00010842100000019173,
+            "elapsed_seconds": 0.05900760200074728
+          },
+          {
+            "attempt": 47,
+            "phase": "training",
+            "kind": "observed",
+            "role": "trial",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "objective": 0.700890406723643,
+            "wall_seconds": 0.002226313999926788,
+            "cpu_seconds": 0.0022278310000003465,
+            "elapsed_seconds": 0.061250571000528
+          },
+          {
+            "attempt": 48,
+            "phase": "training",
+            "kind": "sensitivity",
+            "role": "post_gem",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "objective": 0.700890406723643,
+            "wall_seconds": 0.007220919000246795,
+            "cpu_seconds": 0.007223325000000003,
+            "elapsed_seconds": 0.0685665600003631
+          },
+          {
+            "attempt": 49,
+            "phase": "validation",
+            "kind": "sensitivity",
+            "role": "final_training_check",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "objective": 0.700890406723643,
+            "wall_seconds": 0.008672553999531374,
+            "cpu_seconds": 0.008675395999999669,
+            "elapsed_seconds": 0.0774148120008249
+          },
+          {
+            "attempt": 50,
+            "phase": "validation",
+            "kind": "evidence",
+            "role": "held_out_score",
+            "status": "completed",
+            "computation_returned": true,
+            "weights": [
+              0.39134864294549376,
+              -0.0014071004604991003,
+              -0.25085482086908817
+            ],
+            "wall_seconds": 0.0026302480000595096,
+            "cpu_seconds": 0.002632532000000243,
+            "elapsed_seconds": 0.08006192500033649
+          }
+        ],
+        "budget_events": []
+      }
+    }
+  },
+  "after_computation_failure_cases": [
+    {
+      "injection": [
+        "analytic",
+        "training",
+        "sensitivity",
+        "direct_optimizer",
+        2
+      ],
+      "result": {
+        "method": "analytic",
+        "training_status": "execution_failure",
+        "training_error": {
+          "type": "ArithmeticError",
+          "message": "declared audit failure after actual training/sensitivity/direct_optimizer"
+        },
+        "optimizer_success": false,
+        "selection": "minimum completed feasible observed training objective before interruption",
+        "excluded_cost": "construction of supplied training and validation models",
+        "weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_history": [],
+        "training_seconds": 0.015845402000195463,
+        "training_cpu_seconds": 0.01583528699999981,
+        "training_wall_cap_overrun": false,
+        "training_accounting": {
+          "counts": {
+            "training/sensitivity": {
+              "attempted": 2,
+              "computed": 2,
+              "completed": 1,
+              "failed": 1,
+              "wall_seconds": 0.015322541999921668,
+              "cpu_seconds": 0.015318380999999714
+            }
+          },
+          "full_pass_attempts": 2,
+          "full_pass_completed": 1,
+          "elapsed_seconds": 0.015857490000598773,
+          "cpu_seconds": 0.015847294999999928,
+          "best_completed_weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "best_completed_objective": 1.1131502304207896,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.007881489999817859,
+              "cpu_seconds": 0.007883602999999795,
+              "elapsed_seconds": 0.008196304000193777
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464126,
+                -0.25830569862457065
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/sensitivity/direct_optimizer",
+              "wall_seconds": 0.007441052000103809,
+              "cpu_seconds": 0.00743477799999992,
+              "elapsed_seconds": 0.015808688000106486
+            }
+          ],
+          "budget_events": []
+        },
+        "status": "execution_failure",
+        "validation_status": "completed",
+        "validation_error": null,
+        "training_objective": 1.1131502304207896,
+        "observed_projected_gradient": 0.7,
+        "held_out_nll": 0.38779433031242005,
+        "held_out_brier": 0.12461261266851946,
+        "held_out_accuracy": 0.8333333333333334,
+        "validation_seconds": 0.011904527000297094,
+        "validation_cpu_seconds": 0.011904871999999678,
+        "all_accounting": {
+          "counts": {
+            "training/sensitivity": {
+              "attempted": 2,
+              "computed": 2,
+              "completed": 1,
+              "failed": 1,
+              "wall_seconds": 0.015322541999921668,
+              "cpu_seconds": 0.015318380999999714
+            },
+            "validation/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.00910179499987862,
+              "cpu_seconds": 0.00910514299999976
+            },
+            "validation/evidence": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.0026790299998538103,
+              "cpu_seconds": 0.0026812029999998543
+            }
+          },
+          "full_pass_attempts": 2,
+          "full_pass_completed": 1,
+          "elapsed_seconds": 0.027789448000476114,
+          "cpu_seconds": 0.027779376999999883,
+          "best_completed_weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "best_completed_objective": 1.1131502304207896,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.007881489999817859,
+              "cpu_seconds": 0.007883602999999795,
+              "elapsed_seconds": 0.008196304000193777
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464126,
+                -0.25830569862457065
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/sensitivity/direct_optimizer",
+              "wall_seconds": 0.007441052000103809,
+              "cpu_seconds": 0.00743477799999992,
+              "elapsed_seconds": 0.015808688000106486
+            },
+            {
+              "attempt": 3,
+              "phase": "validation",
+              "kind": "sensitivity",
+              "role": "final_training_check",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.00910179499987862,
+              "cpu_seconds": 0.00910514299999976,
+              "elapsed_seconds": 0.02498013600052218
+            },
+            {
+              "attempt": 4,
+              "phase": "validation",
+              "kind": "evidence",
+              "role": "held_out_score",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.0026790299998538103,
+              "cpu_seconds": 0.0026812029999998543,
+              "elapsed_seconds": 0.027673777000018163
+            }
+          ],
+          "budget_events": []
+        }
+      }
+    },
+    {
+      "injection": [
+        "marked_em",
+        "training",
+        "surrogate",
+        "optimizer",
+        2
+      ],
+      "result": {
+        "method": "marked_em",
+        "training_status": "execution_failure",
+        "training_error": {
+          "type": "ArithmeticError",
+          "message": "declared audit failure after actual training/surrogate/optimizer"
+        },
+        "optimizer_success": false,
+        "selection": "minimum completed feasible observed training objective before interruption",
+        "excluded_cost": "construction of supplied training and validation models",
+        "weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "step_history": [],
+        "training_seconds": 0.01773824500014598,
+        "training_cpu_seconds": 0.017738506000000154,
+        "training_wall_cap_overrun": false,
+        "training_accounting": {
+          "counts": {
+            "training/posterior": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.011724871999831521,
+              "cpu_seconds": 0.011727767999999639
+            },
+            "training/observed": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.005035344999669178,
+              "cpu_seconds": 0.005037145000000187
+            },
+            "training/surrogate": {
+              "attempted": 3,
+              "computed": 3,
+              "completed": 2,
+              "failed": 1,
+              "wall_seconds": 0.0004497319996517035,
+              "cpu_seconds": 0.00044955699999960075
+            }
+          },
+          "full_pass_attempts": 2,
+          "full_pass_completed": 2,
+          "elapsed_seconds": 0.017749261000062688,
+          "cpu_seconds": 0.01774953200000029,
+          "best_completed_weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "best_completed_objective": 1.1131502304207896,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "posterior",
+              "role": "E",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.011724871999831521,
+              "cpu_seconds": 0.011727767999999639,
+              "elapsed_seconds": 0.011806200999672
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "observed",
+              "role": "before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.005035344999669178,
+              "cpu_seconds": 0.005037145000000187,
+              "elapsed_seconds": 0.01685901200016815
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.0001701399996818509,
+              "cpu_seconds": 0.00017029300000004355,
+              "elapsed_seconds": 0.017040728999745625
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.00015124299989111023,
+              "cpu_seconds": 0.00015059299999986564,
+              "elapsed_seconds": 0.017491112000243447
+            },
+            {
+              "attempt": 5,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464102,
+                -0.25830569862457115
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/surrogate/optimizer",
+              "wall_seconds": 0.0001283490000787424,
+              "cpu_seconds": 0.00012867099999969156,
+              "elapsed_seconds": 0.017719237000164867
+            }
+          ],
+          "budget_events": []
+        },
+        "status": "execution_failure",
+        "validation_status": "completed",
+        "validation_error": null,
+        "training_objective": 1.1131502304207896,
+        "observed_projected_gradient": 0.7,
+        "held_out_nll": 0.38779433031242005,
+        "held_out_brier": 0.12461261266851946,
+        "held_out_accuracy": 0.8333333333333334,
+        "validation_seconds": 0.01620358899981511,
+        "validation_cpu_seconds": 0.016204014000000377,
+        "all_accounting": {
+          "counts": {
+            "training/posterior": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.011724871999831521,
+              "cpu_seconds": 0.011727767999999639
+            },
+            "training/observed": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.005035344999669178,
+              "cpu_seconds": 0.005037145000000187
+            },
+            "training/surrogate": {
+              "attempted": 3,
+              "computed": 3,
+              "completed": 2,
+              "failed": 1,
+              "wall_seconds": 0.0004497319996517035,
+              "cpu_seconds": 0.00044955699999960075
+            },
+            "validation/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.011768346999815549,
+              "cpu_seconds": 0.011771234000000241
+            },
+            "validation/evidence": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.004311028999836708,
+              "cpu_seconds": 0.004313392999999444
+            }
+          },
+          "full_pass_attempts": 2,
+          "full_pass_completed": 2,
+          "elapsed_seconds": 0.03398120200017729,
+          "cpu_seconds": 0.03398162799999982,
+          "best_completed_weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "best_completed_objective": 1.1131502304207896,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "posterior",
+              "role": "E",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.011724871999831521,
+              "cpu_seconds": 0.011727767999999639,
+              "elapsed_seconds": 0.011806200999672
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "observed",
+              "role": "before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.005035344999669178,
+              "cpu_seconds": 0.005037145000000187,
+              "elapsed_seconds": 0.01685901200016815
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.0001701399996818509,
+              "cpu_seconds": 0.00017029300000004355,
+              "elapsed_seconds": 0.017040728999745625
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.00015124299989111023,
+              "cpu_seconds": 0.00015059299999986564,
+              "elapsed_seconds": 0.017491112000243447
+            },
+            {
+              "attempt": 5,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464102,
+                -0.25830569862457115
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/surrogate/optimizer",
+              "wall_seconds": 0.0001283490000787424,
+              "cpu_seconds": 0.00012867099999969156,
+              "elapsed_seconds": 0.017719237000164867
+            },
+            {
+              "attempt": 6,
+              "phase": "validation",
+              "kind": "sensitivity",
+              "role": "final_training_check",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.011768346999815549,
+              "cpu_seconds": 0.011771234000000241,
+              "elapsed_seconds": 0.02953378199981671
+            },
+            {
+              "attempt": 7,
+              "phase": "validation",
+              "kind": "evidence",
+              "role": "held_out_score",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.004311028999836708,
+              "cpu_seconds": 0.004313392999999444,
+              "elapsed_seconds": 0.03385926299961284
+            }
+          ],
+          "budget_events": []
+        }
+      }
+    },
+    {
+      "injection": [
+        "marked_em",
+        "training",
+        "sensitivity",
+        "post_gem",
+        1
+      ],
+      "result": {
+        "method": "marked_em",
+        "training_status": "execution_failure",
+        "training_error": {
+          "type": "ArithmeticError",
+          "message": "declared audit failure after actual training/sensitivity/post_gem"
+        },
+        "optimizer_success": false,
+        "selection": "minimum completed feasible observed training objective before interruption",
+        "excluded_cost": "construction of supplied training and validation models",
+        "weights": [
+          0.15378806332827175,
+          -0.003592071689266204,
+          -0.11239749906712908
+        ],
+        "step_history": [
+          {
+            "iteration": 0,
+            "weights": [
+              0.15378806332827175,
+              -0.003592071689266204,
+              -0.11239749906712908
+            ],
+            "before": 1.1131502304207896,
+            "after": 0.9238455987283896,
+            "q_before": 104.68138697137601,
+            "q_after": 104.57781875654184,
+            "q_proposed": 104.57781875654184,
+            "accepted": true,
+            "step_alpha": 1.0,
+            "step_norm": 0.19051737243051256,
+            "m_step_solver_success": true,
+            "m_step_converged": true,
+            "m_step_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "m_step_iterations": 7,
+            "m_step_projected_gradient": 1.7070692359677508e-09,
+            "surrogate_optimizer_calls": 9,
+            "conditional_q_attempts": 12,
+            "conditional_q_completed": 12,
+            "observed_objective_calls": 2,
+            "backtracking_trials": 1,
+            "posterior_event_total": 96.06314948573149,
+            "finite_event_cap": 87,
+            "update_kind": "conditional_M_step",
+            "sensitivity_status": "pending"
+          }
+        ],
+        "training_seconds": 0.023058931000377925,
+        "training_cpu_seconds": 0.023059271999999353,
+        "training_wall_cap_overrun": false,
+        "training_accounting": {
+          "counts": {
+            "training/posterior": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.00959424000029685,
+              "cpu_seconds": 0.009596921999999175
+            },
+            "training/observed": {
+              "attempted": 2,
+              "computed": 2,
+              "completed": 2,
+              "failed": 0,
+              "wall_seconds": 0.004395805000058317,
+              "cpu_seconds": 0.004397576999999764
+            },
+            "training/surrogate": {
+              "attempted": 12,
+              "computed": 12,
+              "completed": 12,
+              "failed": 0,
+              "wall_seconds": 0.0015839599982427899,
+              "cpu_seconds": 0.0015863100000022001
+            },
+            "training/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 0,
+              "failed": 1,
+              "wall_seconds": 0.006599014999665087,
+              "cpu_seconds": 0.006600160999999716
+            }
+          },
+          "full_pass_attempts": 4,
+          "full_pass_completed": 3,
+          "elapsed_seconds": 0.023078569999597676,
+          "cpu_seconds": 0.023078871000000056,
+          "best_completed_weights": [
+            0.15378806332827175,
+            -0.003592071689266204,
+            -0.11239749906712908
+          ],
+          "best_completed_objective": 0.9238455987283896,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "posterior",
+              "role": "E",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.00959424000029685,
+              "cpu_seconds": 0.009596921999999175,
+              "elapsed_seconds": 0.009674447999714175
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "observed",
+              "role": "before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.0020996579996790388,
+              "cpu_seconds": 0.0021005329999992384,
+              "elapsed_seconds": 0.011794666000241705
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.0001602259999344824,
+              "cpu_seconds": 0.0001603369999996218,
+              "elapsed_seconds": 0.0119619019997117
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.00015180399987002602,
+              "cpu_seconds": 0.000151555000000414,
+              "elapsed_seconds": 0.01244471199970576
+            },
+            {
+              "attempt": 5,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464102,
+                -0.25830569862457115
+              ],
+              "wall_seconds": 0.00011940500007767696,
+              "cpu_seconds": 0.0001195670000004867,
+              "elapsed_seconds": 0.012663153000175953
+            },
+            {
+              "attempt": 6,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15559851395812185,
+                0.026675356346754477,
+                -0.05741711836128251
+              ],
+              "wall_seconds": 0.00011592999999265885,
+              "cpu_seconds": 0.00011611199999972399,
+              "elapsed_seconds": 0.012801996999769472
+            },
+            {
+              "attempt": 7,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15474810419630022,
+                0.022125375654686686,
+                -0.07506749399006402
+              ],
+              "wall_seconds": 0.00011230600011913339,
+              "cpu_seconds": 0.00011232700000007867,
+              "elapsed_seconds": 0.012950084999829414
+            },
+            {
+              "attempt": 8,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15450922549649562,
+                -0.0075521948456754185,
+                -0.1129535689181881
+              ],
+              "wall_seconds": 0.00011700199956976576,
+              "cpu_seconds": 0.00011715400000067433,
+              "elapsed_seconds": 0.013094988000375452
+            },
+            {
+              "attempt": 9,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15346204957830703,
+                -0.002329280884423755,
+                -0.11326554353929676
+              ],
+              "wall_seconds": 0.00017476699940743856,
+              "cpu_seconds": 0.0001755299999999238,
+              "elapsed_seconds": 0.013296545000230253
+            },
+            {
+              "attempt": 10,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15379052767395202,
+                -0.003595511593602965,
+                -0.11240919912587512
+              ],
+              "wall_seconds": 0.00011294599971733987,
+              "cpu_seconds": 0.00011298799999970299,
+              "elapsed_seconds": 0.013444602000163286
+            },
+            {
+              "attempt": 11,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.1537881099405799,
+                -0.0035922236312236665,
+                -0.11239772833686618
+              ],
+              "wall_seconds": 0.00010790899978019297,
+              "cpu_seconds": 0.00010802000000076362,
+              "elapsed_seconds": 0.013579510999988997
+            },
+            {
+              "attempt": 12,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.00011046199961128877,
+              "cpu_seconds": 0.00011052300000002901,
+              "elapsed_seconds": 0.013714318999518582
+            },
+            {
+              "attempt": 13,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_proposed",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.00018011500014836201,
+              "cpu_seconds": 0.0001809480000005692,
+              "elapsed_seconds": 0.013960141000097792
+            },
+            {
+              "attempt": 14,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_trial",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.00012108800001442432,
+              "cpu_seconds": 0.00012124900000021199,
+              "elapsed_seconds": 0.014103040999543737
+            },
+            {
+              "attempt": 15,
+              "phase": "training",
+              "kind": "observed",
+              "role": "trial",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "objective": 0.9238455987283896,
+              "wall_seconds": 0.0022961470003792783,
+              "cpu_seconds": 0.0022970440000005254,
+              "elapsed_seconds": 0.016405976999521954
+            },
+            {
+              "attempt": 16,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "post_gem",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/sensitivity/post_gem",
+              "wall_seconds": 0.006599014999665087,
+              "cpu_seconds": 0.006600160999999716,
+              "elapsed_seconds": 0.023051520000080927
+            }
+          ],
+          "budget_events": []
+        },
+        "status": "execution_failure",
+        "validation_status": "completed",
+        "validation_error": null,
+        "training_objective": 0.9238455987283896,
+        "observed_projected_gradient": 0.5462119366717282,
+        "held_out_nll": 0.40050728102123406,
+        "held_out_brier": 0.12906462105084068,
+        "held_out_accuracy": 0.8333333333333334,
+        "validation_seconds": 0.008237674000156403,
+        "validation_cpu_seconds": 0.00823790700000071,
+        "all_accounting": {
+          "counts": {
+            "training/posterior": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.00959424000029685,
+              "cpu_seconds": 0.009596921999999175
+            },
+            "training/observed": {
+              "attempted": 2,
+              "computed": 2,
+              "completed": 2,
+              "failed": 0,
+              "wall_seconds": 0.004395805000058317,
+              "cpu_seconds": 0.004397576999999764
+            },
+            "training/surrogate": {
+              "attempted": 12,
+              "computed": 12,
+              "completed": 12,
+              "failed": 0,
+              "wall_seconds": 0.0015839599982427899,
+              "cpu_seconds": 0.0015863100000022001
+            },
+            "training/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 0,
+              "failed": 1,
+              "wall_seconds": 0.006599014999665087,
+              "cpu_seconds": 0.006600160999999716
+            },
+            "validation/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.006194780999976501,
+              "cpu_seconds": 0.0061963430000000486
+            },
+            "validation/evidence": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.0019509889998516883,
+              "cpu_seconds": 0.0019517920000007294
+            }
+          },
+          "full_pass_attempts": 4,
+          "full_pass_completed": 3,
+          "elapsed_seconds": 0.031355912999970315,
+          "cpu_seconds": 0.03135637799999991,
+          "best_completed_weights": [
+            0.15378806332827175,
+            -0.003592071689266204,
+            -0.11239749906712908
+          ],
+          "best_completed_objective": 0.9238455987283896,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "posterior",
+              "role": "E",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.00959424000029685,
+              "cpu_seconds": 0.009596921999999175,
+              "elapsed_seconds": 0.009674447999714175
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "observed",
+              "role": "before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.0020996579996790388,
+              "cpu_seconds": 0.0021005329999992384,
+              "elapsed_seconds": 0.011794666000241705
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_before",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.0001602259999344824,
+              "cpu_seconds": 0.0001603369999996218,
+              "elapsed_seconds": 0.0119619019997117
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "wall_seconds": 0.00015180399987002602,
+              "cpu_seconds": 0.000151555000000414,
+              "elapsed_seconds": 0.01244471199970576
+            },
+            {
+              "attempt": 5,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464102,
+                -0.25830569862457115
+              ],
+              "wall_seconds": 0.00011940500007767696,
+              "cpu_seconds": 0.0001195670000004867,
+              "elapsed_seconds": 0.012663153000175953
+            },
+            {
+              "attempt": 6,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15559851395812185,
+                0.026675356346754477,
+                -0.05741711836128251
+              ],
+              "wall_seconds": 0.00011592999999265885,
+              "cpu_seconds": 0.00011611199999972399,
+              "elapsed_seconds": 0.012801996999769472
+            },
+            {
+              "attempt": 7,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15474810419630022,
+                0.022125375654686686,
+                -0.07506749399006402
+              ],
+              "wall_seconds": 0.00011230600011913339,
+              "cpu_seconds": 0.00011232700000007867,
+              "elapsed_seconds": 0.012950084999829414
+            },
+            {
+              "attempt": 8,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15450922549649562,
+                -0.0075521948456754185,
+                -0.1129535689181881
+              ],
+              "wall_seconds": 0.00011700199956976576,
+              "cpu_seconds": 0.00011715400000067433,
+              "elapsed_seconds": 0.013094988000375452
+            },
+            {
+              "attempt": 9,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15346204957830703,
+                -0.002329280884423755,
+                -0.11326554353929676
+              ],
+              "wall_seconds": 0.00017476699940743856,
+              "cpu_seconds": 0.0001755299999999238,
+              "elapsed_seconds": 0.013296545000230253
+            },
+            {
+              "attempt": 10,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15379052767395202,
+                -0.003595511593602965,
+                -0.11240919912587512
+              ],
+              "wall_seconds": 0.00011294599971733987,
+              "cpu_seconds": 0.00011298799999970299,
+              "elapsed_seconds": 0.013444602000163286
+            },
+            {
+              "attempt": 11,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.1537881099405799,
+                -0.0035922236312236665,
+                -0.11239772833686618
+              ],
+              "wall_seconds": 0.00010790899978019297,
+              "cpu_seconds": 0.00010802000000076362,
+              "elapsed_seconds": 0.013579510999988997
+            },
+            {
+              "attempt": 12,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.00011046199961128877,
+              "cpu_seconds": 0.00011052300000002901,
+              "elapsed_seconds": 0.013714318999518582
+            },
+            {
+              "attempt": 13,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_proposed",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.00018011500014836201,
+              "cpu_seconds": 0.0001809480000005692,
+              "elapsed_seconds": 0.013960141000097792
+            },
+            {
+              "attempt": 14,
+              "phase": "training",
+              "kind": "surrogate",
+              "role": "q_trial",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.00012108800001442432,
+              "cpu_seconds": 0.00012124900000021199,
+              "elapsed_seconds": 0.014103040999543737
+            },
+            {
+              "attempt": 15,
+              "phase": "training",
+              "kind": "observed",
+              "role": "trial",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "objective": 0.9238455987283896,
+              "wall_seconds": 0.0022961470003792783,
+              "cpu_seconds": 0.0022970440000005254,
+              "elapsed_seconds": 0.016405976999521954
+            },
+            {
+              "attempt": 16,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "post_gem",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/sensitivity/post_gem",
+              "wall_seconds": 0.006599014999665087,
+              "cpu_seconds": 0.006600160999999716,
+              "elapsed_seconds": 0.023051520000080927
+            },
+            {
+              "attempt": 17,
+              "phase": "validation",
+              "kind": "sensitivity",
+              "role": "final_training_check",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "objective": 0.9238455987283896,
+              "wall_seconds": 0.006194780999976501,
+              "cpu_seconds": 0.0061963430000000486,
+              "elapsed_seconds": 0.0292908660003377
+            },
+            {
+              "attempt": 18,
+              "phase": "validation",
+              "kind": "evidence",
+              "role": "held_out_score",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.15378806332827175,
+                -0.003592071689266204,
+                -0.11239749906712908
+              ],
+              "wall_seconds": 0.0019509889998516883,
+              "cpu_seconds": 0.0019517920000007294,
+              "elapsed_seconds": 0.03124890500021138
+            }
+          ],
+          "budget_events": []
+        }
+      }
+    },
+    {
+      "injection": [
+        "analytic",
+        "validation",
+        "sensitivity",
+        "final_training_check",
+        1
+      ],
+      "result": {
+        "method": "analytic",
+        "training_status": "optimizer_returned",
+        "training_error": null,
+        "optimizer_success": false,
+        "selection": "last optimizer or accepted GEM output",
+        "excluded_cost": "construction of supplied training and validation models",
+        "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "outer_iterations": 3,
+        "weights": [
+          0.7,
+          0.10276420413977577,
+          -0.4187997643564685
+        ],
+        "step_history": [],
+        "training_seconds": 0.026391581999632763,
+        "training_cpu_seconds": 0.026392181000000292,
+        "training_wall_cap_overrun": false,
+        "training_accounting": {
+          "counts": {
+            "training/sensitivity": {
+              "attempted": 4,
+              "computed": 4,
+              "completed": 4,
+              "failed": 0,
+              "wall_seconds": 0.02580440799920325,
+              "cpu_seconds": 0.025810860999999186
+            }
+          },
+          "full_pass_attempts": 4,
+          "full_pass_completed": 4,
+          "elapsed_seconds": 0.026402527999380254,
+          "cpu_seconds": 0.026402767000000438,
+          "best_completed_weights": [
+            0.7,
+            0.10276420413977577,
+            -0.4187997643564685
+          ],
+          "best_completed_objective": 0.5112290418121254,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.006893246999425173,
+              "cpu_seconds": 0.006894877999999771,
+              "elapsed_seconds": 0.007100872999217245
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464126,
+                -0.25830569862457065
+              ],
+              "objective": 0.5150840122510347,
+              "wall_seconds": 0.0062311239998962265,
+              "cpu_seconds": 0.006232445999999392,
+              "elapsed_seconds": 0.01346038499923452
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.11764093822325004,
+                -0.30813155128454867
+              ],
+              "objective": 0.5130756303269967,
+              "wall_seconds": 0.00677456199991866,
+              "cpu_seconds": 0.006776692999999945,
+              "elapsed_seconds": 0.02031087899922568
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "objective": 0.5112290418121254,
+              "wall_seconds": 0.0059054749999631895,
+              "cpu_seconds": 0.005906844000000078,
+              "elapsed_seconds": 0.026290372999937972
+            }
+          ],
+          "budget_events": []
+        },
+        "status": "validation_failure",
+        "validation_status": "failed",
+        "validation_error": {
+          "type": "ArithmeticError",
+          "message": "declared audit failure after actual validation/sensitivity/final_training_check"
+        },
+        "validation_seconds": 0.006807872000536008,
+        "validation_cpu_seconds": 0.006808099000000567,
+        "all_accounting": {
+          "counts": {
+            "training/sensitivity": {
+              "attempted": 4,
+              "computed": 4,
+              "completed": 4,
+              "failed": 0,
+              "wall_seconds": 0.02580440799920325,
+              "cpu_seconds": 0.025810860999999186
+            },
+            "validation/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 0,
+              "failed": 1,
+              "wall_seconds": 0.006796075000238488,
+              "cpu_seconds": 0.006798254999999642
+            }
+          },
+          "full_pass_attempts": 4,
+          "full_pass_completed": 4,
+          "elapsed_seconds": 0.03323286299928441,
+          "cpu_seconds": 0.0332332390000003,
+          "best_completed_weights": [
+            0.7,
+            0.10276420413977577,
+            -0.4187997643564685
+          ],
+          "best_completed_objective": 0.5112290418121254,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.006893246999425173,
+              "cpu_seconds": 0.006894877999999771,
+              "elapsed_seconds": 0.007100872999217245
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464126,
+                -0.25830569862457065
+              ],
+              "objective": 0.5150840122510347,
+              "wall_seconds": 0.0062311239998962265,
+              "cpu_seconds": 0.006232445999999392,
+              "elapsed_seconds": 0.01346038499923452
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.11764093822325004,
+                -0.30813155128454867
+              ],
+              "objective": 0.5130756303269967,
+              "wall_seconds": 0.00677456199991866,
+              "cpu_seconds": 0.006776692999999945,
+              "elapsed_seconds": 0.02031087899922568
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "objective": 0.5112290418121254,
+              "wall_seconds": 0.0059054749999631895,
+              "cpu_seconds": 0.005906844000000078,
+              "elapsed_seconds": 0.026290372999937972
+            },
+            {
+              "attempt": 5,
+              "phase": "validation",
+              "kind": "sensitivity",
+              "role": "final_training_check",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual validation/sensitivity/final_training_check",
+              "wall_seconds": 0.006796075000238488,
+              "cpu_seconds": 0.006798254999999642,
+              "elapsed_seconds": 0.03321598799993808
+            }
+          ],
+          "budget_events": []
+        }
+      }
+    },
+    {
+      "injection": [
+        "analytic",
+        "validation",
+        "evidence",
+        "held_out_score",
+        1
+      ],
+      "result": {
+        "method": "analytic",
+        "training_status": "optimizer_returned",
+        "training_error": null,
+        "optimizer_success": false,
+        "selection": "last optimizer or accepted GEM output",
+        "excluded_cost": "construction of supplied training and validation models",
+        "optimizer_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "outer_iterations": 3,
+        "weights": [
+          0.7,
+          0.10276420413977577,
+          -0.4187997643564685
+        ],
+        "step_history": [],
+        "training_seconds": 0.025440653000259772,
+        "training_cpu_seconds": 0.025441272000000126,
+        "training_wall_cap_overrun": false,
+        "training_accounting": {
+          "counts": {
+            "training/sensitivity": {
+              "attempted": 4,
+              "computed": 4,
+              "completed": 4,
+              "failed": 0,
+              "wall_seconds": 0.02479003600001306,
+              "cpu_seconds": 0.024795546
+            }
+          },
+          "full_pass_attempts": 4,
+          "full_pass_completed": 4,
+          "elapsed_seconds": 0.0254521199994997,
+          "cpu_seconds": 0.025452288999999517,
+          "best_completed_weights": [
+            0.7,
+            0.10276420413977577,
+            -0.4187997643564685
+          ],
+          "best_completed_objective": 0.5112290418121254,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.006134019999990414,
+              "cpu_seconds": 0.006134530999999832,
+              "elapsed_seconds": 0.006438507999519061
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464126,
+                -0.25830569862457065
+              ],
+              "objective": 0.5150840122510347,
+              "wall_seconds": 0.005860659000063606,
+              "cpu_seconds": 0.005862056999999865,
+              "elapsed_seconds": 0.01242465099949186
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.11764093822325004,
+                -0.30813155128454867
+              ],
+              "objective": 0.5130756303269967,
+              "wall_seconds": 0.005847399000231235,
+              "cpu_seconds": 0.005848637999999795,
+              "elapsed_seconds": 0.018332089000068663
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "objective": 0.5112290418121254,
+              "wall_seconds": 0.006947957999727805,
+              "cpu_seconds": 0.006950320000000509,
+              "elapsed_seconds": 0.025336419999803184
+            }
+          ],
+          "budget_events": []
+        },
+        "status": "validation_failure",
+        "validation_status": "failed",
+        "validation_error": {
+          "type": "ArithmeticError",
+          "message": "declared audit failure after actual validation/evidence/held_out_score"
+        },
+        "validation_seconds": 0.008025011000427185,
+        "validation_cpu_seconds": 0.008025081999999628,
+        "all_accounting": {
+          "counts": {
+            "training/sensitivity": {
+              "attempted": 4,
+              "computed": 4,
+              "completed": 4,
+              "failed": 0,
+              "wall_seconds": 0.02479003600001306,
+              "cpu_seconds": 0.024795546
+            },
+            "validation/sensitivity": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 1,
+              "failed": 0,
+              "wall_seconds": 0.0059638800003085635,
+              "cpu_seconds": 0.005965391000000153
+            },
+            "validation/evidence": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 0,
+              "failed": 1,
+              "wall_seconds": 0.002039398999841069,
+              "cpu_seconds": 0.0020407139999996105
+            }
+          },
+          "full_pass_attempts": 4,
+          "full_pass_completed": 4,
+          "elapsed_seconds": 0.03350015500018344,
+          "cpu_seconds": 0.03350046499999948,
+          "best_completed_weights": [
+            0.7,
+            0.10276420413977577,
+            -0.4187997643564685
+          ],
+          "best_completed_objective": 0.5112290418121254,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "objective": 1.1131502304207896,
+              "wall_seconds": 0.006134019999990414,
+              "cpu_seconds": 0.006134530999999832,
+              "elapsed_seconds": 0.006438507999519061
+            },
+            {
+              "attempt": 2,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.12000596257464126,
+                -0.25830569862457065
+              ],
+              "objective": 0.5150840122510347,
+              "wall_seconds": 0.005860659000063606,
+              "cpu_seconds": 0.005862056999999865,
+              "elapsed_seconds": 0.01242465099949186
+            },
+            {
+              "attempt": 3,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.11764093822325004,
+                -0.30813155128454867
+              ],
+              "objective": 0.5130756303269967,
+              "wall_seconds": 0.005847399000231235,
+              "cpu_seconds": 0.005848637999999795,
+              "elapsed_seconds": 0.018332089000068663
+            },
+            {
+              "attempt": 4,
+              "phase": "training",
+              "kind": "sensitivity",
+              "role": "direct_optimizer",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "objective": 0.5112290418121254,
+              "wall_seconds": 0.006947957999727805,
+              "cpu_seconds": 0.006950320000000509,
+              "elapsed_seconds": 0.025336419999803184
+            },
+            {
+              "attempt": 5,
+              "phase": "validation",
+              "kind": "sensitivity",
+              "role": "final_training_check",
+              "status": "completed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "objective": 0.5112290418121254,
+              "wall_seconds": 0.0059638800003085635,
+              "cpu_seconds": 0.005965391000000153,
+              "elapsed_seconds": 0.031433975999789254
+            },
+            {
+              "attempt": 6,
+              "phase": "validation",
+              "kind": "evidence",
+              "role": "held_out_score",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.7,
+                0.10276420413977577,
+                -0.4187997643564685
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual validation/evidence/held_out_score",
+              "wall_seconds": 0.002039398999841069,
+              "cpu_seconds": 0.0020407139999996105,
+              "elapsed_seconds": 0.03348151699992741
+            }
+          ],
+          "budget_events": []
+        }
+      }
+    },
+    {
+      "injection": [
+        "marked_em",
+        "training",
+        "posterior",
+        "E",
+        1
+      ],
+      "result": {
+        "method": "marked_em",
+        "training_status": "execution_failure",
+        "training_error": {
+          "type": "ArithmeticError",
+          "message": "declared audit failure after actual training/posterior/E"
+        },
+        "optimizer_success": false,
+        "selection": "minimum completed feasible observed training objective before interruption",
+        "excluded_cost": "construction of supplied training and validation models",
+        "weights": null,
+        "step_history": [],
+        "training_seconds": 0.007891856000242115,
+        "training_cpu_seconds": 0.007891955999999922,
+        "training_wall_cap_overrun": false,
+        "training_accounting": {
+          "counts": {
+            "training/posterior": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 0,
+              "failed": 1,
+              "wall_seconds": 0.00781301999995776,
+              "cpu_seconds": 0.00781404000000041
+            }
+          },
+          "full_pass_attempts": 1,
+          "full_pass_completed": 0,
+          "elapsed_seconds": 0.007897735000369721,
+          "cpu_seconds": 0.007897783999999852,
+          "best_completed_weights": null,
+          "best_completed_objective": null,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "posterior",
+              "role": "E",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/posterior/E",
+              "wall_seconds": 0.00781301999995776,
+              "cpu_seconds": 0.00781404000000041,
+              "elapsed_seconds": 0.007885035999606771
+            }
+          ],
+          "budget_events": []
+        },
+        "status": "execution_failure",
+        "validation_status": "skipped_no_completed_weights",
+        "validation_error": null,
+        "all_accounting": {
+          "counts": {
+            "training/posterior": {
+              "attempted": 1,
+              "computed": 1,
+              "completed": 0,
+              "failed": 1,
+              "wall_seconds": 0.00781301999995776,
+              "cpu_seconds": 0.00781404000000041
+            }
+          },
+          "full_pass_attempts": 1,
+          "full_pass_completed": 0,
+          "elapsed_seconds": 0.007906697999715107,
+          "cpu_seconds": 0.007906726999999947,
+          "best_completed_weights": null,
+          "best_completed_objective": null,
+          "call_history": [
+            {
+              "attempt": 1,
+              "phase": "training",
+              "kind": "posterior",
+              "role": "E",
+              "status": "failed",
+              "computation_returned": true,
+              "weights": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "error_type": "ArithmeticError",
+              "error": "declared audit failure after actual training/posterior/E",
+              "wall_seconds": 0.00781301999995776,
+              "cpu_seconds": 0.00781404000000041,
+              "elapsed_seconds": 0.007885035999606771
+            }
+          ],
+          "budget_events": []
+        }
+      }
+    }
+  ],
+  "pre_attempt_budget_case": {
+    "method": "analytic",
+    "training_status": "full_pass_budget",
+    "training_error": null,
+    "optimizer_success": false,
+    "selection": "minimum completed feasible observed training objective before interruption",
+    "excluded_cost": "construction of supplied training and validation models",
+    "weights": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "step_history": [],
+    "training_seconds": 0.009029638999891176,
+    "training_cpu_seconds": 0.009030082000000661,
+    "training_wall_cap_overrun": false,
+    "training_accounting": {
+      "counts": {
+        "training/sensitivity": {
+          "attempted": 1,
+          "computed": 1,
+          "completed": 1,
+          "failed": 0,
+          "wall_seconds": 0.008437218000835855,
+          "cpu_seconds": 0.008437944999999836
+        }
+      },
+      "full_pass_attempts": 1,
+      "full_pass_completed": 1,
+      "elapsed_seconds": 0.0090362989994901,
+      "cpu_seconds": 0.009036402000000443,
+      "best_completed_weights": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "best_completed_objective": 1.1131502304207896,
+      "call_history": [
+        {
+          "attempt": 1,
+          "phase": "training",
+          "kind": "sensitivity",
+          "role": "direct_optimizer",
+          "status": "completed",
+          "computation_returned": true,
+          "weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "objective": 1.1131502304207896,
+          "wall_seconds": 0.008437218000835855,
+          "cpu_seconds": 0.008437944999999836,
+          "elapsed_seconds": 0.008857124999849475
+        }
+      ],
+      "budget_events": [
+        {
+          "reason": "full_pass_budget",
+          "kind": "sensitivity",
+          "role": "direct_optimizer",
+          "elapsed_seconds": 0.009011611999994784
+        }
+      ]
+    },
+    "status": "full_pass_budget",
+    "validation_status": "completed",
+    "validation_error": null,
+    "training_objective": 1.1131502304207896,
+    "observed_projected_gradient": 0.7,
+    "held_out_nll": 0.38779433031242005,
+    "held_out_brier": 0.12461261266851946,
+    "held_out_accuracy": 0.8333333333333334,
+    "validation_seconds": 0.008383999999750813,
+    "validation_cpu_seconds": 0.008383954999999332,
+    "all_accounting": {
+      "counts": {
+        "training/sensitivity": {
+          "attempted": 1,
+          "computed": 1,
+          "completed": 1,
+          "failed": 0,
+          "wall_seconds": 0.008437218000835855,
+          "cpu_seconds": 0.008437944999999836
+        },
+        "validation/sensitivity": {
+          "attempted": 1,
+          "computed": 1,
+          "completed": 1,
+          "failed": 0,
+          "wall_seconds": 0.006320354999843403,
+          "cpu_seconds": 0.0063233509999998105
+        },
+        "validation/evidence": {
+          "attempted": 1,
+          "computed": 1,
+          "completed": 1,
+          "failed": 0,
+          "wall_seconds": 0.0019579390000217245,
+          "cpu_seconds": 0.001958822999999832
+        }
+      },
+      "full_pass_attempts": 1,
+      "full_pass_completed": 1,
+      "elapsed_seconds": 0.017480786999840348,
+      "cpu_seconds": 0.017480986000000698,
+      "best_completed_weights": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "best_completed_objective": 1.1131502304207896,
+      "call_history": [
+        {
+          "attempt": 1,
+          "phase": "training",
+          "kind": "sensitivity",
+          "role": "direct_optimizer",
+          "status": "completed",
+          "computation_returned": true,
+          "weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "objective": 1.1131502304207896,
+          "wall_seconds": 0.008437218000835855,
+          "cpu_seconds": 0.008437944999999836,
+          "elapsed_seconds": 0.008857124999849475
+        },
+        {
+          "attempt": 2,
+          "phase": "validation",
+          "kind": "sensitivity",
+          "role": "final_training_check",
+          "status": "completed",
+          "computation_returned": true,
+          "weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "objective": 1.1131502304207896,
+          "wall_seconds": 0.006320354999843403,
+          "cpu_seconds": 0.0063233509999998105,
+          "elapsed_seconds": 0.015412785999615153
+        },
+        {
+          "attempt": 3,
+          "phase": "validation",
+          "kind": "evidence",
+          "role": "held_out_score",
+          "status": "completed",
+          "computation_returned": true,
+          "weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wall_seconds": 0.0019579390000217245,
+          "cpu_seconds": 0.001958822999999832,
+          "elapsed_seconds": 0.017380299000251398
+        }
+      ],
+      "budget_events": [
+        {
+          "reason": "full_pass_budget",
+          "kind": "sensitivity",
+          "role": "direct_optimizer",
+          "elapsed_seconds": 0.009011611999994784
+        }
+      ]
+    }
+  },
+  "source_sha256": {
+    "ORIGINAL_SNAPSHOT.json": "04c32a24374c0ea1ed93c5a71609a278e2823c737730757a463420fe68ab96d6",
+    "source_guard.py": "a40c780721de4280c998b719164cff3ca4e4330df42fade802f53a1a62623bb9",
+    "em_v2.py": "e6a65a684a953bea5479420a3003c8bc7ad278df32d1e30605b280ce6c83b04c",
+    "audit.py": "be8c3657e7386b1ad11d0a9c4c07e90f8e4ba1cc67ac702bccafcc86d92b13b2",
+    "runner_v2.py": "423d351310270a6454f6f580a09418da5202ff3a76ac812cd75858c20396e392",
+    "HISTORICAL_Q_CORRECTION.json": "88784d256f2a7b1d1b558263b7ce3200aaeb962497184cb14aca86ab8c260dd9",
+    "check_v2.py": "b3137dfbac333bbeec2563fcae22993c7e7d6a038b200a0566a5b9529a401c64"
+  },
+  "torch_version": "2.10.0+cpu",
+  "elapsed_seconds": 0.5958172110003943
+}

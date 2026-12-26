@@ -1,0 +1,93 @@
+{
+  "schema": "hcsn.persistent_peer_review.historical_q_accounting.v1",
+  "derivation": "sum(surrogate_optimizer_calls + 2 + backtracking_trials) over completed EM steps",
+  "raw_result_sha256": "56422fca4ff44dce084ba68ba82047847383c043fbc948b2afaf8869b59b0250",
+  "rows": [
+    {
+      "seed": 7361,
+      "train_count": 128,
+      "steps": 25,
+      "original_reported_q_calls": 215,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 290,
+      "undercount": 75
+    },
+    {
+      "seed": 7361,
+      "train_count": 512,
+      "steps": 25,
+      "original_reported_q_calls": 235,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 310,
+      "undercount": 75
+    },
+    {
+      "seed": 7362,
+      "train_count": 128,
+      "steps": 25,
+      "original_reported_q_calls": 226,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 301,
+      "undercount": 75
+    },
+    {
+      "seed": 7362,
+      "train_count": 512,
+      "steps": 25,
+      "original_reported_q_calls": 195,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 270,
+      "undercount": 75
+    },
+    {
+      "seed": 7363,
+      "train_count": 128,
+      "steps": 25,
+      "original_reported_q_calls": 233,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 308,
+      "undercount": 75
+    },
+    {
+      "seed": 7363,
+      "train_count": 512,
+      "steps": 25,
+      "original_reported_q_calls": 216,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 291,
+      "undercount": 75
+    },
+    {
+      "seed": 7364,
+      "train_count": 128,
+      "steps": 25,
+      "original_reported_q_calls": 232,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 307,
+      "undercount": 75
+    },
+    {
+      "seed": 7364,
+      "train_count": 512,
+      "steps": 25,
+      "original_reported_q_calls": 217,
+      "q_before_and_proposed_calls": 50,
+      "q_trial_calls": 25,
+      "corrected_total_q_calls": 292,
+      "undercount": 75
+    }
+  ],
+  "original_total": 1769,
+  "corrected_total": 2369,
+  "historical_execution_failures": 0,
+  "numerical_results_rewritten": false,
+  "timing_rewritten": false,
+  "rerun_required": false
+}

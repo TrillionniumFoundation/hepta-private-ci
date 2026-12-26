@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn.persistent_peer_review.environment.v1",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "executable": "/workspace/scratch/4ee13ef21c5c/py/bin/python",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "torch": "2.10.0+cpu",
+  "affinity": [
+    5
+  ],
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/workspace/scratch/4ee13ef21c5c/py/lib/python3.12/site-packages/torch/lib/libgomp.so.1",
+      "version": null
+    }
+  ],
+  "check_commands": [
+    "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 taskset -c 5 /workspace/scratch/4ee13ef21c5c/py/bin/python check_v2.py",
+    "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 taskset -c 5 /workspace/scratch/4ee13ef21c5c/py/bin/python review_fisher.py"
+  ],
+  "recording_note": "Runtime inventory captured after both successful checks with the same executable, CPU affinity and thread limits."
+}
