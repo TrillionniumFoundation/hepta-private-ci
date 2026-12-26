@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.minilm.ort-acquisition-source-bindings.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parents": [
+    {
+      "relative": "source/deploy_support.py",
+      "blob": "b025b4ecd36ec7ff205a0fbffcf3491f0da1af28",
+      "bytes": 10960,
+      "sha256": "bac8af651a3af80f446639730ae3be4a4f033b02555a21eed9191e9db41bc7c8",
+      "store_key": "minilm_deploy/support"
+    },
+    {
+      "relative": "source/byte_inputs.py",
+      "blob": "b3bcd0074c02b81ec9da752cf35dd498c3a14338",
+      "bytes": 9429,
+      "sha256": "51f2bc75c02d96977ce9989c25a0947e35428b815a0e82152bad4aba3381d30a",
+      "store_key": "minilm_deploy/byte_inputs"
+    },
+    {
+      "relative": "source/owned_command.py",
+      "blob": "f63107c6786ada223029e7ea0a572b5ed796f783",
+      "bytes": 18154,
+      "sha256": "e4c1b17976b1079e768fc92ebabad290b52dbdbbeb918ee3e5f345f911ccda16",
+      "store_key": "minilm_deploy/owner7"
+    },
+    {
+      "relative": "source/SOURCE_FREEZE.json",
+      "blob": "bc02f8b83d09f025e5e007d20cc87ba19666b959",
+      "bytes": 2015,
+      "sha256": "1e02e5c0fb9a60fb44e1e347c519ac584555ba214c8a35de837a42bad8cc57fb",
+      "store_key": "minilm_deploy/freeze_text"
+    }
+  ],
+  "exact_patches": [
+    {
+      "name": "BYTE_INPUTS_DELTA.patch",
+      "blob": "9b59deb4cbdfcc2f799141dc8016b8a933640f9d",
+      "bytes": 593,
+      "sha256": "ac5e5a45b605d779f7ef408607c54ff59c84436f41a13186e3841d6571df91d5"
+    },
+    {
+      "name": "SUPPORT_DELTA.patch",
+      "blob": "277bd647280781fc82cf1f51b5af5546e060758f",
+      "bytes": 2070,
+      "sha256": "477c846bcb63b8457f058fcbc9e1c53771b0f3fd95ffa9bcdc9ece699b441e3c"
+    }
+  ],
+  "actual_failure": {
+    "commit": "0638a45be5cfe2b985433c5481b1390ce74d0a15",
+    "prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/deploy_actual_v1/",
+    "files": [
+      {
+        "name": "ROOT_REVIEW.json",
+        "blob": "dbbdb94b0a71e3c73810fe9e9678621f4988795b",
+        "bytes": 4838,
+        "sha256": "617dfd41bd8fe10720697a140a420cd72eba5e199996c864edd9beb8eadb89aa"
+      },
+      {
+        "name": "OUTPUT_MANIFEST.json",
+        "blob": "1173a31cb8d41661bdd0490e6828c6215c16c1e5",
+        "bytes": 894,
+        "sha256": "6d6d80eb80bacfa93ac622d9b820157b37f832089c15f5c6aca8292b2863704f"
+      },
+      {
+        "name": "RESULT.json",
+        "blob": "d01c0ab46a306f4e0d19ace0872b19addc1c4770",
+        "bytes": 50112,
+        "sha256": "e0c5e8d55e38be8fd6ddac2bb17b6a7f7ea6b2b76ab035e584d5929276b81647"
+      },
+      {
+        "name": "jobs/00.json",
+        "blob": "33e927ceb971b79e393d5af333d351ce227bdd9c",
+        "bytes": 597,
+        "sha256": "7770b6ef96b5609bc968b50012c711853b8c15ae6182a69599bc887c0a7aa81a"
+      },
+      {
+        "name": "commands/fetch_00.receipt.json",
+        "blob": "bc636b2d01f78dbce5e54f024129284319f69c5a",
+        "bytes": 4320,
+        "sha256": "bb420187f57a719dade463b2660e8aa9cfe6031f0de9a10963dd74b5eba4fb7f"
+      }
+    ],
+    "scope": "All five fetched as complete original text and SHA verified; prefix bytes will be re-read on host by this source, not claimed read in this review."
+  },
+  "owner_runtime": {
+    "name": "OWNER_RUNTIME.json",
+    "blob": "f8b9642239552eb2be883e36588da5d741766a27",
+    "bytes": 2872,
+    "sha256": "e431ef23efff8d98952aa55bbd588cdc3a6f5e7f4a7dcc0f351173d591d303f9"
+  },
+  "current_actuals": {
+    "new_H": null,
+    "new_wheel": null,
+    "installation": null,
+    "numeric_epoch": null
+  },
+  "source_only": true
+}

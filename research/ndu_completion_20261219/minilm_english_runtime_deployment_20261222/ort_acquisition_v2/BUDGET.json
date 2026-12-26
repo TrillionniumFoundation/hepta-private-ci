@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.minilm.single-ORT-acquisition-budget.v1",
+  "limits": {
+    "host_seconds": 1080,
+    "work_seconds": 1020,
+    "final_seconds": 1060,
+    "owner_seconds": 930,
+    "network_seconds": 900,
+    "socket_seconds": 10,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 268435456,
+    "parent_read_calls": 4096,
+    "parent_write_bytes": 16777216,
+    "child_source_and_prefix_read_bytes": 8388608,
+    "network_body_bytes": 17097532,
+    "child_wheel_write_bytes": 17097531,
+    "new_root_disk_bytes": 67108864,
+    "free_reserve_bytes": 2147483648,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 1048576,
+    "owner_attempts": 1,
+    "HTTP_requests": 1,
+    "redirects": 0,
+    "retries": 0,
+    "installations": 0,
+    "numeric_forwards": 0
+  },
+  "actuals": null,
+  "exact_known_inputs": {
+    "owner_runtime_bytes": 18965582,
+    "old_output_bytes": 56441,
+    "old_source_bytes": 109304,
+    "prefix_bytes": 1572864,
+    "network_suffix_bytes": 15524667,
+    "observed_bytes_per_second": 26214.4,
+    "estimated_seconds_at_observed_rate": {
+      "whole": 652.2190475463867,
+      "remaining": 592.2190475463867
+    },
+    "new_source_bytes": 73820
+  },
+  "normal_operation_counts": {
+    "Owner": 1,
+    "HTTP": 1,
+    "automatic_retries": 0,
+    "original_objects_before_after": 21,
+    "Owner_runtime_objects_before_after": 15,
+    "new_source_objects_before_after": 7,
+    "additional_Auth_freeze_before_after": 2,
+    "total_unique_read_roles": 45,
+    "source_files": 7,
+    "source_with_freeze_files": 8,
+    "network_read_calls_upper": 512,
+    "models": 0,
+    "installations": 0,
+    "forwards": 0
+  },
+  "read_accounting": {
+    "parent_byte_inputs_counter_limit": 268435456,
+    "parent_bootstrap_total_cap": 2097152,
+    "child_source_prefix_job_total_upper": 8388608,
+    "original_Owner_unmetered_stdout_re_read_upper": 65536,
+    "network_successful_body_return_upper_including_one_overrun_byte": 17097532,
+    "aggregate_named_application_read_upper": 296084284,
+    "physical_filesystem_pagefault_TLS_wire_and_failed_socket_internal_buffer_bytes": null,
+    "HTTP_headers_and_TLS_handshake_bytes": "Not body bytes; underlying stdlib header limits and H memory/time apply. No physical-wire cap is claimed."
+  },
+  "write_accounting": {
+    "parent_byte_inputs_counter_limit": 16777216,
+    "Owner_two_stream_write_upper": 1114112,
+    "child_wheel_write_upper": 17097531,
+    "aggregate_named_application_write_upper": 34988859,
+    "new_root_disk_limit": 67108864,
+    "output_metadata_inventory_cap": 8388608,
+    "wheel_inventory_cap": 33554432
+  },
+  "timing": {
+    "parent_bootstrap_deadline_seconds": 30,
+    "network_total_deadline": 900,
+    "blocking_socket_timeout_maximum": 10,
+    "Owner_total": 930,
+    "work": 1020,
+    "final": 1060,
+    "H": 1080,
+    "Owner_close_semantics": "unchanged original close chain; cleanup may use original five-second bounded close extension",
+    "disk_observation": "original ten-second completion cadence and one-second-threshold cheap-free callbacks; actual maximum gap is recorded, no continuous or exclusive free guarantee",
+    "free_reserve": 2147483648
+  },
+  "normal_and_failure": {
+    "complete_metadata_requires_no_late_close_error": true,
+    "unknown_new_receipt_not_accepted": true,
+    "unclosed_child_wheel_not_hashed": true,
+    "failed_response_network_bytes": "Counter covers successful response.read returns; actual socket/TLS buffering on failed reads is unknown, never zero-filled.",
+    "new_run_is_not_old_replay": true
+  },
+  "scope": "Application-level bounded acquisition. No numerical calculation, no price/energy/MAC or physical network accounting claim."
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.minilm.single-ORT-acquisition-plan.v1",
+  "status": "source_only_Root_review_required",
+  "source": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/source_v1",
+  "output": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/run_v1",
+  "wheelhouse": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/wheelhouse_v1",
+  "auth": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2/transport_v1/AUTH.acquire.json",
+  "source_freeze": {
+    "bytes": 1188,
+    "sha256": "ffbda3f71c38353e183fdbf8a02732b3880ecd70342b94d8013c415466e96c7e"
+  },
+  "stages": [
+    {
+      "name": "admit",
+      "operations": [
+        "Read exact new source/Auth/freeze before imports; verify unchanged original Owner7 runtime 15 objects.",
+        "Consume old failed H1, complete seven-member original manifest, raw RESULT/job/receipt, full original source bytes, and exact stable 1,572,864-byte prefix.",
+        "Reject any changed prior member, missing old file, symlink, nonordinary prefix, unclosed prior Owner or changed original prefix metadata."
+      ]
+    },
+    {
+      "name": "copy",
+      "operations": [
+        "Create new output/wheelhouse once. Copy old prefix into a distinct .prefix file; full hash/readback and metadata binding.",
+        "Leave original path and every old output/source byte untouched."
+      ]
+    },
+    {
+      "name": "network",
+      "operations": [
+        "One original Owner7 child; one GET with Range: bytes=1572864- and Accept-Encoding: identity.",
+        "Use the exact previously resolved files.pythonhosted.org URL; no proxy, redirect, HEAD, retry or alternate source.",
+        "206 must state bytes 1572864-17097530/17097531; seed the newly created wheel from the new copy and append exactly 15,524,667 response bytes.",
+        "200 must have no Content-Range; write an entirely fresh 17,097,531-byte wheel, retain copied prefix separately.",
+        "All other status/header/length/hash outcomes fail; retain whatever exact new prefix was written."
+      ]
+    },
+    {
+      "name": "close_and_admit",
+      "operations": [
+        "Original wait/drain/dual-EOF/ECHILD/group-absence/subreaper-restoration contract must pass.",
+        "After complete Owner closure, independently hash entire new wheel; require exact fixed 17,097,531 bytes/SHA.",
+        "Re-read all 21 old objects, 15 Owner runtime objects, source/Auth/freeze, and copied prefix; compare full bytes and metadata.",
+        "Create RESULT and full output manifest with readback/late-close rejection. A RESULT passed field alone is not final admission; require H0, terminal summary, complete manifest and full output pins."
+      ]
+    }
+  ],
+  "original_failure": {
+    "publication": "0638a45be5cfe2b985433c5481b1390ce74d0a15",
+    "old_root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1",
+    "job": "1a2b229feb6-d253-2f274",
+    "old_prefix_pin": {
+      "bytes": 1572864,
+      "sha256": "af7b18139927f60e85df864632b27b73b5543438adf9d2ec4f8d671c93698805"
+    },
+    "unchanged_read_objects": 21,
+    "overall_failure_preserved": true
+  },
+  "target": {
+    "filename": "onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "bytes": 17097531,
+    "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13",
+    "url": "https://files.pythonhosted.org/packages/91/d4/3cb1c9eaae1103265ed7eb00a3eaeb0d9ba51dc88edc398b7071c9553bed/onnxruntime-1.24.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  "limits": {
+    "host_seconds": 1080,
+    "work_seconds": 1020,
+    "final_seconds": 1060,
+    "owner_seconds": 930,
+    "network_seconds": 900,
+    "socket_seconds": 10,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 268435456,
+    "parent_read_calls": 4096,
+    "parent_write_bytes": 16777216,
+    "child_source_and_prefix_read_bytes": 8388608,
+    "network_body_bytes": 17097532,
+    "child_wheel_write_bytes": 17097531,
+    "new_root_disk_bytes": 67108864,
+    "free_reserve_bytes": 2147483648,
+    "stdout_bytes": 65536,
+    "stderr_bytes": 1048576,
+    "owner_attempts": 1,
+    "HTTP_requests": 1,
+    "redirects": 0,
+    "retries": 0,
+    "installations": 0,
+    "numeric_forwards": 0
+  },
+  "network_rationale": {
+    "observed_prefix_bytes": 1572864,
+    "old_owner_seconds": 60,
+    "observed_average_bytes_per_second": 26214.4,
+    "constant_rate_estimate_seconds": {
+      "whole": 652.2190475463867,
+      "remaining": 592.2190475463867
+    },
+    "selected_total_response_seconds": 900,
+    "guaranteed_throughput": false,
+    "protocol_overhead_and_failed_socket_buffer_bytes_certified": false
+  },
+  "outputs": {
+    "normal_files": 10,
+    "members_before_manifest": 9,
+    "full_wheel_and_copied_prefix_in_manifest": true,
+    "scope_root": "/home/qian-qi/.cache/ndu-minilm-ort-acquisition-282018167c22-v2",
+    "old_prefix_disposition": "unchanged read-only",
+    "partial_failure_disposition": "retain new root, streams and current prefix; no automatic replay/rollback/removal",
+    "possible_live_writer": "If original new Owner cannot establish group absence, do not hash its wheel and do not mark the inventory complete."
+  },
+  "not_performed": [
+    "No wheel extraction or METADATA admission",
+    "No pip/venv installation",
+    "No ORT/tokenizer/model import or inference",
+    "No other 19 wheels or six model files",
+    "No numerical-epoch or original 13-case qualification"
+  ],
+  "next_step": "This artifact is a single input, not a completed deployment. Root must approve a separate finite remaining acquisition/install successor using this exact retained wheel and original full METADATA/hash lock."
+}
