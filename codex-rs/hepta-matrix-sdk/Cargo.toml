@@ -9,6 +9,8 @@ publish = false
 default = []
 source16d-v1 = []
 qualification-failpoints = []
+crypto-migration-qualification = []
+synapse-sdk-qualification = []
 
 [lib]
 name = "codex_hepta_matrix_sdk"
@@ -19,6 +21,14 @@ doctest = true
 name = "source16d_original"
 path = "tests/source16d_original.rs"
 required-features = ["source16d-v1"]
+
+[[test]]
+name = "crypto_store_upgrade"
+required-features = ["crypto-migration-qualification"]
+
+[[test]]
+name = "synapse_sdk_upgrade"
+required-features = ["synapse-sdk-qualification"]
 
 [lints]
 workspace = true
@@ -38,9 +48,11 @@ tokio-util = { workspace = true, features = ["rt"] }
 url = { workspace = true }
 
 [dev-dependencies]
+blake3 = "=1.8.7"
 ed25519-dalek = { workspace = true }
-matrix-sdk-crypto = { version = "=0.20.1", default-features = false }
-matrix-sdk-sqlite = { version = "=0.20.1", default-features = false }
+matrix-sdk-crypto = { version = "=0.20.1", default-features = false, features = ["experimental-send-custom-to-device"] }
+matrix-sdk-sqlite = { version = "=0.20.1", default-features = false, features = ["event-cache-store"] }
+rusqlite = { version = "=0.41.1", default-features = false }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
 wiremock = { workspace = true }

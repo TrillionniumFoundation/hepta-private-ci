@@ -8,6 +8,14 @@ codex_rust_crate(
         "src/sdk_session_publication_tests.rs",
     ],
     crate_name = "codex_hepta_matrix_sdk",
+    integration_test_features = {
+        "tests/crypto_store_upgrade.rs": ["crypto-migration-qualification"],
+        "tests/synapse_sdk_upgrade.rs": ["synapse-sdk-qualification"],
+    },
+    integration_test_tags = {
+        "hepta-matrix-sdk-crypto_store_upgrade-test": ["manual"],
+        "hepta-matrix-sdk-synapse_sdk_upgrade-test": ["manual"],
+    },
     integration_test_extra_srcs = {
         "tests/source16d_original.rs": glob(["tests/source16d_v1/**/*.rs"]),
     },

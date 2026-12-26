@@ -1,0 +1,9 @@
+# Historical SDK 0.18 fixture source for the independently locked producer.
+# The production graph selects SDK 0.20.1; do not compile this old crate against
+# the production @crates dependency aliases.
+filegroup(
+    name = "legacy-fixture-sources",
+    srcs = glob(["**"], exclude = ["BUILD.bazel"]),
+    tags = ["manual"],
+    visibility = ["//visibility:public"],
+)
