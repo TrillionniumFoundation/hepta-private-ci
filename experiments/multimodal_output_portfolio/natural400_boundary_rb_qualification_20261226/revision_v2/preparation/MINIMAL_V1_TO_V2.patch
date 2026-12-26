@@ -1,0 +1,1187 @@
+--- v1/execution/EXECUTOR_MANIFEST.json
++++ v2/execution/EXECUTOR_MANIFEST.json
+@@ -1,14 +1,14 @@
+ {
+   "schema": "hepta.executor_manifest.v1",
+-  "profile": "natural400_boundary_rb_qualification_20261226.v1",
++  "profile": "natural400_boundary_rb_qualification_20261226.v2",
+   "files": {
+     "execute_once.py": {
+-      "bytes": 11123,
+-      "sha256": "94ad3c4c9dbbb8d04900864742d99c7690f445ed41b010c5db8859e97ff50823"
++      "bytes": 11481,
++      "sha256": "2c325ffa5d1d5b96f1d7ee1b9b9e9dc7b5a44de048aee91bd1a6bac3e2ca6d5b"
+     },
+     "PLAN.json": {
+-      "bytes": 1705,
+-      "sha256": "65d6f3f879d39234e011c7495c5fbe9c5b3a76a486f487c38b0fdcd362bcbee7"
++      "bytes": 2144,
++      "sha256": "afe4316f514fae41758983afcd0311edda9e7fdc0fff33d5dc9220e9d73f8b34"
+     }
+   }
+ }
+--- v1/execution/PLAN.json
++++ v2/execution/PLAN.json
+@@ -1,11 +1,10 @@
+ {
+-  "schema": "hepta.natural400.rb.execution_plan.v1",
+-  "role": "qualify",
+-  "source_manifest_sha256": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
++  "schema": "hepta.natural400.rb.execution_plan.v2",
++  "role": "explicit_io_or_qualify_no_automatic_sequence",
++  "source_manifest_sha256": "722bbbce7c53704ac8963104ec6c6a30273e77329fb8fb5f895ee9e20dce4173",
+   "actual_publication_commit": "REQUIRED_AT_FIRST_EXECUTION_NO_PLACEHOLDER_ACCEPTED",
+   "science_entry": "run_qualification.py",
+   "executor_entry": "execute_once.py",
+-  "intended_output_basename": "first_qualification_q1",
+   "logical_run_count": 1,
+   "retry": 0,
+   "child": {
+@@ -52,5 +51,21 @@
+     "archive_post_creation_bytes": 33554432,
+     "no_guarantee_that_fixed_resource_limits_suffice": true
+   },
+-  "precondition": "Full root source review and actual immutable Git publication plus explicit first-run authorization; source-only candidate is not authorization to execute."
++  "precondition": "Root full source review and immutable publication; first only independent role io. Root must directly admit its actual successful exit and complete archive before separately authorizing role qualify. No automatic followup or retry.",
++  "roles": [
++    "io",
++    "qualify"
++  ],
++  "intended_output_basename_by_role": {
++    "io": "first_io_qualification_r2_q1",
++    "qualify": "first_qualification_r2_q1"
++  },
++  "io_result": {
++    "expected_cases": 6,
++    "expected_fake_write_calls": 7,
++    "expected_injected_ack_write_calls": 2,
++    "scorer_calls": 0,
++    "model_calls": 0,
++    "scientific_modules_imported": 0
++  }
+ }
+--- v1/execution/execute_once.py
++++ v2/execution/execute_once.py
+@@ -68,6 +68,7 @@
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--source", required=True)
++    parser.add_argument("--role", choices=("qualify", "io"), default="qualify")
+     parser.add_argument("--source-manifest", required=True)
+     parser.add_argument("--executor-manifest", required=True)
+     parser.add_argument("--commit", required=True)
+@@ -85,7 +86,7 @@
+         source, executor = Path(args.source).resolve(), Path(__file__).resolve().parent
+         create(output / "INTENT.json", raw_json({
+             "arguments": vars(args), "executable": str(Path(sys.executable).resolve()),
+-            "role": "qualify", "retry": 0, "wait_seconds_after_popen": 60,
++            "role": args.role, "retry": 0, "wait_seconds_after_popen": 60,
+             "requested_outer_operator_timeout_seconds": 90,
+             "requested_outer_cpu_percent": 100, "requested_outer_memory_bytes": 512 * 1024 * 1024,
+             "requested_outer_nice": 15, "child_cpu": [40, 45],
+@@ -112,7 +113,7 @@
+                       str(output / "source" / "run_qualification.py"),
+                       "--output", str(output / "science"),
+                       "--source-manifest", args.source_manifest,
+-                      "--published-commit", args.commit]
++                      "--published-commit", args.commit, "--role", args.role]
+         create(output / "CHILD_COMMAND.json", raw_json({
+             "argv": child_args, "cwd": str(output / "source"),
+             "source_manifest_sha256": args.source_manifest,
+@@ -138,7 +139,10 @@
+                 or status.get("error") is not None or status.get("finalization_errors") != []
+                 or admission.get("source_manifest_sha256") != args.source_manifest
+                 or admission.get("published_commit") != args.commit
+-                or result["counts"]["cases_passed"] != 21):
++                or admission.get("role") != args.role
++                or result.get("qualification_role") != args.role
++                or status.get("qualification_role") != args.role
++                or result["counts"]["cases_passed"] != (21 if args.role == "qualify" else 6)):
+             raise ValueError("Returned qualification is not complete")
+         science_manifest = json.loads((output / "science" / "FILE_MANIFEST.json").read_bytes())
+         actual = {str(p.relative_to(output / "science")) for p in (output / "science").rglob("*")
+@@ -162,7 +166,7 @@
+               "child_pid": None if process is None else process.pid,
+               "source_manifest_sha256": args.source_manifest,
+               "executor_manifest_sha256": args.executor_manifest, "commit": args.commit,
+-              "status_before_archive": "PASSED" if child_exit == 0 and not errors else "FAILED"}
++              "role": args.role, "status_before_archive": "PASSED" if child_exit == 0 and not errors else "FAILED"}
+     try:
+         create(output / "PROCESS.json", raw_json(record))
+     except BaseException as exc:
+@@ -202,7 +206,7 @@
+                "output": str(output), "archive": str(archive), "archive_identity": archive_identity,
+                "source_manifest_sha256": args.source_manifest,
+                "executor_manifest_sha256": args.executor_manifest, "commit": args.commit,
+-               "outer_wall_seconds": time.monotonic() - started, "retry": 0}
++               "outer_wall_seconds": time.monotonic() - started, "retry": 0, "role": args.role}
+     create(output.with_name(output.name + ".HANDOFF.json"), raw_json(handoff))
+     print(json.dumps(handoff, sort_keys=True), flush=True)
+     return 0 if handoff["status"] == "PASSED" else 1
+--- v1/source/FIRST_FAILURE_PROVENANCE.json
++++ v2/source/FIRST_FAILURE_PROVENANCE.json
+@@ -0,0 +1,34 @@
++{
++  "schema": "hepta.natural400.rb.original-failure.v1",
++  "source_commit": "ed4f87089380586f37479aa8883461f1060bc26b",
++  "source_manifest_sha256": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
++  "executor_manifest_sha256": "c2204f8281edcfbd5f0c967e781dc6a456779d338629b74b2e9085a5c30197e1",
++  "job_id": "1a2b12740e0-d253-2d36d",
++  "child_exit": -9,
++  "child_wait_timed_out": true,
++  "outer_exit": 1,
++  "operator_timeout": false,
++  "original_zip": {
++    "bytes": 117434,
++    "sha256": "f8f6eb06f45749c765527f7d2e3acea318ef738b86155723e126f81df8aeb202"
++  },
++  "evidence_status": "Root reported complete CRC/SHA/local-byte readback of 86 ZIP members via job1a2b12a4ad6-d253-2d3e3 exit0. This revision author has not re-opened that ZIP.",
++  "reported_prefix": {
++    "checks_P01_P10_R01_R08_recorded_pass": 18,
++    "journal_bytes": 4908776,
++    "journal_complete_lines": 642,
++    "reference_requests": 303,
++    "reference_returns": 303,
++    "sqrt_requests": 2,
++    "sqrt_returns": 2,
++    "last_complete_reference": "G_IMAGE_A:reference:242",
++    "last_candidate_return": "calls/0024_RETURN",
++    "gaussian_groups_with_final_conclusion": 0,
++    "fd_comparisons_with_final_conclusion": 0,
++    "science_PROCESS_exists": false,
++    "science_RESULT_exists": false
++  },
++  "interpretation": "First failure remains FAILED. No observed numerical mismatch was reported in the saved prefix; no Gaussian/FD conclusion exists. No source update converts this failure to PASS.",
++  "revision_runs": 0,
++  "retry": 0
++}
+--- v1/source/PROTOCOL.json
++++ v2/source/PROTOCOL.json
+@@ -1,11 +1,12 @@
+ {
+-  "schema": "hepta.natural400.rb.qualification_protocol.v1",
++  "schema": "hepta.natural400.rb.qualification_protocol.v2",
+   "status": "complete_source_candidate_not_executed",
+   "original_rb_publication": "b255f148986fb7f6eb6d4b26dc18ac5780b60d29",
+   "original_scorer_packet": "6b90499d951ab5576b43c32a751997b63419765e",
+   "original_scorer_sha256": "aa81aa9cf0908d12faa474b9cc80bec466e6839d90bceff84192eaa6c7c89b92",
+   "original_scorer_byte_identical": true,
+   "roles": [
++    "io",
+     "qualify"
+   ],
+   "matrix": {
+@@ -378,7 +379,55 @@
+     "short_writes_explicitly_handled": true,
+     "original_failure_prefix_kept": true,
+     "actual_process_exit_and_complete_archive_required": true,
+-    "first_failure_no_retry": true
++    "first_failure_no_retry": true,
++    "journal_contract": {
++      "primitive": "Every original primitive event is encoded with unchanged plain/encode and immediately fully write_all'd. Returned event means complete write, not independent fsync.",
++      "explicit_boundaries": [
++        "Suite.call request before function",
++        "Suite.call returned value before downstream checks",
++        "Suite.call captured exception before rethrow",
++        "every CHECK_BEFORE_ASSERT after its complete details",
++        "finalization"
++      ],
++      "reference_table_scope": "Each independent numeric row/edit alignment/math call is a primitive. All original requests and returns remain. A full table is synced/read back at its subsequent complete-table check; not one fsync per reference row.",
++      "verification": "Each boundary fsyncs journal then compares every byte in the newly written contiguous segment, without sampling. The cumulative SHA must match all bytes reported actually written.",
++      "acknowledgment": "A separate create-only durability/NNNN_ACK.json is fully written, fsynced and read back. Counts distinguish journal bytes written/fsynced/readback-verified and acknowledgments retained.",
++      "complete_final_readback": "close attempts whole-journal streaming SHA/length readback even after final boundary/ACK error. Boundary errors remain fatal.",
++      "prefix": "A failed/short write preserves actual tail and counters. Non-acknowledged tail is not called durable or a completed qualification.",
++      "no_delay_or_dedup_of_primitive_writes": true,
++      "no_per_primitive_durability_claim": true,
++      "physical_and_logical_byte_caps_unchanged": true,
++      "marker_files_charged_to_same_16MiB": true
++    },
++    "timing": {
++      "clocks": [
++        "time.monotonic_ns",
++        "time.process_time_ns"
++      ],
++      "categories": [
++        "encoding",
++        "write",
++        "fsync",
++        "readback",
++        "hashing"
++      ],
++      "counts_include_failed_attempts": true,
++      "readback_includes_comparison_and_hash_of_read_data": true,
++      "scope": "Store operations including ACK files; excludes child final control JSON and outer snapshots/manifest/archive; total Store wall/CPU separately reported. Not exhaustive CPU attribution.",
++      "write_scope": "The write_all region includes accounting/pending-buffer/hash callbacks; it is not a pure syscall-latency measurement."
++    },
++    "cooperative_probes": {
++      "seconds": 50,
++      "full_numeric_sse_loop_every_samples": 1024,
++      "numeric_entry_and_return": true,
++      "text_entry": true,
++      "every_named_math_entry_and_return": true,
++      "call_request_and_return_after_retention": true,
++      "every_check_after_durable_details": true,
++      "io_not_preemptible": "Blocking os.write/fsync/read is bounded by actual external wait, not claimed preempted by the cooperative clock.",
++      "storage_test_case_boundaries": true
++    },
++    "new_io_gate_first": true
+   },
+   "limits": {
+     "target_provenance": "Declared integer/mask/quality fixtures, not actual Memory-factory episode authentication.",
+@@ -387,5 +436,63 @@
+     "math_module_identity_not_transitive_native_accuracy_proof": true,
+     "no_training_or_actual_hard_acceptance": true,
+     "no_parameter_gradient_variance_guarantee": true
++  },
++  "revision": {
++    "predecessor_commit": "ed4f87089380586f37479aa8883461f1060bc26b",
++    "predecessor_packet": "16ec09ed6f41152a281f2886eae872880d63b9bd",
++    "predecessor_source_manifest": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
++    "purpose": "Preserve identical numerical matrix while replacing primitive journal fsync with complete prefix boundary fsync/readback and adding measured IO/CPU timing plus cooperative probes.",
++    "old_failure_preserved": true,
++    "planned_execution": "One freshly published v2 full 21-case qualification only after root authorization; not a recovery or refund of v1 paid work.",
++    "no_new_scientific_execution_in_preparation": true
++  },
++  "io_qualification": {
++    "role": "io",
++    "fixed_cases": 6,
++    "matrix": [
++      {
++        "id": "IO01",
++        "purpose": "write_all partial progress preserves all ten bytes",
++        "fake_calls": 3,
++        "expected_progress": [
++          2,
++          1,
++          7
++        ]
++      },
++      {
++        "id": "IO02",
++        "purpose": "zero progress after three bytes fails and preserves the exact prefix",
++        "fake_calls": 2
++      },
++      {
++        "id": "IO03",
++        "purpose": "writer exception after three bytes preserves exception and exact prefix",
++        "fake_calls": 2
++      },
++      {
++        "id": "IO04",
++        "purpose": "real primitive records are fully written without primitive fsync; explicit boundary and final full readback acknowledge exact bytes"
++      },
++      {
++        "id": "IO05",
++        "purpose": "partial real ACK write fails after journal durability; no false successful ACK; the failed short file and error remain through close",
++        "injected_writer_calls": 2
++      },
++      {
++        "id": "IO06",
++        "purpose": "one-byte deliberate fixture corruption fails both boundary and final complete journal readback; original and corrupted bytes retained"
++      }
++    ],
++    "expected_fake_writer_calls": 7,
++    "expected_injected_ack_writer_calls": 2,
++    "numerical_matrix_calls": 0,
++    "source_scorer_imports": 0,
++    "gaussian_imports": 0,
++    "model_calls": 0,
++    "shared_16MiB_budget_across_fixture_and_root_stores": true,
++    "same_outer_and_child_limits": true,
++    "acceptance": "Each complete result is retained and boundary-verified before its predicate. Root independently admits actual exit0 and full archive before any qualify authorization.",
++    "automatic_scientific_followup": false
+   }
+ }
+--- v1/source/PROVENANCE.json
++++ v2/source/PROVENANCE.json
+@@ -1,6 +1,6 @@
+ {
+-  "schema": "hepta.natural400.rb.qualification.provenance.v1",
+-  "status": "source_only_not_scientifically_executed",
++  "schema": "hepta.natural400.rb.qualification.provenance.v2",
++  "status": "source_only_retention_revision_not_scientifically_executed",
+   "original_rb": {
+     "publication_commit": "b255f148986fb7f6eb6d4b26dc18ac5780b60d29",
+     "packet_blob": "6b90499d951ab5576b43c32a751997b63419765e",
+@@ -33,7 +33,16 @@
+   "fixtures": "All freshly declared synthetic integers/rationals in rb_fixtures.py; no old Memory, private bank, 517, selection, evaluation or model checkpoint inputs.",
+   "theory_scope": "Exact integer/Fraction scorer and ordinary-F64 numerical approximation of a finite ideal-Gaussian conditional expectation. No machine outward bound, no global plug-in unbiasedness or hard acceptance.",
+   "requested_task": "18 scorer semantics/refusals plus 3 Gaussian conditional-operator groups, 12 CDF-expectation FD comparisons; source preparation before root review/publication.",
+-  "proposed_git_directory": "experiments/multimodal_output_portfolio/natural400_boundary_rb_qualification_20261226",
++  "proposed_git_directory": "experiments/multimodal_output_portfolio/natural400_boundary_rb_qualification_20261226/revision_v2",
+   "source_mutation_of_original_profile": false,
+-  "branch_or_ref_mutation": false
++  "branch_or_ref_mutation": false,
++  "retention_predecessor": {
++    "commit": "ed4f87089380586f37479aa8883461f1060bc26b",
++    "packet": "16ec09ed6f41152a281f2886eae872880d63b9bd",
++    "source_manifest": "336eb5177a2e131b0c96709342e69cf1d14ab77a5fff7c10d4ad9dbbdb6b3cac",
++    "executor_manifest": "c2204f8281edcfbd5f0c967e781dc6a456779d338629b74b2e9085a5c30197e1",
++    "first_failure_json": "FIRST_FAILURE_PROVENANCE.json",
++    "old_failure_not_reclassified": true
++  },
++  "scientific_changes": "None: same fixtures, constants, source scorer, numerical expressions, scientific matrix and expected counts. Retention/time-check changes plus an isolated six-case storage role."
+ }
+--- v1/source/README.md
++++ v2/source/README.md
+@@ -1,6 +1,6 @@
+ # natural400 边界 Rao–Blackwell：有限评分与 Gaussian 资格候选
+ 
+-本目录是独立的新 source-only profile。原七文件理论/评分器已发布于
++本目录是独立的 v2 保全修订候选；v1 首失败及其已付数值永久保留。原七文件理论/评分器已发布于
+ `b255f148986fb7f6eb6d4b26dc18ac5780b60d29`；这里的
+ `boundary_counterfactual.py` 与原评分器逐字相同。
+ 
+@@ -23,3 +23,5 @@
+ 这不是原 IEEE 整图的严格误差包络，也不是 finite-MC 非线性根目标的无偏梯度资格。
+ 没有模型、RNG、媒体 payload composition/解码、训练或硬接受；UTF-8 输入准入解码单独计数。
+ 完整 PCM 65534×8000 阈值矩阵不在本轮范围。
++
++本次只修记录器、明确阶段durability，并插入非科学协作探针。完整说明见 RETENTION_REVISION_ZH.md；旧失败身份及root读回范围见 FIRST_FAILURE_PROVENANCE.json。先独立role io六项，再由root核完整实际原件另授权role qualify；不自动连跑，原21矩阵及资源不变。当前两个角色均0执行。
+--- v1/source/RETENTION_REVISION_ZH.md
++++ v2/source/RETENTION_REVISION_ZH.md
+@@ -0,0 +1,96 @@
++# RB21 v2：完整写入与有界阶段持久化
++
++## 修订对象与首失败
++
++v1源码固定提交 ed4f87089380586f37479aa8883461f1060bc26b，资格逻辑作业
++1a2b12740e0-d253-2d36d。root已报告完整只读核验86个原归档成员。
++原child在60秒等待后被杀，exit−9，outer exit1，原117434B ZIP SHA
++f8f6eb06f45749c765527f7d2e3acea318ef738b86155723e126f81df8aeb202 永久保留为失败。
++
++已保存P01–P10及R01–R08的18个pass，不等于21组整体通过。最后完整参考行是
++G_IMAGE_A:reference:242；无G01/G02/G03或FD终结论，无science PROCESS/RESULT。
++作者没有重新打开该ZIP或重新运行任何已付数值，本修订中的来源记录明确注明root读回。
++
++v1每个primitive事件都fsync，参考表和数学调用密集产生小同步操作。
++本次不声称已测得哪个环节占用多少时间；新记录器加入独立wall/CPU计时，
++以便实际下一次完整资格中观察。不得把过去无计时的瓶颈推断写成测量值。
++
++## 完整性不变，durability语义明确改变
++
++每个原request/return/error/CHECK事件仍用原plain/encode逐字格式构造，并立即完整
++write_all。没有抽样、删记录、重新计算、摘要替代原值、压缩或延后原始写入。
++短写继续循环；零/无效进度抛错；实际已写尾和逻辑生成量分账。
++
++原primitive事件不再各自fsync，返回只表示“完整written”。以下明确边界做journal
++fsync和完整待确认段逐字readback：
++
++1. Suite.call的请求已单独保全后、进入函数前。
++2. Suite.call完整返回或异常已单独保全后、后续判断前。
++3. 每个CHECK_BEFORE_ASSERT的完整details写完后、assert前。
++4. close finalization。
++
++独立full-SSE/edit/math调用在此是原样保留的primitive；完整参考表的科学检查
++作为阶段边界，不再每行fsync。其若在表内失败，已写prefix仍保存，但最后没有ACK
++的尾不被称为已独立durable。源码不会因为某个old pass而跳过新资格计划中的调用。
++
++每个boundary从上一verified offset开始读取全部新字节，非抽样；累计SHA必须等于
++所有实际写入字节。先成功fsync/readback，再创建独立durability/NNNN_ACK.json，
++该ACK也完整write/fsync/readback，计入原16MiB。ACK只声明其记录的前缀。
++结束时另对整个journal流式SHA/长度完整读回；即使final boundary或ACK失败也尝试这一步，
++但先前失败不会因后来读回成功而消失。所有close错误留在PROCESS/FAILURE并要求非零终态。
++
++“complete_events”表示完整write，journal_fsynced、readback_verified和ACK数量分别报告。
++只有完整实际child exit0、RESULT/PROCESS成功、无finalization errors及外层完整归档
++均成立，才允许完整资格PASS。
++
++## 预算、数学及成本
++
++21项（18原评分/拒绝+3Gaussian）、12个中心差分、全部mu/sigma/h、容差、2926个named
++math返回、独立完整SSE及对齐数量、执行次序、candidate scorer和CDF reference均不变。
++只新增以下非科学工作：
++
++- Store encoding/write/fsync/readback/hash计时，分别记录monotonic_ns和process_time_ns；
++  失败尝试也计入。readback计时含其比较/读数据hash。
++- SSE循环每1024样本协作检查，数值entry/return、text entry、math entry/return及
++  已持久化调用/检查边界的协作检查。原整数加乘及F64数学表达式顺序不变。
++- 完整段readback、ACK文件与最终全journal验证。
++
++timing仅覆盖Store，不包含最终控制JSON及outer源码快照/manifest/archive；
++另记录Store总wall/CPU。它不是全部CPU指令分解，也不是未计部分免费。write区段包含write_all内的计数、pending-buffer及hash回调，不冒充纯系统调用延迟。
++
++50秒cooperative、CPU40/45、AS256MiB、FSIZE32MiB、Popen等待60秒、
++h外层90秒/CPU100/512MiB/nice15、16MiB原件、2MiB单记录、
++128KiB控制预留及32MiB归档事后门全部保持。
++阻塞os.write/fsync/read本身不能被cooperative Python探针抢占，实际外层等待仍是最后上限。
++本修订不保证固定时间/容量足够；若失败，仍保留第一失败，不加时、不减矩阵。
++
++## 新独立纯I/O资格
++
++单独role io，固定6项，不调用21数值矩阵：
++
++IO01 分段write_all得到完整10字节，账户2/1/7；
++IO02 三字节后返回零进度，OSError且仅三字节prefix；
++IO03 三字节后抛异常，原异常和同prefix；
++IO04 两真实journal事件在primitive阶段无fsync，边界后完整原字相等及ACK，最终全读回；
++IO05 真实ACK首次写至多三字节后注入异常，不增加ACK成功数，保留短文件，
++后续close可做新边界但原错误不被删除；
++IO06 在自己fixture的journal覆盖一个字节，边界和最终整journal验证均拒绝，
++保存原字及故意损坏原件，不把后者当生产数据。
++
++fake writer请求/进度/异常和真实Store返回在各断言前完整保存。
++三个fake writer共7次确定调用；真实ACK故障有2次注入writer调用。
++所有fixture Store与外层记录器共享同一16MiB字节账本，不能各获新配额。
++write_all仅新增可选writer注入参数，生产默认仍调用原os.write。
++cases/异常完全由明确fixture固定，不改变科学返回和误差门。
++
++io使用相同实际50/60/90s及其它资源上限；源码只导入记录器，拒绝scorer/Gaussian等模块已导入。
++root须先核此角色实际exit0、完整档和六项原值，才另授权qualify。
++监督器没有从io自动启动qualify的路径。
++
++## 执行边界
++
++完整v2目前尚未执行。下一次资格必须由root全文审阅、实际Git冻结后明确授权。
++qualify是新版本完整21矩阵，不冒充v1断点恢复，v1已付成本不退款；
++io是新增的独立故障门，不当作原21或Gaussian数值已通过。
++原v1所有源码/结果不覆盖。不新引入NumPy，不新模型/RNG/硬codec/训练，
++不运行完整PCM大表。当前允许的工作只有源写入、AST/compile和SHA/差异/封装。
+--- v1/source/SOURCE_MANIFEST.json
++++ v2/source/SOURCE_MANIFEST.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "hepta.source_manifest.v1",
+-  "profile": "natural400_boundary_rb_qualification_20261226.v1",
++  "profile": "natural400_boundary_rb_qualification_20261226.v2",
+   "files": {
+     "backend_identity.py": {
+       "bytes": 2321,
+@@ -15,12 +15,16 @@
+       "sha256": "a3eec9b5e67857491350a3d62abe7fa7c9cc0eff94bf353e5d1ea351ec721a69"
+     },
+     "exact_reference.py": {
+-      "bytes": 3200,
+-      "sha256": "0400937297e60a9a1f5ccae3f0241ce7d440ad1e79870f32de2a6004a69f6bf4"
++      "bytes": 3535,
++      "sha256": "fdad6396a46e50b68ce46d17d1e4b48341d2a42e4162a34bd0638f334d4413b5"
++    },
++    "FIRST_FAILURE_PROVENANCE.json": {
++      "bytes": 1519,
++      "sha256": "198e83c6275c70c45e9431a760cca20c0c6f1834711aa31c0ce5f388fe8e34ea"
+     },
+     "gaussian_boundary.py": {
+-      "bytes": 6319,
+-      "sha256": "49d73b901ecb5a3dc323726305eba98ec8ee38f87656cc1ff1df4fc15b946f49"
++      "bytes": 6432,
++      "sha256": "f0051917fbba597ee7c610293fd0c271de322f912f329421e3c323dd9cb4492f"
+     },
+     "MATHEMATICS_ZH.md": {
+       "bytes": 6859,
+@@ -31,32 +35,40 @@
+       "sha256": "555239a74c85399f5bbc8744717f7e1c0f53ed9e2d5e0ce0841276ba0ff992e6"
+     },
+     "PROTOCOL.json": {
+-      "bytes": 14507,
+-      "sha256": "c20a616f88d2fb9b6522e9ba9bc7fc9440a09b554ace4ae0b55795b40dd5a77c"
++      "bytes": 19919,
++      "sha256": "c78a1396dd24188fd9d997061ecb3203d6cc849f1b8cc2292162fa7ab614581c"
+     },
+     "PROVENANCE.json": {
+-      "bytes": 2061,
+-      "sha256": "2b0781dc93de1809d98c0f58c6b0256037b551bf1a2abbea337109b4618399d2"
++      "bytes": 2731,
++      "sha256": "9099c437e867adaf290f5a2f7cb335d5f24db028d841b50aa9db5ee5d822f3f2"
+     },
+     "qualified_io.py": {
+-      "bytes": 5576,
+-      "sha256": "1d8f839c9b76391cc98ce1c26ae5796cf32e1c608e8cf565b08b4d40a399a840"
++      "bytes": 15385,
++      "sha256": "c07722e288a88b2d2283ebf3e86643d7a3b489dff177da0ca7f11f3322dbc3e5"
+     },
+     "qualify_cases.py": {
+-      "bytes": 22263,
+-      "sha256": "ad21b6b6099a025520c70c542ea0df2850761ea4f4ed1e838c2cd35a70afb3b8"
++      "bytes": 22657,
++      "sha256": "9c4f10920e51a01f87f5cf063244451b152520a83d72f9eea055c2cb91d92e17"
++    },
++    "qualify_io.py": {
++      "bytes": 11596,
++      "sha256": "fad8e1c94221accd88ba950543a88dd79c28401b4d8a68379f8d50a7be031c02"
+     },
+     "rb_fixtures.py": {
+       "bytes": 4152,
+       "sha256": "4024b9154297a417ff5c2ff53434ddff0ea1c4c7ee615188ea430928490320b4"
+     },
+     "README.md": {
+-      "bytes": 1680,
+-      "sha256": "9bed293bb6bd780fa0d2472d2c4f649c487e6cf979189f86698e74adf2d7d6e4"
++      "bytes": 2079,
++      "sha256": "37afc9d956a62f0395b8e7a35bf4d2a9971f9d30f54f365e2baa8ca0513e585f"
++    },
++    "RETENTION_REVISION_ZH.md": {
++      "bytes": 6072,
++      "sha256": "2b626a8bb38910533fab95b0f243f6d7a70c1bf16c65ec22196d6ed32c145fd7"
+     },
+     "run_qualification.py": {
+-      "bytes": 5744,
+-      "sha256": "38de6b61294cf41ada311beec4310996aa97fd8aa9074227f3631059c7f94c89"
++      "bytes": 6008,
++      "sha256": "8a8bd266fcd9e9785ffc8cb4e3b306c47908c314fe15d50991c1cf2c7f7a0274"
+     }
+   }
+ }
+--- v1/source/exact_reference.py
++++ v2/source/exact_reference.py
+@@ -12,6 +12,7 @@
+                        "edit_calls": 0, "complete_alignment_paths": 0}
+ 
+     def numeric(self, mode, values, target, label, baseline=False):
++        self.store.check_time("exact_numeric_entry:" + label)
+         phase = "baseline" if baseline else "candidate"
+         self.counts["numeric_" + phase + "_calls"] += 1
+         self.store.event("exact_reference_request", label, mode=mode, phase=phase,
+@@ -20,16 +21,20 @@
+         if len(values) != n or len(target) != n:
+             raise ValueError("Independent full-output reference extent")
+         squared = 0
+-        for a, b in zip(values, target):
++        for position, (a, b) in enumerate(zip(values, target)):
++            if position % 1024 == 0:
++                self.store.check_time("exact_numeric_loop:" + label + ":" + str(position))
+             squared += (a - b) * (a - b)
+             self.counts["numeric_" + phase + "_samples"] += 1
+         span = 65535 if mode == 2 else 255
+         result = {"sse": squared, "quality": 1 - F(squared, n * span * span),
+                   "samples": n, "span": span}
+         self.store.event("exact_reference_return", label, result=result)
++        self.store.check_time("exact_return_written:" + label)
+         return result["quality"]
+ 
+     def text(self, values, target, label):
++        self.store.check_time("exact_text_entry:" + label)
+         self.counts["edit_calls"] += 1
+         self.store.event("exact_reference_request", label, mode=0, values=values, target=target)
+         if len(values) != 3 or len(target) != 3:
+--- v1/source/gaussian_boundary.py
++++ v2/source/gaussian_boundary.py
+@@ -23,6 +23,7 @@
+         self.scale = self.call("sqrt_density", math.sqrt, 2.0 * math.pi)
+ 
+     def call(self, name, function, *arguments):
++        self.store.check_time("math_entry:" + name)
+         row = self.counts.setdefault(name, {"attempted": 0, "returned": 0, "failed": 0})
+         row["attempted"] += 1
+         self.store.event("math_request", name, arguments=arguments, ordinal=row["attempted"])
+@@ -35,6 +36,7 @@
+         row["returned"] += 1
+         self.store.event("math_return_before_gate", name, arguments=arguments, value=value,
+                          ordinal=row["returned"])
++        self.store.check_time("math_return_written:" + name)
+         return finite_float(value, name)
+ 
+     def density(self, z):
+--- v1/source/qualified_io.py
++++ v2/source/qualified_io.py
+@@ -35,10 +35,11 @@
+                        separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+ 
+ 
+-def write_all(fd, raw, account=None):
++def write_all(fd, raw, account=None, writer=None):
++    writer = os.write if writer is None else writer
+     offset = 0
+     while offset < len(raw):
+-        count = os.write(fd, raw[offset:])
++        count = writer(fd, raw[offset:])
+         if type(count) is not int or count <= 0 or count > len(raw) - offset:
+             raise OSError("No valid write progress; actual prefix retained")
+         offset += count
+@@ -87,63 +88,247 @@
+     return manifest
+ 
+ 
++class _Budget:
++    """One shared physical/logical ledger for root and pure-IO fixture stores."""
++    def __init__(self):
++        self.physical_written = 0
++        self.logical_generated = 0
++
++
+ class Store:
+-    def __init__(self, root):
++    """Immediate complete writes; durable journal prefixes at explicit boundaries."""
++    def __init__(self, root, *, budget=None):
++        if budget is not None and type(budget) is not _Budget:
++            raise ValueError("Internal exact shared budget required")
++        self.budget = _Budget() if budget is None else budget
+         self.root = Path(root)
+         self.root.mkdir(exist_ok=False)
+         self.started = time.monotonic()
++        self.cpu_started = time.process_time()
+         self.logical_generated = 0
+         self.physical_written = 0
+         self.completed_files = 0
+         self.events = 0
+         self.last_attempt = None
++        self.last_event_attempt = None
++        self.cooperative_checks = 0
++        self.last_cooperative_location = None
++        self.timing = {name: {"attempts": 0, "wall_ns": 0, "cpu_ns": 0}
++                       for name in ("encoding", "write", "fsync", "readback", "hashing")}
++        self.journal_written = 0
++        self.journal_verified = 0
++        self.journal_fsynced = 0
++        self.pending = bytearray()
++        self.journal_hash = hashlib.sha256()
++        self.verified_hash = hashlib.sha256()
++        self.boundary_attempts = 0
++        self.boundaries_acknowledged = 0
++        self.last_boundary = None
++        self.full_journal_readback = None
++        self.close_errors = []
+         self.journal = os.open(self.root / "journal.jsonl",
+                                os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+ 
++    def _timed(self, name, function, *args):
++        row = self.timing[name]
++        row["attempts"] += 1
++        wall, cpu = time.monotonic_ns(), time.process_time_ns()
++        try:
++            return function(*args)
++        finally:
++            row["wall_ns"] += time.monotonic_ns() - wall
++            row["cpu_ns"] += time.process_time_ns() - cpu
++
+     def _account(self, count):
+         self.physical_written += count
+-
+-    def check_time(self):
++        self.budget.physical_written += count
++
++    def check_time(self, location="unspecified"):
++        self.cooperative_checks += 1
++        self.last_cooperative_location = location
+         if time.monotonic() - self.started > COOPERATIVE_SECONDS:
+-            raise TimeoutError("Fixed cooperative work deadline")
++            raise TimeoutError("Fixed cooperative work deadline at " + location)
+ 
+     def _admit(self, raw, name):
+         self.logical_generated += len(raw)
++        self.budget.logical_generated += len(raw)
+         self.last_attempt = {"name": name, "bytes": len(raw),
+-                             "sha256": hashlib.sha256(raw).hexdigest()}
+-        if len(raw) > FILE_CAP or self.physical_written + len(raw) > RAW_CAP:
++                             "sha256": self._timed(
++                                 "hashing", lambda: hashlib.sha256(raw).hexdigest())}
++        if len(raw) > FILE_CAP or self.budget.physical_written + len(raw) > RAW_CAP:
+             raise RuntimeError("Fixed original-output byte cap")
+ 
+     def put(self, name, value):
+         if not name.endswith(".json") or ".." in Path(name).parts or Path(name).is_absolute():
+             raise ValueError("Relative JSON output member required")
+-        raw = encode(value)
++        raw = self._timed("encoding", encode, value)
+         self._admit(raw, name)
+-        create_bytes(self.root / name, raw, self._account)
++        path = self.root / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
++        try:
++            self._timed("write", write_all, fd, raw, self._account)
++            self._timed("fsync", os.fsync, fd)
++        finally:
++            os.close(fd)
++        retained = self._timed("readback", path.read_bytes)
++        if retained != raw:
++            raise OSError("Saved bytes differ on immediate readback")
+         self.completed_files += 1
+ 
+     def event(self, kind, name, **extra):
+-        raw = encode({"index": self.events, "kind": kind, "case": name, **extra})
++        if self.journal is None:
++            raise OSError("Journal already closed")
++        raw = self._timed("encoding", encode,
++                         {"index": self.events, "kind": kind, "case": name, **extra})
+         self._admit(raw, "journal.jsonl")
+-        write_all(self.journal, raw, self._account)
+-        os.fsync(self.journal)
++        first = self.journal_written
++        self.last_event_attempt = {"index": self.events, "kind": kind, "case": name,
++                                   "start": first, "expected_bytes": len(raw),
++                                   "written_bytes": 0, "complete_write": False}
++        copied = 0
++
++        def account(count):
++            nonlocal copied
++            # This callback runs after os.write reports actual progress.
++            chunk = raw[copied:copied + count]
++            self._account(count)
++            self.journal_written += count
++            self.last_event_attempt["written_bytes"] += count
++            copied += count
++            self.pending.extend(chunk)
++            self.journal_hash.update(chunk)
++
++        self._timed("write", write_all, self.journal, raw, account)
+         self.events += 1
++        self.last_event_attempt["complete_write"] = True
++        # No primitive fsync claim: boundary() records durable prefix acknowledgments.
++
++    def _read_pending(self, first, expected):
++        got_hash = hashlib.sha256()
++        size = 0
++        with open(self.root / "journal.jsonl", "rb", buffering=0) as stream:
++            if os.fstat(stream.fileno()).st_size != self.journal_written:
++                raise OSError("Journal size differs before prefix readback")
++            stream.seek(first)
++            while size < len(expected):
++                raw = stream.read(min(65536, len(expected) - size))
++                if not raw or raw != expected[size:size + len(raw)]:
++                    raise OSError("Journal pending prefix differs")
++                got_hash.update(raw)
++                size += len(raw)
++            if stream.read(1):
++                raise OSError("Unexpected journal suffix at boundary")
++        return {"bytes": size, "sha256": got_hash.hexdigest()}
++
++    def boundary(self, name):
++        """Verify every byte since the previous prefix, then retain a separate ACK."""
++        if self.journal is None:
++            raise OSError("Journal already closed")
++        ordinal = self.boundary_attempts
++        self.boundary_attempts += 1
++        first, last = self.journal_verified, self.journal_written
++        expected = bytes(self.pending)
++        self.last_boundary = {"ordinal": ordinal, "name": name, "start": first, "end": last,
++                              "status": "attempted", "complete_events_written": self.events}
++        if first + len(expected) != last:
++            raise OSError("In-memory pending prefix is incomplete")
++        self._timed("fsync", os.fsync, self.journal)
++        self.journal_fsynced = last
++        retained = self._timed("readback", self._read_pending, first, expected)
++        if retained["bytes"] != len(expected):
++            raise OSError("Incomplete journal boundary readback")
++        self.verified_hash.update(expected)
++        if self.verified_hash.hexdigest() != self.journal_hash.hexdigest():
++            raise OSError("Cumulative written/read journal identity differs")
++        self.journal_verified = last
++        self.pending.clear()
++        row = {**self.last_boundary, "status": "journal_prefix_fsynced_and_readback_equal",
++               "complete_segment_readback": retained,
++               "cumulative_sha256": self.verified_hash.hexdigest(),
++               "primitive_records_independently_fsynced": False,
++               "acknowledgment_file": "durability/%04d_ACK.json" % ordinal}
++        self.last_boundary = dict(row)
++        self.put(row["acknowledgment_file"], row)
++        self.boundaries_acknowledged += 1
++        self.last_boundary["acknowledgment_file_retained"] = True
++        return row
++
++    def _read_full_journal(self):
++        value = hashlib.sha256()
++        size, lines = 0, 0
++        with open(self.root / "journal.jsonl", "rb", buffering=0) as stream:
++            while True:
++                raw = stream.read(65536)
++                if not raw:
++                    break
++                value.update(raw)
++                size += len(raw)
++                lines += raw.count(b"\n")
++        expected = {"bytes": self.journal_written, "sha256": self.journal_hash.hexdigest()}
++        actual = {"bytes": size, "sha256": value.hexdigest()}
++        if actual != expected:
++            raise OSError("Final complete journal readback differs")
++        return {**actual, "newline_count": lines,
++                "complete_events_claimed": self.events,
++                "actual_prefix_verified": True,
++                "all_events_durable": self.journal_fsynced == size,
++                "partial_event_if_any": (None if self.last_event_attempt is None
++                    or self.last_event_attempt["complete_write"] else dict(self.last_event_attempt))}
+ 
+     def close(self):
+-        if self.journal is not None:
++        if self.journal is None:
++            return
++        try:
++            try:
++                self.boundary("FINALIZE")
++            except BaseException as error:
++                self.close_errors.append({"operation": "final_boundary", "type": type(error).__name__,
++                                          "message": str(error)})
++            # A boundary/ACK error must not skip the independent complete readback.
++            try:
++                self.full_journal_readback = self._timed("readback", self._read_full_journal)
++            except BaseException as error:
++                self.close_errors.append({"operation": "complete_journal_readback",
++                                          "type": type(error).__name__, "message": str(error)})
++        finally:
+             fd, self.journal = self.journal, None
+             try:
+-                os.fsync(fd)
+-            finally:
+                 os.close(fd)
++            except BaseException as error:
++                self.close_errors.append({"operation": "close_fd", "type": type(error).__name__,
++                                          "message": str(error)})
++        if self.close_errors:
++            raise OSError("Journal finalization incomplete: " + repr(self.close_errors))
+ 
+     def counters(self):
+         return {"logical_json_bytes_generated": self.logical_generated,
+                 "physical_bytes_written": self.physical_written,
++                "shared_physical_bytes_written": self.budget.physical_written,
++                "shared_logical_json_bytes_generated": self.budget.logical_generated,
+                 "completed_json_files": self.completed_files, "journal_events": self.events,
+-                "last_attempt": self.last_attempt,
++                "last_attempt": None if self.last_attempt is None else dict(self.last_attempt),
++                "last_event_attempt": None if self.last_event_attempt is None else dict(self.last_event_attempt),
++                "journal_written_bytes": self.journal_written,
++                "journal_fsynced_bytes": self.journal_fsynced,
++                "journal_readback_verified_bytes": self.journal_verified,
++                "journal_pending_bytes": len(self.pending),
++                "boundary_attempts": self.boundary_attempts,
++                "durable_prefix_acknowledgments": self.boundaries_acknowledged,
++                "last_boundary": None if self.last_boundary is None else dict(self.last_boundary),
++                "final_complete_journal_readback": (None if self.full_journal_readback is None
++                    else dict(self.full_journal_readback)),
++                "finalization_errors": [dict(row) for row in self.close_errors],
++                "timing": {name: dict(row) for name, row in self.timing.items()},
++                "timing_scope": "Store encode/write/fsync/readback/hash attempts, including ACK files; final control files and outer snapshots/archive excluded.",
++                "timings_are_not_full_cpu_attribution": True,
++                "write_timing_includes_accounting_buffer_hash_callbacks": True,
++                "cooperative_checks": self.cooperative_checks,
++                "last_cooperative_location": self.last_cooperative_location,
+                 "wall_seconds": time.monotonic() - self.started,
+-                "fraction_primitive_operations_counted": False}
++                "cpu_seconds": time.process_time() - self.cpu_started,
++                "fraction_primitive_operations_counted": False,
++                "primitive_records_independently_fsynced": False}
+ 
+ 
+ def file_manifest(root):
+--- v1/source/qualify_cases.py
++++ v2/source/qualify_cases.py
+@@ -21,7 +21,7 @@
+         store.operation_counts = self.counts
+ 
+     def call(self, label, function, arguments, kind, candidate_call=False):
+-        self.store.check_time()
++        self.store.check_time("call_entry:" + label)
+         self.serial += 1
+         key = "%04d" % self.serial
+         if candidate_call:
+@@ -32,6 +32,8 @@
+             table[kind] = table.get(kind, 0) + 1
+         self.store.put("calls/" + key + "_REQUEST.json",
+                        {"label": label, "kind": kind, "arguments": arguments})
++        self.store.boundary("CALL_REQUEST:" + label)
++        self.store.check_time("call_after_request:" + label)
+         try:
+             result = function(**arguments)
+         except BaseException as error:
+@@ -40,21 +42,25 @@
+                 table[kind] = table.get(kind, 0) + 1
+             self.store.put("calls/" + key + "_ERROR.json",
+                 {"label": label, "type": type(error).__name__, "message": str(error)})
++            self.store.boundary("CALL_ERROR:" + label)
+             raise
+         if candidate_call:
+             table = self.counts["candidate_returns"]
+             table[kind] = table.get(kind, 0) + 1
+         self.store.put("calls/" + key + "_RETURN.json", result)
++        self.store.boundary("CALL_RETURN:" + label)
+         if candidate_call:
+             for name, amount in result.get("work", {}).items():
+                 table = self.counts["returned_work"]
+                 table[name] = table.get(name, 0) + amount
+-        self.store.check_time()
++        self.store.check_time("call_after_return:" + label)
+         return result
+ 
+     def check(self, label, details, passed, count_case=False):
+         row = {"label": label, "details": details, "passed": bool(passed)}
+         self.store.event("CHECK_BEFORE_ASSERT", label, record=row)
++        self.store.boundary("CHECK_BEFORE_ASSERT:" + label)
++        self.store.check_time("check_after_retention:" + label)
+         if not passed:
+             raise AssertionError("Fixed qualification check: " + label)
+         if count_case:
+--- v1/source/qualify_io.py
++++ v2/source/qualify_io.py
+@@ -0,0 +1,238 @@
++"""Six isolated storage checks; no scorer, Gaussian, model or numerical suite imports."""
++from pathlib import Path
++import os
++import sys
++from qualified_io import Store, RAW_CAP, encode, write_all
++
++FORBIDDEN = ("qualify_cases", "boundary_counterfactual", "gaussian_boundary",
++             "cdf_reference", "exact_reference", "rb_fixtures")
++
++
++def exception_record(error):
++    return None if error is None else {"type": type(error).__name__, "message": str(error)}
++
++
++def fake_write_case(mode):
++    raw = b"0123456789"
++    prefix, calls, accounted = bytearray(), [], []
++    sequence = (2, 1, 99) if mode == "partial" else (3, 0 if mode == "zero" else "raise")
++    def writer(fd, data):
++        item = sequence[len(calls)]
++        row = {"fd": fd, "requested_hex": data.hex(), "instruction": item}
++        calls.append(row)
++        if item == "raise":
++            row["exception"] = "injected writer exception"
++            raise OSError("injected writer exception")
++        count = min(item, len(data))
++        prefix.extend(data[:count])
++        row["returned"] = count
++        return count
++    returned, error = None, None
++    try:
++        returned = write_all(-1, raw, accounted.append, writer)
++    except OSError as exc:
++        error = exc
++    return {"mode": mode, "original_hex": raw.hex(), "prefix_hex": prefix.hex(),
++            "calls": calls, "accounted": accounted, "returned": returned,
++            "error": exception_record(error), "simulated_writer_only": True}
++
++
++def complete_boundary(parent):
++    store = Store(parent.root / "fixture_stores" / "IO04", budget=parent.budget)
++    rows = ({"index": 0, "kind": "REQUEST", "case": "fixture", "values": [0, 1, -2]},
++            {"index": 1, "kind": "RETURN", "case": "fixture", "value": 0.25})
++    expected = b"".join(encode(row) for row in rows)
++    try:
++        store.event("REQUEST", "fixture", values=[0, 1, -2])
++        store.event("RETURN", "fixture", value=0.25)
++        written = (store.root / "journal.jsonl").read_bytes()
++        before = store.counters()
++        acknowledged = store.boundary("IO04_SCIENTIFIC_BOUNDARY")
++        after = store.counters()
++    finally:
++        store.close()
++    return {"expected_hex": expected.hex(), "written_hex": written.hex(),
++            "before": before, "boundary": acknowledged, "after": after,
++            "closed": store.counters(),
++            "ack_exists": (store.root / acknowledged["acknowledgment_file"]).is_file()}
++
++
++class BrokenAckStore(Store):
++    def __init__(self, root, budget):
++        super().__init__(root, budget=budget)
++        self.armed = True
++        self.injected_calls = []
++
++    def _timed(self, name, function, *args):
++        if name == "write" and function is write_all and self.armed and args[0] != self.journal:
++            self.armed = False
++            def writer(fd, raw):
++                row = {"requested_hex": raw.hex()}
++                self.injected_calls.append(row)
++                if len(self.injected_calls) == 1:
++                    count = os.write(fd, raw[:3])
++                    row["actual_returned"] = count
++                    return count
++                row["exception"] = "injected ACK write failure"
++                raise OSError("injected ACK write failure")
++            return super()._timed(name, function, *args, writer)
++        return super()._timed(name, function, *args)
++
++
++def failed_ack(parent):
++    store = BrokenAckStore(parent.root / "fixture_stores" / "IO05", parent.budget)
++    first_error = None
++    store.event("RETURN", "fixture", value=7)
++    try:
++        store.boundary("IO05_EXPECTED_ACK_FAILURE")
++    except OSError as error:
++        first_error = error
++    before = store.counters()
++    partial_path = store.root / "durability" / "0000_ACK.json"
++    partial = partial_path.read_bytes() if partial_path.exists() else b""
++    close_error = None
++    try:
++        store.close()
++    except OSError as error:
++        close_error = error
++    return {"first_error": exception_record(first_error),
++            "injected_calls": store.injected_calls, "partial_ack_hex": partial.hex(),
++            "before_close": before, "after_close": store.counters(),
++            "close_error": exception_record(close_error),
++            "original_failure_not_reclassified": True}
++
++
++def corrupted_journal(parent):
++    store = Store(parent.root / "fixture_stores" / "IO06", budget=parent.budget)
++    store.event("RETURN", "fixture", value=7)
++    path = store.root / "journal.jsonl"
++    original = path.read_bytes()
++    parent.put("io/IO06_EXPECTED_ORIGINAL.json", {"complete_original_hex": original.hex()})
++    corrupted = b"!"  # One byte, same file extent, deliberately invalid JSON.
++    if store.budget.physical_written + len(corrupted) > RAW_CAP:
++        raise RuntimeError("Fixed shared byte cap before fixture overwrite")
++    fd = os.open(path, os.O_WRONLY)
++    try:
++        store._timed("write", write_all, fd, corrupted, store._account)
++        store._timed("fsync", os.fsync, fd)
++    finally:
++        os.close(fd)
++    boundary_error = None
++    try:
++        store.boundary("IO06_EXPECTED_READBACK_FAILURE")
++    except OSError as error:
++        boundary_error = error
++    before = store.counters()
++    close_error = None
++    try:
++        store.close()
++    except OSError as error:
++        close_error = error
++    return {"original_hex": original.hex(), "retained_corrupted_hex": path.read_bytes().hex(),
++            "boundary_error": exception_record(boundary_error),
++            "close_error": exception_record(close_error),
++            "before_close": before, "after_close": store.counters()}
++
++def run(store):
++    forbidden = sorted(name for name in FORBIDDEN if name in sys.modules)
++    store.put("IO_IMPORT_ADMISSION.json", {"forbidden_scientific_modules_present": forbidden,
++              "role": "io", "numerical_matrix_invoked": False})
++    if forbidden:
++        raise ValueError("Pure I/O role imported scientific modules")
++    (store.root / "fixture_stores").mkdir(exist_ok=False)
++    counts = {"cases_passed": 0, "fake_writer_attempts": 0, "injected_ack_writer_attempts": 0,
++              "models": 0, "qp": 0, "gaussian_calls": 0, "numeric_scorer_calls": 0}
++    store.operation_counts = counts
++    cases = (
++        ("IO01", lambda: fake_write_case("partial"),
++         lambda r: r["error"] is None and r["returned"] == 10
++         and r["prefix_hex"] == r["original_hex"] and r["accounted"] == [2, 1, 7]
++         and len(r["calls"]) == 3),
++        ("IO02", lambda: fake_write_case("zero"),
++         lambda r: r["returned"] is None and r["error"]["type"] == "OSError"
++         and "No valid write progress" in r["error"]["message"]
++         and r["prefix_hex"] == b"012".hex() and r["accounted"] == [3]
++         and len(r["calls"]) == 2),
++        ("IO03", lambda: fake_write_case("raise"),
++         lambda r: r["returned"] is None and r["error"]["message"] == "injected writer exception"
++         and r["prefix_hex"] == b"012".hex() and r["accounted"] == [3]
++         and len(r["calls"]) == 2),
++        ("IO04", lambda: complete_boundary(store),
++         lambda r: r["written_hex"] == r["expected_hex"]
++         and r["before"]["timing"]["fsync"]["attempts"] == 0
++         and r["before"]["journal_written_bytes"] > 0
++         and r["before"]["journal_fsynced_bytes"] == 0
++         and r["before"]["journal_readback_verified_bytes"] == 0
++         and r["after"]["durable_prefix_acknowledgments"] == 1
++         and r["after"]["journal_readback_verified_bytes"] == r["after"]["journal_written_bytes"]
++         and r["after"]["journal_fsynced_bytes"] == r["after"]["journal_written_bytes"]
++         and r["ack_exists"]
++         and r["closed"]["final_complete_journal_readback"]["actual_prefix_verified"]
++         and r["closed"]["finalization_errors"] == []),
++        ("IO05", lambda: failed_ack(store),
++         lambda r: r["first_error"]["message"] == "injected ACK write failure"
++         and len(r["injected_calls"]) == 2
++         and 0 < r["injected_calls"][0]["actual_returned"] <= 3
++         and r["partial_ack_hex"] == bytes.fromhex(r["injected_calls"][0]["requested_hex"]
++            )[:r["injected_calls"][0]["actual_returned"]].hex()
++         and r["before_close"]["durable_prefix_acknowledgments"] == 0
++         and r["before_close"]["journal_readback_verified_bytes"]
++             == r["before_close"]["journal_written_bytes"]
++         and r["close_error"] is None
++         and r["after_close"]["boundary_attempts"] == 2
++         and r["after_close"]["durable_prefix_acknowledgments"] == 1
++         and r["after_close"]["final_complete_journal_readback"]["actual_prefix_verified"]),
++        ("IO06", lambda: corrupted_journal(store),
++         lambda r: r["retained_corrupted_hex"] != r["original_hex"]
++         and r["boundary_error"]["type"] == "OSError"
++         and "prefix differs" in r["boundary_error"]["message"]
++         and r["before_close"]["durable_prefix_acknowledgments"] == 0
++         and r["before_close"]["journal_readback_verified_bytes"] == 0
++         and r["close_error"]["type"] == "OSError"
++         and r["after_close"]["final_complete_journal_readback"] is None
++         and tuple(e["operation"] for e in r["after_close"]["finalization_errors"])
++             == ("final_boundary", "complete_journal_readback"))
++    )
++    completed = []
++    for label, function, predicate in cases:
++        store.check_time("io_case_entry:" + label)
++        store.put("io/" + label + "_REQUEST.json",
++                  {"case": label, "fixed_fixture": True, "science_calls": 0})
++        store.boundary("IO_REQUEST:" + label)
++        try:
++            returned = function()
++        except BaseException as error:
++            store.put("io/" + label + "_UNEXPECTED_ERROR.json",
++                      {"case": label, "error": exception_record(error)})
++            store.boundary("IO_UNEXPECTED_ERROR:" + label)
++            raise
++        store.put("io/" + label + "_RETURN.json", returned)
++        store.boundary("IO_RETURN:" + label)
++        store.check_time("io_return_retained:" + label)
++        passed = bool(predicate(returned))
++        row = {"case": label, "passed": passed}
++        store.event("IO_CHECK_BEFORE_ASSERT", label, result=row)
++        store.boundary("IO_CHECK:" + label)
++        if not passed:
++            raise AssertionError("Fixed I/O check failed: " + label)
++        counts["cases_passed"] += 1
++        if label in ("IO01", "IO02", "IO03"):
++            counts["fake_writer_attempts"] += len(returned["calls"])
++        if label == "IO05":
++            counts["injected_ack_writer_attempts"] += len(returned["injected_calls"])
++        completed.append(row)
++    check = {"observed": dict(counts), "expected_cases": 6,
++             "expected_fake_writer_attempts": 7, "expected_injected_ack_writer_attempts": 2,
++             "shared_physical_bytes": store.budget.physical_written, "cap": RAW_CAP}
++    store.put("IO_FINAL_COUNT_CHECK.json", check)
++    store.boundary("IO_FINAL_COUNT_CHECK")
++    if (counts["cases_passed"] != 6 or counts["fake_writer_attempts"] != 7
++            or counts["injected_ack_writer_attempts"] != 2
++            or store.budget.physical_written > RAW_CAP
++            or any(name in sys.modules for name in FORBIDDEN)):
++        raise AssertionError("Pure I/O counts, cap or import boundary differs")
++    return {"schema": "hepta.natural400.rb.io_qualification.v2", "status": "PASSED",
++            "counts": counts, "cases": completed, "models": 0, "rng": 0,
++            "numerical_matrix_invoked": False, "scorer_calls": 0,
++            "forbidden_scientific_modules_present": [],
++            "old_21_case_replay": False, "retained_deliberate_corruption_is_fixture": True}
+--- v1/source/run_qualification.py
++++ v2/source/run_qualification.py
+@@ -12,6 +12,7 @@
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument("--output", required=True)
++    parser.add_argument("--role", choices=("qualify", "io"), default="qualify")
+     parser.add_argument("--source-manifest", required=True)
+     parser.add_argument("--published-commit", required=True)
+     args = parser.parse_args()
+@@ -53,7 +54,7 @@
+                      "dont_write_bytecode": sys.dont_write_bytecode,
+                      "limits": limits, "threads": threads,
+                      "nice": os.getpriority(os.PRIO_PROCESS, 0),
+-                     "role": "qualify", "retry": 0}
++                     "role": args.role, "retry": 0}
+         store.put("ADMISSION.json", admission)
+         if (limits["cpu"] != (40, 45)
+                 or limits["address_space"] != (256 * 1024 * 1024,) * 2
+@@ -62,10 +63,14 @@
+                 or not sys.flags.isolated or not sys.flags.no_site
+                 or not sys.dont_write_bytecode or admission["nice"] < 15):
+             raise ValueError("Actual bounded runtime differs")
+-        from backend_identity import describe
+-        store.put("MATH_BACKEND.json", describe())
+-        from qualify_cases import run
++        if args.role == "qualify":
++            from backend_identity import describe
++            store.put("MATH_BACKEND.json", describe())
++            from qualify_cases import run
++        else:
++            from qualify_io import run
+         returned = run(store)
++        returned["qualification_role"] = args.role
+         store.put("RESULT.json", returned)
+         store.check_time()
+     except BaseException as exc:
+@@ -80,7 +85,7 @@
+     control = {"error": error, "finalization_errors": finalization_errors,
+                "status": "PASSED" if error is None and not finalization_errors and returned is not None else "FAILED",
+                "source_manifest_sha256": expected, "published_commit": args.published_commit,
+-               "storage": store.counters(),
++               "qualification_role": args.role, "storage": store.counters(),
+                "operation_counts": getattr(store, "operation_counts", None),
+                "actual_process_exit_is_authoritative": True}
+     control_raw = encode(control)

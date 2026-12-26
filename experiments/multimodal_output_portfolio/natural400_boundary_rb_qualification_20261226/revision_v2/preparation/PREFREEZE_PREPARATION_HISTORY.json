@@ -1,0 +1,14 @@
+{
+  "source_manifest": "2d392b7c788e4220b8b67df4ee4559c7c818586e79f6c27d83069da444596d7d",
+  "executor_manifest": "6e7eecd16091a1eb719836ff556ba304ae9815193fec1ce7d40f6bfcc974ef52",
+  "local_root": "/tmp/hepta_rb_retention_v2_29c21622cfa1_p1",
+  "static_preparation": {
+    "chunk_id": "3b8bb0",
+    "wall_time_seconds": 0.052826304,
+    "exit_code": 0,
+    "original_token_count": 306,
+    "output": "{\"archive\": {\"bytes\": 73700, \"sha256\": \"522d37d0e10f41398eb2dae7dc64b7771e73ccfa8eafcf04fc0051b50297ac35\"}, \"archive_path\": \"/tmp/hepta_rb_retention_v2_29c21622cfa1_p1/RB_Retention_V2_Source_Only.zip\", \"candidate_imports\": 0, \"changed_paths\": [\"execution/EXECUTOR_MANIFEST.json\", \"execution/PLAN.json\", \"execution/execute_once.py\", \"source/FIRST_FAILURE_PROVENANCE.json\", \"source/PROTOCOL.json\", \"source/PROVENANCE.json\", \"source/README.md\", \"source/RETENTION_REVISION_ZH.md\", \"source/SOURCE_MANIFEST.json\", \"source/exact_reference.py\", \"source/gaussian_boundary.py\", \"source/qualified_io.py\", \"source/qualify_cases.py\", \"source/qualify_io.py\", \"source/run_qualification.py\"], \"diff\": {\"bytes\": 59667, \"sha256\": \"3a3b96065c683ab4eeab067e0ebe2a4a311919956848bd378b0fe595654a9e3c\"}, \"io_calls\": 0, \"manifests\": {\"execution\": {\"bytes\": 394, \"sha256\": \"6e7eecd16091a1eb719836ff556ba304ae9815193fec1ce7d40f6bfcc974ef52\"}, \"source\": {\"bytes\": 2489, \"sha256\": \"2d392b7c788e4220b8b67df4ee4559c7c818586e79f6c27d83069da444596d7d\"}}, \"python_count\": 11, \"scientific_calls\": 0, \"static_receipt\": {\"bytes\": 5321, \"sha256\": \"63ee57aff0cf152594076320f8338720c4bbbcc74a57a4c0861a37b9184e7c21\"}, \"status\": \"AST_COMPILE_HASH_AND_TEXT_ONLY\"}\n"
+  },
+  "reason": "Before any execution, charge the deliberate IO06 raw overwrite only to actual physical bytes, not the JSON-generation counter. The same 16MiB physical pre-admission remains.",
+  "scientific_or_io_runs": 0
+}
