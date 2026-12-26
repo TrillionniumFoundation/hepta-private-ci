@@ -772,18 +772,18 @@ fn replayed_signed_cns_snapshot_is_not_a_fresh_readback() {
     let denied = CellSplitCnsCutoverOwnerV1::open(denied_root.path(), plan(), binding(), port);
     assert!(matches!(denied, Err(CellSplitCnsCutoverErrorV1::Invalid)));
     assert!(!denied_root.path().join(FROZEN).exists());
+    let retry = CellSplitCnsCutoverOwnerV1::open(
+        denied_root.path(),
+        plan(),
+        binding(),
+        DiskCns::open(
+            denied_root.path().to_path_buf(),
+            SigningKey::from_bytes(&[9; 32]),
+            Arc::new(AtomicBool::new(true)),
+        ),
+    );
     assert!(
-        CellSplitCnsCutoverOwnerV1::open(
-            denied_root.path(),
-            plan(),
-            binding(),
-            DiskCns::open(
-                denied_root.path().to_path_buf(),
-                SigningKey::from_bytes(&[9; 32]),
-                Arc::new(AtomicBool::new(true)),
-            ),
-        )
-        .is_err(),
+        matches!(retry, Err(CellSplitCnsCutoverErrorV1::Invalid)),
         "failed bootstrap must never be resurrected on the same owner history"
     );
     assert!(!denied_root.path().join(FROZEN).exists());

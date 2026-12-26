@@ -887,3 +887,17 @@ async fn historical_memory_pool_shares_connections_but_isolates_fixtures() {
     canonical.close().await;
     displaced.close().await;
 }
+
+#[cfg(unix)]
+#[test]
+fn symlinked_owner_root_is_rejected_before_sqlite_open() {
+    let temp = tempfile::tempdir().expect("private test parent");
+    let actual = temp.path().join("actual");
+    std::fs::create_dir(&actual).expect("actual root");
+    let redirected = temp.path().join("redirected");
+    std::os::unix::fs::symlink(&actual, &redirected).expect("symlink fixture");
+    assert!(matches!(
+        create_private_directory(&redirected.join("owner")),
+        Err(AutomationError::Invalid)
+    ));
+}
