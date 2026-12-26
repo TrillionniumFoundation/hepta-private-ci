@@ -1,0 +1,21 @@
+hia-asm.v2 hepta.hia.program.v8 ndu_two_direction_projection
+fn optimal_left(x:u64,y:u64) -> (u64) effects(trap) entry(entry)
+block entry(*)
+  zero:u64 = const 0
+  two:u64 = const 2
+  one:u64 = const 4294967296
+  reject:u64 = const 4294967297
+  invalid_x:bool = compare.lt(one,x)
+  invalid_y:bool = compare.lt(one,y)
+  u:u64 = select(invalid_x,zero,x)
+  v:u64 = select(invalid_y,zero,y)
+  total:u64 = int.add.checked(u,v)
+  active:bool = compare.lt(one,total)
+  tmp:u64 = int.add.checked(one,u)
+  numerator:u64 = int.sub.checked(tmp,v)
+  half:u64 = int.div.checked(numerator,two)
+  left:u64 = select(active,half,u)
+  verdict:u64 = select(invalid_x,reject,left)
+  answer:u64 = select(invalid_y,reject,verdict)
+  ret(answer)
+end
