@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.native26.cli7-successor-budget.v1",
+  "source_only": true,
+  "actual": null,
+  "caps": {
+    "H_seconds": 1800,
+    "memory_bytes": 8589934592,
+    "cpu_percent": 200,
+    "work_seconds": 1680,
+    "final_seconds": 1760,
+    "compile_seconds": 1500,
+    "list_seconds": 10,
+    "unit_group_seconds": 60,
+    "compile_stream_bytes_each": 16777216,
+    "test_stream_bytes_each": 1048576,
+    "artifact_bytes_each": 536870912,
+    "artifact_bytes_total": 1073741824,
+    "read_bytes": 8589934592,
+    "read_calls": 200000,
+    "write_bytes": 1073741824,
+    "metadata_bytes": 8388608,
+    "output_bytes": 1073741824,
+    "output_files": 256,
+    "disk_total_bytes": 21474836480,
+    "disk_active_bytes": 12884901888,
+    "bootstrap_bytes": 2097152,
+    "bootstrap_reads": 32,
+    "disk_free_reserve_bytes": 2147483648,
+    "disk_free_interval_ns": 1000000000,
+    "disk_free_sample_cap": 4096
+  },
+  "bootstrap": {
+    "native_files": 8,
+    "native_bytes": 202825,
+    "source_payloads": 7,
+    "source_payload_bytes": 193336,
+    "fixed_external_module_reads": 9,
+    "fixed_external_module_bytes": 175655,
+    "normal_before_reads": 18,
+    "normal_before_bytes_excluding_authority": 378480,
+    "AUTH_template_bytes": 3088,
+    "approved_authority_bytes": null,
+    "cap_reads": 32,
+    "cap_bytes": 2097152
+  },
+  "external_evidence": {
+    "fixed_files": 35,
+    "fixed_bytes_per_pass": 16332328,
+    "fixed_passes": 2,
+    "dynamic_files": 9,
+    "dynamic_description": "Unit29 v5 RESULT/tree and two compiler snapshots; CLI7 RESULT and two compiler snapshots; exact inventory and repair originals carried by actual CLI7 cache_recovery.binding. All five authority slots remain null.",
+    "dynamic_pin_limit_each_bytes": 8388608,
+    "dynamic_passes": 2,
+    "actual_pins": null,
+    "parent_results_not_duplicated_in_new_result": true,
+    "delta_from_v2": {
+      "fixed_files_added": 4,
+      "fixed_bytes_per_pass": 181062,
+      "fixed_two_pass_bytes": 362124,
+      "dynamic_files_added": 2,
+      "dynamic_two_pass_upper_bytes": 33554432,
+      "actual_added_bytes": null,
+      "unmodified_global_caps": true
+    }
+  },
+  "overlay": {
+    "new_files": 8,
+    "hook_files": 2,
+    "hook_hunks": 3,
+    "inserted_lines": 39,
+    "deleted_lines": 0,
+    "candidate_source_write_bytes": 86117,
+    "backup_write_bytes": 11605,
+    "normal_source_write_bytes": 97722,
+    "net_tree_growth_bytes": 74512,
+    "before": {
+      "files": 10494,
+      "bytes": 110737433
+    },
+    "after": {
+      "files": 10502,
+      "bytes": 110811945
+    },
+    "complete_tree_reads": 3,
+    "complete_tree_normal_bytes": 332361323,
+    "retains_audio_lib_three_lines": true,
+    "no_dependency_copy_or_archive_download": true
+  },
+  "reader_blocks": {
+    "compiler_snapshots": {
+      "passes": 2,
+      "paths": 97,
+      "objects": 97,
+      "bytes_per_pass": 637943421,
+      "total_bytes": 1275886842
+    },
+    "cache_snapshots": {
+      "passes": 2,
+      "files_per_pass": 2268,
+      "bytes_per_pass": 343508292,
+      "total_bytes": 687016584
+    },
+    "previous_default_artifacts": {
+      "count": 3,
+      "full_passes": 2,
+      "size_each_admission_cap": 536870912,
+      "total_size_admission_cap": 1073741824,
+      "original_artifact_reader_reused": true,
+      "metadata_before_after_required": true
+    },
+    "new_feature_artifact": {
+      "count": 1,
+      "full_passes": 4,
+      "size_admission_cap": 536870912,
+      "phases": [
+        "Cargo selection",
+        "before list/run",
+        "list/run finally",
+        "outer finalization"
+      ],
+      "actual_bytes": null,
+      "actual_hash": null,
+      "distinct_from_default_paths": true
+    },
+    "command_stdout_reservations": {
+      "commands": 3,
+      "caps": [
+        16777216,
+        1048576,
+        1048576
+      ],
+      "total_bytes": 18874368,
+      "note": "Original worker_checks decreases remaining Python READ_CAP by each reserved Owner stdout cap; complete stdout/stderr/receipt readback is additionally charged."
+    },
+    "process_observer": {
+      "passes": 2,
+      "per_pass_deadline_seconds": 10,
+      "pids_per_pass": 4096,
+      "entries_per_pass": 8192,
+      "cgroup_bytes_per_pid": 16384,
+      "cwd_bytes_per_pid": 8192,
+      "bound_units": 27,
+      "retained_cwd_roots": 26,
+      "unreadable_same_uid_cwd_remains_unknown": true,
+      "global_absence_proof": false
+    },
+    "global_read_bytes": 8589934592,
+    "global_read_calls": 200000,
+    "interpretation": "Finite existing global caps are enforced; the independent worst-case branch limits are not a guarantee all maxima fit together or that this H finishes. No compile-growth or runtime prediction is fabricated."
+  },
+  "commands": {
+    "Cargo": 1,
+    "lists": 1,
+    "runs": 1,
+    "total_original_owner_calls": 3,
+    "old40": 0,
+    "Native35": 0,
+    "CLI": 0,
+    "model": 0,
+    "AD": 0,
+    "training": 0,
+    "network": 0
+  },
+  "output": {
+    "normal_fixed_regular_files_before_manifest": 21,
+    "normal_fixed_regular_files_with_manifest": 22,
+    "explanation": "Three commands × argv/stdin/stdout/stderr/receipt = 15; two compiler snapshots, SOURCE_TREE, two old hook backups and RESULT = 6. Actual test temp files/residue are additionally inventoried.",
+    "file_cap": 256,
+    "total_cap_bytes": 1073741824,
+    "json_metadata_cap_bytes": 8388608,
+    "first_error_partial_writes_and_logs_preserved": true
+  },
+  "disk": {
+    "new_disk_root_count": 0,
+    "active_roots": [
+      "/home/qian-qi/.cache/ndu-native35-qualification-282018167c22-v1",
+      "/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v6",
+      "/home/qian-qi/.cache/n35c6-282018167c22-v2"
+    ],
+    "active_limit_bytes": 12884901888,
+    "aggregate_limit_bytes": 21474836480,
+    "admission": "Fresh strict full sample A; G=12GiB-A>=0; fresh usable F=f_bavail*f_frsize must be >=G+2GiB.",
+    "monitor": "Exact v5 Owner and CLI7 meter; unchanged 1s cheap-free, 2GiB reserve, 4096 samples, 10s full-scan cadence, 600 full-scan attempt cap",
+    "exclusive_free_guarantee": false,
+    "external_writer_or_filesystem_metadata_bound": false,
+    "hard_realtime_close_bound": false,
+    "reused_CLI7_23_roots": true,
+    "retained_short_root": {
+      "path": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+      "strict_empty": true,
+      "identity": [
+        66306,
+        47633450,
+        16832,
+        1000,
+        1000
+      ],
+      "source": "Pinned failed CLI6 v6 RESULT; same exact identity is enforced by the unchanged CLI7 meter."
+    },
+    "root_partition": {
+      "assets": 1,
+      "retained": 19,
+      "active": 3,
+      "total": 23
+    }
+  },
+  "scope": "Python IO counters do not account for all child Cargo/rustc/test filesystem IO or certify whole-host resource exclusivity. Original elapsed/H/cgroup/disk/pipe/closure gates still decide.",
+  "failure": "Stop on first failure. Preserve original roots/results, two source backups, every attempted/verified target, actual Owner argv/streams/receipt, partial case names, and late cleanup errors. No rollback, recursive deletion or replay.",
+  "closed_short_directory": {
+    "source": "Actual future successful CLI7 short v2 identity; strict meter also covers the fixed old v1 retained directory.",
+    "observations": 2,
+    "explicit_lstat_attempts": 4,
+    "scandir_attempts": 2,
+    "maximum_recorded_entry_names_per_failure": 1,
+    "regular_payload_read_bytes": 0,
+    "write_bytes": 0,
+    "require_no_socket_or_file": true,
+    "before_after_full_metadata_equal": true,
+    "not_a_proof_of_no_external_writer": true
+  },
+  "prerequisite_delta": {
+    "parent_revision_from": "CLI6 v6 failed, zero Owner/Cargo/tests",
+    "parent_revision_to": "CLI7 future actual success, two inventories and six exact processes",
+    "expected_unit29_commands": 9,
+    "expected_CLI7_commands": 8,
+    "new_CLI_commands_executed_by_Native26": 0,
+    "original_26_names_and_3_new_commands_unchanged": true,
+    "old_failure_reclassified": false,
+    "full_recovery_originals_reconsumed": true,
+    "limits_changed": false
+  }
+}
