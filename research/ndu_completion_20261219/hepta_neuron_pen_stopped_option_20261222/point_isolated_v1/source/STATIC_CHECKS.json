@@ -1,0 +1,261 @@
+{
+  "schema": "hepta.pen-point.isolated-static-checks.v1",
+  "method": "JavaScript text/JSON/byte integrity checks only; no candidate Python/Rust/AST/compiler/test/model/H/host/ref execution.",
+  "canonical_marker": true,
+  "source_delta": [
+    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+    "codex-rs/hepta-neuron/src/hcsn_pen_point.rs",
+    "codex-rs/hepta-neuron/src/lib.rs",
+    "codex-rs/hepta-neuron/tests/hcsn_pen_point.rs"
+  ],
+  "unchanged": 176,
+  "exact_names": [
+    "point_full_eight_rows_preserve_words",
+    "point_early_emit_retains_prefix_and_stops_work",
+    "point_budget_rejections_and_failed_head_preserve_account"
+  ],
+  "source_files": 180,
+  "source_bytes": 1954659,
+  "binary_files": 2,
+  "bundle_exact": true,
+  "bundles_reused": [
+    "SOURCE_BUNDLE_01.json",
+    "SOURCE_BUNDLE_02.json",
+    "SOURCE_BUNDLE_04.json"
+  ],
+  "bundle_changed": "SOURCE_BUNDLE_03.json",
+  "runtime_files": 8,
+  "runtime_bytes": 2158331,
+  "native_files": 9,
+  "native_bytes": 2168780,
+  "source_freeze": {
+    "blob_sha": "fe43f1558fd20b52f2bae685453c88633a4773db",
+    "bytes": 10449,
+    "sha256": "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7"
+  },
+  "endpoint_roles": 43,
+  "original_external_count": 31,
+  "original_external_bytes": 2326690,
+  "archives": 24,
+  "archive_bytes": 2210471,
+  "full_locked_manifests_unchanged": true,
+  "python_patches": [
+    {
+      "old": "run_pen_trace.py",
+      "new": "run_pen_point.py",
+      "parent": {
+        "blob_sha": "45228897b1d708385d473528ed3279152293247e",
+        "bytes": 20369,
+        "sha256": "5e897d287c7dc078252eb8a9c2914abd12b7e0611173780100989e543cdf5ebc"
+      },
+      "candidate": {
+        "blob_sha": "ce1a091cac2c41cca03dab85198c3914f0e71d4f",
+        "bytes": 26239,
+        "sha256": "60b232156b2d05dfec1c96e93f3ccb3bfd8b58b0d2fa14e6addf6e9f3af0489f"
+      },
+      "hunks": 8,
+      "add": 106,
+      "del": 19,
+      "forward_reverse_exact": true
+    },
+    {
+      "old": "pen_prepare.py",
+      "new": "pen_prepare.py",
+      "parent": {
+        "blob_sha": "af878bd006e01a790fe0f2dc8caefb1686f50707",
+        "bytes": 11856,
+        "sha256": "aca70fba2bd93a4bffb42f76473c43c0b1511b0f177fdd73897dc68f59df9d17"
+      },
+      "candidate": {
+        "blob_sha": "1447d3918b9b00e139a81c407f32b6f673a5c09d",
+        "bytes": 11856,
+        "sha256": "1acfbe943e734aec4060a4093b695a63f31e4a9c64ecf08cdb44fb1d7c4fee5a"
+      },
+      "hunks": 1,
+      "add": 4,
+      "del": 4,
+      "forward_reverse_exact": true
+    },
+    {
+      "old": "pen_checks.py",
+      "new": "pen_checks.py",
+      "parent": {
+        "blob_sha": "22927fe55caa56879e7c6d46f45b7271e323d492",
+        "bytes": 13476,
+        "sha256": "6f97096a5e8300ece382f79445d29d6d02c59cbad687d45ea9781e5c5c9c2312"
+      },
+      "candidate": {
+        "blob_sha": "531ad6efd90fa420fb00bc56de767b5b32bba294",
+        "bytes": 8583,
+        "sha256": "db72402407b0322bbc2edc092644efc52d7122fa5c39d53cb1ddaa087600aa7d"
+      },
+      "hunks": 7,
+      "add": 14,
+      "del": 101,
+      "forward_reverse_exact": true
+    }
+  ],
+  "seven_original_functions": [
+    {
+      "name": "need",
+      "exact": true
+    },
+    {
+      "name": "pin",
+      "exact": true
+    },
+    {
+      "name": "stamp",
+      "exact": true
+    },
+    {
+      "name": "boot",
+      "exact": true
+    },
+    {
+      "name": "put",
+      "exact": true
+    },
+    {
+      "name": "read",
+      "exact": true
+    },
+    {
+      "name": "no_ancestor_configs",
+      "exact": true
+    }
+  ],
+  "current_path_checks": true,
+  "exact_runtime_names": [
+    "point_full_eight_rows_preserve_words",
+    "point_early_emit_retains_prefix_and_stops_work",
+    "point_budget_rejections_and_failed_head_preserve_account"
+  ],
+  "authority_approved": false,
+  "authority_publication": null,
+  "accepted_trace_publication": "0f44a28f6d6950f3432618eebb99ee1b3cf1f86e",
+  "parent_two_full_inputs_bytes": 82087,
+  "new_point_actual": null,
+  "bootstrap": {
+    "read_calls_normal": 15,
+    "read_calls_cap": 32,
+    "bytes_excluding_approved_AUTH": 2273136,
+    "one_byte_reservations": 15,
+    "AUTH_max_bytes": 1048576,
+    "aggregate_bytes_cap": 4194304,
+    "file_bytes_cap": 1048576,
+    "max_fixed_file_bytes": 531091,
+    "native_source_count": 9,
+    "native_source_bytes": 2168780,
+    "explanation": "Freeze + AUTH + eight payloads + repeated PEN_PLAN + four original Python sources. The two accepted actual trace files are read by the original bounded I/O, not by bootstrap."
+  },
+  "selected_work_plan": {
+    "blob_sha": "55da5cb95c4d4fce5e2628fe1c98c73ebfb4d4ad",
+    "bytes": 6563,
+    "sha256": "4fb59ac5ec10482154ddf49baac52751bcce5177a21a24823b9cc23911dab3ab"
+  },
+  "metadata_patches": [
+    {
+      "name": "PEN_PLAN.json",
+      "parent": {
+        "blob_sha": "0d6ff495dcd11e781a608f3a467ed1be113fdcae",
+        "bytes": 60658,
+        "sha256": "d3d15cd79cecb22bb70aa62dd35de6e32926500b78387868d6b8dea8bc46ecb1"
+      },
+      "candidate": {
+        "blob_sha": "44701dad3486be1c1acd58b7f2e3726170a02abd",
+        "bytes": 66599,
+        "sha256": "fc7f27f0a8e4f3d1d3ec2aed7e9998814e6b19db0c89083be90fc860ec1bfafa"
+      },
+      "hunks": 9,
+      "added": 725,
+      "removed": 559,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "SOURCE_FREEZE.json",
+      "parent": {
+        "blob_sha": "c021d0896674c871e6a37b054a170a6debba4c44",
+        "bytes": 10450,
+        "sha256": "12e750acc460e463adccab67a1cb94b7cd36abe18c794571f6138d4c21447e11"
+      },
+      "candidate": {
+        "blob_sha": "fe43f1558fd20b52f2bae685453c88633a4773db",
+        "bytes": 10449,
+        "sha256": "24c4ea48709f58eb043a3289a157eaf0d491af9a4ce3eaf2067fbe1950b6bed7"
+      },
+      "hunks": 2,
+      "added": 19,
+      "removed": 19,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "AUTH.template.json",
+      "parent": {
+        "blob_sha": "ca1538f25dc40e51b50743ba6ab1463a46a91f37",
+        "bytes": 1971,
+        "sha256": "a5695230a2104d846e181c1d022e6d642b1277504688cf84686bff636728e776"
+      },
+      "candidate": {
+        "blob_sha": "060ac0567e87c31fca1d0a3085a245065367b36c",
+        "bytes": 2630,
+        "sha256": "79bc0be6134b8c15124d69db3cc9883672f12a0aff6238218e167147a16d27c4"
+      },
+      "hunks": 2,
+      "added": 37,
+      "removed": 14,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "REQUEST.root.json",
+      "parent": {
+        "blob_sha": "6a84e31bbf06a2431687622a40cf673c6b62a0d5",
+        "bytes": 1448,
+        "sha256": "26b640ba424d64e0eac529a3c9bb5f3c3405feea9030534d4a203868a195f82f"
+      },
+      "candidate": {
+        "blob_sha": "859354d0446185332bc0193f5da0520b8ff5f428",
+        "bytes": 1562,
+        "sha256": "3a6d24b3f469b016f80bd72f3f6d8384da339f39071599269b072e0da108cbc6"
+      },
+      "hunks": 3,
+      "added": 10,
+      "removed": 10,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "parent": {
+        "blob_sha": "7b1ecb00ca7cb41038a148bf9839d2148a7ef502",
+        "bytes": 13967,
+        "sha256": "531c458ceb6b3f0fcb2d32238c945f324873ad0b0670f0f322aefdaa9268ac51"
+      },
+      "candidate": {
+        "blob_sha": "85c2ae77922c9fcb0819c8187183d7c8a6f920a8",
+        "bytes": 16954,
+        "sha256": "7d9aa036a5f2c054c58b285a3a170537dde911ca31325cca310079c7e8dbd176"
+      },
+      "hunks": 4,
+      "added": 138,
+      "removed": 51,
+      "forward_reverse_exact": true
+    },
+    {
+      "name": "BUDGET.json",
+      "parent": {
+        "blob_sha": "d8dfe42aff0bf0d9876502f44a243882c31b05e4",
+        "bytes": 6147,
+        "sha256": "a58ca7df756fc9cb8fcdabf9093ae730afa6a52f6ec5b356d23ade57c8578ef4"
+      },
+      "candidate": {
+        "blob_sha": "888847aa99addc04b4d288fc6256fcdef6131f56",
+        "bytes": 9327,
+        "sha256": "9569ba994cf9708b4620f13a3d753afad18401de03e14cb1429f5d733097f784"
+      },
+      "hunks": 5,
+      "added": 119,
+      "removed": 44,
+      "forward_reverse_exact": true
+    }
+  ]
+}
