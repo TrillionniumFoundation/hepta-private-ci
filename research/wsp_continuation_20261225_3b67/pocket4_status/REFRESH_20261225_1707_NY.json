@@ -1,0 +1,134 @@
+{
+  "automatic_trading": false,
+  "broker_orders_sent": 0,
+  "evaluation": {
+    "active_prediction_workers": 0,
+    "canonical_owner_connected": false,
+    "counts": {
+      "REJECTED": 71
+    },
+    "promotion_performed": false
+  },
+  "feed": {
+    "calendar_regular_session_open": false,
+    "capture_records": 124,
+    "capture_records_are_not_independent_market_updates": true,
+    "counts": {
+      "FAILURE": 124,
+      "QUOTE": 0
+    },
+    "data_state": "CAPTURE_UNAVAILABLE",
+    "failure_reasons": {
+      "SOCKET_CONNECT_FAILED": 124
+    },
+    "prior_regular_session_outage_unrecovered": true,
+    "quote_fresh_now": false
+  },
+  "file_observation_new_york": {
+    "control": "2026-12-25T17:07:21.667000-05:00",
+    "evaluation": "2026-12-25T17:07:42.729000-05:00",
+    "feed": "2026-12-25T17:07:39.583000-05:00"
+  },
+  "new_model_or_training_calls": 0,
+  "observation_atomic": false,
+  "read_only": true,
+  "schema": "hepta.wsp.pocket-readonly-refresh.v1",
+  "services": [
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-laya-trainer.service",
+      "LoadState": "loaded",
+      "NRestarts": "0",
+      "SubState": "running"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-laya-feed.service",
+      "LoadState": "loaded",
+      "NRestarts": "0",
+      "SubState": "running"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-laya-evaluator.service",
+      "LoadState": "loaded",
+      "NRestarts": "0",
+      "SubState": "running"
+    },
+    {
+      "ActiveState": "activating",
+      "ExecMainCode": "1",
+      "ExecMainStatus": "6",
+      "Id": "heptatrader-execution.service",
+      "LoadState": "loaded",
+      "NRestarts": "60681",
+      "SubState": "auto-restart"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-gateway.service",
+      "LoadState": "loaded",
+      "NRestarts": "7628",
+      "SubState": "running"
+    },
+    {
+      "ActiveState": "active",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "Id": "heptatrader-learning-source-health.service",
+      "LoadState": "loaded",
+      "NRestarts": "0",
+      "SubState": "running"
+    }
+  ],
+  "services_observed_utc": "2026-12-25T22:01:52.962151+00:00",
+  "services_weights_or_authorization_changed": false,
+  "source_identities": {
+    "control_status.private.json": {
+      "bytes": 16277,
+      "sha256": "1195c169c125f5bf11f7903bfa81dd85f92084f4fa75aea7e3a751268ddfd974"
+    },
+    "evaluation_status.private.json": {
+      "bytes": 2893,
+      "sha256": "2b8c65b03540baa7ae532348fefa0c4a818cd6aa6babdeffeaa96b54f63e1887"
+    },
+    "feed_status.private.json": {
+      "bytes": 2875,
+      "sha256": "a2fc53655c036bc3dbc37b726277031a7dcf7dc0e1c02bab76fa72f47d0f04e9"
+    }
+  },
+  "training": {
+    "MemAvailable_bytes": 14387785728,
+    "calendar_is_not_data_or_worker_admission": true,
+    "calendar_regular_session_open": false,
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "full_memory_psi": {
+      "avg10": 0.69,
+      "avg60": 0.93
+    },
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "minimum_available_bytes": 8589934592,
+    "next_declared_calendar_eligible_new_york": "2026-12-27T17:15:00-05:00",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "required_training_and_forward_window_ms": 36365000,
+    "resource_causality_established": false,
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW"
+  }
+}

@@ -2,7 +2,7 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
-当前共同控制结论已更新：低η严格反证及独立8814列复核通过，原两law全阈值最小共同收益在[0,U11]内，U11约1.66×10^-14；同一规范历史信息下的策略类扩展有完整文字证明。下表保留各阶段当时结论，最新结果见var_tail_farkas、law_observation_scope及完整报告第14节。
+当前结果见完整报告第15节：真实ACT2固定缓存888项Core/native观察与独立记录复核通过，原stage仍被质量门拒绝；原NDU敏感性和配对统计合成组件已完成。共同控制近零上界保持，正式Runtime质量入口、真实新样本与Pocket4本地行情端点继续推进。下表保留各阶段来源与范围。
 
 | 目录 | 本轮结果 | 适用范围 |
 | --- | --- | --- |
@@ -45,7 +45,11 @@
 | `var_tail_farkas/` | 低184阈值点严格反证；独立两矩阵／六向量／8814列复核通过，全阈值共同上界收至正U11 | 中心、primary筛选及世界构造仍继承；0新模型／PMF／策略 |
 | `law_observation_scope/COMMON_HISTORY_SCOPE_PROOF.zh.md` | 同一规范历史下x/z占用映射，条件扩展共同历史策略上界 | 保持转移、终端条件核、预算与信息；不扩展L11恢复或实际市场 |
 | `research_contract/` | 六模块与实际Laya接口、159解析梯度和fit-only成本澄清 | 旧源码和回执只读核对；无新拟合或生产语义等价 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至全阈值反证和历史策略证明 | 当前实施与历史阶段明确区分；生产数据、ACT2原生评价与新holdout仍推进 |
+| `act2_b_cache/` | 真实三profile、72缓存行、222案例，444 Core+444 native全部逐字一致；独立79输入/355ZIP成员/39journal复核 | 原stage依旧REJECT；0新holdout、0质量提升、未接正式quality role |
+| `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
+| `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
+| `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第15节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
@@ -55,7 +59,7 @@
 
 本轮实际 Pocket4 读取于 2026-12-25 08:36:47 EST：trainer service 活跃，调度器
 0 RUNNING、114 COMPLETED、2 FAILED；当时捕获段 187 FAILURE、0 QUOTE。
-15:06纽约再次读取仍无新训练或有效quote，详见 pocket4_status 的最新只读快照。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
+17:07纽约再次读取仍无新训练或有效quote；17:44本地工具端点缺失。详见 pocket4_status 的最新只读快照。权重检查已经完成；生产 HeptaTrader 的端到端能力改善尚未取得验证。
 
 公开 Git 保存程序、协议、摘要与上游MIT/Apache-2.0许可的公开材料；私有 checkpoint、
 输入、完整 PMF、主机日志和云账号绑定保存在私有交付中。

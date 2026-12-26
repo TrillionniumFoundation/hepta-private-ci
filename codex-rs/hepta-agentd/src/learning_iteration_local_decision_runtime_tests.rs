@@ -162,7 +162,7 @@ async fn scoped_runtime_persists_local_decision_before_selection_and_recovers_lo
     ));
     assert!(matches!(
         runtime
-            .process(&daemon.state(), request.clone(), || Ok(60))
+            .process(&daemon.ready_state(), request.clone(), || Ok(60))
             .await,
         Err(LearningIterationRuntimeErrorV1::CommitUncertain)
     ));
@@ -175,7 +175,7 @@ async fn scoped_runtime_persists_local_decision_before_selection_and_recovers_lo
         vec![LearningIterationStageV1::Selection]
     );
     let completed = ok(runtime
-        .process(&daemon.state(), request.clone(), || Ok(60))
+        .process(&daemon.ready_state(), request.clone(), || Ok(60))
         .await);
     assert_eq!(completed, cuts[3]);
     assert_eq!(
@@ -189,7 +189,7 @@ async fn scoped_runtime_persists_local_decision_before_selection_and_recovers_lo
     install_checkpoint(&ports.original, &completed);
     assert_eq!(
         ok(runtime
-            .process_readback(&daemon.state(), request, || Ok(60))
+            .process_readback(&daemon.ready_state(), request, || Ok(60))
             .await),
         completed
     );
@@ -229,7 +229,9 @@ async fn invalidated_local_evidence_blocks_publication_before_owner_execution() 
             scope,
         ));
         assert!(matches!(
-            runtime.process(&daemon.state(), request, || Ok(60)).await,
+            runtime
+                .process(&daemon.ready_state(), request, || Ok(60))
+                .await,
             Err(LearningIterationRuntimeErrorV1::Evidence(_))
         ));
         assert_eq!(
@@ -288,7 +290,7 @@ async fn local_decision_cannot_restore_with_legacy_owner_or_invalid_selector_aut
             .1
         };
         let result = runtime
-            .process_readback(&daemon.state(), request, || Ok(60))
+            .process_readback(&daemon.ready_state(), request, || Ok(60))
             .await;
         if fault == "none" {
             assert_eq!(ok(result), complete);

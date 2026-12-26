@@ -24,7 +24,7 @@ REQUIREMENTS = {
     "codex-rmcp-client": ("codex",),
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
-    "codex-hepta-agentd": ("codex",),
+    "codex-hepta-agentd": ("codex", "hepta-joint-propose"),
     "codex-hepta-neuron": ("hepta-joint-propose",),
 }
 OWNERS = {

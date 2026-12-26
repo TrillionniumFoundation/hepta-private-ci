@@ -45,7 +45,7 @@ async fn scoped_readback_rechecks_training_for_every_completed_decision_without_
                 scope,
             ));
             let recovered = owner
-                .process_readback(&daemon.state(), request, || Ok(60))
+                .process_readback(&daemon.ready_state(), request, || Ok(60))
                 .await;
             if mutation.is_some() {
                 assert!(matches!(
@@ -97,7 +97,7 @@ async fn scoped_readback_and_delivery_refuse_a_rebound_request_before_owner_work
     ));
     assert!(matches!(
         owner
-            .process_readback(&daemon.state(), changed.clone(), || Ok(60))
+            .process_readback(&daemon.ready_state(), changed.clone(), || Ok(60))
             .await,
         Err(LearningIterationRuntimeErrorV1::Validation(
             LearningIterationError::UpdateScopeMismatch

@@ -222,12 +222,12 @@ async fn completed_recovery_reauthenticates_all_signed_stages_without_reproposin
         let snapshot = completed_snapshot(iteration_request(&daemon), &ports, decision).await?;
         install_checkpoint(&ports, &snapshot);
         let recovered = ok(runtime(&daemon, &ports)
-            .process(&daemon.state(), snapshot.request.clone(), || Ok(60))
+            .process(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
             .await);
         assert_eq!(recovered, snapshot);
         assert_no_work_or_checkpoint(&ports, &snapshot);
         let readonly = ok(runtime(&daemon, &ports)
-            .process_readback(&daemon.state(), snapshot.request.clone(), || Ok(60))
+            .process_readback(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
             .await);
         assert_eq!(readonly, snapshot);
         assert_no_work_or_checkpoint(&ports, &snapshot);
@@ -258,7 +258,7 @@ async fn evaluated_no_update_cold_process_recovers_without_repeating_work() -> a
         install_checkpoint(&ports, &snapshot);
         let owner = runtime(&daemon, &ports);
         let recovered = owner
-            .process_readback(&daemon.state(), snapshot.request.clone(), || Ok(60))
+            .process_readback(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
             .await?;
         assert_eq!(recovered, snapshot);
         assert_no_work_or_checkpoint(&ports, &snapshot);
@@ -268,7 +268,7 @@ async fn evaluated_no_update_cold_process_recovers_without_repeating_work() -> a
         }
         assert!(matches!(
             owner
-                .process_readback(&daemon.state(), snapshot.request.clone(), || Ok(49))
+                .process_readback(&daemon.ready_state(), snapshot.request.clone(), || Ok(49))
                 .await,
             Err(LearningIterationRuntimeErrorV1::Evidence(
                 SignedEvidenceError::ContextMismatch
@@ -328,7 +328,7 @@ async fn completed_recovery_rejects_each_invalid_retained_signature_before_work(
         *ok(ports.corrupt_stage.lock()) = Some(stage);
         assert!(matches!(
             runtime(&daemon, &ports)
-                .process(&daemon.state(), snapshot.request.clone(), || Ok(60))
+                .process(&daemon.ready_state(), snapshot.request.clone(), || Ok(60))
                 .await,
             Err(LearningIterationRuntimeErrorV1::Evidence(
                 SignedEvidenceError::InvalidSignature
@@ -358,7 +358,7 @@ async fn completed_recovery_checks_current_revocation_controller_and_signature_e
         let snapshot = completed_snapshot(iteration_request(&daemon), &ports, decision).await?;
         install_checkpoint(&ports, &snapshot);
         let result = runtime(&daemon, &ports)
-            .process(&daemon.state(), snapshot.request.clone(), || Ok(now))
+            .process(&daemon.ready_state(), snapshot.request.clone(), || Ok(now))
             .await;
         let actual = match result {
             Err(LearningIterationRuntimeErrorV1::Evidence(actual)) => actual,
@@ -367,7 +367,7 @@ async fn completed_recovery_checks_current_revocation_controller_and_signature_e
         assert_eq!(actual, expected);
         assert_no_work_or_checkpoint(&ports, &snapshot);
         let readonly = runtime(&daemon, &ports)
-            .process_readback(&daemon.state(), snapshot.request.clone(), || Ok(now))
+            .process_readback(&daemon.ready_state(), snapshot.request.clone(), || Ok(now))
             .await;
         assert!(
             matches!(readonly, Err(LearningIterationRuntimeErrorV1::Evidence(error)) if error == expected)
@@ -389,7 +389,7 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     install_checkpoint(&ports, &completed);
     assert_eq!(
         ok(runtime(&daemon, &ports)
-            .process(&daemon.state(), completed.request.clone(), || Ok(60))
+            .process(&daemon.ready_state(), completed.request.clone(), || Ok(60))
             .await),
         completed
     );
@@ -410,7 +410,7 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     install_checkpoint(&ports, &partial);
     assert!(matches!(
         runtime(&daemon, &ports)
-            .process(&daemon.state(), partial.request.clone(), || Ok(60))
+            .process(&daemon.ready_state(), partial.request.clone(), || Ok(60))
             .await,
         Err(LearningIterationRuntimeErrorV1::DeadlineExceeded)
     ));
@@ -420,7 +420,7 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     *ok(ports.corrupt_stage.lock()) = Some(LearningIterationStageV1::Dataset);
     assert!(matches!(
         runtime(&daemon, &ports)
-            .process(&daemon.state(), partial.request.clone(), || Ok(50))
+            .process(&daemon.ready_state(), partial.request.clone(), || Ok(50))
             .await,
         Err(LearningIterationRuntimeErrorV1::Evidence(
             SignedEvidenceError::InvalidSignature
@@ -431,7 +431,7 @@ async fn partial_and_completed_recovery_preserve_deadlines_and_only_resume_after
     *ok(ports.corrupt_stage.lock()) = None;
     assert!(matches!(
         runtime(&daemon, &ports)
-            .process(&daemon.state(), partial.request.clone(), || Ok(50))
+            .process(&daemon.ready_state(), partial.request.clone(), || Ok(50))
             .await,
         Err(LearningIterationRuntimeErrorV1::OwnerUnavailable(
             "unexpected downstream stage"
@@ -451,7 +451,7 @@ async fn completed_recovery_checks_ready_and_clock_after_awaiting_owner_attestat
 -> anyhow::Result<()> {
     for change in [WhileWaiting::Drain, WhileWaiting::Expire] {
         let daemon = AgentdFixture::new();
-        let state = daemon.state();
+        let state = daemon.ready_state();
         let decision = Decision::EvaluatedNoUpdate;
         let ports = Arc::new(recovery_ports(decision, Trust::Independent));
         let snapshot = completed_snapshot(iteration_request(&daemon), &ports, decision).await?;
@@ -506,7 +506,7 @@ async fn completed_recovery_checks_ready_and_clock_after_awaiting_owner_attestat
 async fn fresh_receipt_wait_rechecks_time_and_ready_before_checkpointing() {
     for change in [WhileWaiting::Drain, WhileWaiting::Expire] {
         let daemon = AgentdFixture::new();
-        let state = daemon.state();
+        let state = daemon.ready_state();
         let ports = Arc::new(recovery_ports(
             Decision::EvaluatedNoUpdate,
             Trust::Independent,
@@ -584,7 +584,7 @@ async fn readback_missing_or_partial_checkpoint_never_creates_or_resumes_work() 
     let owner = runtime(&daemon, &ports);
     assert!(matches!(
         owner
-            .process_readback(&daemon.state(), request.clone(), || Ok(60))
+            .process_readback(&daemon.ready_state(), request.clone(), || Ok(60))
             .await,
         Err(LearningIterationRuntimeErrorV1::CommitUncertain)
     ));
@@ -600,7 +600,7 @@ async fn readback_missing_or_partial_checkpoint_never_creates_or_resumes_work() 
     install_checkpoint(&ports, &partial);
     assert_eq!(
         ok(owner
-            .process_readback(&daemon.state(), request, || Ok(60))
+            .process_readback(&daemon.ready_state(), request, || Ok(60))
             .await),
         partial
     );
@@ -765,7 +765,7 @@ async fn actual_delivery_backpressure_precedes_claim_and_prior_claim_stays_readb
         /*capacity*/ 1,
     ));
     let cancellation = CancellationToken::new();
-    let worker = tokio::spawn(live_owner.run(daemon.state(), cancellation.clone()));
+    let worker = tokio::spawn(live_owner.run(daemon.ready_state(), cancellation.clone()));
     assert!(matches!(
         crate::deliver_circuit_learning_v1(
             &store,

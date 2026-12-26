@@ -338,6 +338,16 @@ impl AgentdFixture {
         Arc::new(state)
     }
 
+    fn ready_state(&self) -> Arc<AgentdState> {
+        let state = self.state();
+        assert!(
+            state
+                .plasticity_admission_ready()
+                .expect("retained owner readiness")
+        );
+        state
+    }
+
     fn retain_plasticity_owner(
         &self,
         state: &AgentdState,

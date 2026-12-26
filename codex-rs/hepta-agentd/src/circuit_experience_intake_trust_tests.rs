@@ -102,6 +102,10 @@ fn verify_role_evidence_at_expiry(
     fixture: &TrustFixture,
     request: &OriginalCircuitExperienceRequestV1,
 ) -> anyhow::Result<()> {
+    assert!(matches!(
+        fixture.writer.verifier().require_current(/*now*/ 60),
+        Err(SignedEvidenceError::ValidityWindow)
+    ));
     // Both signatures and their enrolled principals remain current at 60.
     // Check that property against the identical host-owned role trust alone;
     // the writer's activated verifier must reject the expired distribution.

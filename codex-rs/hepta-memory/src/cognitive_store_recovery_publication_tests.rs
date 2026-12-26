@@ -291,3 +291,44 @@ fn an_existing_active_pointer_does_not_waive_unpublished_candidate_identity()
     );
     Ok(())
 }
+
+#[test]
+fn publication_attempt_with_missing_pointer_retains_candidate_and_all_sidecars()
+-> Result<(), Box<dyn std::error::Error>> {
+    let fixture = PublicationFixture::new()?;
+    fixture.write(COGNITIVE_DB_FILENAME, b"original default database")?;
+    let name = format!("{COGNITIVE_RECOVERED_DB_PREFIX}{}.sqlite3", "c".repeat(64));
+    let candidate = fixture.root.join(&name);
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        fixture.write(&format!("{name}{suffix}"), b"possibly published candidate")?;
+    }
+
+    let outcome = reconcile_failed_recovery_candidate(
+        &fixture.root,
+        &candidate,
+        CognitiveRecoveryError::Unavailable("publication outcome is unknown".to_string()),
+        RecoveryCandidatePublication::Attempted,
+    );
+    let CognitiveRecoveryError::Indeterminate(message) = outcome else {
+        return Err(io::Error::other("attempted publication must remain Indeterminate").into());
+    };
+    assert!(message.contains("publication outcome is unknown"));
+    assert!(message.contains("active database pointer is missing"));
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        assert_eq!(
+            fs::read(fixture.root.join(format!("{name}{suffix}")))?,
+            b"possibly published candidate"
+        );
+    }
+    assert_eq!(
+        fs::read(fixture.root.join(COGNITIVE_DB_FILENAME))?,
+        b"original default database"
+    );
+    assert!(
+        !fixture
+            .root
+            .join(COGNITIVE_ACTIVE_DB_POINTER)
+            .try_exists()?
+    );
+    Ok(())
+}

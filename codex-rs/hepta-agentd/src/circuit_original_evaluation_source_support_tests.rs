@@ -436,6 +436,12 @@ fn original_b_ledger_activates_before_history_and_rejects_clock_regression() -> 
     let before = read_bytes()?;
     let snapshot = writer.snapshot()?;
     let frontier = writer.witness_frontier()?;
+    assert!(matches!(
+        writer.ensure_current_trust(activation - 1),
+        Err(ProductionLedgerError::Binding(
+            "learning trust is not current"
+        ))
+    ));
     let error = material::evaluation_provider::decision(
         writer,
         &fixture.credentials,
@@ -459,8 +465,8 @@ fn original_b_ledger_activates_before_history_and_rejects_clock_regression() -> 
         .into();
     assert!(matches!(
         error.downcast_ref::<ProductionLedgerError>(),
-        Some(ProductionLedgerError::Binding(
-            "learning trust is not current"
+        Some(ProductionLedgerError::Evidence(
+            SignedEvidenceError::ValidityWindow
         ))
     ));
     assert_eq!(writer.snapshot()?, snapshot);

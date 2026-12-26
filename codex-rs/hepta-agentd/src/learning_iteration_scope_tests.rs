@@ -78,7 +78,9 @@ async fn scoped_native_runtime_stops_cross_cadence_training_before_evaluation_or
             scope,
         ));
         assert!(matches!(
-            owner.process(&daemon.state(), request, || Ok(50)).await,
+            owner
+                .process(&daemon.ready_state(), request, || Ok(50))
+                .await,
             Err(LearningIterationRuntimeErrorV1::Validation(
                 LearningIterationError::UpdateScopeMismatch
             ))
@@ -150,7 +152,7 @@ async fn scoped_native_no_update_reaches_selection_and_refuses_later_rebound_req
     ));
     assert!(matches!(
         owner
-            .process(&daemon.state(), request.clone(), || Ok(50))
+            .process(&daemon.ready_state(), request.clone(), || Ok(50))
             .await,
         Err(LearningIterationRuntimeErrorV1::OwnerUnavailable(
             "unexpected downstream stage"
@@ -170,7 +172,9 @@ async fn scoped_native_no_update_reaches_selection_and_refuses_later_rebound_req
     let mut changed = request;
     changed.budget.maximum_training_steps += 1;
     assert!(matches!(
-        owner.process(&daemon.state(), changed, || Ok(50)).await,
+        owner
+            .process(&daemon.ready_state(), changed, || Ok(50))
+            .await,
         Err(LearningIterationRuntimeErrorV1::Validation(
             LearningIterationError::UpdateScopeMismatch
         ))
@@ -203,7 +207,7 @@ async fn scoped_readback_rechecks_training_before_requesting_any_attestation() {
     ));
     assert!(matches!(
         legacy
-            .process(&daemon.state(), request.clone(), || Ok(50))
+            .process(&daemon.ready_state(), request.clone(), || Ok(50))
             .await,
         Err(LearningIterationRuntimeErrorV1::OwnerUnavailable(
             "unexpected downstream stage"
@@ -225,7 +229,7 @@ async fn scoped_readback_rechecks_training_before_requesting_any_attestation() {
     ));
     assert!(matches!(
         scoped
-            .process_readback(&daemon.state(), request, || Ok(50))
+            .process_readback(&daemon.ready_state(), request, || Ok(50))
             .await,
         Err(LearningIterationRuntimeErrorV1::Validation(
             LearningIterationError::UpdateScopeMismatch
