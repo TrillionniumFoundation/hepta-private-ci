@@ -129,3 +129,5 @@ def prepare_archive(raw, checkpoint, work):
         historical_test_exposure="all official tes rows already scored/replayed",
         writer_ids_available=False, replacement_rows=0)
     checkpoint()
+    work["complete"] = True
+    return dict(inference=inference, scoring=scoring, receipt=receipt)
