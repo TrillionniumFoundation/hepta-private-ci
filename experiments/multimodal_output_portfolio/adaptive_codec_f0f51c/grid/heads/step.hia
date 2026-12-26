@@ -1,0 +1,122 @@
+hia-asm.v2 hepta.hia.program.v8 output_option
+fn step(rule:u32,escrow:u32,first:u32,second:u32) -> (u32) effects(trap) entry(entry)
+block entry(*)
+  zero:u32 = const 0
+  one:u32 = const 1
+  two:u32 = const 2
+  three:u32 = const 3
+  limit:u32 = const 83
+  known:bool = compare.lt(rule,limit)
+  stage1:bool = compare.le(first,three)
+  stage2:bool = compare.le(second,two)
+  valid:bool = bool.and(stage1,stage2)
+  inside:bool = bool.and(known,valid)
+  free:bool = compare.eq(rule,zero)
+  firstMask:bool = compare.eq(rule,one)
+  secondMask:bool = compare.eq(rule,two)
+  four:u32 = const 4
+  seven:u32 = const 7
+  eleven:u32 = const 11
+  fortyseven:u32 = const 47
+  thirdMask:bool = compare.eq(rule,four)
+  fourthMask:bool = compare.eq(rule,seven)
+  onceAudio:bool = compare.eq(rule,eleven)
+  oncePicture:bool = compare.eq(rule,fortyseven)
+  pair1:bool = bool.or(firstMask,secondMask)
+  pair2:bool = bool.or(thirdMask,fourthMask)
+  singleHead:bool = bool.or(pair1,pair2)
+  oneRead:bool = bool.or(onceAudio,oncePicture)
+  single:bool = bool.or(singleHead,oneRead)
+  cost:u32 = select(single,one,two)
+  required:u32 = select(free,zero,cost)
+  funded:bool = compare.eq(escrow,required)
+  good:bool = bool.and(inside,funded)
+  branch good classify(rule,escrow,first,second) reject()
+block reject()
+  refusal:u32 = const 65535
+  ret(refusal)
+block classify(index:u32,price:u32,f:u32,s:u32)
+  cutoff:u32 = const 11
+  local:bool = compare.lt(index,cutoff)
+  branch local direct(index,price,f,s) sensor(index,f,s)
+block direct(num:u32,fee:u32,before:u32,after:u32)
+  ids:u64 = const 13922242671120
+  width:u64 = const 4
+  val:u64 = int.cast(num) {"mode":"checked"}
+  dist:u64 = int.mul.checked(val,width)
+  shifted:u64 = int.shr.checked(ids,dist)
+  nibble:u64 = const 15
+  bits:u64 = bit.and(shifted,nibble)
+  heads:u32 = int.cast(bits) {"mode":"checked"}
+  fourBits:u32 = const 4
+  eightBits:u32 = const 8
+  encoded:u32 = int.shl.checked(heads,fourBits)
+  paid:u32 = int.shl.checked(fee,eightBits)
+  decision:u32 = bit.or(encoded,paid)
+  prior:u32 = bit.or(before,after)
+  jump done(decision,prior)
+block sensor(choice:u32,state:u32,tail:u32)
+  audioBase:u32 = const 11
+  filmBase:u32 = const 47
+  a:u32 = const 1
+  v:u32 = const 2
+  nop:u32 = const 0
+  started:u32 = const 256
+  voice:bool = compare.lt(choice,filmBase)
+  lead:u32 = select(voice,a,v)
+  other:u32 = select(voice,v,a)
+  start:u32 = select(voice,audioBase,filmBase)
+  pair:u32 = int.sub.checked(choice,start)
+  unopened:bool = compare.eq(state,nop)
+  command:u32 = select(unopened,lead,nop)
+  request:u32 = bit.or(started,command)
+  success:bool = compare.ge(state,v)
+  branch success division(pair,nop,state,tail,lead,other) done(request,tail)
+block division(remain:u32,quotient:u32,r:u32,last:u32,seen:u32,more:u32)
+  divisor:u32 = const 6
+  stepMore:bool = compare.ge(remain,divisor)
+  branch stepMore subtract(remain,quotient,r,last,seen,more) option(quotient,remain,r,last,seen,more)
+block subtract(x:u32,y:u32,h:u32,t:u32,m:u32,n:u32)
+  six:u32 = const 6
+  delta:u32 = const 1
+  smaller:u32 = int.sub.checked(x,six)
+  larger:u32 = int.add.checked(y,delta)
+  jump division(smaller,larger,h,t,m,n)
+block option(lo:u32,hi:u32,reply:u32,rest:u32,prev:u32,next:u32)
+  loCode:u32 = const 2
+  another:u32 = const 5
+  low:bool = compare.eq(reply,loCode)
+  chosen:u32 = select(low,lo,hi)
+  buy:bool = compare.eq(chosen,another)
+  available:u32 = int.shl.checked(prev,loCode)
+  branch buy order(available,next,rest) output(chosen,available,rest)
+block order(owned:u32,missing:u32,result:u32)
+  empty:u32 = const 0
+  completed:u32 = const 2
+  bill:u32 = const 512
+  allMedia:u32 = const 524
+  waiting:bool = compare.eq(result,empty)
+  ok:bool = compare.eq(result,completed)
+  buyNext:u32 = select(waiting,missing,empty)
+  present:u32 = bit.or(owned,buyNext)
+  pending:u32 = bit.or(bill,present)
+  status:u32 = select(ok,allMedia,pending)
+  ret(status)
+block output(q:u32,evidence:u32,state2:u32)
+  nothing:u32 = const 0
+  minimal:u32 = const 256
+  singleBit:u32 = const 8
+  copy:bool = compare.eq(q,nothing)
+  raised:u32 = int.shl.checked(singleBit,q)
+  allPaid:u32 = const 512
+  changed:u32 = bit.or(raised,allPaid)
+  code:u32 = select(copy,minimal,changed)
+  key:u32 = bit.or(code,evidence)
+  jump done(key,state2)
+block done(answer:u32,extra:u32)
+  none:u32 = const 0
+  invalid:u32 = const 65535
+  clear:bool = compare.eq(extra,none)
+  value:u32 = select(clear,answer,invalid)
+  ret(value)
+end

@@ -1,0 +1,88 @@
+hia-asm.v2 hepta.hia.program.v8 funded_outputs
+fn reserve(src:readbuf,root:u32,rank:u32,counts:u64) -> (u32) effects(read,trap) entry(entry)
+block entry(*)
+  length:usize = buffer.len(src)
+  bytes:usize = const 664
+  mask:u32 = const 4
+  sizeok:bool = compare.eq(length,bytes)
+  rootok:bool = compare.lt(root,mask)
+  proper:bool = bool.and(sizeok,rootok)
+  empty:u32 = const 0
+  start:usize = const 0
+  missing:u32 = const 65535
+  branch proper sample(src,root,rank,counts,start,empty,empty,empty,empty,empty,missing) invalid()
+block invalid()
+  failure:u32 = const 65535
+  ret(failure)
+block sample(buf:readbuf,target:u32,k:u32,sizes:u64,offset:usize,b:u32,j:u32,running:u32,n:u32,cost:u32,answer:u32)
+  unit:usize = const 1
+  next:usize = int.add.checked(offset,unit)
+  lo:u8 = buffer.load(buf,offset)
+  hi:u8 = buffer.load(buf,next)
+  shift:u32 = const 8
+  small:u32 = int.cast(lo) {"mode":"checked"}
+  large:u32 = int.cast(hi) {"mode":"checked"}
+  upper:u32 = int.shl.checked(large,shift)
+  frequency:u32 = bit.or(small,upper)
+  zero:u32 = const 0
+  one:u32 = const 1
+  two:u32 = const 2
+  stop:bool = compare.eq(j,zero)
+  firstMask:bool = compare.eq(j,one)
+  secondMask:bool = compare.eq(j,two)
+  four:u32 = const 4
+  seven:u32 = const 7
+  eleven:u32 = const 11
+  fortyseven:u32 = const 47
+  thirdMask:bool = compare.eq(j,four)
+  fourthMask:bool = compare.eq(j,seven)
+  onceAudio:bool = compare.eq(j,eleven)
+  oncePicture:bool = compare.eq(j,fortyseven)
+  pair1:bool = bool.or(firstMask,secondMask)
+  pair2:bool = bool.or(thirdMask,fourthMask)
+  singleHead:bool = bool.or(pair1,pair2)
+  oneRead:bool = bool.or(onceAudio,oncePicture)
+  single:bool = bool.or(singleHead,oneRead)
+  positive:u32 = select(single,one,two)
+  price:u32 = select(stop,zero,positive)
+  debit:u32 = int.mul.checked(price,frequency)
+  reserved:u32 = int.add.checked(cost,debit)
+  total:u32 = int.add.checked(n,frequency)
+  bound:u32 = int.add.checked(running,frequency)
+  here:bool = compare.eq(b,target)
+  inside:bool = compare.ge(k,running)
+  below:bool = compare.lt(k,bound)
+  inrange:bool = bool.and(inside,below)
+  hit:bool = bool.and(here,inrange)
+  width:u32 = const 8
+  escrow:u32 = int.shl.checked(price,width)
+  code:u32 = bit.or(escrow,j)
+  chosen:u32 = select(hit,code,answer)
+  col:u32 = int.add.checked(j,one)
+  columns:u32 = const 83
+  incomplete:bool = compare.lt(col,columns)
+  ptr:usize = int.add.checked(next,unit)
+  branch incomplete sample(buf,target,k,sizes,ptr,b,col,bound,total,reserved,chosen) validate(buf,target,k,sizes,ptr,b,bound,total,reserved,chosen)
+block validate(data:readbuf,which:u32,token:u32,key:u64,at:usize,row:u32,observed:u32,group:u32,held:u32,word:u32)
+  idx:u64 = int.cast(row) {"mode":"checked"}
+  bits:u64 = const 16
+  sh:u64 = int.mul.checked(idx,bits)
+  value:u64 = int.shr.checked(key,sh)
+  last:u64 = const 65535
+  count:u64 = bit.and(value,last)
+  actual:u64 = int.cast(observed) {"mode":"checked"}
+  matches:bool = compare.eq(actual,count)
+  branch matches advance(data,which,token,key,at,row,group,held,word) invalid()
+block advance(mem:readbuf,gid:u32,pick:u32,lens:u64,cursor:usize,old:u32,people:u32,used:u32,reply:u32)
+  step:u32 = const 1
+  fresh:u32 = const 0
+  roots:u32 = const 4
+  after:u32 = int.add.checked(old,step)
+  again:bool = compare.lt(after,roots)
+  branch again sample(mem,gid,pick,lens,cursor,after,fresh,fresh,people,used,reply) limit(people,used,reply)
+block limit(tasks:u32,payment:u32,plan:u32)
+  valid:bool = compare.le(payment,tasks)
+  reject:u32 = const 65535
+  verdict:u32 = select(valid,plan,reject)
+  ret(verdict)
+end
