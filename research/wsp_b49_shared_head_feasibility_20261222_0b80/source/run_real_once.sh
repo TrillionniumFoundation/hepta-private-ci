@@ -1,5 +1,0 @@
-#!/bin/bash
-set -euo pipefail
-test "$#" -eq 1
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1
-exec /usr/bin/timeout --signal=KILL 120 /usr/bin/python3 -I -B /home/qian-qi/wsp0b80-b49-shared-head-feasibility-v1/run_real_once.py "$1"
