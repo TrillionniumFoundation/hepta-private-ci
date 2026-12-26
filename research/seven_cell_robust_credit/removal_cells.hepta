@@ -1,0 +1,72 @@
+hia-asm.v1 hepta.hia.program.v8 removal_margin
+exports(removal_first,removal_next)
+fn removal_first(m0:u64,m1:u64,bound:u64,cash:u64) -> (u64) effects(trap) entry(entry)
+block entry(m0:u64,m1:u64,bound:u64,cash:u64)
+  cap:u64 = const() {"value":562949953421312}
+  max:u64 = const() {"value":1920}
+  a:bool = compare.le(m0,cap)
+  b:bool = compare.le(m1,cap)
+  c:bool = compare.le(bound,max)
+  d:bool = compare.le(cash,cap)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ok:bool = bool.and(ab,cd)
+  branch ok select_first(m0,m1,bound,cash,cap) invalid()
+block select_first(x:u64,y:u64,z:u64,budget:u64,center:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2176}
+  combined:u64 = int.add.checked(x,y)
+  floor:u64 = int.add.checked(center,z)
+  positive:bool = compare.gt(combined,floor)
+  enough:bool = compare.ge(budget,two)
+  valid:bool = bool.and(positive,enough)
+  out:u64 = select(valid,one,zero)
+  ret(out)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
+fn removal_next(parent:u64,negative:u64,positive:u64,low:u64,high:u64,cash:u64) -> (u64) effects(trap) entry(entry)
+block entry(parent:u64,negative:u64,positive:u64,low:u64,high:u64,cash:u64)
+  unit:u64 = const() {"value":1}
+  total:u64 = const() {"value":140737488355328}
+  limit:u64 = const() {"value":562949953421312}
+  loss:u64 = const() {"value":1088}
+  gain:u64 = const() {"value":960}
+  a:bool = compare.le(parent,unit)
+  b:bool = compare.le(negative,total)
+  c:bool = compare.le(positive,total)
+  d:bool = compare.le(low,loss)
+  e:bool = compare.le(high,gain)
+  f:bool = compare.le(cash,limit)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  ef:bool = bool.and(e,f)
+  abcd:bool = bool.and(ab,cd)
+  ok:bool = bool.and(abcd,ef)
+  branch ok choose(parent,negative,positive,low,high,cash) invalid()
+block choose(u:u64,n:u64,p:u64,l:u64,h:u64,budget:u64)
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  cost:u64 = const() {"value":1088}
+  center:u64 = const() {"value":70368744177664}
+  active:bool = compare.eq(u,one)
+  enough:bool = compare.ge(budget,cost)
+  stop:u64 = int.sub.checked(center,l)
+  start:u64 = int.add.checked(center,h)
+  down:bool = compare.lt(n,stop)
+  up:bool = compare.gt(p,start)
+  next:bool = bool.and(up,enough)
+  keep:u64 = select(down,zero,one)
+  go:u64 = select(next,one,zero)
+  action:u64 = select(active,keep,go)
+  branch enough result(action) shortfall(active,action)
+block shortfall(prior:bool,suggest:u64)
+  branch prior invalid() result(suggest)
+block result(choice:u64)
+  ret(choice)
+block invalid()
+  bad:u64 = const() {"value":18446744073709551615}
+  ret(bad)
+end
