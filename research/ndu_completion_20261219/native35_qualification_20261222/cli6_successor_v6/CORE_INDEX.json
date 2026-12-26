@@ -47,3 +47,61 @@
     "new_helper_lines": 247,
     "commands": {
       "before": 4,
+      "after": 8,
+      "list": 2,
+      "independent_exact_run": 6
+    },
+    "same_Rust_tests": true,
+    "same_three_artifacts": true,
+    "same_CLI": true,
+    "same_Owner": true,
+    "same_aggregate_and_active_caps": true,
+    "new_active_root": "/home/qian-qi/.cache/n35c6-282018167c22-v1",
+    "only_live_socket_patterns": [
+      ".tmp[A-Za-z0-9]{6}/agent/fleet/run/aaghu64s7r56mdd2v36p3hkrmcm.ctl",
+      ".tmp[A-Za-z0-9]{6}/agent/fleet/run/aaghu64s7r56mdd2v36p3hkrmcm.app",
+      ".tmp[A-Za-z0-9]{6}/cognitive-authority.sock"
+    ],
+    "strict_socket_allowance": false
+  },
+  "actual_parents": {
+    "unit29": {
+      "commit": "3ab66ce49fce3ad8085eea7074eb9ecaf5b4af8d",
+      "result": {
+        "bytes": 1755097,
+        "sha256": "e35cad1d057d8b8df6721dda944f312e286c8b9df6bf793c430b278c21966068"
+      }
+    },
+    "cli6_failed_v5": {
+      "commit": "27d93538d85733e4f47e9b20da408f8dd93ea5c3",
+      "result": {
+        "bytes": 1383931,
+        "sha256": "c671ac9b88a7feed1d1327760da50d0e350a50dbefb0fc928f8224dbe2cbde23"
+      },
+      "historical_passed": false
+    }
+  },
+  "final_freeze_pending": false,
+  "prior_core_index": {
+    "blob_sha": "910a33eaca788acc1cf6a5f3f7e0ba9e4a0b03c5",
+    "bytes": 2748,
+    "sha256": "50075bb8af32dbc94a54a69597e2f01e841f7bfda3c344b876fb01a26833a58c",
+    "preserved": true
+  },
+  "observed_pass_count_fix": {
+    "parent": {
+      "blob_sha": "79b22ca69406399582f14e803bc82f2d3e8c32c5",
+      "bytes": 13329,
+      "sha256": "3aa0ab336705fc54aa009cd07e5116df810483034049d325ace24f10644176bb"
+    },
+    "patch": {
+      "blob_sha": "15462ed53ffa901584469d5ec58bcd7ddbefb743",
+      "bytes": 1284,
+      "sha256": "eb3ba3cc220cc59f5927cd7b1d1b0392ef572475ad21405fb0d4bdd3d8ae5433"
+    },
+    "hunks": 2,
+    "added": 2,
+    "deleted": 0,
+    "semantics": "Inner tests.STATE.passed_cases updates immediately after successful or failed stdout observation. Outer RESULT already sums observed group passed_names; stage success still requires all six and all final gates."
+  }
+}
