@@ -1,0 +1,76 @@
+{
+  "C_binding": {
+    "bytes": 2637,
+    "sha256": "5516586bce8c6c27b1e13f283e8368c931e3500b63fd4b8aa063abe920ec9953"
+  },
+  "automatic_retry": false,
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "bank_root": "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1",
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "/home/qian-qi/work/ndu-natural400-shared-text-real8-29c21622-20261226-v1/first_shared_v1/source/run_shared_text.py",
+    "--source-manifest",
+    "d0bda490f45aed5f0bc38c5ef0c75a45e7d8a78c7b7dbcfd0e0f0f448e25f0a8",
+    "--published-commit",
+    "cf0d27632b75dac4bd31b7f0f85fa2c0ce13f1a5",
+    "--output",
+    "/home/qian-qi/work/ndu-natural400-shared-text-real8-29c21622-20261226-v1/first_shared_v1/science",
+    "--bank-root",
+    "/home/qian-qi/work/ndu-risk-418b8fb2-20261225/natural_local_cpu600_v1/inputs/bank_v1"
+  ],
+  "deadline_monotonic": 1813994.223574337,
+  "entry_monotonic": 1813514.223574337,
+  "execution_profile": "normal authorized CPU; no cloud allocation or training claim",
+  "executor_manifest": "c5f0d67b56af0de64b8302df25cccb18a9fa05a0203dbcadfce570ff009286f2",
+  "policy": {
+    "archive_cap": 2147483648,
+    "archive_policy": "Complete prefix, never truncate to fit a cap; oversize is retained and process remains failed.",
+    "child_limits": {
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        360,
+        390
+      ],
+      "RLIMIT_FSIZE": [
+        2147483648,
+        2147483648
+      ]
+    },
+    "child_wait_seconds": 420,
+    "cpu_percent": 100,
+    "four_thread_vars_one": true,
+    "memory_bytes": 4294967296,
+    "min_new_free_disk": 8589934592,
+    "nice": 15,
+    "normal_operator_seconds": 510,
+    "one_frame_cap": 67108863,
+    "original_five_C_scan_and_selected_archive_hash_scope_separate": true,
+    "outer_archive_cap": 4294967296,
+    "outer_deadline_seconds": 480,
+    "parent_io_deadline_scope": "Admission/wait deadline accounting with late launch check; synchronous parent I/O and scheduling are not hard-real-time bounded.",
+    "raw_cap": 1073741824,
+    "resource_claim": "Engineering admission/termination limits, not a proof of universal completion. Raw cap permits one completed bounded frame beyond cap; no subsequent science, exact failure prefix retained.",
+    "work_seconds": 300
+  },
+  "publication": {
+    "bytes": 13240,
+    "sha256": "bc67c42cfc90c7a8fd3e3d9b431b5e3e2b29f03f11443fc9bfe4999715b1e353"
+  },
+  "published_commit": "cf0d27632b75dac4bd31b7f0f85fa2c0ce13f1a5",
+  "runtime_job_id": "1a2b23ed69f-d253-2f336",
+  "selected_binding": {
+    "bytes": 16066,
+    "sha256": "28b7ef8619e2237eb6fd2df53f9714cc8b5c790b9c1dbc56847340c958c41860"
+  },
+  "source_manifest": "d0bda490f45aed5f0bc38c5ef0c75a45e7d8a78c7b7dbcfd0e0f0f448e25f0a8",
+  "source_snapshot_preimport_verified": true
+}

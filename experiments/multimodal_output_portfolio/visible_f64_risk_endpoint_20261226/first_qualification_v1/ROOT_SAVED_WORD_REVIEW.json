@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.risk-endpoint.saved-first-run-readback.v1",
+  "passed": true,
+  "groups": 32,
+  "root_checked_F64_requests": 12,
+  "rows": [
+    {
+      "name": "P01_plus_zero",
+      "original_word": "0000000000000000",
+      "numerator": "0",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P02_minus_zero",
+      "original_word": "8000000000000000",
+      "numerator": "0",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P03_one",
+      "original_word": "3ff0000000000000",
+      "numerator": "256",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P04_exact_half",
+      "original_word": "3fe0000000000000",
+      "numerator": "128",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P05_tenth_up",
+      "original_word": "3fb999999999999a",
+      "numerator": "26",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P06_tenth_down",
+      "original_word": "3fb999999999999a",
+      "numerator": "25",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P07_equal_children",
+      "original_word": "3fb999999999999a",
+      "numerator": "26",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P08_next_above_half",
+      "original_word": "3fe0000000000001",
+      "numerator": "129",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P09_next_below_half",
+      "original_word": "3fdfffffffffffff",
+      "numerator": "127",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P10_min_subnormal_false_negative",
+      "original_word": "0000000000000001",
+      "numerator": "1",
+      "denominator": "256",
+      "host_word": 0,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P11_all_rounding_layers",
+      "original_word": "3fb999999999999a",
+      "numerator": "26",
+      "denominator": "256",
+      "host_word": 1,
+      "saved_arithmetic_verified": true
+    },
+    {
+      "name": "P12_profile_maxima",
+      "original_word": "3ff0000000000000",
+      "numerator": "256",
+      "denominator": "256",
+      "host_word": 0,
+      "saved_arithmetic_verified": true
+    }
+  ],
+  "min_subnormal_false_negative_confirmed": true,
+  "physical_native_calls": 0,
+  "exp_calls": 0,
+  "new_model_calls": 0,
+  "scope": "Synthetic exact arithmetic and passive ABI. Artifact format binding is not authentication of actual model law; rejection is not proof of original infeasibility."
+}
