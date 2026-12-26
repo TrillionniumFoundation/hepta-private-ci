@@ -1,0 +1,550 @@
+{
+  "schema": "hepta.head-gram-training.serialization-revision.source-handoff.v3",
+  "scope": "Source-only revision after actual v2 assembly serialization failure; no v3 qualification, QP, model or training has been run.",
+  "science_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+  "executor_manifest": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
+  "source_packet": {
+    "git_blob": "d2d252aa67a0ff58ccbfa4127de8ef8aa0b71a5e",
+    "bytes": 656757,
+    "sha256": "7a503527a71081ec3a53d9137bbefb641410f213f41c7ff156089f45c6e0dedd"
+  },
+  "exact_v2_to_v3_diff": {
+    "git_blob": "88bebf8cb3486338482959556ca6aae207ba2294",
+    "bytes": 65677,
+    "sha256": "965d956c0af3c8075a2e53c5004dbe5b9808254f0c527af55c2d3c8792f0c5b8"
+  },
+  "source_inventory": {
+    "science_payload": 111,
+    "science_with_manifest": 112,
+    "executor_payload": 4,
+    "executor_with_manifest": 5,
+    "total": 117,
+    "python": 80,
+    "vendor_original_members_unchanged": 86,
+    "inherited_IO_executable_members_unchanged": 11
+  },
+  "git_prefix": "experiments/multimodal_output_portfolio/head_gram_training_20261225/source_v3/",
+  "prior_v2": {
+    "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+    "science_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+    "executor_manifest": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+    "packet_blob": "7a20905a3631d13bb864d25984bdab203982658c",
+    "assembly_failure": {
+      "schema": "hepta.head-gram-training.prior-v2-failure.v1",
+      "scope": "Root's actual retained execution report; these originals are not rerun or modified by this revision.",
+      "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+      "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+      "role": "assembly",
+      "actual_exit": 1,
+      "outer_wall_seconds_as_reported": 6.329,
+      "original_zip": {
+        "bytes": 8785591,
+        "sha256": "b8bb0049369a0f76e9116d007cdca50b2ab829250b6ab890dae4cde9422edb56"
+      },
+      "error": {
+        "type": "TypeError",
+        "message": "Object of type Fraction is not JSON serializable",
+        "source": "gt_study.qualify / assembly_returned_before_assert",
+        "value_path": "record.request_binding.metric_weights[0]"
+      },
+      "completed_prefix_reported_by_root": {
+        "static_producer_columns": 42,
+        "static_consumer_columns": 42
+      },
+      "additional_exact_work_counts_not_recovered_by_this_source_preparation": null,
+      "new_training_runs": 0,
+      "automatic_retry": false,
+      "future_new_version_assembly": "Explicitly requalifies the original complete84 matrix after this source fix; the old42 prefix remains charged history."
+    }
+  },
+  "remedy": {
+    "location": "gt_bridge.request",
+    "change": "Return the unchanged live HeadRequest together with qp_store.plain(report_binding). The live weights remain exact Fractions; only the report uses explicit numerator_hex/denominator_hex pairs.",
+    "unchanged_request_identity_encoding": true,
+    "unchanged_training_numerics": true,
+    "unchanged_qp_work_budgets": true,
+    "unchanged_assembly_and_training_limits": true,
+    "audited_report_sinks": [
+      "gt_study.qualify assembly event and assembly_cases",
+      "gt_training trial/update/gradient reports",
+      "all run result assembly/history bindings"
+    ],
+    "numeric_format": "No Fraction-to-float conversion; exact rational objects use the existing frozen qp_store/qp_arithmetic encoder, distinct from ordinary string and float values."
+  },
+  "inherited_IO": {
+    "schema": "hepta.head-gram-training.inherited-io.v1",
+    "source_commit": "863353a3053aa1b02129a21bb45e1255dee770ec",
+    "source_manifest": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+    "science_file_manifest": "67c75c6e61c2a3e541f39b0177f0c15fc51f97503fe8d8e0d4e0d0c701bd1cdb",
+    "original_zip": {
+      "bytes": 307882,
+      "sha256": "a3c611c2029010d67f06e22e027aeed7b5d1d8a6c64ce748e6f1f8f8825958d8"
+    },
+    "published_results_ref": "766b1157e69ca92878e6d930f7526868282b935f",
+    "published_result_directory": "experiments/multimodal_output_portfolio/head_gram_training_20261225/actual_v2/io/",
+    "scope": "Actual previous-source I/O result, explicitly inherited, not relabeled as a v3 execution.",
+    "fixed_cases": 10,
+    "unchanged_executable_modules": {
+      "checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "gt_identity.py": {
+        "bytes": 4854,
+        "sha256": "2b7fca22d40414f3df2549a97d03dc53b77ed79d027ca7b1dacf3562fbbb8d64"
+      },
+      "gt_retained.py": {
+        "bytes": 7991,
+        "sha256": "27dc12cce8bca11bfc0dad06392ca0230f2744fa2a974786c99d62ff6f545d08"
+      },
+      "gt_pins.py": {
+        "bytes": 1535,
+        "sha256": "6b9fb4d411387f9e0cd3c75a91e31662f26b728b078f85d782e96c4802112561"
+      },
+      "gt_qp_log.py": {
+        "bytes": 5675,
+        "sha256": "7d558d5b37ccd81a98e1dd3f867037e201708fec3155619c1b3e6e00aba053aa"
+      },
+      "gt_log_faults.py": {
+        "bytes": 10303,
+        "sha256": "b1294d503180378a18e0f94ac9b9d6f5ad48cb9c9e0a4134faaf14aec4a7f258"
+      },
+      "run_gram_log_faults.py": {
+        "bytes": 4965,
+        "sha256": "b163ea5228c6435e211fae5c851eafcec473d22e8fa7901f65bc835b05cb2055"
+      },
+      "gram_source/qp_arithmetic.py": {
+        "bytes": 6112,
+        "sha256": "c4b443cc52060c44d122ba6ba6216ec964b76fd1612a41a1c27d0abeded51acf"
+      },
+      "gram_source/qp_store.py": {
+        "bytes": 2130,
+        "sha256": "e6cde666c78c814a9887efb0e322873331bbd4aec91486940a46505d4e0247be"
+      },
+      "gram_source/checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      },
+      "head_source/checked_io.py": {
+        "bytes": 1306,
+        "sha256": "cf126a27e0f37453c0aa35fcb4568e100514c3eab722c01a899f32504a9ff099"
+      }
+    },
+    "unchanged_io_profile": {
+      "fixed_cases": 10,
+      "case_names": [
+        "outside_deadline",
+        "after_end_deadline",
+        "inside_deadline",
+        "outside_arithmetic_cap",
+        "channels_and_aggregate_cap",
+        "request_close_failure",
+        "role_close_failure",
+        "both_close_failures",
+        "outside_partial_write",
+        "immutable_refusal_snapshot"
+      ],
+      "new_QP_solves": 0,
+      "new_model_calls": 0,
+      "old_input_reads": 0,
+      "transcendental_calls": 0,
+      "new_parameter_updates": 0,
+      "child_limits": {
+        "CPU": [
+          10,
+          12
+        ],
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "FSIZE": [
+          4194304,
+          4194304
+        ],
+        "NOFILE": [
+          64,
+          64
+        ],
+        "CORE": [
+          0,
+          0
+        ]
+      },
+      "cooperative_seconds": 15,
+      "child_wait_seconds": 18,
+      "outer_deadline_seconds": 20,
+      "operator_timeout_seconds": 60,
+      "archive_cap_bytes": 16777216
+    },
+    "unchanged_environment": {
+      "python": "3.14.4",
+      "executable": "/usr/bin/python3.14",
+      "executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "numpy": "2.3.5",
+      "threads": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "affinity": "one inherited CPU, selected before scientific imports",
+      "bytecode": false,
+      "host_scope": "existing authorized ROG CPU; explicit independent local profile, not Colab or Kaggle"
+    },
+    "new_v3_io_replays": 0,
+    "require_new_serialization_gate": true
+  },
+  "proposed_serialization": {
+    "fixed_cases": 6,
+    "case_names": [
+      "static_two_rows",
+      "query_four_rows",
+      "nested_exact_values",
+      "unsupported_value",
+      "raw_event_refused",
+      "raw_finish_prefix"
+    ],
+    "new_QP_solves": 0,
+    "new_model_calls": 0,
+    "old_scientific_input_reads": 0,
+    "transcendental_calls": 0,
+    "new_parameter_updates": 0,
+    "original_observation_store_import": true,
+    "numpy_import_for_original_store": true,
+    "child_limits": {
+      "CPU": [
+        10,
+        12
+      ],
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "FSIZE": [
+        4194304,
+        4194304
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "CORE": [
+        0,
+        0
+      ]
+    },
+    "cooperative_seconds": 15,
+    "child_wait_seconds": 18,
+    "outer_deadline_seconds": 20,
+    "operator_timeout_seconds": 60,
+    "archive_cap_bytes": 16777216
+  },
+  "proposed_assembly": {
+    "fixed_matrix": [
+      {
+        "mode": "static",
+        "rows": 2,
+        "objective": "external_ce",
+        "columns": 42
+      },
+      {
+        "mode": "query",
+        "rows": 4,
+        "objective": "ndu",
+        "columns": 42
+      }
+    ],
+    "producer_qps": 84,
+    "consumer_columns": 84,
+    "new_updates": 0,
+    "candidate_model_forwards": 0,
+    "old_actual_initial_scores_must_match_words": true,
+    "child_limits": {
+      "CPU": [
+        120,
+        125
+      ],
+      "AS": [
+        2147483648,
+        2147483648
+      ],
+      "FSIZE": [
+        67108864,
+        67108864
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "CORE": [
+        0,
+        0
+      ]
+    },
+    "cooperative_seconds": 160,
+    "child_wait_seconds": 170,
+    "outer_deadline_seconds": 180,
+    "operator_timeout_seconds": 300,
+    "archive_cap_bytes": 536870912
+  },
+  "proposed_training": {
+    "schedule": [
+      "query16",
+      "static16"
+    ],
+    "gradient_calls": 32,
+    "qp_columns_per_step": 42,
+    "total_qps": 1344,
+    "total_consumer_columns": 1344,
+    "initial_heads": "separate restored anchor copies, no optimizer state inherited",
+    "alpha_exact": [
+      "1/2",
+      "1/4",
+      "1/8"
+    ],
+    "candidate_evaluations": 96,
+    "all_alpha_forward_attempts_charged": true,
+    "complete_gradients": true,
+    "gradient_normalization": "none",
+    "gain_threshold": 1e-12,
+    "selection_union": "old retained five plus new Gram query/static final = seven",
+    "gate": "unchanged original F64 external CE >= 0.5069809708285984; while infeasible maximize CE, after feasible maximize NDU among feasible candidates",
+    "child_limits": {
+      "CPU": [
+        540,
+        550
+      ],
+      "AS": [
+        2147483648,
+        2147483648
+      ],
+      "FSIZE": [
+        67108864,
+        67108864
+      ],
+      "NOFILE": [
+        64,
+        64
+      ],
+      "CORE": [
+        0,
+        0
+      ]
+    },
+    "cooperative_seconds": 560,
+    "child_wait_seconds": 570,
+    "outer_deadline_seconds": 600,
+    "operator_timeout_seconds": 900,
+    "archive_cap_bytes": 536870912
+  },
+  "gates": "The current source admits the complete previous-source I/O gate and eleven unchanged module identities; then current-source six-case serialization; then a new complete 84-column assembly; only then separately authorized training. No automatic retries and no v2 I/O replay route.",
+  "static_preparation": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "actual_files": 117,
+    "AST_compile_only_python": 80,
+    "candidate_imports": 0,
+    "qualified_data_reads": 0,
+    "scientific_runs": 0,
+    "complete_durable_logs": true,
+    "stdout_bytes": 307,
+    "stderr_bytes": 0,
+    "stdout_sha256": "9fd15f1e2abc7667d5e3803bf04dfa49e86ad08080af1938e4ee41a633094e71",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt": {
+      "bytes": 29462,
+      "sha256": "b94687283a4592e53b97e0c1596e51024fb385438ff77168299f42b76b859505"
+    },
+    "helper": {
+      "bytes": 4293,
+      "sha256": "97fd4f70927ad7162343610c6e78e33bb75bbec9df1951eb0906d3cc1d015e05"
+    },
+    "wall_seconds": 0.4608887380454689,
+    "qualification_results_not_implied": true
+  },
+  "actual_v3_counts": {
+    "serialization_cases": 0,
+    "inherited_IO_replays": 0,
+    "assembly_QPs": 0,
+    "model_calls": 0,
+    "training_updates": 0
+  },
+  "changed_files": [
+    {
+      "section": "science",
+      "path": "EXECUTION_COMMANDS.md",
+      "before": {
+        "bytes": 2418,
+        "sha256": "3d533ae7e718fc3bbb16dc17c32c3da11e856add803064b8ed64f1690bc43f8e"
+      },
+      "after": {
+        "bytes": 2737,
+        "sha256": "d1617851332e88801edf90f1a5520f041930aeebaf158d9cdbd1046caddc66a0"
+      }
+    },
+    {
+      "section": "science",
+      "path": "INHERITED_IO.json",
+      "before": null,
+      "after": {
+        "bytes": 3933,
+        "sha256": "90296e3d8acf81b88fe874fbf71bb45385da182c4ba50c5cdb6e3ddf72d75644"
+      }
+    },
+    {
+      "section": "science",
+      "path": "PRIOR_V2_FAILURE.json",
+      "before": null,
+      "after": {
+        "bytes": 1187,
+        "sha256": "07ff55ce1c33a0ff0ac2cf87e53ab36f08e3931c8fa642b38cc1071673d840b5"
+      }
+    },
+    {
+      "section": "science",
+      "path": "PROTOCOL.json",
+      "before": {
+        "bytes": 8984,
+        "sha256": "3188fc48719fad5c00a22f899f27b5b08166b151cdbefc9bd1a32a9b7ae9c297"
+      },
+      "after": {
+        "bytes": 10986,
+        "sha256": "e8668d087e423aa27ed2ae9b88aa349f7a55d2eede25c7daa2ba78b6ce98ac16"
+      }
+    },
+    {
+      "section": "science",
+      "path": "REPRODUCE.md",
+      "before": {
+        "bytes": 3061,
+        "sha256": "7331a9e6e8a562d58761825ce5c0a01505242d9382f3e86009cd97662bcec919"
+      },
+      "after": {
+        "bytes": 2049,
+        "sha256": "23aa64c040c82435ab72f6a3e6f9c4bc671c2847342ccc0812e80e2b97b2edff"
+      }
+    },
+    {
+      "section": "science",
+      "path": "SERIALIZATION_REVISION_ZH.md",
+      "before": null,
+      "after": {
+        "bytes": 3445,
+        "sha256": "14661a47d47f2b5a1e1eb8b44608e2ba11e77306e65c9b17d6370a45438b4960"
+      }
+    },
+    {
+      "section": "science",
+      "path": "SOURCE_MANIFEST.json",
+      "before": {
+        "bytes": 17354,
+        "sha256": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e"
+      },
+      "after": {
+        "bytes": 18211,
+        "sha256": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636"
+      }
+    },
+    {
+      "section": "science",
+      "path": "SOURCE_PROVENANCE.json",
+      "before": {
+        "bytes": 2432,
+        "sha256": "e470a7932228a0c3b3dc142908b822f687a2f4eb5e929b034a1326decac2a904"
+      },
+      "after": {
+        "bytes": 2825,
+        "sha256": "b380f5853f135e4ecbe4015893ca279b19f26443c9ae1c8b5a2e74093bc352a3"
+      }
+    },
+    {
+      "section": "science",
+      "path": "gt_bridge.py",
+      "before": {
+        "bytes": 4299,
+        "sha256": "5126ab8d3bc98c2889ab0b47b692751dba3b85e50d8f87556e6700e07d9a8d87"
+      },
+      "after": {
+        "bytes": 4392,
+        "sha256": "40db3b0118d58f0a625375da5cf4142da1fc69ce91e06b9fe8543ffe84ade96b"
+      }
+    },
+    {
+      "section": "science",
+      "path": "gt_serialization_cases.py",
+      "before": null,
+      "after": {
+        "bytes": 12757,
+        "sha256": "fc54bb5474cacaccb0da630707cfe43637de360b20b0212523f49ba0c16eb1ed"
+      }
+    },
+    {
+      "section": "science",
+      "path": "gt_v3_gate.py",
+      "before": null,
+      "after": {
+        "bytes": 3324,
+        "sha256": "0e342df8759348e6eb64f3ff43890cf90115718e4e43afe70d17d71b58c3f615"
+      }
+    },
+    {
+      "section": "science",
+      "path": "run_gram_serialization.py",
+      "before": null,
+      "after": {
+        "bytes": 4785,
+        "sha256": "9f7d0cc148d47a0f24e62685dee71959edaa9b60c049c786d29c2edacc968dad"
+      }
+    },
+    {
+      "section": "science",
+      "path": "run_gram_training.py",
+      "before": {
+        "bytes": 7246,
+        "sha256": "7ba1544346072b795912656a0404225cf945f231bd593df4630f330c5fc03fa4"
+      },
+      "after": {
+        "bytes": 7817,
+        "sha256": "4d9613874a1189892a2c51956ff997d2327c191a3b8d60968c8d0b296dec5123"
+      }
+    },
+    {
+      "section": "execution",
+      "path": "EXECUTOR_MANIFEST.json",
+      "before": {
+        "bytes": 616,
+        "sha256": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626"
+      },
+      "after": {
+        "bytes": 616,
+        "sha256": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49"
+      }
+    },
+    {
+      "section": "execution",
+      "path": "PLAN_FIXED.json",
+      "before": {
+        "bytes": 4425,
+        "sha256": "45dcb72d36d705cf34ad12dc43b3a611a4f573fff91350f247939aeed89d8f2a"
+      },
+      "after": {
+        "bytes": 4749,
+        "sha256": "e5f5218042dc32f39a3e0590621a84aec1d6aa83656b9f321b3c6ea312725d1b"
+      }
+    },
+    {
+      "section": "execution",
+      "path": "execute_once.py",
+      "before": {
+        "bytes": 14065,
+        "sha256": "1934ca8f24f843c871234e0a4c1cb2853b079222639374bcc6547535f4e87d20"
+      },
+      "after": {
+        "bytes": 15209,
+        "sha256": "cd21506f00367e7aef13db6db358fb9dc17470ac16e881763313a7bf4bc55b4a"
+      }
+    }
+  ],
+  "commands": "EXECUTION_COMMANDS.md is the frozen three-role invocation contract; actual publication receipt and commit still required before any new role."
+}

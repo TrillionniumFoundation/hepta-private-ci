@@ -1,0 +1,307 @@
+{
+  "schema": "hepta.head-gram-training.serialization-v3.independent-static-review.v1",
+  "reviewer": "/root/ndu_theory",
+  "status": "NO_BLOCKING_FINDING_IN_REVIEWED_V3_DELTA",
+  "scope": "Immutable-source read, byte/hash comparison and exact unified-diff reconstruction only. No candidate import, AST execution, serialization fixture, QP, model, old input archive, process or resource launch.",
+  "timing": "Post v2 actual I/O success and actual assembly serialization failure; prior reviews and original failures remain unchanged. This review is not a claim that v3 numerical/serialization qualifications have run.",
+  "identity": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "packet": {
+      "blob": "d2d252aa67a0ff58ccbfa4127de8ef8aa0b71a5e",
+      "bytes": 656757,
+      "sha256": "7a503527a71081ec3a53d9137bbefb641410f213f41c7ff156089f45c6e0dedd"
+    },
+    "diff": {
+      "blob": "88bebf8cb3486338482959556ca6aae207ba2294",
+      "bytes": 65677,
+      "sha256": "965d956c0af3c8075a2e53c5004dbe5b9808254f0c527af55c2d3c8792f0c5b8"
+    },
+    "science_manifest": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+    "executor_manifest": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
+    "previous_v2_packet": "7a20905a3631d13bb864d25984bdab203982658c",
+    "previous_v2_source": "18689d17cc20512fdfb1d679490215876824a11cb16dbbb870430e9b6d4f752e",
+    "previous_v2_executor": "746232bd507e1b3a5657f0a880d408103b76eb83f65cf50293beb1009bfce626",
+    "previous_v2_independent_review": "722fbe384ac1d7d9908301790b086f3f006207a0"
+  },
+  "full_delta_read": [
+    "gt_bridge.py",
+    "gt_v3_gate.py",
+    "gt_serialization_cases.py",
+    "run_gram_serialization.py",
+    "run_gram_training.py",
+    "INHERITED_IO.json",
+    "PRIOR_V2_FAILURE.json",
+    "PROTOCOL.json",
+    "REPRODUCE.md",
+    "SOURCE_PROVENANCE.json",
+    "EXECUTION_COMMANDS.md",
+    "SERIALIZATION_REVISION_ZH.md",
+    "execution/execute_once.py",
+    "execution/PLAN_FIXED.json"
+  ],
+  "unchanged_support_revisited": [
+    "gt_identity.py",
+    "gram_source/qp_store.py"
+  ],
+  "static_identity_results": {
+    "science": {
+      "manifest": {
+        "bytes": 18211,
+        "sha256": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+        "expected": "c8c4fbbcd10bc40a58a877d61748915dea5facf37e449aadb5e80a2920b01636",
+        "matched": true
+      },
+      "members": 111,
+      "packet_members": 112,
+      "mismatches": [],
+      "extra": [],
+      "changed": [
+        "gt_bridge.py",
+        "run_gram_training.py",
+        "PROTOCOL.json",
+        "REPRODUCE.md",
+        "SOURCE_PROVENANCE.json",
+        "EXECUTION_COMMANDS.md",
+        "INHERITED_IO.json",
+        "gt_v3_gate.py",
+        "gt_serialization_cases.py",
+        "run_gram_serialization.py",
+        "PRIOR_V2_FAILURE.json",
+        "SERIALIZATION_REVISION_ZH.md",
+        "SOURCE_MANIFEST.json"
+      ],
+      "removed": []
+    },
+    "executor": {
+      "manifest": {
+        "bytes": 616,
+        "sha256": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
+        "expected": "3998853168961986a744b0d7ca76ab56ca4fc5982de2abbae8eb889e3826dc49",
+        "matched": true
+      },
+      "members": 4,
+      "packet_members": 5,
+      "mismatches": [],
+      "extra": [],
+      "changed": [
+        "execute_once.py",
+        "PLAN_FIXED.json",
+        "EXECUTOR_MANIFEST.json"
+      ],
+      "removed": []
+    },
+    "vendor": {
+      "count": 86,
+      "changed": []
+    },
+    "inherited": {
+      "modules": [
+        {
+          "path": "checked_io.py",
+          "match": true
+        },
+        {
+          "path": "gt_identity.py",
+          "match": true
+        },
+        {
+          "path": "gt_retained.py",
+          "match": true
+        },
+        {
+          "path": "gt_pins.py",
+          "match": true
+        },
+        {
+          "path": "gt_qp_log.py",
+          "match": true
+        },
+        {
+          "path": "gt_log_faults.py",
+          "match": true
+        },
+        {
+          "path": "run_gram_log_faults.py",
+          "match": true
+        },
+        {
+          "path": "gram_source/qp_arithmetic.py",
+          "match": true
+        },
+        {
+          "path": "gram_source/qp_store.py",
+          "match": true
+        },
+        {
+          "path": "gram_source/checked_io.py",
+          "match": true
+        },
+        {
+          "path": "head_source/checked_io.py",
+          "match": true
+        }
+      ],
+      "profile_equal": true,
+      "env_equal": true
+    },
+    "contract": {
+      "assembly_unchanged": true,
+      "train_unchanged": true,
+      "QP_unchanged": true,
+      "costs_unchanged": true,
+      "executor_roles_match": true
+    }
+  },
+  "patch_reconstruction": [
+    {
+      "path": "science/EXECUTION_COMMANDS.md",
+      "hunks": 1,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "science/INHERITED_IO.json",
+      "hunks": 1,
+      "matched": true,
+      "base_present": false
+    },
+    {
+      "path": "science/PRIOR_V2_FAILURE.json",
+      "hunks": 1,
+      "matched": true,
+      "base_present": false
+    },
+    {
+      "path": "science/PROTOCOL.json",
+      "hunks": 4,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "science/REPRODUCE.md",
+      "hunks": 1,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "science/SERIALIZATION_REVISION_ZH.md",
+      "hunks": 1,
+      "matched": true,
+      "base_present": false
+    },
+    {
+      "path": "science/SOURCE_MANIFEST.json",
+      "hunks": 5,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "science/SOURCE_PROVENANCE.json",
+      "hunks": 2,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "science/gt_bridge.py",
+      "hunks": 2,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "science/gt_serialization_cases.py",
+      "hunks": 1,
+      "matched": true,
+      "base_present": false
+    },
+    {
+      "path": "science/gt_v3_gate.py",
+      "hunks": 1,
+      "matched": true,
+      "base_present": false
+    },
+    {
+      "path": "science/run_gram_serialization.py",
+      "hunks": 1,
+      "matched": true,
+      "base_present": false
+    },
+    {
+      "path": "science/run_gram_training.py",
+      "hunks": 4,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "execution/EXECUTOR_MANIFEST.json",
+      "hunks": 1,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "execution/PLAN_FIXED.json",
+      "hunks": 2,
+      "matched": true,
+      "base_present": true
+    },
+    {
+      "path": "execution/execute_once.py",
+      "hunks": 7,
+      "matched": true,
+      "base_present": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "SERIAL-EXPORT",
+      "conclusion": "Correct minimal reporting boundary",
+      "detail": "gt_bridge.request still forms metric_weights as Fraction, computes encoded(bindings) and the same HeadRequest before plain() is applied. Only the returned reporting dictionary is normalized with the unchanged converter. Request identity, 9x42 parameter/gradient words, physical row ordering, all exact QP inputs and consumer checks remain unchanged. plain preserves rational numerator_hex/denominator_hex and produces canonical encoded equivalence; no float replacement or opaque str(Fraction)."
+    },
+    {
+      "id": "SERIAL-CONSUMERS",
+      "conclusion": "Actual failed event and subsequent finish receive converted bindings",
+      "detail": "The same report object flows through assembly event/result and producer/consumer reports. Producer and consumer exact objects continue through qp_store.encoded. Static2/query4 fixtures pass synthetic metadata through original Store.event, child Sink.event and Store.finish; the actual request function is checked by a fixed AST signature but deliberately not executed by this pure gate. This does not claim the complete numerical bridge was exercised."
+    },
+    {
+      "id": "SIX-CASE-ORIGINALS",
+      "conclusion": "Six fixed source-only cases are appropriately defined and retained before assertions",
+      "detail": "The two complete nested-report positives, exact signed/zero/non-dyadic/large rational case, unsupported type rejection, original raw-Fraction event rejection, and original raw-Fraction partial finish case preserve operation error/traceback, close error, actual file bytes/hash, and RETURN_BEFORE_ASSERT before check(). Prefix/complete are distinguished. No QP construction or solver/model/old scientific input call is included; importing NumPy only loads the original Store dependency. Ordinary JSON/metadata operations and NumPy import are covered by CPU/wall rather than claimed scientific call counters."
+    },
+    {
+      "id": "IO-INHERITANCE",
+      "conclusion": "Old source is explicitly inherited rather than relabeled",
+      "detail": "INHERITED_IO pins actual old source 18689d17, commit863353a, complete science FILE_MANIFEST67c75c6e and ten fixed cases. Eleven executable modules match both current source and old ADMISSION.source_files; the unchanged I/O role contract and declared environment are compared. The active outer CLI has serialization/assembly/train only, so it does not create an implicit replay route for old ten cases."
+    },
+    {
+      "id": "NEW-GATES",
+      "conclusion": "New serialization gates assembly and same-gate assembly gates training",
+      "detail": "The six-case result is bound to current source/commit/runtime, exact complete file manifest and inherited-I/O identity. PROCESS PASSED, empty recorded finalization errors and absence of FAILURE are required. Assembly and its ADMISSION must use the same serialization manifest before train. Inner JSON gates alone do not prove an OS exit: the published outer supervisor and parent must separately require actual durable exit0 and complete archive; the documents say so explicitly."
+    },
+    {
+      "id": "OUTER-RESOURCES",
+      "conclusion": "Actual outer source/publication/input admission and failure preservation remain explicit",
+      "detail": "Publication checks full science/executor inventories; snapshots are used for the child. Serialization disallows head/Gram/science-qualification inputs. Child limits are applied then read back, one inherited affinity CPU is selected, and actual outer admission/result readback verifies exact limits. Child timeout/exit and complete source/result/counter/close/manifest conditions precede success. Independent finalization attempts retain failure and prefix and still attempt archive after metadata error. Receipt or stdout failure produces nonzero outer return; a successful inner RESULT is not sufficient."
+    },
+    {
+      "id": "COST-NO-CHANGE",
+      "conclusion": "Numerical protocol and resource budgets remain the original ones",
+      "detail": "V2 versus V3 assembly, training, QP and cost objects compare exactly equal. All 86 vendor members and all eleven inherited I/O modules are byte-identical. New serialization has its declared six-case small CPU/AS/wall/archive budget. A future new84-column assembly repeats the already-paid static42 prefix only as a newly authorized version qualification, not a hidden retry or cost refund. Original32 updates/96 candidate forwards, 1344 solve columns plus 1344 consumer columns, shared Work20M, box/trust, fees19/37, baseline and exposed-context scope are unchanged."
+    }
+  ],
+  "limits": [
+    "This is the v3 repair/delta review with prior unchanged numerical-source review reused by identity; it is not a new independent execution of all vendor algorithms.",
+    "The six cases and 84/1344 numerical matrices are planned, not passed by this reviewer.",
+    "The fixed expected result manifest must be selected from a parent-admitted actual successful outer execution. Arbitrary self-authored JSON or Python object authenticity is not established by this finite workflow.",
+    "No guarantee of operating-system I/O success, scheduler realtime completion, universal logging correctness, model benefit, generalization, or full-modal closure is claimed.",
+    "Prior v2 assembly actual failure and already paid producer/consumer work remain authoritative historical costs. This source-only review did not reread the old large scientific archives."
+  ],
+  "scientific_execution": {
+    "imports": 0,
+    "fixture_runs": 0,
+    "QP_solves": 0,
+    "model_calls": 0,
+    "old_input_archive_reads": 0,
+    "resource_requests": 0,
+    "git_ref_changes": 0
+  },
+  "recommendation": "Parent may complete its publication review and, after immutable publication and explicit authorization, run the unique six-case gate. Numerical assembly and training retain their separate original gates and authorizations."
+}
