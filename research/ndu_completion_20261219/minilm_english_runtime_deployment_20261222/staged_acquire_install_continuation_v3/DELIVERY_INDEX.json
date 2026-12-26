@@ -393,3 +393,483 @@
       "relative": "writer/CONFIG.template.json"
     },
     {
+      "name": "SOURCE_PARENT_DELTA.patch",
+      "blob": "8980f389547519f846f36d6a8ce08f13afb90600",
+      "bytes": 8338,
+      "sha256": "7bf0c96a249e0831a54a9f08b0a3f4de49810777a4659311192680524307bb39",
+      "relative": "writer/SOURCE_PARENT_DELTA.patch"
+    },
+    {
+      "name": "METADATA_PARENT_DELTA.patch",
+      "blob": "8dcb7f70ff72ffefb917ce429c734589d9531081",
+      "bytes": 93874,
+      "sha256": "73126880f7c46df517365653390566ddc55daa2a413749a2053ea8fb1760a85b",
+      "relative": "writer/METADATA_PARENT_DELTA.patch"
+    },
+    {
+      "name": "EXECUTION_PLAN.json",
+      "blob": "b764b483b7179f8e599774e8a3bc4556b9ab7a80",
+      "bytes": 7711,
+      "sha256": "140ad03ba5cb03932592a800ee5869de02e5beb9807a788079bf78cdcb8dacc4",
+      "relative": "writer/EXECUTION_PLAN.json"
+    },
+    {
+      "name": "REQUEST.template.json",
+      "blob": "47833cc39543f7b6502c512a4e6e87ad2b43b351",
+      "bytes": 22992,
+      "sha256": "7595c801564071b92cfcb05b8924a3db7a4e49136e76ddd9124e3f90a09c464c",
+      "relative": "writer/REQUEST.template.json"
+    },
+    {
+      "name": "MATERIALIZATION_MAP.json",
+      "blob": "bcbe5835d0873cb7258d3aa3e187eac38d2748b5",
+      "bytes": 15777,
+      "sha256": "dd5f641dfc61430e06f734ea4fd9e1fdac9899b7e1fb2281b01afd4bdd3d33f2",
+      "relative": "MATERIALIZATION_MAP.json"
+    },
+    {
+      "name": "PROTOCOL_ZH.md",
+      "blob": "f810be1bfbcefbc84bdae74b4f33b44532ad2785",
+      "bytes": 7595,
+      "sha256": "0b36b9cc15ac69b77844dd2477729ef0c811f76da9838b4bcdd53f081a9b32cb",
+      "relative": "PROTOCOL_ZH.md"
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "blob": "b2c275a99c2a5badc5f73519ae606ad30f69c63f",
+      "bytes": 7765,
+      "sha256": "5d4c84519f988079cf3ff46d82fd12711674b2a2a51415902f21a0b93669d1dd",
+      "relative": "STATIC_REVIEW.json"
+    },
+    {
+      "name": "CORE_INDEX.json",
+      "blob": "c329560b550b506f4c81830b18d4330c23bb2ded",
+      "bytes": 12453,
+      "sha256": "17e7448effb42b67167361156247d62185074e6a7596586aeaa68dddfe70e541",
+      "relative": "CORE_INDEX.json"
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "blob": "269ea4d3c76247c0367158f5bb19c34cd5872456",
+      "bytes": 43767,
+      "sha256": "7e210c302f5bb8465af9928d6b8255a7963bd9e85b1548c0f5cc1f9d710ae83f",
+      "relative": "SOURCE_BINDINGS.json"
+    },
+    {
+      "name": "READBACKS.json",
+      "blob": "20091a5be14a423758bccbbdddd86e50f2564c82",
+      "bytes": 16111,
+      "sha256": "8c39a9979772154bc0eea4c7b58c27fbcf5c45e370f19d3dd7b58def9c8d8c10",
+      "relative": "READBACKS.json"
+    }
+  ],
+  "counts": {
+    "payloads": 63,
+    "payload_bytes": 888155,
+    "producer_native_files": 18,
+    "producer_native_bytes": 180333,
+    "observer_native_files": 17,
+    "observer_native_bytes": 158572,
+    "source_changed_Python": 8
+  },
+  "entrypoints": {
+    "producer": {
+      "name": "run_minilm_continued.py",
+      "blob": "e7fadcbb76a1b4e46d4960c0baea7721de1fe023",
+      "bytes": 67447,
+      "sha256": "2763a1661a62505ca51debb0b44d07a90626a89681c8b7ab399db09a37cfc659"
+    },
+    "producer_freeze": {
+      "name": "SOURCE_FREEZE.json",
+      "blob": "dd6e683a5f231b203245de3cc2a44d711e9abfdf",
+      "bytes": 2594,
+      "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
+    },
+    "acquire_AUTH": {
+      "name": "AUTH.acquire.template.json",
+      "blob": "dc024af5a2a01cb27453808dbb1e71ce10861853",
+      "bytes": 9625,
+      "sha256": "909ae3c615f93879dd8c799b702b7b92593eeb225eff26fa4c754984470fed92"
+    },
+    "install_AUTH": {
+      "name": "AUTH.install.template.json",
+      "blob": "4c21a025a33b184177e8dee4de412946874e6014",
+      "bytes": 9763,
+      "sha256": "0775da5617b7760f94ce033adafe41392467a149a847cfa2f351c2b0352d80f3"
+    },
+    "producer_requests": {
+      "name": "REQUESTS.template.json",
+      "blob": "e9aad410b7376e32a6f2817f4dc6923a7798ac5d",
+      "bytes": 2735,
+      "sha256": "40492a4d215ef5ab2b53d9bc90d2816006406024c31a9eed2f6649a2b56c6b38"
+    },
+    "observer": {
+      "name": "observe_start.py",
+      "blob": "7525e8ff8d6cbedfb927e75356bec63087395d7e",
+      "bytes": 4696,
+      "sha256": "cf690c6914e0782554dcc48ddec1950c044f00c6e271a22a01611046dea66d6d"
+    },
+    "observer_freeze": {
+      "name": "SOURCE_FREEZE.json",
+      "blob": "bf8bd07fde3e54ad4b9f8e5878550907712e96c0",
+      "bytes": 2539,
+      "sha256": "8bea25730ce91232ea69e26a7cc41fa0c601f6fdf4095f1e0a9695adf9d4212c"
+    },
+    "observer_AUTH": {
+      "name": "AUTH.template.json",
+      "blob": "b776f091973ed17013ef8d4d15e743468cd65ef5",
+      "bytes": 7279,
+      "sha256": "845d6efbd6ad2f3f65fa1370ce01d4d575220d985e26a2eed620247d7f1a0fd4"
+    },
+    "observer_request": {
+      "name": "REQUEST.template.json",
+      "blob": "ec2e2db8c6856abb28928ac07e94ea648c0fb836",
+      "bytes": 1147,
+      "sha256": "f1f6e6842be0b2e158397565f679eb0723296dc3afe662d34285c0631729a9b1"
+    },
+    "install_authority_writer": {
+      "name": "write_install_authority.py",
+      "blob": "a38366dbbd14826ab7385af8d0a18ecb09e00549",
+      "bytes": 20069,
+      "sha256": "3e5813024a338079eaeb9fcab54fe3c61c96190a5765ab6a698601b02733de81"
+    },
+    "writer_config": {
+      "name": "CONFIG.template.json",
+      "blob": "43d2e4d285e393a15f374103d6a9132bde090f4e",
+      "bytes": 24306,
+      "sha256": "3c22e0b5ce6db4697031853b507e61ffc53efc9f1d88f795640fd8f409fd1abc"
+    },
+    "writer_request": {
+      "name": "REQUEST.template.json",
+      "blob": "47833cc39543f7b6502c512a4e6e87ad2b43b351",
+      "bytes": 22992,
+      "sha256": "7595c801564071b92cfcb05b8924a3db7a4e49136e76ddd9124e3f90a09c464c"
+    }
+  },
+  "map": {
+    "name": "MATERIALIZATION_MAP.json",
+    "blob": "bcbe5835d0873cb7258d3aa3e187eac38d2748b5",
+    "bytes": 15777,
+    "sha256": "dd5f641dfc61430e06f734ea4fd9e1fdac9899b7e1fb2281b01afd4bdd3d33f2"
+  },
+  "source_bindings": {
+    "name": "SOURCE_BINDINGS.json",
+    "blob": "269ea4d3c76247c0367158f5bb19c34cd5872456",
+    "bytes": 43767,
+    "sha256": "7e210c302f5bb8465af9928d6b8255a7963bd9e85b1548c0f5cc1f9d710ae83f"
+  },
+  "static_review": {
+    "name": "STATIC_REVIEW.json",
+    "blob": "b2c275a99c2a5badc5f73519ae606ad30f69c63f",
+    "bytes": 7765,
+    "sha256": "5d4c84519f988079cf3ff46d82fd12711674b2a2a51415902f21a0b93669d1dd"
+  },
+  "readbacks": {
+    "name": "READBACKS.json",
+    "blob": "20091a5be14a423758bccbbdddd86e50f2564c82",
+    "bytes": 16111,
+    "sha256": "8c39a9979772154bc0eea4c7b58c27fbcf5c45e370f19d3dd7b58def9c8d8c10"
+  },
+  "protocol": {
+    "name": "PROTOCOL_ZH.md",
+    "blob": "f810be1bfbcefbc84bdae74b4f33b44532ad2785",
+    "bytes": 7595,
+    "sha256": "0b36b9cc15ac69b77844dd2477729ef0c811f76da9838b4bcdd53f081a9b32cb"
+  },
+  "source_delta": [
+    {
+      "scope": "producer_v3",
+      "patch": {
+        "name": "SOURCE_PARENT_DELTA.patch",
+        "blob": "49e389e404c78694c1e7d60d84afcd3cacc09f61",
+        "bytes": 49543,
+        "sha256": "7476974a743a2683f671d8bee7a0822e2b64421db1fe895a8d7c92e02d910ab8"
+      },
+      "targets": [
+        {
+          "name": "run_minilm_continued.py",
+          "parent_name": "run_minilm_staged.py",
+          "parent": {
+            "bytes": 42536,
+            "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+          },
+          "candidate": {
+            "bytes": 67447,
+            "sha256": "2763a1661a62505ca51debb0b44d07a90626a89681c8b7ab399db09a37cfc659"
+          },
+          "hunks": 16,
+          "added": 432,
+          "removed": 68,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "deploy_network.py",
+          "parent_name": "deploy_network.py",
+          "parent": {
+            "bytes": 13881,
+            "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+          },
+          "candidate": {
+            "bytes": 14518,
+            "sha256": "8c4a5096ec4a1f3602a0c0e89be0a760f68414d9fd49b996f54fd80ccaf73faf"
+          },
+          "hunks": 9,
+          "added": 25,
+          "removed": 13,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "byte_inputs.py",
+          "parent_name": "byte_inputs.py",
+          "parent": {
+            "bytes": 9429,
+            "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1"
+          },
+          "candidate": {
+            "bytes": 9429,
+            "sha256": "7184de7a540fd43cf6af790043bfd662cf6c7e6fd736ea3248ce09fbd5b081cf"
+          },
+          "hunks": 1,
+          "added": 1,
+          "removed": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    },
+    {
+      "scope": "observer_v3",
+      "patch": {
+        "name": "SOURCE_PARENT_DELTA.patch",
+        "blob": "9d0d94714bae64491b81afbe31b16cc286c7be11",
+        "bytes": 11896,
+        "sha256": "395458ec928557ea1b0fe1ac5686e0fe956b50eb97ee6d09c5ddd5a92f333817"
+      },
+      "targets": [
+        {
+          "name": "observe_start.py",
+          "parent_name": "observe_start.py",
+          "parent": {
+            "bytes": 4696,
+            "sha256": "a9adf44e7b26fb2e2d8f8b357cde76de9b76732118e3db2a37d424f78859fa96"
+          },
+          "candidate": {
+            "bytes": 4696,
+            "sha256": "cf690c6914e0782554dcc48ddec1950c044f00c6e271a22a01611046dea66d6d"
+          },
+          "hunks": 2,
+          "added": 2,
+          "removed": 2,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "run_observe.py",
+          "parent_name": "run_observe.py",
+          "parent": {
+            "bytes": 12062,
+            "sha256": "6b219a7a532fea5afcfa0395120dbc8111349e2d3d649a1d47bb6a2ab26e31ad"
+          },
+          "candidate": {
+            "bytes": 12062,
+            "sha256": "30e27f6300fcffe20eae89816f981378ef4719de5c3cf0b0c6d0e4a70ee41347"
+          },
+          "hunks": 1,
+          "added": 1,
+          "removed": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "observe_runtime.py",
+          "parent_name": "observe_runtime.py",
+          "parent": {
+            "bytes": 25015,
+            "sha256": "d69e39aa204830dd98049bbc98e9ae82e9cf6a2e120b52f7b0242f526d71d197"
+          },
+          "candidate": {
+            "bytes": 29006,
+            "sha256": "6e4d6e76ace32b2873d5f34a6fe3e5c604afbf3b291d1d8f49e595eff3ef2720"
+          },
+          "hunks": 5,
+          "added": 57,
+          "removed": 16,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "byte_inputs.py",
+          "parent_name": "byte_inputs.py",
+          "parent": {
+            "bytes": 9435,
+            "sha256": "55a56f567de63f8c2ce1b79254eed11bd484dc1da9545c41cfbd360132c426ac"
+          },
+          "candidate": {
+            "bytes": 9435,
+            "sha256": "7aba990a3809c306c04dc182a4aae46ab98c406cd13d725214caf13355f802e1"
+          },
+          "hunks": 1,
+          "added": 1,
+          "removed": 1,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    },
+    {
+      "scope": "writer_v3",
+      "patch": {
+        "name": "SOURCE_PARENT_DELTA.patch",
+        "blob": "8980f389547519f846f36d6a8ce08f13afb90600",
+        "bytes": 8338,
+        "sha256": "7bf0c96a249e0831a54a9f08b0a3f4de49810777a4659311192680524307bb39"
+      },
+      "targets": [
+        {
+          "name": "write_install_authority.py",
+          "parent_name": "write_install_authority.py",
+          "parent": {
+            "bytes": 19618,
+            "sha256": "95dfb475e4b5254abc9da8b339cc0df9d8a40aafa7c4a1850d0122bcc7a32bf4"
+          },
+          "candidate": {
+            "bytes": 20069,
+            "sha256": "3e5813024a338079eaeb9fcab54fe3c61c96190a5765ab6a698601b02733de81"
+          },
+          "hunks": 9,
+          "added": 30,
+          "removed": 24,
+          "forward_exact": true,
+          "reverse_exact": true
+        }
+      ]
+    }
+  ],
+  "metadata_delta": [
+    {
+      "scope": "producer_v3",
+      "patch": {
+        "name": "METADATA_PARENT_DELTA.patch",
+        "blob": "69eb6c8256f6ee244f095c1bc315f928beb767be",
+        "bytes": 81747,
+        "sha256": "8e21c5d0f8fe718c2c8b76a11273537159bae475d7d517e4759bd1e1413b2fc7"
+      },
+      "targets": [
+        {
+          "name": "SOURCE_FREEZE.json",
+          "parent_key": "install_auth/original/SOURCE_FREEZE.json",
+          "parent": {
+            "bytes": 2290,
+            "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+          },
+          "candidate": {
+            "bytes": 2594,
+            "sha256": "0490be6e672eb3286bf37e704c52ab329d500c78ff614d1d8822319f6288b6ae"
+          },
+          "hunks": 1,
+          "added": 40,
+          "removed": 32,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "AUTH.acquire.template.json",
+          "parent_key": "install_auth/original/AUTH.acquire.template.json",
+          "parent": {
+            "bytes": 6292,
+            "sha256": "457d51886b8d0ed04b11308dc49437748406fc940d88208f1f217b543f66dece"
+          },
+          "candidate": {
+            "bytes": 9625,
+            "sha256": "909ae3c615f93879dd8c799b702b7b92593eeb225eff26fa4c754984470fed92"
+          },
+          "hunks": 4,
+          "added": 117,
+          "removed": 37,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "AUTH.install.template.json",
+          "parent_key": "install_auth/original/AUTH.install.template.json",
+          "parent": {
+            "bytes": 6425,
+            "sha256": "c0bcc05adbe8114b2429c229e6f63a741a4d96d958ac0044bb4549f55775a232"
+          },
+          "candidate": {
+            "bytes": 9763,
+            "sha256": "0775da5617b7760f94ce033adafe41392467a149a847cfa2f351c2b0352d80f3"
+          },
+          "hunks": 4,
+          "added": 117,
+          "removed": 37,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "REQUESTS.template.json",
+          "parent_key": "staged_continuation/parent_meta/REQUESTS.template.json",
+          "parent": {
+            "bytes": 2018,
+            "sha256": "e7f2ea6fe315e42cd298476d6695eb8b1bde621ba44ffac8ce6b236338c0817c"
+          },
+          "candidate": {
+            "bytes": 2735,
+            "sha256": "40492a4d215ef5ab2b53d9bc90d2816006406024c31a9eed2f6649a2b56c6b38"
+          },
+          "hunks": 1,
+          "added": 67,
+          "removed": 51,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "BUDGET.json",
+          "parent_key": "staged_continuation/parent_meta/BUDGET.json",
+          "parent": {
+            "bytes": 9281,
+            "sha256": "908809abf881e0260f524d8afaa976288fb3a88ff5261c0d53900e0b2ef5250b"
+          },
+          "candidate": {
+            "bytes": 11849,
+            "sha256": "9b8a915cd7d751dcd9c3a5b8addfae6a2a615044e11b66a5b58b8079916269d6"
+          },
+          "hunks": 8,
+          "added": 131,
+          "removed": 90,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "EXECUTION_PLAN.json",
+          "parent_key": "staged_continuation/parent_meta/EXECUTION_PLAN.json",
+          "parent": {
+            "bytes": 6596,
+            "sha256": "c00b13fe51ae6004cd677085d30848b9b86104f83f931fa677a822a5de354d2a"
+          },
+          "candidate": {
+            "bytes": 7469,
+            "sha256": "fd898c73e0ba3e4906d4b071e3b145ec926d81e255ebbf64ce346518c1dfc866"
+          },
+          "hunks": 1,
+          "added": 184,
+          "removed": 122,
+          "forward_exact": true,
+          "reverse_exact": true
+        },
+        {
+          "name": "STAGE_CONTRACT.json",
+          "parent_key": "staged_continuation/parent_meta/STAGE_CONTRACT.json",
+          "parent": {
+            "bytes": 22610,
+            "sha256": "aced6ed87dd6425ba846de69e3dc4cc67b04d3b75bd417f524e9e440fd265b18"
+          },
+          "candidate": {
+            "bytes": 6590,
+            "sha256": "fa8e0799880956f563057dfdf31bbf2253997fa54307299c9a6bc4014ab665af"
+          },
+          "hunks": 1,
+          "added": 176,
+          "removed": 542,
