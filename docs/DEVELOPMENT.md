@@ -799,12 +799,13 @@ or authorize HIA default activation. Navigation is maintained in the existing
 [Artifact guide](modules/learning.artifacts/TECHNICAL.md), operation maps and both
 source registries.
 
-Knowledge query navigation records the frozen `visible_at` call and the
-unchanged `knowledge_query_rules` source revision
-`0de081171a881fda46db909b7c275421fe45459d`. The separately reviewed typed
-`try_visible_at` and `NativeBoundary` change remains a candidate until it is
-applied and passes the original source and consumer gates. A documentation
-merge does not turn that candidate into an executed product result.
+Full and indexed Knowledge Graph queries call the typed `try_visible_at`
+boundary. The default feature retains the original signed visibility predicate;
+the opt-in HIA feature propagates invocation and malformed-reply failures as
+`KnowledgeGenerationErrorV2::NativeBoundary` through query admission without
+returning a partial result. The `knowledge_query_rules` HIA source retains
+revision `0de081171a881fda46db909b7c275421fe45459d`. Complete component and
+consumer execution must still qualify the final integrated source.
 
 The Memory retrieval increment delegates only score-floor and OOD-limit
 inclusion over the validated, ordered candidate union. Signed Q32 scores retain
