@@ -1,0 +1,85 @@
+--- a/materialize.py
++++ b/materialize.py
+@@ -1,193 +1,355 @@
++"""Create only the fixed staged MiniLM source and approved acquire authority."""
+ import sys, os, stat, time, json, hashlib
+-raw_cfg=sys.stdin.buffer.read(92027)
+-if len(raw_cfg)!=92026 or hashlib.sha256(raw_cfg).hexdigest()!="d598074fc6a56682cde7903a377ab4a2fe720d327e3d25b10864e9df18bce78b":
+-    raise RuntimeError("full_materializer_configuration_identity")
+-CFG=json.loads(raw_cfg)
++
++ROOT = "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2"
++SOURCE_COMMIT = "d53c5c004ca264c8bfbb430912f2db272bf0f404"
++FREEZE_PIN = {"bytes": 2290, "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"}
++TEMPLATE_PIN = {"bytes": 6292, "sha256": "457d51886b8d0ed04b11308dc49437748406fc940d88208f1f217b543f66dece"}
++RECEIPT = "MATERIALIZATION_STAGED_v2.json"
++OUTPUTS = {"acquire_v2", "install_v2", "wheelhouse_v1", "model_v1", "venv_v1"}
+ START = time.monotonic()
+-FD, CLEANUP, BEFORE, AFTER, WRITES, FINAL = {}, [], {}, {}, {}, {}
+-IO = {"read_bytes":0,"read_calls":0,"write_bytes":0,"write_calls":0}
++DEADLINE = START + 30
++FD, CLEANUP, WRITES, FINAL, WRITE_PREFIX = {}, [], {}, {}, []
++INITIAL, AFTER, CFG, CONFIG_PIN, ROOT_CREATED = {}, {}, {}, None, False
++NEW_DIR_IDENTITIES = {}
++IO = {"read_requested": 0, "read_bytes": 0, "read_calls": 0,
++      "write_bytes": 0, "write_calls": 0, "opens": 0,
++      "metadata_calls": 0, "directory_entries": 0, "fsync_calls": 0}
+ FIRST = None
++
+ def need(ok, message):
+     if not ok:
+         raise RuntimeError(message)
++
+ def tick():
+-    need(time.monotonic()-START <= CFG["work_seconds"], "materialization_deadline")
+-def stamp(s):
+-    return [str(v) for v in (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,
+-                            s.st_nlink,s.st_size,s.st_mtime_ns,s.st_ctime_ns)]
++    need(time.monotonic() <= DEADLINE, "materialization_deadline")
++
++def sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
+ def pin(raw):
+-    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+-def own(key, fd):
+-    need(key not in FD,"duplicate_descriptor")
+-    FD[key]=fd
++    return {"bytes": len(raw), "sha256": sha(raw)}
++
++def hexword(value, length):
++    return type(value) is str and len(value) == length and set(value) <= set("0123456789abcdef") and value != "0" * length
++
++def stamp(s):
++    return [str(v) for v in (s.st_dev, s.st_ino, s.st_mode, s.st_uid, s.st_gid,
++                            s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)]
++
++def unique(pairs):
++    result = {}
++    for key, value in pairs:
++        need(key not in result, "duplicate_JSON_key")
++        result[key] = value
++    return result
++
++def parse(raw):
++    return json.loads(raw, object_pairs_hook=unique,
++                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError("nonfinite_JSON")))
++
++def remember(error):
++    global FIRST
++    if FIRST is None:
++        FIRST = {"type": type(error).__name__, "message": str(error)}
++
++def open_fd(key, path, flags, mode=0o600, directory=None):
++    tick()
++    need(key not in FD and IO["opens"] < 128, "descriptor_budget")
++    IO["opens"] += 1
++    fd = os.open(path, flags | os.O_NOFOLLOW, mode, dir_fd=directory)
++    FD[key] = fd
+     return fd
++
+ def close(key):
+-    fd=FD.pop(key,None)
++    fd = FD.pop(key, None)
+     if fd is not None:
+         try:

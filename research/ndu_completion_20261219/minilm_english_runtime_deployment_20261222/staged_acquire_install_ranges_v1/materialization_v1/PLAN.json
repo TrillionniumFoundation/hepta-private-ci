@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.minilm.staged-materializer-plan.v1",
+  "source_only": true,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_binding": {
+    "name": "materialize_minilm_staged.py",
+    "blob": "73715cb94b17af0f07d998dfd78f150f7020c660",
+    "bytes": 16318,
+    "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745"
+  },
+  "config_template": {
+    "name": "CONFIG.template.json",
+    "blob": "3f862c8ebfbdd71790e7109e494fdd32e2c0038e",
+    "bytes": 169014,
+    "sha256": "4a4ca742aeb21f5d6936bb736edeb601faf4064c455724e19b0b46e2b62d68e7"
+  },
+  "parent_UJI_source": {
+    "request": {
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "ba36a7010234e2efea041bba66efa06269f624ef",
+      "path": "research/ndu_completion_20261219/pen_uji2_domain_shift_20261222/data_preparation_v1/materialization_v1/materialize.py"
+    },
+    "blob": "8df140351edd477292c5737d50a5e7f77ea6249a",
+    "bytes": 9915,
+    "sha256": "5d5b8614d71d0e79e6fb2767b36f2b3c0d76374c25f1ac3920dc73c563112a6f"
+  },
+  "patch": {
+    "hunks": 1,
+    "added": 321,
+    "removed": 159,
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "fixed_source_publication": "d53c5c004ca264c8bfbb430912f2db272bf0f404",
+  "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
+  "authority": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2/AUTH.acquire.json",
+  "receipt": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/MATERIALIZATION_STAGED_v2.json",
+  "limits": {
+    "host_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "configuration_max_bytes": 393216,
+    "authority_max_bytes": 65536,
+    "receipt_max_bytes": 65536,
+    "read_requested_cap": 1048576,
+    "read_call_cap": 4096,
+    "write_byte_cap": 524288,
+    "write_call_cap": 4096,
+    "open_cap": 128,
+    "metadata_call_cap": 1024,
+    "fsync_call_cap": 128,
+    "directory_entry_cap": 512,
+    "initial_root_entry_cap": 61,
+    "successful_payload_files": 17,
+    "successful_receipt_files": 1,
+    "source_bytes": 148370,
+    "source_files": 16,
+    "normal_full_return_read_calls": 71,
+    "normal_max_read_requests": 886600,
+    "normal_max_file_write_bytes": 279442
+  },
+  "permitted_Root_template_changes": [
+    "materialization_approved:false -> true after review",
+    "approval_publication:null -> actual normal commit",
+    "authority.content:null -> exact approved acquire AUTH original UTF8 text",
+    "authority.pin:null -> that full UTF8 byte length/SHA256"
+  ],
+  "immutable_config_fields": "All 16 rows, embedded original AUTH template, root and source publication remain unchanged.",
+  "authority_gate": "Frozen AUTH v3 top-level fields remain equal except approved and the explicitly completed ort_acquisition. Extra Root annotations may exist but cannot alter fixed fields.",
+  "before_write": [
+    "Pin full stdin by exact byte length and SHA256 supplied in the approved H args; reject duplicate JSON keys and nonfinite JSON.",
+    "Check all 16 original bytes, exact freeze SHA and its 15-member map; check approved acquire AUTH, original limits, full successful ORT H/pins/Root-accepted binding.",
+    "Open the fixed parent via directory descriptors and O_NOFOLLOW components. Permit absent dedicated root or an owned existing ordinary root.",
+    "Observe at most 61 old root entries; require both new source/transport directories, receipt and all five runner-created outputs absent."
+  ],
+  "writes": [
+    "Only create the dedicated root when absent, source_v2 and transport_v2 as new 0700 directories.",
+    "Create exactly 16 source files and one AUTH as owned regular single-link 0600 files using O_EXCL|O_NOFOLLOW; file fsync and immediate full readback.",
+    "Full second readback of every payload with byte/pin/metadata equality; exact inventories, directory identity and old top-level metadata checks.",
+    "Create exactly one bounded receipt, full readback and directory fsync; final inventory and descriptor cleanup. No automatic replay or rollback."
+  ],
+  "acceptance": [
+    "Actual H exit0 with complete durable terminal output and both EOF; no absent/unknown H substitution.",
+    "Whole stdout summary complete=true, first_error/receipt_error=null, cleanup_errors=[], final_inventory_complete=true.",
+    "Read receipt from its pinned path: complete=true, exact 17 WRITES==FINAL and source_freeze; full length/SHA equals summary.",
+    "Root separately retains exact request/config/source and interpreter identity before/after. The materializer does not hash the interpreter or attest source publication remotely."
+  ],
+  "failure": "First error retained. Every opened new file and successfully written byte prefix is recorded. Late receipt/close/path error makes final stdout/H fail even if an earlier persisted receipt says complete. Existing paths are never overwritten/deleted.",
+  "timing": "Python deadline checks occur around operations. Filesystem calls/stdin/fsync are not interruptible by these checks; H60 is the outer bound. No per-call latency guarantee.",
+  "budget_derivation": {
+    "read": "config<=393216+EOF1 + 2*(148370+AUTH<=65536+17 EOF bytes) + receipt<=65536+EOF1 = 886600 under full-return reads",
+    "write": "148370+AUTH<=65536+receipt<=65536 =279442; no copies or original-file writes",
+    "short_reads": "Each requested read is charged before the call. Short reads cause additional charged requests and may fail the independent 1MiB or4096-call cap.",
+    "prior_scope": "Old child metadata equality is not a recursive content observation or exclusive-writer guarantee. All actual writes use new fixed-name descriptors."
+  },
+  "no_network": true,
+  "no_candidate_imports": true,
+  "no_subprocesses": true,
+  "no_compile": true,
+  "no_model": true,
+  "actual": null
+}
