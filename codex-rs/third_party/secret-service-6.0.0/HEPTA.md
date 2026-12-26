@@ -50,3 +50,20 @@ layout, trailing punctuation, single-expression block layout and same-order
 derive grouping. Existing minimal dependency patches, upstream README files
 and license bytes are retained. This record does not claim a new runtime test
 result or a successful full-repository formatting check.
+
+## Retained sensitive-field cleanup
+
+The original dbus-secret-service 4.1.0 session and encrypted-envelope owners
+implemented ZeroizeOnDrop. This restoration carries that defensive ownership
+contract into the selected Secret Service 6 implementation: the session AES key
+and the wire envelope's parameters, value and content type are cleared through
+the existing zeroize library when their owner is dropped. The public object path
+is excluded, as in the original owner.
+
+Encrypted reads borrow the retained envelope for validation and decryption, so
+error returns also drop and clear it. Plain reads and MIME reads transfer only
+the requested return allocation to the caller; ownership of that returned
+allocation remains with the caller, while other envelope fields are cleared.
+The selected protocol, algorithms, RNG, error propagation and provider matching
+policy are unchanged. Existing test bodies are retained. This source record
+does not claim a new native or memory-observation test result.

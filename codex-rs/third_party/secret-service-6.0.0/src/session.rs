@@ -24,6 +24,7 @@ use num::integer::Integer;
 use num::traits::One;
 use num::traits::Zero;
 use zbus::OwnedObjectPath;
+use zeroize::Zeroize;
 
 use std::ops::Mul;
 use std::ops::Rem;
@@ -163,6 +164,22 @@ fn hkdf(ikm: Vec<u8>, salt: Option<&[u8]>, okm: &mut [u8]) {
 pub struct Session {
     pub object_path: OwnedObjectPath,
     aes_key: Option<AesKey>,
+}
+
+impl Zeroize for Session {
+    fn zeroize(&mut self) {
+        if let Some(key) = self.aes_key.as_mut() {
+            key.as_mut_slice().zeroize();
+        }
+    }
+}
+
+impl zeroize::ZeroizeOnDrop for Session {}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        self.zeroize();
+    }
 }
 
 impl Session {

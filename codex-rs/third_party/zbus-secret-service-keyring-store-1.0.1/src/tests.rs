@@ -455,3 +455,77 @@ fn test_persistence() {
         CredentialPersistence::UntilDelete
     ));
 }
+
+// Original keyring 3.6.3 interoperability and empty-specifier regressions.
+fn original_round_trip(case: &str, entry: &Entry, in_pass: &str) {
+    entry
+        .set_password(in_pass)
+        .unwrap_or_else(|err| panic!("Can't set password for {case}: {err:?}"));
+    let out_pass = entry
+        .get_password()
+        .unwrap_or_else(|err| panic!("Can't get password for {case}: {err:?}"));
+    assert_eq!(
+        in_pass, out_pass,
+        "Passwords don't match for {case}: set='{in_pass}', get='{out_pass}'",
+    );
+    entry
+        .delete_credential()
+        .unwrap_or_else(|err| panic!("Can't delete password for {case}: {err:?}"));
+    let password = entry.get_password();
+    assert!(
+        matches!(password, Err(Error::NoEntry)),
+        "Read deleted password for {case}",
+    );
+}
+
+#[test]
+fn test_empty_service_and_user() {
+    let name = generate_random_string();
+    let in_pass = "doesn't matter";
+    original_round_trip("empty user", &entry_new(&name, ""), in_pass);
+    original_round_trip("empty service", &entry_new("", &name), in_pass);
+    original_round_trip("empty service & user", &entry_new("", ""), in_pass);
+}
+
+#[test]
+fn test_legacy_entry() {
+    SET_STORE.call_once(usually_goes_in_main);
+    let name = generate_random_string();
+    let pw = "test password";
+    let v3_entry = Entry::new(&name, &name).expect("Can't create v3 entry");
+    let _ = v3_entry.get_password().expect_err("Found v3 entry");
+    create_v1_entry(&name, pw);
+    let password = v3_entry.get_password().expect("Can't find v1 entry");
+    assert_eq!(password, pw);
+    v3_entry.delete_credential().expect("Can't delete v1 entry");
+    let _ = v3_entry
+        .get_password()
+        .expect_err("Got password for v1 entry after delete");
+}
+
+fn create_v1_entry(name: &str, password: &str) {
+    use secret_service::EncryptionType;
+    use secret_service::blocking::SecretService;
+
+    // Complete original no-target v1 attributes; this fixture deliberately omits target.
+    let attributes = HashMap::from([
+        ("service", name),
+        ("username", name),
+        ("application", "rust-keyring"),
+    ]);
+    let label = format!("keyring-rs v3.6.3 for no target, service '{name}', user '{name}'");
+    let ss =
+        SecretService::connect(EncryptionType::Plain).expect("Can't connect to secret service");
+    let collection = ss
+        .get_default_collection()
+        .expect("Can't get default collection");
+    collection
+        .create_item(
+            label.as_str(),
+            attributes,
+            password.as_bytes(),
+            true, // replace
+            "text/plain",
+        )
+        .expect("Can't create item with no target in default collection");
+}

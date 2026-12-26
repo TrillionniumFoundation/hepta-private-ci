@@ -120,35 +120,35 @@ impl<'a> Item<'a> {
     /// Get the item's secret, decrypted with the session key when one
     /// is in use.
     pub async fn get_secret(&self) -> Result<Vec<u8>, Error> {
-        let secret_struct = self
+        let mut secret_struct = self
             .item_proxy
             .get_secret(&self.session.object_path)
             .await?;
-        let secret = secret_struct.value;
 
         if let Some(session_key) = self.session.get_aes_key() {
-            // get "param" (aes_iv) field out of secret struct
-            let aes_iv: AesIv = secret_struct
+            // Borrow the IV and ciphertext so their owner clears both on every exit.
+            let aes_iv: &AesIv = secret_struct
                 .parameters
+                .as_slice()
                 .try_into()
                 .map_err(|_| Error::Crypto("secret has an invalid initialization vector"))?;
 
-            // decrypt
-            let decrypted_secret = decrypt(&secret, session_key, &aes_iv)?;
+            let decrypted_secret = decrypt(&secret_struct.value, session_key, aes_iv)?;
 
             Ok(decrypted_secret)
         } else {
-            Ok(secret)
+            // The returned plaintext belongs to the caller; clear the remaining envelope.
+            Ok(std::mem::take(&mut secret_struct.value))
         }
     }
 
     /// Get the MIME type of the item's secret.
     pub async fn get_secret_content_type(&self) -> Result<String, Error> {
-        let secret_struct = self
+        let mut secret_struct = self
             .item_proxy
             .get_secret(&self.session.object_path)
             .await?;
-        let content_type = secret_struct.content_type;
+        let content_type = std::mem::take(&mut secret_struct.content_type);
 
         Ok(content_type)
     }
