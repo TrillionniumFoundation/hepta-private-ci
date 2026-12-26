@@ -124,3 +124,312 @@
               for k in ("path", "pin", "metadata")),
 -         "actual_trace_parent_five_closed_Owners_and_artifact")
 -    result["trace_parent"].update(admitted=True, facts={
++         "actual_point_parent_five_closed_Owners_and_artifact")
++    result["point_parent"].update(admitted=True, facts={
+         "source_freeze": parent["source_freeze"], "authority": parent["authority"],
+         "passed_cases": parent["passed_cases"], "commands": command_names,
+         "compiler_snapshots": parent["compiler_snapshots"],
+         "artifact": {k: parent["artifact_after"][k] for k in ("path", "pin", "metadata")},
+-        "workspace_files": 178, "workspace_bytes": 1930018,
++        "workspace_files": 180, "workspace_bytes": 1954659,
+         "lock_pin": contract["lock_pin"], "root_cargo_pin": contract["root_cargo_pin"],
+         "result_pin": binding["result"], "manifest_pin": binding["manifest"],
+         "all_prior_output_bytes_read": False,
+@@ -226,13 +227,13 @@
+     global bio, checks, profile_module, prep_module, test_module, LAST_RESULT, OUTPUT_CREATED
+     OUTPUT.mkdir(mode=0o700)
+     OUTPUT_CREATED = True
+-    result = {"schema": "hepta.pen-point.isolated-result.v1", "passed": False,
++    result = {"schema": "hepta.pen-portfolio.isolated-result.v1", "passed": False,
+         "first_error": None, "cleanup_errors": [], "passed_cases": 0,
+         "phases": {n: "not_run" for n in ("admission", "prepare", "rust")},
+         "inputs_before": {}, "inputs_after": {}, "compiler_snapshots": {},
+         "python_model_calls": 0, "old_worker40_replayed": False,
+         "Native35_replayed": False, "artifact_before": None, "artifact_after": None,
+-        "trace_parent": None}
++        "point_parent": None}
+     LAST_RESULT = result
+     expected_inputs, raw_inputs = {}, {}
+     freeze = plan = expected_profile = authority = meter = preparation = None
+@@ -244,7 +245,7 @@
+             sys.argv[1] == "--source-freeze-sha256" and sys.argv[3] == "--authority-sha256" and
+             all(len(s) == 64 and set(s) <= set("0123456789abcdef") for s in (sys.argv[2], sys.argv[4])),
+             "fixed_python_and_Root_pins")
+-        need(Path(__file__).resolve() == SOURCE / "run_pen_point.py" and
++        need(Path(__file__).resolve() == SOURCE / "run_pen_portfolio.py" and
+             ROOT.resolve(strict=True) == ROOT, "canonical_fixed_runtime_paths")
+         fr, ar = boot(SOURCE / "SOURCE_FREEZE.json"), boot(AUTH_PATH)
+         need(pin(fr)["sha256"] == sys.argv[2] and pin(ar)["sha256"] == sys.argv[4],
+@@ -259,14 +260,14 @@
+             "vendor": str(OUTPUT / "vendor"), "cargo_home": str(OUTPUT / "cargo_home"),
+             "target": str(OUTPUT / "target"),
+             "original_runtime_source": str(OLD_SOURCE)}
+-        need(freeze["schema"] == "hepta.pen-point.isolated-freeze.v1" and
+-            plan["schema"] == "hepta.pen-point.isolated-plan.v1" and
++        need(freeze["schema"] == "hepta.pen-portfolio.isolated-freeze.v1" and
++            plan["schema"] == "hepta.pen-portfolio.isolated-plan.v1" and
+             freeze["paths"] == plan["paths"] == paths and plan["limits"] == LIMITS and
+             freeze["external_files"] == plan["external"] and len(plan["external"]) == 31,
+             "all_current_roots_and_limits_same")
+         need(set(authority) == {"schema", "approved", "source_freeze_sha256", "paths", "limits",
+-            "source_publication", "Cargo_calls", "new_tests", "trace_parent"} and
+-            authority["schema"] == "hepta.pen-point.isolated-authority.v1" and
++            "source_publication", "Cargo_calls", "new_tests", "point_parent"} and
++            authority["schema"] == "hepta.pen-portfolio.isolated-authority.v1" and
+             authority["approved"] is True and authority["source_freeze_sha256"] == sys.argv[2] and
+             authority["paths"] == paths and authority["limits"] == LIMITS and
+             authority["Cargo_calls"] == 1 and
+@@ -297,20 +298,21 @@
+         preparation = prep_module.new_work()
+         expected_inputs = {**plan["external"], **{str(SOURCE / n): p for n, p in freeze["files"].items()},
+                            str(SOURCE / "SOURCE_FREEZE.json"): pin(fr), str(AUTH_PATH): pin(ar),
+-                           **trace_parent_inputs(authority, result, plan)}
++                           **point_parent_inputs(authority, result, plan)}
+         need(len(expected_inputs) == 43, "exact_current_and_actual_parent_inputs")
+         for path, expected in expected_inputs.items():
+             raw, observed = read(Path(path), expected, WORK)
+             raw_inputs[path] = raw
+             result["inputs_before"][path] = observed
+-        admit_trace_parent(raw_inputs, result, plan)
++        admit_point_parent(raw_inputs, result, plan)
+         result["source_freeze"], result["authority"] = pin(fr), pin(ar)
+-        result["scope"] = {"PEN_source_index": plan["PEN_source_index"], "source_files": 180,
+-            "source_bytes": 1954659, "new_tests": plan["names"],
+-            "point_state": "One fixed-model session; real refine and paid once-only Emit.",
++        result["scope"] = {"PEN_source_index": plan["PEN_source_index"], "source_files": 183,
++            "source_bytes": 1987197, "new_tests": plan["names"],
++            "portfolio": "Two paused point processes; shared operation budget and two paid heads.",
+             "complete_input_already_known": True, "physical_price": None,
+             "planned_work_if_all_pass": plan["expected_source_work"],
+-            "actual_primitive_counter_dump": None, "failed_case_work_unobserved": True}
++            "actual_primitive_counter_dump": None, "failed_case_work_unobserved": True,
++            "Root_JS_oracle_comparison": None, "real_task_utility": None}
+         marker = pin((json.dumps(plan["workspace_after"], sort_keys=True, separators=(",", ":"),
+                                 allow_nan=False) + "\n").encode())["sha256"]
+         need(marker == plan["source_binding_digest"], "full_current_source_binding_marker")
+@@ -402,6 +404,13 @@
+             last_write=None if not preparation["writes"] else preparation["writes"][-1])
+         close_check("save_preparation", lambda: result.update(
+             preparation=put("PREPARATION.json", preparation)))
++    if test_module is not None:
++        close_check("save_portfolio_records", lambda: result.update(portfolio_records=put(
++            "PORTFOLIO_RECORDS.json", {"schema": "hepta.pen-portfolio.observed-records.v1",
++                "records": test_module.OBSERVED["records"],
++                "all_three_accepted": len(test_module.OBSERVED["records"]) == 3 and
++                    all(r["accepted"] for r in test_module.OBSERVED["records"]),
++                "Root_JS_oracle_comparison": None, "physical_price": None, "real_task_utility": None})))
+     result["tests"] = None if test_module is None else test_module.OBSERVED
+     result["commands"] = [] if checks is None else checks.OBSERVED
+     result["owned_stdout_reservations"] = [] if checks is None else checks.RESERVATIONS
+--- a/pen_prepare.py
++++ b/pen_prepare.py
+@@ -161,12 +161,12 @@
+             members[name] = (payload, row["mode"])
+             observed["files"] += 1
+             observed["bytes"] += len(payload)
+-            bio.require(len(members) <= 180, "finite_source_member_count")
++            bio.require(len(members) <= 183, "finite_source_member_count")
+         observed["complete"] = True
+     observed = {name: {**pin(raw), "mode": mode} for name, (raw, mode) in members.items()}
+-    bio.require(observed == plan["workspace_after"] and len(observed) == 180 and
+-                sum(p["bytes"] for p in observed.values()) == 1954659,
+-                "complete_fixed_180_file_tree_before_writes")
++    bio.require(observed == plan["workspace_after"] and len(observed) == 183 and
++                sum(p["bytes"] for p in observed.values()) == 1987197,
++                "complete_fixed_183_file_tree_before_writes")
+     lock = tomllib.loads(members["codex-rs/Cargo.lock"][0].decode("utf-8"))
+     registry = sorted((p["name"], p["version"], p["source"], p["checksum"])
+                       for p in lock["package"] if "source" in p)
+--- a/pen_checks.py
++++ b/pen_checks.py
+@@ -1,4 +1,4 @@
+-"""Original Owner: one independent point-state integration build and three exact tests."""
++"""Original Owner: one independent joint portfolio integration build and three exact tests."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -10,12 +10,13 @@
+ import worker_checks as checks
+ 
+ NAMES = (
+-    "point_full_eight_rows_preserve_words",
+-    "point_early_emit_retains_prefix_and_stops_work",
+-    "point_budget_rejections_and_failed_head_preserve_account",
++    "joint_integer_dp_matches_all_action_orders",
++    "joint_policy_runs_real_points_and_pays_both_heads",
++    "joint_global_budget_closed_output_and_partial_failure",
+ )
+ OBSERVED = {"compile": "not_run", "listing": "not_run", "artifact": None,
+-    "point_counter_assertions_complete": False, "actual_primitive_counter_dump": None,
++    "portfolio_assertions_complete": False, "actual_primitive_counter_dump": None,
++    "records": [], "Root_JS_oracle_comparison": None,
+     "actual_list_names": [], "cases": [{"name": n, "status": "not_run",
+     "passed": False, "first_error": None} for n in NAMES]}
+ 
+@@ -84,7 +85,7 @@
+             raise
+ 
+     def report(self):
+-        return {"scope": "new independent PEN point-state output, workspace, local vendor and target only",
++        return {"scope": "new independent PEN joint portfolio output, workspace, local vendor and target only",
+             "old_workspace_target_cache_writes_requested": False,
+             "logical_path_bytes_count_hardlinks_each_time": True,
+             "aggregate_limit": self.aggregate_limit, "samples": self.samples}
+@@ -103,11 +104,11 @@
+         if entry.get("reason") != "compiler-artifact":
+             continue
+         item = entry["target"]
+-        if item["name"] != "hcsn_pen_point" or entry["profile"]["test"] is not True:
++        if item["name"] != "hcsn_pen_portfolio" or entry["profile"]["test"] is not True:
+             continue
+         bio.require(entry["manifest_path"] == str(crate / "Cargo.toml") and
+             item["kind"] == ["test"] and item["crate_types"] == ["bin"] and
+-            item["src_path"] == str(crate / "tests/hcsn_pen_point.rs") and
++            item["src_path"] == str(crate / "tests/hcsn_pen_portfolio.rs") and
+             type(entry.get("executable")) is str and entry["executable"],
+             "actual_fixed_PEN_integration_test_target")
+         rows.append(entry)
+@@ -121,22 +122,120 @@
+             "compiler_artifact": rows[0], "build_finished": finished[0]}
+ 
+ 
++def unsigned(value, maximum=2 ** 64 - 1):
++    return type(value) is int and 0 <= value <= maximum
++
++
++def vector(value, size, maximum=2 ** 64 - 1):
++    return type(value) is list and len(value) == size and all(unsigned(x, maximum) for x in value)
++
++
++def record_shape(index, value):
++    bio.require(type(value) is dict, "portfolio_record_object")
++    schemas = ("hepta.pen-portfolio.dp-rows.v1", "hepta.pen-portfolio.real-prefix.v1",
++               "hepta.pen-portfolio.failure-prefix.v1")
++    bio.require(value.get("schema") == schemas[index], "one_fixed_portfolio_record_schema")
++    if index == 0:
++        bio.require(set(value) == {"schema", "rows", "states", "complete_action_words",
++                    "real_task_utility"} and value["real_task_utility"] is None and
++                    value["states"] == 40 and value["complete_action_words"] == 88 and
++                    type(value["rows"]) is list and len(value["rows"]) == 40,
++                    "complete_forty_rows_and_no_invented_task_utility")
++        wanted = {(case, a, b, paid) for case in (1, 2, 3) for a in (0, 1)
++                  for b in (0, 1) for paid in range(4) if a + b <= (2 if case == 1 else 1)}
++        observed = set()
++        for row in value["rows"]:
++            bio.require(type(row) is dict and set(row) == {"case", "points", "paid",
++                "numerator", "denominator", "action", "complete_action_words"} and
++                unsigned(row["case"], 3) and vector(row["points"], 2, 1) and
++                unsigned(row["paid"], 3) and type(row["numerator"]) is str and
++                re.fullmatch(r"0|-?[1-9][0-9]{0,15}", row["numerator"]) is not None and
++                row["denominator"] == ("256" if row["case"] == 1 else "128") and
++                (row["action"] is None or unsigned(row["action"], 3)) and
++                unsigned(row["complete_action_words"], 14) and row["complete_action_words"] > 0,
++                "bounded_exact_integer_row_fields")
++            key = (row["case"], *row["points"], row["paid"])
++            bio.require(key in wanted and key not in observed and
++                        (row["action"] is None) == (row["paid"] == 3), "unique_full_state_row")
++            observed.add(key)
++        bio.require(observed == wanted and sum(r["complete_action_words"] for r in value["rows"]) == 88,
++                    "entire_fixed_state_inventory_and_words")
++    elif index == 1:
++        bio.require(set(value) == {"schema", "ids", "stops", "logit_words", "spikes", "used",
++            "remaining", "reference_words", "reference_spikes", "reference_begins", "reference_points",
++            "reference_heads", "portfolio_admitted", "portfolio_settled", "physical_price", "task_utility"} and
++            value["ids"] == [0, 1] and value["stops"] == [1, 0] and
++            value["reference_begins"] == 4 and value["reference_points"] == 2 and
++            value["reference_heads"] == 4 and value["portfolio_admitted"] == value["portfolio_settled"] == 3,
++            "fixed_real_prefix_and_paid_reference_counts")
++        bio.require(type(value["logit_words"]) is list and len(value["logit_words"]) == 2 and
++            all(vector(words, 10, 2 ** 32 - 1) for words in value["logit_words"]) and
++            vector(value["spikes"], 2, 65535) and vector(value["used"], 15) and vector(value["remaining"], 15) and
++            type(value["reference_words"]) is list and len(value["reference_words"]) == 2 and
++            all(type(pair) is list and len(pair) == 2 and
++                all(vector(words, 10, 2 ** 32 - 1) for words in pair) for pair in value["reference_words"]) and
++            type(value["reference_spikes"]) is list and len(value["reference_spikes"]) == 2 and
++            all(vector(pair, 2, 65535) for pair in value["reference_spikes"]), "complete_real_words_and_work")
++        bio.require(all(value["logit_words"][i] == value["reference_words"][i][stop] and
++                        value["spikes"][i] == value["reference_spikes"][i][stop]
++                        for i, stop in enumerate(value["stops"])), "selected_paid_reference_word_parity")
++    else:
++        bio.require(set(value) == {"schema", "budget_used", "budget_output_spikes",
++            "budget_attempts_recorded", "budget_step_invocations", "partial_used", "partial_held",
++            "partial_error", "physical_price", "task_utility"} and vector(value["budget_used"], 15) and
++            vector(value["budget_output_spikes"], 2, 65535) and value["budget_attempts_recorded"] == 40 and
++            value["budget_step_invocations"] == 41 and
++            value["partial_used"] == [2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0] and
++            value["partial_held"] == [0] * 15 and value["partial_error"] == "Some(Child(Native(Arithmetic)))",
++            "retained_failed_projection_prefix_and_first_error")
++    if index:
++        bio.require(value["physical_price"] is None and value["task_utility"] is None,
++                    "physical_price_and_real_task_utility_unknown")
++
++
++def capture_record(stdout, index, name, row, deadline):
++    bio.require(len(stdout) <= 1024 ** 2, "original_test_stdout_cap")
++    clean, count = [], 0
++    lines = stdout.decode("utf-8").splitlines(keepends=True)
++    bio.require(len(lines) <= 256, "fixed_test_line_bound")
++    for line in lines:
++        bio.check_time(deadline)
++        at = line.find("{")
++        if at < 0:
++            clean.append(line)
++            continue
++        prefix, raw = line[:at], line[at:].rstrip("\r\n")
++        bio.require(prefix in ("", "test " + name + " ... ") and count == 0 and
++                    len(raw.encode("utf-8")) <= 65536, "one_bounded_record_and_original_harness_prefix")
++        value = json.loads(raw)
++        saved = {"case": name, "record_pin": {"bytes": len(raw.encode("utf-8")),
++                 "sha256": sha256(raw.encode("utf-8")).hexdigest()}, "record": value, "accepted": False}
++        OBSERVED["records"].append(saved)
++        row["record_index"] = len(OBSERVED["records"]) - 1
++        record_shape(index, value)
++        saved["accepted"] = True
++        count += 1
++        clean.append(prefix)
++    bio.require(count == 1, "exactly_one_complete_portfolio_record")
++    return "".join(clean)
++
++
+ def run(plan, workspace, output, env, compiler, deadline, meter):
+     target = output / "target"
+     argv = [str(Path(compiler["toolchain"]) / "bin/cargo"), "test", "--offline", "--locked",
+         "--manifest-path", str(workspace / "codex-rs/Cargo.toml"), "-p",
+-        "codex-hepta-neuron", "--test", "hcsn_pen_point", "--no-run",
++        "codex-hepta-neuron", "--test", "hcsn_pen_portfolio", "--no-run",
+         "--profile", "ci-test", "--target", "x86_64-unknown-linux-gnu", "-j", "1", "--message-format=json"]
+     bio.require(plan["names"] == list(NAMES) and argv[1:] == plan["compile_argv"][1:],
+                 "same_fixed_PEN_names_and_compile_profile")
+     OBSERVED["compile"] = "started"
+     streams, _ = checks.command(argv, workspace / "codex-rs", env, output,
+-        "compile_real_pen_point", deadline, 420, 16 * 1024 ** 2, meter)
++        "compile_real_pen_portfolio", deadline, 420, 16 * 1024 ** 2, meter)
+     artifact = select(streams["stdout"], workspace, target, deadline)
+     OBSERVED.update(compile="completed", artifact=artifact)
+     OBSERVED["listing"] = "started"
+     streams, _ = checks.command([artifact["path"], "--list"], workspace / "codex-rs", env,
+-        output, "pen_point_list", deadline, 10, 1024 ** 2, meter)
++        output, "pen_portfolio_list", deadline, 10, 1024 ** 2, meter)
+     text = streams["stdout"].decode("utf-8")
+     names = [line[:-6] for line in text.splitlines() if line.endswith(": test")]
+     OBSERVED["actual_list_names"] = names
+@@ -149,8 +248,8 @@
+         try:
+             streams, item = checks.command([artifact["path"], row["name"], "--exact",
+                 "--nocapture", "--test-threads=1"], workspace / "codex-rs", env, output,
+-                "pen_point_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
+-            text = streams["stdout"].decode("utf-8")
++                "pen_portfolio_case" + str(index + 1), deadline, 30, 1024 ** 2, meter)
++            text = capture_record(streams["stdout"], index, row["name"], row, deadline)
+             actual = re.findall(r"(?m)^test ([^\r\n]+) \.\.\.\s*ok$", text)
+             row["actual_names"] = actual
+             row["summary_present"] = re.search(
+@@ -165,5 +264,7 @@
+             raise
+     bio.require(len(checks.OBSERVED) == 5 and all(c["complete"] is True for c in checks.OBSERVED),
+                 "exact_five_original_owner_commands")
+-    OBSERVED["point_counter_assertions_complete"] = True
++    bio.require(len(OBSERVED["records"]) == 3 and all(r["accepted"] for r in OBSERVED["records"]),
++                "three_original_full_records_retained")
++    OBSERVED["portfolio_assertions_complete"] = True
+     return artifact

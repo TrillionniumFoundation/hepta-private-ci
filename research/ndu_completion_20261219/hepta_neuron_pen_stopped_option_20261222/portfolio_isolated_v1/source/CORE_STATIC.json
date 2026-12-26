@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.pen-portfolio.runner-static.v1",
+  "scope": "Source byte projection and exact textual differences only; no Python import/AST, Rust compiler/test, model, or candidate JS execution.",
+  "parents": [
+    {
+      "before_name": "run_pen_point.py",
+      "after_name": "run_pen_portfolio.py",
+      "hunks": 11,
+      "added": 56,
+      "removed": 47,
+      "forward": true,
+      "reverse": true,
+      "parent": {
+        "name": "run_pen_point.py",
+        "blob": "ce1a091cac2c41cca03dab85198c3914f0e71d4f",
+        "bytes": 26239,
+        "sha256": "60b232156b2d05dfec1c96e93f3ccb3bfd8b58b0d2fa14e6addf6e9f3af0489f",
+        "lines": 464
+      }
+    },
+    {
+      "before_name": "pen_prepare.py",
+      "after_name": "pen_prepare.py",
+      "hunks": 1,
+      "added": 4,
+      "removed": 4,
+      "forward": true,
+      "reverse": true,
+      "parent": {
+        "name": "pen_prepare.py",
+        "blob": "1447d3918b9b00e139a81c407f32b6f673a5c09d",
+        "bytes": 11856,
+        "sha256": "1acfbe943e734aec4060a4093b695a63f31e4a9c64ecf08cdb44fb1d7c4fee5a",
+        "lines": 225
+      }
+    },
+    {
+      "before_name": "pen_checks.py",
+      "after_name": "pen_checks.py",
+      "hunks": 7,
+      "added": 115,
+      "removed": 14,
+      "forward": true,
+      "reverse": true,
+      "parent": {
+        "name": "pen_checks.py",
+        "blob": "531ad6efd90fa420fb00bc56de767b5b32bba294",
+        "bytes": 8583,
+        "sha256": "db72402407b0322bbc2edc092644efc52d7122fa5c39d53cb1ddaa087600aa7d",
+        "lines": 169
+      }
+    }
+  ],
+  "projection": {
+    "before_files": 180,
+    "after_files": 183,
+    "before_bytes": 1954659,
+    "after_bytes": 1987197,
+    "unchanged_members": 178,
+    "new_members": 3,
+    "changed_members": 2,
+    "all_before_pins_checked": true,
+    "unchanged_bundles": [
+      "01",
+      "02",
+      "04"
+    ],
+    "new_bundle03": {
+      "bytes": 564836,
+      "sha256": "a2d39e75c0f0c7c6f77a54a643333a9a8a3fcdd9a029a7ccc42c79c783a813f6",
+      "lines": 329
+    },
+    "delta": [
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "before": {
+          "bytes": 17085,
+          "sha256": "119da84cb602480b789043c3df5db4834f80ec1211dfe100fcc6d28c0241a2aa",
+          "mode": "100644"
+        },
+        "after": {
+          "bytes": 17146,
+          "sha256": "3c97712b113a92f68b16460d9ef28b1722cd220713483f4096c7e3e52475cf36",
+          "mode": "100644"
+        },
+        "source_blob": "440097e5b6f048dd55655eda80260fbd4a897c81"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio.rs",
+        "before": null,
+        "after": {
+          "bytes": 11860,
+          "sha256": "fa3a3f8c59795a2fff108af50872c39bccee7de77033a6208ed0d4f2497ac56b",
+          "mode": "100644"
+        },
+        "source_blob": "ac26a4f90343f55a19e6464cd8050efc78c16121"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/hcsn_pen_portfolio_dp.rs",
+        "before": null,
+        "after": {
+          "bytes": 7698,
+          "sha256": "d534c3f3387bb42d212c558c364d7f251ee86c3d096e0b090a0ad9300a5e3edf",
+          "mode": "100644"
+        },
+        "source_blob": "f9c5671c6a705e5f71a3a83cbf9b8b78639523d2"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "before": {
+          "bytes": 17755,
+          "sha256": "d4db15da07868e148c13172b79d119ad3a3a4b0b4a88af9675b0b70683bb4377",
+          "mode": "100644"
+        },
+        "after": {
+          "bytes": 18502,
+          "sha256": "ef526e1b62a3f3ec326a221d1866c6b8cf930035567210447d2f8bbe6428f855",
+          "mode": "100644"
+        },
+        "source_blob": "b5ef3fb1cf6f55b463bd58109987f987314d045a"
+      },
+      {
+        "path": "codex-rs/hepta-neuron/tests/hcsn_pen_portfolio.rs",
+        "before": null,
+        "after": {
+          "bytes": 12172,
+          "sha256": "385a0eaea7b7fda6c814d6d110a7bbe5efdd6cf04ffbfdff87088fab46b0fcf9",
+          "mode": "100644"
+        },
+        "source_blob": "77e83ce29c8834004b801d5013cafbdd1b3b5677"
+      }
+    ],
+    "Cargo_lock_unchanged": true,
+    "three_crate_manifests_unchanged": true,
+    "fixture_full_binary_pins_checked": true,
+    "model_execution": false
+  },
+  "source_binding_digest": "007cc493ae0f0447399f0f0a0275438be8e582a755006d501cd6a04d5dd5bbe2",
+  "original_Runtime_Owner_IO_reused": true,
+  "source_runtime_count": 8,
+  "source_with_freeze_count": 9,
+  "input_roles_each_endpoint": 43,
+  "Owner_commands": 5,
+  "Cargo_invocations": 1,
+  "Rust_exact_methods": 3,
+  "JS_oracle_actual": null,
+  "parent_point_actual": null
+}
