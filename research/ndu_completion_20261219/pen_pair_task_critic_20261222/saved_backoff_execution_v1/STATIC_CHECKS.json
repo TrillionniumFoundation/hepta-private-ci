@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.pen-pair.backoff-outer-static-review.v1",
+  "scope": "Source/full pin joins and exact parent patch only; no Python parse, compilation, qualification or saved-consumer execution",
+  "checks": {
+    "exact17_payloads": true,
+    "exact18_materialized": true,
+    "source_bytes": true,
+    "source_names_join": true,
+    "code_bindings": true,
+    "all_native_paths": true,
+    "core9_unchanged": true,
+    "core9_bytes": true,
+    "request_source": true,
+    "request_output": true,
+    "AUTH_path": true,
+    "AUTH_limits": true,
+    "AUTH_approval_false": true,
+    "runtime_whole_profile_pin": true,
+    "reconciled_H_is_separate": true,
+    "actual_slots_null": true,
+    "work_hard_request_join": true,
+    "parent_delta_both_exact": true,
+    "no_core_source_mutation": true
+  },
+  "ordering_review": {
+    "helper_imports": "all before Epoch.snapshot(before)",
+    "qualification": "8 newly supplied cases, after before snapshot and before run_saved_backoff",
+    "family": "original callback write/fsync/full-read returns exact pin before first saved read",
+    "selection": "same before any test shard callback",
+    "after": "only visited saved inputs then profile/source then numeric settings/Epoch",
+    "tail": "detached output ledger; MF/summary chained after RESULT"
+  },
+  "code_line_ranges": {
+    "bootstrap_and_AUTH": [
+      1,
+      105
+    ],
+    "fixed_read_write": [
+      106,
+      161
+    ],
+    "source_runtime_qualification_consumer": [
+      162,
+      253
+    ],
+    "visited_and_epoch_finalization": [
+      254,
+      311
+    ],
+    "result_manifest_stdout": [
+      312,
+      356
+    ]
+  },
+  "preserved_sources": [
+    "bf08e33166929c42cb980e983518fd22f1d3eaaa",
+    "f8016216c5a33ba22081cfa8009e50ba7d6dbd8e",
+    "46b1b5775f00a31af5398e1afbdb5c233175467c",
+    "ffb676278bdb64a0b9bbadafc87fa0cd9b4bdbbc",
+    "6c241e3130bb28a6cd6ced4d7a377ed2a72f62ad",
+    "5150e3dbbdd4f4aac245beb70a10b3a86d83aa98",
+    "3ebc2bf77ef5547b6a719f5e274731aa00453265",
+    "db53f19ca017f4541b0c113fcaf3de06430b8c57",
+    "389ef67adcc409a9b530bbafbed9be0b80ee73a5"
+  ],
+  "source_scope": "New 356-line entry read in full; reused nine core files and three Epoch helpers read in full. Standard-library implementation itself not newly audited.",
+  "known_scope": {
+    "runtime_currentness": "must pass in actual H; previous profile acceptance is prerequisite only",
+    "negative_quality_not_failure_override": true,
+    "unknown_physical_cost": null,
+    "short_read_budget": "Original byte IO returned counts vs normal logical reservation are distinguished in BUDGET.",
+    "late_result_pass": "Require terminal H0/dualEOF/MF/summary; an earlier RESULT is not sufficient."
+  },
+  "peer_status": "requested from ndu_theory_v2; no claim of completion",
+  "executed": {
+    "H": 0,
+    "model": 0,
+    "qualified_cases": 0,
+    "consumer": 0,
+    "fit": 0,
+    "exp": 0
+  }
+}
