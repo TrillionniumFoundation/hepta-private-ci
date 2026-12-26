@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.minilm.observer-materialization-plan.v4",
+  "source_only": true,
+  "request": "REQUEST.json",
+  "request_pin": {
+    "bytes": 265434,
+    "sha256": "6f106747b8d45e244858134cbaf012a203988d3334b16633020d17bc6c8c979b"
+  },
+  "configuration": "CONFIG.json",
+  "configuration_pin": {
+    "bytes": 214375,
+    "sha256": "759ad3ef238ecadd331168929705cc4fff015d295ae447d1c4d26c79e8e5e30a"
+  },
+  "script": "materialize_observer_v4.py",
+  "script_pin": {
+    "bytes": 28464,
+    "sha256": "e9ef33b2174b719d63b529743931a213af30d5526d33efd795523e4df7c4f261"
+  },
+  "typed_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "python_flags": [
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "idempotency_key": "ndu-minilm-observer-source-materialize-282018167c22-v4"
+  },
+  "layout": {
+    "root": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4",
+    "source": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/source_v1",
+    "transport": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/transport_v1",
+    "authority": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/transport_v1/AUTH.observe.json",
+    "runner_output_must_remain_absent": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/run_v1",
+    "deployment": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2",
+    "review_parent": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v4",
+    "review": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v4/ROOT_REVIEW.json",
+    "receipt": "/home/qian-qi/.cache/ndu-minilm-runtime-observation-282018167c22-v4/MATERIALIZATION_OBSERVER_SOURCE_v4.json",
+    "actual_install_publication": "acba85e37d2cb8586640201db761d0da34d57a50",
+    "source_publication": "5197d81f35d2e8c68a3683b350eac77702c4a541",
+    "approval_publication": "fba45f2ac5a80da4e36440425ca04988cb5877dc",
+    "approved_AUTH_pin": {
+      "bytes": 12526,
+      "sha256": "b8c56f5b3b79856cb57d29c62a80c8fb4de23d61ec2c85305c435ca1945933fa"
+    },
+    "native_source_count": 17,
+    "native_source_bytes": 167729,
+    "review_bytes": 5373,
+    "full_data_files_before_receipt": 19,
+    "Python_compiles": 13,
+    "request_fully_bound": true,
+    "actual_materialization": null
+  },
+  "sequence": [
+    "Admit -I -S -B / __debug__, bounded exact stdin pin, duplicate-free JSON, fixed source commit, all 17 full source bytes/freeze, exact original AUTH template, approved AUTH projection and original 5373-byte Root review.",
+    "Builtin compile-only all 13 pinned Python source byte strings, delete each returned code object; no candidate exec/import. Finish before any directory/file creation.",
+    "Open fixed cache ancestors and existing producer/transport_v4 with O_NOFOLLOW; inventory ordinary old entries; require the new sidecar absent, original AUTH.install.json present and full pin/metadata correct.",
+    "Open or create only the fixed observer root; inventory old top-level items. Require source_v1, transport_v1, run_v1 and unique receipt absent; create the six fixed new directories.",
+    "Create 17 sources and the exact approved AUTH using O_EXCL/O_NOFOLLOW, full immediate readback for each. Create the one exact producer review sidecar with the same full immediate readback.",
+    "Fsync directories; second full read of all 19 new data files with first metadata. Require exact new source directory membership/metadata, unchanged old observer root entries, original producer/transport entries and original producer AUTH full first/last pins.",
+    "Write one bounded create-only receipt, fsync and full readback; repeat late root/producer identities; close every tracked FD. Final summary and exit reflect any late receipt, inventory or close error."
+  ],
+  "acceptance": {
+    "required_H": "one exact request, exit0, complete/durable/terminal and both EOF; Root verifies original H receipt",
+    "summary_schema": "hepta.minilm.observer-materialization-summary.v4",
+    "summary_complete": true,
+    "summary_first_error": null,
+    "summary_receipt_error": null,
+    "summary_cleanup_errors": [],
+    "final_inventory_complete": true,
+    "receipt_schema": "hepta.minilm.observer-source-materialization.v4",
+    "receipt_complete": true,
+    "new_files": 19,
+    "new_data_bytes": 185628,
+    "compile_only_attempts": 13,
+    "compile_only_completed": 13,
+    "full_readbacks": 38,
+    "producer_authority_full_reads": 2,
+    "receipt_full_reads": 1,
+    "runner_output_absent": true,
+    "candidate_imports": 0,
+    "candidate_exec": 0,
+    "network_calls": 0,
+    "subprocesses": 0,
+    "model_calls": 0,
+    "installed_environment_writes": 0,
+    "receipt_complete_alone_sufficient": false
+  },
+  "failure": "Retain first error, directory/write prefix, cleanup errors and any original receipt prefix. No unlink, rename, rollback, replays or automatic retry. A pre-root failure may only have stdout evidence; an after-receipt failure is reported by final summary/H even if the earlier receipt was complete.",
+  "out_of_scope": "No observer process is launched here; no MiniLM/ORT import, session construction, forward, installation, authentication, acquisition or qualification.",
+  "actual": null
+}
