@@ -145,3 +145,25 @@
           "old_start": 77,
           "old_count": 6,
           "new_start": 79,
+          "new_count": 39,
+          "before": "pub use feedback_generation::FeedbackPhaseV1;\npub use feedback_generation::FeedbackSnapshotV1;\npub use feedback_generation_protocol::run_feedback_generation_protocol;\npub use fixed::mul_q32_ties_even;\npub use generation_completion::GenerationCompletionEvidenceV1;\npub use generation_completion::GenerationCompletionModelV1;\n",
+          "after": "pub use feedback_generation::FeedbackPhaseV1;\npub use feedback_generation::FeedbackSnapshotV1;\npub use feedback_generation_protocol::run_feedback_generation_protocol;\n#[cfg(feature = \"finite-recursive-v1\")]\npub use finite_recursive::{\n    FINITE_NDU_COMPONENT_LIMIT_V1,\n    FINITE_NDU_MAX_ACTIONS_V1,\n    FINITE_NDU_MAX_ATOMS_V1,\n    FINITE_NDU_MAX_STATES_V1,\n    FiniteNduActionV1,\n    FiniteNduAtomV1,\n    FiniteNduBoundsV1,\n    FiniteNduCheckV1,\n    FiniteNduContinuationV1,\n    FiniteNduDriverV1,\n    FiniteNduEnumerationV1,\n    FiniteNduErrorV1,\n    FiniteNduInformationV1,\n    FiniteNduLimitsV1,\n    FiniteNduModelV1,\n    FiniteNduNoiseV1,\n    FiniteNduProgressV1,\n    FiniteNduRationalV1,\n    FiniteNduReluV1,\n    FiniteNduRepresentationV1,\n    FiniteNduRunV1,\n    FiniteNduScopeV1,\n    FiniteNduSolutionV1,\n    FiniteNduStateV1,\n    FiniteNduStateValueV1,\n    FiniteNduStepV1,\n    FiniteNduValueV1,\n    FiniteNduWorkV1,\n    evaluate_finite_ndu_step_v1,\n    solve_finite_ndu_v1,\n};\npub use fixed::mul_q32_ties_even;\npub use generation_completion::GenerationCompletionEvidenceV1;\npub use generation_completion::GenerationCompletionModelV1;\n",
+          "inserted_lines": 33
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "new_files": 8,
+    "hook_targets": 2,
+    "hook_hunks": 3,
+    "inserted_lines": 39,
+    "deleted_lines": 0,
+    "targets": 10,
+    "target_bytes": 86117,
+    "parent_backup_bytes": 11605,
+    "net_tree_bytes": 74512
+  },
+  "base_hooks_blob": "806663ed2f1b3f9cd038fda8248588dfdc1c881f",
+  "all_outside_targets_unchanged": true
+}
