@@ -162,3 +162,100 @@
         "path": [
           "report",
           "response",
+          "result",
+          "artifact"
+        ]
+      },
+      {
+        "sequence": 4,
+        "bind_response_as": "retained.objective",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "artifact"
+        ]
+      },
+      {
+        "sequence": 5,
+        "bind_response_as": "retained.cost_policy",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "artifact"
+        ]
+      },
+      {
+        "sequence": 6,
+        "bind_response_as": "context",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "context"
+        ]
+      },
+      {
+        "sequence": 7,
+        "bind_response_as": "candidate",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "candidate"
+        ]
+      },
+      {
+        "sequence": 8,
+        "bind_response_as": "core_verification",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "verification_receipt"
+        ]
+      },
+      {
+        "sequence": 9,
+        "bind_response_as": "build.native_artifact",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "native_artifact"
+        ],
+        "additional": [
+          {
+            "bind_response_as": "build.receipt",
+            "path": [
+              "report",
+              "response",
+              "result",
+              "build_receipt"
+            ]
+          }
+        ]
+      },
+      {
+        "sequence": 10,
+        "bind_response_as": "native_verification",
+        "extract_from": "complete_saved_operation",
+        "path": [
+          "report",
+          "response",
+          "result",
+          "verification_receipt"
+        ]
+      }
+    ],
+    "actual": null
+  },
+  "source_only": true
+}
