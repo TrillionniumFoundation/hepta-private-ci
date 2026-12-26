@@ -1,0 +1,284 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_live_recommendations_v1
+fn f0(input:readbuf,output:mutbuf,state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,state:mutbuf)
+  ib:usize = buffer.len(input)
+  ob:usize = buffer.len(output)
+  sb:usize = buffer.len(state)
+  ei:usize = const() {"value":3}
+  eo:usize = const() {"value":1}
+  es:usize = const() {"value":116}
+  io:bool = compare.eq(ib,ei)
+  oo:bool = compare.eq(ob,eo)
+  so:bool = compare.eq(sb,es)
+  both:bool = bool.and(io,oo)
+  valid:bool = bool.and(both,so)
+  branch valid dispatch(input,output,state) shape()
+block dispatch(di:readbuf,do0:mutbuf,ds:mutbuf)
+  d0:usize = const() {"value":0}
+  d1:usize = const() {"value":1}
+  d2:usize = const() {"value":2}
+  op:u8 = buffer.load(di,d0)
+  x:u8 = buffer.load(di,d1)
+  y:u8 = buffer.load(di,d2)
+  phase:u8 = buffer.load(ds,d0)
+  propose:u8 = const() {"value":1}
+  first:bool = compare.eq(op,propose)
+  branch first offer(do0,ds,phase,x,y) other(do0,ds,phase,x,y,op)
+block other(oo0:mutbuf,os:mutbuf,op0:u8,ox:u8,oy:u8,cmd:u8)
+  feedback:u8 = const() {"value":2}
+  is_feedback:bool = compare.eq(cmd,feedback)
+  branch is_feedback label(oo0,os,op0,ox,oy) boundary(oo0,os,op0,ox,oy,cmd)
+block boundary(bo:mutbuf,bs:mutbuf,bp:u8,bx:u8,by:u8,bc:u8)
+  bz:u8 = const() {"value":0}
+  xy:u8 = bit.or(bx,by)
+  empty:bool = compare.eq(xy,bz)
+  branch empty boundary_cmd(bo,bs,bp,bc) invalid()
+block boundary_cmd(co:mutbuf,cs:mutbuf,cp:u8,cc:u8)
+  stop:u8 = const() {"value":3}
+  ending:bool = compare.eq(cc,stop)
+  branch ending finish(co,cs,cp) idle(co,cs,cp,cc)
+block finish(fo:mutbuf,fs:mutbuf,fp:u8)
+  settled:u8 = const() {"value":3}
+  complete:bool = compare.eq(fp,settled)
+  branch complete close(fo,fs) invalid()
+block close(clo:mutbuf,cls:mutbuf)
+  clp:usize = const() {"value":0}
+  idle_phase:u8 = const() {"value":0}
+  _ = buffer.store(cls,clp,idle_phase)
+  jump zero(clo)
+block idle(ido:mutbuf,ids:mutbuf,idp:u8,idc:u8)
+  idz:u8 = const() {"value":0}
+  waiting:bool = compare.eq(idp,idz)
+  branch waiting reset_or_open(ido,ids,idc) invalid()
+block reset_or_open(ro:mutbuf,rs:mutbuf,rc:u8)
+  reset:u8 = const() {"value":4}
+  is_reset:bool = compare.eq(rc,reset)
+  r0:usize = const() {"value":0}
+  branch is_reset erase(ro,rs,r0) open_check(ro,rs,rc)
+block erase(eo0:mutbuf,eb:mutbuf,ep:usize)
+  e0:u8 = const() {"value":0}
+  e1:usize = const() {"value":1}
+  emax:usize = const() {"value":116}
+  _ = buffer.store(eb,ep,e0)
+  en:usize = int.add.wrap(ep,e1)
+  done:bool = compare.eq(en,emax)
+  branch done zero(eo0) erase(eo0,eb,en)
+block open_check(ho:mutbuf,hs:mutbuf,hc:u8)
+  hz:u8 = const() {"value":0}
+  open:bool = compare.eq(hc,hz)
+  idx:usize = const() {"value":8}
+  n:u64 = call(hs,idx) {"function":"lookup"}
+  maxn:u64 = const() {"value":65535}
+  room:bool = compare.lt(n,maxn)
+  accepted:bool = bool.and(open,room)
+  branch accepted begin(ho,hs) invalid()
+block begin(jo:mutbuf,js:mutbuf)
+  j0:usize = const() {"value":0}
+  j4:usize = const() {"value":4}
+  opened:u8 = const() {"value":1}
+  reserve:u64 = const() {"value":2}
+  funded:u32 = call(js,j4,reserve) {"function":"put"}
+  _ = buffer.store(js,j0,opened)
+  jump zero(jo)
+
+block offer(ao:mutbuf,as0:mutbuf,ap:u8,ar:u8,an:u8)
+  a1:u8 = const() {"value":1}
+  a3:u8 = const() {"value":3}
+  a13:u8 = const() {"value":13}
+  is_begin:bool = compare.eq(ap,a1)
+  is_settled:bool = compare.eq(ap,a3)
+  enabled:bool = bool.or(is_begin,is_settled)
+  role_ok:bool = compare.le(ar,a1)
+  name_ok:bool = compare.le(an,a13)
+  aok:bool = bool.and(role_ok,name_ok)
+  a8:usize = const() {"value":8}
+  observations:u64 = call(as0,a8) {"function":"lookup"}
+  limit:u64 = const() {"value":65535}
+  available:bool = compare.lt(observations,limit)
+  possible:bool = bool.and(enabled,available)
+  ready:bool = bool.and(aok,possible)
+  branch ready classify(ao,as0,ar,an) invalid()
+block classify(ko:mutbuf,ks:mutbuf,kr:u8,kn:u8)
+  k0:u8 = const() {"value":0}
+  k13:u8 = const() {"value":13}
+  base:u8 = int.mul.wrap(kr,k13)
+  slot:u8 = int.add.wrap(base,kn)
+  reply:bool = compare.eq(kn,k0)
+  branch reply send(ko,ks,k0,k0,k0) score(ko,ks,slot,kn)
+block score(qo:mutbuf,qs:mutbuf,qslot:u8,qn:u8)
+  q4:usize = const() {"value":4}
+  q8:usize = const() {"value":8}
+  qpos:usize = int.cast(qslot) {"mode":"wrap"}
+  qidx:usize = int.mul.wrap(qpos,q4)
+  qaddr:usize = int.add.wrap(qidx,q8)
+  word:u64 = call(qs,qaddr) {"function":"lookup"}
+  balance:u64 = call(qs,q4) {"function":"lookup"}
+  qzero:u64 = const() {"value":0}
+  qmask:u64 = const() {"value":65535}
+  qshift:u64 = const() {"value":16}
+  qscale:u64 = const() {"value":5}
+  count:u64 = bit.and(word,qmask)
+  hits:u64 = int.shr.checked(word,qshift)
+  value:u64 = int.mul.wrap(hits,qscale)
+  gain:bool = compare.gt(value,count)
+  budget:bool = compare.gt(balance,qzero)
+  willing:bool = bool.and(gain,budget)
+  q0:u8 = const() {"value":0}
+  branch willing send(qo,qs,qslot,qn,qn) send(qo,qs,qslot,qn,q0)
+block send(so0:mutbuf,ss:mutbuf,si:u8,sn:u8,sa:u8)
+  s0:usize = const() {"value":0}
+  s1:usize = const() {"value":1}
+  s2:usize = const() {"value":2}
+  s3:usize = const() {"value":3}
+  pending:u8 = const() {"value":2}
+  _ = buffer.store(ss,s0,pending)
+  _ = buffer.store(ss,s1,si)
+  _ = buffer.store(ss,s2,sn)
+  _ = buffer.store(ss,s3,sa)
+  jump answer(so0,sa)
+
+block label(lo:mutbuf,ls:mutbuf,lp:u8,lx:u8,ly:u8)
+  l2:u8 = const() {"value":2}
+  l14:u8 = const() {"value":14}
+  l0:u8 = const() {"value":0}
+  live:bool = compare.eq(lp,l2)
+  supported:bool = compare.le(lx,l14)
+  tail_ok:bool = compare.eq(ly,l0)
+  record_ok:bool = bool.and(supported,tail_ok)
+  settled_ok:bool = bool.and(live,record_ok)
+  branch settled_ok expose(lo,ls,lx) invalid()
+block expose(xo:mutbuf,xs:mutbuf,truth:u8)
+  x1:usize = const() {"value":1}
+  x2:usize = const() {"value":2}
+  x3:usize = const() {"value":3}
+  cell:u8 = buffer.load(xs,x1)
+  name:u8 = buffer.load(xs,x2)
+  choice:u8 = buffer.load(xs,x3)
+  top:u8 = const() {"value":26}
+  bounded:bool = compare.le(cell,top)
+  branch bounded feedback_row(xo,xs,truth,cell,name,choice) invalid()
+block feedback_row(wo:mutbuf,ws:mutbuf,wy:u8,wc:u8,wn:u8,wd:u8)
+  w0:u8 = const() {"value":0}
+  none:bool = compare.eq(wc,w0)
+  branch none advance(wo,ws) update(wo,ws,wy,wc,wn,wd)
+block update(uo:mutbuf,us:mutbuf,uy:u8,uc:u8,un:u8,ud:u8)
+  u4:usize = const() {"value":4}
+  u8pos:usize = const() {"value":8}
+  cell_id:usize = int.cast(uc) {"mode":"wrap"}
+  offset:usize = int.mul.wrap(cell_id,u4)
+  address:usize = int.add.wrap(offset,u8pos)
+  old:u64 = call(us,address) {"function":"lookup"}
+  correct:bool = compare.eq(un,uy)
+  right_delta:u64 = const() {"value":65537}
+  wrong_delta:u64 = const() {"value":1}
+  add:u64 = const() {"value":5}
+  nothing:u64 = const() {"value":0}
+  branch correct record(uo,us,address,old,right_delta,ud,add) record(uo,us,address,old,wrong_delta,ud,nothing)
+block record(vo:mutbuf,vs:mutbuf,vaddr:usize,vold:u64,vdelta:u64,vd:u8,vcredit:u64)
+  current:u64 = int.add.wrap(vold,vdelta)
+  saved:u32 = call(vs,vaddr,current) {"function":"put"}
+  v0:u8 = const() {"value":0}
+  abstained:bool = compare.eq(vd,v0)
+  branch abstained advance(vo,vs) debit(vo,vs,vcredit)
+block debit(to:mutbuf,ts:mutbuf,credit:u64)
+  t4:usize = const() {"value":4}
+  fee:u64 = const() {"value":1}
+  prior:u64 = call(ts,t4) {"function":"lookup"}
+  gross:u64 = int.add.wrap(prior,credit)
+  net:u64 = int.sub.wrap(gross,fee)
+  paid:u32 = call(ts,t4,net) {"function":"put"}
+  jump advance(to,ts)
+block advance(mo:mutbuf,ms:mutbuf)
+  m0:usize = const() {"value":0}
+  m1:usize = const() {"value":1}
+  m2:usize = const() {"value":2}
+  m3:usize = const() {"value":3}
+  m8:usize = const() {"value":8}
+  clear:u8 = const() {"value":0}
+  ready_again:u8 = const() {"value":3}
+  ticks:u64 = call(ms,m8) {"function":"lookup"}
+  unit:u64 = const() {"value":1}
+  after:u64 = int.add.wrap(ticks,unit)
+  ticked:u32 = call(ms,m8,after) {"function":"put"}
+  _ = buffer.store(ms,m0,ready_again)
+  _ = buffer.store(ms,m1,clear)
+  _ = buffer.store(ms,m2,clear)
+  _ = buffer.store(ms,m3,clear)
+  jump zero(mo)
+block zero(zo:mutbuf)
+  blank:u8 = const() {"value":0}
+  jump answer(zo,blank)
+block answer(yo:mutbuf,ya:u8)
+  pos:usize = const() {"value":0}
+  _ = buffer.store(yo,pos,ya)
+  success:u32 = const() {"value":0}
+  ret(success)
+block shape()
+  short:u32 = const() {"value":101}
+  ret(short)
+block invalid()
+  rejected:u32 = const() {"value":102}
+  ret(rejected)
+end
+
+fn lookup(buf:mutbuf,pos:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(buf:mutbuf,pos:usize)
+  d0:usize = const() {"value":0}
+  p0:usize = int.add.wrap(pos,d0)
+  s0:u64 = const() {"value":0}
+  b0:u8 = buffer.load(buf,p0)
+  l0:u64 = int.cast(b0) {"mode":"wrap"}
+  w0:u64 = int.shl.checked(l0,s0)
+  d1:usize = const() {"value":1}
+  p1:usize = int.add.wrap(pos,d1)
+  s1:u64 = const() {"value":8}
+  b1:u8 = buffer.load(buf,p1)
+  l1:u64 = int.cast(b1) {"mode":"wrap"}
+  w1:u64 = int.shl.checked(l1,s1)
+  d2:usize = const() {"value":2}
+  p2:usize = int.add.wrap(pos,d2)
+  s2:u64 = const() {"value":16}
+  b2:u8 = buffer.load(buf,p2)
+  l2:u64 = int.cast(b2) {"mode":"wrap"}
+  w2:u64 = int.shl.checked(l2,s2)
+  d3:usize = const() {"value":3}
+  p3:usize = int.add.wrap(pos,d3)
+  s3:u64 = const() {"value":24}
+  b3:u8 = buffer.load(buf,p3)
+  l3:u64 = int.cast(b3) {"mode":"wrap"}
+  w3:u64 = int.shl.checked(l3,s3)
+  low:u64 = bit.or(w0,w1)
+  high:u64 = bit.or(w2,w3)
+  answer:u64 = bit.or(low,high)
+  ret(answer)
+end
+
+fn put(buf:mutbuf,pos:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(buf:mutbuf,pos:usize,value:u64)
+  d0:usize = const() {"value":0}
+  p0:usize = int.add.wrap(pos,d0)
+  s0:u64 = const() {"value":0}
+  a0:u64 = int.shr.checked(value,s0)
+  b0:u8 = int.cast(a0) {"mode":"wrap"}
+  _ = buffer.store(buf,p0,b0)
+  d1:usize = const() {"value":1}
+  p1:usize = int.add.wrap(pos,d1)
+  s1:u64 = const() {"value":8}
+  a1:u64 = int.shr.checked(value,s1)
+  b1:u8 = int.cast(a1) {"mode":"wrap"}
+  _ = buffer.store(buf,p1,b1)
+  d2:usize = const() {"value":2}
+  p2:usize = int.add.wrap(pos,d2)
+  s2:u64 = const() {"value":16}
+  a2:u64 = int.shr.checked(value,s2)
+  b2:u8 = int.cast(a2) {"mode":"wrap"}
+  _ = buffer.store(buf,p2,b2)
+  d3:usize = const() {"value":3}
+  p3:usize = int.add.wrap(pos,d3)
+  s3:u64 = const() {"value":24}
+  a3:u64 = int.shr.checked(value,s3)
+  b3:u8 = int.cast(a3) {"mode":"wrap"}
+  _ = buffer.store(buf,p3,b3)
+  success:u32 = const() {"value":0}
+  ret(success)
+end
