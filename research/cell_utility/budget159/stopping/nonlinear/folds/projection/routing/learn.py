@@ -9,7 +9,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"variation"))
 from represent import assignment,context,fingerprint,need,prepare,sha,tick,write
 from trial import choose
-from fit import calibration,direction,solve
+sys.path.insert(0,str(HERE.parent/"shift"))
+from plane import calibration,direction,solve
 
 
 def calibration_text(net,tokens,training):
