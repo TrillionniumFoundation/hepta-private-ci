@@ -71,7 +71,7 @@
 | `dual_sensitivity/` | 原对偶预算、目标价格及外部信息TV必要门；独立64恒等式与28区间通过 | 改目标后的改善不等于原NDU改善，信息必要界不是构造 |
 | `paired_statistics/` | 15,150坐标、121,200+121,200包围、30报告和10拒绝门通过 | 8对人工夹具，0真实新world或模型PMF；原D/A未恢复 |
 | `pocket4_status/` | 17:07无训练无quote；17:44默认tools.sock不存在且无监听 | 只读非原子快照，gateway active不证明工具就绪 |
-| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第22节 | 当前实现、合成资格与实际收益分别由证据支持 |
+| `Hepta_WSP_Research_20261225_ZH.md` | 完整研究报告更新至第23节 | 当前实现、合成资格与实际收益分别由证据支持 |
 
 
 新根门最大安全 u32 阈值为 427465620。整数门保留来源预算；浮点阈值与整数格点
@@ -133,3 +133,15 @@ RN64为960 Core+960 native观察；完整新事务q2为146 owned/4 Core/150 nati
 | [Pocket4现场刷新](pocket4_status/REFRESH_20261225_2131_NY.json) | 三个原版本文件只读，0 RUNNING、0有效quote | 非原子快照；不修改服务/交易 |
 
 源码、历史准备状态和实际完成结果分别保留。外部原147参数比较的新失败及完整研究暂存回滚，在总报告第17.4节注明独立提交来源。
+
+## 完整 Actor 与独立分布复核：第23节增量
+
+| 材料 | 本批次实际完成 | 仍需执行 |
+| --- | --- | --- |
+| [完整Actor入口](e6_full_actor_bias_equivalence_v1/RESULTS.zh.md) | 目标环境源码准备、两次独立静审、8方法/35调用合成资格 | 唯一候选的2,772次完整前向 |
+| [独立分布复核](e6_selected_actor_distribution/RESULTS.zh.md) | 原事件wire的12次固定边界调用通过 | 128次真实Actor动作驱动的独立根传播 |
+| [owned候选往返](native_bias3_owned_roundtrip/RESULTS.zh.md) | 正式接口源准备与来源静审 | 实际输入绑定、两次native invoke及完整字节恢复 |
+| [硬策略NDU几何](HARD_POLICY_NDU_GEOMETRY.zh.md) | 固定外部law、动作局部常数、三偏置事件和真实距离的证明 | 新样本收益不由TRAIN证明替代 |
+| [新world有限样本推导](FRESH_WORLD_NDU_CONFIDENCE.zh.md) | 共同η、paired功能差、3,030坐标与pooled交叉项的连接 | 新seed、world、真实候选和质量确认 |
+
+原Colab事件任务的输入包上传超时及UNKNOWN状态保留，正在核完整来源与正式恢复合同。旧Direct/Adam独立TEST失败、Pocket4无新forward收益的结论不变。合成资格不记为真实候选成功。
