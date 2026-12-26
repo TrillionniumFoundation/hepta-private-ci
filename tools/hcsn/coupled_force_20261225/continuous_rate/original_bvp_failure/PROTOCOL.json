@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.hcsn.continuous-rate.qualification.v1",
+  "frozen_before_checks": true,
+  "scope": "Continuous diffusion killed at zero, immediately reset to a=.3, reflecting finite top; fixed genuine financial Call/abandonment Put force fields.",
+  "sigma": 0.4,
+  "reset": 0.3,
+  "tops": [0.8, 1.6, 2.4, 3.2],
+  "parameters": [[0.52, 0.4, 0.7], [0.2, 0.4, 0.7], [0.8, 0.4, 0.7], [0.52, 0.1, 0.3]],
+  "mesh_spacings": [0.1, 0.05, 0.025, 0.0125, 0.00625],
+  "quadrature_orders": [48, 96, 192],
+  "checks": [
+    "NumPy financial values versus pinned Torch formula and independent financial Green resolvent",
+    "Equity primitive DOP853 dense output versus independent adaptive scalar quadrature",
+    "First-passage mean quadrature versus independently solved backward boundary value problem",
+    "Stationary density normalized independently with adaptive quadrature",
+    "Log-rate analytic gradient and Hessian versus centered finite differences",
+    "Log-rate concavity, input and force monotonicity",
+    "Killed CTMC mean versus regenerative CTMC stationary event flux",
+    "Mesh mean/rate convergence, preserving half-cell reflecting-top correction",
+    "One-coordinate rate inverse and nonidentifiability when all three coefficients vary"
+  ],
+  "error_scope": "Reported adaptive quadrature/BVP estimates and refinement differences are numerical error diagnostics, not a rigorous interval enclosure. Every finite top remains an explicit model boundary.",
+  "nonclaims": "Steady-state event flux is not finite-window event probability or full finite-time transition kernel; no global multi-layer identifiability or foundation-model advantage follows."
+}
