@@ -1,0 +1,152 @@
+{
+  "derivative_summary": {
+    "all_passed": true,
+    "comparisons": 24,
+    "complete_parameter_gradients_finite": true,
+    "max_absolute_error": 5.105407263616968e-09,
+    "max_error_over_declared_bound": 0.00027419166104921045,
+    "all_4332_coordinates_checked_by_finite_difference": false
+  },
+  "exit_code": 0,
+  "gauge": {
+    "finite_scale_checks": [
+      {
+        "action_differences": 0,
+        "changed_raw_words": 4,
+        "scale": 0.998046875,
+        "score_max_abs": 2.9976021664879227e-14
+      },
+      {
+        "action_differences": 0,
+        "changed_raw_words": 4,
+        "scale": 1.001953125,
+        "score_max_abs": 2.6978419498391304e-14
+      }
+    ],
+    "generator_jvp_max_abs": 2.7755575615628914e-17,
+    "jvp_internal_reverse_passes_not_independently_counted": true,
+    "scalar_probe_directional_derivative": -5.4860629927766524e-17,
+    "tangent": [
+      1.0,
+      0.4933467180597099,
+      0.02474417136980975,
+      0.007553720941011033,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "new_math_discovery_claimed": false,
+  "original_protocol_already_records_scale_nonidentifiability": true,
+  "original_result_files": {
+    "DERIVATIVES.json": {
+      "bytes": 6349,
+      "sha256": "eb3867b40e978351f3342e3b0b2f45e4b5c78d2220da66012df90f09e74cabec"
+    },
+    "GAUGE.json": {
+      "bytes": 651,
+      "sha256": "e9944fd8d7b53581b8581385684a21114ccbd193ce54dc526631139691ffaa59"
+    },
+    "RECONSTRUCTION.json": {
+      "bytes": 416,
+      "sha256": "a99a1c4da9248b245dcc1ace1084ee5a5f6cb5ace731f01c6c4c288b8d6d9c9e"
+    },
+    "RESULT.json": {
+      "bytes": 1888,
+      "sha256": "209f1a13dcc02e8fda07fc4e4082f3764c6ad3e12fdda402c1d787683abcdfe3"
+    }
+  },
+  "raw_archive": {
+    "bytes": 759686,
+    "sha256": "adf12e3e551c8c43abc04137bfb03bad8423d4d0b2c1ae2ba20dab401352c53f"
+  },
+  "reconstruction": {
+    "bank_max_abs": 4.440892098500626e-16,
+    "generator_max_abs": 0.0,
+    "mass_max_abs": 1.1102230246251565e-16,
+    "not_a_global_float_equivalence_proof": true,
+    "numpy_parent_action_differences": 0,
+    "numpy_parent_output_word_differences": 0,
+    "output4_max_abs": 1.1102230246251565e-15,
+    "scores_max_abs": 6.661338147750939e-16,
+    "states": 554,
+    "table_max_abs": 0.0,
+    "torch_parent_action_differences": 0
+  },
+  "result": {
+    "CPU_seconds_before_final_write": 2.591179815,
+    "all_frozen_inputs_and_before_loaded_files_unchanged": true,
+    "completed_counts": {
+      "TEST_reads": 0,
+      "derivative_comparisons": 24,
+      "direct_backward": 1,
+      "finite_difference_perturbations": 48,
+      "finite_gauge_probes": 2,
+      "jvp_API": 1,
+      "jvp_internal_reverse_passes": "not independently counted",
+      "matrix_exp": 272,
+      "new_PMFs": 0,
+      "numpy_original_predict": 554,
+      "optimizer_steps": 0,
+      "torch_batch": 52,
+      "torch_rows": 1370
+    },
+    "counts": {
+      "TEST_reads": 0,
+      "backward_attempts": 1,
+      "backward_returns": 1,
+      "finite_difference_perturbations": 48,
+      "finite_scale_probes": 2,
+      "jvp_attempts": 1,
+      "jvp_returns": 1,
+      "matrix_exp_attempts": 272,
+      "matrix_exp_returns": 272,
+      "new_PMFs": 0,
+      "numpy_predict_attempts": 554,
+      "numpy_predict_returns": 554,
+      "optimizer_steps": 0,
+      "parent_file_writes": 0,
+      "quality_evaluations": 0,
+      "torch_batch_attempts": 52,
+      "torch_batch_returns": 52,
+      "torch_row_attempts": 1370,
+      "torch_row_returns": 1370
+    },
+    "limits": {
+      "AS": [
+        8589934592,
+        8589934592
+      ],
+      "CPU": [
+        90,
+        100
+      ],
+      "FSIZE": [
+        16777216,
+        16777216
+      ]
+    },
+    "new_late_imported_files_recorded": 977,
+    "parameter_words_restored": true,
+    "parameter_words_restored_after_finally": true,
+    "passed": true,
+    "peak_rss_KiB": 277660,
+    "phase": "complete",
+    "production_adoption": false,
+    "protocol": {
+      "bytes": 5570,
+      "sha256": "9ef37696976bf15ce21f396753223900c4cf813391ae12bc47e925c0906404fd"
+    },
+    "quality_admitted": false,
+    "restored_parameters": {
+      "bytes": 34656,
+      "sha256": "f77f3fbaacfc082198701c1c108d1ec5e70cb381a714865b853005aa5dc46a1a"
+    },
+    "schema": "hepta.e6-core-gauge-bridge-result.v2",
+    "wall_seconds_before_final_write": 4.3401994509622455
+  },
+  "schema": "hepta.e6-core-gauge-bridge.public-result.v1",
+  "scientific_entry_job": "1a2b085418e-d253-2bf86",
+  "terminal_state": "succeeded"
+}

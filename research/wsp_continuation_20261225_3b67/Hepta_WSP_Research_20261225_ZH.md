@@ -1265,3 +1265,75 @@ MemAvailable为12,185,358,336字节，高于8GiB门槛；当前仍有HOST_FULL_M
 
 模型研究围绕原E6语义、可观测状态别名、实际动作边界与mean/tail/calls向量目标继续。所选D/A相同、固定混合调用门失败、同一二次型已近最优等结构事实，不再通过重复训练试图改变。当前仍未获得符合原联合预算的端到端质量提升或Pocket4生产收益改善。
 
+
+## 18. 实际原生 TRAIN 求解、完整 E6 重建与官方方法复现
+
+本节记录第17节以后完成的工作。原始负面结论、首次失败和当时的准备状态全部保留；下列结果分别回答数值后端、模型重建和外部方法可复现性。
+
+### 18.1 原生 LDL159 已推进到实际 TRAIN Gram
+
+完整 HIA 核先完成12个有理数参考案例：24次 Core、24次 native 的状态和全部缓冲区逐字一致。最大 Core 步数49,187,656，低于100,000,000上限与90,911,072静态上界。资格 wall约381.50秒、child CPU约371.77秒。[完整资格结果](native_lsq159_qualification_recovery_v2/results_q1/RESULT.json) [独立读回](native_lsq159_qualification_recovery_v2/ROOT_RESULT_READBACK.json)
+
+随后使用已封存的真实 TRAIN G、b、c和原宿主选择的λ，完成一次正式 owned HIA fixed-λ solve。返回159个F64参数，实际输出、输入、workspace、租约、generation和关闭状态都有原件。三块G−mI的精确正定验证给出m=1/131072；实际范数约0.6290078693827812，低于原R≈0.6290078693833516。[结果说明](native_lsq159_train_fixed_lambda_recovery_v2/RESULTS.zh.md)
+
+将保存F64词解释为精确有理数后，r=(G+λI)δ−b，残差平方约1.85194×10⁻³³；原二次目标约0.007066439602597373。对原球约束最优值的差距满足
+
+\[
+f(\delta)-f^*\le\lambda(R^2-\|\delta\|^2)+\frac{\|r\|^2}{m+\lambda}
+\le1.894\times10^{-15}.
+\]
+
+根代理另以保存L、D直接相乘，核对4,293个三角元素、159个正D、159个残差，以及实际球预算、目标与gap分数；没有重新分解矩阵或求解候选。[独立保存数核验](native_lsq159_train_fixed_lambda_recovery_v2/ROOT_SAVED_NUMERIC_AUDIT.json)
+
+首个实际 owned 入口的fault完整保留：父CPU硬限50秒与原child请求60秒不兼容；普通owned返回层没有保留底层stderr摘要，不能声称看到了具体traceback。恢复只把父hard调整到65以容纳原child60，数学输入、源、checker和soft45等其余限制保持不变，在新隔离owner/session/slot运行。v2总wall约3.031秒，其中owned调用约0.230秒、独立精确回执约1.456秒；同时有SCAN负载，不能当作隔离性能基准。
+
+此次未执行λ搜索、模型forward、训练、PMF、TEST或模型写入。研究数值核的一次slot采用不是模型采用；全原生乘子搜索与任务质量仍需后续闭合。
+
+### 18.2 全 E6 重建使 core 与 BP 对照具备真实接口
+
+按原六份源码和固定父checkpoint恢复4,324个MLP参数与8个renewal raw参数。554个已保存TRAIN状态上，原NumPy四输出词与行动全部相同；Torch重建的generator/table最大差为0，四输出最大绝对差约1.11×10⁻¹⁵，行动差为0。12个预定坐标各用两个步长，24项有限差分检查全部通过，最大绝对差约5.11×10⁻⁹。所有4,332个梯度有限，结束后全部原参数词恢复。[实际结果](e6_core_gauge_bridge_v2/RESULTS.zh.md)
+
+原协议已记录的尺度不可辨识在此被展开并核验。七个充分动力学坐标为s/b、g/b、d/b、reset−/b、reset+/b、γ和reset_sd/b。共同缩放空间量并保持时间和γ，会在精确实数模型中保持生成元、条件质量和原固定head输出。实际生成元JVP最大绝对值2.78×10⁻¹⁷；两次有限尺度扰动改变四个raw词，16状态探针行动均不变。参数变化可只是同一功能的重表示，不应计作能力提升。[推导](e6_core_gauge_bridge_v2/THEORY.zh.md)
+
+本轮成本为554次原predict、1,370行Torch forward、272次矩阵指数、一次显式backward、48次有限差分扰动和一次JVP API；wall约4.340秒、CPU约2.591秒。没有优化器更新、PMF、质量选择或TEST。这一验证不等于全坐标导数证明，也不覆盖任意输入的浮点等价。
+
+后续完整BP比较必须统一信息合同。原trainer使用独立真law的teacher，不能与只访问自身law的编辑器直接比较后把差异归因于优化算法；已有全MLP训练损失下降也不替代NDU mean/tail/calls的实际门。
+
+### 18.3 官方 WeightCode SCAN：已选择参数程序的精确复现
+
+固定官方源码、HF revision、输入模型、保留程序和测试划分，实际复现公开SCAN参数程序。仅257/803,975个标量改变；目标命令从0/2,568提高到2,563/2,568，旧命令仍为996/1,000，fixed=broken=0。完整child canonical SHA与官方记录一致。旧正确性指示不变不代表四个错误样本的完整输出序列逐字不变。[官方复现材料](official_wsp_reproductions_v1/README.zh.md)
+
+该程序用已知token语义定位jump输入embedding、I_JUMP输出行和一个bias，通过旧语法响应确定保留余量。没有autograd或有限差分，却包含15,195行编辑期前向探测；完整路径按固定源码合计22,396行前向、20个顶层调用、49个内部块。实际wrapper wall约202.072秒，父/子CPU分别129.631/238.721秒。历史LLM发现程序的58 turns、51 cells、3次check和约1,860秒记录成本另行保留。
+
+这是已发现并已选择程序的实际机制复现，没有重新让GPT发现该编辑，也不是本次新独立泛化实验。它证明语义明确的稀疏参数程序能够重建指定能力变化，不能推出GPT能理解任意权重或直接修复Hepta全部模块。
+
+### 18.4 WeightLoop：实际反馈求解成功，多层示例存在退化
+
+官方R0仅复核保存表格算术；R1实际执行75条feedback、150条query与固定12-recipe菜单。选择使用feedback folds，最终选定output_lambda0.1_radius1.0，128个参数改变；query MSE从0.00464080644959493降至0.001958806046622593，保存重载最大响应差为0。实际wrapper wall约0.721秒。[原报告与成本](official_wsp_reproductions_v1/README.zh.md)
+
+六对output/multilayer结果完全相同可由原源码解释：原输出w全零，每次proposal先从原模型做hidden有限差分，响应恒定，hidden更新为零，然后两类scope进入同一输出求解。该demo未检验有效的非零hidden敏感度修复。菜单仍真实消耗57,600行有限差分求值和55次ridge solve，不能把无autograd写成无梯度信息或零计算。[只读推导](official_wsp_reproductions_v1/R1_ZERO_READOUT_DERIVATION.zh.md)
+
+两项复现均保留环境准备失败、完整原权重、源码、参数变化和实际结果。未复现的四个原生任务不由表格算术或单一合成例子补齐，也没有在此获得同信息Adam对照。
+
+### 18.5 从数值最优转向实际动作与三预算
+
+同一LS159目标已经近最优，继续增加相同训练步数不能修复原decoder差异、冻结终端自由度或共享表示冲突。下一研究单元以原E6为零编辑基线，用完整有限DAG的原occupancy和每个候选动作接回原策略的条件分布，直接计算mean、固定η hinge和calls变化。
+
+同层节点构成反链时，完整PMF变化等于原到达概率乘以各局部条件PMF差；使用基线完整混合分布的CVaR最优η，可把局部mean不减、hinge不增、calls不增转化为全局三预算充分条件。独立合成资格已核验该公式及拒绝分支；实际保存128 TRAIN世界的结果如下，不使用已曝光TEST重新选择。[公式与接口](ndu_antichain_plan_v1/PROOF_AND_INTERFACE.zh.md) [合成结果](ndu_antichain_plan_v1/RESULTS.zh.md)
+
+实际128 TRAIN诊断现已完成：七个单tick计划的ΔJ分别约0.037795、0.033739、0.032162、0.044994、0.034023、0.012637、0.000202；全部mean增加、CVaR降低，tick0至5的calls下降，tick6不变。896次完整PMF替换和896次三向量恒等式核对通过。根代理只读复核了保存的精确分位、风险、NDU和下界关系。这是相对原E6的不退化，尚不等于此前独立绝对阈值或新数据质量门通过。[全部结果及可达性边界](e6_saved_train_antichain_v1/RESULTS.zh.md)
+
+即使抽象动作计划通过，也必须再证明同一神经权重能在各world与exact-fee别名之间实现这些行动，并保持其他完整支持上的原策略。六动作诊断可选择冻结终端，147维Q-only readout却不能任意改变这些终端winner；不能把抽象策略表当作已编辑模型。
+
+截至本节，Hepta端到端联合门与Pocket4实际生产收益仍未闭合。最新Runtime分支6c6744f的两项push CI实际状态仍为queued；没有将空status列表或排队作业记录成通过。原Worker errno13执行限制与模型质量问题分别处理。
+
+
+### 18.6 Pocket4 新状态：当前训练与历史候选不能混记
+
+纽约时间23:28–23:29对实际control、input、evaluation三份原文件分别做了有版本与完整SHA的读取。仍为RUNNING=0、ADMITTED=0、COMPLETED=114、FAILED=2，预测worker为0；采集进程RUNNING不表示模型正在训练。本段18次FAILURE均为SOCKET_CONNECT_FAILED，QUOTE为0。[新观测与原件身份](pocket4_status/fresh_read_v4/REPORT.zh.md)
+
+尤其需要区分时间：今日状态文件中内嵌的最新registration检查仍是11月5日06:52，所指候选训练结束为11月4日17:15。该候选仍NO_FORWARD_TRIAL、future_observations=0，不能把状态文件的新时间写成新模型训练或收益验证。114个完成job各自从配置parent开始，job间重置optimizer，不是同一模型累计114轮更新。
+
+当前两个准入阻塞仍是内存PSI与训练/forward窗口。MemAvailable约14.05GB，高于原最低8.59GB；PSI avg10/avg60为4.99/2.09，状态中的进程负载归因仍未建立因果。周历声明的下一开窗不证明未来行情或worker准入；之前的开市窗口采集故障仍未恢复。
+
+外部22:07的broker API握手与稍后工具socket报价失败属于不同接口。本次没有再连接broker、启动服务或读取/改写权重；新证据只支持三份状态所记录的运行情况，不能据API握手跳过source admission或恢复尚未核对的订单链。

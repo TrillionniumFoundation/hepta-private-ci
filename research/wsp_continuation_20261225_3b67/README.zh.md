@@ -2,7 +2,15 @@
 
 本目录保存本轮新完成的工作；已有 B49、159 参数、SCAN 与 HeptaTrader 实验各自保留原来源。
 
-最新结果见完整报告第17节：新LS159直接法/Adam匹配研究已完成真实训练、选择及1024对测试。Direct的编译目标更低且近全局最优，但所有选择尺度与测试联合门均未通过；IID/OOD及两law的全部经验权衡保留。HIA binary64除法、合成数值回执与隔离Core预算工程资格通过，完整LDL正在独立验证。Pocket4纽约21:31仍为0 RUNNING、无有效quote。下表保留历史各阶段范围。
+最新结果见完整报告第18节：实际 TRAIN Gram 的 HIA fixed-λ LDL159 已返回并通过独立精确数值核验；E6 全4,332参数重建、导数与尺度方向验证通过；官方 WeightCode SCAN 和 WeightLoop 合成入口已实际复现。它们分别支持数值执行、模型重建和指定方法复现，尚未取得符合原联合预算的 Hepta 端到端质量提升。原 LS159 Direct/Adam 负面测试、所有首败与回滚保持完整。下表保留历史各阶段范围，最新实际状态以第18节及独立结果文件为准。
+
+| 最新交付 | 实际结果 | 下一项约束 |
+| --- | --- | --- |
+| [原生真实 TRAIN 求解](native_lsq159_train_fixed_lambda_recovery_v2/RESULTS.zh.md) | 一次 owned fixed-λ solve；实际159参数球预算通过；已编译二次型 gap ≤1.894×10⁻¹⁵ | λ 搜索仍来自宿主；无质量采用 |
+| [E6 全 core 重建](e6_core_gauge_bridge_v2/RESULTS.zh.md) | 554 状态原输出词相同，Torch 行动相同；24项导数检查通过 | 尚无新完整 BP 拟合或 NDU 增益 |
+| [官方 WSP 复现](official_wsp_reproductions_v1/README.zh.md) | SCAN 257参数修改，目标2563/2568；WeightLoop固定反馈输出层改进 | 公开已选择程序/合成例子，不替代Hepta质量门 |
+| [NDU 同层动作计划](e6_saved_train_antichain_v1/RESULTS.zh.md) | 128 TRAIN、7个单tick抽象计划相对E6的mean/tail/calls均不退化 | 共享权重可实现性待核；tick6终端切换超出147Q-only域 |
+| [Pocket4 最新状态](pocket4_status/fresh_read_v4/REPORT.zh.md) | 纽约23:28–23:29仍0训练、0预测worker、本段0QUOTE | 最新内嵌候选训练时间为11月4日；今日状态刷新不等于新训练 |
 
 | 目录 | 本轮结果 | 适用范围 |
 | --- | --- | --- |
