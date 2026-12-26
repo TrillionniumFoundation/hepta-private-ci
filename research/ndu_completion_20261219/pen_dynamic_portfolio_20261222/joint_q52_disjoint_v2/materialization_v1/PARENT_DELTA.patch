@@ -99,3 +99,16 @@
 +          and COMPILE_WORK["started"] == COMPILE_WORK["returned"] == 16,
 -result = {"schema": "hepta.pen-dynamic.saved-source-materialization.v1",
 -          "complete": FIRST is None and len(WRITES) == 23 and FINAL == WRITES and not CLEANUP
+-          and COMPILE_WORK["started"] == COMPILE_WORK["returned"] == 15,
+           "root": ROOT, "root_created": ROOT_CREATED, "source": ROOT + "/" + SOURCE_NAME,
+           "authority": ROOT + "/" + AUTH_NAME, "config_pin": CONFIG_PIN,
+           "source_index": SOURCE_INDEX, "compile_only": COMPILES, "compile_work": COMPILE_WORK,
+@@ -365,7 +367,7 @@
+     if CLEANUP and FIRST is None:
+         remember(RuntimeError("late_materialization_cleanup_errors"))
+ ok = result["complete"] and final_inventory_complete and FIRST is None and not CLEANUP and receipt_error is None
++summary = {"schema": "hepta.pen-dynamic.joint-materialization-summary.v2", "complete": ok,
+-summary = {"schema": "hepta.pen-dynamic.saved-materialization-summary.v1", "complete": ok,
+            "receipt": ROOT + "/" + RECEIPT, "receipt_pin": receipt_pin,
+            "first_error": FIRST, "receipt_error": receipt_error, "cleanup_errors": CLEANUP,
+            "final_inventory_complete": final_inventory_complete, "IO": IO,
