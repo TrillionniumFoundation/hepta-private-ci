@@ -1,0 +1,107 @@
+--- a/run_pen_trace.py
++++ b/run_pen_trace.py
+@@ -1,4 +1,4 @@
+-"""GoldenRust2: exact original five-crate workspace, local locked sources and two real tests."""
++"""PEN trace: complete real three-crate source, fixed local lock/vendor and three exact tests."""
+ from pathlib import Path
+ from hashlib import sha256
+ import importlib
+@@ -8,13 +8,12 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-joint-affine-golden-rust-282018167c22-v1")
+-SOURCE = ROOT / "source_v2"
+-OUTPUT = ROOT / "run_v2"
+-AUTH_PATH = ROOT / "transport_v2/AUTH.json"
++ROOT = Path("/home/qian-qi/.cache/ndu-pen-trace-isolated-282018167c22-v1")
++SOURCE = ROOT / "source_v1"
++OUTPUT = ROOT / "run_v1"
++AUTH_PATH = ROOT / "transport_v1/AUTH.json"
+ OLD_SOURCE = Path("/home/qian-qi/.cache/ndu-generation-worker-observed-path-validation-282018167c22-v16/source_v1")
+ PROFILE = Path("/home/qian-qi/.cache/ndu-worker-compiler-profile-diagnostic-282018167c22-v1/diagnostic_run_v1/CURRENT_PROFILE_1.json")
+-GOLDEN = Path("/home/qian-qi/.cache/ndu-joint-affine-golden-282018167c22-v1/producer_run_v2")
+ LIMITS = {
+     "H_seconds": 600,
+     "work_seconds": 540,
+@@ -26,7 +25,7 @@
+     "test_seconds_each": 30,
+     "compile_stream_bytes_each": 16777216,
+     "test_stream_bytes_each": 1048576,
+-    "owner_commands": 4,
++    "owner_commands": 5,
+     "read_bytes": 8589934592,
+     "read_calls": 200000,
+     "python_write_bytes": 1073741824,
+@@ -37,8 +36,9 @@
+     "archive_member_bytes": 16777216,
+     "archive_files": 10000
+ }
+-SOURCE_NAMES = {"run_golden_rust2.py", "golden_prepare.py", "golden_checks.py",
+-                "GOLDEN_PLAN.json", "ORIGINAL_WORKSPACE.b64", "joint_native_full_tests.rs"}
++SOURCE_NAMES = {"run_pen_trace.py", "pen_prepare.py", "pen_checks.py", "PEN_PLAN.json",
++                "SOURCE_BUNDLE_01.json", "SOURCE_BUNDLE_02.json",
++                "SOURCE_BUNDLE_03.json", "SOURCE_BUNDLE_04.json"}
+ OLD_PY = ("byte_inputs.py", "build_profile.py", "worker_checks.py", "owned_command.py")
+ OLD_PINS = {
+     "byte_inputs.py": {
+@@ -59,7 +59,7 @@
+     }
+ }
+ BOOT = {"read_bytes": 0, "read_calls": 0, "write_bytes": 0}
+-OWNER_METADATA_RESERVED = 4 * (1024 ** 2 + 65536)
++OWNER_METADATA_RESERVED = 5 * (1024 ** 2 + 65536)
+ META_RESERVED = OWNER_METADATA_RESERVED
+ START = time.monotonic()
+ WORK, FINAL = START + 540, START + 580
+@@ -137,42 +137,15 @@
+     return rows
+ 
+ 
+-def admit_numpy(parent, manifest, plan):
+-    need(parent["schema"] == "hepta.joint-affine-golden.owner-result.v1" and
+-        parent["stage"] == "fit11_affine_golden_domain_v2" and parent["source_revision"] == 2 and
+-        parent["passed"] is True and parent["first_error"] is None and
+-        parent["final_errors"] == parent["current_epoch"]["cleanup_errors"] == [] and
+-        parent["source_before"] == parent["source_after"] and
+-        parent["model_before"] == parent["model_after"] and
+-        parent["runtime_preflight_status"] == "complete_in_this_H",
+-        "actual_completed_numpy_producer")
+-    expected = {n: plan["external"][str(GOLDEN / n)]
+-        for n in ("RESULT.json", "states_affine.json", "affine_markov.json")}
+-    need(manifest == expected and parent["outputs"] ==
+-        {n: expected[n] for n in ("states_affine.json", "affine_markov.json")} and
+-        parent["model_before"]["pin"] == expected["affine_markov.json"] and
+-        parent["golden"]["pin"] == expected["states_affine.json"] and
+-        parent["golden"]["predictions"] == 14 and parent["golden"]["numeric_fields"] == 700,
+-        "golden_result_model_manifest_join")
+-    w = parent["producer_progress"]
+-    need(w["prediction_returns"] == 14 and w["serialized_numeric_fields"] == 700 and
+-        w["negative_domain_rejections"] == 1 and w["negative_predict_calls"] == 0 and
+-        w["reverse_calls"] == w["training_updates"] == w["policy_exports"] == 0,
+-        "preserved_actual_numpy_domain_and_work")
+-    return {"RESULT": expected["RESULT.json"], "H": plan["producer_H"],
+-        "predictions": 14, "numeric_fields": 700, "negative_predict_calls": 0,
+-        "new_numpy_calls": 0, "prior_rust_pass_claim": False}
+-
+-
+ def main():
+     global bio, checks, profile_module, prep_module, test_module, LAST_RESULT, OUTPUT_CREATED
+     OUTPUT.mkdir(mode=0o700)
+     OUTPUT_CREATED = True
+-    result = {"schema": "hepta.joint-affine-golden.rust2-result.v1", "passed": False,
++    result = {"schema": "hepta.pen-trace.isolated-result.v1", "passed": False,
+         "first_error": None, "cleanup_errors": [], "passed_cases": 0,
+         "phases": {n: "not_run" for n in ("admission", "prepare", "rust")},
+         "inputs_before": {}, "inputs_after": {}, "compiler_snapshots": {},
+-        "actual_numpy_calls": 0, "old_worker40_replayed": False,
++        "python_model_calls": 0, "old_worker40_replayed": False,
+         "Native35_replayed": False, "artifact_before": None, "artifact_after": None}
+     LAST_RESULT = result
+     expected_inputs, raw_inputs = {}, {}
+@@ -185,32 +158,32 @@
+             sys.argv[1] == "--source-freeze-sha256" and sys.argv[3] == "--authority-sha256" and
+             all(len(s) == 64 and set(s) <= set("0123456789abcdef") for s in (sys.argv[2], sys.argv[4])),
+             "fixed_python_and_Root_pins")
+-        need(Path(__file__).resolve() == SOURCE / "run_golden_rust2.py" and
++        need(Path(__file__).resolve() == SOURCE / "run_pen_trace.py" and
