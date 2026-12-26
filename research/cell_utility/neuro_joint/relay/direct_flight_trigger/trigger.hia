@@ -1,0 +1,95 @@
+hia-asm.v1 hepta.hia.program.v9 flight_retry_v1
+fn decide(frame:readbuf,flags:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,flags:mutbuf)
+  size:usize = buffer.len(frame)
+  n:usize = buffer.len(flags)
+  correct_size:usize = const() {"value":264}
+  correct_output:usize = const() {"value":64}
+  sized:bool = compare.eq(size,correct_size)
+  output_ok:bool = compare.eq(n,correct_output)
+  valid_shape:bool = bool.and(sized,output_ok)
+  branch valid_shape header(frame,flags) malformed()
+block header(input:readbuf,output:mutbuf)
+  start:usize = const() {"value":0}
+  first:usize = const() {"value":8}
+  code:u64 = buffer.load.u64.le(input,start)
+  limit:u64 = const() {"value":4}
+  known:bool = compare.lt(code,limit)
+  branch known validate(input,output,code,first) bad()
+block validate(fi:readbuf,fo:mutbuf,c:u64,i:usize)
+  stride:usize = const() {"value":8}
+  p1:usize = int.add.wrap(i,stride)
+  p2:usize = int.add.wrap(p1,stride)
+  p3:usize = int.add.wrap(p2,stride)
+  next:usize = int.add.wrap(p3,stride)
+  m:u64 = buffer.load.u64.le(fi,i)
+  slot:u64 = buffer.load.u64.le(fi,p1)
+  arm:u64 = buffer.load.u64.le(fi,p2)
+  feasible:u64 = buffer.load.u64.le(fi,p3)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  mask_valid:bool = compare.lt(m,eight)
+  profile_valid:bool = compare.lt(slot,three)
+  support0:bool = compare.eq(slot,zero)
+  support1:bool = compare.eq(slot,one)
+  alternate:u64 = select(support1,two,four)
+  profile_mask:u64 = select(support0,one,alternate)
+  observed:u64 = bit.and(m,profile_mask)
+  direct:bool = compare.ne(observed,zero)
+  expected:u64 = select(direct,zero,one)
+  arm_ok:bool = compare.eq(arm,expected)
+  flag_ok:bool = compare.lt(feasible,two)
+  route_ok:bool = bool.and(mask_valid,profile_valid)
+  response_ok:bool = bool.and(arm_ok,flag_ok)
+  correct:bool = bool.and(route_ok,response_ok)
+  branch correct valid_end(fi,fo,c,next) bad()
+block valid_end(a:readbuf,b:mutbuf,policy:u64,cursor:usize)
+  stop:usize = buffer.len(a)
+  done:bool = compare.eq(cursor,stop)
+  reset:usize = const() {"value":8}
+  origin:usize = const() {"value":0}
+  branch done apply(a,b,policy,reset,origin) validate(a,b,policy,cursor)
+block apply(x:readbuf,y:mutbuf,id:u64,pos:usize,dst:usize)
+  delta:usize = const() {"value":8}
+  width:usize = const() {"value":16}
+  arm_at:usize = int.add.wrap(pos,width)
+  response_at:usize = int.add.wrap(arm_at,delta)
+  next_position:usize = int.add.wrap(response_at,delta)
+  next_dst:usize = int.add.wrap(dst,delta)
+  mask:u64 = buffer.load.u64.le(x,pos)
+  action:u64 = buffer.load.u64.le(x,arm_at)
+  outcome:u64 = buffer.load.u64.le(x,response_at)
+  z:u64 = const() {"value":0}
+  o:u64 = const() {"value":1}
+  t:u64 = const() {"value":2}
+  h:u64 = const() {"value":3}
+  empty:bool = compare.eq(outcome,z)
+  any_support:bool = compare.ne(mask,z)
+  chosen_direct:bool = compare.eq(action,z)
+  only_direct:bool = compare.eq(id,o)
+  conditional:bool = compare.eq(id,t)
+  every:bool = compare.eq(id,h)
+  allow_d:bool = bool.and(only_direct,chosen_direct)
+  allow_c:bool = bool.and(conditional,any_support)
+  allowed:bool = bool.or(allow_d,allow_c)
+  eligible:bool = bool.or(allowed,every)
+  retry:bool = bool.and(empty,eligible)
+  result:u64 = select(retry,o,z)
+  _ = buffer.store.u64.le(y,dst,result)
+  end:usize = buffer.len(x)
+  complete:bool = compare.eq(next_position,end)
+  branch complete success() apply(x,y,id,next_position,next_dst)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  shape:u32 = const() {"value":100}
+  ret(shape)
+block bad()
+  invalid:u32 = const() {"value":101}
+  ret(invalid)
+end
