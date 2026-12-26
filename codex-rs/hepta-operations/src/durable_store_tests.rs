@@ -1376,3 +1376,7 @@ async fn terminal_observation_requires_outbox_before_ledger_mutation() {
         "missing outbox must not commit a terminal ledger state"
     );
 }
+
+#[cfg(unix)]
+#[path = "durable_recovery_scan_tests.rs"]
+mod recovery_scan_tests;

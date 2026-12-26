@@ -46,6 +46,8 @@ use crate::sqlite::open_durable_pool;
 
 #[path = "durable_dispatch.rs"]
 mod dispatch;
+#[path = "durable_recovery_scan.rs"]
+mod recovery_scan;
 
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
