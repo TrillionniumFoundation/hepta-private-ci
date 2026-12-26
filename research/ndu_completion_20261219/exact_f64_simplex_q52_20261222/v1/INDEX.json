@@ -96,3 +96,237 @@
     "candidate_work": {
       "steps": 1521,
       "decode_attempts": 77,
+      "decode_returns": 76,
+      "comparisons": 201,
+      "active_tests": 76,
+      "small_divisions": 76,
+      "hamilton_increments": 9,
+      "max_bits": 1141
+    },
+    "oracle_work": {
+      "steps": 6319,
+      "rationals": 1700,
+      "gcd_steps": 3131,
+      "comparisons": 1408,
+      "subsets": 300,
+      "max_result_bits": 1077,
+      "max_intermediate_bits": 2153
+    },
+    "comparison_products": 152,
+    "max_comparison_product_bits": 2151,
+    "result": {
+      "filename": "ACTUAL_RESULT.json",
+      "blob": "484ccbcd175f338316e697e55a38171f1cba1715",
+      "bytes": 139948,
+      "sha256": "d4efb8faa7d7c0bf90a350863c7fe12f1a0aed70c5c142b16b3b72ffd4ea1bd8",
+      "lines": 3196
+    },
+    "input": {
+      "filename": "ACTUAL_INPUT.json",
+      "blob": "174b29f74d80672f3525b9ebb7d7c23bd1fc2221",
+      "bytes": 18984,
+      "sha256": "c5f990eeab739c79b8dddc769212d9e2f4ecdfe7905d7da160679c38883c6125",
+      "lines": 740
+    },
+    "full_readback": true,
+    "explanation": "Oracle ignores candidate-only step_limit; C26 is its twentieth mathematical return and candidate's seventh rejection.",
+    "retry_count": 0,
+    "source_edits_between_freeze_and_execution": 0
+  },
+  "exact_algorithm_scope": {
+    "existing_scientific_core": "d3e163ff339d58d928b5a62c1298ff858e5ec310",
+    "equality": "Same exact original binary64 rational simplex projection and Hamilton Q52; not raw-RNE-Q52-first.",
+    "domain": "four finite binary64 scores with absolute value<=2^64",
+    "proof": "D=2^1074, common rhoD denominator, bounded signed18limbs, four u64 divisions by1..4.",
+    "active_and_remainder_ties": "Stable original cell order00/10/01/11",
+    "statistical_claim": false
+  },
+  "Rust": {
+    "source": {
+      "filename": "exact_f64_q52_18limb.rs",
+      "blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+      "bytes": 12147,
+      "sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38",
+      "lines": 308
+    },
+    "compiled": false,
+    "executed": false,
+    "HIA_supported_or_run": false,
+    "layout": "18 little-endian two's-complement u64 limbs",
+    "static_limb_visit_upper": 2390,
+    "declared_limit": 8192,
+    "counter_semantics": "Primitive counters count entries; limb_visits counts charged visits; returned prefix slots are written only after the corresponding checked operation returns.",
+    "future_typed_cases": 24,
+    "adapter_only_zero_native_cases": [
+      "C24_shape",
+      "C25_word_format"
+    ],
+    "pending": [
+      "actual compilation",
+      "typed boundary table",
+      "endianness/original upstream word binding",
+      "full native failure/work accounting",
+      "explicit call-site epoch"
+    ],
+    "performance_claim": false,
+    "physical_cost": null
+  },
+  "scientific_core_independent_review": {
+    "report": {
+      "filename": "FRACTION_CORE_REVIEW_ZH.md",
+      "blob": "4b062ef58868bab1e25f1af021ab7fb9f9e8701c",
+      "bytes": 3244,
+      "sha256": "180ca013e55dae67ba8b970217352f18181195093793861f8b687c9f8ecb2f16",
+      "lines": 23
+    },
+    "index": {
+      "filename": "FRACTION_CORE_PEER_INDEX.json",
+      "blob": "54f1748e00073d1027a183521bf62c2456c5dc0d",
+      "bytes": 2005,
+      "sha256": "f37557e22b9eb9c6bc88b11fd08a259c6116c3136ef80b9049c2ea4891392d50",
+      "lines": 59
+    },
+    "conclusion": "No deterministic normal-path blocker found within the six-file source review and stated parent/callback premises.",
+    "Python_candidate_executed": false,
+    "parent_generic_ridge_and_gate_reread": false,
+    "outer_or_data_scope": false
+  },
+  "unchanged": {
+    "current_training_source": true,
+    "HEADS_and_lambda": true,
+    "permanent_split": "128/64/64",
+    "old19_NDU_calls_replayed": 0,
+    "models": 0,
+    "PEN_CAL_UJI_reads": 0,
+    "H_or_host": 0,
+    "normal_refs": 0,
+    "extra_exp_or_log": 0
+  },
+  "preservation": {
+    "original_preexecution_status": "Historical pending fields in the source freeze/plan are preserved; Root authorization was recorded in preexecution index before the unique call.",
+    "all_raw_inputs_and_results_retained": true,
+    "full_readback_payloads": 17,
+    "raw_payloads": [
+      {
+        "filename": "exact_f64_q52.js",
+        "blob": "a1f039c222864cb0cd2a5f24e6196b30d7069a9f",
+        "bytes": 4580,
+        "sha256": "fcfcdd7a2040749f4a49d8f33edde7d9f8ffd230a8815f93ba0c8c266f18019e",
+        "lines": 81
+      },
+      {
+        "filename": "active_subset_oracle.js",
+        "blob": "afddbea3e0581418b4a0616a12db9ac7862a2c45",
+        "bytes": 3971,
+        "sha256": "6415153017f721f84c3adad7811f3a95929d1d0f482778f1c4cdfa53290665ac",
+        "lines": 77
+      },
+      {
+        "filename": "fixed_q52_entry.js",
+        "blob": "11fab5c0ef095cc6d3ba808feb0106fff86e416e",
+        "bytes": 4526,
+        "sha256": "1e6123972b2e8229e9114f396b31cebf58862e449fb3b796e527d406850871d8",
+        "lines": 62
+      },
+      {
+        "filename": "F64_WORD_FIXTURES.json",
+        "blob": "8c2e70d6e386a2ec3e52a80a37471a2ef8c3cf63",
+        "bytes": 16118,
+        "sha256": "9dfd11fada3ae6a82262a954c7aa0e4d732704a4d657657b90f7518aa72bb266",
+        "lines": 714
+      },
+      {
+        "filename": "exact_f64_q52_18limb.rs",
+        "blob": "7731c5f071d09e0790e736f38504d6e1ee09573b",
+        "bytes": 12147,
+        "sha256": "67f1f972d9ed15bdc65934a968cc2d1d3c33a6aa7d6b00b0540595a404060b38",
+        "lines": 308
+      },
+      {
+        "filename": "EXACT_F64_Q52_PROOF_ZH.md",
+        "blob": "8aa4de84db3c1356008593c269e50746d07d190a",
+        "bytes": 8182,
+        "sha256": "bf245813be99af4d66e3d59cd4c2ad3b3fd72a804c58fcd5fc2860a83951eb98",
+        "lines": 104
+      },
+      {
+        "filename": "CONTRACT.json",
+        "blob": "b83fdabf80fa6cc2ccbc9b2f320f9a76f42939a3",
+        "bytes": 4971,
+        "sha256": "dcca4cf94e081dab1512438d9065dab9583b7fd625e4e913dbccee8e7c3af2c0",
+        "lines": 133
+      },
+      {
+        "filename": "EXECUTION_PLAN.json",
+        "blob": "b925e97ece684ac6070adf4ec03cf96ff06fbf66",
+        "bytes": 2916,
+        "sha256": "dc5f0f5703317ec2766f27aa9f642e51d5e764688465a064b8dc7e3df7a7dcc0",
+        "lines": 67
+      },
+      {
+        "filename": "UTF8_SHA256.js",
+        "blob": "d50575c66eb0150867fe8ff139816457a8e5eab8",
+        "bytes": 1742,
+        "sha256": "6ce60990ad592c1bda7be2d3ed14f54c2924a2455efdc3be06fafcd621b09691",
+        "lines": 9
+      },
+      {
+        "filename": "SOURCE_FREEZE.json",
+        "blob": "26ada8bcd9659e3d6c36303f6501dd37d90acc10",
+        "bytes": 2624,
+        "sha256": "fbbf0b90b4ebf9285c7b8880acc6d9ca39c4c67bccb0859d91bf7853629dafa9",
+        "lines": 84
+      },
+      {
+        "filename": "FRACTION_CORE_REVIEW_ZH.md",
+        "blob": "4b062ef58868bab1e25f1af021ab7fb9f9e8701c",
+        "bytes": 3244,
+        "sha256": "180ca013e55dae67ba8b970217352f18181195093793861f8b687c9f8ecb2f16",
+        "lines": 23
+      },
+      {
+        "filename": "FRACTION_CORE_PEER_INDEX.json",
+        "blob": "54f1748e00073d1027a183521bf62c2456c5dc0d",
+        "bytes": 2005,
+        "sha256": "f37557e22b9eb9c6bc88b11fd08a259c6116c3136ef80b9049c2ea4891392d50",
+        "lines": 59
+      },
+      {
+        "filename": "MANIFEST.json",
+        "blob": "fc4c253c0df721faa0ae53a341d2c3496cf3213f",
+        "bytes": 3363,
+        "sha256": "c4fbd6e6d515b33b777d2b6125cf800508d82cee5c20fd251ce1949ba6838eb2",
+        "lines": 108
+      },
+      {
+        "filename": "PREEXECUTION_INDEX.json",
+        "blob": "1f58a72949463f1601631fbb53436b110f440da0",
+        "bytes": 7902,
+        "sha256": "b5b2c5a4c2279c04577bd743571822bf6203a43e8a0f4c8b3ce113f18868e071",
+        "lines": 198
+      },
+      {
+        "filename": "ACTUAL_INPUT.json",
+        "blob": "174b29f74d80672f3525b9ebb7d7c23bd1fc2221",
+        "bytes": 18984,
+        "sha256": "c5f990eeab739c79b8dddc769212d9e2f4ecdfe7905d7da160679c38883c6125",
+        "lines": 740
+      },
+      {
+        "filename": "ACTUAL_RESULT.json",
+        "blob": "484ccbcd175f338316e697e55a38171f1cba1715",
+        "bytes": 139948,
+        "sha256": "d4efb8faa7d7c0bf90a350863c7fe12f1a0aed70c5c142b16b3b72ffd4ea1bd8",
+        "lines": 3196
+      },
+      {
+        "filename": "RESULTS_ZH.md",
+        "blob": "4faf3751771680bc8a019081b9c62c28a9d36aef",
+        "bytes": 3174,
+        "sha256": "f1f18daed6a90f6a745c4c27f190a76ad6c1b184eebf784a780b3129c485c071",
+        "lines": 30
+      }
+    ],
+    "final_index_and_manifest_readback": "performed immediately after creation; exact pins returned to Root"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.root.exact-f64-simplex-q52-review.v1",
+  "user_date": "2026-12-22",
+  "accepted_for": "retention of one completed pure-V8 exact-reference qualification and source-only Rust candidate",
+  "source_index": "5360828057087e757fa6717bc8511d3eea91ba4f",
+  "Root_full_semantic_reads": [
+    "exact_f64_q52.js",
+    "active_subset_oracle.js",
+    "fixed_q52_entry.js",
+    "exact_f64_q52_18limb.rs",
+    "EXACT_F64_Q52_PROOF_ZH.md",
+    "CONTRACT.json",
+    "EXECUTION_PLAN.json"
+  ],
+  "saved_result_identity_checks": 102,
+  "source_freeze_files": 9,
+  "final_manifest_members": 17,
+  "actual": {
+    "unique_entry_calls": 1,
+    "candidate": 26,
+    "oracle": 26,
+    "checks": 275,
+    "accepted_candidate": 19,
+    "rejected_candidate": 7,
+    "accepted_oracle": 20,
+    "rejected_oracle": 6,
+    "passed": true,
+    "candidate_work": {
+      "steps": 1521,
+      "decode_attempts": 77,
+      "decode_returns": 76,
+      "comparisons": 201,
+      "active_tests": 76,
+      "small_divisions": 76,
+      "hamilton_increments": 9,
+      "max_bits": 1141
+    },
+    "oracle_work": {
+      "steps": 6319,
+      "rationals": 1700,
+      "gcd_steps": 3131,
+      "comparisons": 1408,
+      "subsets": 300,
+      "max_result_bits": 1077,
+      "max_intermediate_bits": 2153
+    }
+  },
+  "Root_candidate_reexecution": 0,
+  "Root_oracle_reexecution": 0,
+  "algorithm": "Exact original binary64 dyadic values; Euclidean simplex KKT; stable Hamilton Q52; four small divisions; no raw-round-first approximation",
+  "checked_static_properties": [
+    "signed1152-bit intermediates bounded below2^1142 before projection and2^1128 after scaling",
+    "two-complement signed ordering and checked addition/negation",
+    "stable index tie order in active and remainder sorting",
+    "strict coordinate error and exact mass checked before completion",
+    "input word byte order binding declared"
+  ],
+  "limits": {
+    "native_Rust_compiled": false,
+    "native_Rust_executed": false,
+    "HIA": false,
+    "original_training_modified": false,
+    "performance_measured": false,
+    "physical_cost": null,
+    "PEN_UJI_access": false
+  },
+  "next_native_qualification": "24 typed raw-word cases; 2 malformed-wire cases rejected by adapter before native call; compile and byte identity still required"
+}
