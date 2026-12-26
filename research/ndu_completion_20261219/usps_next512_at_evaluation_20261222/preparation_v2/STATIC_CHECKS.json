@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.usps-next512.prepare-static-assembly.v1",
+  "source_only": true,
+  "patches": [
+    {
+      "name": "run_prepare_next512.py",
+      "hunks": 7,
+      "added": 105,
+      "removed": 173,
+      "forward": true,
+      "reverse": true
+    },
+    {
+      "name": "usps_next512_cases.py",
+      "hunks": 3,
+      "added": 13,
+      "removed": 4,
+      "forward": true,
+      "reverse": true
+    }
+  ],
+  "reused_payloads": 11,
+  "new_or_adapted_payloads": 4,
+  "source_payloads": 15,
+  "native_files": 17,
+  "payload_bytes": 176024,
+  "ordinary_reads_normal": 52,
+  "ordinary_reserved_bytes_upper": 18825278,
+  "ordinary_cap": 33554432,
+  "normal_outputs": 5,
+  "normal_output_bytes_upper": 7283590,
+  "with_one_emergency_upper": 8332166,
+  "output_cap": 8388608,
+  "output_readbacks_normal": 5,
+  "normal_readback_reserved_upper": 7283595,
+  "npz_complete_members": 8,
+  "NPY_uncompressed_bytes": 1590272,
+  "original_archive_function_verbatim": true,
+  "numpy_only_module_profile": true,
+  "unchanged_critical_file_preflight": 18,
+  "case_count": 8,
+  "pycache": "/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1/preparation_run_v2/pycache",
+  "path_fields_are_strings": true,
+  "source_runtime_execution": "not_run",
+  "qualifier_execution": "not_run",
+  "data_preparation_execution": "not_run",
+  "successor_patch": {
+    "hunks": 4,
+    "added": 5,
+    "removed": 5,
+    "forward": true,
+    "reverse": true
+  },
+  "failure_path_fix": {
+    "case": "selector complete; work checkpoint raises before archive initializes",
+    "archive_work": {},
+    "old_secondary": "KeyError: NPZ_complete",
+    "new_stage_complete": false,
+    "new_primary_preserved": true,
+    "case_execution": "symbolic branch check only, not executed"
+  }
+}

@@ -1,0 +1,41 @@
+--- a/run_prepare_next512.py
++++ b/run_prepare_next512.py
+@@ -12,7 +12,7 @@
+ import traceback
+ 
+ ROOT = Path("/home/qian-qi/.cache/ndu-usps-next512-at-evaluation-282018167c22-v1")
+-SOURCE = ROOT / "preparation_source_v1"
++SOURCE = ROOT / "preparation_source_v2"
+ OUTPUT, STAGE, OUTPUT_CAP = None, None, None
+ IO = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+ READBACK = dict(reads=0, reserved_bytes=0, returned_bytes=0, observations=[], cleanup_errors=[])
+@@ -100,9 +100,9 @@
+     parser.add_argument("--authorization", type=Path, required=True)
+     parser.add_argument("--authorization-sha256", required=True)
+     args = parser.parse_args()
+-    STAGE, OUTPUT, OUTPUT_CAP = "prepare_next512", ROOT / "preparation_run_v1", 8 << 20
++    STAGE, OUTPUT, OUTPUT_CAP = "prepare_next512", ROOT / "preparation_run_v2", 8 << 20
+     need(Path(__file__).resolve() == SOURCE / "run_prepare_next512.py", "fixed_source_root")
+-    need(args.authorization == ROOT / "AUTH_prepare_next512_v1.json"
++    need(args.authorization == ROOT / "AUTH_prepare_next512_v2.json"
+          and args.authorization.stat().st_size <= 65536, "fixed_bounded_AUTH")
+     auth_pin = dict(bytes=args.authorization.stat().st_size, sha256=args.authorization_sha256)
+     auth = json.loads(checked(args.authorization, auth_pin, cap=65536))
+@@ -117,7 +117,7 @@
+          and all(c in "0123456789abcdef" for c in auth["source_publication"]),
+          "actual_Root_stage_authorization")
+     OUTPUT.mkdir(parents=True, exist_ok=False)
+-    record = dict(schema="hepta.usps-next512.prepare-owner-result.v1", source_revision=1,
++    record = dict(schema="hepta.usps-next512.prepare-owner-result.v1", source_revision=2,
+         stage=STAGE, output=str(OUTPUT), passed=False, first_error=None, final_errors=[],
+         outputs={}, source_before={}, source_after={}, input_before={}, input_after={},
+         source_freeze=auth["source_freeze"], source_manifest=auth["source_manifest"],
+@@ -277,7 +277,7 @@
+         and record["conversion_work"].get("complete") is True
+         and record["selection_work"] is not None and record["selection_work"]["complete"] is True
+         and record["selection_work"]["first_error"] is None
+-        and record["history_admission"] is not None and record["archive_work"]["NPZ_complete"] is True
++        and record["history_admission"] is not None and record["archive_work"].get("NPZ_complete") is True
+         and record["archive_work"]["cleanup_errors"] == []
+         and set(record["outputs"]) == {"CASES.json", "COHORT.npz", "COHORT_RECEIPT.json"})
+     success = (record["first_error"] is None and not record["final_errors"]
