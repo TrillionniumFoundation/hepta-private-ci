@@ -1,0 +1,82 @@
+hia-asm.v2 hepta.hia.program.v8 causal_order
+fn next_order(policy:u32,capacity:u32,first:u32,second:u32) -> (u32) effects(trap) entry(entry)
+block entry(*)
+  zero:u32 = const 0
+  one:u32 = const 1
+  two:u32 = const 2
+  three:u32 = const 3
+  five:u32 = const 5
+  eight:u32 = const 8
+  known:bool = compare.le(policy,eight)
+  code1:bool = compare.le(first,three)
+  code2:bool = compare.le(second,two)
+  status:bool = bool.and(code1,code2)
+  domain:bool = bool.and(known,status)
+  stop:bool = compare.eq(policy,zero)
+  oncea:bool = compare.eq(policy,one)
+  oncev:bool = compare.eq(policy,five)
+  single:bool = bool.or(oncea,oncev)
+  nonzero:u32 = select(single,one,two)
+  price:u32 = select(stop,zero,nonzero)
+  held:bool = compare.eq(capacity,price)
+  ready:bool = bool.and(domain,held)
+  branch ready decide(policy,first,second,stop) invalid()
+block invalid()
+  failure:u32 = const 65535
+  ret(failure)
+block decide(j:u32,a:u32,b:u32,done:bool)
+  branch done idle(a,b) proceed(j,a,b)
+block idle(p:u32,q:u32)
+  empty:u32 = const 0
+  fail:u32 = const 65535
+  both:u32 = bit.or(p,q)
+  unspent:bool = compare.eq(both,empty)
+  noorder:u32 = select(unspent,empty,fail)
+  ret(noorder)
+block proceed(tree:u32,r1:u32,r2:u32)
+  t0:u32 = const 0
+  t1:u32 = const 1
+  t2:u32 = const 2
+  t4:u32 = const 4
+  paid:u32 = const 16
+  usevoice:bool = compare.le(tree,t4)
+  grant:u32 = select(usevoice,t1,t2)
+  other:u32 = select(usevoice,t2,t1)
+  pending:bool = compare.eq(r1,t0)
+  action:u32 = select(pending,grant,t0)
+  minimal:u32 = bit.or(paid,action)
+  ok:bool = compare.ge(r1,t2)
+  branch ok observed(tree,r1,r2,grant,other) finish(minimal,r2)
+block finish(word:u32,last:u32)
+  z:u32 = const 0
+  invalidword:u32 = const 65535
+  allowed:bool = compare.eq(last,z)
+  value:u32 = select(allowed,word,invalidword)
+  ret(value)
+block observed(choice:u32,receipt:u32,final:u32,seen:u32,remaining:u32)
+  firstbit:u32 = const 1
+  shift:u32 = const 2
+  mask:u32 = const 3
+  base:u32 = const 16
+  index:u32 = int.sub.checked(choice,firstbit)
+  test:u32 = bit.and(index,mask)
+  bitpos:u32 = int.sub.checked(receipt,shift)
+  state:u32 = int.shl.checked(firstbit,bitpos)
+  check:u32 = bit.and(test,state)
+  buy:bool = compare.eq(check,state)
+  evidence:u32 = int.shl.checked(seen,shift)
+  close:u32 = bit.or(base,evidence)
+  branch buy another(final,evidence,remaining) finish(close,final)
+block another(event:u32,previous:u32,next:u32)
+  none:u32 = const 0
+  valid:u32 = const 2
+  amount:u32 = const 32
+  complete:u32 = const 44
+  needed:bool = compare.eq(event,none)
+  succeeded:bool = compare.eq(event,valid)
+  command:u32 = select(needed,next,none)
+  old:u32 = bit.or(amount,previous)
+  partial:u32 = bit.or(old,command)
+  answer:u32 = select(succeeded,complete,partial)
+  ret(answer)
+end
