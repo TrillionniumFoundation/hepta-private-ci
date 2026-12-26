@@ -82,7 +82,7 @@ impl Fixture {
         state.refresh_generation()?;
         state.mark_runtime_prerequisites_ready()?;
         state.mark_app_server_ready()?;
-        let now = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
+        let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
         let authority = ProductionAuthorityLease::from_verified_parts(
             owner,
             codex_hepta_contracts::Sha256Digest::for_bytes(b"authored operator fixture"),
