@@ -24,7 +24,7 @@ fn check<T: CognitiveContractV1>(data: &[u8]) {
     if let Ok(value) = decode_wire_v1::<T>(data) {
         let value = Validated::from_cognitive_contract(value)
             .expect("decoded contract remains structurally valid");
-        let encoded = encode_wire_v1(value.as_inner()).expect("accepted input must reencode");
+        let encoded = encode_wire_v1(value.as_inner()).expect("accepted input must re-encode");
         assert_eq!(
             encoded.as_slice(),
             data,

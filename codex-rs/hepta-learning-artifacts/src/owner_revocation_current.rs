@@ -563,7 +563,7 @@ impl LearningArtifactOwnerHost {
 
 #[cfg(test)]
 impl ArtifactOwnerPublicationCheckpointV1 {
-    /// Reencode an actual checkpoint for the original corruption controls.
+    /// Re-encode an actual checkpoint for the original corruption controls.
     /// This helper never writes a file or manufactures a positive receipt.
     pub(crate) fn revocation_test_bytes(&self) -> Vec<u8> {
         let mut checkpoint = self.clone();

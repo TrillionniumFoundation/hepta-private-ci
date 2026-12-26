@@ -569,7 +569,7 @@ async fn native_memory_whole_document_limit_precedes_both_persistent_appends() -
         Err(NativeTurnReplayErrorV1::MemoryBound)
     ));
 
-    // Different content under the exact keys must still be createable: an
+    // Different content under the exact keys must still be creatable: an
     // accidental earlier source/Memory append would make these writes conflict.
     let key = format!("native-turn:{}", observed.digest());
     let probe = fixture
