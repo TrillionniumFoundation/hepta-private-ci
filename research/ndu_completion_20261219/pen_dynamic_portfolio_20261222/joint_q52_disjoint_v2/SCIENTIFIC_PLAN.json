@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.pen-dynamic.joint-v2.scientific-plan.v1",
+  "status": "source-only; no candidate/Python qualification/fit executed",
+  "selection": {
+    "name": "PREREG_JOINT_V2.json",
+    "blob": "197fca9d9f5835120980063dcb594f24c5661013",
+    "bytes": 4183,
+    "sha256": "bae8472683abdc87c982daa567adc42b10c2b6abeaf640e32d6e310d2d386685",
+    "readback_exact": true
+  },
+  "algorithm": {
+    "name": "pen_dynamic_joint_v2.py",
+    "blob": "d3e163ff339d58d928b5a62c1298ff858e5ec310",
+    "bytes": 19944,
+    "sha256": "8f242e06c436060f016aae3dd1110592dde09390f3a95078a8d1b658627f5b36",
+    "readback_exact": true
+  },
+  "frozen_roles": {
+    "suffix_global_pairs": [
+      256,
+      384
+    ],
+    "root_global_pairs": [
+      384,
+      448
+    ],
+    "validation_global_pairs": [
+      448,
+      512
+    ],
+    "cal_global_pairs": [
+      512,
+      640
+    ],
+    "fit_rows": [
+      128,
+      128,
+      64
+    ],
+    "solves": 3,
+    "lambda": 1,
+    "intercept_penalized": false,
+    "features": 224,
+    "outputs_per_stage": 8,
+    "head_refits": 0,
+    "full_B_refit": false
+  },
+  "order": [
+    "source/runtime/input admission",
+    "8 fixed pure cases",
+    "full B feature/class/projection identity",
+    "suffix64 solve, export, create-only fsync/fullread",
+    "suffix46 solve, export, create-only fsync/fullread",
+    "128 target decisions from exactly these final suffixes on root64",
+    "root44 solve and full stage export/readback",
+    "whole new bundle reimport and durable freeze",
+    "64 internal validation routes before its labels enter assessment",
+    "durable internal verdict",
+    "only if internal gate passes: one unchanged CAL128 assessment vs selected static and anchor48; no refit or threshold search"
+  ],
+  "qualification": {
+    "source": {
+      "name": "pen_dynamic_joint_checks_v2.py",
+      "blob": "b0dca0e35a487e2cdf499e34b75b9277afc5a4ca",
+      "bytes": 3628,
+      "sha256": "a9beb428163336a477784590370c8db0a0f056b30000f47134fcef4921c048f0",
+      "readback_exact": true
+    },
+    "cases": 8,
+    "expected_assertions": 45,
+    "projection_calls": 15,
+    "projection_returns": 9,
+    "decision_calls": 3,
+    "fits": 0,
+    "exp": 0,
+    "head": 0,
+    "actual": null
+  },
+  "arithmetic": {
+    "raw_score_domain": "each finite binary64, absolute value <=2^64; wrong type/shape/nonfinite/over-domain rejected",
+    "selected_projection": "exact Fraction Euclidean four-simplex, then Hamilton Q52",
+    "ties": "stable original index 00,10,01,11; lower cell wins equal remainder",
+    "fraction_bits": 1200,
+    "cross_product_bits": 2400,
+    "difference_bits": 2401,
+    "unselected_alternative": "raw-Q52-first checked-i128; separate profile only; not executed or substituted",
+    "fit_and_internal": {
+      "predictions": 256,
+      "projections": 512,
+      "fraction_conversions": 2048,
+      "feature_subtractions": 57344,
+      "feature_divisions": 57344,
+      "affine_multiplies": 458752,
+      "affine_additions": 458752,
+      "max_explicit_fraction_ops": 19968,
+      "max_explicit_fraction_comparisons": 13568,
+      "stage_loads": 9,
+      "parameter_words": 20232,
+      "normal_equation_dot_terms_reserved": 16776000,
+      "residual_dot_terms_reserved": 1215000
+    },
+    "optional_CAL": {
+      "predictions": 256,
+      "projections": 512,
+      "fraction_conversions": 2048,
+      "feature_subtractions": 57344,
+      "feature_divisions": 57344,
+      "affine_multiplies": 458752,
+      "affine_additions": 458752,
+      "max_explicit_fraction_ops": 19968,
+      "max_explicit_fraction_comparisons": 13568,
+      "stage_loads": 3,
+      "parameter_words": 6744,
+      "quality_gate_calls": 4,
+      "quality_vertices": 512
+    },
+    "caveat": "These are logical reservations/observations. GCD, allocations, validation, hashing/copying, runtime/BLAS and physical cost are separately retained; no zero-overhead claim."
+  },
+  "outputs": {
+    "stage_magic": "PNPJS002",
+    "stage_bytes": 18152,
+    "bundle_magic": "PNPJY002",
+    "bundle_bytes": 54112,
+    "stage_order": [
+      64,
+      46,
+      44
+    ],
+    "bundle_order": [
+      44,
+      64,
+      46
+    ],
+    "total_binary_bytes": 108568,
+    "native_old_wire_compatible": false,
+    "live_native": null,
+    "HIA": null
+  },
+  "statistics": {
+    "coherent_Q52_is_not_true_conditional_probability": true,
+    "predictive_risk_upper_bounds": null,
+    "finite_sample_beta": null,
+    "feature_sufficiency": null,
+    "cal_historically_exposed": true,
+    "role_split_not_new_independent_population_holdout": true,
+    "root64_high_variance_risk": "224 features, lambda1, 64 rows; normal equation residual is not prediction quality",
+    "four_class_raw_equivalence": "same X/lambda/unpenalized intercept implies affine equivalence before projection; no claim of benefit from target relabeling alone"
+  },
+  "original_results": {
+    "original_dynamic_H_exit0": true,
+    "calibration_adopted": false,
+    "preserved": true,
+    "negative_result_is_not_overwritten": true
+  },
+  "sources": {
+    "diagnostic_index": "5ed9616672a617ba08612a82827f870a80028e21",
+    "raw_fit": {
+      "blob": "f63f2aa7480e81a5ebe094b9da92f9ace6ab2795",
+      "bytes": 479347,
+      "sha256": "9b342118586a19b4416895e4c206f944b36cf8b5081bd166b4802256f2dfed7d"
+    },
+    "raw_cal": {
+      "blob": "c4f324a65a3a2a92d0d92c4cffac05799691f0ca",
+      "bytes": 385838,
+      "sha256": "e0616a4a1e0ef198cfcc3c88e30a3f1b9270a2dc8001b9b44eabecf3d98d213e"
+    },
+    "allowed_projection": {
+      "blob": "dc00892aacba587c431e0b6f6a2be6f7b7b2bf53",
+      "bytes": 62100,
+      "sha256": "098562723c37a5dc0a139a274d9528a9670dd4a95d8604d098d2e42d52931375"
+    },
+    "ridge": "17510ca6f2fbea0499da40fd286ee8f97a16bfb0",
+    "quality_gate": "bf08e33166929c42cb980e983518fd22f1d3eaaa",
+    "joint_math": "573347b3e357686c1805bc1632681d1b27a67126"
+  },
+  "actual": {
+    "authorization": null,
+    "qualification": null,
+    "fit": null,
+    "internal_validation": null,
+    "CAL": null,
+    "UJI": null,
+    "native": null
+  },
+  "automatic_retry": false
+}
