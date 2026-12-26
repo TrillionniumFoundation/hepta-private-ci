@@ -1,0 +1,142 @@
+{
+ "commit": "e97eadd75d6da5222614c97b18b021cb025544c8",
+ "source": {
+  "RESULT.public": "85c15762277247001305b0789fed75d0a1f396c62e701081341a98f024965e8e",
+  "STATISTICS": "d64f414e7b0f45e05999fdbea5e688146364bdcd5e413c4e85b99e770c0a8453",
+  "CANDIDATES_SEALED": "53ebbce47d218e9763f670469168bd39fcc79eb1bc2b68c8f790150c3742931c",
+  "PROTOCOL": "f273828a9245dfbf526289b8bf94b060e0664b7f11d61d88c7712f1baafdfeb9",
+  "TRAIN_PUBLICS": "f39824e879f5eaeb25c15d4d77b2e126e8d7146b62d6d2a363696191f1f7806d",
+  "SELECTION_PUBLICS": "3f157d3bdd07244da96eb9ff4a27d2c9825f5aa1bd194d05d7e16695ada4174f",
+  "TEST_PUBLICS": "8de3986e136a9cbff3c4a2e62ed5adc022594e65d712155bc7e65a7d5a39fa27"
+ },
+ "worlds": {
+  "TRAIN": 32,
+  "SELECTION": 16,
+  "TEST": 64
+ },
+ "selected": {
+  "adam": "e6",
+  "direct": "e6"
+ },
+ "decisions": {
+  "adam_0.25": {
+   "calls": false,
+   "mean": false,
+   "risk": true
+  },
+  "adam_0.5": {
+   "calls": false,
+   "mean": true,
+   "risk": true
+  },
+  "adam_1.0": {
+   "calls": false,
+   "mean": false,
+   "risk": true
+  },
+  "direct_0.25": {
+   "calls": false,
+   "mean": false,
+   "risk": true
+  },
+  "direct_0.5": {
+   "calls": false,
+   "mean": false,
+   "risk": true
+  },
+  "direct_1.0": {
+   "calls": false,
+   "mean": false,
+   "risk": true
+  }
+ },
+ "law": {
+  "independent": {
+   "contrast": {
+    "adam_raw minus e6": {
+     "point": -0.011010007339230798,
+     "pointwise_percentile95": [
+      -0.04666195313917533,
+      0.025606506438900816
+     ]
+    },
+    "direct_raw minus adam_raw": {
+     "point": -0.02607556140695172,
+     "pointwise_percentile95": [
+      -0.05868371543754395,
+      0.004564187560576155
+     ]
+    },
+    "direct_raw minus e6": {
+     "point": -0.03708556874618252,
+     "pointwise_percentile95": [
+      -0.08502071999672128,
+      0.010521223871753681
+     ]
+    },
+    "selected_direct minus selected_adam": {
+     "point": 0.0,
+     "pointwise_percentile95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "J": {
+    "adam_raw": -0.26808333885336577,
+    "belief_only": -0.2748742217883109,
+    "direct49_raw": -0.30368628023710675,
+    "direct_raw": -0.2941589002603175,
+    "e6": -0.25707333151413486,
+    "selected_adam": -0.25707333151413486,
+    "selected_direct": -0.25707333151413486,
+    "zero159": -0.282726669044249
+   }
+  },
+  "learned": {
+   "contrast": {
+    "adam_raw minus e6": {
+     "point": 0.0075762365269804455,
+     "pointwise_percentile95": [
+      -0.02887665400561137,
+      0.04631268166587048
+     ]
+    },
+    "direct_raw minus adam_raw": {
+     "point": -0.0275103103352069,
+     "pointwise_percentile95": [
+      -0.055555879262435694,
+      -0.0014772523663762983
+     ]
+    },
+    "direct_raw minus e6": {
+     "point": -0.019934073808226455,
+     "pointwise_percentile95": [
+      -0.06581392180363456,
+      0.030080969731345084
+     ]
+    },
+    "selected_direct minus selected_adam": {
+     "point": 0.0,
+     "pointwise_percentile95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "J": {
+    "adam_raw": -0.1535421103905911,
+    "belief_only": -0.13557778679205335,
+    "direct49_raw": -0.1785160757013069,
+    "direct_raw": -0.181052420725798,
+    "e6": -0.1611183469175716,
+    "selected_adam": -0.1611183469175716,
+    "selected_direct": -0.1611183469175716,
+    "zero159": -0.1550616010454093
+   }
+  }
+ },
+ "solver_ratio": 40.770243218954576,
+ "seconds_saved": 0.1259385599999998,
+ "fraction_of_all_phases": 0.003857632691319099
+}
