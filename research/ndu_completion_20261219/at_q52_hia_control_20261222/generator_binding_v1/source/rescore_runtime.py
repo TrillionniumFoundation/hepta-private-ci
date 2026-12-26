@@ -293,3 +293,28 @@ class Epoch:
             last = self._maps()
             row["maps_after"] = last
             need(last["files"] == maps["files"] and last["kernel_executable"] == maps["kernel_executable"]
+                 and self._modules() == modules, "loaded_set_stable_during_snapshot")
+            need(all(not r["cleanup_errors"] for r in self.obs["readers"]) and not self.obs["cleanup_errors"],
+                 "current_epoch_reader_cleanup")
+            actual = self.obs["actual_IO_reservations"]
+            need(actual == dict(
+                bytes=sum(r["reserved_bytes"] for r in self.obs["readers"]) + self.obs["maps_reads"] * (MAP_CAP + 1),
+                calls=sum(r["read_calls"] for r in self.obs["readers"]) + self.obs["maps_reads"],
+                opens=sum(r["opens"] for r in self.obs["readers"]) + self.obs["maps_reads"]),
+                "actual_per_request_global_account_join")
+            need(sum(r["reserved_bytes"] for r in self.obs["readers"])
+                 + self.obs["maps_reads"] * (MAP_CAP + 1) <= self.obs["reserved_bytes"],
+                 "actual_reader_requests_within_reserved_bound")
+            if phase == "before":
+                self._after_budget(row)
+            if phase == "after":
+                first = self.obs["snapshots"]["before"]
+                need(first["complete"] and modules == first["modules"]
+                     and maps["files"] == first["maps"]["files"]
+                     and maps["kernel_executable"] == first["maps"]["kernel_executable"]
+                     and row["files"] == first["files"], "same_complete_loaded_epoch_before_after")
+            row["complete"] = True
+            return row
+        except BaseException as error:
+            row["error"] = dict(type=type(error).__name__, message=str(error)[:2000])
+            raise
