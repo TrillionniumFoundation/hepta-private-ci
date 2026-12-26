@@ -1,0 +1,77 @@
+fn batch(frame:readbuf,result:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(frame:readbuf,result:mutbuf)
+  n:usize = buffer.len(frame)
+  z:usize = buffer.len(result)
+  width:usize = const() {"value":16}
+  column:usize = const() {"value":64}
+  top:usize = const() {"value":6306}
+  zero:usize = const() {"value":0}
+  count:usize = int.div.checked(n,width)
+  bytes:usize = int.mul.wrap(count,column)
+  rem:usize = int.rem.checked(n,width)
+  fits:bool = compare.lt(count,top)
+  rows_ok:bool = compare.eq(rem,zero)
+  cols_ok:bool = compare.eq(z,bytes)
+  shapes:bool = bool.and(rows_ok,cols_ok)
+  valid:bool = bool.and(fits,shapes)
+  branch valid check_next(frame,result,zero,n) bad()
+block check_next(src:readbuf,dst:mutbuf,k:usize,stop:usize)
+  done:bool = compare.eq(k,stop)
+  start:usize = const() {"value":0}
+  branch done write_next(src,dst,start,start,stop) masks(src,dst,k,stop)
+block masks(x:readbuf,y:mutbuf,off:usize,limit:usize)
+  half:usize = const() {"value":8}
+  second:usize = int.add.wrap(off,half)
+  advance:usize = int.add.wrap(second,half)
+  a:u64 = buffer.load.u64.le(x,off)
+  b:u64 = buffer.load.u64.le(x,second)
+  together:u64 = bit.or(a,b)
+  common:u64 = bit.and(a,b)
+  none:u64 = const() {"value":0}
+  cap:u64 = const() {"value":256}
+  nonempty:bool = compare.ne(a,none)
+  disjoint:bool = compare.eq(common,none)
+  small:bool = compare.lt(together,cap)
+  both:bool = bool.and(nonempty,disjoint)
+  proper:bool = bool.and(both,small)
+  branch proper check_next(x,y,advance,limit) invalid()
+block write_next(read:readbuf,write:mutbuf,from:usize,to:usize,until:usize)
+  complete:bool = compare.eq(from,until)
+  branch complete finish() divide(read,write,from,to,until)
+block divide(incoming:readbuf,out:mutbuf,idx:usize,where:usize,end_at:usize)
+  delta:usize = const() {"value":8}
+  next_half:usize = int.add.wrap(idx,delta)
+  next_pair:usize = int.add.wrap(next_half,delta)
+  good:u64 = buffer.load.u64.le(incoming,idx)
+  blocking:u64 = buffer.load.u64.le(incoming,next_half)
+  combined:u64 = bit.or(good,blocking)
+  positive:u64 = call(combined) {"function":"reciprocal"}
+  cost:u64 = call(blocking) {"function":"reciprocal"}
+  negative:u64 = int.sub.wrap(positive,cost)
+  low:u64 = const() {"value":1}
+  jump player(incoming,out,next_pair,where,end_at,good,blocking,positive,negative,low)
+block player(rx:readbuf,tx:mutbuf,next:usize,offset:usize,upto:usize,yes:u64,no:u64,plus:u64,minus:u64,flag:u64)
+  pos:u64 = bit.and(yes,flag)
+  neg:u64 = bit.and(no,flag)
+  nil:u64 = const() {"value":0}
+  is_pos:bool = compare.ne(pos,nil)
+  is_neg:bool = compare.ne(neg,nil)
+  other:u64 = select(is_neg,minus,nil)
+  value:u64 = select(is_pos,plus,other)
+  _ = buffer.store.u64.le(tx,offset,value)
+  step:usize = const() {"value":8}
+  next_pos:usize = int.add.wrap(offset,step)
+  dbl:u64 = int.add.wrap(flag,flag)
+  last:u64 = const() {"value":128}
+  ended:bool = compare.eq(flag,last)
+  branch ended write_next(rx,tx,next,next_pos,upto) player(rx,tx,next,next_pos,upto,yes,no,plus,minus,dbl)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  failure:u32 = const() {"value":100}
+  ret(failure)
+block invalid()
+  wrong:u32 = const() {"value":101}
+  ret(wrong)
+end
