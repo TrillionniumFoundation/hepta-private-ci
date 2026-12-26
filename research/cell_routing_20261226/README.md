@@ -1,5 +1,9 @@
 # 从智能体示范到可验证的 Cell 学习
 
+**[在线主动纠正](TICKET_ONLINE.md)在结构化工单上每条串行流只问两个额外动作，修复了三种初始化的未见组合。** [对齐训练](TICKET_MATCH.md)表明全体示范分数不变仍能反转 256 个独立任务。[两机 HIA](HIA_INTERVAL.md)复现动作与撤回，但本版未取得速度优势。[链侧价值复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5ffdca2d48d989f57a1f8ad65f85c47484817903/qualification/cell-routing-20261226/ONLINE_VALUE.md)显示单人退出计价会漏算所有重复贡献。
+
+[独立执行与有限状态保证](TICKET.md)依赖已解析目标、固定候选绑定与内存模拟器。无真实用户采集、通用模型升级或线上付款。[补充审计](CANDIDATES.md)覆盖 22 个候选及 #8809 的容量边界。
+
 **[四端记忆接入](MEMORY_LINK.md)证明可精确合并 32 个统计块。** 在两个公开模拟领域，增加一条连接会使至少一个测试来源退步的比例分别为 800 / 1,024 与 848 / 1,024。不能据此给所有新增连接发奖。
 
 - [两仓审计](AUDIT.md)和[最新快照](PROGRESS.md)区分主线、集成候选、相邻实验及本分支证据。生产接收、外部运营者见证和实际有用工作结算均未闭合。
