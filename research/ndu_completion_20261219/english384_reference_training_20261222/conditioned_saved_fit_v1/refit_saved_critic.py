@@ -138,3 +138,59 @@ def run_saved_fit(np, original_pins, read_original, persist, tick, state, *, fin
              and bundle["immutable_during_calibration_and_test"] is True
              and bundle["teacher_P0"] == original_receipt("FIT_TEACHER_P0.json")
              and bundle["teacher_learned_P"] == original_receipt("FIT_TEACHER_LEARNED_P.json"),
+             "original trained-bundle provenance")
+        for name in ("PREFERENCE_Q32.json", "TASK_HEAD_left.json", "TASK_HEAD_right.json",
+                     "TRAIN_CRITIC.json", "CRITIC_Q24.json"):
+            need(bundle["artifacts"][name] == original_receipt(name), "original artifact join:" + name)
+        need(records["TRAIN_CRITIC.json"]["complete"] is True
+             and records["TRAIN_CRITIC.json"]["completed_updates"] == 200,
+             "old negative fit retained as completed original evidence")
+        need(bundle["provenance"]["dataset_manifest_sha256"] == original_pins["DATA_MANIFEST.json"]["sha256"],
+             "unchanged original dataset manifest")
+        need(current_admission["source_freeze"]["sha256"] != bundle["provenance"]["training_source_sha256"],
+             "new fitting source is not the old training-source identity")
+        provenance = dict(bundle["provenance"])
+        provenance.update(training_source_sha256=current_admission["source_freeze"]["sha256"],
+                          numeric_epoch_sha256=current_admission["runtime_epoch_before"]["sha256"])
+        bindings = {"provenance": provenance, "head_identity": dict(bundle["identity"])}
+        state["original_task_heads"] = {name: original_receipt(name) for name in (
+                                      "TASK_HEAD_left.json", "TASK_HEAD_right.json")}
+        state["original_preference"] = original_receipt("PREFERENCE_Q32.json")
+        state["old_negative_fit"] = {name: original_receipt(name) for name in (
+                                    "TRAIN_CRITIC.json", "CRITIC_Q24.json")}
+        state["trained_artifacts"]["PREFERENCE_Q32.json"] = original_receipt("PREFERENCE_Q32.json")
+        state["teacher_learned_P_pin"] = original_receipt("FIT_TEACHER_LEARNED_P.json")
+        state["target_rounding"] = teacher_rounding_certificate(targets)
+        state["critic_fit_attempts"] = 1
+        model = critic_fit(np, rows, cache, teacher, states, bindings, save, state, tick,
+                           fit_kernel=fit_matrix)
+        state["critic_fit_returns"] = 1
+        trace = state["fits"]["critic"]
+        columns = [[struct.unpack("<d", bytes.fromhex(w))[0] for w in column]
+                   for column in trace["weights_f64_le_columns"]]
+        weights = [list(row) for row in zip(*columns)]
+        bias = [struct.unpack("<d", bytes.fromhex(w))[0] for w in trace["bias_f64_le"]]
+        certificate = quantization_certificate(weights, bias, model)
+        state["quantization_certificate"] = save("CRITIC_QUANTIZATION_CERTIFICATE.json", certificate)
+        state["target_rounding_certificate"] = save("TEACHER_F64_ROUNDING.json", state["target_rounding"])
+        state["original_encoder_calls_replayed"] = False
+        state["conditional_source_admission_complete"] = True
+    except BaseException as exc:
+        primary = exc
+        state["first_error"] = {"type": type(exc).__name__, "message": str(exc)[:2000]}
+    finally:
+        for name in tuple(state["source_reads_before"]):
+            try:
+                read(name, after=True)
+            except BaseException as exc:
+                state["cleanup_errors"].append({"name": name, "type": type(exc).__name__,
+                                                "message": str(exc)[:2000]})
+                if primary is None:
+                    primary = exc
+                    state["first_error"] = {"type": type(exc).__name__, "message": str(exc)[:2000]}
+    if primary is not None:
+        raise primary
+    need(state["source_reads_before"] == state["source_reads_after"]
+         and set(state["source_reads_before"]) == set(NAMES), "complete selected-input before/after")
+    state["complete"] = True
+    return model
