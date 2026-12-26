@@ -10,7 +10,8 @@ from ..student_teacher_rollin import replay as prev
 
 np,t,check,HERE=live.np,live.t,live.check,live.HERE
 TAGS=(0,75,90)
-FILES=("PLAN.md","__init__.py","stream.cc","bridge.py","test_bridge.py","replay.py","test_replay.py",
+FILES=("PLAN.md","__init__.py","stream.cc","bridge.py","test_bridge.py","replay.py","test_replay.py","rranks.json",
+       "../student_teacher_decide/evaluate.py","../student_teacher_alphabet/transport.py",
        "../student_teacher_rollin/results.json","../student_teacher_rollin/runtime.json",
        "../student_teacher_rollin/receiver.cc","../student_teacher_rollin/device.py",
        "../student_teacher_rollin/replay.py","../student_teacher_recovery/device.py")
@@ -90,13 +91,34 @@ def timed(model,period,count,ranks,own,paths):
     return metrics
 
 
+def visible(raw):
+    # The original role generator also pinned g++ 14. Verify the exact source,
+    # flags, simulator counts, all tags and ranks when switching compilers.
+    group=prev.reference.r.group
+    wire=group.wire
+    choices,_,reference,_,seed=wire.sources()
+    data,network=group.old.f.consume(raw,choices)
+    check(choices[-1]==(1,2,6))
+    projection,*_=wire.f.r.sources()
+    with group.g.library() as (draw,cc):
+        check(all(cc[k]==projection["compiler"][k] for k in ("source","flags")))
+        counts=wire.observations(draw,group.g.tables(projection),seed,reference)
+    check(sha256(counts.tobytes()).hexdigest()==network["counts"])
+    tags=wire.f.letters(counts,choices[-1])
+    check(sha256(tags.tobytes()).hexdigest()==network["measured"]["4"]["tags"])
+    peers=np.ascontiguousarray(data[:,:,2])
+    check(np.array_equal(peers,group.old.l.indices(tags,4)))
+    check(cc==json.loads((HERE/"rranks.json").read_bytes())["compiler"] or cc==projection["compiler"])
+    return peers,tags,cc
+
+
 def run(packet,raw):
     mark=t.start()
     files=identity()
     prior=live.old.read("../student_teacher_rollin/results")
     check(prior["files"]==prev.identity() and sha256(raw).hexdigest()==prev.old.ARCHIVE)
     first=prev.reference.r.prior.archive.t.a.TRAIN
-    ranks,own,_,_=prev.reference.r.group.visible(raw)
+    ranks,own,generator=visible(raw)
     ranks,own=ranks[first:].astype(np.uint16),own[first:].astype(np.uint8)
     check(ranks.shape==own.shape==(6656,48))
     n=len(ranks)//64
@@ -116,7 +138,7 @@ def run(packet,raw):
         usage={count:{tag:space(model,tag,count,meta) for tag in TAGS} for count in (1,n)}
     check(files==identity())
     clock["total"]=t.elapsed(mark)
-    return dict(files=files,archive=prev.old.ARCHIVE,periods=n,endpoint_slots=48*len(own),
+    return dict(files=files,archive=prev.old.ARCHIVE,generator=generator,periods=n,endpoint_slots=48*len(own),
                 single=single,interrupt=fail,compiler=meta,policies=policies,tests=tests,native_bytes=usage),clock
 
 
