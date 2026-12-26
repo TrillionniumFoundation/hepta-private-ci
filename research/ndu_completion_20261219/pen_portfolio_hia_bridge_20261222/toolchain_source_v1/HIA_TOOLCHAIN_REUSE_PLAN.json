@@ -1,0 +1,138 @@
+{
+  "schema": "hepta.pen-portfolio.hia.toolchain-reuse-plan.v1",
+  "status": "source_only_no_tool_dispatch",
+  "fixed_new_source": {
+    "core_index": "e450623839aad312c8081336eac345b494e47fe3",
+    "qualification_index": "efbd7eca8777c6e5f56b6e03155ec7b94a0fc844",
+    "assembly": {
+      "name": "pen_portfolio_select.hiaasm",
+      "blob_sha": "070a00ea4c37ce2c7ae642e5db5dd624e45f3999",
+      "bytes": 2198,
+      "sha256": "a2b887739f906d21b32bb66533514dad48a99ccdbe93b35ab07b7250e68df9a2",
+      "lines": 52
+    },
+    "authored_core": {
+      "name": "authored_core.json",
+      "blob_sha": "b3b03db7ef66035cdee0ab911fd27262b0674bac",
+      "bytes": 5055,
+      "sha256": "1737e5605c623a708a278917abfca40f7aaf4e1807e1265b236b23e6a596996f",
+      "lines": 1
+    },
+    "workload": {
+      "blob_sha": "eaf77f09794df695d90fea1addcfe73bc8c4cbd7",
+      "bytes": 8307,
+      "sha256": "d86f9a7dae66456c9bd3a1439ada02f66055dac75452f67ad4a5e53b70b00d2a"
+    },
+    "objective": {
+      "blob_sha": "cd144e8516357a8b302e090d1b7c9e652b2d5b68",
+      "bytes": 244,
+      "sha256": "4cbede83c4ca67e1c71b3683f9163d70f69c969dcd4c70a71a51a619b6ccc40f"
+    },
+    "cost_policy": {
+      "blob_sha": "c123ab4db60c347fbbecb7bb6258eaac07a124a2",
+      "bytes": 188,
+      "sha256": "4d4163dce701abe840ffbddafe5926809f71476a9276b55f9c0d80e432a1f93f"
+    }
+  },
+  "old_actual_evidence": {
+    "index": "e45d7608e8a704033b86c338c0664d9d3d67312a",
+    "EXECUTION_PLAN": {
+      "blob_sha": "f5484bebca96d33f5f8c9632ba2025ec0b40b629",
+      "bytes": 7558,
+      "sha256": "23a1f5c4cd9825b46f5ce2fd86632d69b0fa4d1b419b9dbc3d26eecea7f58135"
+    },
+    "ACTUAL_DISCOVERY": {
+      "blob_sha": "07a2883e91fbf50e9fc77afe6b4a07b3f332c205",
+      "bytes": 9038,
+      "sha256": "8489697db1be51b81ae7ace652f0e2045a1351d6ffecf7c00b4d459280fe1eaa"
+    },
+    "MUTATION_HISTORY": {
+      "blob_sha": "6580e189cdc721c49d96f15fe8a0e6cf8aa07db2",
+      "bytes": 27443,
+      "sha256": "5a99d1a651443d2846f0d7e848e252acf3cfe4c0af1436f56805f78521e9545d"
+    },
+    "CONTEXT_MANIFEST": {
+      "blob_sha": "b859605b5735732bbea2df838c48ea93f592acdb",
+      "bytes": 1835,
+      "sha256": "5ca43654be5c539cb1eca4cb5cc9b0cf8d568d54d16691d16eb716b7df559a06"
+    },
+    "read_scope": "All four full original bytes were read and SHA checked. These are old accepted interface evidence, not new installed-state observations."
+  },
+  "fixed_expected_installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "fixed_expected_profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "discovery": {
+    "Root_first": "Use original h_hia_describe compact manifest and bounded h_hia_read of returned definitions. Match complete installed catalog/backend/worker and compiler/target/lowering/validation profile pins to this old accepted contract; only exact-match reuse is proposed.",
+    "language_scope": "Old accepted manifest advertised v8 language catalog while the accepted scalar source/Core used hepta.hia.program.v6. Preserve the actual admitted schema semantics, not a name-only inference or an automatic v6-to-v8 rewrite.",
+    "no_permissions_from_digest": true,
+    "max_pages": 256,
+    "max_page_bytes": 65536,
+    "max_total_retained_and_read_bytes": 16777216,
+    "no_live_discovery_by_author": true
+  },
+  "semantic_admission": {
+    "baseline": "The new authored five-argument Core is baseline. Candidate imports the new assembly exactly once. Compare complete canonical fields/SSA/exports before claims.",
+    "Core_equivalence_scope": "Reflexive canonical identity under actual importer; no equivalence to old at_q52 or continuous NDU.",
+    "native": "Original direct canonical lowering, same supported backend, one shared-object emit; no LLVM/external assembler fallback or new optimization search.",
+    "proof": "Require newly returned Core admission/equivalence and independent safe-core supplied-final-ELF encoding/refinement under the exact actual checker/profile/assumptions. Caller-contract non-vacuity SAT and required memory/ABI/termination/refinement queries UNSAT; any unsupported, unknown, refuted, incomplete or subject mismatch blocks.",
+    "ABI": "SysV AMD64 five u64 arguments and one u64 return; export pen_portfolio_select_v1, no borrowed pointers, no stack ownership transfer, no foreign calls.",
+    "new_dimensions": {
+      "functions": 1,
+      "blocks": 1,
+      "operations": 46,
+      "parameters": 5
+    },
+    "old_quantity_limits": {
+      "functions": 1,
+      "blocks": 16,
+      "operations": 64,
+      "parameters": 6,
+      "core_paths": 1024,
+      "machine_paths": 4096,
+      "steps": 65536,
+      "stack_bytes": 16384,
+      "text_bytes": 65536
+    },
+    "note": "Quantity fit is a source observation; new tool admission and machine verification are not prefilled."
+  },
+  "workload": {
+    "cases": 70,
+    "role": "Required immutable context input and the same scalar inventory as future Rust case1; it is not executed by this build-only request sequence.",
+    "profiles": 4,
+    "masks_each": 16,
+    "invalid_cases": 6,
+    "expected_generation": "Fixed explicit expected tables in the source artifact, not a call of candidate code.",
+    "u64_max": "WORKLOAD70 contains the exact unquoted decimal 18446744073709551615. Preserve its raw UTF-8 bytes through retain; do not JSON.parse/Number/reserialize it in V8.",
+    "warmup": 0,

@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_pen_portfolio_control_v1
+exports(pen_portfolio_select_v1)
+fn pen_portfolio_select_v1(q0:u64,q1:u64,q2:u64,q3:u64,legal:u64) -> (u64) effects() entry(entry)
+block entry(q0:u64,q1:u64,q2:u64,q3:u64,legal:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  fifteen:u64 = const() {"value":15}
+  max_score:u64 = const() {"value":2674012278751232}
+  range0:bool = compare.le(q0,max_score)
+  range1:bool = compare.le(q1,max_score)
+  range2:bool = compare.le(q2,max_score)
+  range3:bool = compare.le(q3,max_score)
+  range_mask:bool = compare.le(legal,fifteen)
+  range01:bool = bool.and(range0,range1)
+  range23:bool = bool.and(range2,range3)
+  range_scores:bool = bool.and(range01,range23)
+  valid:bool = bool.and(range_scores,range_mask)
+  bit0:u64 = bit.and(legal,one)
+  legal0:bool = compare.ne(bit0,zero)
+  best_value0:u64 = select(legal0,q0,zero)
+  best_code0:u64 = select(legal0,one,zero)
+  bit1:u64 = bit.and(legal,two)
+  legal1:bool = compare.ne(bit1,zero)
+  empty1:bool = compare.eq(best_code0,zero)
+  higher1:bool = compare.gt(q1,best_value0)
+  preferred1:bool = bool.or(empty1,higher1)
+  replace1:bool = bool.and(legal1,preferred1)
+  best_value1:u64 = select(replace1,q1,best_value0)
+  best_code1:u64 = select(replace1,two,best_code0)
+  bit2:u64 = bit.and(legal,four)
+  legal2:bool = compare.ne(bit2,zero)
+  empty2:bool = compare.eq(best_code1,zero)
+  higher2:bool = compare.gt(q2,best_value1)
+  preferred2:bool = bool.or(empty2,higher2)
+  replace2:bool = bool.and(legal2,preferred2)
+  best_value2:u64 = select(replace2,q2,best_value1)
+  best_code2:u64 = select(replace2,three,best_code1)
+  bit3:u64 = bit.and(legal,eight)
+  legal3:bool = compare.ne(bit3,zero)
+  empty3:bool = compare.eq(best_code2,zero)
+  higher3:bool = compare.gt(q3,best_value2)
+  preferred3:bool = bool.or(empty3,higher3)
+  replace3:bool = bool.and(legal3,preferred3)
+  best_value3:u64 = select(replace3,q3,best_value2)
+  best_code3:u64 = select(replace3,four,best_code2)
+  answer:u64 = select(valid,best_code3,zero)
+  ret(answer)
+end
