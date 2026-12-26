@@ -8,6 +8,8 @@ This index maps tracked script entries to their recorded workflow, just/make or 
 | `scripts/build_codex_package.py` | `active` | just/make, indirect | `justfile`, `scripts/codex_package/README.md` |
 | `scripts/check-module-bazel-lock.sh` | `active` | CI, just/make | `.github/workflows/bazel.yml`, `.github/workflows/hepta-diagnostic-source-export.yml`, `justfile` |
 | `scripts/check_blob_size.py` | `active` | CI | `.github/workflows/blob-size-policy.yml` |
+| `scripts/check_artifact_budget.py` | `active` | CI | `.github/workflows/blob-size-policy.yml` |
+| `scripts/test_artifact_budget.py` | `active` | CI | `.github/workflows/blob-size-policy.yml` |
 | `scripts/check_hepta_rustsec_advisories.py` | `active` | CI | `.github/workflows/cargo-deny.yml` |
 | `scripts/codex_package/README.md` | `candidate-archive` | manual/indirect | — |
 | `scripts/codex_package/__init__.py` | `candidate-archive` | manual/indirect | — |
