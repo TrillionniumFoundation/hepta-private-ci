@@ -106,3 +106,87 @@ mu^(i)_j = 511/(512n) + 1{i=j}/512。candidate 与 baseline 必须用同一个 m
              + n(1{k_new_r=k}-1{k_base_r=k})]/(512n).
 
 若 c>=0，用 c*lo,c*hi；若 c<0，用 c*hi,c*lo。求和给该同 mu 的差区间 [L_r,U_r]。
+同一 atom 的正负质量必须先抵销；baseline 自差严格 [0,0]，不是两个区间独立相减。
+认证 joint 严格改善要求 max_r U_r<0。若 max_r L_r>=0，已排除全顶点严格改善；
+其它情况标 interval_unresolved，不能当通过。
+最终 quality = strict joint moment gain AND two weak error nonincrease。
+
+因为 baseline/candidate moment 均在 (0,1]，当 max U=-delta<0，
+所有这些 mu 下 CE_new-CE_base >= delta/5；这是 -log(1-x)>=x 和 M_base<=1 的直接结果。
+uniform ratio 的界只作附加诊断，不替代逐 mu gate。
+任意相等原子、常量零差都不构成严格 gain。
+这些是终端 eta=5 entropic root moment；不是一般递归 NDU、停止算子或时间一致 ambiguity。
+
+## 5. 数据流冻结及失败语义
+
+1. 原包与本包 source、实际 input pins 先固定。run_saved_backoff 第一项动作是通过原 writer
+   create-only 冻结 FAMILY 的完整字节并全读回；在此之前绝不调用 read_saved。
+2. 37 个固定输入包括 data 5、原 science 30、实际 reconciliation RESULT/MF 2。
+   元数据准入明确接受“只读 support 已成功 + 原科学 H1/QUALITYfalse”的组合；
+   不是把旧 failure 换成 completed=true。
+   读取的是原12,285,399B teacher stdout/6,307,381B test stdout 的原 shards 与 footer，
+   不 JSON 重写替代其 stream identity。
+3. 全部 teacher1280 行以原 Teacher 校验，包含原 fit512 和 cal128 的已付费 stop4/6/8。
+   本包不重新 fit。128 个 calibration scores 用原顺序 F64 计算逐字匹配原 FIT。
+4. 仅在 cal128 上枚举16目录，按原三门认证。选择有通过者中
+   (worst moment delta upper, uniform candidate moment upper, rule_id) 字典序最小者。
+   再通过原 writer 冻结选择和整个 calibration 结果的 pin。
+5. 无通过者：记录 baseline15 fallback、strict improvement=false，八份 test shards 一份不读；
+   不自动扩大阈值目录、不执行 actor 更新。
+6. 有通过者：仅此已冻结规则进入 exposed-test256。原 Test 用旧 critic 重新检查
+   256 个原 reference score words，并逐字联结原 classes/operations/QUALITY；
+   新规则只从原三 fixed-menu 结果选列。最后按同样 gate 诊断，失败原样保存。
+7. 每次读取/冻结最多尝试一次；第一异常保存在 work 的 phase/type/message 和完整 partial prefix。
+   没有重试模型、换 key、修改旧文件的代码。最终 Reader/Epoch/输出完整收尾仍由原 caller 负责。
+
+历史 cal128 与 test256 已暴露。新 FAMILY 在本消费者任何读取前冻结，只保证这次程序的
+选择顺序；不能让旧暴露历史消失，不能称本次 retrospective proposal 为从未看过 test 的预注册。
+元数据准入会读取原 QUALITY 和全 LABELS 的固定字节；选择函数只拿 cal 行。
+test shards 的延迟读取不是统计独立性证明。要得独立质量结论仍需另立未受选择影响的数据。
+
+## 6. 有限样本界的准确适用范围
+
+以下是可使用的条件定理，不是当前数据的置信结论。
+假定一个 K 个完整政策的目录（含所有 decoder/critic/阈值及比较 baseline）在 calibration
+独立 iid 样本前已固定；每个 paired metric difference d in [-1,1]。
+Hoeffding 单侧界加 union bound 给概率至少 1-delta 同时对 K*J 个政策/指标：
+
+    E d <= sample_mean(d) + sqrt(2 log(K*J/delta)/n).
+
+因此在该事件上，用 calibration 任意选择目录项仍可使用同一个上界。
+在该目录上作常数 convex mixture，也可线性组合这些同时上界。
+若 baseline 从同一 calibration 的三候选选择，必须把所有可能 baseline/规则组合纳入
+统一目录，例如最多3*16，而不能只对事后选中的 baseline 套16项界。
+若同一 calibration 同时训练这些规则/权重，前提不成立，须独立数据或另行分析。
+
+这只控制 iid 平均风险。对总体污染半径 epsilon 的鲁棒分布，
+sample max 不是未知总体 essential supremum 的上界。仅凭 [-1,1]，可用更保守的
+
+    (1-epsilon)*(sample_mean+t) + epsilon*1
+
+控制总体 worst-case difference；不能把本包有限经验 support 直接称总体鲁棒保证。
+两个 metric 的 paired observations 使用同一 context；不拆成独立边际准确率相乘。
+当前曾暴露的数据/模型历史不能满足上述 fresh-selection 假设，故输出
+independent_generalization_passed=null。不给伪造的置信水平或总体增益数。
+
+## 7. 比 policy-only 更根本的下一缺口：stop-conditioned readout
+
+已完整读原 point 源 b421c3b84f95dacabecfe573ca8bff83eb82b56d，
+其 emit/emit_inner 明确构造48维 phi_k=(sum_k/8,last_k)，支付24除法和480 FMA，
+随后关闭 session。k<8 的 readout 是显式新 prefix profile；不是原8点训练准确率保证。
+因此6/6 的错误230/232和完整端8点的59/41构成一个实际可测的停止时刻 readout 缺口。
+这些计数不证明唯一因果；不能先把 sum/8 改成 sum/k 再称原模型无变化。
+
+若本16目录仍无可认证方向，下一阶段应先固定独立的新 decoder 训练方案，而非让
+controller 在差的6点输出间做无限搜索。最小来源是 teacher 中 stop4/6/8 的已存
+sum/last F32 words，以及仅 fit512 pairs 对应的1024真实 digit labels。
+可预先固定三个 stop-conditioned 48->10 线性 readout（含 intercept），
+只在fit上训练并一次冻结，cal仅控制/接受。原动力学核、原模型字节和原输出保留。
+新权重不能装进旧模型而沿用旧SHA；新的 paid decoder 算法、F32/F64转换、tie、
+target/regularization、运算/加载预算、Rust数值与输出一致性须独立冻结。
+
+本包不执行此训练，不写新 head、不假设新收益。原 teacher 的 state 已在 Emit 后关闭；
+从 saved state 算新 decoder 仅是离线候选，不能免费恢复可续行的 session。
+新 decode 将改变菜单完整输出和 joint targets，随后必须重建/训练其 critic，
+再检查相对于原 baseline 和新固定菜单的逐输出约束及所有真实费用。
+沿原 Owner 和 paid-output 接口即可推进，不需另造调度框架。
