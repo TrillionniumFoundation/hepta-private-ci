@@ -380,9 +380,10 @@ impl DurableInferenceControl {
         // Capture, turn material and native candidates bind earlier native
         // journal cuts. A native-only checkpoint cannot preserve those cuts.
         // Refuse before opening or creating any maintenance artifact.
+        // Canonical feature records bind ordinary request owners, not native
+        // cuts. Their exact rows and pending receipt budget remain below.
         if !self.capture.records.is_empty()
             || !self.material.records.is_empty()
-            || !self.neuron.records.is_empty()
             || !self.neuron_dispatch.records.is_empty()
             || !self.features.records.is_empty()
             || !self.native_candidate.records.is_empty()
