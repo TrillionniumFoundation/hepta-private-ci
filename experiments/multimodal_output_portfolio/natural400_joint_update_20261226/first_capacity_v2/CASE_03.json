@@ -1,0 +1,39 @@
+{
+  "case": "resource_limits_and_maximum_index_layout",
+  "observed": {
+    "above_max_error": {
+      "message": "Declared raw cap must be between one byte and 5 GiB",
+      "type": "ValueError"
+    },
+    "archive_caps": [
+      6442450944,
+      12884901888
+    ],
+    "child_limits": {
+      "RLIMIT_AS": [
+        3221225472,
+        3221225472
+      ],
+      "RLIMIT_CORE": [
+        0,
+        0
+      ],
+      "RLIMIT_CPU": [
+        1470,
+        1500
+      ],
+      "RLIMIT_FSIZE": [
+        6442450944,
+        6442450944
+      ]
+    },
+    "fixed_index_bound": 5468415,
+    "free": 34359738368,
+    "max_log": 5502926848,
+    "pack_cap": 67108863,
+    "raw_cap": 5368709120,
+    "rejected_path_created": false,
+    "tail_reserve": 67108864
+  },
+  "passed": true
+}
