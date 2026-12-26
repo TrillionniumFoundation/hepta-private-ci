@@ -15,11 +15,14 @@ use codex_uds::UnixListener;
 use codex_uds::UnixStream;
 #[cfg(not(windows))]
 use codex_uds::UnixStream as ControlStream;
+#[cfg(not(windows))]
 use tokio::io::AsyncWriteExt;
 use tokio::sync::Semaphore;
+#[cfg(not(windows))]
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
+#[cfg(not(windows))]
 use crate::AGENTD_CONTROL_OVERLOAD_FRAME;
 use crate::AGENTD_CONTROL_SCHEMA_VERSION;
 use crate::AgentdError;
@@ -44,6 +47,7 @@ pub(crate) use diagnostics::record_phase;
 
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
+#[cfg(not(windows))]
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 
 /// Static host composition keeps finite Organ dispatch out of the full router.
@@ -262,15 +266,19 @@ impl AgentdControlServer {
                 continue;
             }
             let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
-                let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
-                    #[cfg(windows)]
-                    let mut stream = stream.authenticate().await?;
-                    #[cfg(not(windows))]
-                    let mut stream = stream;
-                    stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
-                    stream.shutdown().await
-                })
-                .await;
+                // A pending Windows stream has no application I/O capability.
+                // Without an admission permit, do not complete its handshake.
+                #[cfg(windows)]
+                drop(stream);
+                #[cfg(not(windows))]
+                {
+                    let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
+                        let mut stream = stream;
+                        stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
+                        stream.shutdown().await
+                    })
+                    .await;
+                }
                 continue;
             };
             let state = Arc::clone(&self.state);
