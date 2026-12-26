@@ -1,0 +1,248 @@
+--- a/a/pack_saved_pen.py
++++ b/b/transport_saved_english384.py
+@@ -1,305 +1,712 @@
+-"""One fixed read-only PEN output reconciliation/packing job; no process/model API."""
+-from pathlib import Path
+-from hashlib import sha256
+-import importlib
++"""Read-only saved English384 outputs -> bounded create-only streaming tar/gzip.
++No application import, model, fit, subprocess, deletion or science rerun.
++Original H closure, application quality and transport success remain distinct.
++"""
+ import gzip
+-import io
++import hashlib
+ import json
+ import os
+ import stat
+ import sys
+ import tarfile
+ import time
++import zlib
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1")
+-SOURCE = ROOT / "receipt_reconciliation_source_v1"
+-INPUT = ROOT / "science_numpy_v1"
+-OUTPUT = ROOT / "receipt_reconciliation_v1"
+-AUTH = ROOT / "AUTH_receipt_reconciliation_v1.json"
+-PYTHON = Path("/usr/bin/python3.14")
+-PYTHON_PIN = dict(bytes=7477160, sha256="52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41")
+-BIO_PIN = dict(bytes=9535, sha256="f7ff52c473a76eec30cf4257b710239d45bb812e130544c3ecc0606e4583e757")
+-LIMITS = dict(H_seconds=120, work_seconds=90, final_seconds=110,
+-              memory_bytes=536870912, cpu_percent=100,
+-              read_bytes=100663296, read_calls=256, read_opens=128,
+-              write_bytes=33554432, write_calls=4,
+-              archive_bytes=25165824, result_bytes=1048576, manifest_bytes=65536)
++ROOT = "/dev/shm/ndu-english384-reference-282018167c22-v2"
++LEAF = "ndu-english384-reference-282018167c22-v2"
++INPUT = ROOT + "/run_v1"
++OUTPUT_NAME = "retained_transport_v1"
++OUTPUT = ROOT + "/" + OUTPUT_NAME
++MANIFEST_NAME = "OUTPUT_MANIFEST.json"
++SCIENCE_SOURCE = "64cdeb5b5023c6ea96b1583662463299b5a081ca"
++SCIENCE_H = "1a2b44c649a-d253-34b2d"
++SCIENCE_DIGEST = "073e5da834e34efaf3d86a80cb2de2a2512ca78cf8e531b8ba040961db6ec36e"
++AUX = ("AUTH.reference.json", "MATERIALIZATION_RECEIPT.json")
++PYTHON_PIN = {"bytes": 7477160, "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
++LIMITS = dict(H_seconds=180, work_seconds=140, final_seconds=170,
++    memory_bytes=536870912, cpu_percent=100, stdin_bytes=65536,
++    originals_bytes=268435456, original_files=4096, member_bytes=16777216,
++    original_manifest_bytes=2097152, auxiliary_each_bytes=65536,
++    tar_part_bytes=50331648, gzip_part_bytes=51380224, parts=9,
++    gzip_total_bytes=285212672, read_requested_bytes=2147483648,
++    read_calls=32768, write_bytes=301989888, write_calls=32768,
++    opens=16384, stats=100000, listings=32, live_fds=16, fsyncs=64,
++    gzip_feed_calls=20000, inflate_calls=32768, inflated_bytes=285212672,
++    map_bytes=8388608, result_bytes=4194304, manifest_bytes=65536)
+ START = time.monotonic()
+-BOOT = dict(reads=0, bytes=0)
+-BOOK = dict(read_opens=0, directory_entries=0, output_attempts=[], output_created=False,
+-            output_identity=None)
+-STATE = dict(schema="hepta.pen-pair.receipt-pack-result.v1", passed=False,
+-             source_before={}, source_after={}, original_before={}, original_after={},
+-             runtime_before=None, runtime_after=None, qualification={},
+-             reconciliation={}, archive=None, first_error=None, cleanup_errors=[],
+-             original_H_exit_code=1, original_quality_passed=False,
+-             whole_experiment_accepted=False, new_model_calls=0, new_Owner_calls=0,
+-             new_fit_calls=0, new_exp_calls=0, automatic_replay_allowed=False)
++WORK, FINAL = START + LIMITS["work_seconds"], START + LIMITS["final_seconds"]
++IO = dict(read_calls=0, read_requested_bytes=0, read_returned_bytes=0,
++    write_calls=0, write_bytes=0, opens=0, close_attempts=0, closes=0,
++    stats=0, listings=0, fsyncs=0, peak_owned_fds=0,
++    gzip_feed_calls=0, gzip_feed_bytes=0, gzip_open_attempts=0,
++    gzip_close_attempts=0, gzip_close_returns=0,
++    inflate_calls=0, inflated_bytes=0)
++LIVE, DIRS, CLEANUP, CREATED, ORIGINALS, PARTS = {}, {}, [], {}, [], []
++STATE = dict(schema="hepta.english384.saved-transport-result.v1",
++    passed=False, first_error=None, errors=[], stage="bootstrap",
++    original_H=None, original_source_publication=SCIENCE_SOURCE,
++    original_manifest=None, original_directories_before=None,
++    original_directories_after=None, original_files_unchanged=False,
++    original_quality_reassessed=False, model_calls=0, fit_calls=0,
++    Owner_calls=0, subprocesses=0, network=0, deletes=0,
++    transport_root_created=False, runtime=None, input_stdin=None)
++CONFIG = None
++GZIP_TOTAL = 0
+ 
++
+ def need(ok, why):
+     if not ok:
+         raise ValueError(why)
+ 
++
++def clock(deadline):
++    need(time.monotonic() < deadline, "transport_absolute_deadline")
++
++
++def fail(exc, stage):
++    row = dict(stage=stage, type=type(exc).__name__, message=str(exc)[:2000])
++    if STATE["first_error"] is None:
++        STATE["first_error"] = row
++    if len(STATE["errors"]) < 64:
++        STATE["errors"].append(row)
++
++
++def unique(items):
++    out = {}
++    for key, value in items:
++        need(key not in out, "duplicate_JSON_key")
++        out[key] = value
++    return out
++
++
++def decode(raw):
++    return json.loads(raw.decode("utf-8", errors="strict"), object_pairs_hook=unique,
++        parse_constant=lambda x: (_ for _ in ()).throw(ValueError("nonfinite_JSON")))
++
++
++def canonical(value):
++    return (json.dumps(value, sort_keys=True, separators=(",", ":"),
++                       ensure_ascii=True, allow_nan=False) + "\n").encode("ascii")
++
++
+ def pin(raw):
+-    return dict(bytes=len(raw), sha256=sha256(raw).hexdigest())
++    return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+ 
++
++def hexval(value, width):
++    return type(value) is str and len(value) == width and set(value) <= set("0123456789abcdef")
++
++
++def expected_pin(value, cap):
++    need(type(value) is dict and set(value) == {"bytes", "sha256"}
++         and type(value["bytes"]) is int and 0 <= value["bytes"] <= cap
++         and hexval(value["sha256"], 64), "bounded_complete_file_pin")
++
++
++def same(a, b):
++    if type(a) is not type(b):
++        return False
++    if type(a) is dict:
++        return set(a) == set(b) and all(same(a[k], b[k]) for k in a)
++    if type(a) is list:
++        return len(a) == len(b) and all(same(x, y) for x, y in zip(a, b))
++    return a == b
++
++
+ def stamp(st):
+     return [st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid,
+             st.st_nlink, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+ 
+-def error(exc, stage):
+-    return dict(stage=stage, type=type(exc).__name__, message=str(exc)[:2000])
+ 
+-def boot(path, cap):
+-    need(time.monotonic() < START+20 and BOOT["reads"] < 3, "bounded_bootstrap")
+-    st = path.lstat()
+-    need(path.resolve(strict=True) == path and stat.S_ISREG(st.st_mode) and
+-         st.st_nlink == 1 and 0 <= st.st_size <= cap, "bootstrap_fixed_regular")
+-    BOOT["reads"] += 1
+-    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
+-        need(stamp(os.fstat(stream.fileno())) == stamp(st), "bootstrap_open_identity")
+-        raw = stream.read(st.st_size+1)
+-        BOOT["bytes"] += len(raw)
+-        need(len(raw) == st.st_size and
+-             stamp(os.fstat(stream.fileno())) == stamp(st) == stamp(path.lstat()),
+-             "bootstrap_whole_identity")
+-    return raw
++def stated(name, parent=None):
++    need(IO["stats"] < LIMITS["stats"], "explicit_path_stat_cap")
++    IO["stats"] += 1
++    return os.stat(name, dir_fd=parent, follow_symlinks=False)
+ 
+-def read(bio, path, expected, deadline, keep=True):
+-    need(BOOK["read_opens"] + BOOT["reads"] < LIMITS["read_opens"], "fixed_read_open_cap")
+-    BOOK["read_opens"] += 1
+-    p, raw, metadata = bio.read_file(path, deadline, max(1, expected["bytes"]), keep=keep)
+-    need(p == expected, "whole_expected_pin:" + str(path))
+-    return raw, dict(pin=p, metadata=metadata)
+ 
+-def write(bio, name, raw, cap, deadline):
+-    bio.check_time(deadline)
+-    need(name in {"ORIGINALS.tar.gz", "RESULT.json", "MANIFEST.json"} and
+-         len(raw) <= cap and len(BOOK["output_attempts"]) < 4 and
+-         not any(r["name"] == name for r in BOOK["output_attempts"]),
+-         "fixed_create_only_output")
+-    need(BOOK["output_created"] and OUTPUT.resolve(strict=True) == OUTPUT and
+-         stamp(OUTPUT.lstat())[:5] == BOOK["output_identity"], "owned_output_identity")
+-    row = dict(name=name, pin=pin(raw), complete=False)
+-    BOOK["output_attempts"].append(row)
+-    bio.write_new(OUTPUT/name, raw)
+-    same, obs = read(bio, OUTPUT/name, row["pin"], deadline)
+-    need(same == raw, "output_full_readback")
+-    row.update(complete=True, metadata=obs["metadata"])
+-    return row["pin"]
++def opened(name, flags, parent=None):
++    clock(FINAL)
++    need(IO["opens"] < LIMITS["opens"] and len(LIVE) < LIMITS["live_fds"], "owned_open_cap")
++    IO["opens"] += 1
++    fd = os.open(name, flags | os.O_CLOEXEC | os.O_NOFOLLOW, 0o600, dir_fd=parent)
++    need(fd not in LIVE, "unique_owned_fd")
++    LIVE[fd] = str(name)
++    IO["peak_owned_fds"] = max(IO["peak_owned_fds"], len(LIVE))
++    return fd
+ 
+-def bounded_names(path, cap):
+-    names = set()
+-    with os.scandir(path) as entries:
+-        for entry in entries:
+-            need(time.monotonic() < START+LIMITS["final_seconds"] and len(names) < cap,
+-                 "fixed_directory_entry_bound")
+-            names.add(entry.name)
+-            BOOK["directory_entries"] += 1
+-    return names
+ 
+-def create_output():
+-    need(not BOOK["output_created"] and not os.path.lexists(OUTPUT), "new_output_only")
+-    OUTPUT.mkdir(mode=0o700)
+-    BOOK["output_created"] = True
+-    BOOK["output_identity"] = stamp(OUTPUT.lstat())[:5]
+-    fd = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++def close(fd, primary=None):
++    if fd is None:
++        return primary
++    need(fd in LIVE, "owned_close_once")
++    label = LIVE.pop(fd)
++    IO["close_attempts"] += 1
+     try:
+-        os.fsync(fd)
+-    finally:
+         os.close(fd)
++        IO["closes"] += 1
++    except BaseException as exc:
++        CLEANUP.append(dict(name=label, type=type(exc).__name__, message=str(exc)[:1000]))
++        return primary if primary is not None else exc
++    return primary
+ 
+-def directory_scope():
+-    need(INPUT.resolve(strict=True) == INPUT and (INPUT/"commands").resolve(strict=True) ==
+-         INPUT/"commands", "canonical_original_roots")
+-    a, b = INPUT.lstat(), (INPUT/"commands").lstat()
+-    need(stat.S_ISDIR(a.st_mode) and stat.S_ISDIR(b.st_mode), "original_real_directories")
+-    top = bounded_names(INPUT, 31)
+-    commands = bounded_names(INPUT/"commands", 8)
+-    need(len(top) == 31 and len(commands) == 8, "exact_original_directory_counts")
+-    return dict(root=stamp(a), commands=stamp(b), top=sorted(top), names=sorted(commands))
+ 
+-def canonical(value):
