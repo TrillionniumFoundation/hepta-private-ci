@@ -850,6 +850,19 @@ impl ProductionDurableWriter {
         Ok(writer)
     }
 
+    /// Close the original SQLite pool while retaining this writer's owner
+    /// fences. A shared writer refuses before affecting any live clone.
+    /// Completion is a close barrier; cancelling this future is not.
+    pub async fn close(self) -> Result<(), ProductionWriterError> {
+        if Arc::strong_count(&self._writer_lock) != 1 {
+            return Err(ProductionWriterError::Invalid(
+                "cannot close a shared original writer".to_string(),
+            ));
+        }
+        self.store.clone().close().await;
+        Ok(())
+    }
+
     /// Revalidate the external authority immediately before a semantic owner
     /// mutation. Legacy qualification writers fail closed at this boundary.
     pub async fn verify_current_authority(&self) -> Result<(), ProductionWriterError> {
@@ -1110,7 +1123,9 @@ impl ProductionDurableWriter {
         occurrence_key: impl Into<String>,
     ) -> Result<LocalOutcomeState, ProductionWriterError> {
         self.verify_authority().await?;
-        Ok(self.lease.status(occurrence_key).await?)
+        let state = self.lease.status(occurrence_key).await?;
+        self.verify_observation_live_authority()?;
+        Ok(state)
     }
 
     /// Reconcile an indeterminate occurrence under the current durable fence.
@@ -1382,13 +1397,7 @@ impl ProductionDurableWriter {
     }
 
     async fn verify_authority(&self) -> Result<(), ProductionWriterError> {
-        self.authority
-            .validate_for_agent(self.store.owner_agent_id())?;
-        if let Some(verifier) = &self.live_verifier {
-            verifier
-                .verify(&self.authority, self.store.owner_agent_id())
-                .map_err(ProductionWriterError::AuthorityRejected)?;
-        }
+        self.verify_observation_live_authority()?;
         verify_durable_store(&self.store).await?;
         self.lease.verify_current_hot_path().await?;
         Ok(())

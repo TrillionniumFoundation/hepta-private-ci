@@ -1982,3 +1982,10 @@ mod bootstrap_tests;
 #[cfg(test)]
 #[path = "cognitive_migration_atomicity_tests.rs"]
 mod migration_atomicity_tests;
+
+#[cfg(test)]
+#[path = "cognitive_notes_fence_original_migration_tests.rs"]
+mod notes_fence_original_migration_tests;
+#[cfg(test)]
+#[path = "cognitive_retirement_migration_tests.rs"]
+mod retirement_migration_tests;

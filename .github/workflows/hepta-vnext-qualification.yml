@@ -60,6 +60,45 @@ jobs:
             -p codex-hepta-runtime \
             -p codex-hepta-native-gateway
 
+      - name: Install native regression runner
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest@0.9.111
+
+      - name: Retained State and Infer Core native regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence_dir="$RUNNER_TEMP/hepta-retained-native"
+          mkdir -p "$evidence_dir"
+          git rev-parse HEAD 'HEAD^{tree}' > "$evidence_dir/source.txt"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          sha256sum Cargo.lock ../MODULE.bazel.lock > "$evidence_dir/locks.sha256"
+          just test --locked \
+            -p codex-state \
+            -p codex-hepta-infer-core \
+            --all-targets --test-threads 1 --retries 0 --no-tests fail \
+            2>&1 | tee "$evidence_dir/default-tests.log"
+          just test --locked \
+            -p codex-hepta-infer-core \
+            --all-targets --features qualification-owned-file-read \
+            -E 'test(qualification_observes_physical_same_length_changes_and_retains_the_lock_and_cursor) | test(qualification_bound_failure_preserves_the_cursor_and_fences_further_writes)' \
+            --test-threads 1 --retries 0 --no-tests fail \
+            2>&1 | tee "$evidence_dir/retained-file-tests.log"
+          sha256sum --check "$evidence_dir/locks.sha256"
+          git diff --exit-code
+          git diff --cached --exit-code
+
+      - name: Retain State and Infer Core native evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: hepta-retained-native-${{ matrix.os }}-${{ github.sha }}
+          path: ${{ runner.temp }}/hepta-retained-native
+          if-no-files-found: warn
+
       - name: Product caller compilation
         shell: bash
         run: |

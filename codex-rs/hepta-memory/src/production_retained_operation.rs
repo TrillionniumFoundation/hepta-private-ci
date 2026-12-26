@@ -24,6 +24,18 @@ impl ProductionDurableWriter {
         self.verify_authority().await?;
         let result = self.lease.retained_operation(operation_id).await?;
         self.verify_authority().await?;
+        self.verify_observation_live_authority()?;
         Ok(result)
+    }
+
+    pub(super) fn verify_observation_live_authority(&self) -> Result<(), ProductionWriterError> {
+        self.authority
+            .validate_for_agent(self.store.owner_agent_id())?;
+        if let Some(verifier) = &self.live_verifier {
+            verifier
+                .verify(&self.authority, self.store.owner_agent_id())
+                .map_err(ProductionWriterError::AuthorityRejected)?;
+        }
+        Ok(())
     }
 }

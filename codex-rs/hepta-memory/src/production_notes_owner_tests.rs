@@ -387,3 +387,10 @@ async fn generic_terminal_outcomes_cannot_replace_notes_application_evidence() -
     assert_eq!(observed, expected);
     Ok(())
 }
+
+#[path = "production_notes_writer_close_tests.rs"]
+mod close_tests;
+
+#[cfg(unix)]
+#[path = "production_notes_writer_crash_tests.rs"]
+mod process_crash_tests;
