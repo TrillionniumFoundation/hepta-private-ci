@@ -2998,3 +2998,199 @@
           "words": null,
           "decoded": [],
           "order": null,
+          "active": [],
+          "rho": null,
+          "numerators": [],
+          "floors": [],
+          "remainders": [],
+          "remainder_order": null
+        },
+        "counts": null
+      },
+      "oracle": {
+        "schema": "hepta.exact-f64-simplex-q52.oracle.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "oracle_word_shape"
+        },
+        "prefix": {
+          "decoded": [],
+          "feasible_masks": []
+        },
+        "work": {
+          "steps": 0,
+          "rationals": 0,
+          "gcd_steps": 0,
+          "comparisons": 0,
+          "subsets": 0,
+          "max_result_bits": 0,
+          "max_intermediate_bits": 0
+        },
+        "counts": null,
+        "active_set": null,
+        "projected": null
+      },
+      "checks_completed": 3
+    },
+    {
+      "id": "C25_word_format",
+      "candidate": {
+        "schema": "hepta.exact-f64-simplex-q52.result.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "four_canonical_u64_words",
+          "phase": "admission"
+        },
+        "phase": "admission",
+        "work": {
+          "steps": 0,
+          "decode_attempts": 0,
+          "decode_returns": 0,
+          "comparisons": 0,
+          "active_tests": 0,
+          "small_divisions": 0,
+          "hamilton_increments": 0,
+          "max_bits": 0
+        },
+        "prefix": {
+          "words": null,
+          "decoded": [],
+          "order": null,
+          "active": [],
+          "rho": null,
+          "numerators": [],
+          "floors": [],
+          "remainders": [],
+          "remainder_order": null
+        },
+        "counts": null
+      },
+      "oracle": {
+        "schema": "hepta.exact-f64-simplex-q52.oracle.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "oracle_word_shape"
+        },
+        "prefix": {
+          "decoded": [],
+          "feasible_masks": []
+        },
+        "work": {
+          "steps": 0,
+          "rationals": 0,
+          "gcd_steps": 0,
+          "comparisons": 0,
+          "subsets": 0,
+          "max_result_bits": 0,
+          "max_intermediate_bits": 0
+        },
+        "counts": null,
+        "active_set": null,
+        "projected": null
+      },
+      "checks_completed": 3
+    },
+    {
+      "id": "C26_budget_prefix",
+      "candidate": {
+        "schema": "hepta.exact-f64-simplex-q52.result.v1",
+        "complete": false,
+        "first_error": {
+          "type": "Error",
+          "message": "work_budget",
+          "phase": "decode"
+        },
+        "phase": "decode",
+        "work": {
+          "steps": 0,
+          "decode_attempts": 1,
+          "decode_returns": 0,
+          "comparisons": 0,
+          "active_tests": 0,
+          "small_divisions": 0,
+          "hamilton_increments": 0,
+          "max_bits": 0
+        },
+        "prefix": {
+          "words": [
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          "decoded": [],
+          "order": null,
+          "active": [],
+          "rho": null,
+          "numerators": [],
+          "floors": [],
+          "remainders": [],
+          "remainder_order": null
+        },
+        "counts": null
+      },
+      "oracle": {
+        "schema": "hepta.exact-f64-simplex-q52.oracle.v1",
+        "complete": true,
+        "first_error": null,
+        "prefix": {
+          "decoded": [
+            "0/1",
+            "0/1",
+            "0/1",
+            "0/1"
+          ],
+          "feasible_masks": [
+            15
+          ]
+        },
+        "work": {
+          "steps": 264,
+          "rationals": 86,
+          "gcd_steps": 105,
+          "comparisons": 69,
+          "subsets": 15,
+          "max_result_bits": 51,
+          "max_intermediate_bits": 1075
+        },
+        "counts": [
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624",
+          "1125899906842624"
+        ],
+        "active_set": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "projected": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ],
+        "theta": "-1/4"
+      },
+      "checks_completed": 8
+    }
+  ],
+  "scope": {
+    "new_qualification_invocations": 1,
+    "python_candidate_runs": 0,
+    "rust_compiles": 0,
+    "rust_runs": 0,
+    "HIA_runs": 0,
+    "models": 0,
+    "PEN_or_UJI_reads": 0,
+    "H_or_host": 0,
+    "exp": 0,
+    "log": 0,
+    "equivalence": "exact projection of original F64 values and Hamilton Q52; no raw-Q52-first approximation",
+    "performance_or_integration_claim": false
+  }
+}
