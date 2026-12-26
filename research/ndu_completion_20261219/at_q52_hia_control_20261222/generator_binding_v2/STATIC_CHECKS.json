@@ -736,3 +736,116 @@
       "hunks": 3,
       "added": 3,
       "deleted": 3,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "scope": "Literal text/pin/schema static checks and retained v1 result consumption only. New import, Epoch, HIA mapping, 8 argument checks, 27 qualification calls, 1080 law calls, 618 FFI and reward all remain unexecuted.",
+  "non_Python_ABI_module_basename_preflight": {
+    "scope": "Complete fixed44 deployment names and the sole retained C-ABI ELF identified by the original build evidence; this is a byte/list check before materialization, not Python import or FFI execution.",
+    "v1": {
+      "complete_deployment_file_count": 44,
+      "Python_modules": [
+        "at_hia_checks",
+        "at_hia_native",
+        "at_profile_control",
+        "at_profile_reward",
+        "at_profile_study",
+        "at_q52_control",
+        "bootstrap",
+        "canonical_reward_compare",
+        "canonical_reward_fold",
+        "canonical_reward_math",
+        "capture_internal_law",
+        "common",
+        "exact_law",
+        "interval_math",
+        "law_full_metrics",
+        "model",
+        "path_comparison_reference",
+        "path_comparison_study",
+        "positive_midpoint",
+        "recovered_runtime",
+        "rescore_arrays",
+        "rescore_runtime",
+        "run_at_hia",
+        "selected_metrics",
+        "shared_ti_catalog",
+        "shared_ti_score",
+        "shared_ti_state",
+        "single_law_graph",
+        "single_path_cases",
+        "single_path_generate",
+        "single_path_support",
+        "train",
+        "training_shape"
+      ],
+      "non_Python_ABI_ELF": [
+        {
+          "file": "at_q52_control.so",
+          "module_basename": "at_q52_control",
+          "bytes": 13720,
+          "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5",
+          "identified_by_original_HIA_build_receipt": true
+        }
+      ],
+      "collisions": [
+        "at_q52_control"
+      ],
+      "disjoint": false
+    },
+    "v2": {
+      "complete_deployment_file_count": 44,
+      "Python_modules": [
+        "at_hia_checks",
+        "at_hia_native",
+        "at_profile_control",
+        "at_profile_reward",
+        "at_profile_study",
+        "at_q52_control",
+        "bootstrap",
+        "canonical_reward_compare",
+        "canonical_reward_fold",
+        "canonical_reward_math",
+        "capture_internal_law",
+        "common",
+        "exact_law",
+        "interval_math",
+        "law_full_metrics",
+        "model",
+        "path_comparison_reference",
+        "path_comparison_study",
+        "positive_midpoint",
+        "recovered_runtime",
+        "rescore_arrays",
+        "rescore_runtime",
+        "run_at_hia",
+        "selected_metrics",
+        "shared_ti_catalog",
+        "shared_ti_score",
+        "shared_ti_state",
+        "single_law_graph",
+        "single_path_cases",
+        "single_path_generate",
+        "single_path_support",
+        "train",
+        "training_shape"
+      ],
+      "non_Python_ABI_ELF": [
+        {
+          "file": "libat_q52_control.so",
+          "module_basename": "libat_q52_control",
+          "bytes": 13720,
+          "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5",
+          "identified_by_original_HIA_build_receipt": true
+        }
+      ],
+      "collisions": [],
+      "disjoint": true
+    },
+    "original_failure_exhibited_collision": true,
+    "v2_disjoint_required": true,
+    "ELF_and_Python_bytes_unchanged": true,
+    "no_new_scientific_call": true
+  }
+}
