@@ -130,3 +130,40 @@
     "fileWriteBytes": 578515,
     "opens": 233,
     "closes": 233,
+    "fileFsync": 45,
+    "dirFsync": 46
+  },
+  "failure_scope": "Retain all newly created files/partial prefix and first error; no delete/overwrite/rollback. After-preflight closure reads use original remaining limits. Unknown external writers are not ruled out by source or source approval.",
+  "publication_groups_under_500_lines": [
+    [
+      "materialize_at_hia.py"
+    ],
+    [
+      "MATERIALIZER_DELTA.patch"
+    ],
+    [
+      "PLAN.json",
+      "PROTOCOL_ZH.md",
+      "STATIC_JOIN.json",
+      "PATCH_RECONSTRUCTION.json"
+    ],
+    [
+      "STDIN.json",
+      "H_REQUEST.json",
+      "MANIFEST.json"
+    ],
+    [
+      "DELIVERY_INDEX.json"
+    ]
+  ],
+  "independent_peer_review": {
+    "status": "requested_pending",
+    "reviewer": "repository_audit_v3",
+    "scope": "337-line preparer only; no scientific source replay"
+  },
+  "actual": {
+    "job_id": null,
+    "result": null,
+    "scientific_run_dispatched": false
+  }
+}
