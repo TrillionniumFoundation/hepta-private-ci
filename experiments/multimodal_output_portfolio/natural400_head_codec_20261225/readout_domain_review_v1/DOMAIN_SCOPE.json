@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.natural400.readout-head-domain-review.v1",
+  "status": "source-and-mathematics-only",
+  "old_profiles_unchanged": true,
+  "original_interface_packet": "30816b315d40fb688b4c1d1271c356a9b4be082d",
+  "head_packet": "d9fbbcfee8d74ec8e5dda8492a8126e021d85092",
+  "source_words": {
+    "natural400_readout.py": {
+      "bytes": 3691,
+      "sha256": "5fe22d6e5ac0e063e6438e1fe96603457ca87334a9964cc129686204e5e3f86a"
+    },
+    "qvi_batch.py": {
+      "bytes": 15187,
+      "sha256": "40bb9a0d9de91a45b35a3cefd34e43e1b31c93cf9036fe9a6a2bbbad7331c7ca"
+    },
+    "natural400_common.py": {
+      "bytes": 1156,
+      "sha256": "93cfa8cc2da4a19aeeab2a8f9c4025a518aa79a8c5a5f62ce426c0ec10875e97"
+    },
+    "natural400_heads.py": {
+      "bytes": 4196,
+      "sha256": "5e38f2c8270d3a8a84257f40c154cfccca7f2d834f3814a295b1bcb80e52bdeb"
+    }
+  },
+  "ideal_real_domain": {
+    "mass_slots": 49,
+    "active": 40,
+    "age": 8,
+    "escape": 1,
+    "lower_mass": "-epsilon",
+    "total_mass": "[1-delta,1+delta]",
+    "nonempty_condition": "1-delta+49*epsilon >= 0",
+    "weight_min": "1/80",
+    "weight_max": "1",
+    "weight_sum": "25",
+    "moment_lower": "(1-delta)/80 - 1951*epsilon/80",
+    "moment_upper": "1+delta+24*epsilon",
+    "feature_lower": "-39/40-delta/40-1951*epsilon/40",
+    "feature_upper": "1+2*delta+48*epsilon",
+    "decimal_epsilon": "0.00000000000002",
+    "decimal_delta": "0.000000001",
+    "decimal_feature_lower": "-0.9750000000259755",
+    "decimal_feature_upper": "1.00000000200096",
+    "sharp": true
+  },
+  "machine_scope": {
+    "stored_word_constants_not_assumed_decimal_exact": true,
+    "computed_total_not_assumed_exact_sum": true,
+    "stored_weight_sum_not_assumed_25": true,
+    "section4_enclosure": "conditional on stated IEEE/basic reduction bounds; not a new backend qualification",
+    "actual_counterexample_executed": false
+  },
+  "new_interface_recommendation": {
+    "existing_generic_head_preserved": true,
+    "internally_obtained_full_state_readout": true,
+    "original_feature_words_preserved": true,
+    "componentwise_proved_domain_or_explicit_provenance_domain": true,
+    "clipping": false,
+    "renormalization": false,
+    "finite_difference_threshold_change": false,
+    "public_skip_guard": false,
+    "implemented": false
+  },
+  "peer_scope": {
+    "sharp_real_coefficients_and_attainment": "independently checked by another agent in a pure-mathematical message",
+    "machine_enclosure": "not included in that peer check",
+    "new_execution": 0
+  },
+  "execution": {
+    "scientific_imports": 0,
+    "model_calls": 0,
+    "head_calls": 0,
+    "codec_calls": 0,
+    "qualification_runs": 0,
+    "parameter_updates": 0,
+    "git_ref_mutations": 0
+  }
+}

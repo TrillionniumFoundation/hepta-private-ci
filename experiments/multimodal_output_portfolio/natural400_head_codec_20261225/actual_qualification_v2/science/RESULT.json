@@ -1,0 +1,585 @@
+{
+  "actual_complete_head_forward_returns": 19,
+  "actual_counts": {
+    "arithmetic": {
+      "analytic_dot_attempted": 9,
+      "analytic_dot_completed": 9,
+      "objective_dot_attempted": 72,
+      "objective_dot_completed": 72
+    },
+    "calls": {
+      "codec_admission:codec_decode": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "codec_admission:media_admit": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "codec_admission:memory_admit": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "codec_composition:codec_decode": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "codec_composition:codec_serialize": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "codec_composition:media_compose": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "codec_composition:visible_assert": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "codec_input:codec_serialize": {
+        "attempted": 4,
+        "failed": 0,
+        "requested": 4,
+        "returned": 4
+      },
+      "positive:head_forward": {
+        "attempted": 19,
+        "failed": 0,
+        "requested": 19,
+        "returned": 19
+      },
+      "positive:head_owner": {
+        "attempted": 17,
+        "failed": 0,
+        "requested": 17,
+        "returned": 17
+      },
+      "positive:head_pullback": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      },
+      "rejection:head_forward": {
+        "attempted": 5,
+        "failed": 5,
+        "requested": 5,
+        "returned": 0
+      },
+      "rejection:head_owner": {
+        "attempted": 1,
+        "failed": 1,
+        "requested": 1,
+        "returned": 0
+      },
+      "rejection:head_pullback": {
+        "attempted": 2,
+        "failed": 2,
+        "requested": 2,
+        "returned": 0
+      },
+      "rejection:media_admit": {
+        "attempted": 1,
+        "failed": 1,
+        "requested": 1,
+        "returned": 0
+      },
+      "rejection:media_compose": {
+        "attempted": 3,
+        "failed": 3,
+        "requested": 3,
+        "returned": 0
+      },
+      "rejection_setup:head_owner": {
+        "attempted": 1,
+        "failed": 0,
+        "requested": 1,
+        "returned": 1
+      }
+    },
+    "logging_errors": []
+  },
+  "actual_decode_returns": 8,
+  "actual_head_pullback_returns": 1,
+  "actual_media_compose_returns": 1,
+  "actual_reward_calls": 0,
+  "actual_serialize_returns": 8,
+  "actual_supervised_target_reads": 0,
+  "case_names": [
+    "head_weight_0",
+    "head_bias_0",
+    "head_weight_1",
+    "head_bias_1",
+    "head_weight_2",
+    "head_bias_2",
+    "head_weight_3",
+    "head_bias_3",
+    "head_features",
+    "codec_visible_text",
+    "codec_visible_image",
+    "codec_visible_audio",
+    "codec_visible_video",
+    "feature_f32",
+    "feature_shape",
+    "feature_nonfinite",
+    "feature_range",
+    "head_box",
+    "different_owner",
+    "changed_tape",
+    "head_target_keyword",
+    "packet_type",
+    "changed_memory",
+    "head_row_f32",
+    "compose_target_keyword"
+  ],
+  "cases": [
+    {
+      "analytic": 0.060285941749470495,
+      "atol": 1e-08,
+      "error": 1.003225280626907e-11,
+      "finite": true,
+      "finite_difference": 0.06028594175950275,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.6273845436592635,
+      "name": "head_weight_0",
+      "passed": true,
+      "plus": 5.627399261906763,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00025_direction_return.json",
+          "sha256": "9835aeab53d88e6009f768dddc09d3cfae588a0bfcc9a5c015ee1254711fc9c0"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 1.215718835190055e-06
+    },
+    {
+      "analytic": -0.007405606718791785,
+      "atol": 1e-08,
+      "error": 1.7756629500098597e-12,
+      "finite": true,
+      "finite_difference": -0.007405606720567448,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627392806787741,
+      "name": "head_bias_0",
+      "passed": true,
+      "plus": 5.627390998778288,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00043_direction_return.json",
+          "sha256": "52b331cb971b6096949dde23a8605a3dd13cd40e6eba8ee07ad1def7fc812e1a"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 1.58112134411349e-07
+    },
+    {
+      "analytic": -0.01644960296170281,
+      "atol": 1e-08,
+      "error": 3.0097313530319525e-12,
+      "finite": true,
+      "finite_difference": -0.01644960296471254,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627393910783433,
+      "name": "head_weight_1",
+      "passed": true,
+      "plus": 5.627389894767084,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00061_direction_return.json",
+          "sha256": "3df0e63f1e548a74481c56d54e3793e2d3810ca9f5d5c7dcdf2700960cd8eb86"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 3.389920592942508e-07
+    },
+    {
+      "analytic": 0.4190321309908278,
+      "atol": 1e-08,
+      "error": 1.5565326805244695e-13,
+      "finite": true,
+      "finite_difference": 0.41903213099067216,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627340751389909,
+      "name": "head_bias_1",
+      "passed": true,
+      "plus": 5.627443054156264,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00079_direction_return.json",
+          "sha256": "5a3bf371ea4b09acb0b9e21176fcc3278760582a418047ef5702f638f86a0aa0"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 8.390642619816556e-06
+    },
+    {
+      "analytic": -0.005866887437609101,
+      "atol": 1e-08,
+      "error": 3.1794584326449993e-12,
+      "finite": true,
+      "finite_difference": -0.00586688744078856,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627392618954232,
+      "name": "head_weight_2",
+      "passed": true,
+      "plus": 5.627391186608666,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00097_direction_return.json",
+          "sha256": "5df508d2a0baae9190bbdd966361dfd21d057deee6f9413317a3e1d4deb57a2d"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 1.273377488157712e-07
+    },
+    {
+      "analytic": 0.059823128281592586,
+      "atol": 1e-08,
+      "error": 6.8633432270814865e-12,
+      "finite": true,
+      "finite_difference": 0.05982312827472924,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627384600153081,
+      "name": "head_bias_2",
+      "passed": true,
+      "plus": 5.627399205409008,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00115_direction_return.json",
+          "sha256": "d6d7814ff7469abcf20d88069b9e239ba3c708bb02ddf2f1ca786fd7dfd8c70e"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 1.2064625656318517e-06
+    },
+    {
+      "analytic": 0.020629390315438444,
+      "atol": 1e-08,
+      "error": 2.0425675040236513e-12,
+      "finite": true,
+      "finite_difference": 0.02062939031748101,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627389384546478,
+      "name": "head_weight_3",
+      "passed": true,
+      "plus": 5.627394421018724,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00133_direction_return.json",
+          "sha256": "083cc7d1622a3175cf09e9f335015ead101177473c24d8830d8c539ebaba3e52"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 4.2258780634962027e-07
+    },
+    {
+      "analytic": 0.1449225304316134,
+      "atol": 1e-08,
+      "error": 3.892774991243186e-12,
+      "finite": true,
+      "finite_difference": 0.14492253042772063,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627374212044021,
+      "name": "head_bias_3",
+      "passed": true,
+      "plus": 5.627409593521176,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00151_direction_return.json",
+          "sha256": "06c31e4aefc4c2f52f46f94a8900eb76fc6569ddb92d5a27eaa4962742ab82fa"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 2.9084506086322683e-06
+    },
+    {
+      "analytic": 0.21676737280045205,
+      "atol": 1e-08,
+      "error": 6.773859251296699e-12,
+      "finite": true,
+      "finite_difference": 0.2167673728072259,
+      "h": 0.0001220703125,
+      "kind": "head_vjp_central_difference",
+      "minus": 5.627365441914613,
+      "name": "head_features",
+      "passed": true,
+      "plus": 5.627418363636489,
+      "returned_scalars": {
+        "structure": {
+          "bytes": 731,
+          "path": "snapshot_00165_direction_return.json",
+          "sha256": "e9feb1e8e2263d0709294e23e1206e1e7a1fb2a1be98f9fe7ac5a6ca12515bea"
+        }
+      },
+      "rtol": 2e-05,
+      "scale": "max(abs(analytic),abs(finite_difference))",
+      "tolerance": 4.345347456144518e-06
+    },
+    {
+      "complete_generated_words_equal": true,
+      "decoder_message": "ok",
+      "kind": "actual_codec_visible_and_generated_words",
+      "missing_compared": 4,
+      "mode": 0,
+      "name": "codec_visible_text",
+      "passed": true,
+      "payload_bytes": 11,
+      "pcm_extreme_visible_words_preserved": true,
+      "retained_composition_case": "compose_original_baseline_row0",
+      "valid": true,
+      "visible_compared": 7,
+      "visible_equal": true
+    },
+    {
+      "complete_generated_words_equal": true,
+      "decoder_message": "ok",
+      "kind": "actual_codec_visible_and_generated_words",
+      "missing_compared": 768,
+      "mode": 1,
+      "name": "codec_visible_image",
+      "passed": true,
+      "payload_bytes": 3172,
+      "pcm_extreme_visible_words_preserved": true,
+      "retained_composition_case": "compose_original_baseline_row0",
+      "valid": true,
+      "visible_compared": 2304,
+      "visible_equal": true
+    },
+    {
+      "complete_generated_words_equal": true,
+      "decoder_message": "ok",
+      "kind": "actual_codec_visible_and_generated_words",
+      "missing_compared": 8000,
+      "mode": 2,
+      "name": "codec_visible_audio",
+      "passed": true,
+      "payload_bytes": 32044,
+      "pcm_extreme_visible_words_preserved": true,
+      "retained_composition_case": "compose_original_baseline_row0",
+      "valid": true,
+      "visible_compared": 8000,
+      "visible_equal": true
+    },
+    {
+      "complete_generated_words_equal": true,
+      "decoder_message": "ok",
+      "kind": "actual_codec_visible_and_generated_words",
+      "missing_compared": 6144,
+      "mode": 3,
+      "name": "codec_visible_video",
+      "passed": true,
+      "payload_bytes": 12616,
+      "pcm_extreme_visible_words_preserved": true,
+      "retained_composition_case": "compose_original_baseline_row0",
+      "valid": true,
+      "visible_compared": 6144,
+      "visible_equal": true
+    },
+    {
+      "actual_error": {
+        "message": "full400 readout features requires finite exact-shape little-endian F64 ndarray",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "full400 readout features requires",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "feature_f32",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "full400 readout features requires finite exact-shape little-endian F64 ndarray",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "full400 readout features requires",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "feature_shape",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "full400 readout features requires finite exact-shape little-endian F64 ndarray",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "full400 readout features requires",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "feature_nonfinite",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Complete-state readout range exceeded",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Complete-state readout range exceeded",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "feature_range",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Head parameter box exceeded",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Head parameter box exceeded",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "head_box",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Head tape owner differs",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Head tape owner differs",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "different_owner",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Head tape words changed",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Head tape words changed",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "changed_tape",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "forward() got an unexpected keyword argument 'target'",
+        "type": "TypeError"
+      },
+      "expected_message_substring": "unexpected keyword argument 'target'",
+      "expected_type": "TypeError",
+      "kind": "explicit_interface_refusal",
+      "name": "head_target_keyword",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Four explicit observed payloads required",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Four explicit observed payloads required",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "packet_type",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "Input packet words changed",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "Input packet words changed",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "changed_memory",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "complete head row requires finite exact-shape little-endian F64 ndarray",
+        "type": "ValueError"
+      },
+      "expected_message_substring": "complete head row requires",
+      "expected_type": "ValueError",
+      "kind": "explicit_interface_refusal",
+      "name": "head_row_f32",
+      "passed": true
+    },
+    {
+      "actual_error": {
+        "message": "compose() got an unexpected keyword argument 'target'",
+        "type": "TypeError"
+      },
+      "expected_message_substring": "unexpected keyword argument 'target'",
+      "expected_type": "TypeError",
+      "kind": "explicit_interface_refusal",
+      "name": "compose_target_keyword",
+      "passed": true
+    }
+  ],
+  "codec_checks": 4,
+  "codec_head_row": 0,
+  "codec_observed_packets": 1,
+  "directional_checks": 9,
+  "environment_lock": {
+    "bytes": 1655,
+    "sha256": "f4dad2ad7e3b1de61b7ce9aef7555621c2d16a2bc007bed6ec3e885c5a4250f1"
+  },
+  "explicit_refusals": 12,
+  "fixed_cases": 25,
+  "foundation_encoder_calls": 0,
+  "head_batch": 2,
+  "head_parameter_words": 812736,
+  "hia_calls": 0,
+  "identity_scope": "Content seals, not instance uniqueness or secret authentication.",
+  "old_bank_reads": 0,
+  "parameter_updates": 0,
+  "passed": true,
+  "published_commit": "3b45bf90097e085fb57a4da39b944f645a5caf13",
+  "qvi_rollouts": 0,
+  "rust_executions": 0,
+  "schema": "hepta.natural400.head-codec-qualification.v1",
+  "scope": "Fixed synthetic heads plus one target-free observed four-modality packet. This is not natural-data training, a CE/NDU objective result, or a codec derivative theorem.",
+  "setup_actual": {
+    "fixture_build_attempted": 1,
+    "fixture_build_returned": 1,
+    "numerical_module_import_attempted": true,
+    "numerical_module_import_returned": true,
+    "numpy_import_attempted": true,
+    "numpy_import_returned": true
+  },
+  "soft_codec_derivative_claimed": false,
+  "source_manifest": "4f116f10d8d2746d45f3fddd09c9528f66fcbcaf55b8f0d3914df608d7edb4d4",
+  "timing_scope": "Actual instrumented qualification CPU/wall including complete originals; no latency claim.",
+  "work_wall_seconds": 4.366981738945469
+}
