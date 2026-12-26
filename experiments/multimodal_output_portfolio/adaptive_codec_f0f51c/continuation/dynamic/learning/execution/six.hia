@@ -1,0 +1,97 @@
+hia-asm.v1 hepta.hia.program.v8 conditional_portfolio
+fn dispatch(src:readbuf,root:u32,ticket:u64,slot:u32) -> (u32) effects(read,trap) entry(entry)
+block entry(src:readbuf,root:u32,ticket:u64,slot:u32)
+  n:usize = buffer.len(src)
+  needed:usize = const() {"value":720}
+  groups:u32 = const() {"value":4}
+  history:u32 = const() {"value":21}
+  last:u64 = const() {"value":4294967301}
+  length:bool = compare.eq(n,needed)
+  rvalid:bool = compare.lt(root,groups)
+  svalid:bool = compare.lt(slot,history)
+  tvalid:bool = compare.le(ticket,last)
+  p:bool = bool.and(length,rvalid)
+  q:bool = bool.and(svalid,tvalid)
+  accepted:bool = bool.and(p,q)
+  branch accepted address(src,root,ticket,slot) invalid()
+block invalid()
+  failure:u32 = const() {"value":65535}
+  ret(failure)
+block address(data:readbuf,row:u32,draw:u64,cursor:u32)
+  factor:usize = const() {"value":180}
+  which:usize = int.cast(row) {"mode":"wrap"}
+  offset:usize = int.mul.checked(which,factor)
+  init:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump threshold(data,offset,draw,cursor,zero,zero,init,zero)
+block threshold(buf:readbuf,base:usize,word:u64,node:u32,bucket:u64,prev:u64,index:usize,acc:u64)
+  eight:usize = const() {"value":8}
+  again:bool = compare.lt(index,eight)
+  branch again decode(buf,base,word,node,bucket,prev,index,acc) choose(buf,base,word,node,bucket,prev,acc)
+block decode(arr:readbuf,start:usize,bits:u64,phase:u32,asset:u64,prior:u64,i:usize,sofar:u64)
+  one:usize = const() {"value":1}
+  ix:usize = int.add.checked(start,i)
+  code:u8 = buffer.load(arr,ix)
+  x:u64 = int.cast(code) {"mode":"wrap"}
+  bytewidth:u64 = const() {"value":8}
+  ui:u64 = int.cast(i) {"mode":"wrap"}
+  shift:u64 = int.mul.checked(ui,bytewidth)
+  placed:u64 = int.shl.checked(x,shift)
+  next:u64 = bit.or(sofar,placed)
+  inc:usize = int.add.checked(i,one)
+  jump threshold(arr,start,bits,phase,asset,prior,inc,next)
+block choose(input:readbuf,origin:usize,rank:u64,at:u32,current:u64,previous:u64,bound:u64)
+  limit:u64 = const() {"value":4294967296}
+  valid_min:bool = compare.lt(previous,bound)
+  valid_max:bool = compare.le(bound,limit)
+  proper:bool = bool.and(valid_min,valid_max)
+  below:bool = compare.lt(rank,bound)
+  forced:u64 = int.add.checked(limit,current)
+  direct:bool = compare.eq(rank,forced)
+  selected:bool = bool.or(below,direct)
+  branch proper decide(input,origin,rank,at,current,bound,selected) invalid()
+block decide(table:readbuf,location:usize,sample:u64,time:u32,id:u64,ceil:u64,use:bool)
+  branch use command(table,location,time,id) skip(table,location,sample,time,id,ceil)
+block skip(mem:readbuf,pos:usize,token:u64,epoch:u32,item:u64,floor:u64)
+  stride:usize = const() {"value":30}
+  newpos:usize = int.add.checked(pos,stride)
+  step:u64 = const() {"value":1}
+  count:u64 = int.add.checked(item,step)
+  total:u64 = const() {"value":6}
+  more:bool = compare.lt(count,total)
+  begin:usize = const() {"value":0}
+  empty:u64 = const() {"value":0}
+  branch more threshold(mem,newpos,token,epoch,count,floor,begin,empty) invalid()
+block command(source:readbuf,place:usize,slotid:u32,chosen:u64)
+  tagoffset:usize = const() {"value":8}
+  pointer:usize = int.add.checked(place,tagoffset)
+  tag:u8 = buffer.load(source,pointer)
+  body:usize = const() {"value":1}
+  ix2:usize = int.add.checked(pointer,body)
+  stage:usize = int.cast(slotid) {"mode":"wrap"}
+  position:usize = int.add.checked(ix2,stage)
+  raw:u8 = buffer.load(source,position)
+  four:u8 = const() {"value":4}
+  terminal:u8 = const() {"value":99}
+  query:u8 = const() {"value":200}
+  upper:u8 = const() {"value":204}
+  known:bool = compare.lt(tag,four)
+  stop:bool = compare.lt(raw,terminal)
+  high:bool = compare.ge(raw,query)
+  inrange:bool = compare.lt(raw,upper)
+  buy:bool = bool.and(high,inrange)
+  legal:bool = bool.or(buy,stop)
+  grant:bool = bool.and(known,legal)
+  mode:u32 = int.cast(tag) {"mode":"wrap"}
+  value:u32 = int.cast(raw) {"mode":"wrap"}
+  sh:u32 = const() {"value":8}
+  scaled:u32 = int.shl.checked(mode,sh)
+  chosen32:u32 = int.cast(chosen) {"mode":"wrap"}
+  flagbits:u32 = const() {"value":10}
+  flag:u32 = int.shl.checked(chosen32,flagbits)
+  low:u32 = bit.or(value,scaled)
+  complete:u32 = bit.or(flag,low)
+  reject:u32 = const() {"value":65535}
+  result:u32 = select(grant,complete,reject)
+  ret(result)
+end
