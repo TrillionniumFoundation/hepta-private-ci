@@ -1,0 +1,144 @@
+{
+  "cases": {
+    "acquired": {
+      "seen": {
+        "applied": 2,
+        "duplicate": 2
+      },
+      "version": 2,
+      "waiting": null
+    },
+    "clean": {
+      "seen": {
+        "applied": 2,
+        "duplicate": 2
+      },
+      "version": 2,
+      "waiting": null
+    },
+    "closed": {
+      "seen": {
+        "applied": 2,
+        "duplicate": 2
+      },
+      "version": 2,
+      "waiting": null
+    },
+    "forward": {
+      "seen": {
+        "applied": 2,
+        "duplicate": 2
+      },
+      "version": 2,
+      "waiting": null
+    },
+    "forward-call": {
+      "seen": {},
+      "version": 0,
+      "waiting": "forward"
+    },
+    "forward-return": {
+      "seen": {},
+      "version": 0,
+      "waiting": "forward"
+    },
+    "inverse": {
+      "seen": {
+        "applied": 2,
+        "duplicate": 2
+      },
+      "version": 2,
+      "waiting": null
+    },
+    "inverse-call": {
+      "seen": {
+        "applied": 1,
+        "duplicate": 1
+      },
+      "version": 1,
+      "waiting": "inverse"
+    },
+    "inverse-return": {
+      "seen": {
+        "applied": 1,
+        "duplicate": 1
+      },
+      "version": 1,
+      "waiting": "inverse"
+    }
+  },
+  "exhaustive": {
+    "prefixes": {
+      "applied": 1972,
+      "conflict": 648,
+      "duplicate": 589,
+      "stale": 1975
+    },
+    "traces": {
+      "0": 81,
+      "1": 458,
+      "2": 757
+    }
+  },
+  "interrupt": {
+    "forward": {
+      "committed": {
+        "final": 1,
+        "reopened": 1,
+        "reply": "duplicate"
+      },
+      "inserted": {
+        "final": 1,
+        "reopened": 0,
+        "reply": "applied"
+      },
+      "updated": {
+        "final": 1,
+        "reopened": 0,
+        "reply": "applied"
+      }
+    },
+    "inverse": {
+      "committed": {
+        "final": 2,
+        "reopened": 2,
+        "reply": "duplicate"
+      },
+      "inserted": {
+        "final": 2,
+        "reopened": 1,
+        "reply": "applied"
+      },
+      "updated": {
+        "final": 2,
+        "reopened": 1,
+        "reply": "applied"
+      }
+    }
+  },
+  "live_models": 0,
+  "publications": 0,
+  "race": {
+    "distinct": {
+      "forward": {
+        "applied": 1,
+        "stale": 7
+      },
+      "inverse": {
+        "applied": 1,
+        "stale": 7
+      }
+    },
+    "shared": {
+      "forward": {
+        "applied": 1,
+        "duplicate": 7
+      },
+      "inverse": {
+        "applied": 1,
+        "duplicate": 7
+      }
+    }
+  },
+  "settlements": 0
+}
