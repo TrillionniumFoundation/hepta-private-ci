@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.ndu.hia-fixed40-adapter-static.v1",
+  "method": "Authoring-time literal projection, field/pointer inventory and static source inspection only. No source parser, compiler, evaluator, SMT solver, candidate or HIA workflow invoked.",
+  "workload_projection": [
+    {
+      "file": "WORKLOAD_S7.json",
+      "bytes": 2858,
+      "sha256": "c1094f114d62e34f22c0cd4b3b699a19ad4aa78720b2fd6ed8e7d1175f7eb005",
+      "lines": 31,
+      "rows": 24,
+      "argument_words": 96,
+      "u64_max_occurrences": 5,
+      "exact_string_projection": true,
+      "no_numeric_conversion_of_arguments": true
+    },
+    {
+      "file": "WORKLOAD_BUDGET.json",
+      "bytes": 2250,
+      "sha256": "23c5fd011ce2d7342501d248a58e4660ab3a3dc765699249f4c387b7573b5d6b",
+      "lines": 23,
+      "rows": 16,
+      "argument_words": 96,
+      "u64_max_occurrences": 5,
+      "exact_string_projection": true,
+      "no_numeric_conversion_of_arguments": true
+    }
+  ],
+  "input_captures": [
+    {
+      "id": "A01",
+      "file": "ndu_s7_risk_row.hiaasm",
+      "bytes": 2002,
+      "sha256": "c79d52a73ac1853bd5262ceaae871637d2a63d3116ee183bbe7e4c6483d50069",
+      "lines": 51,
+      "source_text_identical": true
+    },
+    {
+      "id": "A02",
+      "file": "ndu_budget_coordinate.hiaasm",
+      "bytes": 1708,
+      "sha256": "f6f2afb603ff194758c6bfd553bc03b6986b51a44ba5eb5a7dbd3276507d28ed",
+      "lines": 39,
+      "source_text_identical": true
+    },
+    {
+      "id": "A03",
+      "file": "WORKLOAD_S7.json",
+      "bytes": 2858,
+      "sha256": "c1094f114d62e34f22c0cd4b3b699a19ad4aa78720b2fd6ed8e7d1175f7eb005",
+      "lines": 31,
+      "source_text_identical": true
+    },
+    {
+      "id": "A04",
+      "file": "WORKLOAD_BUDGET.json",
+      "bytes": 2250,
+      "sha256": "23c5fd011ce2d7342501d248a58e4660ab3a3dc765699249f4c387b7573b5d6b",
+      "lines": 23,
+      "source_text_identical": true
+    },
+    {
+      "id": "A05",
+      "file": "OBJECTIVE.json",
+      "bytes": 242,
+      "sha256": "4a826768ba48fc11fe912dfbfd4bc6c90a5348e76bc90048667f5d08d914b5fd",
+      "lines": 11,
+      "source_text_identical": true
+    },
+    {
+      "id": "A06",
+      "file": "COST_POLICY.json",
+      "bytes": 226,
+      "sha256": "4474e2662c0a873af8fd1c96906f8695add6b6fe3f68fcd03d69ffad1b5dc753",
+      "lines": 10,
+      "source_text_identical": true
+    }
+  ],
+  "input_capture_total_bytes": 9286,
+  "request_shape_checks": [
+    {
+      "id": "A01",
+      "tool": "hia_artifact",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 2,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "A02",
+      "tool": "hia_artifact",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 2,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "A03",
+      "tool": "hia_artifact",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 2,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "A04",
+      "tool": "hia_artifact",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 2,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "A05",
+      "tool": "hia_artifact",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 2,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "A06",
+      "tool": "hia_artifact",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 2,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "R01",
+      "tool": "hia_context",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 6,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "R02",
+      "tool": "hia_candidate",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 3,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "R03",
+      "tool": "hia_verify",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 4,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "R04",
+      "tool": "hia_emit",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 6,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "R05",
+      "tool": "hia_verify",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 7,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "R06",
+      "tool": "hia_evaluate",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 7,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "B01",
+      "tool": "hia_context",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 6,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "B02",
+      "tool": "hia_candidate",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 3,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "B03",
+      "tool": "hia_verify",
+      "top_level_keys_match": true,
+      "dynamic_bindings": 4,
+      "all_dynamic_slots_null": true
+    },
+    {
+      "id": "B04",
