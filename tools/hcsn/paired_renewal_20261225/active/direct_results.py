@@ -3,7 +3,6 @@
 from pathlib import Path
 from statistics import median, mean
 import json, sys
-import numpy as np
 from relation_results import check, read
 from soft_record import decode
 
