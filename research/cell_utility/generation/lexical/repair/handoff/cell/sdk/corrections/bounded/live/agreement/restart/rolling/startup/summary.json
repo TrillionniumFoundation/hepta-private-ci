@@ -1,0 +1,1760 @@
+{
+  "overall": {
+    "once_parallel": {
+      "copy_ns": {
+        "maximum": 10972245,
+        "median": 351696.0,
+        "minimum": 218741,
+        "n": 24,
+        "p90": 2279330,
+        "total": 27594697
+      },
+      "elapsed_ns": {
+        "maximum": 710236533,
+        "median": 428097798.0,
+        "minimum": 232791893,
+        "n": 24,
+        "p90": 655225995,
+        "total": 10789953483
+      },
+      "extra_check_ns": {
+        "maximum": 0,
+        "median": 0.0,
+        "minimum": 0,
+        "n": 24,
+        "p90": 0,
+        "total": 0
+      },
+      "header_ns": {
+        "maximum": 9184620,
+        "median": 619921.5,
+        "minimum": 348336,
+        "n": 24,
+        "p90": 2165488,
+        "total": 32680526
+      },
+      "host_init_cpu": {
+        "maximum": 2584240,
+        "median": 1012554.5,
+        "minimum": 659240,
+        "n": 24,
+        "p90": 2248941,
+        "total": 28154050
+      },
+      "host_init_ns": {
+        "maximum": 2602724,
+        "median": 1022409.5,
+        "minimum": 660078,
+        "n": 24,
+        "p90": 2254958,
+        "total": 29428148
+      },
+      "lookup_ns": {
+        "maximum": 7737949,
+        "median": 611868.5,
+        "minimum": 238211,
+        "n": 24,
+        "p90": 3877280,
+        "total": 34389304
+      },
+      "new_transactions": {
+        "maximum": 3,
+        "median": 2.0,
+        "minimum": 2,
+        "n": 24,
+        "p90": 3,
+        "total": 56
+      },
+      "pair_ns": {
+        "maximum": 654020363,
+        "median": 381942490.5,
+        "minimum": 208283421,
+        "n": 24,
+        "p90": 615625863,
+        "total": 10005710614
+      },
+      "preflight_cpu": {
+        "maximum": 7637036,
+        "median": 607577.5,
+        "minimum": 348548,
+        "n": 24,
+        "p90": 1888936,
+        "total": 26384923
+      },
+      "reader_init_cpu": {
+        "maximum": 3864391,
+        "median": 1045448.0,
+        "minimum": 737646,
+        "n": 24,
+        "p90": 1848747,
+        "total": 29236526
+      },
+      "reader_init_ns": {
+        "maximum": 3861973,
+        "median": 1064028.5,
+        "minimum": 738256,
+        "n": 24,
+        "p90": 1850226,
+        "total": 29365058
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78.0,
+        "minimum": 78,
+        "n": 24,
+        "p90": 78,
+        "total": 1872
+      },
+      "ready_ns": {
+        "maximum": 709585759,
+        "median": 425552012.0,
+        "minimum": 232502805,
+        "n": 24,
+        "p90": 654604837,
+        "total": 10754668444
+      },
+      "rest_ns": {
+        "maximum": 252167382,
+        "median": 9539.5,
+        "minimum": 6560,
+        "n": 24,
+        "p90": 109602567,
+        "total": 714576103
+      },
+      "retry_cpu": {
+        "maximum": 7370261,
+        "median": 101320.0,
+        "minimum": 57006,
+        "n": 24,
+        "p90": 360496,
+        "total": 10817818
+      },
+      "sender_init_cpu": {
+        "maximum": 7518341,
+        "median": 2605512.5,
+        "minimum": 1437756,
+        "n": 24,
+        "p90": 4788544,
+        "total": 76877508
+      },
+      "sender_init_ns": {
+        "maximum": 7518185,
+        "median": 2654639.5,
+        "minimum": 1438143,
+        "n": 24,
+        "p90": 4787236,
+        "total": 77526037
+      },
+      "supervisor_cpu": {
+        "maximum": 21550350,
+        "median": 3170055.5,
+        "minimum": 1422443,
+        "n": 24,
+        "p90": 13539205,
+        "total": 134161934
+      }
+    },
+    "once_serial": {
+      "copy_ns": {
+        "maximum": 1716002,
+        "median": 339953.5,
+        "minimum": 206993,
+        "n": 24,
+        "p90": 1114434,
+        "total": 11939582
+      },
+      "elapsed_ns": {
+        "maximum": 1933882462,
+        "median": 707861567.5,
+        "minimum": 400511332,
+        "n": 24,
+        "p90": 1294756859,
+        "total": 19241283134
+      },
+      "extra_check_ns": {
+        "maximum": 0,
+        "median": 0.0,
+        "minimum": 0,
+        "n": 24,
+        "p90": 0,
+        "total": 0
+      },
+      "header_ns": {
+        "maximum": 10525588,
+        "median": 692312.5,
+        "minimum": 434336,
+        "n": 24,
+        "p90": 1844358,
+        "total": 34639070
+      },
+      "host_init_cpu": {
+        "maximum": 3729321,
+        "median": 888865.5,
+        "minimum": 760870,
+        "n": 24,
+        "p90": 1672355,
+        "total": 26735752
+      },
+      "host_init_ns": {
+        "maximum": 3728015,
+        "median": 889654.5,
+        "minimum": 787980,
+        "n": 24,
+        "p90": 1674229,
+        "total": 26780160
+      },
+      "lookup_ns": {
+        "maximum": 13384902,
+        "median": 849966.5,
+        "minimum": 275070,
+        "n": 24,
+        "p90": 8503844,
+        "total": 57949959
+      },
+      "new_transactions": {
+        "maximum": 3,
+        "median": 2.0,
+        "minimum": 2,
+        "n": 24,
+        "p90": 3,
+        "total": 56
+      },
+      "pair_ns": {
+        "maximum": 1427093284,
+        "median": 321765916.5,
+        "minimum": 196945648,
+        "n": 24,
+        "p90": 691258906,
+        "total": 10476434745
+      },
+      "preflight_cpu": {
+        "maximum": 7519233,
+        "median": 670130.5,
+        "minimum": 434336,
+        "n": 24,
+        "p90": 1845522,
+        "total": 29053561
+      },
+      "reader_init_cpu": {
+        "maximum": 5614872,
+        "median": 1105071.5,
+        "minimum": 697516,
+        "n": 24,
+        "p90": 3802249,
+        "total": 39984509
+      },
+      "reader_init_ns": {
+        "maximum": 5614236,
+        "median": 1146863.5,
+        "minimum": 698566,
+        "n": 24,
+        "p90": 3801686,
+        "total": 40318098
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78.0,
+        "minimum": 78,
+        "n": 24,
+        "p90": 78,
+        "total": 1872
+      },
+      "ready_ns": {
+        "maximum": 1933478401,
+        "median": 706650212.0,
+        "minimum": 400038662,
+        "n": 24,
+        "p90": 1288159471,
+        "total": 19179236920
+      },
+      "rest_ns": {
+        "maximum": 1011595166,
+        "median": 259771411.5,
+        "minimum": 201892630,
+        "n": 24,
+        "p90": 685170927,
+        "total": 8651214541
+      },
+      "retry_cpu": {
+        "maximum": 2070728,
+        "median": 143564.0,
+        "minimum": 57726,
+        "n": 24,
+        "p90": 753391,
+        "total": 8192265
+      },
+      "sender_init_cpu": {
+        "maximum": 16470652,
+        "median": 2767216.5,
+        "minimum": 1800755,
+        "n": 24,
+        "p90": 7775243,
+        "total": 103238806
+      },
+      "sender_init_ns": {
+        "maximum": 16472238,
+        "median": 2766336.5,
+        "minimum": 1800771,
+        "n": 24,
+        "p90": 10653934,
+        "total": 112136182
+      },
+      "supervisor_cpu": {
+        "maximum": 34662592,
+        "median": 7284167.5,
+        "minimum": 2395621,
+        "n": 24,
+        "p90": 20380244,
+        "total": 233432761
+      }
+    },
+    "twice_parallel": {
+      "copy_ns": {
+        "maximum": 3610566,
+        "median": 442628.5,
+        "minimum": 215315,
+        "n": 24,
+        "p90": 1327797,
+        "total": 16152700
+      },
+      "elapsed_ns": {
+        "maximum": 1177327776,
+        "median": 502789316.0,
+        "minimum": 218026253,
+        "n": 24,
+        "p90": 718385522,
+        "total": 12391767835
+      },
+      "extra_check_ns": {
+        "maximum": 178978755,
+        "median": 5150109.5,
+        "minimum": 2534040,
+        "n": 24,
+        "p90": 15523147,
+        "total": 338882475
+      },
+      "header_ns": {
+        "maximum": 24515056,
+        "median": 948343.5,
+        "minimum": 439233,
+        "n": 24,
+        "p90": 3247128,
+        "total": 53433349
+      },
+      "host_init_cpu": {
+        "maximum": 1852252,
+        "median": 952535.0,
+        "minimum": 617077,
+        "n": 24,
+        "p90": 1081407,
+        "total": 23105503
+      },
+      "host_init_ns": {
+        "maximum": 1852881,
+        "median": 952980.0,
+        "minimum": 617763,
+        "n": 24,
+        "p90": 1206974,
+        "total": 23498124
+      },
+      "lookup_ns": {
+        "maximum": 15611583,
+        "median": 629060.0,
+        "minimum": 231310,
+        "n": 24,
+        "p90": 5829402,
+        "total": 50696831
+      },
+      "new_transactions": {
+        "maximum": 3,
+        "median": 2.0,
+        "minimum": 2,
+        "n": 24,
+        "p90": 3,
+        "total": 56
+      },
+      "pair_ns": {
+        "maximum": 1154241991,
+        "median": 396751539.0,
+        "minimum": 214067359,
+        "n": 24,
+        "p90": 710843133,
+        "total": 11013801588
+      },
+      "preflight_cpu": {
+        "maximum": 176775423,
+        "median": 5986952.5,
+        "minimum": 3273594,
+        "n": 24,
+        "p90": 16327479,
+        "total": 343279930
+      },
+      "reader_init_cpu": {
+        "maximum": 6891780,
+        "median": 1157555.0,
+        "minimum": 709604,
+        "n": 24,
+        "p90": 1742479,
+        "total": 35226151
+      },
+      "reader_init_ns": {
+        "maximum": 6950859,
+        "median": 1158085.0,
+        "minimum": 710033,
+        "n": 24,
+        "p90": 1743415,
+        "total": 35688371
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78.0,
+        "minimum": 78,
+        "n": 24,
+        "p90": 78,
+        "total": 1872
+      },
+      "ready_ns": {
+        "maximum": 1165409630,
+        "median": 502136391.5,
+        "minimum": 217646589,
+        "n": 24,
+        "p90": 716442825,
+        "total": 12339088763
+      },
+      "rest_ns": {
+        "maximum": 422909174,
+        "median": 10110.5,
+        "minimum": 6470,
+        "n": 24,
+        "p90": 84010578,
+        "total": 927235725
+      },
+      "retry_cpu": {
+        "maximum": 1982766,
+        "median": 110129.0,
+        "minimum": 63534,
+        "n": 24,
+        "p90": 282279,
+        "total": 5710906
+      },
+      "sender_init_cpu": {
+        "maximum": 6475602,
+        "median": 2621697.5,
+        "minimum": 1396685,
+        "n": 24,
+        "p90": 4151017,
+        "total": 71437028
+      },
+      "sender_init_ns": {
+        "maximum": 7697060,
+        "median": 3076139.5,
+        "minimum": 1397572,
+        "n": 24,
+        "p90": 4212387,
+        "total": 77713843
+      },
+      "supervisor_cpu": {
+        "maximum": 192231489,
+        "median": 9462828.5,
+        "minimum": 4976483,
+        "n": 24,
+        "p90": 28641875,
+        "total": 442371357
+      }
+    },
+    "twice_serial": {
+      "copy_ns": {
+        "maximum": 10065313,
+        "median": 323248.5,
+        "minimum": 215728,
+        "n": 24,
+        "p90": 1493257,
+        "total": 23071086
+      },
+      "elapsed_ns": {
+        "maximum": 1406178050,
+        "median": 570994425.0,
+        "minimum": 403746069,
+        "n": 24,
+        "p90": 1138879425,
+        "total": 16128061548
+      },
+      "extra_check_ns": {
+        "maximum": 19590733,
+        "median": 4731988.0,
+        "minimum": 2164853,
+        "n": 24,
+        "p90": 11512274,
+        "total": 154554579
+      },
+      "header_ns": {
+        "maximum": 5905075,
+        "median": 842688.0,
+        "minimum": 365147,
+        "n": 24,
+        "p90": 5328142,
+        "total": 40980863
+      },
+      "host_init_cpu": {
+        "maximum": 4122986,
+        "median": 899987.0,
+        "minimum": 640191,
+        "n": 24,
+        "p90": 1887354,
+        "total": 27983649
+      },
+      "host_init_ns": {
+        "maximum": 4120869,
+        "median": 906955.5,
+        "minimum": 640989,
+        "n": 24,
+        "p90": 1887883,
+        "total": 28158772
+      },
+      "lookup_ns": {
+        "maximum": 6667713,
+        "median": 426653.0,
+        "minimum": 141453,
+        "n": 24,
+        "p90": 3786785,
+        "total": 27820432
+      },
+      "new_transactions": {
+        "maximum": 3,
+        "median": 2.0,
+        "minimum": 2,
+        "n": 24,
+        "p90": 3,
+        "total": 56
+      },
+      "pair_ns": {
+        "maximum": 932757525,
+        "median": 306878481.5,
+        "minimum": 190974393,
+        "n": 24,
+        "p90": 751421275,
+        "total": 8993430420
+      },
+      "preflight_cpu": {
+        "maximum": 21714252,
+        "median": 5425055.5,
+        "minimum": 2681214,
+        "n": 24,
+        "p90": 15198861,
+        "total": 170644367
+      },
+      "reader_init_cpu": {
+        "maximum": 3930730,
+        "median": 1039875.5,
+        "minimum": 790255,
+        "n": 24,
+        "p90": 1728107,
+        "total": 30412971
+      },
+      "reader_init_ns": {
+        "maximum": 3928528,
+        "median": 1047813.5,
+        "minimum": 791266,
+        "n": 24,
+        "p90": 1728692,
+        "total": 30675622
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78.0,
+        "minimum": 78,
+        "n": 24,
+        "p90": 78,
+        "total": 1872
+      },
+      "ready_ns": {
+        "maximum": 1399481734,
+        "median": 570741717.5,
+        "minimum": 403350331,
+        "n": 24,
+        "p90": 1138275941,
+        "total": 16099354565
+      },
+      "rest_ns": {
+        "maximum": 642648609,
+        "median": 251089028.5,
+        "minimum": 194241250,
+        "n": 24,
+        "p90": 437022397,
+        "total": 6908826397
+      },
+      "retry_cpu": {
+        "maximum": 2111998,
+        "median": 81220.0,
+        "minimum": 34071,
+        "n": 24,
+        "p90": 451101,
+        "total": 5973535
+      },
+      "sender_init_cpu": {
+        "maximum": 6974052,
+        "median": 2522949.0,
+        "minimum": 1723421,
+        "n": 24,
+        "p90": 5377219,
+        "total": 76137726
+      },
+      "sender_init_ns": {
+        "maximum": 6972049,
+        "median": 2594737.0,
+        "minimum": 1732427,
+        "n": 24,
+        "p90": 5376716,
+        "total": 76750597
+      },
+      "supervisor_cpu": {
+        "maximum": 44620279,
+        "median": 9824745.5,
+        "minimum": 5210062,
+        "n": 24,
+        "p90": 21303569,
+        "total": 299804231
+      }
+    }
+  },
+  "paired": {
+    "avoid_parallel": {
+      "by_archive": {
+        "claude": {
+          "faster": 3,
+          "maximum": 622599874,
+          "median": 3782672.5,
+          "minimum": -93748418,
+          "n": 6,
+          "p90": 622599874,
+          "slower": 3,
+          "total": 663037612
+        },
+        "gpt": {
+          "faster": 3,
+          "maximum": 89304784,
+          "median": -24063507.0,
+          "minimum": -82969499,
+          "n": 6,
+          "p90": 89304784,
+          "slower": 3,
+          "total": -102521069
+        },
+        "mini": {
+          "faster": 5,
+          "maximum": 329651172,
+          "median": 129618103.5,
+          "minimum": -207490461,
+          "n": 6,
+          "p90": 329651172,
+          "slower": 1,
+          "total": 771727573
+        },
+        "o4": {
+          "faster": 2,
+          "maximum": 316549600,
+          "median": -11878233.5,
+          "minimum": -126897958,
+          "n": 6,
+          "p90": 316549600,
+          "slower": 4,
+          "total": 269570236
+        }
+      },
+      "by_point": {
+        "127": {
+          "faster": 6,
+          "maximum": 329651172,
+          "median": 152431157.0,
+          "minimum": -88936719,
+          "n": 8,
+          "p90": 329651172,
+          "slower": 2,
+          "total": 1132295788
+        },
+        "148": {
+          "faster": 3,
+          "maximum": 123357818,
+          "median": -82045131.0,
+          "minimum": -207490461,
+          "n": 8,
+          "p90": 123357818,
+          "slower": 5,
+          "total": -455990536
+        },
+        "64": {
+          "faster": 4,
+          "maximum": 622599874,
+          "median": 50920097.0,
+          "minimum": -82969499,
+          "n": 8,
+          "p90": 622599874,
+          "slower": 4,
+          "total": 925509100
+        }
+      },
+      "elapsed": {
+        "faster": 13,
+        "maximum": 622599874,
+        "median": 7523965.5,
+        "minimum": -207490461,
+        "n": 24,
+        "p90": 316549600,
+        "slower": 11,
+        "total": 1601814352
+      },
+      "faster_units": 7,
+      "ready": {
+        "maximum": 611190501,
+        "median": 9984642.5,
+        "minimum": -200840508,
+        "n": 24,
+        "p90": 310996928,
+        "total": 1584420319
+      },
+      "supervisor_cpu": {
+        "maximum": 190476261,
+        "median": 5020459.0,
+        "minimum": -4612162,
+        "n": 24,
+        "p90": 14730940,
+        "total": 308209423
+      },
+      "units": 12
+    },
+    "avoid_serial": {
+      "by_archive": {
+        "claude": {
+          "faster": 4,
+          "maximum": 930661350,
+          "median": 12494705.5,
+          "minimum": -151735521,
+          "n": 6,
+          "p90": 930661350,
+          "slower": 2,
+          "total": 702775819
+        },
+        "gpt": {
+          "faster": 2,
+          "maximum": 609034595,
+          "median": -68114781.5,
+          "minimum": -517905356,
+          "n": 6,
+          "p90": 609034595,
+          "slower": 4,
+          "total": -141546810
+        },
+        "mini": {
+          "faster": 1,
+          "maximum": 369418794,
+          "median": -643334843.0,
+          "minimum": -1212259392,
+          "n": 6,
+          "p90": 369418794,
+          "slower": 5,
+          "total": -3007764410
+        },
+        "o4": {
+          "faster": 4,
+          "maximum": 103381956,
+          "median": 33198323.5,
+          "minimum": -607495459,
+          "n": 6,
+          "p90": 103381956,
+          "slower": 2,
+          "total": -666686185
+        }
+      },
+      "by_point": {
+        "127": {
+          "faster": 2,
+          "maximum": 38730957,
+          "median": -276082791.5,
+          "minimum": -1212259392,
+          "n": 8,
+          "p90": 38730957,
+          "slower": 6,
+          "total": -2906774993
+        },
+        "148": {
+          "faster": 6,
+          "maximum": 930661350,
+          "median": 75157109.0,
+          "minimum": -873374050,
+          "n": 8,
+          "p90": 930661350,
+          "slower": 2,
+          "total": 502126245
+        },
+        "64": {
+          "faster": 3,
+          "maximum": 609034595,
+          "median": -39755995.0,
+          "minimum": -875854547,
+          "n": 8,
+          "p90": 609034595,
+          "slower": 5,
+          "total": -708572838
+        }
+      },
+      "elapsed": {
+        "faster": 11,
+        "maximum": 930661350,
+        "median": -30758365.5,
+        "minimum": -1212259392,
+        "n": 24,
+        "p90": 369418794,
+        "slower": 13,
+        "total": -3113221586
+      },
+      "faster_units": 3,
+      "ready": {
+        "maximum": 930297580,
+        "median": -31244243.5,
+        "minimum": -1214300225,
+        "n": 24,
+        "p90": 382226061,
+        "total": -3079882355
+      },
+      "supervisor_cpu": {
+        "maximum": 37005135,
+        "median": 2586007.5,
+        "minimum": -22204610,
+        "n": 24,
+        "p90": 18812408,
+        "total": 66371470
+      },
+      "units": 12
+    },
+    "overlap_once": {
+      "by_archive": {
+        "claude": {
+          "faster": 6,
+          "maximum": 313611877,
+          "median": 200632262.0,
+          "minimum": 130782799,
+          "n": 6,
+          "p90": 313611877,
+          "slower": 0,
+          "total": 1219914367
+        },
+        "gpt": {
+          "faster": 5,
+          "maximum": 871459777,
+          "median": 280065827.5,
+          "minimum": -208322912,
+          "n": 6,
+          "p90": 871459777,
+          "slower": 1,
+          "total": 1695278143
+        },
+        "mini": {
+          "faster": 6,
+          "maximum": 1511123440,
+          "median": 769496185.5,
+          "minimum": 47674358,
+          "n": 6,
+          "p90": 1511123440,
+          "slower": 0,
+          "total": 4416529719
+        },
+        "o4": {
+          "faster": 5,
+          "maximum": 488419872,
+          "median": 166211012.5,
+          "minimum": -188507358,
+          "n": 6,
+          "p90": 488419872,
+          "slower": 1,
+          "total": 1119607422
+        }
+      },
+      "by_point": {
+        "127": {
+          "faster": 8,
+          "maximum": 1511123440,
+          "median": 411318967.5,
+          "minimum": 155435637,
+          "n": 8,
+          "p90": 1511123440,
+          "slower": 0,
+          "total": 4383524573
+        },
+        "148": {
+          "faster": 7,
+          "maximum": 1119229239,
+          "median": 188248349.5,
+          "minimum": -208322912,
+          "n": 8,
+          "p90": 1119229239,
+          "slower": 1,
+          "total": 2132248286
+        },
+        "64": {
+          "faster": 7,
+          "maximum": 917627518,
+          "median": 178348195.5,
+          "minimum": -188507358,
+          "n": 8,
+          "p90": 917627518,
+          "slower": 1,
+          "total": 1935556792
+        }
+      },
+      "elapsed": {
+        "faster": 22,
+        "maximum": 1511123440,
+        "median": 229729338.5,
+        "minimum": -208322912,
+        "n": 24,
+        "p90": 917627518,
+        "slower": 2,
+        "total": 8451329651
+      },
+      "faster_units": 12,
+      "ready": {
+        "maximum": 1515485691,
+        "median": 230920633.5,
+        "minimum": -208040666,
+        "n": 24,
+        "p90": 911794034,
+        "total": 8424568476
+      },
+      "supervisor_cpu": {
+        "maximum": 26495969,
+        "median": 2868753.0,
+        "minimum": -16467810,
+        "n": 24,
+        "p90": 17365495,
+        "total": 99270827
+      },
+      "units": 12
+    },
+    "overlap_twice": {
+      "by_archive": {
+        "claude": {
+          "faster": 4,
+          "maximum": 1164881443,
+          "median": 233612592.0,
+          "minimum": -643552596,
+          "n": 6,
+          "p90": 1164881443,
+          "slower": 2,
+          "total": 1259652574
+        },
+        "gpt": {
+          "faster": 5,
+          "maximum": 888510628,
+          "median": 208260230.0,
+          "minimum": -26600235,
+          "n": 6,
+          "p90": 888510628,
+          "slower": 1,
+          "total": 1656252402
+        },
+        "mini": {
+          "faster": 3,
+          "maximum": 776419566,
+          "median": -24846818.0,
+          "minimum": -121581955,
+          "n": 6,
+          "p90": 776419566,
+          "slower": 3,
+          "total": 637037736
+        },
+        "o4": {
+          "faster": 2,
+          "maximum": 350816608,
+          "median": -63881228.5,
+          "minimum": -151899993,
+          "n": 6,
+          "p90": 350816608,
+          "slower": 4,
+          "total": 183351001
+        }
+      },
+      "by_point": {
+        "127": {
+          "faster": 4,
+          "maximum": 269665484,
+          "median": -12542918.5,
+          "minimum": -122383006,
+          "n": 8,
+          "p90": 269665484,
+          "slower": 4,
+          "total": 344453792
+        },
+        "148": {
+          "faster": 7,
+          "maximum": 1164881443,
+          "median": 275039745.5,
+          "minimum": -26600235,
+          "n": 8,
+          "p90": 1164881443,
+          "slower": 1,
+          "total": 3090365067
+        },
+        "64": {
+          "faster": 3,
+          "maximum": 888510628,
+          "median": -46255280.0,
+          "minimum": -643552596,
+          "n": 8,
+          "p90": 888510628,
+          "slower": 5,
+          "total": 301474854
+        }
+      },
+      "elapsed": {
+        "faster": 14,
+        "maximum": 1164881443,
+        "median": 115326718.0,
+        "minimum": -643552596,
+        "n": 24,
+        "p90": 776419566,
+        "slower": 10,
+        "total": 3736293713
+      },
+      "faster_units": 7,
+      "ready": {
+        "maximum": 1164465144,
+        "median": 115595920.5,
+        "minimum": -632327727,
+        "n": 24,
+        "p90": 776925760,
+        "total": 3760265802
+      },
+      "supervisor_cpu": {
+        "maximum": 39643796,
+        "median": -126516.5,
+        "minimum": -186939697,
+        "n": 24,
+        "p90": 11104043,
+        "total": -142567126
+      },
+      "units": 12
+    },
+    "together": {
+      "by_archive": {
+        "claude": {
+          "faster": 5,
+          "maximum": 1071133025,
+          "median": 221216021.0,
+          "minimum": -20952722,
+          "n": 6,
+          "p90": 1071133025,
+          "slower": 1,
+          "total": 1922690186
+        },
+        "gpt": {
+          "faster": 5,
+          "maximum": 834948187,
+          "median": 218492119.0,
+          "minimum": -96942079,
+          "n": 6,
+          "p90": 834948187,
+          "slower": 1,
+          "total": 1553731333
+        },
+        "mini": {
+          "faster": 6,
+          "maximum": 568929105,
+          "median": 226962203.0,
+          "minimum": 41772971,
+          "n": 6,
+          "p90": 568929105,
+          "slower": 0,
+          "total": 1408765309
+        },
+        "o4": {
+          "faster": 4,
+          "maximum": 223918650,
+          "median": 157376624.0,
+          "minimum": -160841668,
+          "n": 6,
+          "p90": 223918650,
+          "slower": 2,
+          "total": 452921237
+        }
+      },
+      "by_point": {
+        "127": {
+          "faster": 7,
+          "maximum": 353554421,
+          "median": 201117905.5,
+          "minimum": -119075587,
+          "n": 8,
+          "p90": 353554421,
+          "slower": 1,
+          "total": 1476749580
+        },
+        "148": {
+          "faster": 7,
+          "maximum": 1071133025,
+          "median": 234886919.5,
+          "minimum": -96942079,
+          "n": 8,
+          "p90": 1071133025,
+          "slower": 1,
+          "total": 2634374531
+        },
+        "64": {
+          "faster": 6,
+          "maximum": 834948187,
+          "median": 43523875.0,
+          "minimum": -160841668,
+          "n": 8,
+          "p90": 834948187,
+          "slower": 2,
+          "total": 1226983954
+        }
+      },
+      "elapsed": {
+        "faster": 20,
+        "maximum": 1071133025,
+        "median": 192243412.0,
+        "minimum": -160841668,
+        "n": 24,
+        "p90": 568929105,
+        "slower": 4,
+        "total": 5338108065
+      },
+      "faster_units": 12,
+      "ready": {
+        "maximum": 1072819634,
+        "median": 192239220.5,
+        "minimum": -160485559,
+        "n": 24,
+        "p90": 576085252,
+        "total": 5344686121
+      },
+      "supervisor_cpu": {
+        "maximum": 43197836,
+        "median": 4691783.5,
+        "minimum": -4159857,
+        "n": 24,
+        "p90": 14384849,
+        "total": 165642297
+      },
+      "units": 12
+    }
+  },
+  "synthetic": {
+    "once_parallel": {
+      "blocked": {
+        "maximum": true,
+        "median": true,
+        "minimum": false,
+        "n": 9,
+        "p90": true,
+        "total": 6
+      },
+      "child_wire": {
+        "maximum": 58,
+        "median": 8,
+        "minimum": 0,
+        "n": 9,
+        "p90": 58,
+        "total": 106
+      },
+      "duplicate": {
+        "maximum": 1,
+        "median": 0,
+        "minimum": 0,
+        "n": 9,
+        "p90": 1,
+        "total": 4
+      },
+      "elapsed_ns": {
+        "maximum": 1646424917,
+        "median": 543436225,
+        "minimum": 235840966,
+        "n": 9,
+        "p90": 1646424917,
+        "total": 6337552212
+      },
+      "extra_check_ns": {
+        "maximum": 0,
+        "median": 0,
+        "minimum": 0,
+        "n": 9,
+        "p90": 0,
+        "total": 0
+      },
+      "header_ns": {
+        "maximum": 13137343,
+        "median": 1025570,
+        "minimum": 588460,
+        "n": 9,
+        "p90": 13137343,
+        "total": 21322345
+      },
+      "host_init_cpu": {
+        "maximum": 7825256,
+        "median": 901920,
+        "minimum": 689535,
+        "n": 9,
+        "p90": 7825256,
+        "total": 16572603
+      },
+      "host_init_ns": {
+        "maximum": 7666971,
+        "median": 926219,
+        "minimum": 689587,
+        "n": 9,
+        "p90": 7666971,
+        "total": 16697546
+      },
+      "host_wire": {
+        "maximum": 37,
+        "median": 31,
+        "minimum": 30,
+        "n": 9,
+        "p90": 37,
+        "total": 283
+      },
+      "pair_ns": {
+        "maximum": 1640717075,
+        "median": 503873340,
+        "minimum": 205009239,
+        "n": 9,
+        "p90": 1640717075,
+        "total": 5487028736
+      },
+      "preflight_cpu": {
+        "maximum": 13117741,
+        "median": 1027396,
+        "minimum": 588284,
+        "n": 9,
+        "p90": 13117741,
+        "total": 21389630
+      },
+      "reader_init_cpu": {
+        "maximum": 1717422,
+        "median": 1006085,
+        "minimum": 880518,
+        "n": 9,
+        "p90": 1717422,
+        "total": 10671753
+      },
+      "reader_init_ns": {
+        "maximum": 3796087,
+        "median": 1094405,
+        "minimum": 881056,
+        "n": 9,
+        "p90": 3796087,
+        "total": 13261038
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78,
+        "minimum": 78,
+        "n": 9,
+        "p90": 78,
+        "total": 702
+      },
+      "ready_ns": {
+        "maximum": 1642116153,
+        "median": 542836649,
+        "minimum": 234466920,
+        "n": 9,
+        "p90": 1642116153,
+        "total": 6267214289
+      },
+      "rest_ns": {
+        "maximum": 567949403,
+        "median": 12118,
+        "minimum": 6690,
+        "n": 9,
+        "p90": 567949403,
+        "total": 755701331
+      },
+      "sender_init_cpu": {
+        "maximum": 2583919,
+        "median": 1615360,
+        "minimum": 1132312,
+        "n": 9,
+        "p90": 2583919,
+        "total": 14908849
+      },
+      "sender_init_ns": {
+        "maximum": 2583755,
+        "median": 1616653,
+        "minimum": 1132563,
+        "n": 9,
+        "p90": 2583755,
+        "total": 15163833
+      },
+      "supervisor_cpu": {
+        "maximum": 22858101,
+        "median": 4143476,
+        "minimum": 2092930,
+        "n": 9,
+        "p90": 22858101,
+        "total": 74568588
+      }
+    },
+    "once_serial": {
+      "blocked": {
+        "maximum": true,
+        "median": true,
+        "minimum": false,
+        "n": 9,
+        "p90": true,
+        "total": 6
+      },
+      "child_wire": {
+        "maximum": 58,
+        "median": 8,
+        "minimum": 0,
+        "n": 9,
+        "p90": 58,
+        "total": 106
+      },
+      "duplicate": {
+        "maximum": 1,
+        "median": 0,
+        "minimum": 0,
+        "n": 9,
+        "p90": 1,
+        "total": 4
+      },
+      "elapsed_ns": {
+        "maximum": 1463545429,
+        "median": 801692145,
+        "minimum": 475997857,
+        "n": 9,
+        "p90": 1463545429,
+        "total": 7582812017
+      },
+      "extra_check_ns": {
+        "maximum": 0,
+        "median": 0,
+        "minimum": 0,
+        "n": 9,
+        "p90": 0,
+        "total": 0
+      },
+      "header_ns": {
+        "maximum": 1015365,
+        "median": 706748,
+        "minimum": 528203,
+        "n": 9,
+        "p90": 1015365,
+        "total": 6442126
+      },
+      "host_init_cpu": {
+        "maximum": 7575225,
+        "median": 978774,
+        "minimum": 767520,
+        "n": 9,
+        "p90": 7575225,
+        "total": 16057859
+      },
+      "host_init_ns": {
+        "maximum": 7570948,
+        "median": 979561,
+        "minimum": 768019,
+        "n": 9,
+        "p90": 7570948,
+        "total": 16193353
+      },
+      "host_wire": {
+        "maximum": 37,
+        "median": 31,
+        "minimum": 30,
+        "n": 9,
+        "p90": 37,
+        "total": 283
+      },
+      "pair_ns": {
+        "maximum": 999919231,
+        "median": 302474256,
+        "minimum": 224028106,
+        "n": 9,
+        "p90": 999919231,
+        "total": 4159781697
+      },
+      "preflight_cpu": {
+        "maximum": 1016310,
+        "median": 707011,
+        "minimum": 528616,
+        "n": 9,
+        "p90": 1016310,
+        "total": 6366359
+      },
+      "reader_init_cpu": {
+        "maximum": 1883139,
+        "median": 1018894,
+        "minimum": 792116,
+        "n": 9,
+        "p90": 1883139,
+        "total": 9694447
+      },
+      "reader_init_ns": {
+        "maximum": 2091544,
+        "median": 1019871,
+        "minimum": 793146,
+        "n": 9,
+        "p90": 2091544,
+        "total": 9990512
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78,
+        "minimum": 78,
+        "n": 9,
+        "p90": 78,
+        "total": 702
+      },
+      "ready_ns": {
+        "maximum": 1447741651,
+        "median": 782231969,
+        "minimum": 474057159,
+        "n": 9,
+        "p90": 1447741651,
+        "total": 7525017659
+      },
+      "rest_ns": {
+        "maximum": 590668332,
+        "median": 367353445,
+        "minimum": 242698766,
+        "n": 9,
+        "p90": 590668332,
+        "total": 3358388601
+      },
+      "sender_init_cpu": {
+        "maximum": 2611390,
+        "median": 1470735,
+        "minimum": 1257358,
+        "n": 9,
+        "p90": 2611390,
+        "total": 15580270
+      },
+      "sender_init_ns": {
+        "maximum": 3275082,
+        "median": 1570278,
+        "minimum": 1257211,
+        "n": 9,
+        "p90": 3275082,
+        "total": 17463407
+      },
+      "supervisor_cpu": {
+        "maximum": 5853472,
+        "median": 4057540,
+        "minimum": 2466685,
+        "n": 9,
+        "p90": 5853472,
+        "total": 36480577
+      }
+    },
+    "twice_parallel": {
+      "blocked": {
+        "maximum": true,
+        "median": true,
+        "minimum": false,
+        "n": 9,
+        "p90": true,
+        "total": 6
+      },
+      "child_wire": {
+        "maximum": 58,
+        "median": 8,
+        "minimum": 0,
+        "n": 9,
+        "p90": 58,
+        "total": 106
+      },
+      "duplicate": {
+        "maximum": 1,
+        "median": 0,
+        "minimum": 0,
+        "n": 9,
+        "p90": 1,
+        "total": 4
+      },
+      "elapsed_ns": {
+        "maximum": 1414113178,
+        "median": 467486357,
+        "minimum": 264116580,
+        "n": 9,
+        "p90": 1414113178,
+        "total": 5536967519
+      },
+      "extra_check_ns": {
+        "maximum": 17539024,
+        "median": 3015310,
+        "minimum": 1451515,
+        "n": 9,
+        "p90": 17539024,
+        "total": 40385797
+      },
+      "header_ns": {
+        "maximum": 72494181,
+        "median": 665457,
+        "minimum": 443960,
+        "n": 9,
+        "p90": 72494181,
+        "total": 78123759
+      },
+      "host_init_cpu": {
+        "maximum": 9487986,
+        "median": 1347192,
+        "minimum": 823233,
+        "n": 9,
+        "p90": 9487986,
+        "total": 19482385
+      },
+      "host_init_ns": {
+        "maximum": 9858629,
+        "median": 1345959,
+        "minimum": 824056,
+        "n": 9,
+        "p90": 9858629,
+        "total": 19869059
+      },
+      "host_wire": {
+        "maximum": 37,
+        "median": 31,
+        "minimum": 30,
+        "n": 9,
+        "p90": 37,
+        "total": 283
+      },
+      "pair_ns": {
+        "maximum": 1317364767,
+        "median": 324752616,
+        "minimum": 259116796,
+        "n": 9,
+        "p90": 1317364767,
+        "total": 4497793525
+      },
+      "preflight_cpu": {
+        "maximum": 49735095,
+        "median": 3760146,
+        "minimum": 2045940,
+        "n": 9,
+        "p90": 49735095,
+        "total": 78096919
+      },
+      "reader_init_cpu": {
+        "maximum": 2180359,
+        "median": 992815,
+        "minimum": 703555,
+        "n": 9,
+        "p90": 2180359,
+        "total": 9705440
+      },
+      "reader_init_ns": {
+        "maximum": 2180327,
+        "median": 994554,
+        "minimum": 703653,
+        "n": 9,
+        "p90": 2180327,
+        "total": 9760287
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78,
+        "minimum": 78,
+        "n": 9,
+        "p90": 78,
+        "total": 702
+      },
+      "ready_ns": {
+        "maximum": 1407511954,
+        "median": 464698842,
+        "minimum": 262923067,
+        "n": 9,
+        "p90": 1407511954,
+        "total": 5455983852
+      },
+      "rest_ns": {
+        "maximum": 494860108,
+        "median": 18354228,
+        "minimum": 7391,
+        "n": 9,
+        "p90": 494860108,
+        "total": 839050587
+      },
+      "sender_init_cpu": {
+        "maximum": 2587975,
+        "median": 1961234,
+        "minimum": 1035799,
+        "n": 9,
+        "p90": 2587975,
+        "total": 16198076
+      },
+      "sender_init_ns": {
+        "maximum": 6553453,
+        "median": 2148308,
+        "minimum": 1036797,
+        "n": 9,
+        "p90": 6553453,
+        "total": 25036154
+      },
+      "supervisor_cpu": {
+        "maximum": 69708269,
+        "median": 8529342,
+        "minimum": 4454621,
+        "n": 9,
+        "p90": 69708269,
+        "total": 128112902
+      }
+    },
+    "twice_serial": {
+      "blocked": {
+        "maximum": true,
+        "median": true,
+        "minimum": false,
+        "n": 9,
+        "p90": true,
+        "total": 6
+      },
+      "child_wire": {
+        "maximum": 58,
+        "median": 8,
+        "minimum": 0,
+        "n": 9,
+        "p90": 58,
+        "total": 106
+      },
+      "duplicate": {
+        "maximum": 1,
+        "median": 0,
+        "minimum": 0,
+        "n": 9,
+        "p90": 1,
+        "total": 4
+      },
+      "elapsed_ns": {
+        "maximum": 2404344024,
+        "median": 693314107,
+        "minimum": 415323726,
+        "n": 9,
+        "p90": 2404344024,
+        "total": 8297644706
+      },
+      "extra_check_ns": {
+        "maximum": 17388516,
+        "median": 5780791,
+        "minimum": 1738771,
+        "n": 9,
+        "p90": 17388516,
+        "total": 56285307
+      },
+      "header_ns": {
+        "maximum": 2862050,
+        "median": 813851,
+        "minimum": 551408,
+        "n": 9,
+        "p90": 2862050,
+        "total": 10983382
+      },
+      "host_init_cpu": {
+        "maximum": 24777194,
+        "median": 916081,
+        "minimum": 834620,
+        "n": 9,
+        "p90": 24777194,
+        "total": 37121525
+      },
+      "host_init_ns": {
+        "maximum": 24777222,
+        "median": 917777,
+        "minimum": 834833,
+        "n": 9,
+        "p90": 24777222,
+        "total": 37128846
+      },
+      "host_wire": {
+        "maximum": 37,
+        "median": 31,
+        "minimum": 30,
+        "n": 9,
+        "p90": 37,
+        "total": 283
+      },
+      "pair_ns": {
+        "maximum": 1246004241,
+        "median": 343680625,
+        "minimum": 195450747,
+        "n": 9,
+        "p90": 1246004241,
+        "total": 4391553641
+      },
+      "preflight_cpu": {
+        "maximum": 18262514,
+        "median": 4198769,
+        "minimum": 2553474,
+        "n": 9,
+        "p90": 18262514,
+        "total": 63704110
+      },
+      "reader_init_cpu": {
+        "maximum": 1335715,
+        "median": 962069,
+        "minimum": 805827,
+        "n": 9,
+        "p90": 1335715,
+        "total": 8870929
+      },
+      "reader_init_ns": {
+        "maximum": 1335300,
+        "median": 963427,
+        "minimum": 805073,
+        "n": 9,
+        "p90": 1335300,
+        "total": 8981760
+      },
+      "ready_bytes": {
+        "maximum": 78,
+        "median": 78,
+        "minimum": 78,
+        "n": 9,
+        "p90": 78,
+        "total": 702
+      },
+      "ready_ns": {
+        "maximum": 2380591201,
+        "median": 691776116,
+        "minimum": 413399429,
+        "n": 9,
+        "p90": 2380591201,
+        "total": 8243612808
+      },
+      "rest_ns": {
+        "maximum": 1113364108,
+        "median": 330391739,
+        "minimum": 214695837,
+        "n": 9,
+        "p90": 1113364108,
+        "total": 3765070830
+      },
+      "sender_init_cpu": {
+        "maximum": 2517821,
+        "median": 1811463,
+        "minimum": 1242957,
+        "n": 9,
+        "p90": 2517821,
+        "total": 15708091
+      },
+      "sender_init_ns": {
+        "maximum": 2519727,
+        "median": 1963058,
+        "minimum": 1246275,
+        "n": 9,
+        "p90": 2519727,
+        "total": 16241827
+      },
+      "supervisor_cpu": {
+        "maximum": 25935832,
+        "median": 11815190,
+        "minimum": 5137835,
+        "n": 9,
+        "p90": 25935832,
+        "total": 129575758
+      }
+    }
+  }
+}
