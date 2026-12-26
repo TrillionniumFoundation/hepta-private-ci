@@ -1,0 +1,68 @@
+--- a/EXECUTION_PLAN.json
++++ b/EXECUTION_PLAN.json
+@@ -148,12 +148,12 @@
+       "sha256": "d86175e781be896a91eba3fd48daf623ebee64470fc56b39da2ca86813f30953"
+     },
+     "pen_pair_build.py": {
+-      "bytes": 10421,
+-      "sha256": "d823e2468c22d650506f787209ec59200d5d328747ccac118118b375f69c9357"
++      "bytes": 15040,
++      "sha256": "1d67750a43b67979681f397d9960d8318342bba682196e045e76b266edf68349"
+     },
+     "run_pen_pair.py": {
+-      "bytes": 18813,
+-      "sha256": "79801b9ef869f9d87cd70fe299e1463206a04db1d0dc0be00ca5a6d425d4c3f0"
++      "bytes": 20453,
++      "sha256": "efe78dddb6cd3e8aaeabe0abca442008539250cdb2f949ac6fbf8f75abe79ec4"
+     }
+   },
+   "profiles": {
+@@ -275,7 +275,32 @@
+     "target": "x86_64-unknown-linux-gnu",
+     "jobs": 1,
+     "network": false,
+-    "old_source_target_cache_writes": false
++    "old_source_target_cache_writes": false,
++    "artifact_retention": {
++      "schema": "hepta.pen-pair.retained-artifacts.v1",
++      "directory": "/home/qian-qi/.cache/ndu-pen-pair-task-critic-282018167c22-v1/compile_run_v1/execution_artifacts",
++      "names": [
++        "inference",
++        "wire_tests"
++      ],
++      "aggregate_bytes_cap": 16777216,
++      "first_original_full_read_reused": true,
++      "separate_regular_inode": true,
++      "source_pin_and_metadata_retained": true,
++      "create_only_mode": "0755",
++      "single_link": true,
++      "original_Cargo_files_rechecked_at_end": true,
++      "retained_files_full_readback_and_final_read": true,
++      "file_and_parent_fsync": true,
++      "wire_list_and_eight_tests_use_retained_copy": true,
++      "science_uses_retained_inference": true,
++      "manifest_members": [
++        "execution_artifacts/inference",
++        "execution_artifacts/wire_tests"
++      ],
++      "first_error_and_partial_copies_preserved": true,
++      "automatic_copy_retry_or_rebuild": false
++    }
+   },
+   "archive": {
+     "url": "https://archive.ics.uci.edu/static/public/81/pen%2Bbased%2Brecognition%2Bof%2Bhandwritten%2Bdigits.zip",
+@@ -606,7 +631,19 @@
+     "data_total_cap": 3555328,
+     "build_disk_cap": 2147483648,
+     "build_evidence_cap": 100663296,
+-    "build_final_result_cap": 6291456
++    "build_final_result_cap": 6291456,
++    "build_retained_artifact_bytes_cap": 16777216,
++    "build_added_copy_full_read_bytes_upper": 50331648,
++    "build_added_copy_normal_read_calls_upper": 57,
++    "build_added_full_disk_samples": 2,
++    "build_normal_manifest_entries": 23,
++    "build_normal_evidence_files_including_manifest": 24,
++    "build_normal_evidence_upper_bytes": 98664448,
++    "build_normal_evidence_margin_bytes": 1998848,
++    "build_python_write_conservative_upper_bytes": 261105028,

@@ -1,0 +1,179 @@
+--- a/pen_pair_build.py
++++ b/pen_pair_build.py
+@@ -18,6 +18,42 @@
+ OVERLAYS={"hepta-pen-pair-experiment.rs":"codex-rs/hepta-neuron/src/bin/hepta-pen-pair-experiment.rs",
+           "pen_pair_policy.rs":"codex-rs/hepta-neuron/src/bin/pen_pair_support/mod.rs"}
+ 
++ARTIFACT_NAMES=("inference","wire_tests")
++ARTIFACT_COPY_CAP=16*1024**2
++
++def retain_artifact(path,key,output,work,retention,deadline,meter):
++    """Preserve the first complete Cargo bytes in two fixed, independent files."""
++    destination=output/"execution_artifacts"/key
++    row=dict(name=key,path=str(destination),source_path=str(path),reserved_bytes=0,
++             source_pin=None,source_metadata=None,pin=None,metadata=None,complete=False,first_error=None)
++    bio.require(key in ARTIFACT_NAMES and len(retention["attempts"])<2 and
++        all(r["name"]!=key for r in retention["attempts"]),"two_unique_retained_artifacts")
++    retention["attempts"].append(row)
++    try:
++        bio.check_time(deadline)
++        size=path.lstat().st_size
++        bio.require(0<size<=ARTIFACT_COPY_CAP-retention["reserved_bytes"],
++                    "retained_artifact_aggregate_16_MiB")
++        bio.require(size<=meter.aggregate_limit-meter.sample(output,deadline,strict=True),
++                    "retained_artifact_disk_reservation")
++        retention["reserved_bytes"]+=size;row["reserved_bytes"]=size
++        p,raw,metadata=bio.read_file(path,deadline,size,keep=True)
++        bio.require(p["bytes"]==size,"retained_source_size")
++        row.update(source_pin=p,source_metadata=metadata)
++        saved=pen_prepare.materialize(destination,raw,"100755",output,work,deadline)
++        written=work["writes"][-1]
++        bio.require(saved=={**p,"mode":"100755"} and written["path"]==str(destination)
++            and written["complete"] is True,"retained_executable_full_readback")
++        current=written["metadata"]
++        bio.require(current[:2]!=metadata[:2] and current[5]==1 and
++            current[2]&0o7777==0o755 and os.access(destination,os.X_OK),
++            "independent_regular_executable_inode")
++        row.update(pin=p,metadata=current,complete=True)
++        return p,metadata,row
++    except BaseException as exc:
++        row["first_error"]=dict(type=type(exc).__name__,message=str(exc)[:2000])
++        raise
++
+ def no_configs(cwd,deadline):
+     rows=[]
+     for base in (cwd,*cwd.parents):
+@@ -27,7 +63,7 @@
+             bio.require(absent,"no_undeclared_ancestor_cargo_config")
+     return rows
+ 
+-def select(raw,workspace,target,test,deadline):
++def select(raw,workspace,target,test,deadline,output,work,retention,meter):
+     chosen=[];finished=[]
+     lines=raw.splitlines()
+     bio.require(len(lines)<=20000,"bounded_Cargo_records")
+@@ -46,9 +82,10 @@
+     path=Path(chosen[0]["executable"])
+     bio.require(path.resolve(strict=True)==path and path.is_relative_to(target) and
+         str(path) in chosen[0]["filenames"] and os.access(path,os.X_OK),"actual_independent_executable")
+-    pin,_,metadata=bio.read_file(path,deadline,512*1024**2)
++    key="wire_tests" if test else "inference"
++    pin,metadata,saved=retain_artifact(path,key,output,work,retention,deadline,meter)
+     return dict(path=str(path),pin=pin,metadata=metadata,compiler_artifact=chosen[0],
+-                build_finished=finished[0])
++                build_finished=finished[0],execution_artifact=saved)
+ 
+ def compile_stage(source,output,base,source_raw,deadline,final_deadline,result):
+     bio.require(not output.exists() and output.resolve(strict=False)==output,
+@@ -56,7 +93,10 @@
+     output.mkdir(mode=0o700)
+     result.update(schema="hepta.pen-pair.compile-result.v1",passed=False,first_error=None,
+         cleanup_errors=[],inputs_before={},inputs_after={},compiler={},artifacts={},wire_cases=[],
+-        expected_names=list(NAMES),models_executed=0)
++        expected_names=list(NAMES),models_executed=0,execution_artifacts_after={},
++        artifact_retention=dict(schema="hepta.pen-pair.retained-artifacts.v1",
++            root=str(output/"execution_artifacts"),aggregate_limit=ARTIFACT_COPY_CAP,
++            reserved_bytes=0,attempts=[],directory_before=None,directory_after=None))
+     work=pen_prepare.new_work();result["preparation"]=work
+     raw_inputs={};workspace=vendor_expected=config=None;expected=None
+     meter=pen_checks.Meter(output)
+@@ -75,6 +115,10 @@
+             "accepted_parent_whole_183_source_tree")
+         workspace,vendor_expected,config=pen_prepare.prepare(base,
+             {n:source_raw[n] for n in base["source_bundles"]},raw_inputs,output,deadline,work)
++        preserved=output/"execution_artifacts"
++        bio.require(not os.path.lexists(preserved),"create_only_retained_artifact_directory")
++        pen_prepare.directory(preserved,output,work)
++        result["artifact_retention"]["directory_before"]=list(bio.stamp(preserved.lstat()))
+         expected=dict(base["workspace_after"])
+         for local,relative in OVERLAYS.items():
+             bio.require(relative not in expected,"two_new_paths_not_parent_overwrite")
+@@ -103,9 +147,11 @@
+             argv+=["--profile","ci-test","--target","x86_64-unknown-linux-gnu","-j","1","--message-format=json"]
+             streams,_=checks.command(argv,workspace/"codex-rs",env,output,name,deadline,210,16*1024**2,meter)
+             result["artifacts"]["wire_tests" if test else "inference"]=select(
+-                streams["stdout"],workspace,output/"target",test,deadline)
+-        executable=result["artifacts"]["wire_tests"]["path"]
+-        bio.require(executable!=result["artifacts"]["inference"]["path"],"distinct_real_bin_and_test")
++                streams["stdout"],workspace,output/"target",test,deadline,output,work,
++                result["artifact_retention"],meter)
++        executable=result["artifacts"]["wire_tests"]["execution_artifact"]["path"]
++        bio.require(executable!=result["artifacts"]["inference"]["execution_artifact"]["path"],
++                    "distinct_retained_real_bin_and_test")
+         streams,_=checks.command([executable,"--list"],workspace/"codex-rs",env,output,
+             "list_pair_wire_tests",deadline,10,1024**2,meter)
+         listed=[line[:-6] for line in streams["stdout"].decode().splitlines() if line.endswith(": test")]
+@@ -159,6 +205,30 @@
+             result.setdefault("artifacts_after",{})[name]=dict(path=item["path"],pin=p,metadata=meta)
+             bio.require(p==item["pin"] and meta==item["metadata"],"full_artifact_first_last")
+         close("artifact_after",artifact_after)
++    if result["artifact_retention"]["directory_before"] is not None:
++        def retained_after():
++            root=output/"execution_artifacts";retention=result["artifact_retention"]
++            bio.require(root.resolve(strict=True)==root and root.is_dir(),"same_retained_directory")
++            current=list(bio.stamp(root.lstat()));retention["directory_after"]=current
++            bio.require(current[:6]==retention["directory_before"][:6],
++                        "retained_directory_identity")
++            names=set();total=0
++            for path in sorted(root.iterdir()):
++                bio.require(path.name in ARTIFACT_NAMES,"only_two_retained_names")
++                p,_,meta=bio.read_file(path,final_deadline,ARTIFACT_COPY_CAP)
++                total+=p["bytes"];bio.require(total<=ARTIFACT_COPY_CAP,"retained_total_after")
++                observed=dict(path=str(path),pin=p,metadata=meta)
++                result["execution_artifacts_after"][path.name]=observed;names.add(path.name)
++                if path.name in result["artifacts"]:
++                    original=result["artifacts"][path.name];saved=original["execution_artifact"]
++                    bio.require(observed=={k:saved[k] for k in ("path","pin","metadata")}
++                        and p==original["pin"],"retained_artifact_first_last_and_Cargo_pin")
++            bio.require(names<={r["name"] for r in retention["attempts"]},"retained_attempt_inventory")
++            if result["passed"]:
++                bio.require(names==set(ARTIFACT_NAMES) and len(retention["attempts"])==2 and
++                    all(r["complete"] is True and r["first_error"] is None for r in retention["attempts"]),
++                    "two_complete_retained_artifacts")
++        close("retained_artifacts_after",retained_after)
+     close("disk_final",lambda:meter.sample(output,final_deadline,strict=True))
+     result.update(commands=checks.OBSERVED,stdout_reservations=checks.RESERVATIONS,
+         IO=dict(bio.IO),python_cleanup=list(bio.CLEANUP),disk=meter.report())
+--- a/run_pen_pair.py
++++ b/run_pen_pair.py
+@@ -158,10 +158,19 @@
+                  and m["files"]["RESULT.json"]==auth["inputs"]["compile_result"]["pin"]
+                  and len(c["commands"])==4 and all(r["complete"] is True for r in c["commands"]),
+                  "actual_independent_compile_and_all_wire_cases")
+-            a=c["artifacts_after"]["inference"]
+-            need(auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
+-                 stamp(Path(a["path"]).lstat())==a["metadata"],"same_actual_built_native_artifact")
++            a=c["execution_artifacts_after"]["inference"]
++            original=c["artifacts"]["inference"];saved=original["execution_artifact"]
++            need(set(c["execution_artifacts_after"])==set(pen_pair_build.ARTIFACT_NAMES) and
++                 a["path"]==str(ROOT/"compile_run_v1/execution_artifacts/inference") and
++                 a=={k:saved[k] for k in ("path","pin","metadata")} and saved["complete"] is True and
++                 a["pin"]==original["pin"]==c["artifacts_after"]["inference"]["pin"] and
++                 all(m["files"]["execution_artifacts/"+name]==c["execution_artifacts_after"][name]["pin"]
++                     for name in pen_pair_build.ARTIFACT_NAMES) and
++                 auth["inputs"]["binary"]=={k:a[k] for k in ("path","pin")} and
++                 stamp(Path(a["path"]).lstat())==a["metadata"],"same_independently_retained_native_artifact")
+             record["compile_admission"]=dict(actual_artifact=a,
++                original_Cargo_artifact=c["artifacts_after"]["inference"],
++                artifact_retention=c["artifact_retention"],
+                 manifest=auth["inputs"]["compile_manifest"],wire_cases=c["wire_cases"],
+                 commands=[r["name"] for r in c["commands"]])
+             runtime=Epoch(SOURCE,out,historical,plan["current_system"],work,final)
+@@ -237,6 +246,17 @@
+             files={}
+             for path in sorted(out.iterdir()):
+                 if path.is_dir() and not path.is_symlink():
++                    if path.name=="execution_artifacts":
++                        for child in sorted(path.iterdir()):
++                            need(child.name in pen_pair_build.ARTIFACT_NAMES,"fixed_retained_manifest_member")
++                            p,_,meta=bio.read_file(child,final,pen_pair_build.ARTIFACT_COPY_CAP)
++                            observed=dict(path=str(child),pin=p,metadata=meta)
++                            need(observed==result["execution_artifacts_after"][child.name],
++                                 "retained_manifest_metadata_full_join")
++                            files["execution_artifacts/"+child.name]=p
++                        need(len(files)<=32 and sum(r["bytes"] for r in files.values())<=96*1024**2,
++                             "compile_evidence_includes_retained_artifacts")
++                        continue
+                     need(path.name in {"workspace","vendor","cargo_home","target","tmp"},"only_owned_build_directories")
+                     continue
+                 files[path.name]=bio.file_identity(path,final,32*1024**2)
