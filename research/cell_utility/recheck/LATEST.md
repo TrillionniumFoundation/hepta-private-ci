@@ -1,4 +1,4 @@
-# 三次增量审计与训练结果复算
+# 四次增量审计与训练结果复算
 
 2026 年 12 月 25 日美东时间 21:35 左右再次核对两仓主线。[上一批](REFRESH.md)的 Hepta 签出为 5bb826a4，Chain 仍为 [660e56dd](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/660e56ddb933c9a30740599d86ea932d07dc6f5e)。每次按相同的 15 种后缀重读主线常规文件，并另验所有增量内容对象，包括范围外二进制文件。路径遍历、文件身份、声明检索和端到端执行是不同层次的证据。全路径计数不能推导每行语义都审过。
 
@@ -8,8 +8,9 @@
 | [11384a64](latest.json) | 19,017 | 11,571 | 129,652,506 | 99 新增、2 修改，1,478,476 字节 |
 | [a7c1c3e0](v2_snapshot.json) | 19,055 | 11,592 | 129,775,369 | 38 新增、2 修改，498,184 字节 |
 | [6d5a8bf8](v3_snapshot.json) | 19,164 | 11,660 | 130,200,352 | 109 新增、3 修改，993,197 字节 |
+| [918ad4a2](v4_snapshot.json) | 19,439 | 11,786 | 131,566,923 | 275 新增、7 修改，4,119,081 字节 |
 
-四次签出间的 Hepta 更新都在研究目录，codex-rs 根树仍为 0cf15ef38da5904b6c2c99cb7488fc75324a4201。[实际宿主检查](../host/import_owner/README.md)的适用版本因此可以精确定位。不能据此认定主线已默认获得观察授权。Chain 此时仍有 41,872 条路径，按相同扫描规则复核 5,123 个文件共 75,525,027 字节。[311 个可见头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/98848e7ee978975a19d89abf49b29cb04f538065/qualification/trajectory-useful-learning/public_fit_heads.md)中，按旧基准去重最多 31 条异路径异内容，按 293 个头全量排除则真正新增至多 2 条。两种口径都凑不出新三组各 20 条合格样本。
+前四次签出间的 Hepta 更新都在研究目录，codex-rs 根树仍为 0cf15ef38da5904b6c2c99cb7488fc75324a4201。[实际宿主检查](../host/import_owner/README.md)的适用版本因此可以精确定位。不能据此认定主线已默认获得观察授权。Chain 此时仍有 41,872 条路径，按相同扫描规则复核 5,123 个文件共 75,525,027 字节。[311 个可见头](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/98848e7ee978975a19d89abf49b29cb04f538065/qualification/trajectory-useful-learning/public_fit_heads.md)中，按旧基准去重最多 31 条异路径异内容，按 293 个头全量排除则真正新增至多 2 条。两种口径都凑不出新三组各 20 条合格样本。
 
 本轮核对 3 次一阶父提交和全部 112 份增量文件。新主线包括 147 参数版本的研究结果与三偏置版本的实现，后者在此签出中没有新一批测试结果。Chain 的[331 分支复查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/81e71b4ab99606a5aff45c1aeb971f53c381f94d/qualification/trajectory-useful-learning/public_fit_next.md)覆盖 329 棵根树。新增 20 个头、更改 3 个头，按全部旧路径及内容排重后无新增候选。
 
@@ -50,3 +51,30 @@ cmp budget159/reproduced_v2.json "$NEW_RECEIPT"
 
 沿用上节环境，V147 指向版本 6d5a8bf8 的 head147_v3 目录。运行
 `python -B -m budget159.replay_v3 "$V147" "$E6_CHECKPOINT" "$NEW_RECEIPT"`，完成后与 reproduced_v3.json 逐字比对。
+
+## 美东 22:11 的两个新主线结果
+
+Hepta [918ad4a2](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/918ad4a2ba1077d6bc90c16304ecc83d4fee0ef9/research/wsp_continuation_20261225_e044) 的 4 次主线更新仍不改变 codex-rs。逐一核对 e044 和 3b67 共 282 个变化文件。Chain 主线不变。[345 个分支](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/e3ba85c9f4baa07bc4ded6b5eb0028c573e75d49/qualification/trajectory-useful-learning/public_fit_next.md)多出一份旧路径的新内容，独立匹配上限仍为 31。
+
+[三偏置复算](../budget159/replay_bias.py)按版本分别还原 17 与 18 份源码。最初将缩进协议重编码后无法满足原始字节身份，已改为原文件逐字复制。重新执行程序构造、选择、完整模型写回、测试、回滚和 4,000 次配对重抽。按存档的公开采样分离执行，未更换测试样本。只有结果和回滚对照相同才生成回执。
+
+| 版本 | 复核数值 | 独立律调用 | 独立律平均收益 | 独立律 J |
+|---|---:|---|---|---|
+| [v4](../budget159/reproduced_bias4.json) | 96 | 2.80274 → 2.67673 | .05663 → .04328 | −.26953 → −.28116 |
+| [v5](../budget159/reproduced_bias5.json) | 108 | 3.03243 → 2.76432 | .04458 → .03375 | −.27970 → −.28764 |
+
+三个合同均选中固定减去 1/64 的三个偏置。两套律中均有调用和尾部风险下降，但均值与综合收益都下降。v5 的两种决定取得相同权重，三个逻辑候选均恢复原档。与此区别，[本分支的 147 参数写入](../budget159/active/README.md)读取每个配置单独生成修改，不能以此宣称对固定共享权重的比较获胜。
+
+[交集核验](../budget159/bias_overlap.json)重建 v4 与 v5 两轮各 16 个选型及 64 个测试配置，逐字对照复算摘要。连同本分支三个面板共 672 项，除去 id 后仍互异，与先前 656 个配置无交叉。此检查只对应列出的试验，不能概括其他分支全部数据。主线另附的 HIA 事务记录是整数词替换与恢复，不能把 Python Actor 评价计入原生推理。
+
+沿用上节单线程环境。R4 为 918ad4a2 下的 wsp_continuation_20261225_e044 目录。V147 与 V2_PATH 仍取原版目录。
+
+```sh
+python -B -m recheck.v4_snapshot "$MAIN_TREE" | cmp - recheck/v4_snapshot.json
+python -B -m budget159.replay_bias v4 "$R4/bias3_v4" "$E6_CHECKPOINT" "$OUT4"
+python -B -m budget159.replay_bias v5 "$R4/bias3_v5" "$E6_CHECKPOINT" "$OUT5"
+cmp "$OUT4" budget159/reproduced_bias4.json
+cmp "$OUT5" budget159/reproduced_bias5.json
+python -B -m budget159.bias_overlap "$E6_SRC" "$V2_PATH" "$V147" "$R4" | cmp - budget159/bias_overlap.json
+python -B -m unittest budget159.test_bias
+```
