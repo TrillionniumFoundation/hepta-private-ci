@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.at-hia-binding.fixed-materialize.plan.v1",
+  "state": "source_only_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "scientific_source_publication": "444c9cfed0c261c3a0f28e62a5388e2872bfa14d",
+  "scientific_delivery_index": {
+    "blob_sha": "f9a9f97c118805c2e974c700191f2c8b14923d38",
+    "bytes": 22402,
+    "sha256": "196e01cfb2c92d90f1fe3a35fddf06c3e7cf1fdf8dc98f49f729cd5ed11a39a3"
+  },
+  "original_materialization_map": {
+    "blob_sha": "81366697fe037e9a93e2fabf7768d341bda79f88",
+    "bytes": 43694,
+    "sha256": "72b171fc8c054965029d3f41af4d3fb29595514a5c744b5dd5ed8007bc677f5e",
+    "unchanged": true
+  },
+  "parent_materializer": {
+    "blob_sha": "e3217c9ec3aa8c8929d8dc9c1190787e233b287a",
+    "bytes": 11109,
+    "sha256": "aab08016de47fe9060ae4f0b8ad2506c888013abd5ba099b9921ce31d4c7b566"
+  },
+  "script": {
+    "blob_sha": "3b7434d39f9beb0f0659ec1a8bbd1c7f3ca50ff8",
+    "bytes": 26113,
+    "sha256": "77c03688f625a2bbaa4968ae1bf24abf7cfcd93e447a6651335ca2c0bb74e63d",
+    "lines": 337
+  },
+  "stdin": {
+    "blob_sha": "f49d785937dac121791ef4c328e8f8cd79f27871",
+    "bytes": 773692,
+    "sha256": "c1ace4081e1b22ce4369a05b9d99d6789ca3a486aaef247667ee7e58443c31d6",
+    "lines": 1
+  },
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "flags": ["-I","-S","-B","-c"],
+  "interpreter_gate": {
+    "sys_executable": "/usr/bin/python3.14",
+    "major_minor": [3,14],
+    "isolated": true,
+    "no_site": true,
+    "dont_write_bytecode": true,
+    "scope": "This preparer gates interpreter path/version/flags; it does not claim a new interpreter or stdlib full-byte epoch. Original scientific Epoch bytes remain unchanged."
+  },
+  "source_directory": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_source_v1",
+  "source_precondition": "absent; then mkdir 0700 under held nofollow existing base; never overwrite or adopt an existing source directory",
+  "authorization": {
+    "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/AUTH_at_hia_binding_v1.json",
+    "blob_sha": "044d9f0bc706671cf2cba94aa12a1cbaa32e41ad",
+    "bytes": 19408,
+    "sha256": "956d7dc94cf691736cbf8a43b0e1c91a5ac7ab58ccc14745de3d73da947b0198",
+    "precondition": "absent",
+    "change_from_template": [
+      {"path":"/source_review_complete","before":false,"after":true},
+      {"path":"/previous_results_review_complete","before":false,"after":true},
+      {"path":"/source_publication","before":null,"after":"444c9cfed0c261c3a0f28e62a5388e2872bfa14d"}
+    ]
+  },
+  "scientific_output": {
+    "path": "/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_hia_binding_run_v1",
+    "precondition": "absent",
+    "postcondition": "still absent",
+    "created_by": "future scientific runner only"
+  },
+  "outputs": {
+    "source_files": 44,
+    "source_bytes": 559107,
+    "text_files": 43,
+    "binary_files": 1,
+    "authorization_files": 1,
+    "authorization_bytes": 19408,
+    "total_files": 45,
+    "total_file_bytes": 578515,
+    "mode": "0600",
+    "regular": true,
+    "nlink": 1
+  },
+  "binary": {
+    "relative": "at_q52_control.so",
+    "bytes": 13720,
+    "sha256": "4b4e6b21332945dc750349a3a2e37b2b98ffa46288c10f0c951aa17eeaf046f5",
+    "ordinary_readback": true,
+    "import_or_load": false
+  },
+  "scientific_inputs": {
+    "count": 15,
+    "total_bytes_per_pass": 14817999,
+    "passes": 2,
+    "exact": [
+      {"role":"train","path":"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/train.npz","bytes":211074,"sha256":"912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"},
+      {"role":"cohort","path":"/home/qian-qi/.cache/hepta-ndu-state-flag-edit-282018167c22-v1/frozen_v2/inputs/data.npz","bytes":101091,"sha256":"1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"},
+      {"role":"initial_generator","path":"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/generator_1103.npz","bytes":63135,"sha256":"f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"},
+      {"role":"initial_actor","path":"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/study-v1/inputs/actor_1103.npz","bytes":13456,"sha256":"3bd5b97faaf6f344350d8eed2006311025500e91ba56836fee80904f73b58918"},
+      {"role":"mean600_generator","path":"/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/mean_utility/1103_joint/generator.npz","bytes":112482,"sha256":"60d441a453a9c68b4c5f5a9016c9cd64056f336a6d7e24110355024b6887caef"},
+      {"role":"mean600_actor","path":"/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/mean_utility/1103_joint/actor.npz","bytes":7161,"sha256":"30c9e548976938276908b8dc0e1f2e7e273f59be3e6655d3c0b411d84477f821"},
+      {"role":"full_root600_generator","path":"/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/root_moment_eta5/1103_joint/generator.npz","bytes":112435,"sha256":"c2bc4ccf0b19bbf11fb706d0feb8343da522d5b3c21059c1fd41a01703cc5f32"},
+      {"role":"full_root600_actor","path":"/home/qian-qi/.cache/ndu-root-moment-eta5-paired-training-282018167c22-v1/train_run_v1/root_moment_eta5/1103_joint/actor.npz","bytes":7149,"sha256":"f863bd7d0785acc540621bf77c323fd1cc0990462a2e3c187809c0bc4d71724c"},
+      {"role":"LAW_mean600_P0.json","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_mean600_P0.json","bytes":1221057,"sha256":"035762e6d6c03b52392d9f96acbf61636e7913bac566241e9b5690b043379e40"},
+      {"role":"LAW_mean600_P1.json","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/LAW_mean600_P1.json","bytes":1221388,"sha256":"dcdd8c0f86038cea532205b93961588110cc09ac82ac4c72a9dbc6042c82dbc8"},
+      {"role":"REWARD_RESULT.json","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/at_fixed_profile_inputs_v1/REWARD_RESULT.json","bytes":4313955,"sha256":"a363004fbe84ad26d1fbc66f29ee4d7626fda76cd562b6c59a8eaecbcc3bdc49"},
+      {"role":"canonical_result","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/RESULT.json","bytes":3717046,"sha256":"b0b5aa1fc095c7463d976c30767e83c6afa90da41f551357e7055cce1d084974"},
+      {"role":"canonical_manifest","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_law_pilot_v1/MANIFEST.json","bytes":991,"sha256":"d102234ceb8732d6a052b2abe0bfce4909df739e7a0542a1b70c344c74653162"},
+      {"role":"reward_result","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_fold_v1/RESULT.json","bytes":3715345,"sha256":"6484c596d42dd1d14d48a79d0822a3847c16866f576c4f00f5ebb01be7021e26"},
+      {"role":"reward_manifest","path":"/home/qian-qi/.cache/ndu-single-path-generation-282018167c22-v1/canonical_reward_fold_v1/MANIFEST.json","bytes":234,"sha256":"da441efc0d5f575c2fdaedcdc3a23cbd0ed300f7768b7cae711b420c38378bd2"}
+    ],
+    "admission": "All fifteen full SHA/size and stable nine-field metadata reads must pass before mkdir or any file creation.",
+    "closure": "The same full SHA and the first-pass metadata must match; failure remains failure. Scientific data and model files are never parsed or executed."
+  },
+  "source_spec": [
+    {"name":"CURRENT_PROFILE_1.json","root":"source","bytes":64682,"sha256":"76838ac4a887583ed26d785d22e16ccd753a23a59ba40fd8c6b860de63116ee4"},
+    {"name":"CURRENT_RUNTIME_ROOT_REVIEW.json","root":"source","bytes":2670,"sha256":"715fa746bef60930a323a44138293576b7f2dfbf27ec9b7f270750e11465a849"},
+    {"name":"EPOCH_BINDINGS.json","root":"source","bytes":1323,"sha256":"6b9e6b432fe619e3af95884ee3887cc2335d6f2838b5608693d595c407044f89"},
+    {"name":"EXECUTION_PLAN.json","root":"source","bytes":30005,"sha256":"c86fda50ce8932a2a1faa295b51187085ece5f4619fadde13c7ebaed9a026be4"},
+    {"name":"HIA_BUILD_RECEIPT.json","root":"source","bytes":8350,"sha256":"02fa8b07d3abd581b7439325ae9f5ce40acf3a85f8a7d88345973e81b50cbb61"},
+    {"name":"HIA_MACHINE_EVIDENCE.json","root":"source","bytes":18425,"sha256":"91ecd7a35f379441b5c458b15f13d1fe82aadde1f1449e3128f052de4a7570b5"},
+    {"name":"INPUT_PLAN.json","root":"source","bytes":41390,"sha256":"3146c313943dfc775374695a1c74560b6716a196a4b96d489f52ba300d2f6f7f"},
+    {"name":"RUNTIME.json","root":"source","bytes":9668,"sha256":"dde3f6042758d77479a2da875f3380564de967b1cac6ee95e2e69c4d204c4dec"},
+    {"name":"SOURCE_FREEZE.json","root":"source","bytes":6162,"sha256":"222171e75d0a198326ac9fee2fa00b476f2f4818f2fc480d208c86bb9a877d66"},
+    {"name":"SOURCE_MANIFEST.json","root":"source","bytes":21867,"sha256":"0e2e34fb9c030dc254b6490d4c25393c8e0d54f054f4682f1956cdc801c94c55"},
+    {"name":"at_hia_checks.py","root":"source","bytes":6061,"sha256":"80e21a243248a29040aea8662202efd53978ad36546b99a31dd2ab06f0a3f388"},
+    {"name":"at_hia_native.py","root":"source","bytes":12187,"sha256":"2827df184efda17e8697e52360ce5af76663444045e216d71004d1f0d6437683"},
+    {"name":"at_profile_control.py","root":"source","bytes":5414,"sha256":"5f169e0446a4c21924cd9365177064d937fe44e0248f1740540f9a37214c1c63"},
+    {"name":"at_profile_reward.py","root":"source","bytes":11083,"sha256":"960fab718d7cf5fb0dff90002c7d545b01eef0942c822fe9e285868107477855"},
+    {"name":"at_profile_study.py","root":"source","bytes":21061,"sha256":"df9a5462c3212bc9d231224661cb6439fc309eff8b4a24ad072333f1d0c81a45"},
+    {"name":"at_q52_control.py","root":"source","bytes":1501,"sha256":"5894a85dc999ec83210cd32e7a07c94c70e629c5798aa9b07cdd6ffc408b77ad"},
