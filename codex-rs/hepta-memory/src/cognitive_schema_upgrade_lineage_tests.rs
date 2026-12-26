@@ -14,7 +14,7 @@ async fn ledger(pool: &sqlx::SqlitePool) -> Vec<LedgerRow> {
 
 #[tokio::test]
 async fn historical_0017_and_current_0021_preserve_every_prior_ledger_column() {
-    for version in [17, 21] {
+    for version in [17, 21, 24] {
         let f = fixture(version).await;
         let old_pool = pool_for(&f.source_path).await;
         let old_ledger = ledger(&old_pool).await;
@@ -30,7 +30,7 @@ async fn historical_0017_and_current_0021_preserve_every_prior_ledger_column() {
         let actual = ledger(&store.pool).await;
         assert_eq!(
             actual.iter().map(|row| row.0).collect::<Vec<_>>(),
-            (1..=24).collect::<Vec<_>>()
+            (1..=26).collect::<Vec<_>>()
         );
         for old in &old_ledger {
             let mut expected = old.clone();

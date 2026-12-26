@@ -92,6 +92,7 @@ pub(super) async fn seal_current(
     root: &Path,
     image: UpgradeImage,
     expected: &CognitiveRecoveryAnchor,
+    schema: &SchemaProfile,
 ) -> Result<UpgradeImage, CognitiveRecoveryError> {
     let path = image.close().await;
     let result = async {
@@ -126,8 +127,7 @@ pub(super) async fn seal_current(
                 .await
                 .map_err(indeterminate)?;
             let observed =
-                profile::capture_verified(&pool, &expected.owner_agent_id, &profile::current()?)
-                    .await?;
+                profile::capture_verified(&pool, &expected.owner_agent_id, schema).await?;
             if observed != *expected {
                 return Err(CognitiveRecoveryError::Indeterminate(
                     "upgrade cut changed across checkpoint/reopen".into(),

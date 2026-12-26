@@ -172,12 +172,15 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
         .await?;
     assert_eq!(before.len(), 1);
     // Isolate the exact v23 schema/ledger after producing a real owner witness.
-    // Migration 24 adds only this trigger; no proof or older migration bytes
-    // are changed. This fixture is not a production recovery fallback.
+    // Remove only the later fixture schema additions before recreating the
+    // original version23 input. No proof or earlier migration bytes are changed.
+    // This fixture is not a production recovery fallback.
     sqlx::raw_sql(
         "BEGIN IMMEDIATE;
          DROP TRIGGER cognitive_operation_pre_boundary_rejections_no_replace;
-         DELETE FROM _sqlx_migrations WHERE version = 24;
+         DROP TRIGGER cognitive_operation_destination_terminal_no_reinsert;
+         DROP TABLE replay_grant_effect_v1;
+         DELETE FROM _sqlx_migrations WHERE version IN (24, 25, 26);
          COMMIT;",
     )
     .execute(&fixture.writer.store.pool)
@@ -206,7 +209,7 @@ async fn pre_boundary_proof_upgrade_preserves_the_existing_owner_witness() -> Te
     .await?;
     assert_eq!(
         migrated.iter().map(|row| row.0).collect::<Vec<_>>(),
-        (1..=24).collect::<Vec<_>>()
+        (1..=26).collect::<Vec<_>>()
     );
     assert_eq!(&migrated[..23], legacy.as_slice());
     reopened.wait_eligible(&claim).await?;

@@ -724,10 +724,10 @@ async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
     let temp = TempDir::new().expect("temp dir");
     let owner = agent_id(235);
     let (store, _, _) = seeded(&temp, &owner).await;
-    let current = store.recovery_anchor().await.expect("schema24 current cut");
+    let current = store.recovery_anchor().await.expect("schema26 current cut");
     assert_eq!(
         current.schema_digest.as_str(),
-        "042c2282dad949d45c67f83503de88e7b1a9bb03c8c7f3be7f7db7d215aa0414"
+        "f3aaa82dee3eb17265c35058d1057d5eb42f7f29b8404191b46cd12488291adb"
     );
     // This is a negative lineage input, not an authenticated legacy witness.
     // Only the schema digest is changed; current state/owner/profile stay exact.

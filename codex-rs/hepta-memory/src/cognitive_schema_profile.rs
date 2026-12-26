@@ -16,6 +16,7 @@ use super::super::capture_profile;
 use crate::cognitive_store::MIGRATOR;
 use crate::cognitive_store::REQUIRED_SCHEMA_OBJECTS;
 use crate::cognitive_store::REQUIRED_SCHEMA_ORACLE_SHA256;
+use crate::cognitive_store::migration_lineage;
 use crate::framing::frame_part;
 
 const ORACLE_15: &str = "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2";
@@ -171,6 +172,14 @@ const OBJECTS_16_ADDITIONS: &[(&str, &str)] = &[
 
 const ORACLE_17: &str = "9d1d514b78f8066e2738c698877980cc7bc8cd76c019b4db79e22520d2456453";
 const ORACLE_21: &str = "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44";
+const ORACLE_24: &str = "042c2282dad949d45c67f83503de88e7b1a9bb03c8c7f3be7f7db7d215aa0414";
+const REPLAY_ORACLE_18: &str = "5ee864095c4cfbdece7326d739d7b40d18d5bb680887763d432c5d6e745a7e72";
+const REPLAY_ORACLE_19: &str = "c93836cf7fbcd75a0a6986a664e7c7ad0eed50bb353731b11e914cb6e7df4d4d";
+const REPLAY_ORACLE_20: &str = "35e34f034c59c776c700262a9cedd6f199ce1410b97b7d374eb164acadd8ae28";
+const REPLAY_ORACLE_21: &str = "8e429d59bf2697dafdb2987f7df86623d5ed8dd50f3f0a1408c059698a970b7c";
+const REPLAY_ORACLE_22: &str = "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1";
+const REPLAY_ORACLE_23: &str = "1da33d701c2e6d0e538f8a825e3eddebef19513d7a6cb9d9e28cefea606174cc";
+const REPLAY_ORACLE_24: &str = "e0b259dd1ad130d818d65367aaf35e7a624f8273bf771021e777e1d16f203d87";
 // Immutable current release registry through migration 0021. Its exact DDL
 // oracle is independently verified; later schemas need a new explicit plan.
 const OBJECTS_21: &[(&str, &str)] = &[
@@ -353,6 +362,7 @@ pub(super) struct SchemaProfile {
     // The reviewed historical fork assigned checkpoint/type migrations 16/17.
     // Current release history already owns 16..21; it must never be replaced.
     legacy_fork: bool,
+    replay_fork: bool,
 }
 
 pub(super) fn historical(
@@ -364,6 +374,7 @@ pub(super) fn historical(
         ));
     }
     let mut objects = OBJECTS_15.to_vec();
+    let mut replay_fork = false;
     let (version, oracle, legacy_fork) = match anchor.schema_digest.as_str() {
         ORACLE_15 => (15, ORACLE_15, false),
         ORACLE_16 => {
@@ -379,33 +390,116 @@ pub(super) fn historical(
             objects = OBJECTS_21.to_vec();
             (21, ORACLE_21, false)
         }
+        ORACLE_24 => {
+            objects = OBJECTS_21.to_vec();
+            objects.extend_from_slice(OBJECTS_16_ADDITIONS);
+            objects.push(("memory_revisions_kind_predecessor", "trigger"));
+            objects.push((
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+                "trigger",
+            ));
+            (24, ORACLE_24, false)
+        }
+        REPLAY_ORACLE_18 => {
+            replay_fork = true;
+            (18, REPLAY_ORACLE_18, false)
+        }
+        REPLAY_ORACLE_19 => {
+            replay_fork = true;
+            (19, REPLAY_ORACLE_19, false)
+        }
+        REPLAY_ORACLE_20 => {
+            replay_fork = true;
+            (20, REPLAY_ORACLE_20, false)
+        }
+        REPLAY_ORACLE_21 => {
+            replay_fork = true;
+            (21, REPLAY_ORACLE_21, false)
+        }
+        REPLAY_ORACLE_22 => {
+            replay_fork = true;
+            (22, REPLAY_ORACLE_22, false)
+        }
+        REPLAY_ORACLE_23 => {
+            replay_fork = true;
+            (23, REPLAY_ORACLE_23, false)
+        }
+        REPLAY_ORACLE_24 => {
+            replay_fork = true;
+            (24, REPLAY_ORACLE_24, false)
+        }
         _ => {
             return Err(CognitiveRecoveryError::Invalid(
                 "schema is not an approved upgrade predecessor".into(),
             ));
         }
     };
+    if replay_fork {
+        objects = OBJECTS_21.to_vec();
+        if version < 20 {
+            objects.retain(|(name, _)| {
+                !matches!(
+                    *name,
+                    "cognitive_objective_sender_requests"
+                        | "cognitive_objective_sender_requests_no_update"
+                        | "cognitive_objective_sender_requests_no_delete"
+                        | "cognitive_objective_sender_events"
+                        | "cognitive_objective_sender_events_no_update"
+                        | "cognitive_objective_sender_events_no_delete"
+                        | "cognitive_objective_sender_events_append"
+                )
+            });
+        }
+        if version >= 19 {
+            objects.push((
+                "cognitive_operation_destination_terminal_no_reinsert",
+                "trigger",
+            ));
+        }
+        if version >= 23 {
+            objects.extend_from_slice(&[
+                ("replay_grant_effect_v1", "table"),
+                ("replay_grant_effect_v1_no_replace", "trigger"),
+                ("replay_grant_effect_v1_no_update", "trigger"),
+                ("replay_grant_effect_v1_no_delete", "trigger"),
+            ]);
+        }
+        if version >= 24 {
+            objects.push((
+                "cognitive_operation_pre_boundary_rejections_no_replace",
+                "trigger",
+            ));
+        }
+    }
     Ok(SchemaProfile {
         version,
         oracle,
         objects,
         legacy_fork,
+        replay_fork,
     })
 }
 
 pub(super) fn current() -> Result<SchemaProfile, CognitiveRecoveryError> {
     // Future migrations require an explicit upgrade-policy review.
-    if MIGRATOR.iter().last().map(|migration| migration.version) != Some(24) {
+    if MIGRATOR.iter().last().map(|migration| migration.version) != Some(26) {
         return Err(CognitiveRecoveryError::Invalid(
             "compiled upgrade target is not approved".into(),
         ));
     }
     Ok(SchemaProfile {
-        version: 24,
+        version: 26,
         oracle: REQUIRED_SCHEMA_ORACLE_SHA256,
         objects: REQUIRED_SCHEMA_OBJECTS.to_vec(),
         legacy_fork: false,
+        replay_fork: false,
     })
+}
+
+pub(super) fn target(source: &SchemaProfile) -> Result<SchemaProfile, CognitiveRecoveryError> {
+    let mut target = current()?;
+    target.replay_fork = source.replay_fork;
+    Ok(target)
 }
 
 fn ledger_entries(profile: &SchemaProfile) -> Result<Vec<Migration>, CognitiveRecoveryError> {
@@ -414,11 +508,21 @@ fn ledger_entries(profile: &SchemaProfile) -> Result<Vec<Migration>, CognitiveRe
     } else {
         profile.version
     };
-    let mut entries: Vec<Migration> = MIGRATOR
-        .iter()
-        .filter(|migration| migration.version <= prefix)
-        .cloned()
-        .collect();
+    let mut entries: Vec<Migration> = if profile.replay_fork {
+        let migrator = if profile.version == 26 {
+            migration_lineage::replay_migrator()
+        } else {
+            migration_lineage::historical_replay_migrator(profile.version)
+        }
+        .map_err(indeterminate)?;
+        migrator.iter().cloned().collect()
+    } else {
+        MIGRATOR
+            .iter()
+            .filter(|migration| migration.version <= prefix)
+            .cloned()
+            .collect()
+    };
     if profile.legacy_fork {
         for (historical, current) in [(16, 22), (17, 23)] {
             if historical <= profile.version {
@@ -484,6 +588,22 @@ pub(super) fn plan_digest(
             }
         }
     }
+    if old.replay_fork {
+        frame_part(&mut hash, b"original-replay-lineage-relocations:v1");
+        for (historical, current) in [
+            (23_i64, 26_i64),
+            (19, 25),
+            (18, 19),
+            (20, 18),
+            (21, 20),
+            (22, 21),
+        ] {
+            if historical <= old.version {
+                frame_part(&mut hash, &historical.to_be_bytes());
+                frame_part(&mut hash, &current.to_be_bytes());
+            }
+        }
+    }
     Ok(Sha256Digest::from_sha256_output(hash.finalize()))
 }
 
@@ -491,9 +611,9 @@ async fn verify_ledger(
     connection: &mut SqliteConnection,
     profile: &SchemaProfile,
 ) -> Result<(), CognitiveRecoveryError> {
-    // Read one row beyond the explicitly approved 24-migration target so an
+    // Read one row beyond the explicitly approved 26-migration target so an
     // unapproved suffix cannot be hidden by the bounded query.
-    let rows = sqlx::query("SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 25")
+    let rows = sqlx::query("SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 27")
         .fetch_all(&mut *connection).await.map_err(indeterminate)?;
     let compiled = ledger_entries(profile)?;
     if rows.len() != compiled.len() {
@@ -598,9 +718,59 @@ pub(super) async fn migrate_verified(
             }
         }
     }
-    // SQLx validates every known applied checksum and applies each missing
-    // version, including 16..21 below the relocated 22/23. No skip/ignore flag.
-    MIGRATOR
+    if old.replay_fork {
+        let original = ledger_entries(old)?;
+        // Move only exact original rows in this verified private image. This
+        // order frees overlapping destinations without temporary fake versions.
+        for (historical, current) in [(23, 26), (19, 25), (18, 19), (20, 18), (21, 20), (22, 21)] {
+            if historical <= old.version {
+                let migration = original
+                    .iter()
+                    .find(|migration| migration.version == historical)
+                    .ok_or_else(|| {
+                        CognitiveRecoveryError::Invalid(
+                            "original replay migration row is absent".into(),
+                        )
+                    })?;
+                let result = sqlx::query(
+                    "UPDATE _sqlx_migrations SET version = ? WHERE version = ? AND description = ? AND success = 1 AND checksum = ?",
+                )
+                .bind(current)
+                .bind(historical)
+                .bind(migration.description.as_ref())
+                .bind(migration.checksum.as_ref())
+                .execute(&mut *tx)
+                .await
+                .map_err(indeterminate)?;
+                if result.rows_affected() != 1 {
+                    return Err(CognitiveRecoveryError::Indeterminate(
+                        "replay migration relocation did not match exactly one original row".into(),
+                    ));
+                }
+            }
+        }
+    }
+    let enforced: i64 = sqlx::query_scalar(
+        "SELECT CASE WHEN (SELECT foreign_keys FROM pragma_foreign_keys) = 1 AND (SELECT recursive_triggers FROM pragma_recursive_triggers) = 1 THEN 1 ELSE 0 END",
+    )
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(indeterminate)?;
+    if enforced != 1 {
+        return Err(CognitiveRecoveryError::Indeterminate(
+            "schema upgrade requires foreign keys and recursive triggers".into(),
+        ));
+    }
+    // SQLx checks every original checksum and executes all missing migrations.
+    // It neither skips work nor records current SQL as having run on old data.
+    let replay;
+    let compiled = if new.replay_fork {
+        replay = migration_lineage::replay_migrator().map_err(indeterminate)?;
+        &replay
+    } else {
+        &MIGRATOR
+    };
+    compiled
         .run_direct(/*target*/ None, &mut *tx, /*skip*/ false)
         .await
         .map_err(indeterminate)?;

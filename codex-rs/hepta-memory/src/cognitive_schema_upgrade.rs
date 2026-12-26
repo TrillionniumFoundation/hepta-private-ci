@@ -85,7 +85,7 @@ impl CognitiveStore {
             ));
         }
         let source = profile::historical(&old)?;
-        let target = profile::current()?;
+        let target = profile::target(&source)?;
         let plan = profile::plan_digest(&source, &target)?;
         let (root, config, guard) = acquire(layout)?;
         let active = resolve_active_database_path(&root).map_err(indeterminate)?;
@@ -103,7 +103,7 @@ impl CognitiveStore {
                 return Err(error);
             }
         };
-        let image = image::seal_current(&config, &root, image, &new).await?;
+        let image = image::seal_current(&config, &root, image, &new, &target).await?;
         if let Err(error) = require_old(host, &old) {
             image.discard().await;
             return Err(error);
@@ -243,15 +243,17 @@ impl PreparedCognitiveSchemaUpgradeV1 {
         require_transition(host, t)?;
         let active = self.active_database_path()?;
         let predecessor = active == self.root.join(&t.predecessor_database_filename);
+        let source = profile::historical(&t.old_anchor)?;
+        let target = profile::target(&source)?;
         let (expected, schema) = if predecessor {
-            (&t.old_anchor, profile::historical(&t.old_anchor)?)
+            (&t.old_anchor, &source)
         } else {
-            (&t.new_anchor, profile::current()?)
+            (&t.new_anchor, &target)
         };
         // Even after retention, the active source must be exactly old or new.
         // An unrelated/advanced active DB is never overwritten by an old receipt.
         let active_image =
-            image::copy_verified(&self.config, &self.root, &active, expected, &fence, &schema)
+            image::copy_verified(&self.config, &self.root, &active, expected, &fence, schema)
                 .await?;
         let image = if predecessor {
             active_image.discard().await;
@@ -261,13 +263,14 @@ impl PreparedCognitiveSchemaUpgradeV1 {
                 &self.root.join(&t.prepared_database_filename),
                 &t.new_anchor,
                 &fence,
-                &profile::current()?,
+                &target,
             )
             .await?
         } else {
             active_image
         };
-        let image = image::seal_current(&self.config, &self.root, image, &t.new_anchor).await?;
+        let image =
+            image::seal_current(&self.config, &self.root, image, &t.new_anchor, &target).await?;
         let admission = verify_authority(owner, authority, verifier)
             .and_then(|current| validate_transition(t, owner, &current))
             .and_then(|()| require_transition(host, t));
@@ -374,7 +377,7 @@ fn validate_transition(
     fence: &Sha256Digest,
 ) -> Result<(), CognitiveRecoveryError> {
     let source = profile::historical(&t.old_anchor)?;
-    let target = profile::current()?;
+    let target = profile::target(&source)?;
     if t.profile != TRANSITION_PROFILE
         || t.old_anchor.owner_agent_id != *owner
         || t.new_anchor.owner_agent_id != *owner

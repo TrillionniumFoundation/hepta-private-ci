@@ -51,6 +51,8 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_migration_lineage.rs"]
+mod migration_lineage;
 #[path = "cognitive_store_open.rs"]
 mod open;
 
@@ -300,11 +302,19 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ("cognitive_memory_cell_heads_no_delete", "trigger"),
     ("cognitive_memory_cell_heads_monotonic", "trigger"),
     ("memory_revisions_kind_predecessor", "trigger"),
+    ("replay_grant_effect_v1", "table"),
+    ("replay_grant_effect_v1_no_replace", "trigger"),
+    ("replay_grant_effect_v1_no_update", "trigger"),
+    ("replay_grant_effect_v1_no_delete", "trigger"),
+    (
+        "cognitive_operation_destination_terminal_no_reinsert",
+        "trigger",
+    ),
 ];
-// Exact persisted definitions after migration 0024. All migrations 1..23
-// remain unchanged; the new trigger prevents replacement of rejection proofs.
+// Exact persisted definitions after migration 0026. All migrations 1..24
+// retain their original bytes; 25/26 add the original terminal and replay guards.
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "042c2282dad949d45c67f83503de88e7b1a9bb03c8c7f3be7f7db7d215aa0414";
+    "f3aaa82dee3eb17265c35058d1057d5eb42f7f29b8404191b46cd12488291adb";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -1036,7 +1046,13 @@ async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStore
     .fetch_all(pool)
     .await
     .map_err(unavailable)?;
-    if rows.len() != MIGRATOR.migrations.len() {
+    let replay = migration_lineage::replay_migrator()?;
+    let compiled = if migration_lineage::matches_complete(&rows, &replay)? {
+        &replay
+    } else {
+        &MIGRATOR
+    };
+    if rows.len() != compiled.migrations.len() {
         return Err(CognitiveStoreError::Corrupt(
             "cognitive migration ledger is incomplete or has unknown entries".to_string(),
         ));
@@ -1051,7 +1067,7 @@ async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStore
             ))
         })
         .collect::<Result<Vec<_>, CognitiveStoreError>>()?;
-    let expected: Vec<_> = MIGRATOR
+    let expected: Vec<_> = compiled
         .iter()
         .map(|migration| (migration.version, true))
         .collect();
@@ -1061,7 +1077,7 @@ async fn verify_migration_ledger(pool: &SqlitePool) -> Result<(), CognitiveStore
         )));
     }
 
-    for (row, migration) in rows.iter().zip(MIGRATOR.migrations.iter()) {
+    for (row, migration) in rows.iter().zip(compiled.migrations.iter()) {
         let version: i64 = row.try_get("version").map_err(unavailable)?;
         let description: String = row.try_get("description").map_err(unavailable)?;
         let success: bool = row.try_get("success").map_err(unavailable)?;

@@ -88,7 +88,28 @@ async fn initialize(
         .begin_with("BEGIN IMMEDIATE")
         .await
         .map_err(unavailable)?;
-    MIGRATOR
+    let replay = super::migration_lineage::replay_migrator()?;
+    let ledger_exists: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_schema WHERE type = 'table' AND name = '_sqlx_migrations'",
+    )
+    .fetch_one(&mut *migration)
+    .await
+    .map_err(unavailable)?;
+    let complete_replay = if ledger_exists == 1 {
+        let rows = sqlx::query(
+            "SELECT version, description, success, checksum FROM _sqlx_migrations ORDER BY version LIMIT 27",
+        )
+        .fetch_all(&mut *migration)
+        .await
+        .map_err(unavailable)?;
+        super::migration_lineage::matches_complete(&rows, &replay)?
+    } else {
+        false
+    };
+    // Historical 18..24 and mixed ledgers are never accepted as aliases.
+    // Only a complete 26-row replay lineage selects the original SQL.
+    let compiled = if complete_replay { &replay } else { &MIGRATOR };
+    compiled
         .run_direct(/*target*/ None, &mut *migration, /*skip*/ false)
         .await
         .map_err(classify_migrate_error)?;

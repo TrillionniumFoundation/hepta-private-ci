@@ -122,7 +122,7 @@ struct Fixture {
 }
 
 fn fixture_migrator(version: i64) -> sqlx::migrate::Migrator {
-    assert!(matches!(version, 15 | 16 | 17 | 21));
+    assert!(matches!(version, 15 | 16 | 17 | 21 | 24));
     let prefix = if version <= 17 { 15 } else { version };
     let mut migrations: Vec<_> = MIGRATOR
         .iter()
@@ -147,6 +147,18 @@ fn fixture_migrator(version: i64) -> sqlx::migrate::Migrator {
 }
 
 async fn fixture(version: i64) -> Fixture {
+    let oracle = match version {
+        15 => "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2",
+        16 => "58b210d8065a05856a1e18ad37342a7b65b0f542909b85b1a7683c78e72db1e5",
+        17 => "9d1d514b78f8066e2738c698877980cc7bc8cd76c019b4db79e22520d2456453",
+        21 => "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
+        24 => "042c2282dad949d45c67f83503de88e7b1a9bb03c8c7f3be7f7db7d215aa0414",
+        _ => panic!("historical fixture version"),
+    };
+    fixture_with_migrations(fixture_migrator(version), oracle).await
+}
+
+async fn fixture_with_migrations(migrator: sqlx::migrate::Migrator, oracle: &str) -> Fixture {
     let temp = TempDir::new().unwrap();
     let owner = agent_id(201);
     let layout = layout(&temp, &owner);
@@ -160,7 +172,7 @@ async fn fixture(version: i64) -> Fixture {
         .open_durable_evidence_pool_guarded(&source_path, move || pool_gate.commit_allowed())
         .await
         .unwrap();
-    fixture_migrator(version).run(&pool).await.unwrap();
+    migrator.run(&pool).await.unwrap();
     sqlx::query(
         "INSERT INTO cognitive_meta (singleton, schema_version, owner_agent_id) VALUES (1, 1, ?)",
     )
@@ -191,13 +203,6 @@ async fn fixture(version: i64) -> Fixture {
         )
         .await
         .unwrap();
-    let oracle = match version {
-        15 => "046f23bab5d4c779735c762159c79e61cfe3a6a8a35e18ff8ec4f40e5c4e2be2",
-        16 => "58b210d8065a05856a1e18ad37342a7b65b0f542909b85b1a7683c78e72db1e5",
-        17 => "9d1d514b78f8066e2738c698877980cc7bc8cd76c019b4db79e22520d2456453",
-        21 => "9aba39d2c5eebd144332806cd0307fc64bf357003056cd3a955a88884abd9f44",
-        _ => panic!("historical fixture version"),
-    };
     let hint = CognitiveRecoveryAnchor {
         profile: PROFILE.into(),
         owner_agent_id: owner.clone(),
@@ -259,7 +264,7 @@ async fn pool_for(path: &Path) -> sqlx::SqlitePool {
 
 #[tokio::test]
 async fn approved_0015_and_0016_upgrade_preserve_source_and_new_cut_after_restart() {
-    for version in [15, 16] {
+    for version in [15, 16, 24] {
         let f = fixture(version).await;
         // Ordinary exact reopen remains deliberately incompatible with old schemas.
         assert!(
@@ -644,3 +649,5 @@ async fn missing_pointer_after_activation_cannot_replay_the_old_transition() {
 
 #[path = "cognitive_schema_upgrade_lineage_tests.rs"]
 mod lineage_tests;
+#[path = "cognitive_schema_upgrade_replay_lineage_tests.rs"]
+mod replay_lineage_tests;

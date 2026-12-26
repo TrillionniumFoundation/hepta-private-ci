@@ -3,7 +3,10 @@ load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease
 
 codex_rust_crate(
     name = "hepta-memory",
-    compile_data = glob(["migrations/**"]) + [
+    compile_data = glob([
+        "migrations/**",
+        "historical_migrations/**",
+    ]) + [
         "tests/fixtures/notes-document-state-v1.json",
         "tests/fixtures/notes-previous-receipt-v1.json",
         "tests/fixtures/android-bound-text-v1.json",
@@ -28,7 +31,10 @@ exports_files(
 
 qualification_lease_clock_library(
     name = "hepta-memory",
-    compile_data = glob(["migrations/**"]) + [
+    compile_data = glob([
+        "migrations/**",
+        "historical_migrations/**",
+    ]) + [
         "tests/fixtures/notes-document-state-v1.json",
         "tests/fixtures/notes-previous-receipt-v1.json",
         "tests/fixtures/android-bound-text-v1.json",

@@ -24,11 +24,11 @@ async fn current_ledger_rejects_an_extra_unapproved_migration() {
         .expect("exact approved ledger");
 
     // Keep every approved row/checksum intact and append one extra ledger row.
-    // A query capped at 24 would incorrectly hide this unapproved successor.
+    // A query capped at 26 would incorrectly hide this unapproved successor.
     let inserted = sqlx::query(
         "INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time)
-         SELECT 25, 'unapproved successor', 1, checksum, 0
-         FROM _sqlx_migrations WHERE version = 24",
+         SELECT 27, 'unapproved successor', 1, checksum, 0
+         FROM _sqlx_migrations WHERE version = 26",
     )
     .execute(&mut *connection)
     .await
