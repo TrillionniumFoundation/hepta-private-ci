@@ -35,3 +35,5 @@ cmp "$FIT/sealed.json" neuron_write/analytic/sealed.json
 cmp "$OUT/results.json" neuron_write/analytic/results.json
 "$PYPTH" -B -m unittest discover -s neuron_write/analytic -t .
 ~~~
+
+第二个独立进程重新拟合后，包含 16 个库全部分组的结果文件与第一次逐字节一致。[复测耗时](time_repeat.json)中解析、二分、Adam 合计分别为 94.333、124.442、91.427 CPU 秒，两个速度判断都与首轮一致。
