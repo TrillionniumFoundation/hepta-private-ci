@@ -1,0 +1,242 @@
+{
+  "schema": "hepta.minilm.staged-deployment-budget.v4",
+  "scope": "Per invocation; prior ORT, remaining acquisition, offline install, later observer and science remain separate.",
+  "limits": {
+    "source_files": 15,
+    "source_bytes": 146080,
+    "source_freeze_cap": 1048576,
+    "authorization_cap": 1048576,
+    "metadata_file_cap": 33554432,
+    "parent_read_bytes": 8589934592,
+    "parent_read_calls": 200000,
+    "parent_write_bytes": 1073741824,
+    "root_sampled_logical_bytes": 2147483648,
+    "root_entries": 30000,
+    "initial_free_rule": "F >= (2147483648 - current_owned_bytes) + 2147483648",
+    "free_reserve_bytes": 2147483648,
+    "output_tree_read_bytes": 134217728,
+    "output_tree_files": 256,
+    "installed_tree_read_bytes": 1073741824,
+    "installed_tree_files": 20000,
+    "wheel_expanded_total_bytes": 1073741824,
+    "wheel_entries_total_including_bootstrap_pip": 20000,
+    "wheel_member_bytes": 536870912,
+    "wheel_header_member_bytes": 8388608,
+    "https_redirects_each": 4,
+    "network_socket_timeout_seconds": 10,
+    "network_retries": 0,
+    "source_accepted_total_cap": 4194304,
+    "boot_per_source_read_cap": 33554432,
+    "boot_source_count_cap": 24,
+    "boot_read_structural_max_bytes": 807403520,
+    "source_freeze_bytes": 2290,
+    "disk_sample_records": 640,
+    "prior_unique_files": 384,
+    "prior_unique_bytes": 134217728
+  },
+  "acquire": {
+    "host_seconds": 5400,
+    "work_seconds": 5160,
+    "final_seconds": 5320,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 8589934592,
+    "parent_read_calls": 200000,
+    "parent_write_bytes": 1073741824,
+    "root_disk_bytes": 2147483648,
+    "free_reserve_bytes": 2147483648,
+    "disk_sample_records": 640,
+    "owner_attempts": 25,
+    "network_files": 25,
+    "network_payload_bytes": 56116969,
+    "network_sentinel_bytes": 126,
+    "network_retries": 0,
+    "numeric_forwards": 0,
+    "Owner_names": [
+      "fetch_01",
+      "fetch_02",
+      "fetch_03",
+      "fetch_04",
+      "fetch_05",
+      "fetch_06",
+      "fetch_07",
+      "fetch_08",
+      "fetch_09",
+      "fetch_10",
+      "fetch_11",
+      "fetch_12",
+      "fetch_13",
+      "fetch_14",
+      "fetch_15",
+      "fetch_16",
+      "fetch_17",
+      "fetch_18",
+      "fetch_19",
+      "fetch_20",
+      "fetch_21",
+      "fetch_22",
+      "fetch_23",
+      "fetch_24",
+      "fetch_25"
+    ],
+    "transfer_rule": "ceil(exact_bytes/20480)+60 network seconds; unchanged Owner gets an additional30s to close",
+    "network": {
+      "fixed_new_GETs": 126,
+      "redirect_followups_each_maximum": 4,
+      "retries": 0,
+      "payload_exact_bytes": 56116969,
+      "overrun_sentinels_maximum": 126,
+      "body_cap_with_sentinels": 56117095,
+      "socket_timeout_seconds": 10,
+      "whole25_deadlines_sum": 4254,
+      "whole25_Owner_maxima_sum": 5004,
+      "remaining_models_bytes": 23514300,
+      "large_objects": 8,
+      "large_ranges": 109,
+      "small_whole_files": 17,
+      "redirect_followups_maximum": 504,
+      "total_http_open_attempts_maximum": 630,
+      "read_calls_per_file_cap": 512,
+      "read_calls_whole_cap": 12800,
+      "filled_read_calls_complete_path": 998
+    },
+    "current_output_streams": {
+      "each_stdout": 65536,
+      "each_stderr": 1048576
+    },
+    "prior_ORT_copy_bytes": 17097531,
+    "all27_artifact_bytes": 73216651,
+    "installed_bytes": 0,
+    "network_primary_requests": 126,
+    "network_http_attempts": 630,
+    "network_read_calls": 12800
+  },
+  "install": {
+    "host_seconds": 900,
+    "work_seconds": 780,
+    "final_seconds": 860,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "parent_read_bytes": 8589934592,
+    "parent_read_calls": 200000,
+    "parent_write_bytes": 1073741824,
+    "root_disk_bytes": 2147483648,
+    "free_reserve_bytes": 2147483648,
+    "disk_sample_records": 640,
+    "owner_attempts": 4,
+    "network_files": 0,
+    "network_payload_bytes": 0,
+    "network_sentinel_bytes": 0,
+    "network_retries": 0,
+    "numeric_forwards": 0,
+    "Owner_names": [
+      "bootstrap_private_venv",
+      "offline_install_fixed_wheels",
+      "offline_pip_check",
+      "installed_distribution_inventory"
+    ],
+    "offline": [
+      {
+        "name": "bootstrap_private_venv",
+        "seconds": 120,
+        "stdout_bytes": 1048576,
+        "stderr_bytes": 4194304
+      },
+      {
+        "name": "offline_install_fixed_wheels",
+        "seconds": 120,
+        "stdout_bytes": 4194304,
+        "stderr_bytes": 4194304
+      },
+      {
+        "name": "offline_pip_check",
+        "seconds": 20,
+        "stdout_bytes": 65536,
+        "stderr_bytes": 1048576
+      },
+      {
+        "name": "installed_distribution_inventory",
+        "seconds": 30,
+        "stdout_bytes": 65536,
+        "stderr_bytes": 1048576
+      }
+    ],
+    "network_requests": 0,
+    "unchanged_offline_block": {
+      "bytes": 2574,
+      "sha256": "4fe4bcff23ad79c6408d548f383c1f8fad40f0eeae77216337dba3f64edf62dc",
+      "parent_exact": true
+    },
+    "wheel_expansion_read_calls_bound": 41024,
+    "bootstrap_pip_cap": 16777216,
+    "bootstrap_source_each_cap": 2097152,
+    "bootstrap_names_cap": 256,
+    "all27_artifact_bytes": 73216651,
+    "network_primary_requests": 0,
+    "network_http_attempts": 0,
+    "network_read_calls": 0
+  },
+  "coverage": {
+    "parent_IO": "Original shared8GiB/200000 parent meter includes input/output rereads, current runtime and archive bytes. Every read reservation is enforced; an exhausted shared cap fails without completing remaining work. No claim that independent per-file maxima can all be realized simultaneously.",
+    "boot": "Before imports: fixed15 source files total146080 B plus source freeze2290 B and approved AUTH<=1MiB are full-read; structural malformed-freeze read ceiling remains24*32MiB+2MiB, with accepted total4MiB checked afterward.",
+    "zip": "Original wheel expansion meter separately caps1GiB/20000entries and member/header sizes; complete CRC/RECORD graph admission occurs only at install.",
+    "network": "Fixed126 primary GETs, at most4 explicit allowlisted redirect followups each, at most630 HTTP opens. SameRange is rebuilt after every redirect. 109 large response bodies each<=512KiB plus17 original small whole responses; complete full-file SHA unchanged. Source checks per-range/file deadlines, but socket<=10s does not bound a complete urllib.open or HTTPResponse.read. Unchanged Owner enforces finite process/group closure. TLS/header/DNS/kernel wire work remains distinct from body counters.",
+    "installer": "venv/pip transitive kernel IO is not represented as parent Python reads; it remains constrained by Owner/H time,1GiB memory and sampled2GiB owned disk.",
+    "disk": "Original full scan10s cadence and throttled cheap-free checks only when invoked; no continuous1s or exclusive-free guarantee. Record actual maximum gap and require initial growth+2GiB reserve and final complete scan.",
+    "failure": "First acquisition/Owner failure stops later names; new output/prefix is retained. No hash of possible concurrent-writer prefix; no deletion/retry/rollover.",
+    "read_identity": "All143 original resolve files including MF are read with full pins; legacy source, ORT fullMF and fixed15 runtime are included. Install additionally reads every acquire MF member and27 current source files. Exact nanosecond metadata stays in original Python-parsed records."
+  },
+  "budget_changes": {
+    "new_acquire_time": {
+      "old_deploy_H": 900,
+      "new_acquire_H": 5400,
+      "basis": "Original failed60s transferred1572864B; later ORTv2 transferred3407872B in159.147s before reset. Design20KiB/s plus60s per file does not promise completion."
+    },
+    "sample_records": {
+      "old": 256,
+      "new": 640,
+      "basis": "5400s/10s cadence plus fixed command/admission boundaries; all byte/disk/memory caps otherwise retained."
+    },
+    "segmented_successor": {
+      "parent": "d177f2a096e4fd11d246bac930b874ba67e13cef",
+      "whole_file_seconds_changed": false,
+      "Owners_changed": false,
+      "read_disk_memory_caps_changed": false,
+      "primary_GETs": {
+        "old": 25,
+        "new": 126
+      },
+      "redirect_followups_cap": {
+        "old": 100,
+        "new": 504
+      },
+      "body_sentinel_cap": {
+        "old": 25,
+        "new": 126
+      },
+      "new_network_read_call_cap": 12800
+    }
+  },
+  "unknowns": [
+    "Future ORT complete actual",
+    "Future download throughput/redirects and raw wheel preflight",
+    "Future private install peak and numerical runtime catalog",
+    "No numeric forward or original13 qualification"
+  ],
+  "additional_work": {
+    "per_range_SHA256_hash_bytes_complete_path": 56116969,
+    "data_fsync_calls": 126,
+    "extra_data_fsync_over_parent": 101,
+    "primary_GET_increase": 101,
+    "redirect_followup_cap_increase": 404,
+    "physical_IO_TLS_CPU_energy_price": null
+  },
+  "output_record_bound": {
+    "maximum_rows": 44,
+    "max_fixed_row_json_bytes": 1036,
+    "extra_global_reservation": 4096,
+    "conservative_json_bytes": 49724,
+    "cap": 65536,
+    "note": "Fixed admitted index25 input scope; compact redirect tuples expose only host/path hash/query hash. Checked output cap still fails explicitly."
+  }
+}

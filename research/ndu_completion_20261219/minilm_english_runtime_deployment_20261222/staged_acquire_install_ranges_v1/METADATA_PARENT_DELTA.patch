@@ -1,0 +1,47 @@
+--- a/SOURCE_FREEZE.json
++++ b/SOURCE_FREEZE.json
+@@ -1,18 +1,18 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-source-freeze.v2",
+-  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v1",
++  "schema": "hepta.minilm.staged-deployment-source-freeze.v3",
++  "source": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
+   "files": {
+     "byte_inputs.py": {
+       "bytes": 9429,
+-      "sha256": "f7414129c72594a3fd6c418e296ee9efe1cd51c8f9adf243baf4c5081423a857"
++      "sha256": "5c15d526dc51c06286538fb94122d39a9bd397d9c4e28c33179e214469f4a1c1"
+     },
+     "DEPENDENCY_GRAPH.json": {
+       "bytes": 7240,
+       "sha256": "28faa1449231b3ccb35d1169e839b58c118712b1cfe4dad33499a6dbf7d8fae3"
+     },
+     "deploy_network.py": {
+-      "bytes": 8084,
+-      "sha256": "85f0016d867a14a104bd86ebf55fb8c685f806b30dec0e95ea2c2871aaf54485"
++      "bytes": 13881,
++      "sha256": "9b49c7b0ad72dc7f6ccccdc9cb12ce141aa570e773662bd382a778fea633a877"
+     },
+     "deploy_support.py": {
+       "bytes": 11019,
+@@ -55,8 +55,8 @@
+       "sha256": "14716baa42d373cf6984509eee916ead8012e1d56fd12cd09f93b3ff9a70a44e"
+     },
+     "run_minilm_staged.py": {
+-      "bytes": 39541,
+-      "sha256": "b0a53b8402c4718f0a9bcf1abc715c3b7d2ecadb662d843a5456ab131ee13334"
++      "bytes": 42536,
++      "sha256": "709ec4d4426529b7a8058f24d4371816b5e117d7c89c56b65a3db97cad502b4e"
+     },
+     "WHEEL_INPUTS.json": {
+       "bytes": 10065,
+--- a/STAGE_CONTRACT.json
++++ b/STAGE_CONTRACT.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema": "hepta.minilm.staged-deployment-contract.v3",
++  "schema": "hepta.minilm.staged-deployment-contract.v4",
+   "source_only": true,
+   "original_resolve": {
+     "publication": "257783989b138baacf071ccf99937a5c5899fcdc",
+@@ -50,9 +50,9 @@
