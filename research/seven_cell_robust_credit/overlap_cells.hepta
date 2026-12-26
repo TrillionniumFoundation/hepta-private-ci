@@ -1,0 +1,50 @@
+hia-asm.v1 hepta.hia.program.v8 overlap_test
+exports(overlap_product)
+fn overlap_product(mantissa:u64,unit:u64,gain:u64) -> (u64) effects(trap) entry(entry)
+block entry(mantissa:u64,unit:u64,gain:u64)
+  low:u64 = const() {"value":1099511627776}
+  high:u64 = const() {"value":2199023255552}
+  lo:u64 = const() {"value":2048}
+  hi:u64 = const() {"value":65536}
+  cap:u64 = const() {"value":2176}
+  a:bool = compare.ge(mantissa,low)
+  b:bool = compare.lt(mantissa,high)
+  c:bool = compare.ge(unit,lo)
+  d:bool = compare.le(unit,hi)
+  e:bool = compare.le(gain,cap)
+  ab:bool = bool.and(a,b)
+  cd:bool = bool.and(c,d)
+  abc:bool = bool.and(ab,cd)
+  valid:bool = bool.and(abc,e)
+  branch valid advance(mantissa,unit,gain,low,high) invalid()
+block advance(word:u64,q:u64,signal:u64,base:u64,end:u64)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  delta:u64 = const() {"value":1088}
+  half:u64 = int.div.checked(base,two)
+  adjusted:u64 = int.add.checked(q,signal)
+  factor:u64 = int.sub.checked(adjusted,delta)
+  scaled:u64 = int.mul.checked(word,factor)
+  next:u64 = int.div.checked(scaled,q)
+  large:bool = compare.ge(next,end)
+  small:bool = compare.lt(next,base)
+  tiny:bool = compare.lt(next,half)
+  halfword:u64 = int.div.checked(next,two)
+  double:u64 = int.mul.checked(next,two)
+  quad:u64 = int.mul.checked(next,four)
+  raised:u64 = select(tiny,quad,double)
+  direct:u64 = select(large,halfword,next)
+  output:u64 = select(small,raised,direct)
+  code_a:u64 = select(tiny,zero,one)
+  code_b:u64 = select(large,three,two)
+  code:u64 = select(small,code_a,code_b)
+  shifted:u64 = int.mul.checked(output,four)
+  wire:u64 = int.add.checked(shifted,code)
+  ret(wire)
+block invalid()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end
