@@ -1,0 +1,137 @@
+--- a/run_minilm_staged.py
++++ b/run_minilm_continued.py
+@@ -1,4 +1,4 @@
+-"""Two explicit stages after one closed ORT acquisition; no numerical forward."""
++"""Twenty-one completed downloads and retained ORT; four explicit new model fetches."""
+ from pathlib import Path
+ from hashlib import sha256
+ import json
+@@ -10,7 +10,20 @@
+ ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2")
+ LEGACY_ROOT = Path("/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v1")
+ ORT_PIN = {"bytes": 17097531, "sha256": "557753ec345efa227c6a65139f3d29c76330fcbd54cc10dd1b64232ebb939c13"}
+-SOURCE = ROOT / "source_v2"
++SOURCE = ROOT / "source_v3"
++FAILED_RESULT_PIN = {"bytes": 380539, "sha256": "61e12817ea9ffe55d2cfdb259a15da72413c2dd0b977b40b84053fff8e4a8bef"}
++FAILED_MANIFEST_PIN = {"bytes": 15893, "sha256": "5e116e067341d570fbc8fbe9669ca7ace0746abd8f3d04ecbd6a6503ce1065d6"}
++FAILED_STDOUT_PIN = {"bytes": 3226, "sha256": "f4b974f7c94688eb60818bf6b3729ce700c6221546f2d77c34443b37124596ff"}
++FAILED_AUTH_PIN = {"bytes": 7219, "sha256": "c8ceeb904fe373116df830ad7fd5c32e30ab5b00371471f764b66e16ce3d3913"}
++FAILED_PUBLICATION = "5d5b9f710dfe17ce27ea3bdb44dd91080b530950"
++FAILED_H = {"job_id": "1a2b2eb629b-d253-30850", "request_digest": "82374d3ac38bc0140ec1a5478b0156c2411592cd359c80899f850ca83124ce4e", "exit_code": 1, "complete": True, "durable": True, "terminal": True, "stdout_eof": True, "stderr_eof": True}
++FAILED_ROOT_REVIEW = {"name": "ROOT_REVIEW.json", "blob": "0316cca17a2c515aaa32ccf9d128d045df3605ae", "bytes": 43631, "sha256": "a2a7f95c4729ea76334ab90459a13cafb686f9c998373343882d0b8f2ed92b0c", "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_ranges_v1/actual_acquire_v1/ROOT_REVIEW.json", "ref": "5d5b9f710dfe17ce27ea3bdb44dd91080b530950"}
++REDIRECT_OBSERVER_PIN = {"bytes": 11853, "sha256": "5f557f0b90823550536d0dfa924bc806e42f2793114bb708e831e3c1ee986f15"}
++CONFIRMED_MODEL_REDIRECT_HOST = "us.aws.cdn.hf.co"
++REDIRECT_H = {"job_id": "1a2b3207848-d253-3115d", "request_digest": "541d33a0d62a38a129042800d659910e4ff6c2dee5fe4a545c7c83ef4170d9bd", "exit_code": 0, "complete": True, "durable": True, "terminal": True, "stdout_eof": True, "stderr_eof": True}
++REDIRECT_PUBLICATION = "abc6801e88af4717a32e305a45afd9e8b93d56ea"
++REDIRECT_STDOUT_PIN = {"bytes": 3821, "sha256": "7fe119b89b063a6e27feef721034b2fe06e0988c660fc196ac194f7d409e42aa"}
++REDIRECT_ROOT_REVIEW = {"name": "ROOT_REVIEW.json", "blob": "7688d38d9455496a449a04e8e36b1f3c35e76b90", "bytes": 959, "sha256": "a5597dd2cf2e6801cbd3787675072f86bcf7095d8d320a2fa38680ad11fa7400", "path": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/redirect_observation_v1/actual_v1/ROOT_REVIEW.json", "ref": "abc6801e88af4717a32e305a45afd9e8b93d56ea"}
+ STARTED = time.monotonic()
+ def need(ok, rule):
+     if not ok:
+@@ -38,17 +51,17 @@
+      and sys.argv[2] in ("acquire", "install") and sys.argv[3] == "--auth-sha256",
+      "fixed_stage_arguments")
+ STAGE = sys.argv[2]
+-AUTH_PATH = ROOT / "transport_v2" / ("AUTH." + STAGE + ".json")
++AUTH_PATH = ROOT / "transport_v3" / ("AUTH." + STAGE + ".json")
+ auth_raw, auth_pin = boot_read(AUTH_PATH, 1 << 20)
+ need(auth_pin["sha256"] == sys.argv[4], "approved_auth_complete_sha")
+ AUTH = json.loads(auth_raw)
+-need(AUTH["schema"] == "hepta.minilm.staged-deployment-authorization.v3"
++need(AUTH["schema"] == "hepta.minilm.continued-deployment-authorization.v1"
+      and AUTH["approved"] is True and AUTH["stage"] == STAGE
+      and AUTH["source"] == str(SOURCE), "actual_stage_authorization")
+ freeze_raw, freeze_pin = boot_read(SOURCE / "SOURCE_FREEZE.json", 1 << 20)
+ need(freeze_pin == AUTH["source_freeze"], "approved_source_freeze")
+ FREEZE = json.loads(freeze_raw)
+-need(FREEZE["schema"] == "hepta.minilm.staged-deployment-source-freeze.v3"
++need(FREEZE["schema"] == "hepta.minilm.continued-deployment-source-freeze.v1"
+      and FREEZE["source"] == str(SOURCE) and len(FREEZE["files"]) <= 24,
+      "bounded_fixed_source_manifest")
+ boot_sources = {}
+@@ -67,8 +80,8 @@
+ need(io.ROOT == ROOT and io.SOURCE == SOURCE, "same_deployment_root")
+ DEADLINE = STARTED + (5160 if STAGE == "acquire" else 780)
+ FINAL_DEADLINE = STARTED + (5320 if STAGE == "acquire" else 860)
+-OUTPUT = ROOT / (STAGE + "_v2")
+-EXPECTED_NAMES = (["fetch_%02d" % i for i in range(1, 26)] if STAGE == "acquire" else
++OUTPUT = ROOT / (STAGE + "_v3")
++EXPECTED_NAMES = (["fetch_%02d" % i for i in range(22, 26)] if STAGE == "acquire" else
+     ["bootstrap_private_venv", "offline_install_fixed_wheels",
+      "offline_pip_check", "installed_distribution_inventory"])
+ LIMITS = {"host_seconds": 5400 if STAGE == "acquire" else 900,
+@@ -78,15 +91,15 @@
+           "parent_read_bytes": 8 << 30, "parent_read_calls": 200000,
+           "parent_write_bytes": 1 << 30, "root_disk_bytes": 2 << 30,
+           "free_reserve_bytes": 2 << 30, "disk_sample_records": 640,
+-          "owner_attempts": len(EXPECTED_NAMES), "network_files": 25 if STAGE == "acquire" else 0,
+-          "network_payload_bytes": 56116969 if STAGE == "acquire" else 0,
+-          "network_sentinel_bytes": 126 if STAGE == "acquire" else 0,
+-           "network_primary_requests": 126 if STAGE == "acquire" else 0,
+-           "network_http_attempts": 630 if STAGE == "acquire" else 0,
+-           "network_read_calls": 12800 if STAGE == "acquire" else 0,
++          "owner_attempts": len(EXPECTED_NAMES), "network_files": 4 if STAGE == "acquire" else 0,
++          "network_payload_bytes": 23513498 if STAGE == "acquire" else 0,
++          "network_sentinel_bytes": 47 if STAGE == "acquire" else 0,
++           "network_primary_requests": 47 if STAGE == "acquire" else 0,
++           "network_http_attempts": 235 if STAGE == "acquire" else 0,
++           "network_read_calls": 2048 if STAGE == "acquire" else 0,
+           "network_retries": 0, "numeric_forwards": 0}
+ need(AUTH["output"] == str(OUTPUT) and AUTH["limits"] == LIMITS, "exact_stage_contract")
+-STATE = {"schema": "hepta.minilm.staged-deployment-result.v3", "stage": STAGE,
++STATE = {"schema": "hepta.minilm.continued-deployment-result.v1", "stage": STAGE,
+          "passed": False, "first_error": None, "cleanup_errors": [], "commands": [],
+          "source_before": boot_sources, "source_after": None, "auth_pin": auth_pin,
+          "source_freeze": freeze_pin, "ABI_before": None, "ABI_after": None,
+@@ -102,7 +115,8 @@
+          "ort_binding": None, "acquisition_binding": None, "copied_ORT": None,
+          "artifacts_before": None, "artifacts_after": None,
+          "owner_runtime_before": None, "owner_runtime_after": None,
+-          "network_request_totals": None}
++          "network_request_totals": None, "previous_acquisition_failure": None,
++          "copied_objects": [], "redirect_observation_binding": None}
+ RESOLUTION_MANIFEST = None
+ PRIOR_INPUTS = {}
+ disk = support.Disk()
+@@ -141,8 +155,8 @@
+                 raise
+ 
+ def fetch(kind, index, url, target, expected, seconds):
+-    need(STAGE == "acquire" and (kind == "wheel" and 1 <= index < 20
+-         or kind == "model" and 20 <= index < 26), "only_remaining_twenty_five")
++    need(STAGE == "acquire" and kind == "model" and 22 <= index < 26,
++         "only_four_uncompleted_original_model_objects")
+     cap = expected["bytes"]
+     need(type(cap) is int and 0 < cap <= 32 << 20, "remaining_network_byte_budget")
+     job = {"schema": "hepta.minilm.single-acquisition.v1", "kind": kind, "index": index,
+@@ -429,7 +443,7 @@
+                  for row, segment in zip(response["segments"], segments)),
+          "complete_twenty_four_segment_ORT_response")
+     target = root / "wheelhouse_v1" / row["filename"]
+-    raw = prior_file(target, expected, DEADLINE, expected["bytes"], STAGE == "acquire")
++    raw = prior_file(target, expected, DEADLINE, expected["bytes"], False)
+     current = PRIOR_INPUTS[str(target)]
+     need(result["wheel_observation"] == {"path": str(target), **current},
+          "fresh_ORT_full_file_matches_closed_output")
+@@ -439,12 +453,293 @@
+     return raw
+ 
+ 
++def closed_failed_owner(receipt):
++    # Only the one retained failed acquisition has this status. It is not a success.
++    return (type(receipt) is dict and receipt.get("started") is True
++            and receipt.get("passed") is False and receipt.get("returncode") == 1
++            and receipt.get("first_error") == {"type": "RuntimeError", "message": "child_exit_nonzero"}
++            and receipt.get("wait_returned") is True and receipt.get("waitpid_ECHILD") is True
++            and receipt.get("process_group_absent") is True and receipt.get("cleanup_error") is None
++            and receipt.get("eof") == {"stdout": True, "stderr": True}
++            and receipt.get("linux_subreaper", {}).get("restored") is True)
++
++
++def require_original_network_complete(kind, index, target, expected, value):
++    cap = expected["bytes"]
++    ranged = cap > 524288
++    spans = [{"index": i, "start": start, "end": min(start + 524288, cap) - 1}
++             for i, start in enumerate(range(0, cap, 524288))] if ranged else [
++                 {"index": 0, "start": 0, "end": cap - 1}]
++    need(value["schema"] == "hepta.minilm.remaining-acquisition-result.v2"
