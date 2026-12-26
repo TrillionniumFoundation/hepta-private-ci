@@ -1,0 +1,936 @@
+{
+  "DNS_calls": 0,
+  "HTTP_calls": 0,
+  "all_return_records_retained_before_assert": true,
+  "cases": 18,
+  "classification": 12,
+  "expected_ledger_rejections": 3,
+  "ledger": 6,
+  "model_imports": 0,
+  "not_a_network_or_complete_prior_admission_result": true,
+  "passed": true,
+  "prior_payload_reads": 0,
+  "results": [
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": true,
+      "index": 1,
+      "name": "gaierror_again",
+      "projection": {
+        "errno": -3,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 18,
+        "message_is_public_literal": false,
+        "message_sha256": "44b8feb9c458dbf9c2faeda5d819571cf87d87cb3d9c1c53594381e023505a23",
+        "type": "socket.gaierror"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": true
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": true,
+      "index": 2,
+      "name": "url_gaierror_again",
+      "projection": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": {
+          "errno": -3,
+          "type": "socket.gaierror"
+        },
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 34,
+        "message_is_public_literal": false,
+        "message_sha256": "ece0be03167e5b198623208c17608f348e4333e09916424373faf339497da7e4",
+        "type": "urllib.error.URLError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": true
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 3,
+      "name": "gaierror_noname",
+      "projection": {
+        "errno": -2,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 18,
+        "message_is_public_literal": false,
+        "message_sha256": "a443b6de3bd0ff2c63eb36258bb1b4e6cef0a7b6239bbd924f0fd5203f7136a5",
+        "type": "socket.gaierror"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 4,
+      "name": "gaierror_fail",
+      "projection": {
+        "errno": -4,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 18,
+        "message_is_public_literal": false,
+        "message_sha256": "d0b9421eaa6fa88c7a5329b7da8153f747ce5d58336c5a5e52584aede0793a56",
+        "type": "socket.gaierror"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 5,
+      "name": "generic_negative_errno",
+      "projection": {
+        "errno": -3,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 18,
+        "message_is_public_literal": false,
+        "message_sha256": "44b8feb9c458dbf9c2faeda5d819571cf87d87cb3d9c1c53594381e023505a23",
+        "type": "builtins.OSError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 6,
+      "name": "message_match_is_not_type",
+      "projection": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 63,
+        "message_is_public_literal": false,
+        "message_sha256": "cd8859b6124240b7dcdab329b6ba07f05e4040490703999a68b65a0dff36da6e",
+        "type": "urllib.error.URLError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 7,
+      "name": "HTTP403",
+      "projection": {
+        "errno": null,
+        "http_status": 403,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 23,
+        "message_is_public_literal": false,
+        "message_sha256": "4e42796fe1d5d9a5de1fd1e327f42c3685c0db424e242ffff8e653eedec10b1a",
+        "type": "urllib.error.HTTPError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 8,
+      "name": "HTTP503",
+      "projection": {
+        "errno": null,
+        "http_status": 503,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 23,
+        "message_is_public_literal": false,
+        "message_sha256": "8d3353e25c35a787240f1a1deace4af468a034b9865266d1f67f7ec4d0b4eae7",
+        "type": "urllib.error.HTTPError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": true,
+      "index": 9,
+      "name": "existing_timeout",
+      "projection": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 7,
+        "message_is_public_literal": false,
+        "message_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+        "type": "builtins.TimeoutError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": true
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": true,
+      "index": 10,
+      "name": "existing_connection_reset",
+      "projection": {
+        "errno": 104,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 19,
+        "message_is_public_literal": false,
+        "message_sha256": "204a2a0b19de5ec17e1d02a31f492cc884cda6d654c0522b4055a6f92a1d4967",
+        "type": "builtins.ConnectionResetError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": true
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 11,
+      "name": "local_contract",
+      "projection": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "fixture local identity",
+        "message_chars": 22,
+        "message_is_public_literal": true,
+        "message_sha256": "9ab76c0c80387bc2bcaf36c2bc77c0e313329da387e07620625bf414c2c756c8",
+        "type": "origin_io.ContractError"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "DNS_calls": 0,
+      "HTTP_calls": 0,
+      "expected": false,
+      "index": 12,
+      "name": "unwrapped_error_is_not_transport_call",
+      "projection": {
+        "errno": -3,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [],
+        "message": "[private external message]",
+        "message_chars": 18,
+        "message_is_public_literal": false,
+        "message_sha256": "44b8feb9c458dbf9c2faeda5d819571cf87d87cb3d9c1c53594381e023505a23",
+        "type": "socket.gaierror"
+      },
+      "returned": true,
+      "synthetic": true,
+      "value": false
+    },
+    {
+      "HTTP_calls": 0,
+      "error": null,
+      "expected_rejection": false,
+      "index": 13,
+      "name": "one_complete_window",
+      "prior_payload_reads": 0,
+      "returned": true,
+      "synthetic": true,
+      "value": 8
+    },
+    {
+      "HTTP_calls": 0,
+      "error": null,
+      "expected_rejection": false,
+      "index": 14,
+      "name": "partial_then_remaining",
+      "prior_payload_reads": 0,
+      "returned": true,
+      "synthetic": true,
+      "value": 8
+    },
+    {
+      "HTTP_calls": 0,
+      "error": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [
+          {
+            "file": "qualify_resume.py",
+            "function": "run",
+            "line": 67
+          },
+          {
+            "file": "qualify_resume.py",
+            "function": "<lambda>",
+            "line": 60
+          },
+          {
+            "file": "resume_seed.py",
+            "function": "shape_window",
+            "line": 73
+          },
+          {
+            "file": "resume_seed.py",
+            "function": "shape_attempt",
+            "line": 29
+          },
+          {
+            "file": "origin_io.py",
+            "function": "require",
+            "line": 16
+          }
+        ],
+        "message": "contiguous original attempt extent",
+        "message_chars": 34,
+        "message_is_public_literal": true,
+        "message_sha256": "623cafd6d995bab454a663a95c3cf7a541df35f93d30a3bcf0335df40de2f0d0",
+        "type": "origin_io.ContractError"
+      },
+      "expected_rejection": true,
+      "index": 15,
+      "name": "overlap_rejected",
+      "prior_payload_reads": 0,
+      "returned": false,
+      "synthetic": true,
+      "value": null
+    },
+    {
+      "HTTP_calls": 0,
+      "error": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [
+          {
+            "file": "qualify_resume.py",
+            "function": "run",
+            "line": 67
+          },
+          {
+            "file": "qualify_resume.py",
+            "function": "<lambda>",
+            "line": 61
+          },
+          {
+            "file": "resume_seed.py",
+            "function": "shape_window",
+            "line": 73
+          },
+          {
+            "file": "resume_seed.py",
+            "function": "shape_attempt",
+            "line": 32
+          },
+          {
+            "file": "origin_io.py",
+            "function": "require",
+            "line": 16
+          }
+        ],
+        "message": "complete actual prior preservation",
+        "message_chars": 34,
+        "message_is_public_literal": true,
+        "message_sha256": "9fbf1a691bbad556851a84c6532377d9d43ae9a3113a383f7128d83038a929f3",
+        "type": "origin_io.ContractError"
+      },
+      "expected_rejection": true,
+      "index": 16,
+      "name": "missing_byte_rejected",
+      "prior_payload_reads": 0,
+      "returned": false,
+      "synthetic": true,
+      "value": null
+    },
+    {
+      "HTTP_calls": 0,
+      "error": {
+        "errno": null,
+        "http_status": null,
+        "inner_exception": null,
+        "locations": [
+          {
+            "file": "qualify_resume.py",
+            "function": "run",
+            "line": 67
+          },
+          {
+            "file": "qualify_resume.py",
+            "function": "<lambda>",
+            "line": 62
+          },
+          {
+            "file": "resume_seed.py",
+            "function": "shape_window",
+            "line": 73
+          },
+          {
+            "file": "resume_seed.py",
+            "function": "shape_attempt",
+            "line": 37
+          },
+          {
+            "file": "origin_io.py",
+            "function": "require",
+            "line": 16
+          }
+        ],
+        "message": "original raw-part identity",
+        "message_chars": 26,
+        "message_is_public_literal": true,
+        "message_sha256": "e5db444aad218a83d7b11860ee0f9cb49ce682c443140597fe0234f192ac8c76",
+        "type": "origin_io.ContractError"
+      },
+      "expected_rejection": true,
+      "index": 17,
+      "name": "different_part_path_rejected",
+      "prior_payload_reads": 0,
+      "returned": false,
+      "synthetic": true,
+      "value": null
+    },
+    {
+      "HTTP_calls": 0,
+      "error": null,
+      "expected_rejection": false,
+      "index": 18,
+      "name": "fixed_actual_extent_accounting",
+      "prior_payload_reads": 0,
+      "returned": true,
+      "synthetic": true,
+      "value": [
+        [
+          385,
+          1285951762,
+          1286738193
+        ],
+        [
+          386,
+          1286738194,
+          1288835345
+        ],
+        [
+          387,
+          1289097490,
+          1290932497
+        ],
+        [
+          388,
+          1290932498,
+          1293029649
+        ],
+        [
+          389,
+          1293029650,
+          1295126801
+        ],
+        [
+          390,
+          1295126802,
+          1297223953
+        ],
+        [
+          391,
+          1297223954,
+          1299321105
+        ],
+        [
+          392,
+          1299321106,
+          1301418257
+        ],
+        [
+          393,
+          1301418258,
+          1303515409
+        ],
+        [
+          394,
+          1303515410,
+          1305612561
+        ],
+        [
+          395,
+          1305612562,
+          1307709713
+        ],
+        [
+          396,
+          1307709714,
+          1309806865
+        ],
+        [
+          397,
+          1309806866,
+          1311904017
+        ],
+        [
+          398,
+          1311904018,
+          1314001169
+        ],
+        [
+          399,
+          1314001170,
+          1316098321
+        ],
+        [
+          400,
+          1316098322,
+          1318195473
+        ],
+        [
+          401,
+          1318195474,
+          1320292625
+        ],
+        [
+          402,
+          1320292626,
+          1322389777
+        ],
+        [
+          403,
+          1322389778,
+          1324486929
+        ],
+        [
+          404,
+          1324486930,
+          1326584081
+        ],
+        [
+          405,
+          1326584082,
+          1328681233
+        ],
+        [
+          406,
+          1328681234,
+          1330778385
+        ],
+        [
+          407,
+          1330778386,
+          1332875537
+        ],
+        [
+          408,
+          1332875538,
+          1334972689
+        ],
+        [
+          409,
+          1334972690,
+          1337069841
+        ],
+        [
+          410,
+          1337069842,
+          1339166993
+        ],
+        [
+          411,
+          1339166994,
+          1341264145
+        ],
+        [
+          412,
+          1341264146,
+          1343361297
+        ],
+        [
+          413,
+          1343361298,
+          1345458449
+        ],
+        [
+          414,
+          1345458450,
+          1347555601
+        ],
+        [
+          415,
+          1347555602,
+          1349652753
+        ],
+        [
+          416,
+          1349652754,
+          1351749905
+        ],
+        [
+          417,
+          1351749906,
+          1353847057
+        ],
+        [
+          418,
+          1353847058,
+          1355944209
+        ],
+        [
+          419,
+          1355944210,
+          1358041361
+        ],
+        [
+          420,
+          1358041362,
+          1360138513
+        ],
+        [
+          421,
+          1360138514,
+          1362235665
+        ],
+        [
+          422,
+          1362235666,
+          1364332817
+        ],
+        [
+          423,
+          1364332818,
+          1366429969
+        ],
+        [
+          424,
+          1366429970,
+          1368527121
+        ],
+        [
+          425,
+          1368527122,
+          1370624273
+        ],
+        [
+          426,
+          1370624274,
+          1372721425
+        ],
+        [
+          427,
+          1372721426,
+          1374818577
+        ],
+        [
+          428,
+          1374818578,
+          1376915729
+        ],
+        [
+          429,
+          1376915730,
+          1379012881
+        ],
+        [
+          430,
+          1379012882,
+          1381110033
+        ],
+        [
+          431,
+          1381110034,
+          1383207185
+        ],
+        [
+          432,
+          1383207186,
+          1385304337
+        ],
+        [
+          433,
+          1385304338,
+          1387401489
+        ],
+        [
+          434,
+          1387401490,
+          1389498641
+        ],
+        [
+          435,
+          1389498642,
+          1391595793
+        ],
+        [
+          436,
+          1391595794,
+          1393692945
+        ],
+        [
+          437,
+          1393692946,
+          1395790097
+        ],
+        [
+          438,
+          1395790098,
+          1397887249
+        ],
+        [
+          439,
+          1397887250,
+          1399984401
+        ],
+        [
+          440,
+          1399984402,
+          1402081553
+        ],
+        [
+          441,
+          1402081554,
+          1404178705
+        ],
+        [
+          442,
+          1404178706,
+          1406275857
+        ],
+        [
+          443,
+          1406275858,
+          1408373009
+        ],
+        [
+          444,
+          1408373010,
+          1410470161
+        ],
+        [
+          445,
+          1410470162,
+          1412567313
+        ],
+        [
+          446,
+          1412567314,
+          1414664465
+        ],
+        [
+          447,
+          1414664466,
+          1416761617
+        ],
+        [
+          448,
+          1416761618,
+          1418858769
+        ],
+        [
+          449,
+          1418858770,
+          1420955921
+        ],
+        [
+          450,
+          1420955922,
+          1423053073
+        ],
+        [
+          451,
+          1423053074,
+          1425150225
+        ],
+        [
+          452,
+          1425150226,
+          1427247377
+        ],
+        [
+          453,
+          1427247378,
+          1429344529
+        ],
+        [
+          454,
+          1429344530,
+          1431441681
+        ],
+        [
+          455,
+          1431441682,
+          1433538833
+        ],
+        [
+          456,
+          1433538834,
+          1435635985
+        ],
+        [
+          457,
+          1435635986,
+          1437733137
+        ],
+        [
+          458,
+          1437733138,
+          1439830289
+        ],
+        [
+          459,
+          1439830290,
+          1441927441
+        ],
+        [
+          460,
+          1441927442,
+          1444024593
+        ],
+        [
+          461,
+          1444024594,
+          1446121745
+        ],
+        [
+          462,
+          1446121746,
+          1448218897
+        ],
+        [
+          463,
+          1448218898,
+          1450316049
+        ],
+        [
+          464,
+          1450316050,
+          1452413201
+        ],
+        [
+          465,
+          1452413202,
+          1454510353
+        ],
+        [
+          466,
+          1454510354,
+          1456607505
+        ],
+        [
+          467,
+          1456607506,
+          1458704657
+        ],
+        [
+          468,
+          1458704658,
+          1460801809
+        ],
+        [
+          469,
+          1460801810,
+          1462898961
+        ],
+        [
+          470,
+          1462898962,
+          1464996113
+        ],
+        [
+          471,
+          1464996114,
+          1467093265
+        ],
+        [
+          472,
+          1467093266,
+          1469190417
+        ],
+        [
+          473,
+          1469190418,
+          1471287569
+        ],
+        [
+          474,
+          1471287570,
+          1473384721
+        ],
+        [
+          475,
+          1473384722,
+          1475481873
+        ],
+        [
+          476,
+          1475481874,
+          1477579025
+        ],
+        [
+          477,
+          1477579026,
+          1479676177
+        ],
+        [
+          478,
+          1479676178,
+          1481773329
+        ],
+        [
+          479,
+          1481773330,
+          1483870481
+        ],
+        [
+          480,
+          1483870482,
+          1485967633
+        ],
+        [
+          481,
+          1485967634,
+          1488064785
+        ],
+        [
+          482,
+          1488064786,
+          1488915287
+        ]
+      ]
+    }
+  ],
+  "schema": "hepta.model-bounded-resume.pure.v1"
+}
