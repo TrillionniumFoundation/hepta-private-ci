@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.minilm.staged-materializer-independent-review-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_index": {
+    "blob": "d42ce9f6761445d2289b533c63bf609382cb8d79",
+    "bytes": 6823,
+    "sha256": "edefd8fe413304a427e023f2277888cb3e6b97a022ca3e1a005a8d30b7657484"
+  },
+  "reviewed_script": {
+    "blob": "73715cb94b17af0f07d998dfd78f150f7020c660",
+    "bytes": 16318,
+    "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745",
+    "lines": 355
+  },
+  "conclusion": "No determined normal-path source blocker in the limited materializer/metadata scope; not actual execution acceptance.",
+  "source_scope": {
+    "objects": 28,
+    "bytes": 445826,
+    "parent_lines": 193,
+    "full_script_review": true,
+    "embedded_candidate_semantics_reaudited": false,
+    "published_16_source_bytes_equal": 148370,
+    "patch": {
+      "hunks": 1,
+      "added": 321,
+      "removed": 159,
+      "forward_exact": true,
+      "reverse_exact": true,
+      "parent_lines": 193,
+      "candidate_lines": 355
+    }
+  },
+  "limits": {
+    "source_bytes": 148370,
+    "source_files": 16,
+    "authority_bytes_max": 65536,
+    "receipt_bytes_max": 65536,
+    "configuration_bytes_max": 393216,
+    "full_return_read_requested_max": 886600,
+    "full_return_read_calls": 71,
+    "max_file_write_bytes": 279442,
+    "opens": 60,
+    "fsync": 23,
+    "metadata_max_for_61_old": 334,
+    "directory_entries_max_for_61_old": 205,
+    "peak_tracked_FDs": 8
+  },
+  "qualifications": [
+    "All config and payload identity gates precede filesystem mutations; filesystem rejection after root open may still create a failure receipt.",
+    "Old-root checks preserve top-level names/metadata and do not assert recursive byte equality or exclusive-writer absence.",
+    "Receipt complete is provisional until final stdout and the original H/EOF succeed; late close errors reject.",
+    "Actual approved CONFIG/AUTH and materialization H remain outside this source-only review."
+  ],
+  "files": [
+    {
+      "name": "REVIEW_ZH.md",
+      "blob": "3f2acd5cece0b36034380e3f15ea4d2b805752af",
+      "bytes": 8941,
+      "sha256": "02522711da7bbc23b7ee386926c74d652f55213314942be36e297d31fde6dcff"
+    },
+    {
+      "name": "READS.json",
+      "blob": "d6f68f1117065e5c1f30ed9411fc1d31cfb1c986",
+      "bytes": 17406,
+      "sha256": "29286358d66cf285e8a459821c6a303f6a14f96ab1c0f915933d882b264a3fee"
+    }
+  ],
+  "manifest": {
+    "name": "MANIFEST.json",
+    "blob": "5124e66cc214c5d74709a238606b96ba0ba6223e",
+    "bytes": 425,
+    "sha256": "b8ecaeb6295412178f39e06c62fd6e35b7d67c6d7bd801242c6a0ae32512a23f"
+  },
+  "review_execution": {
+    "source_hash_and_diff_only": true,
+    "candidate_runs": 0,
+    "Python_imports": 0,
+    "H": 0,
+    "host": 0,
+    "network_acquisition": 0,
+    "model": 0,
+    "ref_mutation": 0
+  },
+  "source_mutation": false,
+  "actual": null
+}

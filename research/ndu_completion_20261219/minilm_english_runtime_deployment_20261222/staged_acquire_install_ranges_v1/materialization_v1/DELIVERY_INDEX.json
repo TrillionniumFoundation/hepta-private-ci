@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.minilm.staged-materializer-delivery-index.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_prefix": "research/ndu_completion_20261219/minilm_english_runtime_deployment_20261222/staged_acquire_install_ranges_v1/materialization_v1/",
+  "status": "source_only_actual_config_and_authority_unbound",
+  "source_publication": "d53c5c004ca264c8bfbb430912f2db272bf0f404",
+  "frozen_staged_index": {
+    "blob": "e260421c7b19e0a3b49dd574868fc23cad090b8a",
+    "bytes": 21075,
+    "sha256": "8ec7f1057a9c0dd1604c421d06cb0742cbe55e4cd187d8217c74db7da71225cc"
+  },
+  "manifest": {
+    "name": "DELIVERY_MANIFEST.json",
+    "blob": "71a135adda52487d94a6ca20f6115cec6685d022",
+    "bytes": 1138,
+    "sha256": "6cce0f7a0c35bc2998f40550ffb262c7de951862e30aefa50b1adc7b34cd4804"
+  },
+  "files": [
+    {
+      "name": "materialize_minilm_staged.py",
+      "blob": "73715cb94b17af0f07d998dfd78f150f7020c660",
+      "bytes": 16318,
+      "sha256": "9b426487f4fe7bc08fb811e13676fdd9e6f6f5f715597bc3e1da45826715f745"
+    },
+    {
+      "name": "CONFIG.template.json",
+      "blob": "3f862c8ebfbdd71790e7109e494fdd32e2c0038e",
+      "bytes": 169014,
+      "sha256": "4a4ca742aeb21f5d6936bb736edeb601faf4064c455724e19b0b46e2b62d68e7"
+    },
+    {
+      "name": "SOURCE_MAP.json",
+      "blob": "38665dd068c0cb8736761559b2eff51c899e4b0d",
+      "bytes": 11173,
+      "sha256": "33751ac8094d4fae479edf9635ecb70977f61d36e85d587bb85efc1e17d91f12"
+    },
+    {
+      "name": "PLAN.json",
+      "blob": "09487bef06f6d2da226a26d262a7e6e3b11c5fac",
+      "bytes": 5994,
+      "sha256": "109d253d5a23d6c6983d99bbe178ce483e43f5c4c10a26ac4afbc86e5698eea7"
+    },
+    {
+      "name": "REQUEST.template.json",
+      "blob": "ab0de1339f37e281d0ba24489f02731685befdaf",
+      "bytes": 18792,
+      "sha256": "9650158e435d49309749c5b0927ad97b7d2c66d54517d104ec519673a8768ebf"
+    },
+    {
+      "name": "PARENT_DELTA.patch",
+      "blob": "04ade6ad802ed13c794eec40962f829bb68718a7",
+      "bytes": 26199,
+      "sha256": "b4f1b26b11d65292033414a5d48ec3caefb2b69dafbbf8f86dcf64545338141a"
+    },
+    {
+      "name": "STATIC_REVIEW.json",
+      "blob": "9dee2dc1657ae88655bf89a9e58cc77d02b0f53f",
+      "bytes": 4723,
+      "sha256": "dfbc6d49cd181276a90a021356ee5761c21abd9954d9779fca50792efa35d109"
+    }
+  ],
+  "scope": "One create-only source/approved-acquire-authority materialization. It neither imports the candidate nor launches acquire/install/science.",
+  "fixed_source": {
+    "files": 16,
+    "bytes": 148370,
+    "root": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/source_v2",
+    "freeze": {
+      "blob": "bd8911e523ead51c5e8701b990eabd62acd83673",
+      "bytes": 2290,
+      "sha256": "40d80d4c3295ddd19fc399b5b36853b5b6c3f960b110d392fd9e5e3e2cc3192b"
+    }
+  },
+  "new_authority": {
+    "path": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/transport_v2/AUTH.acquire.json",
+    "blob": null,
+    "pin": null,
+    "approval_publication": null
+  },
+  "new_receipt": "/home/qian-qi/.cache/ndu-minilm-english-runtime-282018167c22-v2/MATERIALIZATION_STAGED_v2.json",
+  "root_rule": "Absent dedicated root or an owned ordinary existing root. Existing at most61 entries retain names/top-level metadata. All new names and five runner-output directories must be absent. No delete/overwrite/rollback.",
+  "data_flow": "Root supplies exact approved CONFIG bytes on stdin and exact length/SHA as args5/6 after -c source. All16 source bytes/freeze and approved AUTH checked before writes;17 files each immediately and finally read in full;receipt readback plus final close gates.",
+  "parent": {
+    "commit": "ba36a7010234e2efea041bba66efa06269f624ef",
+    "source": {
+      "request": {
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "ref": "ba36a7010234e2efea041bba66efa06269f624ef",
+        "path": "research/ndu_completion_20261219/pen_uji2_domain_shift_20261222/data_preparation_v1/materialization_v1/materialize.py"
+      },
+      "blob": "8df140351edd477292c5737d50a5e7f77ea6249a",
+      "bytes": 9915,
+      "sha256": "5d5b8614d71d0e79e6fb2767b36f2b3c0d76374c25f1ac3920dc73c563112a6f"
+    },
+    "delta": {
+      "hunks": 1,
+      "added": 321,
+      "removed": 159,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "description": "Fixed adaptation of the existing UJI create-only materializer idiom; new code pin, not unchanged prior qualification."
+  },
+  "limits": {
+    "host_seconds": 60,
+    "work_seconds": 30,
+    "final_seconds": 50,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "configuration_max_bytes": 393216,
+    "authority_max_bytes": 65536,
+    "receipt_max_bytes": 65536,
+    "read_requested_cap": 1048576,
+    "read_call_cap": 4096,
+    "write_byte_cap": 524288,
+    "write_call_cap": 4096,
+    "open_cap": 128,
+    "metadata_call_cap": 1024,
+    "fsync_call_cap": 128,
+    "directory_entry_cap": 512,
+    "initial_root_entry_cap": 61,
+    "successful_payload_files": 17,
+    "successful_receipt_files": 1,
+    "source_bytes": 148370,
+    "source_files": 16,
+    "normal_full_return_read_calls": 71,
+    "normal_max_read_requests": 886600,
+    "normal_max_file_write_bytes": 279442
+  },
+  "verification": {
+    "payloads": 7,
+    "payload_bytes": 252213,
+    "all_payload_full_readback_equal": true,
+    "full_embedded_source_count": 16,
+    "full_embedded_source_bytes": 148370,
+    "normal_index_full_equal": true,
+    "normal_directory_blob_rows": 16,
+    "static_checks": 20,
+    "Python_import_AST_or_execution": 0,
+    "H": 0,
+    "host": 0,
+    "network_acquisition": 0,
+    "ref_mutations": 0
+  },
+  "required_Root_bindings": [
+    "Approved acquire AUTH original full text and byte pin; actual accepted ORT H/RESULT/MF/publication/Root-review fields.",
+    "Actual approval publication; materialization_approved=true.",
+    "Final config byte length/SHA/blob and request stdin/args5/6. Original16 rows and authority template remain unchanged.",
+    "Actual H and full final stdout/receipt. No source status is substituted for these results."
+  ],
+  "limitations": [
+    "No candidate numerical or dependency qualification.",
+    "No recursive old-tree byte hash, exclusive-writer lease, or persistent external cleanup guarantee.",
+    "Late close/receipt/path failures invalidate H success even when a previously written receipt has complete=true; both final stdout and H must pass.",
+    "Read-byte estimate886600 assumes full-return reads; all requested bytes and calls are independently capped. Filesystem calls are not individually time-bounded by Python checks."
+  ],
+  "actual": {
+    "approved_config": null,
+    "approved_acquire_AUTH": null,
+    "materialization_H": null,
+    "materialization_receipt": null,
+    "source_materialized": false
+  }
+}
