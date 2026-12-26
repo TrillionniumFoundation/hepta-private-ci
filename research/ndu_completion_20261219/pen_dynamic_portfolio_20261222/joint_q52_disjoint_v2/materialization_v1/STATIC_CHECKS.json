@@ -62,3 +62,309 @@
     },
     {
       "name": "metadata",
+      "exact": true
+    },
+    {
+      "name": "sync",
+      "exact": true
+    },
+    {
+      "name": "names",
+      "exact": true
+    },
+    {
+      "name": "top_inventory",
+      "exact": true
+    },
+    {
+      "name": "request_read",
+      "exact": true
+    },
+    {
+      "name": "read_file",
+      "exact": true
+    },
+    {
+      "name": "write_new",
+      "exact": true
+    },
+    {
+      "name": "verify_old_root",
+      "exact": true
+    },
+    {
+      "name": "main",
+      "exact": true
+    }
+  ],
+  "lexical": {
+    "balanced_strings_and_delimiters": true,
+    "strings": 328,
+    "comments": 1,
+    "lines": 379,
+    "not_a_Python_parse": true,
+    "Python_compile_executed": false
+  },
+  "fixed_inputs": {
+    "source_count": 24,
+    "source_bytes": 296144,
+    "Python_count": 16,
+    "Python_bytes": 209830,
+    "source_and_freeze_rows": [
+      {
+        "name": "ALLOWED_PROJECTION.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "EXECUTION_PLAN.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "HEADS_BINDING.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "INPUTS.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "PREREG_JOINT_V2.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "RECONCILIATION_ACCEPTED.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "RUNTIME_BINDING.json",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "bootstrap.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "byte_inputs.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_backoff_saved_inputs.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_constrained_backoff.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_dynamic_joint_checks_v2.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_dynamic_joint_v2.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_dynamic_two_stage.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_joint_saved_v2.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_numpy_epoch.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_pair_critic.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_pair_data.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_pair_transport.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_pair_verify.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "pen_stop_readout.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "recovered_runtime.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "run_saved_joint_v2.py",
+        "pin_equal": true,
+        "freeze_join": true
+      },
+      {
+        "name": "SOURCE_FREEZE.json",
+        "pin_equal": true,
+        "freeze_join": true
+      }
+    ],
+    "authority_full_blob_equal_normal_ref": true,
+    "authority_only_two_template_changes": true
+  },
+  "source_publication": "8db37e4cf651fd0cf01e6841d65f47cb6c6c9e95",
+  "approval_publication": "9f9201d76d65464e4bd5ba7fdef38337023cca82",
+  "exact_request": {
+    "args4_equals_frozen_source": true,
+    "stdin_equals_CONFIG": true,
+    "args5_equals_CONFIG_length": true,
+    "args6_equals_CONFIG_SHA": true,
+    "CONFIG_source_index": "e2744b2883e4e4108c0b66f74b96c2534c0edc9d",
+    "CONFIG_publication": "8db37e4cf651fd0cf01e6841d65f47cb6c6c9e95",
+    "CONFIG_approval_publication": "9f9201d76d65464e4bd5ba7fdef38337023cca82",
+    "config_file": {
+      "name": "CONFIG.json",
+      "blob": "bd7bb9237671e6cf0c89c0c99d81b8c6b965c13a",
+      "bytes": 330380,
+      "sha256": "583b4a5085166508aaf76e3efb7578d2f86b02760c24be5146a9701edaa8aeb2",
+      "readback_exact": true
+    },
+    "request_file": {
+      "name": "REQUEST.json",
+      "blob": "fdeef2129689b3d8bd91c5ea54e6f86790153af0",
+      "bytes": 385423,
+      "sha256": "4f926a6d8737538c2bc5f9cf29cfb8151a88d79504e017c7e325efcbf119b147",
+      "readback_exact": true
+    }
+  },
+  "budget": {
+    "C": 330380,
+    "A": 4582,
+    "C_plus_2A": 339544,
+    "read_requested_max": 997420,
+    "read_returned_max": 997368,
+    "write_bytes_max": 366262,
+    "read_headroom": 51156,
+    "write_headroom": 158026
+  },
+  "manual_control_flow": {
+    "combined_read_gate_before_compile": true,
+    "all16compile_before_first_main_open": true,
+    "no_candidate_import_exec_or_pyc": true,
+    "all25payload_two_full_passes": true,
+    "fixed_absent_names_before_mkdir": true,
+    "old_immediate_metadata_first_last": true,
+    "all_create_only_no_delete": true,
+    "earliest_error_retained": true,
+    "late_close_error_forces_failed_summary_and_H": true,
+    "receipt_true_alone_not_sufficient": true,
+    "old_results_HEADS_and_NumPy_not_opened_for_write": true
+  },
+  "limitations": [
+    "No current-host availability, old-root entry count or new-target absence observed.",
+    "Python syntax compile remains future actual16-call gate; lexical balance is not a parser result.",
+    "No comprehensive atomic snapshot or exclusion of concurrent unrelated writers is claimed.",
+    "I/O formulas count explicit materializer operations; OS/interpreter internals are not physical I/O measurements.",
+    "Root independently approves actual source/ref/CONFIG/request association; code verifies exact payload/freeze/template/AUTH, not remote Git publication."
+  ],
+  "preparations": [
+    {
+      "operation": "in-memory source adaptation",
+      "error": "freeze schema cross-check caught provisional spelling joint-execution-freeze; actual frozen schema is joint-saved-execution-freeze",
+      "candidate_executed": false,
+      "blob_created": false,
+      "corrected_before_freeze": true
+    }
+  ],
+  "sources": [
+    {
+      "role": "parent_source",
+      "blob": "7b4b6a95d23c16f5b88dfc40fc1f285f7ef88d11",
+      "bytes": 17808,
+      "sha256": "1bf59c8c4445c6d0e54654d0403026bf7a6ae114478e3e8b6bb141323f02b3f0",
+      "full_text_in_review": true
+    },
+    {
+      "role": "parent_PLAN",
+      "blob": "755e07b894e7ba751a5392429ed05a9f1c70d054",
+      "bytes": 4666,
+      "sha256": "b52e0b05461d648e18369aaf6c59a44f6e01aed2a85dfe920e48c2d15d767fb4",
+      "full_text_in_review": true
+    },
+    {
+      "role": "parent_BUDGET",
+      "blob": "bde58babb532c509dcb766fa78d4054a3af25253",
+      "bytes": 5768,
+      "sha256": "26b79a5fd96708cac0a27f21a539e6a3a0b791381247cb70655d4e125feff872",
+      "full_text_in_review": true
+    },
+    {
+      "role": "parent_actual_ROOT_REVIEW",
+      "blob": "a8bf407201db8b9773df9b5652580a0cab7399ef",
+      "bytes": 2869,
+      "sha256": "694bed7cf485e987090f1771bdadd40c05e1cc0ff2fa786281b667c0f4296626",
+      "full_text_in_review": true
+    },
+    {
+      "role": "parent_actual_RECEIPT",
+      "blob": "1f2f40f34b19805eb2831301c8616d210c428888",
+      "bytes": 32353,
+      "sha256": "1373e2128be47dbd6c95023c2fcfa51900d7824bc10c482118effe9eca7a2f51",
+      "full_text_in_review": true
+    },
+    {
+      "role": "parent_actual_H_STATUS",
+      "blob": "b8dd748ae558bf4a7151d34d0e9555aab5f1ca33",
+      "bytes": 562,
+      "sha256": "baf14f922c1250b4a7ca63931bfcec1968ffe17081ff73e4db679f84f8a01696",
+      "full_text_in_review": true
+    },
+    {
+      "role": "new_scientific_ROOT_SOURCE_REVIEW",
+      "blob": "ac1c8fb52361d3c6b708e85a556a27df5d164fb8",
+      "bytes": 2814,
+      "sha256": "2e6a654b88ba8ff5c3c6fd5e983b6d1617f86645604249abf9bc8a3cb6071ec5",
+      "full_text_in_review": true
+    },
+    {
+      "role": "new_actual_AUTH",
+      "blob": "345d9246777de227e71c8daa7de400121041a87f",
+      "bytes": 4582,
+      "sha256": "39764a1b4772ae517e9ffe9d7153b107c1400dffbd3ba49ce0a9e347d6c62858",
+      "full_text_in_review": true
+    }
+  ],
+  "actual": {
+    "H": null,
+    "Python_compile": null,
+    "source_materialized": false,
+    "candidate_checks": 0,
+    "fit_calls": 0,
+    "model_calls": 0,
+    "host_calls": 0,
+    "ref_writes": 0
+  }
+}
