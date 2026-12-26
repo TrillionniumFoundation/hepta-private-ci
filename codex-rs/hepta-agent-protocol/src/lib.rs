@@ -6,6 +6,19 @@ mod authbus;
 mod capabilities;
 mod episodic;
 mod evidence;
+mod ordinary_memory;
+pub use ordinary_memory::MAX_ORDINARY_MEMORY_QUERY_BYTES;
+pub use ordinary_memory::ORDINARY_MEMORY_CONTROL_CAPABILITY;
+pub use ordinary_memory::OrdinaryMemoryControlV1;
+pub use ordinary_memory::OrdinaryMemoryQueryV1;
+pub use ordinary_memory::OrdinaryMemoryReadOutcomeV1;
+pub use ordinary_memory::OrdinaryMemoryResponseV1;
+pub use ordinary_memory::OrdinaryMemoryResultV1;
+mod shared_replay;
+pub use shared_replay::SharedReplayAcknowledgementV1;
+pub use shared_replay::SharedReplayGrantRequestV1;
+pub use shared_replay::SharedReplayMutationV1;
+pub use shared_replay::SharedReplayRevokeRequestV1;
 pub mod frozen_credit;
 mod generation;
 mod memory_cell;
@@ -686,6 +699,9 @@ pub enum AgentdMethod {
     DevNativeRecordRemember {
         record_json: String,
     },
+    OrdinaryMemory {
+        request: OrdinaryMemoryControlV1,
+    },
     Capabilities,
     Health,
     Lifecycle,
@@ -799,6 +815,12 @@ pub enum AgentdMethod {
         consumer_agent_id: AgentId,
         owner_scope: MemoryFederationScopeKind,
         lifetime_seconds: u32,
+    },
+    MemoryReplayGrant {
+        request: SharedReplayGrantRequestV1,
+    },
+    MemoryReplayRevoke {
+        request: SharedReplayRevokeRequestV1,
     },
     MemoryFederationRevoke {
         capability_id: MemoryFederationCapabilityId,
@@ -923,6 +945,7 @@ pub enum AgentdPayload {
     DevNativeRecordStored {
         record: serde_json::Value,
     },
+    OrdinaryMemory(OrdinaryMemoryResponseV1),
     Capabilities(AgentdCapabilitySet),
     Health(HealthSnapshot),
     Lifecycle(LifecycleSnapshot),
@@ -959,6 +982,7 @@ pub enum AgentdPayload {
         tasks: Vec<AutomationTask>,
     },
     MemoryFederationCapability(MemoryFederationCapabilitySnapshot),
+    MemoryReplayAcknowledged(SharedReplayAcknowledgementV1),
     MemoryFederationCapabilities {
         capabilities: Vec<MemoryFederationCapabilitySnapshot>,
     },

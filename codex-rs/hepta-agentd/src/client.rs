@@ -1,4 +1,6 @@
 use std::path::PathBuf;
+#[path = "client_ordinary_memory.rs"]
+mod ordinary_memory;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -50,6 +52,9 @@ pub(crate) use control::ObjectiveStartReplyV1;
 
 #[path = "client_dev_memory.rs"]
 mod dev_memory;
+
+#[path = "client_replay.rs"]
+mod replay;
 
 pub struct AgentdClient {
     socket_path: PathBuf,
