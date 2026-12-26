@@ -266,6 +266,7 @@ async fn root_turn_suspension_preserves_unfinished_turn_history() {
         .resume(&server, Arc::clone(&test.home), rollout_path)
         .await
         .expect("resume the suspended root on a replacement runtime");
+    assert!(!Arc::ptr_eq(&test.thread_manager, &resumed.thread_manager));
     assert_eq!(
         resumed.codex.environment_selections().await,
         original_environments
