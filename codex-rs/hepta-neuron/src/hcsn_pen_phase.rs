@@ -467,3 +467,6 @@ impl HcsnPenPhaseV1 {
         })
     }
 }
+
+#[path = "hcsn_pen_point.rs"]
+pub(crate) mod point;
