@@ -109,3 +109,45 @@ def leaf_specs():
             rows.append(dict(leaf_index=220 + 10 * i + j, route="IT", token=j,
                 initial_token=i, refined_token=j, choices=(i, 2, 1, j)))
     need(len(rows) == 320 and all(row["leaf_index"] == i for i, row in enumerate(rows)),
+         "fixed_320_leaf_layout")
+    return rows
+
+
+def cell_ticket(counts, selected):
+    need(type(selected) is int and 0 <= selected < len(counts)
+         and counts[selected] > 0, "positive_requested_cell")
+    lo = sum(counts[:selected])
+    ticket = lo + (counts[selected] - 1) // 2
+    need(0 <= ticket < Q52 and lo <= ticket < lo + counts[selected], "cell_midpoint")
+    return ticket
+
+
+def forced_tickets(target, nodes):
+    need(type(target) is tuple and len(target) <= 4, "frontier_prefix_length")
+    values = []
+    for depth, selected in enumerate(target):
+        key = target[:depth]
+        need(key in nodes, "frontier_parent_observed")
+        values.append(cell_ticket(nodes[key]["counts"], selected))
+    return tuple(values + [0] * (4 - len(values)))
+
+
+def check_words(values, width):
+    need(type(values) in (tuple, list) and len(values) == width
+         and all(type(v) is str and 0 < len(v) <= 32 for v in values), "bounded_word_vector")
+    return tuple(values)
+
+
+def mass_for(spec, nodes):
+    product, prefix = 1, ()
+    for selected in spec["choices"]:
+        need(prefix in nodes, "positive_prefix_node_missing")
+        count = nodes[prefix]["counts"][selected]
+        if count == 0:
+            return 0
+        product *= count
+        prefix += (selected,)
+    numerator = product << (52 * (4 - len(spec["choices"])))
+    need(0 < numerator <= MASS_DENOMINATOR and numerator.bit_length() <= 209,
+         "lifted_q52_probability")
+    return numerator
