@@ -126,3 +126,37 @@ L 为完整一阶项，δd 为偏置变化。此式不大于原 2/5 系数加交
 ~~~sh
 python3 -B main16.py "$HEPTA_3f5116a5" "$HEPTA_94019531" | cmp - main16_results.json
 ~~~
+
+## 14:59 UTC 复查，E6 真实运行与选择失败
+
+[主线三个提交](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/3f5116a5208b63a2a667ed5c6d0dd9f3820d0ab7...8d24b8251f8479faa90508191fabe05ff6869b4f)增 75 个文件、1,203,177 字节，合计 20,494 个。已核对全部新增 Git 对象，[索引](main_files17.json)仅存路径摘要与对象 ID。Chain 主线仍为 660e56dd。主线中标记为私用的运行配置不在本分支复制。原报告的设备运行与本分支的回执复算是两件事。
+
+[原 v6 结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8d24b8251f8479faa90508191fabe05ff6869b4f/research/wsp_continuation_20261226_e044/safe_action_margin_v6/execution_result/V6_RESULTS.zh.md)报告真实 ROG 主机、32 个训练世界、16 个选择世界。固定 147 个可写词，另 4,177 个受保护。五组方法各四种锚点，Head-Adam 和 APG 也只改同一组词。另有 FWSP 的受保护投影实现和旧编码器审查，准备文件本身不能说明新方法通过实验。
+
+[本分支复算程序](main17.py)两次读取同一组 27 份科学记录，得到[相同结果](main17_results.json)。逐一核对 20 份拟合记录和训练、选择、物化、退出所引用的摘要。使用有理数复算候选与对照的 J、差值、约束球和原始值减下界。三个 Direct 的间隙和独立回执一致，最大约 2.25×10⁻²⁴。没有原始矩阵、实际权重或完整世界概率分布，不能据此验证执行本身或推导新的最优性证书。27 个阶段的子进程 CPU 合计 58.976854 秒。与本分支的二次网络速度没有可比性。
+
+| 检查 | 公开回执复算 |
+|---|---:|
+| 保留原始候选 | 20 |
+| 同一代理目标严格降低 | 15 |
+| 训练域全状态安全且 J 严格提高 | 7 |
+| 以上七个再过选择域全状态安全 | 0 |
+| 选择域 J 胜 / 平 / 负 | 0 / 15 / 5 |
+| 最终别名与原 E6 摘要相同 | 5 / 5 |
+| 新测试世界 | 0 |
+
+### 给候选随机分流能否修复这轮失败
+
+若每个独立世界开始前按同一分布随机选一个候选、整段只运行它，且选择与世界独立，则终局损失分布为各候选损失分布的混合。CVaR 是关于阈值 η 的表达式 η+20 E[(L−η)₊] 的下确界。固定 η 时它对分布仿射，因此混合分布的 CVaR 大于等于各自 CVaR 的加权平均。对均值减非负倍风险再减调用成本，有
+
+    J(Σ πᵢPᵢ) ≤ Σ πᵢJ(Pᵢ) ≤ maxᵢ J(Pᵢ)
+
+原计价下全部 20 个选择集收益都不高于 E6，所以任何此类独立整段抽签都不能带来严格改进。若另收分派成本只会更差。条件选路、逐步联合动作、重新训练与新世界都不受这一结论直接约束。风险若按各候选单独算再平均，可能高估了有用性。
+
+五个终止候选中，Adam、APG 和只看旧占用三者相对原模型同时降均值、增风险和增调用。另一个去掉安全项的候选在这三个指标上严格优于主 Direct 的终止候选，却有 27 个不安全状态，其中 1 个可达。对照原来的 0.01 调用单价，固定风险系数 1/4 得到它对 E6 的盈亏平衡单价约 0.070504。价格提高无法让它通过独立安全条件。这个比较用于解释差异，不能作为在见到结果后更改验收规则的理由。
+
+相邻分支的[限额分派实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f93c61d48264819fd676e2299f3ab6cd3bc932aa/research/cell_utility/circuit_transfer/CAPACITY.md)和 [Chain 上界检查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/191501cbd8f881558efdbe78d19c19ee57428e3b/qualification/trajectory-useful-learning/circuit_transfer/QUOTA.md)也保留了未胜过仅两端分派的结果。[另一项准入研究](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17dc77c4c61e5a223844e3aee2c61778a8c89298/research/cell_utility/neuro_joint/student_teacher_overlap/README.md)将其特定二分布下的必要期数提高到 944，整个混合族尚有差距。[Chain 分段复查](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/ef0c8d478e6586cf6db5737383d6d42e4462d3a4)为公开分段程序与记录。这些相邻结果均未作为新的独立复现实验。
+
+~~~sh
+python3 -B main17.py "$HEPTA_8d24b825" | cmp - main17_results.json
+~~~
