@@ -1191,3 +1191,483 @@
                     {
                       "node": 1,
                       "action": "L",
+                      "obs": "done",
+                      "next": 3
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "1",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "0",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      1,
+                      0
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "world": 1,
+                  "terminal": 6,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "reveal",
+                      "obs": "O1",
+                      "next": 2
+                    },
+                    {
+                      "node": 2,
+                      "action": "R",
+                      "obs": "done",
+                      "next": 6
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "1",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "0",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      1
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "serial": 3,
+              "policy": [
+                0,
+                1,
+                1,
+                null,
+                null,
+                null,
+                null
+              ],
+              "values": [
+                "1/2"
+              ],
+              "worst": "1/2",
+              "risk": [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "paths": [
+                {
+                  "world": 0,
+                  "terminal": 4,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "reveal",
+                      "obs": "O0",
+                      "next": 1
+                    },
+                    {
+                      "node": 1,
+                      "action": "R",
+                      "obs": "done",
+                      "next": 4
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "1",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "0",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      1
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "world": 1,
+                  "terminal": 6,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "reveal",
+                      "obs": "O1",
+                      "next": 2
+                    },
+                    {
+                      "node": 2,
+                      "action": "R",
+                      "obs": "done",
+                      "next": 6
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "1",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "0",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      0,
+                      1
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          ],
+          "improvement": null,
+          "J22_conditional": null,
+          "mu_scope": "only explicitly listed finite root laws; shared policy across them",
+          "infinite_convex_U_solved": false,
+          "ridge_parameters_optimized": false,
+          "reference_family": "all admitted observable-history tables"
+        }
+      }
+    },
+    {
+      "id": "F04_early_late_order",
+      "checks_started": 22,
+      "checks_completed": 12,
+      "actual": {
+        "schema": "hepta.joint-exact-reference.result.v1",
+        "complete": true,
+        "first_error": null,
+        "prefix": [
+          {
+            "stage": "admitted",
+            "nodes": 10,
+            "actions": 7,
+            "atoms": 9,
+            "laws": 1,
+            "worlds": 2
+          },
+          {
+            "stage": "policy_complete",
+            "serial": 0
+          },
+          {
+            "stage": "policy_complete",
+            "serial": 1
+          }
+        ],
+        "work": {
+          "integer": 5633,
+          "rational": 897,
+          "gcd": 897,
+          "comparisons": 368,
+          "guards": 2069,
+          "atoms": 9,
+          "policy_tables": 2,
+          "node_backups": 19,
+          "forward_steps": 12,
+          "error_nodes": 0,
+          "max_bits": 10
+        },
+        "result": {
+          "policy_count": 2,
+          "decision_nodes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "full_catalogue_best_serial": 0,
+          "full_catalogue_best_values": [
+            "1/2"
+          ],
+          "finite_mu_robust_value": "1/2",
+          "individually_best_serials": [
+            0
+          ],
+          "restricted_best_serial": 0,
+          "restricted_best_value": "1/2",
+          "restricted_gap": "0",
+          "independent_node_mu_value_NOT_original_problem": "1/2",
+          "attainable_value_vectors": [
+            {
+              "serial": 0,
+              "policy": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                null,
+                null,
+                null,
+                null
+              ],
+              "values": [
+                "1/2"
+              ],
+              "worst": "1/2",
+              "risk": [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "paths": [
+                {
+                  "world": 0,
+                  "terminal": 6,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "66_LR",
+                      "obs": "start",
+                      "next": 1
+                    },
+                    {
+                      "node": 1,
+                      "action": "refineL",
+                      "obs": "X0",
+                      "next": 3
+                    },
+                    {
+                      "node": 3,
+                      "action": "refineR",
+                      "obs": "elapsed",
+                      "next": 6
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "4",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      6,
+                      6
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "world": 1,
+                  "terminal": 7,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "66_LR",
+                      "obs": "start",
+                      "next": 1
+                    },
+                    {
+                      "node": 1,
+                      "action": "refineL",
+                      "obs": "X1",
+                      "next": 4
+                    },
+                    {
+                      "node": 4,
+                      "action": "refineR",
+                      "obs": "elapsed",
+                      "next": 7
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "4",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      6,
+                      6
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "serial": 1,
+              "policy": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                null,
+                null,
+                null,
+                null
+              ],
+              "values": [
+                "3/8"
+              ],
+              "worst": "3/8",
+              "risk": [
+                [
+                  "-1",
+                  "-1"
+                ]
+              ],
+              "paths": [
+                {
+                  "world": 0,
+                  "terminal": 8,
+                  "trace": [
+                    {
+                      "node": 0,
+                      "action": "66_RL",
+                      "obs": "start",
+                      "next": 2
+                    },
+                    {
+                      "node": 2,
+                      "action": "refineR",
+                      "obs": "elapsed",
+                      "next": 5
+                    },
+                    {
+                      "node": 5,
+                      "action": "refineL",
+                      "obs": "X0",
+                      "next": 8
+                    }
+                  ],
+                  "state": {
+                    "used": [
+                      "4",
+                      "0",
+                      "0"
+                    ],
+                    "held": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "remaining": [
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "clock": "1",
+                    "paid": 0,
+                    "completed": 0,
+                    "cursors": [
+                      6,
+                      6
+                    ]
+                  },
+                  "kind": "assessment",
+                  "errors": [
