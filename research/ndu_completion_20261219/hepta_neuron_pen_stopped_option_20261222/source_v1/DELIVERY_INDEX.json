@@ -121,3 +121,105 @@
     "sha256": "b0634db81a743c3ea5f288007eafdfec43267ed00f5a6d57dc678d061e20f32f",
     "entry": "makeNduRationalV1"
   },
+  "source_bindings": "SOURCE_BINDINGS.json: eighteen original sources with full pins and explicit semantic scope",
+  "upstream": {
+    "previous_core_index": "86df2dac556e6298e643fffca46bd7e63fbfbefc",
+    "stopped_option_index": "735941bc623d41ca85d25ed200afb8ca951a6021",
+    "stopped_option_actual_ref": "5831f971882a1abd851f056bb004de94cd2ea25a",
+    "old_cases_reexecuted": false,
+    "preceding_unpublished_proof_blob": "424e6b5af2e0340d95925750ff3394d63181a525"
+  },
+  "fixed_scope": {
+    "original_default_predict_unchanged": true,
+    "additional_forward_inside_trace": false,
+    "compiler_word_parity": "required by new real-eight-row tests, not assumed from source erasure",
+    "native_fixed_input_deterministic": true,
+    "internal_Brownian_implemented": false,
+    "new_affine_operator": "r + exp(-T)*(V-r) - k*sum(exp(-tau)); coefficients only by default",
+    "ideal_ODE_equivalence": false,
+    "physical_prices": null,
+    "physical_clock_conversion": null,
+    "middle_Emit_savings": false,
+    "pointwise_control_interface": "next separate source task",
+    "actual_Rust": null,
+    "actual_coefficient_folds": null
+  },
+  "work_summary": {
+    "real_input_rows": 8,
+    "rust_tests": 3,
+    "original_calls": 12,
+    "traced_calls": 12,
+    "full_forwards": 18,
+    "early_input_rejections": 6,
+    "trace_records": 9,
+    "full_forward_cells": 3456,
+    "projection_fma": 3456,
+    "table_fma": 6912,
+    "readout_fma": 8640,
+    "sigmoid_exp": 6912,
+    "shape_exp": 3456,
+    "decay_f64_exp": 18,
+    "hit_ln_exp_expm1_each_upper": 3456,
+    "validation_f32_additions": 1728,
+    "validation_f32_divisions": 216,
+    "exported_F32_word_occurrences_upper": 23228,
+    "coefficient_folds_after_new_Rust_only": 8,
+    "coefficient_Taylor_terms_aggregate_cap": 77200
+  },
+  "publication_groups": [
+    {
+      "id": 1,
+      "files": [
+        "production patch hooks only"
+      ],
+      "added": 255,
+      "removed": 0
+    },
+    {
+      "id": 2,
+      "files": [
+        "hcsn_pen_trace.rs",
+        "TRACE_SCOPE_ZH.md"
+      ],
+      "new_lines": 205
+    },
+    {
+      "id": 3,
+      "files": [
+        "pen_stopped_affine.js",
+        "PEN_STOPPED_OPTION_ZH.md"
+      ],
+      "new_lines": 330
+    },
+    {
+      "id": 4,
+      "files": [
+        "PLAN.json",
+        "SOURCE_BINDINGS.json"
+      ],
+      "new_lines": 447
+    },
+    {
+      "id": 5,
+      "files": [
+        "TRACE_CORE.patch",
+        "SOURCE_MANIFEST.json"
+      ],
+      "new_lines": 365
+    },
+    {
+      "id": 6,
+      "files": [
+        "DELIVERY_INDEX.json"
+      ],
+      "new_lines": "see exact file pin"
+    }
+  ],
+  "execution_constraints": [
+    "No edits to active Native35 tree; Root must select isolated source/target or a subsequent explicit epoch.",
+    "No new Cargo dependency, feature or lock change in this source package.",
+    "Concrete compiler, disk, Owner limits, auth and actual output fields are intentionally null.",
+    "On mismatch/error keep original failure and partial trace; no allclose, row replacement or retry.",
+    "No model/JS/fixture/host/H/HIA/ref action has been performed by this delivery."
+  ]
+}
